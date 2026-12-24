@@ -1,6 +1,7 @@
 import { router, useNavigation } from 'expo-router';
 import { useCallback } from 'react';
 import { Platform } from 'react-native';
+import { tabMove } from './tabMove';
 
 /** What a click on a link carries, as far as this needs it. */
 interface LinkClick {
@@ -42,8 +43,7 @@ export function useTabLink(): (tab: string, href: TabHref, e: LinkClick) => void
 
 /**
  * Opens a tab, from the tab bar or a button on a page ("Open the Library"). On the web it moves as the tab's own link
- * would. In the apps the tab replaces the page, unless it is behind it (Search opened over the Library by Find): then
- * it is gone back to, so the Library is as she left it and never on the stack twice.
+ * would. In the apps the tab replaces the page and whatever is behind it, unless it is itself behind (`tabMove`).
  */
 export function useOpenTab(): (tab: string, href: TabHref) => void {
   const toTab = useTabLink();
@@ -51,9 +51,11 @@ export function useOpenTab(): (tab: string, href: TabHref) => void {
   return useCallback(
     (tab, href) => {
       if (Platform.OS === 'web') return toTab(tab, href, { preventDefault: () => undefined });
-      const behind = (navigation.getState()?.routes ?? []).slice(0, -1).some((r) => r.name === tab);
-      if (behind) router.dismissTo(href);
-      else router.replace(href);
+      const move = tabMove((navigation.getState()?.routes ?? []).map((r) => r.name), tab);
+      if (move === 'stay') return;
+      if (move === 'back') return router.dismissTo(href);
+      if (move === 'clear') router.dismissAll();
+      router.replace(href);
     },
     [toTab, navigation],
   );

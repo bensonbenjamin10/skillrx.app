@@ -11,7 +11,10 @@ export function titleParts(title: string): { title: string; sub: string | null }
   const at = title.indexOf(': ');
   if (at <= 0) return { title, sub: null };
   const sub = title.slice(at + 2).trim();
-  return sub ? { title: title.slice(0, at), sub: sub[0]!.toUpperCase() + sub.slice(1) } : { title, sub: null };
+  if (!sub) return { title, sub: null };
+  // A word with its own capitals or digits stays as written: "eGFR", "pH", never "EGFR".
+  const word = /^\S+/.exec(sub)![0];
+  return { title: title.slice(0, at), sub: /[A-Z\d]/.test(word.slice(1)) ? sub : sub[0]!.toUpperCase() + sub.slice(1) };
 }
 
 /** The heading over a day's notes: "Tomorrow", "Saturday", and with its date once a week or more away ("Mon 4 Jan"). */

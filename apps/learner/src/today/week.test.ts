@@ -7,6 +7,8 @@ const day = (on: string, n: number): WeekDay => ({ on, notes: Array.from({ lengt
 describe('Today’s week card (ADR-0036)', () => {
   it('cuts a title at its first colon; a title without one stands alone', () => {
     expect(titleParts('Jaundice: where the block is, and the fevers')).toEqual({ title: 'Jaundice', sub: 'Where the block is, and the fevers' });
+    expect(titleParts('Approaching kidney disease: eGFR, urinalysis').sub).toBe('eGFR, urinalysis');
+    expect(titleParts('Acid-base: pH first').sub).toBe('pH first');
     expect(titleParts('Hyponatraemia')).toEqual({ title: 'Hyponatraemia', sub: null });
     expect(titleParts('Ratio 1:2 in sepsis')).toEqual({ title: 'Ratio 1:2 in sepsis', sub: null });
   });

@@ -11,7 +11,7 @@ const GAP = 8;
 const LIFT = ISLAND.pillPad + 1 + GAP;
 
 /**
- * One tab of the web's island with its keys tip (board WebIslandKeys): "Path  G then P" in an ink pill above the tab,
+ * One tab of the web's island with its keys tip (board WebIslandKeys): "Library  G then L" in an ink pill above the tab,
  * after the mouse has rested on the tab for half a second or at once when the keyboard reaches it. It stays until the
  * mouse leaves the tab and the tip, the focus moves on, or Esc; a press hides it. The mouse can move up onto it
  * (an unseen bridge, as wide as a tab, joins the two), and it holds nothing to press. Only a mouse raises it, never a

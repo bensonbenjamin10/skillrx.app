@@ -145,7 +145,7 @@ export function TodayScreen() {
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay} panel={plan.panel}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {/* From tablet width the head is the one every tab shares, a step above the first card and a step under the
-            offline strip, as on Path and Library. */}
+            offline strip, as on the Library. */}
         <View style={lc === 'phone' ? styles.stackPhone : styles.head}>
           {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refreshAll }} /> : null}
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
@@ -176,7 +176,7 @@ export function TodayScreen() {
 const styles = StyleSheet.create({
   stack: { gap: space.xxl },
   stackPhone: { gap: 14 },
-  // The cards sit `xxl` apart; the first one sits `xl` under the head, where Path's and the Library's first card does.
+  // The cards sit `xxl` apart; the first one sits `xl` under the head, where the Library's first card does.
   head: { gap: space.xl, marginBottom: space.xl - space.xxl },
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   main: { flex: 58, minWidth: 0 },

@@ -97,7 +97,15 @@ export function SearchScreen() {
   };
   // The words stay out of the URL and the title (the contract's rule: they never sit in logs or history).
   usePageTitle('Search');
-  const { tab, nav, sheets, banner, leave } = useSearchTab(retry);
+  const saved = useSavedList();
+  const { tab, nav, sheets, banner, leave } = useSearchTab(
+    useCallback(() => {
+      // A new goal: the old one's results and Rx's answer go with the words.
+      setQuery('');
+      saved.read().catch(() => undefined);
+    }, [saved]),
+    retry,
+  );
   // Opened with no words as a page of its own: the field is ready for them. As a phone's tab it waits for her tap.
   useEffect(() => {
     if (!query && !tab) field.current?.focus();
@@ -106,7 +114,6 @@ export function SearchScreen() {
   // A new search chooses afresh.
   useEffect(() => setPick(null), [words, scope]);
 
-  const saved = useSavedList();
   const removal = useSavedRemove(saved, useCallback(() => undefined, []));
   const { setToast, offer } = removal;
   const sheet = useSaveSheet({

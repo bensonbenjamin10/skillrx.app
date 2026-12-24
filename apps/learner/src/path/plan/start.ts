@@ -15,3 +15,8 @@ export const startParams = (s: PlanStart): Record<string, string> =>
 
 /** One key per start, so a new start in the open panel begins again. */
 export const startKey = (s: PlanStart): string => (s.kind === 'row' ? `${s.from}_${s.to}` : s.kind);
+
+const KEPT = ['plan', 'from', 'to', 'first', 'goal'] as const;
+/** What the Path tab's old address (`/path`, ADR-0036) hands on to Today: Plan with Rx's words, and nothing else. */
+export const keptQuery = (q: Record<string, string | string[] | undefined>): Record<string, string> =>
+  Object.fromEntries(KEPT.flatMap((k) => (typeof q[k] === 'string' ? [[k, q[k] as string]] : [])));

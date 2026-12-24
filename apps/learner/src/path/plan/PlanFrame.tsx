@@ -43,7 +43,7 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
   // the part between the bar and the buttons scrolls, so Cancel and Next are always in view (design pass, 14 Dec).
   const fits = useLayout('form').layoutClass !== 'phone';
   const place = usePlanPlace();
-  // Over the dimmed Path on an upright tablet (board PlanPortrait): the screen's bar, question or preview and buttons,
+  // Over the dimmed Today on an upright tablet (board PlanPortrait): the screen's bar, question or preview and buttons,
   // in the sheet's 640 card; only the part between the bar and the buttons scrolls.
   if (place === 'sheet')
     return (
