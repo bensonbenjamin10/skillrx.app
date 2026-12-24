@@ -6,6 +6,7 @@ on a licensed textbook curriculum, on phone, tablet and web.
 Start with [`CLAUDE.md`](CLAUDE.md). Product context: the SkillRx Google Drive folder (00 START HERE).
 How work is built: [`docs/agents/dev-loop.md`](docs/agents/dev-loop.md). Commands and traps:
 [`docs/agents/environment.md`](docs/agents/environment.md).
+Use the [billing and release runbook](docs/runbooks/billing-release.md) for staging, store billing, and release.
 
 ```
 apps/learner        Expo + RN-Web (phone, tablet, web)
