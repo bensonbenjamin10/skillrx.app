@@ -53,3 +53,37 @@ Both staging accounts tested on the tablet show an active Yearly plan. SkillRx o
 The second sign-in used SkillRx’s store-review account. Staging logs show the WhatsApp and SMS requests took the configured review path, which uses an existing fixed code. Benson completed sign-in on the tablet.
 
 Sandbox purchase, Restore and the staging plan grant are pending access to Free staging accounts. Use the existing Google Play license tester and verify the Play test payment method before confirming Monthly. The purchase needs one Free account and the active-receipt Restore needs a second. The configured Restore behavior transfers the test plan to the second account.
+
+## 24 Dec 2026, 11:19 IST — SkillRx RevenueCat setup and credential recovery
+
+### RevenueCat project
+
+Created SkillRx project 29d26c68 for app.skillrx. The App Store app is app47c68fc751 and the Play Store app is app4d5834f3e7. Both store integrations showed Valid credentials on 24 Dec. The premium entitlement is entl73ce6947cf. The current offering is default, named SkillRx plans, ID ofrngbc80a1fefa. Package $rc_monthly maps Apple prod43120ce576 and Play prod35c27eda9b. Package $rc_annual maps Apple prod410bde3918 and Play prod14ab098fe6. All four products are attached to premium. Restore uses Transfer to new App User ID under ADR-0007.
+
+### App Store Connect
+
+Under EDACADEMIA PRIVATE LIMITED, configured SkillRx app 6848477261 and subscription group SkillRx Premium (22724489). Monthly is skillrx_monthly (Apple ID 6849321779) at ₹499 per month in India. Yearly is skillrx_yearly (Apple ID 6849322844) at ₹3,999 per year in India. Both are auto-renewable and had status Prepare for Submission at setup. Created and uploaded the In-App Purchase private key for RevenueCat. Its key ID is 6W45R4B26Y and its issuer ID is 92909dfc-a5f7-4380-b0ae-d61b11f2d992.
+
+### Google Play Console and Cloud IAM
+
+Configured Play app 4974791857048692022 in developer account 6763970243410763641. The active India base plans are skillrx_monthly:monthly-autorenew at ₹499 per month and skillrx_yearly:yearly-autorenew at ₹3,999 per year. Created Google Cloud project SkillRx Play Billing (skillrx-play-billing) and enabled Google Play Android Developer API and Google Play Developer Reporting API. Created skillrx-revenuecat-play@skillrx-play-billing.iam.gserviceaccount.com, granted app-level access to app.skillrx for app information, financial data, and managing orders and subscriptions, and uploaded its private JSON key to RevenueCat. Validation passed after the grant propagated. Enabled the existing Play license tester list for SkillRx’s internal track.
+
+### Railway variables and webhook
+
+Railway project SkillRx is ab93ee90-5b6b-4607-be8e-1141270ec582, staging environment aa1990b0-c91d-4d88-b12f-34dd0d16d218. EXPO_PUBLIC_REVENUECAT_IOS_KEY and EXPO_PUBLIC_REVENUECAT_ANDROID_KEY are shared staging variables for their corresponding native Expo builds. REVENUECAT_WEBHOOK_SECRET is a staging core variable (service 4a6f181c-2ee8-4329-b9cb-2566e9105e8d). Build with EXPO_PUBLIC_API_URL=https://core.skillrx.app. The active webhook SkillRx staging (whintgr7ff6cde8a2fd460589463e20c075a739) sends sandbox events to https://core.skillrx.app/v1/billing/webhooks/revenuecat. Set its Authorization header to the same value as REVENUECAT_WEBHOOK_SECRET. The first dashboard TEST returned 401. After resaving the matching header, TEST returned 200 with received=true, and core recorded it as ignored.
+
+### Verification and device build
+
+Passed 23 billing unit tests and 41 billing integration tests against a disposable Postgres database. Purchase tests covered Monthly and Yearly grants through GET /v1/billing/entitlement. The suite also checked renewal and duplicate delivery. Stopped the first local Android build and cleared its temporary files. Built SkillRx 1.0.1 (version code 2, ARM64) from b1c7e15 in an isolated Railway sandbox, using the Expo test signer and existing staging variables. Verified the app ID, signature, ARM64 libraries, embedded staging configuration and download checksum. Installed and opened the APK on the Galaxy Tab S9 after replacing the original Play build. The temporary runner expired. The APK is named SkillRx-staging-1.0.1-2-arm64.apk.
+
+### Private credential backups
+
+The owner-only SkillRx Drive folder contains SkillRx RevenueCat staging - Railway credentials.json with the two SDK key values and the staging webhook secret, and SkillRx App Store In-App Purchase - SubscriptionKey_6W45R4B26Y.p8 with the original Apple private key. Both uploads matched the source files’ checksums. The working Google Play credential is still saved in RevenueCat. Its original download was removed after successful upload, and Google Cloud issues the private JSON only at key creation. Filling that backup gap requires a new key for the existing SkillRx-only service account and Benson’s approval.
+
+### Remaining device checks
+
+Both accounts used on the Android tablet showed an active Yearly plan, so checkout and Restore were unavailable. The staging store-review account uses its configured review code instead of delivering a WhatsApp or SMS code. To finish the Android check, sign in to a Free staging account, confirm that Play is showing a test payment method, buy Monthly and verify the new plan through Me → Your plan or GET /v1/billing/entitlement. Then use a second Free staging account with the same Play license tester to Restore the active receipt and verify the transfer. An iOS sandbox purchase and Restore also remain pending. Use an iOS test build with the staging SDK key and an Apple sandbox tester.
+
+### Related records
+
+The original setup and tests are recorded under R1-160 in LEDGER.md, the 19 Dec RevenueCat staging handoff, and PRs 227, 230, 236 and 238. Product and presentation decisions are recorded in D-83. D-20 still owns the launch-pricing decision.
