@@ -20,7 +20,7 @@ well placed, made to be retained. Medico's question experience is built into the
 5. **"Still confused?"** After two misses on one concept, Rx offers Medico's 8-card lesson, then returns the reader
    to the same place.
 6. **Case mode.** The note walked as a patient: decide the next test or treatment at each step; a wrong choice
-   opens the explanation.
+   shows why under it.
 7. **Cards without effort.** Pearls, mnemonics and missed blocks become cards automatically; each day starts with
    a 2-minute recall of yesterday's blocks.
 8. **One note, four depths.** The segment changes the lens: MBBS core; PG high-yield and past-paper patterns;
@@ -45,8 +45,8 @@ Rules every screen and service follows:
 - **One study day.** The day turns at 4 am in the doctor's own zone, the same hour for the plan, Today, the streak,
   the free daily meter, recall and reminders, so a sitting around dawn or past midnight is never split over two days
   (Benson, 13 Dec 2026, D-56; `DAY_START_HOUR` in `packages/contracts`).
-- **Explanations open as a bottom sheet** (side panel on tablet and web) over the note, so the reader keeps their
-  place. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
+- **A question is answered in place** (ADR-0035 §7): the verdict and why the answer is right show under the options. The
+  rest of the explanation opens from there, in the margin beside the question where the window has one, else as a bottom sheet. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
   block has **Report an error**.
 - **Peer % is by cohort** ("residents in your year"), shown only above a privacy threshold, never a leaderboard.
 - **Trust signals on every note:** source book and chapter, guideline sources (e.g. ICMR, NTEP), named clinical

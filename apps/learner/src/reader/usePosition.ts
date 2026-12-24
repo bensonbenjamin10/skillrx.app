@@ -1,12 +1,12 @@
 import type { ReadingPosition } from '@skillrx/contracts';
-import { useWindowShape, type Scroller } from '@skillrx/ui';
+import { useWindowShape, type ReaderScroll, type Scroller } from '@skillrx/ui';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
 import { anchorAtTop, anchoredY, anchorOfBlock, nearView, type PlaceAnchor } from './anchor';
 import { endsHold, holdOnShape, isHerScroll, rememberOffset } from './hold';
-import { blockAtLine, blockTop, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
+import { blockAtLine, blockTop, endInView, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 /** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
@@ -24,7 +24,9 @@ const HOLD_WINDOW_MS = 2000;
  * to the background). Opening a note never saves anything: only the doctor moving does. `saved` may instead be the
  * block a recall card opened the note at ("Open in note"): then `holdUntilPast` is the doctor's own stored place, and
  * nothing is saved while they read at or before it (looking up a card must not move their reading place back); once
- * they scroll past it, saving goes on as usual. Finishing the note still saves its end.
+ * they scroll past it, saving goes on as usual. Finishing the note still saves its end. `headOf`: the heading straight
+ * over the saved block, which is then what stands on the line (she opens on the section's name, not under it); the place
+ * stays the saved block while that heading is on the line, so opening a note never moves it back.
  */
 export function usePosition(
   slug: string,
@@ -33,6 +35,7 @@ export function usePosition(
   savedFurthest: string | null,
   onLimit: () => void,
   holdUntilPast: string | null = null,
+  headOf: string | null = null,
 ) {
   const { client } = useSession();
   /** The furthest block the server holds as reached (never moves back): the meter's limit opens reading up to it. */
@@ -44,7 +47,7 @@ export function usePosition(
   /** Where the column of blocks starts in the scroll content (the title, trust line and warm-up above it). */
   const base = useRef<number | null>(null);
   const target = useRef(saved && blockIds.includes(saved.blockId) ? saved.blockId : null);
-  /** The doctor has scrolled or jumped since the note opened: the restore stops and saving starts. */
+  /** The doctor has scrolled or jumped since the note opened: the restore stops and saving starts (`setMoved`). */
   const moved = useRef(false);
   /**
    * The offsets the reader itself last scrolled to, newest last (`hold.ts`): a scroll event at none of them is the
@@ -63,12 +66,22 @@ export function usePosition(
    * passes here; with none, or once the doctor moves, it is true.
    */
   const [placed, setPlaced] = useState(target.current === null);
+  /** Where the note was put as it opened at her place, until she moves: "You stopped here" stands over it. */
+  const [stoppedAt, setStoppedAt] = useState<number | null>(null);
+  /** She has scrolled or jumped: the bar names the section she is in. */
+  const [reading, setReading] = useState(false);
+  const setMoved = useCallback(() => {
+    if (moved.current) return;
+    moved.current = true;
+    setReading(true);
+    setStoppedAt(null);
+  }, []);
   /** The scroll offset now (the doctor's last scroll, or where the reader last put it). */
   const y = useRef(0);
   /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
   const view = useRef(0);
   /**
-   * Her place held on the screen while the column reflows (the explanation panel opening or closing moves the column and
+   * Her place held on the screen while the column reflows (a panel opening or closing moves the column and
    * re-wraps its lines, review M4; the window turned or resized, R1-175): a block and how far the view's top is into it
    * (`anchor.ts`), and until when to hold it.
    */
@@ -109,7 +122,11 @@ export function usePosition(
       timer.current = null;
       pending.current = null;
       const now = new Date().toISOString();
-      const r = await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now });
+      const r = await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now }).catch((e: unknown) => {
+        // Kept for the next save, or for leaving the note.
+        if (!isMeterLimit(e)) pending.current ??= { blockId, at: now };
+        throw e;
+      });
       setFurthest(r.furthestBlockId);
     },
     [client, slug],
@@ -130,15 +147,16 @@ export function usePosition(
     // On the next frame, with whatever layout has settled by then.
     frame.current = requestAnimationFrame(() => {
       frame.current = null;
-      const top = target.current ? blockTop(blockIds, heights.current, target.current) : undefined;
+      const top = target.current ? blockTop(blockIds, heights.current, headOf ?? target.current) : undefined;
       if (moved.current || base.current === null || top === undefined) return;
       const to = restoreOffset(base.current, top);
       recent.current = rememberOffset(recent.current, to);
       y.current = to;
       scrollRef.current?.scrollTo({ y: to, animated: false });
+      setStoppedAt(to > 0 ? to : null);
       setPlaced(true);
     });
-  }, [blockIds]);
+  }, [blockIds, headOf]);
 
   /** Puts the held block back where it was on screen, with whatever layout has settled by the next frame. */
   const reanchor = useCallback(() => {
@@ -164,12 +182,13 @@ export function usePosition(
    * Holds block `id` where it is on the screen through the reflow that is about to happen (call it before opening or
    * closing the side panel), so the doctor's line does not jump: the question they answered stays in view, in place.
    */
-  const keepInView = useCallback((id: string) => {
+  const keepInView = useCallback((id: string, itself = false) => {
     const a = base.current === null ? null : anchorOfBlock(blockIds, heights.current, base.current, y.current, id, width.current);
     if (!a) return;
     // The saved place is not put back over it: the doctor is working here now.
     target.current = null;
-    anchor.current = { ...a, until: Date.now() + HOLD_PANEL_MS, applied: false };
+    setStoppedAt(null);
+    anchor.current = { ...a, itself, until: Date.now() + HOLD_PANEL_MS, applied: false };
   }, [blockIds]);
 
   /**
@@ -249,29 +268,30 @@ export function usePosition(
   }, [restore, reanchor]);
 
   const onScroll = useCallback(
-    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    (to: ReaderScroll): boolean => {
       const was = y.current;
-      y.current = contentOffset.y;
-      view.current = layoutMeasurement.height;
+      y.current = to.y;
+      view.current = to.view;
       // The doctor scrolling while her place is held (after the reader put it back, or before: a turned window that
       // moved nothing): the hold ends there, so nothing later pulls her back to it.
-      const hers = isHerScroll(contentOffset.y, recent.current, contentSize.height, layoutMeasurement.height);
-      if (endsHold(anchor.current, contentOffset.y, was, hers)) anchor.current = null;
+      const hers = isHerScroll(to.y, recent.current, to.content, to.view);
+      if (endsHold(anchor.current, to.y, was, hers)) anchor.current = null;
       if (!moved.current) {
-        if (!hers) return;
-        moved.current = true;
+        if (!hers) return false;
+        setMoved();
         setPlaced(true);
       }
-      const at = blockAtLine(blockIds, heights.current, base.current ?? 0, contentOffset.y);
-      if (!at || at === current) return;
+      const line = blockAtLine(blockIds, heights.current, base.current ?? 0, to.y);
+      const at = headOf && line === headOf && saved ? saved.blockId : line;
+      if (!at || at === current) return hers;
       setCurrent(at);
-      if (!savable(at)) return;
+      if (!savable(at)) return hers;
       pending.current = { blockId: at, at: new Date().toISOString() };
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(flush, SAVE_AFTER_MS);
+      return hers;
     },
-    [blockIds, current, flush, savable],
+    [blockIds, current, flush, savable, setMoved, headOf, saved],
   );
 
   /**
@@ -281,14 +301,14 @@ export function usePosition(
   const scrollTo = useCallback((id: string, animated = true) => {
     const top = blockTop(blockIds, heights.current, id);
     if (top === undefined || base.current === null) return;
-    moved.current = true;
+    setMoved();
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated });
     setPlaced(true);
-  }, [blockIds]);
+  }, [blockIds, setMoved]);
 
   /** Whether a block is on screen or within a screen of it now: her ink is drawn there first when the window changes. */
-  const nearViewNow = useCallback((id: string) => nearView(blockIds, heights.current, base.current ?? 0, y.current, view.current, id), [blockIds]);
+  const nearViewNow = useCallback((id: string, around?: number) => nearView(blockIds, heights.current, base.current ?? 0, y.current, view.current, id, around), [blockIds]);
 
   /** The first block whose top is in the reading area now (Listen's door). */
   const firstInView = useCallback(() => firstBlockInView(blockIds, heights.current, base.current ?? 0, y.current, view.current) ?? null, [blockIds]);
@@ -298,20 +318,23 @@ export function usePosition(
    * quarter of the way down the view: the doctor moving, as a jump to a block is.
    */
   const scrollToY = useCallback((contentY: number) => {
-    moved.current = true;
+    setMoved();
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
-  }, []);
+  }, [setMoved]);
+
+  /** The note's last words are in view (what stands under them can be read). */
+  const atEnd = useCallback(() => base.current !== null && endInView(blockIds, heights.current, base.current, y.current, view.current), [blockIds]);
 
   /** How far the note is scrolled now (a link's "Back to where you were" returns to it). */
   const scrollY = useCallback(() => y.current, []);
 
   /** Moves the note by `dy` points, as the doctor would (a peek's sheet keeps its term in sight above it). */
   const scrollBy = useCallback((dy: number) => {
-    moved.current = true;
+    setMoved();
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, y.current + dy), animated: true });
-  }, []);
+  }, [setMoved]);
 
   /**
    * Rx shows a whole thing (its ring's box, `contentY` below the top of the note's content): nothing moves when it is
@@ -322,14 +345,14 @@ export function usePosition(
     const show = (viewNow: number) => {
       const to = wholeOffset(y.current, viewNow, contentY, height, lead);
       if (to === null) return;
-      moved.current = true;
+      setMoved();
       anchor.current = null;
       scrollRef.current?.scrollTo({ y: to, animated: true });
     };
     const scroller = scrollRef.current;
     if (!scroller?.measureInWindow) return show(view.current);
     scroller.measureInWindow((_x, _y, _width, h) => show(h > 0 ? (view.current = h) : view.current));
-  }, []);
+  }, [setMoved]);
 
   /**
    * A play link plays a video block (review U1): its player (`height`, the block's top) comes into view only when it is
@@ -340,10 +363,10 @@ export function usePosition(
     if (top === undefined || base.current === null) return;
     const to = playerOffset(y.current, view.current, base.current + top, height);
     if (to === null) return;
-    moved.current = true;
+    setMoved();
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: to, animated: true });
-  }, [blockIds]);
+  }, [blockIds, setMoved]);
 
   /** The height of the view the note scrolls in, known before the first scroll. */
   const onViewHeight = useCallback((height: number) => void (view.current = height), []);
@@ -357,11 +380,11 @@ export function usePosition(
     if (top === undefined || base.current === null) return;
     const to = revealOffset(y.current, view.current, base.current + top, height);
     if (to === null) return;
-    moved.current = true;
+    setMoved();
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: to, animated: true });
-  }, [blockIds]);
+  }, [blockIds, setMoved]);
 
   here.current = current;
-  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, saveAt, saveHere, nearView: nearViewNow };
+  return { scrollRef, current, reading, stoppedAt, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, atEnd, saveAt, saveHere, nearView: nearViewNow };
 }

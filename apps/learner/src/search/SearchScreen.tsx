@@ -25,6 +25,7 @@ import { FOLLOW_UP_KEY, FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
 import { useResultKeys } from './useResultKeys';
 import { useSearch } from './useSearch';
+import { useSearchTab } from './useSearchTab';
 
 const ios = Platform.OS === 'ios';
 const web = Platform.OS === 'web';
@@ -35,6 +36,7 @@ const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', para
 /**
  * Search (boards SearchStartPhone, SearchResultsPhone/Portrait/Tablet/Web, SearchAskStates): her words in every note
  * she can read, in All, Notes, Questions or Saved. The words and the chip are the page's URL (/search?scope=notes; the words are kept out of it).
+ * On a phone it is a tab (ADR-0036, `useSearchTab`): no back arrow, and the field waits for a tap.
  * A note result opens the section beside the results on two columns, over them on an upright tablet, and the note
  * itself on a phone. Rx sums up a search only when she taps (D-76): the card above the results, "Ask Rx a follow-up"
  * as the last row, the layer in a sheet or in the second pane (the main build's reader/rx/search).
@@ -95,15 +97,23 @@ export function SearchScreen() {
   };
   // The words stay out of the URL and the title (the contract's rule: they never sit in logs or history).
   usePageTitle('Search');
-  // Opened with no words: the field is ready for them (board SearchStartPhone).
+  const saved = useSavedList();
+  const { tab, nav, sheets, banner, leave } = useSearchTab(
+    useCallback(() => {
+      // A new goal: the old one's results and Rx's answer go with the words.
+      setQuery('');
+      saved.read().catch(() => undefined);
+    }, [saved]),
+    retry,
+  );
+  // Opened with no words as a page of its own: the field is ready for them. As a phone's tab it waits for her tap.
   useEffect(() => {
-    if (!query) field.current?.focus();
+    if (!query && !tab) field.current?.focus();
     // Only on opening.
   }, []);
   // A new search chooses afresh.
   useEffect(() => setPick(null), [words, scope]);
 
-  const saved = useSavedList();
   const removal = useSavedRemove(saved, useCallback(() => undefined, []));
   const { setToast, offer } = removal;
   const sheet = useSaveSheet({
@@ -128,7 +138,6 @@ export function SearchScreen() {
       setPick(row.key);
     } else setOpened(row);
   };
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
   // ↑ ↓ reach "Ask Rx a follow-up" too, as Search's last row (design P1; review L1 on PR 157): Enter opens the layer.
   // Only under results that are shown: while a new search looks, the row is not drawn and the keys do not reach it.
   const follows = canFollowUp(rx.thread) && words.length >= 2 && search.state === 'ready' && rows.length > 0;
@@ -151,7 +160,8 @@ export function SearchScreen() {
         if (row && two && row.kind === 'note') openAt(row);
         else if (row) open(row);
       },
-      onBack: () => (asking ? closeRx() : leave()),
+      // Esc leaves a page opened over another; a tab has nothing under it to go to.
+      onBack: () => (asking ? closeRx() : tab ? undefined : leave()),
     },
     !!opened || sheet.view !== null || (!two && asking),
   );
@@ -177,12 +187,12 @@ export function SearchScreen() {
   return (
     <>
       <AppScreen
-        nav={() => null}
+        nav={nav}
         asideFills={asking && two}
         header={
           <View style={styles.head}>
             <View style={styles.fieldRow}>
-              <BackButton onPress={leave} />
+              {tab ? null : <BackButton onPress={leave} />}
               <View style={styles.field}>
                 <FindField
                   ref={field}
@@ -191,7 +201,7 @@ export function SearchScreen() {
                   active={focused}
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
-                  onCancel={() => (asking && two ? closeRx() : leave())}
+                  onCancel={() => (asking && two ? closeRx() : tab ? field.current?.blur() : leave())}
                   onSubmit={() => words.length >= 2 && recent.add(words)}
                   placeholder="Search your notes"
                   label="Search your notes"
@@ -221,7 +231,12 @@ export function SearchScreen() {
             )
           ) : undefined
         }
-        overlay={<Toast text={removal.toast?.text ?? null} action={removal.toast?.action} onDone={() => setToast(null)} />}
+        overlay={
+          <>
+            <Toast text={removal.toast?.text ?? null} action={removal.toast?.action} onDone={() => setToast(null)} />
+            {banner}
+          </>
+        }
       >
         {start ? (
           <View style={styles.start}>
@@ -266,6 +281,7 @@ export function SearchScreen() {
         </SearchAskRxSheet>
       )}
       <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} />
+      {sheets}
     </>
   );
 }

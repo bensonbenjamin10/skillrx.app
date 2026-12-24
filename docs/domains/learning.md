@@ -79,8 +79,8 @@ lesson's step, an answer, or a recall card rated, so a recall-only day is never 
 `doctor_id` first (`recall_answers_doctor_at_idx`, migration 0061).
 
 `ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in five queries
-(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version's blocks (null on the
-first block or with no place), when the place was saved, and how many of the note's checks they answered and got right
+(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version (the reader's own rule, `shareAhead` over the blocks the doctor's
+depth shows, ADR-0035 §6; null on the first block or with no place), its place among the note's sections, when the place was saved, and how many of the note's checks they answered and got right
 first time, by the same rule as the summary (`stillApplies`: an answer counts only while its question is in the live
 note with the same right option). The Library is built from it; nothing here knows what a Library is.
 
@@ -870,8 +870,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   Bounds are its own, from the column's width w (never a wide block's `blockWidths` entry) and its side
   (`inkMarginBounds` in `contracts/src/ink-codec.ts`): the margin reaches m = min(2w, 4,000 px) past the edge, and a
   stroke may cross the column into the far margin, so a left note's x is in [−m, w + m] and a right note's in
-  [−(w + m), m]. Why: the reader caps the column at 600 or 680 px, so a wide window (2,560 px with a 680 px column: a
-  940 px margin) has margins wider than the column, past the plain `px` bound of −w; 2w covers a window five columns
+  [−(w + m), m]. Why: the reader caps the column at 672 px, so a wide window (2,560 px: up to 1,800 px beside it) has margins wider than the column, past the plain `px` bound of −w; 2w covers a window five columns
   wide, and the 4,000 px cap (the frame's own width cap) keeps the bound a garbage check. It is
   placed by the block's top and the column edge only, so it is exempt from the frame match: it never shows as a
   "Written on your tablet" card for its frame, the web included (`inkFrameMatters` in `contracts/src/ink.ts`, the
@@ -891,11 +890,10 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   frame's and the width (the block's drawn width where `blockWidths` lists it, else the column's) is within 1 px of
   it; a block with an entry is decided once measured, with no card first. Since the R1-167 device check the pen lists
   every `px` block's drawn width, measured from its ink origin, so a stroke is judged on the very view it was drawn
-  over (frames before it list only a table drawn as a grid). In the apps a tablet reads at the tablet's 600 measure on
-  its side too (the Galaxy Tab S9 Ultra on its side is 1,690 wide and read at 680, upright 600: every line moved when
-  it turned and her fresh ink went into a card), upright too at any width (a smaller Screen zoom or DeX passes 1,200), and
-  a wide table runs to the tablet's 760 however it is held; the web keeps 680 (and 900 for a table) from 1,200 wide.
-  Below a 664 dp window (split screen, pop-up) the column itself narrows and such ink goes to its card, as it should. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  over (frames before it list only a table drawn as a grid). A tablet and the web read at one 672 measure however the
+  window is held (ADR-0035 §5), so a turn keeps every line and her fresh ink in place; `INK_LAYOUT` is 4 since the
+  measure, the margin and the frameless tables changed (R1-268), so test ink from before shows as its card.
+  Below a 736 dp window (a tablet held upright at 744 fits; a split screen or a pop-up does not) the column itself narrows and such ink goes to its card, as it should. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
   ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
   stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
   `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
@@ -919,7 +917,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   Done; a pen landing on a waiting finger takes over). While something draws, the touch is held: the page does not
   move and other pointers do nothing until it lifts. With the tools closed a pen cannot select text (selection is a
   finger's). The pen's surface is the whole of the note's scroll content (`ReaderScreen`'s `surface`: the column, its
-  gutters, the mark lane and the room below the note), so a stroke may start in a margin and goes to the nearest text
+  gutters and the room below the note), so a stroke may start in a margin and goes to the nearest text
   block. A hovering pen shows a dot where it will land. The live line is painted by one see-through Skia canvas over
   the reader (`LiveInk.native.tsx`), made when a pen first comes near or the tools open and kept until Done; it stays a
   few frames after the lift until the block's layer has drawn the stroke. On lift the stroke is smoothed and simplified
@@ -937,9 +935,13 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   as `applied: false`). Every change is kept, in the contract's shape, in the note's `PenStore` (`pen/store.ts`), the
   one place R1-168 sends and queues from (below), drawn with her saved ink (a
   saved line a local change added is drawn once). The strokes are read where the ink is planned (`usePenLines`) and by
-  the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The bar (pen, highlighter, eraser, three
-  colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks under the note on a phone, with
-  how it works, stacked over Listen's player or Rx's bar (never in their place). Done, Android's Back, or turning
+  the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The tools (pen, highlighter, eraser, three
+  colours, Undo, Redo, Done) stand in the reader's own bar on a tablet, in place of its buttons (R1-268; ADR-0035 §5;
+  `ReaderTopBar`'s `pen`, `penButton`); on a phone they dock under the note, with how it works, stacked over Listen's
+  player or Rx's bar (never in their place). The tablet's bar has a Pen button where the pen is on; where no pen has been
+  seen it opens the tools for a finger. While they are out the bar does not hide. A pen's first stroke opens them once it
+  has lifted, so nothing changes under her hand, and the note never moves for them.
+  Done, Android's Back, or turning
   "Draw with a finger" off closes the tools. The web shows no bar and writes nothing.
 - **App: saving the pen's ink (R1-168, behind `EXPO_PUBLIC_PEN`).** Every change of the note's `PenStore` is handed,
   at each new step, to the doctor's one ink queue (`reader/ink/save/`: `queue.ts` `newSends`), in the order made for
@@ -1070,10 +1072,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   height (a row is the block's whole view in the column, the space under it included, so a gap is the block above's;
   above the first block, the first), x from that column edge, y from the row's top, `side` set, bounds
   `inkMarginBounds(side, column width)`, no `blockWidths` entry (`ink/pen/margin.ts` `marginOf`, `commit.ts`,
-  `stroke.ts`). A stroke starting in the column is column ink as before. While the tools are out the margins show faint
-  lines (every 27 px of the note, 40 from the view's edge to 24 short of the column, where at least 48 px are left;
-  `pen/MarginRules.tsx`: one strip per side in the pen's surface, plain one-pixel views, only round the screen, never a
-  canvas or a strip per block), one hint line under the docked bar where a margin is wide enough to write in ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
+  `stroke.ts`). A stroke starting in the column is column ink as before. The
+  margins carry no lines and no hint (they went with the floating bar, R1-268; board ReaderSidePen). The
   block a margin stroke is being written beside shows a thin teal line at its edge. *Reading* (phone, tablet, web): the
   plan puts a fitting stroke with a side in `margin` by block, never in a card or over the words, at any frame and on
   the web (`inkFrameMatters`; a changed block dims it with Delete and Keep it, as any ink; a stale list cards it). Each
@@ -1314,9 +1314,8 @@ in, so it never cuts what was said or jumps; the limit card is the only end then
 step aside, their room kept). While Listen is on or its limit card stands, the
 plans never open by themselves: a limit or a 402 (a listen-place save, a position save, an answer) ends Listen on its
 limit card ("…stopped at the end of this section", or "…of this paragraph" under the default block rule), which offers
-See plans. An answer given while listening never opens the reading explanation; the bar says the verdict with its
-takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"), and "See why" on the card opens it as when
-reading. Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
+See plans. An answer given while listening shows its verdict and reason in the note as any answer does; the bar says the verdict with its
+takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"). Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
 while Rx speaks (a phrase, a stem, a verdict); pause stops Rx and the voice then waits for play. Nothing is saved before
 the first sentence has played; in the last free minutes the place is saved at every block. "Resume listening" shows
 "<section> · N min left" (the reader head's figure, one source) at the note's top and, when the note opens further down, over the foot. Listen's end card
@@ -1325,38 +1324,39 @@ below the reading line is the page's, so "Back to the reading line" does not fla
 closed. "N minutes listened" is counted on the device per note across visits (reset when Listen starts from the top);
 "N of M checks right" counts the note's answers to the checks the voice asks, including answers given before Listen.
 
-**A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
-phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
-stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
-line: a pearl or a mnemonic on its rule, a trap, India, a summary, a case, an algorithm, a quick check, the lesson at
-rest and running, a table's frame and its row cards (the table's title line is words), the warm-up card, the line and
-the button at the note's end and at the limit. Pictures and videos already did (`usePictureWidth`). `BlockView` moves
-the block (`edgeShift`); each box sets its own side padding to the lane less its border (`useBoxPad`), so its words
-stand at 34 and a box's lines are 322 wide (a pearl or a mnemonic has no right edge: on its rule its lines run to the
-note's right edge, 336 wide); a grid table gives its first column the one pixel its cell padding lacks
-(`firstColumnShort`), and chooses cards or a grid against the wider frame. What is drawn inside another box (a quick
-check in a case's step) fills no lane and keeps its own padding (`InsideBox`).
-A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it has (`TableView` `room`): no lane, no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for more"; cards or a grid are still chosen by the window's class (R1-148).
-A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
-`markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
-mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge; on a
-phone a pearl or a mnemonic on its rule takes the same 3 px ring, so the number is never nearer than 8 px to the
-screen's edge; a list keeps its 6 px). On a
-tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
-and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
-the frame's edge (no note has a marked one today; the design thread has the rule for when one does); the
-looks of the boxes (a trap's rule, India's tint) stay as built (the board drew plain cards only to show edges and
-words: design pass); on Android a touch in the 20 to 34 strip of a moved block lands outside the column's own view
-(not checked on a device; pictures have moved the same way since they were built).
+**The words and what stands beside them on a phone** (R1-267; ADR-0035; it replaces the mark lane of R1-78). The note's
+words run from gutter to gutter, 20 to 370 at 390 wide. The margin tick and dot and Rx's numbers stand in the gutter at
+every size (`besideWords`: 21 to 24 left of the words where the gutter has the room, else in its middle). A box is as
+wide as the words and has its own padding. Two things run past the words, edge to edge on a phone: a question's band
+and a table's rows. What is drawn inside another box (a quick check in a case's step) stays in it (`InsideBox`).
+A pearl stands between two rules and a mnemonic under its label, with no box; a trap and India keep theirs.
+
+**A question is answered in place** (R1-267; ADR-0035 §7; boards ReaderPhonePick, ReaderPhoneAnswered,
+ReaderSideAnswered; `QuestionBand`, `QuestionCard`, `QuestionVerdict`). A tinted band with the options as ruled rows,
+the same for the warm-up. A pick tints its row and asks "How sure are you?" under the options, with Guessing and Sure.
+The server's verdict takes their place: "Not quite. It's B.", why B is right, and one link to the rest ("Why A felt right,
+and more"; after a right answer "The clue and the other options"). Nothing opens by itself. The link opens the
+explanation's tabs as the sheet, or in the margin beside the question where there is one, on what she has not read yet. After two
+misses "Still confused?" stands beside the link and its short lesson opens in the band. As the verdict comes the keyboard
+and the screen reader go to it, and the page does not scroll. A right row wears a tick, a wrong pick says "Your answer"
+in amber; a screen reader hears both in the option's name (`optionSaid`).
+
+**A table on a phone** (R1-267; board ReaderPhoneTable; `TableRows`). A table whose first column names its rows, with
+three or more columns or words wider than the column, is a row per thing, edge to edge between lines: its name, then its
+other columns under it. One line over the rows says what they are ("What you see, then mechanism", `rowsHeading`). Where a
+row could then be misread, each value carries its column's name instead: more than two of them, a blank one, or columns
+named for the things compared (measles beside rubella). A table of independent columns stays a grid.
+A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it
+has (`TableView` `room`): no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for
+more"; rows or a grid are still chosen by the window's class (R1-148).
 
 **Rx's number stands beside the note** (R1-79; board ReaderLayout rule 2, and the design thread's ruling of 14 Dec
 2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `rx/useMarkLines.ts`,
 `RxLaneNumbers`). No number is drawn inside a line of the note. Each block measures where its marks' first lines are
-against its own top, each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
-the number is 16 across in the mark lane, 21 left of the words, level with the first marked line; where the reader's
-own tick or dot has that place it steps down under the number (`markDrop`). On a phone a box fills the lane, so the
-number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring, and under the numbers
-of the box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
+against its own top, each time it is laid out. At every size and beside every
+block the number is 16 across in the gutter (`besideWords`), level with the first marked line; where the reader's
+own tick or dot has that place it steps down under the number (`markDrop`), and it starts under the
+numbers of a box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
 the first; numbers never overlap each other or the reader's mark. A tap on a number makes it the step Rx shows, and a
 screen reader hears it with the words it marks ("Rx's mark 2, “salmon rash”: show this step"). A mark begins at its
 first word: a range that opens on a space is cut there (`cutSpans`). **How the line is found differs by platform.** On
@@ -1370,69 +1370,102 @@ has not run on a device**; until it has, a number missing or a line off in the a
 the apps a mark on words of a heading or of an algorithm's step (`Anchored`, a run inside its caller's text) has its
 tint and line but no number beside it. On Android the number is outside its block's own view, as a margin mark is.
 
-**The note keeps its width when a panel opens** (R1-81; board ReaderLayout rule 3; `packages/ui/src/readerLayout.ts`,
-`SideSlot.tsx`, `readerMove.ts`). The reader's frame is the layout seam's (`readerLayoutFor`, now in its own file
-beside `layout.ts`). A panel beside the note (an explanation, or Ask Rx) is never given more than the full column
-leaves: the column stays 600 on a tablet and 680 on the web, so no line of the note is wrapped again when a panel opens
-or closes, and the doctor does not lose her line. What moves is the column: with no panel it is centred in the room
-right of the section list (at 407 of 1194, at 520 of 1440); with a panel open the list gives way and the note is
-centred in what is left (at 132 beside an explanation and at 77 beside Ask Rx at 1194; at 160 beside Ask Rx at 1440).
-The list stays beside an open panel only where the list, the full column and the panel all fit: the web from 1420 wide
-with an explanation (the note at 330 of 1440) and from 1480 with Ask Rx; no tablet. While the list is away the top
-bar's Contents button opens it as the drawer. There is no 48 rail any more (`SectionsRail` is gone). One line for
-the list and every panel (the design thread's rulings of 14 Dec 2026; no board draws these widths): a tablet under
-1000 wide has nothing beside the note, and an explanation and Ask Rx both open as the sheet there (an explanation was
-a panel from 900, beside a narrowed note); the web has its panels at every width. From 1000 an explanation's panel is
-always the drawn 330 (380 on the web). Ask Rx's 440 does not fit beside the full column on a tablet 1000 to 1103
-wide: its panel is then the window less 664 (336 to 439), never the note. The list, the note and the panel move
-together in one movement of 250 ms (`READER_MOVE`): each side slot's width moves and what it holds keeps its full
-width and slides with it, and the top bar's title and its width move with the column (`useReaderMoved`). The movement
-is only for a panel opening or closing: a window resized or turned is a cut (`useReaderCut`; a panel that becomes the
-sheet there is gone at once), and so is every change where the doctor has asked for less motion (`useReducedMotion`,
-one hook now for the Rx mark, the pill and the frame); a cut is made before the frame is painted. While a slot slides
-away it takes no touch and no key (`inert` on the web) and a screen reader skips it; if the keyboard was in it, it
-goes back to what opened the panel ("See why"), and where that is gone the note takes it as before. When one panel
-takes another's place (an explanation and Ask Rx) the new one fills the slot while it narrows, and is uncovered as it
-widens. The trust line is drawn in the note only where the
-window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: a table wider than the column still changes width when a panel opens (`wideWidth` is the room
-the panel leaves; wanted later: it keeps its columns and scrolls sideways in a narrower frame); Ask Rx's panel between
-336 and 439 wide has no board (the design thread has seen 360, 386 and 416); not run on a device.
+**The reader's frame on a tablet and the web** (R1-268; ADR-0035 §5; boards ReaderSide, ReaderUpright, ReaderUltra*,
+ReaderWeb; `packages/ui/src/readerLayout.ts`, `SideSlot.tsx`, `readerMove.ts`). One column, 672 wide at 20/32, however
+the window is held. With room for it (from 1052 wide) a margin of 224 to 440 stands 52 to the right of the words, and
+the words start near the left edge (72 in, or 48 right of the list) and stay there whether or not anything is in the
+margin. Without room the column is centred. The section list is beside the note only where the margin fits as well: from
+1308 wide on. So most tablets on their side open with the contents closed, and Contents
+opens the drawer. The trust line is drawn in the note only where no list is beside it (`listBeside`).
 
-**The Contents list and its one button** (R1-82; board ReaderLayout rule 4, D-50; `SectionList.tsx`, `SectionRow.tsx`,
-`SectionMark.tsx`, `ReaderTopBar.tsx`, `packages/ui/src/ReaderScreen.tsx`). "In this note" is the note's sections on
-a short rail: one solid teal dot where the doctor is, an outlined tick on a section she has read, a ring
-(`reader.ring`, 3:1 on the page) on one ahead. Under each title, in the small text: "Read", "You are here" or the
-section's minutes, and in amber "1 check missed" for a quick check she answered wrongly there (`sectionMisses`).
-Every title has one weight and wraps, and the line under it is always one line, so no row changes height as she
-reads on: where the state and the amber count do not fit together (a 220 list, "You are here"), the count stands
-alone (the dot and the tint say where she is; the row's spoken name still says both). The row she is in stands on
-the teal tint and is kept in view, as she reads on and whenever the list is laid out again (it comes back, the drawer
-opens, Sources opens); a row the keyboard is on takes a teal ring. "My marks" shows no number when there are none. No wall stands between
-the list and the note. The rows scroll; at the foot, pinned, are "My marks" with its count and "Sources" with its
-count. Sources opens in place (its chevron turns down; a second tap closes it): who reviewed the note and when, the
-book with its chapter, then each guideline. Open, it takes at most half the list's height and scrolls inside itself,
-so My marks never leaves view; it is closed at the start of every note. The trust line under the note's title is
-drawn only where no list stands beside the note (`listBeside`): a phone, a tablet held upright, and a list put away.
+**What the margin holds** (`reader/beside.ts` `besideBlocks`, `useBeside`, `Beside`): a mnemonic, level with the block
+it follows; the further explanation of a question she has answered (`QuestionMore`), level with its verdict; pen notes;
+and Ask Rx or My marks take its place while open. A question and the pearl before it always stay in the text. A mnemonic
+with her ink on it stays in the text, and where her pen's note has the margin beside a question the explanation stays
+behind its link (`takenBeside`); what she writes while something stands in the margin never moves it. With no margin a mnemonic is in the text and the explanation
+opens as the sheet; there is no explanation panel any more. A screen reader meets a thing in the margin after the block
+it stands beside.
+
+**Tables** have no frame: lines only, the words at body size, 20 past the column on each side beside a margin, to the
+screen's edges on a phone and on an upright tablet with no margin. One wider than that scrolls sideways. Its width does
+not change when a panel opens.
+
+**A panel never narrows the note** (R1-81; board ReaderLayout rule 3). Ask Rx's panel is 440, down to 336, from 1072
+wide; held upright it is the docked card, and below that the sheet. When it opens the list and the margin give way and
+the column moves, but no line is wrapped again; the line she is reading is held through opening and closing (`heldFor`,
+`anchor.ts`), also where a mnemonic goes back into the text and out again. The list, the note and the panel move
+together in 250 ms (`READER_MOVE`): each side slot's width moves and what it holds slides with it, and the bar's title
+moves with the column (`useReaderMoved`). A window resized or turned is a cut (`useReaderCut`), and so is every change
+with reduced motion. While a slot slides away it takes no touch and no key (`inert` on the web) and a screen reader
+skips it; if the keyboard was in it, it goes back to what opened the panel, else to the note. Not run on a device.
+
+**The reader's bar steps away as she reads** (R1-266; ADR-0035 §4; boards ReaderPhone*, ReaderUpright*;
+`packages/ui/src/readerBar.ts`, `useReaderBar.ts`, `ReaderBar.tsx`, `ReaderTopBar.tsx`, `useReaderHead.tsx`). The bar
+lies over the note, 48 on a phone and 56 on a tablet and the web, taller with larger text. It goes after 12 points down
+and returns after 12 up from where she turned, or on a tap nothing else on the page took. A thin line stays: the note's
+sections, each as long as its minutes, filled as far as she has read. Nothing in the note moves as it goes or returns.
+It stays at the daily limit, while the contents are open, for TalkBack and VoiceOver, while the keyboard is in it, and
+wherever the list or a panel stands beside the note (its buttons are theirs), and while the pen's tools are in it. Away, the web's Tab still reaches it and
+brings it back. The reader's own scrolls (her place put back) never move it (`usePosition.onScroll` answers whose scroll
+it was). **One frame:** `ReaderScreen` hands every scroll, height and measure to the reader from under the bar, the strip
+and the phone's pen tools (`ReaderScroll`), so a place in the note is one number with the bar there or away.
+**Its words** (`barWords`): as the note opens, its name and "14 min" or "7 min left"; once she reads, the section and
+"2 min here, 6 in the note", and in the last section only what is left. Bar, line and contents take their numbers from
+one place. At the limit it reads "Back at 4 am" over the note's name; listening, "Listening" or "Paused".
+
+**Opened at her place** (`useOpening.ts`, `StoppedHere.tsx`): the block she stopped in stands just under the bar with
+"You stopped here" over it, or its section's heading when that is the block before it. The line covers the end of what
+came before, takes no room, and fades as soon as she scrolls. It is not said in a finished note, nor for a note opened at a card or
+the listen place. A saved block her depth now hides opens at the next one she sees (`placeShown`), as the Library counts
+it; the furthest block reached gives the last one she sees before it (`reachedShown`), never one she has not reached.
+**The note's head:** title, one trust line whose tap lists the sources, and the warm-up as one row until she takes it
+(`WarmupRow`). **Offline** is one quiet line under the bar: "Offline. 2 answers waiting to send."
+
+**The end of the note** (R1-266; ADR-0035 §4; boards ReaderPhoneEnd, StateFinishFailed; `useNoteEnd.ts`, `noteEnd.ts`,
+`NoteEnd.tsx`, `NextUp.tsx`): reading to it finishes the note. It counts on her own scroll, with the last block's foot in
+view for a second, no voice reading, and at least a fifth of the note's minutes spent in front of her on this device,
+over every visit (`readToEnd`, `useReadSoFar`): a note flung to its end and opened there again still asks. Otherwise the
+end offers "Mark as read". A note finished before reads "Read" and is brought up to date by itself, never asked. She stays
+on the note: "Read, 4 of 6 right" (the server's `summary`), when the missed checks come back (cards are due the day after
+the answer and the sure ones lead, so "tomorrow" is said only when all were answered in this visit; else "in recall"),
+and "Go back to the 2 you missed". A check answered after the finish is counted again (`GET …/summary`). Under it, what `GET /v1/today` offers now, never this note, with its minutes: "Read
+next" and "Done for now" (Today). A doctor's first finish ever offers "Continue" to the first win instead, and Back goes
+there too, waiting up to 2.5 s for a finish on its way (a phone's own back gesture does not; Me → Notifications sets the same reminder). A finish that fails says
+"Couldn't save that you finished" with Try again, and is sent by itself when the device is back online while the note is
+open; the end place is kept for the next save. Listen's end card
+still has its Finish topic, which finishes and leaves.
+
+**Text and theme** (Aa; board ReaderPhoneAa; `ThemePicker.tsx`, `textSize.ts`, `textStops.ts`): a sheet on a phone, a card
+under the button on tablet and web. Text size has five stops (0.88 to 1.25; the middle is 18/28 on a phone, 20/32 on
+tablet and web), over the device's own text size, kept on the device. `Rich` grows every run of the note; a plain `Text`
+of the note uses `useGrown`, and anything measured by the words' size uses `useNoteScale`. Her line stays where it is as
+the size changes. Ink written at one size shows in a card at another, as with the device's size (`INK_LAYOUT`; My marks
+draws older ink at the sizes it was written over). "Match this device's dark mode" is on until she picks a page. My marks
+is in the contents, no longer here.
+
+**The Contents list and its one button** (R1-82, redrawn by R1-266; boards ReaderPhoneContents, ReaderWeb; D-50;
+`SectionList.tsx`, `SectionRow.tsx`, `ContentsDoor.tsx`, `packages/ui/src/useContents.tsx`). Each section by name, with a
+teal tick once read, "2 min left" in teal where she is, or its minutes, and in amber "1 check missed" for a quick check
+she answered wrongly there (`missedAt`, `sectionMisses`: each check once, where it is asked, by her first answer, as the
+note's end counts them). The row she is in is kept in view as she reads on and whenever the list is
+laid out again. The rows scroll; at the foot are "Checks you missed" (it goes to the next one after her place, then
+round again), "My marks" and "Sources", each with its count. Sources opens in place: who reviewed the note and when, the
+book with its chapter, then each guideline, at most half the list's height. The trust line under the note's title is
+drawn only where no list stands beside the note (`listBeside`).
 The top bar has ONE Contents button, beside Aa (`readerLayoutFor(...).contents`): where the list can stand beside
 the column (`toggle`) it puts the list away and brings it back, lit while the list shows, in the same 250 ms movement
 as a panel (a cut with reduced motion), and the choice is kept on the device (`prefs.ts`, `useListHidden`); the line
 she is reading stays where it is (`keepInView`). Where it cannot (`drawer`: a tablet held upright, or while an open
 panel has the list's room) it opens the same rows as the Contents drawer: from the right when upright, from the left
-over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
-phone has no button (`none`). **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
+over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. On a
+phone, also on its side, it is the bottom sheet (`sheet`); My marks opens from it once it has gone. **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
 panel's slots, and the top bar's title, move as `Animated` values only while the 250 ms movement runs and rest as plain
 numbers in React's own render (`useReaderMoved`, `readerMoveStep`, `readerMoveRests` in the seam, tested). The
 likely cause of the list's foot showing only its counts and My marks cut at the right, suspected and not shown: a
 JS-driven layout length reaches the native view by `setNativeProps` each frame and RN 0.88 commits the resting value
 only by a debounced update, and a desync there could leave Android's new-architecture frame at an older width. On the
 apps each side slot logs `READER_SLOT_WIDTH` once it settles (the seam's width, the slot's and the held view's laid-out
-widths, the window), so one tablet build proves or disproves it. The pen's bar docked at the top of the note's view
-(R1-176 review H1, `topShift` with `topRoom`): opened by a pen touching the note, the note is scrolled by the bar's
-height so the words under her pen stay still (R1-167 L7), but only by the room above her pen less one line
-(`roomAbovePen`), so what goes under the bar is what was above her pen, never her stroke; opened from a button ("Draw
-with a finger", "Edit with the pen"), the note is pushed down and never scrolled, so what was at the view's top (the
-option she was answering in the Tab S9 screenshot) stays the first thing under the bar. As the bar goes, the scroll
-made for it is undone. **Turning the tablet or resizing the window holds her place (R1-175):** before the
+widths, the window), so one tablet build proves or disproves it. **Turning the tablet or resizing the window holds her place (R1-175):** before the
 note is laid out again, the reader takes the block at the top of the view and how far into it the view's top is
 (`reader/anchor.ts`, pure, tested), and puts the view back there as the head and the blocks report their new layouts
 (the trust line comes into the note upright and leaves it on its side; a block re-wrapped by a change of the column's
@@ -1442,7 +1475,7 @@ answer revealed under its stem, keeps the distance), for 2 s or until she scroll
 or ends, are pure decisions in `reader/hold.ts` (tested): a scroll event is hers only when it matches none of the
 reader's last three own offsets, so a late native event for an earlier `scrollTo` does not end the hold. With the head at the
 top of the view nothing moves; before she has moved, the opening place is put back as before. Her ink is not drawn
-again when its layers come back the same size (the tablet reads at one 600 measure either way); where a window change
+again when its layers come back the same size (the tablet reads at one 672 measure either way); where a window change
 gives the column another width, the layers on screen and a screen either side are planned first and the rest a frame
 later (`ink/sizes.ts`). The web takes the same path on a browser resize: the reader's scroll view turns the browser's
 own scroll anchoring off there (`overflow-anchor: none`, `ReaderScreen`), so the hold, not Chromium, keeps her place,
@@ -1600,14 +1633,13 @@ doctor's own highlighter, a haptic on a failure, a spoken name for kept words, a
 KeepLook; rules 4, 5, 8 and 10 to 12 of `design/reviews/keep-marks/spec.md`; `reader/marks/`: `markRows.ts` (pure,
 pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`,
 `reader/noteToasts.ts`; `SideDrawer` in `packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
-thing before its parts, part, cell, range). Flow: a doctor with kept marks opens the Aa menu → "My marks (5)" → the
+thing before its parts, part, cell, range). Flow: a doctor with kept marks opens Contents → "My marks" → the
 list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
 "Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
 `DELETE /v1/learning/highlights/:id` is sent. **Where it opens:** beside the note where Ask Rx is a side panel (a
-tablet on its side, the web; it takes Ask Rx's place and the explanation's, and each keeps its state), a drawer from
-the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks (5)" under the themes in
-the Aa menu (the one way to it on a phone; the menu closes first), the same row at the foot of the section list and
-of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
+tablet on its side, the web; it takes Ask Rx's place, and each keeps its state), a drawer from
+the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks" with its count at the foot of the
+section list, the Contents drawer and a phone's Contents sheet (which closes first), the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
 "Kept from Rx: Row, Inflammatory. Opens in My marks"; the row it opens is edged for 2.4 seconds), and the link
 "My marks" on the strip where "Keep them" found the note full. **A row** says where the mark came from and its section
 ("Kept from Rx · The four causes", "Highlight · …"), then the words on the highlight yellow, or for a whole thing the
@@ -1653,7 +1685,7 @@ highlights still show. Remove deletes at once with Undo, which sends her words o
 them on (so a note "from an earlier version" comes back as one) with the next step, back in its old place; a note whose
 delete is on its way is left out of any listing, and a Remove on a note whose Undo is on its way waits for it. 409
 `CONFLICT` or 404 reloads the list. In the note each note is a card ("Your note", grey left rule) after its section's last shown block, or at the
-head's foot when the note opens with a heading; on a phone the card runs into the mark lane as a boxed block does, and
+head's foot when the note opens with a heading; on a phone the card is as wide as the words, and
 its words cannot be selected. Editing a note is not on the boards and not built.
 **Not built** (each comes with its own feature, and has no row or control here yet): handwriting ("Your ink", the
 "Show my ink" switch), "Watch later" in My marks (its server part is R1-25 P6, below), the doctor's own
@@ -1850,10 +1882,9 @@ keyboard and the screen reader are put on it, and a verdict out of sight is scro
 The line the doctor asked about stays lit in the note until a question is sent. "Ask next" is not shown after a
 check (the server sends none for one). Undoing the action closes a check that was never answered (no control undoes
 it yet, R1-49). A pick refused at the free limit puts back the answer the server graded before, in the note's card
-too. **Known:** the note's own card for the same question shows the latest answer as it always does, so after a
-wrong pick in a check it marks the right option and offers "See why" before the doctor taps "Why?" (left as it is,
-design's call 13 Dec: a check is asked beside the open note, whose own lines give the answer anyway; a closed-book
-check would mean covering the note, and a board); a pick made while another pick of the same question is still on its
+too. After a wrong pick in a check the note's own card marks that
+pick only, says "You answered this in Check me." and offers "See the answer", so "Try again" is still worth something
+beside the open note (R1-267; `fromRx`; a note opened again shows it as any answer). **Known:** a pick made while another pick of the same question is still on its
 way is not sent, and the card stays open for a second tap; more than 30 practice answers in ten minutes are refused
 by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
 arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their

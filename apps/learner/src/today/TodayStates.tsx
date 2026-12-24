@@ -11,7 +11,7 @@ import type { TodayFailure } from './useToday';
  * a finished doctor whose goal can no longer be planned (a stage or exam the catalogue retired), who changes it
  * through the switch.
  */
-export function TodayStates({ failure, onRetry, onUpdateGoal, layout }: { failure: TodayFailure | null; onRetry: () => void; onUpdateGoal?: () => void; layout: AppLayout }) {
+export function TodayStates({ failure, onRetry, onUpdateGoal, layout, beside }: { failure: TodayFailure | null; onRetry: () => void; onUpdateGoal?: () => void; layout: AppLayout; beside?: boolean }) {
   let state;
   const none = failure ? noAnswerCopy(failure) : null;
   if (onUpdateGoal)
@@ -22,7 +22,7 @@ export function TodayStates({ failure, onRetry, onUpdateGoal, layout }: { failur
         actions={[{ label: 'Update my goal', onPress: onUpdateGoal }]}
       />
     );
-  else if (!failure) return <TodayLoading layout={layout} />;
+  else if (!failure) return <TodayLoading layout={layout} beside={beside} />;
   else if (none) {
     state = <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: onRetry }]} />;
   }

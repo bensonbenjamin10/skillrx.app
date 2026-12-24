@@ -1,5 +1,4 @@
 import type { HighlightColour } from '@skillrx/contracts';
-import { type } from '@skillrx/tokens';
 
 /**
  * The pen's tools and how they open and close (boards PenTablet, PenPhone, PenPortrait, PenStates). Pure: the reader
@@ -23,12 +22,8 @@ export interface PenMode {
 export const PEN_START: PenMode = { open: false, finger: false, tool: 'pen', colour: 'red' };
 
 export type PenAct =
-  /**
-   * A pen touched the note: the tools open by themselves (PenStates, "The first time a pen touches the note"). `at`: where
-   * it came down, in the note's scroll content (y): the bar then keeps the words under her pen still (R1-176 review H1).
-   * Without it ("Edit with the pen" on a margin note's card), the tools opened from a button.
-   */
-  | { kind: 'penTouched'; at?: number }
+  /** A pen touched the note: the tools open by themselves (PenStates, "The first time a pen touches the note"). Also "Edit with the pen" on a margin note's card. */
+  | { kind: 'penTouched' }
   /** The Aa menu's "Draw with a finger": on opens the tools; off, like Done, closes them and a finger scrolls again. */
   | { kind: 'finger'; on: boolean }
   | { kind: 'tool'; tool: PenTool }
@@ -80,16 +75,9 @@ export const FINGER_OFF_SAID = 'Draw with a finger is off: a pen is in use.';
 /** What a pen's use says about the finger switch: the line when it turns it off, null when it was off already. */
 export const fingerOffSaid = (m: Pick<PenMode, 'finger'>): string | null => (m.finger ? FINGER_OFF_SAID : null);
 
-/** What is kept clear above where her pen came down: one line of the note on a tablet (her stroke rises from it). */
-export const PEN_CLEAR = type.noteLarge.line;
-
 /**
- * How much of the note's view, from its top, may go under the pen's bar as it docks (`ReaderScreen`'s `topRoom`; R1-176
- * review H1). Opened by a pen on the note, at `at` in the scroll content with the note scrolled to `scrolled`: what was
- * above her pen, less a line, so the words under her pen stay still and her stroke stays in view. Opened from a button
- * (`at` absent: "Draw with a finger", "Edit with the pen"): 0, the note is pushed down and nothing goes under the bar.
+ * The bar's Pen button on a tablet (board ReaderSide). Where a pen has been used it opens the tools for it, and a finger
+ * goes on scrolling; where none has, she has only a finger to write with, so it draws (and the first pen's touch turns
+ * that off, `penUsed`).
  */
-export const roomAbovePen = (at: number | undefined, scrolled: number): number => (at === undefined ? 0 : Math.max(0, at - scrolled - PEN_CLEAR));
-
-/** Whether this act opens the tools that are closed now. */
-export const opensTools = (m: Pick<PenMode, 'open'>, a: PenAct): boolean => !m.open && (a.kind === 'penTouched' || (a.kind === 'finger' && a.on));
+export const penButton = (penSeen: boolean): PenAct => (penSeen ? { kind: 'penTouched' } : { kind: 'finger', on: true });

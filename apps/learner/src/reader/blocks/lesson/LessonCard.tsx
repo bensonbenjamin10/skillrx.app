@@ -3,7 +3,6 @@ import { Button, ButtonRow } from '@skillrx/ui';
 import { font, radius, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { readerButtons, useReaderTheme } from '../../theme';
-import { useBoxPad } from '../useBoxPad';
 import { PageRef } from '../PageRef';
 import { Rich } from '../Rich';
 import { doneLine, resumeAt, type Lesson } from './lessonModel';
@@ -26,7 +25,6 @@ interface Props {
  */
 export function LessonCard({ lesson, run, pageRef, asText, onText, onStart, onResume, onKeepReading }: Props) {
   const t = useReaderTheme();
-  const pad = useBoxPad(styles.card.borderWidth);
   const c = readerButtons(t);
   const drawable = lesson.steps.length > 0;
   const partWay = drawable && !!run && !run.finishedAt && Object.keys(run.outcomes).length > 0;
@@ -51,7 +49,7 @@ export function LessonCard({ lesson, run, pageRef, asText, onText, onStart, onRe
     />
   );
   return (
-    <View style={[styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { borderColor: t.border, backgroundColor: t.surface }]}>
+    <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
       <Text style={[styles.kicker, { color: t.muted }]}>
         Active lesson · {kicker}
         <PageRef label={pageRef} />

@@ -5,6 +5,7 @@ import { ListeningResume } from './learning-listen';
 import { libraryRoutes } from './library';
 import { libraryBookRoutes } from './library-book';
 import { pathPlanRoutes } from './path-plan';
+import { ThisWeek } from './path-this-week';
 import { pathWeeksRoutes } from './path-weeks';
 import { pathWeeksPreviewRoutes } from './path-weeks-preview';
 import { pathWeeksSayRoutes } from './path-weeks-say';
@@ -216,6 +217,11 @@ export const Today = z.object({
   readAhead: z.boolean().optional(),
   /** "Resume listening from <section>" (R1-25 P7), or null. Always sent; optional here only until the app's own fixtures carry it. */
   listening: TodayListening.nullable().optional(),
+  /**
+   * The week's notes and the plan's one line, for Today's week card (ADR-0036). Null while nothing is published for the
+   * doctor's textbook. Always sent; optional here for an API a version behind the app, and for older fixtures.
+   */
+  thisWeek: ThisWeek.nullable().optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),

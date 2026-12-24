@@ -1,11 +1,11 @@
-import type { Block, BlockMark } from '@skillrx/contracts';
+import type { Block } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { listenLine } from '../listen/line';
 import { BoxLabel } from './BoxLabel';
-import { InsideBox, useBoxPad } from './useBoxPad';
+import { InsideBox } from './insideBox';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 
@@ -16,9 +16,8 @@ type CaseBlock = Extract<Block, { type: 'case' }>;
  * the topic's questions shows it as a quick check; what happened next is revealed when the doctor asks for it, or when
  * Listen says it (after her turn). Every step's prompt and reveal carries the reading line (review L8).
  */
-export function CaseView({ block, pageRef, question, mark }: { block: CaseBlock; pageRef: string | null; question: (id: string) => ReactNode; mark?: BlockMark['mark'] }) {
+export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageRef: string | null; question: (id: string) => ReactNode }) {
   const t = useReaderTheme();
-  const pad = useBoxPad(styles.card.borderWidth);
   const [shown, setShown] = useState<Set<number>>(new Set());
   // Listen says a step's reveal only after the doctor's turn (review H2); when it does, the reveal opens on screen.
   const said = useSyncExternalStore(listenLine.subscribe, () => revealSaid(block.id), () => null);
@@ -28,8 +27,8 @@ export function CaseView({ block, pageRef, question, mark }: { block: CaseBlock;
   }, [saidAt]);
   const text = { fontFamily: font.note, fontSize: type.body.size, lineHeight: type.body.line, color: t.body };
   return (
-    <View style={[styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { borderColor: t.border, backgroundColor: t.surface }]}>
-      <BoxLabel mark={mark} style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></BoxLabel>
+    <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+      <BoxLabel style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></BoxLabel>
       <Rich serif spans={block.presentation} style={text} anchor={{ block: block.id }} />
       {block.steps.map((s, i) => (
         <View key={s.id} style={[styles.step, { borderTopColor: t.border }]}>

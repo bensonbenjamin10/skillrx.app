@@ -1,6 +1,6 @@
-import { font, touchTarget, type } from '@skillrx/tokens';
-import { BONES, ReaderScreen, Skeleton, StatePanel } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { BONES, ReaderScreen, Skeleton, StatePanel, READER_BAR, useReaderLayout } from '@skillrx/ui';
+import { StyleSheet, View } from 'react-native';
+import { BackChevron } from '../library/book/BackChevron';
 import { readerFailureCopy } from './failure';
 import { readerPalette, useReaderTheme } from './theme';
 import type { LoadFailure } from './useTopicData';
@@ -11,16 +11,15 @@ import type { LoadFailure } from './useTopicData';
  */
 export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailure | null; onRetry: () => void; onClose: () => void }) {
   const t = useReaderTheme();
-  const header = (
-    <View style={[styles.bar, { borderBottomColor: t.bar }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
-        <Text style={[styles.x, { color: t.ink }]}>✕</Text>
-      </Pressable>
+  const phone = useReaderLayout().layoutClass === 'phone';
+  const bar = (
+    <View style={[styles.bar, phone ? null : styles.wide]}>
+      <BackChevron onPress={onClose} label="Back" tint={t.ink} />
     </View>
   );
   const c = failure ? readerFailureCopy(failure) : null;
   return (
-    <ReaderScreen background={t.page} header={header}>
+    <ReaderScreen background={t.page} bar={bar} keepBar>
       <View style={c ? styles.box : styles.bones}>
         {c ? (
           <StatePanel
@@ -38,9 +37,9 @@ export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailu
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 6, borderBottomWidth: 1 },
-  icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  x: { fontFamily: font.ui, fontSize: type.lead.size },
+  // Where the note's own bar puts its back button, so it stays under her finger as the note comes in.
+  bar: { flex: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingBottom: 4 },
+  wide: { paddingHorizontal: READER_BAR.pad, paddingBottom: 0 },
   bones: { paddingTop: 24 },
   box: { marginTop: 32 },
 });

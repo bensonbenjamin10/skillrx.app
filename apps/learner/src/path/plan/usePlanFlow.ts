@@ -5,7 +5,7 @@ import { useSession } from '../../session/context';
 import { anchorOf, asEntries, datesOf, type PlanStep, type WeekAnchor, withFirst } from './flow';
 import { usePreview } from './usePreview';
 
-/** Where Plan with Rx starts: Path's "Change this" (what she types, then question 1 if she prefers), a day row's Change (question 2), Read first's (3). */
+/** Where Plan with Rx starts: Today's "Change this" (what she types, then question 1 if she prefers), a day row's Change (question 2), Read first's (3). */
 export type PlanStart = { kind: 'days' } | { kind: 'row'; from: string; to: string } | { kind: 'first' };
 
 type Load = { state: 'loading' } | { state: 'failed'; message: string } | { state: 'ready'; weeks: Weeks | null; anchor: WeekAnchor | null };

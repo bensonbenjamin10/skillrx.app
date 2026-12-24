@@ -1,6 +1,7 @@
 import { font, type ReaderTheme } from '@skillrx/tokens';
 import { Platform, StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 import { MISSED_DOT_FACE, MISSED_DOT_WEB, PAGE_REF_FACE, PLAY_CHIP_FACE, PLAY_CHIP_WEB } from '../blocks/runText';
+import { useTextSize } from '../textSize';
 import { useReaderTheme } from '../theme';
 import type { PageText } from './inkCrop';
 import type { PageRun, RunFace } from './pageRuns';
@@ -24,8 +25,10 @@ interface Props {
  */
 export function PageWords({ runs, page, asPage, textRef, onLayout, onTextLayout }: Props) {
   const t = useReaderTheme();
-  const m = asPage ? 1 : page.textScale;
-  const face = asPage ? page.base : { size: page.size, line: page.line };
+  const { grow } = useTextSize();
+  const m = asPage ? grow : page.textScale;
+  // As the page is laid out here: the platform scales the words, and the Aa sheet's size is ours to add.
+  const face = asPage ? { size: page.base.size * grow, line: page.base.line * grow } : { size: page.size, line: page.line };
   return (
     <Text
       ref={textRef as never}

@@ -18,7 +18,7 @@ interface Props {
   nodeRef?: Ref<ViewNode>;
   /** Not in a line of text (on a ring, beside the note): it sits where it is put, with no nudge onto the words' line. */
   still?: boolean;
-  /** 16 across: a number in the note's mark lane. */
+  /** 16 across: a number beside the note's words. */
   small?: boolean;
 }
 

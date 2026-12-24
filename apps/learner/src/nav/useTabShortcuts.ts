@@ -1,14 +1,14 @@
 import { hasFinePointer, usePageFocus } from '@skillrx/ui';
-import { router, useNavigation } from 'expo-router';
+import { useNavigation } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { shortcutsOn } from './shortcutPref';
 import { type TabHref, useOpenTab } from './useTabLink';
 
 /** The second key of each tab's shortcut: "g" then this letter (Search's, the island's door: ADR-0032). */
-export const TAB_KEYS = { today: 't', path: 'p', library: 'l', me: 'm', search: 's' } as const;
+export const TAB_KEYS = { today: 't', library: 'l', me: 'm', search: 's' } as const;
 
-const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, p: { tab: 'path', href: '/path' }, l: { tab: 'library', href: '/library' } };
+const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, l: { tab: 'library', href: '/library' }, s: { tab: 'search', href: '/search' } };
 /** How long "g" waits for its letter. */
 export const CHORD_MS = 1500;
 
@@ -37,7 +37,7 @@ export function chordStep(armedAt: number, key: string, now: number): { armedAt:
   const k = key.toLowerCase();
   if (HELD.includes(k)) return { armedAt, open: null };
   if (!armedAt || now - armedAt >= CHORD_MS) return { armedAt: k === 'g' ? now : 0, open: null };
-  return { armedAt: 0, open: k in PAGES || k === TAB_KEYS.me || k === TAB_KEYS.search ? k : null };
+  return { armedAt: 0, open: k in PAGES || k === TAB_KEYS.me ? k : null };
 }
 
 /** A key press as the tabs read it (a `KeyboardEvent`'s own fields). */
@@ -66,8 +66,8 @@ function typing(target: EventTarget | null): boolean {
 }
 
 /**
- * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "p", "l", "m" or "s" opens
- * Today, the Path, the Library, Me's menu or Search (ADR-0032), so a keyboard is never far from the island at the window's foot. Off
+ * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "l", "m" or "s" opens
+ * Today, the Library, Me's menu or Search (ADR-0032), so a keyboard is never far from the island at the window's foot. Off
  * when the doctor switched them off in Me (`shortcutPref`), while the doctor is typing, while a key is held with
  * Ctrl, Alt or ⌘, and while a sheet is open over the page (its own keys come first). Only the page in front answers: the tabs behind it stay mounted, and each has this navigation.
  * In the apps there is nothing to listen to.
@@ -92,7 +92,6 @@ export function useTabShortcuts(onMe?: () => void): void {
       if (!step.open) return;
       const page = PAGES[step.open];
       if (page) act.current.openTab(page.tab, page.href);
-      else if (step.open === TAB_KEYS.search) router.push('/search');
       else act.current.onMe?.();
       e.preventDefault();
     };

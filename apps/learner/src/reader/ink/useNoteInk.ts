@@ -24,6 +24,8 @@ export const INK_WAIT_MS = 800;
 export interface NoteInkSource {
   /** Her lines; null until the first answer (or for good, when it failed). */
   lines: readonly InkLine[] | null;
+  /** The server's list has answered: `lines` may hold only what waits on the device before that. */
+  loaded?: boolean;
   stale: boolean;
   /** The blocks shown, in order, and every block id of the note on screen. */
   blocks: readonly Block[];
@@ -192,7 +194,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const everyIds = useMemo(() => new Set(every.map((b) => b.id)), [every]);
   const { merge, pen: penSent, hidden } = waiting;
   const source = useMemo<NoteInkSource>(
-    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, erase, origins, rows, targets, penSent, hidden }),
+    () => ({ lines: merge(lines?.all ?? null), loaded: !!lines, stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, erase, origins, rows, targets, penSent, hidden }),
     [lines, merge, version, blocks, everyIds, settle, erase, origins, rows, targets, penSent, hidden],
   );
   return { source, ready };

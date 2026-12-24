@@ -9,20 +9,20 @@ import { useShortcutsOn } from '../nav/shortcutPref';
 import { TabTip } from '../nav/TabTip';
 import { tabKeysId } from '../nav/tipState';
 import { TAB_KEYS, useFocusPageOnArrival, useTabShortcuts } from '../nav/useTabShortcuts';
-import { useTabLink } from '../nav/useTabLink';
+import { useOpenTab, useTabLink } from '../nav/useTabLink';
 import { NavTab } from './NavTab';
 
-const ITEMS = [
-  { key: 'today', label: 'Today', href: '/today' },
-  { key: 'path', label: 'Path', href: '/path' },
-  { key: 'library', label: 'Library', href: '/library' },
-  { key: 'me', label: 'Me', href: null },
-] as const;
+const TODAY = { key: 'today', label: 'Today', href: '/today' } as const;
+const LIBRARY = { key: 'library', label: 'Library', href: '/library' } as const;
+const SEARCH = { key: 'search', label: 'Search', href: '/search' } as const;
+const ME = { key: 'me', label: 'Me', href: null } as const;
+/** A phone's bar holds Search as a tab (ADR-0036); the island ends with it, as a door past a divider (ADR-0032). */
+const ITEMS = { bar: [TODAY, LIBRARY, SEARCH, ME], island: [TODAY, LIBRARY, ME] } as const;
 
-type Item = (typeof ITEMS)[number];
+type Item = (typeof ITEMS)[NavKind][number];
 
-/** The tabs that are pages of their own. */
-export type AppTab = 'today' | 'path' | 'library';
+/** The tabs that are pages of their own (Search on a phone only). */
+export type AppTab = 'today' | 'library' | 'search';
 
 const web = Platform.OS === 'web';
 
@@ -43,6 +43,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
   const island = kind === 'island';
   const { bottom } = useSafeAreaInsets();
   const toTab = useTabLink();
+  const openTab = useOpenTab();
   useTabShortcuts(onMe);
   const keys = useShortcutsOn();
   // The keys as a tab's description, and on the island as its tip: only where they are read.
@@ -56,7 +57,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
       tab
     );
   useFocusPageOnArrival();
-  const items = ITEMS.map((it) => {
+  const items = ITEMS[kind].map((it: Item) => {
     // While Me's menu is open, Me is the active tab (round 2, A44).
     const active = it.key === (meOpen ? 'me' : current);
     if (it.href === null)
@@ -87,15 +88,15 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
           <NavTab kind={kind} icon={it.key} label={it.label} active={active} accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} {...described(it.key)} />
         </Link>,
       );
-    return <NavTab key={it.key} kind={kind} icon={it.key} label={it.label} active={active} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => router.replace(it.href)} />;
+    return <NavTab key={it.key} kind={kind} icon={it.key} label={it.label} active={active} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => openTab(it.key, it.href)} />;
   });
   // Read only as a tab's description, never seen and never met on their own: what `aria-describedby` points at
   // (a description is read from a hidden element too).
   const spoken = keys
-    ? [...ITEMS.map((it) => it.key), ...(island ? (['search'] as const) : [])].map((k) => <Text key={tabKeysId(k)} nativeID={tabKeysId(k)} style={styles.unseen}>{`G then ${TAB_KEYS[k].toUpperCase()}`}</Text>)
+    ? [...ITEMS[kind].map((it) => it.key), ...(island ? (['search'] as const) : [])].map((k) => <Text key={tabKeysId(k)} nativeID={tabKeysId(k)} style={styles.unseen}>{`G then ${TAB_KEYS[k].toUpperCase()}`}</Text>)
     : null;
   // Search, the island's door (ADR-0032): after a divider, the size and states of a tab, never current (its page has
-  // no island). The phone's bar keeps its four tabs; there Search is reached through the Library's Find.
+  // no island). On a phone Search is a tab of the bar instead.
   const searchTab = <NavTab kind={kind} icon="search" label="Search" active={false} accessibilityLabel="Search" {...(keys ? { 'aria-describedby': tabKeysId('search') } : null)} {...(web ? null : { accessibilityRole: 'button' as const, onPress: () => router.push('/search') })} />;
   const search = island ? (
     <>
@@ -115,7 +116,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
   if (island)
     return (
       // A browser window has no safe area: the web's strip has its own measures (boards *WebIsland*).
-      <View style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
+      <View pointerEvents="box-none" style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
         <View {...listRole} style={styles.pill}>
           {items}
           {search}
@@ -135,7 +136,8 @@ const styles = StyleSheet.create({
   unseen: { display: 'none' },
   divider: { width: ISLAND.divider.width, height: ISLAND.divider.height, marginHorizontal: ISLAND.divider.marginX, alignSelf: 'center', backgroundColor: color.line },
   bar: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 6, paddingHorizontal: space.sm, paddingBottom: 4 },
-  strip: { backgroundColor: color.frame, alignItems: 'center', paddingTop: ISLAND.stripPad },
+  // The screen gives the strip its ground: none where the island floats over the Library's panes (ADR-0035 §1).
+  strip: { alignItems: 'center', paddingTop: ISLAND.stripPad },
   pill: {
     flexDirection: 'row',
     gap: ISLAND.gap,

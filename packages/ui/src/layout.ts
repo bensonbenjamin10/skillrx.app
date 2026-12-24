@@ -27,7 +27,7 @@ export const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> 
   form: { phone: null, tablet: 520, desktop: 560 },
   /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
   chat: { phone: null, tablet: 520, desktop: 560 },
-  reader: { phone: null, tablet: 600, desktop: 680 },
+  reader: { phone: null, tablet: 672, desktop: 672 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
@@ -113,11 +113,6 @@ export const APP_TWO_COLUMNS_FROM = 720;
  */
 export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 }, divider: { width: 1, height: 28, marginX: 6 } } as const;
 
-/** Today's week and path side by side on an upright tablet (ADR-0033): each card at least this wide, with the cards' gap between. */
-export const TODAY_PAIR_CARD_MIN = 310;
-/** The gap between Today's cards (`space.xxl`). */
-export const TODAY_CARD_GAP = 24;
-
 export interface AppLayout extends Layout {
   nav: AppNav;
   /** The page's top padding, under the safe area. */
@@ -125,8 +120,6 @@ export interface AppLayout extends Layout {
   /** The navigation stays at the window's foot while the page scrolls. False: it ends the page (a short browser window). */
   navPinned: boolean;
   columns: 1 | 2;
-  /** Today alone: its week and path side by side in a one-column upright window (ADR-0033). */
-  todayPair: boolean;
 }
 
 /**
@@ -153,7 +146,6 @@ export function appLayoutFor(width: number, height = 0, web = true): AppLayout {
     top: phoneShaped ? APP_TOP.phone : shell ? APP_WEB_SHELL.top : APP_TOP.tablet,
     navPinned: !(web && nav === 'island' && height > 0 && height < APP_WEB_SHELL.unpinBelow),
     columns: !phoneShaped && !upright && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
-    todayPair: upright && contentWidth >= TODAY_PAIR_CARD_MIN * 2 + TODAY_CARD_GAP,
   };
 }
 

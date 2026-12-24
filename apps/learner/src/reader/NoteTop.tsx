@@ -1,6 +1,7 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { font, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
+import { useReaderLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { useNotePlaces } from './notes/NotePlaces';
 import { SectionNoteCard } from './notes/SectionNoteCard';
@@ -27,10 +28,11 @@ interface Props {
  */
 export function NoteTop({ title, trust, listBeside, warmup, onHeight, resume }: Props) {
   const t = useReaderTheme();
+  const wide = useReaderLayout().layoutClass !== 'phone';
   const top = useNotePlaces()?.top;
   return (
     <View style={styles.top} onLayout={(e) => onHeight(e.nativeEvent.layout.height)}>
-      <Text accessibilityRole="header" style={[styles.title, { color: t.ink }]}>{title}</Text>
+      <Text accessibilityRole="header" style={[styles.title, wide && styles.wide, { color: t.ink }]}>{title}</Text>
       {listBeside ? null : <TrustLineView trust={trust} />}
       {resume}
       {warmup ? <WarmupStrip {...warmup} /> : null}
@@ -41,6 +43,7 @@ export function NoteTop({ title, trust, listBeside, warmup, onHeight, resume }: 
 
 const styles = StyleSheet.create({
   // Padding, not margin: the column's start is measured as this view's height.
-  top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
+  top: { paddingTop: 18, gap: 8, paddingBottom: 10 },
+  title: { fontFamily: font.heading, fontSize: type.noteTitle.size, lineHeight: type.noteTitle.line, letterSpacing: -0.7 },
+  wide: { fontSize: type.openTitle.size, lineHeight: type.openTitle.line, letterSpacing: -0.9 },
 });

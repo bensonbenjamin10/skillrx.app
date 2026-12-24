@@ -1,34 +1,33 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { font, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
-import { trustParts } from './trust';
+import { sourcesOf, trustParts } from './trust';
 
-type TrustLine = TopicRead['trust'];
+const WEB = Platform.OS === 'web';
 
 /**
- * The trust line on every note: under the title on phones (board "Warm-up"), at the foot of the section list on
- * tablet and web (board "Reader, tablet"). All of it comes from the signed-off version. Who reviewed it and when stay in
- * view; the book and guidelines fold into "Sources (N) ›" (round 2, A26, A28), so the line is one line, not ten.
+ * The trust line under a note's title (board ReaderPhoneOpen): the book and chapter, who reviewed the note and when, and
+ * how many sources it has, which opens the list of them under it. All of it comes from the signed-off version. Where the
+ * contents stand beside the note, they carry it instead.
  */
-export function TrustLineView({ trust, stacked }: { trust: TrustLine; stacked?: boolean }) {
+export function TrustLineView({ trust }: { trust: TopicRead['trust'] }) {
   const t = useReaderTheme();
   const [open, setOpen] = useState(false);
   const p = trustParts(trust);
+  const sources = sourcesOf(trust);
   const text = [styles.text, { color: t.muted }];
-  const sources = [p.book, ...trust.guidelines];
-  const toggle = (
-    <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`Sources, ${sources.length}`} onPress={() => setOpen((o) => !o)} hitSlop={(touchTarget - type.small.line) / 2}>
-      <Text style={[styles.text, styles.link, { color: t.tealText }]}>{`Sources (${sources.length}) ${open ? '‹' : '›'}`}</Text>
-    </Pressable>
-  );
+  const count = `${sources.length} ${sources.length === 1 ? 'source' : 'sources'}`;
   return (
-    <View style={stacked ? styles.stack : styles.wrap} accessibilityLabel="About this note">
-      <View style={stacked ? styles.stack : styles.row}>
-        <Text style={text}>{`${p.reviewer} · ${p.reviewed}`}</Text>
-        {toggle}
-      </View>
+    <View accessibilityLabel="About this note">
+      {/* The whole line opens the list: two words at its end are too small for a finger. */}
+      <Pressable accessibilityRole="button" {...(WEB ? { 'aria-expanded': open } : { accessibilityState: { expanded: open } })} onPress={() => setOpen((o) => !o)} style={({ pressed }) => [styles.line, pressed && styles.pressed]}>
+        <Text style={text}>
+          {`${sources[0]}. ${p.reviewer}, ${p.reviewed}. `}
+          <Text style={[styles.link, { color: t.tealText }]}>{count}</Text>
+        </Text>
+      </Pressable>
       {open ? (
         <View style={styles.list}>
           {sources.map((s) => (
@@ -41,10 +40,9 @@ export function TrustLineView({ trust, stacked }: { trust: TrustLine; stacked?: 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 4 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 4 },
-  stack: { gap: 4, padding: 8 },
-  list: { gap: 2 },
-  text: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  line: { minHeight: touchTarget, justifyContent: 'center' },
   link: { fontFamily: font.uiSemibold },
+  pressed: { opacity: 0.7 },
+  list: { gap: 2, paddingTop: 4 },
 });

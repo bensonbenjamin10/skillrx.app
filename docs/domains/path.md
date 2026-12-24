@@ -328,15 +328,33 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan), `pathDone` or `dayOff` (a day the doctor set off; `readAhead` once a topic was finished on it). `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
 doctor's pace (not the daily budget); `session.recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are still to rate. Today's top-level `recall` is the same count plus `answered` (ratings given in today's recall session), whatever the session holds: Today shows recall done (a tick) when `cards` is 0 and `answered` is not, and a doctor with no topic left today still reaches due cards from it ("Do your N due cards"); null when nothing is due and nothing was rated today. Both are null while `RECALL_IN_TODAY` is off; it is **on by default** since the Recall screens exist (R1-07), and kept as a switch so recall can be taken off Today (`false`); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield for the doctor's exam, or book order). `progress`
-counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). It lists no topics: the week's list is the Path's (`GET /v1/path/plan`), and `topics`, `earlier`, `more` and `thisWeek` left the contract with the catch-up plan (R1-42; they had no reader in the app since R1-41). At every size Today's card (board TodayPhoneShortPath, R1-41) shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
+counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). The week's notes are in `thisWeek` ("This week on Today", below). `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
+
+**This week on Today (ADR-0036, R1-269; `domain/this-week.ts`).** The Path tab is gone; Today's card "This week" says what
+a doctor acts on. `Today.thisWeek`, from the same plan as the session:
+
+- `read` of `total`: the notes finished since Monday on this plan, of those and the ones laid from today to Sunday (the
+  session's own included). Monday to Sunday, as the seven days of `week`; not the plan's own weeks, which start on the
+  day the plan did. What an earlier plan read is not counted.
+- `today`: laid on today, without the session's note. `next`: the next day that holds something, however far. `rest`: the
+  days of this week after it. A day off holds nothing and is passed over.
+- `line`: "On pace. At 30 min a day you finish the book on 3 Sep 2027, about 9 months before your exit exam." Behind, it
+  opens "You are 5 topics behind the plan."; with a day set at other minutes before the finish it says "With your new
+  weeks" and no pace word; a finish after the exam is never "On pace". "The book" is said from 100 notes on the path
+  (`BOOK_FROM`); fewer are counted.
+- `weeksLine` and `weeksVersion`: the set days in words, and the version a Clear sends (sent whether or not a day is set).
+- Null while nothing is published. The app then draws the seven days alone.
+
+The app opens Plan with Rx over Today (`?plan=1`), and `/path` goes to Today with that query kept. `GET /v1/path/plan` is
+still read by Plan with Rx (its weeks) and by installed apps that have the tab.
 
 ## Your weeks (Plan with Rx, the settings: ADR-0018, R1-55)
 
 **The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
 first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
-→ the Path says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
+→ Today's week card says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
 Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); nothing changes until the doctor applies.
 
 `domain/weeks.ts` (the rules), `domain/weeks-view.ts` (the words), `service/weeks.service.ts`,
@@ -476,27 +494,26 @@ Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); 
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
-  - Rx reading the doctor's words is "What she types, read by Rx" below; the app's composer is R1-149: the Path's
+  - Rx reading the doctor's words is "What she types, read by Rx" below; the app's composer is R1-149: Today's
     "Change this ›" opens it, a preview goes straight to the preview (its `occasion` sent with later previews), a
-    missing "how long" to question 2, "which days" offers Rx's chips and "Other days", her goal opens Your goal on the
-    Path (`?goal=1`); a line Rx did not read (busy, unavailable) is kept in the box and not sent as a turn.
+    missing "how long" to question 2, "which days" offers Rx's chips and "Other days", her goal opens Your goal on
+    Today (`?goal=1`); a line Rx did not read (busy, unavailable) is kept in the box and not sent as a turn.
 - **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
-  `note` as a third line, and the card's foot (`yourWeeks.note`) with "See plans ›" while any row is cut. The Path
-  shows `yourWeeks.line` under Rx's line with its Clear (`clear`), only while the line is set; a Clear whose answer
+  `note` as a third line, and the card's foot (`yourWeeks.note`) with "See plans ›" while any row is cut. Today's week
+  card shows it (`thisWeek.weeksLine`) under Rx's line with its Clear (`clear`), only while the line is set; a Clear whose answer
   keeps the version says "Nothing was cleared." with no Undo. Every write has an Undo that sends `previous` at the
-  new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change on a row, "Set with Rx" and the Path's "Change this ›" open
+  new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change on a row, "Set with Rx" and Today's "Change this ›" open
   Plan with Rx (`/plan-with-rx`, R1-143): question 1 lays the plan's own weeks from the one today falls in; question
   2 takes the server's `variants` (each choice's line and settings); question 3 sets `first`; the preview at `final`
   is what Apply sends (`settings`, `version`). Nothing acts on an answer to an earlier body. `PLAN_CHANGED` builds the
   change afresh over the new settings (question 2 again); `WEEKS_STALE` sends her back to question 3.
-  Where a panel fits beside the page (a landscape tablet, the web), the same flow opens in a panel at the right of the
-  Path (`/path?plan=1`, with `from`/`to` or `first`); while its preview is open the rail marks the weeks in
-  `afterWeeks` "Preview" ("Would be N topics") and lists the first `moves` in the week they leave. A week ahead with
-  `set` says it in place of its titles, marked "Changed".
+  Where a panel fits beside the page (a landscape tablet, the web), the same flow opens in a panel at the right of
+  Today (`/today?plan=1`, with `from`/`to` or `first`), which is one column while it is open. The preview lists the
+  first `moves` itself, at every size (ADR-0036).
   Where the panel does not fit but the window is not a phone (an upright tablet, a narrow browser), it opens in the
-  shared sheet over the dimmed Path, its top held still from step to step (`panelPlaceFor`); a phone, upright or on its
+  shared sheet over the dimmed Today, its top held still from step to step (`panelPlaceFor`); a phone, upright or on its
   side, keeps the screen of its own.
 
 ## The preview of a change (Plan with Rx, R1-92; ADR-0018)
@@ -576,7 +593,7 @@ plan may lay today's longer day, as every reading of the plan does; the version 
 - KNOWN LIMITS:
   - A preview is laid at this moment: if she reads a topic or the day turns before Apply, the plan she gets is
     laid from then. The version guards the settings, not the reading.
-  - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
+  - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; Today's week card shows the week she is in
     after Apply.
   - Only days **off** after the end have the "already free" sentence. Moving a kept one (Mon 28 to Wed 30) or taking
     one back is said as any change with no moves ("No new topic starts on those 2 days. No topic moves, and …"),
@@ -863,7 +880,8 @@ notes, saved places, first answers to the checks).
 - **State**, one wording on every screen: `read` (finished) > `today` (the topic Today offers; only in the doctor's own
   subject) > `continue` (a saved place past the note's first block) > `new`.
 - `minutes` is the doctor's estimate for the whole note; `minutesLeft` is set for any unfinished note with a place past
-  the first block (a `today` note keeps it), from the share of blocks still ahead, never under 1.
+  the first block (a `today` note keeps it), never under 1. The share ahead is the reader's own rule (`shareAhead`,
+  ADR-0035 §6): the sections' minutes, over the blocks the doctor's depth shows.
 - `planWeek`: the week of the plan an unfinished note is laid in from today (`floor(day / 7) + 1`, the Path's week for
   it), so never a week already past; null once read and in another subject's book.
 - `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
@@ -927,7 +945,9 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 
 - **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
   `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
-  `highYield - highYieldRead`. The filter chips need nothing more from the server.
+  `highYield - highYieldRead`. `short`, `shortRead`, `shortHighYield` and `shortHighYieldRead` are the same four for
+  "Up to 15 min" (ADR-0035 §3, `isShortNote`: by the time left in a note begun, else its length). The filter needs
+  nothing more from the server.
 - **A covered chapter** (R1-215): a chapter with no live note of its own that a live note lists in `topic.alsoCovers`
   (content rule 12). A part's chapter carries `coveredBy` (the note's slug, title, chapter, part and minutes) and no
   `nearest`; Find's contents carry `coveredBy` (a slug) and no `nearest`, and `findInLibrary` lists the covering note
@@ -937,7 +957,9 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
   opening that note), never joined into a run of chapters with no note; like a run it hides under a filter. Path and
   Today are unchanged: plans are laid over notes, never over empty chapters.
 - **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, and the book's `part` and
-  `section` numbers (the inherited `sections` are the note's own headings).
+  `section` numbers (the inherited `sections` are the note's own headings), and `stoppedAt`, the section the doctor
+  stopped in while part-way through. Home's `continue` also has `progress`: each section's title, whole minutes (they
+  add up to the note's) and the share read.
 - **Metered** (`LibraryNoteRow.metered`, R1-186, for the daily-limit screens, D-89): billing's answer, per row, to
   "does the daily limit stop this note for this doctor now?". True: reading it counts against her free minutes, and
   once they are used up it opens only as far as she had read (402 `METER_LIMIT` past that, `billing.md`). False: the
@@ -1040,23 +1062,35 @@ from stored columns the same facts take under 5 ms (measured). That is the next 
 while a subject has a handful of notes. The contents are large only because every note here has twelve other names;
 the app fetches them once for each `contentsHash`.
 
-### The Library at full-book scale, the screens (R1-144, `apps/learner/src/library/book/`)
+### The Library's screens (R1-144; redrawn by ADR-0035, R1-264 and R1-265; `apps/learner/src/library/`)
 
-- **Home** (`/library`) lists the book's numbered parts with "n of m notes read" and a 4 px bar once one is read, the
-  Continue card, the Show chips (All, To read, Read, and High yield as a switch; counts on tablet and web), and Find.
-  Under a filter the parts re-count and the parts with none join one line. The filter is the URL
-  (`?show=to-read&hy=1`) and comes with the doctor into a part. On two columns the pane is "Where you stand".
-- **A part** (`/library/part/5`) is its own page on a phone and an upright tablet, and the left column on two columns
-  (with "‹ All parts" and the part's overview in the pane, or the chosen note's preview: `?note=slug`, replacing the
-  history entry; ✕ or Esc goes back to the overview). Sections head their notes; a chapter with two or more notes
-  heads them once; chapters with no note are one quiet run ("List them") whose chapters each open a chapter card with
-  the nearest note (`?at=12` opens at section 12). Sections is a drawer from the right with "You're here", Today and
-  the part switcher; past the part's head a compact head holds the tools and the filter (two fixed states, switched
-  at a line). `AppScreen` takes `scrollRef` and `onScroll` for the jump and the compact head.
+- **Panes.** `useLibraryLayout` (`packages/ui/src/libraryLayout.ts`) is the one place that says how many panes a window
+  has: one on a phone, two on an upright tablet, three on its side and on the web. One pane is `AppScreen` with `edge`
+  (rows run to the screen's edges); two and three are `PaneScreen` (each pane scrolls apart, its head stays, the island
+  floats over them all).
+- **One pane.** Home (`LibraryPhone`): Find and Saved, the note to go on with (`leadOf`: the one left open, else today's
+  on a first visit), the filter, then the parts with "2 of 118" once one is begun, else how many notes. Scrolled, the
+  note folds to a Resume bar held with the filter. A part (`/library/part/5`, `PartPhone`) is its own page; past its
+  name the bar takes the name and stays with the filter.
+- **Two and three panes** (`LibraryPanes`, both addresses): the parts, then the open part's notes. Upright, the note to go
+  on with leads over both and a row opens its note. With three, the third pane is a note, open where the doctor stopped
+  (`OpenPage`): a row shows its note there, pressed again it opens. It is a look (six blocks) and sends no reading time.
+  On `/library` the part and the note are `?part=` and `?note=`; on `/library/part/N` the part is the address. Without
+  them it starts at the part of the note to go on with, with that note lit. Changing them replaces the address in place.
+- **The filter** is All, To read or Read, with High yield and Up to 15 min (`isShortNote`) which combine with each and
+  with each other. It is the URL (`?show=to-read&hy=1&short=1`), re-counts the parts, and on one pane hides those left
+  with none; a filter with nothing in it says why and offers the one way back (`empty.ts`).
+- **A part's list** (`part.ts`): sections head their notes; chapters with no note are one quiet run ("List them") whose
+  chapters each open a chapter card with the nearest note. A row leads with the topic, the rest of the title under it
+  (`titleParts`), or where she stopped, or her checks. Sections is a drawer on one pane, a card beside the parts, with
+  "You're here", Today and the part switcher; `?at=12` opens at section 12. A part opens again where it was left,
+  kept as a share of its section (`place.ts`) so it stands when a turn changes the rows' heights, and through a Find.
+- **At the daily limit** the rows carry the time notes open again, a part has the panel over its filter, and the open
+  page keeps its name and sections and never the text. Until the meter has answered, neither the list nor the open page draws.
 - **Find** runs `findInLibrary` on the device over the contents, kept per subject for the run and fetched again only
   when Home's `contentsHash` moves; the states are read when the page opens. Groups of three with "Show all" when
   words reach several parts; Enter opens the first result. "Inside the notes" is the first three hits of Search
-  (`POST /v1/search`, scope notes, 350 ms after the last key; offline says it needs a connection). Inside a part the
+  (`POST /v1/search`, scope notes, 350 ms after the last key; offline says it needs a connection). On one pane a part's
   magnifier finds in that part, with "Search all of Harrison's" handing the words to Home (`?q=`). "See all" and
   "Ask Rx about …" hand the words to the Search results screen once it is built (src/search, next).
 - Every number is the server's; the app only filters and groups what it was sent.
@@ -1103,40 +1137,38 @@ and when they finish.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
 - Search is the island's fifth button (ADR-0032): after a divider, a magnifier labelled "Search", never current; it
   opens Search (which has no island) and "g" then "s" does the same on the web, at every width (a narrow browser window
-  has no Search button but keeps the key, as it keeps the tabs'). The phone's bar keeps four tabs. Held
-  upright on a tablet, Today's week and path sit side by side, as tall as each other (ADR-0033, `todayPair` in the
-  layout seam). While Today loads, the shapes of the whole page stand in the page's own grid at the cards' usual
-  heights (premium pass SH9, `TodayLoading`): the session in ink, the week and the path as white cards, so nothing
+  has no Search button but keeps the key, as it keeps the tabs'). On a phone Search is the
+  bar's third tab (ADR-0036; `src/search/useSearchTab.tsx`): no back arrow, the field waits for a tap, the bar hides while
+  the keyboard is up, and Android's Back goes to Today, or to the Library when Find opened it. While Today loads, the shapes of the whole page stand in the page's own grid at the cards' usual
+  heights (premium pass SH9, `TodayLoading`): the session in ink, the week as a white card, so little
   jumps when it fills (a day off or a book with nothing published still moves, as the loader cannot know).
-- Motion on Today and the Path (premium pass SH3, R1-255 part 1): a progress bar fills from where it was in 400 ms
+- Motion on Today and the Library (premium pass SH3, R1-255 part 1): a progress bar fills from where it was in 400 ms
   (never from zero: on arrival it is simply there); when today turns read while the week is on screen, today's dot
   pulses once (600 ms) and its tick comes in. With reduced motion both are the end state at once.
-- Today's path card (premium pass R1-252/253, ADR-0032/0033 boards): the path's one finish date, the same as the
-  Path's (`Today.finishBy`, "On track to finish Tue 18 May 2027", "At this pace you finish …" when behind, "You finish …, after your exam" past the exam; the first
-  mock is no longer named), and while there is a session the first topic laid after today with its day
-  (`Today.later`, "Next, tomorrow" / "Next, on Monday"). The week marks the days before the path began
+- Today's week card: "This week on Today" above. With every note read it keeps the seven days and offers the Library; set
+  days are then seen and cleared in Me → Your weeks only (board StAll). The week marks the days before the path began
   (`week.days[].before`): no ring, a short dash, and "Your path began on Friday." under it ("begins today" on its first day, "Your new path began …" when she read
   before a goal switch laid it). The
-  countdown's number is in Inter with digits of one width, its word in the display face; the streak reads "N days in a row".
-- `/today` is home: header with the countdown, the session card, the week and the path (the short "Your path" card with its door to the Path tab, at every size: board TodayPhoneShortPath; its line breaks only at the dot, never inside "first mock Wed 30 Sep") (phone stacked with a bottom
+  countdown's number is in Inter with digits of one width, its word in the display face; the streak is sent and not drawn (ADR-0036).
+- `/today` is home: header with the countdown, the session card, the week card (phone stacked with a bottom
   bar; tablet and web the floating tab island below the page, two columns only when wider than tall; ADR-0013). On the
-  web at every width: "Skip to content" first, then the tabs, the shortcuts g then t, p, l, m, and the focus moving to
+  web at every width: "Skip to content" first, then the tabs, the shortcuts g then t, l, m, s, and the focus moving to
   the page when a tab opens. The shortcuts have a switch, "Keyboard shortcuts" in Me (on by default, kept on the
   browser, also after signing out; off, no keys are read), and while they are on each island tab shows its keys in a
   tip (after half a second under a mouse, at once from the keyboard; board WebIslandKeys) and a screen reader hears
   them as the tab's description; from 600 wide the island, held at the foot of the page's scroller, and in a window under
   520 tall ending the page instead; from 1200 wide one shell 1200 wide (ADR-0017). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder", on the web the "Keyboard shortcuts" switch, and sign out.
-  From tablet width the three tabs share one head (`src/nav/TabHead.tsx`): the title block starts at the page's top,
-  the stage chip sits at the same height on Today and Path, and the first card starts at the same height on
-  Today, Path and the Library, with the offline strip too, so nothing moves when the doctor changes tab. Two limits:
+  From tablet width the tabs share one head (`src/nav/TabHead.tsx`): the title block starts at the page's top,
+  the stage chip sits at the same height on Today and the Library, and the first card starts at the same height on
+  Today and the Library, with the offline strip too, so nothing moves when the doctor changes tab. Two limits:
   a line that wraps makes that tab's head taller (Today's countdown line wraps between 600 and about 760 wide with
-  the longer exam names, a long exam name wraps on the Path; the chip keeps its place), and Today's failure and
+  the longer exam names; the chip keeps its place), and Today's failure and
   "goal needs an update" cards have no head.
   On the web the pane beside the list (`AppScreen` `aside`) is never taller than the room it has once it sticks at
   the page's top. In a window too short for the Library's preview, the preview gives way in its middle (sections,
   reviewer and Rx's line scroll by themselves, fading at the cut, a named keyboard stop) and keeps its button in
-  view; the Path's parts card scrolls as a whole. With the page at its top in a window under about 610 tall, the
+  view. With the page at its top in a window under about 610 tall, the
   preview's bottom edge sits under the island's fade until the page scrolls (design pass on PR 61, W4: left as it
   is, because a pane whose height follows the scroll trembled and lost its place across tabs).
 - `/library` (boards Library*, `src/library/*`): the Library tab. Header ("Harrison's 21e · your General Medicine
@@ -1155,23 +1187,9 @@ and when they finish.
   meanwhile is remembered for this run of the app (`useMeanwhileSubject`), so the tab returns to it, with "Back to
   your subject" under the header. State cards are at most 560 wide, centred (`STATE_PANEL_WIDTH`). It loads again on
   focus, on pull to refresh and when the network returns.
-- `/path` (boards Path*, `src/path/*`): the Path tab. Header "Your path" with the stage chip (opens the switch, as on
-  Today) and "Exit exam, May 2027 · 154 days to go"; the progress card ("2 of 5 topics read", a bar, "On pace" or a
-  quiet "Catching up", Rx's line); then the rail of weeks: past weeks with what was read ("2 read · titles", or
-  "Nothing read"), this week marked "You are here" with its notes as rows that open them (the Library's marks and
-  words), the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
-  mock as a milestone. Past weeks older than the last two fold into "Weeks 1–4" with Show, which stays as their
-  heading with Hide once open; topics read on an earlier plan lead the rail as "Before this plan". Two columns (a
-  tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the progress
-  card and the rail both keep to the upright column's width (760) at the page's left edge, under a full-width title
-  row. A week behind with nothing read is a small grey dot on the rail, never the ring of a week to come. States: loading shapes that stand exactly where
-  the cards land (the progress card's in the head, the parts' beside the rail); a strip over the last plan when offline or when
-  a reload failed ("Couldn't refresh. Showing your last plan."); "Couldn't load your path" with Try again; "No path yet" with "Set
-  my goal" (a goal that can no longer be planned: opens the switch); "Your notes are on the way" with "Open the
-  Library" (nothing published for the subject yet); and "All 5 notes read" over the weeks the doctor read in. It loads
-  again on focus, on pull to refresh and when the network returns (`useTabLoad`, shared by the three tabs).
-- The tabs (Today, Path, Library; `AppNav`): in the apps a tab replaces the page it leaves with no slide
-  (`app/_layout.tsx`), so tabs do not pile up behind Back; Android's Back on the Path or the Library goes to Today. On the web
+- `/path`: the Path tab's old address. It goes to Today, with Plan with Rx's query kept (ADR-0036).
+- The tabs (Today, Library, a phone's Search; `AppNav`): in the apps a tab replaces the page it leaves, and any behind it,
+  with no slide (`app/_layout.tsx`, `src/nav/tabMove.ts`), so tabs do not pile up behind Back; Android's Back on the Library goes to Today. On the web
   each tab is a real link, the current one `aria-current="page"`. Opening a tab adds to the browser's history, so
   Back returns to the page before; clicking a tab that is already behind the page goes back to it
   (`src/nav/useTabLink.ts`), so no tab is mounted twice, and a second Back then leaves that page as it would have

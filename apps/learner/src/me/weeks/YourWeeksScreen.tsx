@@ -29,7 +29,7 @@ export function YourWeeksScreen() {
   const write = useWeeksWrite(take);
   // Back from Plan with Rx after Apply: the new rows at once, and "Your weeks are changed." with Undo.
   const offer = write.offer;
-  // Back from anywhere else (Plan with Rx's panel beside the Path applies there, review M2): read the weeks again, quietly.
+  // Back from anywhere else (Plan with Rx's panel beside Today applies there, review M2): read the weeks again, quietly.
   const seen = useRef(false);
   useFocusEffect(
     useCallback(() => {

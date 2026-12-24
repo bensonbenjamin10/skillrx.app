@@ -12,8 +12,8 @@ describe('layout seam', () => {
     expect(layoutFor(390, 'reader')).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0 });
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
-    expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
-    expect(layoutFor(1440, 'reader').contentWidth).toBe(680);
+    expect(layoutFor(1194, 'reader').contentWidth).toBe(672);
+    expect(layoutFor(1440, 'reader').contentWidth).toBe(672);
   });
   it('never exceeds the window in a narrow split view', () => {
     expect(layoutFor(620, 'feed').contentWidth).toBe(620 - 64);
@@ -35,16 +35,11 @@ describe('app frame (Today)', () => {
     const { appLayoutFor } = await import('./layout');
     expect(appLayoutFor(390)).toMatchObject({ nav: 'bar', gutter: 16, top: 12, contentWidth: 358, columns: 1, navPinned: true });
   });
-  it('Today pairs its week and path upright on a tablet, and nowhere else (ADR-0033)', async () => {
-    const { appLayoutFor } = await import('./layout');
-    expect([[744, 1133], [834, 1194], [1024, 1366]].map(([w, h]) => appLayoutFor(w!, h!, false).todayPair)).toEqual([true, true, true]);
-    expect([[375, 812], [600, 960], [1194, 834], [390, 0]].map(([w, h]) => appLayoutFor(w!, h!, false).todayPair)).toEqual([false, false, false, false]);
-  });
   it('tablet: the floating island in both orientations; two columns only wider than tall (ADR-0013, TodayIsland*)', async () => {
     const { appLayoutFor } = await import('./layout');
     expect(appLayoutFor(1194, 834, false)).toMatchObject({ nav: 'island', top: 40, contentWidth: 1114, columns: 2, navPinned: true });
     expect(appLayoutFor(1024, 768, false)).toMatchObject({ nav: 'island', columns: 2 });
-    expect(appLayoutFor(834, 1194, false)).toMatchObject({ nav: 'island', contentWidth: 754, columns: 1, todayPair: true });
+    expect(appLayoutFor(834, 1194, false)).toMatchObject({ nav: 'island', contentWidth: 754, columns: 1 });
     expect(appLayoutFor(744, 1133, false)).toMatchObject({ nav: 'island', contentWidth: 664, columns: 1 });
     expect(appLayoutFor(1024, 1366, false)).toMatchObject({ nav: 'island', contentWidth: 760, columns: 1 });
   });

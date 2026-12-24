@@ -28,6 +28,11 @@ describe('My marks: ink rows as crops of the page (R1-178, D-88, boards MarksInk
     expect(pageText({ ...TABLET, device: 'tablet', width: 520 }, 'b-a', phoneColumn)).toMatchObject({ size: 18, line: 29 });
   });
 
+  it('takes the sizes of the typography version she wrote in (R1-266)', () => {
+    expect(pageText({ ...TABLET, layout: 2 }, 'b-a', phoneColumn)).toMatchObject({ size: 20, line: 32 });
+    expect(pageText({ ...TABLET, layout: 2, device: 'phone', width: 350 }, 'b-a', phoneColumn)).toMatchObject({ size: 18, line: 28 });
+  });
+
   it('shows the part of the lines her ink is on, at the board’s scale, faded where words are cut (review H1)', () => {
     // A 600 page in a row showing 445 of it: ink at the line's start shows from 0, cut at the right.
     expect(cropX({ minX: 20, maxX: 200 }, 600, 445, 23)).toEqual({ x0: 0, fadeLeft: false, fadeRight: true });

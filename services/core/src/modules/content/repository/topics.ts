@@ -12,6 +12,10 @@ export interface NoteFacts {
   blocks: number;
   blockIndex: number | null;
   checks: Array<{ id: string; correct: string }>;
+  /** The segments the note serves; its sections (level-1 headings) and the blocks only some segments see, by index. */
+  segments: string[];
+  sections: Array<{ index: number; title: string; minutes: number | null }>;
+  narrowed: Array<{ index: number; segments: string[] }>;
 }
 
 /** One saved thing asked about: a section by its level-1 heading's block id ('' is the note's opening) or a question by its id. */

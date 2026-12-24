@@ -78,7 +78,7 @@ export class AnswerKeyService {
 
   /**
    * For live notes a doctor has touched (learning's reading states): each note's length in blocks, where the asked
-   * block sits in it, and the answers to its quick checks. One query, no document read; a note that is not live is
+   * block sits in it, its sections and which segments see which blocks, and the answers to its quick checks. One query, no document read; a note that is not live is
    * left out.
    */
   noteFacts(asks: ReadonlyArray<{ slug: string; blockId: string | null }>): Promise<NoteFacts[]> {

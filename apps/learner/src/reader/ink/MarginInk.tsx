@@ -26,7 +26,7 @@ const TAB_OUT = 16;
  * block's ROW (`rows`: where its margin notes are measured from and where the pen measures a margin stroke). Beside it,
  * her margin notes at their distance from the column edge and the block's top, where the margin has room for them; the
  * rest folded into a tab at the paragraph's edge (phones always). The block a margin stroke is being written beside
- * shows a thin teal line at its edge (the margins' rules are the pen surface's, `MarginRules`). A block opened with "Edit
+ * shows a thin teal line at its edge. A block opened with "Edit
  * with the pen" shows all its notes in place while the tools are out (review M1). On the web, a note in place says
  * "Written on your tablet" under the pointer or the keyboard's focus. It takes no touch but the tab's and the web's
  * hover over the margin.

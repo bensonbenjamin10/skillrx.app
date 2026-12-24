@@ -25,12 +25,12 @@ export function useLibraryHome(subject: string | null) {
   );
 }
 
-/** One part: its sections, every chapter and its notes (the list is windowed on the device); `metered` kept as Home's. */
-export function useLibraryPart(subject: string | null, number: number) {
+/** One part: its sections, every chapter and its notes; `metered` kept as Home's. `number` null: not known yet (Home names it), so it waits. */
+export function useLibraryPart(subject: string | null, number: number | null) {
   const s = subject ?? LIBRARY_OWN_SUBJECT;
   return useTabLoad<LibraryPart | null>(
     `library-part:${s}:${number}`,
-    async (client) => (await client.path.libraryPart({ subject: s, number: String(number) })).part,
+    async (client) => (number === null ? new Promise<never>(() => undefined) : (await client.path.libraryPart({ subject: s, number: String(number) })).part),
     (part, who) => keepMetered(who, partRows(part)),
   );
 }

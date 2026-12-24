@@ -5,7 +5,7 @@
 3. Only then is it coded. The build is checked against the frames on all three surfaces.
 4. Every screen has loading, empty, error-with-retry and offline states, and exit guards where work can be lost.
 5. The note reader is the most important screen: full viewport, a comfortable line length, margin marks,
-   in-note questions, side panels for explanations and cards on tablet and web, position synced across devices.
+   in-note questions, a margin for explanations and mnemonics on tablet and web, position synced across devices.
 6. **Moving between screens is seamless.** A step never blanks, never reloads the page, and never passes through a
    screen the doctor didn't ask for (such as Welcome after sign-in). The next screen opens with its data already loaded
    where the app knows it, or with its own skeleton; buttons show progress in place ("Checking…", "Starting…") instead

@@ -15,23 +15,25 @@ interface Props {
   onSection: (n: number) => void;
   onPart: (n: number) => void;
   anchor?: RefObject<ComponentRef<typeof View> | null>;
+  /** Beside the parts: a card under its button, over the notes. On one pane, a drawer from the right. */
+  card: boolean;
 }
 
 /** Wide enough for two-line section names; a strip of the page always shows beside it. */
 const DRAWER_MAX = 420;
 const PAGE_STRIP = 50;
+const DRAWER_CARD = 360;
 
 /**
  * Sections, from the right (boards LibSectionsPhone, LibSectionsPortrait, LibPartSwitchPhone; rules 3 and 7, like the
  * reader's Contents upright): the part's sections with their counts and chapters, "You're here" and "Today"; its head
  * is the part switcher ("PART 5 OF 20"), which lists every part with how much of it is read. A part with no sections
- * opens on the parts. On two columns it is a card under its button, over the list, and the pane stays in view
- * (board LibSectionsTablet).
+ * opens on the parts. Beside the parts it is a card under its button, over the notes (board LibSectionsTablet).
  */
-export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, anchor }: Props) {
+export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, anchor, card }: Props) {
   const l = useAppLayout();
-  const two = l.columns === 2;
-  const width = two ? Math.min(DRAWER_MAX, (l.contentWidth - space.xxl) / 2) : Math.min(DRAWER_MAX, l.contentWidth + 2 * l.gutter - PAGE_STRIP);
+  const two = card;
+  const width = two ? DRAWER_CARD : Math.min(DRAWER_MAX, l.contentWidth + 2 * l.gutter - PAGE_STRIP);
   const [switching, setSwitching] = useState(part.sections.length === 0);
   const heading = useRef<ComponentRef<typeof Pressable>>(null);
   const list = useRef<ComponentRef<typeof ScrollView>>(null);

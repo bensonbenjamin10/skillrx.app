@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * Plan with Rx, said (board PlanSayPhone): the step before the questions when she opens it from the Path. What Rx read
+ * Plan with Rx, said (board PlanSayPhone): the step before the questions when she opens it from Today. What Rx read
  * moves her on by itself: a change to the preview (`kind: preview`, or a chip she taps), a missing "how long" to
  * question 2 on the days she named. "Other days" and "Answer 3 questions instead" open question 1.
  */

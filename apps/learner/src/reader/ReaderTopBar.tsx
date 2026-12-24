@@ -1,32 +1,42 @@
-import { font, space, touchTarget, type } from '@skillrx/tokens';
-import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
+import { font, touchTarget, type } from '@skillrx/tokens';
+import { READER_BAR, useFontScale, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
+import { useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { ClockGlyph } from '../meter/ClockGlyph';
-import { barSlot } from '../meter/limitView';
+import { BackChevron } from '../library/book/BackChevron';
+import { PenGlyph } from './ink/pen/PenGlyph';
 import { HeadphonesIcon } from './listen/HeadphonesIcon';
 import { useReaderTheme } from './theme';
 
 const WEB = Platform.OS === 'web';
+const STACK_PAD = { left: 2, right: 6 } as const;
+/** The widest a character of the second line runs, on average (Inter at 13). */
+const SUB_CHAR = 6.4;
+/** How wide the pen's tools are in the bar (`PenToolbar`): nine buttons of 44, two rules of 17, and Done. */
+const PEN_TOOLS = 504;
 
 interface Props {
+  /** Where she is (`barWords`): the note's name as it opens, the section's once she reads. */
   title: string;
-  minutesLeft: number;
-  /** At the limit (rule 9, D-89): "Back at 4 am" with a clock takes the slot instead of the note's time. Null: not at it. */
+  /** Under it (beside it on tablet and web): "7 min left", "2 min here, 6 in the note". */
+  sub: string;
+  /** Said instead on a phone with no room for all of `sub`: "6 min left". */
+  short: string;
+  /** At the limit (rule 9, D-89): "Back at 4 am" takes the minutes' place. Null: not at it. */
   backAt?: string | null;
-  /** 0–1: how far through the note's blocks. */
-  progress: number;
   onClose: () => void;
   onTheme: () => void;
   /**
-   * Listen (boards Listen*, D-50): lit while listening, when the time slot reads "Listening" ("Paused" while Ask Rx, a
+   * Listen (boards Listen*, D-50): lit while listening, when the second line reads "Listening" ("Paused" while Ask Rx, a
    * call or a check holds the voice). Absent: no button.
    */
   listen?: { on: boolean; paused: boolean; onPress: () => void };
+  /** A tablet's pen (board ReaderSide): its button, or while it is out its tools, in the place of every button but back. Absent: no button. */
+  pen?: { open: () => void; tools: ReactNode };
 }
 
 /**
- * What the Contents button says of itself: where it opens the drawer, that it opens one and whether it is open; where
- * it shows and hides the list beside the note, whether the list is showing (it is lit then).
+ * What the Contents button says of itself: where it opens the drawer or the sheet, that it opens one and whether it is
+ * open; where it shows and hides the list beside the note, whether the list is showing (it is lit then).
  */
 function contentsState(c: ReaderContentsValue) {
   if (c.kind === 'drawer') return { 'aria-expanded': c.expanded, ...(WEB ? { 'aria-haspopup': 'dialog' as const } : null) };
@@ -34,63 +44,37 @@ function contentsState(c: ReaderContentsValue) {
 }
 
 /**
- * The time slot (`barSlot`): "14 min left" in tabular figures in a fixed 76, so the title never re-truncates as the
- * minutes change (A21); at the limit "Back at 4 am" and its clock in one fixed width ("Back at 12:30 am" at caption
- * size), so the title and the progress line never change with its words (review L5). It is set once, as the limit arrives.
+ * The reader's top bar (boards ReaderPhoneBar, ReaderPhoneUp, ReaderUprightBar, ReaderWeb; ADR-0035 §4), one bar on every
+ * size: back, where she is and the minutes ahead, then Listen, Contents and Aa. On a phone the minutes stand under the
+ * name; on tablet and web both are on one line that starts at the reading column (from the layout seam). `ReaderScreen`
+ * takes it away as she reads down and draws the section line at its foot. Listen starts from the block in view; while
+ * listening it is lit and the second line reads "Listening" (or "Paused"). On a tablet the pen's button comes first, and
+ * its tools take the buttons' place while it is out (board ReaderSidePen).
  */
-/**
- * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
- * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
- * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot holds the note's time; free reading
- * is the banner's (A22), except at the limit, where it reads "Back at 4 am" with a clock (R1-179, rule 9). It never tucks away: close and Aa stay one tap away while reading. Board ReaderBarSizes:
- * the buttons run Listen · Contents · Aa, and the title column stops 12 short of them (the layout seam keeps room for
- * all three); on the phone the time moves to the end of the progress line, so the title keeps the whole first line.
- * Listen starts from the block in view; while listening it is lit and the slot reads "Listening" (or "Paused").
- */
-export function ReaderTopBar({ title, minutesLeft, backAt, progress, onClose, onTheme, listen }: Props) {
+export function ReaderTopBar({ title, sub, short, backAt, onClose, onTheme, listen, pen }: Props) {
   const t = useReaderTheme();
   const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
-  // The one Contents button, beside Aa (board ReaderLayout, rule 4): it shows and hides the list, or opens it as a drawer.
   const contents = useReaderContents();
-  const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
-  // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
+  // The words follow the note's column, and move with it when a panel opens or closes (the reader's one movement).
   const left = useReaderMoved(barLeft);
   const width = useReaderMoved(barWidth);
-  const s = barSlot({ listening: !!listen?.on, paused: !!listen?.paused, backAt: backAt ?? null, minutesLeft });
-  const slot = s.clock ? (
-    <View style={[styles.back, { width: s.width }]}>
-      <ClockGlyph color={t.muted} />
-      <Text numberOfLines={1} style={[styles.meta, styles.backText, { color: t.muted }]}>{s.text}</Text>
-    </View>
-  ) : (
-    <Text numberOfLines={1} style={[styles.meta, { width: s.width, color: s.lit ? t.tealText : t.muted }, s.lit && styles.listening]}>{s.text}</Text>
-  );
-  const track = <View style={[styles.track, phone ? styles.flex : null, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>;
-  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width };
-  return (
-    <View
-      style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
-      accessibilityLabel={backAt ? `${title}, ${backAt}` : `${title}, about ${minutesLeft} minutes left`}
-    >
-      <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
-        <Text style={[styles.x, { color: t.ink }]}>✕</Text>
-      </Pressable>
-      <Animated.View style={[styles.where, column]}>
-        <View style={styles.line}>
-          <Text numberOfLines={1} style={[styles.title, { color: t.secondary }]}>{title}</Text>
-          {phone ? null : slot}
-        </View>
-        {phone ? (
-          <View style={styles.progressLine}>
-            {track}
-            {slot}
-          </View>
-        ) : (
-          track
-        )}
-      </Animated.View>
-      {phone ? null : <View style={styles.flex} />}
+  const voice = listen?.on ? (listen.paused ? 'Paused' : 'Listening') : null;
+  // Cut short, the longer words would lose the note's own number: the last thing in them.
+  const [room, setRoom] = useState(0);
+  const scale = useFontScale();
+  const tight = phone && room > 0 && sub.length * SUB_CHAR * scale > room;
+  const line = voice ?? backAt ?? (tight ? short : sub);
+  const tools = pen?.tools;
+  // With the tools in the bar the name has what is left of it: they never run into each other.
+  const column = phone ? styles.stack : [styles.column, tools ? { left, right: PEN_TOOLS + READER_BAR.pad } : { left, width }];
+  const buttons = (
+    <>
+      {pen ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Pen" accessibilityHint="Write on the note" onPress={pen.open} style={styles.icon}>
+          <PenGlyph kind="pen" colour={t.ink} />
+        </Pressable>
+      ) : null}
       {listen ? (
         <Pressable accessibilityRole="button" accessibilityLabel={listen.on ? 'Stop listening' : 'Listen from this section'} {...(WEB ? { 'aria-pressed': listen.on } : { accessibilityState: { selected: listen.on } })} onPress={listen.onPress} style={styles.icon}>
           <View style={[styles.lit, listen.on ? { backgroundColor: t.tealTint } : null]}>
@@ -102,39 +86,46 @@ export function ReaderTopBar({ title, minutesLeft, backAt, progress, onClose, on
         <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" {...contentsState(contents)} onPress={contents.open} style={styles.icon}>
           <View style={[styles.lit, contents.kind === 'toggle' && contents.expanded ? { backgroundColor: t.tealTint } : null]}>
             <View style={styles.list}>
-              {[16, 16, 11].map((w, i) => (
-                <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
+              {[17, 17, 11].map((w, i) => (
+                <View key={i} style={[styles.listBar, { width: w, backgroundColor: contents.kind === 'toggle' && contents.expanded ? t.tealText : t.ink }]} />
               ))}
             </View>
           </View>
         </Pressable>
       ) : null}
-      <Pressable accessibilityRole="button" accessibilityLabel="Reading theme" onPress={onTheme} style={styles.icon}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Text and theme" onPress={onTheme} style={styles.icon}>
         <Text style={[styles.aa, { color: t.ink }]}>Aa</Text>
       </Pressable>
+    </>
+  );
+  return (
+    <View style={[styles.bar, phone ? styles.barPhone : styles.barWide]} accessibilityLabel={`${title}, ${line}`}>
+      <BackChevron onPress={onClose} label="Back" tint={t.ink} />
+      <Animated.View style={column} onLayout={phone ? (e) => setRoom(e.nativeEvent.layout.width - STACK_PAD.left - STACK_PAD.right) : undefined}>
+        <Text numberOfLines={1} style={[styles.title, { color: t.ink }]}>{title}</Text>
+        {tools ? null : <Text numberOfLines={1} style={[phone ? styles.sub : styles.beside, { color: voice ? t.tealText : t.muted }, voice ? styles.lively : null]}>{line}</Text>}
+      </Animated.View>
+      {phone ? null : <View style={styles.flex} />}
+      {tools ?? buttons}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1 },
-  barPhone: { paddingTop: 4, paddingBottom: 8, paddingHorizontal: 8 },
-  barWide: { height: 64, paddingHorizontal: READER_BAR.pad, gap: READER_BAR.gap },
+  bar: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  barPhone: { paddingBottom: 4, paddingHorizontal: 8 },
+  barWide: { paddingHorizontal: READER_BAR.pad, gap: READER_BAR.gap },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  x: { fontFamily: font.ui, fontSize: type.lead.size },
-  aa: { fontFamily: font.heading, fontSize: type.body.size },
-  where: { flex: 1, gap: 6 },
-  line: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  // The phone's second line (board ReaderBarSizes): the progress line, then the time at its end; the title keeps line one.
-  progressLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+  aa: { fontFamily: font.heading, fontSize: type.lead.size },
+  stack: { flex: 1, minWidth: 0, paddingLeft: STACK_PAD.left, paddingRight: STACK_PAD.right },
+  column: { position: 'absolute', top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 14, paddingRight: 8 },
+  title: { flexShrink: 1, minWidth: 0, fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line - 1 },
+  // The minutes keep their width and the name gives way: a long section title never pushes them under the buttons.
+  sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, fontVariant: ['tabular-nums'] },
+  beside: { flexShrink: 0, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, fontVariant: ['tabular-nums'] },
+  lively: { fontFamily: font.uiSemibold },
   flex: { flex: 1 },
-  meta: { textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
-  listening: { fontFamily: font.uiSemibold },
-  back: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space.xs },
-  backText: { width: 'auto', flexShrink: 1 },
-  track: { height: 3, borderRadius: 2 },
-  // Lit while the list is showing beside the note: a 36 disc inside the 44 target.
+  // Lit while the list is showing beside the note, or the voice is on: a 36 disc inside the 44 target.
   lit: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   list: { gap: 4, alignItems: 'flex-start' },
   listBar: { height: 2, borderRadius: 1 },

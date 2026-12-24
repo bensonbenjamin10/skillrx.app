@@ -1,51 +1,53 @@
 import type { OptionKey, Span } from '@skillrx/contracts';
-import { font, radius, type } from '@skillrx/tokens';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import { spaceKey } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Tick } from '../library/book/Tick';
 import { Rich } from './blocks/Rich';
+import { optionSaid } from './options';
+import { useGrown } from './textSize';
 import { useReaderTheme } from './theme';
 
 /** idle: not yet answered; picked: chosen, waiting for Sure/Guessing; then, after the server's verdict, how it fared. */
 export type OptionState = 'idle' | 'picked' | 'wrongPick' | 'rightPick' | 'answer' | 'other';
 
 /**
- * One answer option (boards "Warm-up", "Taster", "Reader, tablet"): a lettered row ("A. Lymphoma"), the same in the
- * warm-up and a note's quick check (round 2, A19); `half` sets two to a row when every option is short. After the
- * verdict: the doctor's wrong pick in red ("your pick"), the answer in teal (✓), the rest quiet.
+ * One answer option (boards ReaderPhonePick, ReaderPhoneAnswered): its letter, then its words, on a row under a line. The
+ * one picked is tinted, with a dot; after the verdict the right one is tinted, with a tick, and a wrong pick says "Your
+ * answer" in amber (amber means traps and misses).
  */
-export function OptionRow({ k, text, state, onPress, half }: { k: OptionKey; text: readonly Span[]; state: OptionState; onPress?: () => void; half?: boolean }) {
+export function OptionRow({ k, text, state, onPress, pad }: { k: OptionKey; text: readonly Span[]; state: OptionState; onPress?: () => void; pad: number }) {
   const t = useReaderTheme();
-  const answered = state === 'wrongPick' || state === 'rightPick' || state === 'answer' || state === 'other';
-  const box =
-    state === 'picked' ? { borderColor: t.teal, borderWidth: 2, backgroundColor: t.tealTint }
-    : state === 'wrongPick' ? { borderColor: t.danger, borderWidth: 2, backgroundColor: t.dangerTint }
-    : state === 'rightPick' || state === 'answer' ? { borderColor: t.teal, borderWidth: 2, backgroundColor: t.tealTint }
-    : { borderColor: answered ? t.border : t.control, borderWidth: 1, backgroundColor: t.surface };
-  const strong = state === 'rightPick' || state === 'answer' || state === 'picked';
+  const grow = useGrown();
+  const closed = !onPress || (state !== 'idle' && state !== 'picked');
+  const lit = state === 'picked' || state === 'rightPick' || state === 'answer';
   // The doctor's pick stays the checked radio after the verdict, so a screen reader still says which one they chose.
   const checked = state === 'picked' || state === 'wrongPick' || state === 'rightPick';
-  const suffix = state === 'wrongPick' ? ' · your pick' : state === 'rightPick' ? ' · your pick ✓' : state === 'answer' ? ' ✓' : '';
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked, disabled: answered || !onPress }}
+      accessibilityLabel={optionSaid(k, text, state)}
+      accessibilityState={{ checked, disabled: closed }}
       aria-checked={checked}
-      disabled={answered || !onPress}
+      disabled={closed}
       onPress={onPress}
-      {...spaceKey(answered ? null : onPress)}
-      style={({ pressed }) => [styles.row, half && styles.half, box, pressed && styles.pressed]}
+      {...spaceKey(closed ? null : onPress)}
+      style={({ pressed }) => [styles.row, { paddingHorizontal: pad, borderTopColor: t.tealRule }, (lit || pressed) && { backgroundColor: t.pick }]}
     >
-      <Rich spans={[{ text: `${k}. ` }, ...text]} style={[styles.text, { color: t.ink }, strong && styles.strong]}>
-        {suffix ? <Text>{suffix}</Text> : null}
-      </Rich>
+      <Text style={grow([styles.letter, { color: t.tealText }])}>{k}</Text>
+      <Rich spans={text} style={[styles.text, { color: t.ink }, lit && styles.strong]} />
+      {state === 'picked' ? <View style={[styles.dot, { backgroundColor: t.tealText }]} /> : null}
+      {state === 'rightPick' || state === 'answer' ? <Tick tint={t.tealText} /> : null}
+      {state === 'wrongPick' ? <Text style={grow([styles.yours, { color: t.amberText }])}>Your answer</Text> : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: 48, borderRadius: radius.md, paddingVertical: 11, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  half: { flexBasis: '47%', flexGrow: 1 },
-  pressed: { opacity: 0.85 },
-  text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  row: { minHeight: touchTarget + 2, borderTopWidth: 1, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  letter: { alignSelf: 'flex-start', minWidth: 16, fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line },
+  text: { flex: 1, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   strong: { fontFamily: font.uiSemibold },
+  dot: { width: 12, height: 12, borderRadius: 6 },
+  yours: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

@@ -21,12 +21,12 @@ const REST = { line: 'This part isn’t recorded yet. The note itself still read
  */
 export function ListenNotice({ phase, rest, onRetry, onClose }: { phase: ListenPhase; rest: boolean; onRetry: () => void; onClose: () => void }) {
   const t = useReaderTheme();
-  const { layoutClass, contentWidth } = useReaderLayout();
+  const { layoutClass, contentWidth, marginLeft } = useReaderLayout();
   const words = phase === 'notReady' && rest ? REST : WORDS[phase];
   if (!words) return null;
   const wide = layoutClass !== 'phone';
   return (
-    <View style={[styles.slot, wide ? { alignItems: 'center' } : null]}>
+    <View style={[styles.slot, wide ? { alignItems: 'flex-start', paddingHorizontal: 0, marginLeft } : null]}>
       <View accessibilityRole="alert" style={[styles.strip, { backgroundColor: t.amberTint, borderColor: t.amberLine }, wide ? { width: contentWidth } : null]}>
         <Text style={[styles.line, { color: t.amberText }]}>{words.line}</Text>
         {words.retry ? (

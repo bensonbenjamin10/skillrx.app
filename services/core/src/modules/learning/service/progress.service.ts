@@ -31,7 +31,7 @@ export class ProgressService {
   ) {}
 
   /**
-   * The doctor reached the end of a live note and tapped Finish. The first finish is kept; a repeat returns it. A first
+   * The doctor reached the end of a live note (the app finishes it there, or she asks). The first finish is kept; a repeat returns it. A first
    * finish needs proof of reading: the doctor's saved place must be at the end of the note (domain/reading.ts), or their
    * listen place at the end of the live version (R1-25 P5: listening to the end counts as reading; ListenPlaceService.ended),
    * else TOPIC_NOT_READ.

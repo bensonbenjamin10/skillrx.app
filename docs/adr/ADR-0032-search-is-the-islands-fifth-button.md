@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (Benson, 20 Dec 2026, 8:32 pm IST: shell boards SH5, SH6 and SH8 of the premium pass, approved
   after a separate design review, a separate product review and a fresh review that passed)
+- **Superseded in part:** §2 and §5 on phones (Search is a tab there) and the "p" shortcut by [ADR-0036](ADR-0036-the-week-lives-on-today-and-the-path-tab-goes.md), 24 Dec 2026.
 - **Date:** 2026-12-20
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Supersedes:** ADR-0017's consequence that puts Search's door "in the header's far right on every tab, '/' to

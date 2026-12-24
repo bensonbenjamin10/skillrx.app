@@ -15,16 +15,13 @@ interface Props {
   onSwitch: () => void;
 }
 
-/** The pace word beside the countdown: the server's verdict, said quietly either way (amber means misses only). */
-const paceWord = (onPace: boolean | null) => (onPace === null ? null : onPace ? 'on pace' : 'catching up');
-
 /**
- * Today's header (spine step 10): the greeting, the exam countdown and the pace, and the stage the path is planned for.
+ * Today's header (spine step 10): the greeting, the exam countdown, and the stage the path is planned for (the pace is
+ * the week card's: ADR-0036).
  * The stage chip ("Resident ▾") opens the switch of stage or goal (R1-10).
  */
 export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Props) {
   const hello = greeting(new Date().getHours(), name);
-  const pace = paceWord(today.onPace);
   const chip = segment ? <StageChip segment={segment} onPress={onSwitch} /> : null;
 
   // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line, in the head
@@ -35,8 +32,7 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
         <Text style={[styles.hello, styles.helloWide]}>{hello}</Text>
         <View style={styles.inline}>
           <Countdown days={today.exam.daysLeft} />
-          <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
-          {pace ? <Text style={[styles.paceTablet, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
+          <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}`}</Text>
         </View>
       </TabHead>
     );
@@ -48,10 +44,7 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
         {chip}
       </View>
       <View style={styles.count}>
-        <View style={styles.inline}>
-          <Countdown days={today.exam.daysLeft} />
-          {pace ? <Text style={[styles.pace, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
-        </View>
+        <Countdown days={today.exam.daysLeft} />
         <Text style={styles.to}>{`to ${examPhrase(today.exam)}`}</Text>
       </View>
     </View>
@@ -82,11 +75,8 @@ const styles = StyleSheet.create({
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
   big: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.display.line, color: color.ink },
   bigNumber: { fontFamily: font.uiSemibold, fontSize: type.display.size, letterSpacing: -0.6, ...numerals },
-  pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
-  paceQuiet: { color: color.muted },
   to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   // The wide head's two lines have set heights, so the head is as tall in the apps as on the web (`TabHead`).
   helloWide: { lineHeight: type.label.line },
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
 });

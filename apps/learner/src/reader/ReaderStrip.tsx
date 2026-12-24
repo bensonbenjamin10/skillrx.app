@@ -1,30 +1,29 @@
-import { StatePanel } from '@skillrx/ui';
-import { StyleSheet, View } from 'react-native';
+import { font, touchTarget, type } from '@skillrx/tokens';
+import { useReaderLayout } from '@skillrx/ui';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { MeterPill } from '../meter/MeterPill';
 import type { PillPlace } from '../meter/usePillWord';
-import type { Banner } from '../states/model';
-import { readerPalette, useReaderTheme } from './theme';
+import { useReaderTheme } from './theme';
 
 interface Props {
   /** The last free minutes' pill: seconds left, or null when it is not shown. */
   meterSeconds: number | null;
   /** The block the pill promises she finishes: the one she reads, or the one the voice says (`stopWord`). */
   place: PillPlace;
-  /** Offline (board "States"): the note stays open and picks wait on the device. */
-  offline: Banner | null;
-  /** The note's column width: the strip lines up with it. */
-  contentWidth: number;
+  /** Offline (board StateReaderOffline): the note stays open and picks wait on the device. */
+  offline: string | null;
 }
 
-/** The strip under the reader's bar: the meter's pill and the offline line. */
-export function ReaderStrip({ meterSeconds, place, offline, contentWidth }: Props) {
+/** The strip under the reader's bar: the meter's pill, and the offline line, one quiet band whose words start with the note's. */
+export function ReaderStrip({ meterSeconds, place, offline }: Props) {
   const t = useReaderTheme();
+  const { gutter, marginLeft, contentWidth, layoutClass } = useReaderLayout();
   return (
     <>
-      {meterSeconds !== null ? <MeterPill remainingSeconds={meterSeconds} place={place} /> : null}
+      {meterSeconds !== null ? <View style={layoutClass === 'phone' ? null : { marginLeft, width: contentWidth }}><MeterPill remainingSeconds={meterSeconds} place={place} /></View> : null}
       {offline ? (
-        <View style={[styles.offline, { maxWidth: contentWidth + 24 }]}>
-          <StatePanel fill announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
+        <View {...(Platform.OS === 'web' ? { role: 'status' as const } : { accessibilityLiveRegion: 'polite' as const })} style={[styles.offline, { backgroundColor: t.panel, paddingLeft: Math.max(marginLeft, gutter), paddingRight: gutter }]}>
+          <Text style={[styles.text, { color: t.secondary }]}>{offline}</Text>
         </View>
       ) : null}
     </>
@@ -32,5 +31,6 @@ export function ReaderStrip({ meterSeconds, place, offline, contentWidth }: Prop
 }
 
 const styles = StyleSheet.create({
-  offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
+  offline: { minHeight: touchTarget, justifyContent: 'center', paddingVertical: 6 },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
 });

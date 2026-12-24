@@ -32,7 +32,7 @@ interface Props {
  */
 export function CheckBar({ line, confirm, mic, onYes, onNo, onSkip, onShowAnswer, onStop }: Props) {
   const t = useReaderTheme();
-  const { layoutClass, contentWidth } = useReaderLayout();
+  const { layoutClass, contentWidth, marginLeft } = useReaderLayout();
   const phone = layoutClass === 'phone';
   const edge = { borderColor: t.floatPressed };
   const label = [styles.label, { color: t.onFloat }];
@@ -78,7 +78,7 @@ export function CheckBar({ line, confirm, mic, onYes, onNo, onSkip, onShowAnswer
   );
   if (phone) return bar;
   return (
-    <View style={styles.wideSlot}>
+    <View style={[styles.wideSlot, { marginLeft }]}>
       {bar}
       {Platform.OS === 'web' ? (
         <View style={[{ width: contentWidth }, styles.hidden]} pointerEvents="none">
@@ -91,7 +91,7 @@ export function CheckBar({ line, confirm, mic, onYes, onNo, onSkip, onShowAnswer
 
 const styles = StyleSheet.create({
   phone: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.lg, gap: space.md, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
-  wideSlot: { alignItems: 'center', paddingBottom: space.lg },
+  wideSlot: { alignItems: 'flex-start', paddingBottom: space.lg },
   wide: { padding: space.md, gap: space.md, borderRadius: radius.xl },
   // The key row's room, never drawn: the bar's foot sits where the player's does.
   hidden: { opacity: 0 },

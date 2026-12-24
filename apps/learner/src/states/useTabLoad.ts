@@ -11,7 +11,7 @@ import { landLoad, lastLoad } from './lastLoad';
 export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean };
 
 /**
- * What a tab's page loads from the server (Today, Path, Library: extracted on the third copy). Loads again on retry,
+ * What a tab's page loads from the server (Today, Library). Loads again on retry,
  * on pull to refresh, each time the screen comes back into focus (back from a note or another tab: things have moved)
  * and when the network returns, keeping what it shows until the new answer arrives. Opened again in this run of the
  * app, it starts from what it last showed under `key` (`lastLoad`), not the loading shapes. A reload that fails with a
@@ -77,5 +77,8 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   // Back online: a failed load tries again, and a page on screen is refreshed quietly.
   useWhenBackOnline(() => (load.state === 'ready' ? setAttempt((n) => n + 1) : retry()), load.state !== 'loading');
-  return { load, retry, refresh, reload, refreshing, stale: load.state === 'ready' && !!load.stale };
+  // The first frame of a new `key` is drawn before the effect above runs: it never shows the last key's page.
+  const last = shown.current === key ? null : lastLoad<T>(key, who);
+  const now: TabLoad<T> = shown.current === key ? load : last ? { state: 'ready', data: last } : { state: 'loading' };
+  return { load: now, retry, refresh, reload, refreshing, stale: now.state === 'ready' && !!now.stale };
 }

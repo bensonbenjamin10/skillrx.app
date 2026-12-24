@@ -3,7 +3,6 @@ import { useReaderLayout } from '@skillrx/ui';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../../NoteToast';
-import { MARGIN_HINT, marginsToWrite } from '../margin';
 import { EMPTY_PLAN } from '../plan';
 import { createRegistry, type InkOrigin } from '../registry';
 import type { LassoHooks } from '../lasso/control';
@@ -12,13 +11,12 @@ import { usePenSaving } from '../save/usePenSaving';
 import { PEN_ON } from '../flag';
 import type { NoteInkSource } from '../useNoteInk';
 import { LiveInk } from './LiveInk';
-import { createPenLive } from './live';
+import { createPenLive, type PenLive } from './live';
 import { loadPenSeen, savePenSeen } from '../../prefs';
-import { erasedWords, fingerLine, fingerOffSaid, opensTools, PEN_START, penMode, roomAbovePen, type PenAct } from './mode';
+import { erasedWords, fingerLine, fingerOffSaid, PEN_START, penButton, penMode } from './mode';
 import { shownAfter } from './showInk';
 import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
-import { PenDock } from './PenDock';
 import { createPenStore, createSignal } from './store';
 import type { MarginWriting, PenWiring } from './wiring';
 
@@ -36,14 +34,12 @@ interface Args {
   lasso?: LassoHooks;
 }
 
-/** What the reader places: her ink with the pen's strokes, the bar (over the column, or docked under it on a phone), the live line, the pen's surface, and the Aa menu's row. */
+/** What the reader places: her ink with the pen's strokes, the bar (in the reader's own bar, or docked under the note on a phone), the live line, the pen's surface, and the Aa menu's row. */
 export interface ReaderPen {
   source: NoteInkSource | null;
   pill: ReactNode;
-  /** A tablet's bar, docked at the top of the note's view (`ReaderScreen`'s `top`): it covers nothing of the note. */
-  top: ReactNode;
-  /** `ReaderScreen`'s `topRoom`: how much of the note's view may go under the bar as it docks (review H1). */
-  topRoom?: () => number;
+  /** A tablet's pen in the reader's bar (`ReaderTopBar`): `open` on its Pen button, or the tools in the buttons' place while they are out. Absent where nothing is written (the web, a phone). */
+  bar?: { open: () => void; tools: ReactNode };
   /** A phone's bar, docked under the note: the reader stacks it over Listen's player or Rx's bar, never in place of them (M5). */
   foot: ReactNode;
   overlay: ReactNode;
@@ -51,8 +47,6 @@ export interface ReaderPen {
   surface?: (content: ReactNode) => ReactNode;
   /** "Draw with a finger" in the Aa menu; none where nothing can be written (the web, the pen off). */
   aa?: { on: boolean; onChange: (on: boolean) => void; sub?: string };
-  /** The note scrolled, or its view changed height (`ReaderScreen`'s `onScroll`, `onViewHeight`): the margins' rules follow (H1). */
-  scrolled?: (at: { y?: number; height?: number }) => void;
 }
 
 const EMPTY: ReadonlySet<string> = new Set();
@@ -70,7 +64,7 @@ let fingerOffTold = false;
  * `save/usePenSaving`): the store's changes go to the ink queue. The apps only: the web writes nothing.
  */
 function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args): ReaderPen {
-  const [mode, dispatch] = useReducer(penMode, PEN_START);
+  const [mode, act] = useReducer(penMode, PEN_START);
   const modeNow = useRef(mode);
   modeNow.current = mode;
   const [raw] = useState(createPenStore);
@@ -82,26 +76,10 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const [over] = useState(() => ({ current: EMPTY_PLAN.over }));
   const [inPlace] = useState(() => ({ current: EMPTY_PLAN.margin }));
   const [writing] = useState(() => createSignal<MarginWriting | null>(null));
-  const [scroll] = useState(() => createSignal({ y: 0, height: 0 }));
   const [tabAt] = useState<NonNullable<PenWiring['margin']>['tabAt']>(() => ({ current: null }));
-  const scrolled = useCallback((at: { y?: number; height?: number }) => {
-    const was = scroll.get();
-    scroll.set({ y: at.y ?? was.y, height: at.height ?? was.height });
-  }, [scroll]);
-  // As the tools open, how much of the note's view may go under the bar as it docks (review H1): the room above her pen
-  // when a pen on the note opened them, none when a button did (the note is pushed down).
-  const room = useRef(0);
-  const act = useCallback(
-    (a: PenAct) => {
-      if (opensTools(modeNow.current, a)) room.current = roomAbovePen(a.kind === 'penTouched' ? a.at : undefined, scroll.get().y);
-      dispatch(a);
-    },
-    [scroll],
-  );
-  const topRoom = useCallback(() => room.current, []);
   const layout = useReaderLayout();
-  // A phone's reader (no Contents button: a phone, also on its side) docks the bar under the note and writes `phone`.
-  const phone = layout.contents === 'none';
+  // A phone's reader (Contents is a sheet: a phone, also on its side) docks the bar under the note and writes `phone`.
+  const phone = layout.contents === 'sheet';
   // "3 strokes erased." stays only while its Undo would undo it: a new stroke, Undo or Redo takes it away (L5).
   const toastFor = useRef<string | null>(null);
   useEffect(
@@ -163,7 +141,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const origins = ink?.origins;
   const rows = ink?.rows;
   // Margin notes (R1-174): written on a tablet only; the eraser and the lasso meet those standing in place.
-  const margin = useMemo(() => (rows && !phone ? { rows, inPlace, writing, scroll, tabAt } : undefined), [rows, phone, inPlace, writing, scroll, tabAt]);
+  const margin = useMemo(() => (rows && !phone ? { rows, inPlace, writing, tabAt } : undefined), [rows, phone, inPlace, writing, tabAt]);
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, margin, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
@@ -174,7 +152,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
   // Saving's line (board PenStates) with the bar, and alone once the tools are closed: offline, it says her ink is kept.
   const said = saving.line ? <NoteToast line={saving.line} onDone={noop} /> : null;
-  // A phone docks both under the note; a tablet docks the bar over the note's view and floats the line at its top.
+  // A phone docks both under the note; on a tablet the tools are in the reader's bar and the line floats under it.
   const under = bar || said ? (
     <View style={styles.stack}>
       {bar}
@@ -188,6 +166,12 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     },
     [inkOff, showInk, act],
   );
+  // The Pen button: the tools, and her ink with them.
+  const openPen = useCallback(() => {
+    act(penButton(seen.current));
+    if (inkOff) showInk?.(true);
+  }, [act, inkOff, showInk]);
+  const settled = useStrokeLifted(live, mode.open);
   const surface = useCallback((content: ReactNode) => (wiring ? <PenArea pen={wiring}>{content}</PenArea> : content), [wiring]);
   return {
     source,
@@ -201,15 +185,33 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
         ) : null}
       </>
     ),
-    // The hint promises margins only where there is one to write in (review L12: not in a narrow split window).
-    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth} hint={marginsToWrite({ left: layout.marginLeft, right: layout.marginRight }, layout.contentWidth) ? MARGIN_HINT : undefined}>{bar}</PenDock> : null,
-    topRoom,
+    bar: phone ? undefined : { open: openPen, tools: settled ? bar : null },
     foot: under && phone ? under : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,
     aa: { on: mode.finger, onChange: onFinger, sub: fingerLine({ tablet: !phone, penSeen, on: mode.finger }) },
-    scrolled,
   };
+}
+
+/**
+ * The tools come into the reader's bar once the stroke that opened them has lifted, so nothing comes over the page under
+ * her pen while she writes. Followed for that one stroke only: later ones do not redraw the reader (M2).
+ */
+function useStrokeLifted(live: PenLive, open: boolean): boolean {
+  const [lifted, setLifted] = useState(false);
+  useEffect(() => {
+    if (!open) return setLifted(false);
+    let off = () => {};
+    const look = () => {
+      if (live.get().stroke) return;
+      off();
+      setLifted(true);
+    };
+    off = live.subscribe(look);
+    look();
+    return () => off();
+  }, [live, open]);
+  return open && lifted;
 }
 
 /**
@@ -227,14 +229,14 @@ export const stackFoot = (pen: ReactNode, other: ReactNode): ReactNode =>
 /** The pen off (the web, or the switch off): her ink as loaded, with the reader's line for a margin note's Delete (R1-177). */
 function useReaderPenOff({ ink, say }: Args): ReaderPen {
   const source = useMemo(() => ink && { ...ink, say }, [ink, say]);
-  return { source, pill: null, top: null, foot: null, overlay: null };
+  return { source, pill: null, foot: null, overlay: null };
 }
 
 /** The pen in the reader: the apps with the pen on; elsewhere her ink as loaded, and nothing more. */
 export const useReaderPen: (args: Args) => ReaderPen = PEN_ON && Platform.OS !== 'web' ? useReaderPenOn : useReaderPenOff;
 
 const styles = StyleSheet.create({
-  // Saving's line over the top of the column, in the pill's layer (which covers the note's view and takes no touch but its own).
+  // Saving's line over the top of the note's words, in the pill's layer (which covers the note's view and takes no touch but its own).
   top: { position: 'absolute', top: 10, left: 0, right: 0, alignItems: 'center' },
   stack: { gap: space.sm },
 });

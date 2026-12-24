@@ -27,7 +27,7 @@ export function failedWrite(e: unknown, online: boolean): { text: string; reread
 }
 
 /**
- * Writes to Your weeks from Me and the Path: one row's Clear (a `PUT` of the settings without it) and the Path's Clear
+ * Writes to Your weeks from Me and Today: one row's Clear (a `PUT` of the settings without it) and the week card's Clear
  * (`clear`), each with an Undo that sends back `previous` at the new version. One write at a time. `onWritten` gets
  * the answer to show, or null when the screen must read again (the settings moved on another device).
  */
@@ -83,7 +83,7 @@ export function useWeeksWrite(onWritten: (w: WeeksWritten | null) => void) {
     [client, run, undoOf],
   );
 
-  /** The Path's Clear: `say(changed)` words the toast; a Clear that changed nothing has no Undo (D-67 rule 10). */
+  /** The week card's Clear: `say(changed)` words the toast; a Clear that changed nothing has no Undo (D-67 rule 10). */
   const clear = useCallback(
     (version: number, say: (changed: boolean) => string) =>
       run(

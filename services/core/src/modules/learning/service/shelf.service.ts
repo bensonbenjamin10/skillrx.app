@@ -27,9 +27,10 @@ export class ShelfService {
   /**
    * `only.slugs`: the notes the caller is showing (a book's); others the doctor touched are left out, so content is
    * asked about no more notes than the page lists. `only.finished`: the doctor's finishes, when the caller has
-   * already read them (path does, for the planner), so they are not read twice.
+   * already read them (path does, for the planner), so they are not read twice. `only.segment`: the doctor's depth, whose
+   * blocks the place in each note is measured over (as the reader's).
    */
-  async shelf(doctorId: string, only: { slugs?: readonly string[]; finished?: ReadonlyArray<{ topicSlug: string; completedAt: Date }> } = {}): Promise<ShelfNote[]> {
+  async shelf(doctorId: string, only: { slugs?: readonly string[]; finished?: ReadonlyArray<{ topicSlug: string; completedAt: Date }>; segment?: string | null } = {}): Promise<ShelfNote[]> {
     const [finished, read, listened, answers] = await Promise.all([
       only.finished ?? this.progress.completions(doctorId),
       this.positions.places(doctorId),
@@ -46,6 +47,6 @@ export class ShelfService {
       return ids.length ? ids.map((blockId) => ({ slug, blockId })) : [{ slug, blockId: null }];
     });
     const facts = furthestFacts(await this.keys.noteFacts(asks));
-    return shelfOf(facts, finished, answers, places);
+    return shelfOf(facts, finished, answers, places, only.segment ?? null);
   }
 }
