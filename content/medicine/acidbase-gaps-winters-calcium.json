@@ -5,7 +5,9 @@
     "title": "Acid-base at the bedside: anion gap, delta ratio, Winter's formula and osmolar gap, with calcium in brief",
     "book": "harrisons-21e",
     "chapter": 54,
-    "alsoCovers": [55],
+    "alsoCovers": [
+      55
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -49,6 +51,58 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T18:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "anion-gap",
+      "name": "Anion gap",
+      "definition": [
+        {
+          "text": "Sodium minus the sum of chloride and bicarbonate; normally about 10 to 12 mmol/L. Add 2.5 per 1 g/dL of albumin below 4. High gap: acid added. Normal gap: bicarbonate lost."
+        }
+      ],
+      "block": "b-ab-ag"
+    },
+    {
+      "slug": "osmolar-gap",
+      "name": "Osmolar gap",
+      "definition": [
+        {
+          "text": "Measured minus calculated osmolality. Above about 10 points to methanol, ethylene glycol or another alcohol. It closes late, so a normal gap never excludes a toxic alcohol."
+        }
+      ],
+      "block": "b-ab-osm"
+    },
+    {
+      "slug": "renal-tubular-acidosis",
+      "name": "Renal tubular acidosis",
+      "definition": [
+        {
+          "text": "Normal-gap acidosis because the kidney cannot excrete acid. Distal: urine pH above 5.5, low potassium, stones. Proximal: Fanconi features. Type 4: high potassium."
+        }
+      ],
+      "block": "b-ab-nagma"
+    },
+    {
+      "slug": "metabolic-alkalosis",
+      "name": "Metabolic alkalosis",
+      "definition": [
+        {
+          "text": "Too much bicarbonate in the blood. Urine chloride below 20 mmol/L (vomiting, past diuretics): give saline and potassium chloride. Above 20 with high blood pressure: think mineralocorticoid excess."
+        }
+      ],
+      "block": "b-ab-metalk"
+    },
+    {
+      "slug": "corrected-calcium",
+      "name": "Corrected calcium",
+      "definition": [
+        {
+          "text": "Total calcium adjusted for albumin: add 0.8 mg/dL for each 1 g/dL of albumin below 4, or better, measure ionised calcium. Then sort a high or low result by the PTH."
+        }
+      ],
+      "block": "b-ab-ca"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -76,7 +130,21 @@
           "bold": true
         },
         {
-          "text": " is primary hyperparathyroidism (or familial hypocalciuric hypercalcaemia, with a low urine calcium, or lithium); "
+          "text": " is "
+        },
+        {
+          "text": "primary hyperparathyroidism",
+          "concept": "primary-hyperparathyroidism"
+        },
+        {
+          "text": " (or "
+        },
+        {
+          "text": "familial hypocalciuric hypercalcaemia",
+          "concept": "familial-hypocalciuric-hypercalcaemia"
+        },
+        {
+          "text": ", with a low urine calcium, or lithium); "
         },
         {
           "text": "with a suppressed PTH",
@@ -281,7 +349,18 @@
                 "text": " (GOLDMARK)"
               }
             ],
-            "Glycols (ethylene, propylene), 5-Oxoproline (chronic paracetamol), L-lactate (shock, sepsis, metformin), D-lactate (short bowel), Methanol, Aspirin, Renal failure, Ketoacidosis (diabetic, alcoholic, starvation)"
+            [
+              {
+                "text": "Glycols (ethylene, propylene), 5-Oxoproline (chronic paracetamol), L-lactate (shock, sepsis, metformin), D-lactate ("
+              },
+              {
+                "text": "short bowel",
+                "concept": "short-bowel-syndrome"
+              },
+              {
+                "text": "), Methanol, Aspirin, Renal failure, Ketoacidosis (diabetic, alcoholic, starvation)"
+              }
+            ]
           ]
         },
         {
@@ -334,7 +413,14 @@
           "bold": true
         },
         {
-          "text": ": a pure high-gap acidosis; DKA sits near 1 because ketones are lost in the urine, lactic acidosis nearer 1.6. "
+          "text": ": a pure high-gap acidosis; "
+        },
+        {
+          "text": "DKA",
+          "concept": "diabetic-ketoacidosis"
+        },
+        {
+          "text": " sits near 1 because ketones are lost in the urine, lactic acidosis nearer 1.6. "
         },
         {
           "text": "Above 2",
@@ -371,7 +457,14 @@
           "bold": true
         },
         {
-          "text": " It misleads when urine sodium is below about 20 or other anions (ketones) are in the urine. Distal (type 1) RTA keeps the urine pH above 5.5 despite acidosis, with low potassium, stones and nephrocalcinosis (Sjögren's, amphotericin). Proximal (type 2) RTA leaks bicarbonate, often with Fanconi features: glycosuria, phosphaturia, aminoaciduria (myeloma, tenofovir, ifosfamide). Type 4 brings a high potassium from low aldosterone effect (diabetes, ACE inhibitors, trimethoprim, heparin)."
+          "text": " It misleads when urine sodium is below about 20 or other anions (ketones) are in the urine. Distal (type 1) RTA keeps the urine pH above 5.5 despite acidosis, with low potassium, stones and nephrocalcinosis (Sjögren's, "
+        },
+        {
+          "text": "amphotericin",
+          "concept": "amphotericin-b"
+        },
+        {
+          "text": "). Proximal (type 2) RTA leaks bicarbonate, often with Fanconi features: glycosuria, phosphaturia, aminoaciduria (myeloma, tenofovir, ifosfamide). Type 4 brings a high potassium from low aldosterone effect (diabetes, ACE inhibitors, trimethoprim, heparin)."
         }
       ]
     },
@@ -534,7 +627,14 @@
           "bold": true
         },
         {
-          "text": ": with high blood pressure, mineralocorticoid excess (see \"Aldosterone excess and other mineralocorticoid states\"); with normal blood pressure, current diuretics, Bartter or Gitelman syndrome, or severe potassium or magnesium depletion. In a fluid-overloaded patient, acetazolamide removes bicarbonate without adding volume."
+          "text": ": with high blood pressure, mineralocorticoid excess (see \"Aldosterone excess and other mineralocorticoid states\"); with normal blood pressure, current diuretics, Bartter or "
+        },
+        {
+          "text": "Gitelman syndrome",
+          "concept": "gitelman-syndrome"
+        },
+        {
+          "text": ", or severe potassium or magnesium depletion. In a fluid-overloaded patient, acetazolamide removes bicarbonate without adding volume."
         }
       ]
     },
@@ -547,7 +647,14 @@
           "bold": true
         },
         {
-          "text": " is hypoventilation: COPD, opioids and sedatives, neuromuscular weakness, obesity hypoventilation; treat the ventilation (see \"Mechanical ventilation: modes, settings, NIV and weaning\"). "
+          "text": " is hypoventilation: COPD, opioids and sedatives, neuromuscular weakness, "
+        },
+        {
+          "text": "obesity hypoventilation",
+          "concept": "obesity-hypoventilation-syndrome"
+        },
+        {
+          "text": "; treat the ventilation (see \"Mechanical ventilation: modes, settings, NIV and weaning\"). "
         },
         {
           "text": "Respiratory alkalosis",
@@ -594,7 +701,14 @@
           "bold": true
         },
         {
-          "text": ": aluminium phosphide (severe, refractory acidosis with shock, a marker of poor survival), methanol in illicit liquor outbreaks, where many patients arrive late with a large anion gap and visual loss, by which time the osmolar gap may have closed, and paracetamol or salicylate less often. DKA from missed insulin is common, as is the normal-gap acidosis of diarrhoea and cholera in summer. "
+          "text": ": "
+        },
+        {
+          "text": "aluminium phosphide",
+          "concept": "aluminium-phosphide-poisoning"
+        },
+        {
+          "text": " (severe, refractory acidosis with shock, a marker of poor survival), methanol in illicit liquor outbreaks, where many patients arrive late with a large anion gap and visual loss, by which time the osmolar gap may have closed, and paracetamol or salicylate less often. DKA from missed insulin is common, as is the normal-gap acidosis of diarrhoea and cholera in summer. "
         },
         {
           "text": "Distal RTA, often from Sjögren's syndrome, is a leading cause of hypokalaemic paralysis",
@@ -745,6 +859,9 @@
       ],
       "teaches": [
         "b-ab-ca"
+      ],
+      "concepts": [
+        "corrected-calcium"
       ]
     },
     {
@@ -853,6 +970,10 @@
       "teaches": [
         "b-ab-nagma",
         "b-ab-ag"
+      ],
+      "concepts": [
+        "anion-gap",
+        "renal-tubular-acidosis"
       ]
     },
     {
@@ -960,6 +1081,9 @@
       ],
       "teaches": [
         "b-ab-metalk"
+      ],
+      "concepts": [
+        "metabolic-alkalosis"
       ]
     }
   ],

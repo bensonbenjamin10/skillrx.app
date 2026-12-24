@@ -52,6 +52,58 @@
     "q-gp-beers",
     "q-gp-ui"
   ],
+  "concepts": [
+    {
+      "slug": "polypharmacy",
+      "name": "Polypharmacy",
+      "definition": [
+        {
+          "text": "Usually 5 or more regular drugs. Each added drug raises the chance of adverse events, interactions and non-adherence. Ask whether each one still helps this patient, now, toward their goals."
+        }
+      ],
+      "block": "b-gp-poly"
+    },
+    {
+      "slug": "beers-and-stopp-start",
+      "name": "Beers Criteria and STOPP/START",
+      "definition": [
+        {
+          "text": "Explicit criteria for reviewing medicines in older people. Beers (2023) lists drugs to avoid or use with caution at 65 and over; STOPP lists inappropriate drugs, START those wrongly omitted."
+        }
+      ],
+      "block": "b-gp-tools"
+    },
+    {
+      "slug": "urinary-incontinence",
+      "name": "Urinary incontinence",
+      "definition": [
+        {
+          "text": "Leakage that affects about a third of older women and many older men. Not a normal part of ageing and rarely volunteered, so ask. Look first for transient, reversible causes."
+        }
+      ],
+      "block": "b-gp-ui"
+    },
+    {
+      "slug": "urge-incontinence",
+      "name": "Urge incontinence",
+      "definition": [
+        {
+          "text": "Sudden need and cannot reach the toilet in time, from detrusor overactivity. Bladder training, less caffeine and timed voiding first; then mirabegron in preference to antimuscarinics."
+        }
+      ],
+      "block": "b-gp-ui-types"
+    },
+    {
+      "slug": "pressure-injury",
+      "name": "Pressure injury (bedsore)",
+      "definition": [
+        {
+          "text": "Skin and tissue damage from sustained pressure. Prevent it: Braden scale on admission (18 or less is at risk), reposition commonly every 2 hours, pressure-redistributing mattress, float the heels."
+        }
+      ],
+      "block": "b-gp-pi-prevent"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -126,7 +178,21 @@
           "bold": true
         },
         {
-          "text": " is a side effect mistaken for a new disease and treated with a new drug. Amlodipine causes ankle oedema, and furosemide is added; a cholinesterase inhibitor causes urge incontinence, and an antimuscarinic is added; metoclopramide causes parkinsonism, and levodopa is added. "
+          "text": " is a side effect mistaken for a new disease and treated with a new drug. Amlodipine causes ankle oedema, and furosemide is added; a "
+        },
+        {
+          "text": "cholinesterase inhibitor",
+          "concept": "cholinesterase-inhibitors"
+        },
+        {
+          "text": " causes urge incontinence, and an antimuscarinic is added; metoclopramide causes parkinsonism, and "
+        },
+        {
+          "text": "levodopa",
+          "concept": "levodopa"
+        },
+        {
+          "text": " is added. "
         },
         {
           "text": "Any new symptom in an older patient: ask first whether a drug caused it.",
@@ -411,7 +477,21 @@
             ],
             [
               {
-                "text": "Anticoagulant in AF; ACE inhibitor and beta-blocker in HFrEF; bone treatment after fragility fracture; laxative with a regular opioid"
+                "text": "Anticoagulant in AF; ACE inhibitor and beta-blocker in "
+              },
+              {
+                "text": "HFrEF",
+                "concept": "hfref"
+              },
+              {
+                "text": "; bone treatment after "
+              },
+              {
+                "text": "fragility fracture",
+                "concept": "fragility-fracture"
+              },
+              {
+                "text": "; laxative with a regular opioid"
               }
             ]
           ]
@@ -456,7 +536,14 @@
           "bold": true
         },
         {
-          "text": ", taper drugs that cause withdrawal or rebound (benzodiazepines, antidepressants, beta-blockers, PPIs, gabapentinoids), and follow up. Most stopped drugs are not restarted, and deprescribing does not increase deaths."
+          "text": ", taper drugs that cause withdrawal or rebound (benzodiazepines, antidepressants, beta-blockers, PPIs, "
+        },
+        {
+          "text": "gabapentinoids",
+          "concept": "gabapentinoids"
+        },
+        {
+          "text": "), and follow up. Most stopped drugs are not restarted, and deprescribing does not increase deaths."
         }
       ]
     },
@@ -842,7 +929,14 @@
             ],
             [
               {
-                "text": "Outlet obstruction (BPH, stricture, faecal loading) or an underactive detrusor (diabetes, spinal disease, anticholinergics)"
+                "text": "Outlet obstruction ("
+              },
+              {
+                "text": "BPH",
+                "concept": "benign-prostatic-hyperplasia"
+              },
+              {
+                "text": ", stricture, faecal loading) or an underactive detrusor (diabetes, spinal disease, anticholinergics)"
               }
             ],
             [
@@ -933,7 +1027,21 @@
           "bold": true
         },
         {
-          "text": " in older people. Vaginal oestrogen helps urgency and recurrent UTIs in postmenopausal women. Intravesical botulinum toxin is an option when drugs fail, with a risk of retention. Nocturia: reduce evening fluid and caffeine, treat heart failure and sleep apnoea; desmopressin causes hyponatraemia in older people and is avoided."
+          "text": " in older people. Vaginal oestrogen helps urgency and "
+        },
+        {
+          "text": "recurrent UTIs",
+          "concept": "recurrent-uti"
+        },
+        {
+          "text": " in postmenopausal women. Intravesical botulinum toxin is an option when drugs fail, with a risk of retention. "
+        },
+        {
+          "text": "Nocturia",
+          "concept": "nocturia"
+        },
+        {
+          "text": ": reduce evening fluid and caffeine, treat heart failure and sleep apnoea; desmopressin causes hyponatraemia in older people and is avoided."
         }
       ],
       "segments": [
@@ -1512,6 +1620,9 @@
       ],
       "teaches": [
         "b-gp-ui-types"
+      ],
+      "concepts": [
+        "urge-incontinence"
       ]
     },
     {
@@ -1564,6 +1675,9 @@
       ],
       "teaches": [
         "b-gp-ui-types"
+      ],
+      "concepts": [
+        "urge-incontinence"
       ]
     },
     {
@@ -1617,6 +1731,9 @@
       "teaches": [
         "b-gp-pi-stages",
         "b-gp-pi-prevent"
+      ],
+      "concepts": [
+        "pressure-injury"
       ]
     }
   ],

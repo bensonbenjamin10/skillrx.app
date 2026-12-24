@@ -51,6 +51,28 @@
     "q-stemi-posterior",
     "q-stemi-strategy"
   ],
+  "concepts": [
+    {
+      "slug": "stemi",
+      "name": "STEMI",
+      "definition": [
+        {
+          "text": "Infarct from an artery that is shut now. New ST elevation in two contiguous leads: 1 mm or more, but in V2 and V3 2 mm (men 40 or over), 2.5 mm (men under 40) or 1.5 mm (women). ECG within 10 minutes."
+        }
+      ],
+      "block": "b-stemi-ecg-criteria"
+    },
+    {
+      "slug": "primary-pci",
+      "name": "Primary PCI",
+      "definition": [
+        {
+          "text": "Opening the blocked artery in STEMI by PCI as the first reperfusion treatment. Choose it if PCI is possible within 120 minutes of diagnosis; if not, give the lytic now and transfer afterwards."
+        }
+      ],
+      "block": "b-stemi-120-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -375,7 +397,12 @@
           "text": ", where elevation of 0.5 mm or more confirms it. "
         },
         {
-          "text": "Left bundle branch block or a paced rhythm",
+          "text": "Left bundle branch block",
+          "bold": true,
+          "concept": "left-bundle-branch-block"
+        },
+        {
+          "text": " or a paced rhythm",
           "bold": true
         },
         {
@@ -573,7 +600,12 @@
         {
           "id": "r-brugada",
           "cells": [
-            "Brugada pattern",
+            [
+              {
+                "text": "Brugada pattern",
+                "concept": "brugada-syndrome"
+              }
+            ],
             "Coved ST elevation in V1 and V2 with incomplete RBBB pattern",
             "Channelopathy; risk of ventricular fibrillation"
           ]
@@ -777,7 +809,8 @@
         },
         {
           "text": "accelerated idioventricular rhythm",
-          "bold": true
+          "bold": true,
+          "concept": "aivr"
         },
         {
           "text": ", a benign reperfusion arrhythmia."
@@ -799,7 +832,12 @@
           "text": " is preferred over femoral (less bleeding, lower mortality). Stent the culprit with a drug-eluting stent. Routine thrombus aspiration is not advised. In "
         },
         {
-          "text": "cardiogenic shock, open the culprit only",
+          "text": "cardiogenic shock",
+          "bold": true,
+          "concept": "cardiogenic-shock"
+        },
+        {
+          "text": ", open the culprit only",
           "bold": true
         },
         {
@@ -872,7 +910,15 @@
           "id": "r-6",
           "cells": [
             "Known bleeding disorder; suspected aortic dissection",
-            "Prolonged or traumatic CPR"
+            [
+              {
+                "text": "Prolonged or traumatic "
+              },
+              {
+                "text": "CPR",
+                "concept": "cardiopulmonary-resuscitation"
+              }
+            ]
           ]
         },
         {
@@ -1359,7 +1405,16 @@
           "text": " ease pain and pulmonary congestion, but avoid them with "
         },
         {
-          "text": "hypotension, suspected right ventricular infarction or a PDE5 inhibitor",
+          "text": "hypotension, suspected ",
+          "bold": true
+        },
+        {
+          "text": "right ventricular infarction",
+          "bold": true,
+          "concept": "right-ventricular-infarction"
+        },
+        {
+          "text": " or a PDE5 inhibitor",
           "bold": true
         },
         {
@@ -1370,7 +1425,14 @@
           "bold": true
         },
         {
-          "text": " relieve pain, but morphine slows the absorption of oral P2Y12 inhibitors, so give it only for severe pain. An IV beta-blocker may be considered in primary PCI when there is no heart failure and systolic pressure is above 120 mmHg; withhold it in Killip class II or more. Monitor the rhythm with a defibrillator at hand: ventricular fibrillation is the commonest cause of death in the first hours."
+          "text": " relieve pain, but morphine slows the absorption of oral P2Y12 inhibitors, so give it only for severe pain. An IV beta-blocker may be considered in primary PCI when there is no heart failure and systolic pressure is above 120 mmHg; withhold it in "
+        },
+        {
+          "text": "Killip class",
+          "concept": "killip-class"
+        },
+        {
+          "text": " II or more. Monitor the rhythm with a defibrillator at hand: ventricular fibrillation is the commonest cause of death in the first hours."
         }
       ]
     },
@@ -1426,7 +1488,8 @@
         },
         {
           "text": "Streptokinase",
-          "bold": true
+          "bold": true,
+          "concept": "fibrinolytic-drugs"
         },
         {
           "text": " is still common because it is cheap; generic tenecteplase has made a fibrin-specific bolus affordable, and many state schemes and PM-JAY cover primary PCI. Whatever the hospital, the 10-minute ECG and the 120-minute rule are the same."
@@ -1703,6 +1766,9 @@
       ],
       "teaches": [
         "b-stemi-ecg-criteria"
+      ],
+      "concepts": [
+        "stemi"
       ]
     },
     {
@@ -1903,6 +1969,9 @@
           "title": "Recap",
           "body": "Far from the lab: lyse now, then transfer. Near the lab: straight to PCI."
         }
+      ],
+      "concepts": [
+        "primary-pci"
       ]
     },
     {

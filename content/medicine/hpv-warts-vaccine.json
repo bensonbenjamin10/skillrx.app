@@ -54,6 +54,48 @@
     "q-hpv-preg",
     "q-hpv-vaccine"
   ],
+  "concepts": [
+    {
+      "slug": "human-papillomavirus",
+      "name": "Human papillomavirus (HPV)",
+      "definition": [
+        {
+          "text": "Types 6 and 11 cause anogenital warts and respiratory papillomatosis. High-risk types 16 and 18 cause about 70% of cervical cancer and most HPV-related anal and oropharyngeal cancer."
+        }
+      ],
+      "block": "b-hpv-types"
+    },
+    {
+      "slug": "hpv-vaccine",
+      "name": "HPV vaccine",
+      "definition": [
+        {
+          "text": "Virus-like particles with no DNA. It prevents infection but does not treat it: best before sexual debut. WHO allows one dose at 9 to 20 years, at least two if immunocompromised. Still screen."
+        }
+      ],
+      "block": "b-hpv-vaccine"
+    },
+    {
+      "slug": "p16-hpv",
+      "name": "p16 and HPV-driven cancer",
+      "definition": [
+        {
+          "text": "HPV E6 kills p53 and E7 blocks Rb. Overexpressed p16 on staining is the marker of an HPV-driven tumour."
+        }
+      ],
+      "block": "b-hpv-e6e7"
+    },
+    {
+      "slug": "anogenital-warts",
+      "name": "Anogenital warts",
+      "definition": [
+        {
+          "text": "Soft, skin-coloured cauliflower or flat papules, almost always from HPV 6 and 11. Diagnosed by looking; biopsy if atypical, pigmented, ulcerated, fixed or not responding. Screen for other STIs."
+        }
+      ],
+      "block": "b-hpv-genital"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -371,14 +413,24 @@
           "text": ". They are sexually transmitted and diagnosed by looking; biopsy only if atypical, pigmented, ulcerated, fixed or not responding. Screen for other STIs including "
         },
         {
-          "text": "HIV and syphilis",
+          "text": "HIV and ",
           "bold": true
+        },
+        {
+          "text": "syphilis",
+          "bold": true,
+          "concept": "syphilis"
         },
         {
           "text": ", and remember that "
         },
         {
-          "text": "condylomata lata of secondary syphilis",
+          "text": "condylomata lata",
+          "bold": true,
+          "concept": "secondary-syphilis"
+        },
+        {
+          "text": " of secondary syphilis",
           "bold": true
         },
         {
@@ -562,7 +614,14 @@
           "bold": true
         },
         {
-          "text": ", often misread as asthma or croup. Papillomas regrow after laser or microdebrider removal, so children may need dozens of operations. Adjuvant "
+          "text": ", often misread as asthma or "
+        },
+        {
+          "text": "croup",
+          "concept": "croup"
+        },
+        {
+          "text": ". Papillomas regrow after laser or microdebrider removal, so children may need dozens of operations. Adjuvant "
         },
         {
           "text": "bevacizumab",
@@ -704,7 +763,14 @@
           "bold": true
         },
         {
-          "text": " HPV drives oropharyngeal cancer (tonsil, base of tongue), and a p16-positive tumour carries a better prognosis than a tobacco-related one."
+          "text": " HPV drives "
+        },
+        {
+          "text": "oropharyngeal cancer",
+          "concept": "oropharyngeal-cancer"
+        },
+        {
+          "text": " (tonsil, base of tongue), and a p16-positive tumour carries a better prognosis than a tobacco-related one."
         }
       ]
     },
@@ -717,7 +783,14 @@
           "bold": true
         },
         {
-          "text": " carry more HPV, clear it less, and get more warts, more cervical pre-cancer and more anal cancer. Effective ART helps but does not abolish the risk. WHO advises cervical screening "
+          "text": " carry more HPV, clear it less, and get more warts, more cervical pre-cancer and more "
+        },
+        {
+          "text": "anal cancer",
+          "concept": "anal-cancer"
+        },
+        {
+          "text": ". Effective ART helps but does not abolish the risk. WHO advises cervical screening "
         },
         {
           "text": "from 25, every 3 to 5 years",
@@ -808,7 +881,14 @@
           "bold": true
         },
         {
-          "text": ", a quadrivalent vaccine made by the Serum Institute of India, is available privately at low cost. Indian trial data (the IARC-led study of one, two and three doses in Indian girls) supported single-dose schedules. Screening with an HPV DNA test from 30 is set out in \"Cervical, ovarian and endometrial cancer\"."
+          "text": ", a quadrivalent vaccine made by the Serum Institute of India, is available privately at low cost. Indian trial data (the IARC-led study of one, two and three doses in Indian girls) supported single-dose schedules. Screening with an "
+        },
+        {
+          "text": "HPV DNA test",
+          "concept": "via-screening"
+        },
+        {
+          "text": " from 30 is set out in \"Cervical, ovarian and endometrial cancer\"."
         }
       ],
       "sources": [
@@ -1068,6 +1148,9 @@
       "teaches": [
         "b-hpv-cancers",
         "b-hpv-e6e7"
+      ],
+      "concepts": [
+        "p16-hpv"
       ]
     },
     {
@@ -1125,6 +1208,9 @@
       ],
       "teaches": [
         "b-hpv-vaccine"
+      ],
+      "concepts": [
+        "hpv-vaccine"
       ]
     },
     {

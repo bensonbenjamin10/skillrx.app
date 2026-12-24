@@ -50,6 +50,58 @@
     "q-vzv-stages",
     "q-vzv-drug"
   ],
+  "concepts": [
+    {
+      "slug": "herpes-zoster",
+      "name": "Herpes zoster (shingles)",
+      "definition": [
+        {
+          "text": "Reactivation of varicella-zoster virus in one sensory ganglion, with age or immunosuppression. Pain in one dermatome for a few days, then grouped vesicles on one side that stop at the midline."
+        }
+      ],
+      "block": "b-vzv-zoster"
+    },
+    {
+      "slug": "chickenpox",
+      "name": "Chickenpox (varicella)",
+      "definition": [
+        {
+          "text": "First infection with varicella-zoster virus, spread by air and vesicle fluid. Incubation 10 to 21 days; infectious from 1 to 2 days before the rash until every lesion has crusted."
+        }
+      ],
+      "block": "b-vzv-virus"
+    },
+    {
+      "slug": "postherpetic-neuralgia",
+      "name": "Postherpetic neuralgia",
+      "definition": [
+        {
+          "text": "Burning pain with allodynia lasting more than 90 days after a shingles rash, commoner with age. Treat with gabapentin or pregabalin, a tricyclic, or lidocaine patches; vaccination prevents it."
+        }
+      ],
+      "block": "b-vzv-phn"
+    },
+    {
+      "slug": "ramsay-hunt-syndrome",
+      "name": "Ramsay Hunt syndrome",
+      "definition": [
+        {
+          "text": "Zoster with vesicles in the ear canal or on the palate and a lower motor neuron facial palsy, often with vertigo and hearing loss. Recovery is worse than in Bell palsy; give antiviral plus steroid."
+        }
+      ],
+      "block": "b-vzv-zoster-forms"
+    },
+    {
+      "slug": "recombinant-zoster-vaccine",
+      "name": "Recombinant zoster vaccine",
+      "definition": [
+        {
+          "text": "Non-live vaccine, so safe in immunocompromised people. Two doses 2 to 6 months apart prevent more than 90% of zoster. ACIP: everyone aged 50 and over, and immunosuppressed adults from 19."
+        }
+      ],
+      "block": "b-vzv-rzv"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -147,7 +199,25 @@
       "id": "b-vzv-stages-pearl",
       "content": [
         {
-          "text": "All stages at once means chickenpox; all at one stage means smallpox (or mpox).",
+          "text": "All stages at once means chickenpox; all at one stage means ",
+          "bold": true
+        },
+        {
+          "text": "smallpox",
+          "bold": true,
+          "concept": "smallpox"
+        },
+        {
+          "text": " (or ",
+          "bold": true
+        },
+        {
+          "text": "mpox",
+          "bold": true,
+          "concept": "mpox"
+        },
+        {
+          "text": ").",
           "bold": true
         },
         {
@@ -260,7 +330,8 @@
           "cells": [
             [
               {
-                "text": "Reye syndrome"
+                "text": "Reye syndrome",
+                "concept": "reye-syndrome"
               }
             ],
             [
@@ -515,7 +586,14 @@
             ],
             [
               {
-                "text": "Worse recovery than Bell palsy; antiviral plus steroid usually given"
+                "text": "Worse recovery than "
+              },
+              {
+                "text": "Bell palsy",
+                "concept": "bells-palsy"
+              },
+              {
+                "text": "; antiviral plus steroid usually given"
               }
             ]
           ]
@@ -599,7 +677,21 @@
           "bold": true
         },
         {
-          "text": " after the rash. It is the commonest complication and is rare under 50 and becomes steadily commoner with each decade after that. The pain is burning, with allodynia (pain from light touch such as clothing). It is treated as neuropathic pain: "
+          "text": " after the rash. It is the commonest complication and is rare under 50 and becomes steadily commoner with each decade after that. The pain is burning, with "
+        },
+        {
+          "text": "allodynia",
+          "concept": "allodynia"
+        },
+        {
+          "text": " (pain from light touch such as clothing). It is treated as "
+        },
+        {
+          "text": "neuropathic pain",
+          "concept": "neuropathic-pain"
+        },
+        {
+          "text": ": "
         },
         {
           "text": "gabapentin or pregabalin",
@@ -667,7 +759,8 @@
         },
         {
           "text": "Tzanck smear",
-          "bold": true
+          "bold": true,
+          "concept": "tzanck-smear"
         },
         {
           "text": " shows multinucleated giant cells, but these appear in HSV too, so it cannot tell the two apart. IgG serology shows past infection and is used to check immunity in pregnancy or before vaccination."
@@ -765,7 +858,8 @@
             [
               {
                 "text": "Foscarnet",
-                "bold": true
+                "bold": true,
+                "concept": "foscarnet"
               }
             ],
             [
@@ -1438,6 +1532,9 @@
       ],
       "teaches": [
         "b-vzv-zoster-forms"
+      ],
+      "concepts": [
+        "ramsay-hunt-syndrome"
       ]
     },
     {
@@ -1492,6 +1589,10 @@
       "teaches": [
         "b-vzv-phn",
         "b-vzv-rzv"
+      ],
+      "concepts": [
+        "postherpetic-neuralgia",
+        "recombinant-zoster-vaccine"
       ]
     },
     {
@@ -1652,6 +1753,9 @@
       ],
       "teaches": [
         "b-vzv-rzv"
+      ],
+      "concepts": [
+        "recombinant-zoster-vaccine"
       ]
     },
     {

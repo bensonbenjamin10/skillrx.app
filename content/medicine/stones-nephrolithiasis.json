@@ -50,6 +50,48 @@
     "q-stn-xray",
     "q-stn-fever"
   ],
+  "concepts": [
+    {
+      "slug": "kidney-stones",
+      "name": "Kidney stones",
+      "definition": [
+        {
+          "text": "About 70 to 80% are calcium oxalate. Low-dose non-contrast CT confirms; uric acid stones do not show on X-ray. Prevent with 2.5 L of urine a day, normal dietary calcium and less salt."
+        }
+      ],
+      "block": "b-stn-types"
+    },
+    {
+      "slug": "renal-colic",
+      "name": "Renal colic",
+      "definition": [
+        {
+          "text": "Sudden, severe flank pain in waves, travelling to the groin; the patient cannot lie still. Give an NSAID first. Fever with an obstructing stone is an emergency: drain the kidney."
+        }
+      ],
+      "block": "b-stn-colic"
+    },
+    {
+      "slug": "struvite-stones",
+      "name": "Struvite stones",
+      "definition": [
+        {
+          "text": "Magnesium ammonium phosphate stones from infection with urease-producing organisms (Proteus, Klebsiella). Alkaline urine, staghorn shape, coffin-lid crystals. Every fragment must be removed."
+        }
+      ],
+      "block": "b-stn-types"
+    },
+    {
+      "slug": "uric-acid-stones",
+      "name": "Uric acid stones",
+      "definition": [
+        {
+          "text": "Stones of persistently acid urine (pH under 5.5), as in metabolic syndrome, diabetes and gout. Invisible on X-ray but seen on CT. Potassium citrate raises the pH and can dissolve them."
+        }
+      ],
+      "block": "b-stn-types"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -70,7 +112,14 @@
           "bold": true
         },
         {
-          "text": " form one in a lifetime, men more than women, with a peak between 30 and 60 years. After a first stone, about 30 to 50% form another within 5 to 10 years. Stones are not only painful; they are linked with CKD, hypertension, diabetes and the metabolic syndrome, and a recurrent stone former deserves the same thought as any patient with a chronic disease."
+          "text": " form one in a lifetime, men more than women, with a peak between 30 and 60 years. After a first stone, about 30 to 50% form another within 5 to 10 years. Stones are not only painful; they are linked with CKD, hypertension, diabetes and the "
+        },
+        {
+          "text": "metabolic syndrome",
+          "concept": "metabolic-syndrome"
+        },
+        {
+          "text": ", and a recurrent stone former deserves the same thought as any patient with a chronic disease."
         }
       ]
     },
@@ -255,7 +304,8 @@
             [
               {
                 "text": "Cystinuria",
-                "bold": true
+                "bold": true,
+                "concept": "cystinuria"
               },
               {
                 "text": ", autosomal recessive (SLC3A1, SLC7A9)"
@@ -441,7 +491,14 @@
           "bold": true
         },
         {
-          "text": " (diclofenac, ibuprofen or ketorolac; metamizole where used), because they ease the pain and reduce ureteric spasm and oedema; intravenous paracetamol is an alternative. Use opioids only when these fail or are contraindicated. Avoid NSAIDs when the eGFR is low, in late pregnancy, or with active peptic ulcer. Forced intravenous fluids do not help the stone pass."
+          "text": " (diclofenac, ibuprofen or ketorolac; metamizole where used), because they ease the pain and reduce ureteric spasm and oedema; intravenous paracetamol is an alternative. Use opioids only when these fail or are contraindicated. Avoid NSAIDs when the eGFR is low, in late pregnancy, or with active "
+        },
+        {
+          "text": "peptic ulcer",
+          "concept": "peptic-ulcer"
+        },
+        {
+          "text": ". Forced intravenous fluids do not help the stone pass."
         }
       ]
     },
@@ -831,7 +888,8 @@
         },
         {
           "text": "primary hyperparathyroidism",
-          "bold": true
+          "bold": true,
+          "concept": "primary-hyperparathyroidism"
         },
         {
           "text": "."
@@ -1020,7 +1078,11 @@
             ],
             [
               {
-                "text": "Insulin resistance; RTA or infection"
+                "text": "Insulin resistance",
+                "concept": "insulin-resistance"
+              },
+              {
+                "text": "; RTA or infection"
               }
             ],
             [
@@ -1063,7 +1125,14 @@
           "bold": true
         },
         {
-          "text": " follows fat malabsorption: Crohn's disease with ileal resection, Roux-en-Y gastric bypass, chronic pancreatitis, orlistat. Unabsorbed fat binds calcium in the gut, leaving oxalate free to be absorbed, and bile acids make the colon more permeable to it. Chronic diarrhoea also gives a small, acid, citrate-poor urine. These patients form stones and can develop "
+          "text": " follows fat malabsorption: Crohn's disease with ileal resection, Roux-en-Y gastric bypass, "
+        },
+        {
+          "text": "chronic pancreatitis",
+          "concept": "chronic-pancreatitis"
+        },
+        {
+          "text": ", orlistat. Unabsorbed fat binds calcium in the gut, leaving oxalate free to be absorbed, and bile acids make the colon more permeable to it. Chronic diarrhoea also gives a small, acid, citrate-poor urine. These patients form stones and can develop "
         },
         {
           "text": "oxalate nephropathy",
@@ -1194,7 +1263,8 @@
         },
         {
           "text": "Allopurinol",
-          "bold": true
+          "bold": true,
+          "concept": "allopurinol"
         },
         {
           "text": " is for recurrent calcium oxalate stones with high urine uric acid and normal urine calcium."
@@ -1269,7 +1339,14 @@
                 "bold": true
               },
               {
-                "text": " or D-penicillamine if that fails"
+                "text": " or "
+              },
+              {
+                "text": "D-penicillamine",
+                "concept": "penicillamine"
+              },
+              {
+                "text": " if that fails"
               }
             ]
           ]
@@ -1452,6 +1529,11 @@
       ],
       "teaches": [
         "b-stn-types"
+      ],
+      "concepts": [
+        "kidney-stones",
+        "struvite-stones",
+        "uric-acid-stones"
       ]
     },
     {
@@ -1506,6 +1588,11 @@
       "teaches": [
         "b-stn-types",
         "b-stn-xray-trap"
+      ],
+      "concepts": [
+        "kidney-stones",
+        "struvite-stones",
+        "uric-acid-stones"
       ]
     },
     {
@@ -1731,6 +1818,11 @@
       "teaches": [
         "b-stn-types",
         "b-stn-24h-table"
+      ],
+      "concepts": [
+        "kidney-stones",
+        "struvite-stones",
+        "uric-acid-stones"
       ]
     },
     {

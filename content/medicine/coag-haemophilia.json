@@ -52,6 +52,28 @@
     "q-coa-pattern",
     "q-coa-emi"
   ],
+  "concepts": [
+    {
+      "slug": "haemophilia",
+      "name": "Haemophilia A and B",
+      "definition": [
+        {
+          "text": "X-linked lack of factor VIII (A) or IX (B): long aPTT, bleeding into joints and muscles. For a head injury or suspected bleed, give factor first and scan afterwards."
+        }
+      ],
+      "block": "b-coa-hem-what"
+    },
+    {
+      "slug": "acquired-haemophilia",
+      "name": "Acquired haemophilia",
+      "definition": [
+        {
+          "text": "Autoantibody to factor VIII in older adults or after childbirth, with no past bleeding. Sudden large bruises and muscle bleeds; the long aPTT does not stay corrected on mixing."
+        }
+      ],
+      "block": "b-coa-acq"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -97,7 +119,18 @@
           "id": "r-pt",
           "cells": [
             "PT long, aPTT normal",
-            "Warfarin, early vitamin K deficiency, early liver disease, factor VII deficiency"
+            [
+              {
+                "text": "Warfarin, early "
+              },
+              {
+                "text": "vitamin K deficiency",
+                "concept": "vitamin-k-deficiency"
+              },
+              {
+                "text": ", early liver disease, factor VII deficiency"
+              }
+            ]
           ]
         },
         {
@@ -111,7 +144,18 @@
           "id": "r-both",
           "cells": [
             "Both long",
-            "Severe vitamin K deficiency or warfarin, liver disease, DIC, massive transfusion, direct factor Xa or thrombin inhibitors, deficiency of X, V, II or fibrinogen"
+            [
+              {
+                "text": "Severe vitamin K deficiency or warfarin, liver disease, DIC, "
+              },
+              {
+                "text": "massive transfusion",
+                "concept": "massive-transfusion"
+              },
+              {
+                "text": ", direct factor Xa or thrombin inhibitors, deficiency of X, V, II or fibrinogen"
+              }
+            ]
           ]
         },
         {
@@ -132,7 +176,8 @@
         },
         {
           "text": "mixing study",
-          "bold": true
+          "bold": true,
+          "concept": "mixing-study"
         },
         {
           "text": ": patient plasma mixed 1:1 with normal plasma. If the time corrects, a factor is missing (50% of any factor gives a normal time). If it does not correct, an "
@@ -352,7 +397,14 @@
       "title": "Where people go wrong: the iliopsoas bleed",
       "content": [
         {
-          "text": "A boy with haemophilia has right groin pain and holds his hip flexed; it looks like appendicitis or a septic hip. "
+          "text": "A boy with haemophilia has right groin pain and holds his hip flexed; it looks like "
+        },
+        {
+          "text": "appendicitis",
+          "concept": "appendicitis"
+        },
+        {
+          "text": " or a septic hip. "
         },
         {
           "text": "Pain on hip extension with numbness over the front of the thigh is an iliopsoas bleed",
@@ -445,7 +497,14 @@
           "bold": true
         },
         {
-          "text": ", and does not work in haemophilia B. Gene therapy and rebalancing drugs (fitusiran, concizumab) are newer options."
+          "text": ", and does not work in haemophilia B. "
+        },
+        {
+          "text": "Gene therapy",
+          "concept": "gene-therapy"
+        },
+        {
+          "text": " and rebalancing drugs (fitusiran, concizumab) are newer options."
         }
       ]
     },
@@ -522,7 +581,16 @@
           "text": " and makes one-stage factor VIII assays read falsely high, so a \"normal\" aPTT does not mean protection from a big bleed or surgery. A breakthrough bleed on emicizumab is treated with factor VIII or recombinant VIIa; "
         },
         {
-          "text": "aPCC above 100 U/kg a day for more than a day has caused thrombotic microangiopathy and thrombosis",
+          "text": "aPCC above 100 U/kg a day for more than a day has caused ",
+          "bold": true
+        },
+        {
+          "text": "thrombotic microangiopathy",
+          "bold": true,
+          "concept": "thrombotic-microangiopathy"
+        },
+        {
+          "text": " and thrombosis",
           "bold": true
         },
         {
@@ -568,7 +636,14 @@
           "bold": true
         },
         {
-          "text": " (large bruises, haematomas), rarely joints, and can be fatal. The aPTT is long and does not stay corrected on mixing. Treat bleeds with bypassing agents or recombinant porcine factor VIII, and remove the antibody with steroids, with cyclophosphamide or rituximab."
+          "text": " (large bruises, haematomas), rarely joints, and can be fatal. The aPTT is long and does not stay corrected on mixing. Treat bleeds with bypassing agents or recombinant porcine factor VIII, and remove the antibody with steroids, with cyclophosphamide or "
+        },
+        {
+          "text": "rituximab",
+          "concept": "rituximab"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1104,6 +1179,9 @@
       ],
       "teaches": [
         "b-coa-acq"
+      ],
+      "concepts": [
+        "acquired-haemophilia"
       ]
     }
   ],

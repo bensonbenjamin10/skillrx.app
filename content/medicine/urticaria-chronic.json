@@ -53,6 +53,48 @@
     "q-urc-classify",
     "q-urc-step"
   ],
+  "concepts": [
+    {
+      "slug": "urticaria",
+      "name": "Urticaria",
+      "definition": [
+        {
+          "text": "Itchy raised wheals, angioedema or both. Each wheal fades within 24 hours and leaves normal skin. Angioedema is deeper, more often tight or painful, and takes up to 72 hours to settle."
+        }
+      ],
+      "block": "b-urc-def"
+    },
+    {
+      "slug": "chronic-spontaneous-urticaria",
+      "name": "Chronic spontaneous urticaria",
+      "definition": [
+        {
+          "text": "Wheals or angioedema recurring for 6 weeks or more with no specific trigger. Autoimmune mast-cell activation drives it; NSAIDs, stress and infection make it worse."
+        }
+      ],
+      "block": "b-urc-types"
+    },
+    {
+      "slug": "urticarial-vasculitis",
+      "name": "Urticarial vasculitis",
+      "definition": [
+        {
+          "text": "Small-vessel vasculitis that looks like urticaria, but each wheal lasts over 24 hours, burns rather than itches, or leaves a bruise or brown stain. Biopsy it."
+        }
+      ],
+      "block": "b-urc-24h-pearl"
+    },
+    {
+      "slug": "omalizumab",
+      "name": "Omalizumab",
+      "definition": [
+        {
+          "text": "Anti-IgE antibody. Most patients whose urticaria fails high-dose antihistamines improve on it. First doses are given in clinic because anaphylaxis, though rare, occurs."
+        }
+      ],
+      "block": "b-urc-omali"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -69,7 +111,16 @@
           "text": "Urticaria is a disease of "
         },
         {
-          "text": "wheals, angioedema, or both",
+          "text": "wheals, ",
+          "bold": true
+        },
+        {
+          "text": "angioedema",
+          "bold": true,
+          "concept": "angioedema"
+        },
+        {
+          "text": ", or both",
           "bold": true
         },
         {
@@ -276,7 +327,14 @@
           "bold": true
         },
         {
-          "text": "; skin prick tests or specific IgE are done only when the history points at a food, drug or sting. If wheals come with breathlessness, wheeze, throat tightness, faintness or vomiting after an exposure, the problem is no longer urticaria but anaphylaxis, taught in the note on anaphylaxis recognition and IM adrenaline."
+          "text": "; skin prick tests or specific IgE are done only when the history points at a food, drug or sting. If wheals come with breathlessness, wheeze, throat tightness, faintness or vomiting after an exposure, the problem is no longer urticaria but anaphylaxis, taught in the note on anaphylaxis recognition and "
+        },
+        {
+          "text": "IM adrenaline",
+          "concept": "im-adrenaline"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -463,7 +521,12 @@
           "text": " gives wheals that last 1 to 3 days, burn, and fade with purpura or pigment; its hypocomplementaemic form has low C3 and C4 and anti-C1q antibodies and overlaps with SLE. "
         },
         {
-          "text": "Autoinflammatory syndromes",
+          "text": "Autoinflammatory",
+          "bold": true,
+          "concept": "autoinflammatory-disease"
+        },
+        {
+          "text": " syndromes",
           "bold": true
         },
         {
@@ -474,7 +537,14 @@
           "bold": true
         },
         {
-          "text": " gives brown macules that wheal when rubbed (Darier sign). Recurrent angioedema without wheals is a separate problem, taught in the next note of this chapter, on angioedema and allergic rhinitis."
+          "text": " gives brown macules that wheal when rubbed ("
+        },
+        {
+          "text": "Darier sign",
+          "concept": "darier-sign"
+        },
+        {
+          "text": "). Recurrent angioedema without wheals is a separate problem, taught in the next note of this chapter, on angioedema and allergic rhinitis."
         }
       ],
       "segments": [
@@ -830,7 +900,14 @@
       "id": "b-urc-stop-pearl",
       "content": [
         {
-          "text": "Montelukast, dapsone and hydroxychloroquine still appear in Indian prescriptions for CSU, but "
+          "text": "Montelukast, dapsone and "
+        },
+        {
+          "text": "hydroxychloroquine",
+          "concept": "hydroxychloroquine"
+        },
+        {
+          "text": " still appear in Indian prescriptions for CSU, but "
         },
         {
           "text": "the evidence-based ladder is antihistamine, updosed antihistamine, omalizumab, ciclosporin",
@@ -1029,6 +1106,10 @@
       "teaches": [
         "b-urc-def",
         "b-urc-24h-pearl"
+      ],
+      "concepts": [
+        "urticaria",
+        "urticarial-vasculitis"
       ]
     },
     {
@@ -1141,6 +1222,9 @@
       ],
       "teaches": [
         "b-urc-types"
+      ],
+      "concepts": [
+        "chronic-spontaneous-urticaria"
       ]
     },
     {
@@ -1701,6 +1785,9 @@
       ],
       "teaches": [
         "b-urc-omali"
+      ],
+      "concepts": [
+        "omalizumab"
       ]
     },
     {

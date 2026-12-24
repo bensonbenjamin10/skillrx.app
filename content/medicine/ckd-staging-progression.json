@@ -58,6 +58,58 @@
     "q-ckd-stage",
     "q-ckd-sglt2"
   ],
+  "concepts": [
+    {
+      "slug": "chronic-kidney-disease",
+      "name": "Chronic kidney disease (CKD)",
+      "definition": [
+        {
+          "text": "Abnormal kidney structure or function for more than 3 months: GFR below 60 mL/min/1.73 m², or a marker of damage such as albuminuria. Stage by cause, GFR (G1 to G5) and albuminuria (A1 to A3)."
+        }
+      ],
+      "block": "b-ckd-definition"
+    },
+    {
+      "slug": "estimated-gfr",
+      "name": "Estimated GFR (eGFR)",
+      "definition": [
+        {
+          "text": "Kidney filtration estimated from creatinine, age and sex; CKD-EPI 2021 is the current, race-free equation. Valid only when creatinine is steady, not in AKI. Low muscle mass makes it read too high."
+        }
+      ],
+      "block": "b-ckd-ckdepi"
+    },
+    {
+      "slug": "albuminuria",
+      "name": "Albuminuria",
+      "definition": [
+        {
+          "text": "Graded by albumin-creatinine ratio on a spot urine: A1 below 30 mg/g, A2 30 to 300 (once called microalbuminuria), A3 above 300. Confirm a raised value on a repeat sample."
+        }
+      ],
+      "block": "b-ckd-stage-table"
+    },
+    {
+      "slug": "cystatin-c",
+      "name": "Cystatin C",
+      "definition": [
+        {
+          "text": "Blood marker of kidney filtration, far less dependent on muscle than creatinine. Use the combined creatinine-cystatin C equation when the creatinine eGFR may mislead and the decision matters."
+        }
+      ],
+      "block": "b-ckd-ckdepi"
+    },
+    {
+      "slug": "finerenone",
+      "name": "Finerenone",
+      "definition": [
+        {
+          "text": "Non-steroidal mineralocorticoid antagonist for type 2 diabetes with eGFR 25 or more, normal potassium and UACR 30 mg/g or more despite maximum RAS blockade. Hold if potassium is above 5.5 mmol/L."
+        }
+      ],
+      "block": "b-ckd-pillars"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -293,7 +345,16 @@
           "text": "Measure albuminuria as a "
         },
         {
-          "text": "urine albumin-to-creatinine ratio (UACR) on a spot sample, ideally the first morning void",
+          "text": "urine ",
+          "bold": true
+        },
+        {
+          "text": "albumin-to-creatinine ratio",
+          "bold": true,
+          "concept": "urine-albumin-creatinine-ratio"
+        },
+        {
+          "text": " (UACR) on a spot sample, ideally the first morning void",
           "bold": true
         },
         {
@@ -430,7 +491,14 @@
           "cells": [
             [
               {
-                "text": "Trimethoprim, cimetidine, dolutegravir, cobicistat block creatinine secretion"
+                "text": "Trimethoprim, cimetidine, "
+              },
+              {
+                "text": "dolutegravir",
+                "concept": "dolutegravir"
+              },
+              {
+                "text": ", cobicistat block creatinine secretion"
               }
             ],
             [
@@ -577,7 +645,14 @@
           "cells": [
             [
               {
-                "text": "Glomerulonephritis (IgA, FSGS, membranous, lupus)"
+                "text": "Glomerulonephritis (IgA, "
+              },
+              {
+                "text": "FSGS",
+                "concept": "fsgs"
+              },
+              {
+                "text": ", membranous, lupus)"
               }
             ],
             [
@@ -686,7 +761,12 @@
       "id": "b-ckd-ckdu",
       "content": [
         {
-          "text": "CKD of unknown cause (CKDu) is a chronic tubulointerstitial disease",
+          "text": "CKD of unknown cause",
+          "bold": true,
+          "concept": "ckd-of-unknown-cause"
+        },
+        {
+          "text": " (CKDu) is a chronic tubulointerstitial disease",
           "bold": true
         },
         {
@@ -837,7 +917,14 @@
               "bold": true
             },
             {
-              "text": " on the Kidney Failure Risk Equation."
+              "text": " on the "
+            },
+            {
+              "text": "Kidney Failure Risk Equation",
+              "concept": "kidney-failure-risk-equation"
+            },
+            {
+              "text": "."
             }
           ]
         }
@@ -1071,7 +1158,11 @@
             ],
             [
               {
-                "text": "Nausea, slow titration; gastroparesis"
+                "text": "Nausea, slow titration; "
+              },
+              {
+                "text": "gastroparesis",
+                "concept": "gastroparesis"
               }
             ]
           ]
@@ -1081,7 +1172,11 @@
           "cells": [
             [
               {
-                "text": "Statin, with or without ezetimibe"
+                "text": "Statin, with or without "
+              },
+              {
+                "text": "ezetimibe",
+                "concept": "ezetimibe"
               }
             ],
             [
@@ -1155,7 +1250,16 @@
           "text": " (not a very low-protein diet, which risks wasting), avoid high-protein intake above 1.3 g/kg; sodium under 2 g a day; stop smoking; 150 minutes of moderate activity a week; reach a healthy weight. "
         },
         {
-          "text": "Do not treat asymptomatic hyperuricaemia to slow CKD",
+          "text": "Do not treat asymptomatic ",
+          "bold": true
+        },
+        {
+          "text": "hyperuricaemia",
+          "bold": true,
+          "concept": "hyperuricaemia"
+        },
+        {
+          "text": " to slow CKD",
           "bold": true
         },
         {
@@ -1499,6 +1603,10 @@
       "teaches": [
         "b-ckd-definition",
         "b-ckd-stage-table"
+      ],
+      "concepts": [
+        "chronic-kidney-disease",
+        "albuminuria"
       ]
     },
     {
@@ -1554,6 +1662,9 @@
       "teaches": [
         "b-ckd-cga-pearl",
         "b-ckd-stage-table"
+      ],
+      "concepts": [
+        "albuminuria"
       ]
     },
     {
@@ -1609,6 +1720,10 @@
       "teaches": [
         "b-ckd-creatinine",
         "b-ckd-ckdepi"
+      ],
+      "concepts": [
+        "estimated-gfr",
+        "cystatin-c"
       ]
     },
     {
@@ -1886,6 +2001,9 @@
       "teaches": [
         "b-ckd-sglt2",
         "b-ckd-pillars"
+      ],
+      "concepts": [
+        "finerenone"
       ]
     },
     {
@@ -1943,6 +2061,9 @@
       "teaches": [
         "b-ckd-finerenone",
         "b-ckd-pillars"
+      ],
+      "concepts": [
+        "finerenone"
       ]
     }
   ],

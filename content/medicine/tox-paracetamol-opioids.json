@@ -56,6 +56,38 @@
     "q-tox-para-time",
     "q-tox-naloxone"
   ],
+  "concepts": [
+    {
+      "slug": "paracetamol-poisoning",
+      "name": "Paracetamol poisoning",
+      "definition": [
+        {
+          "text": "Overdose that can cause serious liver injury. Take a level at 4 hours or later, never before, and plot it on the nomogram: treat above 150 mg/L at 4 hours in most Indian units, 100 mg/L in the UK."
+        }
+      ],
+      "block": "b-tox-para-level"
+    },
+    {
+      "slug": "n-acetylcysteine",
+      "name": "N-acetylcysteine",
+      "definition": [
+        {
+          "text": "Paracetamol antidote that prevents serious liver injury in almost everyone if started within 8 hours of a single acute ingestion. It still helps later, even in established liver failure."
+        }
+      ],
+      "block": "b-tox-para-8h"
+    },
+    {
+      "slug": "naloxone",
+      "name": "Naloxone",
+      "definition": [
+        {
+          "text": "Opioid antidote, given to restore breathing, not to wake the patient. Start at 0.04 to 0.4 mg IV if opioid dependent and repeat. It lasts only 30 to 90 minutes, so observe and consider an infusion."
+        }
+      ],
+      "block": "b-tox-naloxone-use"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -109,7 +141,16 @@
           "text": ". Some services use a more cautious 75 mg/kg in those at higher risk. Risk rises with anything that induces CYP2E1 or depletes glutathione: "
         },
         {
-          "text": "chronic alcohol use, isoniazid, carbamazepine, phenytoin, rifampicin, starvation, anorexia and chronic illness",
+          "text": "chronic alcohol use, ",
+          "bold": true
+        },
+        {
+          "text": "isoniazid",
+          "bold": true,
+          "concept": "isoniazid-toxicity"
+        },
+        {
+          "text": ", carbamazepine, phenytoin, rifampicin, starvation, anorexia and chronic illness",
           "bold": true
         },
         {
@@ -301,7 +342,11 @@
       "id": "b-tox-para-charcoal",
       "content": [
         {
-          "text": "Activated charcoal 50 g is worth giving within about 1 to 2 hours of a large ingestion, and it does not stop oral or intravenous N-acetylcysteine being given afterwards. Do not delay the antidote to give charcoal, and do not give charcoal to a drowsy patient without a protected airway."
+          "text": "Activated charcoal",
+          "concept": "activated-charcoal"
+        },
+        {
+          "text": " 50 g is worth giving within about 1 to 2 hours of a large ingestion, and it does not stop oral or intravenous N-acetylcysteine being given afterwards. Do not delay the antidote to give charcoal, and do not give charcoal to a drowsy patient without a protected airway."
         }
       ]
     },
@@ -421,7 +466,14 @@
           "bold": true
         },
         {
-          "text": " happen in a substantial minority, usually during the first, fastest bag: flushing, itch, urticaria, sometimes wheeze and hypotension. They are a "
+          "text": " happen in a substantial minority, usually during the first, fastest bag: flushing, itch, "
+        },
+        {
+          "text": "urticaria",
+          "concept": "urticaria"
+        },
+        {
+          "text": ", sometimes wheeze and hypotension. They are a "
         },
         {
           "text": "direct histamine release, not an allergy",
@@ -485,15 +537,21 @@
           "text": "Paracetamol is the commonest single cause of acute liver failure in the United Kingdom and the United States. Manage it as liver failure: "
         },
         {
-          "text": "glucose infusions for hypoglycaemia, correct acidosis, N-acetylcysteine continued, no routine fresh frozen plasma",
+          "text": "glucose infusions for hypoglycaemia, correct acidosis, N-acetylcysteine continued, no routine ",
           "bold": true
+        },
+        {
+          "text": "fresh frozen plasma",
+          "bold": true,
+          "concept": "fresh-frozen-plasma"
         },
         {
           "text": " (it hides the INR, the best prognostic marker), watch for cerebral oedema and talk to a transplant centre early. The "
         },
         {
           "text": "King's College criteria",
-          "bold": true
+          "bold": true,
+          "concept": "kings-college-criteria"
         },
         {
           "text": " flag the patients who die without transplantation: "
@@ -536,7 +594,14 @@
       "id": "b-tox-opioid-clin",
       "content": [
         {
-          "text": "The opioid toxidrome is "
+          "text": "The opioid "
+        },
+        {
+          "text": "toxidrome",
+          "concept": "toxidrome"
+        },
+        {
+          "text": " is "
         },
         {
           "text": "pinpoint pupils, slow shallow breathing and a falling conscious level",
@@ -554,7 +619,8 @@
         },
         {
           "text": "non-cardiogenic pulmonary oedema",
-          "bold": true
+          "bold": true,
+          "concept": "non-cardiogenic-pulmonary-oedema"
         },
         {
           "text": " after heroin, and a long "
@@ -683,7 +749,8 @@
         },
         {
           "text": "Flumazenil",
-          "bold": true
+          "bold": true,
+          "concept": "flumazenil"
         },
         {
           "text": " reverses it but is used very selectively, for example in a child or a naive patient after a single agent: in a long-term user it precipitates withdrawal seizures, and after a tricyclic it removes the only thing holding the seizure threshold up. "
@@ -1021,6 +1088,9 @@
       "teaches": [
         "b-tox-para-level",
         "b-tox-para-when"
+      ],
+      "concepts": [
+        "paracetamol-poisoning"
       ]
     },
     {
@@ -1194,6 +1264,9 @@
       "teaches": [
         "b-tox-opioid-clin",
         "b-tox-naloxone-use"
+      ],
+      "concepts": [
+        "naloxone"
       ]
     },
     {

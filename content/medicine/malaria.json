@@ -51,6 +51,38 @@
     "q-mal-relapse",
     "q-mal-sequestration"
   ],
+  "concepts": [
+    {
+      "slug": "falciparum-malaria",
+      "name": "Falciparum malaria",
+      "definition": [
+        {
+          "text": "Plasmodium falciparum makes red cells stick to vessel walls through PfEMP1. Mature parasites are sequestered in the small vessels of the brain, gut, kidney and placenta, where they escape the spleen."
+        }
+      ],
+      "block": "b-mal-pathogenesis"
+    },
+    {
+      "slug": "vivax-hypnozoite-relapse",
+      "name": "Vivax malaria: hypnozoites and relapse",
+      "definition": [
+        {
+          "text": "Dormant liver forms of vivax and ovale wake weeks to months later and cause relapse. Only a drug that kills liver stages (primaquine or tafenoquine) prevents it; blood-stage drugs do not."
+        }
+      ],
+      "block": "b-mal-hypnozoite-pearl"
+    },
+    {
+      "slug": "hyperreactive-malarial-splenomegaly",
+      "name": "Hyperreactive malarial splenomegaly",
+      "definition": [
+        {
+          "text": "Massive spleen in people repeatedly infected with malaria, with very high IgM and few or no parasites in the blood. It shrinks over months on long-term antimalarial prophylaxis."
+        }
+      ],
+      "block": "b-mal-chronic"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -310,7 +342,14 @@
           "bold": true
         },
         {
-          "text": " A relapse is new blood infection from hypnozoites waking weeks to months later (vivax, ovale), and only a drug that kills liver stages (primaquine or tafenoquine) prevents it. A recrudescence is the same blood infection surviving at low level and rising again (falciparum after failed treatment, malariae after years). Blood-stage drugs alone, however good, do not stop a vivax relapse."
+          "text": " A relapse is new blood infection from hypnozoites waking weeks to months later (vivax, ovale), and only a drug that kills liver stages (primaquine or "
+        },
+        {
+          "text": "tafenoquine",
+          "concept": "malaria-radical-cure"
+        },
+        {
+          "text": ") prevents it. A recrudescence is the same blood infection surviving at low level and rising again (falciparum after failed treatment, malariae after years). Blood-stage drugs alone, however good, do not stop a vivax relapse."
         }
       ]
     },
@@ -779,7 +818,14 @@
           "bold": true
         },
         {
-          "text": " have little immunity and get cerebral malaria, kidney injury and lung injury. "
+          "text": " have little immunity and get "
+        },
+        {
+          "text": "cerebral malaria",
+          "concept": "cerebral-malaria"
+        },
+        {
+          "text": ", kidney injury and lung injury. "
         },
         {
           "text": "Pregnant women",
@@ -828,7 +874,12 @@
           "cells": [
             [
               {
-                "text": "Sickle cell trait (HbAS)",
+                "text": "Sickle cell trait",
+                "bold": true,
+                "concept": "sickle-cell-trait"
+              },
+              {
+                "text": " (HbAS)",
                 "bold": true
               }
             ],
@@ -847,7 +898,15 @@
         {
           "id": "r-thal",
           "cells": [
-            "Alpha- and beta-thalassaemia traits, HbC, HbE",
+            [
+              {
+                "text": "Alpha- and beta-thalassaemia traits, HbC, "
+              },
+              {
+                "text": "HbE",
+                "concept": "hbe"
+              }
+            ],
             "Severe falciparum",
             "Altered red cells support less parasite growth and adhesion"
           ]
@@ -1123,8 +1182,13 @@
           "id": "i-burkitt",
           "text": [
             {
-              "text": "Endemic Burkitt lymphoma",
+              "text": "Endemic ",
               "bold": true
+            },
+            {
+              "text": "Burkitt lymphoma",
+              "bold": true,
+              "concept": "burkitt-lymphoma"
             },
             {
               "text": ": in African children, repeated falciparum with "
@@ -1176,7 +1240,15 @@
                 "bold": true
               }
             ],
-            "NS1 antigen early, IgM later"
+            [
+              {
+                "text": "NS1 antigen",
+                "concept": "dengue-ns1-antigen"
+              },
+              {
+                "text": " early, IgM later"
+              }
+            ]
           ]
         },
         {
@@ -1199,7 +1271,18 @@
           "id": "r-enteric",
           "cells": [
             "Enteric fever",
-            "Step-ladder fever, relative bradycardia, coated tongue, constipation or diarrhoea",
+            [
+              {
+                "text": "Step-ladder fever, "
+              },
+              {
+                "text": "relative bradycardia",
+                "concept": "relative-bradycardia"
+              },
+              {
+                "text": ", coated tongue, constipation or diarrhoea"
+              }
+            ],
             "Blood culture"
           ]
         },
@@ -1489,6 +1572,9 @@
           "title": "Recap",
           "body": "Vivax months later, no new exposure: relapse. Fix it with radical cure."
         }
+      ],
+      "concepts": [
+        "vivax-hypnozoite-relapse"
       ]
     },
     {
@@ -1684,6 +1770,9 @@
           "title": "Recap",
           "body": "Falciparum smear: rings. Mature forms in the blood mean a heavy load."
         }
+      ],
+      "concepts": [
+        "falciparum-malaria"
       ]
     },
     {
@@ -1913,6 +2002,9 @@
       ],
       "teaches": [
         "b-mal-chronic"
+      ],
+      "concepts": [
+        "hyperreactive-malarial-splenomegaly"
       ]
     },
     {

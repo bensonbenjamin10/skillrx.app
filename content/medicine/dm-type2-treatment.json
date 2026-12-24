@@ -54,6 +54,58 @@
     "q-dmt-hf",
     "q-dmt-hypo"
   ],
+  "concepts": [
+    {
+      "slug": "metformin",
+      "name": "Metformin",
+      "definition": [
+        {
+          "text": "Tablet that lowers glucose in type 2 diabetes. Do not start it below an eGFR of 45, use at most 1 g a day between 30 and 45, and stop below 30. Check vitamin B12 periodically."
+        }
+      ],
+      "block": "b-dmt-metformin-pearl"
+    },
+    {
+      "slug": "sglt2-inhibitors",
+      "name": "SGLT2 inhibitors",
+      "definition": [
+        {
+          "text": "Lower glucose and protect heart and kidney; start down to an eGFR of 20. An early eGFR dip up to about 30% is expected. Can cause euglycaemic ketoacidosis: stop 3 days before surgery and if ill."
+        }
+      ],
+      "block": "b-dmt-sglt2"
+    },
+    {
+      "slug": "glp-1-receptor-agonists",
+      "name": "GLP-1 receptor agonists and tirzepatide",
+      "definition": [
+        {
+          "text": "Type 2 diabetes drugs (semaglutide, tirzepatide) with the largest HbA1c and weight falls of any non-insulin drug. Titrate slowly; check eyes first in retinopathy. They slow gastric emptying."
+        }
+      ],
+      "block": "b-dmt-glp1"
+    },
+    {
+      "slug": "sulfonylurea-hypoglycaemia",
+      "name": "Sulfonylureas and hypoglycaemia",
+      "definition": [
+        {
+          "text": "A sulfonylurea low recurs for 24 to 72 hours, longer in CKD. Admit, run dextrose with frequent checks and use octreotide for recurrent lows. Avoid glibenclamide in older and kidney patients."
+        }
+      ],
+      "block": "b-dmt-su-trap"
+    },
+    {
+      "slug": "sick-day-rules",
+      "name": "Sick-day rules (SADMANS)",
+      "definition": [
+        {
+          "text": "Drugs to pause with vomiting, diarrhoea or poor intake: sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs, SGLT2 inhibitors. Restart after 24 to 48 hours of eating and drinking."
+        }
+      ],
+      "block": "b-dmt-sadmans"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -122,7 +174,12 @@
         {
           "id": "r-cgm",
           "cells": [
-            "CGM",
+            [
+              {
+                "text": "CGM",
+                "concept": "time-in-range"
+              }
+            ],
             "Time in range (70 to 180) **over 70%**; below 70 under 4%; below 54 under 1%",
             "Older or high-risk patients: over 50% in range, under 1% below 70"
           ]
@@ -174,7 +231,14 @@
           "bold": true
         },
         {
-          "text": " trial, a low-calorie total diet replacement (about 850 kcal a day for 12 to 20 weeks) put almost half of people with recent type 2 diabetes into remission at a year, and most of those who lost 15 kg or more. Remission is likeliest early in the disease and needs the weight to stay off. Metabolic surgery is considered for people with diabetes and a BMI of 30 or more (27.5 or more in Asian people) when other measures fail."
+          "text": " trial, a low-calorie total diet replacement (about 850 kcal a day for 12 to 20 weeks) put almost half of people with recent type 2 diabetes into remission at a year, and most of those who lost 15 kg or more. Remission is likeliest early in the disease and needs the weight to stay off. "
+        },
+        {
+          "text": "Metabolic surgery",
+          "concept": "bariatric-surgery"
+        },
+        {
+          "text": " is considered for people with diabetes and a BMI of 30 or more (27.5 or more in Asian people) when other measures fail."
         }
       ]
     },
@@ -348,7 +412,15 @@
             "DPP-4 inhibitors",
             "Sitagliptin, vildagliptin, linagliptin, teneligliptin",
             "Modest; weight neutral",
-            "Well tolerated; saxagliptin raised heart failure admissions; rare pancreatitis and bullous pemphigoid"
+            [
+              {
+                "text": "Well tolerated; saxagliptin raised heart failure admissions; rare pancreatitis and "
+              },
+              {
+                "text": "bullous pemphigoid",
+                "concept": "bullous-pemphigoid"
+              }
+            ]
           ]
         },
         {
@@ -357,7 +429,15 @@
             "Thiazolidinedione",
             "Pioglitazone",
             "High; weight gain",
-            "**Fluid retention: avoid in heart failure**; fractures; helps MASH"
+            [
+              {
+                "text": "**Fluid retention: avoid in heart failure**; fractures; helps "
+              },
+              {
+                "text": "MASH",
+                "concept": "mash"
+              }
+            ]
           ]
         },
         {
@@ -511,7 +591,14 @@
           "bold": true
         },
         {
-          "text": " give the largest falls in HbA1c and weight of any non-insulin drug: tirzepatide often 10% to 15% of body weight in type 2 diabetes. Several cut major cardiovascular events (LEADER, SUSTAIN-6, REWIND); injectable semaglutide slowed kidney disease (FLOW) and oral semaglutide cut cardiovascular events (SOUL). Titrate slowly to limit nausea. Stop if pancreatitis is suspected. Rapid HbA1c falls can worsen established diabetic retinopathy, so "
+          "text": " give the largest falls in HbA1c and weight of any non-insulin drug: tirzepatide often 10% to 15% of body weight in type 2 diabetes. Several cut major cardiovascular events (LEADER, SUSTAIN-6, REWIND); injectable semaglutide slowed kidney disease (FLOW) and oral semaglutide cut cardiovascular events (SOUL). Titrate slowly to limit nausea. Stop if pancreatitis is suspected. Rapid HbA1c falls can worsen established "
+        },
+        {
+          "text": "diabetic retinopathy",
+          "concept": "diabetic-retinopathy"
+        },
+        {
+          "text": ", so "
         },
         {
           "text": "examine the eyes before starting",
@@ -638,7 +725,14 @@
           "bold": true
         },
         {
-          "text": " (for example 100 to 200 mL of 10% dextrose, or 25 to 50 mL of 50%). Every level 2 or 3 event means the regimen is reviewed. Repeated lows blunt the warning symptoms (hypoglycaemia unawareness); strict avoidance of lows for 2 to 3 weeks restores them."
+          "text": " (for example 100 to 200 mL of 10% dextrose, or 25 to 50 mL of 50%). Every level 2 or 3 event means the regimen is reviewed. Repeated lows blunt the warning symptoms ("
+        },
+        {
+          "text": "hypoglycaemia unawareness",
+          "concept": "hypoglycaemia-unawareness"
+        },
+        {
+          "text": "); strict avoidance of lows for 2 to 3 weeks restores them."
         }
       ]
     },
@@ -1024,7 +1118,14 @@
           "bold": true
         },
         {
-          "text": " at Ayushman Arogya Mandirs and district NCD clinics, and Jan Aushadhi stores sell generics cheaply. Generic sitagliptin, dapagliflozin and empagliflozin have brought "
+          "text": " at "
+        },
+        {
+          "text": "Ayushman Arogya Mandirs",
+          "concept": "ayushman-arogya-mandir"
+        },
+        {
+          "text": " and district NCD clinics, and Jan Aushadhi stores sell generics cheaply. Generic sitagliptin, dapagliflozin and empagliflozin have brought "
         },
         {
           "text": "SGLT2 inhibitors and DPP-4 inhibitors within reach",
@@ -1100,7 +1201,14 @@
               "bold": true
             },
             {
-              "text": " every year; ACE inhibitor or ARB for albuminuria."
+              "text": " every year; ACE inhibitor or ARB for "
+            },
+            {
+              "text": "albuminuria",
+              "concept": "albuminuria"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1489,6 +1597,9 @@
       ],
       "teaches": [
         "b-dmt-sglt2"
+      ],
+      "concepts": [
+        "sglt2-inhibitors"
       ]
     },
     {
@@ -1543,6 +1654,9 @@
       "teaches": [
         "b-dmt-drugs",
         "b-dmt-glp1"
+      ],
+      "concepts": [
+        "glp-1-receptor-agonists"
       ]
     },
     {
@@ -1653,6 +1767,9 @@
       "teaches": [
         "b-dmt-hypo",
         "b-dmt-su-trap"
+      ],
+      "concepts": [
+        "sulfonylurea-hypoglycaemia"
       ]
     },
     {
@@ -1709,6 +1826,9 @@
       ],
       "teaches": [
         "b-dmt-sadmans"
+      ],
+      "concepts": [
+        "sick-day-rules"
       ]
     },
     {

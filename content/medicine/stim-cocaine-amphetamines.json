@@ -55,6 +55,48 @@
     "q-stim-toxidrome",
     "q-stim-chest"
   ],
+  "concepts": [
+    {
+      "slug": "cocaine",
+      "name": "Cocaine",
+      "definition": [
+        {
+          "text": "Blocks reuptake of dopamine, noradrenaline and serotonin. It is also a sodium channel blocker, which makes it a local anaesthetic and widens the QRS in overdose."
+        }
+      ],
+      "block": "b-stim-mech"
+    },
+    {
+      "slug": "amphetamines",
+      "name": "Amphetamines",
+      "definition": [
+        {
+          "text": "Stimulants that release stored monoamines. Methamphetamine lasts many hours; heavy use brings paranoid psychosis that can look like schizophrenia, weight loss, dental decay, stroke and cardiomyopathy."
+        }
+      ],
+      "block": "b-stim-meth"
+    },
+    {
+      "slug": "mdma",
+      "name": "MDMA (ecstasy)",
+      "definition": [
+        {
+          "text": "Causes hyperthermia with rhabdomyolysis and DIC, hyponatraemia from ADH release plus drinking large volumes of water, and serotonin toxicity with clonus and hyperreflexia."
+        }
+      ],
+      "block": "b-stim-mdma"
+    },
+    {
+      "slug": "sympathomimetic-toxidrome",
+      "name": "Sympathomimetic toxidrome",
+      "definition": [
+        {
+          "text": "Tachycardia, hypertension, hyperthermia, wide pupils, sweating and agitation. Wet skin separates it from the anticholinergic picture, which is hot, red and dry with a silent bowel."
+        }
+      ],
+      "block": "b-stim-toxidrome-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -172,7 +214,14 @@
           "bold": true
         },
         {
-          "text": " Tachycardia, hypertension, hyperthermia, mydriasis, sweating and agitation. "
+          "text": " Tachycardia, hypertension, "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "hyperthermia"
+        },
+        {
+          "text": ", mydriasis, sweating and agitation. "
         },
         {
           "text": "Wet skin separates it from the anticholinergic picture",
@@ -205,7 +254,12 @@
           "text": " are recurring reports. All these drugs are controlled under the "
         },
         {
-          "text": "NDPS Act, 1985",
+          "text": "NDPS Act",
+          "bold": true,
+          "concept": "ndps-act"
+        },
+        {
+          "text": ", 1985",
           "bold": true
         },
         {
@@ -239,7 +293,8 @@
         },
         {
           "text": "coronary vasospasm",
-          "bold": true
+          "bold": true,
+          "concept": "vasospastic-angina"
         },
         {
           "text": " through alpha-receptors, a rise in "
@@ -296,7 +351,18 @@
         {
           "id": "r2",
           "cells": [
-            "**Aortic dissection**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Aortic dissection",
+                "concept": "aortic-dissection"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "Tearing pain, pulse deficit, severe hypertension",
             "Image before giving antithrombotics"
           ]
@@ -402,7 +468,8 @@
         },
         {
           "text": "primary PCI",
-          "bold": true
+          "bold": true,
+          "concept": "primary-pci"
         },
         {
           "text": " where available, because thrombolysis is riskier when dissection or a false-positive ST pattern is possible."
@@ -572,7 +639,8 @@
         },
         {
           "text": "Serotonin toxicity",
-          "bold": true
+          "bold": true,
+          "concept": "serotonin-syndrome"
         },
         {
           "text": " gives clonus, hyperreflexia and agitation, especially with other serotonergic drugs."
@@ -649,7 +717,14 @@
           "bold": true
         },
         {
-          "text": " Inducible or spontaneous clonus, ocular clonus and hyperreflexia, worse in the legs, with agitation and sweating after a serotonergic drug, meet the Hunter criteria. The toxidromes are compared in the poisoning approach note."
+          "text": " Inducible or spontaneous clonus, ocular clonus and hyperreflexia, worse in the legs, with agitation and sweating after a serotonergic drug, meet the Hunter criteria. The "
+        },
+        {
+          "text": "toxidromes",
+          "concept": "toxidrome"
+        },
+        {
+          "text": " are compared in the poisoning approach note."
         }
       ]
     },
@@ -666,7 +741,14 @@
           "bold": true
         },
         {
-          "text": " Sedate early with benzodiazepines, measure the core temperature, check glucose, sodium, potassium and creatine kinase, and cool."
+          "text": " Sedate early with benzodiazepines, measure the core temperature, check glucose, sodium, potassium and "
+        },
+        {
+          "text": "creatine kinase",
+          "concept": "creatine-kinase"
+        },
+        {
+          "text": ", and cool."
         }
       ]
     },
@@ -939,6 +1021,9 @@
       ],
       "teaches": [
         "b-stim-toxidrome-pearl"
+      ],
+      "concepts": [
+        "sympathomimetic-toxidrome"
       ]
     },
     {
@@ -1170,6 +1255,9 @@
       "teaches": [
         "b-stim-mdma",
         "b-stim-agit"
+      ],
+      "concepts": [
+        "mdma"
       ]
     },
     {
@@ -1338,6 +1426,9 @@
       "teaches": [
         "b-stim-halluc-table",
         "b-stim-toxidrome-pearl"
+      ],
+      "concepts": [
+        "sympathomimetic-toxidrome"
       ]
     }
   ],

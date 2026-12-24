@@ -54,6 +54,28 @@
     "q-lct-test",
     "q-lct-sclc-es"
   ],
+  "concepts": [
+    {
+      "slug": "small-cell-lung-cancer",
+      "name": "Small cell lung cancer",
+      "definition": [
+        {
+          "text": "Neuroendocrine tumour of heavy smokers: central, fast and early to spread. It makes most neuroendocrine paraneoplastic syndromes (SIADH, ectopic ACTH, Lambert-Eaton)."
+        }
+      ],
+      "block": "b-lct-sclc-what"
+    },
+    {
+      "slug": "egfr-mutant-lung-cancer",
+      "name": "EGFR-mutant lung cancer",
+      "definition": [
+        {
+          "text": "Lung cancer driven by EGFR exon 19 deletion or L858R, about a quarter of Indian adenocarcinomas. Osimertinib is the preferred first drug and crosses into the brain well."
+        }
+      ],
+      "block": "b-lct-egfr-tx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -104,7 +126,14 @@
           "bold": true
         },
         {
-          "text": " on tissue is preferred: it reads EGFR, ALK, ROS1, BRAF, KRAS, MET, RET, NTRK and HER2 at once, instead of one gene at a time while tissue runs out. A blood test for circulating tumour DNA (liquid biopsy) helps when tissue is scarce; a positive result can be acted on, a negative one needs tissue. "
+          "text": " on tissue is preferred: it reads EGFR, ALK, ROS1, BRAF, KRAS, MET, RET, NTRK and HER2 at once, instead of one gene at a time while tissue runs out. A blood test for "
+        },
+        {
+          "text": "circulating tumour DNA",
+          "concept": "circulating-tumour-dna"
+        },
+        {
+          "text": " (liquid biopsy) helps when tissue is scarce; a positive result can be acted on, a negative one needs tissue. "
         },
         {
           "text": "PD-L1",
@@ -259,7 +288,14 @@
           "bold": true
         },
         {
-          "text": " Lobectomy with systematic sampling of hilar and mediastinal nodes is standard. For a small peripheral tumour of 2 cm or less with negative nodes, a segmentectomy or wedge resection gives similar survival and saves lung (JCOG0802, CALGB 140503). Fitness is judged by FEV1 and DLCO, and by exercise testing when they are low."
+          "text": " Lobectomy with systematic sampling of hilar and mediastinal nodes is standard. For a small peripheral tumour of 2 cm or less with negative nodes, a segmentectomy or wedge resection gives similar survival and saves lung (JCOG0802, CALGB 140503). Fitness is judged by FEV1 and "
+        },
+        {
+          "text": "DLCO",
+          "concept": "dlco"
+        },
+        {
+          "text": ", and by exercise testing when they are low."
         }
       ]
     },
@@ -406,7 +442,16 @@
           "text": "EGFR- and ALK-positive cancers often have high PD-L1, which tempts first-line pembrolizumab. "
         },
         {
-          "text": "Immunotherapy works poorly in these cancers, and osimertinib given soon after a checkpoint inhibitor causes severe pneumonitis and hepatitis.",
+          "text": "Immunotherapy works poorly in these cancers, and osimertinib given soon after a ",
+          "bold": true
+        },
+        {
+          "text": "checkpoint inhibitor",
+          "bold": true,
+          "concept": "immune-checkpoint-inhibitors"
+        },
+        {
+          "text": " causes severe pneumonitis and hepatitis.",
           "bold": true
         },
         {
@@ -700,10 +745,18 @@
         },
         {
           "text": "Immune-related adverse events",
-          "bold": true
+          "bold": true,
+          "concept": "immune-related-adverse-events"
         },
         {
-          "text": " include pneumonitis, colitis, hepatitis, skin rash, thyroiditis (often hyperthyroid first, then hypothyroid), hypophysitis, adrenalitis, type 1 diabetes, nephritis and, rarely, myocarditis, which can kill. They can appear months after starting. For grade 2 or worse, "
+          "text": " include pneumonitis, colitis, hepatitis, skin rash, thyroiditis (often hyperthyroid first, then hypothyroid), "
+        },
+        {
+          "text": "hypophysitis",
+          "concept": "hypophysitis"
+        },
+        {
+          "text": ", adrenalitis, type 1 diabetes, nephritis and, rarely, myocarditis, which can kill. They can appear months after starting. For grade 2 or worse, "
         },
         {
           "text": "hold the drug and give prednisolone about 1 mg/kg",
@@ -760,7 +813,21 @@
           "bold": true
         },
         {
-          "text": " tumour of heavy smokers. It arises centrally, doubles fast, spreads early to nodes, brain, liver, bone and adrenals, and makes most of the neuroendocrine paraneoplastic syndromes (SIADH, ectopic ACTH, Lambert-Eaton). Almost all have loss of TP53 and RB1. Under the microscope, sheets of small cells with scant cytoplasm, finely granular chromatin, no nucleoli and "
+          "text": " tumour of heavy smokers. It arises centrally, doubles fast, spreads early to nodes, brain, liver, bone and adrenals, and makes most of the neuroendocrine paraneoplastic syndromes (SIADH, "
+        },
+        {
+          "text": "ectopic ACTH",
+          "concept": "ectopic-acth-syndrome"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "Lambert-Eaton",
+          "concept": "lambert-eaton-syndrome"
+        },
+        {
+          "text": "). Almost all have loss of TP53 and RB1. Under the microscope, sheets of small cells with scant cytoplasm, finely granular chromatin, no nucleoli and "
         },
         {
           "text": "nuclear moulding",
@@ -839,7 +906,14 @@
           "bold": true
         },
         {
-          "text": ", a bispecific antibody that brings T cells to DLL3 on the cancer cells. Thoracic radiotherapy helps selected patients, and whole-brain radiotherapy treats brain metastases."
+          "text": ", a bispecific antibody that brings T cells to DLL3 on the cancer cells. Thoracic radiotherapy helps selected patients, and whole-brain radiotherapy treats "
+        },
+        {
+          "text": "brain metastases",
+          "concept": "brain-metastases"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1209,6 +1283,9 @@
       "teaches": [
         "b-lct-egfr-tx",
         "b-lct-io-driver-trap"
+      ],
+      "concepts": [
+        "egfr-mutant-lung-cancer"
       ]
     },
     {

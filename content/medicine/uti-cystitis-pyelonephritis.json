@@ -52,6 +52,58 @@
     "q-u1-define",
     "q-u1-cystitis"
   ],
+  "concepts": [
+    {
+      "slug": "complicated-uti",
+      "name": "Complicated UTI",
+      "definition": [
+        {
+          "text": "Urinary infection beyond the bladder (IDSA 2025): fever, systemic illness, flank pain or prostatic pain, or a catheter or stent. Send a culture; about 7 days of treatment if improving promptly."
+        }
+      ],
+      "block": "b-u1-define"
+    },
+    {
+      "slug": "pyelonephritis",
+      "name": "Pyelonephritis",
+      "definition": [
+        {
+          "text": "Kidney infection: fever, flank pain and costovertebral angle tenderness. Always send a urine culture. Image if there is no improvement after 48 to 72 hours. Do not use nitrofurantoin."
+        }
+      ],
+      "block": "b-u1-pyelo"
+    },
+    {
+      "slug": "emphysematous-pyelonephritis",
+      "name": "Emphysematous pyelonephritis",
+      "definition": [
+        {
+          "text": "Gas-forming kidney infection. Suspect it in a diabetic with pyelonephritis who is sicker than expected or not improving, and do a CT. Most survive with percutaneous drainage plus antibiotics."
+        }
+      ],
+      "block": "b-u1-epn-pearl"
+    },
+    {
+      "slug": "nitrofurantoin",
+      "name": "Nitrofurantoin",
+      "definition": [
+        {
+          "text": "First-line for cystitis: 100 mg modified release twice daily for 5 days. Not for pyelonephritis, as kidney levels are too low. Avoid if eGFR is below about 30 to 45; long use can harm lung and liver."
+        }
+      ],
+      "block": "b-u1-cystitis-table"
+    },
+    {
+      "slug": "fosfomycin",
+      "name": "Fosfomycin",
+      "definition": [
+        {
+          "text": "Single 3 g oral dose for cystitis, useful for ESBL E. coli. Slightly less effective than nitrofurantoin, and not for pyelonephritis because kidney and blood levels are too low."
+        }
+      ],
+      "block": "b-u1-cystitis-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -95,7 +147,21 @@
           "bold": true
         },
         {
-          "text": " bind receptors in the kidney and cause pyelonephritis. Blood-borne infection of the kidney is rare and suggests S. aureus bacteraemia or candidaemia. Urine flow, a low pH and high urea, and an intact bladder lining are the defences that catheters and obstruction defeat."
+          "text": " bind receptors in the kidney and cause pyelonephritis. Blood-borne infection of the kidney is rare and suggests "
+        },
+        {
+          "text": "S. aureus bacteraemia",
+          "concept": "s-aureus-bacteraemia"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "candidaemia",
+          "concept": "candidaemia"
+        },
+        {
+          "text": ". Urine flow, a low pH and high urea, and an intact bladder lining are the defences that catheters and obstruction defeat."
         }
       ]
     },
@@ -165,7 +231,11 @@
             ],
             [
               {
-                "text": "Proteus makes urease: alkaline urine and struvite stones"
+                "text": "Proteus makes urease: alkaline urine and "
+              },
+              {
+                "text": "struvite stones",
+                "concept": "struvite-stones"
               }
             ]
           ]
@@ -356,7 +426,11 @@
             ],
             [
               {
-                "text": "Positive with vaginal contamination, TB, stones, interstitial nephritis"
+                "text": "Positive with vaginal contamination, TB, stones, "
+              },
+              {
+                "text": "interstitial nephritis",
+                "concept": "interstitial-nephritis"
               }
             ]
           ]
@@ -429,7 +503,14 @@
           "bold": true
         },
         {
-          "text": " belongs to the definition of asymptomatic bacteriuria. Mixed growth of skin and vaginal organisms means contamination: repeat it. Take "
+          "text": " belongs to the definition of "
+        },
+        {
+          "text": "asymptomatic bacteriuria",
+          "concept": "asymptomatic-bacteriuria"
+        },
+        {
+          "text": ". Mixed growth of skin and vaginal organisms means contamination: repeat it. Take "
         },
         {
           "text": "blood cultures",
@@ -826,7 +907,11 @@
             ],
             [
               {
-                "text": "Hydronephrosis, sometimes a stone"
+                "text": "Hydronephrosis",
+                "concept": "hydronephrosis"
+              },
+              {
+                "text": ", sometimes a stone"
               }
             ],
             [
@@ -891,7 +976,8 @@
           "cells": [
             [
               {
-                "text": "Papillary necrosis"
+                "text": "Papillary necrosis",
+                "concept": "renal-papillary-necrosis"
               }
             ],
             [
@@ -1005,7 +1091,14 @@
           "bold": true
         },
         {
-          "text": ". Carbapenem resistance has climbed: in the 2023 report only about 6 in 10 E. coli and fewer than 4 in 10 Klebsiella pneumoniae isolates were still susceptible to imipenem, often by NDM or OXA-48 enzymes. Nitrofurantoin, fosfomycin and "
+          "text": ". Carbapenem resistance has climbed: in the 2023 report only about 6 in 10 E. coli and fewer than 4 in 10 Klebsiella pneumoniae isolates were still susceptible to imipenem, often by "
+        },
+        {
+          "text": "NDM",
+          "concept": "ndm-carbapenemase"
+        },
+        {
+          "text": " or OXA-48 enzymes. Nitrofurantoin, fosfomycin and "
         },
         {
           "text": "amikacin",
@@ -1352,6 +1445,9 @@
       ],
       "teaches": [
         "b-u1-define"
+      ],
+      "concepts": [
+        "complicated-uti"
       ]
     },
     {
@@ -1527,6 +1623,10 @@
       "teaches": [
         "b-u1-cystitis-rx",
         "b-u1-cystitis-table"
+      ],
+      "concepts": [
+        "nitrofurantoin",
+        "fosfomycin"
       ]
     },
     {

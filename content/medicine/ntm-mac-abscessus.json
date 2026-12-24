@@ -51,6 +51,28 @@
     "q-ntm-xpert",
     "q-ntm-mac-rx"
   ],
+  "concepts": [
+    {
+      "slug": "nontuberculous-mycobacteria",
+      "name": "Nontuberculous mycobacteria (NTM)",
+      "definition": [
+        {
+          "text": "Acid-fast bacilli from soil, tap water and plumbing biofilms, not caught from other people. Slow growers: M. avium complex, M. kansasii. Rapid growers: M. abscessus, M. fortuitum, M. chelonae."
+        }
+      ],
+      "block": "b-ntm-org"
+    },
+    {
+      "slug": "mycobacterium-avium-complex",
+      "name": "Mycobacterium avium complex (MAC)",
+      "definition": [
+        {
+          "text": "Slow-growing nontuberculous mycobacterium. Lung disease takes azithromycin, rifampicin and ethambutol until 12 months after culture conversion; add IV amikacin first if cavitary or severe."
+        }
+      ],
+      "block": "b-ntm-regimens"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,8 +93,13 @@
           "text": " are acid-fast bacilli that live in "
         },
         {
-          "text": "soil, tap water and plumbing biofilms",
+          "text": "soil, tap water and plumbing ",
           "bold": true
+        },
+        {
+          "text": "biofilms",
+          "bold": true,
+          "concept": "biofilm"
         },
         {
           "text": ". They resist chlorine, so hospital water, showers and hot tubs carry them. People catch them from the environment, "
@@ -82,7 +109,14 @@
           "bold": true
         },
         {
-          "text": " (a rare exception is M. abscessus among people with cystic fibrosis). Two groups matter at the bedside: "
+          "text": " (a rare exception is M. abscessus among people with "
+        },
+        {
+          "text": "cystic fibrosis",
+          "concept": "cystic-fibrosis"
+        },
+        {
+          "text": "). Two groups matter at the bedside: "
         },
         {
           "text": "slow growers",
@@ -134,7 +168,14 @@
           "bold": true
         },
         {
-          "text": " before labelling the patient as treatment failure or drug-resistant TB."
+          "text": " before labelling the patient as treatment failure or "
+        },
+        {
+          "text": "drug-resistant TB",
+          "concept": "drug-resistant-tb"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -247,7 +288,14 @@
           "bold": true
         },
         {
-          "text": " with nodules and bronchiectasis on CT or cavities on X-ray; and "
+          "text": " with nodules and "
+        },
+        {
+          "text": "bronchiectasis",
+          "concept": "bronchiectasis"
+        },
+        {
+          "text": " on CT or cavities on X-ray; and "
         },
         {
           "text": "microbiology",
@@ -437,7 +485,18 @@
           "id": "r-kans",
           "cells": [
             "M. kansasii",
-            "Rifampicin, ethambutol and either isoniazid or a macrolide",
+            [
+              {
+                "text": "Rifampicin, ethambutol and either "
+              },
+              {
+                "text": "isoniazid",
+                "concept": "isoniazid-toxicity"
+              },
+              {
+                "text": " or a macrolide"
+              }
+            ],
             "12 months (shorter than for MAC)"
           ]
         },
@@ -463,7 +522,14 @@
           "bold": true
         },
         {
-          "text": " to clarithromycin: it is better tolerated and rifampicin lowers its level less. Check "
+          "text": " to clarithromycin: it is better tolerated and "
+        },
+        {
+          "text": "rifampicin",
+          "concept": "rifampicin-enzyme-induction"
+        },
+        {
+          "text": " lowers its level less. Check "
         },
         {
           "text": "hearing",
@@ -477,7 +543,14 @@
           "bold": true
         },
         {
-          "text": " (ethambutol) and liver tests. "
+          "text": " ("
+        },
+        {
+          "text": "ethambutol",
+          "concept": "ethambutol-eye-toxicity"
+        },
+        {
+          "text": ") and liver tests. "
         },
         {
           "text": "Surgery",
@@ -861,6 +934,9 @@
       "teaches": [
         "b-ntm-regimens",
         "b-ntm-azithro"
+      ],
+      "concepts": [
+        "mycobacterium-avium-complex"
       ]
     },
     {

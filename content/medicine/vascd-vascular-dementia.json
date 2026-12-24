@@ -53,6 +53,38 @@
     "q-vascd-clinical",
     "q-vascd-cadasil"
   ],
+  "concepts": [
+    {
+      "slug": "vascular-dementia",
+      "name": "Vascular dementia",
+      "definition": [
+        {
+          "text": "Cognitive decline from disease of the brain's blood vessels, enough to cost independence. Second commonest dementia, 15 to 20% of cases. Over 80, mixed Alzheimer and vascular disease is the rule."
+        }
+      ],
+      "block": "b-vascd-define"
+    },
+    {
+      "slug": "cerebral-small-vessel-disease",
+      "name": "Cerebral small vessel disease",
+      "definition": [
+        {
+          "text": "Thickened, narrowed penetrating arterioles damage deep white matter and basal ganglia. MRI shows white matter hyperintensities, lacunes and microbleeds; speed and planning suffer more than memory."
+        }
+      ],
+      "block": "b-vascd-svd"
+    },
+    {
+      "slug": "cadasil",
+      "name": "CADASIL",
+      "definition": [
+        {
+          "text": "Commonest inherited cause of stroke and vascular dementia (NOTCH3). Migraine with aura in the 20s and 30s, lacunar strokes in the 40s and 50s, then dementia, often without hypertension."
+        }
+      ],
+      "block": "b-vascd-cadasil"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -187,7 +219,14 @@
             ],
             [
               {
-                "text": "Cardiac arrest, severe hypotension or critical carotid disease starve watershed zones and the hippocampus."
+                "text": "Cardiac arrest, severe hypotension or critical carotid disease starve "
+              },
+              {
+                "text": "watershed zones",
+                "concept": "border-zone-infarct"
+              },
+              {
+                "text": " and the hippocampus."
               }
             ]
           ]
@@ -206,7 +245,16 @@
           "text": " is the main engine. The penetrating arterioles that feed the deep white matter and basal ganglia thicken and narrow, the blood-brain barrier leaks, and the white matter slowly loses myelin and axons. On MRI this shows as "
         },
         {
-          "text": "white matter hyperintensities, lacunes, microbleeds, enlarged perivascular spaces and atrophy",
+          "text": "white matter hyperintensities, ",
+          "bold": true
+        },
+        {
+          "text": "lacunes",
+          "bold": true,
+          "concept": "lacunar-stroke"
+        },
+        {
+          "text": ", microbleeds, enlarged perivascular spaces and atrophy",
           "bold": true
         },
         {
@@ -260,7 +308,14 @@
           "bold": true
         },
         {
-          "text": " and the NP-NCD screening of adults over 30 at Ayushman Arogya Mandirs are, in effect, dementia prevention: every controlled blood pressure is a brain protected."
+          "text": " and the "
+        },
+        {
+          "text": "NP-NCD",
+          "concept": "np-ncd"
+        },
+        {
+          "text": " screening of adults over 30 at Ayushman Arogya Mandirs are, in effect, dementia prevention: every controlled blood pressure is a brain protected."
         }
       ],
       "sources": [
@@ -521,7 +576,8 @@
         },
         {
           "text": "migraine with aura",
-          "bold": true
+          "bold": true,
+          "concept": "migraine-with-aura"
         },
         {
           "text": " in the 20s and 30s, "
@@ -634,7 +690,8 @@
             [
               {
                 "text": "Fabry disease",
-                "bold": true
+                "bold": true,
+                "concept": "fabry-disease"
               },
               {
                 "text": " (GLA, X-linked)"
@@ -696,7 +753,14 @@
           "bold": true
         },
         {
-          "text": ": in SPRINT MIND, a systolic target below 120 mmHg reduced new mild cognitive impairment compared with below 140, though not dementia itself. Treat diabetes and lipids, stop smoking, keep active, and treat atrial fibrillation with anticoagulation. Give "
+          "text": ": in SPRINT MIND, a systolic target below 120 mmHg reduced new "
+        },
+        {
+          "text": "mild cognitive impairment",
+          "concept": "mild-cognitive-impairment"
+        },
+        {
+          "text": " compared with below 140, though not dementia itself. Treat diabetes and lipids, stop smoking, keep active, and treat atrial fibrillation with anticoagulation. Give "
         },
         {
           "text": "antiplatelets and statins after an ischaemic stroke or TIA",
@@ -729,10 +793,23 @@
       "id": "b-vascd-drugs",
       "content": [
         {
-          "text": "Cholinesterase inhibitors and memantine give only small, inconsistent benefits in pure vascular dementia and are not licensed for it. NICE advises them only when "
+          "text": "Cholinesterase inhibitors",
+          "concept": "cholinesterase-inhibitors"
         },
         {
-          "text": "AD, Parkinson's disease dementia or dementia with Lewy bodies is thought to coexist",
+          "text": " and memantine give only small, inconsistent benefits in pure vascular dementia and are not licensed for it. NICE advises them only when "
+        },
+        {
+          "text": "AD, ",
+          "bold": true
+        },
+        {
+          "text": "Parkinson's disease dementia",
+          "bold": true,
+          "concept": "parkinsons-disease-dementia"
+        },
+        {
+          "text": " or dementia with Lewy bodies is thought to coexist",
           "bold": true
         },
         {
@@ -1036,6 +1113,9 @@
       "teaches": [
         "b-vascd-cadasil",
         "b-vascd-cadasil-dx"
+      ],
+      "concepts": [
+        "cadasil"
       ]
     },
     {

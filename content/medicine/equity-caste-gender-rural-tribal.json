@@ -49,6 +49,18 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "pulse-oximetry",
+      "name": "Pulse oximetry and its limits",
+      "definition": [
+        {
+          "text": "Bedside sensor that estimates arterial oxygen saturation. It reads too high in darker skin, so a reading of 92 to 96% can hide hypoxaemia. If it does not fit the patient, check an arterial gas."
+        }
+      ],
+      "block": "b-eq-oximeter"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -175,7 +187,14 @@
           "bold": true
         },
         {
-          "text": " In a US study of paired readings, hidden hypoxaemia (arterial saturation below 88% with an oximeter reading of 92 to 96%) was found about three times as often in Black patients as in White patients (Sjoding, NEJM 2020). Kidney function equations once added a 'race coefficient'; the 2021 CKD-EPI equation dropped it. Both matter in India, where most patients have darker skin and the oximeter is the first test in every emergency."
+          "text": " In a US study of paired readings, hidden hypoxaemia (arterial saturation below 88% with an oximeter reading of 92 to 96%) was found about three times as often in Black patients as in White patients (Sjoding, NEJM 2020). Kidney function equations once added a 'race coefficient'; the 2021 "
+        },
+        {
+          "text": "CKD-EPI",
+          "concept": "estimated-gfr"
+        },
+        {
+          "text": " equation dropped it. Both matter in India, where most patients have darker skin and the oximeter is the first test in every emergency."
         }
       ]
     },
@@ -247,7 +266,12 @@
           "text": ". Women see a doctor later, are taken to hospital less often, and less is spent on their treatment; at a major Delhi referral hospital, women made up only about a third of outpatients (Kapoor and colleagues, BMJ Open 2019). Son preference still skews the sex ratio at birth, which is why the "
         },
         {
-          "text": "PCPNDT Act 1994",
+          "text": "PCPNDT Act",
+          "bold": true,
+          "concept": "pcpndt-act"
+        },
+        {
+          "text": " 1994",
           "bold": true
         },
         {
@@ -311,7 +335,8 @@
         },
         {
           "text": "Sickle cell disease",
-          "bold": true
+          "bold": true,
+          "concept": "sickle-cell-disease"
         },
         {
           "text": " is concentrated in tribal communities of central, western and southern India; the "
@@ -398,7 +423,8 @@
             },
             {
               "text": "PM-JAY",
-              "bold": true
+              "bold": true,
+              "concept": "pm-jay"
             },
             {
               "text": " cover of up to 5 lakh rupees per family per year for hospital care (extended in 2024 to everyone aged 70 or over), "
@@ -463,7 +489,14 @@
       "id": "b-eq-system",
       "content": [
         {
-          "text": "Bigger fixes belong to the system: posting and keeping doctors in rural and tribal areas, community health workers (ASHAs) and Ayushman Arogya Mandirs (health and wellness centres) that bring primary care closer, financial protection against hospital bills, and data broken down by group. Harrison's US lessons on interventions apply here too: "
+          "text": "Bigger fixes belong to the system: posting and keeping doctors in rural and tribal areas, community health workers (ASHAs) and "
+        },
+        {
+          "text": "Ayushman Arogya Mandirs",
+          "concept": "ayushman-arogya-mandir"
+        },
+        {
+          "text": " (health and wellness centres) that bring primary care closer, financial protection against hospital bills, and data broken down by group. Harrison's US lessons on interventions apply here too: "
         },
         {
           "text": "gaps narrow when programmes work at several levels at once (access, communication, quality of care) and measure results by group",
@@ -594,6 +627,9 @@
       ],
       "teaches": [
         "b-eq-oximeter"
+      ],
+      "concepts": [
+        "pulse-oximetry"
       ]
     },
     {

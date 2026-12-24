@@ -53,6 +53,58 @@
     "q-myd-crab",
     "q-myd-flc"
   ],
+  "concepts": [
+    {
+      "slug": "multiple-myeloma",
+      "name": "Multiple myeloma",
+      "definition": [
+        {
+          "text": "Plasma cell cancer: 10% or more clonal marrow plasma cells (or a plasmacytoma) plus a SLiM-CRAB event, such as high calcium, kidney failure, anaemia or lytic bone lesions."
+        }
+      ],
+      "block": "b-myd-slim"
+    },
+    {
+      "slug": "mgus",
+      "name": "MGUS",
+      "definition": [
+        {
+          "text": "Monoclonal gammopathy of undetermined significance: M protein below 30 g/L, marrow plasma cells below 10% and no organ damage. About 1% a year progress, for life, so follow up."
+        }
+      ],
+      "block": "b-myd-spectrum-table"
+    },
+    {
+      "slug": "serum-free-light-chains",
+      "name": "Serum free light chains",
+      "definition": [
+        {
+          "text": "Blood test for kappa and lambda chains and their ratio (normal about 0.26 to 1.65). It finds light-chain myeloma that electrophoresis misses; send it with electrophoresis and immunofixation."
+        }
+      ],
+      "block": "b-myd-protein"
+    },
+    {
+      "slug": "monoclonal-protein",
+      "name": "Monoclonal (M) protein",
+      "definition": [
+        {
+          "text": "Single immunoglobulin, or part of one, made by one plasma cell clone. It is not myeloma by itself: look at the size of the clone and for damage to bone, kidney and marrow."
+        }
+      ],
+      "block": "b-myd-clone"
+    },
+    {
+      "slug": "cast-nephropathy",
+      "name": "Light chain cast nephropathy",
+      "definition": [
+        {
+          "text": "Main kidney lesion of myeloma: free light chains bind Tamm-Horsfall protein and block the tubules. Dehydration, NSAIDs, contrast and high calcium trigger it. The dipstick may show only a trace."
+        }
+      ],
+      "block": "b-myd-kidney"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -120,7 +172,15 @@
             "Smouldering myeloma",
             "Serum 30 g/L or more, or urine 500 mg a day or more",
             "10 to 59% (or the M protein criterion)",
-            "None, and no amyloidosis"
+            [
+              {
+                "text": "None, and no "
+              },
+              {
+                "text": "amyloidosis",
+                "concept": "amyloidosis"
+              }
+            ]
           ]
         },
         {
@@ -183,7 +243,14 @@
           "bold": true
         },
         {
-          "text": " Equally, do not wave it away: a small clone can still injure the kidney (monoclonal gammopathy of renal significance) or the nerves, so unexplained proteinuria or neuropathy with an M protein needs a haematologist and often a kidney biopsy."
+          "text": " Equally, do not wave it away: a small clone can still injure the kidney (monoclonal gammopathy of renal significance) or the nerves, so unexplained proteinuria or neuropathy with an M protein needs a haematologist and often a "
+        },
+        {
+          "text": "kidney biopsy",
+          "concept": "kidney-biopsy"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -356,7 +423,21 @@
           "bold": true
         },
         {
-          "text": ": filtered free light chains bind Tamm-Horsfall protein and block the tubules. Dehydration, hypercalcaemia, NSAIDs and iodinated contrast push it over the edge. Other lesions are light chain deposition disease, AL amyloid (nephrotic-range albumin loss) and a Fanconi syndrome. A urine dipstick reads only albumin, so a large light chain load can show as \"trace protein\" while the 24-hour protein is grams."
+          "text": ": filtered free light chains bind Tamm-Horsfall protein and block the tubules. Dehydration, hypercalcaemia, NSAIDs and iodinated contrast push it over the edge. Other lesions are light chain deposition disease, "
+        },
+        {
+          "text": "AL amyloid",
+          "concept": "al-amyloidosis"
+        },
+        {
+          "text": " (nephrotic-range albumin loss) and a "
+        },
+        {
+          "text": "Fanconi syndrome",
+          "concept": "fanconi-syndrome"
+        },
+        {
+          "text": ". A urine dipstick reads only albumin, so a large light chain load can show as \"trace protein\" while the 24-hour protein is grams."
         }
       ]
     },
@@ -438,7 +519,14 @@
           "bold": true
         },
         {
-          "text": " and often with kidney failure. Registry data show cases rising steeply with age and peaking at 60 to 69. Diagnosis is often delayed for months because back pain is treated as disc disease or spinal tuberculosis, and anaemia as nutritional. An older adult with back pain, anaemia that does not respond to iron, or kidney failure with a high ESR should have a serum protein electrophoresis and free light chains before any spinal TB treatment is started."
+          "text": " and often with kidney failure. Registry data show cases rising steeply with age and peaking at 60 to 69. Diagnosis is often delayed for months because back pain is treated as disc disease or "
+        },
+        {
+          "text": "spinal tuberculosis",
+          "concept": "spinal-tuberculosis"
+        },
+        {
+          "text": ", and anaemia as nutritional. An older adult with back pain, anaemia that does not respond to iron, or kidney failure with a high ESR should have a serum protein electrophoresis and free light chains before any spinal TB treatment is started."
         }
       ],
       "sources": [
@@ -571,7 +659,14 @@
           "bold": true
         },
         {
-          "text": " has replaced the old skeletal X-ray survey: it finds small lytic lesions the films miss, with a modest dose. PET-CT shows active lesions and is useful for following treatment; whole-body MRI is the most sensitive for marrow infiltration and is used to look for focal lesions in smouldering myeloma and for cord compression."
+          "text": " has replaced the old skeletal X-ray survey: it finds small lytic lesions the films miss, with a modest dose. PET-CT shows active lesions and is useful for following treatment; whole-body MRI is the most sensitive for marrow infiltration and is used to look for focal lesions in smouldering myeloma and for "
+        },
+        {
+          "text": "cord compression",
+          "concept": "spinal-cord-compression"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -878,7 +973,14 @@
           "bold": true
         },
         {
-          "text": "; a TP53 mutation and loss of both copies of 1p also count. The 2025 IMS/IMWG consensus tightens this: del(17p) or a TP53 mutation, biallelic del(1p32), or t(4;14), t(14;16) or t(14;20) only when paired with 1q gain or del(1p32). The R2-ISS scores ISS II as 1, ISS III as 1.5, del(17p) 1, high LDH 1, t(4;14) 1 and 1q gain 0.5, giving four groups. Standard-risk translocations, such as t(11;14), carry a better outlook; t(11;14) also predicts response to venetoclax."
+          "text": "; a TP53 mutation and loss of both copies of 1p also count. The 2025 IMS/IMWG consensus tightens this: del(17p) or a TP53 mutation, biallelic del(1p32), or t(4;14), t(14;16) or t(14;20) only when paired with 1q gain or del(1p32). The R2-ISS scores ISS II as 1, ISS III as 1.5, del(17p) 1, high LDH 1, t(4;14) 1 and 1q gain 0.5, giving four groups. Standard-risk translocations, such as t(11;14), carry a better outlook; t(11;14) also predicts response to "
+        },
+        {
+          "text": "venetoclax",
+          "concept": "venetoclax"
+        },
+        {
+          "text": "."
         }
       ],
       "segments": [
@@ -915,7 +1017,12 @@
           "text": "Response is followed with the same protein tests: a fall in the M protein or the involved light chain. A complete response needs negative immunofixation and fewer than 5% marrow plasma cells; "
         },
         {
-          "text": "minimal residual disease (MRD) negativity",
+          "text": "minimal residual disease",
+          "bold": true,
+          "concept": "measurable-residual-disease"
+        },
+        {
+          "text": " (MRD) negativity",
           "bold": true
         },
         {
@@ -1040,6 +1147,9 @@
       ],
       "teaches": [
         "b-myd-spectrum-table"
+      ],
+      "concepts": [
+        "mgus"
       ]
     },
     {
@@ -1151,6 +1261,9 @@
       ],
       "teaches": [
         "b-myd-slim"
+      ],
+      "concepts": [
+        "multiple-myeloma"
       ]
     },
     {
@@ -1262,6 +1375,9 @@
       "teaches": [
         "b-myd-protein",
         "b-myd-spep-trap"
+      ],
+      "concepts": [
+        "serum-free-light-chains"
       ]
     },
     {

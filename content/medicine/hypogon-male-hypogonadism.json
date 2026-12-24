@@ -51,6 +51,48 @@
     "q-hg-diagnose",
     "q-hg-klinefelter"
   ],
+  "concepts": [
+    {
+      "slug": "klinefelter-syndrome",
+      "name": "Klinefelter syndrome",
+      "definition": [
+        {
+          "text": "47,XXY, about 1 in 600 to 700 male births: small firm testes (usually under 4 mL), azoospermia, high FSH and LH, gynaecomastia and long legs. Karyotype confirms it."
+        }
+      ],
+      "block": "b-hg-klinefelter"
+    },
+    {
+      "slug": "kallmann-syndrome",
+      "name": "Kallmann syndrome",
+      "definition": [
+        {
+          "text": "Hypogonadotropic hypogonadism with a lost or poor sense of smell, because GnRH neurons fail to migrate. Look for absent or delayed puberty, cleft lip or palate, and a missing kidney."
+        }
+      ],
+      "block": "b-hg-kallmann"
+    },
+    {
+      "slug": "male-hypogonadism",
+      "name": "Male hypogonadism",
+      "definition": [
+        {
+          "text": "Symptoms or signs plus a consistently low testosterone, on repeated fasting early-morning samples. The lower limit in healthy young men is about 264 ng/dL (9.2 nmol/L)."
+        }
+      ],
+      "block": "b-hg-es-dx"
+    },
+    {
+      "slug": "gynaecomastia",
+      "name": "Gynaecomastia",
+      "definition": [
+        {
+          "text": "Firm disc of glandular tissue under the areola in a male. Take a drug and alcohol history and always examine the testes; a hard, fixed or eccentric mass needs mammography and biopsy."
+        }
+      ],
+      "block": "b-hg-gyn-workup"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -274,12 +316,23 @@
             ],
             [
               {
-                "text": "Klinefelter syndrome, cryptorchidism, myotonic dystrophy, anorchia"
+                "text": "Klinefelter syndrome, "
+              },
+              {
+                "text": "cryptorchidism",
+                "concept": "cryptorchidism"
+              },
+              {
+                "text": ", myotonic dystrophy, anorchia"
               }
             ],
             [
               {
-                "text": "Mumps orchitis, chemotherapy and radiation, torsion or trauma, alcohol"
+                "text": "Mumps orchitis",
+                "concept": "mumps-orchitis"
+              },
+              {
+                "text": ", chemotherapy and radiation, torsion or trauma, alcohol"
               }
             ]
           ]
@@ -322,7 +375,16 @@
           "text": " is the commonest chromosomal cause of male hypogonadism, about 1 in 600 to 700 male births, and most cases are never diagnosed. Expect "
         },
         {
-          "text": "small firm testes (usually under 4 mL), azoospermia, high FSH and LH",
+          "text": "small firm testes (usually under 4 mL), ",
+          "bold": true
+        },
+        {
+          "text": "azoospermia",
+          "bold": true,
+          "concept": "azoospermia"
+        },
+        {
+          "text": ", high FSH and LH",
           "bold": true
         },
         {
@@ -492,7 +554,21 @@
           "bold": true
         },
         {
-          "text": ", or with breast or prostate cancer, a palpable prostate nodule or unexplained raised PSA, a raised haematocrit, untreated severe obstructive sleep apnoea, severe urinary symptoms, uncontrolled heart failure, a myocardial infarction or stroke in the last 6 months, or a thrombophilia. In older men with low-normal levels, decide case by case after weight loss and treating the comorbidity."
+          "text": ", or with breast or prostate cancer, a palpable prostate nodule or unexplained raised "
+        },
+        {
+          "text": "PSA",
+          "concept": "psa"
+        },
+        {
+          "text": ", a raised haematocrit, untreated severe obstructive sleep apnoea, severe urinary symptoms, uncontrolled heart failure, a myocardial infarction or stroke in the last 6 months, or a "
+        },
+        {
+          "text": "thrombophilia",
+          "concept": "inherited-thrombophilia"
+        },
+        {
+          "text": ". In older men with low-normal levels, decide case by case after weight loss and treating the comorbidity."
         }
       ]
     },
@@ -813,7 +889,14 @@
             ],
             [
               {
-                "text": "Spironolactone, antiandrogens and 5-alpha reductase inhibitors, oestrogens, anabolic steroids and hCG, ketoconazole, cimetidine, digoxin, some antiretrovirals, antipsychotics, imatinib and dasatinib"
+                "text": "Spironolactone, antiandrogens and 5-alpha reductase inhibitors, oestrogens, anabolic steroids and hCG, ketoconazole, cimetidine, digoxin, some antiretrovirals, antipsychotics, "
+              },
+              {
+                "text": "imatinib",
+                "concept": "imatinib"
+              },
+              {
+                "text": " and dasatinib"
               }
             ]
           ]
@@ -922,7 +1005,8 @@
         },
         {
           "text": "Tamoxifen",
-          "bold": true
+          "bold": true,
+          "concept": "tamoxifen"
         },
         {
           "text": " helps recent, tender gynaecomastia. After about a year the tissue turns fibrotic and only "
@@ -1068,6 +1152,9 @@
       ],
       "teaches": [
         "b-hg-es-dx"
+      ],
+      "concepts": [
+        "male-hypogonadism"
       ]
     },
     {
@@ -1175,6 +1262,9 @@
       ],
       "teaches": [
         "b-hg-klinefelter"
+      ],
+      "concepts": [
+        "klinefelter-syndrome"
       ]
     },
     {
@@ -1394,6 +1484,9 @@
       ],
       "teaches": [
         "b-hg-gyn-workup"
+      ],
+      "concepts": [
+        "gynaecomastia"
       ]
     }
   ],

@@ -55,6 +55,48 @@
     "q-masld-histo",
     "q-masld-fib4"
   ],
+  "concepts": [
+    {
+      "slug": "masld",
+      "name": "MASLD (metabolic fatty liver disease)",
+      "definition": [
+        {
+          "text": "Liver steatosis with at least one cardiometabolic risk factor, little alcohol (under 140 g a week in women, 210 g in men) and no other cause. Formerly called NAFLD."
+        }
+      ],
+      "block": "b-masld-sld"
+    },
+    {
+      "slug": "mash",
+      "name": "MASH (metabolic steatohepatitis)",
+      "definition": [
+        {
+          "text": "The inflamed, progressive form of MASLD, once called NASH. Biopsy shows steatosis, lobular inflammation and hepatocyte ballooning together; ballooning separates it from simple steatosis."
+        }
+      ],
+      "block": "b-masld-histo"
+    },
+    {
+      "slug": "fib-4",
+      "name": "FIB-4 score",
+      "definition": [
+        {
+          "text": "Fibrosis score from age, AST, ALT and platelets. Below 1.3 (below 2.0 if 65 or older) is low risk; 1.3 to 2.67 needs elastography or ELF; above 2.67 is high risk: refer to hepatology."
+        }
+      ],
+      "block": "b-masld-pathway"
+    },
+    {
+      "slug": "liver-elastography",
+      "name": "Liver stiffness (transient elastography)",
+      "definition": [
+        {
+          "text": "Non-invasive test for liver scarring. In MASLD, below 8 kPa makes advanced fibrosis unlikely; 12 kPa or more makes it likely; above 15 kPa suspect compensated advanced chronic liver disease."
+        }
+      ],
+      "block": "b-masld-pathway"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -164,7 +206,18 @@
           "id": "r-sl-spec",
           "cells": [
             "Specific cause",
-            "Drugs (amiodarone, methotrexate, tamoxifen, steroids, valproate), hepatitis C genotype 3, Wilson disease, hypobetalipoproteinaemia, starvation, lipodystrophy"
+            [
+              {
+                "text": "Drugs (amiodarone, methotrexate, "
+              },
+              {
+                "text": "tamoxifen",
+                "concept": "tamoxifen"
+              },
+              {
+                "text": ", steroids, valproate), hepatitis C genotype 3, Wilson disease, hypobetalipoproteinaemia, starvation, lipodystrophy"
+              }
+            ]
           ]
         },
         {
@@ -221,7 +274,14 @@
           "bold": true
         },
         {
-          "text": " A thin patient with steatosis and none of the five is not MASLD: look for another cause, from drugs to Wilson disease, before calling it cryptogenic. And a patient with diabetes who drinks 300 g a week has MetALD, not MASLD; the alcohol needs treating as well."
+          "text": " A thin patient with steatosis and none of the five is not MASLD: look for another cause, from drugs to "
+        },
+        {
+          "text": "Wilson disease",
+          "concept": "wilson-disease"
+        },
+        {
+          "text": ", before calling it cryptogenic. And a patient with diabetes who drinks 300 g a week has MetALD, not MASLD; the alcohol needs treating as well."
         }
       ]
     },
@@ -242,7 +302,11 @@
       "id": "b-masld-path",
       "content": [
         {
-          "text": "Insulin resistance is at the centre. Resistant adipose tissue keeps releasing fatty acids; high insulin drives the liver to make new fat from sugar, especially "
+          "text": "Insulin resistance",
+          "concept": "insulin-resistance"
+        },
+        {
+          "text": " is at the centre. Resistant adipose tissue keeps releasing fatty acids; high insulin drives the liver to make new fat from sugar, especially "
         },
         {
           "text": "fructose",
@@ -356,7 +420,14 @@
           "bold": true
         },
         {
-          "text": ", then of cancers outside the liver, and only then of liver disease. So the liver clinic is also a cardiovascular clinic: blood pressure, lipids, glucose and smoking are treated as firmly as the liver. MASLD is now a leading cause of cirrhosis and of liver transplant, and "
+          "text": ", then of cancers outside the liver, and only then of liver disease. So the liver clinic is also a cardiovascular clinic: blood pressure, lipids, glucose and smoking are treated as firmly as the liver. MASLD is now a leading cause of cirrhosis and of "
+        },
+        {
+          "text": "liver transplant",
+          "concept": "liver-transplantation"
+        },
+        {
+          "text": ", and "
         },
         {
           "text": "hepatocellular carcinoma can arise in MASLD without cirrhosis",
@@ -398,7 +469,14 @@
           "bold": true
         },
         {
-          "text": " is not milder; it carries fibrosis and cardiovascular risk similar to MASLD with obesity. INASL guidance uses Asian cut-offs (BMI 23, waist 90 cm in men and 80 cm in women) and advises looking for MASLD in every patient with diabetes, obesity or the metabolic syndrome. In 2021 India became one of the first countries to bring NAFLD into its national non-communicable disease programme. "
+          "text": " is not milder; it carries fibrosis and cardiovascular risk similar to MASLD with obesity. INASL guidance uses Asian cut-offs (BMI 23, waist 90 cm in men and 80 cm in women) and advises looking for MASLD in every patient with diabetes, obesity or the "
+        },
+        {
+          "text": "metabolic syndrome",
+          "concept": "metabolic-syndrome"
+        },
+        {
+          "text": ". In 2021 India became one of the first countries to bring NAFLD into its national non-communicable disease programme. "
         },
         {
           "text": "Saroglitazar",
@@ -454,7 +532,14 @@
           "bold": true
         },
         {
-          "text": " on FibroScan and MRI proton density fat fraction measure it. Exclude the other causes: alcohol (AUDIT), hepatitis B and C, drugs, and the tests in the cirrhosis notes."
+          "text": " on FibroScan and MRI proton density fat fraction measure it. Exclude the other causes: alcohol ("
+        },
+        {
+          "text": "AUDIT",
+          "concept": "audit-questionnaire"
+        },
+        {
+          "text": "), hepatitis B and C, drugs, and the tests in the cirrhosis notes."
         }
       ]
     },
@@ -957,7 +1042,21 @@
           "bold": true
         },
         {
-          "text": ". Statins are safe in MASLD and in compensated cirrhosis, and these patients die mostly of heart disease. Treat lipids to target. Statins are avoided only in decompensated cirrhosis (Child-Pugh C)."
+          "text": ". Statins are safe in MASLD and in compensated cirrhosis, and these patients die mostly of heart disease. Treat lipids to target. Statins are avoided only in "
+        },
+        {
+          "text": "decompensated cirrhosis",
+          "concept": "decompensated-cirrhosis"
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "Child-Pugh",
+          "concept": "child-pugh"
+        },
+        {
+          "text": " C)."
         }
       ]
     },
@@ -1083,6 +1182,9 @@
       "teaches": [
         "b-masld-criteria",
         "b-masld-sld"
+      ],
+      "concepts": [
+        "masld"
       ]
     },
     {
@@ -1140,6 +1242,9 @@
       ],
       "teaches": [
         "b-masld-histo"
+      ],
+      "concepts": [
+        "mash"
       ]
     },
     {
@@ -1252,6 +1357,10 @@
       ],
       "teaches": [
         "b-masld-pathway"
+      ],
+      "concepts": [
+        "fib-4",
+        "liver-elastography"
       ]
     },
     {
@@ -1308,6 +1417,10 @@
       ],
       "teaches": [
         "b-masld-pathway"
+      ],
+      "concepts": [
+        "fib-4",
+        "liver-elastography"
       ]
     },
     {

@@ -53,6 +53,38 @@
     "q-vts-history",
     "q-vts-icd"
   ],
+  "concepts": [
+    {
+      "slug": "ventricular-tachycardia",
+      "name": "Ventricular tachycardia (VT)",
+      "definition": [
+        {
+          "text": "Three or more beats in a row from the ventricles at over 100 a minute; sustained if over 30 seconds or if it must be stopped sooner. Monomorphic VT has one QRS shape, from one stable circuit or focus."
+        }
+      ],
+      "block": "b-vts-define"
+    },
+    {
+      "slug": "wide-complex-tachycardia",
+      "name": "Wide-complex tachycardia",
+      "definition": [
+        {
+          "text": "Tachycardia with a QRS of 120 ms or more. If regular, about 80% are VT, over 90% after an infarct or with structural heart disease. Remember hyperkalaemia and sodium-channel blocker poisoning."
+        }
+      ],
+      "block": "b-vts-ddx"
+    },
+    {
+      "slug": "implantable-defibrillator",
+      "name": "Implantable cardioverter-defibrillator (ICD)",
+      "definition": [
+        {
+          "text": "Implanted device that detects and shocks VT or VF. For survivors of VF or unstable VT, or to prevent a first arrest if LVEF stays 35% or less after 3 months of drugs. Not within 40 days of an infarct."
+        }
+      ],
+      "block": "b-vts-icd-primary"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,8 +159,22 @@
           "text": ", often when the ejection fraction is low. The same mechanism works in non-ischaemic scar: "
         },
         {
-          "text": "dilated cardiomyopathy, arrhythmogenic right ventricular cardiomyopathy (ARVC), cardiac sarcoidosis, Chagas disease, hypertrophic cardiomyopathy and repaired tetralogy of Fallot",
+          "text": "dilated cardiomyopathy, ",
           "bold": true
+        },
+        {
+          "text": "arrhythmogenic right ventricular cardiomyopathy",
+          "bold": true,
+          "concept": "arvc"
+        },
+        {
+          "text": " (ARVC), cardiac sarcoidosis, Chagas disease, hypertrophic cardiomyopathy and repaired ",
+          "bold": true
+        },
+        {
+          "text": "tetralogy of Fallot",
+          "bold": true,
+          "concept": "tetralogy-of-fallot"
         },
         {
           "text": ". A distinct form in dilated hearts is "
@@ -224,8 +270,13 @@
           "text": " in India, mainly from cost; ICD implantation is listed in "
         },
         {
-          "text": "Ayushman Bharat PM-JAY",
+          "text": "Ayushman Bharat ",
           "bold": true
+        },
+        {
+          "text": "PM-JAY",
+          "bold": true,
+          "concept": "pm-jay"
         },
         {
           "text": " cardiology packages, and every eligible patient should be told so."
@@ -264,15 +315,25 @@
           "text": ", "
         },
         {
-          "text": "SVT with bundle branch block or aberrancy",
+          "text": "SVT",
+          "bold": true,
+          "concept": "supraventricular-tachycardia"
+        },
+        {
+          "text": " with bundle branch block or aberrancy",
           "bold": true
         },
         {
           "text": ", "
         },
         {
-          "text": "SVT conducted over an accessory pathway",
+          "text": "SVT conducted over an ",
           "bold": true
+        },
+        {
+          "text": "accessory pathway",
+          "bold": true,
+          "concept": "wolff-parkinson-white"
         },
         {
           "text": ", or a "
@@ -357,8 +418,13 @@
           "text": ": P waves marching through at their own slower rate, unrelated to the QRS; at the bedside, "
         },
         {
-          "text": "irregular cannon 'a' waves",
+          "text": "irregular ",
           "bold": true
+        },
+        {
+          "text": "cannon 'a' waves",
+          "bold": true,
+          "concept": "cannon-a-waves"
         },
         {
           "text": " in the neck and a first heart sound that changes in loudness. "
@@ -850,7 +916,8 @@
         },
         {
           "text": "electrical storm",
-          "bold": true
+          "bold": true,
+          "concept": "electrical-storm"
         },
         {
           "text": ". It needs sedation, a beta-blocker, amiodarone, correction of triggers and often urgent ablation; it is taught with polymorphic VT in the note vt-polymorphic-vf."
@@ -908,7 +975,16 @@
           "text": " (no arrhythmia yet): an ICD is recommended in "
         },
         {
-          "text": "ischaemic cardiomyopathy with an LVEF of 35% or less and NYHA class II or III despite at least 3 months of optimal medical therapy",
+          "text": "ischaemic cardiomyopathy with an LVEF of 35% or less and ",
+          "bold": true
+        },
+        {
+          "text": "NYHA class",
+          "bold": true,
+          "concept": "nyha-class"
+        },
+        {
+          "text": " II or III despite at least 3 months of optimal medical therapy",
           "bold": true
         },
         {
@@ -1264,6 +1340,9 @@
       "teaches": [
         "b-vts-ddx",
         "b-vts-stable-trap"
+      ],
+      "concepts": [
+        "wide-complex-tachycardia"
       ]
     },
     {
@@ -1540,6 +1619,9 @@
       "teaches": [
         "b-vts-icd-secondary",
         "b-vts-icd-primary"
+      ],
+      "concepts": [
+        "implantable-defibrillator"
       ]
     },
     {

@@ -53,6 +53,28 @@
     "q-cdi-first",
     "q-cdi-discordant"
   ],
+  "concepts": [
+    {
+      "slug": "clostridioides-difficile-infection",
+      "name": "C. difficile infection",
+      "definition": [
+        {
+          "text": "Toxin colitis, usually within 3 months of antibiotics: three or more unformed stools in 24 hours with a positive test. Ileus can hide the diarrhoea. Treat with fidaxomicin or oral vancomycin."
+        }
+      ],
+      "block": "b-cdi-clinical"
+    },
+    {
+      "slug": "fidaxomicin",
+      "name": "Fidaxomicin",
+      "definition": [
+        {
+          "text": "Narrow-spectrum drug, 200 mg twice daily for 10 days, preferred for a first C. difficile episode. Cures as well as oral vancomycin with less recurrence (about 15% against 25%); cost is the barrier."
+        }
+      ],
+      "block": "b-cdi-fidaxo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -125,10 +147,18 @@
         },
         {
           "text": "proton pump inhibitors",
-          "bold": true
+          "bold": true,
+          "concept": "proton-pump-inhibitor"
         },
         {
-          "text": ", inflammatory bowel disease, chemotherapy, other immunosuppression, CKD, tube feeding and a previous episode. Community-acquired CDI, in younger people with little or no antibiotic exposure, is a growing share."
+          "text": ", "
+        },
+        {
+          "text": "inflammatory bowel disease",
+          "concept": "inflammatory-bowel-disease"
+        },
+        {
+          "text": ", chemotherapy, other immunosuppression, CKD, tube feeding and a previous episode. Community-acquired CDI, in younger people with little or no antibiotic exposure, is a growing share."
         }
       ]
     },
@@ -172,7 +202,16 @@
           "text": " are raised yellow-white plaques on a red mucosa; under the microscope they erupt from the crypts like a volcano, made of fibrin, mucus and neutrophils. The disease can go on to "
         },
         {
-          "text": "ileus, toxic megacolon and perforation",
+          "text": "ileus, ",
+          "bold": true
+        },
+        {
+          "text": "toxic megacolon",
+          "bold": true,
+          "concept": "toxic-megacolon"
+        },
+        {
+          "text": " and perforation",
           "bold": true
         },
         {
@@ -534,7 +573,14 @@
           "bold": true
         },
         {
-          "text": ": about 1 in 4 after a first episode, and around half or more after a recurrence. That is why the 2021 update chose drugs (fidaxomicin, bezlotoxumab, FMT) by their effect on recurrence, not on cure."
+          "text": ": about 1 in 4 after a first episode, and around half or more after a recurrence. That is why the 2021 update chose drugs (fidaxomicin, bezlotoxumab, "
+        },
+        {
+          "text": "FMT",
+          "concept": "faecal-microbiota-transplant"
+        },
+        {
+          "text": ") by their effect on recurrence, not on cure."
         }
       ]
     },
@@ -599,7 +645,14 @@
           "bold": true
         },
         {
-          "text": " product (Vowst, 2023). They prevent recurrence; they do not treat the active episode. No guideline recommends ordinary probiotics to treat CDI or prevent its return."
+          "text": " product (Vowst, 2023). They prevent recurrence; they do not treat the active episode. No guideline recommends ordinary "
+        },
+        {
+          "text": "probiotics",
+          "concept": "probiotics"
+        },
+        {
+          "text": " to treat CDI or prevent its return."
         }
       ]
     },
@@ -1203,6 +1256,9 @@
       ],
       "teaches": [
         "b-cdi-clinical"
+      ],
+      "concepts": [
+        "clostridioides-difficile-infection"
       ]
     },
     {
@@ -1364,6 +1420,9 @@
       "teaches": [
         "b-cdi-regimens",
         "b-cdi-fidaxo"
+      ],
+      "concepts": [
+        "fidaxomicin"
       ]
     },
     {

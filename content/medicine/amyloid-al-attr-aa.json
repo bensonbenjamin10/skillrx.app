@@ -56,6 +56,48 @@
     "q-amy-congo",
     "q-amy-scan"
   ],
+  "concepts": [
+    {
+      "slug": "amyloidosis",
+      "name": "Amyloidosis",
+      "definition": [
+        {
+          "text": "Misfolded protein laid down as fibrils in organs; the main types are AL, ATTR and AA. Congo red shows apple-green birefringence under polarised light. Type the deposit before treating."
+        }
+      ],
+      "block": "b-amy-biopsy"
+    },
+    {
+      "slug": "al-amyloidosis",
+      "name": "AL amyloidosis",
+      "definition": [
+        {
+          "text": "Amyloid from the light chains of a small plasma cell clone. Think of it with nephrotic syndrome, a thick stiff heart, neuropathy or a big tongue; send free light chains and immunofixation."
+        }
+      ],
+      "block": "b-amy-al-what"
+    },
+    {
+      "slug": "attr-amyloidosis",
+      "name": "ATTR (transthyretin) amyloidosis",
+      "definition": [
+        {
+          "text": "Amyloid from transthyretin, a liver-made carrier protein: wild-type (mainly men over 70) or inherited. Drugs such as tafamidis stabilise the protein; others stop the liver making it."
+        }
+      ],
+      "block": "b-amy-ttr"
+    },
+    {
+      "slug": "aa-amyloidosis",
+      "name": "AA amyloidosis",
+      "definition": [
+        {
+          "text": "Amyloid from years of inflammation: TB, bronchiectasis, rheumatoid arthritis, familial Mediterranean fever. Proteinuria is the usual sign; controlling the inflammation is the treatment."
+        }
+      ],
+      "block": "b-amy-aa"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -226,7 +268,11 @@
       "title": "Where people go wrong: an M protein does not make it AL",
       "content": [
         {
-          "text": "MGUS is common after 70, and so is ATTRwt. An old man with amyloid in the heart and a small IgG M protein may have ATTR with an unrelated MGUS. "
+          "text": "MGUS",
+          "concept": "mgus"
+        },
+        {
+          "text": " is common after 70, and so is ATTRwt. An old man with amyloid in the heart and a small IgG M protein may have ATTR with an unrelated MGUS. "
         },
         {
           "text": "Type the deposit before giving chemotherapy.",
@@ -462,7 +508,21 @@
           "bold": true
         },
         {
-          "text": " Atrial fibrillation in cardiac amyloid needs anticoagulation whatever the CHA2DS2-VASc score."
+          "text": " Atrial fibrillation in "
+        },
+        {
+          "text": "cardiac amyloid",
+          "concept": "cardiac-amyloidosis"
+        },
+        {
+          "text": " needs anticoagulation whatever the "
+        },
+        {
+          "text": "CHA2DS2-VASc",
+          "concept": "cha2ds2-va"
+        },
+        {
+          "text": " score."
         }
       ]
     },
@@ -561,7 +621,8 @@
           "text": [
             {
               "text": "Lumbar spinal stenosis",
-              "bold": true
+              "bold": true,
+              "concept": "lumbar-canal-stenosis"
             },
             {
               "text": " and spontaneous rupture of the biceps tendon."
@@ -661,7 +722,14 @@
           "bold": true
         },
         {
-          "text": " is autosomal dominant with variable penetrance. The "
+          "text": " is autosomal dominant with variable "
+        },
+        {
+          "text": "penetrance",
+          "concept": "penetrance"
+        },
+        {
+          "text": ". The "
         },
         {
           "text": "V122I",
@@ -724,7 +792,14 @@
           "bold": true
         },
         {
-          "text": ", with a specificity and positive predictive value close to 100% (Gillmore, 2016). Cardiac MRI supports the diagnosis: diffuse late gadolinium enhancement and a very high extracellular volume."
+          "text": ", with a specificity and "
+        },
+        {
+          "text": "positive predictive value",
+          "concept": "positive-predictive-value"
+        },
+        {
+          "text": " close to 100% (Gillmore, 2016). Cardiac MRI supports the diagnosis: diffuse late gadolinium enhancement and a very high extracellular volume."
         }
       ]
     },
@@ -1137,11 +1212,19 @@
           "bold": true
         },
         {
-          "text": " (tuberculosis, bronchiectasis, osteomyelitis, leprosy, skin abscesses in people who inject drugs), inflammatory bowel disease (Crohn's more than colitis) and autoinflammatory fevers, above all "
+          "text": " (tuberculosis, bronchiectasis, osteomyelitis, leprosy, skin abscesses in people who inject drugs), inflammatory bowel disease (Crohn's more than colitis) and "
+        },
+        {
+          "text": "autoinflammatory",
+          "concept": "autoinflammatory-disease"
+        },
+        {
+          "text": " fevers, above all "
         },
         {
           "text": "familial Mediterranean fever",
-          "bold": true
+          "bold": true,
+          "concept": "familial-mediterranean-fever"
         },
         {
           "text": ". The "
@@ -1388,6 +1471,9 @@
       ],
       "teaches": [
         "b-amy-biopsy"
+      ],
+      "concepts": [
+        "amyloidosis"
       ]
     },
     {
@@ -1850,6 +1936,9 @@
       ],
       "teaches": [
         "b-amy-aa"
+      ],
+      "concepts": [
+        "aa-amyloidosis"
       ]
     }
   ],

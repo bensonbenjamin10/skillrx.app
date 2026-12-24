@@ -53,6 +53,38 @@
     "q-ga-site",
     "q-ga-score"
   ],
+  "concepts": [
+    {
+      "slug": "dieulafoy-lesion",
+      "name": "Dieulafoy lesion",
+      "definition": [
+        {
+          "text": "Large submucosal artery that bleeds through a tiny defect with no ulcer, usually high on the lesser curve. Bleeds are torrential and intermittent, so the first endoscopy often misses it."
+        }
+      ],
+      "block": "b-ga-dieu"
+    },
+    {
+      "slug": "gastric-antral-vascular-ectasia",
+      "name": "Gastric antral vascular ectasia (GAVE)",
+      "definition": [
+        {
+          "text": "Watermelon stomach: red stripes in the antrum, seen in cirrhosis, systemic sclerosis and kidney failure. Treat with argon plasma coagulation and iron; lowering portal pressure does not help."
+        }
+      ],
+      "block": "b-ga-gave"
+    },
+    {
+      "slug": "shock-index",
+      "name": "Shock index",
+      "definition": [
+        {
+          "text": "Pulse divided by systolic pressure. Above 1 marks an unstable bleeding patient, even when the first haemoglobin is normal."
+        }
+      ],
+      "block": "b-ga-shock"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -84,7 +116,8 @@
         },
         {
           "text": "small-bowel bleeding",
-          "bold": true
+          "bold": true,
+          "concept": "small-bowel-bleeding"
         },
         {
           "text": ". Upper bleeding is commoner and kills more. About four in five bleeds stop on their own, so the work of the first hours is to find the one in five that will not, and to keep the patient alive until it is found."
@@ -465,10 +498,18 @@
           "text": [
             {
               "text": "Restrictive transfusion",
-              "bold": true
+              "bold": true,
+              "concept": "restrictive-transfusion-threshold"
             },
             {
-              "text": ": at 7 g/dL, or 8 with cardiovascular disease; massive transfusion protocol for exsanguination"
+              "text": ": at 7 g/dL, or 8 with cardiovascular disease; "
+            },
+            {
+              "text": "massive transfusion protocol",
+              "concept": "massive-transfusion"
+            },
+            {
+              "text": " for exsanguination"
             }
           ]
         },
@@ -596,7 +637,12 @@
           "text": "Use the "
         },
         {
-          "text": "Glasgow-Blatchford to decide who can go home",
+          "text": "Glasgow-Blatchford",
+          "bold": true,
+          "concept": "glasgow-blatchford-score"
+        },
+        {
+          "text": " to decide who can go home",
           "bold": true
         },
         {
@@ -796,7 +842,11 @@
           "cells": [
             [
               {
-                "text": "GAVE and angioectasias"
+                "text": "GAVE and "
+              },
+              {
+                "text": "angioectasias",
+                "concept": "angiodysplasia"
               }
             ],
             [
@@ -902,7 +952,8 @@
         },
         {
           "text": "Boerhaave syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "boerhaave-syndrome"
         },
         {
           "text": ", a different emergency."
@@ -1146,7 +1197,14 @@
           "bold": true
         },
         {
-          "text": " gives the triad of biliary colic, jaundice and GI bleeding after liver biopsy, trauma or a hepatic artery aneurysm. "
+          "text": " gives the triad of "
+        },
+        {
+          "text": "biliary colic",
+          "concept": "biliary-colic"
+        },
+        {
+          "text": ", jaundice and GI bleeding after liver biopsy, trauma or a hepatic artery aneurysm. "
         },
         {
           "text": "Haemosuccus pancreaticus",
@@ -1317,7 +1375,14 @@
       "id": "b-ga-inr",
       "content": [
         {
-          "text": "A raised INR does not have to be corrected before endoscopy. ESGE 2021 says no set INR cut-off should decide when to scope: resuscitate, hold the drug and scope within 24 hours, and reverse only when the patient is unstable. Fresh frozen plasma is a poor substitute for prothrombin complex concentrate: slow, large-volume, and incomplete, and ACG-CAG 2022 suggests against it."
+          "text": "A raised INR does not have to be corrected before endoscopy. ESGE 2021 says no set INR cut-off should decide when to scope: resuscitate, hold the drug and scope within 24 hours, and reverse only when the patient is unstable. "
+        },
+        {
+          "text": "Fresh frozen plasma",
+          "concept": "fresh-frozen-plasma"
+        },
+        {
+          "text": " is a poor substitute for prothrombin complex concentrate: slow, large-volume, and incomplete, and ACG-CAG 2022 suggests against it."
         }
       ]
     },
@@ -1735,6 +1800,9 @@
       "teaches": [
         "b-ga-shock",
         "b-ga-hb-trap"
+      ],
+      "concepts": [
+        "shock-index"
       ]
     },
     {
@@ -2072,6 +2140,9 @@
       ],
       "teaches": [
         "b-ga-dieu"
+      ],
+      "concepts": [
+        "dieulafoy-lesion"
       ]
     },
     {
@@ -2181,6 +2252,9 @@
       ],
       "teaches": [
         "b-ga-gave"
+      ],
+      "concepts": [
+        "gastric-antral-vascular-ectasia"
       ]
     },
     {

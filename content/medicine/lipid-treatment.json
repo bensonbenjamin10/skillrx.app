@@ -55,6 +55,58 @@
     "q-lipidtx-target",
     "q-lipidtx-sams"
   ],
+  "concepts": [
+    {
+      "slug": "statins",
+      "name": "Statins",
+      "definition": [
+        {
+          "text": "Drugs that lower LDL cholesterol. Safe for most; true myopathy is uncommon. Check CK only with symptoms; stop if above 10 times normal. Stop before a planned pregnancy and while breastfeeding."
+        }
+      ],
+      "block": "b-lipidtx-safety"
+    },
+    {
+      "slug": "high-intensity-statin",
+      "name": "High-intensity statin",
+      "definition": [
+        {
+          "text": "A dose expected to lower LDL by 50% or more: atorvastatin 40 to 80 mg or rosuvastatin 20 to 40 mg."
+        }
+      ],
+      "block": "b-lipidtx-intensity"
+    },
+    {
+      "slug": "statin-intolerance",
+      "name": "Statin intolerance",
+      "definition": [
+        {
+          "text": "Rule out hypothyroidism, vitamin D deficiency, interacting drugs and heavy exercise, then rechallenge at a low dose. If truly intolerant: ezetimibe, bempedoic acid or a PCSK9 inhibitor."
+        }
+      ],
+      "block": "b-lipidtx-intolerance"
+    },
+    {
+      "slug": "pcsk9-inhibitors",
+      "name": "PCSK9 inhibitors and inclisiran",
+      "definition": [
+        {
+          "text": "Evolocumab and alirocumab bind PCSK9 so LDL receptors survive: LDL falls about 60% on top of a statin. Inclisiran silences PCSK9 and lowers LDL about 50% with twice-yearly injections."
+        }
+      ],
+      "block": "b-lipidtx-addons"
+    },
+    {
+      "slug": "ezetimibe",
+      "name": "Ezetimibe",
+      "definition": [
+        {
+          "text": "Oral drug, 10 mg daily, that blocks the gut cholesterol transporter NPC1L1. Added to a statin it lowers LDL by about 20 to 25%, and gave fewer events after an acute coronary syndrome."
+        }
+      ],
+      "block": "b-lipidtx-addons"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -190,7 +242,14 @@
             ],
             [
               {
-                "text": "Young type 1 or short-duration type 2 diabetes without other risk; SCORE2 2 to under 10%"
+                "text": "Young type 1 or short-duration "
+              },
+              {
+                "text": "type 2 diabetes",
+                "concept": "type-2-diabetes"
+              },
+              {
+                "text": " without other risk; SCORE2 2 to under 10%"
               }
             ],
             [
@@ -287,7 +346,8 @@
         },
         {
           "text": "coronary calcium score",
-          "bold": true
+          "bold": true,
+          "concept": "coronary-calcium-score"
         },
         {
           "text": " (zero favours waiting; 100 or more, or the 75th centile or above, favours treating)."
@@ -303,7 +363,14 @@
           "bold": true
         },
         {
-          "text": " in the ACC/AHA list (as higher-risk ancestry), with Lp(a) of 50 mg/dL or more, cardiometabolic disease, CKD, chronic inflammatory disease, premature family history and a persistent LDL of 160 or more. Western risk scores tend to "
+          "text": " in the ACC/AHA list (as higher-risk ancestry), with "
+        },
+        {
+          "text": "Lp(a)",
+          "concept": "lipoprotein-a"
+        },
+        {
+          "text": " of 50 mg/dL or more, cardiometabolic disease, CKD, chronic inflammatory disease, premature family history and a persistent LDL of 160 or more. Western risk scores tend to "
         },
         {
           "text": "underestimate",
@@ -562,7 +629,14 @@
           "bold": true
         },
         {
-          "text": " are cleared by CYP3A4. Clarithromycin, azole antifungals, ritonavir-boosted antivirals and ciclosporin raise their levels and cause rhabdomyolysis; verapamil, diltiazem, amiodarone and amlodipine cap the simvastatin dose. "
+          "text": " are cleared by "
+        },
+        {
+          "text": "CYP3A4",
+          "concept": "cyp3a4-interactions"
+        },
+        {
+          "text": ". Clarithromycin, azole antifungals, ritonavir-boosted antivirals and ciclosporin raise their levels and cause rhabdomyolysis; verapamil, diltiazem, amiodarone and amlodipine cap the simvastatin dose. "
         },
         {
           "text": "Gemfibrozil",
@@ -607,7 +681,14 @@
           "bold": true
         },
         {
-          "text": " is not one bad week on atorvastatin 80 mg. Rule out hypothyroidism, vitamin D deficiency, interacting drugs and heavy exercise; stop until symptoms settle; then "
+          "text": " is not one bad week on atorvastatin 80 mg. Rule out hypothyroidism, "
+        },
+        {
+          "text": "vitamin D deficiency",
+          "concept": "vitamin-d-deficiency"
+        },
+        {
+          "text": ", interacting drugs and heavy exercise; stop until symptoms settle; then "
         },
         {
           "text": "rechallenge",
@@ -783,7 +864,16 @@
                 "text": "CLEAR Outcomes: 13% fewer events in statin-intolerant patients. Raises "
               },
               {
-                "text": "uric acid (gout)",
+                "text": "uric acid (",
+                "bold": true
+              },
+              {
+                "text": "gout",
+                "bold": true,
+                "concept": "gout"
+              },
+              {
+                "text": ")",
                 "bold": true
               },
               {
@@ -884,7 +974,14 @@
           "bold": true
         },
         {
-          "text": " in such patients, and intensifying during the admission for an acute coronary syndrome rather than months later."
+          "text": " in such patients, and intensifying during the admission for an "
+        },
+        {
+          "text": "acute coronary syndrome",
+          "concept": "acute-coronary-syndrome"
+        },
+        {
+          "text": " rather than months later."
         }
       ]
     },
@@ -1192,7 +1289,14 @@
           "bold": true
         },
         {
-          "text": " hypertriglyceridaemia (150 to about 500 mg/dL), the risk is vascular, so the "
+          "text": " "
+        },
+        {
+          "text": "hypertriglyceridaemia",
+          "concept": "hypertriglyceridaemia"
+        },
+        {
+          "text": " (150 to about 500 mg/dL), the risk is vascular, so the "
         },
         {
           "text": "statin and the LDL goal come first",
@@ -1667,6 +1771,9 @@
       ],
       "teaches": [
         "b-lipidtx-intolerance"
+      ],
+      "concepts": [
+        "statin-intolerance"
       ]
     },
     {
@@ -1723,6 +1830,10 @@
       ],
       "teaches": [
         "b-lipidtx-addons"
+      ],
+      "concepts": [
+        "pcsk9-inhibitors",
+        "ezetimibe"
       ]
     },
     {
@@ -1781,6 +1892,10 @@
       "teaches": [
         "b-lipidtx-steps",
         "b-lipidtx-addons"
+      ],
+      "concepts": [
+        "pcsk9-inhibitors",
+        "ezetimibe"
       ]
     },
     {

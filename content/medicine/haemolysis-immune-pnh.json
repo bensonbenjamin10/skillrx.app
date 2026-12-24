@@ -51,6 +51,48 @@
     "q-hip-dat",
     "q-hip-pnh-test"
   ],
+  "concepts": [
+    {
+      "slug": "autoimmune-haemolytic-anaemia",
+      "name": "Autoimmune haemolytic anaemia",
+      "definition": [
+        {
+          "text": "Antibody against one's own red cells, with a positive direct antiglobulin test. Warm (IgG) forms spherocytes and responds to prednisolone; about half are secondary to CLL, lymphoma, lupus or drugs."
+        }
+      ],
+      "block": "b-hip-aiha"
+    },
+    {
+      "slug": "cold-agglutinins",
+      "name": "Cold agglutinin disease",
+      "definition": [
+        {
+          "text": "IgM antibody that clumps red cells in the cold and fixes complement. Keep the patient warm; steroids and splenectomy do not help, rituximab does. Transient after Mycoplasma or EBV infection."
+        }
+      ],
+      "block": "b-hip-cold-tx"
+    },
+    {
+      "slug": "paroxysmal-nocturnal-haemoglobinuria",
+      "name": "Paroxysmal nocturnal haemoglobinuria (PNH)",
+      "definition": [
+        {
+          "text": "Acquired PIGA-mutant stem cell clone: Coombs-negative haemolysis, thrombosis in unusual sites and marrow failure. Flow cytometry for missing GPI-anchored proteins (CD59, FLAER) makes the diagnosis."
+        }
+      ],
+      "block": "b-hip-pnh-dx"
+    },
+    {
+      "slug": "eculizumab",
+      "name": "C5 inhibitors (eculizumab, ravulizumab)",
+      "definition": [
+        {
+          "text": "Block complement C5; used in PNH and atypical HUS. Meningococcal risk rises about a thousand-fold: vaccinate (ACWY and B) at least 2 weeks before, and treat any fever as possible sepsis that day."
+        }
+      ],
+      "block": "b-hip-mening-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -74,7 +116,12 @@
           "text": " the patient makes an antibody against their own red cells, and the "
         },
         {
-          "text": "direct antiglobulin test (DAT) is positive",
+          "text": "direct antiglobulin test",
+          "bold": true,
+          "concept": "direct-antiglobulin-test"
+        },
+        {
+          "text": " (DAT) is positive",
           "bold": true
         },
         {
@@ -348,7 +395,8 @@
         },
         {
           "text": "thromboprophylaxis",
-          "bold": true
+          "bold": true,
+          "concept": "thromboprophylaxis"
         },
         {
           "text": ": active haemolysis carries a real risk of venous thrombosis."
@@ -385,7 +433,21 @@
           "bold": true
         },
         {
-          "text": ", an antibody against complement C1s, stops the classical pathway and with it the haemolysis, for as long as it is given. Plasma exchange buys time before surgery under hypothermia. Transient cold agglutinins after Mycoplasma pneumonia or infectious mononucleosis settle with the infection."
+          "text": ", an antibody against complement C1s, stops the classical pathway and with it the haemolysis, for as long as it is given. Plasma exchange buys time before surgery under hypothermia. Transient cold agglutinins after "
+        },
+        {
+          "text": "Mycoplasma pneumonia",
+          "concept": "mycoplasma-pneumoniae"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "infectious mononucleosis",
+          "concept": "infectious-mononucleosis"
+        },
+        {
+          "text": " settle with the infection."
         }
       ]
     },
@@ -562,14 +624,16 @@
         },
         {
           "text": "acute haemolytic transfusion reaction",
-          "bold": true
+          "bold": true,
+          "concept": "acute-haemolytic-transfusion-reaction"
         },
         {
           "text": ", almost always an ABO mismatch from a labelling or identification error, begins within minutes: fever, rigors, back or loin pain, hypotension, haemoglobinuria, then DIC and kidney injury. A "
         },
         {
           "text": "delayed haemolytic transfusion reaction",
-          "bold": true
+          "bold": true,
+          "concept": "delayed-haemolytic-transfusion-reaction"
         },
         {
           "text": " comes 3 to 14 days later, when an antibody from an earlier transfusion or pregnancy returns: a falling haemoglobin, jaundice and a new positive DAT. "
@@ -856,7 +920,16 @@
           "text": "A man on eculizumab for PNH has a fever and a headache and is told to take paracetamol and see how he is tomorrow. "
         },
         {
-          "text": "Blocking C5 removes the membrane attack complex that kills Neisseria: the risk of meningococcal disease rises around a thousand-fold.",
+          "text": "Blocking C5 removes the membrane attack complex that kills Neisseria: the risk of ",
+          "bold": true
+        },
+        {
+          "text": "meningococcal disease",
+          "bold": true,
+          "concept": "meningococcal-disease"
+        },
+        {
+          "text": " rises around a thousand-fold.",
           "bold": true
         },
         {
@@ -883,7 +956,14 @@
           "bold": true
         },
         {
-          "text": " are the thromboses to look for. Complement inhibitors are approved in India but cost far more than most patients can pay, so many are treated with transfusion, iron and folate, anticoagulation for thrombosis, and immunosuppression (antithymocyte globulin and ciclosporin) or transplant when marrow failure leads. Flow cytometry with FLAER is available at major centres; send the sample promptly."
+          "text": " are the thromboses to look for. Complement inhibitors are approved in India but cost far more than most patients can pay, so many are treated with transfusion, iron and folate, anticoagulation for thrombosis, and immunosuppression ("
+        },
+        {
+          "text": "antithymocyte globulin",
+          "concept": "antithymocyte-globulin"
+        },
+        {
+          "text": " and ciclosporin) or transplant when marrow failure leads. Flow cytometry with FLAER is available at major centres; send the sample promptly."
         }
       ],
       "sources": [
@@ -1126,6 +1206,9 @@
       ],
       "teaches": [
         "b-hip-cold-tx"
+      ],
+      "concepts": [
+        "cold-agglutinins"
       ]
     },
     {
@@ -1283,6 +1366,9 @@
       ],
       "teaches": [
         "b-hip-pnh-dx"
+      ],
+      "concepts": [
+        "paroxysmal-nocturnal-haemoglobinuria"
       ]
     },
     {
@@ -1336,6 +1422,9 @@
       ],
       "teaches": [
         "b-hip-mening-trap"
+      ],
+      "concepts": [
+        "eculizumab"
       ]
     }
   ],

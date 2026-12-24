@@ -1,2030 +1,2081 @@
 {
- "schemaVersion": 2,
- "topic": {
-  "slug": "ibs-irritable-bowel",
-  "title": "Irritable bowel syndrome: Rome IV diagnosis and treatment by symptom",
-  "book": "harrisons-21e",
-  "chapter": 327,
-  "order": 1,
-  "highYield": true,
-  "segments": [
-   {
-    "segment": "resident",
-    "minutes": 28
-   },
-   {
-    "segment": "pg",
-    "minutes": 23
-   },
-   {
-    "segment": "mbbs",
-    "minutes": 16
-   }
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ibs-irritable-bowel",
+    "title": "Irritable bowel syndrome: Rome IV diagnosis and treatment by symptom",
+    "book": "harrisons-21e",
+    "chapter": 327,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "IBS",
+      "Rome IV criteria",
+      "IBS-D",
+      "IBS-C",
+      "Spastic colon",
+      "Low FODMAP diet",
+      "Post-infectious IBS",
+      "Disorder of gut-brain interaction",
+      "Bristol stool scale"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2490,
+      "to": 2496
+    },
+    "guidelines": [
+      "Rome IV criteria for bowel disorders, 2016",
+      "ACG clinical guideline: management of irritable bowel syndrome, 2021",
+      "British Society of Gastroenterology guidelines on the management of IBS, 2021",
+      "Indian consensus statements on IBS in adults (INMA/ISG), 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-ibs-rome",
+    "q-ibs-fibre"
   ],
-  "aliases": [
-   "IBS",
-   "Rome IV criteria",
-   "IBS-D",
-   "IBS-C",
-   "Spastic colon",
-   "Low FODMAP diet",
-   "Post-infectious IBS",
-   "Disorder of gut-brain interaction",
-   "Bristol stool scale"
+  "concepts": [
+    {
+      "slug": "irritable-bowel-syndrome",
+      "name": "Irritable bowel syndrome (IBS)",
+      "definition": [
+        {
+          "text": "Recurrent abdominal pain at least 1 day a week for 3 months, with two of: related to defecation, change in stool frequency, change in stool form. Diagnose positively if no alarm features."
+        }
+      ],
+      "block": "b-ibs-rome"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ibs-what",
+      "level": 1,
+      "text": "What IBS is, and why the gut hurts",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-def",
+      "content": [
+        {
+          "text": "Irritable bowel syndrome (IBS) is "
+        },
+        {
+          "text": "recurrent abdominal pain linked to a change in bowel habit",
+          "bold": true
+        },
+        {
+          "text": ", with no structural or biochemical disease to explain it. The Rome Foundation now calls IBS a "
+        },
+        {
+          "text": "disorder of gut-brain interaction",
+          "bold": true
+        },
+        {
+          "text": " (DGBI): the bowel and the brain process normal signals abnormally. It is the commonest diagnosis in gastroenterology clinics, peaks between 20 and 50, and costs patients work days and quality of life out of proportion to the danger it carries. "
+        },
+        {
+          "text": "IBS does not shorten life or turn into cancer or IBD.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ibs-mech",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-vh",
+          "text": [
+            {
+              "text": "Visceral hypersensitivity",
+              "bold": true
+            },
+            {
+              "text": ": normal gas and stretch are felt as pain. Rectal balloon distension produces pain at lower volumes than in healthy people."
+            }
+          ]
+        },
+        {
+          "id": "i-mot",
+          "text": [
+            {
+              "text": "Altered motility",
+              "bold": true
+            },
+            {
+              "text": ": fast transit and exaggerated colonic responses to meals in IBS-D; slow transit in IBS-C."
+            }
+          ]
+        },
+        {
+          "id": "i-gba",
+          "text": [
+            {
+              "text": "The gut-brain axis",
+              "bold": true
+            },
+            {
+              "text": ": anxiety, depression, somatisation and past adverse life events amplify symptoms, and the gut in turn shapes mood."
+            }
+          ]
+        },
+        {
+          "id": "i-pi",
+          "text": [
+            {
+              "text": "Post-infectious IBS",
+              "bold": true
+            },
+            {
+              "text": ": about one in ten people develop IBS after bacterial or protozoal gastroenteritis; more often women, after a severe illness, and with anxiety at the time."
+            }
+          ]
+        },
+        {
+          "id": "i-mb",
+          "text": [
+            {
+              "text": "Microbiota, mucosa and food",
+              "bold": true
+            },
+            {
+              "text": ": altered gut flora, low-grade mucosal immune activation, "
+            },
+            {
+              "text": "bile acid malabsorption",
+              "concept": "bile-acid-diarrhoea"
+            },
+            {
+              "text": " in some with IBS-D, and fermentable carbohydrates (FODMAPs) that draw water and make gas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ibs-pi-pearl",
+      "content": [
+        {
+          "text": "Ask every new IBS patient: "
+        },
+        {
+          "text": "did it start after a bout of gastroenteritis or ",
+          "bold": true
+        },
+        {
+          "text": "travellers' diarrhoea",
+          "bold": true,
+          "concept": "travellers-diarrhoea"
+        },
+        {
+          "text": "?",
+          "bold": true
+        },
+        {
+          "text": " Post-infectious IBS has a clear trigger, usually IBS-D, and tends to improve over years."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ibs-india",
+      "content": [
+        {
+          "text": "Indian data differ from Western textbooks. The "
+        },
+        {
+          "text": "ISG Task Force",
+          "bold": true
+        },
+        {
+          "text": " found that Indian IBS clinic patients are "
+        },
+        {
+          "text": "mostly men",
+          "bold": true
+        },
+        {
+          "text": " (in the West, women predominate), and normal stool frequency in Indians is often higher than the Western 'three a week to three a day'. Indian patients often describe constipation as "
+        },
+        {
+          "text": "straining or incomplete evacuation",
+          "bold": true
+        },
+        {
+          "text": " rather than infrequent stool, and many have overlapping dyspepsia. The "
+        },
+        {
+          "text": "Indian consensus on IBS",
+          "bold": true
+        },
+        {
+          "text": " (Indian Neurogastroenterology and Motility Association with ISG, 2023) adapts Rome IV to these patterns and stresses excluding local mimics."
+        }
+      ],
+      "sources": [
+        "Ghoshal UC et al. ISG Task Force report on IBS in India. Indian J Gastroenterol 2008;27:22-8",
+        "Ghoshal UC et al. Indian consensus statements on IBS in adults (INMA/ISG). Indian J Gastroenterol 2023;42:249-73"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-pi",
+      "questionId": "q-ibs-pi"
+    },
+    {
+      "type": "heading",
+      "id": "h-ibs-diagnose",
+      "level": 1,
+      "text": "Diagnosis: Rome IV, alarm features and a few tests",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-rome",
+      "content": [
+        {
+          "text": "Rome IV criteria",
+          "bold": true
+        },
+        {
+          "text": " (2016): "
+        },
+        {
+          "text": "recurrent abdominal pain, on average at least 1 day a week in the last 3 months",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "two or more",
+          "bold": true
+        },
+        {
+          "text": " of the following: it is "
+        },
+        {
+          "text": "related to defecation",
+          "bold": true
+        },
+        {
+          "text": " (better or worse), it comes with a "
+        },
+        {
+          "text": "change in stool frequency",
+          "bold": true
+        },
+        {
+          "text": ", or it comes with a "
+        },
+        {
+          "text": "change in stool form",
+          "bold": true
+        },
+        {
+          "text": ". The criteria must be met for the last 3 months, with symptoms starting at least 6 months before diagnosis. Bloating is common but not required; 'discomfort' without pain no longer qualifies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ibs-subtypes",
+      "caption": "IBS subtypes by stool form on days with abnormal stools (Bristol Stool Form Scale)",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Hard or lumpy (Bristol 1 to 2)",
+        "Loose or watery (Bristol 6 to 7)"
+      ],
+      "rows": [
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "IBS-C",
+                "bold": true
+              },
+              {
+                "text": " (constipation)"
+              }
+            ],
+            [
+              {
+                "text": "More than 25%",
+                "bold": true
+              },
+              {
+                "text": " of abnormal days"
+              }
+            ],
+            [
+              {
+                "text": "Less than 25%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "IBS-D",
+                "bold": true
+              },
+              {
+                "text": " (diarrhoea)"
+              }
+            ],
+            [
+              {
+                "text": "Less than 25%"
+              }
+            ],
+            [
+              {
+                "text": "More than 25%",
+                "bold": true
+              },
+              {
+                "text": " of abnormal days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            [
+              {
+                "text": "IBS-M",
+                "bold": true
+              },
+              {
+                "text": " (mixed)"
+              }
+            ],
+            [
+              {
+                "text": "More than 25%"
+              }
+            ],
+            [
+              {
+                "text": "More than 25%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-u",
+          "cells": [
+            [
+              {
+                "text": "IBS-U",
+                "bold": true
+              },
+              {
+                "text": " (unclassified)"
+              }
+            ],
+            [
+              {
+                "text": "Meets IBS criteria but fits none of the above"
+              }
+            ],
+            [
+              {
+                "text": "Meets IBS criteria but fits none of the above"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ibs-alarm",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": [
+            {
+              "text": "New symptoms after about 45 to 50",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-bleed",
+          "text": [
+            {
+              "text": "Rectal bleeding",
+              "bold": true
+            },
+            {
+              "text": " or melaena, or iron deficiency anaemia"
+            }
+          ]
+        },
+        {
+          "id": "i-wt",
+          "text": [
+            {
+              "text": "Unintended weight loss",
+              "bold": true,
+              "concept": "unintended-weight-loss"
+            }
+          ]
+        },
+        {
+          "id": "i-noct",
+          "text": [
+            {
+              "text": "Nocturnal symptoms",
+              "bold": true
+            },
+            {
+              "text": " that wake the patient, especially diarrhoea"
+            }
+          ]
+        },
+        {
+          "id": "i-fh",
+          "text": [
+            {
+              "text": "Family history",
+              "bold": true
+            },
+            {
+              "text": " of colorectal cancer, IBD or coeliac disease"
+            }
+          ]
+        },
+        {
+          "id": "i-fever",
+          "text": [
+            {
+              "text": "Fever, a mass, or progressive, relentless symptoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ibs-positive-trap",
+      "title": "Where people go wrong: IBS as a diagnosis of exclusion",
+      "content": [
+        {
+          "text": "It feels safer to rule out everything first. It is not: repeated scans and colonoscopies in a young patient with typical symptoms and no alarm features find nothing, cost money, and convince the patient something serious is being missed. "
+        },
+        {
+          "text": "ACG 2021 recommends a positive diagnostic strategy",
+          "bold": true
+        },
+        {
+          "text": ": make the diagnosis from the Rome IV pattern, do a few targeted tests, and stop."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-rome",
+      "questionId": "q-ibs-rome"
+    },
+    {
+      "type": "table",
+      "id": "b-ibs-tests",
+      "caption": "Which tests, and when (ACG 2021, BSG 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Who"
+      ],
+      "rows": [
+        {
+          "id": "r-cbc",
+          "cells": [
+            [
+              {
+                "text": "Full blood count, CRP"
+              }
+            ],
+            [
+              {
+                "text": "Everyone with suspected IBS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cel",
+          "cells": [
+            [
+              {
+                "text": "Coeliac serology",
+                "bold": true
+              },
+              {
+                "text": " (tTG-IgA with total IgA)"
+              }
+            ],
+            [
+              {
+                "text": "IBS-D and IBS-M",
+                "bold": true
+              },
+              {
+                "text": "; BSG advises it for all"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calp",
+          "cells": [
+            [
+              {
+                "text": "Faecal calprotectin",
+                "bold": true,
+                "concept": "faecal-calprotectin"
+              }
+            ],
+            [
+              {
+                "text": "IBS-D under 45, to separate IBS from IBD"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-colo",
+          "cells": [
+            [
+              {
+                "text": "Colonoscopy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Alarm features, age for colorectal screening, or chronic watery diarrhoea in an older woman (biopsies for "
+              },
+              {
+                "text": "microscopic colitis",
+                "bold": true
+              },
+              {
+                "text": ")"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bam",
+          "cells": [
+            [
+              {
+                "text": "Test for bile acid diarrhoea (SeHCAT, serum C4) or a trial of a bile acid sequestrant"
+              }
+            ],
+            [
+              {
+                "text": "Persistent IBS-D, especially after cholecystectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            [
+              {
+                "text": "Not routinely",
+                "bold": true
+              },
+              {
+                "text": ": stool tests for pathogens in high-income settings, food allergy panels, breath tests for SIBO"
+              }
+            ],
+            [
+              {
+                "text": "Only with a specific reason"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ibs-mc-pearl",
+      "content": [
+        {
+          "text": "Microscopic colitis",
+          "bold": true,
+          "concept": "microscopic-colitis"
+        },
+        {
+          "text": " hides in older women labelled IBS-D: watery diarrhoea, often at night, sometimes after starting a PPI, NSAID or SSRI. The colon looks normal, so "
+        },
+        {
+          "text": "colonoscopy must include biopsies",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ibs-india-mimics",
+      "content": [
+        {
+          "text": "In India the list of mimics is longer, and the Indian consensus asks for a lower threshold to test. Look for "
+        },
+        {
+          "text": "giardiasis and amoebiasis",
+          "bold": true
+        },
+        {
+          "text": " (stool microscopy), "
+        },
+        {
+          "text": "intestinal tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " (fever, weight loss, right iliac fossa pain, raised CRP, ileocaecal ulcers), "
+        },
+        {
+          "text": "coeliac disease",
+          "bold": true
+        },
+        {
+          "text": " (common in north India, where wheat is the staple), "
+        },
+        {
+          "text": "lactose malabsorption",
+          "bold": true
+        },
+        {
+          "text": " (common in Indian adults), "
+        },
+        {
+          "text": "tropical sprue",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "small intestinal bacterial overgrowth",
+          "bold": true
+        },
+        {
+          "text": ". Western advice against routine stool testing assumes a low parasite burden that India does not share."
+        }
+      ],
+      "sources": [
+        "Ghoshal UC et al. Indian consensus statements on IBS in adults (INMA/ISG). Indian J Gastroenterol 2023;42:249-73",
+        "Makharia GK et al. Prevalence of celiac disease in northern India. J Gastroenterol Hepatol 2011;26:894-900"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-alarm",
+      "questionId": "q-ibs-alarm"
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-tests",
+      "questionId": "q-ibs-tests"
+    },
+    {
+      "type": "heading",
+      "id": "h-ibs-treat",
+      "level": 1,
+      "text": "Treatment: explain, then treat the dominant symptom",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-explain",
+      "content": [
+        {
+          "text": "Treatment begins with an "
+        },
+        {
+          "text": "explanation the patient can believe",
+          "bold": true
+        },
+        {
+          "text": ": the gut is real, the pain is real, the bowel is sensitive rather than damaged, and IBS does not lead to cancer. A confident diagnosis and a steady relationship with one doctor reduce consultations and tests. Agree on goals, since symptoms are managed rather than cured, and "
+        },
+        {
+          "text": "treat the symptom that bothers the patient most",
+          "bold": true
+        },
+        {
+          "text": ": pain, constipation, diarrhoea or bloating."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-diet",
+      "content": [
+        {
+          "text": "Diet first. Regular meals, enough water, less alcohol and caffeine, and "
+        },
+        {
+          "text": "soluble fibre (ispaghula, psyllium)",
+          "bold": true
+        },
+        {
+          "text": ", built up slowly; "
+        },
+        {
+          "text": "insoluble fibre such as wheat bran makes bloating and pain worse",
+          "bold": true
+        },
+        {
+          "text": ". If simple advice fails, a "
+        },
+        {
+          "text": "low FODMAP diet",
+          "bold": true
+        },
+        {
+          "text": " in three phases (restrict for 4 to 6 weeks, reintroduce food groups one by one, then personalise) helps about half of patients, ideally "
+        },
+        {
+          "text": "guided by a dietitian",
+          "bold": true
+        },
+        {
+          "text": " so the diet does not stay needlessly strict. Gluten-free diets without coeliac disease are not recommended. Regular exercise helps."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ibs-drugs",
+      "caption": "Drugs by dominant symptom (ACG 2021 and BSG 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Symptom",
+        "First line",
+        "If that fails"
+      ],
+      "rows": [
+        {
+          "id": "r-pain",
+          "cells": [
+            [
+              {
+                "text": "Pain and cramps",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Antispasmodics (mebeverine, dicyclomine, hyoscine butylbromide; BSG supports them, ACG advises against them for global symptoms); "
+              },
+              {
+                "text": "peppermint oil",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low-dose tricyclic",
+                "bold": true
+              },
+              {
+                "text": " (amitriptyline 10 mg at night, titrated); gut-directed psychological therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cons",
+          "cells": [
+            [
+              {
+                "text": "Constipation (IBS-C)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Soluble fibre; "
+              },
+              {
+                "text": "polyethylene glycol",
+                "bold": true
+              },
+              {
+                "text": " (BSG)"
+              }
+            ],
+            [
+              {
+                "text": "Linaclotide",
+                "bold": true
+              },
+              {
+                "text": " (guanylate cyclase-C agonist); lubiprostone; SSRI may help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-diar",
+          "cells": [
+            [
+              {
+                "text": "Diarrhoea (IBS-D)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Loperamide",
+                "bold": true
+              },
+              {
+                "text": " (frequency and urgency, not pain)"
+              }
+            ],
+            [
+              {
+                "text": "Rifaximin",
+                "bold": true
+              },
+              {
+                "text": " 550 mg three times daily for 14 days; "
+              },
+              {
+                "text": "5-HT3 antagonists",
+                "bold": true
+              },
+              {
+                "text": " (ondansetron; alosetron in the US); eluxadoline; bile acid sequestrant if bile acid diarrhoea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bloat",
+          "cells": [
+            [
+              {
+                "text": "Bloating",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low FODMAP diet, treat constipation"
+              }
+            ],
+            [
+              {
+                "text": "Rifaximin; probiotics (BSG: a 12-week trial)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ibs-guideline-trap",
+      "title": "Where people go wrong: assuming the guidelines agree",
+      "content": [
+        {
+          "text": "Two respected guidelines differ, and exam questions exploit it. "
+        },
+        {
+          "text": "ACG 2021 suggests against polyethylene glycol",
+          "bold": true
+        },
+        {
+          "text": " for global IBS-C symptoms (it helps stool frequency but not pain), while "
+        },
+        {
+          "text": "BSG 2021 accepts it as a first-line laxative",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "ACG suggests against probiotics",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BSG allows a 12-week trial",
+          "bold": true
+        },
+        {
+          "text": ". BSG supports antispasmodics; ACG recommends against them for global symptoms. Both agree on soluble fibre, peppermint oil, low-dose tricyclics, linaclotide for IBS-C and rifaximin for IBS-D, and both advise "
+        },
+        {
+          "text": "against ",
+          "bold": true
+        },
+        {
+          "text": "faecal microbiota transplantation",
+          "bold": true,
+          "concept": "faecal-microbiota-transplant"
+        },
+        {
+          "text": " outside trials."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-fibre",
+      "questionId": "q-ibs-fibre"
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-tca",
+      "content": [
+        {
+          "text": "Gut-brain neuromodulators",
+          "bold": true
+        },
+        {
+          "text": " treat pain by acting on central and "
+        },
+        {
+          "text": "visceral pain",
+          "concept": "visceral-pain"
+        },
+        {
+          "text": " processing, at doses below those used for depression. "
+        },
+        {
+          "text": "Amitriptyline 10 mg at night",
+          "bold": true
+        },
+        {
+          "text": ", increased by 10 mg every week or two up to about 30 to 50 mg, is the best studied; in the "
+        },
+        {
+          "text": "ATLANTIS trial",
+          "bold": true
+        },
+        {
+          "text": " (2023) it improved IBS symptoms in primary care. Warn about dry mouth, drowsiness and constipation (useful in IBS-D, unhelpful in IBS-C). Explain that it is used here as a "
+        },
+        {
+          "text": "pain modulator, not an antidepressant",
+          "bold": true
+        },
+        {
+          "text": ". SSRIs suit IBS-C or prominent anxiety. "
+        },
+        {
+          "text": "Cognitive behavioural therapy and gut-directed hypnotherapy",
+          "bold": true
+        },
+        {
+          "text": " work as well as drugs in trials."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ibs-lesson",
+      "title": "Two years of cramps and loose stools before every lecture",
+      "minutes": 6,
+      "reason": "IBS is diagnosed by choosing what to test and what not to test, then treating the dominant symptom. Sorting the features, choosing a small set of tests and stepping up treatment teaches the restraint that prose only describes.",
+      "intro": "Diagnose one student's IBS with as few tests as it needs, then step up her treatment.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "23-year-old MBBS student",
+          "bold": true
+        },
+        {
+          "text": " has had cramping lower abdominal pain on about 3 days a week for 2 years. The pain eases after she opens her bowels. On bad days she passes loose stools 4 times before noon, worse before exams. She has seen three doctors and had two ultrasounds."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-i-sort",
+          "prompt": "Sort each finding: does it fit IBS, or is it an alarm feature that needs investigation?",
+          "why": [
+            {
+              "text": "Pain relieved by defecation, stress-linked loose stools and bloating fit IBS. Night-time diarrhoea, blood, weight loss and a family history of colon cancer are alarm features.",
+              "bold": true
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-ibs",
+              "label": "Fits IBS"
+            },
+            {
+              "id": "bin-alarm",
+              "label": "Alarm: investigate"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-i-relief",
+              "text": "Pain eases after a bowel movement",
+              "bin": "bin-ibs",
+              "why": "Pain related to defecation is a Rome IV criterion."
+            },
+            {
+              "id": "it-i-exam",
+              "text": "Worse before exams",
+              "bin": "bin-ibs",
+              "why": "Stress amplifying symptoms is the gut-brain axis at work, typical of IBS."
+            },
+            {
+              "id": "it-i-bloat",
+              "text": "Bloating by evening",
+              "bin": "bin-ibs",
+              "why": "Bloating is common in IBS and not an alarm feature."
+            },
+            {
+              "id": "it-i-night",
+              "text": "Diarrhoea that wakes her at 3 am",
+              "bin": "bin-alarm",
+              "why": "Nocturnal diarrhoea suggests organic disease such as IBD or microscopic colitis."
+            },
+            {
+              "id": "it-i-blood",
+              "text": "Blood mixed with stool",
+              "bin": "bin-alarm",
+              "why": "Rectal bleeding needs colonoscopy."
+            },
+            {
+              "id": "it-i-fh",
+              "text": "Her father had colon cancer at 48",
+              "bin": "bin-alarm",
+              "why": "A first-degree relative with early colorectal cancer changes the plan."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-i-tests",
+          "prompt": "She has none of the alarm features. Which set of tests is right?",
+          "why": [
+            {
+              "text": "For likely IBS-D without alarm features: "
+            },
+            {
+              "text": "blood count, CRP, coeliac serology and faecal calprotectin",
+              "bold": true
+            },
+            {
+              "text": ", and in India stool microscopy for Giardia. Colonoscopy is not needed."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-i-few",
+              "text": "Blood count, CRP, tTG-IgA, faecal calprotectin and stool microscopy",
+              "right": true
+            },
+            {
+              "id": "op-i-colo",
+              "text": "Colonoscopy with biopsies",
+              "why": "Not needed at 23 without alarm features; it reinforces fear and finds nothing."
+            },
+            {
+              "id": "op-i-ct",
+              "text": "CT of the abdomen",
+              "why": "Radiation and cost for a question CT cannot answer."
+            },
+            {
+              "id": "op-i-none",
+              "text": "No tests at all",
+              "why": "A few targeted tests are advised: coeliac disease and IBD can mimic IBS-D."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-i-first",
+          "prompt": "The tests are normal. What do you offer first?",
+          "why": [
+            {
+              "text": "Explanation",
+              "bold": true
+            },
+            {
+              "text": ", regular meals, soluble fibre and "
+            },
+            {
+              "text": "loperamide before lectures",
+              "bold": true
+            },
+            {
+              "text": " for urgency, with an antispasmodic or peppermint oil for cramps. Insoluble bran worsens symptoms."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-i-expl",
+              "text": "Explain IBS, soluble fibre, loperamide before lectures and an antispasmodic for cramps",
+              "right": true
+            },
+            {
+              "id": "op-i-bran",
+              "text": "Wheat bran twice a day",
+              "why": "Insoluble fibre increases bloating and pain."
+            },
+            {
+              "id": "op-i-cipro",
+              "text": "A 7-day course of ciprofloxacin and metronidazole",
+              "why": "Empirical antibiotics for normal stool tests are not IBS treatment; rifaximin is the studied antibiotic, and only second line."
+            },
+            {
+              "id": "op-i-gf",
+              "text": "A strict gluten-free diet for life",
+              "why": "Her coeliac serology is normal; gluten-free diets are not advised in IBS."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-i-second",
+          "prompt": "Three months later the urgency is controlled, but the pain still spoils her week. What next?",
+          "adds": [
+            {
+              "text": "Three months on: stools better with loperamide, pain on 3 days a week despite mebeverine."
+            }
+          ],
+          "why": [
+            {
+              "text": "Low-dose amitriptyline",
+              "bold": true
+            },
+            {
+              "text": " at night, titrated, is the best studied gut-brain neuromodulator for IBS pain, and its constipating effect suits IBS-D. Explain that it is a pain modulator. Gut-directed CBT or hypnotherapy is an equal alternative."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-i-ami",
+              "text": "Amitriptyline 10 mg at night, increased slowly",
+              "right": true
+            },
+            {
+              "id": "op-i-tram",
+              "text": "Tramadol as needed",
+              "why": "Opioids worsen bowel function and risk dependence and narcotic bowel syndrome."
+            },
+            {
+              "id": "op-i-lina",
+              "text": "Linaclotide",
+              "why": "Linaclotide is a secretagogue for IBS-C; it would worsen her diarrhoea."
+            },
+            {
+              "id": "op-i-colo2",
+              "text": "Now do a colonoscopy",
+              "why": "Persistent pain without alarm features does not need colonoscopy."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Pain related to defecation, stress-linked loose stools and bloating fit IBS; nocturnal diarrhoea, rectal bleeding, weight loss and a family history of colorectal cancer are alarm features that need colonoscopy. Without alarm features, test a little: blood count, CRP, coeliac serology, faecal calprotectin, and in India stool microscopy. Then explain the diagnosis, give soluble fibre, loperamide for urgency and an antispasmodic or peppermint oil for cramps. If pain persists, add low-dose amitriptyline at night as a pain modulator, or gut-directed psychological therapy. Avoid opioids, bran and needless tests."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-d",
+      "questionId": "q-ibs-d"
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-c",
+      "questionId": "q-ibs-c"
+    },
+    {
+      "type": "heading",
+      "id": "h-ibs-hard",
+      "level": 1,
+      "text": "Severe IBS and what not to do",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-severe",
+      "content": [
+        {
+          "text": "A minority have severe, persistent IBS with frequent visits, anxiety or depression, and sometimes a history of abuse or trauma. They benefit most from "
+        },
+        {
+          "text": "one doctor, regular scheduled visits rather than crisis visits",
+          "bold": true
+        },
+        {
+          "text": ", a shared plan with a psychologist or psychiatrist, and gut-brain neuromodulators. People with IBS are more likely to have "
+        },
+        {
+          "text": "unnecessary operations",
+          "bold": true
+        },
+        {
+          "text": ", especially cholecystectomy, appendicectomy and hysterectomy. Be sure a surgical finding explains the symptoms before referring."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ibs-opioid-trap",
+      "title": "Where people go wrong: opioids for IBS pain",
+      "content": [
+        {
+          "text": "Pain that will not settle tempts a prescription of tramadol or codeine. Opioids slow the bowel, increase pain over time and can cause "
+        },
+        {
+          "text": "narcotic bowel syndrome",
+          "bold": true
+        },
+        {
+          "text": ": worsening, colicky abdominal pain despite rising opioid doses. The treatment is a supervised "
+        },
+        {
+          "text": "opioid taper",
+          "bold": true
+        },
+        {
+          "text": " with a neuromodulator, not more opioid."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ibs-change-pearl",
+      "content": [
+        {
+          "text": "A patient with long-standing IBS whose symptoms "
+        },
+        {
+          "text": "change in character",
+          "bold": true
+        },
+        {
+          "text": ", or who develops an alarm feature, needs fresh assessment. A diagnosis of IBS does not protect against later colorectal cancer, IBD or coeliac disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-amit",
+      "questionId": "q-ibs-amit"
+    },
+    {
+      "type": "text",
+      "id": "b-ibs-overlap",
+      "content": [
+        {
+          "text": "IBS often overlaps with "
+        },
+        {
+          "text": "functional dyspepsia",
+          "bold": true,
+          "concept": "functional-dyspepsia"
+        },
+        {
+          "text": ", fibromyalgia, chronic fatigue, chronic pelvic pain and migraine",
+          "bold": true
+        },
+        {
+          "text": ", which share central sensitisation. Treat the patient, not each organ: one neuromodulator and one psychological therapy can help several overlapping complaints. In IBS-C that does not respond, consider a "
+        },
+        {
+          "text": "pelvic floor (defecatory) disorder",
+          "bold": true
+        },
+        {
+          "text": ": anorectal manometry and balloon expulsion testing, then "
+        },
+        {
+          "text": "biofeedback",
+          "bold": true
+        },
+        {
+          "text": " therapy."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ibs-q-narcotic",
+      "questionId": "q-ibs-narcotic"
+    },
+    {
+      "type": "summary",
+      "id": "b-ibs-summary",
+      "points": [
+        {
+          "id": "p-rome",
+          "text": [
+            {
+              "text": "Rome IV: pain at least 1 day a week for 3 months, with 2 of: related to defecation, change in frequency, change in form; onset 6 months before diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "p-sub",
+          "text": [
+            {
+              "text": "Subtype by Bristol form on abnormal days: IBS-C, IBS-D, IBS-M, IBS-U."
+            }
+          ]
+        },
+        {
+          "id": "p-pos",
+          "text": [
+            {
+              "text": "Positive diagnosis. Test a little: CBC, CRP, coeliac serology, calprotectin in IBS-D; in India add stool microscopy and think of TB. Colonoscopy only for alarm features or age."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Explain; soluble fibre not bran; low FODMAP with a dietitian. Pain: antispasmodic, peppermint oil, then low-dose amitriptyline. IBS-C: PEG (BSG), linaclotide. IBS-D: loperamide, rifaximin, 5-HT3 antagonist."
+            }
+          ]
+        },
+        {
+          "id": "p-no",
+          "text": [
+            {
+              "text": "No opioids, no needless surgery or repeated tests. ACG and BSG differ on PEG and probiotics."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ibs-pi",
+      "stem": "A 30-year-old man had bloody diarrhoea with fever for a week after a wedding feast. Stool culture grew Campylobacter. Eight months later he has crampy pain relieved by defecation and loose stools 3 days a week. Colonoscopy and blood tests are normal. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Post-infectious IBS"
+        },
+        {
+          "key": "B",
+          "text": "Chronic Campylobacter infection"
+        },
+        {
+          "key": "C",
+          "text": "Ulcerative colitis"
+        },
+        {
+          "key": "D",
+          "text": "Lactose intolerance"
+        },
+        {
+          "key": "E",
+          "text": "Microscopic colitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The trigger was Campylobacter, so persistent infection feels logical, but it clears in days to weeks and colonoscopy is normal.",
+          "C": "Bloody diarrhoea can begin UC, but a normal colonoscopy excludes it.",
+          "D": "Transient lactase loss can follow gastroenteritis, but pain related to defecation 8 months on fits IBS.",
+          "E": "Microscopic colitis causes watery diarrhoea with a normal-looking colon, but it affects older women and needs biopsy proof."
+        },
+        "whyRight": "About one in ten people develop IBS after bacterial gastroenteritis, usually IBS-D. A severe initial illness, female sex and anxiety raise the risk.",
+        "memoryCues": [
+          "Gastroenteritis, then months of IBS-D: post-infectious IBS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Infection is long gone.",
+          "C": "Excluded by colonoscopy.",
+          "D": "Possible contributor, not the best answer.",
+          "E": "Older women, biopsy diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 327"
+          },
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IBS",
+        "post-infectious"
+      ],
+      "teaches": [
+        "b-ibs-mech"
+      ]
+    },
+    {
+      "id": "q-ibs-rome",
+      "stem": "Which patient meets the Rome IV criteria for IBS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Abdominal pain 2 days a week for 6 months, better after defecation and with harder stools on pain days"
+        },
+        {
+          "key": "B",
+          "text": "Bloating and discomfort daily for 1 year, with normal stools"
+        },
+        {
+          "key": "C",
+          "text": "Pain 1 day a month for 2 years, with looser stools"
+        },
+        {
+          "key": "D",
+          "text": "Pain with constipation that began 6 weeks ago"
+        },
+        {
+          "key": "E",
+          "text": "Painless loose stools 4 times a day for 8 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bloating is common in IBS, but Rome IV needs pain; discomfort alone no longer counts.",
+          "C": "The pattern fits, but pain must occur at least 1 day a week on average.",
+          "D": "Pain with altered habit fits, but symptoms must have begun at least 6 months before diagnosis.",
+          "E": "Chronic diarrhoea is common, but without pain it is functional diarrhoea, not IBS."
+        },
+        "whyRight": "Rome IV: recurrent pain at least 1 day a week in the last 3 months, with 2 or more of: related to defecation, change in frequency, change in form; onset at least 6 months before.",
+        "memoryCues": [
+          "Rome IV: pain weekly for 3 months, onset 6 months back, plus 2 of 3."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No pain.",
+          "C": "Too infrequent.",
+          "D": "Too recent.",
+          "E": "Painless: functional diarrhoea."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. Bowel disorders (Rome IV). Gastroenterology 2016;150:1393-407"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IBS",
+        "Rome IV"
+      ],
+      "teaches": [
+        "b-ibs-rome"
+      ],
+      "concepts": [
+        "irritable-bowel-syndrome"
+      ]
+    },
+    {
+      "id": "q-ibs-alarm",
+      "stem": "A 58-year-old man has had cramping lower abdominal pain and looser stools for 7 months, now waking him at night. His haemoglobin is 10.2 g/dL with a low ferritin. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colonoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Diagnose IBS-D and start loperamide"
+        },
+        {
+          "key": "C",
+          "text": "A low FODMAP diet for 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Faecal calprotectin, and colonoscopy only if it is raised"
+        },
+        {
+          "key": "E",
+          "text": "Low-dose amitriptyline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The pain pattern fits Rome IV, but his age, night symptoms and iron deficiency are alarm features.",
+          "C": "Diet is a fair IBS treatment, but it would delay diagnosing a cancer.",
+          "D": "Calprotectin helps triage young patients with IBS-D, not a 58-year-old with anaemia.",
+          "E": "A neuromodulator treats IBS pain; this may not be IBS."
+        },
+        "whyRight": "New bowel symptoms after 50, nocturnal symptoms and iron deficiency anaemia are alarm features: colonoscopy first.",
+        "memoryCues": [
+          "Old, anaemic, awake at night: scope, do not label."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Alarm features present.",
+          "C": "Delays diagnosis.",
+          "D": "Not with alarm features.",
+          "E": "Not before investigation."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          },
+          {
+            "source": "Vasant DH et al. BSG guidelines on the management of IBS. Gut 2021;70:1214-40"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IBS",
+        "alarm features"
+      ],
+      "teaches": [
+        "b-ibs-alarm",
+        "b-ibs-positive-trap"
+      ]
+    },
+    {
+      "id": "q-ibs-tests",
+      "stem": "A 26-year-old woman from Punjab has Rome IV IBS with diarrhoea for a year. She has no alarm features. Besides a blood count and CRP, which test is most important to add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "tTG-IgA with total IgA"
+        },
+        {
+          "key": "B",
+          "text": "Colonoscopy"
+        },
+        {
+          "key": "C",
+          "text": "CT enterography"
+        },
+        {
+          "key": "D",
+          "text": "Lactulose hydrogen breath test"
+        },
+        {
+          "key": "E",
+          "text": "IgG food intolerance panel"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Colonoscopy feels definitive, but at 26 without alarm features it is not advised.",
+          "C": "CT enterography looks for Crohn's disease, but calprotectin is the screening step.",
+          "D": "SIBO is studied widely in India, but breath tests are not routine in IBS.",
+          "E": "Food panels are popular, but IgG tests measure exposure, not intolerance."
+        },
+        "whyRight": "Coeliac disease mimics IBS-D and is common in north India. ACG and BSG advise coeliac serology (tTG-IgA with total IgA) in IBS with diarrhoea.",
+        "memoryCues": [
+          "IBS-D: check for coeliac, especially in wheat-eating north India."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not without alarm features.",
+          "C": "Not first.",
+          "D": "Not routine.",
+          "E": "Not valid."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          },
+          {
+            "source": "Makharia GK et al. Prevalence of celiac disease in northern India. J Gastroenterol Hepatol 2011;26:894-900"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IBS",
+        "coeliac disease"
+      ],
+      "teaches": [
+        "b-ibs-tests",
+        "b-ibs-india-mimics"
+      ]
+    },
+    {
+      "id": "q-ibs-fibre",
+      "stem": "A 32-year-old with IBS-C and bloating was told to take two spoons of wheat bran daily. Her bloating and pain are worse. Which fibre should she use instead?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ispaghula (psyllium) husk, built up slowly"
+        },
+        {
+          "key": "B",
+          "text": "More wheat bran, since fibre takes time"
+        },
+        {
+          "key": "C",
+          "text": "No fibre at all"
+        },
+        {
+          "key": "D",
+          "text": "A strict gluten-free diet"
+        },
+        {
+          "key": "E",
+          "text": "Inulin supplements"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fibre does take time to help, but insoluble bran worsens bloating and pain in IBS.",
+          "C": "Stopping all fibre seems sensible after a bad reaction, but soluble fibre helps IBS.",
+          "D": "Wheat is the obvious culprit, but gluten is not the problem without coeliac disease.",
+          "E": "Inulin is soluble, but it is a highly fermentable FODMAP that makes gas."
+        },
+        "whyRight": "Soluble fibre (ispaghula, psyllium) improves global IBS symptoms; insoluble fibre such as bran tends to worsen bloating and pain.",
+        "memoryCues": [
+          "Psyllium yes, bran no."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens symptoms.",
+          "C": "Soluble fibre helps.",
+          "D": "Not without coeliac disease.",
+          "E": "Fermentable; more gas."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IBS",
+        "fibre"
+      ],
+      "teaches": [
+        "b-ibs-diet"
+      ]
+    },
+    {
+      "id": "q-ibs-d",
+      "stem": "A 35-year-old man with IBS-D has urgency and 4 loose stools a day despite diet changes, and loperamide controls stool frequency but not bloating and pain. Which drug has good evidence for global IBS-D symptoms, including bloating?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rifaximin 550 mg three times daily for 14 days"
+        },
+        {
+          "key": "B",
+          "text": "Linaclotide"
+        },
+        {
+          "key": "C",
+          "text": "Metronidazole for 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Higher-dose loperamide"
+        },
+        {
+          "key": "E",
+          "text": "Lubiprostone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Linaclotide is a newer IBS drug, but it is a secretagogue for IBS-C and would worsen diarrhoea.",
+          "C": "Metronidazole is a familiar gut antibiotic, but it is not studied in IBS.",
+          "D": "More loperamide may slow stools further, but it does not help pain or bloating.",
+          "E": "Lubiprostone is a chloride channel activator for IBS-C."
+        },
+        "whyRight": "Rifaximin, a poorly absorbed antibiotic, improves global symptoms and bloating in IBS without constipation; a 14-day course can be repeated if symptoms return.",
+        "memoryCues": [
+          "IBS-D with bloating: rifaximin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For IBS-C.",
+          "C": "Not studied.",
+          "D": "Frequency only.",
+          "E": "For IBS-C."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          },
+          {
+            "source": "Pimentel M et al. Rifaximin therapy for IBS without constipation. N Engl J Med 2011;364:22-32"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IBS-D",
+        "rifaximin"
+      ],
+      "teaches": [
+        "b-ibs-drugs"
+      ]
+    },
+    {
+      "id": "q-ibs-c",
+      "stem": "A 40-year-old woman with IBS-C has used psyllium and polyethylene glycol for 3 months. Her stools are softer, but abdominal pain and straining remain. Her abdomen is soft. What is the best next drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linaclotide"
+        },
+        {
+          "key": "B",
+          "text": "Loperamide"
+        },
+        {
+          "key": "C",
+          "text": "Amitriptyline 50 mg at night"
+        },
+        {
+          "key": "D",
+          "text": "Alosetron"
+        },
+        {
+          "key": "E",
+          "text": "Long-term stimulant laxatives such as bisacodyl"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Loperamide treats IBS-D and would worsen constipation.",
+          "C": "Low-dose tricyclics treat IBS pain, but they constipate, which is unhelpful in IBS-C.",
+          "D": "Alosetron is a 5-HT3 antagonist for severe IBS-D; it constipates.",
+          "E": "Stimulants help stool frequency, but they can cramp and do not treat IBS pain."
+        },
+        "whyRight": "Linaclotide, a guanylate cyclase-C agonist, increases intestinal secretion and reduces visceral pain, improving both bowel habit and abdominal pain in IBS-C.",
+        "memoryCues": [
+          "IBS-C, pain left after laxatives: linaclotide."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For IBS-D.",
+          "C": "Constipating.",
+          "D": "For IBS-D.",
+          "E": "No effect on pain."
+        },
+        "references": [
+          {
+            "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
+          },
+          {
+            "source": "Vasant DH et al. BSG guidelines on the management of IBS. Gut 2021;70:1214-40"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IBS-C",
+        "linaclotide"
+      ],
+      "teaches": [
+        "b-ibs-drugs",
+        "b-ibs-guideline-trap"
+      ]
+    },
+    {
+      "id": "q-ibs-amit",
+      "stem": "A 29-year-old with IBS-D has persistent pain despite mebeverine and peppermint oil. He is not depressed. You suggest amitriptyline. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start 10 mg at night and increase slowly; it acts as a pain modulator"
+        },
+        {
+          "key": "B",
+          "text": "It must be given at 75 to 150 mg to work"
+        },
+        {
+          "key": "C",
+          "text": "It is contraindicated without depression"
+        },
+        {
+          "key": "D",
+          "text": "It will worsen his diarrhoea"
+        },
+        {
+          "key": "E",
+          "text": "It works within 24 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Antidepressant doses are higher, which makes them feel necessary, but IBS responds to low doses.",
+          "C": "Calling it an antidepressant suggests depression is needed; in IBS it is a gut-brain neuromodulator.",
+          "D": "Many drugs upset the bowel, but tricyclics constipate, which helps IBS-D.",
+          "E": "Patients want quick relief, but the effect builds over weeks."
+        },
+        "whyRight": "Low-dose amitriptyline (10 mg at night, titrated to about 30 to 50 mg) reduces visceral pain in IBS through central and peripheral effects, regardless of mood; it was effective in primary care in the ATLANTIS trial.",
+        "memoryCues": [
+          "Amitriptyline in IBS: low, slow, at night, for pain."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Low doses work.",
+          "C": "Mood not required.",
+          "D": "Constipates.",
+          "E": "Takes weeks."
+        },
+        "references": [
+          {
+            "source": "Ford AC et al. Amitriptyline at low-dose and titrated for IBS as second-line treatment in primary care (ATLANTIS). Lancet 2023;402:1773-85"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IBS",
+        "amitriptyline"
+      ],
+      "teaches": [
+        "b-ibs-tca"
+      ]
+    },
+    {
+      "id": "q-ibs-narcotic",
+      "stem": "A 45-year-old woman with long-standing IBS has been taking tramadol for 2 years, now 300 mg a day. Her abdominal pain is worse than ever and comes in waves despite each dose increase. Imaging is normal. What is the best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A supervised opioid taper with a gut-brain neuromodulator"
+        },
+        {
+          "key": "B",
+          "text": "Switch to morphine for stronger relief"
+        },
+        {
+          "key": "C",
+          "text": "Laparoscopy to look for adhesions"
+        },
+        {
+          "key": "D",
+          "text": "Cholecystectomy"
+        },
+        {
+          "key": "E",
+          "text": "Add hyoscine and continue tramadol"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Worsening pain suggests a stronger analgesic, but more opioid worsens narcotic bowel syndrome.",
+          "C": "Unexplained pain invites a look inside, but IBS patients already have excess surgery.",
+          "D": "Cholecystectomy is common in IBS patients and rarely helps their pain.",
+          "E": "Antispasmodics help IBS cramps, but continuing tramadol keeps the cause."
+        },
+        "whyRight": "Rising pain on rising opioids is narcotic bowel syndrome. Treatment is a supervised taper of the opioid with a neuromodulator and support.",
+        "memoryCues": [
+          "More opioid, more pain: narcotic bowel."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens it.",
+          "C": "Unnecessary surgery.",
+          "D": "Unnecessary surgery.",
+          "E": "Keeps the cause."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 327"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IBS",
+        "narcotic bowel syndrome"
+      ],
+      "teaches": [
+        "b-ibs-opioid-trap",
+        "b-ibs-severe"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ibs-dgbi",
+      "front": "What does Rome IV call IBS?",
+      "back": "A disorder of gut-brain interaction.",
+      "sourceBlockId": "b-ibs-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-vh",
+      "front": "Key mechanism behind pain in IBS?",
+      "back": "Visceral hypersensitivity.",
+      "sourceBlockId": "b-ibs-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-pi",
+      "front": "How often does IBS follow bacterial gastroenteritis?",
+      "back": "About one in ten.",
+      "sourceBlockId": "b-ibs-pi-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-india-sex",
+      "front": "Sex predominance of IBS in Indian clinics?",
+      "back": "Men (unlike the West).",
+      "sourceBlockId": "b-ibs-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-rome",
+      "front": "Rome IV criteria for IBS?",
+      "back": "Pain at least 1 day a week for 3 months, with 2 of: related to defecation, change in frequency, change in form; onset 6 months or more before.",
+      "sourceBlockId": "b-ibs-rome",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-c-def",
+      "front": "Define IBS-C by stool form.",
+      "back": "Bristol 1 to 2 on more than 25% and Bristol 6 to 7 on less than 25% of abnormal days.",
+      "sourceBlockId": "b-ibs-subtypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-alarm",
+      "front": "Alarm features against IBS?",
+      "back": "Age over 45 to 50 at onset, bleeding, anaemia, weight loss, nocturnal symptoms, family history of CRC, IBD or coeliac.",
+      "sourceBlockId": "b-ibs-alarm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-mc",
+      "front": "Older woman with watery diarrhoea and a normal-looking colon?",
+      "back": "Microscopic colitis: biopsy the colon.",
+      "sourceBlockId": "b-ibs-mc-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-tests",
+      "front": "Tests in IBS-D without alarm features?",
+      "back": "CBC, CRP, coeliac serology, faecal calprotectin (in India add stool microscopy).",
+      "sourceBlockId": "b-ibs-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-fodmap",
+      "front": "Three phases of a low FODMAP diet?",
+      "back": "Restrict 4 to 6 weeks, reintroduce, personalise; with a dietitian.",
+      "sourceBlockId": "b-ibs-diet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-rifax",
+      "front": "Rifaximin dose for IBS-D?",
+      "back": "550 mg three times daily for 14 days.",
+      "sourceBlockId": "b-ibs-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-peg",
+      "front": "ACG vs BSG on PEG in IBS-C?",
+      "back": "ACG 2021 suggests against; BSG 2021 accepts it first line.",
+      "sourceBlockId": "b-ibs-guideline-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-ami",
+      "front": "Starting dose of amitriptyline in IBS?",
+      "back": "10 mg at night, titrated slowly to about 30 to 50 mg.",
+      "sourceBlockId": "b-ibs-tca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-narcotic",
+      "front": "Narcotic bowel syndrome?",
+      "back": "Worsening abdominal pain despite rising opioid doses; treat by taper.",
+      "sourceBlockId": "b-ibs-opioid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-surgery",
+      "front": "Which operations are overused in IBS?",
+      "back": "Cholecystectomy, appendicectomy and hysterectomy.",
+      "sourceBlockId": "b-ibs-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ibs-dyssynergia",
+      "front": "Refractory IBS-C: which disorder to test for?",
+      "back": "Pelvic floor dyssynergia: anorectal manometry, balloon expulsion; biofeedback.",
+      "sourceBlockId": "b-ibs-overlap",
+      "kind": "manual"
+    }
   ]
- },
- "source": {
-  "pages": {
-   "from": 2490,
-   "to": 2496
-  },
-  "guidelines": [
-   "Rome IV criteria for bowel disorders, 2016",
-   "ACG clinical guideline: management of irritable bowel syndrome, 2021",
-   "British Society of Gastroenterology guidelines on the management of IBS, 2021",
-   "Indian consensus statements on IBS in adults (INMA/ISG), 2023"
-  ]
- },
- "drafting": {
-  "model": "claude-opus-5-5",
-  "draftedAt": "2026-12-15T10:00:00Z"
- },
- "warmup": [
-  "q-ibs-rome",
-  "q-ibs-fibre"
- ],
- "blocks": [
-  {
-   "type": "heading",
-   "id": "h-ibs-what",
-   "level": 1,
-   "text": "What IBS is, and why the gut hurts",
-   "minutes": 5
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-def",
-   "content": [
-    {
-     "text": "Irritable bowel syndrome (IBS) is "
-    },
-    {
-     "text": "recurrent abdominal pain linked to a change in bowel habit",
-     "bold": true
-    },
-    {
-     "text": ", with no structural or biochemical disease to explain it. The Rome Foundation now calls IBS a "
-    },
-    {
-     "text": "disorder of gut-brain interaction",
-     "bold": true
-    },
-    {
-     "text": " (DGBI): the bowel and the brain process normal signals abnormally. It is the commonest diagnosis in gastroenterology clinics, peaks between 20 and 50, and costs patients work days and quality of life out of proportion to the danger it carries. "
-    },
-    {
-     "text": "IBS does not shorten life or turn into cancer or IBD.",
-     "bold": true
-    }
-   ]
-  },
-  {
-   "type": "list",
-   "id": "b-ibs-mech",
-   "style": "bullet",
-   "items": [
-    {
-     "id": "i-vh",
-     "text": [
-      {
-       "text": "Visceral hypersensitivity",
-       "bold": true
-      },
-      {
-       "text": ": normal gas and stretch are felt as pain. Rectal balloon distension produces pain at lower volumes than in healthy people."
-      }
-     ]
-    },
-    {
-     "id": "i-mot",
-     "text": [
-      {
-       "text": "Altered motility",
-       "bold": true
-      },
-      {
-       "text": ": fast transit and exaggerated colonic responses to meals in IBS-D; slow transit in IBS-C."
-      }
-     ]
-    },
-    {
-     "id": "i-gba",
-     "text": [
-      {
-       "text": "The gut-brain axis",
-       "bold": true
-      },
-      {
-       "text": ": anxiety, depression, somatisation and past adverse life events amplify symptoms, and the gut in turn shapes mood."
-      }
-     ]
-    },
-    {
-     "id": "i-pi",
-     "text": [
-      {
-       "text": "Post-infectious IBS",
-       "bold": true
-      },
-      {
-       "text": ": about one in ten people develop IBS after bacterial or protozoal gastroenteritis; more often women, after a severe illness, and with anxiety at the time."
-      }
-     ]
-    },
-    {
-     "id": "i-mb",
-     "text": [
-      {
-       "text": "Microbiota, mucosa and food",
-       "bold": true
-      },
-      {
-       "text": ": altered gut flora, low-grade mucosal immune activation, bile acid malabsorption in some with IBS-D, and fermentable carbohydrates (FODMAPs) that draw water and make gas."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-ibs-pi-pearl",
-   "content": [
-    {
-     "text": "Ask every new IBS patient: "
-    },
-    {
-     "text": "did it start after a bout of gastroenteritis or travellers' diarrhoea?",
-     "bold": true
-    },
-    {
-     "text": " Post-infectious IBS has a clear trigger, usually IBS-D, and tends to improve over years."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-ibs-india",
-   "content": [
-    {
-     "text": "Indian data differ from Western textbooks. The "
-    },
-    {
-     "text": "ISG Task Force",
-     "bold": true
-    },
-    {
-     "text": " found that Indian IBS clinic patients are "
-    },
-    {
-     "text": "mostly men",
-     "bold": true
-    },
-    {
-     "text": " (in the West, women predominate), and normal stool frequency in Indians is often higher than the Western 'three a week to three a day'. Indian patients often describe constipation as "
-    },
-    {
-     "text": "straining or incomplete evacuation",
-     "bold": true
-    },
-    {
-     "text": " rather than infrequent stool, and many have overlapping dyspepsia. The "
-    },
-    {
-     "text": "Indian consensus on IBS",
-     "bold": true
-    },
-    {
-     "text": " (Indian Neurogastroenterology and Motility Association with ISG, 2023) adapts Rome IV to these patterns and stresses excluding local mimics."
-    }
-   ],
-   "sources": [
-    "Ghoshal UC et al. ISG Task Force report on IBS in India. Indian J Gastroenterol 2008;27:22-8",
-    "Ghoshal UC et al. Indian consensus statements on IBS in adults (INMA/ISG). Indian J Gastroenterol 2023;42:249-73"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-pi",
-   "questionId": "q-ibs-pi"
-  },
-  {
-   "type": "heading",
-   "id": "h-ibs-diagnose",
-   "level": 1,
-   "text": "Diagnosis: Rome IV, alarm features and a few tests",
-   "minutes": 8
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-rome",
-   "content": [
-    {
-     "text": "Rome IV criteria",
-     "bold": true
-    },
-    {
-     "text": " (2016): "
-    },
-    {
-     "text": "recurrent abdominal pain, on average at least 1 day a week in the last 3 months",
-     "bold": true
-    },
-    {
-     "text": ", with "
-    },
-    {
-     "text": "two or more",
-     "bold": true
-    },
-    {
-     "text": " of the following: it is "
-    },
-    {
-     "text": "related to defecation",
-     "bold": true
-    },
-    {
-     "text": " (better or worse), it comes with a "
-    },
-    {
-     "text": "change in stool frequency",
-     "bold": true
-    },
-    {
-     "text": ", or it comes with a "
-    },
-    {
-     "text": "change in stool form",
-     "bold": true
-    },
-    {
-     "text": ". The criteria must be met for the last 3 months, with symptoms starting at least 6 months before diagnosis. Bloating is common but not required; 'discomfort' without pain no longer qualifies."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-ibs-subtypes",
-   "caption": "IBS subtypes by stool form on days with abnormal stools (Bristol Stool Form Scale)",
-   "rowHeaders": true,
-   "columns": [
-    "Subtype",
-    "Hard or lumpy (Bristol 1 to 2)",
-    "Loose or watery (Bristol 6 to 7)"
-   ],
-   "rows": [
-    {
-     "id": "r-c",
-     "cells": [
-      [
-       {
-        "text": "IBS-C",
-        "bold": true
-       },
-       {
-        "text": " (constipation)"
-       }
-      ],
-      [
-       {
-        "text": "More than 25%",
-        "bold": true
-       },
-       {
-        "text": " of abnormal days"
-       }
-      ],
-      [
-       {
-        "text": "Less than 25%"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-d",
-     "cells": [
-      [
-       {
-        "text": "IBS-D",
-        "bold": true
-       },
-       {
-        "text": " (diarrhoea)"
-       }
-      ],
-      [
-       {
-        "text": "Less than 25%"
-       }
-      ],
-      [
-       {
-        "text": "More than 25%",
-        "bold": true
-       },
-       {
-        "text": " of abnormal days"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-m",
-     "cells": [
-      [
-       {
-        "text": "IBS-M",
-        "bold": true
-       },
-       {
-        "text": " (mixed)"
-       }
-      ],
-      [
-       {
-        "text": "More than 25%"
-       }
-      ],
-      [
-       {
-        "text": "More than 25%"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-u",
-     "cells": [
-      [
-       {
-        "text": "IBS-U",
-        "bold": true
-       },
-       {
-        "text": " (unclassified)"
-       }
-      ],
-      [
-       {
-        "text": "Meets IBS criteria but fits none of the above"
-       }
-      ],
-      [
-       {
-        "text": "Meets IBS criteria but fits none of the above"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list",
-   "id": "b-ibs-alarm",
-   "style": "bullet",
-   "items": [
-    {
-     "id": "i-age",
-     "text": [
-      {
-       "text": "New symptoms after about 45 to 50",
-       "bold": true
-      }
-     ]
-    },
-    {
-     "id": "i-bleed",
-     "text": [
-      {
-       "text": "Rectal bleeding",
-       "bold": true
-      },
-      {
-       "text": " or melaena, or iron deficiency anaemia"
-      }
-     ]
-    },
-    {
-     "id": "i-wt",
-     "text": [
-      {
-       "text": "Unintended weight loss",
-       "bold": true
-      }
-     ]
-    },
-    {
-     "id": "i-noct",
-     "text": [
-      {
-       "text": "Nocturnal symptoms",
-       "bold": true
-      },
-      {
-       "text": " that wake the patient, especially diarrhoea"
-      }
-     ]
-    },
-    {
-     "id": "i-fh",
-     "text": [
-      {
-       "text": "Family history",
-       "bold": true
-      },
-      {
-       "text": " of colorectal cancer, IBD or coeliac disease"
-      }
-     ]
-    },
-    {
-     "id": "i-fever",
-     "text": [
-      {
-       "text": "Fever, a mass, or progressive, relentless symptoms"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-ibs-positive-trap",
-   "title": "Where people go wrong: IBS as a diagnosis of exclusion",
-   "content": [
-    {
-     "text": "It feels safer to rule out everything first. It is not: repeated scans and colonoscopies in a young patient with typical symptoms and no alarm features find nothing, cost money, and convince the patient something serious is being missed. "
-    },
-    {
-     "text": "ACG 2021 recommends a positive diagnostic strategy",
-     "bold": true
-    },
-    {
-     "text": ": make the diagnosis from the Rome IV pattern, do a few targeted tests, and stop."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-rome",
-   "questionId": "q-ibs-rome"
-  },
-  {
-   "type": "table",
-   "id": "b-ibs-tests",
-   "caption": "Which tests, and when (ACG 2021, BSG 2021)",
-   "rowHeaders": true,
-   "columns": [
-    "Test",
-    "Who"
-   ],
-   "rows": [
-    {
-     "id": "r-cbc",
-     "cells": [
-      [
-       {
-        "text": "Full blood count, CRP"
-       }
-      ],
-      [
-       {
-        "text": "Everyone with suspected IBS"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cel",
-     "cells": [
-      [
-       {
-        "text": "Coeliac serology",
-        "bold": true
-       },
-       {
-        "text": " (tTG-IgA with total IgA)"
-       }
-      ],
-      [
-       {
-        "text": "IBS-D and IBS-M",
-        "bold": true
-       },
-       {
-        "text": "; BSG advises it for all"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-calp",
-     "cells": [
-      [
-       {
-        "text": "Faecal calprotectin",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "IBS-D under 45, to separate IBS from IBD"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-colo",
-     "cells": [
-      [
-       {
-        "text": "Colonoscopy",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Alarm features, age for colorectal screening, or chronic watery diarrhoea in an older woman (biopsies for "
-       },
-       {
-        "text": "microscopic colitis",
-        "bold": true
-       },
-       {
-        "text": ")"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-bam",
-     "cells": [
-      [
-       {
-        "text": "Test for bile acid diarrhoea (SeHCAT, serum C4) or a trial of a bile acid sequestrant"
-       }
-      ],
-      [
-       {
-        "text": "Persistent IBS-D, especially after cholecystectomy"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-no",
-     "cells": [
-      [
-       {
-        "text": "Not routinely",
-        "bold": true
-       },
-       {
-        "text": ": stool tests for pathogens in high-income settings, food allergy panels, breath tests for SIBO"
-       }
-      ],
-      [
-       {
-        "text": "Only with a specific reason"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-ibs-mc-pearl",
-   "content": [
-    {
-     "text": "Microscopic colitis",
-     "bold": true
-    },
-    {
-     "text": " hides in older women labelled IBS-D: watery diarrhoea, often at night, sometimes after starting a PPI, NSAID or SSRI. The colon looks normal, so "
-    },
-    {
-     "text": "colonoscopy must include biopsies",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-ibs-india-mimics",
-   "content": [
-    {
-     "text": "In India the list of mimics is longer, and the Indian consensus asks for a lower threshold to test. Look for "
-    },
-    {
-     "text": "giardiasis and amoebiasis",
-     "bold": true
-    },
-    {
-     "text": " (stool microscopy), "
-    },
-    {
-     "text": "intestinal tuberculosis",
-     "bold": true
-    },
-    {
-     "text": " (fever, weight loss, right iliac fossa pain, raised CRP, ileocaecal ulcers), "
-    },
-    {
-     "text": "coeliac disease",
-     "bold": true
-    },
-    {
-     "text": " (common in north India, where wheat is the staple), "
-    },
-    {
-     "text": "lactose malabsorption",
-     "bold": true
-    },
-    {
-     "text": " (common in Indian adults), "
-    },
-    {
-     "text": "tropical sprue",
-     "bold": true
-    },
-    {
-     "text": " and "
-    },
-    {
-     "text": "small intestinal bacterial overgrowth",
-     "bold": true
-    },
-    {
-     "text": ". Western advice against routine stool testing assumes a low parasite burden that India does not share."
-    }
-   ],
-   "sources": [
-    "Ghoshal UC et al. Indian consensus statements on IBS in adults (INMA/ISG). Indian J Gastroenterol 2023;42:249-73",
-    "Makharia GK et al. Prevalence of celiac disease in northern India. J Gastroenterol Hepatol 2011;26:894-900"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-alarm",
-   "questionId": "q-ibs-alarm"
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-tests",
-   "questionId": "q-ibs-tests"
-  },
-  {
-   "type": "heading",
-   "id": "h-ibs-treat",
-   "level": 1,
-   "text": "Treatment: explain, then treat the dominant symptom",
-   "minutes": 10
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-explain",
-   "content": [
-    {
-     "text": "Treatment begins with an "
-    },
-    {
-     "text": "explanation the patient can believe",
-     "bold": true
-    },
-    {
-     "text": ": the gut is real, the pain is real, the bowel is sensitive rather than damaged, and IBS does not lead to cancer. A confident diagnosis and a steady relationship with one doctor reduce consultations and tests. Agree on goals, since symptoms are managed rather than cured, and "
-    },
-    {
-     "text": "treat the symptom that bothers the patient most",
-     "bold": true
-    },
-    {
-     "text": ": pain, constipation, diarrhoea or bloating."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-diet",
-   "content": [
-    {
-     "text": "Diet first. Regular meals, enough water, less alcohol and caffeine, and "
-    },
-    {
-     "text": "soluble fibre (ispaghula, psyllium)",
-     "bold": true
-    },
-    {
-     "text": ", built up slowly; "
-    },
-    {
-     "text": "insoluble fibre such as wheat bran makes bloating and pain worse",
-     "bold": true
-    },
-    {
-     "text": ". If simple advice fails, a "
-    },
-    {
-     "text": "low FODMAP diet",
-     "bold": true
-    },
-    {
-     "text": " in three phases (restrict for 4 to 6 weeks, reintroduce food groups one by one, then personalise) helps about half of patients, ideally "
-    },
-    {
-     "text": "guided by a dietitian",
-     "bold": true
-    },
-    {
-     "text": " so the diet does not stay needlessly strict. Gluten-free diets without coeliac disease are not recommended. Regular exercise helps."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-ibs-drugs",
-   "caption": "Drugs by dominant symptom (ACG 2021 and BSG 2021)",
-   "rowHeaders": true,
-   "columns": [
-    "Symptom",
-    "First line",
-    "If that fails"
-   ],
-   "rows": [
-    {
-     "id": "r-pain",
-     "cells": [
-      [
-       {
-        "text": "Pain and cramps",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Antispasmodics (mebeverine, dicyclomine, hyoscine butylbromide; BSG supports them, ACG advises against them for global symptoms); "
-       },
-       {
-        "text": "peppermint oil",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Low-dose tricyclic",
-        "bold": true
-       },
-       {
-        "text": " (amitriptyline 10 mg at night, titrated); gut-directed psychological therapy"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cons",
-     "cells": [
-      [
-       {
-        "text": "Constipation (IBS-C)",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Soluble fibre; "
-       },
-       {
-        "text": "polyethylene glycol",
-        "bold": true
-       },
-       {
-        "text": " (BSG)"
-       }
-      ],
-      [
-       {
-        "text": "Linaclotide",
-        "bold": true
-       },
-       {
-        "text": " (guanylate cyclase-C agonist); lubiprostone; SSRI may help"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-diar",
-     "cells": [
-      [
-       {
-        "text": "Diarrhoea (IBS-D)",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Loperamide",
-        "bold": true
-       },
-       {
-        "text": " (frequency and urgency, not pain)"
-       }
-      ],
-      [
-       {
-        "text": "Rifaximin",
-        "bold": true
-       },
-       {
-        "text": " 550 mg three times daily for 14 days; "
-       },
-       {
-        "text": "5-HT3 antagonists",
-        "bold": true
-       },
-       {
-        "text": " (ondansetron; alosetron in the US); eluxadoline; bile acid sequestrant if bile acid diarrhoea"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-bloat",
-     "cells": [
-      [
-       {
-        "text": "Bloating",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Low FODMAP diet, treat constipation"
-       }
-      ],
-      [
-       {
-        "text": "Rifaximin; probiotics (BSG: a 12-week trial)"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-ibs-guideline-trap",
-   "title": "Where people go wrong: assuming the guidelines agree",
-   "content": [
-    {
-     "text": "Two respected guidelines differ, and exam questions exploit it. "
-    },
-    {
-     "text": "ACG 2021 suggests against polyethylene glycol",
-     "bold": true
-    },
-    {
-     "text": " for global IBS-C symptoms (it helps stool frequency but not pain), while "
-    },
-    {
-     "text": "BSG 2021 accepts it as a first-line laxative",
-     "bold": true
-    },
-    {
-     "text": ". "
-    },
-    {
-     "text": "ACG suggests against probiotics",
-     "bold": true
-    },
-    {
-     "text": "; "
-    },
-    {
-     "text": "BSG allows a 12-week trial",
-     "bold": true
-    },
-    {
-     "text": ". BSG supports antispasmodics; ACG recommends against them for global symptoms. Both agree on soluble fibre, peppermint oil, low-dose tricyclics, linaclotide for IBS-C and rifaximin for IBS-D, and both advise "
-    },
-    {
-     "text": "against faecal microbiota transplantation",
-     "bold": true
-    },
-    {
-     "text": " outside trials."
-    }
-   ],
-   "segments": [
-    "resident",
-    "pg"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-fibre",
-   "questionId": "q-ibs-fibre"
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-tca",
-   "content": [
-    {
-     "text": "Gut-brain neuromodulators",
-     "bold": true
-    },
-    {
-     "text": " treat pain by acting on central and visceral pain processing, at doses below those used for depression. "
-    },
-    {
-     "text": "Amitriptyline 10 mg at night",
-     "bold": true
-    },
-    {
-     "text": ", increased by 10 mg every week or two up to about 30 to 50 mg, is the best studied; in the "
-    },
-    {
-     "text": "ATLANTIS trial",
-     "bold": true
-    },
-    {
-     "text": " (2023) it improved IBS symptoms in primary care. Warn about dry mouth, drowsiness and constipation (useful in IBS-D, unhelpful in IBS-C). Explain that it is used here as a "
-    },
-    {
-     "text": "pain modulator, not an antidepressant",
-     "bold": true
-    },
-    {
-     "text": ". SSRIs suit IBS-C or prominent anxiety. "
-    },
-    {
-     "text": "Cognitive behavioural therapy and gut-directed hypnotherapy",
-     "bold": true
-    },
-    {
-     "text": " work as well as drugs in trials."
-    }
-   ]
-  },
-  {
-   "type": "active-lesson",
-   "id": "b-ibs-lesson",
-   "title": "Two years of cramps and loose stools before every lecture",
-   "minutes": 6,
-   "reason": "IBS is diagnosed by choosing what to test and what not to test, then treating the dominant symptom. Sorting the features, choosing a small set of tests and stepping up treatment teaches the restraint that prose only describes.",
-   "intro": "Diagnose one student's IBS with as few tests as it needs, then step up her treatment.",
-   "case": [
-    {
-     "text": "A "
-    },
-    {
-     "text": "23-year-old MBBS student",
-     "bold": true
-    },
-    {
-     "text": " has had cramping lower abdominal pain on about 3 days a week for 2 years. The pain eases after she opens her bowels. On bad days she passes loose stools 4 times before noon, worse before exams. She has seen three doctors and had two ultrasounds."
-    }
-   ],
-   "steps": [
-    {
-     "kind": "sort",
-     "id": "st-i-sort",
-     "prompt": "Sort each finding: does it fit IBS, or is it an alarm feature that needs investigation?",
-     "why": [
-      {
-       "text": "Pain relieved by defecation, stress-linked loose stools and bloating fit IBS. Night-time diarrhoea, blood, weight loss and a family history of colon cancer are alarm features.",
-       "bold": true
-      }
-     ],
-     "bins": [
-      {
-       "id": "bin-ibs",
-       "label": "Fits IBS"
-      },
-      {
-       "id": "bin-alarm",
-       "label": "Alarm: investigate"
-      }
-     ],
-     "items": [
-      {
-       "id": "it-i-relief",
-       "text": "Pain eases after a bowel movement",
-       "bin": "bin-ibs",
-       "why": "Pain related to defecation is a Rome IV criterion."
-      },
-      {
-       "id": "it-i-exam",
-       "text": "Worse before exams",
-       "bin": "bin-ibs",
-       "why": "Stress amplifying symptoms is the gut-brain axis at work, typical of IBS."
-      },
-      {
-       "id": "it-i-bloat",
-       "text": "Bloating by evening",
-       "bin": "bin-ibs",
-       "why": "Bloating is common in IBS and not an alarm feature."
-      },
-      {
-       "id": "it-i-night",
-       "text": "Diarrhoea that wakes her at 3 am",
-       "bin": "bin-alarm",
-       "why": "Nocturnal diarrhoea suggests organic disease such as IBD or microscopic colitis."
-      },
-      {
-       "id": "it-i-blood",
-       "text": "Blood mixed with stool",
-       "bin": "bin-alarm",
-       "why": "Rectal bleeding needs colonoscopy."
-      },
-      {
-       "id": "it-i-fh",
-       "text": "Her father had colon cancer at 48",
-       "bin": "bin-alarm",
-       "why": "A first-degree relative with early colorectal cancer changes the plan."
-      }
-     ]
-    },
-    {
-     "kind": "pick",
-     "id": "st-i-tests",
-     "prompt": "She has none of the alarm features. Which set of tests is right?",
-     "why": [
-      {
-       "text": "For likely IBS-D without alarm features: "
-      },
-      {
-       "text": "blood count, CRP, coeliac serology and faecal calprotectin",
-       "bold": true
-      },
-      {
-       "text": ", and in India stool microscopy for Giardia. Colonoscopy is not needed."
-      }
-     ],
-     "options": [
-      {
-       "id": "op-i-few",
-       "text": "Blood count, CRP, tTG-IgA, faecal calprotectin and stool microscopy",
-       "right": true
-      },
-      {
-       "id": "op-i-colo",
-       "text": "Colonoscopy with biopsies",
-       "why": "Not needed at 23 without alarm features; it reinforces fear and finds nothing."
-      },
-      {
-       "id": "op-i-ct",
-       "text": "CT of the abdomen",
-       "why": "Radiation and cost for a question CT cannot answer."
-      },
-      {
-       "id": "op-i-none",
-       "text": "No tests at all",
-       "why": "A few targeted tests are advised: coeliac disease and IBD can mimic IBS-D."
-      }
-     ]
-    },
-    {
-     "kind": "pick",
-     "id": "st-i-first",
-     "prompt": "The tests are normal. What do you offer first?",
-     "why": [
-      {
-       "text": "Explanation",
-       "bold": true
-      },
-      {
-       "text": ", regular meals, soluble fibre and "
-      },
-      {
-       "text": "loperamide before lectures",
-       "bold": true
-      },
-      {
-       "text": " for urgency, with an antispasmodic or peppermint oil for cramps. Insoluble bran worsens symptoms."
-      }
-     ],
-     "options": [
-      {
-       "id": "op-i-expl",
-       "text": "Explain IBS, soluble fibre, loperamide before lectures and an antispasmodic for cramps",
-       "right": true
-      },
-      {
-       "id": "op-i-bran",
-       "text": "Wheat bran twice a day",
-       "why": "Insoluble fibre increases bloating and pain."
-      },
-      {
-       "id": "op-i-cipro",
-       "text": "A 7-day course of ciprofloxacin and metronidazole",
-       "why": "Empirical antibiotics for normal stool tests are not IBS treatment; rifaximin is the studied antibiotic, and only second line."
-      },
-      {
-       "id": "op-i-gf",
-       "text": "A strict gluten-free diet for life",
-       "why": "Her coeliac serology is normal; gluten-free diets are not advised in IBS."
-      }
-     ]
-    },
-    {
-     "kind": "pick",
-     "id": "st-i-second",
-     "prompt": "Three months later the urgency is controlled, but the pain still spoils her week. What next?",
-     "adds": [
-      {
-       "text": "Three months on: stools better with loperamide, pain on 3 days a week despite mebeverine."
-      }
-     ],
-     "why": [
-      {
-       "text": "Low-dose amitriptyline",
-       "bold": true
-      },
-      {
-       "text": " at night, titrated, is the best studied gut-brain neuromodulator for IBS pain, and its constipating effect suits IBS-D. Explain that it is a pain modulator. Gut-directed CBT or hypnotherapy is an equal alternative."
-      }
-     ],
-     "options": [
-      {
-       "id": "op-i-ami",
-       "text": "Amitriptyline 10 mg at night, increased slowly",
-       "right": true
-      },
-      {
-       "id": "op-i-tram",
-       "text": "Tramadol as needed",
-       "why": "Opioids worsen bowel function and risk dependence and narcotic bowel syndrome."
-      },
-      {
-       "id": "op-i-lina",
-       "text": "Linaclotide",
-       "why": "Linaclotide is a secretagogue for IBS-C; it would worsen her diarrhoea."
-      },
-      {
-       "id": "op-i-colo2",
-       "text": "Now do a colonoscopy",
-       "why": "Persistent pain without alarm features does not need colonoscopy."
-      }
-     ]
-    }
-   ],
-   "fallback": [
-    {
-     "text": "Pain related to defecation, stress-linked loose stools and bloating fit IBS; nocturnal diarrhoea, rectal bleeding, weight loss and a family history of colorectal cancer are alarm features that need colonoscopy. Without alarm features, test a little: blood count, CRP, coeliac serology, faecal calprotectin, and in India stool microscopy. Then explain the diagnosis, give soluble fibre, loperamide for urgency and an antispasmodic or peppermint oil for cramps. If pain persists, add low-dose amitriptyline at night as a pain modulator, or gut-directed psychological therapy. Avoid opioids, bran and needless tests."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-d",
-   "questionId": "q-ibs-d"
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-c",
-   "questionId": "q-ibs-c"
-  },
-  {
-   "type": "heading",
-   "id": "h-ibs-hard",
-   "level": 1,
-   "text": "Severe IBS and what not to do",
-   "minutes": 5
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-severe",
-   "content": [
-    {
-     "text": "A minority have severe, persistent IBS with frequent visits, anxiety or depression, and sometimes a history of abuse or trauma. They benefit most from "
-    },
-    {
-     "text": "one doctor, regular scheduled visits rather than crisis visits",
-     "bold": true
-    },
-    {
-     "text": ", a shared plan with a psychologist or psychiatrist, and gut-brain neuromodulators. People with IBS are more likely to have "
-    },
-    {
-     "text": "unnecessary operations",
-     "bold": true
-    },
-    {
-     "text": ", especially cholecystectomy, appendicectomy and hysterectomy. Be sure a surgical finding explains the symptoms before referring."
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-ibs-opioid-trap",
-   "title": "Where people go wrong: opioids for IBS pain",
-   "content": [
-    {
-     "text": "Pain that will not settle tempts a prescription of tramadol or codeine. Opioids slow the bowel, increase pain over time and can cause "
-    },
-    {
-     "text": "narcotic bowel syndrome",
-     "bold": true
-    },
-    {
-     "text": ": worsening, colicky abdominal pain despite rising opioid doses. The treatment is a supervised "
-    },
-    {
-     "text": "opioid taper",
-     "bold": true
-    },
-    {
-     "text": " with a neuromodulator, not more opioid."
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-ibs-change-pearl",
-   "content": [
-    {
-     "text": "A patient with long-standing IBS whose symptoms "
-    },
-    {
-     "text": "change in character",
-     "bold": true
-    },
-    {
-     "text": ", or who develops an alarm feature, needs fresh assessment. A diagnosis of IBS does not protect against later colorectal cancer, IBD or coeliac disease."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-amit",
-   "questionId": "q-ibs-amit"
-  },
-  {
-   "type": "text",
-   "id": "b-ibs-overlap",
-   "content": [
-    {
-     "text": "IBS often overlaps with "
-    },
-    {
-     "text": "functional dyspepsia, fibromyalgia, chronic fatigue, chronic pelvic pain and migraine",
-     "bold": true
-    },
-    {
-     "text": ", which share central sensitisation. Treat the patient, not each organ: one neuromodulator and one psychological therapy can help several overlapping complaints. In IBS-C that does not respond, consider a "
-    },
-    {
-     "text": "pelvic floor (defecatory) disorder",
-     "bold": true
-    },
-    {
-     "text": ": anorectal manometry and balloon expulsion testing, then "
-    },
-    {
-     "text": "biofeedback",
-     "bold": true
-    },
-    {
-     "text": " therapy."
-    }
-   ],
-   "segments": [
-    "resident",
-    "pg"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-ibs-q-narcotic",
-   "questionId": "q-ibs-narcotic"
-  },
-  {
-   "type": "summary",
-   "id": "b-ibs-summary",
-   "points": [
-    {
-     "id": "p-rome",
-     "text": [
-      {
-       "text": "Rome IV: pain at least 1 day a week for 3 months, with 2 of: related to defecation, change in frequency, change in form; onset 6 months before diagnosis."
-      }
-     ]
-    },
-    {
-     "id": "p-sub",
-     "text": [
-      {
-       "text": "Subtype by Bristol form on abnormal days: IBS-C, IBS-D, IBS-M, IBS-U."
-      }
-     ]
-    },
-    {
-     "id": "p-pos",
-     "text": [
-      {
-       "text": "Positive diagnosis. Test a little: CBC, CRP, coeliac serology, calprotectin in IBS-D; in India add stool microscopy and think of TB. Colonoscopy only for alarm features or age."
-      }
-     ]
-    },
-    {
-     "id": "p-rx",
-     "text": [
-      {
-       "text": "Explain; soluble fibre not bran; low FODMAP with a dietitian. Pain: antispasmodic, peppermint oil, then low-dose amitriptyline. IBS-C: PEG (BSG), linaclotide. IBS-D: loperamide, rifaximin, 5-HT3 antagonist."
-      }
-     ]
-    },
-    {
-     "id": "p-no",
-     "text": [
-      {
-       "text": "No opioids, no needless surgery or repeated tests. ACG and BSG differ on PEG and probiotics."
-      }
-     ]
-    }
-   ]
-  }
- ],
- "questions": [
-  {
-   "id": "q-ibs-pi",
-   "stem": "A 30-year-old man had bloody diarrhoea with fever for a week after a wedding feast. Stool culture grew Campylobacter. Eight months later he has crampy pain relieved by defecation and loose stools 3 days a week. Colonoscopy and blood tests are normal. What is the most likely diagnosis?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Post-infectious IBS"
-    },
-    {
-     "key": "B",
-     "text": "Chronic Campylobacter infection"
-    },
-    {
-     "key": "C",
-     "text": "Ulcerative colitis"
-    },
-    {
-     "key": "D",
-     "text": "Lactose intolerance"
-    },
-    {
-     "key": "E",
-     "text": "Microscopic colitis"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "The trigger was Campylobacter, so persistent infection feels logical, but it clears in days to weeks and colonoscopy is normal.",
-     "C": "Bloody diarrhoea can begin UC, but a normal colonoscopy excludes it.",
-     "D": "Transient lactase loss can follow gastroenteritis, but pain related to defecation 8 months on fits IBS.",
-     "E": "Microscopic colitis causes watery diarrhoea with a normal-looking colon, but it affects older women and needs biopsy proof."
-    },
-    "whyRight": "About one in ten people develop IBS after bacterial gastroenteritis, usually IBS-D. A severe initial illness, female sex and anxiety raise the risk.",
-    "memoryCues": [
-     "Gastroenteritis, then months of IBS-D: post-infectious IBS."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Infection is long gone.",
-     "C": "Excluded by colonoscopy.",
-     "D": "Possible contributor, not the best answer.",
-     "E": "Older women, biopsy diagnosis."
-    },
-    "references": [
-     {
-      "source": "Harrison's Principles of Internal Medicine 21e, ch. 327"
-     },
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "IBS",
-    "post-infectious"
-   ],
-   "teaches": [
-    "b-ibs-mech"
-   ]
-  },
-  {
-   "id": "q-ibs-rome",
-   "stem": "Which patient meets the Rome IV criteria for IBS?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Abdominal pain 2 days a week for 6 months, better after defecation and with harder stools on pain days"
-    },
-    {
-     "key": "B",
-     "text": "Bloating and discomfort daily for 1 year, with normal stools"
-    },
-    {
-     "key": "C",
-     "text": "Pain 1 day a month for 2 years, with looser stools"
-    },
-    {
-     "key": "D",
-     "text": "Pain with constipation that began 6 weeks ago"
-    },
-    {
-     "key": "E",
-     "text": "Painless loose stools 4 times a day for 8 months"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Bloating is common in IBS, but Rome IV needs pain; discomfort alone no longer counts.",
-     "C": "The pattern fits, but pain must occur at least 1 day a week on average.",
-     "D": "Pain with altered habit fits, but symptoms must have begun at least 6 months before diagnosis.",
-     "E": "Chronic diarrhoea is common, but without pain it is functional diarrhoea, not IBS."
-    },
-    "whyRight": "Rome IV: recurrent pain at least 1 day a week in the last 3 months, with 2 or more of: related to defecation, change in frequency, change in form; onset at least 6 months before.",
-    "memoryCues": [
-     "Rome IV: pain weekly for 3 months, onset 6 months back, plus 2 of 3."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "No pain.",
-     "C": "Too infrequent.",
-     "D": "Too recent.",
-     "E": "Painless: functional diarrhoea."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. Bowel disorders (Rome IV). Gastroenterology 2016;150:1393-407"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "IBS",
-    "Rome IV"
-   ],
-   "teaches": [
-    "b-ibs-rome"
-   ]
-  },
-  {
-   "id": "q-ibs-alarm",
-   "stem": "A 58-year-old man has had cramping lower abdominal pain and looser stools for 7 months, now waking him at night. His haemoglobin is 10.2 g/dL with a low ferritin. What is the next step?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Colonoscopy"
-    },
-    {
-     "key": "B",
-     "text": "Diagnose IBS-D and start loperamide"
-    },
-    {
-     "key": "C",
-     "text": "A low FODMAP diet for 6 weeks"
-    },
-    {
-     "key": "D",
-     "text": "Faecal calprotectin, and colonoscopy only if it is raised"
-    },
-    {
-     "key": "E",
-     "text": "Low-dose amitriptyline"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "The pain pattern fits Rome IV, but his age, night symptoms and iron deficiency are alarm features.",
-     "C": "Diet is a fair IBS treatment, but it would delay diagnosing a cancer.",
-     "D": "Calprotectin helps triage young patients with IBS-D, not a 58-year-old with anaemia.",
-     "E": "A neuromodulator treats IBS pain; this may not be IBS."
-    },
-    "whyRight": "New bowel symptoms after 50, nocturnal symptoms and iron deficiency anaemia are alarm features: colonoscopy first.",
-    "memoryCues": [
-     "Old, anaemic, awake at night: scope, do not label."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Alarm features present.",
-     "C": "Delays diagnosis.",
-     "D": "Not with alarm features.",
-     "E": "Not before investigation."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     },
-     {
-      "source": "Vasant DH et al. BSG guidelines on the management of IBS. Gut 2021;70:1214-40"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "IBS",
-    "alarm features"
-   ],
-   "teaches": [
-    "b-ibs-alarm",
-    "b-ibs-positive-trap"
-   ]
-  },
-  {
-   "id": "q-ibs-tests",
-   "stem": "A 26-year-old woman from Punjab has Rome IV IBS with diarrhoea for a year. She has no alarm features. Besides a blood count and CRP, which test is most important to add?",
-   "options": [
-    {
-     "key": "A",
-     "text": "tTG-IgA with total IgA"
-    },
-    {
-     "key": "B",
-     "text": "Colonoscopy"
-    },
-    {
-     "key": "C",
-     "text": "CT enterography"
-    },
-    {
-     "key": "D",
-     "text": "Lactulose hydrogen breath test"
-    },
-    {
-     "key": "E",
-     "text": "IgG food intolerance panel"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Colonoscopy feels definitive, but at 26 without alarm features it is not advised.",
-     "C": "CT enterography looks for Crohn's disease, but calprotectin is the screening step.",
-     "D": "SIBO is studied widely in India, but breath tests are not routine in IBS.",
-     "E": "Food panels are popular, but IgG tests measure exposure, not intolerance."
-    },
-    "whyRight": "Coeliac disease mimics IBS-D and is common in north India. ACG and BSG advise coeliac serology (tTG-IgA with total IgA) in IBS with diarrhoea.",
-    "memoryCues": [
-     "IBS-D: check for coeliac, especially in wheat-eating north India."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Not without alarm features.",
-     "C": "Not first.",
-     "D": "Not routine.",
-     "E": "Not valid."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     },
-     {
-      "source": "Makharia GK et al. Prevalence of celiac disease in northern India. J Gastroenterol Hepatol 2011;26:894-900"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "IBS",
-    "coeliac disease"
-   ],
-   "teaches": [
-    "b-ibs-tests",
-    "b-ibs-india-mimics"
-   ]
-  },
-  {
-   "id": "q-ibs-fibre",
-   "stem": "A 32-year-old with IBS-C and bloating was told to take two spoons of wheat bran daily. Her bloating and pain are worse. Which fibre should she use instead?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Ispaghula (psyllium) husk, built up slowly"
-    },
-    {
-     "key": "B",
-     "text": "More wheat bran, since fibre takes time"
-    },
-    {
-     "key": "C",
-     "text": "No fibre at all"
-    },
-    {
-     "key": "D",
-     "text": "A strict gluten-free diet"
-    },
-    {
-     "key": "E",
-     "text": "Inulin supplements"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Fibre does take time to help, but insoluble bran worsens bloating and pain in IBS.",
-     "C": "Stopping all fibre seems sensible after a bad reaction, but soluble fibre helps IBS.",
-     "D": "Wheat is the obvious culprit, but gluten is not the problem without coeliac disease.",
-     "E": "Inulin is soluble, but it is a highly fermentable FODMAP that makes gas."
-    },
-    "whyRight": "Soluble fibre (ispaghula, psyllium) improves global IBS symptoms; insoluble fibre such as bran tends to worsen bloating and pain.",
-    "memoryCues": [
-     "Psyllium yes, bran no."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Worsens symptoms.",
-     "C": "Soluble fibre helps.",
-     "D": "Not without coeliac disease.",
-     "E": "Fermentable; more gas."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "IBS",
-    "fibre"
-   ],
-   "teaches": [
-    "b-ibs-diet"
-   ]
-  },
-  {
-   "id": "q-ibs-d",
-   "stem": "A 35-year-old man with IBS-D has urgency and 4 loose stools a day despite diet changes, and loperamide controls stool frequency but not bloating and pain. Which drug has good evidence for global IBS-D symptoms, including bloating?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Rifaximin 550 mg three times daily for 14 days"
-    },
-    {
-     "key": "B",
-     "text": "Linaclotide"
-    },
-    {
-     "key": "C",
-     "text": "Metronidazole for 7 days"
-    },
-    {
-     "key": "D",
-     "text": "Higher-dose loperamide"
-    },
-    {
-     "key": "E",
-     "text": "Lubiprostone"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Linaclotide is a newer IBS drug, but it is a secretagogue for IBS-C and would worsen diarrhoea.",
-     "C": "Metronidazole is a familiar gut antibiotic, but it is not studied in IBS.",
-     "D": "More loperamide may slow stools further, but it does not help pain or bloating.",
-     "E": "Lubiprostone is a chloride channel activator for IBS-C."
-    },
-    "whyRight": "Rifaximin, a poorly absorbed antibiotic, improves global symptoms and bloating in IBS without constipation; a 14-day course can be repeated if symptoms return.",
-    "memoryCues": [
-     "IBS-D with bloating: rifaximin."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "For IBS-C.",
-     "C": "Not studied.",
-     "D": "Frequency only.",
-     "E": "For IBS-C."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     },
-     {
-      "source": "Pimentel M et al. Rifaximin therapy for IBS without constipation. N Engl J Med 2011;364:22-32"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "IBS-D",
-    "rifaximin"
-   ],
-   "teaches": [
-    "b-ibs-drugs"
-   ]
-  },
-  {
-   "id": "q-ibs-c",
-   "stem": "A 40-year-old woman with IBS-C has used psyllium and polyethylene glycol for 3 months. Her stools are softer, but abdominal pain and straining remain. Her abdomen is soft. What is the best next drug?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Linaclotide"
-    },
-    {
-     "key": "B",
-     "text": "Loperamide"
-    },
-    {
-     "key": "C",
-     "text": "Amitriptyline 50 mg at night"
-    },
-    {
-     "key": "D",
-     "text": "Alosetron"
-    },
-    {
-     "key": "E",
-     "text": "Long-term stimulant laxatives such as bisacodyl"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Loperamide treats IBS-D and would worsen constipation.",
-     "C": "Low-dose tricyclics treat IBS pain, but they constipate, which is unhelpful in IBS-C.",
-     "D": "Alosetron is a 5-HT3 antagonist for severe IBS-D; it constipates.",
-     "E": "Stimulants help stool frequency, but they can cramp and do not treat IBS pain."
-    },
-    "whyRight": "Linaclotide, a guanylate cyclase-C agonist, increases intestinal secretion and reduces visceral pain, improving both bowel habit and abdominal pain in IBS-C.",
-    "memoryCues": [
-     "IBS-C, pain left after laxatives: linaclotide."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "For IBS-D.",
-     "C": "Constipating.",
-     "D": "For IBS-D.",
-     "E": "No effect on pain."
-    },
-    "references": [
-     {
-      "source": "Lacy BE et al. ACG clinical guideline: management of IBS. Am J Gastroenterol 2021;116:17-44"
-     },
-     {
-      "source": "Vasant DH et al. BSG guidelines on the management of IBS. Gut 2021;70:1214-40"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "IBS-C",
-    "linaclotide"
-   ],
-   "teaches": [
-    "b-ibs-drugs",
-    "b-ibs-guideline-trap"
-   ]
-  },
-  {
-   "id": "q-ibs-amit",
-   "stem": "A 29-year-old with IBS-D has persistent pain despite mebeverine and peppermint oil. He is not depressed. You suggest amitriptyline. Which statement is correct?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Start 10 mg at night and increase slowly; it acts as a pain modulator"
-    },
-    {
-     "key": "B",
-     "text": "It must be given at 75 to 150 mg to work"
-    },
-    {
-     "key": "C",
-     "text": "It is contraindicated without depression"
-    },
-    {
-     "key": "D",
-     "text": "It will worsen his diarrhoea"
-    },
-    {
-     "key": "E",
-     "text": "It works within 24 hours"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Antidepressant doses are higher, which makes them feel necessary, but IBS responds to low doses.",
-     "C": "Calling it an antidepressant suggests depression is needed; in IBS it is a gut-brain neuromodulator.",
-     "D": "Many drugs upset the bowel, but tricyclics constipate, which helps IBS-D.",
-     "E": "Patients want quick relief, but the effect builds over weeks."
-    },
-    "whyRight": "Low-dose amitriptyline (10 mg at night, titrated to about 30 to 50 mg) reduces visceral pain in IBS through central and peripheral effects, regardless of mood; it was effective in primary care in the ATLANTIS trial.",
-    "memoryCues": [
-     "Amitriptyline in IBS: low, slow, at night, for pain."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Low doses work.",
-     "C": "Mood not required.",
-     "D": "Constipates.",
-     "E": "Takes weeks."
-    },
-    "references": [
-     {
-      "source": "Ford AC et al. Amitriptyline at low-dose and titrated for IBS as second-line treatment in primary care (ATLANTIS). Lancet 2023;402:1773-85"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "IBS",
-    "amitriptyline"
-   ],
-   "teaches": [
-    "b-ibs-tca"
-   ]
-  },
-  {
-   "id": "q-ibs-narcotic",
-   "stem": "A 45-year-old woman with long-standing IBS has been taking tramadol for 2 years, now 300 mg a day. Her abdominal pain is worse than ever and comes in waves despite each dose increase. Imaging is normal. What is the best approach?",
-   "options": [
-    {
-     "key": "A",
-     "text": "A supervised opioid taper with a gut-brain neuromodulator"
-    },
-    {
-     "key": "B",
-     "text": "Switch to morphine for stronger relief"
-    },
-    {
-     "key": "C",
-     "text": "Laparoscopy to look for adhesions"
-    },
-    {
-     "key": "D",
-     "text": "Cholecystectomy"
-    },
-    {
-     "key": "E",
-     "text": "Add hyoscine and continue tramadol"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Worsening pain suggests a stronger analgesic, but more opioid worsens narcotic bowel syndrome.",
-     "C": "Unexplained pain invites a look inside, but IBS patients already have excess surgery.",
-     "D": "Cholecystectomy is common in IBS patients and rarely helps their pain.",
-     "E": "Antispasmodics help IBS cramps, but continuing tramadol keeps the cause."
-    },
-    "whyRight": "Rising pain on rising opioids is narcotic bowel syndrome. Treatment is a supervised taper of the opioid with a neuromodulator and support.",
-    "memoryCues": [
-     "More opioid, more pain: narcotic bowel."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Worsens it.",
-     "C": "Unnecessary surgery.",
-     "D": "Unnecessary surgery.",
-     "E": "Keeps the cause."
-    },
-    "references": [
-     {
-      "source": "Harrison's Principles of Internal Medicine 21e, ch. 327"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "IBS",
-    "narcotic bowel syndrome"
-   ],
-   "teaches": [
-    "b-ibs-opioid-trap",
-    "b-ibs-severe"
-   ]
-  }
- ],
- "cards": [
-  {
-   "id": "c-ibs-dgbi",
-   "front": "What does Rome IV call IBS?",
-   "back": "A disorder of gut-brain interaction.",
-   "sourceBlockId": "b-ibs-def",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-vh",
-   "front": "Key mechanism behind pain in IBS?",
-   "back": "Visceral hypersensitivity.",
-   "sourceBlockId": "b-ibs-mech",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-pi",
-   "front": "How often does IBS follow bacterial gastroenteritis?",
-   "back": "About one in ten.",
-   "sourceBlockId": "b-ibs-pi-pearl",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-india-sex",
-   "front": "Sex predominance of IBS in Indian clinics?",
-   "back": "Men (unlike the West).",
-   "sourceBlockId": "b-ibs-india",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-rome",
-   "front": "Rome IV criteria for IBS?",
-   "back": "Pain at least 1 day a week for 3 months, with 2 of: related to defecation, change in frequency, change in form; onset 6 months or more before.",
-   "sourceBlockId": "b-ibs-rome",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-c-def",
-   "front": "Define IBS-C by stool form.",
-   "back": "Bristol 1 to 2 on more than 25% and Bristol 6 to 7 on less than 25% of abnormal days.",
-   "sourceBlockId": "b-ibs-subtypes",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-alarm",
-   "front": "Alarm features against IBS?",
-   "back": "Age over 45 to 50 at onset, bleeding, anaemia, weight loss, nocturnal symptoms, family history of CRC, IBD or coeliac.",
-   "sourceBlockId": "b-ibs-alarm",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-mc",
-   "front": "Older woman with watery diarrhoea and a normal-looking colon?",
-   "back": "Microscopic colitis: biopsy the colon.",
-   "sourceBlockId": "b-ibs-mc-pearl",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-tests",
-   "front": "Tests in IBS-D without alarm features?",
-   "back": "CBC, CRP, coeliac serology, faecal calprotectin (in India add stool microscopy).",
-   "sourceBlockId": "b-ibs-tests",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-fodmap",
-   "front": "Three phases of a low FODMAP diet?",
-   "back": "Restrict 4 to 6 weeks, reintroduce, personalise; with a dietitian.",
-   "sourceBlockId": "b-ibs-diet",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-rifax",
-   "front": "Rifaximin dose for IBS-D?",
-   "back": "550 mg three times daily for 14 days.",
-   "sourceBlockId": "b-ibs-drugs",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-peg",
-   "front": "ACG vs BSG on PEG in IBS-C?",
-   "back": "ACG 2021 suggests against; BSG 2021 accepts it first line.",
-   "sourceBlockId": "b-ibs-guideline-trap",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-ami",
-   "front": "Starting dose of amitriptyline in IBS?",
-   "back": "10 mg at night, titrated slowly to about 30 to 50 mg.",
-   "sourceBlockId": "b-ibs-tca",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-narcotic",
-   "front": "Narcotic bowel syndrome?",
-   "back": "Worsening abdominal pain despite rising opioid doses; treat by taper.",
-   "sourceBlockId": "b-ibs-opioid-trap",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-surgery",
-   "front": "Which operations are overused in IBS?",
-   "back": "Cholecystectomy, appendicectomy and hysterectomy.",
-   "sourceBlockId": "b-ibs-severe",
-   "kind": "manual"
-  },
-  {
-   "id": "c-ibs-dyssynergia",
-   "front": "Refractory IBS-C: which disorder to test for?",
-   "back": "Pelvic floor dyssynergia: anorectal manometry, balloon expulsion; biofeedback.",
-   "sourceBlockId": "b-ibs-overlap",
-   "kind": "manual"
-  }
- ]
 }

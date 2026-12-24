@@ -58,6 +58,38 @@
     "q-hmt-acute",
     "q-hmt-prevent"
   ],
+  "concepts": [
+    {
+      "slug": "triptans",
+      "name": "Triptans",
+      "definition": [
+        {
+          "text": "Acute migraine drugs that slightly constrict vessels. Avoid with coronary disease, past stroke or TIA, peripheral arterial disease or uncontrolled hypertension. An SSRI is not a reason to withhold."
+        }
+      ],
+      "block": "b-hmt-triptan-ci"
+    },
+    {
+      "slug": "medication-overuse-headache",
+      "name": "Medication-overuse headache",
+      "definition": [
+        {
+          "text": "Headache on 15 or more days a month from regular overuse of acute drugs for over 3 months: triptans, opioids or combinations on 10 or more days, simple analgesics on 15 or more."
+        }
+      ],
+      "block": "b-hmt-moh-thresholds"
+    },
+    {
+      "slug": "cgrp-drugs",
+      "name": "Gepants and CGRP antibodies",
+      "definition": [
+        {
+          "text": "Migraine drugs that block CGRP and do not constrict vessels. Gepants (rimegepant, ubrogepant) are an option when triptans fail or are unsafe, including in cardiovascular disease."
+        }
+      ],
+      "block": "b-hmt-newer"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,7 +103,14 @@
       "id": "b-hmt-explain",
       "content": [
         {
-          "text": "Treatment starts with a name. Tell the patient she has migraine, that it is a real brain disorder, that scans are not needed, and that it can be controlled though not cured. Ask her to keep a "
+          "text": "Treatment starts with a name. Tell the patient she has "
+        },
+        {
+          "text": "migraine",
+          "concept": "migraine"
+        },
+        {
+          "text": ", that it is a real brain disorder, that scans are not needed, and that it can be controlled though not cured. Ask her to keep a "
         },
         {
           "text": "headache diary",
@@ -81,8 +120,13 @@
           "text": ": headache days, the drug and dose taken, and what else happened (sleep, meals, periods). The diary sets the baseline that every later decision is judged against. Then look at the things that make migraine worse and can be changed: "
         },
         {
-          "text": "irregular sleep, skipped meals, dehydration, too much caffeine, obesity, and untreated depression, anxiety or sleep apnoea",
+          "text": "irregular sleep, skipped meals, dehydration, too much caffeine, obesity, and untreated depression, anxiety or ",
           "bold": true
+        },
+        {
+          "text": "sleep apnoea",
+          "bold": true,
+          "concept": "obstructive-sleep-apnoea"
         },
         {
           "text": ". Regular aerobic exercise, relaxation training and cognitive behavioural therapy have trial evidence of their own."
@@ -240,7 +284,15 @@
           "cells": [
             "Zolmitriptan",
             "2.5 to 5 mg oral; 5 mg nasal",
-            "Nasal spray also used in cluster headache"
+            [
+              {
+                "text": "Nasal spray also used in "
+              },
+              {
+                "text": "cluster headache",
+                "concept": "cluster-headache"
+              }
+            ]
           ]
         },
         {
@@ -297,14 +349,28 @@
           "text": "Triptans constrict coronary and cerebral vessels a little. Do not give them with "
         },
         {
-          "text": "coronary disease, previous stroke or TIA, peripheral arterial disease, or uncontrolled hypertension",
+          "text": "coronary disease, previous stroke or TIA, ",
+          "bold": true
+        },
+        {
+          "text": "peripheral arterial disease",
+          "bold": true,
+          "concept": "peripheral-artery-disease"
+        },
+        {
+          "text": ", or uncontrolled hypertension",
           "bold": true
         },
         {
           "text": ", nor within 24 hours of another triptan or an ergot. Their labels also exclude "
         },
         {
-          "text": "hemiplegic migraine and migraine with brainstem aura",
+          "text": "hemiplegic migraine",
+          "bold": true,
+          "concept": "hemiplegic-migraine"
+        },
+        {
+          "text": " and migraine with brainstem aura",
           "bold": true
         },
         {
@@ -485,7 +551,14 @@
           "bold": true
         },
         {
-          "text": " (30% in chronic migraine), not none. Start low and increase slowly. Give each oral drug "
+          "text": " (30% in "
+        },
+        {
+          "text": "chronic migraine",
+          "concept": "chronic-migraine"
+        },
+        {
+          "text": "), not none. Start low and increase slowly. Give each oral drug "
         },
         {
           "text": "2 to 3 months at a useful dose",
@@ -551,7 +624,15 @@
           "id": "r-o-vpa",
           "cells": [
             "**Sodium valproate** 400 to 1,500 mg",
-            "Men and older women with coexisting epilepsy or bipolar disorder",
+            [
+              {
+                "text": "Men and older women with coexisting epilepsy or "
+              },
+              {
+                "text": "bipolar disorder",
+                "concept": "bipolar-disorder"
+              }
+            ],
             "**Not in women who could become pregnant**; weight gain, tremor, liver"
           ]
         }
@@ -693,7 +774,14 @@
           "bold": true
         },
         {
-          "text": " In the PREEMPT trials, 155 units injected at 31 fixed sites over the head and neck every 12 weeks reduced headache days in chronic migraine; it does not work in episodic migraine or tension-type headache. NICE (TA260) recommends it after 3 oral preventives have failed, and stopping if headache days fall by less than 30% after two treatment cycles."
+          "text": " In the PREEMPT trials, 155 units injected at 31 fixed sites over the head and neck every 12 weeks reduced headache days in chronic migraine; it does not work in episodic migraine or "
+        },
+        {
+          "text": "tension-type headache",
+          "concept": "tension-type-headache"
+        },
+        {
+          "text": ". NICE (TA260) recommends it after 3 oral preventives have failed, and stopping if headache days fall by less than 30% after two treatment cycles."
         }
       ]
     },
@@ -1330,6 +1418,10 @@
       "teaches": [
         "b-hmt-triptan-ci",
         "b-hmt-newer"
+      ],
+      "concepts": [
+        "triptans",
+        "cgrp-drugs"
       ]
     },
     {
@@ -1548,6 +1640,9 @@
       ],
       "teaches": [
         "b-hmt-moh-thresholds"
+      ],
+      "concepts": [
+        "medication-overuse-headache"
       ]
     },
     {

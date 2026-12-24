@@ -51,6 +51,58 @@
     "q-mcc-metab",
     "q-mcc-sacd"
   ],
+  "concepts": [
+    {
+      "slug": "megaloblastic-anaemia",
+      "name": "Megaloblastic anaemia",
+      "definition": [
+        {
+          "text": "Failed DNA synthesis, nearly always B12 or folate deficiency. Oval macrocytes and hypersegmented neutrophils (over 5% with five lobes, or any with six); severe cases have pancytopenia."
+        }
+      ],
+      "block": "b-mcc-smear"
+    },
+    {
+      "slug": "vitamin-b12-deficiency",
+      "name": "Vitamin B12 deficiency",
+      "definition": [
+        {
+          "text": "Causes: vegetarian diet (most common in India), pernicious anaemia, gastric or ileal surgery, ileal disease, metformin, long-term PPIs, nitrous oxide. Folic acid alone can speed up the cord damage."
+        }
+      ],
+      "block": "b-mcc-b12-causes"
+    },
+    {
+      "slug": "folate-deficiency",
+      "name": "Folate deficiency",
+      "definition": [
+        {
+          "text": "Stores last about 4 months without intake. Homocysteine rises but methylmalonic acid does not, and the cord is rarely if ever affected. Exclude B12 deficiency before giving folic acid alone."
+        }
+      ],
+      "block": "b-mcc-compare"
+    },
+    {
+      "slug": "pernicious-anaemia",
+      "name": "Pernicious anaemia",
+      "definition": [
+        {
+          "text": "Autoimmune gastritis that destroys parietal cells, so acid and intrinsic factor are lost and B12 is not absorbed. Intrinsic factor antibodies: found in about half, almost never falsely positive."
+        }
+      ],
+      "block": "b-mcc-pa"
+    },
+    {
+      "slug": "subacute-combined-degeneration",
+      "name": "Subacute combined degeneration",
+      "definition": [
+        {
+          "text": "Cord damage from B12 deficiency: dorsal columns and lateral corticospinal tracts. Symmetric tingling in the feet, then the hands, and an unsteady gait in the dark. The blood count can be normal."
+        }
+      ],
+      "block": "b-mcc-sacd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -101,7 +153,14 @@
           "bold": true
         },
         {
-          "text": ". Folate is needed only in the first reaction and for thymidine synthesis, so folate deficiency raises homocysteine alone. Why B12 lack, and not folate lack, damages myelin is not settled; the leading idea is failure of methionine synthase, which starves the nervous system of S-adenosylmethionine for its methylation reactions. Nitrous oxide, which knocks out that enzyme, causes the same cord disease."
+          "text": ". Folate is needed only in the first reaction and for thymidine synthesis, so folate deficiency raises homocysteine alone. Why B12 lack, and not folate lack, damages myelin is not settled; the leading idea is failure of methionine synthase, which starves the nervous system of S-adenosylmethionine for its methylation reactions. "
+        },
+        {
+          "text": "Nitrous oxide",
+          "concept": "nitrous-oxide-myelopathy"
+        },
+        {
+          "text": ", which knocks out that enzyme, causes the same cord disease."
         }
       ]
     },
@@ -328,7 +387,18 @@
           "id": "r-ileum",
           "cells": [
             "Small bowel",
-            "Ileal resection or Crohn's disease; ileocaecal TB; bacterial overgrowth in blind loops or strictures; tropical sprue; fish tapeworm",
+            [
+              {
+                "text": "Ileal resection or Crohn's disease; ileocaecal TB; bacterial overgrowth in blind loops or strictures; "
+              },
+              {
+                "text": "tropical sprue",
+                "concept": "tropical-sprue"
+              },
+              {
+                "text": "; fish tapeworm"
+              }
+            ],
             "Diarrhoea, weight loss, past surgery"
           ]
         },
@@ -336,7 +406,15 @@
           "id": "r-pancreas",
           "cells": [
             "Pancreas",
-            "Exocrine insufficiency (haptocorrin not digested)",
+            [
+              {
+                "text": "Exocrine insufficiency",
+                "concept": "pancreatic-exocrine-insufficiency"
+              },
+              {
+                "text": " (haptocorrin not digested)"
+              }
+            ],
             "Low levels are common; clinical deficiency is rare"
           ]
         },
@@ -367,7 +445,14 @@
           "bold": true
         },
         {
-          "text": " is autoimmune gastritis of the gastric body and fundus. T cells and antibodies destroy parietal cells, so the stomach loses both acid and intrinsic factor. Antibodies to "
+          "text": " is "
+        },
+        {
+          "text": "autoimmune gastritis",
+          "concept": "autoimmune-gastritis"
+        },
+        {
+          "text": " of the gastric body and fundus. T cells and antibodies destroy parietal cells, so the stomach loses both acid and intrinsic factor. Antibodies to "
         },
         {
           "text": "parietal cells",
@@ -604,8 +689,13 @@
           "text": ": a low reticulocyte count with a very high LDH, raised unconjugated bilirubin and low haptoglobin. The MCV is usually above 100 fL and often above 110 fL, and the RDW is high. Two things can pull the MCV back to normal: "
         },
         {
-          "text": "coexisting iron deficiency or thalassaemia trait",
+          "text": "coexisting iron deficiency or ",
           "bold": true
+        },
+        {
+          "text": "thalassaemia trait",
+          "bold": true,
+          "concept": "beta-thalassaemia-trait"
         },
         {
           "text": ", both common in India."
@@ -661,7 +751,18 @@
           "cells": [
             "Alcohol and liver",
             "Alcohol use (even without liver disease), chronic liver disease",
-            "Round macrocytes, target cells, raised GGT; MCV rarely above 110 fL"
+            [
+              {
+                "text": "Round macrocytes, "
+              },
+              {
+                "text": "target cells",
+                "concept": "target-cells"
+              },
+              {
+                "text": ", raised GGT; MCV rarely above 110 fL"
+              }
+            ]
           ]
         },
         {
@@ -879,7 +980,21 @@
           "bold": true
         },
         {
-          "text": " means a cord lesion and a neuropathy at once. Think of B12 deficiency (SACD) first, then Friedreich's ataxia, taboparesis, a conus lesion, and diabetic neuropathy with a stroke or myelopathy on top. Copper deficiency (after bariatric surgery or with excess zinc) causes an identical myelopathy with a normal B12."
+          "text": " means a cord lesion and a neuropathy at once. Think of B12 deficiency (SACD) first, then "
+        },
+        {
+          "text": "Friedreich's ataxia",
+          "concept": "friedreich-ataxia"
+        },
+        {
+          "text": ", taboparesis, a conus lesion, and "
+        },
+        {
+          "text": "diabetic neuropathy",
+          "concept": "diabetic-neuropathy"
+        },
+        {
+          "text": " with a stroke or myelopathy on top. Copper deficiency (after bariatric surgery or with excess zinc) causes an identical myelopathy with a normal B12."
         }
       ]
     },
@@ -1137,6 +1252,9 @@
       ],
       "teaches": [
         "b-mcc-compare"
+      ],
+      "concepts": [
+        "folate-deficiency"
       ]
     },
     {
@@ -1192,6 +1310,9 @@
       ],
       "teaches": [
         "b-mcc-pa"
+      ],
+      "concepts": [
+        "pernicious-anaemia"
       ]
     },
     {
@@ -1248,6 +1369,9 @@
       ],
       "teaches": [
         "b-mcc-b12-causes"
+      ],
+      "concepts": [
+        "vitamin-b12-deficiency"
       ]
     },
     {
@@ -1357,6 +1481,9 @@
       ],
       "teaches": [
         "b-mcc-smear"
+      ],
+      "concepts": [
+        "megaloblastic-anaemia"
       ]
     },
     {

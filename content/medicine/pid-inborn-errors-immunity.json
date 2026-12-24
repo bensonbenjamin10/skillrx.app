@@ -55,6 +55,58 @@
     "q-pid-secondary",
     "q-pid-cgd"
   ],
+  "concepts": [
+    {
+      "slug": "scid",
+      "name": "Severe combined immunodeficiency (SCID)",
+      "definition": [
+        {
+          "text": "No functional T cells, so no useful antibody. From 2 to 6 months: thrush, chronic diarrhoea, failure to thrive and Pneumocystis pneumonia. Transplant before 3.5 months cures over 90%."
+        }
+      ],
+      "block": "b-pid-scid"
+    },
+    {
+      "slug": "cvid",
+      "name": "Common variable immunodeficiency (CVID)",
+      "definition": [
+        {
+          "text": "Antibody deficiency, usually found in adults, peak 20s to 40s. Low IgG and IgA with poor vaccine responses, B cells present, and secondary causes excluded."
+        }
+      ],
+      "block": "b-pid-abtable"
+    },
+    {
+      "slug": "chronic-granulomatous-disease",
+      "name": "Chronic granulomatous disease (CGD)",
+      "definition": [
+        {
+          "text": "Neutrophils cannot make the respiratory burst, so S. aureus, Serratia, Burkholderia, Nocardia and Aspergillus survive. Expect abscesses and granulomas. Diagnose with the DHR flow test."
+        }
+      ],
+      "block": "b-pid-cgd"
+    },
+    {
+      "slug": "x-linked-agammaglobulinaemia",
+      "name": "X-linked agammaglobulinaemia",
+      "definition": [
+        {
+          "text": "BTK defect in boys, with infections from 6 months as maternal IgG fades. B cells are almost absent, all immunoglobulins are very low and tonsils are tiny. Enteroviral meningoencephalitis occurs."
+        }
+      ],
+      "block": "b-pid-abtable"
+    },
+    {
+      "slug": "iga-deficiency",
+      "name": "Selective IgA deficiency",
+      "definition": [
+        {
+          "text": "Very low IgA with normal IgG and IgM; most people are never ill. It makes the usual coeliac test (IgA anti-tTG) falsely negative, so measure total IgA too and use IgG-based tests."
+        }
+      ],
+      "block": "b-pid-iga"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -217,7 +269,14 @@
           "bold": true
         },
         {
-          "text": " ADA deficiency can also be treated with enzyme replacement or gene therapy."
+          "text": " ADA deficiency can also be treated with enzyme replacement or "
+        },
+        {
+          "text": "gene therapy",
+          "concept": "gene-therapy"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -226,7 +285,12 @@
       "id": "b-pid-trec",
       "content": [
         {
-          "text": "Newborn screening counts T cell receptor excision circles (TRECs) in the dried blood spot",
+          "text": "Newborn screening",
+          "bold": true,
+          "concept": "newborn-screening"
+        },
+        {
+          "text": " counts T cell receptor excision circles (TRECs) in the dried blood spot",
           "bold": true
         },
         {
@@ -270,7 +334,12 @@
           "text": " show late diagnosis, high consanguinity in some communities and frequent BCG complications. SCID, CGD and Wiskott-Aldrich syndrome are listed under the "
         },
         {
-          "text": "National Policy for Rare Diseases 2021",
+          "text": "National Policy for Rare Diseases",
+          "bold": true,
+          "concept": "national-policy-for-rare-diseases"
+        },
+        {
+          "text": " 2021",
           "bold": true
         },
         {
@@ -372,14 +441,28 @@
           "text": "CVID is more than infections. "
         },
         {
-          "text": "About a quarter or more of patients develop autoimmunity (immune thrombocytopenia, autoimmune haemolysis), granulomatous and lymphocytic lung disease (GLILD), enteropathy, splenomegaly, or lymphoma",
+          "text": "About a quarter or more of patients develop autoimmunity (immune thrombocytopenia, ",
+          "bold": true
+        },
+        {
+          "text": "autoimmune haemolysis",
+          "bold": true,
+          "concept": "autoimmune-haemolytic-anaemia"
+        },
+        {
+          "text": "), granulomatous and lymphocytic lung disease (GLILD), enteropathy, splenomegaly, or lymphoma",
           "bold": true
         },
         {
           "text": ", and many already have bronchiectasis at diagnosis because diagnosis is delayed by years. "
         },
         {
-          "text": "Giardia and Campylobacter",
+          "text": "Giardia",
+          "bold": true,
+          "concept": "giardiasis"
+        },
+        {
+          "text": " and Campylobacter",
           "bold": true
         },
         {
@@ -449,11 +532,27 @@
           "text": ": the NADPH oxidase cannot make the respiratory burst, so neutrophils swallow but cannot kill "
         },
         {
-          "text": "catalase-positive organisms: Staphylococcus aureus, Burkholderia cepacia, Serratia, Nocardia and Aspergillus",
+          "text": "catalase-positive organisms: Staphylococcus aureus, Burkholderia cepacia, Serratia, ",
           "bold": true
         },
         {
-          "text": ". Expect liver abscesses, suppurative nodes, osteomyelitis and invasive aspergillosis, with "
+          "text": "Nocardia",
+          "bold": true,
+          "concept": "nocardiosis"
+        },
+        {
+          "text": " and Aspergillus",
+          "bold": true
+        },
+        {
+          "text": ". Expect liver abscesses, suppurative nodes, osteomyelitis and "
+        },
+        {
+          "text": "invasive aspergillosis",
+          "concept": "invasive-aspergillosis"
+        },
+        {
+          "text": ", with "
         },
         {
           "text": "granulomas that obstruct the gut or bladder",
@@ -504,7 +603,14 @@
           "bold": true
         },
         {
-          "text": ", so a second meningococcal episode, or one with an unusual serogroup, deserves a CH50. Give meningococcal vaccines. Hereditary angioedema (C1 inhibitor) is in \"Angioedema without wheals, hereditary angioedema and allergic rhinitis\"."
+          "text": ", so a second meningococcal episode, or one with an unusual serogroup, deserves a CH50. Give meningococcal vaccines. "
+        },
+        {
+          "text": "Hereditary angioedema",
+          "concept": "hereditary-angioedema"
+        },
+        {
+          "text": " (C1 inhibitor) is in \"Angioedema without wheals, hereditary angioedema and allergic rhinitis\"."
         }
       ]
     },
@@ -666,6 +772,9 @@
       "teaches": [
         "b-pid-scid",
         "b-pid-trap"
+      ],
+      "concepts": [
+        "scid"
       ]
     },
     {
@@ -772,6 +881,9 @@
       ],
       "teaches": [
         "b-pid-iga"
+      ],
+      "concepts": [
+        "iga-deficiency"
       ]
     },
     {
@@ -824,6 +936,9 @@
       ],
       "teaches": [
         "b-pid-cgd"
+      ],
+      "concepts": [
+        "chronic-granulomatous-disease"
       ]
     }
   ],

@@ -56,6 +56,48 @@
     "q-dial-start",
     "q-dial-access"
   ],
+  "concepts": [
+    {
+      "slug": "haemodialysis",
+      "name": "Haemodialysis",
+      "definition": [
+        {
+          "text": "Blood is cleaned across a membrane in a dialyser: urea and potassium cross by diffusion, water by ultrafiltration. Usually 4 hours, three times a week. Start for symptoms, not for a set eGFR."
+        }
+      ],
+      "block": "b-dial-principle"
+    },
+    {
+      "slug": "peritoneal-dialysis",
+      "name": "Peritoneal dialysis",
+      "definition": [
+        {
+          "text": "Home dialysis using the peritoneum as the membrane and glucose fluid to pull water. CAPD is 3 to 5 exchanges of about 2 L a day by hand. Cloudy effluent means peritonitis until shown otherwise."
+        }
+      ],
+      "block": "b-dial-pd-principle"
+    },
+    {
+      "slug": "uraemic-pericarditis",
+      "name": "Uraemic pericarditis",
+      "definition": [
+        {
+          "text": "Pericarditis from uraemia. A pericardial rub in a uraemic patient is a dialysis emergency: start dialysis now, whatever the eGFR."
+        }
+      ],
+      "block": "b-dial-indications"
+    },
+    {
+      "slug": "uraemic-encephalopathy",
+      "name": "Uraemic encephalopathy",
+      "definition": [
+        {
+          "text": "Brain dysfunction of advanced kidney failure: confusion, asterixis, myoclonus and seizures. It is an indication to start dialysis."
+        }
+      ],
+      "block": "b-dial-indications"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,7 +114,16 @@
           "text": "Kidney failure has four answers, and the patient chooses among them: "
         },
         {
-          "text": "a kidney transplant (the best for those who can have one), haemodialysis, peritoneal dialysis, or conservative kidney management",
+          "text": "a ",
+          "bold": true
+        },
+        {
+          "text": "kidney transplant",
+          "bold": true,
+          "concept": "kidney-transplant"
+        },
+        {
+          "text": " (the best for those who can have one), haemodialysis, peritoneal dialysis, or conservative kidney management",
           "bold": true
         },
         {
@@ -93,7 +144,14 @@
               "bold": true
             },
             {
-              "text": ": start dialysis now; a pericardial rub on uraemia is a dialysis emergency."
+              "text": ": start dialysis now; a pericardial rub on "
+            },
+            {
+              "text": "uraemia",
+              "concept": "uraemia"
+            },
+            {
+              "text": " is a dialysis emergency."
             }
           ]
         },
@@ -202,7 +260,14 @@
           "bold": true
         },
         {
-          "text": ", mostly through public-private partnership. Peritoneal dialysis was added by programme guidelines in 2019. Ayushman Bharat PM-JAY covers dialysis and transplant packages in empanelled hospitals. Cost and travel still make many Indians stop dialysis in the first year, so the transplant and PD options deserve an early, honest talk."
+          "text": ", mostly through public-private partnership. Peritoneal dialysis was added by programme guidelines in 2019. Ayushman Bharat "
+        },
+        {
+          "text": "PM-JAY",
+          "concept": "pm-jay"
+        },
+        {
+          "text": " covers dialysis and transplant packages in empanelled hospitals. Cost and travel still make many Indians stop dialysis in the first year, so the transplant and PD options deserve an early, honest talk."
         }
       ],
       "sources": [
@@ -549,7 +614,14 @@
           "bold": true
         },
         {
-          "text": ": no cannulas, blood draws or PICC lines there, and never a subclavian catheter (it causes central stenosis that ruins every access on that side). Use the back of the dominant hand for blood tests."
+          "text": ": no cannulas, blood draws or PICC lines there, and never a subclavian catheter (it causes "
+        },
+        {
+          "text": "central stenosis",
+          "concept": "central-vein-stenosis"
+        },
+        {
+          "text": " that ruins every access on that side). Use the back of the dominant hand for blood tests."
         }
       ]
     },
@@ -590,7 +662,14 @@
           "bold": true
         },
         {
-          "text": " is common, and *Staphylococcus aureus* is the organism to fear. Fever or rigors at the start of a session in a patient with a catheter is catheter infection until proven otherwise: take blood cultures from the catheter and a peripheral vein, start vancomycin plus gram-negative cover, and remove the catheter for *S. aureus*, *Pseudomonas*, fungi, tunnel infection or persistent fever."
+          "text": " is common, and *Staphylococcus aureus* is the organism to fear. Fever or rigors at the start of a session in a patient with a catheter is catheter infection until proven otherwise: take blood cultures from the catheter and a peripheral vein, start vancomycin plus gram-negative cover, and remove the catheter for *S. aureus*, *"
+        },
+        {
+          "text": "Pseudomonas",
+          "concept": "pseudomonas-aeruginosa"
+        },
+        {
+          "text": "*, fungi, tunnel infection or persistent fever."
         }
       ],
       "segments": [
@@ -652,12 +731,23 @@
             ],
             [
               {
-                "text": "Ultrafiltration faster than refilling; autonomic neuropathy; cardiac disease; antihypertensives before dialysis"
+                "text": "Ultrafiltration faster than refilling; "
+              },
+              {
+                "text": "autonomic neuropathy",
+                "concept": "diabetic-autonomic-neuropathy"
+              },
+              {
+                "text": "; cardiac disease; antihypertensives before dialysis"
               }
             ],
             [
               {
-                "text": "Head down, stop ultrafiltration, small saline bolus. Prevent: less salt, reset dry weight, cooler dialysate, longer or extra sessions, hold antihypertensives before dialysis, midodrine"
+                "text": "Head down, stop ultrafiltration, small saline bolus. Prevent: less salt, reset dry weight, cooler dialysate, longer or extra sessions, hold antihypertensives before dialysis, "
+              },
+              {
+                "text": "midodrine",
+                "concept": "midodrine"
               }
             ]
           ]
@@ -822,7 +912,14 @@
           "bold": true
         },
         {
-          "text": ", spread by breaches in unit hygiene. Test every patient for HBsAg, anti-HCV and HIV before the first session and for hepatitis C every 6 months (KDIGO). Vaccinate against hepatitis B with a high-dose schedule (40 micrograms at 0, 1, 2 and 6 months) and check anti-HBs. Dialyse HBsAg-positive patients on a separate machine in a separate area. Direct-acting antivirals now cure hepatitis C on dialysis and before transplant."
+          "text": ", spread by breaches in unit hygiene. Test every patient for HBsAg, anti-HCV and HIV before the first session and for hepatitis C every 6 months (KDIGO). Vaccinate against hepatitis B with a high-dose schedule (40 micrograms at 0, 1, 2 and 6 months) and check anti-HBs. Dialyse HBsAg-positive patients on a separate machine in a separate area. "
+        },
+        {
+          "text": "Direct-acting antivirals",
+          "concept": "direct-acting-antivirals"
+        },
+        {
+          "text": " now cure hepatitis C on dialysis and before transplant."
         }
       ],
       "sources": [
@@ -1285,6 +1382,10 @@
       "teaches": [
         "b-dial-ideal",
         "b-dial-indications"
+      ],
+      "concepts": [
+        "uraemic-pericarditis",
+        "uraemic-encephalopathy"
       ]
     },
     {
@@ -1399,6 +1500,10 @@
       ],
       "teaches": [
         "b-dial-indications"
+      ],
+      "concepts": [
+        "uraemic-pericarditis",
+        "uraemic-encephalopathy"
       ]
     },
     {
@@ -1631,6 +1736,9 @@
       "teaches": [
         "b-dial-principle",
         "b-dial-modes"
+      ],
+      "concepts": [
+        "haemodialysis"
       ]
     },
     {

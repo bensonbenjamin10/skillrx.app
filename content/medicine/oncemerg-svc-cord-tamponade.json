@@ -51,6 +51,28 @@
     "q-oesc-svc-tissue",
     "q-oesc-mscc-mri"
   ],
+  "concepts": [
+    {
+      "slug": "svc-obstruction",
+      "name": "Superior vena cava obstruction",
+      "definition": [
+        {
+          "text": "Blocked SVC, mostly from cancer: swollen face, neck and arms, distended neck veins. Stridor or confusion needs same-day relief, usually a stent; otherwise get tissue first."
+        }
+      ],
+      "block": "b-oesc-svc-danger"
+    },
+    {
+      "slug": "metastatic-spinal-cord-compression",
+      "name": "Metastatic spinal cord compression",
+      "definition": [
+        {
+          "text": "Epidural tumour pressing on the cord; back pain usually comes first. Give dexamethasone as soon as it is suspected with neurological signs, and get an MRI of the whole spine."
+        }
+      ],
+      "block": "b-oesc-mscc-steroid"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -98,7 +120,8 @@
         },
         {
           "text": "Pemberton sign",
-          "bold": true
+          "bold": true,
+          "concept": "pemberton-sign"
         },
         {
           "text": ": raising both arms above the head for a minute makes the face go red and congested. A rapid onset gives worse symptoms because collaterals have had no time to form."
@@ -188,10 +211,26 @@
       "id": "b-oesc-svc-india",
       "content": [
         {
-          "text": "In a young Indian adult with a mediastinal mass, "
+          "text": "In a young Indian adult with a "
         },
         {
-          "text": "lymphoma and tuberculous nodes are the two commonest answers",
+          "text": "mediastinal mass",
+          "concept": "mediastinal-mass"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "lymphoma and ",
+          "bold": true
+        },
+        {
+          "text": "tuberculous nodes",
+          "bold": true,
+          "concept": "tuberculous-lymphadenitis"
+        },
+        {
+          "text": " are the two commonest answers",
           "bold": true
         },
         {
@@ -252,7 +291,14 @@
       "id": "b-oesc-mscc-signs",
       "content": [
         {
-          "text": "Weakness, a sensory level and bladder or bowel dysfunction come later. Retention with overflow and constipation are late signs. Compression at the conus or the cauda equina gives saddle anaesthesia, early sphincter loss and lower motor neurone signs. "
+          "text": "Weakness, a sensory level and bladder or bowel dysfunction come later. Retention with overflow and constipation are late signs. Compression at the conus or the cauda equina gives saddle anaesthesia, early sphincter loss and "
+        },
+        {
+          "text": "lower motor neurone",
+          "concept": "upper-and-lower-motor-neuron-signs"
+        },
+        {
+          "text": " signs. "
         },
         {
           "text": "The best predictor of outcome is the strength at the start of treatment",
@@ -284,7 +330,12 @@
           "text": "In India, "
         },
         {
-          "text": "spinal tuberculosis is the great mimic",
+          "text": "spinal tuberculosis",
+          "bold": true,
+          "concept": "spinal-tuberculosis"
+        },
+        {
+          "text": " is the great mimic",
           "bold": true
         },
         {
@@ -462,7 +513,14 @@
           "bold": true
         },
         {
-          "text": ". Meanwhile: flat bed rest with log-rolling if the spine may be unstable or pain is mechanical, analgesia, thromboprophylaxis, a bladder scan and catheter for retention, and a bowel plan."
+          "text": ". Meanwhile: flat bed rest with log-rolling if the spine may be unstable or pain is mechanical, analgesia, "
+        },
+        {
+          "text": "thromboprophylaxis",
+          "concept": "thromboprophylaxis"
+        },
+        {
+          "text": ", a bladder scan and catheter for retention, and a bowel plan."
         }
       ]
     },
@@ -510,14 +568,16 @@
         },
         {
           "text": "Beck's triad",
-          "bold": true
+          "bold": true,
+          "concept": "cardiac-tamponade"
         },
         {
           "text": " (low blood pressure, raised JVP, quiet heart sounds), "
         },
         {
           "text": "pulsus paradoxus",
-          "bold": true
+          "bold": true,
+          "concept": "pulsus-paradoxus"
         },
         {
           "text": " (a fall in systolic pressure of more than 10 mmHg on inspiration) and a JVP that falls poorly with inspiration. The ECG shows low voltage and sometimes "
@@ -791,6 +851,9 @@
       "teaches": [
         "b-oesc-svc-danger",
         "b-oesc-svc-tx"
+      ],
+      "concepts": [
+        "svc-obstruction"
       ]
     },
     {
@@ -1009,6 +1072,9 @@
       ],
       "teaches": [
         "b-oesc-mscc-steroid"
+      ],
+      "concepts": [
+        "metastatic-spinal-cord-compression"
       ]
     },
     {

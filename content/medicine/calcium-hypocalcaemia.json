@@ -53,6 +53,48 @@
     "q-hypo-pattern",
     "q-hypo-acute"
   ],
+  "concepts": [
+    {
+      "slug": "hypocalcaemia",
+      "name": "Hypocalcaemia",
+      "definition": [
+        {
+          "text": "Tingling round the mouth, cramps, carpopedal spasm, laryngospasm, seizures and a long QT. Trousseau sign (carpal spasm within 3 minutes of a BP cuff) is more specific than Chvostek sign."
+        }
+      ],
+      "block": "b-hypo-signs"
+    },
+    {
+      "slug": "hypoparathyroidism",
+      "name": "Hypoparathyroidism",
+      "definition": [
+        {
+          "text": "Low calcium with a low or inappropriately normal PTH, on two occasions at least two weeks apart; phosphate is usually high. Neck surgery causes about three-quarters of cases."
+        }
+      ],
+      "block": "b-hypo-hp-dx"
+    },
+    {
+      "slug": "osteomalacia",
+      "name": "Osteomalacia and rickets",
+      "definition": [
+        {
+          "text": "Bone that fails to mineralise, most often from vitamin D deficiency: diffuse bone pain, proximal weakness, waddling gait and Looser zones on X-ray in adults; rickets in children."
+        }
+      ],
+      "block": "b-hypo-osteo"
+    },
+    {
+      "slug": "vitamin-d-deficiency",
+      "name": "Vitamin D deficiency",
+      "definition": [
+        {
+          "text": "25(OH)D below 20 ng/mL; severe below 10 to 12 ng/mL, when rickets and osteomalacia appear. Never measure 1,25(OH)2D to assess it: that is often normal or even high."
+        }
+      ],
+      "block": "b-hypo-vitd-status"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -401,7 +443,8 @@
         },
         {
           "text": "foscarnet",
-          "bold": true
+          "bold": true,
+          "concept": "foscarnet"
         },
         {
           "text": ", cinacalcet, phenytoin and other enzyme inducers that speed vitamin D breakdown, long-term PPIs through low magnesium, and "
@@ -439,7 +482,14 @@
           "bold": true
         },
         {
-          "text": " for symptoms (tetany, seizures, laryngospasm), a prolonged QT, or a corrected calcium below about 7.5 mg/dL (1.9 mmol/L) even without symptoms. Monitor the ECG during the infusion, especially in a patient on digoxin."
+          "text": " for symptoms (tetany, seizures, laryngospasm), a prolonged QT, or a "
+        },
+        {
+          "text": "corrected calcium",
+          "concept": "corrected-calcium"
+        },
+        {
+          "text": " below about 7.5 mg/dL (1.9 mmol/L) even without symptoms. Monitor the ECG during the infusion, especially in a patient on digoxin."
         }
       ]
     },
@@ -579,7 +629,8 @@
         },
         {
           "text": "APS-1",
-          "bold": true
+          "bold": true,
+          "concept": "aps-1"
         },
         {
           "text": " (AIRE gene: chronic mucocutaneous candidiasis, hypoparathyroidism and Addison disease); "
@@ -592,7 +643,12 @@
           "text": ", such as "
         },
         {
-          "text": "22q11.2 deletion (DiGeorge)",
+          "text": "22q11.2 deletion",
+          "bold": true,
+          "concept": "22q11-2-deletion"
+        },
+        {
+          "text": " (DiGeorge)",
           "bold": true
         },
         {
@@ -784,7 +840,14 @@
           "bold": true
         },
         {
-          "text": " (TransCon PTH) is a once-daily subcutaneous prodrug that releases PTH(1-34) steadily; in the PaTHway trial most patients came off active vitamin D and high-dose calcium with calcium kept normal. It was approved in Europe in 2023 and in the USA in 2024. Recombinant PTH(1-84) has been withdrawn, and twice-daily teriparatide is an off-label option where nothing else is available. Others, such as eneboparatide and the CaSR blocker encaleret for activating CASR variants, are in trials."
+          "text": " (TransCon PTH) is a once-daily subcutaneous prodrug that releases PTH(1-34) steadily; in the PaTHway trial most patients came off active vitamin D and high-dose calcium with calcium kept normal. It was approved in Europe in 2023 and in the USA in 2024. Recombinant PTH(1-84) has been withdrawn, and twice-daily "
+        },
+        {
+          "text": "teriparatide",
+          "concept": "teriparatide"
+        },
+        {
+          "text": " is an off-label option where nothing else is available. Others, such as eneboparatide and the CaSR blocker encaleret for activating CASR variants, are in trials."
         }
       ],
       "segments": [
@@ -900,7 +963,14 @@
       "id": "b-hypo-osteo",
       "content": [
         {
-          "text": "When vitamin D is low, calcium absorption falls, PTH rises (secondary hyperparathyroidism), and PTH holds serum calcium up by taking it from bone and by wasting phosphate. "
+          "text": "When vitamin D is low, calcium absorption falls, PTH rises ("
+        },
+        {
+          "text": "secondary hyperparathyroidism",
+          "concept": "secondary-hyperparathyroidism"
+        },
+        {
+          "text": "), and PTH holds serum calcium up by taking it from bone and by wasting phosphate. "
         },
         {
           "text": "Low phosphate",
@@ -1148,7 +1218,14 @@
           "bold": true
         },
         {
-          "text": " They give unpredictable levels, a 2010 trial of yearly 500,000 IU in older women found more falls and fractures, and repeated injections are the commonest cause of vitamin D toxicity in India (see calcium-hypercalcaemia). Prefer daily or weekly oral dosing, check 25(OH)D after 3 months if in doubt, and never repeat a course without a level."
+          "text": " They give unpredictable levels, a 2010 trial of yearly 500,000 IU in older women found more falls and fractures, and repeated injections are the commonest cause of "
+        },
+        {
+          "text": "vitamin D toxicity",
+          "concept": "vitamin-d-toxicity"
+        },
+        {
+          "text": " in India (see calcium-hypercalcaemia). Prefer daily or weekly oral dosing, check 25(OH)D after 3 months if in doubt, and never repeat a course without a level."
         }
       ]
     },
@@ -1641,6 +1718,9 @@
       ],
       "teaches": [
         "b-hypo-osteo"
+      ],
+      "concepts": [
+        "osteomalacia"
       ]
     },
     {
@@ -1753,6 +1833,9 @@
       ],
       "teaches": [
         "b-hypo-vitd-status"
+      ],
+      "concepts": [
+        "vitamin-d-deficiency"
       ]
     }
   ],

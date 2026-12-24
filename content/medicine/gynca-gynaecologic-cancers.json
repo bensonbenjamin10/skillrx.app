@@ -53,6 +53,58 @@
     "q-gyn-who",
     "q-gyn-ca125"
   ],
+  "concepts": [
+    {
+      "slug": "cervical-cancer",
+      "name": "Cervical cancer",
+      "definition": [
+        {
+          "text": "Almost always caused by persistent high-risk HPV; types 16 and 18 cause about 70%. Pre-cancer (CIN3) takes 10 to 20 years to invade, so vaccination and screening prevent it."
+        }
+      ],
+      "block": "b-gyn-hpv"
+    },
+    {
+      "slug": "via-screening",
+      "name": "VIA and HPV testing for cervical screening",
+      "definition": [
+        {
+          "text": "HPV DNA test from 30, every 5 to 10 years, is WHO's preferred test. VIA (3 to 5% acetic acid; a dense white area after 1 minute is positive) is an option until HPV testing is available."
+        }
+      ],
+      "block": "b-gyn-screen-table"
+    },
+    {
+      "slug": "ovarian-cancer",
+      "name": "Ovarian cancer",
+      "definition": [
+        {
+          "text": "Vague, late symptoms in a woman over 50: bloating, early satiety, pelvic pain, urinary frequency for weeks. Most present at stage III with ascites. Do transvaginal ultrasound, CA-125 and CT."
+        }
+      ],
+      "block": "b-gyn-ov-present"
+    },
+    {
+      "slug": "endometrial-cancer",
+      "name": "Endometrial cancer",
+      "definition": [
+        {
+          "text": "Postmenopausal bleeding is endometrial cancer until shown otherwise; about 1 in 10 has it. An endometrium of 4 mm or less on transvaginal ultrasound makes it unlikely; if thicker, take a biopsy."
+        }
+      ],
+      "block": "b-gyn-pmb"
+    },
+    {
+      "slug": "ca-125",
+      "name": "CA-125",
+      "definition": [
+        {
+          "text": "Marker best used to follow known ovarian cancer. Raised in only about half of stage I, and by anything irritating the peritoneum, including TB: get tissue before radical surgery."
+        }
+      ],
+      "block": "b-gyn-ca125-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -144,7 +196,14 @@
           "bold": true
         },
         {
-          "text": ", intermenstrual or postmenopausal bleeding, and a watery or foul discharge. Late disease brings pelvic or back pain, leg swelling, "
+          "text": ", intermenstrual or "
+        },
+        {
+          "text": "postmenopausal bleeding",
+          "concept": "postmenopausal-bleeding"
+        },
+        {
+          "text": ", and a watery or foul discharge. Late disease brings pelvic or back pain, leg swelling, "
         },
         {
           "text": "ureteric obstruction with renal failure",
@@ -193,7 +252,18 @@
           "id": "r-ib3",
           "cells": [
             "IB3 to IVA",
-            "Over 4 cm, parametrium, lower vagina, pelvic wall, hydronephrosis, nodes, bladder or rectum",
+            [
+              {
+                "text": "Over 4 cm, parametrium, lower vagina, pelvic wall, "
+              },
+              {
+                "text": "hydronephrosis",
+                "concept": "hydronephrosis"
+              },
+              {
+                "text": ", nodes, bladder or rectum"
+              }
+            ],
             "**Concurrent cisplatin chemoradiation with brachytherapy**"
           ]
         },
@@ -280,7 +350,11 @@
       "id": "b-gyn-vaccine",
       "content": [
         {
-          "text": "HPV vaccines are made of virus-like particles and "
+          "text": "HPV vaccines",
+          "concept": "hpv-vaccine"
+        },
+        {
+          "text": " are made of virus-like particles and "
         },
         {
           "text": "prevent infection; they do not treat it",
@@ -738,7 +812,14 @@
       "id": "b-gyn-ov-risk",
       "content": [
         {
-          "text": "Risk rises with age, nulliparity, endometriosis (clear cell and endometrioid types) and, above all, inherited mutations: "
+          "text": "Risk rises with age, nulliparity, "
+        },
+        {
+          "text": "endometriosis",
+          "concept": "endometriosis"
+        },
+        {
+          "text": " (clear cell and endometrioid types) and, above all, inherited mutations: "
         },
         {
           "text": "BRCA1",
@@ -836,7 +917,8 @@
         },
         {
           "text": "tuberculous peritonitis",
-          "bold": true
+          "bold": true,
+          "concept": "tuberculous-peritonitis"
         },
         {
           "text": ". In India, a young woman with ascites, a pelvic mass and a high CA-125 may have abdominal TB: get tissue (ascitic ADA, laparoscopy with biopsy) before radical surgery. CA-125 is best for "
@@ -880,7 +962,8 @@
         },
         {
           "text": "PARP inhibitors",
-          "bold": true
+          "bold": true,
+          "concept": "parp-inhibitors"
         },
         {
           "text": " (olaparib, niraparib) work best in "
@@ -950,7 +1033,14 @@
           "bold": true
         },
         {
-          "text": " and oestrogen-only HRT. Serous and clear cell cancers occur in older, often thin women, spread early and do worse. Pathologists now add a "
+          "text": " and oestrogen-only "
+        },
+        {
+          "text": "HRT",
+          "concept": "menopausal-hormone-therapy"
+        },
+        {
+          "text": ". Serous and clear cell cancers occur in older, often thin women, spread early and do worse. Pathologists now add a "
         },
         {
           "text": "molecular class",
@@ -1370,6 +1460,9 @@
       ],
       "teaches": [
         "b-gyn-screen-table"
+      ],
+      "concepts": [
+        "via-screening"
       ]
     },
     {
@@ -1484,6 +1577,9 @@
       ],
       "teaches": [
         "b-gyn-ca125-trap"
+      ],
+      "concepts": [
+        "ca-125"
       ]
     },
     {
@@ -1598,6 +1694,9 @@
       ],
       "teaches": [
         "b-gyn-pmb"
+      ],
+      "concepts": [
+        "endometrial-cancer"
       ]
     },
     {

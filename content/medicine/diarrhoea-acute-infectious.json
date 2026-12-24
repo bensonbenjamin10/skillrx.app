@@ -52,6 +52,18 @@
     "q-dia-type",
     "q-dia-ors"
   ],
+  "concepts": [
+    {
+      "slug": "oral-rehydration-solution",
+      "name": "Oral rehydration solution (ORS)",
+      "definition": [
+        {
+          "text": "Glucose and sodium absorbed together pull water into the body even when a toxin drives diarrhoea. WHO low-osmolarity ORS is 245 mOsm/L: one packet in one litre of clean water, used within 24 hours."
+        }
+      ],
+      "block": "b-dia-ors"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -145,7 +157,18 @@
           "id": "r-bugs",
           "cells": [
             "Usual causes",
-            "V. cholerae, ETEC, norovirus, rotavirus, Giardia, Cryptosporidium, preformed toxins",
+            [
+              {
+                "text": "V. cholerae, ETEC, norovirus, "
+              },
+              {
+                "text": "rotavirus",
+                "concept": "rotavirus"
+              },
+              {
+                "text": ", Giardia, Cryptosporidium, preformed toxins"
+              }
+            ],
             "Shigella, Campylobacter, non-typhoidal Salmonella, STEC, C. difficile, Entamoeba histolytica"
           ]
         },
@@ -221,7 +244,14 @@
               "bold": true
             },
             {
-              "text": " HIV with a low CD4 count adds Cryptosporidium, Cyclospora, Cystoisospora, microsporidia and CMV."
+              "text": " HIV with a low CD4 count adds "
+            },
+            {
+              "text": "Cryptosporidium",
+              "concept": "cryptosporidiosis"
+            },
+            {
+              "text": ", Cyclospora, Cystoisospora, microsporidia and CMV."
             }
           ]
         },
@@ -260,7 +290,12 @@
           "text": "Bloody diarrhoea with severe cramps but little or no fever is the classic picture of "
         },
         {
-          "text": "Shiga toxin-producing E. coli (STEC, including O157:H7)",
+          "text": "Shiga toxin-producing E. coli",
+          "bold": true,
+          "concept": "stec"
+        },
+        {
+          "text": " (STEC, including O157:H7)",
           "bold": true
         },
         {
@@ -435,7 +470,8 @@
         },
         {
           "text": "Scombroid",
-          "bold": true
+          "bold": true,
+          "concept": "scombroid-poisoning"
         },
         {
           "text": " (flushing, headache and itch within an hour of spoiled tuna or mackerel) is histamine poisoning and responds to antihistamines. "
@@ -711,7 +747,14 @@
           "bold": true
         },
         {
-          "text": ", nor in children. Racecadotril, an enkephalinase inhibitor, reduces secretion without slowing the gut. A single dose of ondansetron helps a vomiting child take ORS. Probiotics are not recommended for adults (ACG 2016)."
+          "text": ", nor in children. Racecadotril, an enkephalinase inhibitor, reduces secretion without slowing the gut. A single dose of ondansetron helps a vomiting child take ORS. "
+        },
+        {
+          "text": "Probiotics",
+          "concept": "probiotics"
+        },
+        {
+          "text": " are not recommended for adults (ACG 2016)."
         }
       ],
       "segments": [
@@ -879,8 +922,13 @@
           "text": ", "
         },
         {
-          "text": "moderate to severe travellers' diarrhoea",
+          "text": "moderate to severe ",
           "bold": true
+        },
+        {
+          "text": "travellers' diarrhoea",
+          "bold": true,
+          "concept": "travellers-diarrhoea"
         },
         {
           "text": ", sepsis, infants under 3 months, and people with significant immunosuppression. In India and the rest of South Asia, "
@@ -971,7 +1019,18 @@
           "cells": [
             "C. difficile",
             "Yes",
-            "Oral vancomycin or fidaxomicin (see chapter 134)"
+            [
+              {
+                "text": "Oral vancomycin or "
+              },
+              {
+                "text": "fidaxomicin",
+                "concept": "fidaxomicin"
+              },
+              {
+                "text": " (see chapter 134)"
+              }
+            ]
           ]
         }
       ],
@@ -1102,7 +1161,14 @@
           "bold": true
         },
         {
-          "text": ", with ceftriaxone and azithromycin resistance now emerging, and widespread fluoroquinolone resistance in non-typhoidal Salmonella and Campylobacter. That makes the common fixed-dose combinations of a fluoroquinolone with a nitroimidazole (ofloxacin-ornidazole and similar) a poor and resistance-driving choice for loose stools."
+          "text": ", with ceftriaxone and azithromycin resistance now emerging, and widespread fluoroquinolone resistance in "
+        },
+        {
+          "text": "non-typhoidal Salmonella",
+          "concept": "non-typhoidal-salmonella"
+        },
+        {
+          "text": " and Campylobacter. That makes the common fixed-dose combinations of a fluoroquinolone with a nitroimidazole (ofloxacin-ornidazole and similar) a poor and resistance-driving choice for loose stools."
         }
       ],
       "sources": [
@@ -1711,6 +1777,9 @@
       ],
       "teaches": [
         "b-dia-ors"
+      ],
+      "concepts": [
+        "oral-rehydration-solution"
       ]
     },
     {

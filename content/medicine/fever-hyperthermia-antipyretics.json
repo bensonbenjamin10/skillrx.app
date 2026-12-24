@@ -49,6 +49,58 @@
     "q-fv-setpoint",
     "q-fv-heat"
   ],
+  "concepts": [
+    {
+      "slug": "hyperthermia",
+      "name": "Hyperthermia",
+      "definition": [
+        {
+          "text": "High temperature with a normal hypothalamic set point: heat is gained faster than it is lost. Antipyretics do nothing; cool the patient physically, at once, and look for the cause."
+        }
+      ],
+      "block": "b-fv-hyperthermia"
+    },
+    {
+      "slug": "malignant-hyperthermia",
+      "name": "Malignant hyperthermia",
+      "definition": [
+        {
+          "text": "Inherited muscle reaction (usually RYR1) to inhaled anaesthetics or succinylcholine: rising end-tidal CO2, rigidity, then fever. Stop the trigger and give IV dantrolene."
+        }
+      ],
+      "block": "b-fv-hyper-table"
+    },
+    {
+      "slug": "neuroleptic-malignant-syndrome",
+      "name": "Neuroleptic malignant syndrome",
+      "definition": [
+        {
+          "text": "Fever, lead-pipe rigidity, confusion and very high CK over days, from dopamine blockers or sudden levodopa withdrawal. Stop the drug; dantrolene or bromocriptine if severe."
+        }
+      ],
+      "block": "b-fv-hyper-table"
+    },
+    {
+      "slug": "serotonin-syndrome",
+      "name": "Serotonin syndrome",
+      "definition": [
+        {
+          "text": "Clonus, hyperreflexia worse in the legs, agitation and sweating within hours of serotonergic drugs, often in combination. Stop them; give benzodiazepines and cyproheptadine."
+        }
+      ],
+      "block": "b-fv-hyper-table"
+    },
+    {
+      "slug": "relative-bradycardia",
+      "name": "Relative bradycardia",
+      "definition": [
+        {
+          "text": "A pulse slower than the fever predicts. It points to enteric fever, brucellosis, leptospirosis, drug fever or a factitious fever."
+        }
+      ],
+      "block": "b-fv-dontmask"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -102,7 +154,14 @@
               "bold": true
             },
             {
-              "text": " microbial products such as lipopolysaccharide (endotoxin) from Gram-negative bacteria and toxins such as staphylococcal TSST-1 and streptococcal superantigens."
+              "text": " microbial products such as lipopolysaccharide (endotoxin) from Gram-negative bacteria and toxins such as staphylococcal TSST-1 and streptococcal "
+            },
+            {
+              "text": "superantigens",
+              "concept": "superantigens"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -283,7 +342,15 @@
         {
           "id": "r-fv-tox",
           "cells": [
-            "Anticholinergic or sympathomimetic poisoning",
+            [
+              {
+                "text": "Anticholinergic or "
+              },
+              {
+                "text": "sympathomimetic poisoning",
+                "concept": "sympathomimetic-toxidrome"
+              }
+            ],
             "Atropine, datura, antihistamines; cocaine, amphetamines",
             "Anticholinergic: dry flushed skin, big pupils, retention. Sympathomimetic: sweating, agitation",
             "Benzodiazepines; supportive care"
@@ -293,7 +360,15 @@
           "id": "r-fv-endo",
           "cells": [
             "Endocrine excess",
-            "Thyroid storm, phaeochromocytoma",
+            [
+              {
+                "text": "Thyroid storm",
+                "concept": "thyroid-storm"
+              },
+              {
+                "text": ", phaeochromocytoma"
+              }
+            ],
             "Tachycardia or AF, goitre or eye signs; paroxysms of hypertension",
             "Treat the gland"
           ]
@@ -321,7 +396,14 @@
           "bold": true
         },
         {
-          "text": ". Exertional heat stroke cools fastest in cold or ice water immersion up to the neck. Where that is not possible, or in a frail older patient, use evaporative cooling: strip, spray the skin with lukewarm water and fan hard, with ice packs to the neck, axillae and groins. Stop active cooling at about 39 °C to avoid overshoot. Control shivering with a benzodiazepine, check glucose, and treat rhabdomyolysis, AKI, liver injury and coagulopathy as they appear. Survival falls with every minute the core temperature stays above 40 °C."
+          "text": ". "
+        },
+        {
+          "text": "Exertional heat stroke",
+          "concept": "exertional-heat-stroke"
+        },
+        {
+          "text": " cools fastest in cold or ice water immersion up to the neck. Where that is not possible, or in a frail older patient, use evaporative cooling: strip, spray the skin with lukewarm water and fan hard, with ice packs to the neck, axillae and groins. Stop active cooling at about 39 °C to avoid overshoot. Control shivering with a benzodiazepine, check glucose, and treat rhabdomyolysis, AKI, liver injury and coagulopathy as they appear. Survival falls with every minute the core temperature stays above 40 °C."
         }
       ]
     },
@@ -434,7 +516,22 @@
           "cells": [
             "Aspirin",
             "Not used to treat fever in children and teenagers",
-            "Reye syndrome in children with viral infections (influenza, varicella); bleeding; avoid in dengue"
+            [
+              {
+                "text": "Reye syndrome",
+                "concept": "reye-syndrome"
+              },
+              {
+                "text": " in children with viral infections (influenza, "
+              },
+              {
+                "text": "varicella",
+                "concept": "chickenpox"
+              },
+              {
+                "text": "); bleeding; avoid in dengue"
+              }
+            ]
           ]
         },
         {
@@ -468,7 +565,14 @@
       "id": "b-fv-dontmask",
       "content": [
         {
-          "text": "Sometimes the fever is worth watching. In a patient with an abscess, endocarditis, enteric fever or TB, the fever curve is one of the best signs that treatment is working; round-the-clock antipyretics hide it. Note the pulse with the temperature too: a pulse slower than the fever predicts (relative bradycardia) points to enteric fever, brucellosis, leptospirosis, drug fever or a factitious fever. In adults in intensive care with fever and suspected infection, routine IV paracetamol did not change outcomes in the HEAT trial (NEJM 2015). "
+          "text": "Sometimes the fever is worth watching. In a patient with an abscess, endocarditis, enteric fever or TB, the fever curve is one of the best signs that treatment is working; round-the-clock antipyretics hide it. Note the pulse with the temperature too: a pulse slower than the fever predicts (relative bradycardia) points to enteric fever, "
+        },
+        {
+          "text": "brucellosis",
+          "concept": "brucellosis"
+        },
+        {
+          "text": ", leptospirosis, drug fever or a factitious fever. In adults in intensive care with fever and suspected infection, routine IV paracetamol did not change outcomes in the HEAT trial (NEJM 2015). "
         },
         {
           "text": "Treat the patient, not the number.",
@@ -757,6 +861,11 @@
       ],
       "teaches": [
         "b-fv-hyper-table"
+      ],
+      "concepts": [
+        "malignant-hyperthermia",
+        "neuroleptic-malignant-syndrome",
+        "serotonin-syndrome"
       ]
     },
     {

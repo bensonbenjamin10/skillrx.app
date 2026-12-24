@@ -53,6 +53,28 @@
     "q-cpd-spiro",
     "q-cpd-group-e"
   ],
+  "concepts": [
+    {
+      "slug": "copd",
+      "name": "COPD",
+      "definition": [
+        {
+          "text": "Chronic breathlessness, cough or sputum with persistent airflow obstruction. A post-bronchodilator FEV1/FVC below 0.70 confirms it."
+        }
+      ],
+      "block": "b-cpd-spiro"
+    },
+    {
+      "slug": "alpha-1-antitrypsin-deficiency",
+      "name": "Alpha-1 antitrypsin deficiency",
+      "definition": [
+        {
+          "text": "Inherited lack of the protein that blocks neutrophil elastase (SERPINA1). Lower-lobe panacinar emphysema, often before 45, plus neonatal cholestasis, cirrhosis and liver cancer."
+        }
+      ],
+      "block": "b-cpd-aatd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -84,11 +106,30 @@
       "items": [
         {
           "id": "i-smoking",
-          "text": "Tobacco smoke is the leading cause worldwide: cigarettes, bidis, hookah and heavy second-hand exposure. Risk rises with pack-years, yet only a minority of smokers develop clinical COPD, so host factors matter."
+          "text": [
+            {
+              "text": "Tobacco smoke is the leading cause worldwide: cigarettes, "
+            },
+            {
+              "text": "bidis",
+              "concept": "bidi-and-smokeless-tobacco"
+            },
+            {
+              "text": ", hookah and heavy second-hand exposure. Risk rises with pack-years, yet only a minority of smokers develop clinical COPD, so host factors matter."
+            }
+          ]
         },
         {
           "id": "i-biomass",
-          "text": "Household air pollution from burning wood, dung, crop waste or coal in poorly ventilated kitchens. The main cause in never-smoking women in low- and middle-income countries."
+          "text": [
+            {
+              "text": "Household air pollution",
+              "concept": "household-air-pollution"
+            },
+            {
+              "text": " from burning wood, dung, crop waste or coal in poorly ventilated kitchens. The main cause in never-smoking women in low- and middle-income countries."
+            }
+          ]
         },
         {
           "id": "i-occupation",
@@ -234,7 +275,12 @@
           "text": "A 55-year-old woman from a village who has never smoked, with years of cough and breathlessness, is often labelled asthma or 'old TB' and treated with courses of antibiotics. "
         },
         {
-          "text": "Spirometry decides, not the smoking history.",
+          "text": "Spirometry",
+          "bold": true,
+          "concept": "spirometry"
+        },
+        {
+          "text": " decides, not the smoking history.",
           "bold": true
         },
         {
@@ -357,7 +403,8 @@
         },
         {
           "text": "dynamic hyperinflation",
-          "bold": true
+          "bold": true,
+          "concept": "auto-peep"
         },
         {
           "text": ". The patient breathes near total lung capacity, where each breath costs more work for less volume. This, more than the FEV1, explains exertional breathlessness, and it is why long-acting bronchodilators and rehabilitation help symptoms even when the FEV1 barely moves."
@@ -461,11 +508,30 @@
         },
         {
           "id": "i-ct",
-          "text": "CT chest: GOLD 2027 suggests it at least once in every patient where available. It shows emphysema type and extent, mucus plugs, bronchiectasis, lung cancer and clues to comorbidity (coronary calcium, a wide pulmonary artery, low bone density); needed before lung volume reduction and in frequent exacerbators."
+          "text": [
+            {
+              "text": "CT chest: GOLD 2027 suggests it at least once in every patient where available. It shows emphysema type and extent, mucus plugs, bronchiectasis, lung cancer and clues to comorbidity ("
+            },
+            {
+              "text": "coronary calcium",
+              "concept": "coronary-calcium-score"
+            },
+            {
+              "text": ", a wide pulmonary artery, low bone density); needed before lung volume reduction and in frequent exacerbators."
+            }
+          ]
         },
         {
           "id": "i-oximetry",
-          "text": "Pulse oximetry at every visit; arterial blood gas if SpO2 is below 92%, or in severe disease, to look for hypoxaemia and hypercapnia."
+          "text": [
+            {
+              "text": "Pulse oximetry",
+              "concept": "pulse-oximetry"
+            },
+            {
+              "text": " at every visit; arterial blood gas if SpO2 is below 92%, or in severe disease, to look for hypoxaemia and hypercapnia."
+            }
+          ]
         },
         {
           "id": "i-eos",
@@ -520,7 +586,15 @@
           "id": "r-asthma",
           "cells": [
             "Asthma",
-            "Onset in childhood or youth, atopy, symptoms that vary by day and season, night symptoms, large bronchodilator response, high FeNO"
+            [
+              {
+                "text": "Onset in childhood or youth, atopy, symptoms that vary by day and season, night symptoms, large bronchodilator response, high "
+              },
+              {
+                "text": "FeNO",
+                "concept": "feno"
+              }
+            ]
           ]
         },
         {
@@ -861,7 +935,14 @@
           "bold": true
         },
         {
-          "text": " with pooled human AAT, given weekly, slows the loss of lung density on CT in severe deficiency with emphysema; it does not treat the liver. It is expensive and seldom available in India. Lung transplant is an option in end-stage disease, and liver transplant cures the liver disease and restores the serum level."
+          "text": " with pooled human AAT, given weekly, slows the loss of lung density on CT in severe deficiency with emphysema; it does not treat the liver. It is expensive and seldom available in India. "
+        },
+        {
+          "text": "Lung transplant",
+          "concept": "lung-transplant"
+        },
+        {
+          "text": " is an option in end-stage disease, and liver transplant cures the liver disease and restores the serum level."
         }
       ]
     },
@@ -1136,6 +1217,9 @@
       ],
       "teaches": [
         "b-cpd-spiro"
+      ],
+      "concepts": [
+        "copd"
       ]
     },
     {
@@ -1360,6 +1444,9 @@
       "teaches": [
         "b-cpd-aatd",
         "b-cpd-aatd-test"
+      ],
+      "concepts": [
+        "alpha-1-antitrypsin-deficiency"
       ]
     }
   ],

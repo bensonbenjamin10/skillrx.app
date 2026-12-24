@@ -60,6 +60,58 @@
     "q-av-renal",
     "q-av-oselt"
   ],
+  "concepts": [
+    {
+      "slug": "acyclovir",
+      "name": "Acyclovir and valacyclovir: safety",
+      "definition": [
+        {
+          "text": "HSV and VZV antiviral cleared by the kidneys. High IV doses crystallise in the tubules: infuse over an hour and hydrate. In kidney failure it causes confusion and myoclonus, so cut the dose."
+        }
+      ],
+      "block": "b-av-acv-safety"
+    },
+    {
+      "slug": "ganciclovir",
+      "name": "Ganciclovir and valganciclovir",
+      "definition": [
+        {
+          "text": "CMV antiviral activated by the viral UL97 kinase; valganciclovir is its oral prodrug. It causes neutropenia and thrombocytopenia: check counts at least weekly and cut the dose for kidney function."
+        }
+      ],
+      "block": "b-av-gcv"
+    },
+    {
+      "slug": "foscarnet",
+      "name": "Foscarnet",
+      "definition": [
+        {
+          "text": "Blocks viral DNA polymerase directly, so it treats ganciclovir-resistant CMV and acyclovir-resistant HSV and VZV. Harms: kidney injury and low calcium, magnesium, potassium and phosphate."
+        }
+      ],
+      "block": "b-av-cmv-table"
+    },
+    {
+      "slug": "oseltamivir",
+      "name": "Oseltamivir",
+      "definition": [
+        {
+          "text": "Neuraminidase inhibitor for influenza: 75 mg twice daily for 5 days, less in kidney impairment. Best within 48 hours, but treat anyone admitted, severely ill or at high risk whenever they present."
+        }
+      ],
+      "block": "b-av-flu-nai"
+    },
+    {
+      "slug": "ribavirin",
+      "name": "Ribavirin",
+      "definition": [
+        {
+          "text": "Broad guanosine analogue kept for chronic hepatitis E in transplant recipients, severe RSV and some viral haemorrhagic fevers. Causes haemolytic anaemia and birth defects: no conception for 6 months."
+        }
+      ],
+      "block": "b-av-ribavirin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -124,7 +176,14 @@
           "bold": true
         },
         {
-          "text": ": confusion, tremor, myoclonus, hallucinations and drowsiness, starting within a few days. The dose must be cut by creatinine clearance for every formulation, including oral valacyclovir. Haemodialysis removes acyclovir and reverses the toxicity."
+          "text": ": confusion, tremor, myoclonus, hallucinations and drowsiness, starting within a few days. The dose must be cut by creatinine clearance for every formulation, including oral valacyclovir. "
+        },
+        {
+          "text": "Haemodialysis",
+          "concept": "haemodialysis"
+        },
+        {
+          "text": " removes acyclovir and reverses the toxicity."
         }
       ]
     },
@@ -161,7 +220,12 @@
           "cells": [
             [
               {
-                "text": "Genital herpes, first episode",
+                "text": "Genital herpes",
+                "bold": true,
+                "concept": "genital-herpes"
+              },
+              {
+                "text": ", first episode",
                 "bold": true
               }
             ],
@@ -246,7 +310,8 @@
             [
               {
                 "text": "HSV encephalitis",
-                "bold": true
+                "bold": true,
+                "concept": "hsv-encephalitis"
               },
               {
                 "text": ", disseminated or severe disease"
@@ -391,7 +456,11 @@
             ],
             [
               {
-                "text": "Ganciclovir-resistant CMV; acyclovir-resistant HSV and VZV; HHV-6"
+                "text": "Ganciclovir-resistant CMV; acyclovir-resistant HSV and VZV; "
+              },
+              {
+                "text": "HHV-6",
+                "concept": "hhv-6"
               }
             ]
           ]
@@ -421,7 +490,14 @@
             ],
             [
               {
-                "text": "Resistant CMV; adenovirus in transplant"
+                "text": "Resistant CMV; "
+              },
+              {
+                "text": "adenovirus",
+                "concept": "adenovirus"
+              },
+              {
+                "text": " in transplant"
               }
             ]
           ]
@@ -787,10 +863,26 @@
           "bold": true
         },
         {
-          "text": " in transplant recipients, severe RSV in stem-cell transplant patients, and viral haemorrhagic fevers such as "
+          "text": " in transplant recipients, severe RSV in stem-cell transplant patients, and "
         },
         {
-          "text": "Lassa fever and Crimean-Congo haemorrhagic fever (CCHF)",
+          "text": "viral haemorrhagic fevers",
+          "concept": "viral-haemorrhagic-fever"
+        },
+        {
+          "text": " such as "
+        },
+        {
+          "text": "Lassa fever and ",
+          "bold": true
+        },
+        {
+          "text": "Crimean-Congo haemorrhagic fever",
+          "bold": true,
+          "concept": "crimean-congo-haemorrhagic-fever"
+        },
+        {
+          "text": " (CCHF)",
           "bold": true
         },
         {
@@ -839,7 +931,8 @@
         },
         {
           "text": "National Viral Hepatitis Control Programme",
-          "bold": true
+          "bold": true,
+          "concept": "nvhcp"
         },
         {
           "text": ", in \"Chronic hepatitis C: diagnosis and cure\". HIV drugs are in \"Antiretroviral therapy: starting, choosing and switching\"."
@@ -1009,6 +1102,9 @@
       "teaches": [
         "b-av-acv-safety",
         "b-av-neuro-trap"
+      ],
+      "concepts": [
+        "acyclovir"
       ]
     },
     {
@@ -1115,6 +1211,9 @@
       ],
       "teaches": [
         "b-av-cmv-table"
+      ],
+      "concepts": [
+        "foscarnet"
       ]
     },
     {
@@ -1173,6 +1272,9 @@
       "teaches": [
         "b-av-flu-nai",
         "b-av-flu-table"
+      ],
+      "concepts": [
+        "oseltamivir"
       ]
     },
     {

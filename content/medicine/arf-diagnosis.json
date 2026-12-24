@@ -54,6 +54,58 @@
     "q-arfd-jones-india",
     "q-arfd-chorea"
   ],
+  "concepts": [
+    {
+      "slug": "acute-rheumatic-fever",
+      "name": "Acute rheumatic fever",
+      "definition": [
+        {
+          "text": "Inflammatory illness about 2 to 3 weeks after group A streptococcal pharyngitis, mostly at ages 5 to 14. It strikes heart, joints, brain and skin; only the heart is left scarred."
+        }
+      ],
+      "block": "b-arfd-overview"
+    },
+    {
+      "slug": "rheumatic-heart-disease",
+      "name": "Rheumatic heart disease",
+      "definition": [
+        {
+          "text": "Lasting valve damage after rheumatic fever. Echo stages (WHF 2023): A and B are mild, usually found on screening; C is advanced; D has complications such as heart failure, AF or stroke."
+        }
+      ],
+      "block": "b-arfd-whf"
+    },
+    {
+      "slug": "jones-criteria",
+      "name": "Jones criteria (revised 2015)",
+      "definition": [
+        {
+          "text": "Diagnose rheumatic fever. Evidence of recent group A strep, plus 2 major or 1 major and 2 minor features for a first attack; a recurrence may also be 3 minor. India uses the high-risk thresholds."
+        }
+      ],
+      "block": "b-arfd-jones-rule"
+    },
+    {
+      "slug": "sydenham-chorea",
+      "name": "Sydenham chorea",
+      "definition": [
+        {
+          "text": "Late sign of rheumatic fever, often 1 to 6 months after the throat infection. Quick, jerky, purposeless movements that vanish in sleep, with a milkmaid's grip and emotional lability."
+        }
+      ],
+      "block": "b-arfd-chorea"
+    },
+    {
+      "slug": "carey-coombs-murmur",
+      "name": "Carey Coombs murmur",
+      "definition": [
+        {
+          "text": "Soft mid-diastolic murmur at the apex in acute rheumatic carditis. It comes from inflamed leaflets and heavy flow across them, not from mitral stenosis."
+        }
+      ],
+      "block": "b-arfd-carditis"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -122,7 +174,8 @@
         },
         {
           "text": "molecular mimicry",
-          "bold": true
+          "bold": true,
+          "concept": "molecular-mimicry"
         },
         {
           "text": ". No organism is found in the valve, joint or brain. Only a small minority of untreated strep throats, a few per cent at most, are followed by ARF, so host susceptibility matters too: it clusters in families and in some genetic backgrounds."
@@ -418,7 +471,21 @@
           "bold": true
         },
         {
-          "text": ", comes from inflamed leaflets and heavy flow across them, not from stenosis. Aortic regurgitation gives an early diastolic murmur at the left sternal edge. Pericarditis adds a rub and chest pain. Heart failure in the attack means severe valve regurgitation; myocarditis alone rarely causes it. Mitral stenosis is "
+          "text": ", comes from inflamed leaflets and heavy flow across them, not from stenosis. "
+        },
+        {
+          "text": "Aortic regurgitation",
+          "concept": "aortic-regurgitation"
+        },
+        {
+          "text": " gives an early diastolic murmur at the left sternal edge. "
+        },
+        {
+          "text": "Pericarditis",
+          "concept": "acute-pericarditis"
+        },
+        {
+          "text": " adds a rub and chest pain. Heart failure in the attack means severe valve regurgitation; myocarditis alone rarely causes it. Mitral stenosis is "
         },
         {
           "text": "never",
@@ -506,7 +573,14 @@
       "title": "Where people go wrong: asking chorea for proof of strep",
       "content": [
         {
-          "text": "Because chorea comes so late, the ASO titre has often fallen back to normal and the throat culture is negative. Under the Jones criteria "
+          "text": "Because "
+        },
+        {
+          "text": "chorea",
+          "concept": "chorea"
+        },
+        {
+          "text": " comes so late, the ASO titre has often fallen back to normal and the throat culture is negative. Under the Jones criteria "
         },
         {
           "text": "chorea alone is enough to diagnose ARF",
@@ -933,7 +1007,8 @@
           "cells": [
             [
               {
-                "text": "Septic arthritis"
+                "text": "Septic arthritis",
+                "concept": "septic-arthritis"
               }
             ],
             [
@@ -948,7 +1023,11 @@
           "cells": [
             [
               {
-                "text": "Chikungunya and other viral arthritis"
+                "text": "Chikungunya",
+                "concept": "chikungunya"
+              },
+              {
+                "text": " and other viral arthritis"
               }
             ],
             [
@@ -1023,7 +1102,11 @@
           "cells": [
             [
               {
-                "text": "Leukaemia and sickle cell disease"
+                "text": "Leukaemia and "
+              },
+              {
+                "text": "sickle cell disease",
+                "concept": "sickle-cell-disease"
               }
             ],
             [
@@ -1499,7 +1582,14 @@
           "bold": true
         },
         {
-          "text": " (NEJM 2022), Ugandan children aged 5 to 17 with latent RHD given benzathine penicillin every 4 weeks for 2 years progressed far less often than those not given it, and WHO 2024 now advises prophylaxis for children and adolescents with latent RHD."
+          "text": " (NEJM 2022), Ugandan children aged 5 to 17 with latent RHD given "
+        },
+        {
+          "text": "benzathine penicillin",
+          "concept": "benzathine-penicillin"
+        },
+        {
+          "text": " every 4 weeks for 2 years progressed far less often than those not given it, and WHO 2024 now advises prophylaxis for children and adolescents with latent RHD."
         }
       ]
     },
@@ -1717,6 +1807,9 @@
       ],
       "teaches": [
         "b-arfd-overview"
+      ],
+      "concepts": [
+        "acute-rheumatic-fever"
       ]
     },
     {
@@ -1771,6 +1864,9 @@
       ],
       "teaches": [
         "b-arfd-carditis"
+      ],
+      "concepts": [
+        "carey-coombs-murmur"
       ]
     },
     {
@@ -1938,6 +2034,9 @@
       ],
       "teaches": [
         "b-arfd-jones-rule"
+      ],
+      "concepts": [
+        "jones-criteria"
       ]
     },
     {

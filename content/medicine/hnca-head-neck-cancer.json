@@ -52,6 +52,48 @@
     "q-hnca-hpv",
     "q-hnca-earlyneck"
   ],
+  "concepts": [
+    {
+      "slug": "oral-cancer",
+      "name": "Oral cancer",
+      "definition": [
+        {
+          "text": "Commonest cancer among Indian men, driven mainly by smokeless tobacco. A mouth ulcer that has not healed in 2 to 3 weeks, a lump or loose teeth suggest it."
+        }
+      ],
+      "block": "b-hnca-symptoms"
+    },
+    {
+      "slug": "head-and-neck-cancer",
+      "name": "Head and neck cancer",
+      "definition": [
+        {
+          "text": "Over 90% are squamous cell carcinomas of the mouth, pharynx or larynx. Three kinds: tobacco and alcohol (worst outlook), HPV-driven oropharyngeal (much better) and EBV-linked nasopharyngeal."
+        }
+      ],
+      "block": "b-hnca-types"
+    },
+    {
+      "slug": "nasopharyngeal-carcinoma",
+      "name": "Nasopharyngeal carcinoma",
+      "definition": [
+        {
+          "text": "EBV-linked cancer, endemic in southern China and India's north-east. Neck node, nasal blockage or bloody discharge, or one-sided serous otitis media in an adult; cranial nerve palsies come later."
+        }
+      ],
+      "block": "b-hnca-symptoms"
+    },
+    {
+      "slug": "oropharyngeal-cancer",
+      "name": "HPV-positive oropharyngeal cancer",
+      "definition": [
+        {
+          "text": "HPV-driven cancer of the tonsil or base of tongue, often a painless cystic neck node in a man in his 40s to 60s. p16 staining marks it; survival is far better than in HPV-negative disease."
+        }
+      ],
+      "block": "b-hnca-hpv"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -222,7 +264,14 @@
           "bold": true
         },
         {
-          "text": " Erythroplakia, or a speckled red-and-white patch, is biopsied at once; a homogeneous white patch in a chewer still earns a biopsy if it does not go after the habit stops."
+          "text": " "
+        },
+        {
+          "text": "Erythroplakia",
+          "concept": "erythroplakia"
+        },
+        {
+          "text": ", or a speckled red-and-white patch, is biopsied at once; a homogeneous white patch in a chewer still earns a biopsy if it does not go after the habit stops."
         }
       ]
     },
@@ -231,7 +280,11 @@
       "id": "b-hnca-osmf",
       "content": [
         {
-          "text": "Oral submucous fibrosis comes from areca alkaloids (arecoline) driving fibroblasts to lay down collagen while areca tannins and catechins slow its breakdown. Mouth opening narrows year by year until eating and dental care become hard. Stopping areca is the treatment that matters; intralesional steroids with hyaluronidase, mouth-opening exercises and surgery release the bands but do not remove the cancer risk, so these patients are examined for life."
+          "text": "Oral submucous fibrosis",
+          "concept": "oral-submucous-fibrosis"
+        },
+        {
+          "text": " comes from areca alkaloids (arecoline) driving fibroblasts to lay down collagen while areca tannins and catechins slow its breakdown. Mouth opening narrows year by year until eating and dental care become hard. Stopping areca is the treatment that matters; intralesional steroids with hyaluronidase, mouth-opening exercises and surgery release the bands but do not remove the cancer risk, so these patients are examined for life."
         }
       ]
     },
@@ -260,7 +313,8 @@
         },
         {
           "text": "p16",
-          "bold": true
+          "bold": true,
+          "concept": "p16-hpv"
         },
         {
           "text": " on immunohistochemistry, the standard surrogate for HPV. They respond better to radiotherapy and chemotherapy, and five-year survival is far higher than for HPV-negative disease at the same stage. In India a smaller share of oropharyngeal cancers are HPV-driven, so most remain tobacco-related."
@@ -546,7 +600,18 @@
           "cells": [
             "Low-dose nivolumab with metronomic chemotherapy",
             "Recurrent or metastatic disease where full-dose immunotherapy is unaffordable",
-            "An Indian trial (Patil, JCO 2023) improved survival with nivolumab 20 mg every 3 weeks added to metronomic methotrexate, celecoxib and erlotinib"
+            [
+              {
+                "text": "An Indian trial (Patil, JCO 2023) improved survival with nivolumab 20 mg every 3 weeks added to metronomic "
+              },
+              {
+                "text": "methotrexate",
+                "concept": "methotrexate"
+              },
+              {
+                "text": ", celecoxib and erlotinib"
+              }
+            ]
           ]
         }
       ],
@@ -593,7 +658,8 @@
         },
         {
           "text": "hypothyroidism",
-          "bold": true
+          "bold": true,
+          "concept": "hypothyroidism"
         },
         {
           "text": " (check TSH yearly) and "
@@ -647,8 +713,13 @@
           "text": "Under the "
         },
         {
-          "text": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD",
+          "text": "National Programme for Prevention and Control of Non-Communicable Diseases (",
           "bold": true
+        },
+        {
+          "text": "NP-NCD",
+          "bold": true,
+          "concept": "np-ncd"
         },
         {
           "text": ", formerly NPCDCS), everyone aged 30 and over is offered population-based screening for "
@@ -661,7 +732,12 @@
           "text": ", with diabetes and hypertension. Frontline workers (ASHA, ANM, community health officers at Ayushman Arogya Mandirs) do the oral visual examination; a suspicious lesion is referred to the medical officer and then to a district or cancer centre for biopsy. Tobacco cessation is part of the same visit: the "
         },
         {
-          "text": "National Tobacco Quitline (1800-11-2356)",
+          "text": "National Tobacco Quitline",
+          "bold": true,
+          "concept": "national-tobacco-quitline"
+        },
+        {
+          "text": " (1800-11-2356)",
           "bold": true
         },
         {
@@ -701,7 +777,8 @@
         },
         {
           "text": "HPV vaccination",
-          "bold": true
+          "bold": true,
+          "concept": "hpv-vaccine"
         },
         {
           "text": ", given to girls for cervical cancer, will likely reduce oropharyngeal cancer as well, though that is not yet proven in trials. And a white patch is followed up: biopsy suspicious areas, treat dysplasia (excision, sometimes laser), and examine the mouth every 3 to 6 months while the habit continues."
@@ -1078,6 +1155,9 @@
       ],
       "teaches": [
         "b-hnca-hpv"
+      ],
+      "concepts": [
+        "oropharyngeal-cancer"
       ]
     },
     {
@@ -1136,6 +1216,11 @@
       "teaches": [
         "b-hnca-symptoms",
         "b-hnca-types"
+      ],
+      "concepts": [
+        "oral-cancer",
+        "head-and-neck-cancer",
+        "nasopharyngeal-carcinoma"
       ]
     },
     {
@@ -1424,6 +1509,10 @@
       "teaches": [
         "b-hnca-symptoms",
         "b-hnca-workup"
+      ],
+      "concepts": [
+        "oral-cancer",
+        "nasopharyngeal-carcinoma"
       ]
     }
   ],

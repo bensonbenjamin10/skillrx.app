@@ -49,6 +49,18 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "mixing-study",
+      "name": "Mixing study",
+      "definition": [
+        {
+          "text": "Patient's plasma mixed 1:1 with normal plasma and the long clotting test repeated. If it corrects, a factor is missing; if not, an inhibitor (heparin, lupus anticoagulant, factor antibody)."
+        }
+      ],
+      "block": "b-bc-pearl-mix"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -129,7 +141,18 @@
           "cells": [
             "Examples",
             "ITP, von Willebrand disease, aspirin and clopidogrel, uraemia, Glanzmann thrombasthenia",
-            "Haemophilia A and B, warfarin, vitamin K deficiency, liver disease"
+            [
+              {
+                "text": "Haemophilia A and B, warfarin, "
+              },
+              {
+                "text": "vitamin K deficiency",
+                "concept": "vitamin-k-deficiency"
+              },
+              {
+                "text": ", liver disease"
+              }
+            ]
           ]
         },
         {
@@ -154,7 +177,21 @@
           "bold": true
         },
         {
-          "text": ", because many healthy people report some bleeding. Bruises on the back, large bruises without injury and bleeding from more than one site carry more weight. Scurvy (perifollicular haemorrhage, gum swelling) and Ehlers-Danlos syndrome bleed with normal tests."
+          "text": ", because many healthy people report some bleeding. Bruises on the back, large bruises without injury and bleeding from more than one site carry more weight. "
+        },
+        {
+          "text": "Scurvy",
+          "concept": "scurvy"
+        },
+        {
+          "text": " (perifollicular haemorrhage, gum swelling) and "
+        },
+        {
+          "text": "Ehlers-Danlos syndrome",
+          "concept": "ehlers-danlos-syndrome"
+        },
+        {
+          "text": " bleed with normal tests."
         }
       ]
     },
@@ -265,7 +302,16 @@
           "text": " Mix the patient's plasma 1:1 with normal plasma and repeat the long test. If it corrects, a factor is missing: normal plasma supplies at least half of every factor, which is enough. If it does not correct, something in the patient's plasma is blocking clotting: heparin, a lupus anticoagulant or a factor antibody. "
         },
         {
-          "text": "A factor VIII antibody (acquired haemophilia A) often corrects at first and prolongs again after 1 to 2 hours at 37 °C",
+          "text": "A factor VIII antibody (",
+          "bold": true
+        },
+        {
+          "text": "acquired haemophilia A",
+          "bold": true,
+          "concept": "acquired-haemophilia"
+        },
+        {
+          "text": ") often corrects at first and prolongs again after 1 to 2 hours at 37 °C",
           "bold": true
         },
         {
@@ -299,14 +345,28 @@
           "bold": true
         },
         {
-          "text": " (blood left in a clean, dry glass tube for 20 minutes) shows the venom-induced consumption of clotting factors from Russell's viper and saw-scaled viper; if the blood is still liquid, give antivenom, and repeat the test 6 hours after each dose to decide on more. Dengue bleeding is mostly from low platelets and plasma leak, not from factors. "
+          "text": " (blood left in a clean, dry glass tube for 20 minutes) shows the "
+        },
+        {
+          "text": "venom-induced consumption",
+          "concept": "venom-induced-coagulopathy"
+        },
+        {
+          "text": " of clotting factors from Russell's viper and saw-scaled viper; if the blood is still liquid, give antivenom, and repeat the test 6 hours after each dose to decide on more. Dengue bleeding is mostly from low platelets and plasma leak, not from factors. "
         },
         {
           "text": "Consanguineous marriage, common in parts of South India and some communities, makes rare autosomal recessive disorders less rare",
           "bold": true
         },
         {
-          "text": ": Indian centres see Glanzmann thrombasthenia and deficiencies of factor VII, factor X, factor XIII and fibrinogen. A newborn with umbilical stump bleeding, or bleeding with a normal PT and aPTT, needs a factor XIII test."
+          "text": ": Indian centres see "
+        },
+        {
+          "text": "Glanzmann thrombasthenia",
+          "concept": "glanzmann-thrombasthenia"
+        },
+        {
+          "text": " and deficiencies of factor VII, factor X, factor XIII and fibrinogen. A newborn with umbilical stump bleeding, or bleeding with a normal PT and aPTT, needs a factor XIII test."
         }
       ],
       "sources": [
@@ -338,7 +398,21 @@
           "bold": true
         },
         {
-          "text": " by surgery, trauma, immobility, pregnancy, oestrogen or cancer, or came without a cause. An unprovoked clot, a clot in an unusual site (cerebral veins, portal, hepatic or mesenteric veins), a clot with low platelets, or repeated pregnancy loss each send you down a different road: cancer, antiphospholipid syndrome, paroxysmal nocturnal haemoglobinuria, myeloproliferative neoplasm (JAK2), heparin-induced thrombocytopenia."
+          "text": " by surgery, trauma, immobility, pregnancy, oestrogen or cancer, or came without a cause. An unprovoked clot, a clot in an unusual site (cerebral veins, portal, hepatic or mesenteric veins), a clot with low platelets, or repeated pregnancy loss each send you down a different road: cancer, antiphospholipid syndrome, "
+        },
+        {
+          "text": "paroxysmal nocturnal haemoglobinuria",
+          "concept": "paroxysmal-nocturnal-haemoglobinuria"
+        },
+        {
+          "text": ", myeloproliferative neoplasm (JAK2), "
+        },
+        {
+          "text": "heparin-induced thrombocytopenia",
+          "concept": "heparin-induced-thrombocytopenia"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -656,6 +730,9 @@
       "teaches": [
         "b-bc-pearl-mix",
         "b-bc-next"
+      ],
+      "concepts": [
+        "mixing-study"
       ]
     },
     {

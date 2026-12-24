@@ -53,6 +53,48 @@
     "q-cll-flow",
     "q-cll-binet"
   ],
+  "concepts": [
+    {
+      "slug": "chronic-lymphocytic-leukaemia",
+      "name": "Chronic lymphocytic leukaemia (CLL)",
+      "definition": [
+        {
+          "text": "Clonal B lymphocytes of 5 x 10⁹/L or more for at least 3 months, CD5 and CD23 positive on flow cytometry. Early, symptom-free disease is watched, not treated."
+        }
+      ],
+      "block": "b-cll-criteria"
+    },
+    {
+      "slug": "smudge-cells",
+      "name": "Smudge cells",
+      "definition": [
+        {
+          "text": "Fragile lymphocytes crushed when the blood film is spread, also called basket cells. They are a clue to CLL, not a test for it; flow cytometry makes the diagnosis."
+        }
+      ],
+      "block": "b-cll-smear"
+    },
+    {
+      "slug": "btk-inhibitors",
+      "name": "BTK inhibitors (ibrutinib and others)",
+      "definition": [
+        {
+          "text": "Targeted drugs for CLL and some lymphomas. Ibrutinib causes atrial fibrillation (about 1 in 10), bleeding and hypertension; acalabrutinib and zanubrutinib cause less atrial fibrillation."
+        }
+      ],
+      "block": "b-cll-btk-tox"
+    },
+    {
+      "slug": "venetoclax",
+      "name": "Venetoclax",
+      "definition": [
+        {
+          "text": "BCL2 inhibitor that kills CLL cells within hours, so tumour lysis is the early danger. In CLL the dose climbs over five weeks from 20 to 400 mg daily, with fluids, allopurinol and blood checks."
+        }
+      ],
+      "block": "b-cll-tls"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -258,7 +300,12 @@
         {
           "id": "r-flw-3",
           "cells": [
-            "Follicular lymphoma",
+            [
+              {
+                "text": "Follicular lymphoma",
+                "concept": "follicular-lymphoma"
+              }
+            ],
             "Negative",
             "Variable",
             "**CD10 positive**, BCL2 positive; t(14;18)"
@@ -276,7 +323,12 @@
         {
           "id": "r-flw-5",
           "cells": [
-            "Hairy cell leukaemia",
+            [
+              {
+                "text": "Hairy cell leukaemia",
+                "concept": "hairy-cell-leukaemia"
+              }
+            ],
             "Negative",
             "Negative",
             "**CD11c, CD25, CD103, CD123**; BRAF V600E; pancytopenia and a big spleen"
@@ -313,8 +365,13 @@
           "text": ". That is the pattern of "
         },
         {
-          "text": "leukaemic mantle cell lymphoma",
+          "text": "leukaemic ",
           "bold": true
+        },
+        {
+          "text": "mantle cell lymphoma",
+          "bold": true,
+          "concept": "mantle-cell-lymphoma"
         },
         {
           "text": ", which can look like CLL in the blood and behaves differently. "
@@ -481,7 +538,14 @@
       "title": "Where people go wrong: upstaging an autoimmune anaemia",
       "content": [
         {
-          "text": "A patient with CLL and a haemoglobin of 8 g/dL is called Rai III and started on therapy. But the reticulocytes are high, the direct antiglobulin test is positive and the marrow is full of red cell precursors: this is "
+          "text": "A patient with CLL and a haemoglobin of 8 g/dL is called Rai III and started on therapy. But the reticulocytes are high, the "
+        },
+        {
+          "text": "direct antiglobulin test",
+          "concept": "direct-antiglobulin-test"
+        },
+        {
+          "text": " is positive and the marrow is full of red cell precursors: this is "
         },
         {
           "text": "autoimmune haemolytic anaemia",
@@ -799,7 +863,14 @@
           "bold": true
         },
         {
-          "text": " Leucostasis is very rare in CLL even above 400 × 10⁹/L, because the cells are small and pliable. Look at the "
+          "text": " "
+        },
+        {
+          "text": "Leucostasis",
+          "concept": "leukostasis"
+        },
+        {
+          "text": " is very rare in CLL even above 400 × 10⁹/L, because the cells are small and pliable. Look at the "
         },
         {
           "text": "doubling time",
@@ -1073,7 +1144,15 @@
           "cells": [
             "Other fixed-duration options",
             "Venetoclax with ibrutinib (GLOW, CAPTIVATE) or with acalabrutinib (AMPLIFY)",
-            "Measurable residual disease (MRD) can guide stopping in some regimens"
+            [
+              {
+                "text": "Measurable residual disease",
+                "concept": "measurable-residual-disease"
+              },
+              {
+                "text": " (MRD) can guide stopping in some regimens"
+              }
+            ]
           ]
         }
       ]
@@ -1448,7 +1527,8 @@
         },
         {
           "text": "diffuse large B-cell lymphoma",
-          "bold": true
+          "bold": true,
+          "concept": "diffuse-large-b-cell-lymphoma"
         },
         {
           "text": "; a few are Hodgkin lymphoma. Suspect it when "
@@ -1462,7 +1542,8 @@
         },
         {
           "text": "B symptoms",
-          "bold": true
+          "bold": true,
+          "concept": "b-symptoms"
         },
         {
           "text": " appear, the "
@@ -1933,6 +2014,9 @@
       ],
       "teaches": [
         "b-cll-btk-tox"
+      ],
+      "concepts": [
+        "btk-inhibitors"
       ]
     },
     {
@@ -1990,6 +2074,9 @@
       ],
       "teaches": [
         "b-cll-tls"
+      ],
+      "concepts": [
+        "venetoclax"
       ]
     },
     {

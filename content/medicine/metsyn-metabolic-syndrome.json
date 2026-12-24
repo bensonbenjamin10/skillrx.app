@@ -52,6 +52,28 @@
     "q-ms-idf",
     "q-ms-waist"
   ],
+  "concepts": [
+    {
+      "slug": "metabolic-syndrome",
+      "name": "Metabolic syndrome",
+      "definition": [
+        {
+          "text": "Cluster of central obesity, raised triglycerides, low HDL, raised blood pressure and raised fasting glucose. It roughly doubles cardiovascular risk and raises diabetes risk about fivefold."
+        }
+      ],
+      "block": "b-ms-def"
+    },
+    {
+      "slug": "insulin-resistance",
+      "name": "Insulin resistance",
+      "definition": [
+        {
+          "text": "Tissues respond poorly to insulin, mostly because of visceral fat, so the body makes more. This raises triglycerides and blood pressure, until beta cells fail and glucose rises."
+        }
+      ],
+      "block": "b-ms-patho"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,7 +149,14 @@
           "bold": true
         },
         {
-          "text": " (which protects insulin action) and more leptin, TNF-alpha and IL-6, keeping the body in low-grade inflammation. Compensating hyperinsulinaemia raises sodium retention and sympathetic tone, which push blood pressure up, until beta cells fail and glucose rises."
+          "text": " (which protects insulin action) and more "
+        },
+        {
+          "text": "leptin",
+          "concept": "leptin"
+        },
+        {
+          "text": ", TNF-alpha and IL-6, keeping the body in low-grade inflammation. Compensating hyperinsulinaemia raises sodium retention and sympathetic tone, which push blood pressure up, until beta cells fail and glucose rises."
         }
       ]
     },
@@ -259,7 +288,14 @@
           "bold": true
         },
         {
-          "text": " required proof of insulin resistance (diabetes, impaired glucose tolerance or impaired fasting glucose, or a clamp) plus two more, and counted "
+          "text": " required proof of insulin resistance (diabetes, "
+        },
+        {
+          "text": "impaired glucose tolerance",
+          "concept": "prediabetes"
+        },
+        {
+          "text": " or impaired fasting glucose, or a clamp) plus two more, and counted "
         },
         {
           "text": "microalbuminuria",
@@ -444,7 +480,14 @@
           "bold": true
         },
         {
-          "text": ". Asian Indians have more body fat and visceral fat at the same BMI (the thin-fat phenotype), so the "
+          "text": ". Asian Indians have more body fat and visceral fat at the same BMI (the "
+        },
+        {
+          "text": "thin-fat",
+          "concept": "asian-indian-phenotype"
+        },
+        {
+          "text": " phenotype), so the "
         },
         {
           "text": "Indian consensus of 2009",
@@ -689,7 +732,14 @@
           "bold": true
         },
         {
-          "text": ": fatty liver plus at least one of overweight or a large waist, raised glucose or diabetes, raised blood pressure, raised triglycerides or low HDL. So nearly every patient with the metabolic syndrome and a fatty liver has MASLD, and should have a fibrosis score (FIB-4) (see the note on MASLD)."
+          "text": ": fatty liver plus at least one of overweight or a large waist, raised glucose or diabetes, raised blood pressure, raised triglycerides or low HDL. So nearly every patient with the metabolic syndrome and a fatty liver has MASLD, and should have a fibrosis score ("
+        },
+        {
+          "text": "FIB-4",
+          "concept": "fib-4"
+        },
+        {
+          "text": ") (see the note on MASLD)."
         }
       ]
     },
@@ -703,7 +753,8 @@
           "text": [
             {
               "text": "Acanthosis nigricans",
-              "bold": true
+              "bold": true,
+              "concept": "acanthosis-nigricans"
             },
             {
               "text": ": velvety dark skin on the neck and in the armpits, a visible sign of insulin resistance; skin tags often come with it."
@@ -738,7 +789,12 @@
           "id": "i-urate",
           "text": [
             {
-              "text": "Hyperuricaemia and gout",
+              "text": "Hyperuricaemia",
+              "bold": true,
+              "concept": "hyperuricaemia"
+            },
+            {
+              "text": " and gout",
               "bold": true
             },
             {
@@ -1028,7 +1084,21 @@
           "bold": true
         },
         {
-          "text": " give the largest losses, about 15% and 20% at full dose, and semaglutide cut major cardiovascular events in people with obesity and heart disease but no diabetes (SELECT trial, 2023). They are contraindicated with a personal or family history of medullary thyroid cancer or MEN2 (see the obesity note)."
+          "text": " give the largest losses, about 15% and 20% at full dose, and semaglutide cut major cardiovascular events in people with obesity and heart disease but no diabetes (SELECT trial, 2023). They are contraindicated with a personal or family history of "
+        },
+        {
+          "text": "medullary thyroid cancer",
+          "concept": "medullary-thyroid-cancer"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "MEN2",
+          "concept": "men2"
+        },
+        {
+          "text": " (see the obesity note)."
         }
       ],
       "segments": [
@@ -1148,6 +1218,9 @@
       ],
       "teaches": [
         "b-ms-patho"
+      ],
+      "concepts": [
+        "insulin-resistance"
       ]
     },
     {

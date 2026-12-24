@@ -54,6 +54,38 @@
     "q-menv-cause",
     "q-menv-lymph"
   ],
+  "concepts": [
+    {
+      "slug": "viral-meningitis",
+      "name": "Viral meningitis",
+      "definition": [
+        {
+          "text": "Headache, fever, photophobia and neck stiffness in a patient who is awake and oriented with no focal signs. Confusion, behaviour change, seizures or focal deficit mean the brain is involved."
+        }
+      ],
+      "block": "b-menv-clinical"
+    },
+    {
+      "slug": "aseptic-meningitis",
+      "name": "Aseptic meningitis",
+      "definition": [
+        {
+          "text": "Meningitis with no bacteria on routine stain and culture; not the same as viral. Causes include partly treated bacterial meningitis, TB, fungi, leptospirosis, syphilis and drugs such as NSAIDs."
+        }
+      ],
+      "block": "b-menv-label-trap"
+    },
+    {
+      "slug": "mollaret-meningitis",
+      "name": "Mollaret meningitis",
+      "definition": [
+        {
+          "text": "Repeated attacks of aseptic meningitis that settle completely in between, mostly due to HSV-2, often without genital lesions. First exclude a CSF leak, a parameningeal focus and drugs."
+        }
+      ],
+      "block": "b-menv-recurrent"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -81,14 +113,28 @@
           "bold": true
         },
         {
-          "text": " (often with or after genital herpes, and the usual cause of recurrent attacks), varicella zoster virus (sometimes with no rash), and "
+          "text": " (often with or after "
+        },
+        {
+          "text": "genital herpes",
+          "concept": "genital-herpes"
+        },
+        {
+          "text": ", and the usual cause of recurrent attacks), varicella zoster virus (sometimes with no rash), and "
         },
         {
           "text": "HIV at seroconversion",
           "bold": true
         },
         {
-          "text": ". Arboviruses (Japanese encephalitis, West Nile, dengue), mumps in unvaccinated people, and lymphocytic choriomeningitis virus are less common."
+          "text": ". Arboviruses (Japanese encephalitis, West Nile, dengue), "
+        },
+        {
+          "text": "mumps",
+          "concept": "mumps"
+        },
+        {
+          "text": " in unvaccinated people, and lymphocytic choriomeningitis virus are less common."
         }
       ]
     },
@@ -265,7 +311,18 @@
             "Gram stain, culture, PCR",
             "Enterovirus and HSV PCR",
             "Xpert MTB/RIF Ultra, AFB culture",
-            "Cryptococcal antigen (CrAg), India ink, culture"
+            [
+              {
+                "text": "Cryptococcal antigen (CrAg), "
+              },
+              {
+                "text": "India ink",
+                "concept": "india-ink-stain"
+              },
+              {
+                "text": ", culture"
+              }
+            ]
           ]
         }
       ]
@@ -296,7 +353,14 @@
           "bold": true
         },
         {
-          "text": " adds roughly one white cell for every 1,000 red cells and raises the protein; count cells in the first and last tubes, and look for xanthochromia if subarachnoid haemorrhage is a question."
+          "text": " adds roughly one white cell for every 1,000 red cells and raises the protein; count cells in the first and last tubes, and look for "
+        },
+        {
+          "text": "xanthochromia",
+          "concept": "xanthochromia"
+        },
+        {
+          "text": " if subarachnoid haemorrhage is a question."
         }
       ]
     },
@@ -487,7 +551,12 @@
         {
           "id": "r-m-hsv",
           "cells": [
-            "HSV encephalitis",
+            [
+              {
+                "text": "HSV encephalitis",
+                "concept": "hsv-encephalitis"
+              }
+            ],
             "Confusion, personality change, temporal lobe signs, seizures; temporal lobe changes on MRI",
             "Aciclovir 10 mg/kg IV 8-hourly at once; CSF HSV PCR"
           ]
@@ -495,7 +564,12 @@
         {
           "id": "r-m-crypto",
           "cells": [
-            "Cryptococcal meningitis",
+            [
+              {
+                "text": "Cryptococcal meningitis",
+                "concept": "cryptococcal-meningitis"
+              }
+            ],
             "HIV with low CD4; headache for weeks; very high opening pressure",
             "CrAg in serum or CSF; amphotericin-based induction; repeated taps for pressure"
           ]
@@ -521,7 +595,15 @@
           "cells": [
             "Cerebral malaria",
             "Travel or residence in an endemic area; anaemia, thrombocytopenia",
-            "Blood smear or RDT; IV artesunate"
+            [
+              {
+                "text": "Blood smear or RDT; "
+              },
+              {
+                "text": "IV artesunate",
+                "concept": "artesunate"
+              }
+            ]
           ]
         },
         {
@@ -627,7 +709,14 @@
       "title": "Where people go wrong: forgetting HIV",
       "content": [
         {
-          "text": "A young adult with viral meningitis, a rash and sore throat feels like a self-limiting virus, and is sent home. Acute HIV infection causes aseptic meningitis at seroconversion, when the antibody test may still be negative. "
+          "text": "A young adult with viral meningitis, a rash and sore throat feels like a self-limiting virus, and is sent home. "
+        },
+        {
+          "text": "Acute HIV infection",
+          "concept": "acute-hiv-infection"
+        },
+        {
+          "text": " causes aseptic meningitis at seroconversion, when the antibody test may still be negative. "
         },
         {
           "text": "Ask about exposure, and send an HIV antigen-antibody test or viral load.",
@@ -799,6 +888,9 @@
       "teaches": [
         "b-menv-intro",
         "b-menv-clinical"
+      ],
+      "concepts": [
+        "viral-meningitis"
       ]
     },
     {
@@ -852,6 +944,9 @@
       ],
       "teaches": [
         "b-menv-label-trap"
+      ],
+      "concepts": [
+        "aseptic-meningitis"
       ]
     },
     {
@@ -1242,6 +1337,9 @@
       ],
       "teaches": [
         "b-menv-recurrent"
+      ],
+      "concepts": [
+        "mollaret-meningitis"
       ]
     }
   ],

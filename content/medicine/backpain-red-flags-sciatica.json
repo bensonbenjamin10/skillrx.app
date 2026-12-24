@@ -51,6 +51,48 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T18:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "cauda-equina-syndrome",
+      "name": "Cauda equina syndrome",
+      "definition": [
+        {
+          "text": "Surgical emergency, usually a large central disc: sciatica in both legs, saddle numbness, bladder or bowel change. Get an emergency MRI; do not wait for urinary retention."
+        }
+      ],
+      "block": "b-bp-ces"
+    },
+    {
+      "slug": "sciatica",
+      "name": "Sciatica",
+      "definition": [
+        {
+          "text": "Leg pain below the knee from a compressed lumbosacral root, with a positive straight-leg raise. Most settles in 6 to 12 weeks; pregabalin did no better than placebo."
+        }
+      ],
+      "block": "b-bp-sciatica"
+    },
+    {
+      "slug": "lumbar-canal-stenosis",
+      "name": "Lumbar canal stenosis",
+      "definition": [
+        {
+          "text": "Older patient with pain, heaviness or numbness in the buttocks and legs on standing and walking, relieved by sitting or bending forward, with normal foot pulses."
+        }
+      ],
+      "block": "b-bp-sciatica"
+    },
+    {
+      "slug": "cervical-spondylotic-myelopathy",
+      "name": "Cervical spondylotic myelopathy",
+      "definition": [
+        {
+          "text": "Commonest cord disorder of older adults: clumsy hands, unsteady walk, brisk reflexes and a Hoffmann sign, sometimes with little neck pain. Needs an MRI and a spinal surgeon."
+        }
+      ],
+      "block": "b-bp-neck"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -92,7 +134,14 @@
           "bold": true
         },
         {
-          "text": ", a few in a hundred, are cancer, infection, fracture, cauda equina syndrome and inflammatory spondyloarthritis, and are found by red flags. Here, the second patient needs urgent work-up for cancer; the third needs assessment for axial spondyloarthritis."
+          "text": ", a few in a hundred, are cancer, infection, fracture, cauda equina syndrome and inflammatory "
+        },
+        {
+          "text": "spondyloarthritis",
+          "concept": "spondyloarthritis"
+        },
+        {
+          "text": ", and are found by red flags. Here, the second patient needs urgent work-up for cancer; the third needs assessment for axial spondyloarthritis."
         }
       ]
     },
@@ -121,7 +170,14 @@
             "Fever, injection drug use, recent bacteraemia, dialysis, immunosuppression; months of pain with night sweats",
             [
               {
-                "text": "Pyogenic spondylodiscitis, epidural abscess, "
+                "text": "Pyogenic "
+              },
+              {
+                "text": "spondylodiscitis",
+                "concept": "vertebral-osteomyelitis"
+              },
+              {
+                "text": ", epidural abscess, "
               },
               {
                 "text": "TB spine",
@@ -167,7 +223,15 @@
           "id": "r6",
           "cells": [
             "Pain not changed by movement, pulsatile abdominal mass, vascular risk",
-            "Aortic aneurysm or dissection, pancreatitis, renal colic",
+            [
+              {
+                "text": "Aortic aneurysm or dissection, pancreatitis, "
+              },
+              {
+                "text": "renal colic",
+                "concept": "renal-colic"
+              }
+            ],
             "Abdominal examination, ultrasound or CT"
           ]
         }
@@ -373,7 +437,14 @@
           "bold": true
         },
         {
-          "text": " when a scan is needed: red flags, a deficit that progresses, or sciatica that has not settled after 6 to 8 weeks in someone who might have surgery. A plain X-ray shows only fractures, deformity and advanced destruction, and misses early infection and tumour. Order MRI the same day for suspected cauda equina, cord compression or epidural abscess."
+          "text": " when a scan is needed: red flags, a deficit that progresses, or sciatica that has not settled after 6 to 8 weeks in someone who might have surgery. A plain X-ray shows only fractures, deformity and advanced destruction, and misses early infection and tumour. Order MRI the same day for suspected cauda equina, "
+        },
+        {
+          "text": "cord compression",
+          "concept": "spinal-cord-compression"
+        },
+        {
+          "text": " or epidural abscess."
         }
       ]
     },
@@ -409,7 +480,16 @@
           "text": "; bed rest slows recovery. Heat, exercise, and an NSAID for a short time help; paracetamol alone helps little. Avoid opioids except briefly for severe pain, and "
         },
         {
-          "text": "do not use gabapentinoids or benzodiazepines for sciatica or back pain",
+          "text": "do not use ",
+          "bold": true
+        },
+        {
+          "text": "gabapentinoids",
+          "bold": true,
+          "concept": "gabapentinoids"
+        },
+        {
+          "text": " or benzodiazepines for sciatica or back pain",
           "bold": true
         },
         {
@@ -452,7 +532,8 @@
         },
         {
           "text": "cervical artery dissection",
-          "bold": true
+          "bold": true,
+          "concept": "cervical-artery-dissection"
         },
         {
           "text": " until proved otherwise."
@@ -664,6 +745,10 @@
       "teaches": [
         "b-bp-roots",
         "b-bp-sciatica"
+      ],
+      "concepts": [
+        "sciatica",
+        "lumbar-canal-stenosis"
       ]
     },
     {
@@ -723,6 +808,9 @@
       ],
       "teaches": [
         "b-bp-ces"
+      ],
+      "concepts": [
+        "cauda-equina-syndrome"
       ]
     },
     {
@@ -835,6 +923,9 @@
       ],
       "teaches": [
         "b-bp-neck"
+      ],
+      "concepts": [
+        "cervical-spondylotic-myelopathy"
       ]
     }
   ],

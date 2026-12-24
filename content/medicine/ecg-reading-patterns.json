@@ -53,6 +53,48 @@
     "q-ecg-axis",
     "q-ecg-hyperk"
   ],
+  "concepts": [
+    {
+      "slug": "digoxin-toxicity",
+      "name": "Digoxin toxicity",
+      "definition": [
+        {
+          "text": "New rhythms mixing automaticity and block: bigeminy, atrial tachycardia with AV block, regularised AF, bidirectional VT. Low potassium and renal failure add risk. Scooped ST alone is drug effect."
+        }
+      ],
+      "block": "b-ecg-digoxin"
+    },
+    {
+      "slug": "left-bundle-branch-block",
+      "name": "Left bundle branch block (LBBB)",
+      "definition": [
+        {
+          "text": "QRS 120 ms or more with a broad, notched R in I, aVL, V5 and V6 and no septal q waves. It almost always means heart disease, and it hides ischaemia and hypertrophy."
+        }
+      ],
+      "block": "b-ecg-bbb"
+    },
+    {
+      "slug": "corrected-qt",
+      "name": "Corrected QT (QTc)",
+      "definition": [
+        {
+          "text": "QT adjusted for heart rate. Bazett is usual but over-corrects at fast rates; Fridericia is steadier. Measure in lead II or V5 and leave out a separate U wave."
+        }
+      ],
+      "block": "b-ecg-qtc"
+    },
+    {
+      "slug": "osborn-waves",
+      "name": "Osborn (J) waves",
+      "definition": [
+        {
+          "text": "Extra waves at the end of the QRS, the ECG clue to hypothermia, along with sinus bradycardia, long intervals and shivering artefact. Very high calcium can give similar waves."
+        }
+      ],
+      "block": "b-ecg-lytes"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +165,18 @@
           "cells": [
             "PR interval",
             "120 to 200 ms",
-            "Longer: first-degree AV block. Shorter: pre-excitation or a junctional rhythm"
+            [
+              {
+                "text": "Longer: "
+              },
+              {
+                "text": "first-degree AV block",
+                "concept": "second-degree-av-block"
+              },
+              {
+                "text": ". Shorter: pre-excitation or a junctional rhythm"
+              }
+            ]
           ]
         },
         {
@@ -373,7 +426,15 @@
           "id": "r-lad",
           "cells": [
             "Left axis deviation (beyond minus 30)",
-            "Left anterior fascicular block (the commonest), inferior MI, LVH, pre-excitation with some pathways, paced right ventricle, ostium primum ASD"
+            [
+              {
+                "text": "Left anterior fascicular block (the commonest), inferior MI, LVH, pre-excitation with some pathways, paced right ventricle, ostium primum "
+              },
+              {
+                "text": "ASD",
+                "concept": "atrial-septal-defect"
+              }
+            ]
           ]
         },
         {
@@ -505,7 +566,8 @@
         },
         {
           "text": "cardiac amyloidosis",
-          "bold": true
+          "bold": true,
+          "concept": "cardiac-amyloidosis"
         },
         {
           "text": "; true LVH would have high voltage."
@@ -598,7 +660,14 @@
           "bold": true
         },
         {
-          "text": " as the ST settles. Subendocardial ischaemia, as in NSTE-ACS or demand ischaemia, gives "
+          "text": " as the ST settles. Subendocardial ischaemia, as in "
+        },
+        {
+          "text": "NSTE-ACS",
+          "concept": "nste-acs"
+        },
+        {
+          "text": " or demand ischaemia, gives "
         },
         {
           "text": "ST depression",
@@ -666,7 +735,15 @@
         {
           "id": "r-brugada",
           "cells": [
-            "Brugada pattern (type 1)",
+            [
+              {
+                "text": "Brugada pattern",
+                "concept": "brugada-syndrome"
+              },
+              {
+                "text": " (type 1)"
+              }
+            ],
             "**Coved** ST elevation of 2 mm or more in V1 or V2 ending in a negative T; risk of VF, worse with fever"
           ]
         },
@@ -899,10 +976,22 @@
           "bold": true
         },
         {
-          "text": " is suggested by new rhythms that combine increased automaticity with block: frequent ventricular ectopics and bigeminy, "
+          "text": " is suggested by new rhythms that combine increased automaticity with block: frequent "
         },
         {
-          "text": "atrial tachycardia with AV block",
+          "text": "ventricular ectopics",
+          "concept": "premature-ventricular-complex"
+        },
+        {
+          "text": " and bigeminy, "
+        },
+        {
+          "text": "atrial tachycardia",
+          "bold": true,
+          "concept": "focal-atrial-tachycardia"
+        },
+        {
+          "text": " with AV block",
           "bold": true
         },
         {
@@ -957,7 +1046,15 @@
           "id": "r-gi",
           "cells": [
             "Antiemetics and others",
-            "**Ondansetron**, domperidone, methadone"
+            [
+              {
+                "text": "**Ondansetron**, domperidone, "
+              },
+              {
+                "text": "methadone",
+                "concept": "methadone"
+              }
+            ]
           ]
         }
       ]
@@ -1432,6 +1529,9 @@
       "teaches": [
         "b-ecg-axis",
         "b-ecg-bbb"
+      ],
+      "concepts": [
+        "left-bundle-branch-block"
       ]
     },
     {
@@ -1604,6 +1704,9 @@
       "teaches": [
         "b-ecg-k-pearl",
         "b-ecg-lytes"
+      ],
+      "concepts": [
+        "osborn-waves"
       ]
     },
     {
@@ -1658,6 +1761,9 @@
       ],
       "teaches": [
         "b-ecg-digoxin"
+      ],
+      "concepts": [
+        "digoxin-toxicity"
       ]
     },
     {

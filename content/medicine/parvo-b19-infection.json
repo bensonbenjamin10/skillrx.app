@@ -50,6 +50,28 @@
     "q-pv-crisis",
     "q-pv-preg"
   ],
+  "concepts": [
+    {
+      "slug": "parvovirus-b19",
+      "name": "Parvovirus B19",
+      "definition": [
+        {
+          "text": "One virus, five pictures by host: rash in a healthy child, arthritis in an adult woman, aplastic crisis in haemolytic anaemia, chronic red cell aplasia in immunosuppression, hydrops in a fetus."
+        }
+      ],
+      "block": "b-pv-host"
+    },
+    {
+      "slug": "aplastic-crisis",
+      "name": "Transient aplastic crisis",
+      "definition": [
+        {
+          "text": "Sudden fall in haemoglobin from parvovirus B19 in sickle cell disease or spherocytosis. The clue is a reticulocyte count near zero. Transfuse; recovery comes in 1 to 2 weeks."
+        }
+      ],
+      "block": "b-pv-crisis"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,7 +149,14 @@
           "bold": true
         },
         {
-          "text": " Healthy child: rash. Adult woman: arthritis. Haemolytic anaemia: aplastic crisis. Immunosuppressed: chronic red cell aplasia. Fetus: hydrops."
+          "text": " Healthy child: rash. Adult woman: arthritis. "
+        },
+        {
+          "text": "Haemolytic anaemia",
+          "concept": "haemolytic-anaemia"
+        },
+        {
+          "text": ": aplastic crisis. Immunosuppressed: chronic red cell aplasia. Fetus: hydrops."
         }
       ]
     },
@@ -223,7 +252,14 @@
                 "bold": true
               },
               {
-                "text": " (sickle cell, hereditary spherocytosis, thalassaemia, G6PD)"
+                "text": " (sickle cell, "
+              },
+              {
+                "text": "hereditary spherocytosis",
+                "concept": "hereditary-spherocytosis"
+              },
+              {
+                "text": ", thalassaemia, G6PD)"
               }
             ],
             [
@@ -267,8 +303,13 @@
             ],
             [
               {
-                "text": "Chronic pure red cell aplasia",
+                "text": "Chronic ",
                 "bold": true
+              },
+              {
+                "text": "pure red cell aplasia",
+                "bold": true,
+                "concept": "pure-red-cell-aplasia"
               },
               {
                 "text": ": persistent anaemia, low reticulocytes, often no rash or arthritis because antibodies are not made"
@@ -321,7 +362,14 @@
       "title": "Where people go wrong: \"new rheumatoid arthritis\"",
       "content": [
         {
-          "text": "A 32-year-old teacher has symmetric swelling of the small hand joints for 2 weeks, and rheumatoid factor is weakly positive. Starting methotrexate now would be a mistake. "
+          "text": "A 32-year-old teacher has symmetric swelling of the small hand joints for 2 weeks, and "
+        },
+        {
+          "text": "rheumatoid factor",
+          "concept": "rheumatoid-factor"
+        },
+        {
+          "text": " is weakly positive. Starting methotrexate now would be a mistake. "
         },
         {
           "text": "Acute symmetric polyarthritis after exposure to children is parvovirus B19 until the IgM says otherwise.",
@@ -598,7 +646,8 @@
         },
         {
           "text": "thalassaemia major",
-          "bold": true
+          "bold": true,
+          "concept": "thalassaemia-major"
         },
         {
           "text": " (see \"Haemoglobin and sickle cell disease\" and \"Thalassaemias, HbE and methaemoglobinaemia\"). In these children, "
@@ -608,7 +657,14 @@
           "bold": true
         },
         {
-          "text": ": check the reticulocyte count before blaming hypersplenism or missed transfusions. Indian series have reported B19 in aplastic crises of haemolytic anaemias. The "
+          "text": ": check the reticulocyte count before blaming "
+        },
+        {
+          "text": "hypersplenism",
+          "concept": "hypersplenism"
+        },
+        {
+          "text": " or missed transfusions. Indian series have reported B19 in aplastic crises of haemolytic anaemias. The "
         },
         {
           "text": "National Sickle Cell Anaemia Elimination Mission",
@@ -841,6 +897,9 @@
       ],
       "teaches": [
         "b-pv-crisis"
+      ],
+      "concepts": [
+        "aplastic-crisis"
       ]
     },
     {

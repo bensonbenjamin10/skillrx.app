@@ -52,6 +52,28 @@
     "q-acin-colon",
     "q-acin-cza"
   ],
+  "concepts": [
+    {
+      "slug": "acinetobacter-baumannii",
+      "name": "Acinetobacter baumannii",
+      "definition": [
+        {
+          "text": "ICU organism. When carbapenem-resistant (CRAB, mostly OXA-23) it usually resists cephalosporins, piperacillin-tazobactam and quinolones too; ceftazidime-avibactam does not work."
+        }
+      ],
+      "block": "b-acin-mech"
+    },
+    {
+      "slug": "polymyxins",
+      "name": "Polymyxins (colistin, polymyxin B)",
+      "definition": [
+        {
+          "text": "Antibiotics for resistant Gram-negative infection: polymyxin B for blood and lung, colistin (with a loading dose) for lower urinary infection. Kidney injury in a third or more: check creatinine daily."
+        }
+      ],
+      "block": "b-acin-polymyxin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -96,7 +118,8 @@
         },
         {
           "text": "ventilator-associated pneumonia",
-          "bold": true
+          "bold": true,
+          "concept": "ventilator-associated-pneumonia"
         },
         {
           "text": ", "
@@ -185,7 +208,8 @@
         },
         {
           "text": "NDM",
-          "bold": true
+          "bold": true,
+          "concept": "ndm-carbapenemase"
         },
         {
           "text": ", plus efflux pumps and loss of porins. When it resists carbapenems it is called "
@@ -297,7 +321,15 @@
           "id": "r-avoid",
           "cells": [
             "Avoid",
-            "Rifampicin; nebulised antibiotics as add-ons; meropenem or imipenem except as sulbactam-durlobactam's partner; a polymyxin or a tetracycline alone for bacteraemia",
+            [
+              {
+                "text": "Rifampicin",
+                "concept": "rifampicin-enzyme-induction"
+              },
+              {
+                "text": "; nebulised antibiotics as add-ons; meropenem or imipenem except as sulbactam-durlobactam's partner; a polymyxin or a tetracycline alone for bacteraemia"
+              }
+            ],
             "No benefit in trials or the organism resists"
           ]
         }
@@ -330,7 +362,8 @@
         },
         {
           "text": "loading dose",
-          "bold": true
+          "bold": true,
+          "concept": "loading-dose"
         },
         {
           "text": " (9 million units) then 4.5 million units 12-hourly, adjusted for kidney function. Watch creatinine daily: "
@@ -384,7 +417,14 @@
           "bold": true
         },
         {
-          "text": " For carbapenem-resistant Enterobacterales, see the note 'E. coli, Klebsiella and resistant enteric bacilli: ESBL and CRE'; Acinetobacter is a different problem with a different backbone: sulbactam."
+          "text": " For "
+        },
+        {
+          "text": "carbapenem-resistant Enterobacterales",
+          "concept": "carbapenem-resistant-enterobacterales"
+        },
+        {
+          "text": ", see the note 'E. coli, Klebsiella and resistant enteric bacilli: ESBL and CRE'; Acinetobacter is a different problem with a different backbone: sulbactam."
         }
       ]
     },
@@ -582,6 +622,9 @@
       ],
       "teaches": [
         "b-acin-mech"
+      ],
+      "concepts": [
+        "acinetobacter-baumannii"
       ]
     },
     {
@@ -641,6 +684,9 @@
       ],
       "teaches": [
         "b-acin-polymyxin"
+      ],
+      "concepts": [
+        "polymyxins"
       ]
     },
     {

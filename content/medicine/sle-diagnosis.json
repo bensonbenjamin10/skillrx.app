@@ -52,6 +52,58 @@
     "q-sld-ana",
     "q-sld-criteria"
   ],
+  "concepts": [
+    {
+      "slug": "systemic-lupus-erythematosus",
+      "name": "Systemic lupus erythematosus (SLE)",
+      "definition": [
+        {
+          "text": "Autoimmune disease of many organs. The 2019 criteria need an ANA of 1:80 or more to enter, then 10 points or more with at least one clinical criterion."
+        }
+      ],
+      "block": "b-sld-criteria-rules"
+    },
+    {
+      "slug": "antinuclear-antibody",
+      "name": "Antinuclear antibody (ANA)",
+      "definition": [
+        {
+          "text": "Screening test for lupus, positive in about 98%, so a negative ANA makes lupus very unlikely. It is not specific: 1:80 is found in many healthy people, other diseases and with some drugs."
+        }
+      ],
+      "block": "b-sld-ana"
+    },
+    {
+      "slug": "anti-dsdna",
+      "name": "Anti-dsDNA antibody",
+      "definition": [
+        {
+          "text": "Found in about 70% of patients with SLE and highly specific for it. It rises with disease activity, above all nephritis, so it is worth tracking."
+        }
+      ],
+      "block": "b-sld-ab-table"
+    },
+    {
+      "slug": "anti-ro",
+      "name": "Anti-Ro (SSA) antibody",
+      "definition": [
+        {
+          "text": "Found in about 30% of patients with SLE. It goes with subacute cutaneous lupus, dry eyes and mouth, neonatal lupus and congenital heart block."
+        }
+      ],
+      "block": "b-sld-ab-table"
+    },
+    {
+      "slug": "drug-induced-lupus",
+      "name": "Drug-induced lupus",
+      "definition": [
+        {
+          "text": "Lupus-like illness caused by a drug. It spares the kidney and the brain, carries anti-histone antibodies, and goes away when the drug stops."
+        }
+      ],
+      "block": "b-sld-dil-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -109,7 +161,14 @@
           "bold": true
         },
         {
-          "text": ". Two modern drugs act on this chain: belimumab blocks BLyS and anifrolumab blocks the type I interferon receptor."
+          "text": ". Two modern drugs act on this chain: "
+        },
+        {
+          "text": "belimumab",
+          "concept": "belimumab"
+        },
+        {
+          "text": " blocks BLyS and anifrolumab blocks the type I interferon receptor."
         }
       ]
     },
@@ -446,11 +505,16 @@
             ],
             [
               {
-                "text": "Raynaud, myositis; high titre alone suggests "
+                "text": "Raynaud",
+                "concept": "raynauds-phenomenon"
+              },
+              {
+                "text": ", myositis; high titre alone suggests "
               },
               {
                 "text": "mixed connective tissue disease",
-                "bold": true
+                "bold": true,
+                "concept": "mixed-connective-tissue-disease"
               }
             ]
           ]
@@ -831,14 +895,28 @@
       "id": "b-sld-organs",
       "content": [
         {
-          "text": "Serositis (pleurisy, pericarditis) is common and painful. The blood count shows "
+          "text": "Serositis (pleurisy, "
+        },
+        {
+          "text": "pericarditis",
+          "concept": "acute-pericarditis"
+        },
+        {
+          "text": ") is common and painful. The blood count shows "
         },
         {
           "text": "leucopenia, lymphopenia",
           "bold": true
         },
         {
-          "text": ", autoimmune haemolytic anaemia or thrombocytopenia. Kidney disease is silent until late, so "
+          "text": ", "
+        },
+        {
+          "text": "autoimmune haemolytic anaemia",
+          "concept": "autoimmune-haemolytic-anaemia"
+        },
+        {
+          "text": " or thrombocytopenia. Kidney disease is silent until late, so "
         },
         {
           "text": "every visit needs a urine dipstick and a urine protein to creatinine ratio",
@@ -1086,7 +1164,16 @@
       "id": "b-sld-biopsy-pearl",
       "content": [
         {
-          "text": "A positive ANA with class III or IV lupus nephritis on biopsy is enough on its own",
+          "text": "A positive ANA with class III or IV ",
+          "bold": true
+        },
+        {
+          "text": "lupus nephritis",
+          "bold": true,
+          "concept": "lupus-nephritis"
+        },
+        {
+          "text": " on biopsy is enough on its own",
           "bold": true
         },
         {
@@ -1193,7 +1280,21 @@
           "bold": true
         },
         {
-          "text": ", antiphospholipid antibodies (lupus anticoagulant, anticardiolipin and anti-beta2 glycoprotein I), a direct Coombs test, liver tests, and a chest X-ray and ECG if the chest is involved. Activity is then scored at each visit (SLEDAI-2K is the common one) and damage once a year (the SLICC damage index)."
+          "text": ", "
+        },
+        {
+          "text": "antiphospholipid antibodies",
+          "concept": "antiphospholipid-antibodies"
+        },
+        {
+          "text": " (lupus anticoagulant, anticardiolipin and anti-beta2 glycoprotein I), a "
+        },
+        {
+          "text": "direct Coombs test",
+          "concept": "direct-antiglobulin-test"
+        },
+        {
+          "text": ", liver tests, and a chest X-ray and ECG if the chest is involved. Activity is then scored at each visit (SLEDAI-2K is the common one) and damage once a year (the SLICC damage index)."
         }
       ],
       "segments": [
@@ -1388,6 +1489,9 @@
       "teaches": [
         "b-sld-ana",
         "b-sld-ana-trap"
+      ],
+      "concepts": [
+        "antinuclear-antibody"
       ]
     },
     {
@@ -1446,6 +1550,10 @@
       "teaches": [
         "b-sld-ab-table",
         "b-sld-ro"
+      ],
+      "concepts": [
+        "anti-dsdna",
+        "anti-ro"
       ]
     },
     {
@@ -1559,6 +1667,9 @@
       "teaches": [
         "b-sld-criteria-rules",
         "b-sld-criteria-table"
+      ],
+      "concepts": [
+        "systemic-lupus-erythematosus"
       ]
     },
     {
@@ -1614,6 +1725,10 @@
       "teaches": [
         "b-sld-ana",
         "b-sld-criteria-rules"
+      ],
+      "concepts": [
+        "systemic-lupus-erythematosus",
+        "antinuclear-antibody"
       ]
     },
     {

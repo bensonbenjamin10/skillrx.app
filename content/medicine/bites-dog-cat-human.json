@@ -51,6 +51,38 @@
     "q-bite-cat",
     "q-bite-fight"
   ],
+  "concepts": [
+    {
+      "slug": "capnocytophaga-sepsis",
+      "name": "Capnocytophaga canimorsus",
+      "definition": [
+        {
+          "text": "Gram-negative rod from dog and cat mouths. Even a trivial bite can cause fulminant sepsis with purpura and DIC in people without a spleen, with cirrhosis or alcohol misuse, or on steroids."
+        }
+      ],
+      "block": "b-bite-capno"
+    },
+    {
+      "slug": "pasteurella-multocida",
+      "name": "Pasteurella multocida",
+      "definition": [
+        {
+          "text": "Cat-bite organism: a fast, painful cellulitis, often within 12 to 24 hours. Deep punctures can seed tendon sheaths, joints and bone."
+        }
+      ],
+      "block": "b-bite-cat"
+    },
+    {
+      "slug": "fight-bite",
+      "name": "Fight bite (clenched-fist injury)",
+      "definition": [
+        {
+          "text": "A tooth cuts the extensor tendon and joint capsule over a knuckle; the opened hand hides the track. Examine with the fist clenched, X-ray, refer for washout and leave the wound open."
+        }
+      ],
+      "block": "b-bite-fight"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -120,7 +152,21 @@
           "id": "i4",
           "text": [
             {
-              "text": "Tetanus and rabies:",
+              "text": "Tetanus",
+              "bold": true,
+              "concept": "tetanus"
+            },
+            {
+              "text": " and ",
+              "bold": true
+            },
+            {
+              "text": "rabies",
+              "bold": true,
+              "concept": "rabies"
+            },
+            {
+              "text": ":",
               "bold": true
             },
             {
@@ -184,7 +230,14 @@
           "bold": true
         },
         {
-          "text": ", then an antiseptic, and advises against immediate suturing; if suturing cannot be avoided, it is delayed and done after rabies immunoglobulin has been infiltrated into the wound. Anti-rabies vaccine is free in government facilities. For exposure categories, vaccine schedules and immunoglobulin, see \"Rabies: after the bite, and when prevention fails\"; for tetanus, see \"Tetanus: spasms, intensive care and wound prophylaxis\". Monkey bites are common in India and need the same rabies assessment."
+          "text": ", then an antiseptic, and advises against immediate suturing; if suturing cannot be avoided, it is delayed and done after "
+        },
+        {
+          "text": "rabies immunoglobulin",
+          "concept": "rabies-immunoglobulin"
+        },
+        {
+          "text": " has been infiltrated into the wound. Anti-rabies vaccine is free in government facilities. For exposure categories, vaccine schedules and immunoglobulin, see \"Rabies: after the bite, and when prevention fails\"; for tetanus, see \"Tetanus: spasms, intensive care and wound prophylaxis\". Monkey bites are common in India and need the same rabies assessment."
         }
       ],
       "sources": [
@@ -263,14 +316,28 @@
           "bold": true
         },
         {
-          "text": " causes a fast, painful cellulitis, often "
+          "text": " causes a fast, painful "
+        },
+        {
+          "text": "cellulitis",
+          "concept": "cellulitis"
+        },
+        {
+          "text": ", often "
         },
         {
           "text": "within 12 to 24 hours",
           "bold": true
         },
         {
-          "text": " of the bite, sometimes with discharge and lymphangitis. Septic arthritis, tenosynovitis and osteomyelitis follow when a puncture is missed."
+          "text": " of the bite, sometimes with discharge and lymphangitis. "
+        },
+        {
+          "text": "Septic arthritis",
+          "concept": "septic-arthritis"
+        },
+        {
+          "text": ", tenosynovitis and osteomyelitis follow when a puncture is missed."
         }
       ]
     },
@@ -286,7 +353,16 @@
           "text": " is a slow-growing Gram-negative rod in the mouths of dogs (and cats). After even a trivial bite it can cause "
         },
         {
-          "text": "fulminant sepsis with purpura, disseminated intravascular coagulation and gangrene",
+          "text": "fulminant sepsis with purpura, ",
+          "bold": true
+        },
+        {
+          "text": "disseminated intravascular coagulation",
+          "bold": true,
+          "concept": "disseminated-intravascular-coagulation"
+        },
+        {
+          "text": " and gangrene",
           "bold": true
         },
         {
@@ -410,7 +486,14 @@
           "bold": true
         },
         {
-          "text": " (and Eikenella), so the bite keeps spreading while 'on antibiotics'. With penicillin allergy, use "
+          "text": " (and Eikenella), so the bite keeps spreading while 'on antibiotics'. With "
+        },
+        {
+          "text": "penicillin allergy",
+          "concept": "penicillin-allergy"
+        },
+        {
+          "text": ", use "
         },
         {
           "text": "doxycycline",
@@ -457,7 +540,14 @@
           "bold": true
         },
         {
-          "text": " from punching someone in the mouth. The organisms are oral streptococci, S. aureus, anaerobes and "
+          "text": " from punching someone in the mouth. The organisms are "
+        },
+        {
+          "text": "oral streptococci",
+          "concept": "viridans-streptococci"
+        },
+        {
+          "text": ", S. aureus, anaerobes and "
         },
         {
           "text": "Eikenella corrodens",
@@ -635,6 +725,9 @@
       ],
       "teaches": [
         "b-bite-cat"
+      ],
+      "concepts": [
+        "pasteurella-multocida"
       ]
     },
     {
@@ -803,6 +896,9 @@
       ],
       "teaches": [
         "b-bite-capno"
+      ],
+      "concepts": [
+        "capnocytophaga-sepsis"
       ]
     },
     {
@@ -858,6 +954,9 @@
       "teaches": [
         "b-bite-fight",
         "b-bite-human"
+      ],
+      "concepts": [
+        "fight-bite"
       ]
     }
   ],

@@ -54,6 +54,38 @@
     "q-asd-bdr",
     "q-asd-t2"
   ],
+  "concepts": [
+    {
+      "slug": "asthma",
+      "name": "Asthma",
+      "definition": [
+        {
+          "text": "Airway inflammation with symptoms and airflow limitation that both vary. Prove it: FEV1 rises by more than 12% and 200 mL after salbutamol, or peak flow varies by more than 10% a day over 2 weeks."
+        }
+      ],
+      "block": "b-asd-tests"
+    },
+    {
+      "slug": "feno",
+      "name": "FeNO",
+      "definition": [
+        {
+          "text": "Exhaled nitric oxide, a marker of type 2 airway inflammation, not of asthma itself. A high value predicts response to inhaled steroid. Smoking and steroids lower it; atopy and rhinitis raise it."
+        }
+      ],
+      "block": "b-asd-feno"
+    },
+    {
+      "slug": "aspirin-exacerbated-respiratory-disease",
+      "name": "Aspirin-exacerbated respiratory disease",
+      "definition": [
+        {
+          "text": "Adult-onset asthma, chronic rhinosinusitis and nasal polyps, with attacks within an hour or two of aspirin or another COX-1 blocker. Not an IgE allergy. Usual-dose paracetamol is usually tolerated."
+        }
+      ],
+      "block": "b-asd-aerd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -118,7 +150,14 @@
           "bold": true
         },
         {
-          "text": "; most asthma deaths are judged preventable on review. Asthma usually starts in childhood, often with eczema and allergic rhinitis, but "
+          "text": "; most asthma deaths are judged preventable on review. Asthma usually starts in childhood, often with eczema and "
+        },
+        {
+          "text": "allergic rhinitis",
+          "concept": "allergic-rhinitis"
+        },
+        {
+          "text": ", but "
         },
         {
           "text": "adult-onset asthma",
@@ -215,7 +254,21 @@
               "bold": true
             },
             {
-              "text": ": viral wheeze in infancy (respiratory syncytial virus, rhinovirus), maternal smoking, prematurity. Fewer early microbial exposures (the 'hygiene' or 'microbiome' idea) may tilt immunity towards allergy."
+              "text": ": viral wheeze in infancy ("
+            },
+            {
+              "text": "respiratory syncytial virus",
+              "concept": "rsv"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "rhinovirus",
+              "concept": "rhinovirus"
+            },
+            {
+              "text": "), maternal smoking, prematurity. Fewer early microbial exposures (the 'hygiene' or 'microbiome' idea) may tilt immunity towards allergy."
             }
           ]
         },
@@ -941,7 +994,14 @@
           "bold": true
         },
         {
-          "text": " after bronchodilator, because of remodelling, and the picture can then look like COPD."
+          "text": " after bronchodilator, because of remodelling, and the picture can then look like "
+        },
+        {
+          "text": "COPD",
+          "concept": "copd"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1225,7 +1285,11 @@
           "cells": [
             [
               {
-                "text": "Allergic bronchopulmonary aspergillosis (with asthma)"
+                "text": "Allergic bronchopulmonary aspergillosis",
+                "concept": "allergic-bronchopulmonary-aspergillosis"
+              },
+              {
+                "text": " (with asthma)"
               }
             ],
             [
@@ -1245,7 +1309,8 @@
           "cells": [
             [
               {
-                "text": "Eosinophilic granulomatosis with polyangiitis"
+                "text": "Eosinophilic granulomatosis with polyangiitis",
+                "concept": "egpa"
               }
             ],
             [
@@ -1366,7 +1431,8 @@
         },
         {
           "text": "tropical pulmonary eosinophilia",
-          "bold": true
+          "bold": true,
+          "concept": "tropical-pulmonary-eosinophilia"
         },
         {
           "text": " before asthma. It responds to diethylcarbamazine for 2 to 3 weeks, not to inhalers."
@@ -1851,6 +1917,9 @@
       ],
       "teaches": [
         "b-asd-aerd"
+      ],
+      "concepts": [
+        "aspirin-exacerbated-respiratory-disease"
       ]
     },
     {
@@ -1977,6 +2046,9 @@
       ],
       "teaches": [
         "b-asd-tests"
+      ],
+      "concepts": [
+        "asthma"
       ]
     },
     {
@@ -2104,6 +2176,9 @@
       "teaches": [
         "b-asd-tests",
         "b-asd-trial-trap"
+      ],
+      "concepts": [
+        "asthma"
       ]
     },
     {
@@ -2230,6 +2305,9 @@
       ],
       "teaches": [
         "b-asd-feno"
+      ],
+      "concepts": [
+        "feno"
       ]
     },
     {

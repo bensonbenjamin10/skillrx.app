@@ -40,7 +40,8 @@
     },
     "guidelines": [
       "American Thyroid Association guidelines for the treatment of hypothyroidism, 2014",
-      "WHO/UNICEF/ICCIDD: assessment of iodine deficiency disorders, 3rd edition, 2007", "US FDA safety communication: biotin interference with laboratory tests, 2017 (updated 2019)",
+      "WHO/UNICEF/ICCIDD: assessment of iodine deficiency disorders, 3rd edition, 2007",
+      "US FDA safety communication: biotin interference with laboratory tests, 2017 (updated 2019)",
       "National Iodine Deficiency Disorders Control Programme (NIDDCP), MoHFW India"
     ]
   },
@@ -51,6 +52,48 @@
   "warmup": [
     "q-tt-central",
     "q-tt-biotin"
+  ],
+  "concepts": [
+    {
+      "slug": "non-thyroidal-illness",
+      "name": "Non-thyroidal illness (sick euthyroid)",
+      "definition": [
+        {
+          "text": "Thyroid test changes in acute illness without thyroid disease: T3 falls first, and TSH is normal or low. Do not give thyroid hormone; retest 6 weeks after recovery."
+        }
+      ],
+      "block": "b-tt-nti"
+    },
+    {
+      "slug": "wolff-chaikoff-effect",
+      "name": "Wolff-Chaikoff effect",
+      "definition": [
+        {
+          "text": "A sudden iodine load (contrast, amiodarone, povidone-iodine) switches thyroid hormone synthesis off for a few days. A gland damaged by Hashimoto thyroiditis may not escape and becomes hypothyroid."
+        }
+      ],
+      "block": "b-tt-iodine"
+    },
+    {
+      "slug": "jod-basedow-effect",
+      "name": "Jod-Basedow effect",
+      "definition": [
+        {
+          "text": "Thyrotoxicosis set off by an iodine load in a gland with autonomous nodules or a goitre grown under iodine deficiency. Contrast and amiodarone are typical sources."
+        }
+      ],
+      "block": "b-tt-iodine"
+    },
+    {
+      "slug": "biotin-interference",
+      "name": "Biotin interference",
+      "definition": [
+        {
+          "text": "High-dose biotin makes many immunoassays read a low TSH with high free T4, free T3 and TRAb, a fake Graves pattern. Stop it for at least 2 days before repeating."
+        }
+      ],
+      "block": "b-tt-biotin"
+    }
   ],
   "blocks": [
     {
@@ -108,7 +151,21 @@
           "bold": true
         },
         {
-          "text": "; a gland damaged by Hashimoto thyroiditis may fail to escape, giving hypothyroidism. A gland with autonomous nodules or a goitre grown under iodine deficiency may instead make too much, the "
+          "text": "; a gland damaged by "
+        },
+        {
+          "text": "Hashimoto thyroiditis",
+          "concept": "hashimoto-thyroiditis"
+        },
+        {
+          "text": " may fail to escape, giving "
+        },
+        {
+          "text": "hypothyroidism",
+          "concept": "hypothyroidism"
+        },
+        {
+          "text": ". A gland with autonomous nodules or a goitre grown under iodine deficiency may instead make too much, the "
         },
         {
           "text": "Jod-Basedow effect",
@@ -234,7 +291,14 @@
           "bold": true
         },
         {
-          "text": "; the first trimester, when hCG stimulates the TSH receptor and lowers TSH; and acute illness. In a patient on levothyroxine for central hypothyroidism, dose by free T4 alone, because TSH is useless there."
+          "text": "; the first trimester, when hCG stimulates the TSH receptor and lowers TSH; and acute illness. In a patient on levothyroxine for "
+        },
+        {
+          "text": "central hypothyroidism",
+          "concept": "central-hypothyroidism"
+        },
+        {
+          "text": ", dose by free T4 alone, because TSH is useless there."
         }
       ]
     },
@@ -255,14 +319,28 @@
           "bold": true
         },
         {
-          "text": " show autoimmune thyroiditis and predict progression in subclinical hypothyroidism. "
+          "text": " show autoimmune thyroiditis and predict progression in "
+        },
+        {
+          "text": "subclinical hypothyroidism",
+          "concept": "subclinical-hypothyroidism"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "TSH-receptor antibodies (TRAb)",
           "bold": true
         },
         {
-          "text": " diagnose Graves disease and, in pregnancy, predict fetal and neonatal thyrotoxicosis. "
+          "text": " diagnose "
+        },
+        {
+          "text": "Graves disease",
+          "concept": "graves-disease"
+        },
+        {
+          "text": " and, in pregnancy, predict fetal and neonatal thyrotoxicosis. "
         },
         {
           "text": "Radioiodine or technetium uptake",
@@ -328,7 +406,14 @@
       "title": "Where people go wrong: biotin that looks like Graves disease",
       "content": [
         {
-          "text": "A woman taking a 10 mg 'hair, skin and nails' biotin supplement has a TSH below range, a high free T4 and free T3 and a positive TRAb. She is started on carbimazole. "
+          "text": "A woman taking a 10 mg 'hair, skin and nails' biotin supplement has a TSH below range, a high free T4 and free T3 and a positive TRAb. She is started on "
+        },
+        {
+          "text": "carbimazole",
+          "concept": "antithyroid-drugs"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Many immunoassays use streptavidin-biotin capture: excess biotin makes sandwich assays (TSH) read low and competitive assays (free T4, free T3, TRAb) read high, a perfect fake Graves pattern.",
@@ -390,10 +475,18 @@
         },
         {
           "text": "Lithium",
-          "bold": true
+          "bold": true,
+          "concept": "lithium"
         },
         {
-          "text": " causes goitre and hypothyroidism. Phenytoin and carbamazepine lower measured free T4 on some assays. Iron, calcium, PPIs and soy reduce levothyroxine absorption."
+          "text": " causes goitre and hypothyroidism. "
+        },
+        {
+          "text": "Phenytoin",
+          "concept": "phenytoin"
+        },
+        {
+          "text": " and carbamazepine lower measured free T4 on some assays. Iron, calcium, PPIs and soy reduce levothyroxine absorption."
         }
       ]
     },
@@ -701,6 +794,9 @@
       ],
       "teaches": [
         "b-tt-nti"
+      ],
+      "concepts": [
+        "non-thyroidal-illness"
       ]
     },
     {
@@ -755,6 +851,10 @@
       "teaches": [
         "b-tt-drugs",
         "b-tt-iodine"
+      ],
+      "concepts": [
+        "wolff-chaikoff-effect",
+        "jod-basedow-effect"
       ]
     }
   ],

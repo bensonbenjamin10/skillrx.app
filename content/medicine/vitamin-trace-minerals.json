@@ -54,6 +54,48 @@
     "q-vit-wernicke",
     "q-vit-scurvy"
   ],
+  "concepts": [
+    {
+      "slug": "beriberi",
+      "name": "Beriberi (thiamine deficiency)",
+      "definition": [
+        {
+          "text": "Lack of vitamin B1; stores last only 2 to 3 weeks. Dry: symmetrical neuropathy, legs first. Wet: high-output heart failure. Shoshin: shock and lactic acidosis that reverse within hours of IV thiamine."
+        }
+      ],
+      "block": "b-vit-thiamine"
+    },
+    {
+      "slug": "pellagra",
+      "name": "Pellagra",
+      "definition": [
+        {
+          "text": "Niacin deficiency: dermatitis, diarrhoea and dementia. The rash is dark, scaly and symmetrical on sun-exposed skin, with a Casal necklace around the neck and a gauntlet on hands and forearms."
+        }
+      ],
+      "block": "b-vit-niacin"
+    },
+    {
+      "slug": "scurvy",
+      "name": "Scurvy",
+      "definition": [
+        {
+          "text": "Vitamin C deficiency in people who eat no fruit or vegetables. Look for perifollicular haemorrhages and corkscrew hairs on the legs, bruising, swollen bleeding gums and poor wound healing."
+        }
+      ],
+      "block": "b-vit-c"
+    },
+    {
+      "slug": "copper-deficiency",
+      "name": "Copper deficiency",
+      "definition": [
+        {
+          "text": "Causes anaemia, neutropenia and a myeloneuropathy like subacute combined degeneration with a normal B12. Think of it after bariatric surgery, long parenteral nutrition or too much zinc."
+        }
+      ],
+      "block": "b-vit-copper"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -150,7 +192,8 @@
         },
         {
           "text": "Korsakoff syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "korsakoff-syndrome"
         },
         {
           "text": ": lasting anterograde amnesia with confabulation (Alcohol use disorder: screening, withdrawal, Wernicke and relapse prevention covers the alcohol side)."
@@ -224,11 +267,33 @@
         },
         {
           "id": "i-carcinoid",
-          "text": "**Carcinoid syndrome**: the tumour diverts tryptophan to serotonin."
+          "text": [
+            {
+              "text": "**"
+            },
+            {
+              "text": "Carcinoid syndrome",
+              "concept": "carcinoid-syndrome"
+            },
+            {
+              "text": "**: the tumour diverts tryptophan to serotonin."
+            }
+          ]
         },
         {
           "id": "i-hartnup",
-          "text": "**Hartnup disease**: a defect of the neutral amino acid transporter (SLC6A19) loses tryptophan in the urine."
+          "text": [
+            {
+              "text": "**"
+            },
+            {
+              "text": "Hartnup disease",
+              "concept": "hartnup-disorder"
+            },
+            {
+              "text": "**: a defect of the neutral amino acid transporter (SLC6A19) loses tryptophan in the urine."
+            }
+          ]
         }
       ]
     },
@@ -559,7 +624,14 @@
           "bold": true
         },
         {
-          "text": ". Isotretinoin and acitretin are "
+          "text": ". "
+        },
+        {
+          "text": "Isotretinoin",
+          "concept": "isotretinoin"
+        },
+        {
+          "text": " and acitretin are "
         },
         {
           "text": "teratogens",
@@ -707,7 +779,12 @@
           "text": "Weekly sachets and 600,000 IU injections are cheap and freely sold, and repeated courses without a level cause "
         },
         {
-          "text": "vitamin D toxicity: hypercalcaemia",
+          "text": "vitamin D toxicity",
+          "bold": true,
+          "concept": "vitamin-d-toxicity"
+        },
+        {
+          "text": ": hypercalcaemia",
           "bold": true
         },
         {
@@ -827,7 +904,14 @@
           "bold": true
         },
         {
-          "text": " deficiency is rare and needs years of fat malabsorption (cholestasis, cystic fibrosis, short bowel, abetalipoproteinaemia) or a genetic defect of its transfer protein: a "
+          "text": " deficiency is rare and needs years of fat malabsorption (cholestasis, cystic fibrosis, short bowel, "
+        },
+        {
+          "text": "abetalipoproteinaemia",
+          "concept": "abetalipoproteinaemia"
+        },
+        {
+          "text": ") or a genetic defect of its transfer protein: a "
         },
         {
           "text": "spinocerebellar ataxia",
@@ -844,8 +928,13 @@
           "text": " is needed to carboxylate factors II, VII, IX and X and proteins C and S. Deficiency comes with fat malabsorption, long antibiotic courses with poor intake, warfarin and in the newborn ("
         },
         {
-          "text": "1 mg IM at birth prevents vitamin K deficiency bleeding",
+          "text": "1 mg IM at birth prevents ",
           "bold": true
+        },
+        {
+          "text": "vitamin K deficiency bleeding",
+          "bold": true,
+          "concept": "vitamin-k-deficiency-bleeding"
         },
         {
           "text": "). A long prothrombin time that "
@@ -1062,7 +1151,8 @@
         },
         {
           "text": "Wolff-Chaikoff effect",
-          "bold": true
+          "bold": true,
+          "concept": "wolff-chaikoff-effect"
         },
         {
           "text": " (hypothyroidism after large loads such as amiodarone or contrast)."
@@ -1348,6 +1438,9 @@
       "teaches": [
         "b-vit-thiamine",
         "b-vit-glucose-trap"
+      ],
+      "concepts": [
+        "beriberi"
       ]
     },
     {
@@ -1403,6 +1496,9 @@
       "teaches": [
         "b-vit-niacin",
         "b-vit-niacin-causes"
+      ],
+      "concepts": [
+        "pellagra"
       ]
     },
     {
@@ -1676,6 +1772,9 @@
       ],
       "teaches": [
         "b-vit-c"
+      ],
+      "concepts": [
+        "scurvy"
       ]
     },
     {
@@ -1784,6 +1883,9 @@
       ],
       "teaches": [
         "b-vit-copper"
+      ],
+      "concepts": [
+        "copper-deficiency"
       ]
     },
     {

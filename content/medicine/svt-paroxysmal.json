@@ -52,6 +52,48 @@
     "q-svp-ortho",
     "q-svp-preaf"
   ],
+  "concepts": [
+    {
+      "slug": "avnrt",
+      "name": "AV nodal re-entrant tachycardia (AVNRT)",
+      "definition": [
+        {
+          "text": "Commonest regular paroxysmal SVT in adults, with a circuit through two AV nodal pathways. The P wave is buried in the QRS or seen as a pseudo r' in V1; the heart is usually normal."
+        }
+      ],
+      "block": "b-svp-avnrt-types"
+    },
+    {
+      "slug": "wolff-parkinson-white",
+      "name": "Wolff-Parkinson-White syndrome",
+      "definition": [
+        {
+          "text": "Accessory pathway that bypasses the AV node: a short PR (under 120 ms), a delta wave and a wide QRS. A pathway that conducts only backwards leaves the resting ECG normal."
+        }
+      ],
+      "block": "b-svp-ap"
+    },
+    {
+      "slug": "pre-excited-af",
+      "name": "Pre-excited atrial fibrillation",
+      "definition": [
+        {
+          "text": "AF conducted down an accessory pathway. Do not block the AV node: no adenosine, verapamil, diltiazem, beta-blocker, digoxin or IV amiodarone. Cardiovert if unstable, then ablate the pathway."
+        }
+      ],
+      "block": "b-svp-preaf-rx"
+    },
+    {
+      "slug": "avrt",
+      "name": "AV re-entrant tachycardia (AVRT)",
+      "definition": [
+        {
+          "text": "Tachycardia using an accessory pathway. Orthodromic (90 to 95%) goes down the AV node with a narrow QRS; antidromic (about 5%) goes down the pathway, is wide and looks like VT."
+        }
+      ],
+      "block": "b-svp-avrt-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,10 +169,26 @@
           "bold": true
         },
         {
-          "text": " (fast-slow, and slow-slow) give a long or intermediate RP and can mimic an atrial tachycardia. AVNRT is the "
+          "text": " (fast-slow, and slow-slow) give a long or intermediate RP and can mimic an "
         },
         {
-          "text": "commonest regular paroxysmal SVT in adults",
+          "text": "atrial tachycardia",
+          "concept": "focal-atrial-tachycardia"
+        },
+        {
+          "text": ". AVNRT is the "
+        },
+        {
+          "text": "commonest regular paroxysmal ",
+          "bold": true
+        },
+        {
+          "text": "SVT",
+          "bold": true,
+          "concept": "supraventricular-tachycardia"
+        },
+        {
+          "text": " in adults",
           "bold": true
         },
         {
@@ -166,7 +224,14 @@
       "id": "b-svp-avnrt-ablate",
       "content": [
         {
-          "text": "Acute treatment follows the narrow-complex approach (see svt-approach): vagal manoeuvre, adenosine, then verapamil, diltiazem or a beta-blocker, with cardioversion for instability. For recurrent episodes, "
+          "text": "Acute treatment follows the narrow-complex approach (see svt-approach): "
+        },
+        {
+          "text": "vagal manoeuvre",
+          "concept": "modified-valsalva"
+        },
+        {
+          "text": ", adenosine, then verapamil, diltiazem or a beta-blocker, with cardioversion for instability. For recurrent episodes, "
         },
         {
           "text": "slow-pathway ablation",
@@ -323,10 +388,18 @@
         },
         {
           "text": "Ebstein's anomaly",
-          "bold": true
+          "bold": true,
+          "concept": "ebstein-anomaly"
         },
         {
-          "text": " (right-sided, often multiple pathways) and hypertrophic cardiomyopathy with a "
+          "text": " (right-sided, often multiple pathways) and "
+        },
+        {
+          "text": "hypertrophic cardiomyopathy",
+          "concept": "hypertrophic-cardiomyopathy"
+        },
+        {
+          "text": " with a "
         },
         {
           "text": "PRKAG2",
@@ -392,7 +465,8 @@
         },
         {
           "text": "tachycardia-induced cardiomyopathy",
-          "bold": true
+          "bold": true,
+          "concept": "tachycardia-induced-cardiomyopathy"
         },
         {
           "text": ", mainly in children and young adults, which recovers after ablation."
@@ -424,7 +498,16 @@
           "text": "When AF starts in a patient with a forward-conducting pathway, the AV node no longer protects the ventricles. Impulses race down the pathway, giving a "
         },
         {
-          "text": "fast (often over 250), irregularly irregular, broad-complex tachycardia whose QRS shape changes from beat to beat",
+          "text": "fast (often over 250), irregularly irregular, ",
+          "bold": true
+        },
+        {
+          "text": "broad-complex tachycardia",
+          "bold": true,
+          "concept": "wide-complex-tachycardia"
+        },
+        {
+          "text": " whose QRS shape changes from beat to beat",
           "bold": true
         },
         {
@@ -646,7 +729,12 @@
           "text": ", ESC 2019 recommends an "
         },
         {
-          "text": "EP study for people in high-risk jobs (pilots, professional drivers) and competitive athletes",
+          "text": "EP study",
+          "bold": true,
+          "concept": "electrophysiology-study"
+        },
+        {
+          "text": " for people in high-risk jobs (pilots, professional drivers) and competitive athletes",
           "bold": true
         },
         {
@@ -863,6 +951,9 @@
       "teaches": [
         "b-svp-dual",
         "b-svp-avnrt-types"
+      ],
+      "concepts": [
+        "avnrt"
       ]
     },
     {
@@ -977,6 +1068,9 @@
       ],
       "teaches": [
         "b-svp-avrt-table"
+      ],
+      "concepts": [
+        "avrt"
       ]
     },
     {
@@ -1092,6 +1186,9 @@
       "teaches": [
         "b-svp-preaf",
         "b-svp-preaf-rx"
+      ],
+      "concepts": [
+        "pre-excited-af"
       ]
     },
     {

@@ -52,6 +52,48 @@
     "q-osd-define",
     "q-osd-frax"
   ],
+  "concepts": [
+    {
+      "slug": "osteoporosis",
+      "name": "Osteoporosis",
+      "definition": [
+        {
+          "text": "Low bone mass and damaged structure, silent until a bone breaks. Diagnosed by a DXA T-score of -2.5 or lower, or by a fragility fracture of the hip or spine whatever the T-score."
+        }
+      ],
+      "block": "b-osd-define"
+    },
+    {
+      "slug": "dxa-t-score",
+      "name": "DXA and T-score",
+      "definition": [
+        {
+          "text": "DXA measures bone density. The T-score compares with a young adult: use it after the menopause and in men from 50. Under 50 or before the menopause use the Z-score, matched for age and sex."
+        }
+      ],
+      "block": "b-osd-dxa"
+    },
+    {
+      "slug": "frax",
+      "name": "FRAX",
+      "definition": [
+        {
+          "text": "Gives the 10-year probability of a hip or major osteoporotic fracture. It misses glucocorticoid dose, number and recency of fractures, falls and spine density. Meant for untreated people."
+        }
+      ],
+      "block": "b-osd-frax"
+    },
+    {
+      "slug": "fragility-fracture",
+      "name": "Fragility fracture",
+      "definition": [
+        {
+          "text": "A fracture from a fall from standing height or less, or with no trauma. One of the hip or spine means osteoporosis whatever the T-score."
+        }
+      ],
+      "block": "b-osd-define"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -153,7 +195,11 @@
             ],
             [
               {
-                "text": "Denosumab (antibody to RANKL)"
+                "text": "Denosumab",
+                "concept": "denosumab"
+              },
+              {
+                "text": " (antibody to RANKL)"
               }
             ]
           ]
@@ -193,7 +239,11 @@
             ],
             [
               {
-                "text": "Teriparatide, abaloparatide (daily injection)"
+                "text": "Teriparatide",
+                "concept": "teriparatide"
+              },
+              {
+                "text": ", abaloparatide (daily injection)"
               }
             ]
           ]
@@ -233,7 +283,11 @@
             ],
             [
               {
-                "text": "Menopausal hormone therapy, raloxifene (SERM)"
+                "text": "Menopausal hormone therapy",
+                "concept": "menopausal-hormone-therapy"
+              },
+              {
+                "text": ", raloxifene (SERM)"
               }
             ]
           ]
@@ -426,7 +480,14 @@
             ],
             [
               {
-                "text": "Multiple myeloma, MGUS, systemic mastocytosis, thalassaemia"
+                "text": "Multiple myeloma, "
+              },
+              {
+                "text": "MGUS",
+                "concept": "mgus"
+              },
+              {
+                "text": ", systemic mastocytosis, thalassaemia"
               }
             ]
           ]
@@ -508,7 +569,14 @@
               "bold": true
             },
             {
-              "text": " serum protein electrophoresis with free light chains (myeloma), tissue transglutaminase IgA (coeliac), PTH, 24-hour urine calcium, overnight dexamethasone suppression test, serum tryptase."
+              "text": " serum protein electrophoresis with free light chains (myeloma), tissue transglutaminase IgA (coeliac), PTH, 24-hour urine calcium, overnight "
+            },
+            {
+              "text": "dexamethasone suppression test",
+              "concept": "dexamethasone-suppression-test"
+            },
+            {
+              "text": ", serum tryptase."
             }
           ]
         }
@@ -527,7 +595,14 @@
           "bold": true
         },
         {
-          "text": ". A Z-score of -2.0 or below is 'below the expected range for age' and is not, on its own, osteoporosis. The job is to find the cause: coeliac disease, anorexia, hypogonadism, glucocorticoids, hyperthyroidism, myeloma, osteogenesis imperfecta. A bisphosphonate in such a patient, without a cause found, is rarely the answer."
+          "text": ". A Z-score of -2.0 or below is 'below the expected range for age' and is not, on its own, osteoporosis. The job is to find the cause: coeliac disease, anorexia, hypogonadism, glucocorticoids, hyperthyroidism, myeloma, "
+        },
+        {
+          "text": "osteogenesis imperfecta",
+          "concept": "osteogenesis-imperfecta"
+        },
+        {
+          "text": ". A bisphosphonate in such a patient, without a cause found, is rarely the answer."
         }
       ]
     },
@@ -729,7 +804,14 @@
               "bold": true
             },
             {
-              "text": ": glucocorticoids, aromatase inhibitors, androgen deprivation, rheumatoid arthritis."
+              "text": ": glucocorticoids, "
+            },
+            {
+              "text": "aromatase inhibitors",
+              "concept": "aromatase-inhibitors"
+            },
+            {
+              "text": ", androgen deprivation, rheumatoid arthritis."
             }
           ]
         },
@@ -1025,7 +1107,14 @@
             ],
             [
               {
-                "text": "Antiresorptive: alendronate, risedronate, zoledronic acid or denosumab"
+                "text": "Antiresorptive: alendronate, risedronate, "
+              },
+              {
+                "text": "zoledronic acid",
+                "concept": "zoledronic-acid"
+              },
+              {
+                "text": " or denosumab"
               }
             ]
           ]
@@ -1286,6 +1375,10 @@
       ],
       "teaches": [
         "b-osd-define"
+      ],
+      "concepts": [
+        "osteoporosis",
+        "fragility-fracture"
       ]
     },
     {
@@ -1398,6 +1491,9 @@
       "teaches": [
         "b-osd-dxa",
         "b-osd-young-trap"
+      ],
+      "concepts": [
+        "dxa-t-score"
       ]
     },
     {
@@ -1453,6 +1549,9 @@
       "teaches": [
         "b-osd-spine-trap",
         "b-osd-dxa"
+      ],
+      "concepts": [
+        "dxa-t-score"
       ]
     },
     {
@@ -1508,6 +1607,9 @@
       "teaches": [
         "b-osd-thresholds",
         "b-osd-frax"
+      ],
+      "concepts": [
+        "frax"
       ]
     },
     {

@@ -52,6 +52,48 @@
     "q-pro-5ari",
     "q-pro-risk"
   ],
+  "concepts": [
+    {
+      "slug": "benign-prostatic-hyperplasia",
+      "name": "Benign prostatic hyperplasia",
+      "definition": [
+        {
+          "text": "Prostate growth in the transition zone that blocks the outlet. Alpha-blockers work in days and come first; 5-alpha-reductase inhibitors shrink enlarged glands over 6 to 12 months and halve the PSA."
+        }
+      ],
+      "block": "b-pro-bph-drugs"
+    },
+    {
+      "slug": "psa",
+      "name": "Prostate-specific antigen (PSA)",
+      "definition": [
+        {
+          "text": "Specific to the prostate, not to cancer: BPH, prostatitis, retention and catheters raise it. Above about 4 ng/mL roughly a quarter have cancer. After a urinary infection, recheck at 6 to 8 weeks."
+        }
+      ],
+      "block": "b-pro-psa"
+    },
+    {
+      "slug": "prostate-cancer",
+      "name": "Prostate cancer",
+      "definition": [
+        {
+          "text": "Almost all are acinar adenocarcinomas, scored by Gleason pattern and reported as grade groups 1 to 5. Grade group 1 almost never spreads; grade group 2 and above is clinically significant."
+        }
+      ],
+      "block": "b-pro-grade"
+    },
+    {
+      "slug": "androgen-deprivation-therapy",
+      "name": "Androgen deprivation therapy",
+      "definition": [
+        {
+          "text": "Base treatment for advanced prostate cancer: orchidectomy, GnRH agonist or antagonist. An agonist makes testosterone surge for 1 to 2 weeks (flare), which can worsen bone pain or cord compression."
+        }
+      ],
+      "block": "b-pro-adt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +165,14 @@
           "bold": true
         },
         {
-          "text": ": frequency, urgency, nocturia, urge incontinence. Assess with the "
+          "text": ": frequency, urgency, nocturia, "
+        },
+        {
+          "text": "urge incontinence",
+          "concept": "urge-incontinence"
+        },
+        {
+          "text": ". Assess with the "
         },
         {
           "text": "International Prostate Symptom Score",
@@ -209,7 +258,16 @@
           "text": "Surgery is for symptoms that drugs do not control, and for complications: "
         },
         {
-          "text": "refractory urinary retention, recurrent UTI, bladder stones, recurrent haematuria from the prostate, and kidney damage from obstruction",
+          "text": "refractory urinary retention, ",
+          "bold": true
+        },
+        {
+          "text": "recurrent UTI",
+          "bold": true,
+          "concept": "recurrent-uti"
+        },
+        {
+          "text": ", bladder stones, recurrent haematuria from the prostate, and kidney damage from obstruction",
           "bold": true
         },
         {
@@ -263,7 +321,14 @@
           "bold": true
         },
         {
-          "text": ": BPH, prostatitis, urinary retention, catheterisation and recent ejaculation all raise it, and 5-ARIs halve it. No level rules cancer out, and higher values make it likelier: above about 4 ng/mL roughly a quarter of men have cancer on biopsy, and above 10 more than half. "
+          "text": ": BPH, "
+        },
+        {
+          "text": "prostatitis",
+          "concept": "prostatitis"
+        },
+        {
+          "text": ", urinary retention, catheterisation and recent ejaculation all raise it, and 5-ARIs halve it. No level rules cancer out, and higher values make it likelier: above about 4 ng/mL roughly a quarter of men have cancer on biopsy, and above 10 more than half. "
         },
         {
           "text": "PSA density",
@@ -286,7 +351,14 @@
           "bold": true
         },
         {
-          "text": " found screening cut prostate cancer deaths by about a fifth, at the cost of overdiagnosis; PLCO in the USA showed no clear benefit, with heavy testing in its control arm. So guidelines ask for "
+          "text": " found screening cut prostate cancer deaths by about a fifth, at the cost of "
+        },
+        {
+          "text": "overdiagnosis",
+          "concept": "overdiagnosis"
+        },
+        {
+          "text": "; PLCO in the USA showed no clear benefit, with heavy testing in its control arm. So guidelines ask for "
         },
         {
           "text": "an informed, shared decision",
@@ -477,7 +549,14 @@
           "bold": true
         },
         {
-          "text": ": NP-NCD screens for oral, breast and cervical cancer only. Hospital series show that many Indian men present with locally advanced or metastatic disease, often with bone pain or retention, which is why a DRE and PSA in an older man with LUTS or back pain matters."
+          "text": ": "
+        },
+        {
+          "text": "NP-NCD",
+          "concept": "np-ncd"
+        },
+        {
+          "text": " screens for oral, breast and cervical cancer only. Hospital series show that many Indian men present with locally advanced or metastatic disease, often with bone pain or retention, which is why a DRE and PSA in an older man with LUTS or back pain matters."
         }
       ],
       "sources": [
@@ -619,7 +698,14 @@
           "bold": true
         },
         {
-          "text": " is more accurate than CT plus bone scan (proPSMA trial) and is replacing them where available. Bone metastases are typically "
+          "text": " is more accurate than CT plus bone scan (proPSMA trial) and is replacing them where available. "
+        },
+        {
+          "text": "Bone metastases",
+          "concept": "bone-metastases"
+        },
+        {
+          "text": " are typically "
         },
         {
           "text": "sclerotic (osteoblastic)",
@@ -1024,7 +1110,8 @@
         },
         {
           "text": "PARP inhibitors",
-          "bold": true
+          "bold": true,
+          "concept": "parp-inhibitors"
         },
         {
           "text": " (olaparib) for BRCA or other repair gene mutations, "
@@ -1103,8 +1190,13 @@
           "text": "New back pain in an older man is often put down to arthritis. With "
         },
         {
-          "text": "prostate cancer, back pain plus weak legs, sensory level or urinary retention is metastatic spinal cord compression",
+          "text": "prostate cancer, back pain plus weak legs, sensory level or urinary retention is ",
           "bold": true
+        },
+        {
+          "text": "metastatic spinal cord compression",
+          "bold": true,
+          "concept": "metastatic-spinal-cord-compression"
         },
         {
           "text": " until an MRI of the whole spine says otherwise. Give dexamethasone, get an MRI the same day, and arrange radiotherapy or surgery. If ADT has not been started, start an antagonist or do an orchidectomy, not an agonist alone."
@@ -1306,6 +1398,9 @@
       ],
       "teaches": [
         "b-pro-bph-drugs"
+      ],
+      "concepts": [
+        "benign-prostatic-hyperplasia"
       ]
     },
     {
@@ -1420,6 +1515,9 @@
       "teaches": [
         "b-pro-5ari-trap",
         "b-pro-psa"
+      ],
+      "concepts": [
+        "psa"
       ]
     },
     {
@@ -1530,6 +1628,9 @@
       "teaches": [
         "b-pro-grade",
         "b-pro-risk"
+      ],
+      "concepts": [
+        "prostate-cancer"
       ]
     },
     {
@@ -1641,6 +1742,9 @@
       ],
       "teaches": [
         "b-pro-adt"
+      ],
+      "concepts": [
+        "androgen-deprivation-therapy"
       ]
     },
     {

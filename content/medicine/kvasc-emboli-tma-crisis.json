@@ -54,6 +54,28 @@
     "q-kvasc-chol",
     "q-kvasc-ttp"
   ],
+  "concepts": [
+    {
+      "slug": "thrombotic-microangiopathy",
+      "name": "Thrombotic microangiopathy (TMA)",
+      "definition": [
+        {
+          "text": "Small-vessel injury with platelet clots: schistocytes, low platelets and organ injury, with normal clotting times. Send ADAMTS13 before giving plasma; activity under 10% means TTP."
+        }
+      ],
+      "block": "b-kvasc-tma"
+    },
+    {
+      "slug": "cholesterol-emboli",
+      "name": "Cholesterol emboli (atheroembolic disease)",
+      "definition": [
+        {
+          "text": "Crystals shed from an aortic plaque after angiography or aortic surgery. The kidney fails in steps over days to weeks, with blue toes, good foot pulses, livedo and eosinophilia. Care is supportive."
+        }
+      ],
+      "block": "b-kvasc-chol"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -78,7 +100,21 @@
           "bold": true
         },
         {
-          "text": " (atrial fibrillation, LV thrombus, endocarditis); others from a clot in the artery itself (dissection, fibromuscular dysplasia, trauma, a clotting disorder). It is missed because it looks like a stone or pyelonephritis: "
+          "text": " (atrial fibrillation, "
+        },
+        {
+          "text": "LV thrombus",
+          "concept": "lv-thrombus"
+        },
+        {
+          "text": ", endocarditis); others from a clot in the artery itself (dissection, "
+        },
+        {
+          "text": "fibromuscular dysplasia",
+          "concept": "fibromuscular-dysplasia"
+        },
+        {
+          "text": ", trauma, a clotting disorder). It is missed because it looks like a stone or pyelonephritis: "
         },
         {
           "text": "sudden flank or abdominal pain, haematuria, sometimes fever",
@@ -154,7 +190,14 @@
           "bold": true
         },
         {
-          "text": ", eosinophils in the urine and low complement. A skin or kidney biopsy shows empty "
+          "text": ", eosinophils in the urine and low complement. A skin or "
+        },
+        {
+          "text": "kidney biopsy",
+          "concept": "kidney-biopsy"
+        },
+        {
+          "text": " shows empty "
         },
         {
           "text": "needle-shaped clefts",
@@ -228,10 +271,18 @@
         },
         {
           "text": "microangiopathic haemolysis",
-          "bold": true
+          "bold": true,
+          "concept": "microangiopathic-haemolytic-anaemia"
         },
         {
-          "text": " (schistocytes on the smear, high LDH, low haptoglobin, negative Coombs), "
+          "text": " ("
+        },
+        {
+          "text": "schistocytes",
+          "concept": "schistocytes"
+        },
+        {
+          "text": " on the smear, high LDH, low haptoglobin, negative Coombs), "
         },
         {
           "text": "low platelets",
@@ -306,7 +357,18 @@
           "id": "r4",
           "cells": [
             "Secondary TMA",
-            "Malignant hypertension, scleroderma crisis, pregnancy (HELLP), drugs (gemcitabine, calcineurin inhibitors, VEGF inhibitors, quinine), cancer, transplant",
+            [
+              {
+                "text": "Malignant hypertension, scleroderma crisis, pregnancy ("
+              },
+              {
+                "text": "HELLP",
+                "concept": "hellp-syndrome"
+              },
+              {
+                "text": "), drugs (gemcitabine, calcineurin inhibitors, VEGF inhibitors, quinine), cancer, transplant"
+              }
+            ],
             "Varies",
             "Treat the cause"
           ]
@@ -414,7 +476,8 @@
       "content": [
         {
           "text": "Scleroderma renal crisis",
-          "bold": true
+          "bold": true,
+          "concept": "scleroderma-renal-crisis"
         },
         {
           "text": " strikes early in "
@@ -479,7 +542,8 @@
       "content": [
         {
           "text": "Malignant hypertension",
-          "bold": true
+          "bold": true,
+          "concept": "malignant-hypertension"
         },
         {
           "text": " is very high blood pressure (often over 200/120 mmHg) with acute organ damage: "
@@ -612,6 +676,9 @@
       ],
       "teaches": [
         "b-kvasc-chol"
+      ],
+      "concepts": [
+        "cholesterol-emboli"
       ]
     },
     {
@@ -720,6 +787,9 @@
       ],
       "teaches": [
         "b-kvasc-tma"
+      ],
+      "concepts": [
+        "thrombotic-microangiopathy"
       ]
     },
     {

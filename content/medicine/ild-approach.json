@@ -57,6 +57,38 @@
     "q-ilda-pattern",
     "q-ilda-hp"
   ],
+  "concepts": [
+    {
+      "slug": "interstitial-lung-disease",
+      "name": "Interstitial lung disease (ILD)",
+      "definition": [
+        {
+          "text": "Family of over 200 disorders that injure the lung between the air spaces. Shared picture: exertional breathlessness, dry cough, fine bibasal crackles, restriction, low DLCO and diffuse shadows."
+        }
+      ],
+      "block": "b-ilda-intro"
+    },
+    {
+      "slug": "hypersensitivity-pneumonitis",
+      "name": "Hypersensitivity pneumonitis",
+      "definition": [
+        {
+          "text": "Immune reaction of the lung to an inhaled antigen such as birds or mould. Three legs: an identified exposure, typical HRCT (centrilobular nodules, air trapping) and BAL lymphocytosis."
+        }
+      ],
+      "block": "b-ilda-hp-dx"
+    },
+    {
+      "slug": "nsip",
+      "name": "Non-specific interstitial pneumonia (NSIP)",
+      "definition": [
+        {
+          "text": "ILD pattern with basal, symmetric ground glass and fine reticulation, often sparing the lung right under the pleura, and little honeycombing. Think of systemic sclerosis, myositis or drugs."
+        }
+      ],
+      "block": "b-ilda-patterns"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -161,7 +193,14 @@
           "bold": true
         },
         {
-          "text": " (IPF is a disease of men over 60; LAM of women of childbearing age), "
+          "text": " ("
+        },
+        {
+          "text": "IPF",
+          "concept": "idiopathic-pulmonary-fibrosis"
+        },
+        {
+          "text": " is a disease of men over 60; LAM of women of childbearing age), "
         },
         {
           "text": "every exposure at home and work",
@@ -202,7 +241,14 @@
           "bold": true
         },
         {
-          "text": " Crackles are usually scant or absent in sarcoidosis and silicosis, even with a busy film."
+          "text": " Crackles are usually scant or absent in sarcoidosis and "
+        },
+        {
+          "text": "silicosis",
+          "concept": "silicosis"
+        },
+        {
+          "text": ", even with a busy film."
         }
       ]
     },
@@ -532,14 +578,28 @@
           "bold": true
         },
         {
-          "text": " look for CTD, because it changes treatment and can present in the lung first: ANA, rheumatoid factor and anti-CCP, anti-Scl-70 (topoisomerase I) and anti-centromere, anti-Ro and anti-La, CK and a "
+          "text": " look for CTD, because it changes treatment and can present in the lung first: ANA, rheumatoid factor and anti-CCP, anti-Scl-70 (topoisomerase I) and anti-centromere, "
+        },
+        {
+          "text": "anti-Ro",
+          "concept": "anti-ro"
+        },
+        {
+          "text": " and anti-La, CK and a "
         },
         {
           "text": "myositis panel",
           "bold": true
         },
         {
-          "text": " (anti-Jo-1 and the other antisynthetase antibodies, anti-MDA5), and ANCA. Serum precipitins (IgG to bird or mould antigens) show exposure, not disease."
+          "text": " (anti-Jo-1 and the other "
+        },
+        {
+          "text": "antisynthetase",
+          "concept": "antisynthetase-syndrome"
+        },
+        {
+          "text": " antibodies, anti-MDA5), and ANCA. Serum precipitins (IgG to bird or mould antigens) show exposure, not disease."
         }
       ]
     },
@@ -789,7 +849,8 @@
         },
         {
           "text": "nintedanib",
-          "bold": true
+          "bold": true,
+          "concept": "antifibrotics"
         },
         {
           "text": " is an option when fibrosis keeps progressing despite management (progressive pulmonary fibrosis), and lung transplant is considered for advanced disease. Outcome is worse when fibrosis is present at diagnosis and when the antigen cannot be found or removed."
@@ -890,7 +951,15 @@
                 "text": " most often"
               }
             ],
-            "Anti-Scl-70 (topoisomerase I) and diffuse skin disease carry the highest risk; worst in the first years. Mycophenolate first line; cyclophosphamide, tocilizumab, rituximab and nintedanib are options. Avoid high-dose steroids: they provoke scleroderma renal crisis"
+            [
+              {
+                "text": "Anti-Scl-70 (topoisomerase I) and diffuse skin disease carry the highest risk; worst in the first years. Mycophenolate first line; cyclophosphamide, tocilizumab, rituximab and nintedanib are options. Avoid high-dose steroids: they provoke "
+              },
+              {
+                "text": "scleroderma renal crisis",
+                "concept": "scleroderma-renal-crisis"
+              }
+            ]
           ]
         },
         {
@@ -906,7 +975,18 @@
                 "text": " most often (unlike other CTDs)"
               }
             ],
-            "Men, smokers, high anti-CCP. Methotrexate pneumonitis is the differential"
+            [
+              {
+                "text": "Men, smokers, high anti-CCP. "
+              },
+              {
+                "text": "Methotrexate pneumonitis",
+                "concept": "methotrexate-pneumonitis"
+              },
+              {
+                "text": " is the differential"
+              }
+            ]
           ]
         },
         {
@@ -1031,7 +1111,16 @@
           "text": " Respiratory bronchiolitis-ILD and desquamative interstitial pneumonia are a spectrum of pigmented macrophages filling the bronchioles and alveoli of smokers: centrilobular nodules and ground glass on HRCT. "
         },
         {
-          "text": "Pulmonary Langerhans cell histiocytosis (PLCH)",
+          "text": "Pulmonary ",
+          "bold": true
+        },
+        {
+          "text": "Langerhans cell histiocytosis",
+          "bold": true,
+          "concept": "langerhans-cell-histiocytosis"
+        },
+        {
+          "text": " (PLCH)",
           "bold": true
         },
         {
@@ -1401,6 +1490,9 @@
       "teaches": [
         "b-ilda-patterns",
         "b-ilda-pearl-honey"
+      ],
+      "concepts": [
+        "nsip"
       ]
     },
     {
@@ -1515,6 +1607,9 @@
       "teaches": [
         "b-ilda-hp-dx",
         "b-ilda-hp-antigens"
+      ],
+      "concepts": [
+        "hypersensitivity-pneumonitis"
       ]
     },
     {

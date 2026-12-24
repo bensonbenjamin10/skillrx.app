@@ -1,1531 +1,1588 @@
 {
- "schemaVersion": 2,
- "topic": {
-  "slug": "pd-nonmotor-care",
-  "title": "Parkinson's disease: non-motor symptoms and care across the course",
-  "book": "harrisons-21e",
-  "chapter": 435,
-  "order": 3,
-  "highYield": true,
-  "segments": [
-   {
-    "segment": "resident",
-    "minutes": 22
-   },
-   {
-    "segment": "pg",
-    "minutes": 18
-   },
-   {
-    "segment": "mbbs",
-    "minutes": 13
-   }
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pd-nonmotor-care",
+    "title": "Parkinson's disease: non-motor symptoms and care across the course",
+    "book": "harrisons-21e",
+    "chapter": 435,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Non-motor symptoms of Parkinson's",
+      "Parkinson's disease dementia",
+      "Parkinson's psychosis",
+      "Hallucinations in Parkinson's",
+      "REM sleep behaviour disorder",
+      "RBD",
+      "Orthostatic hypotension in PD",
+      "Constipation in Parkinson's",
+      "Drooling in Parkinson's",
+      "Depression in Parkinson's"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3386,
+      "to": 3399
+    },
+    "guidelines": [
+      "NICE guideline NG71: Parkinson's disease in adults, 2017",
+      "MDS evidence-based review: treatments for non-motor symptoms of PD, 2019",
+      "MDS clinical diagnostic criteria for Parkinson's disease, 2015",
+      "Consensus statement on orthostatic hypotension (AAS/EFAS), 2011"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-pdn-psychosis",
+    "q-pdn-rbd"
   ],
-  "aliases": [
-   "Non-motor symptoms of Parkinson's",
-   "Parkinson's disease dementia",
-   "Parkinson's psychosis",
-   "Hallucinations in Parkinson's",
-   "REM sleep behaviour disorder",
-   "RBD",
-   "Orthostatic hypotension in PD",
-   "Constipation in Parkinson's",
-   "Drooling in Parkinson's",
-   "Depression in Parkinson's"
+  "concepts": [
+    {
+      "slug": "parkinsons-disease-dementia",
+      "name": "Parkinson's disease dementia",
+      "definition": [
+        {
+          "text": "Dementia in established Parkinson's disease: slow thinking, poor planning, attention and visuospatial skill, with fluctuating alertness. Most patients who live 20 years with PD develop it."
+        }
+      ],
+      "block": "b-pdn-dementia"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pdn-autonomic",
+      "level": 1,
+      "text": "The hidden half of PD, and the autonomic symptoms",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-burden",
+      "content": [
+        {
+          "text": "Parkinson's disease is not only a movement disorder. "
+        },
+        {
+          "text": "Non-motor symptoms",
+          "bold": true
+        },
+        {
+          "text": " affect nearly every patient, often come before the motor signs, and in later years cause more disability, admissions and care-home placement than the tremor or slowness. Most do not respond to levodopa because they come from damage outside the dopamine system: the vagal and sympathetic nerves, the gut, the noradrenaline and serotonin nuclei of the brainstem and, later, the cortex. Patients seldom mention them unless asked, so "
+        },
+        {
+          "text": "ask about them at every review",
+          "bold": true
+        },
+        {
+          "text": " (a structured list such as the Non-Motor Symptoms Questionnaire helps)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdn-nms-table",
+      "caption": "Non-motor symptoms by system",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Symptoms"
+      ],
+      "rows": [
+        {
+          "id": "r-auto",
+          "cells": [
+            [
+              {
+                "text": "Autonomic"
+              }
+            ],
+            [
+              {
+                "text": "Postural hypotension, constipation, urinary urgency and nocturia, erectile failure, sweating attacks, drooling (from reduced swallowing, not too much saliva)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neuro",
+          "cells": [
+            [
+              {
+                "text": "Neuropsychiatric"
+              }
+            ],
+            [
+              {
+                "text": "Depression, anxiety (often in 'off' periods), apathy, hallucinations and delusions, "
+              },
+              {
+                "text": "impulse control disorders",
+                "concept": "impulse-control-disorders"
+              },
+              {
+                "text": ", mild cognitive impairment and dementia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sleep",
+          "cells": [
+            [
+              {
+                "text": "Sleep"
+              }
+            ],
+            [
+              {
+                "text": "REM sleep behaviour disorder, insomnia and night-time immobility, daytime sleepiness, restless legs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sens",
+          "cells": [
+            [
+              {
+                "text": "Sensory and other"
+              }
+            ],
+            [
+              {
+                "text": "Loss of smell, pain (cramps, dystonia, central pain), fatigue, weight loss, seborrhoea, blurred vision"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-oh",
+      "content": [
+        {
+          "text": "Orthostatic hypotension",
+          "bold": true
+        },
+        {
+          "text": " is a fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing. In PD it comes from sympathetic denervation of the heart and vessels, made worse by levodopa, agonists, antihypertensives, diuretics, alpha-blockers for the prostate, dehydration, heat and large carbohydrate meals. Patients describe light-headedness, a 'coat-hanger' ache across the shoulders, fatigue or falls on standing, worst in the morning and after meals."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-oh-treat",
+      "content": [
+        {
+          "text": "First "
+        },
+        {
+          "text": "remove or reduce the drugs that lower pressure",
+          "bold": true
+        },
+        {
+          "text": ", then use simple measures: 2 to 2.5 litres of fluid a day, extra salt if the heart allows, a rapid drink of 500 mL water before getting up, small meals, raising the head of the bed, compression stockings or an abdominal binder, and standing up in stages. If symptoms persist, NICE NG71 suggests "
+        },
+        {
+          "text": "midodrine",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "fludrocortisone",
+          "bold": true
+        },
+        {
+          "text": " as an alternative. Both raise the lying pressure too, so check for "
+        },
+        {
+          "text": "supine hypertension",
+          "bold": true
+        },
+        {
+          "text": " and keep the patient off the flat at night."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdn-oh-trap",
+      "title": "Where people go wrong: 'early severe' hypotension",
+      "content": [
+        {
+          "text": "Postural hypotension is common in PD and feels like part of the disease at any stage. But "
+        },
+        {
+          "text": "severe autonomic failure in the first 5 years",
+          "bold": true
+        },
+        {
+          "text": " (fainting, a catheter for retention) is a red flag in the MDS criteria and points to "
+        },
+        {
+          "text": "multiple system atrophy",
+          "bold": true,
+          "concept": "multiple-system-atrophy"
+        },
+        {
+          "text": ". Look again at the diagnosis before you simply add midodrine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-gut-bladder",
+      "content": [
+        {
+          "text": "Constipation",
+          "bold": true
+        },
+        {
+          "text": " is almost universal and can precede the diagnosis by a decade: fluids, fibre, activity and a macrogol laxative; constipation also slows levodopa absorption. "
+        },
+        {
+          "text": "Bladder",
+          "bold": true
+        },
+        {
+          "text": " symptoms are urgency, frequency and nocturia from an overactive detrusor. Antimuscarinics such as oxybutynin cross into the brain and cause confusion and hallucinations in older patients; prefer "
+        },
+        {
+          "text": "mirabegron",
+          "bold": true
+        },
+        {
+          "text": " or a non-brain-penetrating antimuscarinic (trospium), and check for prostatic obstruction or a post-void residual. "
+        },
+        {
+          "text": "Drooling",
+          "bold": true
+        },
+        {
+          "text": " starts with speech and swallowing therapy; NICE then suggests "
+        },
+        {
+          "text": "glycopyrronium",
+          "bold": true
+        },
+        {
+          "text": " (which does not enter the brain) and, if needed, "
+        },
+        {
+          "text": "botulinum toxin A",
+          "bold": true,
+          "concept": "botulinum-toxin"
+        },
+        {
+          "text": " injected into the salivary glands."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-oh",
+      "questionId": "q-pdn-oh"
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-bladder",
+      "questionId": "q-pdn-bladder"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdn-mind",
+      "level": 1,
+      "text": "Mood, hallucinations and dementia",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-depression",
+      "content": [
+        {
+          "text": "Depression",
+          "bold": true
+        },
+        {
+          "text": " affects about a third of patients, and "
+        },
+        {
+          "text": "anxiety",
+          "bold": true
+        },
+        {
+          "text": " about as many; both may precede the motor signs and both worsen quality of life more than motor severity does. Anxiety and low mood that come and go with 'off' periods are treated by smoothing the dopaminergic therapy. Otherwise, treat as in anyone else: "
+        },
+        {
+          "text": "cognitive behavioural therapy",
+          "bold": true
+        },
+        {
+          "text": ", and an SSRI or SNRI (in a trial, paroxetine and venlafaxine both worked). Tricyclics help but worsen constipation, postural hypotension and cognition. "
+        },
+        {
+          "text": "Apathy",
+          "bold": true
+        },
+        {
+          "text": " (loss of drive without sadness) is common, often mistaken for depression, and responds poorly to antidepressants."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-psychosis",
+      "content": [
+        {
+          "text": "Psychosis",
+          "bold": true
+        },
+        {
+          "text": " in PD usually starts with 'minor' phenomena: a sense that someone is present, or a shadow passing at the edge of vision. Later come "
+        },
+        {
+          "text": "well-formed visual hallucinations",
+          "bold": true
+        },
+        {
+          "text": " (people, children, animals), at first with insight, and later delusions, often of a spouse's infidelity. Risk factors are older age, longer disease, dementia, sleep disturbance and dopaminergic drugs. A sudden change in a patient who was well usually means a "
+        },
+        {
+          "text": "trigger",
+          "bold": true
+        },
+        {
+          "text": ": infection (urine, chest), dehydration, constipation, a new drug, or surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-psychosis-steps",
+      "content": [
+        {
+          "text": "Treat psychosis in steps. "
+        },
+        {
+          "text": "1. Look for and treat a trigger.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "2. Withdraw drugs, the least useful first",
+          "bold": true
+        },
+        {
+          "text": ": anticholinergics, then amantadine, then dopamine agonists, then MAO-B and COMT inhibitors, and only last reduce levodopa, accepting some loss of mobility. "
+        },
+        {
+          "text": "3. If hallucinations still distress the patient, add an antipsychotic that spares dopamine D2 receptors in the striatum",
+          "bold": true
+        },
+        {
+          "text": ": low-dose "
+        },
+        {
+          "text": "quetiapine",
+          "bold": true
+        },
+        {
+          "text": " (NICE NG71: consider it when there is no cognitive impairment), or "
+        },
+        {
+          "text": "clozapine",
+          "bold": true
+        },
+        {
+          "text": ", which has the best trial evidence but needs blood-count monitoring for "
+        },
+        {
+          "text": "agranulocytosis",
+          "concept": "agranulocytosis"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Pimavanserin",
+          "bold": true
+        },
+        {
+          "text": ", a serotonin 5-HT2A inverse agonist with no dopamine blocking, is approved in the US. A cholinesterase inhibitor helps hallucinations in patients with dementia."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdn-antipsychotic-trap",
+      "title": "Where people go wrong: the night-time sedation",
+      "content": [
+        {
+          "text": "A confused, hallucinating patient on a ward at night feels like any agitated delirium, and "
+        },
+        {
+          "text": "haloperidol",
+          "bold": true
+        },
+        {
+          "text": " is the reflex. In PD and dementia with Lewy bodies, haloperidol and other typical antipsychotics (and risperidone, olanzapine) can cause severe and sometimes irreversible worsening of parkinsonism, immobility and even a neuroleptic malignant syndrome. "
+        },
+        {
+          "text": "Never give haloperidol to a patient with PD.",
+          "bold": true
+        },
+        {
+          "text": " Treat the trigger, use quetiapine or clozapine, and for acute distress a small dose of lorazepam."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-dementia",
+      "content": [
+        {
+          "text": "Cognitive decline",
+          "bold": true
+        },
+        {
+          "text": " is part of PD. "
+        },
+        {
+          "text": "Mild cognitive impairment",
+          "concept": "mild-cognitive-impairment"
+        },
+        {
+          "text": " is present in about a quarter at diagnosis, and "
+        },
+        {
+          "text": "most patients who live 20 years with PD develop dementia",
+          "bold": true
+        },
+        {
+          "text": " (over 80% in the Sydney long-term study). Parkinson's disease dementia is "
+        },
+        {
+          "text": "dysexecutive and visuospatial",
+          "bold": true
+        },
+        {
+          "text": " more than amnesic: slow thinking, poor planning and attention, trouble judging distances and copying shapes, with fluctuating alertness. Remember the one-year rule that separates it from dementia with Lewy bodies."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-dementia-treat",
+      "content": [
+        {
+          "text": "NICE NG71 advises "
+        },
+        {
+          "text": "offering a cholinesterase inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (donepezil, rivastigmine or galantamine) for mild to moderate Parkinson's disease dementia, and considering memantine if these are not tolerated. "
+        },
+        {
+          "text": "Rivastigmine",
+          "bold": true
+        },
+        {
+          "text": " has the largest trial and is the only one licensed for PDD in many countries; it may worsen tremor a little. Remove anticholinergic drugs, which are a common reversible cause of confusion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-psychosis",
+      "questionId": "q-pdn-psychosis"
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-dementia",
+      "questionId": "q-pdn-dementia"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdn-sleep",
+      "level": 1,
+      "text": "Sleep, pain and fatigue",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-rbd",
+      "content": [
+        {
+          "text": "REM sleep behaviour disorder",
+          "bold": true,
+          "concept": "rem-sleep-behaviour-disorder"
+        },
+        {
+          "text": " (RBD)",
+          "bold": true
+        },
+        {
+          "text": " is loss of the normal muscle paralysis of dreaming sleep, so the patient "
+        },
+        {
+          "text": "acts out vivid, often violent dreams",
+          "bold": true
+        },
+        {
+          "text": ": shouting, punching, kicking, falling out of bed, sometimes injuring the bed partner. It occurs in about half of patients with PD and often precedes the motor signs by years. Polysomnography confirms it by showing "
+        },
+        {
+          "text": "REM sleep without atonia",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pdn-rswa-psg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "13bd1faab6a86ab02dd6320b620c9cdb24063e20ad8bfa6d34b7e24dd01f62f5",
+        "width": 753,
+        "height": 622
+      },
+      "alt": "Two polysomnogram epochs of REM sleep. Each shows rapid eye movement waves in the eye channels, bursts of activity in the chin EMG channels, and phasic bursts in the arm and leg EMG channels, while the EEG shows a low-voltage REM pattern.",
+      "caption": "REM sleep without atonia on a polysomnogram: the eyes show REM sleep, but the chin and limb EMG channels keep firing instead of going flat. This is the finding that confirms RBD.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Polysomnogram REM epochs showing REM sleep without atonia in two patients (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453409/",
+        "licence": "agreement",
+        "credit": "Polysomnogram: Nat Sci Sleep 2026;18:617979, CC BY-NC 4.0, via PMC",
+        "retrievedAt": "2026-12-18",
+        "agreement": "LEGAL-PENDING"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-pdn-rbd-pearl",
+      "content": [
+        {
+          "text": "Isolated RBD is the strongest known predictor of a synucleinopathy.",
+          "bold": true
+        },
+        {
+          "text": " Over about 12 years, roughly three in four people with isolated RBD go on to develop PD, dementia with Lewy bodies or multiple system atrophy. A middle-aged man who acts out his dreams needs his smell, bowels, mood and movements checked, and follow-up."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-rbd-treat",
+      "content": [
+        {
+          "text": "Make the bedroom safe first: move sharp furniture, pad the floor, put a mattress beside the bed, and consider separate beds. NICE NG71 suggests "
+        },
+        {
+          "text": "clonazepam or melatonin",
+          "bold": true
+        },
+        {
+          "text": " for RBD. Melatonin is gentler in older patients; clonazepam can cause morning drowsiness, unsteadiness and worsen sleep apnoea. Antidepressants (SSRIs, SNRIs) can provoke or worsen RBD."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-rbd",
+      "questionId": "q-pdn-rbd"
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-night",
+      "content": [
+        {
+          "text": "Insomnia",
+          "bold": true
+        },
+        {
+          "text": " in PD has many causes: night-time immobility (unable to turn over), tremor, painful early-morning dystonia, nocturia, "
+        },
+        {
+          "text": "restless legs",
+          "concept": "restless-legs-syndrome"
+        },
+        {
+          "text": ", depression and vivid dreams. A "
+        },
+        {
+          "text": "controlled-release levodopa dose or a rotigotine patch at night",
+          "bold": true
+        },
+        {
+          "text": " treats night-time immobility and morning dystonia. "
+        },
+        {
+          "text": "Excessive daytime sleepiness",
+          "bold": true
+        },
+        {
+          "text": " comes from the disease and from dopaminergic drugs, especially agonists; review the drugs, check for sleep apnoea, and NICE suggests modafinil if needed. "
+        },
+        {
+          "text": "Restless legs",
+          "bold": true
+        },
+        {
+          "text": " respond to iron replacement when ferritin is low and to night-time dopaminergic doses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-pain",
+      "content": [
+        {
+          "text": "Pain",
+          "bold": true
+        },
+        {
+          "text": " affects most patients and is often missed. It may be musculoskeletal (a "
+        },
+        {
+          "text": "frozen shoulder",
+          "concept": "frozen-shoulder"
+        },
+        {
+          "text": " is a classic early presentation, sometimes before diagnosis), "
+        },
+        {
+          "text": "dystonic",
+          "bold": true
+        },
+        {
+          "text": " (painful 'off' cramps, treated by smoothing the levodopa), radicular, or a central burning pain. "
+        },
+        {
+          "text": "Fatigue",
+          "bold": true
+        },
+        {
+          "text": " is common, independent of sleepiness and depression, and is helped most by exercise."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdn-shoulder-trap",
+      "title": "Where people go wrong: the stiff shoulder",
+      "content": [
+        {
+          "text": "A middle-aged patient with a painful stiff shoulder and a slightly reduced arm swing feels like a frozen shoulder or cervical spondylosis, and gets physiotherapy and analgesics for months. "
+        },
+        {
+          "text": "One-sided shoulder pain with a reduced arm swing, a soft voice or small writing can be the first sign of PD.",
+          "bold": true
+        },
+        {
+          "text": " Test finger taps on both sides."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-night",
+      "questionId": "q-pdn-night"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdn-care",
+      "level": 1,
+      "text": "Care across the course: the team, swallowing, falls and the end of life",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-team",
+      "content": [
+        {
+          "text": "PD is managed by a team: the doctor, a "
+        },
+        {
+          "text": "Parkinson's nurse specialist",
+          "bold": true
+        },
+        {
+          "text": ", a physiotherapist, an occupational therapist, a speech and language therapist and a dietitian. "
+        },
+        {
+          "text": "Physiotherapy",
+          "bold": true
+        },
+        {
+          "text": " teaches big, deliberate movements (LSVT BIG), cueing with rhythm or floor lines to break freezing, and balance training. "
+        },
+        {
+          "text": "Speech therapy",
+          "bold": true
+        },
+        {
+          "text": " treats the soft voice (LSVT LOUD) and assesses swallowing. "
+        },
+        {
+          "text": "Occupational therapy",
+          "bold": true
+        },
+        {
+          "text": " adapts the home: rails, raised chairs, clear walkways."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-swallow",
+      "content": [
+        {
+          "text": "As the disease advances, "
+        },
+        {
+          "text": "swallowing",
+          "bold": true
+        },
+        {
+          "text": " fails silently: patients cough little and aspirate without knowing it. "
+        },
+        {
+          "text": "Aspiration pneumonia",
+          "bold": true
+        },
+        {
+          "text": " is one of the commonest causes of death in PD. Watch for weight loss, slow meals, coughing with drinks and chest infections, and refer for a swallow assessment. Tablets may need to be dispersible or given in a different form. "
+        },
+        {
+          "text": "Falls",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "fractures",
+          "bold": true
+        },
+        {
+          "text": " rise with balance failure, postural hypotension and osteoporosis: assess fracture risk, give vitamin D and bone protection where indicated, and treat orthostatic hypotension."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdn-hy-table",
+      "caption": "Hoehn and Yahr stages (a rough guide to the course)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Signs on one side only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "Both sides, balance intact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Both sides with "
+              },
+              {
+                "text": "impaired balance",
+                "bold": true
+              },
+              {
+                "text": " (pull test), still independent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Severe disability; can still walk or stand unaided"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Wheelchair or bed-bound unless helped"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-swallow",
+      "questionId": "q-pdn-swallow"
+    },
+    {
+      "type": "text",
+      "id": "b-pdn-palliative",
+      "content": [
+        {
+          "text": "Late PD brings dementia, psychosis, falls, dysphagia and dependence, and drugs help less. "
+        },
+        {
+          "text": "Plan early",
+          "bold": true
+        },
+        {
+          "text": ": talk about the course, driving, work, finances, a lasting power of attorney and wishes about feeding tubes and hospital admission while the patient can still decide. NICE NG71 advises considering referral to palliative care at any stage of the disease, not just in the last weeks. Do not stop levodopa abruptly even at the end of life: rigidity and pain follow; use a rotigotine patch or a dispersible form when swallowing fails."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pdn-india",
+      "content": [
+        {
+          "text": "Door-to-door surveys in India have found "
+        },
+        {
+          "text": "lower prevalence of PD than in Western countries",
+          "bold": true
+        },
+        {
+          "text": ", for example about 53 per 100,000 in a Kolkata community study, with a striking exception in the "
+        },
+        {
+          "text": "Parsi community of Mumbai",
+          "bold": true
+        },
+        {
+          "text": " (about 328 per 100,000). Lower reported rates partly reflect a younger population and under-diagnosis, and numbers are rising with ageing: the India State-Level Disease Burden study found that the share of disease burden from non-communicable neurological disorders, PD among them, roughly doubled between 1990 and 2019. Most Indian patients are cared for at home by family, with little access to nurse specialists, physiotherapy or speech therapy outside large cities. "
+        },
+        {
+          "text": "Non-motor symptoms are under-reported in Indian clinics",
+          "bold": true
+        },
+        {
+          "text": ", where the consultation centres on the tremor: depression, constipation, sleep and bladder problems are seldom volunteered, so ask, and teach the family exercises and swallow safety that need no specialist."
+        }
+      ],
+      "sources": [
+        "Das SK et al. Epidemiology of Parkinson disease in Kolkata, India. Neurology 2010;75:1362-9",
+        "Bharucha NE et al. Prevalence of PD in the Parsi community of Bombay. Arch Neurol 1988;45:1321-3",
+        "India State-Level Disease Burden Initiative Neurological Disorders Collaborators. Lancet Glob Health 2021;9:e1129-44"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdn-q-palliative",
+      "questionId": "q-pdn-palliative"
+    },
+    {
+      "type": "summary",
+      "id": "b-pdn-summary",
+      "points": [
+        {
+          "id": "p-nms",
+          "text": [
+            {
+              "text": "Non-motor symptoms affect nearly everyone, often precede the motor signs, and drive disability late; most do not respond to levodopa. Ask at every visit."
+            }
+          ]
+        },
+        {
+          "id": "p-oh",
+          "text": [
+            {
+              "text": "Orthostatic hypotension: stop pressure-lowering drugs, then fluids, salt, head-up bed, stockings; then midodrine or fludrocortisone, watching for supine hypertension. Severe and early: think MSA."
+            }
+          ]
+        },
+        {
+          "id": "p-bladder",
+          "text": [
+            {
+              "text": "Bladder: avoid brain-penetrating antimuscarinics; prefer mirabegron or trospium. Drooling: speech therapy, then glycopyrronium, then botulinum toxin."
+            }
+          ]
+        },
+        {
+          "id": "p-psych",
+          "text": [
+            {
+              "text": "Psychosis: find the trigger; withdraw anticholinergics, amantadine, agonists, MAO-B and COMT inhibitors before levodopa; then quetiapine or clozapine. Never haloperidol."
+            }
+          ]
+        },
+        {
+          "id": "p-dem",
+          "text": [
+            {
+              "text": "Dementia: dysexecutive and visuospatial; most long survivors develop it. Offer a cholinesterase inhibitor (rivastigmine)."
+            }
+          ]
+        },
+        {
+          "id": "p-rbd",
+          "text": [
+            {
+              "text": "RBD: dream enactment from REM without atonia; about three in four with isolated RBD develop a synucleinopathy within about 12 years. Safe bedroom, melatonin or clonazepam."
+            }
+          ]
+        },
+        {
+          "id": "p-care",
+          "text": [
+            {
+              "text": "Team care: physiotherapy, speech and swallow, occupational therapy. Aspiration pneumonia is a leading cause of death. Plan ahead; palliative input when needed."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pdn-oh",
+      "stem": "A 71-year-old man with PD for 8 years has light-headedness and an ache across his shoulders on standing, worst after breakfast. Lying BP is 148/84 mmHg; after 3 minutes standing it is 108/66 mmHg. He takes levodopa-carbidopa, ropinirole, tamsulosin for his prostate and amlodipine. What is the first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop amlodipine and review tamsulosin, and advise fluids, salt and rising in stages"
+        },
+        {
+          "key": "B",
+          "text": "Start midodrine"
+        },
+        {
+          "key": "C",
+          "text": "Start fludrocortisone"
+        },
+        {
+          "key": "D",
+          "text": "Stop levodopa"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Midodrine is the drug NICE names for orthostatic hypotension, so it is the obvious answer. But it comes after removing the drugs that cause the drop, and his lying pressure is already high.",
+          "C": "Fludrocortisone is the other named drug. It would worsen his supine hypertension and is not the first step.",
+          "D": "Levodopa does lower pressure, but stopping it would cost him his mobility and risk withdrawal; the antihypertensive and alpha-blocker are the easier targets."
+        },
+        "whyRight": "A fall of 40/18 mmHg on standing is orthostatic hypotension. Remove or reduce pressure-lowering drugs first (amlodipine, tamsulosin), then non-drug measures. Midodrine or fludrocortisone come only if symptoms persist, and his supine pressure argues for caution.",
+        "memoryCues": [
+          "Orthostatic hypotension: subtract before you add."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Later, if needed.",
+          "C": "Worsens supine hypertension.",
+          "D": "Loses mobility; not first."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Freeman R et al. Consensus statement on orthostatic hypotension. Clin Auton Res 2011;21:69-72"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinson",
+        "orthostatic hypotension"
+      ],
+      "teaches": [
+        "b-pdn-oh",
+        "b-pdn-oh-treat"
+      ]
+    },
+    {
+      "id": "q-pdn-bladder",
+      "stem": "A 76-year-old woman with PD has urinary urgency and nocturia. Three weeks after starting oxybutynin she has become confused and sees children in her room at night. Which change is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop oxybutynin and use mirabegron instead"
+        },
+        {
+          "key": "B",
+          "text": "Add haloperidol at night"
+        },
+        {
+          "key": "C",
+          "text": "Increase oxybutynin to control the nocturia"
+        },
+        {
+          "key": "D",
+          "text": "Stop levodopa"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Night-time hallucinations make an antipsychotic tempting. Haloperidol would worsen her parkinsonism badly, and it treats the result, not the cause.",
+          "C": "The nocturia is not yet controlled, but the drug is causing the confusion; more would make it worse.",
+          "D": "Levodopa can contribute to hallucinations, but the new drug three weeks ago is the trigger, and levodopa is the last drug to reduce."
+        },
+        "whyRight": "Oxybutynin is a brain-penetrating antimuscarinic that commonly causes confusion and hallucinations in older people with PD. Stop it and use mirabegron (a beta-3 agonist) or a peripherally acting antimuscarinic such as trospium.",
+        "memoryCues": [
+          "Old brain, PD: no oxybutynin.",
+          "Bladder: mirabegron or trospium."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Never haloperidol in PD.",
+          "C": "Worsens confusion.",
+          "D": "Trigger is oxybutynin."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinson",
+        "bladder",
+        "anticholinergic"
+      ],
+      "teaches": [
+        "b-pdn-gut-bladder"
+      ]
+    },
+    {
+      "id": "q-pdn-psychosis",
+      "stem": "A 73-year-old man with PD for 10 years sees people in his house and believes his wife is unfaithful. He has no infection, and his electrolytes are normal. He takes levodopa-carbidopa, pramipexole, amantadine and trihexyphenidyl. What should be withdrawn first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trihexyphenidyl"
+        },
+        {
+          "key": "B",
+          "text": "Levodopa-carbidopa"
+        },
+        {
+          "key": "C",
+          "text": "Pramipexole"
+        },
+        {
+          "key": "D",
+          "text": "Amantadine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Levodopa is the dopamine drug, so it feels like the main culprit. It is also the most useful drug, so it is reduced last.",
+          "C": "Agonists cause more hallucinations than levodopa, which makes this tempting. They come third in the order, after the anticholinergic and amantadine.",
+          "D": "Amantadine is second in the order: it is less useful than the agonist, but the anticholinergic gives least and harms most."
+        },
+        "whyRight": "Once a trigger has been excluded, withdraw drugs that give least benefit and most confusion first: anticholinergics, then amantadine, then dopamine agonists, then MAO-B and COMT inhibitors, and levodopa last. If psychosis persists, add quetiapine or clozapine.",
+        "memoryCues": [
+          "Psychosis order: anticholinergic, amantadine, agonist, MAO-B/COMT, levodopa last."
+        ],
+        "allOptions": {
+          "A": "Correct: least benefit, most confusion.",
+          "B": "Last.",
+          "C": "Third.",
+          "D": "Second."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "psychosis"
+      ],
+      "teaches": [
+        "b-pdn-psychosis-steps"
+      ]
+    },
+    {
+      "id": "q-pdn-dementia",
+      "stem": "A 74-year-old woman has had PD for 9 years. Over 18 months she has become slow in thinking, cannot plan meals or manage money, and has trouble judging steps, though she recalls recent events with prompts. What is the most appropriate drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rivastigmine"
+        },
+        {
+          "key": "B",
+          "text": "Trihexyphenidyl"
+        },
+        {
+          "key": "C",
+          "text": "Haloperidol"
+        },
+        {
+          "key": "D",
+          "text": "Increase her levodopa"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Trihexyphenidyl is a PD drug, so it can feel like part of the solution. It is anticholinergic and worsens cognition; it should be stopped.",
+          "C": "Haloperidol is never right in PD, and she has no psychosis.",
+          "D": "Slowness of thought can look like bradykinesia, but cognitive decline does not respond to levodopa, and more may cause confusion."
+        },
+        "whyRight": "Dysexecutive and visuospatial decline after many years of PD is Parkinson's disease dementia. NICE NG71 advises offering a cholinesterase inhibitor; rivastigmine has the strongest trial evidence for PDD.",
+        "memoryCues": [
+          "PD dementia: frontal and visuospatial; give a cholinesterase inhibitor."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens cognition.",
+          "C": "Dangerous in PD.",
+          "D": "Cognition is non-dopaminergic."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Emre M et al. Rivastigmine for dementia associated with PD. N Engl J Med 2004;351:2509-18"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinson",
+        "dementia"
+      ],
+      "teaches": [
+        "b-pdn-dementia",
+        "b-pdn-dementia-treat"
+      ],
+      "concepts": [
+        "parkinsons-disease-dementia"
+      ]
+    },
+    {
+      "id": "q-pdn-rbd",
+      "stem": "A 57-year-old man is brought by his wife, who says that for 4 years he has shouted and thrashed in his sleep, once punching her, and he recalls dreams of being attacked. He has no tremor or slowness. Polysomnography shows REM sleep without atonia. What is the most important thing to tell him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He has a high long-term risk of developing PD or a related disease, and needs follow-up"
+        },
+        {
+          "key": "B",
+          "text": "This is a benign parasomnia and needs no follow-up"
+        },
+        {
+          "key": "C",
+          "text": "He has nocturnal epilepsy and needs an antiseizure drug"
+        },
+        {
+          "key": "D",
+          "text": "It is caused by stress and will settle with counselling"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Many parasomnias in young people are harmless, so 'benign' feels kind. Isolated RBD in a middle-aged man is not benign: about three in four develop a synucleinopathy over about 12 years.",
+          "C": "Violent night-time movements raise epilepsy, but dream recall and REM sleep without atonia on polysomnography make RBD the diagnosis.",
+          "D": "Stress can colour dreams, but it does not remove REM atonia."
+        },
+        "whyRight": "Isolated REM sleep behaviour disorder is the strongest known prodromal marker of a synucleinopathy (PD, DLB, MSA). Make the bedroom safe, consider melatonin or clonazepam, and follow him for smell, bowel, mood, cognitive and motor change.",
+        "memoryCues": [
+          "Acts out dreams at 55: watch for synuclein."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not benign.",
+          "C": "Polysomnography shows RBD.",
+          "D": "Stress does not remove atonia."
+        },
+        "references": [
+          {
+            "source": "Postuma RB et al. Risk and predictors of dementia and parkinsonism in idiopathic RBD. Brain 2019;142:744-59"
+          },
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "RBD",
+        "sleep"
+      ],
+      "teaches": [
+        "b-pdn-rbd",
+        "b-pdn-rbd-pearl"
+      ]
+    },
+    {
+      "id": "q-pdn-night",
+      "stem": "A 66-year-old man with PD sleeps poorly because he cannot turn over in bed, and wakes at 5 am with a painful, curled-in left foot that settles an hour after his first levodopa dose. What is the best change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add a night-time controlled-release levodopa dose or a rotigotine patch"
+        },
+        {
+          "key": "B",
+          "text": "Add clonazepam at night"
+        },
+        {
+          "key": "C",
+          "text": "Add zolpidem"
+        },
+        {
+          "key": "D",
+          "text": "Add amantadine in the evening"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Clonazepam treats RBD and helps sleep, so it feels useful for a bad night. He has no dream enactment; his problem is wearing-off overnight.",
+          "C": "A hypnotic treats insomnia in general, but his insomnia comes from night-time immobility, which a sleeping tablet will not fix and may worsen with falls.",
+          "D": "Amantadine treats dyskinesia and can cause insomnia; it is often stopped in the evening."
+        },
+        "whyRight": "Night-time immobility and early-morning painful foot dystonia are 'off' symptoms from levodopa wearing off overnight. Cover the night with controlled-release levodopa at bedtime or a 24-hour rotigotine patch.",
+        "memoryCues": [
+          "Night stiffness and dawn foot cramp: cover the night with dopamine."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For RBD.",
+          "C": "Wrong cause; falls risk.",
+          "D": "For dyskinesia; disturbs sleep."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "sleep",
+        "dystonia"
+      ],
+      "teaches": [
+        "b-pdn-night"
+      ]
+    },
+    {
+      "id": "q-pdn-swallow",
+      "stem": "A 78-year-old woman with PD for 14 years has lost 5 kg in 6 months, takes an hour over meals, coughs when she drinks tea, and has had two chest infections this winter. What is the most important next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refer for a speech and language therapy swallow assessment"
+        },
+        {
+          "key": "B",
+          "text": "Prescribe a course of amoxicillin to keep at home"
+        },
+        {
+          "key": "C",
+          "text": "Increase her levodopa dose"
+        },
+        {
+          "key": "D",
+          "text": "Start an appetite stimulant"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Recurrent chest infections make a rescue antibiotic tempting, but it treats the pneumonia, not the aspiration causing it.",
+          "C": "Swallowing does improve a little in the 'on' state, so more levodopa seems logical. Late dysphagia responds poorly to levodopa, and the risk of aspiration needs assessing first.",
+          "D": "Weight loss suggests poor appetite, but here the cause is unsafe, slow swallowing."
+        },
+        "whyRight": "Weight loss, slow meals, coughing with drinks and recurrent chest infections point to dysphagia with aspiration, one of the commonest causes of death in PD. A swallow assessment guides texture changes, posture, timing of doses and discussion of feeding options.",
+        "memoryCues": [
+          "PD plus chest infections plus weight loss: check the swallow."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats the result, not the cause.",
+          "C": "Late dysphagia is levodopa-resistant.",
+          "D": "Misses aspiration."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinson",
+        "swallowing"
+      ],
+      "teaches": [
+        "b-pdn-swallow"
+      ]
+    },
+    {
+      "id": "q-pdn-palliative",
+      "stem": "A 82-year-old man with advanced PD and dementia is admitted with aspiration pneumonia and can no longer swallow tablets. His family and he (earlier) chose comfort-focused care. What should happen to his levodopa?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue dopaminergic treatment by another route, such as a rotigotine patch, to prevent rigidity and pain"
+        },
+        {
+          "key": "B",
+          "text": "Stop all PD drugs, as he is receiving comfort care"
+        },
+        {
+          "key": "C",
+          "text": "Start haloperidol for agitation instead"
+        },
+        {
+          "key": "D",
+          "text": "Place a gastrostomy tube to continue tablets"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Stopping 'unneeded' drugs at the end of life is usually right, so this feels consistent with comfort care. Abrupt levodopa withdrawal causes rigidity, pain and sometimes hyperpyrexia, which defeats comfort.",
+          "C": "Haloperidol is a common end-of-life drug for agitation, but in PD it worsens rigidity; other options (benzodiazepines) are used.",
+          "D": "A gastrostomy is invasive and against his chosen comfort-focused plan."
+        },
+        "whyRight": "Even at the end of life, dopaminergic treatment keeps the patient comfortable by preventing rigidity, pain and withdrawal. When swallowing fails, use a transdermal rotigotine patch or another non-oral route.",
+        "memoryCues": [
+          "End of life in PD: keep the dopamine, change the route."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Causes rigidity and pain.",
+          "C": "Worsens rigidity.",
+          "D": "Against his wishes."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "palliative care"
+      ],
+      "teaches": [
+        "b-pdn-palliative"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pdn-nms",
+      "front": "Do most non-motor symptoms of PD respond to levodopa?",
+      "back": "No: they come from non-dopaminergic damage (vagal, sympathetic, brainstem, cortex).",
+      "sourceBlockId": "b-pdn-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-oh-def",
+      "front": "Orthostatic hypotension: definition?",
+      "back": "Fall of 20 systolic or 10 diastolic mmHg or more within 3 minutes of standing.",
+      "sourceBlockId": "b-pdn-oh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-oh-drugs",
+      "front": "Drugs for orthostatic hypotension in PD (NICE)?",
+      "back": "Midodrine, or fludrocortisone; watch supine hypertension.",
+      "sourceBlockId": "b-pdn-oh-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-bladder",
+      "front": "Overactive bladder in PD: which drug and which to avoid?",
+      "back": "Mirabegron or trospium; avoid oxybutynin (confusion).",
+      "sourceBlockId": "b-pdn-gut-bladder",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-saliva",
+      "front": "Drooling in PD: drug steps after speech therapy?",
+      "back": "Glycopyrronium, then botulinum toxin A to the salivary glands.",
+      "sourceBlockId": "b-pdn-gut-bladder",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-psych-order",
+      "front": "PD psychosis: order of drug withdrawal?",
+      "back": "Anticholinergic, amantadine, agonist, MAO-B/COMT inhibitor, levodopa last.",
+      "sourceBlockId": "b-pdn-psychosis-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-antipsych",
+      "front": "Antipsychotics that are safe in PD?",
+      "back": "Low-dose quetiapine, clozapine (blood monitoring); pimavanserin (US). Never haloperidol.",
+      "sourceBlockId": "b-pdn-psychosis-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-pdd",
+      "front": "Pattern of Parkinson's disease dementia?",
+      "back": "Dysexecutive and visuospatial, fluctuating attention; memory less affected.",
+      "sourceBlockId": "b-pdn-dementia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-pdd-tx",
+      "front": "Drug for PD dementia?",
+      "back": "A cholinesterase inhibitor, rivastigmine best studied; memantine if not tolerated.",
+      "sourceBlockId": "b-pdn-dementia-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-rbd",
+      "front": "RBD on polysomnography?",
+      "back": "REM sleep without atonia.",
+      "sourceBlockId": "b-pdn-rbd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-rbd-risk",
+      "front": "Isolated RBD: long-term risk?",
+      "back": "About three in four develop PD, DLB or MSA over about 12 years.",
+      "sourceBlockId": "b-pdn-rbd-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-rbd-tx",
+      "front": "RBD treatment (NICE)?",
+      "back": "Safe bedroom; melatonin or clonazepam.",
+      "sourceBlockId": "b-pdn-rbd-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-shoulder",
+      "front": "Painful stiff shoulder with reduced arm swing may be?",
+      "back": "An early sign of PD.",
+      "sourceBlockId": "b-pdn-shoulder-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-hy3",
+      "front": "Hoehn and Yahr stage 3?",
+      "back": "Bilateral disease with impaired balance, still independent.",
+      "sourceBlockId": "b-pdn-hy-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-death",
+      "front": "Leading cause of death in advanced PD?",
+      "back": "Aspiration pneumonia.",
+      "sourceBlockId": "b-pdn-swallow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdn-eol",
+      "front": "PD patient who cannot swallow, at end of life?",
+      "back": "Keep dopaminergic treatment by another route (rotigotine patch).",
+      "sourceBlockId": "b-pdn-palliative",
+      "kind": "manual"
+    }
   ]
- },
- "source": {
-  "pages": {
-   "from": 3386,
-   "to": 3399
-  },
-  "guidelines": [
-   "NICE guideline NG71: Parkinson's disease in adults, 2017",
-   "MDS evidence-based review: treatments for non-motor symptoms of PD, 2019",
-   "MDS clinical diagnostic criteria for Parkinson's disease, 2015",
-   "Consensus statement on orthostatic hypotension (AAS/EFAS), 2011"
-  ]
- },
- "drafting": {
-  "model": "claude-opus-5-5",
-  "draftedAt": "2026-12-15T12:00:00Z"
- },
- "warmup": [
-  "q-pdn-psychosis",
-  "q-pdn-rbd"
- ],
- "blocks": [
-  {
-   "type": "heading",
-   "id": "h-pdn-autonomic",
-   "level": 1,
-   "text": "The hidden half of PD, and the autonomic symptoms",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-burden",
-   "content": [
-    {
-     "text": "Parkinson's disease is not only a movement disorder. "
-    },
-    {
-     "text": "Non-motor symptoms",
-     "bold": true
-    },
-    {
-     "text": " affect nearly every patient, often come before the motor signs, and in later years cause more disability, admissions and care-home placement than the tremor or slowness. Most do not respond to levodopa because they come from damage outside the dopamine system: the vagal and sympathetic nerves, the gut, the noradrenaline and serotonin nuclei of the brainstem and, later, the cortex. Patients seldom mention them unless asked, so "
-    },
-    {
-     "text": "ask about them at every review",
-     "bold": true
-    },
-    {
-     "text": " (a structured list such as the Non-Motor Symptoms Questionnaire helps)."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdn-nms-table",
-   "caption": "Non-motor symptoms by system",
-   "rowHeaders": true,
-   "columns": [
-    "System",
-    "Symptoms"
-   ],
-   "rows": [
-    {
-     "id": "r-auto",
-     "cells": [
-      [
-       {
-        "text": "Autonomic"
-       }
-      ],
-      [
-       {
-        "text": "Postural hypotension, constipation, urinary urgency and nocturia, erectile failure, sweating attacks, drooling (from reduced swallowing, not too much saliva)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-neuro",
-     "cells": [
-      [
-       {
-        "text": "Neuropsychiatric"
-       }
-      ],
-      [
-       {
-        "text": "Depression, anxiety (often in 'off' periods), apathy, hallucinations and delusions, impulse control disorders, mild cognitive impairment and dementia"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-sleep",
-     "cells": [
-      [
-       {
-        "text": "Sleep"
-       }
-      ],
-      [
-       {
-        "text": "REM sleep behaviour disorder, insomnia and night-time immobility, daytime sleepiness, restless legs"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-sens",
-     "cells": [
-      [
-       {
-        "text": "Sensory and other"
-       }
-      ],
-      [
-       {
-        "text": "Loss of smell, pain (cramps, dystonia, central pain), fatigue, weight loss, seborrhoea, blurred vision"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-oh",
-   "content": [
-    {
-     "text": "Orthostatic hypotension",
-     "bold": true
-    },
-    {
-     "text": " is a fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing. In PD it comes from sympathetic denervation of the heart and vessels, made worse by levodopa, agonists, antihypertensives, diuretics, alpha-blockers for the prostate, dehydration, heat and large carbohydrate meals. Patients describe light-headedness, a 'coat-hanger' ache across the shoulders, fatigue or falls on standing, worst in the morning and after meals."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-oh-treat",
-   "content": [
-    {
-     "text": "First "
-    },
-    {
-     "text": "remove or reduce the drugs that lower pressure",
-     "bold": true
-    },
-    {
-     "text": ", then use simple measures: 2 to 2.5 litres of fluid a day, extra salt if the heart allows, a rapid drink of 500 mL water before getting up, small meals, raising the head of the bed, compression stockings or an abdominal binder, and standing up in stages. If symptoms persist, NICE NG71 suggests "
-    },
-    {
-     "text": "midodrine",
-     "bold": true
-    },
-    {
-     "text": ", and "
-    },
-    {
-     "text": "fludrocortisone",
-     "bold": true
-    },
-    {
-     "text": " as an alternative. Both raise the lying pressure too, so check for "
-    },
-    {
-     "text": "supine hypertension",
-     "bold": true
-    },
-    {
-     "text": " and keep the patient off the flat at night."
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdn-oh-trap",
-   "title": "Where people go wrong: 'early severe' hypotension",
-   "content": [
-    {
-     "text": "Postural hypotension is common in PD and feels like part of the disease at any stage. But "
-    },
-    {
-     "text": "severe autonomic failure in the first 5 years",
-     "bold": true
-    },
-    {
-     "text": " (fainting, a catheter for retention) is a red flag in the MDS criteria and points to "
-    },
-    {
-     "text": "multiple system atrophy",
-     "bold": true
-    },
-    {
-     "text": ". Look again at the diagnosis before you simply add midodrine."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-gut-bladder",
-   "content": [
-    {
-     "text": "Constipation",
-     "bold": true
-    },
-    {
-     "text": " is almost universal and can precede the diagnosis by a decade: fluids, fibre, activity and a macrogol laxative; constipation also slows levodopa absorption. "
-    },
-    {
-     "text": "Bladder",
-     "bold": true
-    },
-    {
-     "text": " symptoms are urgency, frequency and nocturia from an overactive detrusor. Antimuscarinics such as oxybutynin cross into the brain and cause confusion and hallucinations in older patients; prefer "
-    },
-    {
-     "text": "mirabegron",
-     "bold": true
-    },
-    {
-     "text": " or a non-brain-penetrating antimuscarinic (trospium), and check for prostatic obstruction or a post-void residual. "
-    },
-    {
-     "text": "Drooling",
-     "bold": true
-    },
-    {
-     "text": " starts with speech and swallowing therapy; NICE then suggests "
-    },
-    {
-     "text": "glycopyrronium",
-     "bold": true
-    },
-    {
-     "text": " (which does not enter the brain) and, if needed, "
-    },
-    {
-     "text": "botulinum toxin A",
-     "bold": true
-    },
-    {
-     "text": " injected into the salivary glands."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-oh",
-   "questionId": "q-pdn-oh"
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-bladder",
-   "questionId": "q-pdn-bladder"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdn-mind",
-   "level": 1,
-   "text": "Mood, hallucinations and dementia",
-   "minutes": 8
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-depression",
-   "content": [
-    {
-     "text": "Depression",
-     "bold": true
-    },
-    {
-     "text": " affects about a third of patients, and "
-    },
-    {
-     "text": "anxiety",
-     "bold": true
-    },
-    {
-     "text": " about as many; both may precede the motor signs and both worsen quality of life more than motor severity does. Anxiety and low mood that come and go with 'off' periods are treated by smoothing the dopaminergic therapy. Otherwise, treat as in anyone else: "
-    },
-    {
-     "text": "cognitive behavioural therapy",
-     "bold": true
-    },
-    {
-     "text": ", and an SSRI or SNRI (in a trial, paroxetine and venlafaxine both worked). Tricyclics help but worsen constipation, postural hypotension and cognition. "
-    },
-    {
-     "text": "Apathy",
-     "bold": true
-    },
-    {
-     "text": " (loss of drive without sadness) is common, often mistaken for depression, and responds poorly to antidepressants."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-psychosis",
-   "content": [
-    {
-     "text": "Psychosis",
-     "bold": true
-    },
-    {
-     "text": " in PD usually starts with 'minor' phenomena: a sense that someone is present, or a shadow passing at the edge of vision. Later come "
-    },
-    {
-     "text": "well-formed visual hallucinations",
-     "bold": true
-    },
-    {
-     "text": " (people, children, animals), at first with insight, and later delusions, often of a spouse's infidelity. Risk factors are older age, longer disease, dementia, sleep disturbance and dopaminergic drugs. A sudden change in a patient who was well usually means a "
-    },
-    {
-     "text": "trigger",
-     "bold": true
-    },
-    {
-     "text": ": infection (urine, chest), dehydration, constipation, a new drug, or surgery."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-psychosis-steps",
-   "content": [
-    {
-     "text": "Treat psychosis in steps. "
-    },
-    {
-     "text": "1. Look for and treat a trigger.",
-     "bold": true
-    },
-    {
-     "text": " "
-    },
-    {
-     "text": "2. Withdraw drugs, the least useful first",
-     "bold": true
-    },
-    {
-     "text": ": anticholinergics, then amantadine, then dopamine agonists, then MAO-B and COMT inhibitors, and only last reduce levodopa, accepting some loss of mobility. "
-    },
-    {
-     "text": "3. If hallucinations still distress the patient, add an antipsychotic that spares dopamine D2 receptors in the striatum",
-     "bold": true
-    },
-    {
-     "text": ": low-dose "
-    },
-    {
-     "text": "quetiapine",
-     "bold": true
-    },
-    {
-     "text": " (NICE NG71: consider it when there is no cognitive impairment), or "
-    },
-    {
-     "text": "clozapine",
-     "bold": true
-    },
-    {
-     "text": ", which has the best trial evidence but needs blood-count monitoring for agranulocytosis. "
-    },
-    {
-     "text": "Pimavanserin",
-     "bold": true
-    },
-    {
-     "text": ", a serotonin 5-HT2A inverse agonist with no dopamine blocking, is approved in the US. A cholinesterase inhibitor helps hallucinations in patients with dementia."
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdn-antipsychotic-trap",
-   "title": "Where people go wrong: the night-time sedation",
-   "content": [
-    {
-     "text": "A confused, hallucinating patient on a ward at night feels like any agitated delirium, and "
-    },
-    {
-     "text": "haloperidol",
-     "bold": true
-    },
-    {
-     "text": " is the reflex. In PD and dementia with Lewy bodies, haloperidol and other typical antipsychotics (and risperidone, olanzapine) can cause severe and sometimes irreversible worsening of parkinsonism, immobility and even a neuroleptic malignant syndrome. "
-    },
-    {
-     "text": "Never give haloperidol to a patient with PD.",
-     "bold": true
-    },
-    {
-     "text": " Treat the trigger, use quetiapine or clozapine, and for acute distress a small dose of lorazepam."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-dementia",
-   "content": [
-    {
-     "text": "Cognitive decline",
-     "bold": true
-    },
-    {
-     "text": " is part of PD. Mild cognitive impairment is present in about a quarter at diagnosis, and "
-    },
-    {
-     "text": "most patients who live 20 years with PD develop dementia",
-     "bold": true
-    },
-    {
-     "text": " (over 80% in the Sydney long-term study). Parkinson's disease dementia is "
-    },
-    {
-     "text": "dysexecutive and visuospatial",
-     "bold": true
-    },
-    {
-     "text": " more than amnesic: slow thinking, poor planning and attention, trouble judging distances and copying shapes, with fluctuating alertness. Remember the one-year rule that separates it from dementia with Lewy bodies."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-dementia-treat",
-   "content": [
-    {
-     "text": "NICE NG71 advises "
-    },
-    {
-     "text": "offering a cholinesterase inhibitor",
-     "bold": true
-    },
-    {
-     "text": " (donepezil, rivastigmine or galantamine) for mild to moderate Parkinson's disease dementia, and considering memantine if these are not tolerated. "
-    },
-    {
-     "text": "Rivastigmine",
-     "bold": true
-    },
-    {
-     "text": " has the largest trial and is the only one licensed for PDD in many countries; it may worsen tremor a little. Remove anticholinergic drugs, which are a common reversible cause of confusion."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-psychosis",
-   "questionId": "q-pdn-psychosis"
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-dementia",
-   "questionId": "q-pdn-dementia"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdn-sleep",
-   "level": 1,
-   "text": "Sleep, pain and fatigue",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-rbd",
-   "content": [
-    {
-     "text": "REM sleep behaviour disorder (RBD)",
-     "bold": true
-    },
-    {
-     "text": " is loss of the normal muscle paralysis of dreaming sleep, so the patient "
-    },
-    {
-     "text": "acts out vivid, often violent dreams",
-     "bold": true
-    },
-    {
-     "text": ": shouting, punching, kicking, falling out of bed, sometimes injuring the bed partner. It occurs in about half of patients with PD and often precedes the motor signs by years. Polysomnography confirms it by showing "
-    },
-    {
-     "text": "REM sleep without atonia",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "id": "b-pdn-rswa-psg",
-   "kind": "scan",
-   "asset": {
-    "sha256": "13bd1faab6a86ab02dd6320b620c9cdb24063e20ad8bfa6d34b7e24dd01f62f5",
-    "width": 753,
-    "height": 622
-   },
-   "alt": "Two polysomnogram epochs of REM sleep. Each shows rapid eye movement waves in the eye channels, bursts of activity in the chin EMG channels, and phasic bursts in the arm and leg EMG channels, while the EEG shows a low-voltage REM pattern.",
-   "caption": "REM sleep without atonia on a polysomnogram: the eyes show REM sleep, but the chin and limb EMG channels keep firing instead of going flat. This is the finding that confirms RBD.",
-   "source": {
-    "origin": "open-licence",
-    "title": "Polysomnogram REM epochs showing REM sleep without atonia in two patients (Figure 1)",
-    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453409/",
-    "licence": "agreement",
-    "credit": "Polysomnogram: Nat Sci Sleep 2026;18:617979, CC BY-NC 4.0, via PMC",
-    "retrievedAt": "2026-12-18",
-    "agreement": "LEGAL-PENDING"
-   }
-  },
-  {
-   "type": "pearl",
-   "id": "b-pdn-rbd-pearl",
-   "content": [
-    {
-     "text": "Isolated RBD is the strongest known predictor of a synucleinopathy.",
-     "bold": true
-    },
-    {
-     "text": " Over about 12 years, roughly three in four people with isolated RBD go on to develop PD, dementia with Lewy bodies or multiple system atrophy. A middle-aged man who acts out his dreams needs his smell, bowels, mood and movements checked, and follow-up."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-rbd-treat",
-   "content": [
-    {
-     "text": "Make the bedroom safe first: move sharp furniture, pad the floor, put a mattress beside the bed, and consider separate beds. NICE NG71 suggests "
-    },
-    {
-     "text": "clonazepam or melatonin",
-     "bold": true
-    },
-    {
-     "text": " for RBD. Melatonin is gentler in older patients; clonazepam can cause morning drowsiness, unsteadiness and worsen sleep apnoea. Antidepressants (SSRIs, SNRIs) can provoke or worsen RBD."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-rbd",
-   "questionId": "q-pdn-rbd"
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-night",
-   "content": [
-    {
-     "text": "Insomnia",
-     "bold": true
-    },
-    {
-     "text": " in PD has many causes: night-time immobility (unable to turn over), tremor, painful early-morning dystonia, nocturia, restless legs, depression and vivid dreams. A "
-    },
-    {
-     "text": "controlled-release levodopa dose or a rotigotine patch at night",
-     "bold": true
-    },
-    {
-     "text": " treats night-time immobility and morning dystonia. "
-    },
-    {
-     "text": "Excessive daytime sleepiness",
-     "bold": true
-    },
-    {
-     "text": " comes from the disease and from dopaminergic drugs, especially agonists; review the drugs, check for sleep apnoea, and NICE suggests modafinil if needed. "
-    },
-    {
-     "text": "Restless legs",
-     "bold": true
-    },
-    {
-     "text": " respond to iron replacement when ferritin is low and to night-time dopaminergic doses."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-pain",
-   "content": [
-    {
-     "text": "Pain",
-     "bold": true
-    },
-    {
-     "text": " affects most patients and is often missed. It may be musculoskeletal (a frozen shoulder is a classic early presentation, sometimes before diagnosis), "
-    },
-    {
-     "text": "dystonic",
-     "bold": true
-    },
-    {
-     "text": " (painful 'off' cramps, treated by smoothing the levodopa), radicular, or a central burning pain. "
-    },
-    {
-     "text": "Fatigue",
-     "bold": true
-    },
-    {
-     "text": " is common, independent of sleepiness and depression, and is helped most by exercise."
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdn-shoulder-trap",
-   "title": "Where people go wrong: the stiff shoulder",
-   "content": [
-    {
-     "text": "A middle-aged patient with a painful stiff shoulder and a slightly reduced arm swing feels like a frozen shoulder or cervical spondylosis, and gets physiotherapy and analgesics for months. "
-    },
-    {
-     "text": "One-sided shoulder pain with a reduced arm swing, a soft voice or small writing can be the first sign of PD.",
-     "bold": true
-    },
-    {
-     "text": " Test finger taps on both sides."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-night",
-   "questionId": "q-pdn-night"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdn-care",
-   "level": 1,
-   "text": "Care across the course: the team, swallowing, falls and the end of life",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-team",
-   "content": [
-    {
-     "text": "PD is managed by a team: the doctor, a "
-    },
-    {
-     "text": "Parkinson's nurse specialist",
-     "bold": true
-    },
-    {
-     "text": ", a physiotherapist, an occupational therapist, a speech and language therapist and a dietitian. "
-    },
-    {
-     "text": "Physiotherapy",
-     "bold": true
-    },
-    {
-     "text": " teaches big, deliberate movements (LSVT BIG), cueing with rhythm or floor lines to break freezing, and balance training. "
-    },
-    {
-     "text": "Speech therapy",
-     "bold": true
-    },
-    {
-     "text": " treats the soft voice (LSVT LOUD) and assesses swallowing. "
-    },
-    {
-     "text": "Occupational therapy",
-     "bold": true
-    },
-    {
-     "text": " adapts the home: rails, raised chairs, clear walkways."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-swallow",
-   "content": [
-    {
-     "text": "As the disease advances, "
-    },
-    {
-     "text": "swallowing",
-     "bold": true
-    },
-    {
-     "text": " fails silently: patients cough little and aspirate without knowing it. "
-    },
-    {
-     "text": "Aspiration pneumonia",
-     "bold": true
-    },
-    {
-     "text": " is one of the commonest causes of death in PD. Watch for weight loss, slow meals, coughing with drinks and chest infections, and refer for a swallow assessment. Tablets may need to be dispersible or given in a different form. "
-    },
-    {
-     "text": "Falls",
-     "bold": true
-    },
-    {
-     "text": " and "
-    },
-    {
-     "text": "fractures",
-     "bold": true
-    },
-    {
-     "text": " rise with balance failure, postural hypotension and osteoporosis: assess fracture risk, give vitamin D and bone protection where indicated, and treat orthostatic hypotension."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdn-hy-table",
-   "caption": "Hoehn and Yahr stages (a rough guide to the course)",
-   "rowHeaders": true,
-   "columns": [
-    "Stage",
-    "What it means"
-   ],
-   "rows": [
-    {
-     "id": "r-1",
-     "cells": [
-      [
-       {
-        "text": "1"
-       }
-      ],
-      [
-       {
-        "text": "Signs on one side only"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-2",
-     "cells": [
-      [
-       {
-        "text": "2"
-       }
-      ],
-      [
-       {
-        "text": "Both sides, balance intact"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-3",
-     "cells": [
-      [
-       {
-        "text": "3"
-       }
-      ],
-      [
-       {
-        "text": "Both sides with "
-       },
-       {
-        "text": "impaired balance",
-        "bold": true
-       },
-       {
-        "text": " (pull test), still independent"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-4",
-     "cells": [
-      [
-       {
-        "text": "4"
-       }
-      ],
-      [
-       {
-        "text": "Severe disability; can still walk or stand unaided"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-5",
-     "cells": [
-      [
-       {
-        "text": "5"
-       }
-      ],
-      [
-       {
-        "text": "Wheelchair or bed-bound unless helped"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-swallow",
-   "questionId": "q-pdn-swallow"
-  },
-  {
-   "type": "text",
-   "id": "b-pdn-palliative",
-   "content": [
-    {
-     "text": "Late PD brings dementia, psychosis, falls, dysphagia and dependence, and drugs help less. "
-    },
-    {
-     "text": "Plan early",
-     "bold": true
-    },
-    {
-     "text": ": talk about the course, driving, work, finances, a lasting power of attorney and wishes about feeding tubes and hospital admission while the patient can still decide. NICE NG71 advises considering referral to palliative care at any stage of the disease, not just in the last weeks. Do not stop levodopa abruptly even at the end of life: rigidity and pain follow; use a rotigotine patch or a dispersible form when swallowing fails."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-pdn-india",
-   "content": [
-    {
-     "text": "Door-to-door surveys in India have found "
-    },
-    {
-     "text": "lower prevalence of PD than in Western countries",
-     "bold": true
-    },
-    {
-     "text": ", for example about 53 per 100,000 in a Kolkata community study, with a striking exception in the "
-    },
-    {
-     "text": "Parsi community of Mumbai",
-     "bold": true
-    },
-    {
-     "text": " (about 328 per 100,000). Lower reported rates partly reflect a younger population and under-diagnosis, and numbers are rising with ageing: the India State-Level Disease Burden study found that the share of disease burden from non-communicable neurological disorders, PD among them, roughly doubled between 1990 and 2019. Most Indian patients are cared for at home by family, with little access to nurse specialists, physiotherapy or speech therapy outside large cities. "
-    },
-    {
-     "text": "Non-motor symptoms are under-reported in Indian clinics",
-     "bold": true
-    },
-    {
-     "text": ", where the consultation centres on the tremor: depression, constipation, sleep and bladder problems are seldom volunteered, so ask, and teach the family exercises and swallow safety that need no specialist."
-    }
-   ],
-   "sources": [
-    "Das SK et al. Epidemiology of Parkinson disease in Kolkata, India. Neurology 2010;75:1362-9",
-    "Bharucha NE et al. Prevalence of PD in the Parsi community of Bombay. Arch Neurol 1988;45:1321-3",
-    "India State-Level Disease Burden Initiative Neurological Disorders Collaborators. Lancet Glob Health 2021;9:e1129-44"
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdn-q-palliative",
-   "questionId": "q-pdn-palliative"
-  },
-  {
-   "type": "summary",
-   "id": "b-pdn-summary",
-   "points": [
-    {
-     "id": "p-nms",
-     "text": [
-      {
-       "text": "Non-motor symptoms affect nearly everyone, often precede the motor signs, and drive disability late; most do not respond to levodopa. Ask at every visit."
-      }
-     ]
-    },
-    {
-     "id": "p-oh",
-     "text": [
-      {
-       "text": "Orthostatic hypotension: stop pressure-lowering drugs, then fluids, salt, head-up bed, stockings; then midodrine or fludrocortisone, watching for supine hypertension. Severe and early: think MSA."
-      }
-     ]
-    },
-    {
-     "id": "p-bladder",
-     "text": [
-      {
-       "text": "Bladder: avoid brain-penetrating antimuscarinics; prefer mirabegron or trospium. Drooling: speech therapy, then glycopyrronium, then botulinum toxin."
-      }
-     ]
-    },
-    {
-     "id": "p-psych",
-     "text": [
-      {
-       "text": "Psychosis: find the trigger; withdraw anticholinergics, amantadine, agonists, MAO-B and COMT inhibitors before levodopa; then quetiapine or clozapine. Never haloperidol."
-      }
-     ]
-    },
-    {
-     "id": "p-dem",
-     "text": [
-      {
-       "text": "Dementia: dysexecutive and visuospatial; most long survivors develop it. Offer a cholinesterase inhibitor (rivastigmine)."
-      }
-     ]
-    },
-    {
-     "id": "p-rbd",
-     "text": [
-      {
-       "text": "RBD: dream enactment from REM without atonia; about three in four with isolated RBD develop a synucleinopathy within about 12 years. Safe bedroom, melatonin or clonazepam."
-      }
-     ]
-    },
-    {
-     "id": "p-care",
-     "text": [
-      {
-       "text": "Team care: physiotherapy, speech and swallow, occupational therapy. Aspiration pneumonia is a leading cause of death. Plan ahead; palliative input when needed."
-      }
-     ]
-    }
-   ]
-  }
- ],
- "questions": [
-  {
-   "id": "q-pdn-oh",
-   "stem": "A 71-year-old man with PD for 8 years has light-headedness and an ache across his shoulders on standing, worst after breakfast. Lying BP is 148/84 mmHg; after 3 minutes standing it is 108/66 mmHg. He takes levodopa-carbidopa, ropinirole, tamsulosin for his prostate and amlodipine. What is the first step?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Stop amlodipine and review tamsulosin, and advise fluids, salt and rising in stages"
-    },
-    {
-     "key": "B",
-     "text": "Start midodrine"
-    },
-    {
-     "key": "C",
-     "text": "Start fludrocortisone"
-    },
-    {
-     "key": "D",
-     "text": "Stop levodopa"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Midodrine is the drug NICE names for orthostatic hypotension, so it is the obvious answer. But it comes after removing the drugs that cause the drop, and his lying pressure is already high.",
-     "C": "Fludrocortisone is the other named drug. It would worsen his supine hypertension and is not the first step.",
-     "D": "Levodopa does lower pressure, but stopping it would cost him his mobility and risk withdrawal; the antihypertensive and alpha-blocker are the easier targets."
-    },
-    "whyRight": "A fall of 40/18 mmHg on standing is orthostatic hypotension. Remove or reduce pressure-lowering drugs first (amlodipine, tamsulosin), then non-drug measures. Midodrine or fludrocortisone come only if symptoms persist, and his supine pressure argues for caution.",
-    "memoryCues": [
-     "Orthostatic hypotension: subtract before you add."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Later, if needed.",
-     "C": "Worsens supine hypertension.",
-     "D": "Loses mobility; not first."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Freeman R et al. Consensus statement on orthostatic hypotension. Clin Auton Res 2011;21:69-72"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinson",
-    "orthostatic hypotension"
-   ],
-   "teaches": [
-    "b-pdn-oh",
-    "b-pdn-oh-treat"
-   ]
-  },
-  {
-   "id": "q-pdn-bladder",
-   "stem": "A 76-year-old woman with PD has urinary urgency and nocturia. Three weeks after starting oxybutynin she has become confused and sees children in her room at night. Which change is best?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Stop oxybutynin and use mirabegron instead"
-    },
-    {
-     "key": "B",
-     "text": "Add haloperidol at night"
-    },
-    {
-     "key": "C",
-     "text": "Increase oxybutynin to control the nocturia"
-    },
-    {
-     "key": "D",
-     "text": "Stop levodopa"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Night-time hallucinations make an antipsychotic tempting. Haloperidol would worsen her parkinsonism badly, and it treats the result, not the cause.",
-     "C": "The nocturia is not yet controlled, but the drug is causing the confusion; more would make it worse.",
-     "D": "Levodopa can contribute to hallucinations, but the new drug three weeks ago is the trigger, and levodopa is the last drug to reduce."
-    },
-    "whyRight": "Oxybutynin is a brain-penetrating antimuscarinic that commonly causes confusion and hallucinations in older people with PD. Stop it and use mirabegron (a beta-3 agonist) or a peripherally acting antimuscarinic such as trospium.",
-    "memoryCues": [
-     "Old brain, PD: no oxybutynin.",
-     "Bladder: mirabegron or trospium."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Never haloperidol in PD.",
-     "C": "Worsens confusion.",
-     "D": "Trigger is oxybutynin."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinson",
-    "bladder",
-    "anticholinergic"
-   ],
-   "teaches": [
-    "b-pdn-gut-bladder"
-   ]
-  },
-  {
-   "id": "q-pdn-psychosis",
-   "stem": "A 73-year-old man with PD for 10 years sees people in his house and believes his wife is unfaithful. He has no infection, and his electrolytes are normal. He takes levodopa-carbidopa, pramipexole, amantadine and trihexyphenidyl. What should be withdrawn first?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Trihexyphenidyl"
-    },
-    {
-     "key": "B",
-     "text": "Levodopa-carbidopa"
-    },
-    {
-     "key": "C",
-     "text": "Pramipexole"
-    },
-    {
-     "key": "D",
-     "text": "Amantadine"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Levodopa is the dopamine drug, so it feels like the main culprit. It is also the most useful drug, so it is reduced last.",
-     "C": "Agonists cause more hallucinations than levodopa, which makes this tempting. They come third in the order, after the anticholinergic and amantadine.",
-     "D": "Amantadine is second in the order: it is less useful than the agonist, but the anticholinergic gives least and harms most."
-    },
-    "whyRight": "Once a trigger has been excluded, withdraw drugs that give least benefit and most confusion first: anticholinergics, then amantadine, then dopamine agonists, then MAO-B and COMT inhibitors, and levodopa last. If psychosis persists, add quetiapine or clozapine.",
-    "memoryCues": [
-     "Psychosis order: anticholinergic, amantadine, agonist, MAO-B/COMT, levodopa last."
-    ],
-    "allOptions": {
-     "A": "Correct: least benefit, most confusion.",
-     "B": "Last.",
-     "C": "Third.",
-     "D": "Second."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "psychosis"
-   ],
-   "teaches": [
-    "b-pdn-psychosis-steps"
-   ]
-  },
-  {
-   "id": "q-pdn-dementia",
-   "stem": "A 74-year-old woman has had PD for 9 years. Over 18 months she has become slow in thinking, cannot plan meals or manage money, and has trouble judging steps, though she recalls recent events with prompts. What is the most appropriate drug?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Rivastigmine"
-    },
-    {
-     "key": "B",
-     "text": "Trihexyphenidyl"
-    },
-    {
-     "key": "C",
-     "text": "Haloperidol"
-    },
-    {
-     "key": "D",
-     "text": "Increase her levodopa"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Trihexyphenidyl is a PD drug, so it can feel like part of the solution. It is anticholinergic and worsens cognition; it should be stopped.",
-     "C": "Haloperidol is never right in PD, and she has no psychosis.",
-     "D": "Slowness of thought can look like bradykinesia, but cognitive decline does not respond to levodopa, and more may cause confusion."
-    },
-    "whyRight": "Dysexecutive and visuospatial decline after many years of PD is Parkinson's disease dementia. NICE NG71 advises offering a cholinesterase inhibitor; rivastigmine has the strongest trial evidence for PDD.",
-    "memoryCues": [
-     "PD dementia: frontal and visuospatial; give a cholinesterase inhibitor."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Worsens cognition.",
-     "C": "Dangerous in PD.",
-     "D": "Cognition is non-dopaminergic."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Emre M et al. Rivastigmine for dementia associated with PD. N Engl J Med 2004;351:2509-18"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinson",
-    "dementia"
-   ],
-   "teaches": [
-    "b-pdn-dementia",
-    "b-pdn-dementia-treat"
-   ]
-  },
-  {
-   "id": "q-pdn-rbd",
-   "stem": "A 57-year-old man is brought by his wife, who says that for 4 years he has shouted and thrashed in his sleep, once punching her, and he recalls dreams of being attacked. He has no tremor or slowness. Polysomnography shows REM sleep without atonia. What is the most important thing to tell him?",
-   "options": [
-    {
-     "key": "A",
-     "text": "He has a high long-term risk of developing PD or a related disease, and needs follow-up"
-    },
-    {
-     "key": "B",
-     "text": "This is a benign parasomnia and needs no follow-up"
-    },
-    {
-     "key": "C",
-     "text": "He has nocturnal epilepsy and needs an antiseizure drug"
-    },
-    {
-     "key": "D",
-     "text": "It is caused by stress and will settle with counselling"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Many parasomnias in young people are harmless, so 'benign' feels kind. Isolated RBD in a middle-aged man is not benign: about three in four develop a synucleinopathy over about 12 years.",
-     "C": "Violent night-time movements raise epilepsy, but dream recall and REM sleep without atonia on polysomnography make RBD the diagnosis.",
-     "D": "Stress can colour dreams, but it does not remove REM atonia."
-    },
-    "whyRight": "Isolated REM sleep behaviour disorder is the strongest known prodromal marker of a synucleinopathy (PD, DLB, MSA). Make the bedroom safe, consider melatonin or clonazepam, and follow him for smell, bowel, mood, cognitive and motor change.",
-    "memoryCues": [
-     "Acts out dreams at 55: watch for synuclein."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Not benign.",
-     "C": "Polysomnography shows RBD.",
-     "D": "Stress does not remove atonia."
-    },
-    "references": [
-     {
-      "source": "Postuma RB et al. Risk and predictors of dementia and parkinsonism in idiopathic RBD. Brain 2019;142:744-59"
-     },
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "RBD",
-    "sleep"
-   ],
-   "teaches": [
-    "b-pdn-rbd",
-    "b-pdn-rbd-pearl"
-   ]
-  },
-  {
-   "id": "q-pdn-night",
-   "stem": "A 66-year-old man with PD sleeps poorly because he cannot turn over in bed, and wakes at 5 am with a painful, curled-in left foot that settles an hour after his first levodopa dose. What is the best change?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Add a night-time controlled-release levodopa dose or a rotigotine patch"
-    },
-    {
-     "key": "B",
-     "text": "Add clonazepam at night"
-    },
-    {
-     "key": "C",
-     "text": "Add zolpidem"
-    },
-    {
-     "key": "D",
-     "text": "Add amantadine in the evening"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Clonazepam treats RBD and helps sleep, so it feels useful for a bad night. He has no dream enactment; his problem is wearing-off overnight.",
-     "C": "A hypnotic treats insomnia in general, but his insomnia comes from night-time immobility, which a sleeping tablet will not fix and may worsen with falls.",
-     "D": "Amantadine treats dyskinesia and can cause insomnia; it is often stopped in the evening."
-    },
-    "whyRight": "Night-time immobility and early-morning painful foot dystonia are 'off' symptoms from levodopa wearing off overnight. Cover the night with controlled-release levodopa at bedtime or a 24-hour rotigotine patch.",
-    "memoryCues": [
-     "Night stiffness and dawn foot cramp: cover the night with dopamine."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "For RBD.",
-     "C": "Wrong cause; falls risk.",
-     "D": "For dyskinesia; disturbs sleep."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Seppi K et al. MDS evidence-based review of treatments for non-motor symptoms of PD. Mov Disord 2019;34:180-98"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "sleep",
-    "dystonia"
-   ],
-   "teaches": [
-    "b-pdn-night"
-   ]
-  },
-  {
-   "id": "q-pdn-swallow",
-   "stem": "A 78-year-old woman with PD for 14 years has lost 5 kg in 6 months, takes an hour over meals, coughs when she drinks tea, and has had two chest infections this winter. What is the most important next step?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Refer for a speech and language therapy swallow assessment"
-    },
-    {
-     "key": "B",
-     "text": "Prescribe a course of amoxicillin to keep at home"
-    },
-    {
-     "key": "C",
-     "text": "Increase her levodopa dose"
-    },
-    {
-     "key": "D",
-     "text": "Start an appetite stimulant"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Recurrent chest infections make a rescue antibiotic tempting, but it treats the pneumonia, not the aspiration causing it.",
-     "C": "Swallowing does improve a little in the 'on' state, so more levodopa seems logical. Late dysphagia responds poorly to levodopa, and the risk of aspiration needs assessing first.",
-     "D": "Weight loss suggests poor appetite, but here the cause is unsafe, slow swallowing."
-    },
-    "whyRight": "Weight loss, slow meals, coughing with drinks and recurrent chest infections point to dysphagia with aspiration, one of the commonest causes of death in PD. A swallow assessment guides texture changes, posture, timing of doses and discussion of feeding options.",
-    "memoryCues": [
-     "PD plus chest infections plus weight loss: check the swallow."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Treats the result, not the cause.",
-     "C": "Late dysphagia is levodopa-resistant.",
-     "D": "Misses aspiration."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinson",
-    "swallowing"
-   ],
-   "teaches": [
-    "b-pdn-swallow"
-   ]
-  },
-  {
-   "id": "q-pdn-palliative",
-   "stem": "A 82-year-old man with advanced PD and dementia is admitted with aspiration pneumonia and can no longer swallow tablets. His family and he (earlier) chose comfort-focused care. What should happen to his levodopa?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Continue dopaminergic treatment by another route, such as a rotigotine patch, to prevent rigidity and pain"
-    },
-    {
-     "key": "B",
-     "text": "Stop all PD drugs, as he is receiving comfort care"
-    },
-    {
-     "key": "C",
-     "text": "Start haloperidol for agitation instead"
-    },
-    {
-     "key": "D",
-     "text": "Place a gastrostomy tube to continue tablets"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Stopping 'unneeded' drugs at the end of life is usually right, so this feels consistent with comfort care. Abrupt levodopa withdrawal causes rigidity, pain and sometimes hyperpyrexia, which defeats comfort.",
-     "C": "Haloperidol is a common end-of-life drug for agitation, but in PD it worsens rigidity; other options (benzodiazepines) are used.",
-     "D": "A gastrostomy is invasive and against his chosen comfort-focused plan."
-    },
-    "whyRight": "Even at the end of life, dopaminergic treatment keeps the patient comfortable by preventing rigidity, pain and withdrawal. When swallowing fails, use a transdermal rotigotine patch or another non-oral route.",
-    "memoryCues": [
-     "End of life in PD: keep the dopamine, change the route."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Causes rigidity and pain.",
-     "C": "Worsens rigidity.",
-     "D": "Against his wishes."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "palliative care"
-   ],
-   "teaches": [
-    "b-pdn-palliative"
-   ]
-  }
- ],
- "cards": [
-  {
-   "id": "c-pdn-nms",
-   "front": "Do most non-motor symptoms of PD respond to levodopa?",
-   "back": "No: they come from non-dopaminergic damage (vagal, sympathetic, brainstem, cortex).",
-   "sourceBlockId": "b-pdn-burden",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-oh-def",
-   "front": "Orthostatic hypotension: definition?",
-   "back": "Fall of 20 systolic or 10 diastolic mmHg or more within 3 minutes of standing.",
-   "sourceBlockId": "b-pdn-oh",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-oh-drugs",
-   "front": "Drugs for orthostatic hypotension in PD (NICE)?",
-   "back": "Midodrine, or fludrocortisone; watch supine hypertension.",
-   "sourceBlockId": "b-pdn-oh-treat",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-bladder",
-   "front": "Overactive bladder in PD: which drug and which to avoid?",
-   "back": "Mirabegron or trospium; avoid oxybutynin (confusion).",
-   "sourceBlockId": "b-pdn-gut-bladder",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-saliva",
-   "front": "Drooling in PD: drug steps after speech therapy?",
-   "back": "Glycopyrronium, then botulinum toxin A to the salivary glands.",
-   "sourceBlockId": "b-pdn-gut-bladder",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-psych-order",
-   "front": "PD psychosis: order of drug withdrawal?",
-   "back": "Anticholinergic, amantadine, agonist, MAO-B/COMT inhibitor, levodopa last.",
-   "sourceBlockId": "b-pdn-psychosis-steps",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-antipsych",
-   "front": "Antipsychotics that are safe in PD?",
-   "back": "Low-dose quetiapine, clozapine (blood monitoring); pimavanserin (US). Never haloperidol.",
-   "sourceBlockId": "b-pdn-psychosis-steps",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-pdd",
-   "front": "Pattern of Parkinson's disease dementia?",
-   "back": "Dysexecutive and visuospatial, fluctuating attention; memory less affected.",
-   "sourceBlockId": "b-pdn-dementia",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-pdd-tx",
-   "front": "Drug for PD dementia?",
-   "back": "A cholinesterase inhibitor, rivastigmine best studied; memantine if not tolerated.",
-   "sourceBlockId": "b-pdn-dementia-treat",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-rbd",
-   "front": "RBD on polysomnography?",
-   "back": "REM sleep without atonia.",
-   "sourceBlockId": "b-pdn-rbd",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-rbd-risk",
-   "front": "Isolated RBD: long-term risk?",
-   "back": "About three in four develop PD, DLB or MSA over about 12 years.",
-   "sourceBlockId": "b-pdn-rbd-pearl",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-rbd-tx",
-   "front": "RBD treatment (NICE)?",
-   "back": "Safe bedroom; melatonin or clonazepam.",
-   "sourceBlockId": "b-pdn-rbd-treat",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-shoulder",
-   "front": "Painful stiff shoulder with reduced arm swing may be?",
-   "back": "An early sign of PD.",
-   "sourceBlockId": "b-pdn-shoulder-trap",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-hy3",
-   "front": "Hoehn and Yahr stage 3?",
-   "back": "Bilateral disease with impaired balance, still independent.",
-   "sourceBlockId": "b-pdn-hy-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-death",
-   "front": "Leading cause of death in advanced PD?",
-   "back": "Aspiration pneumonia.",
-   "sourceBlockId": "b-pdn-swallow",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdn-eol",
-   "front": "PD patient who cannot swallow, at end of life?",
-   "back": "Keep dopaminergic treatment by another route (rotigotine patch).",
-   "sourceBlockId": "b-pdn-palliative",
-   "kind": "manual"
-  }
- ]
 }

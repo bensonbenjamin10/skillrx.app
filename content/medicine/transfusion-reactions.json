@@ -54,6 +54,58 @@
     "q-trr-ahtr",
     "q-trr-trali"
   ],
+  "concepts": [
+    {
+      "slug": "trali",
+      "name": "TRALI",
+      "definition": [
+        {
+          "text": "Transfusion-related acute lung injury: low oxygen and bilateral infiltrates within 6 hours, often with fever and low blood pressure. Support breathing; diuretics do not help."
+        }
+      ],
+      "block": "b-trr-trali"
+    },
+    {
+      "slug": "taco",
+      "name": "TACO",
+      "definition": [
+        {
+          "text": "Transfusion-associated circulatory overload: pulmonary oedema within 12 hours of transfusion, with high blood pressure, raised JVP and high BNP. A diuretic helps; give units singly and slowly."
+        }
+      ],
+      "block": "b-trr-taco"
+    },
+    {
+      "slug": "transfusion-associated-gvhd",
+      "name": "Transfusion-associated GVHD",
+      "definition": [
+        {
+          "text": "Donor T cells in blood attack the recipient: fever, rash, diarrhoea, then pancytopenia after 1 to 2 weeks. Over 90% die. Prevent it by irradiating blood for those at risk."
+        }
+      ],
+      "block": "b-trr-gvhd"
+    },
+    {
+      "slug": "acute-haemolytic-transfusion-reaction",
+      "name": "Acute haemolytic transfusion reaction",
+      "definition": [
+        {
+          "text": "Red cell destruction within minutes, almost always from an ABO identification error: fever, loin pain, hypotension, dark red urine. Stop the unit, give fluids and check identity."
+        }
+      ],
+      "block": "b-trr-ahtr"
+    },
+    {
+      "slug": "delayed-haemolytic-transfusion-reaction",
+      "name": "Delayed haemolytic transfusion reaction",
+      "definition": [
+        {
+          "text": "Unexpected fall in Hb with mild jaundice 3 to 14 days after transfusion, from an old antibody that returns. The DAT turns positive. In sickle cell disease it can cause hyperhaemolysis."
+        }
+      ],
+      "block": "b-trr-dhtr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -130,7 +182,12 @@
               "text": ": the bag and giving set, a fresh sample for repeat group, crossmatch and "
             },
             {
-              "text": "direct antiglobulin test (DAT)",
+              "text": "direct antiglobulin test",
+              "bold": true,
+              "concept": "direct-antiglobulin-test"
+            },
+            {
+              "text": " (DAT)",
               "bold": true
             },
             {
@@ -204,7 +261,18 @@
           "cells": [
             "Anaphylactic",
             "Seconds to minutes",
-            "Hypotension, bronchospasm, angioedema; no fever",
+            [
+              {
+                "text": "Hypotension, bronchospasm, "
+              },
+              {
+                "text": "angioedema",
+                "concept": "angioedema"
+              },
+              {
+                "text": "; no fever"
+              }
+            ],
             "Anti-IgA in IgA deficiency, anti-haptoglobin, or other IgE"
           ]
         },
@@ -400,10 +468,26 @@
           "bold": true
         },
         {
-          "text": " is different and needs intramuscular adrenaline 0.5 mg at once. Classic causes are "
+          "text": " is different and needs "
         },
         {
-          "text": "anti-IgA antibodies in IgA-deficient recipients",
+          "text": "intramuscular adrenaline",
+          "concept": "im-adrenaline"
+        },
+        {
+          "text": " 0.5 mg at once. Classic causes are "
+        },
+        {
+          "text": "anti-IgA antibodies in ",
+          "bold": true
+        },
+        {
+          "text": "IgA-deficient",
+          "bold": true,
+          "concept": "iga-deficiency"
+        },
+        {
+          "text": " recipients",
           "bold": true
         },
         {
@@ -552,7 +636,16 @@
           "text": ", and patients already in positive fluid balance, and it can follow a single unit. "
         },
         {
-          "text": "Hypertension, a raised JVP, a raised BNP or NT-proBNP",
+          "text": "Hypertension, a ",
+          "bold": true
+        },
+        {
+          "text": "raised JVP",
+          "bold": true,
+          "concept": "jugular-venous-pressure"
+        },
+        {
+          "text": ", a raised BNP or NT-proBNP",
           "bold": true
         },
         {
@@ -919,7 +1012,14 @@
           "bold": true
         },
         {
-          "text": "; platelet transfusions do not help."
+          "text": "; "
+        },
+        {
+          "text": "platelet transfusions",
+          "concept": "platelet-transfusion"
+        },
+        {
+          "text": " do not help."
         }
       ]
     },
@@ -942,7 +1042,14 @@
           "bold": true
         },
         {
-          "text": " with deferasirox, deferiprone or desferrioxamine is started early. The thalassaemia note covers this."
+          "text": " with "
+        },
+        {
+          "text": "deferasirox",
+          "concept": "iron-chelation"
+        },
+        {
+          "text": ", deferiprone or desferrioxamine is started early. The thalassaemia note covers this."
         }
       ]
     },
@@ -972,7 +1079,14 @@
           "bold": true
         },
         {
-          "text": " detects viral RNA or DNA and shortens the window to days. Malaria, syphilis, and in some places Chagas disease, dengue and hepatitis E, are also transmitted."
+          "text": " detects viral RNA or DNA and shortens the window to days. Malaria, syphilis, and in some places "
+        },
+        {
+          "text": "Chagas disease",
+          "concept": "chagas-disease"
+        },
+        {
+          "text": ", dengue and hepatitis E, are also transmitted."
         }
       ]
     },
@@ -1243,6 +1357,9 @@
       ],
       "teaches": [
         "b-trr-ahtr"
+      ],
+      "concepts": [
+        "acute-haemolytic-transfusion-reaction"
       ]
     },
     {
@@ -1351,6 +1468,9 @@
       ],
       "teaches": [
         "b-trr-dhtr"
+      ],
+      "concepts": [
+        "delayed-haemolytic-transfusion-reaction"
       ]
     },
     {
@@ -1406,6 +1526,9 @@
       "teaches": [
         "b-trr-trali",
         "b-trr-compare"
+      ],
+      "concepts": [
+        "trali"
       ]
     },
     {
@@ -1463,6 +1586,9 @@
       ],
       "teaches": [
         "b-trr-taco"
+      ],
+      "concepts": [
+        "taco"
       ]
     },
     {
@@ -1517,6 +1643,9 @@
       ],
       "teaches": [
         "b-trr-gvhd"
+      ],
+      "concepts": [
+        "transfusion-associated-gvhd"
       ]
     },
     {

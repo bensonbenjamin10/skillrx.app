@@ -52,6 +52,38 @@
     "q-mb-risk",
     "q-mb-fmt"
   ],
+  "concepts": [
+    {
+      "slug": "faecal-microbiota-transplant",
+      "name": "Faecal microbiota transplant (FMT)",
+      "definition": [
+        {
+          "text": "Screened donor stool given for a second or later recurrence of C. difficile, after a course of antibiotics. It cured about 80% after one infusion. Donor screening is the safety step."
+        }
+      ],
+      "block": "b-mb-fmt"
+    },
+    {
+      "slug": "probiotics",
+      "name": "Probiotics",
+      "definition": [
+        {
+          "text": "Live organisms given for health benefit; effects are strain-specific. Modest effect in preventing antibiotic-associated diarrhoea. Not advised for treating C. difficile infection."
+        }
+      ],
+      "block": "b-mb-pro"
+    },
+    {
+      "slug": "gut-flora",
+      "name": "Gut flora (microbiota)",
+      "definition": [
+        {
+          "text": "The bacteria, fungi and viruses living in the gut. They resist colonisation by pathogens, make butyrate, secondary bile acids and vitamin K, and train immunity. Antibiotics reduce diversity."
+        }
+      ],
+      "block": "b-mb-what"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -126,7 +158,12 @@
         {
           "id": "r2",
           "cells": [
-            "Hepatic encephalopathy",
+            [
+              {
+                "text": "Hepatic encephalopathy",
+                "concept": "hepatic-encephalopathy"
+              }
+            ],
             "Gut bacteria make ammonia and other toxins",
             "Lactulose and rifaximin act partly on the flora"
           ]
@@ -150,7 +187,18 @@
         {
           "id": "r5",
           "cells": [
-            "Obesity, IBD, atherosclerosis, cancer immunotherapy",
+            [
+              {
+                "text": "Obesity, "
+              },
+              {
+                "text": "IBD",
+                "concept": "inflammatory-bowel-disease"
+              },
+              {
+                "text": ", atherosclerosis, cancer immunotherapy"
+              }
+            ],
             "Flora differs from healthy people",
             "Mostly association; no routine test or treatment yet"
           ]
@@ -201,7 +249,21 @@
           "bold": true
         },
         {
-          "text": ": C. difficile, VRE, ESBL and carbapenem-resistant Enterobacterales can take hold and later cause infection. The antibiotics with the highest C. difficile risk are "
+          "text": ": C. difficile, "
+        },
+        {
+          "text": "VRE",
+          "concept": "vancomycin-resistant-enterococci"
+        },
+        {
+          "text": ", ESBL and "
+        },
+        {
+          "text": "carbapenem-resistant Enterobacterales",
+          "concept": "carbapenem-resistant-enterobacterales"
+        },
+        {
+          "text": " can take hold and later cause infection. The antibiotics with the highest C. difficile risk are "
         },
         {
           "text": "clindamycin, fluoroquinolones, third-generation cephalosporins and carbapenems",
@@ -298,7 +360,12 @@
           "text": " and competes for nutrients. Antibiotics remove that brake. First episodes are treated with "
         },
         {
-          "text": "fidaxomicin or oral vancomycin",
+          "text": "fidaxomicin",
+          "bold": true,
+          "concept": "fidaxomicin"
+        },
+        {
+          "text": " or oral vancomycin",
           "bold": true
         },
         {
@@ -338,7 +405,21 @@
       "id": "b-mb-ibd",
       "content": [
         {
-          "text": "FMT for ulcerative colitis, IBS, obesity or autism is "
+          "text": "FMT for "
+        },
+        {
+          "text": "ulcerative colitis",
+          "concept": "ulcerative-colitis"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "IBS",
+          "concept": "irritable-bowel-syndrome"
+        },
+        {
+          "text": ", obesity or autism is "
         },
         {
           "text": "still research",
@@ -392,7 +473,14 @@
           "bold": true
         },
         {
-          "text": ". The AGA (2020) advises against probiotics for treating C. difficile infection, and for Crohn's disease, ulcerative colitis and IBS outside trials. Probiotics do not restore a damaged flora the way FMT does."
+          "text": ". The AGA (2020) advises against probiotics for treating C. difficile infection, and for "
+        },
+        {
+          "text": "Crohn's disease",
+          "concept": "crohns-disease"
+        },
+        {
+          "text": ", ulcerative colitis and IBS outside trials. Probiotics do not restore a damaged flora the way FMT does."
         }
       ]
     },
@@ -657,6 +745,9 @@
       ],
       "teaches": [
         "b-mb-fmt"
+      ],
+      "concepts": [
+        "faecal-microbiota-transplant"
       ]
     },
     {
@@ -710,6 +801,9 @@
       ],
       "teaches": [
         "b-mb-fmt"
+      ],
+      "concepts": [
+        "faecal-microbiota-transplant"
       ]
     },
     {

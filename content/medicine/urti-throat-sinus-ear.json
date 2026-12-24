@@ -56,6 +56,38 @@
     "q-urt-centor",
     "q-urt-cold"
   ],
+  "concepts": [
+    {
+      "slug": "centor-score",
+      "name": "Centor score",
+      "definition": [
+        {
+          "text": "Scores a sore throat for strep: fever above 38 °C, tonsillar exudate, tender anterior neck nodes, no cough (adjusted for age). At 0 to 1, no test and no antibiotic; at 2 or 3, test; 4 is likely strep."
+        }
+      ],
+      "block": "b-urt-centor"
+    },
+    {
+      "slug": "peritonsillar-abscess",
+      "name": "Peritonsillar abscess",
+      "definition": [
+        {
+          "text": "Pus beside the tonsil, a dangerous cause of sore throat. Suspect it with drooling, trismus or a muffled \"hot potato\" voice. Secure the airway and call ENT."
+        }
+      ],
+      "block": "b-urt-throat"
+    },
+    {
+      "slug": "bacterial-sinusitis",
+      "name": "Bacterial sinusitis",
+      "definition": [
+        {
+          "text": "Suspect only if symptoms pass 10 days without improving, start severely (39 °C or more with purulent discharge for 3 to 4 days), or worsen after improving. Green mucus alone means nothing."
+        }
+      ],
+      "block": "b-urt-sinus"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -86,8 +118,22 @@
           "text": ". These point to a "
         },
         {
-          "text": "peritonsillar abscess, epiglottitis, retropharyngeal abscess or Ludwig angina",
+          "text": "peritonsillar abscess, ",
           "bold": true
+        },
+        {
+          "text": "epiglottitis",
+          "bold": true,
+          "concept": "epiglottitis"
+        },
+        {
+          "text": ", retropharyngeal abscess or ",
+          "bold": true
+        },
+        {
+          "text": "Ludwig angina",
+          "bold": true,
+          "concept": "ludwigs-angina"
         },
         {
           "text": ", which need the airway secured and ENT help, not a prescription. A teenager with posterior neck nodes, tiredness and a big spleen has glandular fever; see \"Epstein-Barr virus: infectious mononucleosis and EBV cancers\"."
@@ -288,7 +334,8 @@
         },
         {
           "text": "diphtheria",
-          "bold": true
+          "bold": true,
+          "concept": "diphtheria"
         },
         {
           "text": " until proved otherwise: isolate, take swabs, and give "
@@ -432,7 +479,8 @@
               },
               {
                 "text": "subdural empyema",
-                "bold": true
+                "bold": true,
+                "concept": "subdural-empyema"
               },
               {
                 "text": ", cavernous sinus thrombosis"
@@ -455,7 +503,8 @@
             [
               {
                 "text": "Mucormycosis",
-                "bold": true
+                "bold": true,
+                "concept": "mucormycosis"
               },
               {
                 "text": ": see \"Mucormycosis: ROCM, CAM and treatment\""
@@ -604,7 +653,11 @@
                 "bold": true
               },
               {
-                "text": ", later facial palsy"
+                "text": ", later "
+              },
+              {
+                "text": "facial palsy",
+                "concept": "facial-palsy"
               }
             ],
             [
@@ -696,7 +749,8 @@
             [
               {
                 "text": "Referred pain",
-                "bold": true
+                "bold": true,
+                "concept": "referred-pain"
               },
               {
                 "text": " from the throat, tongue base or larynx"
@@ -764,7 +818,16 @@
           "text": ", which marks prescription-only antibiotics with a vertical red line. ICMR's syndromic guidance advises "
         },
         {
-          "text": "no antibiotic for the common cold, acute bronchitis or most sinusitis and sore throat",
+          "text": "no antibiotic for the ",
+          "bold": true
+        },
+        {
+          "text": "common cold",
+          "bold": true,
+          "concept": "rhinovirus"
+        },
+        {
+          "text": ", acute bronchitis or most sinusitis and sore throat",
           "bold": true
         },
         {
@@ -947,6 +1010,9 @@
       "teaches": [
         "b-urt-centor",
         "b-urt-gas-rx"
+      ],
+      "concepts": [
+        "centor-score"
       ]
     },
     {
@@ -1111,6 +1177,9 @@
       "teaches": [
         "b-urt-sinus",
         "b-urt-india-amr"
+      ],
+      "concepts": [
+        "bacterial-sinusitis"
       ]
     },
     {

@@ -54,6 +54,28 @@
     "q-lt-meld",
     "q-lt-kcc"
   ],
+  "concepts": [
+    {
+      "slug": "liver-transplantation",
+      "name": "Liver transplantation",
+      "definition": [
+        {
+          "text": "For decompensated cirrhosis, liver cancer within criteria (Milan: one tumour up to 5 cm, or up to three each up to 3 cm), and acute liver failure meeting poor-prognosis criteria."
+        }
+      ],
+      "block": "b-lt-ind"
+    },
+    {
+      "slug": "kings-college-criteria",
+      "name": "King's College criteria",
+      "definition": [
+        {
+          "text": "Select acute liver failure for transplant. Paracetamol: pH below 7.30 after resuscitation, or INR above 6.5, creatinine above 3.4 mg/dL and grade 3 or 4 encephalopathy together."
+        }
+      ],
+      "block": "b-lt-kcc"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -69,7 +91,18 @@
       "items": [
         {
           "id": "i-decomp",
-          "text": "Decompensated cirrhosis of any cause: ascites, variceal bleeding, encephalopathy, hepatorenal syndrome."
+          "text": [
+            {
+              "text": "Decompensated cirrhosis of any cause: ascites, variceal bleeding, encephalopathy, "
+            },
+            {
+              "text": "hepatorenal syndrome",
+              "concept": "hepatorenal-syndrome"
+            },
+            {
+              "text": "."
+            }
+          ]
         },
         {
           "id": "i-hcc",
@@ -77,7 +110,18 @@
         },
         {
           "id": "i-alf",
-          "text": "Acute liver failure meeting poor-prognosis criteria; also acute-on-chronic liver failure in selected patients."
+          "text": [
+            {
+              "text": "Acute liver failure meeting poor-prognosis criteria; also "
+            },
+            {
+              "text": "acute-on-chronic liver failure",
+              "concept": "acute-on-chronic-liver-failure"
+            },
+            {
+              "text": " in selected patients."
+            }
+          ]
         },
         {
           "id": "i-chol",
@@ -140,7 +184,16 @@
       "id": "b-lt-refer",
       "content": [
         {
-          "text": "Refer at the first decompensation or when MELD-Na reaches 15",
+          "text": "Refer at the first decompensation or when ",
+          "bold": true
+        },
+        {
+          "text": "MELD-Na",
+          "bold": true,
+          "concept": "meld"
+        },
+        {
+          "text": " reaches 15",
           "bold": true
         },
         {
@@ -258,7 +311,18 @@
         },
         {
           "id": "i-sub",
-          "text": "Active alcohol or drug use without engagement in treatment; the old fixed 6-month rule is no longer absolute, and carefully selected patients with severe alcohol-associated hepatitis are transplanted early."
+          "text": [
+            {
+              "text": "Active alcohol or drug use without engagement in treatment; the old fixed 6-month rule is no longer absolute, and carefully selected patients with severe "
+            },
+            {
+              "text": "alcohol-associated hepatitis",
+              "concept": "alcohol-associated-hepatitis"
+            },
+            {
+              "text": " are transplanted early."
+            }
+          ]
         },
         {
           "id": "i-soc",
@@ -311,7 +375,12 @@
           "text": ", because deceased donation stays under 1 per million people a year nationally (about 1,100 deceased donors against about 4,900 liver transplants in 2024). The "
         },
         {
-          "text": "Transplantation of Human Organs and Tissues Act (THOTA) 1994, amended 2011, and the 2014 Rules",
+          "text": "Transplantation of Human Organs and Tissues Act",
+          "bold": true,
+          "concept": "thota"
+        },
+        {
+          "text": " (THOTA) 1994, amended 2011, and the 2014 Rules",
           "bold": true
         },
         {
@@ -379,7 +448,25 @@
           "id": "r3",
           "cells": [
             "Months to years",
-            "Recurrent disease (hepatitis B prevented with nucleos(t)ides and HBIG; hepatitis C now cured with DAAs; alcohol, MASLD, PSC); chronic rejection; CNI kidney disease",
+            [
+              {
+                "text": "Recurrent disease (hepatitis B prevented with nucleos(t)ides and "
+              },
+              {
+                "text": "HBIG",
+                "concept": "hbig"
+              },
+              {
+                "text": "; hepatitis C now cured with DAAs; alcohol, "
+              },
+              {
+                "text": "MASLD",
+                "concept": "masld"
+              },
+              {
+                "text": ", PSC); chronic rejection; CNI kidney disease"
+              }
+            ],
             "Liver tests, viral load, ultrasound"
           ]
         }
@@ -394,7 +481,8 @@
         },
         {
           "text": "tacrolimus",
-          "bold": true
+          "bold": true,
+          "concept": "tacrolimus"
         },
         {
           "text": ", with mycophenolate and a steroid that is tapered within months. The liver is a forgiving organ, so doses fall over time. An "
@@ -519,6 +607,9 @@
       ],
       "teaches": [
         "b-lt-kcc"
+      ],
+      "concepts": [
+        "kings-college-criteria"
       ]
     },
     {

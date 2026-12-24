@@ -52,6 +52,58 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T18:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "neuropathic-pain",
+      "name": "Neuropathic pain",
+      "definition": [
+        {
+          "text": "Pain from damage to the somatosensory nerves: burning, shooting or electric, in an area that is also numb. Use a tricyclic, SNRI or gabapentinoid; NSAIDs and opioids help little."
+        }
+      ],
+      "block": "b-pn-types"
+    },
+    {
+      "slug": "allodynia",
+      "name": "Allodynia",
+      "definition": [
+        {
+          "text": "Pain from touch, which should not hurt, caused by sensitised pain pathways after injury. Hyperalgesia is different: more pain than expected from a stimulus that is already painful."
+        }
+      ],
+      "block": "b-pn-sens"
+    },
+    {
+      "slug": "nociplastic-pain",
+      "name": "Nociplastic pain",
+      "definition": [
+        {
+          "text": "Altered pain processing with no tissue or nerve lesion to explain it, as in fibromyalgia and irritable bowel. Exercise, sleep and psychological therapy help; opioids do not."
+        }
+      ],
+      "block": "b-pn-types"
+    },
+    {
+      "slug": "triple-whammy",
+      "name": "Triple whammy",
+      "definition": [
+        {
+          "text": "An NSAID added to an ACE inhibitor or ARB and a diuretic: a well-known recipe for acute kidney injury, especially with dehydration. Use paracetamol or a topical NSAID instead."
+        }
+      ],
+      "block": "b-pn-acute-trap"
+    },
+    {
+      "slug": "gabapentinoids",
+      "name": "Gabapentinoids",
+      "definition": [
+        {
+          "text": "Pregabalin and gabapentin, first-line drugs for neuropathic pain. Cleared by the kidney, so cut the dose in CKD; with opioids they add to respiratory depression."
+        }
+      ],
+      "block": "b-pn-neuro-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -101,7 +153,25 @@
           "id": "r2",
           "cells": [
             "Neuropathic",
-            "A lesion or disease of the somatosensory nervous system: diabetic neuropathy, post-herpetic neuralgia, radiculopathy, post-stroke pain",
+            [
+              {
+                "text": "A lesion or disease of the somatosensory nervous system: "
+              },
+              {
+                "text": "diabetic neuropathy",
+                "concept": "diabetic-neuropathy"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "post-herpetic neuralgia",
+                "concept": "postherpetic-neuralgia"
+              },
+              {
+                "text": ", radiculopathy, post-stroke pain"
+              }
+            ],
             [
               {
                 "text": "Burning, shooting, electric, with numbness; allodynia; "
@@ -155,7 +225,8 @@
         },
         {
           "text": "Referred pain",
-          "bold": true
+          "bold": true,
+          "concept": "referred-pain"
         },
         {
           "text": ": visceral and skin afferents converge on the same dorsal horn neurons, so the brain blames the skin of the same segment. The heart is felt in the left arm and jaw, the diaphragm at the shoulder tip, the gallbladder under the right scapula. Descending pathways from the brainstem (serotonin, noradrenaline, endogenous opioids) can turn the signal down, which is how TCAs and SNRIs relieve pain, and why a TCA works at doses below those used for depression."
@@ -357,7 +428,18 @@
           "id": "r6",
           "cells": [
             "Third",
-            "Tramadol and strong opioids; botulinum toxin A injections; rTMS (specialist)",
+            [
+              {
+                "text": "Tramadol and strong opioids; "
+              },
+              {
+                "text": "botulinum toxin A",
+                "concept": "botulinum-toxin"
+              },
+              {
+                "text": " injections; rTMS (specialist)"
+              }
+            ],
             "Only after the above fail; opioids for the shortest time, with a plan to review",
             "Tramadol: serotonin syndrome, seizures. All opioids: dependence, hyperalgesia"
           ]
@@ -400,7 +482,12 @@
           "text": " before calling it a failure, and aim for a 30% fall in pain and better sleep, not zero pain. If one drug helps partly, add a second from another class rather than switching. "
         },
         {
-          "text": "Trigeminal neuralgia is the exception",
+          "text": "Trigeminal neuralgia",
+          "bold": true,
+          "concept": "trigeminal-neuralgia"
+        },
+        {
+          "text": " is the exception",
           "bold": true
         },
         {
@@ -410,7 +497,12 @@
           "text": " "
         },
         {
-          "text": "Sciatica is a second exception",
+          "text": "Sciatica",
+          "bold": true,
+          "concept": "sciatica"
+        },
+        {
+          "text": " is a second exception",
           "bold": true
         },
         {
@@ -507,7 +599,14 @@
           "bold": true
         },
         {
-          "text": " created Essential Narcotic Drugs (morphine, fentanyl, methadone, oxycodone and others) and lets a "
+          "text": " created "
+        },
+        {
+          "text": "Essential Narcotic Drugs",
+          "concept": "essential-narcotic-drugs"
+        },
+        {
+          "text": " (morphine, fentanyl, methadone, oxycodone and others) and lets a "
         },
         {
           "text": "Recognised Medical Institution",
@@ -517,7 +616,16 @@
           "text": " stock and prescribe them under one state approval; how this works, and the National Programme for Palliative Care, is in \"Palliative care: pain, opioids, breathlessness, nausea and delirium\". "
         },
         {
-          "text": "Tramadol has been controlled under the NDPS Act since 2018",
+          "text": "Tramadol has been controlled under the ",
+          "bold": true
+        },
+        {
+          "text": "NDPS Act",
+          "bold": true,
+          "concept": "ndps-act"
+        },
+        {
+          "text": " since 2018",
           "bold": true
         },
         {
@@ -653,6 +761,10 @@
       ],
       "teaches": [
         "b-pn-types"
+      ],
+      "concepts": [
+        "neuropathic-pain",
+        "nociplastic-pain"
       ]
     },
     {
@@ -821,6 +933,9 @@
       "teaches": [
         "b-pn-neuro-tab",
         "b-pn-neuro-trap"
+      ],
+      "concepts": [
+        "gabapentinoids"
       ]
     },
     {

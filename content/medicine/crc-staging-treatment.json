@@ -54,6 +54,38 @@
     "q-crct-cea",
     "q-crct-msi"
   ],
+  "concepts": [
+    {
+      "slug": "mismatch-repair-deficiency",
+      "name": "Mismatch repair deficiency (MSI-high)",
+      "definition": [
+        {
+          "text": "Tumours that cannot repair DNA mismatches carry many mutations and neoantigens, so checkpoint inhibitors work very well in them. They rarely respond to fluorouracil alone."
+        }
+      ],
+      "block": "b-crct-msi"
+    },
+    {
+      "slug": "cea",
+      "name": "Carcinoembryonic antigen (CEA)",
+      "definition": [
+        {
+          "text": "Tumour marker for following colorectal cancer, not for screening or diagnosis. Smoking, cirrhosis and bowel inflammation raise it; a rise after resection prompts a search for recurrence."
+        }
+      ],
+      "block": "b-crct-cea"
+    },
+    {
+      "slug": "anal-cancer",
+      "name": "Anal cancer",
+      "definition": [
+        {
+          "text": "Mostly squamous cancer caused by HPV 16; risk is highest in people with HIV. Bleeding, pain or a mass is often mistaken for piles. Chemoradiation, not surgery, is the main treatment."
+        }
+      ],
+      "block": "b-crct-anal"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -112,7 +144,11 @@
       "id": "b-crct-spread",
       "content": [
         {
-          "text": "Colorectal cancer spreads through the wall to lymph nodes and then by blood. Colon cancer drains through the portal vein, so "
+          "text": "Colorectal cancer",
+          "concept": "colorectal-cancer"
+        },
+        {
+          "text": " spreads through the wall to lymph nodes and then by blood. Colon cancer drains through the portal vein, so "
         },
         {
           "text": "the liver is the commonest site of distant spread",
@@ -129,7 +165,11 @@
       "title": "Where people go wrong: it's only piles",
       "content": [
         {
-          "text": "Haemorrhoids are common, and so they get the blame for every rectal bleed. Bleeding that is new after 40, mixed with stool, comes with a change in habit or anaemia, or persists after treatment of piles "
+          "text": "Haemorrhoids",
+          "concept": "haemorrhoids"
+        },
+        {
+          "text": " are common, and so they get the blame for every rectal bleed. Bleeding that is new after 40, mixed with stool, comes with a change in habit or anaemia, or persists after treatment of piles "
         },
         {
           "text": "needs a rectal exam and a look at the whole colon",
@@ -183,7 +223,18 @@
         },
         {
           "id": "i-mri",
-          "text": "Rectal cancer: pelvic MRI to stage depth, nodes, the circumferential resection margin and extramural venous invasion; endoscopic ultrasound for early tumours."
+          "text": [
+            {
+              "text": "Rectal cancer: pelvic MRI to stage depth, nodes, the circumferential resection margin and extramural venous invasion; "
+            },
+            {
+              "text": "endoscopic ultrasound",
+              "concept": "endoscopic-ultrasound"
+            },
+            {
+              "text": " for early tumours."
+            }
+          ]
         },
         {
           "id": "i-cea",
@@ -361,7 +412,18 @@
         },
         {
           "id": "i-neuro",
-          "text": "Oxaliplatin causes cumulative sensory neuropathy, made worse by cold; capecitabine causes hand-foot syndrome and diarrhoea."
+          "text": [
+            {
+              "text": "Oxaliplatin causes cumulative sensory neuropathy, made worse by cold; capecitabine causes "
+            },
+            {
+              "text": "hand-foot syndrome",
+              "concept": "hand-foot-syndrome"
+            },
+            {
+              "text": " and diarrhoea."
+            }
+          ]
         }
       ]
     },
@@ -467,7 +529,14 @@
           "bold": true
         },
         {
-          "text": " in public and charitable cancer centres; monoclonal antibodies and checkpoint inhibitors remain costly, though biosimilars of bevacizumab are available. Ayushman Bharat PM-JAY packages cover surgery, chemotherapy and radiotherapy for colorectal cancer. Because many rectal cancers present low and late, Indian centres see more abdominoperineal resections; stoma care and support matter as much as the operation."
+          "text": " in public and charitable cancer centres; monoclonal antibodies and checkpoint inhibitors remain costly, though "
+        },
+        {
+          "text": "biosimilars",
+          "concept": "biosimilars"
+        },
+        {
+          "text": " of bevacizumab are available. Ayushman Bharat PM-JAY packages cover surgery, chemotherapy and radiotherapy for colorectal cancer. Because many rectal cancers present low and late, Indian centres see more abdominoperineal resections; stoma care and support matter as much as the operation."
         }
       ],
       "sources": [
@@ -495,7 +564,16 @@
           "text": "Most anal cancers are "
         },
         {
-          "text": "squamous cell carcinomas caused by HPV, mainly type 16",
+          "text": "squamous cell carcinomas caused by ",
+          "bold": true
+        },
+        {
+          "text": "HPV",
+          "bold": true,
+          "concept": "human-papillomavirus"
+        },
+        {
+          "text": ", mainly type 16",
           "bold": true
         },
         {
@@ -524,7 +602,18 @@
       "id": "b-crct-anal-prev",
       "content": [
         {
-          "text": "HPV vaccination prevents anal as well as cervical cancer. In people living with HIV, finding and treating high-grade anal squamous intraepithelial lesions lowered the rate of cancer in the ANCHOR trial, so screening with anal cytology and high-resolution anoscopy is offered where it exists. Adenocarcinoma of the anal canal is treated like rectal cancer."
+          "text": "HPV vaccination",
+          "concept": "hpv-vaccine"
+        },
+        {
+          "text": " prevents anal as well as "
+        },
+        {
+          "text": "cervical cancer",
+          "concept": "cervical-cancer"
+        },
+        {
+          "text": ". In people living with HIV, finding and treating high-grade anal squamous intraepithelial lesions lowered the rate of cancer in the ANCHOR trial, so screening with anal cytology and high-resolution anoscopy is offered where it exists. Adenocarcinoma of the anal canal is treated like rectal cancer."
         }
       ]
     },
@@ -757,6 +846,9 @@
       ],
       "teaches": [
         "b-crct-cea"
+      ],
+      "concepts": [
+        "cea"
       ]
     },
     {
@@ -814,6 +906,9 @@
       "teaches": [
         "b-crct-adjuvant",
         "b-crct-msi"
+      ],
+      "concepts": [
+        "mismatch-repair-deficiency"
       ]
     },
     {
@@ -871,6 +966,9 @@
       ],
       "teaches": [
         "b-crct-msi"
+      ],
+      "concepts": [
+        "mismatch-repair-deficiency"
       ]
     },
     {

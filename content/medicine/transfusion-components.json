@@ -54,6 +54,58 @@
     "q-trc-abo",
     "q-trc-threshold"
   ],
+  "concepts": [
+    {
+      "slug": "restrictive-transfusion-threshold",
+      "name": "Restrictive transfusion threshold",
+      "definition": [
+        {
+          "text": "Transfuse stable hospital adults at Hb 7 g/dL (7.5 for cardiac surgery, 8 for orthopaedic surgery or heart disease; AABB 2023). It does not apply to active bleeding or acute coronary syndrome."
+        }
+      ],
+      "block": "b-trc-aabb"
+    },
+    {
+      "slug": "fresh-frozen-plasma",
+      "name": "Fresh frozen plasma",
+      "definition": [
+        {
+          "text": "Plasma with all the clotting factors, for bleeding with many factors low and for plasma exchange in TTP. It barely changes an INR under about 1.8 and is not a volume expander."
+        }
+      ],
+      "block": "b-trc-ffp"
+    },
+    {
+      "slug": "cryoprecipitate",
+      "name": "Cryoprecipitate",
+      "definition": [
+        {
+          "text": "Plasma fraction rich in fibrinogen, factor VIII, von Willebrand factor and factor XIII. Used in bleeding with fibrinogen below 1.5 g/L in trauma or surgery, or below 2 g/L after childbirth."
+        }
+      ],
+      "block": "b-trc-cryo"
+    },
+    {
+      "slug": "massive-transfusion",
+      "name": "Massive transfusion",
+      "definition": [
+        {
+          "text": "About 10 units in 24 hours, or 4 or more in an hour with ongoing bleeding. Give red cells, plasma and platelets near 1:1:1, and check and replace ionised calcium early."
+        }
+      ],
+      "block": "b-trc-mtp"
+    },
+    {
+      "slug": "platelet-transfusion",
+      "name": "Platelet transfusion",
+      "definition": [
+        {
+          "text": "Given to prevent bleeding below 10,000/µL when chemotherapy has suppressed the marrow, higher before some procedures. Avoid in TTP and HIT; not for a low count alone in dengue."
+        }
+      ],
+      "block": "b-trc-plt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -405,7 +457,14 @@
           "bold": true
         },
         {
-          "text": ". These thresholds do not apply to active bleeding, acute coronary syndrome, severe thrombocytopenia under treatment for cancer, or chronic transfusion-dependent anaemia such as thalassaemia, where the aim is different."
+          "text": ". These thresholds do not apply to active bleeding, "
+        },
+        {
+          "text": "acute coronary syndrome",
+          "concept": "acute-coronary-syndrome"
+        },
+        {
+          "text": ", severe thrombocytopenia under treatment for cancer, or chronic transfusion-dependent anaemia such as thalassaemia, where the aim is different."
         }
       ]
     },
@@ -455,14 +514,28 @@
       "title": "Where people go wrong: transfusing iron deficiency",
       "content": [
         {
-          "text": "A 24-year-old woman with menorrhagia walks into clinic with a haemoglobin of 6.4 g/dL, breathless only on stairs, pulse 92. Two units feel decisive. But she is "
+          "text": "A 24-year-old woman with "
+        },
+        {
+          "text": "menorrhagia",
+          "concept": "heavy-menstrual-bleeding"
+        },
+        {
+          "text": " walks into clinic with a haemoglobin of 6.4 g/dL, breathless only on stairs, pulse 92. Two units feel decisive. But she is "
         },
         {
           "text": "stable and compensated, and the cause is iron deficiency",
           "bold": true
         },
         {
-          "text": ": intravenous iron (such as ferric carboxymaltose) raises her haemoglobin within 2 to 3 weeks with none of the transfusion risks. Transfuse for instability or symptoms at rest, not for a number."
+          "text": ": intravenous iron (such as "
+        },
+        {
+          "text": "ferric carboxymaltose",
+          "concept": "ferric-carboxymaltose"
+        },
+        {
+          "text": ") raises her haemoglobin within 2 to 3 weeks with none of the transfusion risks. Transfuse for instability or symptoms at rest, not for a number."
         }
       ]
     },
@@ -555,8 +628,13 @@
           "text": "In "
         },
         {
-          "text": "TTP and heparin-induced thrombocytopenia",
+          "text": "TTP and ",
           "bold": true
+        },
+        {
+          "text": "heparin-induced thrombocytopenia",
+          "bold": true,
+          "concept": "heparin-induced-thrombocytopenia"
         },
         {
           "text": " platelets feed the clots and are avoided unless there is life-threatening bleeding. In "
@@ -604,7 +682,16 @@
           "text": " a volume expander, and it should not be given to correct a mildly raised INR before a procedure: an INR under about 1.8 barely changes with plasma. For warfarin reversal in serious bleeding, "
         },
         {
-          "text": "four-factor prothrombin complex concentrate with intravenous vitamin K",
+          "text": "four-factor ",
+          "bold": true
+        },
+        {
+          "text": "prothrombin complex concentrate",
+          "bold": true,
+          "concept": "prothrombin-complex-concentrate"
+        },
+        {
+          "text": " with intravenous vitamin K",
           "bold": true
         },
         {
@@ -655,7 +742,8 @@
         },
         {
           "text": "transfusion-associated graft-versus-host disease",
-          "bold": true
+          "bold": true,
+          "concept": "transfusion-associated-gvhd"
         },
         {
           "text": "; it is needed for stem cell transplant recipients, Hodgkin lymphoma, patients on purine analogues such as fludarabine, intrauterine transfusion, and "
@@ -709,7 +797,14 @@
           "bold": true
         },
         {
-          "text": " of coagulopathy, hypothermia and acidosis, to which low ionised calcium is now added. A "
+          "text": " of coagulopathy, "
+        },
+        {
+          "text": "hypothermia",
+          "concept": "hypothermia"
+        },
+        {
+          "text": " and acidosis, to which low ionised calcium is now added. A "
         },
         {
           "text": "massive transfusion protocol",
@@ -767,7 +862,14 @@
           "bold": true
         },
         {
-          "text": " a donor is 18 to 65 years old, weighs at least 45 kg (for 350 mL; 55 kg for 450 mL) and has a haemoglobin of at least 12.5 g/dL. Whole blood can be given every 3 months by men and every 4 months by women. Every unit is tested for HIV, hepatitis B, hepatitis C, syphilis and malaria; the infection risks and NAT testing are in the transfusion reactions note."
+          "text": " a donor is 18 to 65 years old, weighs at least 45 kg (for 350 mL; 55 kg for 450 mL) and has a haemoglobin of at least 12.5 g/dL. Whole blood can be given every 3 months by men and every 4 months by women. Every unit is tested for HIV, hepatitis B, hepatitis C, "
+        },
+        {
+          "text": "syphilis",
+          "concept": "syphilis"
+        },
+        {
+          "text": " and malaria; the infection risks and NAT testing are in the transfusion reactions note."
         }
       ]
     },
@@ -1106,6 +1208,9 @@
       "teaches": [
         "b-trc-aabb",
         "b-trc-why"
+      ],
+      "concepts": [
+        "restrictive-transfusion-threshold"
       ]
     },
     {
@@ -1222,6 +1327,9 @@
       "teaches": [
         "b-trc-plt",
         "b-trc-plt-table"
+      ],
+      "concepts": [
+        "platelet-transfusion"
       ]
     },
     {
@@ -1280,6 +1388,9 @@
       ],
       "teaches": [
         "b-trc-ffp"
+      ],
+      "concepts": [
+        "fresh-frozen-plasma"
       ]
     },
     {
@@ -1394,6 +1505,9 @@
       ],
       "teaches": [
         "b-trc-mtp"
+      ],
+      "concepts": [
+        "massive-transfusion"
       ]
     },
     {

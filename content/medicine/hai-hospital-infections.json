@@ -58,6 +58,18 @@
     "q-hai-handrub",
     "q-hai-vap-duration"
   ],
+  "concepts": [
+    {
+      "slug": "ventilator-associated-pneumonia",
+      "name": "Ventilator-associated pneumonia",
+      "definition": [
+        {
+          "text": "Pneumonia starting 48 hours or more after intubation: a new infiltrate plus two of fever, purulent secretions and a raised or low white count, with falling oxygenation."
+        }
+      ],
+      "block": "b-hai-hap-def"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -164,7 +176,14 @@
           "bold": true
         },
         {
-          "text": " For C. difficile, and for norovirus, wash with "
+          "text": " For C. difficile, and for "
+        },
+        {
+          "text": "norovirus",
+          "concept": "norovirus-control"
+        },
+        {
+          "text": ", wash with "
         },
         {
           "text": "soap and water",
@@ -191,7 +210,14 @@
           "bold": true
         },
         {
-          "text": " are added for specific organisms: contact (gown and gloves, single room) for MRSA, VRE, carbapenem-resistant gram-negatives and C. difficile; droplet (surgical mask) for influenza and meningococcus; airborne (N95 and a negative-pressure or well-ventilated room) for TB, measles and varicella."
+          "text": " are added for specific organisms: contact (gown and gloves, single room) for MRSA, "
+        },
+        {
+          "text": "VRE",
+          "concept": "vancomycin-resistant-enterococci"
+        },
+        {
+          "text": ", carbapenem-resistant gram-negatives and C. difficile; droplet (surgical mask) for influenza and meningococcus; airborne (N95 and a negative-pressure or well-ventilated room) for TB, measles and varicella."
         }
       ],
       "segments": [
@@ -451,8 +477,18 @@
           "text": "Almost every patient with a catheter for long enough has bacteria in the urine. "
         },
         {
-          "text": "Bacteriuria without symptoms is not CAUTI",
+          "text": "Bacteriuria without symptoms",
+          "bold": true,
+          "concept": "asymptomatic-bacteriuria"
+        },
+        {
+          "text": " is not ",
           "bold": true
+        },
+        {
+          "text": "CAUTI",
+          "bold": true,
+          "concept": "catheter-associated-uti"
         },
         {
           "text": " and should not be tested for or treated, except in pregnancy and before urological surgery that breaches the mucosa. Fever in a catheterised patient needs a search for every other source before the urine is blamed."
@@ -786,8 +822,13 @@
           "id": "i-sedation",
           "text": [
             {
-              "text": "Daily sedation interruption with a spontaneous breathing trial",
+              "text": "Daily sedation interruption with a ",
               "bold": true
+            },
+            {
+              "text": "spontaneous breathing trial",
+              "bold": true,
+              "concept": "spontaneous-breathing-trial"
             },
             {
               "text": ", to extubate as early as possible."
@@ -1065,7 +1106,15 @@
           "id": "r-multi",
           "cells": [
             "Second or later recurrence",
-            "Faecal microbiota transplantation after antibiotic treatment",
+            [
+              {
+                "text": "Faecal microbiota transplantation",
+                "concept": "faecal-microbiota-transplant"
+              },
+              {
+                "text": " after antibiotic treatment"
+              }
+            ],
             "Fidaxomicin, or vancomycin taper or followed by rifaximin"
           ]
         },
@@ -1111,7 +1160,14 @@
           "bold": true
         },
         {
-          "text": ": many laboratories do not offer toxin or NAAT testing, and fidaxomicin is costly or hard to obtain. Where it is unavailable, "
+          "text": ": many laboratories do not offer toxin or NAAT testing, and "
+        },
+        {
+          "text": "fidaxomicin",
+          "concept": "fidaxomicin"
+        },
+        {
+          "text": " is costly or hard to obtain. Where it is unavailable, "
         },
         {
           "text": "oral vancomycin",
@@ -1146,7 +1202,16 @@
           "text": "The resistant organisms that matter in hospital are "
         },
         {
-          "text": "MRSA, vancomycin-resistant enterococci (VRE), ESBL-producing Enterobacterales, carbapenem-resistant Enterobacterales (CRE), carbapenem-resistant Acinetobacter baumannii and carbapenem-resistant Pseudomonas",
+          "text": "MRSA, vancomycin-resistant enterococci (VRE), ESBL-producing Enterobacterales, ",
+          "bold": true
+        },
+        {
+          "text": "carbapenem-resistant Enterobacterales",
+          "bold": true,
+          "concept": "carbapenem-resistant-enterobacterales"
+        },
+        {
+          "text": " (CRE), carbapenem-resistant Acinetobacter baumannii and carbapenem-resistant Pseudomonas",
           "bold": true
         },
         {

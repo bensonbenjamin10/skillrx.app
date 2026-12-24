@@ -41,6 +41,28 @@
     "q-ied-typical",
     "q-ied-saureus"
   ],
+  "concepts": [
+    {
+      "slug": "duke-iscid-criteria",
+      "name": "Duke-ISCID criteria for endocarditis",
+      "definition": [
+        {
+          "text": "2023 criteria for infective endocarditis. Definite: 2 major, 1 major plus 3 minor, or 5 minor. Possible: 1 major plus 1 minor, or 3 minor."
+        }
+      ],
+      "block": "b-ied-classification"
+    },
+    {
+      "slug": "mycotic-aneurysm",
+      "name": "Mycotic aneurysm",
+      "definition": [
+        {
+          "text": "Infected aneurysm, a complication of endocarditis, often on distal middle cerebral artery branches. Headache, focal signs or a sudden bleed: do CT or MR angiography."
+        }
+      ],
+      "block": "b-ied-complications"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -87,7 +109,8 @@
       "content": [
         {
           "text": "Culture-negative IE",
-          "bold": true
+          "bold": true,
+          "concept": "culture-negative-endocarditis"
         },
         {
           "text": " is IE in which the usual blood cultures grow nothing. The commonest reason by far is "
@@ -97,7 +120,14 @@
           "bold": true
         },
         {
-          "text": ". The rest are organisms that do not grow in routine bottles (Coxiella, Bartonella, Tropheryma whipplei, Brucella, fungi) and, rarely, a non-infective vegetation (marantic or Libman-Sacks). Sterile cultures do not exclude IE: imaging can still make the diagnosis, and the work-up widens."
+          "text": ". The rest are organisms that do not grow in routine bottles (Coxiella, Bartonella, Tropheryma whipplei, Brucella, fungi) and, rarely, a non-infective vegetation (marantic or "
+        },
+        {
+          "text": "Libman-Sacks",
+          "concept": "libman-sacks-endocarditis"
+        },
+        {
+          "text": "). Sterile cultures do not exclude IE: imaging can still make the diagnosis, and the work-up widens."
         }
       ]
     },
@@ -137,7 +167,18 @@
           "id": "r-bartonella",
           "cells": [
             "Bartonella",
-            "Homeless, body lice; cats",
+            [
+              {
+                "text": "Homeless, "
+              },
+              {
+                "text": "body lice",
+                "concept": "body-lice"
+              },
+              {
+                "text": "; cats"
+              }
+            ],
             "IgG serology (1:800 or more is a major criterion); blood PCR"
           ]
         },
@@ -290,7 +331,18 @@
           "id": "r-immunological",
           "cells": [
             "Immunological",
-            "Rheumatoid factor, Osler nodes, Roth spots, immune complex glomerulonephritis"
+            [
+              {
+                "text": "Rheumatoid factor, Osler nodes, "
+              },
+              {
+                "text": "Roth spots",
+                "concept": "roth-spots"
+              },
+              {
+                "text": ", immune complex glomerulonephritis"
+              }
+            ]
           ]
         },
         {
@@ -379,7 +431,15 @@
           "id": "r-typical",
           "cells": [
             "Typical organisms",
-            "Viridans streptococci, S. gallolyticus, HACEK, S. aureus; community-acquired enterococci without a primary focus",
+            [
+              {
+                "text": "Viridans streptococci",
+                "concept": "viridans-streptococci"
+              },
+              {
+                "text": ", S. gallolyticus, HACEK, S. aureus; community-acquired enterococci without a primary focus"
+              }
+            ],
             "All streptococci except S. pneumoniae and S. pyogenes; S. aureus, S. lugdunensis; E. faecalis wherever acquired; Granulicatella, Abiotrophia, Gemella; HACEK. Coagulase-negative staphylococci, Cutibacterium, Candida and some others count as typical only with intracardiac prosthetic material"
           ]
         },
@@ -650,7 +710,16 @@
           "text": "A clean TTE feels like an answer. It is not: TTE misses many vegetations and most abscesses, and almost all prosthetic and device infections. "
         },
         {
-          "text": "Every patient with S. aureus bacteraemia needs echo, and most need TEE",
+          "text": "Every patient with ",
+          "bold": true
+        },
+        {
+          "text": "S. aureus bacteraemia",
+          "bold": true,
+          "concept": "s-aureus-bacteraemia"
+        },
+        {
+          "text": " needs echo, and most need TEE",
           "bold": true
         },
         {
@@ -935,7 +1004,21 @@
           "bold": true
         },
         {
-          "text": " of antibiotics, then falls quickly. It is higher with a vegetation of 10 mm or more, a mobile vegetation, the mitral valve, several valves involved, a previous embolus, a vegetation that grows on treatment, and S. aureus, S. gallolyticus, Candida, HACEK or Abiotrophia. A "
+          "text": " of antibiotics, then falls quickly. It is higher with a vegetation of 10 mm or more, a mobile vegetation, the mitral valve, several valves involved, a previous embolus, a vegetation that grows on treatment, and S. aureus, "
+        },
+        {
+          "text": "S. gallolyticus",
+          "concept": "s-gallolyticus"
+        },
+        {
+          "text": ", Candida, "
+        },
+        {
+          "text": "HACEK",
+          "concept": "hacek-organisms"
+        },
+        {
+          "text": " or Abiotrophia. A "
         },
         {
           "text": "mycotic aneurysm",
@@ -1284,6 +1367,9 @@
       "teaches": [
         "b-ied-classification",
         "b-ied-minor"
+      ],
+      "concepts": [
+        "duke-iscid-criteria"
       ]
     },
     {
@@ -1457,6 +1543,9 @@
       "teaches": [
         "b-ied-heartblock-pearl",
         "b-ied-complications"
+      ],
+      "concepts": [
+        "mycotic-aneurysm"
       ]
     },
     {

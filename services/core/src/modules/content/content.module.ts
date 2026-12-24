@@ -19,6 +19,7 @@ import { MediaFilesController } from './http/media-files.controller';
 import { MediaPassController } from './http/media-pass.controller';
 import { MediaVideoController } from './http/media-video.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
+import { AdminPackController } from './http/admin-pack.controller';
 import { ReaderController } from './http/reader.controller';
 import { CATALOGUE } from './repository/catalogue';
 import { BOOK_CONTENTS } from './repository/contents';
@@ -35,6 +36,10 @@ import { CardMaterialService } from './service/card-material.service';
 import { BooksService } from './service/catalogue.service';
 import { ContentsImportService } from './service/contents-import.service';
 import { REVIEWED, reviewedContents } from './service/reviewed-contents';
+import { CONTENT_PACK } from './repository/pack';
+import { FileContentPack } from './repository/pack.files';
+import { hashDocument } from './service/hash';
+import { PackService } from './service/pack.service';
 import { DraftsService } from './service/drafts.service';
 import { MediaService } from './service/media.service';
 import { VideoService } from './service/video.service';
@@ -63,7 +68,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService), and Listen mode (R1-25): its script, and its recordings by an in-process recorder behind the VOICES port (ADR-0028). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController, ListenController, ListenFilesController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminPackController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController, ListenController, ListenFilesController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -71,6 +76,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     TopicMapService,
     VersionSummaryFill,
     DraftsService,
+    PackService,
     PublishingService,
     BooksService,
     ContentsImportService,
@@ -100,6 +106,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: BOOK_CONTENTS, useClass: DrizzleBookContents },
     { provide: REVIEWED, useFactory: reviewedContents },
+    { provide: CONTENT_PACK, useFactory: () => new FileContentPack(hashDocument) },
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],

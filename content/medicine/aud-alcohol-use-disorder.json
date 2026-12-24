@@ -60,6 +60,58 @@
     "q-aud-thiamine",
     "q-aud-timeline"
   ],
+  "concepts": [
+    {
+      "slug": "alcohol-use-disorder",
+      "name": "Alcohol use disorder",
+      "definition": [
+        {
+          "text": "DSM-5-TR grades it by criteria met in 12 months out of 11: 2 to 3 mild, 4 to 5 moderate, 6 or more severe. Severe disease needs planned withdrawal care and relapse-prevention medicine."
+        }
+      ],
+      "block": "b-aud-dsm"
+    },
+    {
+      "slug": "audit-questionnaire",
+      "name": "AUDIT and AUDIT-C",
+      "definition": [
+        {
+          "text": "WHO 10-item alcohol questionnaire, 0 to 40; 8 or more flags hazardous or harmful drinking, 20 or more means assess for dependence. AUDIT-C is the first three items alone."
+        }
+      ],
+      "block": "b-aud-audit"
+    },
+    {
+      "slug": "alcohol-withdrawal",
+      "name": "Alcohol withdrawal",
+      "definition": [
+        {
+          "text": "Tremor and sweating at 6 to 24 hours after the last drink, seizures or hallucinosis at 12 to 48, delirium tremens at 48 to 96 with fever, disorientation and vivid hallucinations."
+        }
+      ],
+      "block": "b-aud-clock"
+    },
+    {
+      "slug": "wernicke-encephalopathy",
+      "name": "Wernicke encephalopathy",
+      "definition": [
+        {
+          "text": "Acute brain injury from thiamine deficiency. The classic triad of confusion, eye signs (nystagmus, lateral rectus or gaze palsy) and ataxia is present in only a minority, so treat on suspicion."
+        }
+      ],
+      "block": "b-aud-we"
+    },
+    {
+      "slug": "korsakoff-syndrome",
+      "name": "Korsakoff syndrome",
+      "definition": [
+        {
+          "text": "Chronic amnesia that can follow Wernicke encephalopathy: severe anterograde amnesia with confabulation and preserved alertness. Improves only partly with thiamine, so prevention is the treatment."
+        }
+      ],
+      "block": "b-aud-korsakoff"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -110,7 +162,14 @@
           "bold": true
         },
         {
-          "text": " glutamate receptors. With daily drinking the brain adapts: fewer and less sensitive GABA-A receptors, more NMDA receptors. Take the alcohol away and the adapted brain is left over-excited. That single idea explains withdrawal tremor, seizures and delirium, and why a drug that acts on GABA-A, a benzodiazepine, is the treatment."
+          "text": " glutamate receptors. With daily drinking the brain adapts: fewer and less sensitive GABA-A receptors, more NMDA receptors. Take the alcohol away and the adapted brain is left over-excited. That single idea explains withdrawal tremor, seizures and "
+        },
+        {
+          "text": "delirium",
+          "concept": "delirium"
+        },
+        {
+          "text": ", and why a drug that acts on GABA-A, a benzodiazepine, is the treatment."
         }
       ]
     },
@@ -350,7 +409,14 @@
           "bold": true
         },
         {
-          "text": " affects a small minority of people in withdrawal but carries a real mortality, from arrhythmia, aspiration, hyperthermia and the illness that brought the patient in. Its predictors are a past episode of delirium tremens or withdrawal seizures, heavy daily drinking for years, older age, a low platelet count or potassium, and a concurrent illness such as pneumonia, pancreatitis or a head injury. A patient who is still confused after 4 or 5 days, or who has focal signs, needs a search for another cause: subdural haematoma, meningitis, hepatic encephalopathy, Wernicke encephalopathy or hypoglycaemia."
+          "text": " affects a small minority of people in withdrawal but carries a real mortality, from arrhythmia, aspiration, "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "hyperthermia"
+        },
+        {
+          "text": " and the illness that brought the patient in. Its predictors are a past episode of delirium tremens or withdrawal seizures, heavy daily drinking for years, older age, a low platelet count or potassium, and a concurrent illness such as pneumonia, pancreatitis or a head injury. A patient who is still confused after 4 or 5 days, or who has focal signs, needs a search for another cause: subdural haematoma, meningitis, hepatic encephalopathy, Wernicke encephalopathy or hypoglycaemia."
         }
       ]
     },
@@ -387,7 +453,14 @@
           "bold": true
         },
         {
-          "text": " with a high risk of seizures and delirium. It needs a patient who can talk: it is not valid once delirium has set in, or for a patient who is sedated or ventilated, where a sedation scale such as RASS is used instead."
+          "text": " with a high risk of seizures and delirium. It needs a patient who can talk: it is not valid once delirium has set in, or for a patient who is sedated or ventilated, where a sedation scale such as "
+        },
+        {
+          "text": "RASS",
+          "concept": "rass"
+        },
+        {
+          "text": " is used instead."
         }
       ]
     },
@@ -459,8 +532,13 @@
           "text": "The Indian ward default is chlordiazepoxide, and it is a good drug for most patients. In "
         },
         {
-          "text": "decompensated cirrhosis or alcohol-associated hepatitis",
+          "text": "decompensated cirrhosis or ",
           "bold": true
+        },
+        {
+          "text": "alcohol-associated hepatitis",
+          "bold": true,
+          "concept": "alcohol-associated-hepatitis"
         },
         {
           "text": " its long-acting metabolites pile up, and a patient sedated on day 3 looks exactly like hepatic encephalopathy. "
@@ -901,7 +979,18 @@
             "Acamprosate",
             "Rebalances glutamate and GABA; helps maintain abstinence",
             "666 mg three times a day (333 mg tablets, 2 at a time); less below 60 kg",
-            "Severe kidney impairment (creatinine clearance below 30 mL/min); reduce dose at 30 to 50. Not metabolised by the liver; usable in liver disease, but avoid in severe (Child-Pugh C) failure"
+            [
+              {
+                "text": "Severe kidney impairment (creatinine clearance below 30 mL/min); reduce dose at 30 to 50. Not metabolised by the liver; usable in liver disease, but avoid in severe ("
+              },
+              {
+                "text": "Child-Pugh",
+                "concept": "child-pugh"
+              },
+              {
+                "text": " C) failure"
+              }
+            ]
           ]
         },
         {
@@ -942,7 +1031,14 @@
           "bold": true
         },
         {
-          "text": " In alcohol-related cirrhosis, "
+          "text": " In alcohol-related "
+        },
+        {
+          "text": "cirrhosis",
+          "concept": "cirrhosis"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "acamprosate (kidney cleared) and baclofen",
@@ -973,7 +1069,14 @@
           "bold": true
         },
         {
-          "text": " For a patient who uses opioids too, see opioid use disorder (oud-opioid-use-disorder)."
+          "text": " For a patient who uses opioids too, see "
+        },
+        {
+          "text": "opioid use disorder",
+          "concept": "opioid-use-disorder"
+        },
+        {
+          "text": " (oud-opioid-use-disorder)."
         }
       ]
     },
@@ -1168,6 +1271,9 @@
       ],
       "teaches": [
         "b-aud-audit"
+      ],
+      "concepts": [
+        "audit-questionnaire"
       ]
     },
     {
@@ -1295,6 +1401,9 @@
       "teaches": [
         "b-aud-dsm",
         "b-aud-crit"
+      ],
+      "concepts": [
+        "alcohol-use-disorder"
       ]
     },
     {
@@ -1434,6 +1543,9 @@
       "teaches": [
         "b-aud-clock",
         "b-aud-benzo"
+      ],
+      "concepts": [
+        "alcohol-withdrawal"
       ]
     },
     {
@@ -1694,6 +1806,9 @@
       "teaches": [
         "b-aud-we",
         "b-aud-caine"
+      ],
+      "concepts": [
+        "wernicke-encephalopathy"
       ]
     },
     {

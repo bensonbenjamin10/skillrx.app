@@ -57,6 +57,28 @@
     "q-ihdt-ischemia",
     "q-ihdt-vsa-bb"
   ],
+  "concepts": [
+    {
+      "slug": "inoca",
+      "name": "INOCA (angina with open coronary arteries)",
+      "definition": [
+        {
+          "text": "Angina with shown ischaemia but no obstructive coronary stenosis, more often in women. Causes: microvascular dysfunction, epicardial spasm, or both. It is not benign: cardiac events are more frequent."
+        }
+      ],
+      "block": "b-ihdt-inoca-define"
+    },
+    {
+      "slug": "vasospastic-angina",
+      "name": "Vasospastic (Prinzmetal) angina",
+      "definition": [
+        {
+          "text": "Coronary spasm causing rest pain, often at night or early morning, with transient ST elevation that settles with nitrate. Triggers: smoking, cocaine, cold. Non-selective beta-blockers can worsen it."
+        }
+      ],
+      "block": "b-ihdt-vsa"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -215,7 +237,8 @@
         },
         {
           "text": "PCSK9 inhibitor",
-          "bold": true
+          "bold": true,
+          "concept": "pcsk9-inhibitors"
         },
         {
           "text": " (or inclisiran). "
@@ -225,7 +248,14 @@
           "bold": true
         },
         {
-          "text": " is an option in statin intolerance (CLEAR Outcomes). The 2026 ACC/AHA dyslipidaemia guideline sets an LDL goal below 70 mg/dL in coronary disease and below "
+          "text": " is an option in "
+        },
+        {
+          "text": "statin intolerance",
+          "concept": "statin-intolerance"
+        },
+        {
+          "text": " (CLEAR Outcomes). The 2026 ACC/AHA dyslipidaemia guideline sets an LDL goal below 70 mg/dL in coronary disease and below "
         },
         {
           "text": "55 mg/dL",
@@ -344,7 +374,8 @@
         },
         {
           "text": "lipoprotein(a)",
-          "bold": true
+          "bold": true,
+          "concept": "lipoprotein-a"
         },
         {
           "text": ". It also treats "
@@ -480,7 +511,16 @@
           "text": ", call for emergency help; a dose can be repeated every 5 minutes, up to three, while help comes. Headache and light-headedness are common. Nitrates must "
         },
         {
-          "text": "never be taken within 24 hours of sildenafil or vardenafil, or 48 hours of tadalafil",
+          "text": "never be taken within 24 hours of ",
+          "bold": true
+        },
+        {
+          "text": "sildenafil",
+          "bold": true,
+          "concept": "pde5-inhibitors"
+        },
+        {
+          "text": " or vardenafil, or 48 hours of tadalafil",
           "bold": true
         },
         {
@@ -651,7 +691,8 @@
             [
               {
                 "text": "Parkinsonism",
-                "bold": true
+                "bold": true,
+                "concept": "parkinsonism"
               },
               {
                 "text": " and movement disorders; avoid in Parkinson disease and severe kidney disease"
@@ -976,7 +1017,14 @@
           "bold": true
         },
         {
-          "text": " grades its complexity), diabetes, LV function, surgical risk, frailty and the patient's wishes. Modern "
+          "text": " grades its complexity), diabetes, LV function, surgical risk, "
+        },
+        {
+          "text": "frailty",
+          "concept": "frailty"
+        },
+        {
+          "text": " and the patient's wishes. Modern "
         },
         {
           "text": "PCI",
@@ -1221,7 +1269,21 @@
           "bold": true
         },
         {
-          "text": " that settles with nitrate. Patients are often younger smokers, and spasm can cause syncope, heart block or ventricular arrhythmias. Triggers include smoking, cocaine, cold, hyperventilation and triptans. Catch it on an ECG during an attack or an ambulatory ECG, or provoke it with "
+          "text": " that settles with nitrate. Patients are often younger smokers, and spasm can cause syncope, heart block or ventricular arrhythmias. Triggers include smoking, "
+        },
+        {
+          "text": "cocaine",
+          "concept": "cocaine"
+        },
+        {
+          "text": ", cold, hyperventilation and "
+        },
+        {
+          "text": "triptans",
+          "concept": "triptans"
+        },
+        {
+          "text": ". Catch it on an ECG during an attack or an ambulatory ECG, or provoke it with "
         },
         {
           "text": "intracoronary acetylcholine",
@@ -1914,6 +1976,9 @@
       ],
       "teaches": [
         "b-ihdt-vsa"
+      ],
+      "concepts": [
+        "vasospastic-angina"
       ]
     },
     {

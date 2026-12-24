@@ -53,6 +53,48 @@
     "q-nste-01h",
     "q-nste-grace"
   ],
+  "concepts": [
+    {
+      "slug": "acute-coronary-syndrome",
+      "name": "Acute coronary syndrome",
+      "definition": [
+        {
+          "text": "Acute coronary ischaemia. Unstable angina: no troponin rise. NSTEMI: troponin rises or falls past the 99th percentile. STEMI: persistent ST elevation, so reperfuse now without waiting for troponin."
+        }
+      ],
+      "block": "b-nste-definitions"
+    },
+    {
+      "slug": "nste-acs",
+      "name": "NSTE-ACS (NSTEMI and unstable angina)",
+      "definition": [
+        {
+          "text": "Acute coronary syndrome without persistent ST elevation; the artery is usually partly open. NSTEMI if troponin shows muscle death, unstable angina if not. Treat by risk and timed angiography."
+        }
+      ],
+      "block": "b-nste-spectrum"
+    },
+    {
+      "slug": "minoca",
+      "name": "MINOCA",
+      "definition": [
+        {
+          "text": "Myocardial infarction with no coronary stenosis of 50% or more and no obvious other cause. A working diagnosis, commoner in women and younger patients. Find the cause, because treatment follows it."
+        }
+      ],
+      "block": "b-nste-minoca"
+    },
+    {
+      "slug": "spontaneous-coronary-artery-dissection",
+      "name": "Spontaneous coronary artery dissection",
+      "definition": [
+        {
+          "text": "Tear in a coronary artery wall, not a plaque. Causes ACS in young and middle-aged women, often around pregnancy. Most heal: treat a stable patient conservatively and never give a fibrinolytic."
+        }
+      ],
+      "block": "b-nste-scad-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -160,7 +202,14 @@
       "id": "b-nste-presentation",
       "content": [
         {
-          "text": "The pain is the same squeezing, central discomfort as stable angina, with one of four patterns: "
+          "text": "The pain is the same squeezing, central discomfort as "
+        },
+        {
+          "text": "stable angina",
+          "concept": "chronic-coronary-syndrome"
+        },
+        {
+          "text": ", with one of four patterns: "
         },
         {
           "text": "rest angina",
@@ -459,7 +508,14 @@
           "bold": true
         },
         {
-          "text": " from chronic myocardial injury. Calling every such value an NSTEMI sends them for angiography they do not need; dismissing every value as \"renal\" misses real infarcts, which are common in CKD. The answer is the "
+          "text": " from chronic "
+        },
+        {
+          "text": "myocardial injury",
+          "concept": "myocardial-injury"
+        },
+        {
+          "text": ". Calling every such value an NSTEMI sends them for angiography they do not need; dismissing every value as \"renal\" misses real infarcts, which are common in CKD. The answer is the "
         },
         {
           "text": "change",
@@ -484,7 +540,18 @@
           "id": "r-cardiac",
           "cells": [
             "Other heart disease",
-            "Myocarditis, Takotsubo syndrome, heart failure, tachyarrhythmia, cardiac contusion, cardiotoxic drugs"
+            [
+              {
+                "text": "Myocarditis, Takotsubo syndrome, heart failure, tachyarrhythmia, "
+              },
+              {
+                "text": "cardiac contusion",
+                "concept": "commotio-cordis"
+              },
+              {
+                "text": ", cardiotoxic drugs"
+              }
+            ]
           ]
         },
         {
@@ -534,7 +601,14 @@
           "bold": true
         },
         {
-          "text": " predicts death in hospital and over the following months from eight items: age, heart rate, systolic blood pressure, creatinine, Killip class, cardiac arrest at admission, ST deviation and a raised troponin. A "
+          "text": " predicts death in hospital and over the following months from eight items: age, heart rate, systolic blood pressure, creatinine, "
+        },
+        {
+          "text": "Killip class",
+          "concept": "killip-class"
+        },
+        {
+          "text": ", cardiac arrest at admission, ST deviation and a raised troponin. A "
         },
         {
           "text": "GRACE score above 140",
@@ -904,8 +978,13 @@
           "text": " doubled major bleeding with no ischaemic gain (ACCOAST). "
         },
         {
-          "text": "Upstream glycoprotein IIb/IIIa inhibitors",
+          "text": "Upstream ",
           "bold": true
+        },
+        {
+          "text": "glycoprotein IIb/IIIa inhibitors",
+          "bold": true,
+          "concept": "gp-iib-iiia-antagonists"
         },
         {
           "text": " add bleeding; they are kept for bail-out in the cath lab, such as no-reflow or a thrombotic complication."
@@ -957,7 +1036,15 @@
           "cells": [
             "Bivalirudin",
             "Bolus and infusion during PCI",
-            "An alternative to heparin in the cath lab, for example with heparin-induced thrombocytopenia"
+            [
+              {
+                "text": "An alternative to heparin in the cath lab, for example with "
+              },
+              {
+                "text": "heparin-induced thrombocytopenia",
+                "concept": "heparin-induced-thrombocytopenia"
+              }
+            ]
           ]
         }
       ]
@@ -1406,7 +1493,12 @@
         {
           "id": "r-spasm",
           "cells": [
-            "Coronary spasm",
+            [
+              {
+                "text": "Coronary spasm",
+                "concept": "vasospastic-angina"
+              }
+            ],
             "Pain at rest, at night or early morning; smokers; young",
             "Provocation test with acetylcholine",
             "Calcium channel blocker, nitrate; stop smoking; avoid beta-blocker alone"
@@ -1463,7 +1555,14 @@
           "bold": true
         },
         {
-          "text": ", often around pregnancy or with fibromuscular dysplasia, and usually without risk factors. The angiogram may show a long smooth narrowing, not a plaque. Most dissections "
+          "text": ", often around pregnancy or with "
+        },
+        {
+          "text": "fibromuscular dysplasia",
+          "concept": "fibromuscular-dysplasia"
+        },
+        {
+          "text": ", and usually without risk factors. The angiogram may show a long smooth narrowing, not a plaque. Most dissections "
         },
         {
           "text": "heal on their own",
@@ -1724,6 +1823,9 @@
       ],
       "teaches": [
         "b-nste-definitions"
+      ],
+      "concepts": [
+        "acute-coronary-syndrome"
       ]
     },
     {
@@ -2757,6 +2859,9 @@
       "teaches": [
         "b-nste-minoca",
         "b-nste-cmr-pearl"
+      ],
+      "concepts": [
+        "minoca"
       ]
     },
     {
@@ -2867,6 +2972,9 @@
       ],
       "teaches": [
         "b-nste-scad-trap"
+      ],
+      "concepts": [
+        "spontaneous-coronary-artery-dissection"
       ]
     }
   ],

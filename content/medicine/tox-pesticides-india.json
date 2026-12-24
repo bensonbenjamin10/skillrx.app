@@ -56,6 +56,58 @@
     "q-tox-op-atropine",
     "q-tox-paraquat-oxygen"
   ],
+  "concepts": [
+    {
+      "slug": "organophosphate-poisoning",
+      "name": "Organophosphate poisoning",
+      "definition": [
+        {
+          "text": "Pesticide poisoning causing a cholinergic crisis with a wet chest. Give atropine early: 1.8 to 3 mg IV, doubled every 5 minutes until chest clear, axillae dry, heart rate and systolic BP above 80."
+        }
+      ],
+      "block": "b-tox-op-atropine-text"
+    },
+    {
+      "slug": "intermediate-syndrome",
+      "name": "Intermediate syndrome",
+      "definition": [
+        {
+          "text": "Weakness of neck flexion, proximal limbs, cranial nerves and breathing 24 to 96 hours after an organophosphate cholinergic crisis has settled. More atropine does not help; it needs ventilation."
+        }
+      ],
+      "block": "b-tox-op-late"
+    },
+    {
+      "slug": "aluminium-phosphide-poisoning",
+      "name": "Aluminium phosphide poisoning",
+      "definition": [
+        {
+          "text": "Grain-store tablet that releases phosphine: garlic or fish smell, then shock that does not respond to fluid or vasopressors, with severe acidosis. Most deaths come within 24 hours."
+        }
+      ],
+      "block": "b-tox-alp-clin"
+    },
+    {
+      "slug": "methanol-poisoning",
+      "name": "Methanol poisoning",
+      "definition": [
+        {
+          "text": "Blurred or snowstorm vision, dilated unreactive pupils and blindness, with deep sighing breathing from a severe high anion gap acidosis. Survivors may have permanent visual loss."
+        }
+      ],
+      "block": "b-tox-me-clin"
+    },
+    {
+      "slug": "yellow-oleander-poisoning",
+      "name": "Yellow oleander poisoning",
+      "definition": [
+        {
+          "text": "Seed poisoning that acts like digoxin: vomiting, then bradycardia, sinus arrest, any grade of AV block and ventricular ectopy. Hyperkalaemia is the best single predictor of death."
+        }
+      ],
+      "block": "b-tox-ol-clin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -166,7 +218,16 @@
           "text": ". Then run an "
         },
         {
-          "text": "infusion of about 10 to 20% of the total loading dose each hour",
+          "text": "infusion of about 10 to 20% of the total ",
+          "bold": true
+        },
+        {
+          "text": "loading dose",
+          "bold": true,
+          "concept": "loading-dose"
+        },
+        {
+          "text": " each hour",
           "bold": true
         },
         {
@@ -685,7 +746,16 @@
           "text": " on the reasoning that one oxidises phosphine and the other slows its release, but neither is proven. "
         },
         {
-          "text": "Magnesium sulfate, N-acetylcysteine and intravenous lipid",
+          "text": "Magnesium sulfate, ",
+          "bold": true
+        },
+        {
+          "text": "N-acetylcysteine",
+          "bold": true,
+          "concept": "n-acetylcysteine"
+        },
+        {
+          "text": " and intravenous lipid",
           "bold": true
         },
         {
@@ -834,7 +904,12 @@
           "text": "Give "
         },
         {
-          "text": "activated charcoal or Fuller's earth early",
+          "text": "activated charcoal",
+          "bold": true,
+          "concept": "activated-charcoal"
+        },
+        {
+          "text": " or Fuller's earth early",
           "bold": true
         },
         {
@@ -940,7 +1015,16 @@
           "text": ", with deep sighing breathing from a "
         },
         {
-          "text": "severe high anion gap acidosis",
+          "text": "severe ",
+          "bold": true
+        },
+        {
+          "text": "high anion gap",
+          "bold": true,
+          "concept": "anion-gap"
+        },
+        {
+          "text": " acidosis",
           "bold": true
         },
         {
@@ -1023,7 +1107,12 @@
         {
           "id": "r-folinic",
           "cells": [
-            "Folinic acid",
+            [
+              {
+                "text": "Folinic acid",
+                "concept": "folinic-acid"
+              }
+            ],
             "50 mg intravenously every 4 to 6 hours",
             "Speeds the breakdown of formate to carbon dioxide and water"
           ]
@@ -1031,7 +1120,12 @@
         {
           "id": "r-hd",
           "cells": [
-            "Haemodialysis",
+            [
+              {
+                "text": "Haemodialysis",
+                "concept": "haemodialysis"
+              }
+            ],
             "Early, and continued until the acidosis clears",
             "Removes methanol and formate; the definitive treatment in severe poisoning"
           ]
@@ -1131,8 +1225,13 @@
           "text": "Vomiting comes first, then the heart. Expect "
         },
         {
-          "text": "bradycardia, sinus arrest, every grade of atrioventricular block, and ventricular ectopy",
+          "text": "bradycardia, sinus arrest, every grade of atrioventricular block, and ",
           "bold": true
+        },
+        {
+          "text": "ventricular ectopy",
+          "bold": true,
+          "concept": "premature-ventricular-complex"
         },
         {
           "text": "; in severe cases, "
@@ -1142,7 +1241,14 @@
           "bold": true
         },
         {
-          "text": ", which is the single best predictor of death, just as it is in digoxin toxicity. Patients are often young, the ingestion is deliberate, and a seed or two can be enough."
+          "text": ", which is the single best predictor of death, just as it is in "
+        },
+        {
+          "text": "digoxin toxicity",
+          "concept": "digoxin-toxicity"
+        },
+        {
+          "text": ". Patients are often young, the ingestion is deliberate, and a seed or two can be enough."
         }
       ]
     },
@@ -1406,6 +1512,9 @@
       "teaches": [
         "b-tox-op-atropine-text",
         "b-tox-op-kills"
+      ],
+      "concepts": [
+        "organophosphate-poisoning"
       ]
     },
     {
@@ -1463,6 +1572,9 @@
       ],
       "teaches": [
         "b-tox-op-late"
+      ],
+      "concepts": [
+        "intermediate-syndrome"
       ]
     },
     {
@@ -1522,6 +1634,9 @@
         "b-tox-alp-mech",
         "b-tox-alp-clin",
         "b-tox-alp-mgmt"
+      ],
+      "concepts": [
+        "aluminium-phosphide-poisoning"
       ]
     },
     {
@@ -1696,6 +1811,9 @@
       "teaches": [
         "b-tox-ol-clin",
         "b-tox-ol-mgmt"
+      ],
+      "concepts": [
+        "yellow-oleander-poisoning"
       ]
     }
   ],

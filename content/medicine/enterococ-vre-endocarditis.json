@@ -51,6 +51,38 @@
     "q-ent-ceph",
     "q-ent-vre"
   ],
+  "concepts": [
+    {
+      "slug": "enterococci",
+      "name": "Enterococci",
+      "definition": [
+        {
+          "text": "Gram-positive gut cocci that no cephalosporin treats; also resistant to clindamycin and to low-level aminoglycoside on its own. They break through in patients on ceftriaxone."
+        }
+      ],
+      "block": "b-ent-intrinsic"
+    },
+    {
+      "slug": "vancomycin-resistant-enterococci",
+      "name": "Vancomycin-resistant enterococci (VRE)",
+      "definition": [
+        {
+          "text": "Enterococci, mostly E. faecium, whose van genes change the cell-wall target; most also resist ampicillin. Risks: long ICU stay, prior vancomycin or cephalosporins, dialysis, transplant."
+        }
+      ],
+      "block": "b-ent-vre-text"
+    },
+    {
+      "slug": "high-level-aminoglycoside-resistance",
+      "name": "High-level aminoglycoside resistance",
+      "definition": [
+        {
+          "text": "When the laboratory reports it in an enterococcus, gentamicin no longer gives synergy with ampicillin. Ceftriaxone does, whatever the aminoglycoside result."
+        }
+      ],
+      "block": "b-ent-hlar"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -314,7 +346,11 @@
             ],
             [
               {
-                "text": "Usually mixed with gut flora"
+                "text": "Usually mixed with "
+              },
+              {
+                "text": "gut flora",
+                "concept": "gut-flora"
               }
             ],
             [
@@ -355,7 +391,14 @@
           "bold": true
         },
         {
-          "text": " An association with colorectal adenoma and cancer is described, and many experts advise colonoscopy in these patients, as for Streptococcus gallolyticus."
+          "text": " An association with colorectal adenoma and cancer is described, and many experts advise colonoscopy in these patients, as for "
+        },
+        {
+          "text": "Streptococcus gallolyticus",
+          "concept": "s-gallolyticus"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -372,7 +415,8 @@
         },
         {
           "text": "asymptomatic bacteriuria",
-          "bold": true
+          "bold": true,
+          "concept": "asymptomatic-bacteriuria"
         },
         {
           "text": ": change or remove the catheter and do not treat. In community-acquired abdominal infection, routine enterococcal cover is not needed. Cover them when the infection is hospital-acquired, the patient is immunosuppressed or has a prosthetic valve, or blood cultures grow them."
@@ -406,8 +450,22 @@
           "text": "; it beats vancomycin. Uncomplicated cystitis responds to "
         },
         {
-          "text": "amoxicillin, nitrofurantoin or fosfomycin",
+          "text": "amoxicillin, ",
           "bold": true
+        },
+        {
+          "text": "nitrofurantoin",
+          "bold": true,
+          "concept": "nitrofurantoin"
+        },
+        {
+          "text": " or ",
+          "bold": true
+        },
+        {
+          "text": "fosfomycin",
+          "bold": true,
+          "concept": "fosfomycin"
         },
         {
           "text": ". Use vancomycin when ampicillin resistance or a true penicillin allergy rules ampicillin out. Remove infected lines and catheters."
@@ -585,7 +643,21 @@
                 "bold": true
               },
               {
-                "text": ", serotonin syndrome with SSRIs, neuropathy"
+                "text": ", "
+              },
+              {
+                "text": "serotonin syndrome",
+                "concept": "serotonin-syndrome"
+              },
+              {
+                "text": " with "
+              },
+              {
+                "text": "SSRIs",
+                "concept": "ssris"
+              },
+              {
+                "text": ", neuropathy"
               }
             ]
           ]
@@ -850,6 +922,9 @@
       "teaches": [
         "b-ent-intrinsic",
         "b-ent-species"
+      ],
+      "concepts": [
+        "enterococci"
       ]
     },
     {

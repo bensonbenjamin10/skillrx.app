@@ -50,6 +50,48 @@
     "q-mpv-calr",
     "q-mpv-hct"
   ],
+  "concepts": [
+    {
+      "slug": "polycythaemia-vera",
+      "name": "Polycythaemia vera",
+      "definition": [
+        {
+          "text": "Clonal excess of red cells. Suspect with Hb above 16.5 g/dL (men) or 16.0 (women); JAK2 mutation and low erythropoietin support it. Phlebotomy keeps haematocrit below 45%, with low-dose aspirin."
+        }
+      ],
+      "block": "b-mpv-criteria"
+    },
+    {
+      "slug": "jak2-v617f",
+      "name": "JAK2 V617F",
+      "definition": [
+        {
+          "text": "Mutation that lets blood cells grow without their hormone signal. Found in about 95% of polycythaemia vera and over half of ET and myelofibrosis; a low level can occur in healthy older adults."
+        }
+      ],
+      "block": "b-mpv-jak2"
+    },
+    {
+      "slug": "myeloproliferative-neoplasm",
+      "name": "Myeloproliferative neoplasm",
+      "definition": [
+        {
+          "text": "Clonal stem cell disorder making too many mature blood cells: CML, polycythaemia vera, essential thrombocythaemia and primary myelofibrosis. Dangers: thrombosis, bleeding and transformation."
+        }
+      ],
+      "block": "b-mpv-intro"
+    },
+    {
+      "slug": "acquired-von-willebrand-syndrome",
+      "name": "Acquired von Willebrand syndrome",
+      "definition": [
+        {
+          "text": "Loss of large von Willebrand multimers, for example when platelets above about 1,000 x 10⁹/L adsorb them. It causes bleeding, not clotting; check ristocetin cofactor activity before aspirin."
+        }
+      ],
+      "block": "b-mpv-special"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -73,7 +115,16 @@
           "text": " are clonal disorders of the haematopoietic stem cell in which the marrow makes too many mature, working cells. One is defined by a fusion gene: "
         },
         {
-          "text": "chronic myeloid leukaemia (CML), BCR::ABL1 positive",
+          "text": "chronic myeloid leukaemia (CML), ",
+          "bold": true
+        },
+        {
+          "text": "BCR::ABL1",
+          "bold": true,
+          "concept": "bcr-abl1-philadelphia-chromosome"
+        },
+        {
+          "text": " positive",
           "bold": true
         },
         {
@@ -87,7 +138,12 @@
           "text": ", "
         },
         {
-          "text": "essential thrombocythaemia (ET)",
+          "text": "essential thrombocythaemia",
+          "bold": true,
+          "concept": "essential-thrombocythaemia"
+        },
+        {
+          "text": " (ET)",
           "bold": true
         },
         {
@@ -308,7 +364,14 @@
           "bold": true
         },
         {
-          "text": ": clonal haematopoiesis of indeterminate potential (CHIP). A positive test with a normal count is not an MPN by itself. Read it with the counts, the marrow and the clinical story; the exception that should change your plan is an unexplained splanchnic or cerebral venous thrombosis."
+          "text": ": "
+        },
+        {
+          "text": "clonal haematopoiesis of indeterminate potential",
+          "concept": "clonal-haematopoiesis"
+        },
+        {
+          "text": " (CHIP). A positive test with a normal count is not an MPN by itself. Read it with the counts, the marrow and the clinical story; the exception that should change your plan is an unexplained splanchnic or cerebral venous thrombosis."
         }
       ]
     },
@@ -424,7 +487,14 @@
           "bold": true
         },
         {
-          "text": " (renal cell carcinoma, renal cysts, hepatocellular carcinoma, cerebellar haemangioblastoma, uterine fibroids, phaeochromocytoma), "
+          "text": " ("
+        },
+        {
+          "text": "renal cell carcinoma",
+          "concept": "renal-cell-carcinoma"
+        },
+        {
+          "text": ", renal cysts, hepatocellular carcinoma, cerebellar haemangioblastoma, uterine fibroids, phaeochromocytoma), "
         },
         {
           "text": "post-renal-transplant erythrocytosis",
@@ -792,7 +862,8 @@
       "content": [
         {
           "text": "Hydroxyurea",
-          "bold": true
+          "bold": true,
+          "concept": "hydroxyurea"
         },
         {
           "text": " is cheap, oral and familiar. Its costs: cytopenias, a "
@@ -880,7 +951,14 @@
           "bold": true
         },
         {
-          "text": " Treat only symptomatic deficiency (restless legs, pica, severe fatigue), carefully."
+          "text": " Treat only symptomatic deficiency ("
+        },
+        {
+          "text": "restless legs",
+          "concept": "restless-legs-syndrome"
+        },
+        {
+          "text": ", pica, severe fatigue), carefully."
         }
       ]
     },
@@ -1188,7 +1266,14 @@
               "bold": true
             },
             {
-              "text": ": get the haematocrit below 45% and platelets controlled before elective surgery; use thromboprophylaxis after."
+              "text": ": get the haematocrit below 45% and platelets controlled before elective surgery; use "
+            },
+            {
+              "text": "thromboprophylaxis",
+              "concept": "thromboprophylaxis"
+            },
+            {
+              "text": " after."
             }
           ]
         },
@@ -1227,8 +1312,13 @@
           "id": "i-spc-5",
           "text": [
             {
-              "text": "Gout and hyperuricaemia",
+              "text": "Gout and ",
               "bold": true
+            },
+            {
+              "text": "hyperuricaemia",
+              "bold": true,
+              "concept": "hyperuricaemia"
             },
             {
               "text": ": allopurinol."
@@ -1407,6 +1497,9 @@
       "teaches": [
         "b-mpv-drivers",
         "b-mpv-jak2"
+      ],
+      "concepts": [
+        "jak2-v617f"
       ]
     },
     {
@@ -1640,6 +1733,9 @@
       ],
       "teaches": [
         "b-mpv-special"
+      ],
+      "concepts": [
+        "acquired-von-willebrand-syndrome"
       ]
     },
     {

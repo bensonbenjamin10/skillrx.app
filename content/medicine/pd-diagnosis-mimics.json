@@ -1,2435 +1,2534 @@
 {
- "schemaVersion": 2,
- "topic": {
-  "slug": "pd-diagnosis-mimics",
-  "title": "Parkinson's disease: recognise it, apply the MDS criteria, and spot the mimics",
-  "book": "harrisons-21e",
-  "chapter": 435,
-  "order": 1,
-  "highYield": true,
-  "segments": [
-   {
-    "segment": "resident",
-    "minutes": 24
-   },
-   {
-    "segment": "pg",
-    "minutes": 20
-   },
-   {
-    "segment": "mbbs",
-    "minutes": 15
-   }
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pd-diagnosis-mimics",
+    "title": "Parkinson's disease: recognise it, apply the MDS criteria, and spot the mimics",
+    "book": "harrisons-21e",
+    "chapter": 435,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Parkinsonism",
+      "MDS 2015 criteria",
+      "Paralysis agitans",
+      "Atypical parkinsonism",
+      "Drug-induced parkinsonism",
+      "Progressive supranuclear palsy",
+      "Multiple system atrophy",
+      "DaTscan",
+      "Wilson disease tremor",
+      "Essential tremor or Parkinson's",
+      "Lewy body"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3386,
+      "to": 3399
+    },
+    "guidelines": [
+      "MDS clinical diagnostic criteria for Parkinson's disease, 2015",
+      "NICE guideline NG71: Parkinson's disease in adults, 2017",
+      "MDS clinical diagnostic criteria for PSP, 2017",
+      "MDS criteria for multiple system atrophy, 2022",
+      "DLB Consortium criteria (McKeith), 2017",
+      "INASL-ISPGHAN-MDSI Wilson disease guideline, 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-pdd-core",
+    "q-pdd-psp"
   ],
-  "aliases": [
-   "Parkinsonism",
-   "MDS 2015 criteria",
-   "Paralysis agitans",
-   "Atypical parkinsonism",
-   "Drug-induced parkinsonism",
-   "Progressive supranuclear palsy",
-   "Multiple system atrophy",
-   "DaTscan",
-   "Wilson disease tremor",
-   "Essential tremor or Parkinson's",
-   "Lewy body"
+  "concepts": [
+    {
+      "slug": "parkinsons-disease",
+      "name": "Parkinson's disease",
+      "definition": [
+        {
+          "text": "Slowly progressive synucleinopathy; the motor signs come from loss of dopamine neurons in the substantia nigra pars compacta. Its hallmark is the Lewy body, made mostly of alpha-synuclein."
+        }
+      ],
+      "block": "b-pdd-define"
+    },
+    {
+      "slug": "parkinsonism",
+      "name": "Parkinsonism",
+      "definition": [
+        {
+          "text": "Bradykinesia plus rest tremor, rigidity, or both. Postural instability is no longer part of the definition. Having named it, ask whether the cause is Parkinson's disease or something else."
+        }
+      ],
+      "block": "b-pdd-mds-steps"
+    },
+    {
+      "slug": "drug-induced-parkinsonism",
+      "name": "Drug-induced parkinsonism",
+      "definition": [
+        {
+          "text": "Slowness and stiffness from metoclopramide, levosulpiride, prochlorperazine, flunarizine, cinnarizine, antipsychotics, valproate or lithium. Levodopa rarely helps; stopping the drug does."
+        }
+      ],
+      "block": "b-pdd-dip-trap"
+    },
+    {
+      "slug": "dat-scan",
+      "name": "DaT scan",
+      "definition": [
+        {
+          "text": "Imaging of dopamine terminals in the striatum. It separates degenerative parkinsonism from essential tremor or a drug effect; it cannot tell Parkinson's disease from MSA or PSP."
+        }
+      ],
+      "block": "b-pdd-dat-trap"
+    },
+    {
+      "slug": "progressive-supranuclear-palsy",
+      "name": "Progressive supranuclear palsy",
+      "definition": [
+        {
+          "text": "Atypical parkinsonism (4-repeat tau): backward falls in the first year, slow vertical saccades then downgaze palsy, axial rigidity. MRI: 'hummingbird' midbrain atrophy. Little or no levodopa response."
+        }
+      ],
+      "block": "b-pdd-atypical-table"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pdd-disease",
+      "level": 1,
+      "text": "What Parkinson's disease is, and who gets it",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-define",
+      "content": [
+        {
+          "text": "Parkinson's disease (PD)",
+          "bold": true
+        },
+        {
+          "text": " is a slowly progressive neurodegenerative disease. Its motor signs come from loss of the "
+        },
+        {
+          "text": "dopamine neurons of the substantia nigra pars compacta",
+          "bold": true
+        },
+        {
+          "text": ", which drive the striatum (caudate and putamen). Its hallmark under the microscope is the "
+        },
+        {
+          "text": "Lewy body",
+          "bold": true
+        },
+        {
+          "text": ": a round pink inclusion in surviving neurons, made mostly of misfolded "
+        },
+        {
+          "text": "alpha-synuclein",
+          "bold": true
+        },
+        {
+          "text": ". PD is therefore a "
+        },
+        {
+          "text": "synucleinopathy",
+          "bold": true
+        },
+        {
+          "text": ", alongside dementia with Lewy bodies and "
+        },
+        {
+          "text": "multiple system atrophy",
+          "concept": "multiple-system-atrophy"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-threshold",
+      "content": [
+        {
+          "text": "Motor signs appear late in the disease. By the time a patient notices a tremor, a large share of nigral neurons and much of the dopamine in the putamen are already gone, and the loss is usually worse on one side. That is why PD starts on one side and stays asymmetric, and why replacing dopamine works so well at first: the striatum and its receptors are intact; only the input is missing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-braak",
+      "content": [
+        {
+          "text": "The disease is wider than the substantia nigra. Alpha-synuclein pathology is thought to start in the "
+        },
+        {
+          "text": "olfactory bulb and the dorsal motor nucleus of the vagus",
+          "bold": true
+        },
+        {
+          "text": ", climb the brainstem, reach the midbrain, and spread last to the cortex (the "
+        },
+        {
+          "text": "Braak stages",
+          "bold": true
+        },
+        {
+          "text": "). This order explains the "
+        },
+        {
+          "text": "prodrome",
+          "bold": true
+        },
+        {
+          "text": ": loss of smell, constipation, "
+        },
+        {
+          "text": "REM sleep behaviour disorder",
+          "concept": "rem-sleep-behaviour-disorder"
+        },
+        {
+          "text": " and depression can come years before the first tremor, and dementia comes late."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-risk-table",
+      "caption": "Who gets PD",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            [
+              {
+                "text": "Age"
+              }
+            ],
+            [
+              {
+                "text": "The strongest risk. Uncommon under 40; about 1% of people over 60 and more over 80. Mean onset around 60."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sex",
+          "cells": [
+            [
+              {
+                "text": "Sex"
+              }
+            ],
+            [
+              {
+                "text": "Men about 1.5 times as often as women."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            [
+              {
+                "text": "Genes"
+              }
+            ],
+            [
+              {
+                "text": "Most cases are sporadic. "
+              },
+              {
+                "text": "LRRK2",
+                "bold": true
+              },
+              {
+                "text": " (dominant) is the commonest known single-gene cause in adults; "
+              },
+              {
+                "text": "parkin (PRKN)",
+                "bold": true
+              },
+              {
+                "text": ", PINK1 and DJ-1 (recessive) cause young-onset PD; "
+              },
+              {
+                "text": "SNCA",
+                "bold": true
+              },
+              {
+                "text": " (dominant) is the alpha-synuclein gene; "
+              },
+              {
+                "text": "GBA",
+                "bold": true
+              },
+              {
+                "text": " variants are the commonest genetic risk factor."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-env",
+          "cells": [
+            [
+              {
+                "text": "Exposures"
+              }
+            ],
+            [
+              {
+                "text": "Pesticides (paraquat, rotenone), rural living and well water, head injury raise risk. "
+              },
+              {
+                "text": "MPTP",
+                "bold": true
+              },
+              {
+                "text": ", a contaminant of a street opioid, causes acute parkinsonism by killing nigral neurons."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inv",
+          "cells": [
+            [
+              {
+                "text": "Linked with lower risk"
+              }
+            ],
+            [
+              {
+                "text": "Smoking, coffee and higher serum urate. These are associations, not advice."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pdd-young",
+      "content": [
+        {
+          "text": "Onset before 40 (young-onset PD) makes a genetic cause more likely; parkin is the commonest.",
+          "bold": true
+        },
+        {
+          "text": " These patients progress slowly, respond well to levodopa, get dyskinesias early, and often have foot dystonia. Before you label a young patient, exclude Wilson disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-braak",
+      "questionId": "q-pdd-braak"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdd-clinical",
+      "level": 1,
+      "text": "The clinical picture: motor signs and the prodrome",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-brady",
+      "content": [
+        {
+          "text": "Bradykinesia",
+          "bold": true
+        },
+        {
+          "text": " is the essential sign. It means slowness of movement "
+        },
+        {
+          "text": "with a fall in speed or amplitude as the movement is repeated",
+          "bold": true
+        },
+        {
+          "text": " (the decrement). Test it with finger taps, hand opening and closing, and foot taps, each side separately: the taps get smaller and slower, with hesitations. Slowness alone, without decrement, is not enough. "
+        },
+        {
+          "text": "Under the MDS criteria it is the one sign that must be present.",
+          "bold": true
+        },
+        {
+          "text": " In daily life it shows as small handwriting that shrinks across a line ("
+        },
+        {
+          "text": "micrographia",
+          "bold": true
+        },
+        {
+          "text": "), a soft voice ("
+        },
+        {
+          "text": "hypophonia",
+          "bold": true
+        },
+        {
+          "text": "), a masked face with little blinking ("
+        },
+        {
+          "text": "hypomimia",
+          "bold": true
+        },
+        {
+          "text": "), drooling, and trouble with buttons."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-tremor",
+      "content": [
+        {
+          "text": "Rest tremor",
+          "bold": true
+        },
+        {
+          "text": " is the presenting sign in most patients: a 4 to 6 Hz 'pill-rolling' tremor of the thumb and fingers on one side, seen when the hand lies in the lap or the arm hangs while walking. It lessens with action and returns after a few seconds of holding a posture ("
+        },
+        {
+          "text": "re-emergent tremor",
+          "bold": true
+        },
+        {
+          "text": "). Stress makes it worse and sleep abolishes it. About a quarter of patients never have tremor."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-rigidity",
+      "content": [
+        {
+          "text": "Rigidity",
+          "bold": true
+        },
+        {
+          "text": " is resistance to passive movement that is the same through the whole range and does not depend on speed (unlike spasticity). Felt alone it is "
+        },
+        {
+          "text": "lead-pipe",
+          "bold": true
+        },
+        {
+          "text": "; with a tremor on top it ratchets as "
+        },
+        {
+          "text": "cogwheel",
+          "bold": true
+        },
+        {
+          "text": " rigidity. Moving the other hand ("
+        },
+        {
+          "text": "activation manoeuvre",
+          "bold": true
+        },
+        {
+          "text": ") brings out mild rigidity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-gait",
+      "content": [
+        {
+          "text": "The gait is "
+        },
+        {
+          "text": "reduced arm swing on one side",
+          "bold": true
+        },
+        {
+          "text": " first (often the earliest sign a relative notices), then a stooped posture, short shuffling steps, turning en bloc and, later, "
+        },
+        {
+          "text": "festination",
+          "bold": true
+        },
+        {
+          "text": " (hurrying small steps) and "
+        },
+        {
+          "text": "freezing",
+          "bold": true
+        },
+        {
+          "text": " (feet stuck at doorways and turns). "
+        },
+        {
+          "text": "Postural instability",
+          "bold": true
+        },
+        {
+          "text": " (a positive pull test) comes years into the disease."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdd-falls-trap",
+      "title": "Where people go wrong: early falls",
+      "content": [
+        {
+          "text": "Falls feel like ordinary Parkinson's, because patients with PD do fall. But in PD falls come late, usually after 5 to 10 years. "
+        },
+        {
+          "text": "Falls in the first year or two, especially backwards, point away from PD and towards progressive supranuclear palsy.",
+          "bold": true
+        },
+        {
+          "text": " Treat early falls as a red flag, not as severe PD."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-et-table",
+      "caption": "Parkinson's tremor or essential tremor",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Parkinson's disease",
+        "Essential tremor"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            [
+              {
+                "text": "When it shows"
+              }
+            ],
+            [
+              {
+                "text": "At rest; lessens on action"
+              }
+            ],
+            [
+              {
+                "text": "On posture and action (holding a cup, writing)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-side",
+          "cells": [
+            [
+              {
+                "text": "Sides"
+              }
+            ],
+            [
+              {
+                "text": "Starts on one side"
+              }
+            ],
+            [
+              {
+                "text": "Both hands, fairly symmetric"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-freq",
+          "cells": [
+            [
+              {
+                "text": "Rate"
+              }
+            ],
+            [
+              {
+                "text": "4 to 6 Hz, pill-rolling"
+              }
+            ],
+            [
+              {
+                "text": "Faster, 6 to 12 Hz, flexion-extension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Other parts"
+              }
+            ],
+            [
+              {
+                "text": "Lips, jaw, leg; head tremor is rare"
+              }
+            ],
+            [
+              {
+                "text": "Head ('no-no' or 'yes-yes') and voice"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-signs",
+          "cells": [
+            [
+              {
+                "text": "Other signs"
+              }
+            ],
+            [
+              {
+                "text": "Bradykinesia, rigidity"
+              }
+            ],
+            [
+              {
+                "text": "No bradykinesia; mild ataxia in some"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hx",
+          "cells": [
+            [
+              {
+                "text": "History"
+              }
+            ],
+            [
+              {
+                "text": "Often no family history"
+              }
+            ],
+            [
+              {
+                "text": "Family history in about half; alcohol eases it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-writing",
+          "cells": [
+            [
+              {
+                "text": "Handwriting"
+              }
+            ],
+            [
+              {
+                "text": "Small (micrographia)"
+              }
+            ],
+            [
+              {
+                "text": "Large and shaky; spirals are jagged"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-nonmotor",
+      "content": [
+        {
+          "text": "Ask about the "
+        },
+        {
+          "text": "prodrome",
+          "bold": true
+        },
+        {
+          "text": " in every new patient: loss of smell (most patients, often unnoticed), constipation, "
+        },
+        {
+          "text": "REM sleep behaviour disorder",
+          "bold": true
+        },
+        {
+          "text": " (acting out dreams, punching or kicking in sleep), depression or anxiety, and urinary urgency. These support the diagnosis and matter as much to the patient as the tremor. They are covered in detail in the non-motor topic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-et",
+      "questionId": "q-pdd-et"
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-core",
+      "questionId": "q-pdd-core"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdd-criteria",
+      "level": 1,
+      "text": "Making the diagnosis: the MDS 2015 criteria and when to test",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-mds-steps",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "MDS clinical diagnostic criteria (2015)",
+          "bold": true
+        },
+        {
+          "text": " work in two steps. "
+        },
+        {
+          "text": "Step 1: is there parkinsonism?",
+          "bold": true
+        },
+        {
+          "text": " Parkinsonism means "
+        },
+        {
+          "text": "bradykinesia plus rest tremor, rigidity, or both",
+          "bold": true
+        },
+        {
+          "text": ". Postural instability is no longer part of the definition (it was in the older UK Brain Bank criteria) because it comes late and is non-specific. "
+        },
+        {
+          "text": "Step 2: is the parkinsonism due to PD?",
+          "bold": true
+        },
+        {
+          "text": " Weigh three lists: absolute exclusion criteria, red flags and supportive criteria."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-mds-table",
+      "caption": "MDS 2015 criteria, the three lists (shortened)",
+      "rowHeaders": true,
+      "columns": [
+        "List",
+        "What is on it"
+      ],
+      "rows": [
+        {
+          "id": "r-sup",
+          "cells": [
+            [
+              {
+                "text": "Supportive criteria (4)"
+              }
+            ],
+            [
+              {
+                "text": "1. A "
+              },
+              {
+                "text": "clear, dramatic response",
+                "bold": true
+              },
+              {
+                "text": " to dopaminergic therapy. 2. "
+              },
+              {
+                "text": "Levodopa-induced dyskinesia",
+                "bold": true,
+                "concept": "levodopa-induced-dyskinesia"
+              },
+              {
+                "text": ". 3. "
+              },
+              {
+                "text": "Rest tremor",
+                "bold": true
+              },
+              {
+                "text": " of a limb on examination. 4. "
+              },
+              {
+                "text": "Loss of smell",
+                "bold": true
+              },
+              {
+                "text": " or "
+              },
+              {
+                "text": "cardiac sympathetic denervation on MIBG scintigraphy",
+                "bold": true
+              },
+              {
+                "text": "."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abs",
+          "cells": [
+            [
+              {
+                "text": "Absolute exclusions (any one rules out PD)"
+              }
+            ],
+            [
+              {
+                "text": "Clear cerebellar signs. "
+              },
+              {
+                "text": "Downward vertical supranuclear gaze palsy",
+                "bold": true
+              },
+              {
+                "text": " or selectively slow downward saccades. Probable behavioural-variant frontotemporal dementia or "
+              },
+              {
+                "text": "primary progressive aphasia",
+                "concept": "primary-progressive-aphasia"
+              },
+              {
+                "text": " in the first 5 years. Parkinsonism confined to the legs for over 3 years. "
+              },
+              {
+                "text": "Treatment with a dopamine blocker",
+                "bold": true
+              },
+              {
+                "text": " in a dose and time course that explains it. "
+              },
+              {
+                "text": "No response to high-dose levodopa",
+                "bold": true
+              },
+              {
+                "text": " (600 mg/day or more) despite at least moderate severity. Cortical sensory loss, limb apraxia or progressive aphasia. "
+              },
+              {
+                "text": "Normal presynaptic dopaminergic imaging",
+                "bold": true
+              },
+              {
+                "text": ". A documented other cause."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-red",
+          "cells": [
+            [
+              {
+                "text": "Red flags (10)"
+              }
+            ],
+            [
+              {
+                "text": "Wheelchair-bound from gait failure within 5 years. No progression at all over 5 years. Early severe bulbar problems (dysphonia, dysarthria, dysphagia) within 5 years. Inspiratory "
+              },
+              {
+                "text": "stridor",
+                "bold": true
+              },
+              {
+                "text": ". "
+              },
+              {
+                "text": "Severe autonomic failure in the first 5 years",
+                "bold": true
+              },
+              {
+                "text": " (orthostatic fall of 30/15 mmHg or more, or retention or incontinence). "
+              },
+              {
+                "text": "Recurrent falls from imbalance within 3 years",
+                "bold": true
+              },
+              {
+                "text": ". Severe antecollis or contractures within 10 years. None of the common non-motor features after 5 years. Unexplained pyramidal signs. "
+              },
+              {
+                "text": "Symmetric parkinsonism throughout",
+                "bold": true
+              },
+              {
+                "text": "."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-mds-levels",
+      "content": [
+        {
+          "text": "Then read the result. "
+        },
+        {
+          "text": "Clinically established PD",
+          "bold": true
+        },
+        {
+          "text": ": no absolute exclusion, "
+        },
+        {
+          "text": "at least two supportive criteria, and no red flags",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Clinically probable PD",
+          "bold": true
+        },
+        {
+          "text": ": no absolute exclusion, and red flags are balanced by supportive criteria: one red flag needs at least one supportive criterion, two red flags need at least two, and "
+        },
+        {
+          "text": "more than two red flags rule out 'probable'",
+          "bold": true
+        },
+        {
+          "text": ". The established category is built for specificity (above 90% in validation); probable is built to catch most true cases."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pdd-levodopa-pearl",
+      "content": [
+        {
+          "text": "A dramatic, lasting response to levodopa is the most useful bedside test for PD.",
+          "bold": true
+        },
+        {
+          "text": " A poor response to an adequate dose (at least 600 mg a day for a few months) should make you doubt the diagnosis before you add more drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-established",
+      "questionId": "q-pdd-established"
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-imaging",
+      "content": [
+        {
+          "text": "PD is a "
+        },
+        {
+          "text": "clinical diagnosis",
+          "bold": true
+        },
+        {
+          "text": "; no test is needed when the picture is typical. An "
+        },
+        {
+          "text": "MRI brain",
+          "bold": true
+        },
+        {
+          "text": " is normal in PD. Order it when there are atypical features, to look for vascular lesions, hydrocephalus, a structural lesion, or the signs of multiple system atrophy or progressive supranuclear palsy. "
+        },
+        {
+          "text": "Dopamine transporter SPECT",
+          "bold": true
+        },
+        {
+          "text": " (DaT scan, 123I-ioflupane, FP-CIT) shows the presynaptic dopamine terminals in the striatum. In PD uptake falls, first and most in the posterior putamen and more on one side: the normal 'comma' shape of each striatum shrinks to a 'full stop'."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pdd-dat-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "c0d5eef13c606d2dcb7941b8691fdf1dacbb2c44b26dfcd1ac091ce3ae18f221",
+        "width": 750,
+        "height": 368
+      },
+      "alt": "Two axial brain SPECT images side by side on a black background. On the left, labelled A, only two small round bright spots sit in the middle of the brain, the left one dimmer, against a noisy blue background. On the right, labelled B, two bright curved comma shapes, one on each side, stand out against a dark, quiet background.",
+      "caption": [
+        {
+          "text": "Dopamine transporter SPECT. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ": a patient with parkinsonism. Uptake is lost from both putamina, leaving only the caudate heads as small round dots ("
+        },
+        {
+          "text": "'full stops'",
+          "bold": true
+        },
+        {
+          "text": "), one dimmer than the other, with more background activity. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": a normal scan, where each striatum lights up as a "
+        },
+        {
+          "text": "'comma'",
+          "bold": true
+        },
+        {
+          "text": " (caudate head and putamen together)."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "DaT-SPECT: loss of striatal uptake in parkinsonism beside a normal scan (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12270353/",
+        "licence": "cc-by-4.0",
+        "credit": "SPECT: Cureus 2025;17(7):e88177, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-dat-table",
+      "caption": "What a DaT scan can and cannot tell you",
+      "rowHeaders": true,
+      "columns": [
+        "DaT scan",
+        "Conditions"
+      ],
+      "rows": [
+        {
+          "id": "r-abn",
+          "cells": [
+            [
+              {
+                "text": "Abnormal (presynaptic loss)"
+              }
+            ],
+            [
+              {
+                "text": "PD, "
+              },
+              {
+                "text": "and also",
+                "bold": true
+              },
+              {
+                "text": " multiple system atrophy, progressive supranuclear palsy, corticobasal degeneration, dementia with Lewy bodies"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nor",
+          "cells": [
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Essential tremor, "
+              },
+              {
+                "text": "drug-induced parkinsonism",
+                "bold": true
+              },
+              {
+                "text": ", dystonic tremor, functional (psychogenic) parkinsonism, most vascular parkinsonism"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdd-dat-trap",
+      "title": "Where people go wrong: what the DaT scan answers",
+      "content": [
+        {
+          "text": "An abnormal DaT scan feels like proof of PD. It only proves "
+        },
+        {
+          "text": "loss of dopamine terminals",
+          "bold": true
+        },
+        {
+          "text": ", which every degenerative parkinsonism shares. Use it to separate degenerative parkinsonism from "
+        },
+        {
+          "text": "essential tremor",
+          "concept": "essential-tremor"
+        },
+        {
+          "text": " or a drug effect (NICE NG71 advises considering it when essential tremor cannot be told apart from parkinsonism clinically). It cannot tell PD from MSA or PSP; the clinical course, MRI and, where available, cardiac MIBG do that."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-new",
+      "content": [
+        {
+          "text": "New tests are arriving. An "
+        },
+        {
+          "text": "alpha-synuclein seed amplification assay",
+          "bold": true
+        },
+        {
+          "text": " on CSF (or skin biopsy for phosphorylated alpha-synuclein) detects misfolded synuclein with high accuracy, even in the prodrome. Research groups have proposed biological definitions of the disease on this basis (2024). They are not yet part of routine diagnosis, and Harrison's and NICE still define PD clinically."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-dat",
+      "questionId": "q-pdd-dat"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdd-mimics",
+      "level": 1,
+      "text": "Atypical parkinsonism: MSA, PSP, CBD and DLB",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-mimic-intro",
+      "content": [
+        {
+          "text": "About one patient in five labelled PD in general clinics turns out to have something else. Two groups matter. "
+        },
+        {
+          "text": "Atypical parkinsonism",
+          "bold": true
+        },
+        {
+          "text": " ('Parkinson-plus') is degenerative: multiple system atrophy, progressive supranuclear palsy, corticobasal degeneration and dementia with Lewy bodies. These progress faster, respond poorly or briefly to levodopa, and have their own clues. "
+        },
+        {
+          "text": "Secondary parkinsonism",
+          "bold": true
+        },
+        {
+          "text": " has a cause you can find, and sometimes reverse: drugs, vascular disease, hydrocephalus, Wilson disease, toxins and infections."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-atypical-table",
+      "caption": "The atypical parkinsonisms at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clues",
+        "MRI",
+        "Levodopa"
+      ],
+      "rows": [
+        {
+          "id": "r-msa",
+          "cells": [
+            [
+              {
+                "text": "Multiple system atrophy (MSA)",
+                "bold": true
+              },
+              {
+                "text": ": synuclein in glia"
+              }
+            ],
+            [
+              {
+                "text": "Early severe autonomic failure",
+                "bold": true
+              },
+              {
+                "text": " (fainting on standing, retention, erectile failure), "
+              },
+              {
+                "text": "cerebellar ataxia",
+                "concept": "cerebellar-ataxia"
+              },
+              {
+                "text": " (MSA-C) or rigid symmetric parkinsonism (MSA-P), "
+              },
+              {
+                "text": "inspiratory stridor",
+                "bold": true
+              },
+              {
+                "text": ", antecollis, cold blue hands"
+              }
+            ],
+            [
+              {
+                "text": "'Hot cross bun' sign",
+                "bold": true
+              },
+              {
+                "text": " in the pons, small putamen with a bright rim, bright middle cerebellar peduncles"
+              }
+            ],
+            [
+              {
+                "text": "Poor or short-lived; can cause facial dyskinesia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-psp",
+          "cells": [
+            [
+              {
+                "text": "Progressive supranuclear palsy (PSP)",
+                "bold": true
+              },
+              {
+                "text": ": 4-repeat tau"
+              }
+            ],
+            [
+              {
+                "text": "Falls backwards in the first year",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "slow vertical saccades then downgaze palsy",
+                "bold": true
+              },
+              {
+                "text": ", axial more than limb rigidity, upright or extended neck, staring 'surprised' face, frontal slowing, dysarthria and dysphagia"
+              }
+            ],
+            [
+              {
+                "text": "Midbrain atrophy",
+                "bold": true
+              },
+              {
+                "text": ": 'hummingbird' or 'penguin' sign on the sagittal view"
+              }
+            ],
+            [
+              {
+                "text": "Little or none"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cbd",
+          "cells": [
+            [
+              {
+                "text": "Corticobasal degeneration (CBD)",
+                "bold": true
+              },
+              {
+                "text": ": tau"
+              }
+            ],
+            [
+              {
+                "text": "Strikingly "
+              },
+              {
+                "text": "asymmetric",
+                "bold": true
+              },
+              {
+                "text": " rigidity and dystonia of one arm, "
+              },
+              {
+                "text": "limb apraxia",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "alien limb",
+                "bold": true
+              },
+              {
+                "text": ", cortical sensory loss, myoclonus"
+              }
+            ],
+            [
+              {
+                "text": "Asymmetric frontoparietal atrophy"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dlb",
+          "cells": [
+            [
+              {
+                "text": "Dementia with Lewy bodies (DLB)",
+                "bold": true
+              },
+              {
+                "text": ": synuclein"
+              }
+            ],
+            [
+              {
+                "text": "Dementia before, or within one year of, parkinsonism",
+                "bold": true
+              },
+              {
+                "text": ", fluctuating attention, well-formed visual hallucinations, REM sleep behaviour disorder, "
+              },
+              {
+                "text": "severe sensitivity to antipsychotics",
+                "bold": true,
+                "concept": "neuroleptic-sensitivity"
+              }
+            ],
+            [
+              {
+                "text": "Relative sparing of the medial temporal lobes"
+              }
+            ],
+            [
+              {
+                "text": "Modest; may worsen hallucinations"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pdd-psp-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ef5e74e8c1ad37c2094229db82bf3535ae1ce6d84005c32a85b347434ec372e0",
+        "width": 750,
+        "height": 854
+      },
+      "alt": "A sagittal (side-on) T1 MRI of the head. The midbrain at the top of the brainstem is thin and its upper surface is flat or concave, marked by two black arrows, while the pons below it remains plump, so the brainstem outline resembles a small bird's head and beak.",
+      "caption": [
+        {
+          "text": "Progressive supranuclear palsy on sagittal MRI. The "
+        },
+        {
+          "text": "midbrain is shrunken",
+          "bold": true
+        },
+        {
+          "text": " (arrows) while the "
+        },
+        {
+          "text": "pons is preserved",
+          "bold": true
+        },
+        {
+          "text": ", so the brainstem looks like a hummingbird's head (the midbrain) and body (the pons): the "
+        },
+        {
+          "text": "'hummingbird' sign",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Hummingbird sign of progressive supranuclear palsy on sagittal MRI (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13309713/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(5):e109779, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-pdd-onset-rule",
+      "content": [
+        {
+          "text": "The one-year rule",
+          "bold": true
+        },
+        {
+          "text": ": dementia that starts before or within one year of parkinsonism is called "
+        },
+        {
+          "text": "dementia with Lewy bodies",
+          "bold": true
+        },
+        {
+          "text": "; dementia that comes after at least a year of established PD is "
+        },
+        {
+          "text": "Parkinson's disease dementia",
+          "bold": true,
+          "concept": "parkinsons-disease-dementia"
+        },
+        {
+          "text": ". The pathology overlaps; the rule keeps labels consistent."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-psp",
+      "questionId": "q-pdd-psp"
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-atyp-course",
+      "content": [
+        {
+          "text": "Atypical parkinsonisms progress faster than PD: many patients need a wheelchair within 5 years, and median survival from onset is roughly 6 to 10 years. Still give "
+        },
+        {
+          "text": "a proper levodopa trial",
+          "bold": true
+        },
+        {
+          "text": " (up to about 1,000 mg a day if tolerated) before you call it unresponsive, because some patients, especially early MSA, gain a useful if partial benefit. Physiotherapy, speech and swallow therapy, treatment of orthostatic hypotension and early palliative care planning matter more than any drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-msa",
+      "questionId": "q-pdd-msa"
+    },
+    {
+      "type": "heading",
+      "id": "h-pdd-secondary",
+      "level": 1,
+      "text": "Secondary parkinsonism: drugs, vessels, fluid and copper",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pdd-secondary-intro",
+      "content": [
+        {
+          "text": "Secondary parkinsonism is the group you must never miss, because the cause can often be removed. Four questions find most of it: "
+        },
+        {
+          "text": "what drugs",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "what vascular risk",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "what gait and bladder",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "how old",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pdd-secondary-table",
+      "caption": "Secondary parkinsonism: find the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clues",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-drug",
+          "cells": [
+            [
+              {
+                "text": "Drugs",
+                "bold": true
+              },
+              {
+                "text": " (dopamine blockers and depleters)"
+              }
+            ],
+            [
+              {
+                "text": "Usually both sides fairly equally, often with orofacial movements or akathisia; onset within weeks to months of the drug"
+              }
+            ],
+            [
+              {
+                "text": "Stop the drug if possible; recovery takes weeks to months, sometimes up to a year"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vasc",
+          "cells": [
+            [
+              {
+                "text": "Vascular parkinsonism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lower-body parkinsonism",
+                "bold": true
+              },
+              {
+                "text": ": broad-based shuffling gait, little tremor, arms fairly free; stepwise course, vascular risk factors, pyramidal signs"
+              }
+            ],
+            [
+              {
+                "text": "MRI: extensive white-matter disease or basal ganglia infarcts; levodopa helps a minority"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nph",
+          "cells": [
+            [
+              {
+                "text": "Normal-pressure hydrocephalus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gait first ('magnetic', feet stuck to the floor), then urgency and incontinence, then cognitive slowing"
+              }
+            ],
+            [
+              {
+                "text": "MRI: big ventricles out of proportion to atrophy; a large-volume CSF tap test predicts a shunt response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-wil",
+          "cells": [
+            [
+              {
+                "text": "Wilson disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Onset under 40 to 50",
+                "bold": true
+              },
+              {
+                "text": ", tremor (including wing-beating), dystonia, dysarthria, behaviour change, liver disease"
+              }
+            ],
+            [
+              {
+                "text": "Slit lamp for Kayser-Fleischer rings, serum ceruloplasmin, 24-hour urine copper, MRI"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox",
+          "cells": [
+            [
+              {
+                "text": "Toxins",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Manganese (welders, miners, users of home-made methcathinone), carbon monoxide, MPTP; often a 'cock-walk' gait and early dystonia with manganese"
+              }
+            ],
+            [
+              {
+                "text": "Exposure history; MRI (bright globus pallidus on T1 with manganese)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "After infection",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Japanese encephalitis and other viral encephalitides, with thalamic and nigral lesions"
+              }
+            ],
+            [
+              {
+                "text": "History of encephalitis; MRI"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pdd-dip-trap",
+      "title": "Where people go wrong: the 'new PD' on a stomach or vertigo pill",
+      "content": [
+        {
+          "text": "A slow, stiff patient with a tremor feels like new PD, and the reflex is to start levodopa. First "
+        },
+        {
+          "text": "read the prescription",
+          "bold": true
+        },
+        {
+          "text": ": metoclopramide, "
+        },
+        {
+          "text": "levosulpiride",
+          "bold": true
+        },
+        {
+          "text": ", prochlorperazine, "
+        },
+        {
+          "text": "flunarizine and cinnarizine",
+          "bold": true
+        },
+        {
+          "text": " (calcium channel blockers with dopamine-blocking action), haloperidol, risperidone and other antipsychotics, tetrabenazine, valproate and lithium all cause or unmask parkinsonism. Levodopa rarely helps drug-induced parkinsonism; stopping the drug does."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pdd-india",
+      "content": [
+        {
+          "text": "Two Indian patterns deserve a reflex. "
+        },
+        {
+          "text": "Drug-induced parkinsonism is common in Indian clinics",
+          "bold": true
+        },
+        {
+          "text": " because dopamine-blocking drugs are widely prescribed for dyspepsia, vomiting and giddiness: "
+        },
+        {
+          "text": "levosulpiride",
+          "bold": true
+        },
+        {
+          "text": " (alone or in fixed-dose combinations with proton pump inhibitors), metoclopramide, prochlorperazine, and "
+        },
+        {
+          "text": "flunarizine or cinnarizine",
+          "bold": true
+        },
+        {
+          "text": " for migraine and vertigo, often for months and often in the elderly. Ask for every strip the patient takes, including over-the-counter ones. Second, "
+        },
+        {
+          "text": "Wilson disease is not rare in India",
+          "bold": true
+        },
+        {
+          "text": " and is a treatable cause of tremor, dystonia and parkinsonism in children and young adults; NIMHANS has described over 280 patients. The INASL-ISPGHAN-MDSI guideline (2019) advises screening for Wilson disease in anyone with unexplained liver or neuropsychiatric disease, and in young-onset movement disorders: slit-lamp examination for "
+        },
+        {
+          "text": "Kayser-Fleischer rings",
+          "bold": true
+        },
+        {
+          "text": " (present in almost all with neurological disease), "
+        },
+        {
+          "text": "serum ceruloplasmin",
+          "bold": true
+        },
+        {
+          "text": " (low, under 20 mg/dL) and "
+        },
+        {
+          "text": "24-hour urinary copper",
+          "bold": true
+        },
+        {
+          "text": " (raised). A missed Wilson disease is a lost young life; a found one is treated with chelation or zinc. Japanese encephalitis, endemic in parts of India, can also leave a parkinsonian syndrome."
+        }
+      ],
+      "sources": [
+        "Nagral A et al. Wilson's disease: INASL-ISPGHAN-MDSI guidelines. J Clin Exp Hepatol 2019;9:74-98",
+        "Taly AB et al. Wilson disease: 282 patients over 3 decades. Medicine (Baltimore) 2007;86:112-21",
+        "Shin HW, Chung SJ. Drug-induced parkinsonism. J Clin Neurol 2012;8:15-21",
+        "Das SK et al. Epidemiology of Parkinson disease in Kolkata, India. Neurology 2010;75:1362-9"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pdd-algo",
+      "title": "A patient with suspected parkinsonism",
+      "nodes": [
+        {
+          "id": "n-brady",
+          "text": "Is there bradykinesia (with decrement) plus rest tremor or rigidity?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Not parkinsonism. Think essential tremor, dystonic tremor, depression or a frail gait; reassess over time."
+            },
+            {
+              "label": "Yes",
+              "to": "n-drug"
+            }
+          ]
+        },
+        {
+          "id": "n-drug",
+          "text": "Any dopamine-blocking or depleting drug in the past 6 to 12 months?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stop or switch it and review in 3 to 6 months. If signs persist, a DaT scan tells drug-induced (normal) from unmasked PD (abnormal)."
+            },
+            {
+              "label": "No",
+              "to": "n-young"
+            }
+          ]
+        },
+        {
+          "id": "n-young",
+          "text": "Onset under 40 to 50 years?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Exclude Wilson disease (slit lamp, ceruloplasmin, urine copper, MRI) before calling it young-onset PD; consider genetic counselling."
+            },
+            {
+              "label": "No",
+              "to": "n-red"
+            }
+          ]
+        },
+        {
+          "id": "n-red",
+          "text": "Any absolute exclusion or red flag: early falls, gaze palsy, early autonomic failure, cerebellar signs, early dementia, symmetric or leg-only signs?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Think atypical or secondary parkinsonism: MRI brain and specialist review."
+            },
+            {
+              "label": "No",
+              "outcome": "Probable or established PD by MDS 2015. Treat when symptoms trouble the patient; the levodopa response itself supports the diagnosis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-dip",
+      "questionId": "q-pdd-dip"
+    },
+    {
+      "type": "question",
+      "id": "b-pdd-q-wilson",
+      "questionId": "q-pdd-wilson"
+    },
+    {
+      "type": "summary",
+      "id": "b-pdd-summary",
+      "points": [
+        {
+          "id": "p-path",
+          "text": [
+            {
+              "text": "PD is a synucleinopathy: loss of nigral dopamine neurons with Lewy bodies (alpha-synuclein). Pathology starts in the olfactory bulb and vagal nucleus, so smell loss, constipation and REM sleep behaviour disorder come first."
+            }
+          ]
+        },
+        {
+          "id": "p-core",
+          "text": [
+            {
+              "text": "MDS 2015: parkinsonism = bradykinesia (with decrement) plus rest tremor or rigidity. Postural instability is no longer a core feature."
+            }
+          ]
+        },
+        {
+          "id": "p-levels",
+          "text": [
+            {
+              "text": "Established PD: no exclusion, 2 or more supportive criteria, no red flags. Probable: red flags (2 at most) balanced by as many supportive criteria."
+            }
+          ]
+        },
+        {
+          "id": "p-dat",
+          "text": [
+            {
+              "text": "DaT scan is abnormal in all degenerative parkinsonisms and normal in essential tremor and drug-induced parkinsonism. It cannot separate PD from MSA or PSP."
+            }
+          ]
+        },
+        {
+          "id": "p-atyp",
+          "text": [
+            {
+              "text": "MSA: early autonomic failure, cerebellar signs, stridor, hot cross bun. PSP: early backward falls, vertical gaze palsy, hummingbird. CBD: asymmetric apraxia, alien limb. DLB: dementia within a year, hallucinations."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "In India, read the prescription (levosulpiride, metoclopramide, flunarizine, cinnarizine) and exclude Wilson disease in the young."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pdd-braak",
+      "stem": "A 62-year-old man is diagnosed with Parkinson's disease after a right-hand tremor. His wife says he has shouted and punched in his sleep for 8 years, and he lost his sense of smell long ago. What best explains why these came first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alpha-synuclein pathology begins in the olfactory bulb and lower brainstem before it reaches the substantia nigra"
+        },
+        {
+          "key": "B",
+          "text": "They are early side effects of dopamine loss in the striatum"
+        },
+        {
+          "key": "C",
+          "text": "They are coincidental age-related changes unrelated to PD"
+        },
+        {
+          "key": "D",
+          "text": "They point to multiple system atrophy rather than PD"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Striatal dopamine loss is the cause of the motor signs, so it is tempting to blame it for everything. Smell loss and REM sleep behaviour disorder come from lesions outside the nigrostriatal pathway and do not improve with levodopa.",
+          "C": "Both are common in older people, but together, years before a tremor, they are a well-described PD prodrome.",
+          "D": "REM sleep behaviour disorder is frequent in MSA, which makes this feel right. But it occurs in PD and DLB too, and smell is usually preserved in MSA."
+        },
+        "whyRight": "In the Braak scheme, synuclein pathology starts in the olfactory bulb and the dorsal motor nucleus of the vagus and climbs through the brainstem (including the nuclei that control REM sleep) before it reaches the substantia nigra. That is why anosmia, constipation and REM sleep behaviour disorder can precede the motor signs by years.",
+        "memoryCues": [
+          "Smell, gut, dreams, then the tremor.",
+          "Braak: bottom up, cortex last."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "These are non-dopaminergic, outside the striatum.",
+          "C": "A recognised prodrome, not coincidence.",
+          "D": "Smell loss argues against MSA."
+        },
+        "references": [
+          {
+            "source": "Braak H et al. Staging of brain pathology related to sporadic Parkinson's disease. Neurobiol Aging 2003"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "pathology",
+        "prodrome"
+      ],
+      "teaches": [
+        "b-pdd-braak"
+      ]
+    },
+    {
+      "id": "q-pdd-core",
+      "stem": "Under the MDS 2015 criteria, which finding must be present before you can say a patient has parkinsonism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bradykinesia"
+        },
+        {
+          "key": "B",
+          "text": "Rest tremor"
+        },
+        {
+          "key": "C",
+          "text": "Postural instability"
+        },
+        {
+          "key": "D",
+          "text": "Rigidity"
+        },
+        {
+          "key": "E",
+          "text": "A response to levodopa"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rest tremor is the commonest presenting sign, so it feels essential. A quarter of patients never have it; it is one of the two partners of bradykinesia, not a requirement.",
+          "C": "The older UK Brain Bank criteria listed postural instability, so many textbooks still do. MDS 2015 dropped it because it is late and non-specific.",
+          "D": "Rigidity is one of the two partners that can go with bradykinesia; on its own it is not parkinsonism.",
+          "E": "A clear levodopa response is a supportive criterion for PD, used in step 2, not part of the definition of parkinsonism."
+        },
+        "whyRight": "MDS 2015 defines parkinsonism as bradykinesia combined with rest tremor, rigidity or both. Bradykinesia (slowness with decrement on repetition) is the one sign that must be there.",
+        "memoryCues": [
+          "Bradykinesia plus one: tremor or rigidity.",
+          "Postural instability: dropped in 2015."
+        ],
+        "allOptions": {
+          "A": "Correct: the obligatory sign.",
+          "B": "Partner sign, absent in a quarter.",
+          "C": "No longer a core sign.",
+          "D": "Partner sign.",
+          "E": "Supportive criterion, step 2."
+        },
+        "references": [
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015;30:1591-601"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinson",
+        "MDS criteria"
+      ],
+      "teaches": [
+        "b-pdd-brady"
+      ]
+    },
+    {
+      "id": "q-pdd-et",
+      "stem": "A 58-year-old teacher has a tremor of both hands for 10 years that is worse when she holds a cup or writes, and her head shakes 'no-no'. Her father had the same. A small drink at weddings helps. Finger taps are fast and do not decrement. What is the likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Essential tremor"
+        },
+        {
+          "key": "B",
+          "text": "Tremor-dominant Parkinson's disease"
+        },
+        {
+          "key": "C",
+          "text": "Drug-induced tremor"
+        },
+        {
+          "key": "D",
+          "text": "Dystonic tremor of Parkinson's disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Any long tremor in a 58-year-old makes PD come to mind. But this tremor is on action, symmetric, involves the head, and there is no bradykinesia, so it is not parkinsonism.",
+          "C": "Drugs such as valproate, lithium and salbutamol cause action tremor, but a 10-year course, a family history and alcohol response point to essential tremor.",
+          "D": "Head tremor occurs in dystonia, but nothing here suggests dystonia or PD."
+        },
+        "whyRight": "Bilateral postural and action tremor, head tremor, a family history, alcohol responsiveness and no bradykinesia are typical of essential tremor. Without bradykinesia there is no parkinsonism.",
+        "memoryCues": [
+          "Cup and head: essential. Lap and one hand: Parkinson's."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No bradykinesia, so no parkinsonism.",
+          "C": "Course and family history fit essential tremor.",
+          "D": "No dystonia described."
+        },
+        "references": [
+          {
+            "source": "Bhatia KP et al. Consensus statement on the classification of tremors (MDS). Mov Disord 2018"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tremor",
+        "essential tremor"
+      ],
+      "teaches": [
+        "b-pdd-et-table"
+      ]
+    },
+    {
+      "id": "q-pdd-established",
+      "stem": "A 66-year-old man has right-sided bradykinesia and rigidity with a rest tremor of the right hand for 2 years. Levodopa gave a striking improvement, and he now has mild peak-dose chorea. Smell is normal. He has no falls, no autonomic failure and no other red flags. How is he classified by MDS 2015?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clinically established Parkinson's disease"
+        },
+        {
+          "key": "B",
+          "text": "Clinically probable Parkinson's disease"
+        },
+        {
+          "key": "C",
+          "text": "Possible PD; a DaT scan is needed first"
+        },
+        {
+          "key": "D",
+          "text": "Not PD, because smell is preserved"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Probable feels safe early on. But he has no red flags and at least two supportive criteria, which is the definition of established PD.",
+          "C": "There is no 'possible' category in MDS 2015, and imaging is not needed for a typical picture.",
+          "D": "Smell loss is a supportive criterion, not a requirement; its absence does not exclude PD."
+        },
+        "whyRight": "He has no absolute exclusion, no red flags and three supportive criteria: a dramatic levodopa response, levodopa-induced dyskinesia and rest tremor. Two or more supportive criteria with no red flags make clinically established PD.",
+        "memoryCues": [
+          "Established: no exclusion, 2 supportive, 0 red flags.",
+          "Probable: red flags balanced, never more than 2."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Probable needs red flags to balance.",
+          "C": "No such category; no test needed.",
+          "D": "Normal smell does not exclude PD."
+        },
+        "references": [
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015;30:1591-601"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "MDS criteria"
+      ],
+      "teaches": [
+        "b-pdd-mds-table",
+        "b-pdd-mds-levels"
+      ]
+    },
+    {
+      "id": "q-pdd-dat",
+      "stem": "A 70-year-old woman has a 2-year history of symmetric parkinsonism. A DaT scan shows reduced uptake in both putamina. What does this result tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She has a degenerative parkinsonism, which may be PD, MSA or PSP"
+        },
+        {
+          "key": "B",
+          "text": "She has Parkinson's disease, confirmed"
+        },
+        {
+          "key": "C",
+          "text": "She has drug-induced parkinsonism"
+        },
+        {
+          "key": "D",
+          "text": "She has essential tremor"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An abnormal scan feels like a positive test for PD. It shows loss of presynaptic dopamine terminals, which MSA, PSP, CBD and DLB share.",
+          "C": "Drug-induced parkinsonism blocks receptors downstream; the terminals are intact, so the scan is normal.",
+          "D": "Essential tremor has a normal DaT scan."
+        },
+        "whyRight": "DaT-SPECT shows the presynaptic dopamine transporter. Loss means a degenerative parkinsonism. It cannot separate PD from the atypical parkinsonisms, and symmetric signs are themselves a red flag here, so the clinical course and MRI must decide.",
+        "memoryCues": [
+          "DaT abnormal: a nigral disease, not which one.",
+          "DaT normal: tremor or drug."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Atypical parkinsonisms are abnormal too.",
+          "C": "Normal scan in drug-induced.",
+          "D": "Normal scan in essential tremor."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinson",
+        "imaging",
+        "DaT"
+      ],
+      "teaches": [
+        "b-pdd-imaging",
+        "b-pdd-dat-table"
+      ]
+    },
+    {
+      "id": "q-pdd-psp",
+      "stem": "A 67-year-old man has fallen backwards several times in the past year. He has a fixed stare, little blinking, a stiff neck held upright, and cannot look down voluntarily, though his eyes move down when his head is tipped back. Levodopa did nothing. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Progressive supranuclear palsy"
+        },
+        {
+          "key": "B",
+          "text": "Parkinson's disease with early postural instability"
+        },
+        {
+          "key": "C",
+          "text": "Multiple system atrophy"
+        },
+        {
+          "key": "D",
+          "text": "Normal-pressure hydrocephalus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Falls and stiffness feel like PD. But falls in the first year, a downgaze palsy and no levodopa response are absolute exclusions or red flags for PD.",
+          "C": "MSA is the other atypical parkinsonism with poor levodopa response, but it is defined by early autonomic failure and cerebellar signs, not a gaze palsy.",
+          "D": "NPH causes falls, but with a magnetic gait, incontinence and cognitive slowing, and no gaze palsy."
+        },
+        "whyRight": "Early backward falls, a vertical supranuclear gaze palsy (voluntary downgaze lost, preserved with the doll's-eye manoeuvre), axial rigidity with an extended neck, a staring face and a poor levodopa response describe PSP (Richardson syndrome). MRI may show midbrain atrophy.",
+        "memoryCues": [
+          "PSP: falls back, can't look down.",
+          "Supranuclear: the doll's eye still works."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Downgaze palsy excludes PD.",
+          "C": "No autonomic or cerebellar clues.",
+          "D": "No gaze palsy in NPH."
+        },
+        "references": [
+          {
+            "source": "Höglinger GU et al. MDS clinical diagnostic criteria for PSP. Mov Disord 2017"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinsonism",
+        "PSP"
+      ],
+      "teaches": [
+        "b-pdd-atypical-table"
+      ],
+      "concepts": [
+        "progressive-supranuclear-palsy"
+      ]
+    },
+    {
+      "id": "q-pdd-msa",
+      "stem": "A 56-year-old man has slowness and stiffness of both sides for 2 years with little tremor. He faints when he stands, has had urinary retention needing a catheter, and his wife reports loud snoring-like noises on breathing in at night. Levodopa helped a little at first. MRI shows a cross-shaped bright signal in the pons. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiple system atrophy"
+        },
+        {
+          "key": "B",
+          "text": "Parkinson's disease with dysautonomia"
+        },
+        {
+          "key": "C",
+          "text": "Progressive supranuclear palsy"
+        },
+        {
+          "key": "D",
+          "text": "Dementia with Lewy bodies"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "PD does cause orthostatic hypotension and bladder problems, which makes this feel right. But severe autonomic failure in the first 5 years, stridor and symmetric signs are red flags against PD.",
+          "C": "PSP shares the poor levodopa response, but its clues are early falls and a gaze palsy, not autonomic failure and stridor.",
+          "D": "DLB has autonomic features too, but it is defined by early dementia and hallucinations, which he does not have."
+        },
+        "whyRight": "Early severe autonomic failure, symmetric parkinsonism with a weak levodopa response, inspiratory stridor and the pontine 'hot cross bun' sign point to multiple system atrophy.",
+        "memoryCues": [
+          "MSA: faints, catheter, stridor, cross on the pons."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Autonomic failure this early is a red flag for PD.",
+          "C": "No falls or gaze palsy.",
+          "D": "No dementia or hallucinations."
+        },
+        "references": [
+          {
+            "source": "Wenning GK et al. MDS criteria for the diagnosis of multiple system atrophy. Mov Disord 2022"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parkinsonism",
+        "MSA"
+      ],
+      "teaches": [
+        "b-pdd-atypical-table"
+      ],
+      "concepts": [
+        "progressive-supranuclear-palsy"
+      ]
+    },
+    {
+      "id": "q-pdd-dip",
+      "stem": "A 68-year-old woman has developed slowness, a shuffling gait and a mild tremor of both hands over 3 months. She has taken a pantoprazole-levosulpiride combination for 'gas' for 6 months, and flunarizine for giddiness. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop levosulpiride and flunarizine and review in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Start levodopa-carbidopa and continue her tablets"
+        },
+        {
+          "key": "C",
+          "text": "Order a DaT scan before changing anything"
+        },
+        {
+          "key": "D",
+          "text": "Add trihexyphenidyl to counter the side effect"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Parkinsonism makes levodopa the reflex. In drug-induced parkinsonism the receptors are blocked, so levodopa helps little; removing the blocker is the treatment.",
+          "C": "A DaT scan helps if signs persist after the drugs are stopped, to look for unmasked PD. It is not the first step.",
+          "D": "Anticholinergics are sometimes used for drug-induced parkinsonism, but in an older woman they cause confusion and retention, and they leave the cause in place."
+        },
+        "whyRight": "Levosulpiride (a D2 blocker) and flunarizine (a calcium channel blocker with dopamine-blocking action) both cause parkinsonism, often in older women. Stop them, switch to safer alternatives, and review. Most patients recover over weeks to months. Persistent signs after 6 to 12 months suggest underlying PD unmasked by the drug.",
+        "memoryCues": [
+          "New parkinsonism: read the prescription first.",
+          "Levosulpiride, flunarizine, cinnarizine, metoclopramide."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Levodopa helps little; the blocker stays.",
+          "C": "Later, if signs persist.",
+          "D": "Harmful in the elderly; cause untouched."
+        },
+        "references": [
+          {
+            "source": "Shin HW, Chung SJ. Drug-induced parkinsonism. J Clin Neurol 2012;8:15-21"
+          },
+          {
+            "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parkinsonism",
+        "drug-induced",
+        "india"
+      ],
+      "teaches": [
+        "b-pdd-secondary-table",
+        "b-pdd-dip-trap"
+      ],
+      "concepts": [
+        "drug-induced-parkinsonism"
+      ]
+    },
+    {
+      "id": "q-pdd-wilson",
+      "stem": "A 19-year-old college student has had a tremor of both arms for 6 months that is worst with his arms held out sideways, slurred speech and a falling-off in his marks. His liver enzymes are mildly raised. What is the most useful next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Slit-lamp examination and serum ceruloplasmin"
+        },
+        {
+          "key": "B",
+          "text": "DaT scan"
+        },
+        {
+          "key": "C",
+          "text": "Genetic testing for parkin"
+        },
+        {
+          "key": "D",
+          "text": "A trial of levodopa"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A DaT scan looks for presynaptic dopamine loss; it does not find the cause, and Wilson disease needs to be found, not imaged around.",
+          "C": "Parkin is the commonest gene in young-onset PD, so it feels logical. But a treatable cause must be excluded first, and the liver involvement points to Wilson disease.",
+          "D": "A levodopa trial delays the diagnosis of a treatable disease that kills if missed."
+        },
+        "whyRight": "A young person with a postural (wing-beating) tremor, dysarthria, behaviour or school decline and liver involvement has Wilson disease until proven otherwise. Look for Kayser-Fleischer rings on slit lamp and check ceruloplasmin and 24-hour urine copper.",
+        "memoryCues": [
+          "Young plus movement plus liver or mind: copper."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not find the cause.",
+          "C": "Exclude treatable causes first.",
+          "D": "Delays a treatable diagnosis."
+        },
+        "references": [
+          {
+            "source": "Nagral A et al. Wilson's disease: INASL-ISPGHAN-MDSI guidelines. J Clin Exp Hepatol 2019;9:74-98"
+          },
+          {
+            "source": "EASL-ERN clinical practice guidelines on Wilson's disease, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Wilson disease",
+        "young-onset",
+        "india"
+      ],
+      "teaches": [
+        "b-pdd-secondary-table",
+        "b-pdd-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pdd-lewy",
+      "front": "Main protein in a Lewy body?",
+      "back": "Misfolded alpha-synuclein. PD, DLB and MSA are synucleinopathies.",
+      "sourceBlockId": "b-pdd-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-braak",
+      "front": "Why do smell loss and REM sleep behaviour disorder precede PD's motor signs?",
+      "back": "Synuclein pathology starts in the olfactory bulb and lower brainstem (Braak) before reaching the substantia nigra.",
+      "sourceBlockId": "b-pdd-braak",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-genes",
+      "front": "Commonest single-gene cause of adult PD? Of young-onset PD?",
+      "back": "LRRK2 (dominant); parkin, PRKN (recessive). GBA variants are the commonest genetic risk factor.",
+      "sourceBlockId": "b-pdd-risk-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-young",
+      "front": "Young patient with parkinsonism: what must you exclude first?",
+      "back": "Wilson disease (and drugs).",
+      "sourceBlockId": "b-pdd-young",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-brady",
+      "front": "What makes slowness 'bradykinesia'?",
+      "back": "A progressive fall in speed or amplitude as the movement is repeated (decrement).",
+      "sourceBlockId": "b-pdd-brady",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-tremor",
+      "front": "PD tremor: rate and when seen?",
+      "back": "4 to 6 Hz pill-rolling rest tremor, one side first; re-emerges after holding a posture.",
+      "sourceBlockId": "b-pdd-tremor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-falls",
+      "front": "Falls in the first year of parkinsonism suggest?",
+      "back": "PSP, not PD.",
+      "sourceBlockId": "b-pdd-falls-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-mds-core",
+      "front": "MDS 2015 definition of parkinsonism?",
+      "back": "Bradykinesia plus rest tremor, rigidity or both. Postural instability dropped.",
+      "sourceBlockId": "b-pdd-mds-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-supportive",
+      "front": "MDS 2015: the four supportive criteria?",
+      "back": "Dramatic dopaminergic response; levodopa-induced dyskinesia; limb rest tremor; smell loss or cardiac MIBG denervation.",
+      "sourceBlockId": "b-pdd-mds-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-established",
+      "front": "Clinically established PD (MDS 2015)?",
+      "back": "No absolute exclusion, at least 2 supportive criteria, no red flags.",
+      "sourceBlockId": "b-pdd-mds-levels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-dat",
+      "front": "DaT scan normal in which mimics?",
+      "back": "Essential tremor, drug-induced parkinsonism, dystonic tremor, functional parkinsonism.",
+      "sourceBlockId": "b-pdd-dat-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-msa",
+      "front": "MSA clues?",
+      "back": "Early severe autonomic failure, cerebellar signs, stridor, poor levodopa response, hot cross bun sign.",
+      "sourceBlockId": "b-pdd-atypical-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-psp",
+      "front": "PSP clues?",
+      "back": "Early backward falls, slow vertical saccades and downgaze palsy, axial rigidity, hummingbird sign.",
+      "sourceBlockId": "b-pdd-atypical-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-oneyear",
+      "front": "DLB or PD dementia: the rule?",
+      "back": "Dementia before or within 1 year of parkinsonism = DLB; after 1 year or more of PD = PD dementia.",
+      "sourceBlockId": "b-pdd-onset-rule",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-vasc",
+      "front": "Vascular parkinsonism pattern?",
+      "back": "Lower-body: broad shuffling gait, little tremor, white-matter disease, poor levodopa response.",
+      "sourceBlockId": "b-pdd-secondary-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-dip-drugs",
+      "front": "Indian prescriptions that cause parkinsonism?",
+      "back": "Levosulpiride, metoclopramide, prochlorperazine, flunarizine, cinnarizine, antipsychotics, valproate.",
+      "sourceBlockId": "b-pdd-dip-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pdd-wilson",
+      "front": "Wilson disease screen in a young patient with a movement disorder?",
+      "back": "Slit lamp for KF rings, serum ceruloplasmin, 24-hour urine copper (plus MRI).",
+      "sourceBlockId": "b-pdd-india",
+      "kind": "manual"
+    }
   ]
- },
- "source": {
-  "pages": {
-   "from": 3386,
-   "to": 3399
-  },
-  "guidelines": [
-   "MDS clinical diagnostic criteria for Parkinson's disease, 2015",
-   "NICE guideline NG71: Parkinson's disease in adults, 2017",
-   "MDS clinical diagnostic criteria for PSP, 2017",
-   "MDS criteria for multiple system atrophy, 2022",
-   "DLB Consortium criteria (McKeith), 2017",
-   "INASL-ISPGHAN-MDSI Wilson disease guideline, 2019"
-  ]
- },
- "drafting": {
-  "model": "claude-opus-5-5",
-  "draftedAt": "2026-12-15T12:00:00Z"
- },
- "warmup": [
-  "q-pdd-core",
-  "q-pdd-psp"
- ],
- "blocks": [
-  {
-   "type": "heading",
-   "id": "h-pdd-disease",
-   "level": 1,
-   "text": "What Parkinson's disease is, and who gets it",
-   "minutes": 5
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-define",
-   "content": [
-    {
-     "text": "Parkinson's disease (PD)",
-     "bold": true
-    },
-    {
-     "text": " is a slowly progressive neurodegenerative disease. Its motor signs come from loss of the "
-    },
-    {
-     "text": "dopamine neurons of the substantia nigra pars compacta",
-     "bold": true
-    },
-    {
-     "text": ", which drive the striatum (caudate and putamen). Its hallmark under the microscope is the "
-    },
-    {
-     "text": "Lewy body",
-     "bold": true
-    },
-    {
-     "text": ": a round pink inclusion in surviving neurons, made mostly of misfolded "
-    },
-    {
-     "text": "alpha-synuclein",
-     "bold": true
-    },
-    {
-     "text": ". PD is therefore a "
-    },
-    {
-     "text": "synucleinopathy",
-     "bold": true
-    },
-    {
-     "text": ", alongside dementia with Lewy bodies and multiple system atrophy."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-threshold",
-   "content": [
-    {
-     "text": "Motor signs appear late in the disease. By the time a patient notices a tremor, a large share of nigral neurons and much of the dopamine in the putamen are already gone, and the loss is usually worse on one side. That is why PD starts on one side and stays asymmetric, and why replacing dopamine works so well at first: the striatum and its receptors are intact; only the input is missing."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-braak",
-   "content": [
-    {
-     "text": "The disease is wider than the substantia nigra. Alpha-synuclein pathology is thought to start in the "
-    },
-    {
-     "text": "olfactory bulb and the dorsal motor nucleus of the vagus",
-     "bold": true
-    },
-    {
-     "text": ", climb the brainstem, reach the midbrain, and spread last to the cortex (the "
-    },
-    {
-     "text": "Braak stages",
-     "bold": true
-    },
-    {
-     "text": "). This order explains the "
-    },
-    {
-     "text": "prodrome",
-     "bold": true
-    },
-    {
-     "text": ": loss of smell, constipation, REM sleep behaviour disorder and depression can come years before the first tremor, and dementia comes late."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-risk-table",
-   "caption": "Who gets PD",
-   "rowHeaders": true,
-   "columns": [
-    "Factor",
-    "What to know"
-   ],
-   "rows": [
-    {
-     "id": "r-age",
-     "cells": [
-      [
-       {
-        "text": "Age"
-       }
-      ],
-      [
-       {
-        "text": "The strongest risk. Uncommon under 40; about 1% of people over 60 and more over 80. Mean onset around 60."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-sex",
-     "cells": [
-      [
-       {
-        "text": "Sex"
-       }
-      ],
-      [
-       {
-        "text": "Men about 1.5 times as often as women."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-gen",
-     "cells": [
-      [
-       {
-        "text": "Genes"
-       }
-      ],
-      [
-       {
-        "text": "Most cases are sporadic. "
-       },
-       {
-        "text": "LRRK2",
-        "bold": true
-       },
-       {
-        "text": " (dominant) is the commonest known single-gene cause in adults; "
-       },
-       {
-        "text": "parkin (PRKN)",
-        "bold": true
-       },
-       {
-        "text": ", PINK1 and DJ-1 (recessive) cause young-onset PD; "
-       },
-       {
-        "text": "SNCA",
-        "bold": true
-       },
-       {
-        "text": " (dominant) is the alpha-synuclein gene; "
-       },
-       {
-        "text": "GBA",
-        "bold": true
-       },
-       {
-        "text": " variants are the commonest genetic risk factor."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-env",
-     "cells": [
-      [
-       {
-        "text": "Exposures"
-       }
-      ],
-      [
-       {
-        "text": "Pesticides (paraquat, rotenone), rural living and well water, head injury raise risk. "
-       },
-       {
-        "text": "MPTP",
-        "bold": true
-       },
-       {
-        "text": ", a contaminant of a street opioid, causes acute parkinsonism by killing nigral neurons."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-inv",
-     "cells": [
-      [
-       {
-        "text": "Linked with lower risk"
-       }
-      ],
-      [
-       {
-        "text": "Smoking, coffee and higher serum urate. These are associations, not advice."
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-pdd-young",
-   "content": [
-    {
-     "text": "Onset before 40 (young-onset PD) makes a genetic cause more likely; parkin is the commonest.",
-     "bold": true
-    },
-    {
-     "text": " These patients progress slowly, respond well to levodopa, get dyskinesias early, and often have foot dystonia. Before you label a young patient, exclude Wilson disease."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-braak",
-   "questionId": "q-pdd-braak"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdd-clinical",
-   "level": 1,
-   "text": "The clinical picture: motor signs and the prodrome",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-brady",
-   "content": [
-    {
-     "text": "Bradykinesia",
-     "bold": true
-    },
-    {
-     "text": " is the essential sign. It means slowness of movement "
-    },
-    {
-     "text": "with a fall in speed or amplitude as the movement is repeated",
-     "bold": true
-    },
-    {
-     "text": " (the decrement). Test it with finger taps, hand opening and closing, and foot taps, each side separately: the taps get smaller and slower, with hesitations. Slowness alone, without decrement, is not enough. "
-    },
-    {
-     "text": "Under the MDS criteria it is the one sign that must be present.",
-     "bold": true
-    },
-    {
-     "text": " In daily life it shows as small handwriting that shrinks across a line ("
-    },
-    {
-     "text": "micrographia",
-     "bold": true
-    },
-    {
-     "text": "), a soft voice ("
-    },
-    {
-     "text": "hypophonia",
-     "bold": true
-    },
-    {
-     "text": "), a masked face with little blinking ("
-    },
-    {
-     "text": "hypomimia",
-     "bold": true
-    },
-    {
-     "text": "), drooling, and trouble with buttons."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-tremor",
-   "content": [
-    {
-     "text": "Rest tremor",
-     "bold": true
-    },
-    {
-     "text": " is the presenting sign in most patients: a 4 to 6 Hz 'pill-rolling' tremor of the thumb and fingers on one side, seen when the hand lies in the lap or the arm hangs while walking. It lessens with action and returns after a few seconds of holding a posture ("
-    },
-    {
-     "text": "re-emergent tremor",
-     "bold": true
-    },
-    {
-     "text": "). Stress makes it worse and sleep abolishes it. About a quarter of patients never have tremor."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-rigidity",
-   "content": [
-    {
-     "text": "Rigidity",
-     "bold": true
-    },
-    {
-     "text": " is resistance to passive movement that is the same through the whole range and does not depend on speed (unlike spasticity). Felt alone it is "
-    },
-    {
-     "text": "lead-pipe",
-     "bold": true
-    },
-    {
-     "text": "; with a tremor on top it ratchets as "
-    },
-    {
-     "text": "cogwheel",
-     "bold": true
-    },
-    {
-     "text": " rigidity. Moving the other hand ("
-    },
-    {
-     "text": "activation manoeuvre",
-     "bold": true
-    },
-    {
-     "text": ") brings out mild rigidity."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-gait",
-   "content": [
-    {
-     "text": "The gait is "
-    },
-    {
-     "text": "reduced arm swing on one side",
-     "bold": true
-    },
-    {
-     "text": " first (often the earliest sign a relative notices), then a stooped posture, short shuffling steps, turning en bloc and, later, "
-    },
-    {
-     "text": "festination",
-     "bold": true
-    },
-    {
-     "text": " (hurrying small steps) and "
-    },
-    {
-     "text": "freezing",
-     "bold": true
-    },
-    {
-     "text": " (feet stuck at doorways and turns). "
-    },
-    {
-     "text": "Postural instability",
-     "bold": true
-    },
-    {
-     "text": " (a positive pull test) comes years into the disease."
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdd-falls-trap",
-   "title": "Where people go wrong: early falls",
-   "content": [
-    {
-     "text": "Falls feel like ordinary Parkinson's, because patients with PD do fall. But in PD falls come late, usually after 5 to 10 years. "
-    },
-    {
-     "text": "Falls in the first year or two, especially backwards, point away from PD and towards progressive supranuclear palsy.",
-     "bold": true
-    },
-    {
-     "text": " Treat early falls as a red flag, not as severe PD."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-et-table",
-   "caption": "Parkinson's tremor or essential tremor",
-   "rowHeaders": true,
-   "columns": [
-    "Feature",
-    "Parkinson's disease",
-    "Essential tremor"
-   ],
-   "rows": [
-    {
-     "id": "r-when",
-     "cells": [
-      [
-       {
-        "text": "When it shows"
-       }
-      ],
-      [
-       {
-        "text": "At rest; lessens on action"
-       }
-      ],
-      [
-       {
-        "text": "On posture and action (holding a cup, writing)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-side",
-     "cells": [
-      [
-       {
-        "text": "Sides"
-       }
-      ],
-      [
-       {
-        "text": "Starts on one side"
-       }
-      ],
-      [
-       {
-        "text": "Both hands, fairly symmetric"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-freq",
-     "cells": [
-      [
-       {
-        "text": "Rate"
-       }
-      ],
-      [
-       {
-        "text": "4 to 6 Hz, pill-rolling"
-       }
-      ],
-      [
-       {
-        "text": "Faster, 6 to 12 Hz, flexion-extension"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-other",
-     "cells": [
-      [
-       {
-        "text": "Other parts"
-       }
-      ],
-      [
-       {
-        "text": "Lips, jaw, leg; head tremor is rare"
-       }
-      ],
-      [
-       {
-        "text": "Head ('no-no' or 'yes-yes') and voice"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-signs",
-     "cells": [
-      [
-       {
-        "text": "Other signs"
-       }
-      ],
-      [
-       {
-        "text": "Bradykinesia, rigidity"
-       }
-      ],
-      [
-       {
-        "text": "No bradykinesia; mild ataxia in some"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-hx",
-     "cells": [
-      [
-       {
-        "text": "History"
-       }
-      ],
-      [
-       {
-        "text": "Often no family history"
-       }
-      ],
-      [
-       {
-        "text": "Family history in about half; alcohol eases it"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-writing",
-     "cells": [
-      [
-       {
-        "text": "Handwriting"
-       }
-      ],
-      [
-       {
-        "text": "Small (micrographia)"
-       }
-      ],
-      [
-       {
-        "text": "Large and shaky; spirals are jagged"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-nonmotor",
-   "content": [
-    {
-     "text": "Ask about the "
-    },
-    {
-     "text": "prodrome",
-     "bold": true
-    },
-    {
-     "text": " in every new patient: loss of smell (most patients, often unnoticed), constipation, "
-    },
-    {
-     "text": "REM sleep behaviour disorder",
-     "bold": true
-    },
-    {
-     "text": " (acting out dreams, punching or kicking in sleep), depression or anxiety, and urinary urgency. These support the diagnosis and matter as much to the patient as the tremor. They are covered in detail in the non-motor topic."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-et",
-   "questionId": "q-pdd-et"
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-core",
-   "questionId": "q-pdd-core"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdd-criteria",
-   "level": 1,
-   "text": "Making the diagnosis: the MDS 2015 criteria and when to test",
-   "minutes": 7
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-mds-steps",
-   "content": [
-    {
-     "text": "The "
-    },
-    {
-     "text": "MDS clinical diagnostic criteria (2015)",
-     "bold": true
-    },
-    {
-     "text": " work in two steps. "
-    },
-    {
-     "text": "Step 1: is there parkinsonism?",
-     "bold": true
-    },
-    {
-     "text": " Parkinsonism means "
-    },
-    {
-     "text": "bradykinesia plus rest tremor, rigidity, or both",
-     "bold": true
-    },
-    {
-     "text": ". Postural instability is no longer part of the definition (it was in the older UK Brain Bank criteria) because it comes late and is non-specific. "
-    },
-    {
-     "text": "Step 2: is the parkinsonism due to PD?",
-     "bold": true
-    },
-    {
-     "text": " Weigh three lists: absolute exclusion criteria, red flags and supportive criteria."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-mds-table",
-   "caption": "MDS 2015 criteria, the three lists (shortened)",
-   "rowHeaders": true,
-   "columns": [
-    "List",
-    "What is on it"
-   ],
-   "rows": [
-    {
-     "id": "r-sup",
-     "cells": [
-      [
-       {
-        "text": "Supportive criteria (4)"
-       }
-      ],
-      [
-       {
-        "text": "1. A "
-       },
-       {
-        "text": "clear, dramatic response",
-        "bold": true
-       },
-       {
-        "text": " to dopaminergic therapy. 2. "
-       },
-       {
-        "text": "Levodopa-induced dyskinesia",
-        "bold": true
-       },
-       {
-        "text": ". 3. "
-       },
-       {
-        "text": "Rest tremor",
-        "bold": true
-       },
-       {
-        "text": " of a limb on examination. 4. "
-       },
-       {
-        "text": "Loss of smell",
-        "bold": true
-       },
-       {
-        "text": " or "
-       },
-       {
-        "text": "cardiac sympathetic denervation on MIBG scintigraphy",
-        "bold": true
-       },
-       {
-        "text": "."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-abs",
-     "cells": [
-      [
-       {
-        "text": "Absolute exclusions (any one rules out PD)"
-       }
-      ],
-      [
-       {
-        "text": "Clear cerebellar signs. "
-       },
-       {
-        "text": "Downward vertical supranuclear gaze palsy",
-        "bold": true
-       },
-       {
-        "text": " or selectively slow downward saccades. Probable behavioural-variant frontotemporal dementia or primary progressive aphasia in the first 5 years. Parkinsonism confined to the legs for over 3 years. "
-       },
-       {
-        "text": "Treatment with a dopamine blocker",
-        "bold": true
-       },
-       {
-        "text": " in a dose and time course that explains it. "
-       },
-       {
-        "text": "No response to high-dose levodopa",
-        "bold": true
-       },
-       {
-        "text": " (600 mg/day or more) despite at least moderate severity. Cortical sensory loss, limb apraxia or progressive aphasia. "
-       },
-       {
-        "text": "Normal presynaptic dopaminergic imaging",
-        "bold": true
-       },
-       {
-        "text": ". A documented other cause."
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-red",
-     "cells": [
-      [
-       {
-        "text": "Red flags (10)"
-       }
-      ],
-      [
-       {
-        "text": "Wheelchair-bound from gait failure within 5 years. No progression at all over 5 years. Early severe bulbar problems (dysphonia, dysarthria, dysphagia) within 5 years. Inspiratory "
-       },
-       {
-        "text": "stridor",
-        "bold": true
-       },
-       {
-        "text": ". "
-       },
-       {
-        "text": "Severe autonomic failure in the first 5 years",
-        "bold": true
-       },
-       {
-        "text": " (orthostatic fall of 30/15 mmHg or more, or retention or incontinence). "
-       },
-       {
-        "text": "Recurrent falls from imbalance within 3 years",
-        "bold": true
-       },
-       {
-        "text": ". Severe antecollis or contractures within 10 years. None of the common non-motor features after 5 years. Unexplained pyramidal signs. "
-       },
-       {
-        "text": "Symmetric parkinsonism throughout",
-        "bold": true
-       },
-       {
-        "text": "."
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-mds-levels",
-   "content": [
-    {
-     "text": "Then read the result. "
-    },
-    {
-     "text": "Clinically established PD",
-     "bold": true
-    },
-    {
-     "text": ": no absolute exclusion, "
-    },
-    {
-     "text": "at least two supportive criteria, and no red flags",
-     "bold": true
-    },
-    {
-     "text": ". "
-    },
-    {
-     "text": "Clinically probable PD",
-     "bold": true
-    },
-    {
-     "text": ": no absolute exclusion, and red flags are balanced by supportive criteria: one red flag needs at least one supportive criterion, two red flags need at least two, and "
-    },
-    {
-     "text": "more than two red flags rule out 'probable'",
-     "bold": true
-    },
-    {
-     "text": ". The established category is built for specificity (above 90% in validation); probable is built to catch most true cases."
-    }
-   ]
-  },
-  {
-   "type": "pearl",
-   "id": "b-pdd-levodopa-pearl",
-   "content": [
-    {
-     "text": "A dramatic, lasting response to levodopa is the most useful bedside test for PD.",
-     "bold": true
-    },
-    {
-     "text": " A poor response to an adequate dose (at least 600 mg a day for a few months) should make you doubt the diagnosis before you add more drugs."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-established",
-   "questionId": "q-pdd-established"
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-imaging",
-   "content": [
-    {
-     "text": "PD is a "
-    },
-    {
-     "text": "clinical diagnosis",
-     "bold": true
-    },
-    {
-     "text": "; no test is needed when the picture is typical. An "
-    },
-    {
-     "text": "MRI brain",
-     "bold": true
-    },
-    {
-     "text": " is normal in PD. Order it when there are atypical features, to look for vascular lesions, hydrocephalus, a structural lesion, or the signs of multiple system atrophy or progressive supranuclear palsy. "
-    },
-    {
-     "text": "Dopamine transporter SPECT",
-     "bold": true
-    },
-    {
-     "text": " (DaT scan, 123I-ioflupane, FP-CIT) shows the presynaptic dopamine terminals in the striatum. In PD uptake falls, first and most in the posterior putamen and more on one side: the normal 'comma' shape of each striatum shrinks to a 'full stop'."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "id": "b-pdd-dat-image",
-   "kind": "scan",
-   "asset": {
-    "sha256": "c0d5eef13c606d2dcb7941b8691fdf1dacbb2c44b26dfcd1ac091ce3ae18f221",
-    "width": 750,
-    "height": 368
-   },
-   "alt": "Two axial brain SPECT images side by side on a black background. On the left, labelled A, only two small round bright spots sit in the middle of the brain, the left one dimmer, against a noisy blue background. On the right, labelled B, two bright curved comma shapes, one on each side, stand out against a dark, quiet background.",
-   "caption": [
-    {
-     "text": "Dopamine transporter SPECT. "
-    },
-    {
-     "text": "A",
-     "bold": true
-    },
-    {
-     "text": ": a patient with parkinsonism. Uptake is lost from both putamina, leaving only the caudate heads as small round dots ("
-    },
-    {
-     "text": "'full stops'",
-     "bold": true
-    },
-    {
-     "text": "), one dimmer than the other, with more background activity. "
-    },
-    {
-     "text": "B",
-     "bold": true
-    },
-    {
-     "text": ": a normal scan, where each striatum lights up as a "
-    },
-    {
-     "text": "'comma'",
-     "bold": true
-    },
-    {
-     "text": " (caudate head and putamen together)."
-    }
-   ],
-   "source": {
-    "origin": "open-licence",
-    "title": "DaT-SPECT: loss of striatal uptake in parkinsonism beside a normal scan (Figure 1)",
-    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12270353/",
-    "licence": "cc-by-4.0",
-    "credit": "SPECT: Cureus 2025;17(7):e88177, CC BY 4.0, via PMC",
-    "retrievedAt": "2026-12-15"
-   }
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-dat-table",
-   "caption": "What a DaT scan can and cannot tell you",
-   "rowHeaders": true,
-   "columns": [
-    "DaT scan",
-    "Conditions"
-   ],
-   "rows": [
-    {
-     "id": "r-abn",
-     "cells": [
-      [
-       {
-        "text": "Abnormal (presynaptic loss)"
-       }
-      ],
-      [
-       {
-        "text": "PD, "
-       },
-       {
-        "text": "and also",
-        "bold": true
-       },
-       {
-        "text": " multiple system atrophy, progressive supranuclear palsy, corticobasal degeneration, dementia with Lewy bodies"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-nor",
-     "cells": [
-      [
-       {
-        "text": "Normal"
-       }
-      ],
-      [
-       {
-        "text": "Essential tremor, "
-       },
-       {
-        "text": "drug-induced parkinsonism",
-        "bold": true
-       },
-       {
-        "text": ", dystonic tremor, functional (psychogenic) parkinsonism, most vascular parkinsonism"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdd-dat-trap",
-   "title": "Where people go wrong: what the DaT scan answers",
-   "content": [
-    {
-     "text": "An abnormal DaT scan feels like proof of PD. It only proves "
-    },
-    {
-     "text": "loss of dopamine terminals",
-     "bold": true
-    },
-    {
-     "text": ", which every degenerative parkinsonism shares. Use it to separate degenerative parkinsonism from essential tremor or a drug effect (NICE NG71 advises considering it when essential tremor cannot be told apart from parkinsonism clinically). It cannot tell PD from MSA or PSP; the clinical course, MRI and, where available, cardiac MIBG do that."
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-new",
-   "content": [
-    {
-     "text": "New tests are arriving. An "
-    },
-    {
-     "text": "alpha-synuclein seed amplification assay",
-     "bold": true
-    },
-    {
-     "text": " on CSF (or skin biopsy for phosphorylated alpha-synuclein) detects misfolded synuclein with high accuracy, even in the prodrome. Research groups have proposed biological definitions of the disease on this basis (2024). They are not yet part of routine diagnosis, and Harrison's and NICE still define PD clinically."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-dat",
-   "questionId": "q-pdd-dat"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdd-mimics",
-   "level": 1,
-   "text": "Atypical parkinsonism: MSA, PSP, CBD and DLB",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-mimic-intro",
-   "content": [
-    {
-     "text": "About one patient in five labelled PD in general clinics turns out to have something else. Two groups matter. "
-    },
-    {
-     "text": "Atypical parkinsonism",
-     "bold": true
-    },
-    {
-     "text": " ('Parkinson-plus') is degenerative: multiple system atrophy, progressive supranuclear palsy, corticobasal degeneration and dementia with Lewy bodies. These progress faster, respond poorly or briefly to levodopa, and have their own clues. "
-    },
-    {
-     "text": "Secondary parkinsonism",
-     "bold": true
-    },
-    {
-     "text": " has a cause you can find, and sometimes reverse: drugs, vascular disease, hydrocephalus, Wilson disease, toxins and infections."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-atypical-table",
-   "caption": "The atypical parkinsonisms at a glance",
-   "rowHeaders": true,
-   "columns": [
-    "Disease",
-    "Clues",
-    "MRI",
-    "Levodopa"
-   ],
-   "rows": [
-    {
-     "id": "r-msa",
-     "cells": [
-      [
-       {
-        "text": "Multiple system atrophy (MSA)",
-        "bold": true
-       },
-       {
-        "text": ": synuclein in glia"
-       }
-      ],
-      [
-       {
-        "text": "Early severe autonomic failure",
-        "bold": true
-       },
-       {
-        "text": " (fainting on standing, retention, erectile failure), cerebellar ataxia (MSA-C) or rigid symmetric parkinsonism (MSA-P), "
-       },
-       {
-        "text": "inspiratory stridor",
-        "bold": true
-       },
-       {
-        "text": ", antecollis, cold blue hands"
-       }
-      ],
-      [
-       {
-        "text": "'Hot cross bun' sign",
-        "bold": true
-       },
-       {
-        "text": " in the pons, small putamen with a bright rim, bright middle cerebellar peduncles"
-       }
-      ],
-      [
-       {
-        "text": "Poor or short-lived; can cause facial dyskinesia"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-psp",
-     "cells": [
-      [
-       {
-        "text": "Progressive supranuclear palsy (PSP)",
-        "bold": true
-       },
-       {
-        "text": ": 4-repeat tau"
-       }
-      ],
-      [
-       {
-        "text": "Falls backwards in the first year",
-        "bold": true
-       },
-       {
-        "text": ", "
-       },
-       {
-        "text": "slow vertical saccades then downgaze palsy",
-        "bold": true
-       },
-       {
-        "text": ", axial more than limb rigidity, upright or extended neck, staring 'surprised' face, frontal slowing, dysarthria and dysphagia"
-       }
-      ],
-      [
-       {
-        "text": "Midbrain atrophy",
-        "bold": true
-       },
-       {
-        "text": ": 'hummingbird' or 'penguin' sign on the sagittal view"
-       }
-      ],
-      [
-       {
-        "text": "Little or none"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-cbd",
-     "cells": [
-      [
-       {
-        "text": "Corticobasal degeneration (CBD)",
-        "bold": true
-       },
-       {
-        "text": ": tau"
-       }
-      ],
-      [
-       {
-        "text": "Strikingly "
-       },
-       {
-        "text": "asymmetric",
-        "bold": true
-       },
-       {
-        "text": " rigidity and dystonia of one arm, "
-       },
-       {
-        "text": "limb apraxia",
-        "bold": true
-       },
-       {
-        "text": ", "
-       },
-       {
-        "text": "alien limb",
-        "bold": true
-       },
-       {
-        "text": ", cortical sensory loss, myoclonus"
-       }
-      ],
-      [
-       {
-        "text": "Asymmetric frontoparietal atrophy"
-       }
-      ],
-      [
-       {
-        "text": "None"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-dlb",
-     "cells": [
-      [
-       {
-        "text": "Dementia with Lewy bodies (DLB)",
-        "bold": true
-       },
-       {
-        "text": ": synuclein"
-       }
-      ],
-      [
-       {
-        "text": "Dementia before, or within one year of, parkinsonism",
-        "bold": true
-       },
-       {
-        "text": ", fluctuating attention, well-formed visual hallucinations, REM sleep behaviour disorder, "
-       },
-       {
-        "text": "severe sensitivity to antipsychotics",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Relative sparing of the medial temporal lobes"
-       }
-      ],
-      [
-       {
-        "text": "Modest; may worsen hallucinations"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "id": "b-pdd-psp-image",
-   "kind": "scan",
-   "asset": {
-    "sha256": "ef5e74e8c1ad37c2094229db82bf3535ae1ce6d84005c32a85b347434ec372e0",
-    "width": 750,
-    "height": 854
-   },
-   "alt": "A sagittal (side-on) T1 MRI of the head. The midbrain at the top of the brainstem is thin and its upper surface is flat or concave, marked by two black arrows, while the pons below it remains plump, so the brainstem outline resembles a small bird's head and beak.",
-   "caption": [
-    {
-     "text": "Progressive supranuclear palsy on sagittal MRI. The "
-    },
-    {
-     "text": "midbrain is shrunken",
-     "bold": true
-    },
-    {
-     "text": " (arrows) while the "
-    },
-    {
-     "text": "pons is preserved",
-     "bold": true
-    },
-    {
-     "text": ", so the brainstem looks like a hummingbird's head (the midbrain) and body (the pons): the "
-    },
-    {
-     "text": "'hummingbird' sign",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ],
-   "source": {
-    "origin": "open-licence",
-    "title": "Hummingbird sign of progressive supranuclear palsy on sagittal MRI (Figure 2)",
-    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13309713/",
-    "licence": "cc-by-4.0",
-    "credit": "MRI: Cureus 2026;18(5):e109779, CC BY 4.0, via PMC",
-    "retrievedAt": "2026-12-15"
-   }
-  },
-  {
-   "type": "pearl",
-   "id": "b-pdd-onset-rule",
-   "content": [
-    {
-     "text": "The one-year rule",
-     "bold": true
-    },
-    {
-     "text": ": dementia that starts before or within one year of parkinsonism is called "
-    },
-    {
-     "text": "dementia with Lewy bodies",
-     "bold": true
-    },
-    {
-     "text": "; dementia that comes after at least a year of established PD is "
-    },
-    {
-     "text": "Parkinson's disease dementia",
-     "bold": true
-    },
-    {
-     "text": ". The pathology overlaps; the rule keeps labels consistent."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-psp",
-   "questionId": "q-pdd-psp"
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-atyp-course",
-   "content": [
-    {
-     "text": "Atypical parkinsonisms progress faster than PD: many patients need a wheelchair within 5 years, and median survival from onset is roughly 6 to 10 years. Still give "
-    },
-    {
-     "text": "a proper levodopa trial",
-     "bold": true
-    },
-    {
-     "text": " (up to about 1,000 mg a day if tolerated) before you call it unresponsive, because some patients, especially early MSA, gain a useful if partial benefit. Physiotherapy, speech and swallow therapy, treatment of orthostatic hypotension and early palliative care planning matter more than any drug."
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-msa",
-   "questionId": "q-pdd-msa"
-  },
-  {
-   "type": "heading",
-   "id": "h-pdd-secondary",
-   "level": 1,
-   "text": "Secondary parkinsonism: drugs, vessels, fluid and copper",
-   "minutes": 6
-  },
-  {
-   "type": "text",
-   "id": "b-pdd-secondary-intro",
-   "content": [
-    {
-     "text": "Secondary parkinsonism is the group you must never miss, because the cause can often be removed. Four questions find most of it: "
-    },
-    {
-     "text": "what drugs",
-     "bold": true
-    },
-    {
-     "text": ", "
-    },
-    {
-     "text": "what vascular risk",
-     "bold": true
-    },
-    {
-     "text": ", "
-    },
-    {
-     "text": "what gait and bladder",
-     "bold": true
-    },
-    {
-     "text": ", and "
-    },
-    {
-     "text": "how old",
-     "bold": true
-    },
-    {
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "table",
-   "id": "b-pdd-secondary-table",
-   "caption": "Secondary parkinsonism: find the cause",
-   "rowHeaders": true,
-   "columns": [
-    "Cause",
-    "Clues",
-    "What to do"
-   ],
-   "rows": [
-    {
-     "id": "r-drug",
-     "cells": [
-      [
-       {
-        "text": "Drugs",
-        "bold": true
-       },
-       {
-        "text": " (dopamine blockers and depleters)"
-       }
-      ],
-      [
-       {
-        "text": "Usually both sides fairly equally, often with orofacial movements or akathisia; onset within weeks to months of the drug"
-       }
-      ],
-      [
-       {
-        "text": "Stop the drug if possible; recovery takes weeks to months, sometimes up to a year"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-vasc",
-     "cells": [
-      [
-       {
-        "text": "Vascular parkinsonism",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Lower-body parkinsonism",
-        "bold": true
-       },
-       {
-        "text": ": broad-based shuffling gait, little tremor, arms fairly free; stepwise course, vascular risk factors, pyramidal signs"
-       }
-      ],
-      [
-       {
-        "text": "MRI: extensive white-matter disease or basal ganglia infarcts; levodopa helps a minority"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-nph",
-     "cells": [
-      [
-       {
-        "text": "Normal-pressure hydrocephalus",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Gait first ('magnetic', feet stuck to the floor), then urgency and incontinence, then cognitive slowing"
-       }
-      ],
-      [
-       {
-        "text": "MRI: big ventricles out of proportion to atrophy; a large-volume CSF tap test predicts a shunt response"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-wil",
-     "cells": [
-      [
-       {
-        "text": "Wilson disease",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Onset under 40 to 50",
-        "bold": true
-       },
-       {
-        "text": ", tremor (including wing-beating), dystonia, dysarthria, behaviour change, liver disease"
-       }
-      ],
-      [
-       {
-        "text": "Slit lamp for Kayser-Fleischer rings, serum ceruloplasmin, 24-hour urine copper, MRI"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-tox",
-     "cells": [
-      [
-       {
-        "text": "Toxins",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Manganese (welders, miners, users of home-made methcathinone), carbon monoxide, MPTP; often a 'cock-walk' gait and early dystonia with manganese"
-       }
-      ],
-      [
-       {
-        "text": "Exposure history; MRI (bright globus pallidus on T1 with manganese)"
-       }
-      ]
-     ]
-    },
-    {
-     "id": "r-inf",
-     "cells": [
-      [
-       {
-        "text": "After infection",
-        "bold": true
-       }
-      ],
-      [
-       {
-        "text": "Japanese encephalitis and other viral encephalitides, with thalamic and nigral lesions"
-       }
-      ],
-      [
-       {
-        "text": "History of encephalitis; MRI"
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "type": "trap",
-   "id": "b-pdd-dip-trap",
-   "title": "Where people go wrong: the 'new PD' on a stomach or vertigo pill",
-   "content": [
-    {
-     "text": "A slow, stiff patient with a tremor feels like new PD, and the reflex is to start levodopa. First "
-    },
-    {
-     "text": "read the prescription",
-     "bold": true
-    },
-    {
-     "text": ": metoclopramide, "
-    },
-    {
-     "text": "levosulpiride",
-     "bold": true
-    },
-    {
-     "text": ", prochlorperazine, "
-    },
-    {
-     "text": "flunarizine and cinnarizine",
-     "bold": true
-    },
-    {
-     "text": " (calcium channel blockers with dopamine-blocking action), haloperidol, risperidone and other antipsychotics, tetrabenazine, valproate and lithium all cause or unmask parkinsonism. Levodopa rarely helps drug-induced parkinsonism; stopping the drug does."
-    }
-   ]
-  },
-  {
-   "type": "india",
-   "id": "b-pdd-india",
-   "content": [
-    {
-     "text": "Two Indian patterns deserve a reflex. "
-    },
-    {
-     "text": "Drug-induced parkinsonism is common in Indian clinics",
-     "bold": true
-    },
-    {
-     "text": " because dopamine-blocking drugs are widely prescribed for dyspepsia, vomiting and giddiness: "
-    },
-    {
-     "text": "levosulpiride",
-     "bold": true
-    },
-    {
-     "text": " (alone or in fixed-dose combinations with proton pump inhibitors), metoclopramide, prochlorperazine, and "
-    },
-    {
-     "text": "flunarizine or cinnarizine",
-     "bold": true
-    },
-    {
-     "text": " for migraine and vertigo, often for months and often in the elderly. Ask for every strip the patient takes, including over-the-counter ones. Second, "
-    },
-    {
-     "text": "Wilson disease is not rare in India",
-     "bold": true
-    },
-    {
-     "text": " and is a treatable cause of tremor, dystonia and parkinsonism in children and young adults; NIMHANS has described over 280 patients. The INASL-ISPGHAN-MDSI guideline (2019) advises screening for Wilson disease in anyone with unexplained liver or neuropsychiatric disease, and in young-onset movement disorders: slit-lamp examination for "
-    },
-    {
-     "text": "Kayser-Fleischer rings",
-     "bold": true
-    },
-    {
-     "text": " (present in almost all with neurological disease), "
-    },
-    {
-     "text": "serum ceruloplasmin",
-     "bold": true
-    },
-    {
-     "text": " (low, under 20 mg/dL) and "
-    },
-    {
-     "text": "24-hour urinary copper",
-     "bold": true
-    },
-    {
-     "text": " (raised). A missed Wilson disease is a lost young life; a found one is treated with chelation or zinc. Japanese encephalitis, endemic in parts of India, can also leave a parkinsonian syndrome."
-    }
-   ],
-   "sources": [
-    "Nagral A et al. Wilson's disease: INASL-ISPGHAN-MDSI guidelines. J Clin Exp Hepatol 2019;9:74-98",
-    "Taly AB et al. Wilson disease: 282 patients over 3 decades. Medicine (Baltimore) 2007;86:112-21",
-    "Shin HW, Chung SJ. Drug-induced parkinsonism. J Clin Neurol 2012;8:15-21",
-    "Das SK et al. Epidemiology of Parkinson disease in Kolkata, India. Neurology 2010;75:1362-9"
-   ]
-  },
-  {
-   "type": "algorithm",
-   "id": "b-pdd-algo",
-   "title": "A patient with suspected parkinsonism",
-   "nodes": [
-    {
-     "id": "n-brady",
-     "text": "Is there bradykinesia (with decrement) plus rest tremor or rigidity?",
-     "branches": [
-      {
-       "label": "No",
-       "outcome": "Not parkinsonism. Think essential tremor, dystonic tremor, depression or a frail gait; reassess over time."
-      },
-      {
-       "label": "Yes",
-       "to": "n-drug"
-      }
-     ]
-    },
-    {
-     "id": "n-drug",
-     "text": "Any dopamine-blocking or depleting drug in the past 6 to 12 months?",
-     "branches": [
-      {
-       "label": "Yes",
-       "outcome": "Stop or switch it and review in 3 to 6 months. If signs persist, a DaT scan tells drug-induced (normal) from unmasked PD (abnormal)."
-      },
-      {
-       "label": "No",
-       "to": "n-young"
-      }
-     ]
-    },
-    {
-     "id": "n-young",
-     "text": "Onset under 40 to 50 years?",
-     "branches": [
-      {
-       "label": "Yes",
-       "outcome": "Exclude Wilson disease (slit lamp, ceruloplasmin, urine copper, MRI) before calling it young-onset PD; consider genetic counselling."
-      },
-      {
-       "label": "No",
-       "to": "n-red"
-      }
-     ]
-    },
-    {
-     "id": "n-red",
-     "text": "Any absolute exclusion or red flag: early falls, gaze palsy, early autonomic failure, cerebellar signs, early dementia, symmetric or leg-only signs?",
-     "branches": [
-      {
-       "label": "Yes",
-       "outcome": "Think atypical or secondary parkinsonism: MRI brain and specialist review."
-      },
-      {
-       "label": "No",
-       "outcome": "Probable or established PD by MDS 2015. Treat when symptoms trouble the patient; the levodopa response itself supports the diagnosis."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-dip",
-   "questionId": "q-pdd-dip"
-  },
-  {
-   "type": "question",
-   "id": "b-pdd-q-wilson",
-   "questionId": "q-pdd-wilson"
-  },
-  {
-   "type": "summary",
-   "id": "b-pdd-summary",
-   "points": [
-    {
-     "id": "p-path",
-     "text": [
-      {
-       "text": "PD is a synucleinopathy: loss of nigral dopamine neurons with Lewy bodies (alpha-synuclein). Pathology starts in the olfactory bulb and vagal nucleus, so smell loss, constipation and REM sleep behaviour disorder come first."
-      }
-     ]
-    },
-    {
-     "id": "p-core",
-     "text": [
-      {
-       "text": "MDS 2015: parkinsonism = bradykinesia (with decrement) plus rest tremor or rigidity. Postural instability is no longer a core feature."
-      }
-     ]
-    },
-    {
-     "id": "p-levels",
-     "text": [
-      {
-       "text": "Established PD: no exclusion, 2 or more supportive criteria, no red flags. Probable: red flags (2 at most) balanced by as many supportive criteria."
-      }
-     ]
-    },
-    {
-     "id": "p-dat",
-     "text": [
-      {
-       "text": "DaT scan is abnormal in all degenerative parkinsonisms and normal in essential tremor and drug-induced parkinsonism. It cannot separate PD from MSA or PSP."
-      }
-     ]
-    },
-    {
-     "id": "p-atyp",
-     "text": [
-      {
-       "text": "MSA: early autonomic failure, cerebellar signs, stridor, hot cross bun. PSP: early backward falls, vertical gaze palsy, hummingbird. CBD: asymmetric apraxia, alien limb. DLB: dementia within a year, hallucinations."
-      }
-     ]
-    },
-    {
-     "id": "p-india",
-     "text": [
-      {
-       "text": "In India, read the prescription (levosulpiride, metoclopramide, flunarizine, cinnarizine) and exclude Wilson disease in the young."
-      }
-     ]
-    }
-   ]
-  }
- ],
- "questions": [
-  {
-   "id": "q-pdd-braak",
-   "stem": "A 62-year-old man is diagnosed with Parkinson's disease after a right-hand tremor. His wife says he has shouted and punched in his sleep for 8 years, and he lost his sense of smell long ago. What best explains why these came first?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Alpha-synuclein pathology begins in the olfactory bulb and lower brainstem before it reaches the substantia nigra"
-    },
-    {
-     "key": "B",
-     "text": "They are early side effects of dopamine loss in the striatum"
-    },
-    {
-     "key": "C",
-     "text": "They are coincidental age-related changes unrelated to PD"
-    },
-    {
-     "key": "D",
-     "text": "They point to multiple system atrophy rather than PD"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Striatal dopamine loss is the cause of the motor signs, so it is tempting to blame it for everything. Smell loss and REM sleep behaviour disorder come from lesions outside the nigrostriatal pathway and do not improve with levodopa.",
-     "C": "Both are common in older people, but together, years before a tremor, they are a well-described PD prodrome.",
-     "D": "REM sleep behaviour disorder is frequent in MSA, which makes this feel right. But it occurs in PD and DLB too, and smell is usually preserved in MSA."
-    },
-    "whyRight": "In the Braak scheme, synuclein pathology starts in the olfactory bulb and the dorsal motor nucleus of the vagus and climbs through the brainstem (including the nuclei that control REM sleep) before it reaches the substantia nigra. That is why anosmia, constipation and REM sleep behaviour disorder can precede the motor signs by years.",
-    "memoryCues": [
-     "Smell, gut, dreams, then the tremor.",
-     "Braak: bottom up, cortex last."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "These are non-dopaminergic, outside the striatum.",
-     "C": "A recognised prodrome, not coincidence.",
-     "D": "Smell loss argues against MSA."
-    },
-    "references": [
-     {
-      "source": "Braak H et al. Staging of brain pathology related to sporadic Parkinson's disease. Neurobiol Aging 2003"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "pathology",
-    "prodrome"
-   ],
-   "teaches": [
-    "b-pdd-braak"
-   ]
-  },
-  {
-   "id": "q-pdd-core",
-   "stem": "Under the MDS 2015 criteria, which finding must be present before you can say a patient has parkinsonism?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Bradykinesia"
-    },
-    {
-     "key": "B",
-     "text": "Rest tremor"
-    },
-    {
-     "key": "C",
-     "text": "Postural instability"
-    },
-    {
-     "key": "D",
-     "text": "Rigidity"
-    },
-    {
-     "key": "E",
-     "text": "A response to levodopa"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Rest tremor is the commonest presenting sign, so it feels essential. A quarter of patients never have it; it is one of the two partners of bradykinesia, not a requirement.",
-     "C": "The older UK Brain Bank criteria listed postural instability, so many textbooks still do. MDS 2015 dropped it because it is late and non-specific.",
-     "D": "Rigidity is one of the two partners that can go with bradykinesia; on its own it is not parkinsonism.",
-     "E": "A clear levodopa response is a supportive criterion for PD, used in step 2, not part of the definition of parkinsonism."
-    },
-    "whyRight": "MDS 2015 defines parkinsonism as bradykinesia combined with rest tremor, rigidity or both. Bradykinesia (slowness with decrement on repetition) is the one sign that must be there.",
-    "memoryCues": [
-     "Bradykinesia plus one: tremor or rigidity.",
-     "Postural instability: dropped in 2015."
-    ],
-    "allOptions": {
-     "A": "Correct: the obligatory sign.",
-     "B": "Partner sign, absent in a quarter.",
-     "C": "No longer a core sign.",
-     "D": "Partner sign.",
-     "E": "Supportive criterion, step 2."
-    },
-    "references": [
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015;30:1591-601"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinson",
-    "MDS criteria"
-   ],
-   "teaches": [
-    "b-pdd-brady"
-   ]
-  },
-  {
-   "id": "q-pdd-et",
-   "stem": "A 58-year-old teacher has a tremor of both hands for 10 years that is worse when she holds a cup or writes, and her head shakes 'no-no'. Her father had the same. A small drink at weddings helps. Finger taps are fast and do not decrement. What is the likely diagnosis?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Essential tremor"
-    },
-    {
-     "key": "B",
-     "text": "Tremor-dominant Parkinson's disease"
-    },
-    {
-     "key": "C",
-     "text": "Drug-induced tremor"
-    },
-    {
-     "key": "D",
-     "text": "Dystonic tremor of Parkinson's disease"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Any long tremor in a 58-year-old makes PD come to mind. But this tremor is on action, symmetric, involves the head, and there is no bradykinesia, so it is not parkinsonism.",
-     "C": "Drugs such as valproate, lithium and salbutamol cause action tremor, but a 10-year course, a family history and alcohol response point to essential tremor.",
-     "D": "Head tremor occurs in dystonia, but nothing here suggests dystonia or PD."
-    },
-    "whyRight": "Bilateral postural and action tremor, head tremor, a family history, alcohol responsiveness and no bradykinesia are typical of essential tremor. Without bradykinesia there is no parkinsonism.",
-    "memoryCues": [
-     "Cup and head: essential. Lap and one hand: Parkinson's."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "No bradykinesia, so no parkinsonism.",
-     "C": "Course and family history fit essential tremor.",
-     "D": "No dystonia described."
-    },
-    "references": [
-     {
-      "source": "Bhatia KP et al. Consensus statement on the classification of tremors (MDS). Mov Disord 2018"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "tremor",
-    "essential tremor"
-   ],
-   "teaches": [
-    "b-pdd-et-table"
-   ]
-  },
-  {
-   "id": "q-pdd-established",
-   "stem": "A 66-year-old man has right-sided bradykinesia and rigidity with a rest tremor of the right hand for 2 years. Levodopa gave a striking improvement, and he now has mild peak-dose chorea. Smell is normal. He has no falls, no autonomic failure and no other red flags. How is he classified by MDS 2015?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Clinically established Parkinson's disease"
-    },
-    {
-     "key": "B",
-     "text": "Clinically probable Parkinson's disease"
-    },
-    {
-     "key": "C",
-     "text": "Possible PD; a DaT scan is needed first"
-    },
-    {
-     "key": "D",
-     "text": "Not PD, because smell is preserved"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Probable feels safe early on. But he has no red flags and at least two supportive criteria, which is the definition of established PD.",
-     "C": "There is no 'possible' category in MDS 2015, and imaging is not needed for a typical picture.",
-     "D": "Smell loss is a supportive criterion, not a requirement; its absence does not exclude PD."
-    },
-    "whyRight": "He has no absolute exclusion, no red flags and three supportive criteria: a dramatic levodopa response, levodopa-induced dyskinesia and rest tremor. Two or more supportive criteria with no red flags make clinically established PD.",
-    "memoryCues": [
-     "Established: no exclusion, 2 supportive, 0 red flags.",
-     "Probable: red flags balanced, never more than 2."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Probable needs red flags to balance.",
-     "C": "No such category; no test needed.",
-     "D": "Normal smell does not exclude PD."
-    },
-    "references": [
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015;30:1591-601"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "MDS criteria"
-   ],
-   "teaches": [
-    "b-pdd-mds-table",
-    "b-pdd-mds-levels"
-   ]
-  },
-  {
-   "id": "q-pdd-dat",
-   "stem": "A 70-year-old woman has a 2-year history of symmetric parkinsonism. A DaT scan shows reduced uptake in both putamina. What does this result tell you?",
-   "options": [
-    {
-     "key": "A",
-     "text": "She has a degenerative parkinsonism, which may be PD, MSA or PSP"
-    },
-    {
-     "key": "B",
-     "text": "She has Parkinson's disease, confirmed"
-    },
-    {
-     "key": "C",
-     "text": "She has drug-induced parkinsonism"
-    },
-    {
-     "key": "D",
-     "text": "She has essential tremor"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "An abnormal scan feels like a positive test for PD. It shows loss of presynaptic dopamine terminals, which MSA, PSP, CBD and DLB share.",
-     "C": "Drug-induced parkinsonism blocks receptors downstream; the terminals are intact, so the scan is normal.",
-     "D": "Essential tremor has a normal DaT scan."
-    },
-    "whyRight": "DaT-SPECT shows the presynaptic dopamine transporter. Loss means a degenerative parkinsonism. It cannot separate PD from the atypical parkinsonisms, and symmetric signs are themselves a red flag here, so the clinical course and MRI must decide.",
-    "memoryCues": [
-     "DaT abnormal: a nigral disease, not which one.",
-     "DaT normal: tremor or drug."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Atypical parkinsonisms are abnormal too.",
-     "C": "Normal scan in drug-induced.",
-     "D": "Normal scan in essential tremor."
-    },
-    "references": [
-     {
-      "source": "NICE guideline NG71: Parkinson's disease in adults, 2017"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinson",
-    "imaging",
-    "DaT"
-   ],
-   "teaches": [
-    "b-pdd-imaging",
-    "b-pdd-dat-table"
-   ]
-  },
-  {
-   "id": "q-pdd-psp",
-   "stem": "A 67-year-old man has fallen backwards several times in the past year. He has a fixed stare, little blinking, a stiff neck held upright, and cannot look down voluntarily, though his eyes move down when his head is tipped back. Levodopa did nothing. What is the most likely diagnosis?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Progressive supranuclear palsy"
-    },
-    {
-     "key": "B",
-     "text": "Parkinson's disease with early postural instability"
-    },
-    {
-     "key": "C",
-     "text": "Multiple system atrophy"
-    },
-    {
-     "key": "D",
-     "text": "Normal-pressure hydrocephalus"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Falls and stiffness feel like PD. But falls in the first year, a downgaze palsy and no levodopa response are absolute exclusions or red flags for PD.",
-     "C": "MSA is the other atypical parkinsonism with poor levodopa response, but it is defined by early autonomic failure and cerebellar signs, not a gaze palsy.",
-     "D": "NPH causes falls, but with a magnetic gait, incontinence and cognitive slowing, and no gaze palsy."
-    },
-    "whyRight": "Early backward falls, a vertical supranuclear gaze palsy (voluntary downgaze lost, preserved with the doll's-eye manoeuvre), axial rigidity with an extended neck, a staring face and a poor levodopa response describe PSP (Richardson syndrome). MRI may show midbrain atrophy.",
-    "memoryCues": [
-     "PSP: falls back, can't look down.",
-     "Supranuclear: the doll's eye still works."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Downgaze palsy excludes PD.",
-     "C": "No autonomic or cerebellar clues.",
-     "D": "No gaze palsy in NPH."
-    },
-    "references": [
-     {
-      "source": "Höglinger GU et al. MDS clinical diagnostic criteria for PSP. Mov Disord 2017"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinsonism",
-    "PSP"
-   ],
-   "teaches": [
-    "b-pdd-atypical-table"
-   ]
-  },
-  {
-   "id": "q-pdd-msa",
-   "stem": "A 56-year-old man has slowness and stiffness of both sides for 2 years with little tremor. He faints when he stands, has had urinary retention needing a catheter, and his wife reports loud snoring-like noises on breathing in at night. Levodopa helped a little at first. MRI shows a cross-shaped bright signal in the pons. What is the diagnosis?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Multiple system atrophy"
-    },
-    {
-     "key": "B",
-     "text": "Parkinson's disease with dysautonomia"
-    },
-    {
-     "key": "C",
-     "text": "Progressive supranuclear palsy"
-    },
-    {
-     "key": "D",
-     "text": "Dementia with Lewy bodies"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "PD does cause orthostatic hypotension and bladder problems, which makes this feel right. But severe autonomic failure in the first 5 years, stridor and symmetric signs are red flags against PD.",
-     "C": "PSP shares the poor levodopa response, but its clues are early falls and a gaze palsy, not autonomic failure and stridor.",
-     "D": "DLB has autonomic features too, but it is defined by early dementia and hallucinations, which he does not have."
-    },
-    "whyRight": "Early severe autonomic failure, symmetric parkinsonism with a weak levodopa response, inspiratory stridor and the pontine 'hot cross bun' sign point to multiple system atrophy.",
-    "memoryCues": [
-     "MSA: faints, catheter, stridor, cross on the pons."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Autonomic failure this early is a red flag for PD.",
-     "C": "No falls or gaze palsy.",
-     "D": "No dementia or hallucinations."
-    },
-    "references": [
-     {
-      "source": "Wenning GK et al. MDS criteria for the diagnosis of multiple system atrophy. Mov Disord 2022"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "medium",
-   "tags": [
-    "parkinsonism",
-    "MSA"
-   ],
-   "teaches": [
-    "b-pdd-atypical-table"
-   ]
-  },
-  {
-   "id": "q-pdd-dip",
-   "stem": "A 68-year-old woman has developed slowness, a shuffling gait and a mild tremor of both hands over 3 months. She has taken a pantoprazole-levosulpiride combination for 'gas' for 6 months, and flunarizine for giddiness. What is the best next step?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Stop levosulpiride and flunarizine and review in 3 months"
-    },
-    {
-     "key": "B",
-     "text": "Start levodopa-carbidopa and continue her tablets"
-    },
-    {
-     "key": "C",
-     "text": "Order a DaT scan before changing anything"
-    },
-    {
-     "key": "D",
-     "text": "Add trihexyphenidyl to counter the side effect"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "Parkinsonism makes levodopa the reflex. In drug-induced parkinsonism the receptors are blocked, so levodopa helps little; removing the blocker is the treatment.",
-     "C": "A DaT scan helps if signs persist after the drugs are stopped, to look for unmasked PD. It is not the first step.",
-     "D": "Anticholinergics are sometimes used for drug-induced parkinsonism, but in an older woman they cause confusion and retention, and they leave the cause in place."
-    },
-    "whyRight": "Levosulpiride (a D2 blocker) and flunarizine (a calcium channel blocker with dopamine-blocking action) both cause parkinsonism, often in older women. Stop them, switch to safer alternatives, and review. Most patients recover over weeks to months. Persistent signs after 6 to 12 months suggest underlying PD unmasked by the drug.",
-    "memoryCues": [
-     "New parkinsonism: read the prescription first.",
-     "Levosulpiride, flunarizine, cinnarizine, metoclopramide."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Levodopa helps little; the blocker stays.",
-     "C": "Later, if signs persist.",
-     "D": "Harmful in the elderly; cause untouched."
-    },
-    "references": [
-     {
-      "source": "Shin HW, Chung SJ. Drug-induced parkinsonism. J Clin Neurol 2012;8:15-21"
-     },
-     {
-      "source": "Postuma RB et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord 2015"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "parkinsonism",
-    "drug-induced",
-    "india"
-   ],
-   "teaches": [
-    "b-pdd-secondary-table",
-    "b-pdd-dip-trap"
-   ]
-  },
-  {
-   "id": "q-pdd-wilson",
-   "stem": "A 19-year-old college student has had a tremor of both arms for 6 months that is worst with his arms held out sideways, slurred speech and a falling-off in his marks. His liver enzymes are mildly raised. What is the most useful next test?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Slit-lamp examination and serum ceruloplasmin"
-    },
-    {
-     "key": "B",
-     "text": "DaT scan"
-    },
-    {
-     "key": "C",
-     "text": "Genetic testing for parkin"
-    },
-    {
-     "key": "D",
-     "text": "A trial of levodopa"
-    }
-   ],
-   "correct": "A",
-   "explanation": {
-    "whyYourPickFeltRight": {
-     "B": "A DaT scan looks for presynaptic dopamine loss; it does not find the cause, and Wilson disease needs to be found, not imaged around.",
-     "C": "Parkin is the commonest gene in young-onset PD, so it feels logical. But a treatable cause must be excluded first, and the liver involvement points to Wilson disease.",
-     "D": "A levodopa trial delays the diagnosis of a treatable disease that kills if missed."
-    },
-    "whyRight": "A young person with a postural (wing-beating) tremor, dysarthria, behaviour or school decline and liver involvement has Wilson disease until proven otherwise. Look for Kayser-Fleischer rings on slit lamp and check ceruloplasmin and 24-hour urine copper.",
-    "memoryCues": [
-     "Young plus movement plus liver or mind: copper."
-    ],
-    "allOptions": {
-     "A": "Correct.",
-     "B": "Does not find the cause.",
-     "C": "Exclude treatable causes first.",
-     "D": "Delays a treatable diagnosis."
-    },
-    "references": [
-     {
-      "source": "Nagral A et al. Wilson's disease: INASL-ISPGHAN-MDSI guidelines. J Clin Exp Hepatol 2019;9:74-98"
-     },
-     {
-      "source": "EASL-ERN clinical practice guidelines on Wilson's disease, 2025"
-     }
-    ]
-   },
-   "difficulty": "easy",
-   "tags": [
-    "Wilson disease",
-    "young-onset",
-    "india"
-   ],
-   "teaches": [
-    "b-pdd-secondary-table",
-    "b-pdd-india"
-   ]
-  }
- ],
- "cards": [
-  {
-   "id": "c-pdd-lewy",
-   "front": "Main protein in a Lewy body?",
-   "back": "Misfolded alpha-synuclein. PD, DLB and MSA are synucleinopathies.",
-   "sourceBlockId": "b-pdd-define",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-braak",
-   "front": "Why do smell loss and REM sleep behaviour disorder precede PD's motor signs?",
-   "back": "Synuclein pathology starts in the olfactory bulb and lower brainstem (Braak) before reaching the substantia nigra.",
-   "sourceBlockId": "b-pdd-braak",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-genes",
-   "front": "Commonest single-gene cause of adult PD? Of young-onset PD?",
-   "back": "LRRK2 (dominant); parkin, PRKN (recessive). GBA variants are the commonest genetic risk factor.",
-   "sourceBlockId": "b-pdd-risk-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-young",
-   "front": "Young patient with parkinsonism: what must you exclude first?",
-   "back": "Wilson disease (and drugs).",
-   "sourceBlockId": "b-pdd-young",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-brady",
-   "front": "What makes slowness 'bradykinesia'?",
-   "back": "A progressive fall in speed or amplitude as the movement is repeated (decrement).",
-   "sourceBlockId": "b-pdd-brady",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-tremor",
-   "front": "PD tremor: rate and when seen?",
-   "back": "4 to 6 Hz pill-rolling rest tremor, one side first; re-emerges after holding a posture.",
-   "sourceBlockId": "b-pdd-tremor",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-falls",
-   "front": "Falls in the first year of parkinsonism suggest?",
-   "back": "PSP, not PD.",
-   "sourceBlockId": "b-pdd-falls-trap",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-mds-core",
-   "front": "MDS 2015 definition of parkinsonism?",
-   "back": "Bradykinesia plus rest tremor, rigidity or both. Postural instability dropped.",
-   "sourceBlockId": "b-pdd-mds-steps",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-supportive",
-   "front": "MDS 2015: the four supportive criteria?",
-   "back": "Dramatic dopaminergic response; levodopa-induced dyskinesia; limb rest tremor; smell loss or cardiac MIBG denervation.",
-   "sourceBlockId": "b-pdd-mds-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-established",
-   "front": "Clinically established PD (MDS 2015)?",
-   "back": "No absolute exclusion, at least 2 supportive criteria, no red flags.",
-   "sourceBlockId": "b-pdd-mds-levels",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-dat",
-   "front": "DaT scan normal in which mimics?",
-   "back": "Essential tremor, drug-induced parkinsonism, dystonic tremor, functional parkinsonism.",
-   "sourceBlockId": "b-pdd-dat-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-msa",
-   "front": "MSA clues?",
-   "back": "Early severe autonomic failure, cerebellar signs, stridor, poor levodopa response, hot cross bun sign.",
-   "sourceBlockId": "b-pdd-atypical-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-psp",
-   "front": "PSP clues?",
-   "back": "Early backward falls, slow vertical saccades and downgaze palsy, axial rigidity, hummingbird sign.",
-   "sourceBlockId": "b-pdd-atypical-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-oneyear",
-   "front": "DLB or PD dementia: the rule?",
-   "back": "Dementia before or within 1 year of parkinsonism = DLB; after 1 year or more of PD = PD dementia.",
-   "sourceBlockId": "b-pdd-onset-rule",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-vasc",
-   "front": "Vascular parkinsonism pattern?",
-   "back": "Lower-body: broad shuffling gait, little tremor, white-matter disease, poor levodopa response.",
-   "sourceBlockId": "b-pdd-secondary-table",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-dip-drugs",
-   "front": "Indian prescriptions that cause parkinsonism?",
-   "back": "Levosulpiride, metoclopramide, prochlorperazine, flunarizine, cinnarizine, antipsychotics, valproate.",
-   "sourceBlockId": "b-pdd-dip-trap",
-   "kind": "manual"
-  },
-  {
-   "id": "c-pdd-wilson",
-   "front": "Wilson disease screen in a young patient with a movement disorder?",
-   "back": "Slit lamp for KF rings, serum ceruloplasmin, 24-hour urine copper (plus MRI).",
-   "sourceBlockId": "b-pdd-india",
-   "kind": "manual"
-  }
- ]
 }

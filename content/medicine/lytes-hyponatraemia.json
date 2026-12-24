@@ -53,6 +53,48 @@
     "q-hn-potomania",
     "q-hn-limit"
   ],
+  "concepts": [
+    {
+      "slug": "hyponatraemia",
+      "name": "Hyponatraemia",
+      "definition": [
+        {
+          "text": "Sodium below 135 mmol/L. Confirm low osmolality, then check urine osmolality and sodium. Severe symptoms need hypertonic saline; limit the rise to 10 mmol/L in the first 24 hours."
+        }
+      ],
+      "block": "b-hn-def"
+    },
+    {
+      "slug": "siadh",
+      "name": "SIADH",
+      "definition": [
+        {
+          "text": "Too much AVP effect: low serum osmolality, urine osmolality above 100 mOsm/kg and urine sodium above 30 mmol/L in a euvolaemic patient. Exclude adrenal insufficiency; restrict fluid first."
+        }
+      ],
+      "block": "b-hn-siadh-criteria"
+    },
+    {
+      "slug": "osmotic-demyelination",
+      "name": "Osmotic demyelination",
+      "definition": [
+        {
+          "text": "Damage to the pons when sodium is raised too fast. The patient improves, then 2 to 6 days later develops dysarthria, dysphagia and spastic weakness. MRI may lag by up to 2 weeks."
+        }
+      ],
+      "block": "b-hn-ods"
+    },
+    {
+      "slug": "cerebral-salt-wasting",
+      "name": "Cerebral salt wasting",
+      "definition": [
+        {
+          "text": "Renal sodium loss with true volume depletion, after subarachnoid haemorrhage or TB meningitis. Like SIADH it has a high urine sodium, but give saline and never restrict fluid."
+        }
+      ],
+      "block": "b-hn-csw-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -103,7 +145,14 @@
           "bold": true
         },
         {
-          "text": ", and the tonicity is normal or high. Very high triglycerides or a paraprotein (myeloma) take up plasma volume, and an indirect ion-selective electrode (the main analyser) then reports a falsely low sodium: "
+          "text": ", and the tonicity is normal or high. Very high triglycerides or a "
+        },
+        {
+          "text": "paraprotein",
+          "concept": "monoclonal-protein"
+        },
+        {
+          "text": " (myeloma) take up plasma volume, and an indirect ion-selective electrode (the main analyser) then reports a falsely low sodium: "
         },
         {
           "text": "pseudohyponatraemia",
@@ -142,7 +191,21 @@
           "bold": true
         },
         {
-          "text": " (marathon runners, MDMA, post-operative hypotonic fluids, bowel preparation, primary polydipsia) can kill by brain oedema and herniation, while "
+          "text": " (marathon runners, "
+        },
+        {
+          "text": "MDMA",
+          "concept": "mdma"
+        },
+        {
+          "text": ", post-operative hypotonic fluids, bowel preparation, "
+        },
+        {
+          "text": "primary polydipsia",
+          "concept": "primary-polydipsia"
+        },
+        {
+          "text": ") can kill by brain oedema and herniation, while "
         },
         {
           "text": "chronic hyponatraemia",
@@ -485,11 +548,19 @@
           "bold": true
         },
         {
-          "text": ". Check an 8 am cortisol (or a short Synacthen test). In India, "
+          "text": ". Check an 8 am cortisol (or a "
+        },
+        {
+          "text": "short Synacthen test",
+          "concept": "short-synacthen-test"
+        },
+        {
+          "text": "). In India, "
         },
         {
           "text": "Sheehan's syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "sheehan-syndrome"
         },
         {
           "text": " after postpartum haemorrhage still presents years later with hyponatraemia. Hypothyroidism causes hyponatraemia only when it is severe (myxoedema)."
@@ -728,7 +799,11 @@
       "title": "Where people go wrong: fluid-restricting cerebral salt wasting",
       "content": [
         {
-          "text": "Subarachnoid haemorrhage and TB meningitis can cause "
+          "text": "Subarachnoid haemorrhage",
+          "concept": "subarachnoid-haemorrhage"
+        },
+        {
+          "text": " and TB meningitis can cause "
         },
         {
           "text": "cerebral salt wasting",
@@ -941,10 +1016,26 @@
           "bold": true
         },
         {
-          "text": " develops dysarthria, dysphagia, behavioural change, spastic quadriparesis and, at worst, a locked-in state. The MRI may lag by up to 2 weeks. "
+          "text": " develops dysarthria, dysphagia, behavioural change, spastic quadriparesis and, at worst, a "
         },
         {
-          "text": "Risk is highest with a sodium of 105 or below, hypokalaemia, alcohol use disorder, malnutrition and advanced liver disease.",
+          "text": "locked-in state",
+          "concept": "locked-in-syndrome"
+        },
+        {
+          "text": ". The MRI may lag by up to 2 weeks. "
+        },
+        {
+          "text": "Risk is highest with a sodium of 105 or below, hypokalaemia, ",
+          "bold": true
+        },
+        {
+          "text": "alcohol use disorder",
+          "bold": true,
+          "concept": "alcohol-use-disorder"
+        },
+        {
+          "text": ", malnutrition and advanced liver disease.",
           "bold": true
         }
       ]
@@ -1671,6 +1762,9 @@
       ],
       "teaches": [
         "b-hn-siadh-criteria"
+      ],
+      "concepts": [
+        "siadh"
       ]
     },
     {
@@ -1725,6 +1819,9 @@
       ],
       "teaches": [
         "b-hn-csw-trap"
+      ],
+      "concepts": [
+        "cerebral-salt-wasting"
       ]
     },
     {
@@ -1838,6 +1935,9 @@
       "teaches": [
         "b-hn-limits",
         "b-hn-ods"
+      ],
+      "concepts": [
+        "osmotic-demyelination"
       ]
     }
   ],

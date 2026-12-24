@@ -51,6 +51,28 @@
     "q-toxo-preg",
     "q-toxo-hiv-rx"
   ],
+  "concepts": [
+    {
+      "slug": "toxoplasma-encephalitis",
+      "name": "Toxoplasma encephalitis",
+      "definition": [
+        {
+          "text": "Reactivated toxoplasma in HIV with CD4 under 100: multiple ring-enhancing lesions in the basal ganglia. Treat empirically; improvement in 10 to 14 days confirms it. If none, think CNS lymphoma."
+        }
+      ],
+      "block": "b-toxo-hiv"
+    },
+    {
+      "slug": "toxoplasmosis",
+      "name": "Toxoplasmosis",
+      "definition": [
+        {
+          "text": "Infection from cat oocysts or undercooked meat, silent in most healthy adults or a mild illness with painless neck nodes. A positive IgM is not proof of recent infection: it can last a year or more."
+        }
+      ],
+      "block": "b-toxo-healthy"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -168,7 +190,8 @@
         },
         {
           "text": "IgG avidity",
-          "bold": true
+          "bold": true,
+          "concept": "igg-avidity"
         },
         {
           "text": ": "
@@ -326,7 +349,14 @@
           "bold": true
         },
         {
-          "text": " Calcifications scattered through the brain point to toxoplasma; periventricular calcifications with microcephaly point to CMV."
+          "text": " Calcifications scattered through the brain point to toxoplasma; periventricular calcifications with microcephaly point to "
+        },
+        {
+          "text": "CMV",
+          "concept": "cytomegalovirus"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -485,7 +515,8 @@
         },
         {
           "text": "primary CNS lymphoma",
-          "bold": true
+          "bold": true,
+          "concept": "primary-cns-lymphoma"
         },
         {
           "text": " (CSF EBV PCR, then biopsy). Transplant patients, especially a seronegative heart recipient of a seropositive donor, are at the same risk."
@@ -514,8 +545,13 @@
           "text": " (1 to 1.5 g every 6 hours, by weight) "
         },
         {
-          "text": "plus folinic acid",
+          "text": "plus ",
           "bold": true
+        },
+        {
+          "text": "folinic acid",
+          "bold": true,
+          "concept": "folinic-acid"
         },
         {
           "text": " (leucovorin) for at least "
@@ -566,7 +602,14 @@
           "bold": true
         },
         {
-          "text": ", used with artesunate for falciparum malaria. So Indian ART centres commonly treat toxoplasma encephalitis with "
+          "text": ", used with artesunate for "
+        },
+        {
+          "text": "falciparum malaria",
+          "concept": "falciparum-malaria"
+        },
+        {
+          "text": ". So Indian ART centres commonly treat toxoplasma encephalitis with "
         },
         {
           "text": "high-dose co-trimoxazole",
@@ -723,6 +766,9 @@
       ],
       "teaches": [
         "b-toxo-healthy"
+      ],
+      "concepts": [
+        "toxoplasmosis"
       ]
     },
     {
@@ -833,6 +879,9 @@
       "teaches": [
         "b-toxo-hiv",
         "b-toxo-hiv-rx"
+      ],
+      "concepts": [
+        "toxoplasma-encephalitis"
       ]
     },
     {
@@ -940,6 +989,9 @@
       ],
       "teaches": [
         "b-toxo-hiv"
+      ],
+      "concepts": [
+        "toxoplasma-encephalitis"
       ]
     }
   ],

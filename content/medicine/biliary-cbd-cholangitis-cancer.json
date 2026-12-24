@@ -57,6 +57,58 @@
     "q-bcd-asge-int",
     "q-bcd-psc"
   ],
+  "concepts": [
+    {
+      "slug": "acute-cholangitis",
+      "name": "Acute cholangitis",
+      "definition": [
+        {
+          "text": "Infected bile behind a blocked duct, most often from a stone. Fever, right upper quadrant pain and jaundice together appear in only a minority. Drainage, not antibiotics alone, cures it."
+        }
+      ],
+      "block": "b-bcd-chol-mech"
+    },
+    {
+      "slug": "bile-duct-stones",
+      "name": "Bile duct stones",
+      "definition": [
+        {
+          "text": "Stones in the common bile duct. A stone seen, cholangitis, or bilirubin above 4 mg/dL with a dilated duct: go to ERCP. Only abnormal liver tests or age over 55: EUS or MRCP first."
+        }
+      ],
+      "block": "b-bcd-asge"
+    },
+    {
+      "slug": "primary-sclerosing-cholangitis",
+      "name": "Primary sclerosing cholangitis (PSC)",
+      "definition": [
+        {
+          "text": "Fibrosis of large and small bile ducts with a beaded look on MRCP. About 70% have inflammatory bowel disease, usually ulcerative colitis. First exclude stones, HIV and IgG4-related disease."
+        }
+      ],
+      "block": "b-bcd-psc"
+    },
+    {
+      "slug": "primary-biliary-cholangitis",
+      "name": "Primary biliary cholangitis (PBC)",
+      "definition": [
+        {
+          "text": "Disease of the small bile ducts, mostly in women aged 40 to 60, with itching and fatigue. Raised ALP with anti-mitochondrial antibody in about 95%. Treat with UDCA 13 to 15 mg/kg a day for life."
+        }
+      ],
+      "block": "b-bcd-scler-table"
+    },
+    {
+      "slug": "gallbladder-cancer",
+      "name": "Gallbladder cancer",
+      "definition": [
+        {
+          "text": "Adenocarcinoma that spreads early and presents late with pain, weight loss, a hard mass or jaundice. Do not biopsy a potentially resectable mass through the skin: it can seed the tract."
+        }
+      ],
+      "block": "b-bcd-gbc-course"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -73,8 +125,13 @@
           "text": "About 10 to 15% of people with gallbladder stones also have stones in the common bile duct (CBD). Most have slipped down the cystic duct; these are cholesterol or black stones. Stones that form in the ducts themselves, months or years after a cholecystectomy or above a stricture, are brown pigment stones. A duct stone may sit silently, cause biliary pain with a rise in bilirubin, ALP and GGT, or block the duct enough to cause "
         },
         {
-          "text": "cholangitis or gallstone pancreatitis",
+          "text": "cholangitis or ",
           "bold": true
+        },
+        {
+          "text": "gallstone pancreatitis",
+          "bold": true,
+          "concept": "acute-pancreatitis"
         },
         {
           "text": ". A sharp, short rise in AST and ALT, sometimes to several hundred, can come first when a stone suddenly blocks the duct, and is easily mistaken for hepatitis."
@@ -202,7 +259,11 @@
       "id": "b-bcd-pep-pearl",
       "content": [
         {
-          "text": "Post-ERCP pancreatitis follows about 3 to 10% of ERCPs, more in young women, normal-sized ducts and difficult cannulation. "
+          "text": "Post-ERCP pancreatitis",
+          "concept": "post-ercp-pancreatitis"
+        },
+        {
+          "text": " follows about 3 to 10% of ERCPs, more in young women, normal-sized ducts and difficult cannulation. "
         },
         {
           "text": "Give rectal diclofenac or indomethacin 100 mg just before ERCP",
@@ -259,7 +320,14 @@
           "bold": true
         },
         {
-          "text": ". Stones cause most cases; malignant strictures, blocked stents, benign strictures after surgery, and parasites cause the rest. Bile is normally sterile and flows fast; once pressure rises, gut bacteria (E. coli, Klebsiella, Enterococcus, and anaerobes after biliary-bowel surgery) reflux into the blood and lymph through the leaky liver sinusoids. That is why "
+          "text": ". Stones cause most cases; malignant strictures, blocked stents, benign strictures after surgery, and parasites cause the rest. Bile is normally sterile and flows fast; once pressure rises, gut bacteria (E. coli, Klebsiella, "
+        },
+        {
+          "text": "Enterococcus",
+          "concept": "enterococci"
+        },
+        {
+          "text": ", and anaerobes after biliary-bowel surgery) reflux into the blood and lymph through the leaky liver sinusoids. That is why "
         },
         {
           "text": "cholangitis kills through sepsis, and drainage, not antibiotics alone, cures it",
@@ -348,7 +416,11 @@
       "id": "b-bcd-grade-pearl",
       "content": [
         {
-          "text": "Cholecystitis and cholangitis share the grade III organ list but "
+          "text": "Cholecystitis",
+          "concept": "acute-cholecystitis"
+        },
+        {
+          "text": " and cholangitis share the grade III organ list but "
         },
         {
           "text": "differ at grade II",
@@ -403,8 +475,13 @@
           "text": "Two causes of cholangitis matter more in India than in Western textbooks. "
         },
         {
-          "text": "Biliary ascariasis",
+          "text": "Biliary ",
           "bold": true
+        },
+        {
+          "text": "ascariasis",
+          "bold": true,
+          "concept": "ascariasis"
         },
         {
           "text": ", described in large series from Kashmir, brings worms into the bile duct from the duodenum: colic, cholangitis, pancreatitis and liver abscess, with a long tubular echo, sometimes moving, on ultrasound. Most worms leave the duct by themselves with fluids, analgesia, antibiotics if infected and an anthelmintic; ERCP removes those that stay. "
@@ -649,7 +726,15 @@
             "Who",
             "Men, 30s and 40s; ulcerative colitis in most",
             "Women (about 9 in 10), 40 to 60; itching and fatigue",
-            "Older men; often autoimmune pancreatitis"
+            [
+              {
+                "text": "Older men; often "
+              },
+              {
+                "text": "autoimmune pancreatitis",
+                "concept": "autoimmune-pancreatitis"
+              }
+            ]
           ]
         },
         {
@@ -702,7 +787,14 @@
           "bold": true
         },
         {
-          "text": " of roughly 10 to 15%, a third of it found within a year or two of diagnosis. Guidelines advise regular imaging (MRI with MRCP, or ultrasound) with or without CA 19-9, colonoscopy at diagnosis and every 1 to 2 years when colitis is present, and a low threshold for removing gallbladder polyps. A new dominant stricture or rising CA 19-9 means ERCP with brushings for cytology and FISH. In PBC, if UDCA has not brought ALP down enough by 12 months, a second-line drug is added: the PPAR agonists elafibranor or seladelpar, or bezafibrate off label."
+          "text": " of roughly 10 to 15%, a third of it found within a year or two of diagnosis. Guidelines advise regular imaging (MRI with MRCP, or ultrasound) with or without "
+        },
+        {
+          "text": "CA 19-9",
+          "concept": "ca-19-9"
+        },
+        {
+          "text": ", colonoscopy at diagnosis and every 1 to 2 years when colitis is present, and a low threshold for removing gallbladder polyps. A new dominant stricture or rising CA 19-9 means ERCP with brushings for cytology and FISH. In PBC, if UDCA has not brought ALP down enough by 12 months, a second-line drug is added: the PPAR agonists elafibranor or seladelpar, or bezafibrate off label."
         }
       ]
     },
@@ -712,7 +804,14 @@
       "title": "Where people go wrong: the stricture that melts with steroids",
       "content": [
         {
-          "text": "A long distal bile duct stricture in an older man with a swollen pancreas looks like cancer, and some of these patients have had a Whipple operation for a benign disease. "
+          "text": "A long distal bile duct stricture in an older man with a swollen pancreas looks like cancer, and some of these patients have had a "
+        },
+        {
+          "text": "Whipple operation",
+          "concept": "whipple-operation"
+        },
+        {
+          "text": " for a benign disease. "
         },
         {
           "text": "Check serum IgG4 and look for other organs",
@@ -976,6 +1075,9 @@
       "teaches": [
         "b-bcd-asge",
         "b-bcd-imaging"
+      ],
+      "concepts": [
+        "bile-duct-stones"
       ]
     },
     {
@@ -1033,6 +1135,9 @@
       ],
       "teaches": [
         "b-bcd-asge"
+      ],
+      "concepts": [
+        "bile-duct-stones"
       ]
     },
     {
@@ -1143,6 +1248,9 @@
       "teaches": [
         "b-bcd-tg18-dx",
         "b-bcd-chol-mech"
+      ],
+      "concepts": [
+        "acute-cholangitis"
       ]
     },
     {
@@ -1256,6 +1364,10 @@
       "teaches": [
         "b-bcd-psc",
         "b-bcd-scler-table"
+      ],
+      "concepts": [
+        "primary-sclerosing-cholangitis",
+        "primary-biliary-cholangitis"
       ]
     },
     {
@@ -1312,6 +1424,9 @@
       "teaches": [
         "b-bcd-scler-table",
         "b-bcd-psc-watch"
+      ],
+      "concepts": [
+        "primary-biliary-cholangitis"
       ]
     },
     {
@@ -1368,6 +1483,9 @@
       "teaches": [
         "b-bcd-gbc-rx",
         "b-bcd-gbc-course"
+      ],
+      "concepts": [
+        "gallbladder-cancer"
       ]
     },
     {

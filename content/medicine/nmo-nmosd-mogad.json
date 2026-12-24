@@ -54,6 +54,38 @@
     "q-nmo-aps",
     "q-nmo-drug"
   ],
+  "concepts": [
+    {
+      "slug": "nmosd",
+      "name": "Neuromyelitis optica spectrum disorder (NMOSD)",
+      "definition": [
+        {
+          "text": "Autoimmune disease in which IgG1 binds aquaporin-4 on astrocytes and fixes complement; myelin and axons are lost as bystanders, so attacks are destructive."
+        }
+      ],
+      "block": "b-nmo-what"
+    },
+    {
+      "slug": "mogad",
+      "name": "MOG antibody-associated disease (MOGAD)",
+      "definition": [
+        {
+          "text": "Needs a core demyelinating event (optic neuritis, myelitis, ADEM, cortical encephalitis), MOG-IgG on a cell-based assay and no better diagnosis. A low titre needs extra supporting features."
+        }
+      ],
+      "block": "b-nmo-mogad"
+    },
+    {
+      "slug": "area-postrema-syndrome",
+      "name": "Area postrema syndrome",
+      "definition": [
+        {
+          "text": "Unexplained hiccups, or nausea and vomiting, for days to weeks from a lesion in the dorsal medulla. It is a core clinical feature of NMOSD."
+        }
+      ],
+      "block": "b-nmo-core"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -125,7 +157,8 @@
           "text": [
             {
               "text": "Optic neuritis",
-              "bold": true
+              "bold": true,
+              "concept": "optic-neuritis"
             },
             {
               "text": ": severe, often bilateral or rapidly sequential, may reach the chiasm."
@@ -140,7 +173,14 @@
               "bold": true
             },
             {
-              "text": ": usually a longitudinally extensive lesion of 3 or more vertebral segments, with paraparesis, a sensory level and sphincter loss."
+              "text": ": usually a longitudinally extensive lesion of 3 or more vertebral segments, with paraparesis, a "
+            },
+            {
+              "text": "sensory level",
+              "concept": "sensory-level"
+            },
+            {
+              "text": " and sphincter loss."
             }
           ]
         },
@@ -172,7 +212,16 @@
           "id": "i-c-dien",
           "text": [
             {
-              "text": "Symptomatic narcolepsy or acute diencephalic syndrome",
+              "text": "Symptomatic ",
+              "bold": true
+            },
+            {
+              "text": "narcolepsy",
+              "bold": true,
+              "concept": "narcolepsy"
+            },
+            {
+              "text": " or acute diencephalic syndrome",
               "bold": true
             },
             {
@@ -561,10 +610,26 @@
           "bold": true
         },
         {
-          "text": ", and the predictive value falls. Test MOG-IgG when the picture fits (ADEM, bilateral or swollen-disc optic neuritis, LETM or conus myelitis, cortical encephalitis, a child), not as a screen. "
+          "text": ", and the predictive value falls. Test MOG-IgG when the picture fits (ADEM, bilateral or swollen-disc optic neuritis, "
         },
         {
-          "text": "A low titre with a typical MS MRI and oligoclonal bands is MS until proved otherwise.",
+          "text": "LETM",
+          "concept": "transverse-myelitis"
+        },
+        {
+          "text": " or conus myelitis, cortical encephalitis, a child), not as a screen. "
+        },
+        {
+          "text": "A low titre with a typical MS MRI and ",
+          "bold": true
+        },
+        {
+          "text": "oligoclonal bands",
+          "bold": true,
+          "concept": "oligoclonal-bands"
+        },
+        {
+          "text": " is MS until proved otherwise.",
           "bold": true
         }
       ]
@@ -1004,7 +1069,14 @@
             ],
             [
               {
-                "text": "Cheaper; less effective than rituximab in comparisons; azathioprine needs TPMT or blood count watch"
+                "text": "Cheaper; less effective than rituximab in comparisons; azathioprine needs "
+              },
+              {
+                "text": "TPMT",
+                "concept": "tpmt-nudt15"
+              },
+              {
+                "text": " or blood count watch"
               }
             ]
           ]
@@ -1041,8 +1113,22 @@
           "text": "An MS drug given for NMOSD can make it worse: "
         },
         {
-          "text": "interferon-beta, natalizumab and fingolimod",
+          "text": "interferon-beta, ",
           "bold": true
+        },
+        {
+          "text": "natalizumab",
+          "bold": true,
+          "concept": "natalizumab"
+        },
+        {
+          "text": " and ",
+          "bold": true
+        },
+        {
+          "text": "fingolimod",
+          "bold": true,
+          "concept": "fingolimod"
         },
         {
           "text": " have been followed by severe relapses, and alemtuzumab and dimethyl fumarate are not used either. The trap is taught in the note on MS diagnosis; here the rule is simple: "
@@ -1274,6 +1360,9 @@
       ],
       "teaches": [
         "b-nmo-core"
+      ],
+      "concepts": [
+        "area-postrema-syndrome"
       ]
     },
     {
@@ -1387,6 +1476,9 @@
       ],
       "teaches": [
         "b-nmo-mogad"
+      ],
+      "concepts": [
+        "mogad"
       ]
     },
     {

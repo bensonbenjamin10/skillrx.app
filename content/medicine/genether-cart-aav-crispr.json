@@ -55,6 +55,58 @@
     "q-gt-aav",
     "q-gt-crs"
   ],
+  "concepts": [
+    {
+      "slug": "car-t-cells",
+      "name": "CAR-T cell therapy",
+      "definition": [
+        {
+          "text": "The patient's own T cells given a synthetic receptor, after lymphodepletion. CD19 CAR-T treats relapsed B-cell ALL and several B-cell lymphomas; BCMA CAR-T treats myeloma. No HLA match needed."
+        }
+      ],
+      "block": "b-gt-cart"
+    },
+    {
+      "slug": "cytokine-release-syndrome",
+      "name": "Cytokine release syndrome",
+      "definition": [
+        {
+          "text": "Early CAR-T toxicity, usually within the first week: fever, then hypotension and hypoxia, like sepsis. Tocilizumab from grade 2 (or persistent grade 1); add steroids if refractory."
+        }
+      ],
+      "block": "b-gt-tox-table"
+    },
+    {
+      "slug": "icans",
+      "name": "ICANS (CAR-T neurotoxicity)",
+      "definition": [
+        {
+          "text": "Neurotoxicity a few days after cytokine release syndrome: word-finding trouble, poor handwriting, confusion, seizures. Graded with the ICE score. Dexamethasone treats it."
+        }
+      ],
+      "block": "b-gt-tox-table"
+    },
+    {
+      "slug": "nexcar19",
+      "name": "NexCAR19",
+      "definition": [
+        {
+          "text": "India's first CAR-T product (talicabtagene autoleucel), approved by CDSCO in October 2023 for relapsed or refractory B-cell lymphoma and B-ALL, at a fraction of the imported price."
+        }
+      ],
+      "block": "b-gt-nexcar"
+    },
+    {
+      "slug": "gene-therapy",
+      "name": "Gene therapy",
+      "definition": [
+        {
+          "text": "Adding, editing or silencing a gene. Lentivirus integrates into the patient's own stem or T cells (insertional oncogenesis); AAV goes into the body (liver inflammation, cannot be repeated)."
+        }
+      ],
+      "block": "b-gt-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +175,25 @@
           "cells": [
             "Gene silencing",
             "Antisense oligonucleotides or siRNA lower a protein",
-            "Nusinersen (SMA), inclisiran (LDL), patisiran (ATTR)",
+            [
+              {
+                "text": "Nusinersen (SMA), "
+              },
+              {
+                "text": "inclisiran",
+                "concept": "pcsk9-inhibitors"
+              },
+              {
+                "text": " (LDL), patisiran ("
+              },
+              {
+                "text": "ATTR",
+                "concept": "attr-amyloidosis"
+              },
+              {
+                "text": ")"
+              }
+            ],
             "Repeated dosing; injection-site and platelet effects"
           ]
         }
@@ -175,7 +245,14 @@
           "bold": true
         },
         {
-          "text": " to save expression. In haemophilia B, a single infusion of factor IX gene therapy lets most men stop prophylaxis; factor VIII gene therapy works too but expression tends to wane over years. High systemic doses have caused liver failure and thrombotic microangiopathy."
+          "text": " to save expression. In "
+        },
+        {
+          "text": "haemophilia B",
+          "concept": "haemophilia"
+        },
+        {
+          "text": ", a single infusion of factor IX gene therapy lets most men stop prophylaxis; factor VIII gene therapy works too but expression tends to wane over years. High systemic doses have caused liver failure and thrombotic microangiopathy."
         }
       ]
     },
@@ -198,7 +275,14 @@
           "bold": true
         },
         {
-          "text": " (usually busulfan) and a small risk that the insertion switches on an oncogene: early gammaretroviral trials in SCID caused leukaemia, and lovo-cel carries a warning for blood cancers after cases of MDS and AML."
+          "text": " (usually busulfan) and a small risk that the insertion switches on an oncogene: early gammaretroviral trials in "
+        },
+        {
+          "text": "SCID",
+          "concept": "scid"
+        },
+        {
+          "text": " caused leukaemia, and lovo-cel carries a warning for blood cancers after cases of MDS and AML."
         }
       ]
     },
@@ -325,7 +409,14 @@
           "bold": true
         },
         {
-          "text": " screens for carriers and disease; for now hydroxyurea and transplant, not gene therapy, are the tools in reach. Exa-cel and lovo-cel are not approved in India; an indigenous CRISPR therapy (CSIR's BIRSA 101, unveiled November 2025) is still in development. Read more in Haemoglobin and sickle cell disease, and Thalassaemias, HbE and methaemoglobinaemia."
+          "text": " screens for carriers and disease; for now hydroxyurea and transplant, not gene therapy, are the tools in reach. Exa-cel and lovo-cel are not approved in India; an indigenous CRISPR therapy (CSIR's BIRSA 101, unveiled November 2025) is still in development. Read more in Haemoglobin and sickle cell disease, and Thalassaemias, "
+        },
+        {
+          "text": "HbE",
+          "concept": "hbe"
+        },
+        {
+          "text": " and methaemoglobinaemia."
         }
       ]
     },
@@ -360,7 +451,14 @@
           "bold": true
         },
         {
-          "text": " CAR-T cells treat relapsed B-cell ALL and large B-cell, follicular and mantle cell lymphoma; "
+          "text": " CAR-T cells treat relapsed B-cell ALL and large B-cell, follicular and "
+        },
+        {
+          "text": "mantle cell lymphoma",
+          "concept": "mantle-cell-lymphoma"
+        },
+        {
+          "text": "; "
         },
         {
           "text": "BCMA",
@@ -472,7 +570,21 @@
           "bold": true
         },
         {
-          "text": " for relapsed or refractory B-cell lymphoma and B-ALL. It uses a humanised anti-CD19 binder, and the early Indian trials reported mostly low-grade CRS and little severe neurotoxicity. Its price is a fraction of imported CAR-T, which has opened the therapy to Indian patients for the first time. A second Indian CD19 CAR-T, Qartemi (varnimcabtagene autoleucel, Immuneel), was approved in January 2025 for adults with relapsed or refractory B-cell non-Hodgkin lymphoma. Read more in Acute lymphoblastic leukaemia: diagnosis, risk and treatment."
+          "text": " for relapsed or refractory B-cell lymphoma and B-ALL. It uses a humanised anti-CD19 binder, and the early Indian trials reported mostly low-grade CRS and little severe neurotoxicity. Its price is a fraction of imported CAR-T, which has opened the therapy to Indian patients for the first time. A second Indian CD19 CAR-T, Qartemi (varnimcabtagene autoleucel, Immuneel), was approved in January 2025 for adults with relapsed or refractory B-cell "
+        },
+        {
+          "text": "non-Hodgkin lymphoma",
+          "concept": "non-hodgkin-lymphoma"
+        },
+        {
+          "text": ". Read more in "
+        },
+        {
+          "text": "Acute lymphoblastic leukaemia",
+          "concept": "acute-lymphoblastic-leukaemia"
+        },
+        {
+          "text": ": diagnosis, risk and treatment."
         }
       ],
       "sources": [
@@ -719,6 +831,10 @@
       ],
       "teaches": [
         "b-gt-tox-table"
+      ],
+      "concepts": [
+        "cytokine-release-syndrome",
+        "icans"
       ]
     },
     {
@@ -777,6 +893,11 @@
       "teaches": [
         "b-gt-tox-table",
         "b-gt-cart"
+      ],
+      "concepts": [
+        "car-t-cells",
+        "cytokine-release-syndrome",
+        "icans"
       ]
     }
   ],

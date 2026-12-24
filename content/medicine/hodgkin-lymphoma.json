@@ -52,6 +52,38 @@
     "q-hod-ihc",
     "q-hod-stage"
   ],
+  "concepts": [
+    {
+      "slug": "hodgkin-lymphoma",
+      "name": "Hodgkin lymphoma",
+      "definition": [
+        {
+          "text": "B-cell lymphoma with rare Reed-Sternberg cells in a reactive crowd. It peaks in the 20s and after about 55; over 80% are cured. Its nodes can show granulomas and be mistaken for TB."
+        }
+      ],
+      "block": "b-hod-intro"
+    },
+    {
+      "slug": "reed-sternberg-cell",
+      "name": "Reed-Sternberg cell",
+      "definition": [
+        {
+          "text": "Large cell with two mirror-image nuclei, each with a big nucleolus ('owl's eyes'): the cancer cell of classic Hodgkin lymphoma. Typically positive for CD15 and CD30."
+        }
+      ],
+      "block": "b-hod-intro"
+    },
+    {
+      "slug": "bleomycin-lung-toxicity",
+      "name": "Bleomycin and the lungs",
+      "definition": [
+        {
+          "text": "Bleomycin can cause fatal pneumonitis: dry cough, crackles, falling DLCO. Stop it and give steroids. High inspired oxygen can worsen it even years later, so warn the anaesthetist."
+        }
+      ],
+      "block": "b-hod-bleo-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -174,7 +206,18 @@
         {
           "id": "r-ihc-4",
           "cells": [
-            "**EBV**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "EBV",
+                "concept": "epstein-barr-virus"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "In a share, most often mixed cellularity",
             "No"
           ]
@@ -302,7 +345,8 @@
         },
         {
           "text": "mediastinal mass",
-          "bold": true
+          "bold": true,
+          "concept": "mediastinal-mass"
         },
         {
           "text": " found on chest X-ray. HL spreads "
@@ -316,7 +360,8 @@
         },
         {
           "text": "B symptoms",
-          "bold": true
+          "bold": true,
+          "concept": "b-symptoms"
         },
         {
           "text": ". Other clues: "
@@ -360,7 +405,8 @@
         },
         {
           "text": "Lugano",
-          "bold": true
+          "bold": true,
+          "concept": "lugano-staging"
         },
         {
           "text": " (Ann Arbor-based) system with "
@@ -725,7 +771,18 @@
           "cells": [
             "**Escalated BEACOPP or BrECADD**",
             "HD18, HD21 (Germany)",
-            "Highest cure rates in the young; more **infertility**, infection and second cancers"
+            [
+              {
+                "text": "Highest cure rates in the young; more **"
+              },
+              {
+                "text": "infertility",
+                "concept": "infertility"
+              },
+              {
+                "text": "**, infection and second cancers"
+              }
+            ]
           ]
         }
       ]
@@ -886,15 +943,48 @@
         {
           "id": "r-late-1",
           "cells": [
-            "**Breast cancer**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Breast cancer",
+                "concept": "breast-cancer"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "**Chest radiotherapy before age 30**, highest in girls and young women",
-            "**Yearly mammography and breast MRI from 8 years after radiotherapy or age 25**, whichever is later"
+            [
+              {
+                "text": "**Yearly "
+              },
+              {
+                "text": "mammography",
+                "concept": "mammography"
+              },
+              {
+                "text": " and breast MRI from 8 years after radiotherapy or age 25**, whichever is later"
+              }
+            ]
           ]
         },
         {
           "id": "r-late-2",
           "cells": [
-            "Lung, thyroid and other solid cancers; AML/MDS",
+            [
+              {
+                "text": "Lung, thyroid and other solid cancers; "
+              },
+              {
+                "text": "AML",
+                "concept": "acute-myeloid-leukaemia"
+              },
+              {
+                "text": "/MDS"
+              }
+            ],
             "Radiotherapy; alkylating agents and etoposide (BEACOPP); smoking",
             "Stop smoking; low threshold for investigation"
           ]
@@ -1141,6 +1231,10 @@
       "teaches": [
         "b-hod-ihc",
         "b-hod-intro"
+      ],
+      "concepts": [
+        "hodgkin-lymphoma",
+        "reed-sternberg-cell"
       ]
     },
     {

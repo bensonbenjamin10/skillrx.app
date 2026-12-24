@@ -51,6 +51,48 @@
     "q-vtg-titrate",
     "q-vtg-dix"
   ],
+  "concepts": [
+    {
+      "slug": "hints-examination",
+      "name": "HINTS examination",
+      "definition": [
+        {
+          "text": "Head impulse, nystagmus and test of skew, for ongoing vertigo with nystagmus. A normal head impulse, direction-changing nystagmus or skew means stroke until MRI says otherwise."
+        }
+      ],
+      "block": "b-vtg-hints"
+    },
+    {
+      "slug": "bppv",
+      "name": "Benign paroxysmal positional vertigo",
+      "definition": [
+        {
+          "text": "Commonest cause of vertigo: loose crystals in a semicircular canal. Spells last under a minute on lying down, rolling over or looking up. Dix-Hallpike diagnoses; the Epley manoeuvre treats."
+        }
+      ],
+      "block": "b-vtg-bppv"
+    },
+    {
+      "slug": "vestibular-neuritis",
+      "name": "Vestibular neuritis",
+      "definition": [
+        {
+          "text": "A day or more of severe vertigo with an abnormal head impulse and normal hearing. Give vestibular suppressants for no more than about three days, then early vestibular rehabilitation."
+        }
+      ],
+      "block": "b-vtg-neuritis"
+    },
+    {
+      "slug": "vestibular-migraine",
+      "name": "Vestibular migraine",
+      "definition": [
+        {
+          "text": "Attacks of vertigo lasting 5 minutes to 72 hours in someone with migraine, some with headache, photophobia or aura. The examination is normal between attacks."
+        }
+      ],
+      "block": "b-vtg-spont"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -164,7 +206,14 @@
             ],
             [
               {
-                "text": "Vertebrobasilar TIA; arrhythmia"
+                "text": "Vertebrobasilar "
+              },
+              {
+                "text": "TIA",
+                "concept": "transient-ischaemic-attack"
+              },
+              {
+                "text": "; arrhythmia"
               }
             ]
           ]
@@ -276,7 +325,21 @@
           "bold": true
         },
         {
-          "text": " (about to black out, worse on standing, with pallor or sweating) sends you to the lying and standing blood pressure, an ECG and a haemoglobin: orthostatic hypotension from drugs or volume loss, arrhythmia, aortic stenosis and anaemia. Disequilibrium in the legs, not the head, points to neuropathy, myelopathy or parkinsonism. Always review the drug chart: antihypertensives, alpha-blockers, sedatives and anticonvulsants are common culprits."
+          "text": " (about to black out, worse on standing, with pallor or sweating) sends you to the lying and standing blood pressure, an ECG and a haemoglobin: "
+        },
+        {
+          "text": "orthostatic hypotension",
+          "concept": "orthostatic-hypotension"
+        },
+        {
+          "text": " from drugs or volume loss, arrhythmia, aortic stenosis and anaemia. Disequilibrium in the legs, not the head, points to neuropathy, myelopathy or "
+        },
+        {
+          "text": "parkinsonism",
+          "concept": "parkinsonism"
+        },
+        {
+          "text": ". Always review the drug chart: antihypertensives, alpha-blockers, sedatives and anticonvulsants are common culprits."
         }
       ]
     },
@@ -876,7 +939,11 @@
             ],
             [
               {
-                "text": "Migraine history; headache, photophobia or aura with some attacks; examination normal between"
+                "text": "Migraine",
+                "concept": "migraine"
+              },
+              {
+                "text": " history; headache, photophobia or aura with some attacks; examination normal between"
               }
             ]
           ]
@@ -918,7 +985,12 @@
           "text": " are often prescribed for months for any dizziness. Long courses delay compensation, and in older people cinnarizine, flunarizine and prochlorperazine cause "
         },
         {
-          "text": "drug-induced parkinsonism and depression",
+          "text": "drug-induced parkinsonism",
+          "bold": true,
+          "concept": "drug-induced-parkinsonism"
+        },
+        {
+          "text": " and depression",
           "bold": true
         },
         {
@@ -1119,6 +1191,9 @@
       "teaches": [
         "b-vtg-hints",
         "b-vtg-infarct"
+      ],
+      "concepts": [
+        "hints-examination"
       ]
     },
     {
@@ -1228,6 +1303,9 @@
       ],
       "teaches": [
         "b-vtg-neuritis"
+      ],
+      "concepts": [
+        "vestibular-neuritis"
       ]
     },
     {
@@ -1335,6 +1413,9 @@
       ],
       "teaches": [
         "b-vtg-spont"
+      ],
+      "concepts": [
+        "vestibular-migraine"
       ]
     }
   ],

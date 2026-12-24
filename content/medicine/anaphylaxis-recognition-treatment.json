@@ -51,6 +51,38 @@
     "q-ana-noskin",
     "q-ana-dose"
   ],
+  "concepts": [
+    {
+      "slug": "anaphylaxis",
+      "name": "Anaphylaxis",
+      "definition": [
+        {
+          "text": "Sudden skin or mucosal signs plus breathing, circulation or severe gut symptoms; or low blood pressure, bronchospasm or laryngeal swelling after a known allergen, even with no skin signs."
+        }
+      ],
+      "block": "b-ana-wao-list"
+    },
+    {
+      "slug": "im-adrenaline",
+      "name": "Intramuscular adrenaline for anaphylaxis",
+      "definition": [
+        {
+          "text": "First treatment for anaphylaxis: 1 mg/mL (1:1000), 0.01 mg/kg up to 0.5 mg in adults, into the anterolateral mid-thigh. Repeat after 5 minutes if no better. No absolute contraindication."
+        }
+      ],
+      "block": "b-ana-adr"
+    },
+    {
+      "slug": "serum-tryptase",
+      "name": "Serum tryptase",
+      "definition": [
+        {
+          "text": "Confirms mast cell activation. After anaphylaxis, sample 1 to 2 hours after onset (no later than 4) and again at least 24 hours after recovery. A normal result does not exclude anaphylaxis."
+        }
+      ],
+      "block": "b-ana-tryptase"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -217,7 +249,8 @@
         },
         {
           "text": "asthma",
-          "bold": true
+          "bold": true,
+          "concept": "asthma"
         },
         {
           "text": " (especially poorly controlled), "
@@ -231,7 +264,8 @@
         },
         {
           "text": "mastocytosis",
-          "bold": true
+          "bold": true,
+          "concept": "systemic-mastocytosis"
         },
         {
           "text": " or a raised baseline tryptase, and those on "
@@ -429,7 +463,8 @@
           "cells": [
             [
               {
-                "text": "Vasovagal syncope"
+                "text": "Vasovagal syncope",
+                "concept": "vasovagal-syncope"
               }
             ],
             [
@@ -459,7 +494,8 @@
           "cells": [
             [
               {
-                "text": "ACE inhibitor angioedema"
+                "text": "ACE inhibitor angioedema",
+                "concept": "ace-inhibitor-angioedema"
               }
             ],
             [
@@ -496,7 +532,8 @@
           "cells": [
             [
               {
-                "text": "Scombroid poisoning"
+                "text": "Scombroid poisoning",
+                "concept": "scombroid-poisoning"
               }
             ],
             [
@@ -806,8 +843,13 @@
           "text": " works around the blocked receptor. "
         },
         {
-          "text": "IV adrenaline bolus doses are for cardiac arrest",
+          "text": "IV adrenaline bolus doses are for ",
           "bold": true
+        },
+        {
+          "text": "cardiac arrest",
+          "bold": true,
+          "concept": "cardiac-arrest"
         },
         {
           "text": " or for specialists titrating 50 microgram doses in theatre or ICU: given wrongly they cause arrhythmia, stroke and infarction."
@@ -1286,7 +1328,14 @@
           "bold": true
         },
         {
-          "text": ": two 1 mg/mL ampoules and two 1 mL syringes with the correct dose marked, plus training in drawing up and injecting into the thigh. Every immunisation site in India must keep an anaphylaxis kit, and the national AEFI guidelines give health workers age-based IM doses of 1 mg/mL adrenaline. In a systematic review of drug-induced anaphylaxis in India, antimicrobials led (about 19%), followed by NSAIDs and neuromuscular blockers (about 13% each); diclofenac was the single commonest drug."
+          "text": ": two 1 mg/mL ampoules and two 1 mL syringes with the correct dose marked, plus training in drawing up and injecting into the thigh. Every immunisation site in India must keep an anaphylaxis kit, and the national "
+        },
+        {
+          "text": "AEFI",
+          "concept": "aefi"
+        },
+        {
+          "text": " guidelines give health workers age-based IM doses of 1 mg/mL adrenaline. In a systematic review of drug-induced anaphylaxis in India, antimicrobials led (about 19%), followed by NSAIDs and neuromuscular blockers (about 13% each); diclofenac was the single commonest drug."
         }
       ],
       "sources": [
@@ -1520,6 +1569,9 @@
       ],
       "teaches": [
         "b-ana-wao-list"
+      ],
+      "concepts": [
+        "anaphylaxis"
       ]
     },
     {
@@ -1649,6 +1701,9 @@
       ],
       "teaches": [
         "b-ana-adr"
+      ],
+      "concepts": [
+        "im-adrenaline"
       ]
     },
     {
@@ -1801,6 +1856,9 @@
       ],
       "teaches": [
         "b-ana-tryptase"
+      ],
+      "concepts": [
+        "serum-tryptase"
       ]
     },
     {

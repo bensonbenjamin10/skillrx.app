@@ -54,6 +54,28 @@
     "q-pa-atlanta",
     "q-pa-fluids"
   ],
+  "concepts": [
+    {
+      "slug": "acute-pancreatitis",
+      "name": "Acute pancreatitis",
+      "definition": [
+        {
+          "text": "Needs two of three: typical epigastric pain, lipase or amylase at least three times the upper limit, and imaging features. The enzyme level does not show severity; no CT if the first two agree."
+        }
+      ],
+      "block": "b-pa-dx"
+    },
+    {
+      "slug": "necrotising-pancreatitis",
+      "name": "Necrotising pancreatitis",
+      "definition": [
+        {
+          "text": "Acute pancreatitis in which pancreatic or nearby tissue dies. About a third gets infected, usually in weeks 2 to 4: new fever, organ failure, gas on CT. Antibiotics first; drain at about 4 weeks."
+        }
+      ],
+      "block": "b-pa-infected"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -141,7 +163,22 @@
           "id": "r-other",
           "cells": [
             "Others",
-            "Trauma, a tumour blocking the duct (cancer, IPMN), genetic variants, mumps and other infections, scorpion venom",
+            [
+              {
+                "text": "Trauma, a tumour blocking the duct (cancer, IPMN), genetic variants, "
+              },
+              {
+                "text": "mumps",
+                "concept": "mumps"
+              },
+              {
+                "text": " and other infections, "
+              },
+              {
+                "text": "scorpion venom",
+                "concept": "scorpion-sting"
+              }
+            ],
             "Over 40 with no cause found: look for a tumour"
           ]
         }
@@ -169,7 +206,14 @@
       "title": "Where people go wrong: a normal amylase in a milky sample",
       "content": [
         {
-          "text": "In hypertriglyceridaemia the lipaemic serum can interfere with the amylase assay, and in alcohol-related attacks amylase may barely rise. A normal amylase with a typical story is not the end: "
+          "text": "In "
+        },
+        {
+          "text": "hypertriglyceridaemia",
+          "concept": "hypertriglyceridaemia"
+        },
+        {
+          "text": " the lipaemic serum can interfere with the amylase assay, and in alcohol-related attacks amylase may barely rise. A normal amylase with a typical story is not the end: "
         },
         {
           "text": "measure lipase, and look at the serum",
@@ -316,7 +360,18 @@
       "items": [
         {
           "id": "i-sirs",
-          "text": "Systemic inflammatory response (SIRS) on admission, and above all SIRS that persists beyond 48 hours."
+          "text": [
+            {
+              "text": "Systemic inflammatory response ("
+            },
+            {
+              "text": "SIRS",
+              "concept": "sirs"
+            },
+            {
+              "text": ") on admission, and above all SIRS that persists beyond 48 hours."
+            }
+          ]
         },
         {
           "id": "i-bun",
@@ -352,7 +407,14 @@
           "bold": true
         },
         {
-          "text": ": pulse, pressure, saturation, urine output, mental state, urea and haematocrit. Scores such as Ranson and APACHE II flag risk but miss many; what defines a severe attack is organ failure that lasts beyond 48 hours."
+          "text": ": pulse, pressure, saturation, urine output, mental state, urea and haematocrit. Scores such as Ranson and "
+        },
+        {
+          "text": "APACHE II",
+          "concept": "apache-ii"
+        },
+        {
+          "text": " flag risk but miss many; what defines a severe attack is organ failure that lasts beyond 48 hours."
         }
       ]
     },
@@ -883,7 +945,25 @@
         },
         {
           "id": "i-old",
-          "text": "Over 40 with a first unexplained attack: think of pancreatic cancer or an IPMN blocking the duct."
+          "text": [
+            {
+              "text": "Over 40 with a first unexplained attack: think of "
+            },
+            {
+              "text": "pancreatic cancer",
+              "concept": "pancreatic-cancer"
+            },
+            {
+              "text": " or an "
+            },
+            {
+              "text": "IPMN",
+              "concept": "ipmn"
+            },
+            {
+              "text": " blocking the duct."
+            }
+          ]
         }
       ]
     },
@@ -899,7 +979,14 @@
           "bold": true
         },
         {
-          "text": ", more after necrosis. Check HbA1c at follow-up, and ask about steatorrhoea: exocrine insufficiency follows too."
+          "text": ", more after necrosis. Check HbA1c at follow-up, and ask about steatorrhoea: "
+        },
+        {
+          "text": "exocrine insufficiency",
+          "concept": "pancreatic-exocrine-insufficiency"
+        },
+        {
+          "text": " follows too."
         }
       ]
     },
@@ -1066,6 +1153,9 @@
       ],
       "teaches": [
         "b-pa-dx"
+      ],
+      "concepts": [
+        "acute-pancreatitis"
       ]
     },
     {
@@ -1306,6 +1396,9 @@
       ],
       "teaches": [
         "b-pa-infected"
+      ],
+      "concepts": [
+        "necrotising-pancreatitis"
       ]
     },
     {

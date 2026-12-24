@@ -53,6 +53,48 @@
     "q-ecto-itch",
     "q-ecto-scorp"
   ],
+  "concepts": [
+    {
+      "slug": "scabies",
+      "name": "Scabies",
+      "definition": [
+        {
+          "text": "Mite infestation (Sarcoptes scabiei). Permethrin 5% to the whole skin from the neck down, repeated after one week, or oral ivermectin 200 µg/kg twice. Treat every household and close contact together."
+        }
+      ],
+      "block": "b-ecto-scab-rx"
+    },
+    {
+      "slug": "crusted-scabies",
+      "name": "Crusted (Norwegian) scabies",
+      "definition": [
+        {
+          "text": "Scabies in a host who cannot respond (HIV, HTLV-1, steroids, frail elderly): thick scaly crusts, huge mite load, often little itch. Highly contagious. Repeated ivermectin plus permethrin; isolate."
+        }
+      ],
+      "block": "b-ecto-crusted"
+    },
+    {
+      "slug": "body-lice",
+      "name": "Body lice",
+      "definition": [
+        {
+          "text": "Lice that live in the seams of clothing, not on the skin. They carry epidemic typhus, trench fever and louse-borne relapsing fever. Treat by bathing and laundering or discarding the clothes."
+        }
+      ],
+      "block": "b-ecto-lice"
+    },
+    {
+      "slug": "scorpion-sting",
+      "name": "Scorpion sting",
+      "definition": [
+        {
+          "text": "Severe stings cause pulmonary oedema. Give oral prazosin (30 µg/kg in a child, 500 µg in an adult) every 3 to 6 hours until the extremities are warm and dry; add scorpion antivenom if available."
+        }
+      ],
+      "block": "b-ecto-scorp-rx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -132,7 +174,8 @@
         },
         {
           "text": "post-streptococcal glomerulonephritis",
-          "bold": true
+          "bold": true,
+          "concept": "post-streptococcal-glomerulonephritis"
         },
         {
           "text": "."
@@ -198,7 +241,16 @@
           "text": ". "
         },
         {
-          "text": "Oral ivermectin 200 µg/kg",
+          "text": "Oral ",
+          "bold": true
+        },
+        {
+          "text": "ivermectin",
+          "bold": true,
+          "concept": "ivermectin"
+        },
+        {
+          "text": " 200 µg/kg",
           "bold": true
         },
         {
@@ -243,7 +295,8 @@
         },
         {
           "text": "HTLV-1",
-          "bold": true
+          "bold": true,
+          "concept": "htlv-1"
         },
         {
           "text": ", steroids or other immunosuppression, leprosy, the frail elderly and people with learning disability. Thick, grey, scaly crusts cover the hands, feet, elbows and scalp, with "
@@ -350,7 +403,21 @@
               "text": " live in the seams of clothing, not on the skin, in homeless people and refugee camps. They carry "
             },
             {
-              "text": "epidemic typhus (Rickettsia prowazekii), trench fever (Bartonella quintana) and louse-borne relapsing fever (Borrelia recurrentis)",
+              "text": "epidemic typhus",
+              "bold": true,
+              "concept": "murine-epidemic-typhus"
+            },
+            {
+              "text": " (Rickettsia prowazekii), ",
+              "bold": true
+            },
+            {
+              "text": "trench fever",
+              "bold": true,
+              "concept": "trench-fever"
+            },
+            {
+              "text": " (Bartonella quintana) and louse-borne relapsing fever (Borrelia recurrentis)",
               "bold": true
             },
             {
@@ -390,7 +457,14 @@
               "bold": true
             },
             {
-              "text": " the sand flea Tunga penetrans in the toes of barefoot people in Africa and Latin America; a white papule with a black dot. Extract it under sterile conditions and give tetanus cover."
+              "text": " the sand flea Tunga penetrans in the toes of barefoot people in Africa and Latin America; a white papule with a black dot. Extract it under sterile conditions and give "
+            },
+            {
+              "text": "tetanus",
+              "concept": "tetanus"
+            },
+            {
+              "text": " cover."
             }
           ]
         },
@@ -662,10 +736,18 @@
         },
         {
           "text": "Anaphylaxis",
-          "bold": true
+          "bold": true,
+          "concept": "anaphylaxis"
         },
         {
-          "text": " needs IM adrenaline at once (see \"Anaphylaxis: recognition, IM adrenaline and what comes after\"), and a person who has had a systemic reaction should be referred for "
+          "text": " needs "
+        },
+        {
+          "text": "IM adrenaline",
+          "concept": "im-adrenaline"
+        },
+        {
+          "text": " at once (see \"Anaphylaxis: recognition, IM adrenaline and what comes after\"), and a person who has had a systemic reaction should be referred for "
         },
         {
           "text": "venom immunotherapy",
@@ -853,6 +935,9 @@
       ],
       "teaches": [
         "b-ecto-crusted"
+      ],
+      "concepts": [
+        "crusted-scabies"
       ]
     },
     {
@@ -906,6 +991,9 @@
       ],
       "teaches": [
         "b-ecto-lice"
+      ],
+      "concepts": [
+        "body-lice"
       ]
     },
     {
@@ -963,6 +1051,9 @@
       "teaches": [
         "b-ecto-scorp-rx",
         "b-ecto-india-scorp"
+      ],
+      "concepts": [
+        "scorpion-sting"
       ]
     },
     {

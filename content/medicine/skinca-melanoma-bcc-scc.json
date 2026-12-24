@@ -56,6 +56,38 @@
     "q-skinca-abcde",
     "q-skinca-breslow"
   ],
+  "concepts": [
+    {
+      "slug": "melanoma",
+      "name": "Melanoma",
+      "definition": [
+        {
+          "text": "Cancer of melanocytes that causes most skin cancer deaths. Spot it by ABCDE: asymmetry, irregular border, colour variation, diameter over 6 mm, evolution. In Indians look at soles, palms and nails."
+        }
+      ],
+      "block": "b-skinca-abcde"
+    },
+    {
+      "slug": "basal-cell-carcinoma",
+      "name": "Basal cell carcinoma",
+      "definition": [
+        {
+          "text": "Pearly papule with a rolled edge and fine telangiectasia; often pigmented in Indian skin. It invades locally and very rarely metastasises. Excise with about 4 mm margins."
+        }
+      ],
+      "block": "b-skinca-bcc-scc"
+    },
+    {
+      "slug": "marjolin-ulcer",
+      "name": "Marjolin ulcer",
+      "definition": [
+        {
+          "text": "Squamous cell carcinoma in an old burn scar, osteomyelitis sinus, venous ulcer or leprosy ulcer, often after 20 to 30 years. Any change in an old scar or chronic ulcer earns an edge biopsy."
+        }
+      ],
+      "block": "b-skinca-marjolin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -361,7 +393,18 @@
           "cells": [
             "Special risks",
             "Gorlin syndrome (PTCH1), arsenic, radiation",
-            "Chronic scars and ulcers (**Marjolin ulcer**), burns, arsenic, HPV, organ transplant (many times the usual risk), albinism"
+            [
+              {
+                "text": "Chronic scars and ulcers (**Marjolin ulcer**), burns, arsenic, "
+              },
+              {
+                "text": "HPV",
+                "concept": "human-papillomavirus"
+              },
+              {
+                "text": ", organ transplant (many times the usual risk), albinism"
+              }
+            ]
           ]
         },
         {
@@ -379,7 +422,21 @@
       "id": "b-skinca-marjolin",
       "content": [
         {
-          "text": "A Marjolin ulcer is SCC in a long-standing burn scar, chronic osteomyelitis sinus, venous ulcer or leprosy trophic ulcer, often after 20 to 30 years. The edge rolls out and becomes heaped, the ulcer stops healing, and it may become painless. "
+          "text": "A Marjolin ulcer is SCC in a long-standing burn scar, chronic osteomyelitis sinus, "
+        },
+        {
+          "text": "venous ulcer",
+          "concept": "venous-ulcer"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "leprosy",
+          "concept": "leprosy"
+        },
+        {
+          "text": " trophic ulcer, often after 20 to 30 years. The edge rolls out and becomes heaped, the ulcer stops healing, and it may become painless. "
         },
         {
           "text": "Any change in an old scar or chronic ulcer earns an edge biopsy.",
@@ -444,7 +501,14 @@
           "bold": true
         },
         {
-          "text": ", then Bowen disease, multiple BCCs and SCCs on covered skin, and later lung and bladder cancer. See also Heavy metals: lead, arsenic and mercury, and how to chelate safely."
+          "text": ", then Bowen disease, multiple BCCs and SCCs on covered skin, and later lung and "
+        },
+        {
+          "text": "bladder cancer",
+          "concept": "bladder-cancer"
+        },
+        {
+          "text": ". See also Heavy metals: lead, arsenic and mercury, and how to chelate safely."
         }
       ],
       "sources": [
@@ -611,6 +675,9 @@
       "teaches": [
         "b-skinca-subtypes",
         "b-skinca-abcde"
+      ],
+      "concepts": [
+        "melanoma"
       ]
     },
     {
@@ -725,6 +792,9 @@
       ],
       "teaches": [
         "b-skinca-bcc-scc"
+      ],
+      "concepts": [
+        "basal-cell-carcinoma"
       ]
     },
     {

@@ -58,6 +58,48 @@
     "q-psy-hypona",
     "q-psy-sui-ask"
   ],
+  "concepts": [
+    {
+      "slug": "ssris",
+      "name": "SSRIs",
+      "definition": [
+        {
+          "text": "First-line antidepressants (sertraline, escitalopram, fluoxetine). Watch for nausea, sexual dysfunction, hyponatraemia, bleeding with NSAIDs or antiplatelets, and QT with citalopram or escitalopram."
+        }
+      ],
+      "block": "b-psy-ad-table"
+    },
+    {
+      "slug": "tricyclic-antidepressants",
+      "name": "Tricyclic antidepressants",
+      "definition": [
+        {
+          "text": "Toxic in overdose: amitriptyline causes coma, seizures, broad QRS complexes and ventricular arrhythmias, treated with sodium bicarbonate. Prescribe small quantities while suicide risk is high."
+        }
+      ],
+      "block": "b-psy-tca-od"
+    },
+    {
+      "slug": "panic-disorder",
+      "name": "Panic disorder",
+      "definition": [
+        {
+          "text": "Recurrent unexpected panic attacks that peak within minutes, then at least a month of fear of further attacks or avoidance."
+        }
+      ],
+      "block": "b-psy-anx-types"
+    },
+    {
+      "slug": "electroconvulsive-therapy",
+      "name": "Electroconvulsive therapy (ECT)",
+      "definition": [
+        {
+          "text": "Fastest, most effective treatment for severe depression with psychosis, high suicide risk, refusal to eat or drink, or catatonia. Given under anaesthesia; main side effect is short-term memory loss."
+        }
+      ],
+      "block": "b-psy-ect"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -154,7 +196,18 @@
           "id": "r-neuro",
           "cells": [
             "Neurological",
-            "Stroke (especially left frontal), Parkinson disease, multiple sclerosis, dementia, epilepsy"
+            [
+              {
+                "text": "Stroke (especially left frontal), Parkinson disease, "
+              },
+              {
+                "text": "multiple sclerosis",
+                "concept": "multiple-sclerosis"
+              },
+              {
+                "text": ", dementia, epilepsy"
+              }
+            ]
           ]
         },
         {
@@ -168,7 +221,18 @@
           "id": "r-drugs",
           "cells": [
             "Drugs",
-            "Corticosteroids, interferon-alpha, efavirenz, levetiracetam, isotretinoin, alcohol, withdrawal from stimulants"
+            [
+              {
+                "text": "Corticosteroids, interferon-alpha, efavirenz, levetiracetam, "
+              },
+              {
+                "text": "isotretinoin",
+                "concept": "isotretinoin"
+              },
+              {
+                "text": ", alcohol, withdrawal from stimulants"
+              }
+            ]
           ]
         }
       ]
@@ -178,7 +242,16 @@
       "id": "b-psy-dep-bipolar",
       "content": [
         {
-          "text": "Before the first antidepressant, ask about mania.",
+          "text": "Before the first antidepressant, ask about ",
+          "bold": true
+        },
+        {
+          "text": "mania",
+          "bold": true,
+          "concept": "bipolar-disorder"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -389,7 +462,14 @@
           "bold": true
         },
         {
-          "text": " The other trap is adding tramadol, linezolid, a triptan or another serotonergic drug and missing early "
+          "text": " The other trap is adding tramadol, linezolid, a "
+        },
+        {
+          "text": "triptan",
+          "concept": "triptans"
+        },
+        {
+          "text": " or another serotonergic drug and missing early "
         },
         {
           "text": "serotonin syndrome",
@@ -441,7 +521,14 @@
           "bold": true
         },
         {
-          "text": ", and esketamine or ECT in specialist hands."
+          "text": ", and "
+        },
+        {
+          "text": "esketamine",
+          "concept": "treatment-resistant-depression"
+        },
+        {
+          "text": " or ECT in specialist hands."
         }
       ]
     },
@@ -517,7 +604,16 @@
           "text": "Before calling it anxiety, exclude what imitates it: "
         },
         {
-          "text": "hyperthyroidism, arrhythmia (especially SVT), hypoglycaemia, phaeochromocytoma, asthma, pulmonary embolism",
+          "text": "hyperthyroidism, arrhythmia (especially ",
+          "bold": true
+        },
+        {
+          "text": "SVT",
+          "bold": true,
+          "concept": "supraventricular-tachycardia"
+        },
+        {
+          "text": "), hypoglycaemia, phaeochromocytoma, asthma, pulmonary embolism",
           "bold": true
         },
         {
@@ -765,7 +861,14 @@
           "bold": true
         },
         {
-          "text": ". In mood disorders, lithium lowers suicide risk; in schizophrenia, clozapine does."
+          "text": ". In mood disorders, lithium lowers suicide risk; in schizophrenia, "
+        },
+        {
+          "text": "clozapine",
+          "concept": "clozapine"
+        },
+        {
+          "text": " does."
         }
       ]
     },
@@ -803,8 +906,13 @@
           "text": ", are the commonest methods, and young adults bear a large share. "
         },
         {
-          "text": "Section 115 of the Mental Healthcare Act 2017",
+          "text": "Section 115 of the ",
           "bold": true
+        },
+        {
+          "text": "Mental Healthcare Act 2017",
+          "bold": true,
+          "concept": "mental-healthcare-act-2017"
         },
         {
           "text": " presumes that a person who attempts suicide is under severe stress, so they are not to be tried or punished, and it places a duty on the government to provide care, treatment and rehabilitation. The "
@@ -1263,6 +1371,9 @@
       "teaches": [
         "b-psy-ad-table",
         "b-psy-ad-trap"
+      ],
+      "concepts": [
+        "ssris"
       ]
     },
     {
@@ -1502,6 +1613,9 @@
       ],
       "teaches": [
         "b-psy-ect"
+      ],
+      "concepts": [
+        "electroconvulsive-therapy"
       ]
     },
     {
@@ -1633,6 +1747,9 @@
       "teaches": [
         "b-psy-anx-types",
         "b-psy-anx-treat"
+      ],
+      "concepts": [
+        "panic-disorder"
       ]
     },
     {

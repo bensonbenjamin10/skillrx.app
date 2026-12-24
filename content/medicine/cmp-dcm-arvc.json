@@ -55,6 +55,48 @@
     "q-cmpd-lmna",
     "q-cmpd-arvc-ecg"
   ],
+  "concepts": [
+    {
+      "slug": "dilated-cardiomyopathy",
+      "name": "Dilated cardiomyopathy (DCM)",
+      "definition": [
+        {
+          "text": "Enlarged, poorly contracting left ventricle not explained by coronary disease or loading. Presents as heart failure, arrhythmia, embolism from an LV thrombus or sudden death."
+        }
+      ],
+      "block": "b-cmpd-dcm-def"
+    },
+    {
+      "slug": "arvc",
+      "name": "Arrhythmogenic right ventricular cardiomyopathy (ARVC)",
+      "definition": [
+        {
+          "text": "Fibrous and fatty tissue replaces heart muscle, first in the right ventricle. Suspect it in a young person with VT of left bundle branch block shape, T inversion across V1 to V3 or an epsilon wave."
+        }
+      ],
+      "block": "b-cmpd-arvc-pearl"
+    },
+    {
+      "slug": "peripartum-cardiomyopathy",
+      "name": "Peripartum cardiomyopathy",
+      "definition": [
+        {
+          "text": "LV systolic failure from late pregnancy to the months after delivery, most often in the first month after birth, with no other cause. EF is nearly always below 45%."
+        }
+      ],
+      "block": "b-cmpd-ppcm"
+    },
+    {
+      "slug": "tachycardia-induced-cardiomyopathy",
+      "name": "Tachycardia-induced cardiomyopathy",
+      "definition": [
+        {
+          "text": "Reversible dilated cardiomyopathy after weeks of fast AF, flutter, atrial tachycardia or very frequent PVCs. Control the rate or rhythm and the EF usually recovers within weeks to months."
+        }
+      ],
+      "block": "b-cmpd-tachy"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -109,7 +151,18 @@
           "cells": [
             "Hypertrophic (HCM)",
             "LV wall 15 mm or more (13 mm or more in a relative of a patient) not explained by loading",
-            "Sarcomere gene variants; phenocopies such as amyloid, Fabry disease, Danon disease"
+            [
+              {
+                "text": "Sarcomere gene variants; phenocopies such as amyloid, "
+              },
+              {
+                "text": "Fabry disease",
+                "concept": "fabry-disease"
+              },
+              {
+                "text": ", Danon disease"
+              }
+            ]
           ]
         },
         {
@@ -141,7 +194,18 @@
           "cells": [
             "Restrictive (RCM)",
             "Stiff, non-dilated ventricles with restrictive filling and large atria",
-            "Amyloid, iron, sarcoid, endomyocardial fibrosis, rare sarcomere variants"
+            [
+              {
+                "text": "Amyloid, iron, sarcoid, "
+              },
+              {
+                "text": "endomyocardial fibrosis",
+                "concept": "endomyocardial-fibrosis"
+              },
+              {
+                "text": ", rare sarcomere variants"
+              }
+            ]
           ]
         }
       ]
@@ -262,14 +326,28 @@
           "bold": true
         },
         {
-          "text": " from an LV thrombus, or as "
+          "text": " from an "
+        },
+        {
+          "text": "LV thrombus",
+          "concept": "lv-thrombus"
+        },
+        {
+          "text": ", or as "
         },
         {
           "text": "sudden death",
           "bold": true
         },
         {
-          "text": ". The dilated ring of the mitral valve leaks: the murmur of functional mitral regurgitation often leads to the echo."
+          "text": ". The dilated ring of the mitral valve leaks: the murmur of "
+        },
+        {
+          "text": "functional mitral regurgitation",
+          "concept": "secondary-mitral-regurgitation"
+        },
+        {
+          "text": " often leads to the echo."
         }
       ]
     },
@@ -288,7 +366,18 @@
           "id": "r-genetic",
           "cells": [
             "Genetic",
-            "TTN truncating variants (the commonest single gene), LMNA, FLNC, DSP, RBM20, SCN5A; Duchenne, Becker and myotonic dystrophy",
+            [
+              {
+                "text": "TTN truncating variants (the commonest single gene), LMNA, FLNC, DSP, RBM20, SCN5A; "
+              },
+              {
+                "text": "Duchenne",
+                "concept": "duchenne-muscular-dystrophy"
+              },
+              {
+                "text": ", Becker and myotonic dystrophy"
+              }
+            ],
             "Family history; LMNA: AV block and arrhythmia before the EF falls; raised CK in muscular dystrophy"
           ]
         },
@@ -480,7 +569,14 @@
           "bold": true
         },
         {
-          "text": ": the four drug classes (ARNI or ACE inhibitor, beta-blocker, MRA, SGLT2 inhibitor) and diuretics for congestion, with CRT when the QRS is wide (see the chronic heart failure management note). Add the cause-specific step: stop alcohol, control the rate, stop or switch the cardiotoxic drug, replace thiamine, chelate iron. Many patients improve ("
+          "text": ": the "
+        },
+        {
+          "text": "four drug classes",
+          "concept": "four-pillars-hfref"
+        },
+        {
+          "text": " (ARNI or ACE inhibitor, beta-blocker, MRA, SGLT2 inhibitor) and diuretics for congestion, with CRT when the QRS is wide (see the chronic heart failure management note). Add the cause-specific step: stop alcohol, control the rate, stop or switch the cardiotoxic drug, replace thiamine, chelate iron. Many patients improve ("
         },
         {
           "text": "heart failure with improved EF",
@@ -514,7 +610,14 @@
           "bold": true
         },
         {
-          "text": ", a primary-prevention ICD should be considered (ESC). The DANISH trial found no overall survival gain in non-ischaemic patients, with a possible benefit in younger patients, so age, frailty and wishes count. The EF alone misses risk: ESC guidance also considers an ICD at an "
+          "text": ", a "
+        },
+        {
+          "text": "primary-prevention ICD",
+          "concept": "implantable-defibrillator"
+        },
+        {
+          "text": " should be considered (ESC). The DANISH trial found no overall survival gain in non-ischaemic patients, with a possible benefit in younger patients, so age, frailty and wishes count. The EF alone misses risk: ESC guidance also considers an ICD at an "
         },
         {
           "text": "EF above 35%",
@@ -545,7 +648,14 @@
           "bold": true
         },
         {
-          "text": " A young LMNA carrier with AV block and runs of NSVT can die suddenly with an EF of 45%; a TTN carrier with an EF of 30% may recover on drugs."
+          "text": " A young LMNA carrier with AV block and runs of "
+        },
+        {
+          "text": "NSVT",
+          "concept": "nsvt"
+        },
+        {
+          "text": " can die suddenly with an EF of 45%; a TTN carrier with an EF of 30% may recover on drugs."
         }
       ]
     },
@@ -1397,6 +1507,9 @@
       "teaches": [
         "b-cmpd-arvc-ecg",
         "b-cmpd-arvc-pearl"
+      ],
+      "concepts": [
+        "arvc"
       ]
     },
     {

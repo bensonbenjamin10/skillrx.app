@@ -54,6 +54,38 @@
     "q-rat-mtx-dose",
     "q-rat-escalate"
   ],
+  "concepts": [
+    {
+      "slug": "methotrexate",
+      "name": "Methotrexate (low dose, weekly)",
+      "definition": [
+        {
+          "text": "First drug for RA, taken once a week, never daily. Give folic acid at least 5 mg a week on another day. Avoid in pregnancy, eGFR under 30, active liver disease, and with trimethoprim."
+        }
+      ],
+      "block": "b-rat-mtx-use"
+    },
+    {
+      "slug": "leflunomide",
+      "name": "Leflunomide",
+      "definition": [
+        {
+          "text": "Conventional DMARD, 10 to 20 mg daily. Watch for diarrhoea, hypertension and liver toxicity. Teratogenic with a very long half-life: cholestyramine washout before conception."
+        }
+      ],
+      "block": "b-rat-csdmards"
+    },
+    {
+      "slug": "sulfasalazine",
+      "name": "Sulfasalazine",
+      "definition": [
+        {
+          "text": "Conventional DMARD, built up to 2 to 3 g daily. Watch for rash, early neutropenia, haemolysis in G6PD deficiency and a reversible low sperm count. Compatible with pregnancy, with folic acid."
+        }
+      ],
+      "block": "b-rat-csdmards"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -367,7 +399,12 @@
           "text": " on the prescription, give one strength of tablet, and teach the patient. Treat toxicity with "
         },
         {
-          "text": "folinic acid (leucovorin)",
+          "text": "folinic acid",
+          "bold": true,
+          "concept": "folinic-acid"
+        },
+        {
+          "text": " (leucovorin)",
           "bold": true
         },
         {
@@ -442,7 +479,14 @@
       "id": "b-rat-india-mtx",
       "content": [
         {
-          "text": "Methotrexate, hydroxychloroquine and sulfasalazine are on "
+          "text": "Methotrexate, "
+        },
+        {
+          "text": "hydroxychloroquine",
+          "concept": "hydroxychloroquine"
+        },
+        {
+          "text": " and sulfasalazine are on "
         },
         {
           "text": "India's National List of Essential Medicines",
@@ -502,7 +546,18 @@
           "cells": [
             "Sulfasalazine",
             "Build up to 2 to 3 g daily",
-            "Rash, nausea, neutropenia (early months), haemolysis in G6PD deficiency, reversible low sperm count, orange urine",
+            [
+              {
+                "text": "Rash, nausea, neutropenia (early months), haemolysis in "
+              },
+              {
+                "text": "G6PD deficiency",
+                "concept": "g6pd-deficiency"
+              },
+              {
+                "text": ", reversible low sperm count, orange urine"
+              }
+            ],
             "Compatible, with folic acid"
           ]
         },
@@ -511,7 +566,15 @@
           "cells": [
             "Hydroxychloroquine",
             "200 to 400 mg daily, at most 5 mg/kg of real weight",
-            "Retinopathy: baseline eye check, then yearly after 5 years; QT prolongation",
+            [
+              {
+                "text": "Retinopathy: baseline eye check, then yearly after 5 years; "
+              },
+              {
+                "text": "QT prolongation",
+                "concept": "corrected-qt"
+              }
+            ],
             "Compatible; continue"
           ]
         }
@@ -606,7 +669,14 @@
           "bold": true
         },
         {
-          "text": " (adrenal suppression)."
+          "text": " ("
+        },
+        {
+          "text": "adrenal suppression",
+          "concept": "glucocorticoid-induced-adrenal-insufficiency"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -658,7 +728,12 @@
           "text": ", or a "
         },
         {
-          "text": "JAK inhibitor only after weighing the risk factors",
+          "text": "JAK inhibitor",
+          "bold": true,
+          "concept": "jak-inhibitors"
+        },
+        {
+          "text": " only after weighing the risk factors",
           "bold": true
         },
         {
@@ -706,7 +781,14 @@
           "id": "i-pp-sero",
           "text": [
             {
-              "text": "RF or ACPA, especially at "
+              "text": "RF or "
+            },
+            {
+              "text": "ACPA",
+              "concept": "anti-ccp"
+            },
+            {
+              "text": ", especially at "
             },
             {
               "text": "high titre",
@@ -816,7 +898,14 @@
           "bold": true
         },
         {
-          "text": ". It prefers methotrexate over leflunomide and over biologic monotherapy at the start. For a patient with heart failure (NYHA III or IV) it prefers a "
+          "text": ". It prefers methotrexate over leflunomide and over biologic monotherapy at the start. For a patient with heart failure ("
+        },
+        {
+          "text": "NYHA",
+          "concept": "nyha-class"
+        },
+        {
+          "text": " III or IV) it prefers a "
         },
         {
           "text": "non-TNF",
@@ -1085,6 +1174,9 @@
       ],
       "teaches": [
         "b-rat-mtx-use"
+      ],
+      "concepts": [
+        "methotrexate"
       ]
     },
     {
@@ -1141,6 +1233,9 @@
       "teaches": [
         "b-rat-daily-trap",
         "b-rat-mtx-use"
+      ],
+      "concepts": [
+        "methotrexate"
       ]
     },
     {
@@ -1197,6 +1292,10 @@
       ],
       "teaches": [
         "b-rat-csdmards"
+      ],
+      "concepts": [
+        "leflunomide",
+        "sulfasalazine"
       ]
     },
     {
@@ -1254,6 +1353,10 @@
       ],
       "teaches": [
         "b-rat-csdmards"
+      ],
+      "concepts": [
+        "leflunomide",
+        "sulfasalazine"
       ]
     },
     {

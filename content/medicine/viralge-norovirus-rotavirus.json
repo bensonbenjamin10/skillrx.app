@@ -52,6 +52,38 @@
     "q-vge-kaplan",
     "q-vge-contra"
   ],
+  "concepts": [
+    {
+      "slug": "norovirus-control",
+      "name": "Norovirus: stopping spread",
+      "definition": [
+        {
+          "text": "Virus causing outbreaks of vomiting and watery diarrhoea. Wash hands with soap, as alcohol rubs work poorly; clean with chlorine bleach; ill staff stay off until 48 hours after the last symptom."
+        }
+      ],
+      "block": "b-vge-noro-control"
+    },
+    {
+      "slug": "rotavirus",
+      "name": "Rotavirus gastroenteritis",
+      "definition": [
+        {
+          "text": "Fever and vomiting, then profuse watery diarrhoea for 3 to 7 days with quick dehydration. The first infection, between 6 and 24 months, is the severe one; each later one is milder."
+        }
+      ],
+      "block": "b-vge-rota-clin"
+    },
+    {
+      "slug": "rotavirus-vaccine-intussusception",
+      "name": "Rotavirus vaccine and intussusception",
+      "definition": [
+        {
+          "text": "Rotavirus vaccines add about 1 to 6 cases of intussusception per 100,000 infants, mostly in the week after dose one. Do not give after a past intussusception or in SCID; prematurity is no bar."
+        }
+      ],
+      "block": "b-vge-intus"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -82,7 +114,16 @@
           "text": ", "
         },
         {
-          "text": "enteric adenovirus types 40 and 41",
+          "text": "enteric ",
+          "bold": true
+        },
+        {
+          "text": "adenovirus",
+          "bold": true,
+          "concept": "adenovirus"
+        },
+        {
+          "text": " types 40 and 41",
           "bold": true
         },
         {
@@ -186,7 +227,21 @@
           "bold": true
         },
         {
-          "text": " Fever with bloody diarrhoea points to an invasive bacterium (Shigella, Campylobacter, Salmonella, STEC) or amoebiasis; the approach is in the note on acute infectious diarrhoea."
+          "text": " Fever with bloody diarrhoea points to an invasive bacterium ("
+        },
+        {
+          "text": "Shigella",
+          "concept": "shigellosis"
+        },
+        {
+          "text": ", Campylobacter, Salmonella, "
+        },
+        {
+          "text": "STEC",
+          "concept": "stec"
+        },
+        {
+          "text": ") or amoebiasis; the approach is in the note on acute infectious diarrhoea."
         }
       ]
     },
@@ -528,7 +583,21 @@
           "bold": true
         },
         {
-          "text": ". Dehydration is common and quick, usually isotonic. A transient lactose intolerance may follow. Rarely there are seizures, and in children with immune deficiency (SCID) chronic infection."
+          "text": ". Dehydration is common and quick, usually isotonic. A transient "
+        },
+        {
+          "text": "lactose intolerance",
+          "concept": "lactose-intolerance"
+        },
+        {
+          "text": " may follow. Rarely there are seizures, and in children with immune deficiency ("
+        },
+        {
+          "text": "SCID",
+          "concept": "scid"
+        },
+        {
+          "text": ") chronic infection."
         }
       ]
     },
@@ -574,7 +643,14 @@
           "bold": true
         },
         {
-          "text": " Antimotility drugs are not given to young children. Probiotics did not help children in two large trials (2018), and nitazoxanide is not standard."
+          "text": " Antimotility drugs are not given to young children. "
+        },
+        {
+          "text": "Probiotics",
+          "concept": "probiotics"
+        },
+        {
+          "text": " did not help children in two large trials (2018), and nitazoxanide is not standard."
         }
       ]
     },
@@ -697,7 +773,14 @@
           "bold": true
         },
         {
-          "text": ". The reasons are many: enteropathy and other gut infections, high maternal antibody in breast milk, malnutrition, and interference from oral polio vaccine given at the same visit. Even so, the absolute number of children saved is largest where efficacy is lowest, because the disease is commonest there."
+          "text": ". The reasons are many: enteropathy and other gut infections, high maternal antibody in breast milk, malnutrition, and interference from "
+        },
+        {
+          "text": "oral polio vaccine",
+          "concept": "oral-polio-vaccine"
+        },
+        {
+          "text": " given at the same visit. Even so, the absolute number of children saved is largest where efficacy is lowest, because the disease is commonest there."
         }
       ]
     },
@@ -766,7 +849,12 @@
           "text": "India introduced rotavirus vaccine in the "
         },
         {
-          "text": "Universal Immunization Programme in March 2016",
+          "text": "Universal Immunization Programme",
+          "bold": true,
+          "concept": "universal-immunization-programme"
+        },
+        {
+          "text": " in March 2016",
           "bold": true
         },
         {
@@ -1096,6 +1184,9 @@
       ],
       "teaches": [
         "b-vge-noro-control"
+      ],
+      "concepts": [
+        "norovirus-control"
       ]
     },
     {
@@ -1202,6 +1293,9 @@
       ],
       "teaches": [
         "b-vge-rota-clin"
+      ],
+      "concepts": [
+        "rotavirus"
       ]
     },
     {
@@ -1315,6 +1409,9 @@
       ],
       "teaches": [
         "b-vge-intus"
+      ],
+      "concepts": [
+        "rotavirus-vaccine-intussusception"
       ]
     }
   ],

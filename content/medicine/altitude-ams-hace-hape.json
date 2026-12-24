@@ -52,6 +52,38 @@
     "q-alt-prevent",
     "q-alt-hape"
   ],
+  "concepts": [
+    {
+      "slug": "acute-mountain-sickness",
+      "name": "Acute mountain sickness",
+      "definition": [
+        {
+          "text": "Altitude illness after a recent gain in height: headache with other symptoms, Lake Louise score 3 or more. Truncal ataxia, confusion or drowsiness means it has reached the brain (HACE)."
+        }
+      ],
+      "block": "b-alt-lls-text"
+    },
+    {
+      "slug": "high-altitude-pulmonary-oedema",
+      "name": "High-altitude pulmonary oedema (HAPE)",
+      "definition": [
+        {
+          "text": "Non-cardiogenic lung oedema at altitude. Oxygen to SpO2 above 90% first, then descend 300 to 1,000 m. Nifedipine MR 30 mg 12-hourly if neither is possible. Diuretics are not useful."
+        }
+      ],
+      "block": "b-alt-hape-rx"
+    },
+    {
+      "slug": "high-altitude-cerebral-oedema",
+      "name": "High-altitude cerebral oedema (HACE)",
+      "definition": [
+        {
+          "text": "Severe altitude illness of the brain, usually after acute mountain sickness. Descend now; dexamethasone 8 mg then 4 mg 6-hourly; oxygen; portable hyperbaric bag if descent is delayed."
+        }
+      ],
+      "block": "b-alt-rx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -591,7 +623,14 @@
                 "bold": true
               },
               {
-                "text": " from the day before; tadalafil 10 mg twice daily is an alternative"
+                "text": " from the day before; "
+              },
+              {
+                "text": "tadalafil",
+                "concept": "pde5-inhibitors"
+              },
+              {
+                "text": " 10 mg twice daily is an alternative"
               }
             ]
           ]
@@ -732,7 +771,21 @@
           "bold": true
         },
         {
-          "text": ". People with poorly controlled heart failure, pulmonary hypertension, sickle cell disease or recent stroke need specialist advice before going."
+          "text": ". People with poorly controlled heart failure, "
+        },
+        {
+          "text": "pulmonary hypertension",
+          "concept": "pulmonary-hypertension"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "sickle cell disease",
+          "concept": "sickle-cell-disease"
+        },
+        {
+          "text": " or recent stroke need specialist advice before going."
         }
       ]
     },
@@ -887,6 +940,9 @@
       "teaches": [
         "b-alt-risk",
         "b-alt-rx"
+      ],
+      "concepts": [
+        "high-altitude-cerebral-oedema"
       ]
     },
     {
@@ -944,6 +1000,10 @@
       "teaches": [
         "b-alt-lls-text",
         "b-alt-rx"
+      ],
+      "concepts": [
+        "acute-mountain-sickness",
+        "high-altitude-cerebral-oedema"
       ]
     },
     {
@@ -1000,6 +1060,9 @@
       "teaches": [
         "b-alt-hape-text",
         "b-alt-hape-rx"
+      ],
+      "concepts": [
+        "high-altitude-pulmonary-oedema"
       ]
     },
     {

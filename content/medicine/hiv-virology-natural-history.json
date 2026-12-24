@@ -52,6 +52,38 @@
     "q-hivn-risk",
     "q-hivn-ahd"
   ],
+  "concepts": [
+    {
+      "slug": "acute-hiv-infection",
+      "name": "Acute HIV infection",
+      "definition": [
+        {
+          "text": "Glandular fever-like illness 2 to 4 weeks after exposure: fever, sore throat, nodes, trunk rash, mouth or genital ulcers. Viral load is at its highest and the patient is most infectious."
+        }
+      ],
+      "block": "b-hivn-acute"
+    },
+    {
+      "slug": "advanced-hiv-disease",
+      "name": "Advanced HIV disease",
+      "definition": [
+        {
+          "text": "WHO: CD4 count below 200 cells/µL or a stage 3 or 4 event from age 5, and every child under 5 with HIV. Most deaths are from TB, cryptococcal meningitis and severe bacterial infection."
+        }
+      ],
+      "block": "b-hivn-ahd"
+    },
+    {
+      "slug": "cd4-count",
+      "name": "CD4 count",
+      "definition": [
+        {
+          "text": "Measures how much immunity is left and predicts which infections to expect. Normal is about 500 to 1,500 cells/µL; below 200, or a CD4 percentage below 14%, is AIDS by the US CDC definition."
+        }
+      ],
+      "block": "b-hivn-cd4"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -220,7 +252,14 @@
             ],
             [
               {
-                "text": "NRTIs (tenofovir, lamivudine, emtricitabine, abacavir, zidovudine) and NNRTIs (efavirenz, nevirapine, rilpivirine, doravirine)"
+                "text": "NRTIs ("
+              },
+              {
+                "text": "tenofovir",
+                "concept": "tenofovir"
+              },
+              {
+                "text": ", lamivudine, emtricitabine, abacavir, zidovudine) and NNRTIs (efavirenz, nevirapine, rilpivirine, doravirine)"
               }
             ]
           ]
@@ -244,7 +283,14 @@
                 "bold": true
               },
               {
-                "text": " (dolutegravir, bictegravir, raltegravir, cabotegravir)"
+                "text": " ("
+              },
+              {
+                "text": "dolutegravir",
+                "concept": "dolutegravir"
+              },
+              {
+                "text": ", bictegravir, raltegravir, cabotegravir)"
               }
             ]
           ]
@@ -635,7 +681,8 @@
         },
         {
           "text": "glandular fever",
-          "bold": true
+          "bold": true,
+          "concept": "infectious-mononucleosis"
         },
         {
           "text": ": fever, sore throat, generalised lymph nodes, a "
@@ -669,7 +716,14 @@
           "bold": true
         },
         {
-          "text": ": an older antibody-only test can be negative. A young adult with a mono-like illness, a recent risk and a negative Monospot needs a test that sees the virus: a "
+          "text": ": an older antibody-only test can be negative. A young adult with a mono-like illness, a recent risk and a negative "
+        },
+        {
+          "text": "Monospot",
+          "concept": "monospot-test"
+        },
+        {
+          "text": " needs a test that sees the virus: a "
         },
         {
           "text": "fourth-generation antigen-antibody test",
@@ -789,7 +843,11 @@
           "id": "i-other",
           "text": [
             {
-              "text": "Unexplained weight loss, chronic diarrhoea, generalised lymph nodes, seborrhoeic dermatitis, recurrent pneumonia, low platelets."
+              "text": "Unexplained weight loss",
+              "concept": "unintended-weight-loss"
+            },
+            {
+              "text": ", chronic diarrhoea, generalised lymph nodes, seborrhoeic dermatitis, recurrent pneumonia, low platelets."
             }
           ]
         }
@@ -966,7 +1024,8 @@
               },
               {
                 "text": "oral hairy leukoplakia",
-                "bold": true
+                "bold": true,
+                "concept": "oral-hairy-leukoplakia"
               },
               {
                 "text": ", "
@@ -1005,7 +1064,21 @@
                 "bold": true
               },
               {
-                "text": ", oesophageal candidiasis, cryptococcal meningitis, cerebral toxoplasmosis, CMV retinitis, Kaposi sarcoma, lymphoma, HIV encephalopathy, PML, invasive cervical cancer"
+                "text": ", "
+              },
+              {
+                "text": "oesophageal candidiasis",
+                "concept": "oesophageal-candidiasis"
+              },
+              {
+                "text": ", cryptococcal meningitis, "
+              },
+              {
+                "text": "cerebral toxoplasmosis",
+                "concept": "toxoplasma-encephalitis"
+              },
+              {
+                "text": ", CMV retinitis, Kaposi sarcoma, lymphoma, HIV encephalopathy, PML, invasive cervical cancer"
               }
             ]
           ]
@@ -1601,6 +1674,9 @@
       "teaches": [
         "b-hivn-acute",
         "b-hivn-window-trap"
+      ],
+      "concepts": [
+        "acute-hiv-infection"
       ]
     },
     {
@@ -1769,6 +1845,9 @@
       "teaches": [
         "b-hivn-ahd",
         "b-hivn-ahd-pearl"
+      ],
+      "concepts": [
+        "advanced-hiv-disease"
       ]
     }
   ],

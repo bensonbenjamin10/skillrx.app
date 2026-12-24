@@ -54,6 +54,28 @@
     "q-aorta-class",
     "q-aorta-bp"
   ],
+  "concepts": [
+    {
+      "slug": "abdominal-aortic-aneurysm",
+      "name": "Aortic aneurysm",
+      "definition": [
+        {
+          "text": "Aorta widened to at least 1.5 times normal; 3.0 cm or more in the abdomen. Repair an abdominal aneurysm at 5.5 cm in men or 5.0 cm in women, or if it is painful, tender or growing fast."
+        }
+      ],
+      "block": "b-aorta-thresholds"
+    },
+    {
+      "slug": "aortic-dissection",
+      "name": "Aortic dissection",
+      "definition": [
+        {
+          "text": "Intimal tear that lets blood split the aortic wall. Stanford type A involves the ascending aorta: emergency surgery. Type B spares it: medical therapy, with TEVAR if complicated."
+        }
+      ],
+      "block": "b-aorta-class"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +145,22 @@
         {
           "id": "r-aortitis",
           "cells": [
-            "Aortitis: Takayasu, giant cell arteritis, IgG4-related disease",
+            [
+              {
+                "text": "Aortitis: Takayasu, "
+              },
+              {
+                "text": "giant cell arteritis",
+                "concept": "giant-cell-arteritis"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "IgG4-related disease",
+                "concept": "igg4-related-disease"
+              }
+            ],
             "Arch and its branches (Takayasu), thoracic aorta (GCA)",
             "Raised ESR or CRP, absent arm pulses, arm claudication"
           ]
@@ -174,7 +211,14 @@
           "bold": true
         },
         {
-          "text": " and are found on an ultrasound or CT done for something else. An AAA may be felt as a pulsatile, expansile mass above the umbilicus; a thoracic aneurysm can press on nearby structures: hoarseness (left recurrent laryngeal nerve), dysphagia, stridor, cough or SVC obstruction. Ascending aneurysms stretch the annulus and cause aortic regurgitation. A "
+          "text": " and are found on an ultrasound or CT done for something else. An AAA may be felt as a pulsatile, expansile mass above the umbilicus; a thoracic aneurysm can press on nearby structures: hoarseness (left recurrent laryngeal nerve), dysphagia, stridor, cough or "
+        },
+        {
+          "text": "SVC obstruction",
+          "concept": "svc-obstruction"
+        },
+        {
+          "text": ". Ascending aneurysms stretch the annulus and cause aortic regurgitation. A "
         },
         {
           "text": "ruptured AAA",
@@ -333,7 +377,14 @@
           "bold": true
         },
         {
-          "text": " (it slows growth), control blood pressure, give a statin and an antiplatelet for coexisting atherosclerosis. Beta-blockers and losartan reduce root growth in Marfan syndrome. Avoid fluoroquinolones where an alternative exists (ACC/AHA 2022), since they have been linked to aneurysm and dissection. Heavy isometric lifting is discouraged."
+          "text": " (it slows growth), control blood pressure, give a statin and an antiplatelet for coexisting atherosclerosis. Beta-blockers and losartan reduce root growth in "
+        },
+        {
+          "text": "Marfan syndrome",
+          "concept": "marfan-syndrome"
+        },
+        {
+          "text": ". Avoid fluoroquinolones where an alternative exists (ACC/AHA 2022), since they have been linked to aneurysm and dissection. Heavy isometric lifting is discouraged."
         }
       ]
     },
@@ -380,7 +431,8 @@
         },
         {
           "text": "permissive hypotension",
-          "bold": true
+          "bold": true,
+          "concept": "permissive-hypotension"
         },
         {
           "text": " on the way (enough pressure for consciousness, often a systolic around 70 to 90 mmHg)."
@@ -453,7 +505,21 @@
           "bold": true
         },
         {
-          "text": ", present in most patients. Add heritable aortic disease (Marfan, Loeys-Dietz, vascular Ehlers-Danlos), bicuspid valve, coarctation, Turner syndrome, an existing aneurysm, aortitis, "
+          "text": ", present in most patients. Add heritable aortic disease (Marfan, Loeys-Dietz, "
+        },
+        {
+          "text": "vascular Ehlers-Danlos",
+          "concept": "vascular-ehlers-danlos"
+        },
+        {
+          "text": "), bicuspid valve, coarctation, "
+        },
+        {
+          "text": "Turner syndrome",
+          "concept": "turner-syndrome"
+        },
+        {
+          "text": ", an existing aneurysm, aortitis, "
         },
         {
           "text": "cocaine or amphetamine",
@@ -653,7 +719,12 @@
         {
           "id": "r-toe",
           "cells": [
-            "Transoesophageal echo",
+            [
+              {
+                "text": "Transoesophageal echo",
+                "concept": "transoesophageal-echo"
+              }
+            ],
             "In the unstable patient, in theatre; very sensitive for type A",
             "Needs sedation; blind spot in the distal ascending aorta and arch"
           ]
@@ -1398,6 +1469,9 @@
       ],
       "teaches": [
         "b-aorta-thresholds"
+      ],
+      "concepts": [
+        "abdominal-aortic-aneurysm"
       ]
     },
     {
@@ -1515,6 +1589,9 @@
       ],
       "teaches": [
         "b-aorta-class"
+      ],
+      "concepts": [
+        "aortic-dissection"
       ]
     },
     {

@@ -52,6 +52,48 @@
     "q-gbs-csf",
     "q-gbs-steroid"
   ],
+  "concepts": [
+    {
+      "slug": "guillain-barre-syndrome",
+      "name": "Guillain-Barré syndrome",
+      "definition": [
+        {
+          "text": "Rapidly progressive, fairly symmetric weakness of legs then arms with reduced or absent reflexes, worst within 4 weeks. A fifth to a quarter need a ventilator; autonomic involvement can kill."
+        }
+      ],
+      "block": "b-gbs-clinical"
+    },
+    {
+      "slug": "miller-fisher-syndrome",
+      "name": "Miller Fisher syndrome",
+      "definition": [
+        {
+          "text": "Variant of Guillain-Barré syndrome: ophthalmoplegia, ataxia and areflexia with little limb weakness. Anti-GQ1b antibodies are present in about 90%."
+        }
+      ],
+      "block": "b-gbs-variants"
+    },
+    {
+      "slug": "cidp",
+      "name": "CIDP",
+      "definition": [
+        {
+          "text": "Chronic inflammatory demyelinating polyradiculoneuropathy: proximal and distal weakness, sensory loss and lost reflexes that progress or relapse over at least 8 weeks."
+        }
+      ],
+      "block": "b-gbs-cidp"
+    },
+    {
+      "slug": "multifocal-motor-neuropathy",
+      "name": "Multifocal motor neuropathy",
+      "definition": [
+        {
+          "text": "Slow, asymmetric, pure motor weakness of hands and arms with conduction block and no sensory loss, mistaken for motor neuron disease. Responds to IVIg; steroids can make it worse."
+        }
+      ],
+      "block": "b-gbs-mmn"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -79,7 +121,21 @@
           "bold": true
         },
         {
-          "text": "; others are cytomegalovirus, Epstein-Barr virus, Mycoplasma pneumoniae, hepatitis E, influenza and Zika."
+          "text": "; others are cytomegalovirus, Epstein-Barr virus, "
+        },
+        {
+          "text": "Mycoplasma pneumoniae",
+          "concept": "mycoplasma-pneumoniae"
+        },
+        {
+          "text": ", hepatitis E, influenza and "
+        },
+        {
+          "text": "Zika",
+          "concept": "zika"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -239,7 +295,16 @@
           "text": ", with 12 deaths, linked mainly to C. jejuni (norovirus was also found); contaminated water and poultry were suspected but no single source was proved. After the ChAdOx1 (Covishield) vaccine, a Kerala series described GBS with marked bilateral facial weakness; the absolute risk was small and did not change vaccine policy. In children under 15, "
         },
         {
-          "text": "any acute flaccid paralysis is reported",
+          "text": "any ",
+          "bold": true
+        },
+        {
+          "text": "acute flaccid paralysis",
+          "bold": true,
+          "concept": "acute-flaccid-paralysis"
+        },
+        {
+          "text": " is reported",
           "bold": true
         },
         {
@@ -483,8 +548,27 @@
           "id": "r-m-cord",
           "cells": [
             "Spinal cord",
-            "Compression, transverse myelitis, anterior spinal artery infarct",
-            "Sensory level, early sphincter loss; reflexes may be absent in spinal shock"
+            [
+              {
+                "text": "Compression, transverse myelitis, "
+              },
+              {
+                "text": "anterior spinal artery",
+                "concept": "spinal-cord-infarction"
+              },
+              {
+                "text": " infarct"
+              }
+            ],
+            [
+              {
+                "text": "Sensory level, early sphincter loss; reflexes may be absent in "
+              },
+              {
+                "text": "spinal shock",
+                "concept": "spinal-shock"
+              }
+            ]
           ]
         },
         {
@@ -499,7 +583,15 @@
           "id": "r-m-nerve",
           "cells": [
             "Nerve",
-            "Diphtheria, porphyria, arsenic, vasculitis, critical illness neuropathy",
+            [
+              {
+                "text": "Diphtheria, porphyria, arsenic, vasculitis, "
+              },
+              {
+                "text": "critical illness neuropathy",
+                "concept": "critical-illness-polyneuropathy"
+              }
+            ],
             "Palatal palsy first (diphtheria); abdominal pain and psychiatric features (porphyria); Mees lines (arsenic)"
           ]
         },
@@ -822,7 +914,7 @@
       ],
       "sources": [
         "Islam et al., Small volume plasma exchange for GBS in resource poor settings, Pilot Feasibility Stud 2017",
-          "Bihariesingh-Sanchit et al., Plasma exchange in low- and lower-middle-income countries, J Glob Health 2025;15:04214",
+        "Bihariesingh-Sanchit et al., Plasma exchange in low- and lower-middle-income countries, J Glob Health 2025;15:04214",
         "Small volume plasma exchange in Guillain-Barré syndrome: experience in 25 patients, Indian series, 1990 (IMSEAR)",
         "Ayushman Bharat PM-JAY health benefit packages"
       ]
@@ -1100,7 +1192,16 @@
           "text": "CIDP is over-diagnosed, and many patients get years of IVIg they do not need. The usual errors are "
         },
         {
-          "text": "reading mild slowing in an axonal or diabetic neuropathy as demyelination",
+          "text": "reading mild slowing in an axonal or ",
+          "bold": true
+        },
+        {
+          "text": "diabetic neuropathy",
+          "bold": true,
+          "concept": "diabetic-neuropathy"
+        },
+        {
+          "text": " as demyelination",
           "bold": true
         },
         {
@@ -1111,7 +1212,14 @@
           "bold": true
         },
         {
-          "text": ", hereditary neuropathy (Charcot-Marie-Tooth) and diabetes, and measure the response to treatment objectively."
+          "text": ", hereditary neuropathy ("
+        },
+        {
+          "text": "Charcot-Marie-Tooth",
+          "concept": "charcot-marie-tooth-disease"
+        },
+        {
+          "text": ") and diabetes, and measure the response to treatment objectively."
         }
       ]
     },
@@ -1507,6 +1615,9 @@
       ],
       "teaches": [
         "b-gbs-variants"
+      ],
+      "concepts": [
+        "miller-fisher-syndrome"
       ]
     },
     {
@@ -1901,6 +2012,9 @@
       "teaches": [
         "b-gbs-cidp",
         "b-gbs-cidp-tx"
+      ],
+      "concepts": [
+        "cidp"
       ]
     },
     {
@@ -1958,6 +2072,9 @@
       ],
       "teaches": [
         "b-gbs-mmn"
+      ],
+      "concepts": [
+        "multifocal-motor-neuropathy"
       ]
     }
   ],

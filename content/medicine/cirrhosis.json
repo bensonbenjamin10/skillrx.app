@@ -52,6 +52,58 @@
     "q-cir-childpugh",
     "q-cir-nsbb"
   ],
+  "concepts": [
+    {
+      "slug": "cirrhosis",
+      "name": "Cirrhosis",
+      "definition": [
+        {
+          "text": "End stage of many chronic liver diseases: diffuse fibrosis with regenerative nodules. It causes portal hypertension and liver failure, and most complications come from one or both."
+        }
+      ],
+      "block": "b-cir-definition"
+    },
+    {
+      "slug": "decompensated-cirrhosis",
+      "name": "Decompensated cirrhosis",
+      "definition": [
+        {
+          "text": "Cirrhosis with clinically evident ascites, variceal bleeding or overt hepatic encephalopathy. Median survival falls from more than 12 years when compensated to about 2 years."
+        }
+      ],
+      "block": "b-cir-stages"
+    },
+    {
+      "slug": "child-pugh",
+      "name": "Child-Pugh score",
+      "definition": [
+        {
+          "text": "Grades cirrhosis from bilirubin, albumin, INR, ascites and encephalopathy, 1 to 3 points each. Class A is 5 to 6 points, B is 7 to 9 and C is 10 to 15."
+        }
+      ],
+      "block": "b-cir-cp"
+    },
+    {
+      "slug": "meld",
+      "name": "MELD score",
+      "definition": [
+        {
+          "text": "Predicts death within 90 days in chronic liver disease from bilirubin, INR and creatinine; MELD-Na adds sodium. Refer to a transplant centre at about 15, or at a first decompensation."
+        }
+      ],
+      "block": "b-cir-meld"
+    },
+    {
+      "slug": "portal-hypertension",
+      "name": "Portal hypertension",
+      "definition": [
+        {
+          "text": "Hepatic venous pressure gradient above 5 mmHg (normal 1 to 5). At 10 or more it is clinically significant: varices form and decompensation risk rises. At 12 or more varices can bleed."
+        }
+      ],
+      "block": "b-cir-hvpg"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -213,7 +265,18 @@
           "cells": [
             "Cryptogenic",
             "No cause found",
-            "Many are burnt-out MASH, where the fat has gone by the time of cirrhosis"
+            [
+              {
+                "text": "Many are burnt-out "
+              },
+              {
+                "text": "MASH",
+                "concept": "mash"
+              },
+              {
+                "text": ", where the fat has gone by the time of cirrhosis"
+              }
+            ]
           ]
         }
       ]
@@ -308,7 +371,14 @@
           "bold": true
         },
         {
-          "text": " A Coombs-negative haemolytic anaemia, a low alkaline phosphatase for the bilirubin and Kayser-Fleischer rings on slit-lamp examination are the clues. Ceruloplasmin is the first test; it is treatable, and the family needs screening."
+          "text": " A Coombs-negative haemolytic anaemia, a low alkaline phosphatase for the bilirubin and Kayser-Fleischer rings on slit-lamp examination are the clues. "
+        },
+        {
+          "text": "Ceruloplasmin",
+          "concept": "ceruloplasmin"
+        },
+        {
+          "text": " is the first test; it is treatable, and the family needs screening."
         }
       ]
     },
@@ -318,7 +388,14 @@
       "title": "Where people go wrong: a normal ALT is not a normal liver",
       "content": [
         {
-          "text": "In MASLD and in burnt-out cirrhosis of any cause, the ALT is often normal or only a little raised. Enzymes measure ongoing injury, not how much scar there is. A diabetic with a normal ALT can have cirrhosis; fibrosis is staged with platelets, FIB-4 and elastography, not with the ALT."
+          "text": "In MASLD and in burnt-out cirrhosis of any cause, the ALT is often normal or only a little raised. Enzymes measure ongoing injury, not how much scar there is. A diabetic with a normal ALT can have cirrhosis; fibrosis is staged with platelets, "
+        },
+        {
+          "text": "FIB-4",
+          "concept": "fib-4"
+        },
+        {
+          "text": " and elastography, not with the ALT."
         }
       ]
     },
@@ -721,8 +798,13 @@
           "text": "; above 2.67 makes it likely; between the two needs a second test. The second test is usually "
         },
         {
-          "text": "vibration-controlled transient elastography",
+          "text": "vibration-controlled ",
           "bold": true
+        },
+        {
+          "text": "transient elastography",
+          "bold": true,
+          "concept": "liver-elastography"
         },
         {
           "text": " (VCTE, FibroScan), which measures "
@@ -849,7 +931,14 @@
           "bold": true
         },
         {
-          "text": ", the level at which varices form and the risk of decompensation rises; 12 or more is the threshold for variceal bleeding. Few centres measure HVPG, which is why Baveno VIII lets stiffness, spleen stiffness and platelets stand in for it. Results between the rule-out and rule-in cut-offs are a grey zone, reassessed after 12 months."
+          "text": ", the level at which varices form and the risk of decompensation rises; 12 or more is the threshold for "
+        },
+        {
+          "text": "variceal bleeding",
+          "concept": "variceal-bleeding"
+        },
+        {
+          "text": ". Few centres measure HVPG, which is why Baveno VIII lets stiffness, spleen stiffness and platelets stand in for it. Results between the rule-out and rule-in cut-offs are a grey zone, reassessed after 12 months."
         }
       ]
     },
@@ -884,8 +973,13 @@
           "text": ". Decompensation is the first appearance of "
         },
         {
-          "text": "clinically evident ascites, variceal bleeding or overt (grade 2 or more) hepatic encephalopathy",
+          "text": "clinically evident ascites, variceal bleeding or overt (grade 2 or more) ",
           "bold": true
+        },
+        {
+          "text": "hepatic encephalopathy",
+          "bold": true,
+          "concept": "hepatic-encephalopathy"
         },
         {
           "text": " (jaundice in some definitions). Median survival is "
@@ -939,14 +1033,28 @@
           "bold": true
         },
         {
-          "text": ": stop alcohol completely; suppress HBV with tenofovir or entecavir; cure HCV with direct-acting antivirals; lose weight and control diabetes in MASLD; immunosuppress autoimmune hepatitis; chelate copper in Wilson disease; venesect in haemochromatosis. Then "
+          "text": ": stop alcohol completely; suppress HBV with tenofovir or entecavir; cure HCV with direct-acting antivirals; lose weight and control diabetes in MASLD; immunosuppress "
+        },
+        {
+          "text": "autoimmune hepatitis",
+          "concept": "autoimmune-hepatitis"
+        },
+        {
+          "text": "; chelate copper in Wilson disease; venesect in haemochromatosis. Then "
         },
         {
           "text": "protect the liver",
           "bold": true
         },
         {
-          "text": ": vaccinate against hepatitis A and B if not immune, avoid NSAIDs and unneeded sedatives, keep up protein intake (malnutrition and sarcopenia are common and predict death), and screen for portal hypertension and for liver cancer."
+          "text": ": vaccinate against hepatitis A and B if not immune, avoid NSAIDs and unneeded sedatives, keep up protein intake (malnutrition and "
+        },
+        {
+          "text": "sarcopenia",
+          "concept": "sarcopenia"
+        },
+        {
+          "text": " are common and predict death), and screen for portal hypertension and for liver cancer."
         }
       ]
     },
@@ -1483,6 +1591,9 @@
           "title": "Recap",
           "body": "This man: 2 + 2 + 1 + 2 + 1 = 8, class B. Creatinine is MELD, not Child-Pugh."
         }
+      ],
+      "concepts": [
+        "child-pugh"
       ]
     },
     {
@@ -1626,6 +1737,9 @@
       ],
       "teaches": [
         "b-cir-stages"
+      ],
+      "concepts": [
+        "decompensated-cirrhosis"
       ]
     },
     {

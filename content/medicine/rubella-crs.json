@@ -49,6 +49,38 @@
     "q-rub-nodes",
     "q-rub-risk"
   ],
+  "concepts": [
+    {
+      "slug": "rubella",
+      "name": "Rubella",
+      "definition": [
+        {
+          "text": "Mild viral illness, subclinical in up to half: tender nodes behind the ears and at the back of the neck, then a pink rash that spreads down from the face and is gone in about 3 days."
+        }
+      ],
+      "block": "b-rub-clinical"
+    },
+    {
+      "slug": "congenital-rubella-syndrome",
+      "name": "Congenital rubella syndrome",
+      "definition": [
+        {
+          "text": "Fetal damage from maternal rubella: up to 90% of pregnancies infected in the first 12 weeks, about 1 in 5 at 13 to 16 weeks (mainly deafness), rare after 20 weeks."
+        }
+      ],
+      "block": "b-rub-risk"
+    },
+    {
+      "slug": "igg-avidity",
+      "name": "IgG avidity",
+      "definition": [
+        {
+          "text": "Dates an infection when IgM is positive. Low avidity means recent primary infection (within about 3 months); high avidity points to past infection or reinfection. Used for rubella in pregnancy."
+        }
+      ],
+      "block": "b-rub-serology"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +112,14 @@
           "bold": true
         },
         {
-          "text": ". It spreads by respiratory droplets, less readily than measles. The incubation period is "
+          "text": ". It spreads by respiratory droplets, less readily than "
+        },
+        {
+          "text": "measles",
+          "concept": "measles"
+        },
+        {
+          "text": ". The incubation period is "
         },
         {
           "text": "14 to 21 days",
@@ -249,7 +288,8 @@
             [
               {
                 "text": "Koplik spots",
-                "bold": true
+                "bold": true,
+                "concept": "koplik-spots"
               }
             ]
           ]
@@ -615,7 +655,21 @@
           "bold": true
         },
         {
-          "text": " come with parvovirus B19, EBV, CMV and rheumatoid factor, and IgM can persist for months after a true infection or a vaccine. Confirm with "
+          "text": " come with "
+        },
+        {
+          "text": "parvovirus B19",
+          "concept": "parvovirus-b19"
+        },
+        {
+          "text": ", EBV, CMV and "
+        },
+        {
+          "text": "rheumatoid factor",
+          "concept": "rheumatoid-factor"
+        },
+        {
+          "text": ", and IgM can persist for months after a true infection or a vaccine. Confirm with "
         },
         {
           "text": "IgG avidity",
@@ -1224,6 +1278,9 @@
       "teaches": [
         "b-rub-clinical",
         "b-rub-joints"
+      ],
+      "concepts": [
+        "rubella"
       ]
     },
     {
@@ -1277,6 +1334,9 @@
       ],
       "teaches": [
         "b-rub-risk"
+      ],
+      "concepts": [
+        "congenital-rubella-syndrome"
       ]
     },
     {
@@ -1385,6 +1445,9 @@
       "teaches": [
         "b-rub-serology",
         "b-rub-igm-trap"
+      ],
+      "concepts": [
+        "igg-avidity"
       ]
     },
     {

@@ -52,6 +52,28 @@
     "q-lpd-cardinal",
     "q-lpd-pbmb"
   ],
+  "concepts": [
+    {
+      "slug": "leprosy",
+      "name": "Leprosy",
+      "definition": [
+        {
+          "text": "Chronic Mycobacterium leprae infection of skin and nerves. One cardinal sign is enough: a pale or reddish patch without feeling, a thick nerve with sensory loss or weakness, or bacilli on skin smear."
+        }
+      ],
+      "block": "b-lpd-cardinal"
+    },
+    {
+      "slug": "lepromatous-leprosy",
+      "name": "Lepromatous leprosy",
+      "definition": [
+        {
+          "text": "The weak-immunity end of the spectrum: bacilli multiply freely inside macrophages, giving many lesions, huge bacillary loads and slow, symmetric nerve damage."
+        }
+      ],
+      "block": "b-lpd-immunity"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -108,11 +130,27 @@
       "id": "b-lpd-rif-pearl",
       "content": [
         {
-          "text": "A single monthly dose of rifampicin kills more than 99.9% of the living bacilli.",
+          "text": "A single monthly dose of ",
           "bold": true
         },
         {
-          "text": " A patient who has started multidrug therapy is no longer a source of infection, so there is no reason to isolate them, keep them from school or work, or separate their utensils."
+          "text": "rifampicin",
+          "bold": true,
+          "concept": "rifampicin-enzyme-induction"
+        },
+        {
+          "text": " kills more than 99.9% of the living bacilli.",
+          "bold": true
+        },
+        {
+          "text": " A patient who has started "
+        },
+        {
+          "text": "multidrug therapy",
+          "concept": "leprosy-mdt"
+        },
+        {
+          "text": " is no longer a source of infection, so there is no reason to isolate them, keep them from school or work, or separate their utensils."
         }
       ]
     },
@@ -203,7 +241,14 @@
           "bold": true
         },
         {
-          "text": " end. The Ridley-Jopling scale places patients on five points: TT, BT, BB, BL and LL. Borderline patients sit in between and are immunologically unstable: untreated, they drift towards LL (downgrading); with treatment, a rise in immunity can flare their lesions (a type 1 reaction)."
+          "text": " end. The Ridley-Jopling scale places patients on five points: TT, BT, BB, BL and LL. Borderline patients sit in between and are immunologically unstable: untreated, they drift towards LL (downgrading); with treatment, a rise in immunity can flare their lesions (a "
+        },
+        {
+          "text": "type 1 reaction",
+          "concept": "type-1-lepra-reaction"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -340,7 +385,8 @@
         },
         {
           "text": "Pure neural leprosy",
-          "bold": true
+          "bold": true,
+          "concept": "pure-neural-leprosy"
         },
         {
           "text": " has thick nerves and sensory or motor loss with no skin patch; it is common in India (taught in the note on leprosy, vasculitic and infective neuropathies). "
@@ -429,7 +475,14 @@
           "bold": true
         },
         {
-          "text": " (madarosis), the leonine face, a collapsed nasal bridge from septal destruction, gynaecomastia and testicular atrophy, and ichthyosis of the legs."
+          "text": " (madarosis), the leonine face, a collapsed nasal bridge from septal destruction, "
+        },
+        {
+          "text": "gynaecomastia",
+          "concept": "gynaecomastia"
+        },
+        {
+          "text": " and testicular atrophy, and ichthyosis of the legs."
         }
       ]
     },
@@ -1346,6 +1399,9 @@
       "teaches": [
         "b-lpd-cardinal",
         "b-lpd-cardinal-note"
+      ],
+      "concepts": [
+        "leprosy"
       ]
     },
     {

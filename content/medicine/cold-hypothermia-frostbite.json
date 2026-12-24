@@ -55,6 +55,28 @@
     "q-cold-stage",
     "q-cold-fb-rewarm"
   ],
+  "concepts": [
+    {
+      "slug": "hypothermia",
+      "name": "Hypothermia",
+      "definition": [
+        {
+          "text": "Accidental hypothermia is a core below 35°C. Below about 32°C: confusion, bradycardia, slow atrial fibrillation. Below about 28°C: coma, VF on rough handling, fixed pupils that can still recover."
+        }
+      ],
+      "block": "b-cold-physiology"
+    },
+    {
+      "slug": "frostbite",
+      "name": "Frostbite",
+      "definition": [
+        {
+          "text": "Frozen tissue. Rewarm rapidly in circulating water at 37 to 39°C for about 30 minutes, with strong analgesia, but not if it may refreeze. Never rub it with snow. Give tetanus prophylaxis."
+        }
+      ],
+      "block": "b-cold-fb-treat"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -118,7 +140,25 @@
           "cells": [
             "Impaired heat production",
             "Low metabolic rate",
-            "**Hypothyroidism**, hypopituitarism, adrenal insufficiency, **hypoglycaemia**, malnutrition, old age"
+            [
+              {
+                "text": "**Hypothyroidism**, "
+              },
+              {
+                "text": "hypopituitarism",
+                "concept": "hypopituitarism"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "adrenal insufficiency",
+                "concept": "adrenal-insufficiency"
+              },
+              {
+                "text": ", **hypoglycaemia**, malnutrition, old age"
+              }
+            ]
           ]
         },
         {
@@ -126,7 +166,18 @@
           "cells": [
             "Impaired thermoregulation",
             "Faulty set point or effector",
-            "Stroke, spinal cord injury above T1, Wernicke encephalopathy, Parkinson disease, antipsychotics"
+            [
+              {
+                "text": "Stroke, spinal cord injury above T1, "
+              },
+              {
+                "text": "Wernicke encephalopathy",
+                "concept": "wernicke-encephalopathy"
+              },
+              {
+                "text": ", Parkinson disease, antipsychotics"
+              }
+            ]
           ]
         },
         {
@@ -394,14 +445,25 @@
       "title": "Where people go wrong: reading the cold ECG as an infarct",
       "content": [
         {
-          "text": "Osborn waves can look like ST elevation, and shivering artefact can mimic a tachyarrhythmia. "
+          "text": "Osborn waves",
+          "concept": "osborn-waves"
+        },
+        {
+          "text": " can look like ST elevation, and shivering artefact can mimic a tachyarrhythmia. "
         },
         {
           "text": "In a cold patient, rewarm and repeat the ECG before calling a STEMI.",
           "bold": true
         },
         {
-          "text": " Slow atrial fibrillation usually settles with rewarming and needs no rate control or anticoagulation in the emergency phase."
+          "text": " Slow atrial fibrillation usually settles with rewarming and needs no "
+        },
+        {
+          "text": "rate control",
+          "concept": "af-rate-control"
+        },
+        {
+          "text": " or anticoagulation in the emergency phase."
         }
       ]
     },
@@ -510,7 +572,16 @@
       "id": "b-cold-ecls-pearl",
       "content": [
         {
-          "text": "A hypothermic patient in cardiac arrest goes to an ECLS centre with mechanical or continuous CPR, even if it takes hours.",
+          "text": "A hypothermic patient in cardiac arrest goes to an ECLS centre with mechanical or continuous ",
+          "bold": true
+        },
+        {
+          "text": "CPR",
+          "bold": true,
+          "concept": "cardiopulmonary-resuscitation"
+        },
+        {
+          "text": ", even if it takes hours.",
           "bold": true
         },
         {
@@ -891,7 +962,14 @@
           "bold": true
         },
         {
-          "text": ", because a thaw and refreeze cycle destroys more tissue; walking on a frozen foot to reach safety is accepted. Never rub the part with snow or dry heat. After thawing, give ibuprofen, elevate, protect blisters, and give tetanus prophylaxis."
+          "text": ", because a thaw and refreeze cycle destroys more tissue; walking on a frozen foot to reach safety is accepted. Never rub the part with snow or dry heat. After thawing, give ibuprofen, elevate, protect blisters, and give "
+        },
+        {
+          "text": "tetanus",
+          "concept": "tetanus"
+        },
+        {
+          "text": " prophylaxis."
         }
       ]
     },
@@ -917,7 +995,15 @@
         {
           "id": "r2",
           "cells": [
-            "**Thrombolysis** with alteplase",
+            [
+              {
+                "text": "**Thrombolysis** with "
+              },
+              {
+                "text": "alteplase",
+                "concept": "fibrinolytic-drugs"
+              }
+            ],
             "Deep frostbite with poor perfusion on imaging, **within 24 hours**",
             "Intra-arterial or IV; usual bleeding contraindications apply"
           ]
@@ -1198,6 +1284,9 @@
         "b-cold-ecg-image",
         "b-cold-ecg-trap",
         "b-cold-physiology"
+      ],
+      "concepts": [
+        "hypothermia"
       ]
     },
     {
@@ -1424,6 +1513,9 @@
       ],
       "teaches": [
         "b-cold-fb-treat"
+      ],
+      "concepts": [
+        "frostbite"
       ]
     },
     {

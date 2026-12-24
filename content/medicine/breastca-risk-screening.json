@@ -53,6 +53,48 @@
     "q-bcr-brca",
     "q-bcr-lump"
   ],
+  "concepts": [
+    {
+      "slug": "breast-cancer",
+      "name": "Breast cancer",
+      "definition": [
+        {
+          "text": "Commonest cancer in women in India and worldwide. Risk rises with age and lifetime oestrogen exposure; only 5 to 10% comes from a single inherited gene. Every new lump gets triple assessment."
+        }
+      ],
+      "block": "b-bcr-epi"
+    },
+    {
+      "slug": "brca1-brca2",
+      "name": "BRCA1 and BRCA2",
+      "definition": [
+        {
+          "text": "Tumour suppressor genes that repair double-strand DNA breaks; autosomal dominant. BRCA1: young, often triple-negative cancers. BRCA2: also male breast, prostate and pancreatic cancer."
+        }
+      ],
+      "block": "b-bcr-brca"
+    },
+    {
+      "slug": "mammography",
+      "name": "Screening mammography",
+      "definition": [
+        {
+          "text": "Finds breast cancer before it can be felt; lowers deaths most clearly from 50 to 74. USPSTF 2024: every 2 years from 40 to 74 at average risk. Dense breasts hide cancers."
+        }
+      ],
+      "block": "b-bcr-mammo"
+    },
+    {
+      "slug": "triple-assessment",
+      "name": "Triple assessment",
+      "definition": [
+        {
+          "text": "For every new breast lump: clinical examination, imaging and needle biopsy. The lump is called benign only when all three agree."
+        }
+      ],
+      "block": "b-bcr-triple"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -178,7 +220,11 @@
             ],
             [
               {
-                "text": "Chest radiotherapy before 30, for example mantle fields for Hodgkin lymphoma"
+                "text": "Chest radiotherapy before 30, for example mantle fields for "
+              },
+              {
+                "text": "Hodgkin lymphoma",
+                "concept": "hodgkin-lymphoma"
               }
             ],
             [
@@ -256,7 +302,16 @@
           "text": "Combined oral contraceptives add at most a small risk while taken, which fades after stopping. The risk that matters is "
         },
         {
-          "text": "combined HRT for years after menopause",
+          "text": "combined ",
+          "bold": true
+        },
+        {
+          "text": "HRT",
+          "bold": true,
+          "concept": "menopausal-hormone-therapy"
+        },
+        {
+          "text": " for years after menopause",
           "bold": true
         },
         {
@@ -393,7 +448,14 @@
           "cells": [
             [
               {
-                "text": "TP53 (Li-Fraumeni)"
+                "text": "TP53 ("
+              },
+              {
+                "text": "Li-Fraumeni",
+                "concept": "li-fraumeni-syndrome"
+              },
+              {
+                "text": ")"
               }
             ],
             [
@@ -443,7 +505,8 @@
             ],
             [
               {
-                "text": "Hereditary diffuse gastric cancer"
+                "text": "Hereditary diffuse gastric cancer",
+                "concept": "hereditary-diffuse-gastric-cancer"
               }
             ]
           ]
@@ -665,7 +728,14 @@
           "bold": true
         },
         {
-          "text": " for women at average risk, because cancers in women in their 40s were rising. The costs are false positives, biopsies and overdiagnosis, chiefly of low-grade DCIS. Dense breasts hide cancers; whether to add ultrasound or MRI for density alone is not settled."
+          "text": " for women at average risk, because cancers in women in their 40s were rising. The costs are false positives, biopsies and "
+        },
+        {
+          "text": "overdiagnosis",
+          "concept": "overdiagnosis"
+        },
+        {
+          "text": ", chiefly of low-grade DCIS. Dense breasts hide cancers; whether to add ultrasound or MRI for density alone is not settled."
         }
       ]
     },
@@ -771,7 +841,8 @@
         },
         {
           "text": "NP-NCD",
-          "bold": true
+          "bold": true,
+          "concept": "np-ncd"
         },
         {
           "text": " (formerly NPCDCS), ASHAs and ANMs at Ayushman Arogya Mandirs offer "
@@ -1330,6 +1401,9 @@
       "teaches": [
         "b-bcr-whotest",
         "b-bcr-brca"
+      ],
+      "concepts": [
+        "brca1-brca2"
       ]
     },
     {
@@ -1438,6 +1512,9 @@
       "teaches": [
         "b-bcr-mammo",
         "b-bcr-screen-table"
+      ],
+      "concepts": [
+        "mammography"
       ]
     },
     {
@@ -1549,6 +1626,9 @@
       "teaches": [
         "b-bcr-triple",
         "b-bcr-neg-trap"
+      ],
+      "concepts": [
+        "triple-assessment"
       ]
     },
     {

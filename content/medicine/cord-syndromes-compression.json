@@ -53,6 +53,48 @@
     "q-cdc-bs",
     "q-cdc-steroid"
   ],
+  "concepts": [
+    {
+      "slug": "spinal-cord-compression",
+      "name": "Spinal cord compression",
+      "definition": [
+        {
+          "text": "Pressure on the spinal cord. When acute it is an emergency: the deficit at the start of treatment predicts the end. Look within hours for epidural tumour, abscess or haematoma, central disc or trauma."
+        }
+      ],
+      "block": "b-cdc-emergency"
+    },
+    {
+      "slug": "sensory-level",
+      "name": "Sensory level",
+      "definition": [
+        {
+          "text": "Level on the trunk below which sensation is lost, the best localising sign of a cord lesion. Nipple T4, umbilicus T10, inguinal ligament L1. The lesion is at or above it, sometimes several segments."
+        }
+      ],
+      "block": "b-cdc-level"
+    },
+    {
+      "slug": "spinal-epidural-abscess",
+      "name": "Spinal epidural abscess",
+      "definition": [
+        {
+          "text": "Back pain, fever and deficit, but the full triad is seen early in only a minority. S. aureus causes two thirds. Raised ESR or CRP with new back pain and a risk factor should prompt MRI."
+        }
+      ],
+      "block": "b-cdc-abscess"
+    },
+    {
+      "slug": "spinal-shock",
+      "name": "Spinal shock",
+      "definition": [
+        {
+          "text": "Flaccid, areflexic legs after a sudden severe cord lesion, easily mistaken for Guillain-Barré syndrome. The sensory level and paralysed bladder give it away; spasticity comes days to weeks later."
+        }
+      ],
+      "block": "b-cdc-shock-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -221,7 +263,11 @@
             ],
             [
               {
-                "text": "Syringomyelia; hyperextension injury of a spondylotic neck in the elderly"
+                "text": "Syringomyelia",
+                "concept": "syringomyelia"
+              },
+              {
+                "text": "; hyperextension injury of a spondylotic neck in the elderly"
               }
             ]
           ]
@@ -386,7 +432,21 @@
           "bold": true
         },
         {
-          "text": ": pain down one or both legs dominates, weakness is lower motor neuron and asymmetric, and the bladder fails later. A large central disc at L4 to L5 or L5 to S1 causing cauda equina syndrome is a surgical emergency: retention or saddle numbness with sciatica needs MRI the same day."
+          "text": ": pain down one or both legs dominates, weakness is lower motor neuron and asymmetric, and the bladder fails later. A large central disc at L4 to L5 or L5 to S1 causing "
+        },
+        {
+          "text": "cauda equina syndrome",
+          "concept": "cauda-equina-syndrome"
+        },
+        {
+          "text": " is a surgical emergency: retention or saddle numbness with "
+        },
+        {
+          "text": "sciatica",
+          "concept": "sciatica"
+        },
+        {
+          "text": " needs MRI the same day."
         }
       ]
     },
@@ -603,7 +663,11 @@
       "id": "b-cdc-mescc-what",
       "content": [
         {
-          "text": "Metastatic cord compression affects about "
+          "text": "Metastatic cord compression",
+          "concept": "metastatic-spinal-cord-compression"
+        },
+        {
+          "text": " affects about "
         },
         {
           "text": "3 to 5% of people with cancer",
@@ -687,7 +751,14 @@
           "bold": true
         },
         {
-          "text": " suits radiosensitive tumours (lymphoma, myeloma, small cell lung cancer, germ cell tumours), many levels, poor general condition or short expected survival, and long-standing complete paraplegia (though NICE warns against using time since paralysis as the only reason to refuse surgery)."
+          "text": " suits radiosensitive tumours (lymphoma, myeloma, "
+        },
+        {
+          "text": "small cell lung cancer",
+          "concept": "small-cell-lung-cancer"
+        },
+        {
+          "text": ", germ cell tumours), many levels, poor general condition or short expected survival, and long-standing complete paraplegia (though NICE warns against using time since paralysis as the only reason to refuse surgery)."
         }
       ]
     },
@@ -1022,7 +1093,8 @@
       "content": [
         {
           "text": "Tuberculosis of the spine",
-          "bold": true
+          "bold": true,
+          "concept": "spinal-tuberculosis"
         },
         {
           "text": " is the commonest cause of non-traumatic cord compression in many parts of India. It begins in the front of a vertebral body near the end-plate and spreads under the anterior longitudinal ligament to the next vertebra. The "
@@ -1143,7 +1215,16 @@
             ],
             [
               {
-                "text": "Large paravertebral or psoas abscess with a thin, smooth enhancing wall",
+                "text": "Large paravertebral or ",
+                "bold": true
+              },
+              {
+                "text": "psoas abscess",
+                "bold": true,
+                "concept": "psoas-abscess"
+              },
+              {
+                "text": " with a thin, smooth enhancing wall",
                 "bold": true
               },
               {
@@ -1299,7 +1380,14 @@
           "bold": true
         },
         {
-          "text": "; tests (NAAT, culture, line probe assay) and drugs are free in the programme for patients of public and private doctors, and patients receive nutritional support through Ni-kshay Poshan Yojana. Look for rifampicin resistance on every sample: drug-resistant spinal TB is an established problem in Indian series."
+          "text": "; tests (NAAT, culture, "
+        },
+        {
+          "text": "line probe assay",
+          "concept": "line-probe-assay"
+        },
+        {
+          "text": ") and drugs are free in the programme for patients of public and private doctors, and patients receive nutritional support through Ni-kshay Poshan Yojana. Look for rifampicin resistance on every sample: drug-resistant spinal TB is an established problem in Indian series."
         }
       ],
       "sources": [
@@ -1514,6 +1602,9 @@
       ],
       "teaches": [
         "b-cdc-level"
+      ],
+      "concepts": [
+        "sensory-level"
       ]
     },
     {
@@ -1734,6 +1825,9 @@
       "teaches": [
         "b-cdc-emergency",
         "b-cdc-mri"
+      ],
+      "concepts": [
+        "spinal-cord-compression"
       ]
     },
     {
@@ -1843,6 +1937,9 @@
       ],
       "teaches": [
         "b-cdc-abscess"
+      ],
+      "concepts": [
+        "spinal-epidural-abscess"
       ]
     },
     {

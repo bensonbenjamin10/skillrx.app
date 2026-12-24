@@ -55,6 +55,48 @@
     "q-osa-test",
     "q-osa-cpap"
   ],
+  "concepts": [
+    {
+      "slug": "obstructive-sleep-apnoea",
+      "name": "Obstructive sleep apnoea (OSA)",
+      "definition": [
+        {
+          "text": "Repeated throat collapse in sleep. Diagnosed at an AHI of 15 or more events an hour, or 5 or more with symptoms or a linked illness. Severe is 30 or more."
+        }
+      ],
+      "block": "b-osa-terms"
+    },
+    {
+      "slug": "stop-bang",
+      "name": "STOP-BANG",
+      "definition": [
+        {
+          "text": "Eight-item screen for sleep apnoea: Snoring, Tired, Observed apnoea, Pressure, BMI over 35, Age over 50, Neck over 40 cm, Gender male. A score of 5 to 8 is high risk. It screens; it never diagnoses."
+        }
+      ],
+      "block": "b-osa-stopbang"
+    },
+    {
+      "slug": "central-sleep-apnoea",
+      "name": "Central sleep apnoea and Cheyne-Stokes breathing",
+      "definition": [
+        {
+          "text": "The drive to breathe stops, so the chest does not move. Commonest form: Cheyne-Stokes breathing in heart failure, with breaths that wax and wane. Also opioids, altitude and stroke. Treat the cause."
+        }
+      ],
+      "block": "b-osa-central"
+    },
+    {
+      "slug": "obesity-hypoventilation-syndrome",
+      "name": "Obesity hypoventilation syndrome",
+      "definition": [
+        {
+          "text": "BMI of 30 or more with an awake PaCO2 of 45 mmHg or more and no other cause. Most also have obstructive sleep apnoea. A serum bicarbonate of 27 mmol/L or more is a useful screen."
+        }
+      ],
+      "block": "b-osa-ohs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -108,8 +150,13 @@
           "text": ", male sex, age, and in women after menopause. Other causes to look for: "
         },
         {
-          "text": "hypothyroidism, acromegaly",
+          "text": "hypothyroidism, ",
           "bold": true
+        },
+        {
+          "text": "acromegaly",
+          "bold": true,
+          "concept": "acromegaly"
         },
         {
           "text": ", Down syndrome, nasal obstruction, pregnancy, and alcohol, sedatives or opioids at night. In children the usual cause is "
@@ -131,11 +178,27 @@
           "text": "Each obstructed breath brings a fall in oxygen, a surge of sympathetic activity and a large swing of negative pressure in the chest. Over years these drive "
         },
         {
-          "text": "hypertension (especially resistant hypertension)",
+          "text": "hypertension (especially ",
           "bold": true
         },
         {
-          "text": ", atrial fibrillation that keeps coming back, heart failure, stroke and insulin resistance. The broken sleep brings daytime sleepiness, poor concentration, low mood and road crashes: a sleepy driver with untreated OSA has a higher risk of a crash."
+          "text": "resistant hypertension",
+          "bold": true,
+          "concept": "resistant-hypertension"
+        },
+        {
+          "text": ")",
+          "bold": true
+        },
+        {
+          "text": ", atrial fibrillation that keeps coming back, heart failure, stroke and "
+        },
+        {
+          "text": "insulin resistance",
+          "concept": "insulin-resistance"
+        },
+        {
+          "text": ". The broken sleep brings daytime sleepiness, poor concentration, low mood and road crashes: a sleepy driver with untreated OSA has a higher risk of a crash."
         }
       ]
     },
@@ -190,7 +253,14 @@
           "bold": true
         },
         {
-          "text": " (above 10 of 24 is excessive). Many people with OSA, especially women and older adults, are not sleepy at all and complain only of fatigue or insomnia. Examination looks at BMI, neck size, the jaw, the nose, the tonsils and the crowding of the throat (Mallampati class)."
+          "text": " (above 10 of 24 is excessive). Many people with OSA, especially women and older adults, are not sleepy at all and complain only of fatigue or "
+        },
+        {
+          "text": "insomnia",
+          "concept": "insomnia"
+        },
+        {
+          "text": ". Examination looks at BMI, neck size, the jaw, the nose, the tonsils and the crowding of the throat (Mallampati class)."
         }
       ]
     },
@@ -290,7 +360,14 @@
           "bold": true
         },
         {
-          "text": ". PSG comes first when the home test would mislead: significant heart or lung disease, neuromuscular weakness, suspected hypoventilation, long-term opioids, a past stroke, or severe insomnia."
+          "text": ". PSG comes first when the home test would mislead: significant heart or lung disease, neuromuscular weakness, suspected "
+        },
+        {
+          "text": "hypoventilation",
+          "concept": "hypoventilation"
+        },
+        {
+          "text": ", long-term opioids, a past stroke, or severe insomnia."
         }
       ]
     },
@@ -582,7 +659,8 @@
         },
         {
           "text": "tirzepatide",
-          "bold": true
+          "bold": true,
+          "concept": "glp-1-receptor-agonists"
         },
         {
           "text": " lowered the AHI by about 25 to 29 events an hour against about 5 with placebo, roughly halving it, with large weight loss, lower blood pressure and better symptoms. In December 2024 the US FDA approved it for moderate to severe OSA with obesity; it adds to, but does not replace, CPAP for most patients. Bariatric surgery also lowers the AHI, though many still have OSA after it. The obesity note covers these drugs and surgery."
@@ -1069,7 +1147,14 @@
           "bold": true
         },
         {
-          "text": " is a useful screen in an obese patient with sleep apnoea. OHS is easily missed until a respiratory infection or a sedative tips the patient into acute hypercapnic failure. ATS 2019 advises PAP: CPAP first for stable outpatients with severe OSA, bilevel NIV for those without much OSA or who stay hypercapnic, NIV at discharge after an acute admission, and weight loss of 25 to 30% as the long-term aim."
+          "text": " is a useful screen in an obese patient with sleep apnoea. OHS is easily missed until a respiratory infection or a sedative tips the patient into acute hypercapnic failure. ATS 2019 advises PAP: CPAP first for stable outpatients with severe OSA, bilevel "
+        },
+        {
+          "text": "NIV",
+          "concept": "non-invasive-ventilation"
+        },
+        {
+          "text": " for those without much OSA or who stay hypercapnic, NIV at discharge after an acute admission, and weight loss of 25 to 30% as the long-term aim."
         }
       ]
     },
@@ -1280,6 +1365,9 @@
       ],
       "teaches": [
         "b-osa-stopbang"
+      ],
+      "concepts": [
+        "stop-bang"
       ]
     },
     {
@@ -1388,6 +1476,9 @@
       ],
       "teaches": [
         "b-osa-terms"
+      ],
+      "concepts": [
+        "obstructive-sleep-apnoea"
       ]
     },
     {
@@ -1665,6 +1756,9 @@
       ],
       "teaches": [
         "b-osa-ohs"
+      ],
+      "concepts": [
+        "obesity-hypoventilation-syndrome"
       ]
     }
   ],

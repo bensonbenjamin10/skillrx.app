@@ -52,6 +52,48 @@
     "q-bct-her2",
     "q-bct-tnbc"
   ],
+  "concepts": [
+    {
+      "slug": "triple-negative-breast-cancer",
+      "name": "Triple-negative breast cancer",
+      "definition": [
+        {
+          "text": "Breast cancer negative for ER, PR and HER2: young women, high grade, early visceral and brain relapse, linked to BRCA1. Chemotherapy, with pembrolizumab in stage II to III."
+        }
+      ],
+      "block": "b-bct-subtypes"
+    },
+    {
+      "slug": "trastuzumab",
+      "name": "Trastuzumab",
+      "definition": [
+        {
+          "text": "Anti-HER2 antibody given for a year with chemotherapy in HER2-positive breast cancer. It weakens the heart in a few percent, reversibly: check the ejection fraction before and every 3 months."
+        }
+      ],
+      "block": "b-bct-her2"
+    },
+    {
+      "slug": "tamoxifen",
+      "name": "Tamoxifen",
+      "definition": [
+        {
+          "text": "Endocrine drug for ER-positive breast cancer, the main choice before menopause. It brings hot flushes, venous thrombosis and endometrial cancer; it protects bone only after menopause."
+        }
+      ],
+      "block": "b-bct-endo"
+    },
+    {
+      "slug": "aromatase-inhibitors",
+      "name": "Aromatase inhibitors",
+      "definition": [
+        {
+          "text": "Letrozole, anastrozole and exemestane: endocrine therapy for ER-positive breast cancer after menopause. They bring bone loss and joint pain, so check bone density."
+        }
+      ],
+      "block": "b-bct-endo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -231,7 +273,11 @@
             ],
             [
               {
-                "text": "Aggressive without treatment; brain metastases"
+                "text": "Aggressive without treatment; "
+              },
+              {
+                "text": "brain metastases",
+                "concept": "brain-metastases"
               }
             ],
             [
@@ -437,7 +483,14 @@
           "bold": true
         },
         {
-          "text": " (ACOSOG Z0011) and only adds lymphoedema. Axillary dissection is kept for proven bulky nodal disease, or nodes still positive after neoadjuvant chemotherapy."
+          "text": " (ACOSOG Z0011) and only adds "
+        },
+        {
+          "text": "lymphoedema",
+          "concept": "lymphoedema"
+        },
+        {
+          "text": ". Axillary dissection is kept for proven bulky nodal disease, or nodes still positive after neoadjuvant chemotherapy."
         }
       ]
     },
@@ -537,8 +590,13 @@
           "text": ": an aromatase inhibitor (letrozole, anastrozole, exemestane), often after or instead of tamoxifen. Tamoxifen brings hot flushes, "
         },
         {
-          "text": "venous thrombosis and endometrial cancer",
+          "text": "venous thrombosis and ",
           "bold": true
+        },
+        {
+          "text": "endometrial cancer",
+          "bold": true,
+          "concept": "endometrial-cancer"
         },
         {
           "text": "; aromatase inhibitors bring "
@@ -595,7 +653,14 @@
           "bold": true
         },
         {
-          "text": ", with chemotherapy (a taxane, with or without an anthracycline). For tumours over 2 cm or with positive nodes, give chemotherapy with trastuzumab and pertuzumab "
+          "text": ", with chemotherapy (a taxane, with or without an "
+        },
+        {
+          "text": "anthracycline",
+          "concept": "anthracycline-cardiotoxicity"
+        },
+        {
+          "text": "). For tumours over 2 cm or with positive nodes, give chemotherapy with trastuzumab and pertuzumab "
         },
         {
           "text": "before surgery",
@@ -646,7 +711,16 @@
           "text": " (CREATE-X), or "
         },
         {
-          "text": "olaparib for a year if she carries a germline BRCA variant",
+          "text": "olaparib for a year if she carries a germline ",
+          "bold": true
+        },
+        {
+          "text": "BRCA",
+          "bold": true,
+          "concept": "brca1-brca2"
+        },
+        {
+          "text": " variant",
           "bold": true
         },
         {
@@ -1100,7 +1174,14 @@
           "bold": true
         },
         {
-          "text": ": chemotherapy, with pembrolizumab if PD-L1 positive, PARP inhibitors for BRCA carriers, and sacituzumab govitecan later. Bone metastases get "
+          "text": ": chemotherapy, with pembrolizumab if PD-L1 positive, "
+        },
+        {
+          "text": "PARP inhibitors",
+          "concept": "parp-inhibitors"
+        },
+        {
+          "text": " for BRCA carriers, and sacituzumab govitecan later. Bone metastases get "
         },
         {
           "text": "zoledronic acid or denosumab",
@@ -1162,7 +1243,14 @@
               "bold": true
             },
             {
-              "text": ": about 1% of cases, a lump under the areola; think BRCA2 and Klinefelter syndrome. Nearly all are ER-positive: tamoxifen, not an aromatase inhibitor alone."
+              "text": ": about 1% of cases, a lump under the areola; think BRCA2 and "
+            },
+            {
+              "text": "Klinefelter syndrome",
+              "concept": "klinefelter-syndrome"
+            },
+            {
+              "text": ". Nearly all are ER-positive: tamoxifen, not an aromatase inhibitor alone."
             }
           ]
         },
@@ -1198,7 +1286,14 @@
       "title": "Where people go wrong: scans and markers after treatment",
       "content": [
         {
-          "text": "Routine CA 15-3, CEA, bone scans and CT in a well woman after treatment cause anxiety and cost, and do not lengthen life (shown in randomised trials). "
+          "text": "Routine CA 15-3, "
+        },
+        {
+          "text": "CEA",
+          "concept": "cea"
+        },
+        {
+          "text": ", bone scans and CT in a well woman after treatment cause anxiety and cost, and do not lengthen life (shown in randomised trials). "
         },
         {
           "text": "Investigate symptoms, not the calendar.",
@@ -1356,6 +1451,9 @@
       "teaches": [
         "b-bct-markers",
         "b-bct-subtypes"
+      ],
+      "concepts": [
+        "triple-negative-breast-cancer"
       ]
     },
     {
@@ -1525,6 +1623,10 @@
       "teaches": [
         "b-bct-endo",
         "b-bct-tam-trap"
+      ],
+      "concepts": [
+        "tamoxifen",
+        "aromatase-inhibitors"
       ]
     },
     {

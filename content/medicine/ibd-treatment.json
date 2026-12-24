@@ -54,6 +54,28 @@
     "q-ibdt-tpmt",
     "q-ibdt-procto"
   ],
+  "concepts": [
+    {
+      "slug": "acute-severe-ulcerative-colitis",
+      "name": "Acute severe ulcerative colitis",
+      "definition": [
+        {
+          "text": "Medical emergency: admit, IV steroids, LMWH, stool for C. difficile, biopsies for CMV. Assess on day 3: more than 8 stools, or 3 to 8 with CRP above 45 mg/L, needs infliximab or ciclosporin rescue."
+        }
+      ],
+      "block": "b-ibdt-asuc"
+    },
+    {
+      "slug": "thiopurines",
+      "name": "Thiopurines (azathioprine, mercaptopurine)",
+      "definition": [
+        {
+          "text": "Steroid-sparing drugs that take 3 to 6 months to work. Test TPMT and NUDT15 first and watch the blood count, as marrow failure can follow. Cut the dose to a quarter with allopurinol."
+        }
+      ],
+      "block": "b-ibdt-thio"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -74,7 +96,14 @@
           "bold": true
         },
         {
-          "text": ". The target is no longer only feeling well. Under the STRIDE-II treat-to-target approach the aim is symptom relief first, then a normal CRP and faecal calprotectin, then "
+          "text": ". The target is no longer only feeling well. Under the STRIDE-II treat-to-target approach the aim is symptom relief first, then a normal CRP and "
+        },
+        {
+          "text": "faecal calprotectin",
+          "concept": "faecal-calprotectin"
+        },
+        {
+          "text": ", then "
         },
         {
           "text": "endoscopic healing",
@@ -178,7 +207,12 @@
           "text": "Thiopurines are converted to thioguanine nucleotides. "
         },
         {
-          "text": "TPMT and NUDT15 variants",
+          "text": "TPMT",
+          "bold": true,
+          "concept": "tpmt-nudt15"
+        },
+        {
+          "text": " and NUDT15 variants",
           "bold": true
         },
         {
@@ -219,7 +253,14 @@
           "bold": true
         },
         {
-          "text": ", so patients are watched for TB throughout. Second, NUDT15 variants are common in Indians, so many centres start thiopurines at a low dose and build up while watching the count, or test NUDT15 where available. Third, cost shapes choice: sulfasalazine, azathioprine and biosimilar infliximab and adalimumab are far cheaper than newer agents, and generic tofacitinib is widely used."
+          "text": ", so patients are watched for TB throughout. Second, NUDT15 variants are common in Indians, so many centres start thiopurines at a low dose and build up while watching the count, or test NUDT15 where available. Third, cost shapes choice: "
+        },
+        {
+          "text": "sulfasalazine",
+          "concept": "sulfasalazine"
+        },
+        {
+          "text": ", azathioprine and biosimilar infliximab and adalimumab are far cheaper than newer agents, and generic tofacitinib is widely used."
         }
       ],
       "sources": [
@@ -357,7 +398,21 @@
           "bold": true
         },
         {
-          "text": " (Truelove and Witts) is managed in hospital with a gastroenterologist and colorectal surgeon together. IV methylprednisolone 60 mg or hydrocortisone 100 mg four times a day; stool for C. difficile; flexible sigmoidoscopy with biopsies for CMV; LMWH; fluids and potassium; stop opioids, anticholinergics, NSAIDs and antidiarrhoeals. About a third do not respond to steroids. "
+          "text": " (Truelove and Witts) is managed in hospital with a gastroenterologist and colorectal surgeon together. IV methylprednisolone 60 mg or hydrocortisone 100 mg four times a day; stool for "
+        },
+        {
+          "text": "C. difficile",
+          "concept": "clostridioides-difficile-infection"
+        },
+        {
+          "text": "; flexible sigmoidoscopy with biopsies for CMV; "
+        },
+        {
+          "text": "LMWH",
+          "concept": "low-molecular-weight-heparin"
+        },
+        {
+          "text": "; fluids and potassium; stop opioids, anticholinergics, NSAIDs and antidiarrhoeals. About a third do not respond to steroids. "
         },
         {
           "text": "Assess on day 3",
@@ -706,7 +761,16 @@
           "text": "Colectomy cures the colonic disease of UC. Indications: "
         },
         {
-          "text": "acute severe UC failing medical rescue, toxic megacolon, perforation, massive bleeding, dysplasia or cancer, and chronic disease that drugs cannot control",
+          "text": "acute severe UC failing medical rescue, ",
+          "bold": true
+        },
+        {
+          "text": "toxic megacolon",
+          "bold": true,
+          "concept": "toxic-megacolon"
+        },
+        {
+          "text": ", perforation, massive bleeding, dysplasia or cancer, and chronic disease that drugs cannot control",
           "bold": true
         },
         {
@@ -752,7 +816,16 @@
           "text": "A baby exposed to anti-TNF in the womb should "
         },
         {
-          "text": "not receive live vaccines, including BCG and oral rotavirus, in the first 6 months",
+          "text": "not receive live vaccines, including BCG and oral ",
+          "bold": true
+        },
+        {
+          "text": "rotavirus",
+          "bold": true,
+          "concept": "rotavirus"
+        },
+        {
+          "text": ", in the first 6 months",
           "bold": true
         },
         {
@@ -765,7 +838,14 @@
       "id": "b-ibdt-breast",
       "content": [
         {
-          "text": "Breastfeeding is safe with 5-ASA, thiopurines, anti-TNF drugs, vedolizumab and ustekinumab, which reach the milk in tiny amounts. Methotrexate, JAK inhibitors and S1P modulators are avoided. Flares after delivery are common, so the plan for treatment is made before the birth."
+          "text": "Breastfeeding is safe with 5-ASA, thiopurines, anti-TNF drugs, vedolizumab and ustekinumab, which reach the milk in tiny amounts. Methotrexate, JAK inhibitors and "
+        },
+        {
+          "text": "S1P modulators",
+          "concept": "fingolimod"
+        },
+        {
+          "text": " are avoided. Flares after delivery are common, so the plan for treatment is made before the birth."
         }
       ]
     },
@@ -906,6 +986,9 @@
       ],
       "teaches": [
         "b-ibdt-thio"
+      ],
+      "concepts": [
+        "thiopurines"
       ]
     },
     {
@@ -1072,6 +1155,9 @@
       ],
       "teaches": [
         "b-ibdt-asuc"
+      ],
+      "concepts": [
+        "acute-severe-ulcerative-colitis"
       ]
     },
     {

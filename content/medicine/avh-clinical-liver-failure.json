@@ -52,6 +52,28 @@
     "q-avh2-pt",
     "q-avh2-alf-def"
   ],
+  "concepts": [
+    {
+      "slug": "acute-liver-failure",
+      "name": "Acute liver failure",
+      "definition": [
+        {
+          "text": "Encephalopathy of any grade with an INR of 1.5 or more, within 26 weeks of the first symptoms, in a patient without pre-existing cirrhosis."
+        }
+      ],
+      "block": "b-avh2-alf-def"
+    },
+    {
+      "slug": "hepatitis-e-in-pregnancy",
+      "name": "Hepatitis E in pregnancy",
+      "definition": [
+        {
+          "text": "Genotype 1 hepatitis E is most dangerous in the third trimester: acute liver failure is common and maternal mortality in Indian series has reached 15 to 25%. Fetal loss and preterm birth also occur."
+        }
+      ],
+      "block": "b-avh2-hev-preg"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -222,8 +244,13 @@
           "text": " for hepatitis A; "
         },
         {
-          "text": "HBsAg and IgM anti-HBc",
+          "text": "HBsAg and ",
           "bold": true
+        },
+        {
+          "text": "IgM anti-HBc",
+          "bold": true,
+          "concept": "igm-anti-hbc"
         },
         {
           "text": " for hepatitis B (IgM anti-HBc catches the window period); "
@@ -289,7 +316,12 @@
         {
           "id": "r-d",
           "cells": [
-            "Hepatitis D",
+            [
+              {
+                "text": "Hepatitis D",
+                "concept": "hepatitis-d"
+              }
+            ],
             "Anti-HDV, then HDV RNA",
             "Only if HBsAg is positive"
           ]
@@ -334,7 +366,8 @@
         },
         {
           "text": "polyarteritis nodosa",
-          "bold": true
+          "bold": true,
+          "concept": "polyarteritis-nodosa"
         },
         {
           "text": " and "
@@ -509,8 +542,13 @@
           "text": " and treat hypoglycaemia; avoid sedatives, which hide and worsen encephalopathy; look hard for infection; protect the airway once encephalopathy reaches grade 3. For cerebral oedema raise the head of the bed and use hypertonic saline or mannitol. Do not give plasma to correct the INR unless the patient is bleeding or needs a procedure. "
         },
         {
-          "text": "Intravenous N-acetylcysteine",
+          "text": "Intravenous ",
           "bold": true
+        },
+        {
+          "text": "N-acetylcysteine",
+          "bold": true,
+          "concept": "n-acetylcysteine"
         },
         {
           "text": " improves transplant-free survival in non-paracetamol liver failure when given in early coma (grades 1 and 2). In hepatitis B liver failure, start "
@@ -533,7 +571,8 @@
         },
         {
           "text": "King's College criteria",
-          "bold": true
+          "bold": true,
+          "concept": "kings-college-criteria"
         },
         {
           "text": ". For liver failure not caused by paracetamol they select patients for transplant on an INR above 6.5 alone, or three of: age under 10 or over 40, an unfavourable cause (non-A, non-B hepatitis or a drug reaction), jaundice more than 7 days before encephalopathy, INR above 3.5, and bilirubin above 17.5 mg/dL. The full scoring, and the alternatives used in India, sit with the acute liver failure chapter; here the point is to "
@@ -588,7 +627,14 @@
           "bold": true
         },
         {
-          "text": " is the commonest drug cause; paracetamol overdose is rare. Indian series also report faster onset, more cerebral oedema and high mortality without transplant, which is why early transfer to a centre with a transplant programme matters."
+          "text": " is the commonest drug cause; "
+        },
+        {
+          "text": "paracetamol overdose",
+          "concept": "paracetamol-poisoning"
+        },
+        {
+          "text": " is rare. Indian series also report faster onset, more cerebral oedema and high mortality without transplant, which is why early transfer to a centre with a transplant programme matters."
         }
       ],
       "sources": [
@@ -673,7 +719,12 @@
       "title": "Where people go wrong: reaching for an antiviral or an early delivery",
       "content": [
         {
-          "text": "Ribavirin is teratogenic and contraindicated in pregnancy",
+          "text": "Ribavirin",
+          "bold": true,
+          "concept": "ribavirin"
+        },
+        {
+          "text": " is teratogenic and contraindicated in pregnancy",
           "bold": true
         },
         {
@@ -1024,7 +1075,14 @@
           "bold": true
         },
         {
-          "text": ": current AASLD/IDSA guidance is to treat with direct-acting antivirals at diagnosis rather than wait for spontaneous clearance; regimens are in the chronic hepatitis chapter. "
+          "text": ": current AASLD/IDSA guidance is to treat with "
+        },
+        {
+          "text": "direct-acting antivirals",
+          "concept": "direct-acting-antivirals"
+        },
+        {
+          "text": " at diagnosis rather than wait for spontaneous clearance; regimens are in the chronic hepatitis chapter. "
         },
         {
           "text": "Chronic hepatitis E",
@@ -1413,6 +1471,9 @@
       ],
       "teaches": [
         "b-avh2-alf-def"
+      ],
+      "concepts": [
+        "acute-liver-failure"
       ]
     },
     {
@@ -1584,6 +1645,9 @@
       "teaches": [
         "b-avh2-hev-preg",
         "b-avh2-ribavirin-trap"
+      ],
+      "concepts": [
+        "hepatitis-e-in-pregnancy"
       ]
     },
     {

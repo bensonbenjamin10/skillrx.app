@@ -57,6 +57,38 @@
     "q-pvc-origin",
     "q-pvc-aivr"
   ],
+  "concepts": [
+    {
+      "slug": "premature-ventricular-complex",
+      "name": "Premature ventricular complex (PVC)",
+      "definition": [
+        {
+          "text": "Early wide beat with no P wave before it, usually followed by a full compensatory pause. A 24-hour Holter finds some in most healthy adults."
+        }
+      ],
+      "block": "b-pvc-what"
+    },
+    {
+      "slug": "nsvt",
+      "name": "Nonsustained VT (NSVT)",
+      "definition": [
+        {
+          "text": "Three or more ventricular beats in a row at over 100 a minute that stop within 30 seconds. With structural heart disease it marks a higher risk of sudden death; alone it rarely justifies an ICD."
+        }
+      ],
+      "block": "b-pvc-nsvt"
+    },
+    {
+      "slug": "aivr",
+      "name": "Accelerated idioventricular rhythm (AIVR)",
+      "definition": [
+        {
+          "text": "Regular wide rhythm at about 50 to 110 a minute: faster than an escape, slower than VT. Classic when an infarct artery reopens after fibrinolysis or PCI."
+        }
+      ],
+      "block": "b-pvc-aivr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -211,7 +243,21 @@
               "bold": true
             },
             {
-              "text": " if the echo or ECG hints at scar (sarcoid, myocarditis, ARVC); an exercise test if symptoms come with effort."
+              "text": " if the echo or ECG hints at scar (sarcoid, "
+            },
+            {
+              "text": "myocarditis",
+              "concept": "myocarditis"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "ARVC",
+              "concept": "arvc"
+            },
+            {
+              "text": "); an exercise test if symptoms come with effort."
             }
           ]
         }
@@ -443,7 +489,14 @@
           "bold": true
         },
         {
-          "text": " that lands on the T wave and triggers polymorphic VT or VF, called short-coupled torsades or idiopathic VF. Syncope with such PVCs needs an electrophysiologist; it is taught with polymorphic VT in the note vt-polymorphic-vf."
+          "text": " that lands on the T wave and triggers polymorphic VT or VF, called short-coupled torsades or idiopathic VF. "
+        },
+        {
+          "text": "Syncope",
+          "concept": "syncope"
+        },
+        {
+          "text": " with such PVCs needs an electrophysiologist; it is taught with polymorphic VT in the note vt-polymorphic-vf."
         }
       ],
       "segments": [
@@ -712,7 +765,21 @@
               "bold": true
             },
             {
-              "text": ": NSVT counts in the HCM sudden-death score; after an MI with LVEF 40% or less, NSVT may lead to an electrophysiology study, and an ICD if sustained VT is inducible."
+              "text": ": NSVT counts in the HCM sudden-death score; after an MI with LVEF 40% or less, NSVT may lead to an "
+            },
+            {
+              "text": "electrophysiology study",
+              "concept": "electrophysiology-study"
+            },
+            {
+              "text": ", and an ICD if "
+            },
+            {
+              "text": "sustained VT",
+              "concept": "ventricular-tachycardia"
+            },
+            {
+              "text": " is inducible."
             }
           ]
         },
@@ -785,7 +852,21 @@
           "bold": true
         },
         {
-          "text": ", after fibrinolysis or primary PCI; it also occurs with digoxin toxicity, cocaine, myocarditis, cardiomyopathy and in fit athletes."
+          "text": ", after fibrinolysis or "
+        },
+        {
+          "text": "primary PCI",
+          "concept": "primary-pci"
+        },
+        {
+          "text": "; it also occurs with "
+        },
+        {
+          "text": "digoxin toxicity",
+          "concept": "digoxin-toxicity"
+        },
+        {
+          "text": ", cocaine, myocarditis, cardiomyopathy and in fit athletes."
         }
       ]
     },
@@ -816,7 +897,14 @@
             ],
             [
               {
-                "text": "A backup pacemaker in complete heart block or sinus arrest; never suppress"
+                "text": "A backup pacemaker in "
+              },
+              {
+                "text": "complete heart block",
+                "concept": "complete-heart-block"
+              },
+              {
+                "text": " or sinus arrest; never suppress"
               }
             ]
           ]
@@ -1240,6 +1328,9 @@
       "teaches": [
         "b-pvc-nsvt",
         "b-pvc-nsvt-steps"
+      ],
+      "concepts": [
+        "nsvt"
       ]
     },
     {
@@ -1294,6 +1385,9 @@
       "teaches": [
         "b-pvc-aivr",
         "b-pvc-aivr-pearl"
+      ],
+      "concepts": [
+        "aivr"
       ]
     }
   ],

@@ -54,6 +54,48 @@
     "q-rab-category",
     "q-rab-rig"
   ],
+  "concepts": [
+    {
+      "slug": "rabies-exposure-categories",
+      "name": "Rabies: WHO exposure categories",
+      "definition": [
+        {
+          "text": "I, licks on intact skin: no prophylaxis. II, minor scratches without bleeding: wash and vaccinate. III, bites or scratches through the skin, licks on broken skin: add immunoglobulin or antibody."
+        }
+      ],
+      "block": "b-rab-categories"
+    },
+    {
+      "slug": "rabies",
+      "name": "Rabies",
+      "definition": [
+        {
+          "text": "Almost always fatal once symptoms start. Incubation is usually 1 to 3 months, shorter for bites on the head, face, neck or hands, so wound care, vaccine and antibody must come before symptoms."
+        }
+      ],
+      "block": "b-rab-incubation"
+    },
+    {
+      "slug": "hydrophobia",
+      "name": "Hydrophobia",
+      "definition": [
+        {
+          "text": "Signature of encephalitic rabies: trying to drink, or the sight or sound of water, triggers painful throat and breathing-muscle spasm with fear. Many patients with paralytic rabies lack it."
+        }
+      ],
+      "block": "b-rab-hydrophobia"
+    },
+    {
+      "slug": "rabies-immunoglobulin",
+      "name": "Rabies immunoglobulin (RIG)",
+      "definition": [
+        {
+          "text": "Passive antibody for category III exposure: equine 40 IU/kg or human 20 IU/kg, infiltrated into and around every wound. Give once with the first vaccine dose and not later than day 7 after it."
+        }
+      ],
+      "block": "b-rab-rig"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -224,8 +266,27 @@
           "id": "r-fm-mimic",
           "cells": [
             "Mimics",
-            "Psychosis, tetanus, alcohol withdrawal, other encephalitis",
-            "Guillain-Barre syndrome, transverse myelitis"
+            [
+              {
+                "text": "Psychosis, tetanus, "
+              },
+              {
+                "text": "alcohol withdrawal",
+                "concept": "alcohol-withdrawal"
+              },
+              {
+                "text": ", other encephalitis"
+              }
+            ],
+            [
+              {
+                "text": "Guillain-Barre syndrome, "
+              },
+              {
+                "text": "transverse myelitis",
+                "concept": "transverse-myelitis"
+              }
+            ]
           ]
         },
         {
@@ -259,7 +320,14 @@
           "bold": true
         },
         {
-          "text": "). Between spasms the patient is often lucid and frightened. Paralytic rabies has no hydrophobia in many cases, which is why it is misdiagnosed as Guillain-Barre syndrome."
+          "text": "). Between spasms the patient is often lucid and frightened. Paralytic rabies has no hydrophobia in many cases, which is why it is misdiagnosed as "
+        },
+        {
+          "text": "Guillain-Barre syndrome",
+          "concept": "guillain-barre-syndrome"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -374,7 +442,14 @@
           "bold": true
         },
         {
-          "text": "; if a wound must be stitched (a gaping face wound, bleeding), infiltrate RIG first and suture loosely after a delay of a few hours. Give tetanus prophylaxis and an antibiotic where the wound needs it."
+          "text": "; if a wound must be stitched (a gaping face wound, bleeding), infiltrate RIG first and suture loosely after a delay of a few hours. Give "
+        },
+        {
+          "text": "tetanus",
+          "concept": "tetanus"
+        },
+        {
+          "text": " prophylaxis and an antibiotic where the wound needs it."
         }
       ]
     },
@@ -756,7 +831,14 @@
           "bold": true
         },
         {
-          "text": " after it, because by then it would blunt the vaccine response. WHO no longer requires a skin test before equine RIG, which did not predict reactions; be ready to treat anaphylaxis instead."
+          "text": " after it, because by then it would blunt the vaccine response. WHO no longer requires a skin test before equine RIG, which did not predict reactions; be ready to treat "
+        },
+        {
+          "text": "anaphylaxis",
+          "concept": "anaphylaxis"
+        },
+        {
+          "text": " instead."
         }
       ]
     },
@@ -986,7 +1068,8 @@
         },
         {
           "text": "Chandipura virus",
-          "bold": true
+          "bold": true,
+          "concept": "chandipura-virus"
         },
         {
           "text": " is an Indian story: transmitted by "
@@ -1017,7 +1100,14 @@
           "bold": true
         },
         {
-          "text": " for acute encephalitis syndrome in India."
+          "text": " for "
+        },
+        {
+          "text": "acute encephalitis syndrome",
+          "concept": "acute-encephalitis-syndrome"
+        },
+        {
+          "text": " in India."
         }
       ]
     },
@@ -1195,6 +1285,9 @@
       "teaches": [
         "b-rab-forms-table",
         "b-rab-hydrophobia"
+      ],
+      "concepts": [
+        "hydrophobia"
       ]
     },
     {
@@ -1251,6 +1344,9 @@
       ],
       "teaches": [
         "b-rab-categories"
+      ],
+      "concepts": [
+        "rabies-exposure-categories"
       ]
     },
     {
@@ -1308,6 +1404,9 @@
       "teaches": [
         "b-rab-late-pearl",
         "b-rab-categories"
+      ],
+      "concepts": [
+        "rabies-exposure-categories"
       ]
     },
     {
@@ -1364,6 +1463,9 @@
       ],
       "teaches": [
         "b-rab-rig"
+      ],
+      "concepts": [
+        "rabies-immunoglobulin"
       ]
     },
     {

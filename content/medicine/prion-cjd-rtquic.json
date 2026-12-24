@@ -53,6 +53,38 @@
     "q-prion-mri",
     "q-prion-instruments"
   ],
+  "concepts": [
+    {
+      "slug": "creutzfeldt-jakob-disease",
+      "name": "Creutzfeldt-Jakob disease",
+      "definition": [
+        {
+          "text": "Prion dementia that evolves over weeks to a few months, with myoclonus (often startle-sensitive) and ataxia. Most patients die within a year of the first symptom."
+        }
+      ],
+      "block": "b-prion-case"
+    },
+    {
+      "slug": "prion",
+      "name": "Prion",
+      "definition": [
+        {
+          "text": "Misfolded form of the normal neuronal protein PrP that converts normal PrP into more of itself. No nucleic acid and no immune response, so no fever, no CSF pleocytosis and no antibody test."
+        }
+      ],
+      "block": "b-prion-what"
+    },
+    {
+      "slug": "rt-quic",
+      "name": "RT-QuIC",
+      "definition": [
+        {
+          "text": "CSF test in which prion seeds convert normal PrP and a dye reports the fibrils. Sensitivity above 90% and specificity close to 100% for sporadic CJD, unlike 14-3-3 protein."
+        }
+      ],
+      "block": "b-prion-rtquic"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +112,14 @@
           "bold": true
         },
         {
-          "text": " (often startle-sensitive) and ataxia, is sporadic Creutzfeldt-Jakob disease (CJD) until proven otherwise. Alzheimer disease takes years to do this much. Most patients with CJD die within a year of the first symptom, many within months."
+          "text": " (often startle-sensitive) and ataxia, is sporadic Creutzfeldt-Jakob disease (CJD) until proven otherwise. "
+        },
+        {
+          "text": "Alzheimer disease",
+          "concept": "alzheimers-disease"
+        },
+        {
+          "text": " takes years to do this much. Most patients with CJD die within a year of the first symptom, many within months."
         }
       ]
     },
@@ -198,7 +237,15 @@
             "Kuru",
             "Historical",
             "Ritual endocannibalism, Fore people of Papua New Guinea",
-            "Cerebellar ataxia and tremor; shows incubation can exceed 40 years"
+            [
+              {
+                "text": "Cerebellar ataxia",
+                "concept": "cerebellar-ataxia"
+              },
+              {
+                "text": " and tremor; shows incubation can exceed 40 years"
+              }
+            ]
           ]
         }
       ]
@@ -403,7 +450,14 @@
           "bold": true
         },
         {
-          "text": " (LGI1, NMDA receptor and others), "
+          "text": " ("
+        },
+        {
+          "text": "LGI1",
+          "concept": "lgi1-encephalitis"
+        },
+        {
+          "text": ", NMDA receptor and others), "
         },
         {
           "text": "steroid-responsive encephalopathy with thyroid antibodies",
@@ -421,7 +475,8 @@
         },
         {
           "text": "non-convulsive status epilepticus",
-          "bold": true
+          "bold": true,
+          "concept": "non-convulsive-status"
         },
         {
           "text": " can all look like it, and all are treatable. Send serum and CSF autoimmune panels, thiamine, syphilis and HIV serology, and get an EEG. Seizures and limbic MRI change, a cell count above about 5 per microlitre or a clear steroid response all point away from prion disease."
@@ -448,7 +503,16 @@
           "text": "No drug changes the course. Quinacrine, doxycycline and pentosan polysulfate were tried and failed. Care is palliative and planned early, because decline is fast: "
         },
         {
-          "text": "clonazepam, levetiracetam or valproate for myoclonus",
+          "text": "clonazepam, levetiracetam or ",
+          "bold": true
+        },
+        {
+          "text": "valproate",
+          "bold": true,
+          "concept": "valproate"
+        },
+        {
+          "text": " for myoclonus",
           "bold": true
         },
         {
@@ -456,7 +520,8 @@
         },
         {
           "text": "genetic counselling",
-          "bold": true
+          "bold": true,
+          "concept": "genetic-counselling"
         },
         {
           "text": " before any predictive test. Antisense drugs that lower PrP are in early trials."
@@ -871,6 +936,9 @@
       ],
       "teaches": [
         "b-prion-rtquic"
+      ],
+      "concepts": [
+        "rt-quic"
       ]
     },
     {

@@ -53,6 +53,58 @@
     "q-rad-pattern",
     "q-rad-anticcp"
   ],
+  "concepts": [
+    {
+      "slug": "rheumatoid-arthritis",
+      "name": "Rheumatoid arthritis",
+      "definition": [
+        {
+          "text": "Symmetrical inflammatory arthritis of small joints (MCP, PIP, wrists, MTP) that spares the DIP joints. Joints are boggy and tender, with morning stiffness lasting more than an hour."
+        }
+      ],
+      "block": "b-rad-pattern"
+    },
+    {
+      "slug": "anti-ccp",
+      "name": "Anti-CCP antibody (ACPA)",
+      "definition": [
+        {
+          "text": "Blood test for rheumatoid arthritis: sensitivity like rheumatoid factor but specificity around 95%. A high titre predicts erosive disease. About 20% of RA is seronegative."
+        }
+      ],
+      "block": "b-rad-serology"
+    },
+    {
+      "slug": "rheumatoid-factor",
+      "name": "Rheumatoid factor",
+      "definition": [
+        {
+          "text": "IgM against the Fc of IgG, positive in about 70 to 80% of established RA. Not specific: also seen with age, Sjögren syndrome, SLE, hepatitis C, TB, endocarditis and chronic liver disease."
+        }
+      ],
+      "block": "b-rad-serology"
+    },
+    {
+      "slug": "felty-syndrome",
+      "name": "Felty syndrome",
+      "definition": [
+        {
+          "text": "Rheumatoid arthritis with splenomegaly and neutropenia. Patients get infections and leg ulcers."
+        }
+      ],
+      "block": "b-rad-extra-table"
+    },
+    {
+      "slug": "methotrexate-pneumonitis",
+      "name": "Methotrexate pneumonitis",
+      "definition": [
+        {
+          "text": "Acute illness, usually in the first year of methotrexate: fever, cough, breathlessness and ground-glass change on CT. Fibrosis that creeps on over years is far more often RA lung disease."
+        }
+      ],
+      "block": "b-rad-ild-trap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -103,7 +155,14 @@
           "bold": true
         },
         {
-          "text": ", which drives citrullination of proteins in the lung. Periodontitis (Porphyromonas gingivalis makes its own citrullinating enzyme) and the gut microbiome are also implicated. Smoking and the shared epitope multiply each other's risk for ACPA-positive RA."
+          "text": ", which drives citrullination of proteins in the lung. Periodontitis (Porphyromonas gingivalis makes its own citrullinating enzyme) and the "
+        },
+        {
+          "text": "gut microbiome",
+          "concept": "gut-flora"
+        },
+        {
+          "text": " are also implicated. Smoking and the shared epitope multiply each other's risk for ACPA-positive RA."
         }
       ]
     },
@@ -232,9 +291,22 @@
         {
           "id": "r-psa",
           "cells": [
-            "Psoriatic arthritis",
+            [
+              {
+                "text": "Psoriatic arthritis",
+                "concept": "psoriatic-arthritis"
+              }
+            ],
             "DIP, asymmetrical, dactylitis",
-            "Psoriasis or nail pitting; enthesitis; pencil-in-cup on X-ray"
+            [
+              {
+                "text": "Psoriasis",
+                "concept": "psoriasis"
+              },
+              {
+                "text": " or nail pitting; enthesitis; pencil-in-cup on X-ray"
+              }
+            ]
           ]
         },
         {
@@ -250,7 +322,18 @@
           "cells": [
             "SLE",
             "Hands; non-erosive",
-            "Rash, ulcers, cytopenias, ANA and anti-dsDNA; Jaccoud deformities that correct"
+            [
+              {
+                "text": "Rash, ulcers, cytopenias, ANA and "
+              },
+              {
+                "text": "anti-dsDNA",
+                "concept": "anti-dsdna"
+              },
+              {
+                "text": "; Jaccoud deformities that correct"
+              }
+            ]
           ]
         },
         {
@@ -540,7 +623,15 @@
           "id": "r-blood",
           "cells": [
             "Blood",
-            "Anaemia of inflammation, thrombocytosis, Felty syndrome, LGL leukaemia",
+            [
+              {
+                "text": "Anaemia of inflammation, thrombocytosis, Felty syndrome, "
+              },
+              {
+                "text": "LGL leukaemia",
+                "concept": "large-granular-lymphocytic-leukaemia"
+              }
+            ],
             "Felty: RA plus splenomegaly plus neutropenia, with infections and leg ulcers"
           ]
         },
@@ -564,7 +655,15 @@
           "id": "r-kidney",
           "cells": [
             "Kidney",
-            "AA amyloidosis, drug effects",
+            [
+              {
+                "text": "AA amyloidosis",
+                "concept": "aa-amyloidosis"
+              },
+              {
+                "text": ", drug effects"
+              }
+            ],
             "Proteinuria in long-standing uncontrolled RA; now rare"
           ]
         }
@@ -606,7 +705,8 @@
         },
         {
           "text": "UIP pattern",
-          "bold": true
+          "bold": true,
+          "concept": "uip-pattern"
         },
         {
           "text": " like idiopathic pulmonary fibrosis, and carries the worst prognosis of the extra-articular features. A new cough or breathlessness in RA needs a high-resolution CT, not just a chest X-ray."
@@ -826,7 +926,14 @@
           "bold": true
         },
         {
-          "text": ". DIP joints, first CMC joints and first MTP joints are left out of the joint count, because osteoarthritis and gout favour them. Erosions typical of RA classify the patient outright. They are "
+          "text": ". DIP joints, first CMC joints and first MTP joints are left out of the joint count, because "
+        },
+        {
+          "text": "osteoarthritis",
+          "concept": "osteoarthritis"
+        },
+        {
+          "text": " and gout favour them. Erosions typical of RA classify the patient outright. They are "
         },
         {
           "text": "classification",
@@ -1161,6 +1268,9 @@
       ],
       "teaches": [
         "b-rad-pattern"
+      ],
+      "concepts": [
+        "rheumatoid-arthritis"
       ]
     },
     {
@@ -1271,6 +1381,9 @@
       ],
       "teaches": [
         "b-rad-extra-table"
+      ],
+      "concepts": [
+        "felty-syndrome"
       ]
     },
     {
@@ -1325,6 +1438,9 @@
       ],
       "teaches": [
         "b-rad-extra-table"
+      ],
+      "concepts": [
+        "felty-syndrome"
       ]
     },
     {
@@ -1381,6 +1497,10 @@
       ],
       "teaches": [
         "b-rad-serology"
+      ],
+      "concepts": [
+        "anti-ccp",
+        "rheumatoid-factor"
       ]
     },
     {

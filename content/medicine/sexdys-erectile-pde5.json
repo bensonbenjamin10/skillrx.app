@@ -51,6 +51,28 @@
     "q-sd-psych",
     "q-sd-nitrate"
   ],
+  "concepts": [
+    {
+      "slug": "erectile-dysfunction",
+      "name": "Erectile dysfunction",
+      "definition": [
+        {
+          "text": "An early sign of coronary disease, often 2 to 5 years before angina. Every man with it needs a cardiovascular risk check: blood pressure, glucose or HbA1c, lipids, smoking and waist."
+        }
+      ],
+      "block": "b-sd-cv"
+    },
+    {
+      "slug": "pde5-inhibitors",
+      "name": "PDE5 inhibitors",
+      "definition": [
+        {
+          "text": "Sildenafil, tadalafil and relatives. With any nitrate they cause profound hypotension: wait 24 hours after sildenafil and 48 hours after tadalafil before giving a nitrate."
+        }
+      ],
+      "block": "b-sd-trap-nitrate"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -101,7 +123,21 @@
           "bold": true
         },
         {
-          "text": ": diabetes, hypertension, smoking, dyslipidaemia and obesity. Other causes are neurological (diabetic neuropathy, spinal injury, pelvic surgery), hormonal (low testosterone, high prolactin), drugs (thiazides, older beta-blockers, SSRIs, antipsychotics, 5α-reductase inhibitors, anti-androgens, opioids, alcohol) and penile (Peyronie disease)."
+          "text": ": diabetes, hypertension, smoking, dyslipidaemia and obesity. Other causes are neurological ("
+        },
+        {
+          "text": "diabetic neuropathy",
+          "concept": "diabetic-neuropathy"
+        },
+        {
+          "text": ", spinal injury, pelvic surgery), hormonal ("
+        },
+        {
+          "text": "low testosterone",
+          "concept": "male-hypogonadism"
+        },
+        {
+          "text": ", high prolactin), drugs (thiazides, older beta-blockers, SSRIs, antipsychotics, 5α-reductase inhibitors, anti-androgens, opioids, alcohol) and penile (Peyronie disease)."
         }
       ]
     },
@@ -144,7 +180,14 @@
           "bold": true
         },
         {
-          "text": ": blood pressure, fasting glucose or HbA1c, lipids, smoking history and waist."
+          "text": ": blood pressure, fasting glucose or "
+        },
+        {
+          "text": "HbA1c",
+          "concept": "hba1c"
+        },
+        {
+          "text": ", lipids, smoking history and waist."
         }
       ]
     },
@@ -273,7 +316,14 @@
             ],
             [
               {
-                "text": "Not affected by food; back pain and myalgia (PDE11); daily dose also eases BPH symptoms"
+                "text": "Not affected by food; back pain and myalgia (PDE11); daily dose also eases "
+              },
+              {
+                "text": "BPH",
+                "concept": "benign-prostatic-hyperplasia"
+              },
+              {
+                "text": " symptoms"
               }
             ]
           ]
@@ -365,7 +415,21 @@
           "bold": true
         },
         {
-          "text": " without chest pain or breathlessness can usually resume sex and take a PDE5 inhibitor. Unstable angina, a recent infarction, uncontrolled hypertension, severe aortic stenosis or decompensated heart failure come first. With an "
+          "text": " without chest pain or breathlessness can usually resume sex and take a PDE5 inhibitor. "
+        },
+        {
+          "text": "Unstable angina",
+          "concept": "nste-acs"
+        },
+        {
+          "text": ", a recent infarction, uncontrolled hypertension, severe aortic stenosis or "
+        },
+        {
+          "text": "decompensated heart failure",
+          "concept": "acute-heart-failure"
+        },
+        {
+          "text": " come first. With an "
         },
         {
           "text": "alpha-blocker",
@@ -446,7 +510,8 @@
         },
         {
           "text": "genitourinary syndrome of menopause",
-          "bold": true
+          "bold": true,
+          "concept": "genitourinary-syndrome-of-menopause"
         },
         {
           "text": " causes dryness and painful sex."
@@ -752,6 +817,9 @@
       "teaches": [
         "b-sd-cv",
         "b-sd-eval"
+      ],
+      "concepts": [
+        "erectile-dysfunction"
       ]
     },
     {
@@ -805,6 +873,9 @@
       ],
       "teaches": [
         "b-sd-trap-nitrate"
+      ],
+      "concepts": [
+        "pde5-inhibitors"
       ]
     },
     {

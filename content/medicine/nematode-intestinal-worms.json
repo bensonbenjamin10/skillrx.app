@@ -50,6 +50,48 @@
     "q-nem-loeffler",
     "q-nem-tape"
   ],
+  "concepts": [
+    {
+      "slug": "strongyloides-hyperinfection",
+      "name": "Strongyloides hyperinfection",
+      "definition": [
+        {
+          "text": "Runaway autoinfection when immunity falls, mainly from glucocorticoids: larvae fill the gut and lungs and carry in Gram-negative bacteria. Eosinophilia is often absent and death is common."
+        }
+      ],
+      "block": "b-nem-str-hyper"
+    },
+    {
+      "slug": "loeffler-syndrome",
+      "name": "Loeffler syndrome",
+      "definition": [
+        {
+          "text": "Ascaris larvae passing through the lungs 9 to 12 days after heavy exposure: dry cough, wheeze, eosinophilia and fleeting X-ray shadows. Settles in a week or two; the stool is still negative."
+        }
+      ],
+      "block": "b-nem-loeffler"
+    },
+    {
+      "slug": "hookworm",
+      "name": "Hookworm infection",
+      "definition": [
+        {
+          "text": "Worms that enter through bare feet and suck blood in the upper small intestine. A heavy load causes iron-deficiency anaemia and, with time, low albumin. Give iron along with the anthelminthic."
+        }
+      ],
+      "block": "b-nem-hook-clinical"
+    },
+    {
+      "slug": "ascariasis",
+      "name": "Ascariasis (roundworm)",
+      "definition": [
+        {
+          "text": "Large roundworm of the gut. Adult worms can enter the bile duct and cause biliary colic, cholangitis, pancreatitis or liver abscess; ultrasound shows a long echogenic strip that often moves."
+        }
+      ],
+      "block": "b-nem-biliary"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -164,7 +206,11 @@
       "id": "b-nem-eos",
       "content": [
         {
-          "text": "Eosinophilia is highest while larvae move through tissue, such as the lungs, and falls once adults settle in the gut lumen. So a patient may have marked eosinophilia weeks before the stool turns positive, and an established Ascaris or pinworm infection may show little or none."
+          "text": "Eosinophilia",
+          "concept": "eosinophilia"
+        },
+        {
+          "text": " is highest while larvae move through tissue, such as the lungs, and falls once adults settle in the gut lumen. So a patient may have marked eosinophilia weeks before the stool turns positive, and an established Ascaris or pinworm infection may show little or none."
         }
       ]
     },
@@ -228,7 +274,21 @@
           "bold": true
         },
         {
-          "text": " presents as biliary colic, cholangitis, acute pancreatitis or a liver abscess. Ultrasound shows the worm in the common bile duct as a long echogenic strip, sometimes with a thin dark line down its centre, and often moving. Most worms leave the duct on their own within days with fluids, analgesia and antispasmodics; endoscopic (ERCP) extraction is for a worm that stays, or for cholangitis or pancreatitis that does not settle."
+          "text": " presents as "
+        },
+        {
+          "text": "biliary colic",
+          "concept": "biliary-colic"
+        },
+        {
+          "text": ", cholangitis, "
+        },
+        {
+          "text": "acute pancreatitis",
+          "concept": "acute-pancreatitis"
+        },
+        {
+          "text": " or a liver abscess. Ultrasound shows the worm in the common bile duct as a long echogenic strip, sometimes with a thin dark line down its centre, and often moving. Most worms leave the duct on their own within days with fluids, analgesia and antispasmodics; endoscopic (ERCP) extraction is for a worm that stays, or for cholangitis or pancreatitis that does not settle."
         }
       ]
     },
@@ -335,7 +395,14 @@
           "bold": true
         },
         {
-          "text": ": an intensely itchy, raised, winding red track that moves a few millimetres to a few centimetres a day, usually on the feet or buttocks after contact with sand or soil. It is treated with albendazole or ivermectin. Compare it with the far faster larva currens of Strongyloides (next section)."
+          "text": ": an intensely itchy, raised, winding red track that moves a few millimetres to a few centimetres a day, usually on the feet or buttocks after contact with sand or soil. It is treated with "
+        },
+        {
+          "text": "albendazole",
+          "concept": "albendazole"
+        },
+        {
+          "text": " or ivermectin. Compare it with the far faster larva currens of Strongyloides (next section)."
         }
       ],
       "segments": [
@@ -376,7 +443,14 @@
       "id": "b-nem-str-clinical",
       "content": [
         {
-          "text": "Chronic infection is usually silent, or causes vague epigastric pain, loose stools, hives, or "
+          "text": "Chronic infection is usually silent, or causes vague epigastric pain, loose stools, "
+        },
+        {
+          "text": "hives",
+          "concept": "urticaria"
+        },
+        {
+          "text": ", or "
         },
         {
           "text": "larva currens",
@@ -420,7 +494,14 @@
           "bold": true
         },
         {
-          "text": ", sometimes after only a short course. Others are HTLV-1 infection, organ or stem-cell transplant, blood cancers and their chemotherapy, and malnutrition. The patient has ileus, abdominal pain, diarrhoea or gut bleeding, cough, wheeze, haemoptysis or respiratory failure. Larvae carry gut bacteria with them, so "
+          "text": ", sometimes after only a short course. Others are "
+        },
+        {
+          "text": "HTLV-1",
+          "concept": "htlv-1"
+        },
+        {
+          "text": " infection, organ or stem-cell transplant, blood cancers and their chemotherapy, and malnutrition. The patient has ileus, abdominal pain, diarrhoea or gut bleeding, cough, wheeze, haemoptysis or respiratory failure. Larvae carry gut bacteria with them, so "
         },
         {
           "text": "Gram-negative bacteraemia or meningitis",
@@ -1185,6 +1266,9 @@
       ],
       "teaches": [
         "b-nem-loeffler"
+      ],
+      "concepts": [
+        "loeffler-syndrome"
       ]
     },
     {
@@ -1256,6 +1340,9 @@
       "teaches": [
         "b-nem-biliary",
         "b-nem-biliary-trap"
+      ],
+      "concepts": [
+        "ascariasis"
       ]
     },
     {
@@ -1327,6 +1414,9 @@
       "teaches": [
         "b-nem-hook-clinical",
         "b-nem-preg"
+      ],
+      "concepts": [
+        "hookworm"
       ]
     },
     {
@@ -1397,6 +1487,9 @@
       "teaches": [
         "b-nem-str-hyper",
         "b-nem-str-pearl"
+      ],
+      "concepts": [
+        "strongyloides-hyperinfection"
       ]
     },
     {

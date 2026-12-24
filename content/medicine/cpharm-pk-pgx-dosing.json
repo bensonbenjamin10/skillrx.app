@@ -5,7 +5,9 @@
     "title": "Clinical pharmacology and pharmacogenomics: half-life, dosing, interactions and the genes that matter",
     "book": "harrisons-21e",
     "chapter": 67,
-    "alsoCovers": [68],
+    "alsoCovers": [
+      68
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -55,6 +57,48 @@
   "warmup": [
     "q-cp-load",
     "q-cp-cbz"
+  ],
+  "concepts": [
+    {
+      "slug": "loading-dose",
+      "name": "Loading dose",
+      "definition": [
+        {
+          "text": "First dose that reaches the target level quickly: target concentration × volume of distribution. In kidney failure give the usual loading dose and cut the maintenance dose."
+        }
+      ],
+      "block": "b-cp-load"
+    },
+    {
+      "slug": "cyp3a4-interactions",
+      "name": "CYP3A4 inhibitors and inducers",
+      "definition": [
+        {
+          "text": "CYP3A4 inhibitors (clarithromycin, azoles, ritonavir, diltiazem, verapamil) raise drug levels within days. Inducers (rifampicin, carbamazepine, phenytoin) lower them over 1 to 2 weeks."
+        }
+      ],
+      "block": "b-cp-cyp"
+    },
+    {
+      "slug": "tpmt-nudt15",
+      "name": "TPMT and NUDT15",
+      "definition": [
+        {
+          "text": "Genes that predict severe marrow suppression with azathioprine and 6-mercaptopurine. NUDT15 variants are commoner in Indians, so TPMT alone misses many: test NUDT15 or start low and watch the count."
+        }
+      ],
+      "block": "b-cp-india-pgx"
+    },
+    {
+      "slug": "cyp2c19",
+      "name": "CYP2C19 loss of function",
+      "definition": [
+        {
+          "text": "Liver enzyme that activates clopidogrel. Loss-of-function variants, frequent in South Asians, leave too little active drug and risk stent thrombosis: use prasugrel or ticagrelor after PCI."
+        }
+      ],
+      "block": "b-cp-genes"
+    }
   ],
   "blocks": [
     {
@@ -229,7 +273,14 @@
           "bold": true
         },
         {
-          "text": " (stop below an eGFR of 30), dabigatran, enoxaparin, gabapentin and pregabalin, lithium and digoxin. Watch "
+          "text": " (stop below an eGFR of 30), dabigatran, "
+        },
+        {
+          "text": "enoxaparin",
+          "concept": "low-molecular-weight-heparin"
+        },
+        {
+          "text": ", gabapentin and pregabalin, lithium and digoxin. Watch "
         },
         {
           "text": "active metabolites",
@@ -259,7 +310,12 @@
           "text": " No single test predicts hepatic clearance; "
         },
         {
-          "text": "Child-Pugh class",
+          "text": "Child-Pugh",
+          "bold": true,
+          "concept": "child-pugh"
+        },
+        {
+          "text": " class",
           "bold": true
         },
         {
@@ -329,7 +385,14 @@
           "bold": true
         },
         {
-          "text": " act within days and raise levels: clarithromycin, azoles (ketoconazole, itraconazole, voriconazole), ritonavir and cobicistat, diltiazem, verapamil, amiodarone, grapefruit juice. "
+          "text": " act within days and raise levels: clarithromycin, azoles (ketoconazole, itraconazole, "
+        },
+        {
+          "text": "voriconazole",
+          "concept": "voriconazole"
+        },
+        {
+          "text": "), ritonavir and cobicistat, diltiazem, verapamil, amiodarone, grapefruit juice. "
         },
         {
           "text": "Inducers",
@@ -350,7 +413,14 @@
           "bold": true
         },
         {
-          "text": " (the strongest), carbamazepine, phenytoin, phenobarbital, St John's wort. P-gp substrates include "
+          "text": " (the strongest), carbamazepine, phenytoin, phenobarbital, "
+        },
+        {
+          "text": "St John's wort",
+          "concept": "st-johns-wort"
+        },
+        {
+          "text": ". P-gp substrates include "
         },
         {
           "text": "digoxin",
@@ -406,7 +476,15 @@
         {
           "id": "r-aza",
           "cells": [
-            "Azathioprine + allopurinol or febuxostat",
+            [
+              {
+                "text": "Azathioprine + allopurinol or "
+              },
+              {
+                "text": "febuxostat",
+                "concept": "febuxostat"
+              }
+            ],
             "6-mercaptopurine builds up; **marrow failure**",
             "Cut azathioprine to about a quarter, or avoid"
           ]
@@ -575,7 +653,14 @@
           "bold": true
         },
         {
-          "text": " genes such as CYP2C19, CYP2D6, TPMT, NUDT15, DPYD) or how the body reacts to it ("
+          "text": " genes such as CYP2C19, CYP2D6, TPMT, NUDT15, "
+        },
+        {
+          "text": "DPYD",
+          "concept": "dpd-deficiency"
+        },
+        {
+          "text": ") or how the body reacts to it ("
         },
         {
           "text": "immune",
@@ -624,7 +709,18 @@
         {
           "id": "r-5801",
           "cells": [
-            "**HLA-B*58:01**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "HLA-B*58:01",
+                "concept": "hla-b-58-01"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "Allopurinol",
             "SJS/TEN, DRESS",
             "Test where available, especially with CKD; avoid if positive"
@@ -644,7 +740,18 @@
           "cells": [
             "**CYP2C19** loss of function",
             "Clopidogrel",
-            "Too little active drug; **stent thrombosis**",
+            [
+              {
+                "text": "Too little active drug; **"
+              },
+              {
+                "text": "stent thrombosis",
+                "concept": "stent-thrombosis"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "Prasugrel or ticagrelor after PCI"
           ]
         },
@@ -860,6 +967,9 @@
       "teaches": [
         "b-cp-load",
         "b-cp-pearl-load"
+      ],
+      "concepts": [
+        "loading-dose"
       ]
     },
     {
@@ -967,6 +1077,9 @@
       "teaches": [
         "b-cp-cyp",
         "b-cp-pairs"
+      ],
+      "concepts": [
+        "cyp3a4-interactions"
       ]
     },
     {
@@ -1076,6 +1189,9 @@
       ],
       "teaches": [
         "b-cp-genes"
+      ],
+      "concepts": [
+        "cyp2c19"
       ]
     },
     {
@@ -1134,6 +1250,10 @@
       "teaches": [
         "b-cp-genes",
         "b-cp-india-pgx"
+      ],
+      "concepts": [
+        "tpmt-nudt15",
+        "cyp2c19"
       ]
     }
   ],

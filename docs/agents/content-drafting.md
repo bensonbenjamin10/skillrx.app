@@ -60,6 +60,11 @@ retained, with Medico's questions inside the reading. One JSON document per topi
    printed chapter name do not already hold: the abbreviation everyone uses ("AKI", "DKA", "FUO"), an eponym, an old
    name still in use. A handful at most; never a keyword list, never the title again. The reviewing doctor signs them
    off with the note (`docs/domains/content.md`, rule 10).
+   How to add concepts (R1-270): if the note is the best place that teaches a term other notes use, declare it in
+   `concepts` (one home across all books; radiation oncology slugs start `ro-`; the definition says what the thing is
+   first, then the fact to remember, all from the named block, in 200 characters). Link the first plain mention of
+   another note's concept, at most 2 in a paragraph and about 8 a note, only where the card fits the sentence.
+   Slugs already taken: `grep -rhoE '"slug": "[a-z0-9-]+"' content --include=*.json | sort -u`.
 10. **Validate:** `pnpm content:validate` must pass. It lists open media slots; they are allowed in a draft and
     refused at sign-off.
 

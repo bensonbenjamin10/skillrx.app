@@ -52,6 +52,28 @@
     "q-mef-reactive",
     "q-mef-momelotinib"
   ],
+  "concepts": [
+    {
+      "slug": "essential-thrombocythaemia",
+      "name": "Essential thrombocythaemia",
+      "definition": [
+        {
+          "text": "Clonal excess of platelets: 450 x 10⁹/L or more, sustained, with large staghorn megakaryocytes and usually a JAK2, CALR or MPL mutation. Exclude reactive causes such as iron deficiency first."
+        }
+      ],
+      "block": "b-mef-et-criteria"
+    },
+    {
+      "slug": "myelofibrosis",
+      "name": "Myelofibrosis",
+      "definition": [
+        {
+          "text": "Clonal marrow scarring that pushes blood formation to the spleen and liver. Clues: massive spleen, anaemia, teardrop red cells, leucoerythroblastic film and a dry tap."
+        }
+      ],
+      "block": "b-mef-mf-features"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -273,7 +295,18 @@
           "id": "r-ips-2",
           "cells": [
             "Low",
-            "60 or under, no thrombosis, **JAK2 V617F**",
+            [
+              {
+                "text": "60 or under, no thrombosis, **"
+              },
+              {
+                "text": "JAK2 V617F",
+                "concept": "jak2-v617f"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "**Aspirin 75 to 100 mg daily**"
           ]
         },
@@ -379,7 +412,8 @@
         },
         {
           "text": "acquired von Willebrand syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "acquired-von-willebrand-syndrome"
         },
         {
           "text": " (loss of large VWF multimers). Check ristocetin cofactor activity before starting aspirin, and lower the count with cytoreduction if bleeding occurs or the count is extreme. In "
@@ -661,7 +695,14 @@
           "bold": true
         },
         {
-          "text": " and other granulomatous infection, renal osteodystrophy, vitamin D deficiency and autoimmune myelofibrosis (in SLE). Teardrops on a smear send you to the marrow, and BCR::ABL1 is always sent."
+          "text": " and other granulomatous infection, "
+        },
+        {
+          "text": "renal osteodystrophy",
+          "concept": "ckd-mbd"
+        },
+        {
+          "text": ", vitamin D deficiency and autoimmune myelofibrosis (in SLE). Teardrops on a smear send you to the marrow, and BCR::ABL1 is always sent."
         }
       ]
     },
@@ -691,7 +732,14 @@
           "bold": true
         },
         {
-          "text": " (hyper-reactive malarial splenomegaly), "
+          "text": " ("
+        },
+        {
+          "text": "hyper-reactive malarial splenomegaly",
+          "concept": "hyperreactive-malarial-splenomegaly"
+        },
+        {
+          "text": "), "
         },
         {
           "text": "visceral leishmaniasis (kala-azar)",
@@ -709,7 +757,8 @@
         },
         {
           "text": "non-cirrhotic portal fibrosis",
-          "bold": true
+          "bold": true,
+          "concept": "non-cirrhotic-portal-fibrosis"
         },
         {
           "text": " and extrahepatic portal vein obstruction, lymphoma and tuberculosis. A smear with teardrops and nucleated red cells, a BCR::ABL1 test and a trephine biopsy sort most of these. Tuberculosis can also cause marrow fibrosis, so a granuloma on the trephine changes the diagnosis."
@@ -812,7 +861,18 @@
           "id": "r-jak-4",
           "cells": [
             "**Momelotinib** (JAK1/2 and ACVR1)",
-            "**Anaemic patients**: lowers hepcidin, so more patients become transfusion independent (MOMENTUM); approved 2023",
+            [
+              {
+                "text": "**Anaemic patients**: lowers "
+              },
+              {
+                "text": "hepcidin",
+                "concept": "hepcidin"
+              },
+              {
+                "text": ", so more patients become transfusion independent (MOMENTUM); approved 2023"
+              }
+            ],
             "Thrombocytopenia, peripheral neuropathy"
           ]
         }
@@ -843,7 +903,14 @@
           "bold": true
         },
         {
-          "text": ": transfusion with iron chelation when heavily transfused, "
+          "text": ": transfusion with "
+        },
+        {
+          "text": "iron chelation",
+          "concept": "iron-chelation"
+        },
+        {
+          "text": " when heavily transfused, "
         },
         {
           "text": "erythropoiesis-stimulating agents",
@@ -868,7 +935,8 @@
         },
         {
           "text": "Luspatercept",
-          "bold": true
+          "bold": true,
+          "concept": "luspatercept"
         },
         {
           "text": " lowered the transfusion burden in the phase 3 INDEPENDENCE trial but missed its primary end point, and is not approved for MF. Splenectomy and splenic radiation are rarely used now: splenectomy carries high operative risk and can cause rapid liver enlargement. A rising blast count of "
@@ -1300,6 +1368,9 @@
       "teaches": [
         "b-mef-mf-criteria",
         "b-mef-mf-features"
+      ],
+      "concepts": [
+        "myelofibrosis"
       ]
     },
     {

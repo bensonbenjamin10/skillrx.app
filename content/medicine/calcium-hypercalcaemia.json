@@ -51,6 +51,48 @@
     "q-cah-fhh",
     "q-cah-emerg"
   ],
+  "concepts": [
+    {
+      "slug": "hypercalcaemia",
+      "name": "Hypercalcaemia",
+      "definition": [
+        {
+          "text": "More than 90% is primary hyperparathyroidism or cancer, and PTH splits them: high or inappropriately normal means parathyroid; suppressed means another cause, often cancer."
+        }
+      ],
+      "block": "b-cah-causes"
+    },
+    {
+      "slug": "hypercalcaemia-of-malignancy",
+      "name": "Hypercalcaemia of malignancy",
+      "definition": [
+        {
+          "text": "About 80% is humoral, from PTHrP (squamous cancers, kidney, bladder, breast, ovary); about 20% is local bone destruction (breast, myeloma). Lymphomas can make calcitriol."
+        }
+      ],
+      "block": "b-cah-malig"
+    },
+    {
+      "slug": "familial-hypocalciuric-hypercalcaemia",
+      "name": "Familial hypocalciuric hypercalcaemia",
+      "definition": [
+        {
+          "text": "Harmless, inherited, lifelong mild rise in calcium with normal or slightly high PTH. Calcium/creatinine clearance ratio is below 0.01. Parathyroidectomy does not cure it."
+        }
+      ],
+      "block": "b-cah-fhh-trap"
+    },
+    {
+      "slug": "vitamin-d-toxicity",
+      "name": "Vitamin D toxicity",
+      "definition": [
+        {
+          "text": "Hypercalcaemia with 25(OH)D usually above 150 ng/mL, mostly from repeated injections or sachets. It can last weeks to months. Stop vitamin D and calcium; give saline and glucocorticoids."
+        }
+      ],
+      "block": "b-cah-vitd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -74,7 +116,12 @@
           "text": ". Only the ionised half (about 1.1 to 1.3 mmol/L) is active; about 40% rides on albumin and about 10% is bound to citrate, phosphate and bicarbonate. A low albumin lowers the total but not the ionised calcium. The bedside correction: "
         },
         {
-          "text": "corrected calcium = measured calcium + 0.8 x (4.0 - albumin in g/dL)",
+          "text": "corrected calcium",
+          "bold": true,
+          "concept": "corrected-calcium"
+        },
+        {
+          "text": " = measured calcium + 0.8 x (4.0 - albumin in g/dL)",
           "bold": true
         },
         {
@@ -119,7 +166,8 @@
         },
         {
           "text": "FGF-23",
-          "bold": true
+          "bold": true,
+          "concept": "fgf23"
         },
         {
           "text": " from bone lowers phosphate by urinary loss and suppresses calcitriol."
@@ -373,7 +421,8 @@
         },
         {
           "text": "nephrogenic diabetes insipidus",
-          "bold": true
+          "bold": true,
+          "concept": "avp-resistance"
         },
         {
           "text": " causes polyuria and volume loss, which lowers calcium excretion and drives the level higher: a vicious circle (see lytes-volume-water). Other findings: kidney stones, pancreatitis, peptic ulcer, band keratopathy, and on the ECG a "
@@ -647,7 +696,11 @@
           "cells": [
             [
               {
-                "text": "Bone metastases, myeloma"
+                "text": "Bone metastases",
+                "concept": "bone-metastases"
+              },
+              {
+                "text": ", myeloma"
               }
             ],
             [
@@ -778,7 +831,12 @@
           "text": ". It causes no harm and "
         },
         {
-          "text": "parathyroidectomy does not cure it",
+          "text": "parathyroidectomy",
+          "bold": true,
+          "concept": "parathyroidectomy-criteria"
+        },
+        {
+          "text": " does not cure it",
           "bold": true
         },
         {
@@ -1097,7 +1155,14 @@
           "bold": true
         },
         {
-          "text": ", from squamous cancers of the lung, head and neck, oesophagus and cervix, and from kidney, bladder, breast and ovarian cancer; "
+          "text": ", from squamous cancers of the lung, head and neck, oesophagus and cervix, and from kidney, bladder, breast and "
+        },
+        {
+          "text": "ovarian cancer",
+          "concept": "ovarian-cancer"
+        },
+        {
+          "text": "; "
         },
         {
           "text": "local osteolysis, about 20%",
@@ -1194,7 +1259,11 @@
             ],
             [
               {
-                "text": "Hodgkin and non-Hodgkin lymphoma"
+                "text": "Hodgkin and "
+              },
+              {
+                "text": "non-Hodgkin lymphoma",
+                "concept": "non-hodgkin-lymphoma"
               }
             ],
             [
@@ -1341,7 +1410,14 @@
               "bold": true
             },
             {
-              "text": " thiazides (mild, often unmask hyperparathyroidism), lithium (resets the CaSR set point), vitamin A and retinoids, teriparatide, theophylline toxicity."
+              "text": " thiazides (mild, often unmask hyperparathyroidism), lithium (resets the CaSR set point), vitamin A and retinoids, "
+            },
+            {
+              "text": "teriparatide",
+              "concept": "teriparatide"
+            },
+            {
+              "text": ", theophylline toxicity."
             }
           ]
         },
@@ -1817,6 +1893,9 @@
       "teaches": [
         "b-cah-malig",
         "b-cah-malig-table"
+      ],
+      "concepts": [
+        "hypercalcaemia-of-malignancy"
       ]
     },
     {
@@ -1929,6 +2008,9 @@
       "teaches": [
         "b-cah-vitd",
         "b-cah-india-vitd"
+      ],
+      "concepts": [
+        "vitamin-d-toxicity"
       ]
     }
   ],

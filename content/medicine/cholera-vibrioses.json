@@ -53,6 +53,28 @@
     "q-cho-toxin",
     "q-cho-rice"
   ],
+  "concepts": [
+    {
+      "slug": "cholera",
+      "name": "Cholera",
+      "definition": [
+        {
+          "text": "Sudden painless watery diarrhoea that becomes rice-water stool within hours, with little or no fever. In cholera gravis an adult can lose up to 1 litre an hour."
+        }
+      ],
+      "block": "b-cho-clinical"
+    },
+    {
+      "slug": "vibrio-vulnificus",
+      "name": "Vibrio vulnificus",
+      "definition": [
+        {
+          "text": "After raw oysters in cirrhosis, iron overload or immunosuppression: septicaemia with haemorrhagic leg bullae, about 50% fatal. Seawater wounds can necrotise. Doxycycline plus ceftazidime at once."
+        }
+      ],
+      "block": "b-cho-vulnificus"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -126,7 +148,14 @@
           "text": "sodium-glucose co-transport still works"
         },
         {
-          "text": ", which is why ORS saves lives."
+          "text": ", which is why "
+        },
+        {
+          "text": "ORS",
+          "concept": "oral-rehydration-solution"
+        },
+        {
+          "text": " saves lives."
         }
       ]
     },
@@ -163,7 +192,25 @@
           "id": "r-acid",
           "cells": [
             "Low stomach acid",
-            "Achlorhydria, gastrectomy, proton pump inhibitors and H. pylori gastritis let more organisms through"
+            [
+              {
+                "text": "Achlorhydria, gastrectomy, "
+              },
+              {
+                "text": "proton pump inhibitors",
+                "concept": "proton-pump-inhibitor"
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "H. pylori",
+                "concept": "helicobacter-pylori"
+              },
+              {
+                "text": " gastritis let more organisms through"
+              }
+            ]
           ]
         },
         {
@@ -319,7 +366,15 @@
         {
           "id": "r-l1",
           "cells": [
-            "Metabolic acidosis with a high anion gap",
+            [
+              {
+                "text": "Metabolic acidosis with a "
+              },
+              {
+                "text": "high anion gap",
+                "concept": "anion-gap"
+              }
+            ],
             "Bicarbonate lost in stool, lactate from shock, and pre-renal kidney failure",
             "Ringer lactate corrects it; bicarbonate rarely needed"
           ]
@@ -567,7 +622,14 @@
           "text": "Normal saline"
         },
         {
-          "text": " can rehydrate, but it brings no potassium and no base, so acidosis and hypokalaemia linger. "
+          "text": " can rehydrate, but it brings no potassium and no base, so acidosis and "
+        },
+        {
+          "text": "hypokalaemia",
+          "concept": "hypokalaemia"
+        },
+        {
+          "text": " linger. "
         },
         {
           "text": "Dextrose 5% alone"
@@ -663,7 +725,14 @@
           "text": "zinc for 10 to 14 days"
         },
         {
-          "text": ", as for any diarrhoea, and continue feeding. Children are the group most at risk of hypoglycaemia and of seizures from it; check glucose if a child is drowsy."
+          "text": ", as for any diarrhoea, and continue feeding. Children are the group most at risk of "
+        },
+        {
+          "text": "hypoglycaemia",
+          "concept": "hypoglycaemia"
+        },
+        {
+          "text": " and of seizures from it; check glucose if a child is drowsy."
         }
       ],
       "segments": [
@@ -1018,7 +1087,14 @@
           "text": " is the vibrio that kills. In people with "
         },
         {
-          "text": "cirrhosis, iron overload (haemochromatosis, thalassaemia) or immunosuppression"
+          "text": "cirrhosis, iron overload ("
+        },
+        {
+          "text": "haemochromatosis",
+          "concept": "haemochromatosis"
+        },
+        {
+          "text": ", thalassaemia) or immunosuppression"
         },
         {
           "text": ", raw oysters can cause "
@@ -1027,7 +1103,14 @@
           "text": "primary septicaemia"
         },
         {
-          "text": ": fever, shock and haemorrhagic bullae on the legs within a day or two, with a death rate of about 50%. In anyone, a cut exposed to warm seawater can turn into cellulitis and necrotising fasciitis. Treat at once with "
+          "text": ": fever, shock and haemorrhagic bullae on the legs within a day or two, with a death rate of about 50%. In anyone, a cut exposed to warm seawater can turn into cellulitis and "
+        },
+        {
+          "text": "necrotising fasciitis",
+          "concept": "necrotising-fasciitis"
+        },
+        {
+          "text": ". Treat at once with "
         },
         {
           "text": "doxycycline plus ceftazidime"
@@ -1314,6 +1397,9 @@
       "teaches": [
         "b-cho-clinical",
         "b-cho-signs"
+      ],
+      "concepts": [
+        "cholera"
       ]
     },
     {
@@ -1643,6 +1729,9 @@
       ],
       "teaches": [
         "b-cho-vulnificus"
+      ],
+      "concepts": [
+        "vibrio-vulnificus"
       ]
     },
     {

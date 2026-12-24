@@ -54,6 +54,58 @@
     "q-srec-wallenberg",
     "q-srec-tia"
   ],
+  "concepts": [
+    {
+      "slug": "transient-ischaemic-attack",
+      "name": "Transient ischaemic attack",
+      "definition": [
+        {
+          "text": "Brief focal ischaemia of brain, cord or retina with no infarct on imaging; most last minutes. The risk of stroke is highest in the next 48 hours."
+        }
+      ],
+      "block": "b-srec-tia"
+    },
+    {
+      "slug": "ischaemic-stroke",
+      "name": "Ischaemic stroke",
+      "definition": [
+        {
+          "text": "Sudden focal deficit from a blocked artery. A haemorrhage looks the same at the bedside, so treatment waits for a brain scan, and for nothing else."
+        }
+      ],
+      "block": "b-srec-def"
+    },
+    {
+      "slug": "nihss",
+      "name": "NIHSS",
+      "definition": [
+        {
+          "text": "Stroke severity score, 0 to 42 over 11 areas. High scores (6 or more with cortical signs) predict a large-vessel occlusion. It underscores posterior strokes: truncal ataxia may score 0 or 1."
+        }
+      ],
+      "block": "b-srec-nihss"
+    },
+    {
+      "slug": "lacunar-stroke",
+      "name": "Lacunar stroke",
+      "definition": [
+        {
+          "text": "Small deep infarct with a set pattern: pure motor, pure sensory, sensorimotor, ataxic hemiparesis, or dysarthria with a clumsy hand. No language or visual loss in the pure motor form."
+        }
+      ],
+      "block": "b-srec-lacunar"
+    },
+    {
+      "slug": "large-vessel-occlusion",
+      "name": "Large-vessel occlusion",
+      "definition": [
+        {
+          "text": "Blockage of a large brain artery: the stroke that thrombectomy treats. Cortical signs point to it: aphasia, neglect, a field defect or forced gaze deviation. A lacune never causes them."
+        }
+      ],
+      "block": "b-srec-cortical"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -161,7 +213,14 @@
           "bold": true
         },
         {
-          "text": " In an untreated large-vessel stroke about 1.9 million neurons are lost every minute. A patient with good collaterals may still have a lot of penumbra at 12 or 24 hours, which is why the window for thrombectomy is now set by imaging, not only by the clock."
+          "text": " In an untreated large-vessel stroke about 1.9 million neurons are lost every minute. A patient with good collaterals may still have a lot of penumbra at 12 or 24 hours, which is why the window for "
+        },
+        {
+          "text": "thrombectomy",
+          "concept": "mechanical-thrombectomy"
+        },
+        {
+          "text": " is now set by imaging, not only by the clock."
         }
       ]
     },
@@ -211,7 +270,14 @@
             ],
             [
               {
-                "text": "Clot from the heart: atrial fibrillation, recent MI, LV thrombus, rheumatic mitral stenosis, prosthetic valve, endocarditis"
+                "text": "Clot from the heart: atrial fibrillation, recent MI, "
+              },
+              {
+                "text": "LV thrombus",
+                "concept": "lv-thrombus"
+              },
+              {
+                "text": ", rheumatic mitral stenosis, prosthetic valve, endocarditis"
               }
             ],
             [
@@ -271,7 +337,11 @@
             ],
             [
               {
-                "text": "No cause found after full work-up, or two competing causes. An embolic-looking infarct with no source is called ESUS"
+                "text": "No cause found after full work-up, or two competing causes. An embolic-looking infarct with no source is called "
+              },
+              {
+                "text": "ESUS",
+                "concept": "cryptogenic-stroke"
               }
             ],
             [
@@ -426,7 +496,14 @@
                 "bold": true
               },
               {
-                "text": " weakness more than arm, abulia, urinary incontinence, grasp reflex"
+                "text": " weakness more than arm, abulia, "
+              },
+              {
+                "text": "urinary incontinence",
+                "concept": "urinary-incontinence"
+              },
+              {
+                "text": ", grasp reflex"
               }
             ],
             [
@@ -478,7 +555,11 @@
             ],
             [
               {
-                "text": "Amaurosis fugax is a carotid warning"
+                "text": "Amaurosis fugax",
+                "concept": "amaurosis-fugax"
+              },
+              {
+                "text": " is a carotid warning"
               }
             ]
           ]
@@ -767,7 +848,8 @@
           "cells": [
             [
               {
-                "text": "Locked-in"
+                "text": "Locked-in",
+                "concept": "locked-in-syndrome"
               }
             ],
             [
@@ -967,7 +1049,8 @@
           "cells": [
             [
               {
-                "text": "Migraine with aura"
+                "text": "Migraine with aura",
+                "concept": "migraine-with-aura"
               }
             ],
             [
@@ -1027,7 +1110,8 @@
           "cells": [
             [
               {
-                "text": "Bell palsy"
+                "text": "Bell palsy",
+                "concept": "bells-palsy"
               }
             ],
             [
@@ -1620,6 +1704,9 @@
       ],
       "teaches": [
         "b-srec-tia"
+      ],
+      "concepts": [
+        "transient-ischaemic-attack"
       ]
     },
     {
@@ -2019,6 +2106,10 @@
       "teaches": [
         "b-srec-lacunar",
         "b-srec-cortical"
+      ],
+      "concepts": [
+        "lacunar-stroke",
+        "large-vessel-occlusion"
       ]
     },
     {

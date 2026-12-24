@@ -53,6 +53,28 @@
     "q-cpr-adrenaline",
     "q-cpr-ttm"
   ],
+  "concepts": [
+    {
+      "slug": "cardiac-arrest",
+      "name": "Cardiac arrest",
+      "definition": [
+        {
+          "text": "Abrupt loss of the heart's pumping: unresponsive, not breathing normally (gasping is not breathing). Call for help, start compressions, send for an AED. Pulse check: 10 seconds at most."
+        }
+      ],
+      "block": "b-cpr-recognise"
+    },
+    {
+      "slug": "cardiopulmonary-resuscitation",
+      "name": "Cardiopulmonary resuscitation (CPR)",
+      "definition": [
+        {
+          "text": "Chest compressions at 100 to 120 a minute, 5 to 6 cm deep, with full recoil and pauses under 10 seconds. Give 30 compressions to 2 breaths, or 1 breath every 6 seconds with an advanced airway."
+        }
+      ],
+      "block": "b-cpr-quality"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -461,7 +483,15 @@
           "cells": [
             "Magnesium sulfate",
             "1 to 2 g IV",
-            "Only for torsades de pointes"
+            [
+              {
+                "text": "Only for "
+              },
+              {
+                "text": "torsades de pointes",
+                "concept": "torsades-de-pointes"
+              }
+            ]
           ]
         },
         {
@@ -469,14 +499,33 @@
           "cells": [
             "Calcium, sodium bicarbonate",
             "Not routine",
-            "Only for hyperkalaemia, calcium-channel blocker overdose, or tricyclic overdose (bicarbonate)"
+            [
+              {
+                "text": "Only for hyperkalaemia, calcium-channel blocker overdose, or "
+              },
+              {
+                "text": "tricyclic",
+                "concept": "tricyclic-antidepressants"
+              },
+              {
+                "text": " overdose (bicarbonate)"
+              }
+            ]
           ]
         },
         {
           "id": "r-tpa",
           "cells": [
             "Thrombolytic",
-            "Alteplase or tenecteplase",
+            [
+              {
+                "text": "Alteplase",
+                "concept": "fibrinolytic-drugs"
+              },
+              {
+                "text": " or tenecteplase"
+              }
+            ],
             "Suspected or proven massive PE; continue CPR long enough for it to work"
           ]
         }
@@ -887,7 +936,12 @@
         {
           "id": "r-tension",
           "cells": [
-            "Tension pneumothorax",
+            [
+              {
+                "text": "Tension pneumothorax",
+                "concept": "tension-pneumothorax"
+              }
+            ],
             "Trauma, ventilated patient, absent breath sounds",
             "Needle or finger decompression"
           ]
@@ -960,10 +1014,18 @@
         },
         {
           "text": "hypothermia",
-          "bold": true
+          "bold": true,
+          "concept": "hypothermia"
         },
         {
-          "text": ", drowning, drug overdose, a young patient, a reversible cause being treated, or ECPR on the way. A valid do-not-attempt-CPR decision or an advance directive must be respected."
+          "text": ", drowning, drug overdose, a young patient, a reversible cause being treated, or ECPR on the way. A valid do-not-attempt-CPR decision or an "
+        },
+        {
+          "text": "advance directive",
+          "concept": "advance-directive"
+        },
+        {
+          "text": " must be respected."
         }
       ]
     },
@@ -1070,7 +1132,18 @@
           "id": "r-glucose",
           "cells": [
             "Glucose",
-            "Avoid hypoglycaemia (below 70 mg/dL) and hyperglycaemia (above 180 mg/dL)",
+            [
+              {
+                "text": "Avoid "
+              },
+              {
+                "text": "hypoglycaemia",
+                "concept": "hypoglycaemia"
+              },
+              {
+                "text": " (below 70 mg/dL) and hyperglycaemia (above 180 mg/dL)"
+              }
+            ],
             "Both extremes worsen outcome"
           ]
         },
@@ -1411,6 +1484,9 @@
       "teaches": [
         "b-cpr-quality",
         "b-cpr-ventilation-pearl"
+      ],
+      "concepts": [
+        "cardiopulmonary-resuscitation"
       ]
     },
     {
@@ -1470,6 +1546,9 @@
         "b-cpr-recognise",
         "b-cpr-gasp-trap",
         "b-cpr-india"
+      ],
+      "concepts": [
+        "cardiac-arrest"
       ]
     },
     {

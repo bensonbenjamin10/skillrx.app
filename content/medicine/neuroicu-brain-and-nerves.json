@@ -55,6 +55,58 @@
     "q-nicu-herniation",
     "q-nicu-ttm"
   ],
+  "concepts": [
+    {
+      "slug": "raised-intracranial-pressure",
+      "name": "Raised intracranial pressure",
+      "definition": [
+        {
+          "text": "Headache, vomiting and falling consciousness; papilloedema takes days. Rising blood pressure, slow pulse and irregular breathing (Cushing's triad) come late. Head up 30 degrees, then osmotherapy."
+        }
+      ],
+      "block": "b-nicu-icp-signs"
+    },
+    {
+      "slug": "brain-death",
+      "name": "Brain death",
+      "definition": [
+        {
+          "text": "Permanent loss of all brain function, including the brainstem, while a ventilator breathes for the patient. Exclude drugs, hypothermia and metabolic upset before testing. Legal death in India."
+        }
+      ],
+      "block": "b-nicu-bd-concept"
+    },
+    {
+      "slug": "sepsis-associated-encephalopathy",
+      "name": "Sepsis-associated encephalopathy",
+      "definition": [
+        {
+          "text": "Diffuse brain dysfunction caused by sepsis without infection in the brain, from inattention to coma. A diagnosis of exclusion: rule out meningitis, drugs, metabolic upset and non-convulsive seizures."
+        }
+      ],
+      "block": "b-nicu-sae"
+    },
+    {
+      "slug": "critical-illness-polyneuropathy",
+      "name": "Critical illness polyneuropathy and myopathy",
+      "definition": [
+        {
+          "text": "ICU causes of flaccid weakness and failed weaning. Polyneuropathy lowers motor and sensory amplitudes; myopathy spares sensation and follows steroids with neuromuscular blockers."
+        }
+      ],
+      "block": "b-nicu-cipcim"
+    },
+    {
+      "slug": "lance-adams-syndrome",
+      "name": "Lance-Adams syndrome",
+      "definition": [
+        {
+          "text": "Action myoclonus in a patient who has woken after cardiac arrest and can talk, with a good chance of useful recovery. Unlike status myoclonus, it does not predict a poor outcome."
+        }
+      ],
+      "block": "b-nicu-trap-myo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -242,7 +294,14 @@
           "bold": true
         },
         {
-          "text": ", continuous if it can be had. Treatment follows the status epilepticus note."
+          "text": ", continuous if it can be had. Treatment follows the "
+        },
+        {
+          "text": "status epilepticus",
+          "concept": "status-epilepticus"
+        },
+        {
+          "text": " note."
         }
       ]
     },
@@ -281,7 +340,8 @@
         },
         {
           "text": "uncal herniation",
-          "bold": true
+          "bold": true,
+          "concept": "brain-herniation"
         },
         {
           "text": " the medial temporal lobe presses on the third nerve and midbrain: an "
@@ -501,7 +561,11 @@
             ],
             [
               {
-                "text": "Hypernatraemia, hyperchloraemic acidosis, fluid overload"
+                "text": "Hypernatraemia",
+                "concept": "hypernatraemia"
+              },
+              {
+                "text": ", hyperchloraemic acidosis, fluid overload"
               }
             ]
           ]
@@ -517,7 +581,11 @@
             ],
             [
               {
-                "text": "Serum osmolality and the osmolar gap"
+                "text": "Serum osmolality and the "
+              },
+              {
+                "text": "osmolar gap",
+                "concept": "osmolar-gap"
               }
             ],
             [
@@ -1161,7 +1229,14 @@
           "bold": true
         },
         {
-          "text": " is the permanent loss of all brain function, including the brainstem, in a patient whose heart still beats because a ventilator breathes for them. It is legal death in India (as \"brain-stem death\" under the Transplantation of Human Organs Act), in the UK and in the US (\"death by neurologic criteria\"). Before testing, three conditions must hold: a "
+          "text": " is the permanent loss of all brain function, including the brainstem, in a patient whose heart still beats because a ventilator breathes for them. It is legal death in India (as \"brain-stem death\" under the "
+        },
+        {
+          "text": "Transplantation of Human Organs Act",
+          "concept": "thota"
+        },
+        {
+          "text": "), in the UK and in the US (\"death by neurologic criteria\"). Before testing, three conditions must hold: a "
         },
         {
           "text": "known cause",
@@ -1574,7 +1649,8 @@
         },
         {
           "text": "ICU-acquired weakness",
-          "bold": true
+          "bold": true,
+          "concept": "icu-acquired-weakness"
         },
         {
           "text": " and often coexist. They show as a patient who wakes but is flaccid and weak, with a failed wean and a normal brain. Distinguish them from "
@@ -1595,7 +1671,8 @@
         },
         {
           "text": "intermediate syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "intermediate-syndrome"
         },
         {
           "text": " of organophosphate poisoning."
@@ -1611,7 +1688,14 @@
           "bold": true
         },
         {
-          "text": " Nerve conduction studies separate neuropathy from myopathy at the bedside."
+          "text": " "
+        },
+        {
+          "text": "Nerve conduction studies",
+          "concept": "nerve-conduction-studies"
+        },
+        {
+          "text": " separate neuropathy from myopathy at the bedside."
         }
       ]
     },
@@ -1925,6 +2009,9 @@
       ],
       "teaches": [
         "b-nicu-icp-signs"
+      ],
+      "concepts": [
+        "raised-intracranial-pressure"
       ]
     },
     {
@@ -2386,6 +2473,9 @@
       ],
       "teaches": [
         "b-nicu-bd-concept"
+      ],
+      "concepts": [
+        "brain-death"
       ]
     },
     {
@@ -2627,6 +2717,9 @@
       ],
       "teaches": [
         "b-nicu-sae"
+      ],
+      "concepts": [
+        "sepsis-associated-encephalopathy"
       ]
     },
     {
@@ -2745,6 +2838,9 @@
       ],
       "teaches": [
         "b-nicu-cipcim"
+      ],
+      "concepts": [
+        "critical-illness-polyneuropathy"
       ]
     }
   ],

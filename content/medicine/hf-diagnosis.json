@@ -54,6 +54,28 @@
     "q-hfd-stage",
     "q-hfd-obese"
   ],
+  "concepts": [
+    {
+      "slug": "natriuretic-peptides",
+      "name": "Natriuretic peptides (BNP, NT-proBNP)",
+      "definition": [
+        {
+          "text": "Blood test that rules out heart failure. Outpatient cut-offs: NT-proBNP 125 or BNP 35 pg/mL; acute breathlessness: 300 or 100 pg/mL. A raised value needs an echo."
+        }
+      ],
+      "block": "b-hfd-np"
+    },
+    {
+      "slug": "nyha-class",
+      "name": "NYHA class",
+      "definition": [
+        {
+          "text": "How far heart failure limits the patient: I no limitation; II symptoms on ordinary activity; III symptoms on less than ordinary activity; IV symptoms at rest or with any activity."
+        }
+      ],
+      "block": "b-hfd-nyha"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -104,11 +126,19 @@
           "bold": true
         },
         {
-          "text": ", the best signs of a high filling pressure. Then a third heart sound (S3), a displaced and diffuse apex beat (a dilated LV), pitting oedema of the ankles or sacrum (in a patient lying in bed), basal crackles, a pleural effusion (more often on the right), tender hepatomegaly and ascites. In advanced disease: cool, pale peripheries, a narrow pulse pressure, cachexia, pulsus alternans and "
+          "text": ", the best signs of a high filling pressure. Then a "
+        },
+        {
+          "text": "third heart sound",
+          "concept": "third-heart-sound"
+        },
+        {
+          "text": " (S3), a displaced and diffuse apex beat (a dilated LV), pitting oedema of the ankles or sacrum (in a patient lying in bed), basal crackles, a pleural effusion (more often on the right), tender hepatomegaly and ascites. In advanced disease: cool, pale peripheries, a narrow pulse pressure, cachexia, pulsus alternans and "
         },
         {
           "text": "Cheyne-Stokes breathing",
-          "bold": true
+          "bold": true,
+          "concept": "central-sleep-apnoea"
         },
         {
           "text": ". Functional mitral or tricuspid regurgitation adds a pansystolic murmur."
@@ -424,7 +454,11 @@
           "cells": [
             [
               {
-                "text": "D: advanced heart failure"
+                "text": "D: "
+              },
+              {
+                "text": "advanced heart failure",
+                "concept": "advanced-heart-failure-referral"
               }
             ],
             [
@@ -434,7 +468,14 @@
             ],
             [
               {
-                "text": "Candidates for transplant, LV assist device or palliative care"
+                "text": "Candidates for transplant, "
+              },
+              {
+                "text": "LV assist device",
+                "concept": "lvad"
+              },
+              {
+                "text": " or palliative care"
               }
             ]
           ]
@@ -726,7 +767,14 @@
           "bold": true
         },
         {
-          "text": " is rarely normal in heart failure: a completely normal ECG makes HFrEF unlikely. It points to a cause (Q waves, LVH, low voltage, LBBB, AF) and to treatment (a wide QRS for resynchronisation). The "
+          "text": " is rarely normal in heart failure: a completely normal ECG makes HFrEF unlikely. It points to a cause (Q waves, LVH, low voltage, LBBB, AF) and to treatment (a wide QRS for "
+        },
+        {
+          "text": "resynchronisation",
+          "concept": "cardiac-resynchronisation-therapy"
+        },
+        {
+          "text": "). The "
         },
         {
           "text": "chest X-ray",
@@ -825,7 +873,14 @@
               "bold": true
             },
             {
-              "text": " right heart catheterisation for unclear filling pressures or before transplant; endomyocardial biopsy for suspected giant-cell myocarditis or infiltration; genetic testing in familial DCM."
+              "text": " right heart catheterisation for unclear filling pressures or before transplant; "
+            },
+            {
+              "text": "endomyocardial biopsy",
+              "concept": "endomyocardial-biopsy"
+            },
+            {
+              "text": " for suspected giant-cell myocarditis or infiltration; genetic testing in familial DCM."
             }
           ]
         }
@@ -1136,14 +1191,28 @@
           "bold": true
         },
         {
-          "text": " is the most often missed. Red flags: an older man, thick LV walls with low or normal QRS voltage, bilateral carpal tunnel syndrome or lumbar canal stenosis, a ruptured biceps tendon, AV block, a persistently raised troponin, intolerance of antihypertensives, and "
+          "text": " is the most often missed. Red flags: an older man, thick LV walls with low or normal QRS voltage, bilateral carpal tunnel syndrome or "
+        },
+        {
+          "text": "lumbar canal stenosis",
+          "concept": "lumbar-canal-stenosis"
+        },
+        {
+          "text": ", a ruptured biceps tendon, AV block, a persistently raised troponin, intolerance of antihypertensives, and "
         },
         {
           "text": "apical sparing of longitudinal strain",
           "bold": true
         },
         {
-          "text": " on echo. The diagnosis is technetium bone scintigraphy (pyrophosphate, DPD or HMDP), with serum free light chains and serum and urine immunofixation to exclude AL amyloid. Other mimics: hypertrophic cardiomyopathy, Fabry disease, constrictive pericarditis, high-output states and primary valve disease."
+          "text": " on echo. The diagnosis is technetium bone scintigraphy (pyrophosphate, DPD or HMDP), with serum free light chains and serum and urine immunofixation to exclude AL amyloid. Other mimics: hypertrophic cardiomyopathy, "
+        },
+        {
+          "text": "Fabry disease",
+          "concept": "fabry-disease"
+        },
+        {
+          "text": ", constrictive pericarditis, high-output states and primary valve disease."
         }
       ]
     },
@@ -1776,6 +1845,9 @@
       ],
       "teaches": [
         "b-hfd-nyha"
+      ],
+      "concepts": [
+        "nyha-class"
       ]
     },
     {

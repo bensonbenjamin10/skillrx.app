@@ -48,6 +48,18 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "hla-b-57-01",
+      "name": "HLA-B*57:01",
+      "definition": [
+        {
+          "text": "Gene variant that predicts abacavir hypersensitivity: test for it before abacavir. A negative result lowers the risk but never replaces watching the patient."
+        }
+      ],
+      "block": "b-pm-pgx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -88,7 +100,18 @@
                 "bold": true
               }
             ],
-            "Present in every cell from conception; can be inherited and passed on (BRCA1, Lynch syndrome genes, HLA-B*15:02). Has meaning for the family"
+            [
+              {
+                "text": "Present in every cell from conception; can be inherited and passed on (BRCA1, "
+              },
+              {
+                "text": "Lynch syndrome",
+                "concept": "lynch-syndrome"
+              },
+              {
+                "text": " genes, HLA-B*15:02). Has meaning for the family"
+              }
+            ]
           ]
         },
         {
@@ -147,7 +170,12 @@
           "text": " (hypersensitivity), "
         },
         {
-          "text": "HLA-B*58:01 before allopurinol",
+          "text": "HLA-B*58:01",
+          "bold": true,
+          "concept": "hla-b-58-01"
+        },
+        {
+          "text": " before allopurinol",
           "bold": true
         },
         {
@@ -168,7 +196,12 @@
           "text": ", "
         },
         {
-          "text": "DPYD before fluoropyrimidines",
+          "text": "DPYD",
+          "bold": true,
+          "concept": "dpd-deficiency"
+        },
+        {
+          "text": " before fluoropyrimidines",
           "bold": true
         },
         {
@@ -249,7 +282,14 @@
           "bold": true
         },
         {
-          "text": ": changes the tumour depends on and a drug can block. In non-small cell lung adenocarcinoma, test for EGFR, ALK, ROS1, BRAF, KRAS G12C, MET, RET, NTRK and HER2, with PD-L1, before first-line treatment; a common EGFR mutation means "
+          "text": ": changes the tumour depends on and a drug can block. In non-small cell lung adenocarcinoma, test for EGFR, ALK, ROS1, BRAF, KRAS G12C, MET, RET, NTRK and HER2, with PD-L1, before first-line treatment; a common "
+        },
+        {
+          "text": "EGFR mutation",
+          "concept": "egfr-mutant-lung-cancer"
+        },
+        {
+          "text": " means "
         },
         {
           "text": "osimertinib (alone or with chemotherapy), not chemotherapy alone, first",
@@ -298,7 +338,8 @@
         },
         {
           "text": "liquid biopsy",
-          "bold": true
+          "bold": true,
+          "concept": "circulating-tumour-dna"
         },
         {
           "text": " reads circulating tumour DNA (ctDNA) in plasma. It is useful when tissue is scarce or to find a resistance mutation (EGFR T790M after first-generation drugs). "
@@ -337,7 +378,12 @@
           "text": "Sequencing finds more than it can explain. A "
         },
         {
-          "text": "variant of uncertain significance (VUS)",
+          "text": "variant of uncertain significance",
+          "bold": true,
+          "concept": "variant-of-uncertain-significance"
+        },
+        {
+          "text": " (VUS)",
           "bold": true
         },
         {
@@ -364,7 +410,21 @@
           "bold": true
         },
         {
-          "text": " sequenced about 10,000 genomes from dozens of Indian population groups, with data released in 2025, and CSIR's IndiGen project before it sequenced over 1,000. Long-standing endogamy means many Indian communities carry their own founder variants for recessive disease, so Indian reference data matter for reading reports. Cost is the main barrier: tumour panels and targeted drugs are mostly paid out of pocket, though an Indian CAR-T product (NexCAR19, approved 2023) shows locally made precision therapy can cost far less; see \"Gene and cell therapy: AAV vectors, CRISPR for sickle cell and thalassaemia, and CAR-T cells\"."
+          "text": " sequenced about 10,000 genomes from dozens of Indian population groups, with data released in 2025, and CSIR's IndiGen project before it sequenced over 1,000. Long-standing endogamy means many Indian communities carry their own founder variants for recessive disease, so Indian reference data matter for reading reports. Cost is the main barrier: tumour panels and targeted drugs are mostly paid out of pocket, though an Indian "
+        },
+        {
+          "text": "CAR-T",
+          "concept": "car-t-cells"
+        },
+        {
+          "text": " product ("
+        },
+        {
+          "text": "NexCAR19",
+          "concept": "nexcar19"
+        },
+        {
+          "text": ", approved 2023) shows locally made precision therapy can cost far less; see \"Gene and cell therapy: AAV vectors, CRISPR for sickle cell and thalassaemia, and CAR-T cells\"."
         }
       ],
       "sources": [
@@ -492,6 +552,9 @@
       ],
       "teaches": [
         "b-pm-pgx"
+      ],
+      "concepts": [
+        "hla-b-57-01"
       ]
     },
     {

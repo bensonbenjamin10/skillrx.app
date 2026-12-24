@@ -49,6 +49,48 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T18:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "microscopic-haematuria",
+      "name": "Microscopic haematuria",
+      "definition": [
+        {
+          "text": "Three or more red cells per high-power field on microscopy; a positive dipstick alone is not enough. Decide first if it is glomerular, then use age, smoking and cell count to set the work-up."
+        }
+      ],
+      "block": "b-az-haem-def"
+    },
+    {
+      "slug": "dysmorphic-red-cells",
+      "name": "Dysmorphic red cells",
+      "definition": [
+        {
+          "text": "Misshapen urinary red cells (acanthocytes) that mean glomerular bleeding, often with red cell casts and proteinuria. Refer to a nephrologist, not for cystoscopy."
+        }
+      ],
+      "block": "b-az-haem-place"
+    },
+    {
+      "slug": "polyuria",
+      "name": "Polyuria",
+      "definition": [
+        {
+          "text": "More than about 3 L of urine a day in an adult, proved by a 24-hour diary. Check glucose first. Urine osmolality below about 300 mOsm/kg is a water diuresis; above that, a solute diuresis."
+        }
+      ],
+      "block": "b-az-poly"
+    },
+    {
+      "slug": "nocturia",
+      "name": "Nocturia",
+      "definition": [
+        {
+          "text": "Passing urine at night, from too much night urine (heart failure, leg oedema, sleep apnoea, late diuretic) or a small bladder capacity (prostate, overactive bladder). A diary tells which."
+        }
+      ],
+      "block": "b-az-nocturia"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -126,7 +168,18 @@
                 "bold": true
               }
             ],
-            "Large muscle mass, creatine supplements, a big meat meal; drugs that block its secretion (trimethoprim, cimetidine, dolutegravir); assay interference"
+            [
+              {
+                "text": "Large muscle mass, creatine supplements, a big meat meal; drugs that block its secretion (trimethoprim, cimetidine, "
+              },
+              {
+                "text": "dolutegravir",
+                "concept": "dolutegravir"
+              },
+              {
+                "text": "); assay interference"
+              }
+            ]
           ]
         },
         {
@@ -169,7 +222,14 @@
           "bold": true
         },
         {
-          "text": " Look today for the complications that need dialysis whatever the number: hyperkalaemia with ECG changes, fluid overload with pulmonary oedema, severe acidosis, uraemic pericarditis or encephalopathy. Kidney size on ultrasound and the urine sediment, covered in \"Approaching kidney disease: eGFR, urinalysis, proteinuria and the nephron\", answer most of the second question."
+          "text": " Look today for the complications that need dialysis whatever the number: hyperkalaemia with ECG changes, fluid overload with pulmonary oedema, severe acidosis, "
+        },
+        {
+          "text": "uraemic pericarditis",
+          "concept": "uraemic-pericarditis"
+        },
+        {
+          "text": " or encephalopathy. Kidney size on ultrasound and the urine sediment, covered in \"Approaching kidney disease: eGFR, urinalysis, proteinuria and the nephron\", answer most of the second question."
         }
       ]
     },
@@ -186,7 +246,14 @@
           "bold": true
         },
         {
-          "text": ": judge GFR from creatinine converted to eGFR, or from cystatin C."
+          "text": ": judge GFR from creatinine converted to eGFR, or from "
+        },
+        {
+          "text": "cystatin C",
+          "concept": "cystatin-c"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -256,7 +323,18 @@
           "id": "r1",
           "cells": [
             "Low (negligible)",
-            "All of: women under 60, men under 40; never smoked or under 10 pack-years; 3 to 10 red cells per field; no other urothelial cancer risk factor",
+            [
+              {
+                "text": "All of: women under 60, men under 40; never smoked or under 10 pack-years; 3 to 10 red cells per field; no other "
+              },
+              {
+                "text": "urothelial cancer",
+                "concept": "bladder-cancer"
+              },
+              {
+                "text": " risk factor"
+              }
+            ],
             "Repeat microscopy within 6 months rather than cystoscopy or imaging now"
           ]
         },
@@ -264,7 +342,18 @@
           "id": "r2",
           "cells": [
             "Intermediate",
-            "Any of: women 60 or over, men 40 to 59; 10 to 30 pack-years; 11 to 25 red cells per field; another risk factor (irritative voiding symptoms, cyclophosphamide, pelvic radiation, aromatic amine or benzene exposure, family history of urothelial cancer or Lynch syndrome); or a low-risk patient whose repeat test is still positive",
+            [
+              {
+                "text": "Any of: women 60 or over, men 40 to 59; 10 to 30 pack-years; 11 to 25 red cells per field; another risk factor (irritative voiding symptoms, cyclophosphamide, pelvic radiation, aromatic amine or benzene exposure, family history of urothelial cancer or "
+              },
+              {
+                "text": "Lynch syndrome",
+                "concept": "lynch-syndrome"
+              },
+              {
+                "text": "); or a low-risk patient whose repeat test is still positive"
+              }
+            ],
             "Cystoscopy and kidney ultrasound (urine cytology or a urine marker may stand in for cystoscopy in a counselled patient)"
           ]
         },
@@ -454,7 +543,21 @@
           "bold": true
         },
         {
-          "text": " (AVP deficiency, AVP resistance or primary polydipsia; see \"Water and volume: hypovolaemia, hypernatraemia and diabetes insipidus\"); "
+          "text": " ("
+        },
+        {
+          "text": "AVP deficiency",
+          "concept": "avp-deficiency"
+        },
+        {
+          "text": ", AVP resistance or "
+        },
+        {
+          "text": "primary polydipsia",
+          "concept": "primary-polydipsia"
+        },
+        {
+          "text": "; see \"Water and volume: hypovolaemia, hypernatraemia and diabetes insipidus\"); "
         },
         {
           "text": "above that, a solute diuresis",
@@ -500,7 +603,14 @@
           "bold": true
         },
         {
-          "text": ": check glucose before anything else, since glycosuria begins when blood sugar passes about 180 mg/dL. Then check potassium and calcium, which cause AVP resistance, and ask about lithium. For azotaemia, remember that low muscle mass is common, so a 'normal' creatinine in an older, thin woman may hide stage 3 CKD; ICMR diabetes guidelines advise yearly creatinine and urine albumin in people with diabetes, and the national NCD programme now includes chronic kidney disease. CKD of unknown cause in farming belts of Andhra Pradesh, Odisha and elsewhere presents as bland urine, little protein and slowly rising creatinine (see \"Interstitial nephritis: drugs, analgesics, reflux and CKDu\")."
+          "text": ": check glucose before anything else, since glycosuria begins when blood sugar passes about 180 mg/dL. Then check potassium and calcium, which cause AVP resistance, and ask about lithium. For azotaemia, remember that low muscle mass is common, so a 'normal' creatinine in an older, thin woman may hide stage 3 CKD; ICMR diabetes guidelines advise yearly creatinine and urine albumin in people with diabetes, and the national NCD programme now includes chronic kidney disease. "
+        },
+        {
+          "text": "CKD of unknown cause",
+          "concept": "ckd-of-unknown-cause"
+        },
+        {
+          "text": " in farming belts of Andhra Pradesh, Odisha and elsewhere presents as bland urine, little protein and slowly rising creatinine (see \"Interstitial nephritis: drugs, analgesics, reflux and CKDu\")."
         }
       ],
       "sources": [
@@ -748,6 +858,9 @@
       ],
       "teaches": [
         "b-az-haem-place"
+      ],
+      "concepts": [
+        "dysmorphic-red-cells"
       ]
     },
     {
@@ -854,6 +967,9 @@
       ],
       "teaches": [
         "b-az-poly"
+      ],
+      "concepts": [
+        "polyuria"
       ]
     }
   ],

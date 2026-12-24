@@ -51,6 +51,38 @@
     "q-coma-pupil",
     "q-coma-thiamine"
   ],
+  "concepts": [
+    {
+      "slug": "glasgow-coma-scale",
+      "name": "Glasgow Coma Scale",
+      "definition": [
+        {
+          "text": "Eye 1 to 4, verbal 1 to 5, motor 1 to 6. Report the parts, as the motor score carries most prognostic weight. A total of 8 or less raises concern for the airway, but does not decide it alone."
+        }
+      ],
+      "block": "b-coma-gcs-use"
+    },
+    {
+      "slug": "brain-herniation",
+      "name": "Brain herniation",
+      "definition": [
+        {
+          "text": "Brain forced through the tentorium or foramen magnum by pressure. Uncal: fixed dilated pupil on that side, then hemiparesis and coma. Tonsillar: neck stiffness, respiratory arrest."
+        }
+      ],
+      "block": "b-coma-herniation"
+    },
+    {
+      "slug": "locked-in-syndrome",
+      "name": "Locked-in syndrome",
+      "definition": [
+        {
+          "text": "Fully aware but quadriplegic and mute from a ventral pons lesion, such as basilar thrombosis. Vertical gaze and blinking survive, so ask the patient to look up and blink."
+        }
+      ],
+      "block": "b-coma-states"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -217,7 +249,14 @@
             ],
             [
               {
-                "text": "Ventral pons lesion (basilar thrombosis, central pontine myelinolysis); quadriplegic and mute"
+                "text": "Ventral pons lesion (basilar thrombosis, "
+              },
+              {
+                "text": "central pontine myelinolysis",
+                "concept": "osmotic-demyelination"
+              },
+              {
+                "text": "); quadriplegic and mute"
               }
             ]
           ]
@@ -622,7 +661,8 @@
           "cells": [
             [
               {
-                "text": "Cheyne-Stokes breathing"
+                "text": "Cheyne-Stokes breathing",
+                "concept": "central-sleep-apnoea"
               }
             ],
             [
@@ -1042,7 +1082,8 @@
         },
         {
           "text": "cerebral malaria",
-          "bold": true
+          "bold": true,
+          "concept": "cerebral-malaria"
         },
         {
           "text": ", "
@@ -1090,7 +1131,16 @@
           "text": ", often at night while asleep on the floor, causes neuroparalysis with ptosis, fixed dilated pupils and apnoea that "
         },
         {
-          "text": "can look like brain death in a fully aware patient",
+          "text": "can look like ",
+          "bold": true
+        },
+        {
+          "text": "brain death",
+          "bold": true,
+          "concept": "brain-death"
+        },
+        {
+          "text": " in a fully aware patient",
           "bold": true
         },
         {
@@ -1114,7 +1164,14 @@
           "bold": true
         },
         {
-          "text": ", and hepatic or uraemic encephalopathy can be asymmetric. Old strokes leave focal signs too. Check the glucose before anything else, and treat it, even when the picture looks like a stroke."
+          "text": ", and hepatic or "
+        },
+        {
+          "text": "uraemic encephalopathy",
+          "concept": "uraemic-encephalopathy"
+        },
+        {
+          "text": " can be asymmetric. Old strokes leave focal signs too. Check the glucose before anything else, and treat it, even when the picture looks like a stroke."
         }
       ]
     },
@@ -1188,14 +1245,20 @@
           "text": [
             {
               "text": "Naloxone",
-              "bold": true
+              "bold": true,
+              "concept": "naloxone"
             },
             {
               "text": " if the pupils are small and breathing is slow: 0.4 mg intravenously, or 0.04 to 0.1 mg increments in suspected dependence to restore breathing without full withdrawal. "
             },
             {
-              "text": "Avoid flumazenil",
+              "text": "Avoid ",
               "bold": true
+            },
+            {
+              "text": "flumazenil",
+              "bold": true,
+              "concept": "flumazenil"
             },
             {
               "text": ": it can provoke seizures in mixed overdose or benzodiazepine dependence."
@@ -1301,7 +1364,8 @@
       "content": [
         {
           "text": "Non-convulsive status epilepticus",
-          "bold": true
+          "bold": true,
+          "concept": "non-convulsive-status"
         },
         {
           "text": " was found in 8% of comatose ICU patients with no visible seizures in one EEG series, and is more likely after a convulsive seizure that seemed to stop. Subtle twitching of the eyelids, face or fingers, or eye deviation, is a clue; only the "
@@ -1671,6 +1735,9 @@
       ],
       "teaches": [
         "b-coma-states"
+      ],
+      "concepts": [
+        "locked-in-syndrome"
       ]
     },
     {

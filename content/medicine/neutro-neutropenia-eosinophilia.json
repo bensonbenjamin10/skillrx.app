@@ -48,6 +48,38 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "neutropenia",
+      "name": "Neutropenia",
+      "definition": [
+        {
+          "text": "Absolute neutrophil count below 1,500/µL; severe below 500, when infection risk climbs steeply. Drugs are the commonest acquired cause; treat any fever in severe neutropenia as an emergency."
+        }
+      ],
+      "block": "b-neu-case"
+    },
+    {
+      "slug": "agranulocytosis",
+      "name": "Agranulocytosis",
+      "definition": [
+        {
+          "text": "Sudden drug-induced loss of neutrophils, mostly in the first three months of carbimazole, clozapine and others. Sore throat or fever: count the same day, stop the drug, never restart it."
+        }
+      ],
+      "block": "b-neu-pearl-drug"
+    },
+    {
+      "slug": "eosinophilia",
+      "name": "Eosinophilia",
+      "definition": [
+        {
+          "text": "Eosinophils above 500/µL. In India think of worms first, then allergy, drugs and blood cancers. Above 1,500/µL they can damage organs, so check the heart (troponin, echo)."
+        }
+      ],
+      "block": "b-neu-eos"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -110,7 +142,18 @@
           "id": "r2",
           "cells": [
             "Infection",
-            "Viral fevers (dengue, hepatitis, HIV), typhoid, overwhelming sepsis, miliary TB, kala-azar, malaria",
+            [
+              {
+                "text": "Viral fevers (dengue, hepatitis, HIV), typhoid, overwhelming sepsis, "
+              },
+              {
+                "text": "miliary TB",
+                "concept": "miliary-tb"
+              },
+              {
+                "text": ", kala-azar, malaria"
+              }
+            ],
             "Fever, spleen, relative leucopenia"
           ]
         },
@@ -126,7 +169,22 @@
           "id": "r4",
           "cells": [
             "Spleen and immune",
-            "Hypersplenism, SLE, Felty syndrome, large granular lymphocyte leukaemia",
+            [
+              {
+                "text": "Hypersplenism, SLE, "
+              },
+              {
+                "text": "Felty syndrome",
+                "concept": "felty-syndrome"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "large granular lymphocyte leukaemia",
+                "concept": "large-granular-lymphocytic-leukaemia"
+              }
+            ],
             "Other lines low, big spleen, arthritis"
           ]
         },
@@ -239,7 +297,14 @@
           "bold": true
         },
         {
-          "text": " Adrenaline and lithium also raise the count. After splenectomy the count stays a little high for life. A persistently high count with basophilia, a big spleen or immature cells in every stage points to CML or another myeloproliferative neoplasm."
+          "text": " Adrenaline and lithium also raise the count. After splenectomy the count stays a little high for life. A persistently high count with basophilia, a big spleen or immature cells in every stage points to "
+        },
+        {
+          "text": "CML",
+          "concept": "chronic-myeloid-leukaemia"
+        },
+        {
+          "text": " or another myeloproliferative neoplasm."
         }
       ]
     },
@@ -279,7 +344,15 @@
           "cells": [
             "Cause",
             "Severe infection (TB, sepsis, C. difficile), haemolysis, cancer, steroids",
-            "BCR::ABL1 fusion"
+            [
+              {
+                "text": "BCR::ABL1",
+                "concept": "bcr-abl1-philadelphia-chromosome"
+              },
+              {
+                "text": " fusion"
+              }
+            ]
           ]
         },
         {
@@ -378,7 +451,21 @@
           "bold": true
         },
         {
-          "text": ", and over that level the cells can damage the heart, lungs, skin and nerves. In India, think of worms first: Strongyloides, hookworm, Ascaris in its lung phase, Toxocara and the filariae (tropical pulmonary eosinophilia). Then allergy and asthma, allergic bronchopulmonary aspergillosis, drugs (DRESS with fever, rash and hepatitis), EGPA, adrenal insufficiency, Hodgkin and T-cell lymphoma, and the myeloid neoplasms with PDGFRA or PDGFRB rearrangement, which respond to imatinib."
+          "text": ", and over that level the cells can damage the heart, lungs, skin and nerves. In India, think of worms first: Strongyloides, hookworm, Ascaris in its lung phase, "
+        },
+        {
+          "text": "Toxocara",
+          "concept": "toxocariasis"
+        },
+        {
+          "text": " and the filariae ("
+        },
+        {
+          "text": "tropical pulmonary eosinophilia",
+          "concept": "tropical-pulmonary-eosinophilia"
+        },
+        {
+          "text": "). Then allergy and asthma, allergic bronchopulmonary aspergillosis, drugs (DRESS with fever, rash and hepatitis), EGPA, adrenal insufficiency, Hodgkin and T-cell lymphoma, and the myeloid neoplasms with PDGFRA or PDGFRB rearrangement, which respond to imatinib."
         }
       ]
     },
@@ -461,7 +548,8 @@
         },
         {
           "text": "Chronic granulomatous disease",
-          "bold": true
+          "bold": true,
+          "concept": "chronic-granulomatous-disease"
         },
         {
           "text": " (a defect in NADPH oxidase) leaves neutrophils unable to kill catalase-positive organisms: Staphylococcus aureus, Aspergillus, Burkholderia, Serratia and Nocardia, with abscesses and granulomas. The dihydrorhodamine (DHR) flow test diagnoses it; cotrimoxazole and itraconazole prophylaxis, with interferon gamma, prevent most infections. Leucocyte adhesion deficiency gives a very high count with infections that make no pus. More is in \"Inborn errors of immunity: warning signs, SCID screening, CVID, CGD and immunoglobulin replacement\"."
@@ -607,6 +695,9 @@
       ],
       "teaches": [
         "b-neu-pearl-drug"
+      ],
+      "concepts": [
+        "agranulocytosis"
       ]
     },
     {

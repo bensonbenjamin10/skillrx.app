@@ -53,6 +53,48 @@
     "q-bw-gap",
     "q-bw-dyss"
   ],
+  "concepts": [
+    {
+      "slug": "microscopic-colitis",
+      "name": "Microscopic colitis",
+      "definition": [
+        {
+          "text": "Chronic watery diarrhoea with a normal-looking colonoscopy, seen only under the microscope (collagenous or lymphocytic). Biopsy the right and left colon; budesonide treats it."
+        }
+      ],
+      "block": "b-bw-trap-biopsy"
+    },
+    {
+      "slug": "bile-acid-diarrhoea",
+      "name": "Bile acid diarrhoea",
+      "definition": [
+        {
+          "text": "Watery, secretory diarrhoea, especially after cholecystectomy or ileal resection. Confirm with a bile acid test or a trial of cholestyramine."
+        }
+      ],
+      "block": "b-bw-workup"
+    },
+    {
+      "slug": "secretory-diarrhoea",
+      "name": "Secretory diarrhoea",
+      "definition": [
+        {
+          "text": "Large-volume watery stool that continues when fasting and at night, with a stool osmotic gap under 50. Causes include microscopic colitis, bile acids and neuroendocrine tumours."
+        }
+      ],
+      "block": "b-bw-kinds"
+    },
+    {
+      "slug": "faecal-impaction",
+      "name": "Faecal impaction",
+      "definition": [
+        {
+          "text": "Loaded rectum with liquid stool leaking around it, in the frail, bed-bound or those on opioids. Do a rectal examination first: loperamide can cause obstruction or perforation."
+        }
+      ],
+      "block": "b-bw-trap-overflow"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -105,7 +147,14 @@
           "bold": true
         },
         {
-          "text": " (frequent small stools with urgency, as in proctitis or IBS), and "
+          "text": " (frequent small stools with urgency, as in proctitis or "
+        },
+        {
+          "text": "IBS",
+          "concept": "irritable-bowel-syndrome"
+        },
+        {
+          "text": "), and "
         },
         {
           "text": "overflow",
@@ -187,7 +236,15 @@
               }
             ],
             "Stops on fasting; stool osmotic gap over 125",
-            "Lactose intolerance, magnesium antacids or laxatives, sugar alcohols (sorbitol)",
+            [
+              {
+                "text": "Lactose intolerance",
+                "concept": "lactose-intolerance"
+              },
+              {
+                "text": ", magnesium antacids or laxatives, sugar alcohols (sorbitol)"
+              }
+            ],
             "Diet history; stool magnesium; lactose trial"
           ]
         },
@@ -253,7 +310,14 @@
               "bold": true
             },
             {
-              "text": ": full blood count, CRP, electrolytes, albumin, TSH, coeliac serology (tTG-IgA with total IgA), HIV test, stool for ova, cysts and Giardia antigen, faecal calprotectin."
+              "text": ": full blood count, CRP, electrolytes, albumin, TSH, coeliac serology (tTG-IgA with total IgA), HIV test, stool for ova, cysts and Giardia antigen, "
+            },
+            {
+              "text": "faecal calprotectin",
+              "concept": "faecal-calprotectin"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -277,7 +341,14 @@
               "bold": true
             },
             {
-              "text": ": faecal elastase and pancreatic imaging for fat; a bile acid test or a trial of cholestyramine for unexplained watery diarrhoea, especially after cholecystectomy or ileal resection; gut hormones (chromogranin A, gastrin, VIP, 5-HIAA) only when other causes are excluded."
+              "text": ": "
+            },
+            {
+              "text": "faecal elastase",
+              "concept": "faecal-elastase"
+            },
+            {
+              "text": " and pancreatic imaging for fat; a bile acid test or a trial of cholestyramine for unexplained watery diarrhoea, especially after cholecystectomy or ileal resection; gut hormones (chromogranin A, gastrin, VIP, 5-HIAA) only when other causes are excluded."
             }
           ]
         },
@@ -449,7 +520,22 @@
           "id": "r3",
           "cells": [
             "Neurological",
-            "Parkinson disease, spinal cord disease, multiple sclerosis, autonomic neuropathy"
+            [
+              {
+                "text": "Parkinson disease, spinal cord disease, "
+              },
+              {
+                "text": "multiple sclerosis",
+                "concept": "multiple-sclerosis"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "autonomic neuropathy",
+                "concept": "diabetic-autonomic-neuropathy"
+              }
+            ]
           ]
         },
         {
@@ -462,7 +548,14 @@
                 "bold": true
               },
               {
-                "text": ", stricture, anal fissure, rectocele"
+                "text": ", stricture, "
+              },
+              {
+                "text": "anal fissure",
+                "concept": "anal-fissure"
+              },
+              {
+                "text": ", rectocele"
               }
             ]
           ]
@@ -781,6 +874,9 @@
       "teaches": [
         "b-bw-gap",
         "b-bw-kinds"
+      ],
+      "concepts": [
+        "secretory-diarrhoea"
       ]
     },
     {
@@ -837,6 +933,9 @@
       ],
       "teaches": [
         "b-bw-trap-biopsy"
+      ],
+      "concepts": [
+        "microscopic-colitis"
       ]
     },
     {

@@ -55,6 +55,38 @@
     "q-flut-150",
     "q-flut-anticoag"
   ],
+  "concepts": [
+    {
+      "slug": "atrial-flutter",
+      "name": "Atrial flutter",
+      "definition": [
+        {
+          "text": "Single large right atrial circuit through the cavotricuspid isthmus, firing at about 300 a minute. Conduction is usually 2:1, giving a steady ventricular rate of about 150."
+        }
+      ],
+      "block": "b-flut-circuit"
+    },
+    {
+      "slug": "cti-ablation",
+      "name": "Cavotricuspid isthmus (CTI) ablation",
+      "definition": [
+        {
+          "text": "Line of lesions from the tricuspid annulus to the inferior vena cava that cures typical atrial flutter in more than 90%, with low risk, and beats drugs."
+        }
+      ],
+      "block": "b-flut-cti"
+    },
+    {
+      "slug": "multifocal-atrial-tachycardia",
+      "name": "Multifocal atrial tachycardia (MAT)",
+      "definition": [
+        {
+          "text": "Irregular rhythm above 100 a minute with at least three P-wave shapes and a flat baseline. It is a rhythm of the sick lung, such as a COPD exacerbation or hypoxia."
+        }
+      ],
+      "block": "b-flut-mat"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -199,7 +231,16 @@
       "id": "b-flut-150-pearl",
       "content": [
         {
-          "text": "A regular narrow-complex tachycardia at about 150 per minute is atrial flutter with 2:1 block until proven otherwise.",
+          "text": "A regular ",
+          "bold": true
+        },
+        {
+          "text": "narrow-complex tachycardia",
+          "bold": true,
+          "concept": "supraventricular-tachycardia"
+        },
+        {
+          "text": " at about 150 per minute is atrial flutter with 2:1 block until proven otherwise.",
           "bold": true
         },
         {
@@ -224,7 +265,14 @@
           "bold": true
         },
         {
-          "text": ": vagal manoeuvres or adenosine briefly raise the block to 4:1 or more, and the sawtooth appears. Neither ends flutter, because the circuit is in the atrium and does not need the node. Conduction ratios are usually even (2:1, 4:1); variable block gives an irregular rhythm that can look like AF, but the flutter waves are regular and identical."
+          "text": ": "
+        },
+        {
+          "text": "vagal manoeuvres",
+          "concept": "modified-valsalva"
+        },
+        {
+          "text": " or adenosine briefly raise the block to 4:1 or more, and the sawtooth appears. Neither ends flutter, because the circuit is in the atrium and does not need the node. Conduction ratios are usually even (2:1, 4:1); variable block gives an irregular rhythm that can look like AF, but the flutter waves are regular and identical."
         }
       ]
     },
@@ -287,7 +335,14 @@
           "bold": true
         },
         {
-          "text": " (works better in flutter than in AF; watch the QT for torsades for 4 hours), or "
+          "text": " (works better in flutter than in AF; watch the QT for "
+        },
+        {
+          "text": "torsades",
+          "concept": "torsades-de-pointes"
+        },
+        {
+          "text": " for 4 hours), or "
         },
         {
           "text": "rapid atrial pacing",
@@ -307,7 +362,14 @@
           "bold": true
         },
         {
-          "text": ", and many patients with flutter also have AF. Anticoagulation follows the same score (CHA2DS2-VA in ESC 2024; CHA2DS2-VASc in ACC/AHA) and the same drugs, with DOACs preferred except in moderate to severe rheumatic mitral stenosis or a mechanical valve. Around cardioversion the AF rules apply: if flutter has lasted 48 hours or more, or its onset is unknown, give "
+          "text": ", and many patients with flutter also have AF. Anticoagulation follows the same score ("
+        },
+        {
+          "text": "CHA2DS2-VA",
+          "concept": "cha2ds2-va"
+        },
+        {
+          "text": " in ESC 2024; CHA2DS2-VASc in ACC/AHA) and the same drugs, with DOACs preferred except in moderate to severe rheumatic mitral stenosis or a mechanical valve. Around cardioversion the AF rules apply: if flutter has lasted 48 hours or more, or its onset is unknown, give "
         },
         {
           "text": "3 weeks of anticoagulation or exclude atrial thrombus by TEE",
@@ -457,7 +519,14 @@
           "bold": true
         },
         {
-          "text": " need 3D electroanatomical mapping to find the scar-based circuit; they are common after surgery for congenital heart disease and after AF ablation."
+          "text": " need 3D electroanatomical mapping to find the scar-based circuit; they are common after surgery for congenital heart disease and after "
+        },
+        {
+          "text": "AF ablation",
+          "concept": "pulmonary-vein-isolation"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -546,10 +615,26 @@
           "bold": true
         },
         {
-          "text": ": COPD exacerbation, pneumonia, hypoxia and hypercapnia, plus "
+          "text": ": "
         },
         {
-          "text": "hypokalaemia, hypomagnesaemia, theophylline",
+          "text": "COPD exacerbation",
+          "concept": "copd-exacerbation"
+        },
+        {
+          "text": ", pneumonia, hypoxia and hypercapnia, plus "
+        },
+        {
+          "text": "hypokalaemia, ",
+          "bold": true
+        },
+        {
+          "text": "hypomagnesaemia",
+          "bold": true,
+          "concept": "hypomagnesaemia"
+        },
+        {
+          "text": ", theophylline",
           "bold": true
         },
         {
@@ -799,6 +884,9 @@
       ],
       "teaches": [
         "b-flut-circuit"
+      ],
+      "concepts": [
+        "atrial-flutter"
       ]
     },
     {
@@ -1019,6 +1107,9 @@
       ],
       "teaches": [
         "b-flut-cti"
+      ],
+      "concepts": [
+        "cti-ablation"
       ]
     },
     {
@@ -1125,6 +1216,9 @@
       ],
       "teaches": [
         "b-flut-mat"
+      ],
+      "concepts": [
+        "multifocal-atrial-tachycardia"
       ]
     },
     {

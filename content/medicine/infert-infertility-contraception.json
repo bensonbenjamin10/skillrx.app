@@ -55,6 +55,48 @@
     "q-if-when",
     "q-if-aura"
   ],
+  "concepts": [
+    {
+      "slug": "infertility",
+      "name": "Infertility",
+      "definition": [
+        {
+          "text": "Failure to conceive after 12 months of regular unprotected intercourse. Investigate after 6 months if the woman is 35 or older, and always test both partners together."
+        }
+      ],
+      "block": "b-if-def"
+    },
+    {
+      "slug": "azoospermia",
+      "name": "Azoospermia",
+      "definition": [
+        {
+          "text": "No sperm in the semen. Normal testis size and FSH point to a block (think of absent vas and CFTR); small testes and a high FSH point to testicular failure (karyotype, Y microdeletions)."
+        }
+      ],
+      "block": "b-if-azoo"
+    },
+    {
+      "slug": "emergency-contraception",
+      "name": "Emergency contraception",
+      "definition": [
+        {
+          "text": "A copper IUD within 5 days is the most effective. Of the pills, ulipristal 30 mg works up to 120 hours; levonorgestrel 1.5 mg is licensed for 72 hours. Neither causes abortion."
+        }
+      ],
+      "block": "b-if-ec"
+    },
+    {
+      "slug": "combined-pill-contraindications",
+      "name": "Combined pill: when not to use it",
+      "definition": [
+        {
+          "text": "The combined pill is oestrogen plus progestogen. Avoid with migraine with aura, past clots, stroke, heart disease, BP 160/100 or more, current breast cancer, or age 35 or over with heavy smoking."
+        }
+      ],
+      "block": "b-if-chc-cat4"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -86,7 +128,14 @@
           "bold": true
         },
         {
-          "text": ", and at once if she is over 40 or there is an obvious cause: absent or very irregular periods, known tubal or pelvic disease, endometriosis, past chemotherapy, or a known male problem. "
+          "text": ", and at once if she is over 40 or there is an obvious cause: absent or very irregular periods, known tubal or pelvic disease, "
+        },
+        {
+          "text": "endometriosis",
+          "concept": "endometriosis"
+        },
+        {
+          "text": ", past chemotherapy, or a known male problem. "
         },
         {
           "text": "Always investigate both partners together",
@@ -158,7 +207,14 @@
               "bold": true
             },
             {
-              "text": " rubella immunity, folic acid, smoking, weight, and cervical screening."
+              "text": " "
+            },
+            {
+              "text": "rubella",
+              "concept": "rubella"
+            },
+            {
+              "text": " immunity, folic acid, smoking, weight, and cervical screening."
             }
           ]
         }
@@ -322,7 +378,16 @@
           "text": "; check a "
         },
         {
-          "text": "karyotype (Klinefelter) and Y-chromosome microdeletions (AZF)",
+          "text": "karyotype (",
+          "bold": true
+        },
+        {
+          "text": "Klinefelter",
+          "bold": true,
+          "concept": "klinefelter-syndrome"
+        },
+        {
+          "text": ") and Y-chromosome microdeletions (AZF)",
           "bold": true
         },
         {
@@ -405,7 +470,14 @@
             ],
             [
               {
-                "text": "Functional hypothalamic amenorrhoea, Kallmann, pituitary disease"
+                "text": "Functional hypothalamic amenorrhoea, "
+              },
+              {
+                "text": "Kallmann",
+                "concept": "kallmann-syndrome"
+              },
+              {
+                "text": ", pituitary disease"
               }
             ],
             [
@@ -457,7 +529,8 @@
             ],
             [
               {
-                "text": "Premature ovarian insufficiency"
+                "text": "Premature ovarian insufficiency",
+                "concept": "premature-ovarian-insufficiency"
               }
             ],
             [
@@ -889,7 +962,11 @@
           "id": "i-aura",
           "text": [
             {
-              "text": "Migraine with aura, at any age"
+              "text": "Migraine with aura",
+              "concept": "migraine-with-aura"
+            },
+            {
+              "text": ", at any age"
             }
           ]
         },
@@ -921,7 +998,11 @@
           "id": "i-cvd",
           "text": [
             {
-              "text": "Ischaemic heart disease, stroke, complicated valvular disease, SLE with antiphospholipid antibodies"
+              "text": "Ischaemic heart disease, stroke, complicated valvular disease, SLE with "
+            },
+            {
+              "text": "antiphospholipid antibodies",
+              "concept": "antiphospholipid-antibodies"
             }
           ]
         },
@@ -937,7 +1018,11 @@
           "id": "i-liver",
           "text": [
             {
-              "text": "Decompensated cirrhosis, hepatocellular adenoma or liver cancer"
+              "text": "Decompensated cirrhosis",
+              "concept": "decompensated-cirrhosis"
+            },
+            {
+              "text": ", hepatocellular adenoma or liver cancer"
             }
           ]
         },
@@ -1190,6 +1275,9 @@
       ],
       "teaches": [
         "b-if-def"
+      ],
+      "concepts": [
+        "infertility"
       ]
     },
     {
@@ -1245,6 +1333,9 @@
       ],
       "teaches": [
         "b-if-azoo"
+      ],
+      "concepts": [
+        "azoospermia"
       ]
     },
     {
@@ -1349,6 +1440,9 @@
       ],
       "teaches": [
         "b-if-ec"
+      ],
+      "concepts": [
+        "emergency-contraception"
       ]
     },
     {

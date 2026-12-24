@@ -56,6 +56,58 @@
     "q-achd-asd-sign",
     "q-achd-eisen"
   ],
+  "concepts": [
+    {
+      "slug": "atrial-septal-defect",
+      "name": "Atrial septal defect (ASD)",
+      "definition": [
+        {
+          "text": "Hole between the atria that loads the right heart. Clues: wide, fixed split S2 and incomplete RBBB. Adults present with breathlessness, AF or flutter after 40, or paradoxical embolism."
+        }
+      ],
+      "block": "b-achd-shunt-table"
+    },
+    {
+      "slug": "ventricular-septal-defect",
+      "name": "Ventricular septal defect (VSD)",
+      "definition": [
+        {
+          "text": "Most adult VSDs are small: a loud murmur and a normal heart. Risks are endocarditis and, with an outlet VSD, aortic cusp prolapse with regurgitation. A large open one usually ends in Eisenmenger."
+        }
+      ],
+      "block": "b-achd-vsd"
+    },
+    {
+      "slug": "coarctation-of-the-aorta",
+      "name": "Coarctation of the aorta",
+      "definition": [
+        {
+          "text": "Narrowing of the aorta just beyond the left subclavian artery. Look for radio-femoral delay, arm pressure higher than leg pressure, a murmur over the back, and rib notching on chest X-ray."
+        }
+      ],
+      "block": "b-achd-coarct-signs"
+    },
+    {
+      "slug": "tetralogy-of-fallot",
+      "name": "Tetralogy of Fallot",
+      "definition": [
+        {
+          "text": "VSD, overriding aorta, RV outflow tract obstruction and RV hypertrophy. Adult survival is now the rule, but repair trades the obstruction for chronic pulmonary regurgitation."
+        }
+      ],
+      "block": "b-achd-tof"
+    },
+    {
+      "slug": "eisenmenger-syndrome",
+      "name": "Eisenmenger syndrome",
+      "definition": [
+        {
+          "text": "End stage of a large left-to-right shunt: pulmonary resistance rises to systemic levels and the shunt reverses. The patient is cyanosed and clubbed with a loud P2, and the original murmur fades."
+        }
+      ],
+      "block": "b-achd-eisen"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -622,14 +674,20 @@
         },
         {
           "text": "Turner syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "turner-syndrome"
         },
         {
           "text": ", and with "
         },
         {
-          "text": "intracranial berry aneurysms",
+          "text": "intracranial ",
           "bold": true
+        },
+        {
+          "text": "berry aneurysms",
+          "bold": true,
+          "concept": "intracranial-aneurysm"
         },
         {
           "text": ". The upper body is hypertensive; the lower body is fed through collaterals from the internal thoracic and intercostal arteries. Adults present with "
@@ -804,7 +862,12 @@
           "text": "In India, a young woman with arm hypertension and weak leg pulses may have "
         },
         {
-          "text": "Takayasu arteritis (non-specific aortoarteritis)",
+          "text": "Takayasu arteritis",
+          "bold": true,
+          "concept": "takayasu-arteritis"
+        },
+        {
+          "text": " (non-specific aortoarteritis)",
           "bold": true
         },
         {
@@ -850,8 +913,13 @@
           "text": " that leaves the pulmonary valve open. Survival into adult life is now the rule, but the repair trades obstruction for "
         },
         {
-          "text": "chronic pulmonary regurgitation",
+          "text": "chronic ",
           "bold": true
+        },
+        {
+          "text": "pulmonary regurgitation",
+          "bold": true,
+          "concept": "pulmonary-regurgitation"
         },
         {
           "text": "."
@@ -945,7 +1013,11 @@
             ],
             [
               {
-                "text": "Electrophysiology study and ablation; ICD when risk stays high; fix the haemodynamic lesion too"
+                "text": "Electrophysiology study",
+                "concept": "electrophysiology-study"
+              },
+              {
+                "text": " and ablation; ICD when risk stays high; fix the haemodynamic lesion too"
               }
             ]
           ]
@@ -1200,7 +1272,14 @@
           "bold": true
         },
         {
-          "text": ", higher when the mother is affected and up to 50% in conditions passed on as autosomal dominant traits, such as 22q11 deletion or Holt-Oram syndrome. Offer genetic counselling and "
+          "text": ", higher when the mother is affected and up to 50% in conditions passed on as autosomal dominant traits, such as "
+        },
+        {
+          "text": "22q11 deletion",
+          "concept": "22q11-2-deletion"
+        },
+        {
+          "text": " or Holt-Oram syndrome. Offer genetic counselling and "
         },
         {
           "text": "fetal echocardiography at about 20 weeks",
@@ -1254,7 +1333,14 @@
           "bold": true
         },
         {
-          "text": " screens children for congenital heart disease, and Ayushman Bharat PM-JAY packages cover device closures and repairs. The Indian consensus on timing advises closing significant shunts in infancy or childhood, before pulmonary vascular disease sets in. Endocarditis prophylaxis before dental work is for cyanotic disease and for prosthetic repairs in the first 6 months or with a residual leak beside the material."
+          "text": " screens children for congenital heart disease, and Ayushman Bharat PM-JAY packages cover device closures and repairs. The Indian consensus on timing advises closing significant shunts in infancy or childhood, before pulmonary vascular disease sets in. "
+        },
+        {
+          "text": "Endocarditis prophylaxis",
+          "concept": "endocarditis-prophylaxis"
+        },
+        {
+          "text": " before dental work is for cyanotic disease and for prosthetic repairs in the first 6 months or with a residual leak beside the material."
         }
       ],
       "sources": [
@@ -1391,6 +1477,9 @@
       "teaches": [
         "b-achd-shunt-table",
         "b-achd-asd"
+      ],
+      "concepts": [
+        "atrial-septal-defect"
       ]
     },
     {
@@ -1552,6 +1641,9 @@
       ],
       "teaches": [
         "b-achd-coarct-signs"
+      ],
+      "concepts": [
+        "coarctation-of-the-aorta"
       ]
     },
     {
@@ -1871,6 +1963,9 @@
       ],
       "teaches": [
         "b-achd-eisen"
+      ],
+      "concepts": [
+        "eisenmenger-syndrome"
       ]
     }
   ],

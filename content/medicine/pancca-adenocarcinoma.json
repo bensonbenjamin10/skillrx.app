@@ -55,6 +55,48 @@
     "q-pca-ct",
     "q-pca-germline"
   ],
+  "concepts": [
+    {
+      "slug": "pancreatic-cancer",
+      "name": "Pancreatic cancer",
+      "definition": [
+        {
+          "text": "Mostly ductal adenocarcinoma. In the head: painless progressive jaundice. In the body or tail: ache boring into the back. New diabetes after 50 with weight loss can be the first sign."
+        }
+      ],
+      "block": "b-pca-present"
+    },
+    {
+      "slug": "ca-19-9",
+      "name": "CA 19-9",
+      "definition": [
+        {
+          "text": "Marker for following pancreatic cancer, not for diagnosis. It rises in any cholestasis, cholangitis or pancreatitis, and 5 to 10% of people never make it. Take the baseline after jaundice is relieved."
+        }
+      ],
+      "block": "b-pca-ca199"
+    },
+    {
+      "slug": "ipmn",
+      "name": "Intraductal papillary mucinous neoplasm (IPMN)",
+      "definition": [
+        {
+          "text": "Mucin-producing cyst joined to the pancreatic duct. Main-duct type has a high cancer risk and is usually resected; branch-duct type is mostly followed. It can cause recurrent acute pancreatitis."
+        }
+      ],
+      "block": "b-pca-ipmn"
+    },
+    {
+      "slug": "whipple-operation",
+      "name": "Whipple operation",
+      "definition": [
+        {
+          "text": "Pancreaticoduodenectomy for cancer of the pancreatic head: removes the head, duodenum, distal bile duct and gallbladder, with three joins. Pancreatic fistula is a main complication."
+        }
+      ],
+      "block": "b-pca-surgery"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -118,7 +160,8 @@
         },
         {
           "text": "tropical calcific pancreatitis",
-          "bold": true
+          "bold": true,
+          "concept": "tropical-pancreatitis"
         },
         {
           "text": " carries a many-fold higher risk of pancreatic cancer, arising at a younger age than sporadic disease. A patient with known calcific pancreatitis whose pain pattern changes, who loses weight or whose diabetes suddenly worsens needs imaging for a tumour, not just more enzymes and analgesics."
@@ -294,7 +337,14 @@
           "bold": true
         },
         {
-          "text": ", worse lying flat and eased by sitting forward, weight loss and anorexia. Other clues: new diabetes, steatorrhoea, unexplained acute pancreatitis after 50, depression, and venous thrombosis, including migratory superficial thrombophlebitis ("
+          "text": ", worse lying flat and eased by sitting forward, weight loss and anorexia. Other clues: new diabetes, steatorrhoea, unexplained acute pancreatitis after 50, depression, and venous thrombosis, including "
+        },
+        {
+          "text": "migratory superficial thrombophlebitis",
+          "concept": "trousseau-syndrome"
+        },
+        {
+          "text": " ("
         },
         {
           "text": "Trousseau sign",
@@ -318,7 +368,21 @@
           "bold": true
         },
         {
-          "text": " is unlikely to have stones, because years of gallstone inflammation leave a small fibrosed gallbladder that cannot distend. It points to a malignant distal block: pancreatic head, distal bile duct or ampulla. The law is a rule of thumb, not a proof: a distended gallbladder is felt in only a minority of patients with pancreatic cancer, and its absence does not exclude cancer. For stones and the bile duct, see the notes Gallstones and acute cholecystitis and Bile duct stones, cholangitis and gallbladder cancer."
+          "text": " is unlikely to have stones, because years of gallstone inflammation leave a small fibrosed gallbladder that cannot distend. It points to a malignant distal block: pancreatic head, distal bile duct or ampulla. The law is a rule of thumb, not a proof: a distended gallbladder is felt in only a minority of patients with pancreatic cancer, and its absence does not exclude cancer. For stones and the bile duct, see the notes Gallstones and "
+        },
+        {
+          "text": "acute cholecystitis",
+          "concept": "acute-cholecystitis"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Bile duct stones",
+          "concept": "bile-duct-stones"
+        },
+        {
+          "text": ", cholangitis and gallbladder cancer."
         }
       ]
     },
@@ -638,7 +702,14 @@
           "bold": true
         },
         {
-          "text": ", ideally started within 12 weeks. For good performance status the regimen is "
+          "text": ", ideally started within 12 weeks. For good "
+        },
+        {
+          "text": "performance status",
+          "concept": "ecog-performance-status"
+        },
+        {
+          "text": " the regimen is "
         },
         {
           "text": "modified FOLFIRINOX",
@@ -761,7 +832,14 @@
           "bold": true
         },
         {
-          "text": ", whatever the age or family history, because a carrier changes their own treatment (platinum, PARP inhibitor) and their relatives' screening. Patients who may get further treatment also get "
+          "text": ", whatever the age or family history, because a carrier changes their own treatment (platinum, "
+        },
+        {
+          "text": "PARP inhibitor",
+          "concept": "parp-inhibitors"
+        },
+        {
+          "text": ") and their relatives' screening. Patients who may get further treatment also get "
         },
         {
           "text": "tumour profiling",
@@ -792,7 +870,12 @@
           "text": " (zenocutuzumab), RET, ALK, and BRAF V600E. "
         },
         {
-          "text": "Mismatch repair deficiency (MSI-high)",
+          "text": "Mismatch repair deficiency",
+          "bold": true,
+          "concept": "mismatch-repair-deficiency"
+        },
+        {
+          "text": " (MSI-high)",
           "bold": true
         },
         {
@@ -881,7 +964,14 @@
           "bold": true
         },
         {
-          "text": ": pancreatic enzyme replacement with meals. "
+          "text": ": "
+        },
+        {
+          "text": "pancreatic enzyme replacement",
+          "concept": "pancreatic-exocrine-insufficiency"
+        },
+        {
+          "text": " with meals. "
         },
         {
           "text": "Thrombosis",
@@ -1438,6 +1528,9 @@
       ],
       "teaches": [
         "b-pca-ca199"
+      ],
+      "concepts": [
+        "ca-19-9"
       ]
     },
     {

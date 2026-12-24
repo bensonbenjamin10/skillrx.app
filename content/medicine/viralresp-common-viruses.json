@@ -54,6 +54,48 @@
     "q-vr-map",
     "q-vr-croup"
   ],
+  "concepts": [
+    {
+      "slug": "rsv",
+      "name": "Respiratory syncytial virus (RSV)",
+      "definition": [
+        {
+          "text": "Causes bronchiolitis in infants. In adults usually a cold, but pneumonia, wheeze and worsening heart failure at 60 and over or with heart failure, COPD, asthma or diabetes."
+        }
+      ],
+      "block": "b-vr-rsv-adult"
+    },
+    {
+      "slug": "croup",
+      "name": "Croup",
+      "definition": [
+        {
+          "text": "Parainfluenza laryngotracheobronchitis at 6 months to 3 years: barking cough, hoarseness, stridor, worse at night. One oral dose of dexamethasone; nebulised adrenaline for stridor at rest."
+        }
+      ],
+      "block": "b-vr-piv"
+    },
+    {
+      "slug": "adenovirus",
+      "name": "Adenovirus",
+      "definition": [
+        {
+          "text": "Causes pharyngoconjunctival fever, epidemic keratoconjunctivitis, childhood gastroenteritis (types 40, 41), pneumonia and haemorrhagic cystitis in children and transplant recipients."
+        }
+      ],
+      "block": "b-vr-adeno-table"
+    },
+    {
+      "slug": "rhinovirus",
+      "name": "Rhinovirus",
+      "definition": [
+        {
+          "text": "The usual common cold virus, with more than 160 types and no vaccine. It spreads mainly by hands to the nose or eyes; about a week of sore throat, sneezing and runny nose with little or no fever."
+        }
+      ],
+      "block": "b-vr-rhino"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -109,7 +151,14 @@
           "bold": true
         },
         {
-          "text": " cause pharyngitis, conjunctivitis and occasionally severe pneumonia. Influenza and SARS-CoV-2 have their own notes. Each virus has a favourite syndrome, but every one of them can cause any of the syndromes."
+          "text": " cause pharyngitis, conjunctivitis and occasionally severe pneumonia. Influenza and "
+        },
+        {
+          "text": "SARS-CoV-2",
+          "concept": "covid-19"
+        },
+        {
+          "text": " have their own notes. Each virus has a favourite syndrome, but every one of them can cause any of the syndromes."
         }
       ]
     },
@@ -220,7 +269,14 @@
           "bold": true
         },
         {
-          "text": " rule out a bacterial pneumonia on top; procalcitonin and the film still matter (see the community-acquired pneumonia notes)."
+          "text": " rule out a bacterial pneumonia on top; "
+        },
+        {
+          "text": "procalcitonin",
+          "concept": "procalcitonin"
+        },
+        {
+          "text": " and the film still matter (see the community-acquired pneumonia notes)."
         }
       ]
     },
@@ -279,8 +335,13 @@
           "text": "Rhinovirus is not only a cold. It is the commonest trigger of "
         },
         {
-          "text": "asthma and COPD exacerbations",
+          "text": "asthma and ",
           "bold": true
+        },
+        {
+          "text": "COPD exacerbations",
+          "bold": true,
+          "concept": "copd-exacerbation"
         },
         {
           "text": ", causes bronchiolitis and wheeze in young children, and causes pneumonia in the elderly and the immunocompromised. Rhinovirus C is linked to severe childhood asthma attacks."
@@ -320,7 +381,14 @@
       "title": "Where people go wrong: antibiotics for a cold",
       "content": [
         {
-          "text": "Green or yellow nasal discharge is part of a normal cold and does not mean bacterial sinusitis. "
+          "text": "Green or yellow nasal discharge is part of a normal cold and does not mean "
+        },
+        {
+          "text": "bacterial sinusitis",
+          "concept": "bacterial-sinusitis"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Antibiotics do not shorten a cold or prevent its complications",
@@ -471,7 +539,14 @@
           "bold": true
         },
         {
-          "text": " it causes pneumonia, wheeze and decompensated heart failure, with a burden of admissions and deaths close to that of influenza. Fever is often lower than in influenza, and wheeze and sputum more prominent. In stem cell transplant recipients RSV spreads to the lower airway with high mortality."
+          "text": " it causes pneumonia, wheeze and "
+        },
+        {
+          "text": "decompensated heart failure",
+          "concept": "acute-heart-failure"
+        },
+        {
+          "text": ", with a burden of admissions and deaths close to that of influenza. Fever is often lower than in influenza, and wheeze and sputum more prominent. In stem cell transplant recipients RSV spreads to the lower airway with high mortality."
         }
       ]
     },
@@ -503,7 +578,14 @@
           "bold": true
         },
         {
-          "text": ": oxygen, fluids and bronchodilators only if they help. There is no antiviral of proven value for most patients; aerosolised or oral ribavirin is used in some stem cell transplant recipients. In infant bronchiolitis, steroids, routine bronchodilators and antibiotics do not help."
+          "text": ": oxygen, fluids and bronchodilators only if they help. There is no antiviral of proven value for most patients; aerosolised or oral "
+        },
+        {
+          "text": "ribavirin",
+          "concept": "ribavirin"
+        },
+        {
+          "text": " is used in some stem cell transplant recipients. In infant bronchiolitis, steroids, routine bronchodilators and antibiotics do not help."
         }
       ],
       "segments": [
@@ -590,7 +672,8 @@
         },
         {
           "text": "Guillain-Barré syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "guillain-barre-syndrome"
         },
         {
           "text": " was seen after the protein vaccines, and labels now warn of it; the benefit outweighs the risk in those advised to have it."
@@ -759,7 +842,14 @@
           "bold": true
         },
         {
-          "text": ". Use a clinical score (Centor or McIsaac) and a strep test before giving an antibiotic."
+          "text": ". Use a clinical score ("
+        },
+        {
+          "text": "Centor",
+          "concept": "centor-score"
+        },
+        {
+          "text": " or McIsaac) and a strep test before giving an antibiotic."
         }
       ]
     },
@@ -1082,6 +1172,9 @@
       "teaches": [
         "b-vr-rsv-adult",
         "b-vr-rsv-treat"
+      ],
+      "concepts": [
+        "rsv"
       ]
     },
     {
@@ -1242,6 +1335,9 @@
       ],
       "teaches": [
         "b-vr-piv"
+      ],
+      "concepts": [
+        "croup"
       ]
     },
     {

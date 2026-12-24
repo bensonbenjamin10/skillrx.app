@@ -51,6 +51,18 @@
     "q-txi-time",
     "q-txi-cmv"
   ],
+  "concepts": [
+    {
+      "slug": "bk-virus-nephropathy",
+      "name": "BK virus nephropathy",
+      "definition": [
+        {
+          "text": "BK polyomavirus reactivating in a kidney transplant: a silent rise in creatinine that looks like rejection. Screen with plasma BK PCR; biopsy shows viral inclusions with SV40 staining."
+        }
+      ],
+      "block": "b-txi-bk"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -113,15 +125,42 @@
           "cells": [
             "1 to 6 months (SOT); engraftment to day 100 (HCT)",
             "CMV, PJP, BK, Toxoplasma, Nocardia, Listeria, TB reactivation, Strongyloides, HBV and HCV",
-            "CMV, PJP, Aspergillus, adenovirus, BK cystitis, acute GVHD with its infections"
+            [
+              {
+                "text": "CMV, PJP, Aspergillus, "
+              },
+              {
+                "text": "adenovirus",
+                "concept": "adenovirus"
+              },
+              {
+                "text": ", BK cystitis, acute GVHD with its infections"
+              }
+            ]
           ]
         },
         {
           "id": "r3",
           "cells": [
             "After 6 months (SOT); after day 100 (HCT)",
-            "Community infections if immunosuppression is low; late CMV, zoster, fungi and Nocardia if it is high; EBV and PTLD",
-            "Chronic GVHD: encapsulated bacteria (pneumococcus), zoster, moulds, late CMV"
+            [
+              {
+                "text": "Community infections if immunosuppression is low; late CMV, zoster, fungi and Nocardia if it is high; EBV and "
+              },
+              {
+                "text": "PTLD",
+                "concept": "ptld"
+              }
+            ],
+            [
+              {
+                "text": "Chronic GVHD",
+                "concept": "chronic-gvhd"
+              },
+              {
+                "text": ": encapsulated bacteria (pneumococcus), zoster, moulds, late CMV"
+              }
+            ]
           ]
         }
       ]
@@ -231,7 +270,16 @@
           "text": "Treat CMV disease with "
         },
         {
-          "text": "IV ganciclovir 5 mg/kg twice daily",
+          "text": "IV ",
+          "bold": true
+        },
+        {
+          "text": "ganciclovir",
+          "bold": true,
+          "concept": "ganciclovir"
+        },
+        {
+          "text": " 5 mg/kg twice daily",
           "bold": true
         },
         {
@@ -246,7 +294,8 @@
         },
         {
           "text": "foscarnet",
-          "bold": true
+          "bold": true,
+          "concept": "foscarnet"
         },
         {
           "text": " (nephrotoxic). See \"CMV and HHV-6, 7 and 8: transplant, retinitis, congenital infection and Kaposi sarcoma\"."
@@ -461,8 +510,13 @@
           "text": " (longer after lung transplant or with extra immunosuppression) and while immunosuppressed after HCT. It also protects against "
         },
         {
-          "text": "Toxoplasma, Nocardia, Listeria",
+          "text": "Toxoplasma, Nocardia, ",
           "bold": true
+        },
+        {
+          "text": "Listeria",
+          "bold": true,
+          "concept": "listeriosis"
         },
         {
           "text": " and some urinary infections. Alternatives are dapsone (check G6PD), atovaquone or monthly inhaled pentamidine. See \"Pneumocystis pneumonia: with and without HIV\"."
@@ -492,7 +546,21 @@
           "bold": true
         },
         {
-          "text": ", or raise the tacrolimus dose under level checks. Strongyloides, melioidosis, mucormycosis and hepatitis E also feature more in Indian recipients than in Western texts."
+          "text": ", or raise the tacrolimus dose under level checks. Strongyloides, "
+        },
+        {
+          "text": "melioidosis",
+          "concept": "melioidosis"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "mucormycosis",
+          "concept": "mucormycosis"
+        },
+        {
+          "text": " and hepatitis E also feature more in Indian recipients than in Western texts."
         }
       ],
       "sources": [
@@ -724,6 +792,9 @@
       "teaches": [
         "b-txi-bk-rx",
         "b-txi-bk"
+      ],
+      "concepts": [
+        "bk-virus-nephropathy"
       ]
     },
     {

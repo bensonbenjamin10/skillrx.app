@@ -54,6 +54,58 @@
     "q-cc-sbp",
     "q-cc-bleed-first"
   ],
+  "concepts": [
+    {
+      "slug": "spontaneous-bacterial-peritonitis",
+      "name": "Spontaneous bacterial peritonitis (SBP)",
+      "definition": [
+        {
+          "text": "Infection of ascites with no surgical source. Diagnose by an ascitic neutrophil count of 250/mm3 or more, without waiting for culture. Fever and pain are often absent, so tap at every admission."
+        }
+      ],
+      "block": "b-cc-sbp"
+    },
+    {
+      "slug": "hepatorenal-syndrome",
+      "name": "Hepatorenal syndrome",
+      "definition": [
+        {
+          "text": "Functional AKI in cirrhosis with ascites: intense renal vasoconstriction in kidneys that look normal. Terlipressin with albumin is the first choice; lasting cure is a liver transplant."
+        }
+      ],
+      "block": "b-cc-hrs-rx"
+    },
+    {
+      "slug": "hepatic-encephalopathy",
+      "name": "Hepatic encephalopathy",
+      "definition": [
+        {
+          "text": "Brain dysfunction from liver failure. Over 80% of overt cases settle once the precipitant is treated. Lactulose comes first, to 2 or 3 soft stools a day; add rifaximin after a second episode."
+        }
+      ],
+      "block": "b-cc-he-rx"
+    },
+    {
+      "slug": "variceal-bleeding",
+      "name": "Variceal bleeding",
+      "definition": [
+        {
+          "text": "Bleeding from oesophageal or gastric varices. Give a vasoactive drug and ceftriaxone at once, transfuse below 7 g/dL, and do endoscopy within 12 hours. High-risk patients: TIPS within 72 hours."
+        }
+      ],
+      "block": "b-cc-bleed-bundle"
+    },
+    {
+      "slug": "acute-on-chronic-liver-failure",
+      "name": "Acute-on-chronic liver failure (ACLF)",
+      "definition": [
+        {
+          "text": "Chronic liver disease that suddenly fails, with organ failure and high short-term mortality. Remove the trigger, support organs in ICU and assess for transplant early."
+        }
+      ],
+      "block": "b-cc-aclf"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -102,7 +154,15 @@
           "cells": [
             "SAAG 1.1 g/dL or more, protein 2.5 g/dL or more",
             "Portal hypertension with protein-rich lymph from an intact liver",
-            "Heart failure, constrictive pericarditis; early Budd-Chiari; sinusoidal obstruction syndrome"
+            [
+              {
+                "text": "Heart failure, constrictive pericarditis; early Budd-Chiari; "
+              },
+              {
+                "text": "sinusoidal obstruction syndrome",
+                "concept": "sinusoidal-obstruction-syndrome"
+              }
+            ]
           ]
         },
         {
@@ -110,7 +170,15 @@
           "cells": [
             "SAAG below 1.1 g/dL",
             "No portal hypertension: the peritoneum itself is leaking",
-            "Tuberculous peritonitis; peritoneal carcinomatosis; pancreatic ascites; nephrotic syndrome; serositis"
+            [
+              {
+                "text": "Tuberculous peritonitis",
+                "concept": "tuberculous-peritonitis"
+              },
+              {
+                "text": "; peritoneal carcinomatosis; pancreatic ascites; nephrotic syndrome; serositis"
+              }
+            ]
           ]
         }
       ]
@@ -127,7 +195,14 @@
           "bold": true
         },
         {
-          "text": ", even when the reason for admission seems elsewhere. SAAG is serum albumin minus ascitic albumin, taken the same day. Send cell count with differential, albumin, total protein, and culture inoculated into blood culture bottles at the bedside, which raises the yield. Add ADA, cytology or amylase only when the picture suggests them. A raised INR or low platelets are not a reason to skip the tap: bleeding is rare."
+          "text": ", even when the reason for admission seems elsewhere. "
+        },
+        {
+          "text": "SAAG",
+          "concept": "saag"
+        },
+        {
+          "text": " is serum albumin minus ascitic albumin, taken the same day. Send cell count with differential, albumin, total protein, and culture inoculated into blood culture bottles at the bedside, which raises the yield. Add ADA, cytology or amylase only when the picture suggests them. A raised INR or low platelets are not a reason to skip the tap: bleeding is rare."
         }
       ]
     },
@@ -453,7 +528,8 @@
         },
         {
           "text": "osmotic demyelination",
-          "bold": true
+          "bold": true,
+          "concept": "osmotic-demyelination"
         },
         {
           "text": ". Raise sodium by no more than 8 mmol/L in 24 hours, and aim lower (4 to 6) in a malnourished drinker. Normal saline in a hypervolaemic patient worsens ascites without fixing the sodium."
@@ -616,7 +692,14 @@
           "bold": true
         },
         {
-          "text": ": extrahepatic portal vein obstruction (EHPVO) and non-cirrhotic portal fibrosis. The liver works normally, so the bleed is big but well tolerated, with a large spleen and usually no ascites or encephalopathy. Acute care (vasoactive drug, endoscopic therapy) is the same; long-term, band ligation and beta-blockers are used, and shunt surgery or a Rex bypass for EHPVO in children. A young person with haematemesis, splenomegaly and normal liver tests has EHPVO until a Doppler says otherwise."
+          "text": ": extrahepatic portal vein obstruction (EHPVO) and "
+        },
+        {
+          "text": "non-cirrhotic portal fibrosis",
+          "concept": "non-cirrhotic-portal-fibrosis"
+        },
+        {
+          "text": ". The liver works normally, so the bleed is big but well tolerated, with a large spleen and usually no ascites or encephalopathy. Acute care (vasoactive drug, endoscopic therapy) is the same; long-term, band ligation and beta-blockers are used, and shunt surgery or a Rex bypass for EHPVO in children. A young person with haematemesis, splenomegaly and normal liver tests has EHPVO until a Doppler says otherwise."
         }
       ],
       "sources": [
@@ -922,7 +1005,14 @@
       "title": "Where people go wrong: starving the brain",
       "content": [
         {
-          "text": "Restricting protein in HE was taught for decades and is wrong: it worsens sarcopenia, and muscle is where ammonia is cleared. Give "
+          "text": "Restricting protein in HE was taught for decades and is wrong: it worsens "
+        },
+        {
+          "text": "sarcopenia",
+          "concept": "sarcopenia"
+        },
+        {
+          "text": ", and muscle is where ammonia is cleared. Give "
         },
         {
           "text": "1.2 to 1.5 g/kg of protein and 35 kcal/kg a day",
@@ -1043,14 +1133,28 @@
           "bold": true
         },
         {
-          "text": ", built from Asian cohorts where the acute insult is often hepatic rather than extrahepatic: alcoholic hepatitis, "
+          "text": ", built from Asian cohorts where the acute insult is often hepatic rather than extrahepatic: "
+        },
+        {
+          "text": "alcoholic hepatitis",
+          "concept": "alcohol-associated-hepatitis"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "hepatitis E",
           "bold": true
         },
         {
-          "text": " (and A), hepatitis B reactivation or flare (including after stopping antivirals or starting chemotherapy), anti-tuberculosis drug liver injury and herbal or complementary medicines. Many patients learn they had cirrhosis only at this point. Most liver transplants in India are from living donors, which lets a transplant be timed to the patient rather than to a waiting list."
+          "text": " (and A), hepatitis B reactivation or flare (including after stopping antivirals or starting chemotherapy), "
+        },
+        {
+          "text": "anti-tuberculosis drug liver injury",
+          "concept": "anti-tb-drug-hepatitis"
+        },
+        {
+          "text": " and herbal or complementary medicines. Many patients learn they had cirrhosis only at this point. Most liver transplants in India are from living donors, which lets a transplant be timed to the patient rather than to a waiting list."
         }
       ],
       "sources": [
@@ -1325,6 +1429,9 @@
       "teaches": [
         "b-cc-sbp",
         "b-cc-sbp-table"
+      ],
+      "concepts": [
+        "spontaneous-bacterial-peritonitis"
       ]
     },
     {
@@ -1387,6 +1494,9 @@
       "teaches": [
         "b-cc-hrs-criteria",
         "b-cc-hrs-rx"
+      ],
+      "concepts": [
+        "hepatorenal-syndrome"
       ]
     },
     {
@@ -1501,6 +1611,9 @@
       ],
       "teaches": [
         "b-cc-bleed-bundle"
+      ],
+      "concepts": [
+        "variceal-bleeding"
       ]
     },
     {
@@ -1664,6 +1777,9 @@
       ],
       "teaches": [
         "b-cc-he-rx"
+      ],
+      "concepts": [
+        "hepatic-encephalopathy"
       ]
     },
     {
@@ -1779,6 +1895,9 @@
       "teaches": [
         "b-cc-aclf",
         "b-cc-india-aclf"
+      ],
+      "concepts": [
+        "acute-on-chronic-liver-failure"
       ]
     }
   ],

@@ -52,6 +52,38 @@
     "q-apl-atra",
     "q-apl-tls"
   ],
+  "concepts": [
+    {
+      "slug": "acute-promyelocytic-leukaemia",
+      "name": "Acute promyelocytic leukaemia (APL)",
+      "definition": [
+        {
+          "text": "AML driven by t(15;17), PML::RARA, with DIC and severe bleeding. Start ATRA on suspicion, without waiting for genetics. Over 90% of those who survive the first weeks are cured."
+        }
+      ],
+      "block": "b-apl-what"
+    },
+    {
+      "slug": "differentiation-syndrome",
+      "name": "Differentiation syndrome",
+      "definition": [
+        {
+          "text": "Fever, breathlessness, lung infiltrates, effusions, weight gain and kidney injury as leukaemic cells mature on treatment such as ATRA. Give dexamethasone 10 mg IV twice daily at the first sign."
+        }
+      ],
+      "block": "b-apl-ds"
+    },
+    {
+      "slug": "leukostasis",
+      "name": "Leukostasis",
+      "definition": [
+        {
+          "text": "Blasts sludging in small vessels, usually with a white count above 100,000/mm3: breathlessness, confusion, visual blurring. Lower the count at once; avoid red cell transfusion unless essential."
+        }
+      ],
+      "block": "b-apl-leukostasis"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -84,11 +116,27 @@
           "text": "The smear and the coagulation screen raise the alarm. Look for "
         },
         {
-          "text": "hypergranular promyelocytes with bilobed nuclei, many Auer rods, and faggot cells",
+          "text": "hypergranular promyelocytes with bilobed nuclei, many ",
           "bold": true
         },
         {
-          "text": " (cells packed with bundles of Auer rods). The microgranular variant has few visible granules, folded nuclei and a high white count, and is easy to miss. The coagulation picture is low fibrinogen, raised D-dimer, prolonged PT and a low platelet count. Flow shows CD33 and CD13 positive, CD34 and HLA-DR usually negative. Confirm with PML::RARA by PCR or FISH, but treat before the result."
+          "text": "Auer rods",
+          "bold": true,
+          "concept": "auer-rods"
+        },
+        {
+          "text": ", and faggot cells",
+          "bold": true
+        },
+        {
+          "text": " (cells packed with bundles of Auer rods). The microgranular variant has few visible granules, folded nuclei and a high white count, and is easy to miss. The coagulation picture is low fibrinogen, raised "
+        },
+        {
+          "text": "D-dimer",
+          "concept": "d-dimer"
+        },
+        {
+          "text": ", prolonged PT and a low platelet count. Flow shows CD33 and CD13 positive, CD34 and HLA-DR usually negative. Confirm with PML::RARA by PCR or FISH, but treat before the result."
         }
       ]
     },
@@ -173,7 +221,14 @@
           "bold": true
         },
         {
-          "text": " with cryoprecipitate or fibrinogen concentrate, and plasma if the PT is long. Check counts and coagulation at least daily, more often while bleeding."
+          "text": " with "
+        },
+        {
+          "text": "cryoprecipitate",
+          "concept": "cryoprecipitate"
+        },
+        {
+          "text": " or fibrinogen concentrate, and plasma if the PT is long. Check counts and coagulation at least daily, more often while bleeding."
         }
       ]
     },
@@ -225,7 +280,14 @@
           "bold": true
         },
         {
-          "text": " for event-free and overall survival, with less marrow toxicity. High-risk patients get ATRA and arsenic with idarubicin or gemtuzumab ozogamicin to bring the count down (as in APOLLO and AML17); ATRA with anthracycline chemotherapy (AIDA) remains a choice where arsenic is unavailable. Molecular remission by PCR at the end of consolidation is the goal, and maintenance is not needed after ATRA with arsenic."
+          "text": " for event-free and overall survival, with less marrow toxicity. High-risk patients get ATRA and arsenic with idarubicin or gemtuzumab ozogamicin to bring the count down (as in APOLLO and AML17); ATRA with "
+        },
+        {
+          "text": "anthracycline",
+          "concept": "anthracycline-cardiotoxicity"
+        },
+        {
+          "text": " chemotherapy (AIDA) remains a choice where arsenic is unavailable. Molecular remission by PCR at the end of consolidation is the goal, and maintenance is not needed after ATRA with arsenic."
         }
       ]
     },
@@ -254,7 +316,14 @@
               "bold": true
             },
             {
-              "text": " the count often rises on ATRA with arsenic; hydroxyurea controls it."
+              "text": " the count often rises on ATRA with arsenic; "
+            },
+            {
+              "text": "hydroxyurea",
+              "concept": "hydroxyurea"
+            },
+            {
+              "text": " controls it."
             }
           ]
         },
@@ -610,7 +679,18 @@
           "id": "r-risk",
           "cells": [
             "High risk in AML",
-            "High: white count 100,000/mm3 or more. Intermediate: 25,000 to 100,000, or below 25,000 with LDH twice normal or more, moved to high by kidney impairment or a raised uric acid, potassium or phosphate. Venetoclax ramp-up also needs prophylaxis"
+            [
+              {
+                "text": "High: white count 100,000/mm3 or more. Intermediate: 25,000 to 100,000, or below 25,000 with LDH twice normal or more, moved to high by kidney impairment or a raised uric acid, potassium or phosphate. "
+              },
+              {
+                "text": "Venetoclax",
+                "concept": "venetoclax"
+              },
+              {
+                "text": " ramp-up also needs prophylaxis"
+              }
+            ]
           ]
         }
       ]
@@ -634,7 +714,14 @@
           "bold": true
         },
         {
-          "text": " for high risk or a uric acid already raised. Monitor potassium, phosphate, calcium, uric acid and creatinine every 6 to 12 hours in high risk. Urine alkalinisation is no longer advised: it promotes calcium phosphate deposition. Hyperkalaemia and hypocalcaemia are managed as in the notes on potassium disorders and on hypocalcaemia; treat low calcium only if symptomatic, because calcium with a high phosphate precipitates in tissue. Rising potassium or oliguria despite this needs dialysis."
+          "text": " for high risk or a uric acid already raised. Monitor potassium, phosphate, calcium, uric acid and creatinine every 6 to 12 hours in high risk. "
+        },
+        {
+          "text": "Urine alkalinisation",
+          "concept": "urine-alkalinisation"
+        },
+        {
+          "text": " is no longer advised: it promotes calcium phosphate deposition. Hyperkalaemia and hypocalcaemia are managed as in the notes on potassium disorders and on hypocalcaemia; treat low calcium only if symptomatic, because calcium with a high phosphate precipitates in tissue. Rising potassium or oliguria despite this needs dialysis."
         }
       ]
     },
@@ -667,7 +754,14 @@
           "bold": true
         },
         {
-          "text": " of arrival, after blood cultures from a peripheral vein and every line lumen; do not wait for the count. Add vancomycin for line infection, skin infection, pneumonia, MRSA or shock. If fever persists 4 to 7 days, look for fungus (CT chest, galactomannan) and add an antifungal. The shock bundle is taught in the note on sepsis management."
+          "text": " of arrival, after blood cultures from a peripheral vein and every line lumen; do not wait for the count. Add vancomycin for line infection, skin infection, pneumonia, MRSA or shock. If fever persists 4 to 7 days, look for fungus (CT chest, "
+        },
+        {
+          "text": "galactomannan",
+          "concept": "galactomannan"
+        },
+        {
+          "text": ") and add an antifungal. The shock bundle is taught in the note on sepsis management."
         }
       ]
     },
@@ -791,6 +885,9 @@
       "teaches": [
         "b-apl-what",
         "b-apl-smear"
+      ],
+      "concepts": [
+        "acute-promyelocytic-leukaemia"
       ]
     },
     {
@@ -1011,6 +1108,9 @@
       ],
       "teaches": [
         "b-apl-ds"
+      ],
+      "concepts": [
+        "differentiation-syndrome"
       ]
     },
     {
@@ -1178,6 +1278,9 @@
       ],
       "teaches": [
         "b-apl-leukostasis"
+      ],
+      "concepts": [
+        "leukostasis"
       ]
     }
   ],

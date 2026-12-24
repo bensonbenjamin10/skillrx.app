@@ -53,6 +53,38 @@
     "q-hbs-hplc",
     "q-hbs-hu"
   ],
+  "concepts": [
+    {
+      "slug": "sickle-cell-disease",
+      "name": "Sickle cell disease",
+      "definition": [
+        {
+          "text": "HbS sickles when it gives up oxygen: blocked vessels (pain crises, stroke, chest syndrome) and haemolysis with haemoglobin of 6 to 9 g/dL. The spleen fails in childhood, so infection is a danger."
+        }
+      ],
+      "block": "b-hbs-clinical"
+    },
+    {
+      "slug": "sickle-cell-trait",
+      "name": "Sickle cell trait",
+      "definition": [
+        {
+          "text": "One HbS gene. It does not cause anaemia or pain crises, so look for another cause. It can cause painless haematuria; two carrier parents have a one in four chance of an affected child."
+        }
+      ],
+      "block": "b-hbs-trait-trap"
+    },
+    {
+      "slug": "hydroxyurea",
+      "name": "Hydroxyurea",
+      "definition": [
+        {
+          "text": "In sickle cell disease it raises HbF and slows sickling, and in adults roughly halves pain crises, acute chest syndrome and transfusions. Offered to every child with HbSS from 9 months of age."
+        }
+      ],
+      "block": "b-hbs-hydroxyurea"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -204,7 +236,18 @@
             ],
             [
               {
-                "text": "Methaemoglobinaemia from drugs, carboxyhaemoglobin from carbon monoxide"
+                "text": "Methaemoglobinaemia",
+                "concept": "methaemoglobinaemia"
+              },
+              {
+                "text": " from drugs, "
+              },
+              {
+                "text": "carboxyhaemoglobin",
+                "concept": "carbon-monoxide-poisoning"
+              },
+              {
+                "text": " from carbon monoxide"
               }
             ]
           ]
@@ -224,8 +267,13 @@
           "text": "The tests. A full blood count with red cell indices and a smear come first. "
         },
         {
-          "text": "High-performance liquid chromatography (HPLC) is the standard test in India: it separates and measures HbA, HbA2, HbF, HbS and HbE",
+          "text": "High-performance liquid chromatography (HPLC) is the standard test in India: it separates and measures HbA, HbA2, HbF, HbS and ",
           "bold": true
+        },
+        {
+          "text": "HbE",
+          "bold": true,
+          "concept": "hbe"
         },
         {
           "text": " in one run. Haemoglobin electrophoresis gives the same answer more slowly. The sickle solubility test only says HbS is present; it cannot tell trait from disease. DNA tests settle alpha-thalassaemia and are needed for prenatal diagnosis."
@@ -390,7 +438,14 @@
           "bold": true
         },
         {
-          "text": " gives chronic anaemia with a haemoglobin of 6 to 9 g/dL, jaundice and pigment gallstones. The kidney cannot concentrate urine (hyposthenuria), so patients dehydrate easily and wet the bed; papillary necrosis causes haematuria. The spleen infarcts itself in childhood, leaving the child "
+          "text": " gives chronic anaemia with a haemoglobin of 6 to 9 g/dL, jaundice and pigment gallstones. The kidney cannot concentrate urine (hyposthenuria), so patients dehydrate easily and wet the bed; "
+        },
+        {
+          "text": "papillary necrosis",
+          "concept": "renal-papillary-necrosis"
+        },
+        {
+          "text": " causes haematuria. The spleen infarcts itself in childhood, leaving the child "
         },
         {
           "text": "functionally asplenic",
@@ -429,7 +484,12 @@
           "text": "A large spleen in an adult with HbSS is unusual: think of a milder genotype, high HbF or a co-inherited alpha-thalassaemia. "
         },
         {
-          "text": "Howell-Jolly bodies on the smear mean the spleen no longer works.",
+          "text": "Howell-Jolly bodies",
+          "bold": true,
+          "concept": "howell-jolly-bodies"
+        },
+        {
+          "text": " on the smear mean the spleen no longer works.",
           "bold": true
         }
       ]
@@ -482,7 +542,14 @@
           "bold": true
         },
         {
-          "text": ", launched in July 2023 at Shahdol, Madhya Pradesh, aims to end sickle cell disease as a public health problem by 2047: universal screening of 7 crore people aged 0 to 40 in 17 high-burden states, a sickle cell status card for each person screened, genetic counselling before marriage and childbirth, and free care, including hydroxyurea, through Ayushman Arogya Mandirs."
+          "text": ", launched in July 2023 at Shahdol, Madhya Pradesh, aims to end sickle cell disease as a public health problem by 2047: universal screening of 7 crore people aged 0 to 40 in 17 high-burden states, a sickle cell status card for each person screened, "
+        },
+        {
+          "text": "genetic counselling",
+          "concept": "genetic-counselling"
+        },
+        {
+          "text": " before marriage and childbirth, and free care, including hydroxyurea, through Ayushman Arogya Mandirs."
         }
       ],
       "sources": [
@@ -594,12 +661,17 @@
             [
               {
                 "text": "Aplastic crisis",
-                "bold": true
+                "bold": true,
+                "concept": "aplastic-crisis"
               }
             ],
             [
               {
-                "text": "Parvovirus B19 halts red cell production for 7 to 10 days"
+                "text": "Parvovirus B19",
+                "concept": "parvovirus-b19"
+              },
+              {
+                "text": " halts red cell production for 7 to 10 days"
               }
             ],
             [
@@ -1301,6 +1373,9 @@
       "teaches": [
         "b-hbs-clinical",
         "b-hbs-spleen-pearl"
+      ],
+      "concepts": [
+        "sickle-cell-disease"
       ]
     },
     {
@@ -1466,6 +1541,9 @@
       ],
       "teaches": [
         "b-hbs-hydroxyurea"
+      ],
+      "concepts": [
+        "hydroxyurea"
       ]
     },
     {

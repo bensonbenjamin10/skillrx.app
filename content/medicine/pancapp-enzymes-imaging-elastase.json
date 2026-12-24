@@ -52,6 +52,18 @@
     "q-pa-lipase",
     "q-pa-eus"
   ],
+  "concepts": [
+    {
+      "slug": "faecal-elastase",
+      "name": "Faecal elastase",
+      "definition": [
+        {
+          "text": "Stool test of pancreatic exocrine function. Below 200 µg/g is abnormal; below 100 means severe insufficiency. Test a formed stool; it can be done while the patient takes enzyme capsules."
+        }
+      ],
+      "block": "b-pa-fe"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -93,7 +105,21 @@
           "bold": true
         },
         {
-          "text": " from a mass in the head of the gland. Acute pancreatitis, chronic pancreatitis and cancer account for most cases, and each has its own note: \"Acute pancreatitis\", \"Chronic pancreatitis, tropical and autoimmune\" and \"Pancreatic adenocarcinoma: risk, work-up, resectability and treatment\"."
+          "text": " from a mass in the head of the gland. "
+        },
+        {
+          "text": "Acute pancreatitis",
+          "concept": "acute-pancreatitis"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "chronic pancreatitis",
+          "concept": "chronic-pancreatitis"
+        },
+        {
+          "text": " and cancer account for most cases, and each has its own note: \"Acute pancreatitis\", \"Chronic pancreatitis, tropical and autoimmune\" and \"Pancreatic adenocarcinoma: risk, work-up, resectability and treatment\"."
         }
       ]
     },
@@ -102,7 +128,16 @@
       "id": "b-pa-newdm",
       "content": [
         {
-          "text": "New diabetes after 50 with weight loss, or diabetes that suddenly worsens, can be the first sign of pancreatic cancer.",
+          "text": "New diabetes after 50 with weight loss, or diabetes that suddenly worsens, can be the first sign of ",
+          "bold": true
+        },
+        {
+          "text": "pancreatic cancer",
+          "bold": true,
+          "concept": "pancreatic-cancer"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -154,11 +189,33 @@
       "items": [
         {
           "id": "i-saliv",
-          "text": "Salivary: mumps, parotitis, some lung and ovarian tumours (salivary-type amylase)."
+          "text": [
+            {
+              "text": "Salivary: "
+            },
+            {
+              "text": "mumps",
+              "concept": "mumps"
+            },
+            {
+              "text": ", parotitis, some lung and ovarian tumours (salivary-type amylase)."
+            }
+          ]
         },
         {
           "id": "i-abd",
-          "text": "Other abdominal emergencies: perforated ulcer, bowel obstruction or ischaemia, ruptured ectopic pregnancy."
+          "text": [
+            {
+              "text": "Other abdominal emergencies: perforated ulcer, "
+            },
+            {
+              "text": "bowel obstruction",
+              "concept": "bowel-obstruction"
+            },
+            {
+              "text": " or ischaemia, ruptured ectopic pregnancy."
+            }
+          ]
         },
         {
           "id": "i-renal",
@@ -301,7 +358,12 @@
           "cells": [
             "ERCP",
             "Therapy only: stones, strictures, stents, leaks",
-            "Post-ERCP pancreatitis"
+            [
+              {
+                "text": "Post-ERCP pancreatitis",
+                "concept": "post-ercp-pancreatitis"
+              }
+            ]
           ]
         },
         {
@@ -382,7 +444,14 @@
           "bold": true
         },
         {
-          "text": " result. Test a formed stool, or read a borderline result in diarrhoea with caution. Small-bowel disease (coeliac disease, bacterial overgrowth) can also cause steatorrhoea with a normal pancreas."
+          "text": " result. Test a formed stool, or read a borderline result in diarrhoea with caution. Small-bowel disease (coeliac disease, "
+        },
+        {
+          "text": "bacterial overgrowth",
+          "concept": "sibo"
+        },
+        {
+          "text": ") can also cause steatorrhoea with a normal pancreas."
         }
       ]
     },
@@ -409,7 +478,8 @@
         },
         {
           "text": "fibrocalculous pancreatic diabetes",
-          "bold": true
+          "bold": true,
+          "concept": "fibrocalculous-pancreatic-diabetes"
         },
         {
           "text": ". Alcohol is not the cause. Indian studies link it strongly to "
@@ -691,6 +761,9 @@
       ],
       "teaches": [
         "b-pa-fe"
+      ],
+      "concepts": [
+        "faecal-elastase"
       ]
     }
   ],

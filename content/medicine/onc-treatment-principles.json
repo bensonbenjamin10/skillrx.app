@@ -55,6 +55,48 @@
     "q-onctx-recist",
     "q-onctx-colitis"
   ],
+  "concepts": [
+    {
+      "slug": "immune-checkpoint-inhibitors",
+      "name": "Immune checkpoint inhibitors",
+      "definition": [
+        {
+          "text": "Antibodies that release the brakes on T cells: anti-PD-1 (nivolumab, pembrolizumab), anti-PD-L1 and anti-CTLA-4 (ipilimumab). The price is autoimmune inflammation of almost any organ."
+        }
+      ],
+      "block": "b-onctx-immuno"
+    },
+    {
+      "slug": "immune-related-adverse-events",
+      "name": "Immune-related adverse events",
+      "definition": [
+        {
+          "text": "Autoimmune harm from checkpoint inhibitors. Grade 2: hold the drug, prednisolone 0.5 to 1 mg/kg a day. Grade 3: methylprednisolone 1 to 2 mg/kg a day, tapered over at least 4 to 6 weeks."
+        }
+      ],
+      "block": "b-onctx-grade-pearl"
+    },
+    {
+      "slug": "pseudoprogression",
+      "name": "Pseudoprogression",
+      "definition": [
+        {
+          "text": "A tumour grows or new lesions appear on a checkpoint inhibitor before it shrinks, as T cells flood in. Uncommon (under 10%). If the patient is well, repeat the scan at 4 to 8 weeks before stopping."
+        }
+      ],
+      "block": "b-onctx-pseudo-trap"
+    },
+    {
+      "slug": "hand-foot-syndrome",
+      "name": "Hand-foot syndrome",
+      "definition": [
+        {
+          "text": "Red, sore, peeling palms and soles from 5-FU or capecitabine. DPD deficiency makes the toxicity of these drugs severe: test for DPYD variants before starting where available."
+        }
+      ],
+      "block": "b-onctx-tox"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -242,7 +284,18 @@
         {
           "id": "r2",
           "cells": [
-            "**Bleomycin**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Bleomycin",
+                "concept": "bleomycin-lung-toxicity"
+              },
+              {
+                "text": "**"
+              }
+            ],
             "**Pulmonary fibrosis**",
             "Limit total dose; check lung function"
           ]
@@ -283,7 +336,22 @@
           "id": "r7",
           "cells": [
             "**5-FU, capecitabine**",
-            "**Hand-foot syndrome**, mucositis, diarrhoea, coronary spasm; severe toxicity in DPD deficiency",
+            [
+              {
+                "text": "**Hand-foot syndrome**, mucositis, diarrhoea, "
+              },
+              {
+                "text": "coronary spasm",
+                "concept": "vasospastic-angina"
+              },
+              {
+                "text": "; severe toxicity in "
+              },
+              {
+                "text": "DPD deficiency",
+                "concept": "dpd-deficiency"
+              }
+            ],
             "Test for **DPYD** variants before starting where available"
           ]
         },
@@ -456,7 +524,8 @@
         },
         {
           "text": "cytokine release syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "cytokine-release-syndrome"
         },
         {
           "text": " (fever, hypotension, hypoxia; treated with "
@@ -466,7 +535,14 @@
           "bold": true
         },
         {
-          "text": ") and neurotoxicity (ICANS; treated with steroids)."
+          "text": ") and neurotoxicity ("
+        },
+        {
+          "text": "ICANS",
+          "concept": "icans"
+        },
+        {
+          "text": "; treated with steroids)."
         }
       ]
     },
@@ -591,7 +667,8 @@
         },
         {
           "text": "hypophysitis",
-          "bold": true
+          "bold": true,
+          "concept": "hypophysitis"
         },
         {
           "text": ", check cortisol and "
@@ -662,7 +739,14 @@
           "bold": true
         },
         {
-          "text": " radiotherapy gives a few large, precise doses to small targets such as early lung cancer or brain metastases. "
+          "text": " radiotherapy gives a few large, precise doses to small targets such as early lung cancer or "
+        },
+        {
+          "text": "brain metastases",
+          "concept": "brain-metastases"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Brachytherapy",
@@ -676,7 +760,14 @@
           "bold": true
         },
         {
-          "text": ") sensitises cervical and head and neck cancers. Acute effects (skin reaction, mucositis, diarrhoea, fatigue) come within weeks in the field and heal; late effects (fibrosis, hypothyroidism, coronary disease, second cancers) come months to years later: see Cancer survivorship: late effects, cardio-oncology and second cancers. For painful bone metastases, a "
+          "text": ") sensitises cervical and head and neck cancers. Acute effects (skin reaction, mucositis, diarrhoea, fatigue) come within weeks in the field and heal; late effects (fibrosis, hypothyroidism, coronary disease, second cancers) come months to years later: see Cancer survivorship: late effects, cardio-oncology and second cancers. For painful "
+        },
+        {
+          "text": "bone metastases",
+          "concept": "bone-metastases"
+        },
+        {
+          "text": ", a "
         },
         {
           "text": "single 8 Gy fraction",
@@ -904,6 +995,9 @@
       ],
       "teaches": [
         "b-onctx-tox"
+      ],
+      "concepts": [
+        "hand-foot-syndrome"
       ]
     },
     {
@@ -1017,6 +1111,9 @@
       "teaches": [
         "b-onctx-grade-pearl",
         "b-onctx-irae"
+      ],
+      "concepts": [
+        "immune-related-adverse-events"
       ]
     },
     {
