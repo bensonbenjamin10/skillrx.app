@@ -52,6 +52,28 @@
     "q-cshock-stage",
     "q-cshock-pressor"
   ],
+  "concepts": [
+    {
+      "slug": "cardiogenic-shock",
+      "name": "Cardiogenic shock",
+      "definition": [
+        {
+          "text": "A failing heart that cannot perfuse the organs: systolic below 90 mmHg for 30 minutes or more (or vasopressors), poor perfusion and high filling pressures. After an MI, open the artery first."
+        }
+      ],
+      "block": "b-cshock-def"
+    },
+    {
+      "slug": "scai-shock-stages",
+      "name": "SCAI shock stages",
+      "definition": [
+        {
+          "text": "Five stages of cardiogenic shock: A at risk, B beginning, C classic (hypoperfusion needing one drug or device), D deteriorating, E extremis. They grade perfusion and support, not pressure."
+        }
+      ],
+      "block": "b-cshock-scai-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -131,7 +153,14 @@
               "bold": true
             },
             {
-              "text": " papillary muscle rupture, ventricular septal rupture, free wall rupture (taught in the STEMI complications note)."
+              "text": " "
+            },
+            {
+              "text": "papillary muscle rupture",
+              "concept": "papillary-muscle-rupture"
+            },
+            {
+              "text": ", ventricular septal rupture, free wall rupture (taught in the STEMI complications note)."
             }
           ]
         },
@@ -143,7 +172,14 @@
               "bold": true
             },
             {
-              "text": " RV infarction, massive pulmonary embolism, decompensated pulmonary hypertension."
+              "text": " "
+            },
+            {
+              "text": "RV infarction",
+              "concept": "right-ventricular-infarction"
+            },
+            {
+              "text": ", massive pulmonary embolism, decompensated pulmonary hypertension."
             }
           ]
         },
@@ -258,7 +294,14 @@
           "bold": true
         },
         {
-          "text": ". Registries of acute coronary syndrome in India (CREATE, Kerala ACS) found long delays from pain to hospital and low use of primary PCI, especially in poorer patients, so many arrive already in shock or develop it after missing timely reperfusion. Cath labs, intensive care beds and mechanical support are concentrated in cities. Every doctor should know the signs of a heart that is failing, start a vasopressor safely, and "
+          "text": ". Registries of acute coronary syndrome in India (CREATE, Kerala ACS) found long delays from pain to hospital and low use of "
+        },
+        {
+          "text": "primary PCI",
+          "concept": "primary-pci"
+        },
+        {
+          "text": ", especially in poorer patients, so many arrive already in shock or develop it after missing timely reperfusion. Cath labs, intensive care beds and mechanical support are concentrated in cities. Every doctor should know the signs of a heart that is failing, start a vasopressor safely, and "
         },
         {
           "text": "transfer early to a PCI centre",
@@ -478,7 +521,14 @@
                 "bold": true
               },
               {
-                "text": ": refractory arrest, CPR in progress, or several drugs and devices failing."
+                "text": ": refractory arrest, "
+              },
+              {
+                "text": "CPR",
+                "concept": "cardiopulmonary-resuscitation"
+              },
+              {
+                "text": " in progress, or several drugs and devices failing."
               }
             ],
             [
@@ -512,8 +562,13 @@
           "text": ", because brain injury, not the heart, then decides much of the outcome. "
         },
         {
-          "text": "Age and frailty",
+          "text": "Age and ",
           "bold": true
+        },
+        {
+          "text": "frailty",
+          "bold": true,
+          "concept": "frailty"
         },
         {
           "text": ", the "
@@ -930,7 +985,14 @@
               "bold": true
             },
             {
-              "text": " beta-blockers, ACE inhibitors, ARNI, SGLT2 inhibitors and other vasodilators until the patient is out of shock."
+              "text": " beta-blockers, ACE inhibitors, "
+            },
+            {
+              "text": "ARNI",
+              "concept": "sacubitril-valsartan"
+            },
+            {
+              "text": ", SGLT2 inhibitors and other vasodilators until the patient is out of shock."
             }
           ]
         }
@@ -956,8 +1018,13 @@
           "text": "When drugs and an open artery are not enough, "
         },
         {
-          "text": "temporary mechanical circulatory support",
+          "text": "temporary ",
           "bold": true
+        },
+        {
+          "text": "mechanical circulatory support",
+          "bold": true,
+          "concept": "mechanical-circulatory-support"
         },
         {
           "text": " can take over part of the work. The devices differ in how much flow they give and which side they support. Each also brings harm: "
@@ -1215,7 +1282,14 @@
           "bold": true
         },
         {
-          "text": " by protocol, and plans the exit: recovery, a durable LV assist device, transplant, or palliation. Observational registries report better survival with such protocols, though no randomised trial has tested them. A hub-and-spoke network moves patients from small hospitals to a centre that can offer every option."
+          "text": " by protocol, and plans the exit: recovery, a durable "
+        },
+        {
+          "text": "LV assist device",
+          "concept": "lvad"
+        },
+        {
+          "text": ", transplant, or palliation. Observational registries report better survival with such protocols, though no randomised trial has tested them. A hub-and-spoke network moves patients from small hospitals to a centre that can offer every option."
         }
       ]
     },
@@ -1680,6 +1754,9 @@
       "teaches": [
         "b-cshock-def",
         "b-cshock-normotensive"
+      ],
+      "concepts": [
+        "cardiogenic-shock"
       ]
     },
     {
@@ -1792,6 +1869,9 @@
       "teaches": [
         "b-cshock-scai-table",
         "b-cshock-bp-trap"
+      ],
+      "concepts": [
+        "scai-shock-stages"
       ]
     },
     {

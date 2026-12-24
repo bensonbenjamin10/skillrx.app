@@ -53,6 +53,48 @@
     "q-pc-tropical",
     "q-pc-pert"
   ],
+  "concepts": [
+    {
+      "slug": "chronic-pancreatitis",
+      "name": "Chronic pancreatitis",
+      "definition": [
+        {
+          "text": "Lasting inflammation that replaces the gland with fibrosis. Pain, steatorrhoea and diabetes are the triad. Fat malabsorption appears only when enzyme output has fallen by about 90%."
+        }
+      ],
+      "block": "b-pc-def"
+    },
+    {
+      "slug": "tropical-pancreatitis",
+      "name": "Tropical (fibrocalculous) pancreatitis",
+      "definition": [
+        {
+          "text": "Chronic pancreatitis that starts in childhood or the twenties in non-drinkers: abdominal pain, large stones in a dilated duct, then diabetes (FCPD). Pancreatic cancer risk is many times normal."
+        }
+      ],
+      "block": "b-pc-tropical"
+    },
+    {
+      "slug": "pancreatic-exocrine-insufficiency",
+      "name": "Pancreatic exocrine insufficiency",
+      "definition": [
+        {
+          "text": "Too little pancreatic enzyme to digest food. Give enzymes with food, starting at about 40,000 to 50,000 units of lipase with each main meal and half with snacks. Do not restrict fat."
+        }
+      ],
+      "block": "b-pc-pert"
+    },
+    {
+      "slug": "autoimmune-pancreatitis",
+      "name": "Autoimmune pancreatitis",
+      "definition": [
+        {
+          "text": "Type 1 (IgG4-related): older men with painless obstructive jaundice and raised IgG4. Type 2: younger patients, often with ulcerative colitis, normal IgG4. Both respond to steroids."
+        }
+      ],
+      "block": "b-pc-aip"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -124,7 +166,15 @@
           "id": "r-r",
           "cells": [
             "Recurrent and severe acute pancreatitis",
-            "Repeated attacks, or necrotising pancreatitis",
+            [
+              {
+                "text": "Repeated attacks, or "
+              },
+              {
+                "text": "necrotising pancreatitis",
+                "concept": "necrotising-pancreatitis"
+              }
+            ],
             "Each attack adds scar"
           ]
         },
@@ -132,7 +182,18 @@
           "id": "r-o",
           "cells": [
             "Obstructive",
-            "Duct stricture, tumour, IPMN, ampullary stenosis; pancreas divisum (debated)",
+            [
+              {
+                "text": "Duct stricture, tumour, "
+              },
+              {
+                "text": "IPMN",
+                "concept": "ipmn"
+              },
+              {
+                "text": ", ampullary stenosis; pancreas divisum (debated)"
+              }
+            ],
             "Look for a tumour behind a new obstruction"
           ]
         }
@@ -177,7 +238,14 @@
           "bold": true
         },
         {
-          "text": ", and diabetes within years, called fibrocalculous pancreatic diabetes (FCPD). Steatorrhoea is often mild because the diet is low in fat. Old theories of cassava toxicity and malnutrition have given way to genetics: SPINK1 variants are common in these patients. The risk of pancreatic cancer is many times that of the general population."
+          "text": ", and diabetes within years, called "
+        },
+        {
+          "text": "fibrocalculous pancreatic diabetes",
+          "concept": "fibrocalculous-pancreatic-diabetes"
+        },
+        {
+          "text": " (FCPD). Steatorrhoea is often mild because the diet is low in fat. Old theories of cassava toxicity and malnutrition have given way to genetics: SPINK1 variants are common in these patients. The risk of pancreatic cancer is many times that of the general population."
         }
       ]
     },
@@ -309,7 +377,12 @@
         {
           "id": "r-fe",
           "cells": [
-            "Faecal elastase-1",
+            [
+              {
+                "text": "Faecal elastase-1",
+                "concept": "faecal-elastase"
+              }
+            ],
             "Below 200 µg/g abnormal; below 100 µg/g severe exocrine insufficiency",
             "Falsely low in watery stool; poor for mild disease"
           ]
@@ -434,7 +507,12 @@
         {
           "id": "r-whipple",
           "cells": [
-            "Pancreaticoduodenectomy",
+            [
+              {
+                "text": "Pancreaticoduodenectomy",
+                "concept": "whipple-operation"
+              }
+            ],
             "Removes head and duodenum",
             "Head mass where cancer cannot be excluded"
           ]
@@ -569,8 +647,27 @@
           "id": "r-ascites",
           "cells": [
             "Pancreatic ascites or pleural effusion",
-            "Fluid amylase above 1,000 U/L, protein high, SAAG low",
-            "Somatostatin analogue, bridging duct stent at ERCP"
+            [
+              {
+                "text": "Fluid amylase above 1,000 U/L, protein high, "
+              },
+              {
+                "text": "SAAG",
+                "concept": "saag"
+              },
+              {
+                "text": " low"
+              }
+            ],
+            [
+              {
+                "text": "Somatostatin analogue",
+                "concept": "somatostatin-analogues"
+              },
+              {
+                "text": ", bridging duct stent at ERCP"
+              }
+            ]
           ]
         },
         {
@@ -603,7 +700,14 @@
           "bold": true
         },
         {
-          "text": ", and smoking adds to it. A patient whose pain changes, who loses weight or whose diabetes suddenly worsens needs imaging for cancer. CA 19-9 helps little: it rises with any cholestasis."
+          "text": ", and smoking adds to it. A patient whose pain changes, who loses weight or whose diabetes suddenly worsens needs imaging for cancer. "
+        },
+        {
+          "text": "CA 19-9",
+          "concept": "ca-19-9"
+        },
+        {
+          "text": " helps little: it rises with any cholestasis."
         }
       ]
     },
@@ -816,6 +920,9 @@
       ],
       "teaches": [
         "b-pc-tropical"
+      ],
+      "concepts": [
+        "tropical-pancreatitis"
       ]
     },
     {
@@ -1060,6 +1167,9 @@
       "teaches": [
         "b-pc-pert",
         "b-pc-pert-trap"
+      ],
+      "concepts": [
+        "pancreatic-exocrine-insufficiency"
       ]
     },
     {
@@ -1175,6 +1285,9 @@
       "teaches": [
         "b-pc-aip",
         "b-pc-aip-text"
+      ],
+      "concepts": [
+        "autoimmune-pancreatitis"
       ]
     },
     {

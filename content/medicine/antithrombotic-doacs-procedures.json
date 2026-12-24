@@ -57,6 +57,28 @@
     "q-dc-contra",
     "q-dc-bridge"
   ],
+  "concepts": [
+    {
+      "slug": "doacs",
+      "name": "Direct oral anticoagulants (DOACs)",
+      "definition": [
+        {
+          "text": "Dabigatran blocks thrombin; rivaroxaban, apixaban and edoxaban block factor Xa. First choice for most AF and VTE; not for mechanical valves, rheumatic mitral stenosis with AF, or pregnancy."
+        }
+      ],
+      "block": "b-dc-what"
+    },
+    {
+      "slug": "fibrinolytic-drugs",
+      "name": "Fibrinolytic drugs",
+      "definition": [
+        {
+          "text": "Turn plasminogen into plasmin to dissolve a fresh clot. Tenecteplase, the most fibrin-specific, is a single bolus; streptokinase works poorly if repeated. Never after a past brain haemorrhage."
+        }
+      ],
+      "block": "b-dc-lytic-mech"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -357,7 +379,12 @@
           "id": "i-liver",
           "text": [
             {
-              "text": "Child-Pugh C cirrhosis",
+              "text": "Child-Pugh",
+              "bold": true,
+              "concept": "child-pugh"
+            },
+            {
+              "text": " C cirrhosis",
               "bold": true
             },
             {
@@ -417,7 +444,14 @@
           "bold": true
         },
         {
-          "text": ", carbamazepine, phenytoin, phenobarbital, St John's wort) can cut DOAC levels by half or more: avoid the combination. Strong "
+          "text": ", carbamazepine, phenytoin, phenobarbital, "
+        },
+        {
+          "text": "St John's wort",
+          "concept": "st-johns-wort"
+        },
+        {
+          "text": ") can cut DOAC levels by half or more: avoid the combination. Strong "
         },
         {
           "text": "inhibitors",
@@ -479,7 +513,8 @@
         },
         {
           "text": "HAS-BLED",
-          "bold": true
+          "bold": true,
+          "concept": "has-bled"
         },
         {
           "text": " (see the AF stroke prevention note) is used to find and fix "
@@ -515,7 +550,8 @@
             [
               {
                 "text": "Idarucizumab",
-                "bold": true
+                "bold": true,
+                "concept": "doac-reversal"
               },
               {
                 "text": " 5 g IV"
@@ -936,7 +972,8 @@
         },
         {
           "text": "cryoprecipitate",
-          "bold": true
+          "bold": true,
+          "concept": "cryoprecipitate"
         },
         {
           "text": " to restore fibrinogen, consider "
@@ -946,7 +983,14 @@
           "bold": true
         },
         {
-          "text": ", and reverse heparin with protamine. Angioedema can follow alteplase, more often in patients on ACE inhibitors."
+          "text": ", and reverse heparin with "
+        },
+        {
+          "text": "protamine",
+          "concept": "protamine"
+        },
+        {
+          "text": ". Angioedema can follow alteplase, more often in patients on ACE inhibitors."
         }
       ],
       "segments": [
@@ -1238,7 +1282,11 @@
           "cells": [
             [
               {
-                "text": "VTE within 3 months, or a severe thrombophilia"
+                "text": "VTE within 3 months, or a severe "
+              },
+              {
+                "text": "thrombophilia",
+                "concept": "inherited-thrombophilia"
               }
             ],
             [
@@ -1256,7 +1304,14 @@
       "title": "Where people go wrong: bridging everybody",
       "content": [
         {
-          "text": "A 70-year-old on warfarin for AF with a CHA2DS2-VASc of 4 is admitted 5 days early for a hernia repair and given full-dose enoxaparin. He bleeds into the wound. "
+          "text": "A 70-year-old on warfarin for AF with a "
+        },
+        {
+          "text": "CHA2DS2-VASc",
+          "concept": "cha2ds2-va"
+        },
+        {
+          "text": " of 4 is admitted 5 days early for a hernia repair and given full-dose enoxaparin. He bleeds into the wound. "
         },
         {
           "text": "For AF without a recent stroke or a mechanical valve, stop warfarin and do not bridge.",
@@ -1769,6 +1824,9 @@
       "teaches": [
         "b-dc-contra",
         "b-dc-what"
+      ],
+      "concepts": [
+        "doacs"
       ]
     },
     {
@@ -2104,6 +2162,9 @@
       "teaches": [
         "b-dc-lytic-mech",
         "b-dc-india-lytic"
+      ],
+      "concepts": [
+        "fibrinolytic-drugs"
       ]
     },
     {

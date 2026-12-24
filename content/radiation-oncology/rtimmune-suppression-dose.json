@@ -1,0 +1,2070 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rtimmune-suppression-dose",
+    "title": "Radiation immune suppression and the dose, field and timing questions: lymphopenia, fractionation and sequencing",
+    "book": "perez-brady-8e",
+    "chapter": 26,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Radiation-induced lymphopenia",
+      "Rebound immune suppression",
+      "Fractionation and immunity",
+      "Sequencing radiation with immunotherapy",
+      "Elective nodes and immunity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1869,
+      "to": 1941
+    },
+    "guidelines": [
+      "Perez & Brady 8e, chapter 26 (2025)",
+      "CTCAE v5.0 (lymphocyte count decreased)",
+      "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ris-yovino",
+    "q-ris-pacific2"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-radiation-lymphopenia",
+      "name": "Radiation-induced lymphopenia",
+      "definition": [
+        {
+          "text": "Fall in lymphocytes, the most radiosensitive blood cells: about 1.5 to 2 Gy kills half. It depends on field size, number of fractions and dose to heart, great vessels, spleen and marrow."
+        }
+      ],
+      "block": "b-ris-lympho"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ris-supp",
+      "level": 1,
+      "text": "How radiation suppresses immunity",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ris-double",
+      "content": [
+        {
+          "text": "Inflammation carries its own brakes. The course that primes T cells (see 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect') also "
+        },
+        {
+          "text": "kills lymphocytes directly",
+          "bold": true
+        },
+        {
+          "text": " and, as inflammation persists, switches on "
+        },
+        {
+          "text": "counter-regulation",
+          "bold": true
+        },
+        {
+          "text": ". The two run on different clocks: a pro-inflammatory window in the first days, then suppression building over days to weeks. Which one wins depends on dose per fraction, fraction number, field size and the tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-lympho",
+      "content": [
+        {
+          "text": "Lymphocytes are the most radiosensitive cells in the blood.",
+          "bold": true
+        },
+        {
+          "text": " Unlike most cells they die in interphase, by apoptosis, after small doses: dose-response fits put the dose that kills half of them at roughly 1.5 to 2 Gy, and some subsets die after less. Blood passes through the field many times during each fraction, so over a course the whole blood pool receives small doses again and again. Yovino and colleagues (Cancer Invest 2013) modelled a 30-fraction partial-brain course and estimated that about "
+        },
+        {
+          "text": "99% of circulating blood received at least 0.5 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with a mean of about 2 Gy, while a "
+        },
+        {
+          "text": "single fraction",
+          "bold": true
+        },
+        {
+          "text": " gave 0.5 Gy to only about "
+        },
+        {
+          "text": "5%",
+          "bold": true
+        },
+        {
+          "text": ". Radiation-induced lymphopenia therefore depends on "
+        },
+        {
+          "text": "field size, the number of fractions and the dose to the heart, great vessels, spleen and marrow",
+          "bold": true
+        },
+        {
+          "text": ", not on marrow dose alone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ris-ctcae",
+      "caption": "Grading lymphopenia: CTCAE v5 'lymphocyte count decreased'",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Absolute lymphocyte count"
+      ],
+      "rows": [
+        {
+          "id": "r-lc-1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Below the lower limit of normal to 800/µL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lc-2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 800 to 500/µL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lc-3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 500 to 200/µL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lc-4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 200/µL"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-yovino",
+      "questionId": "q-ris-yovino"
+    },
+    {
+      "type": "text",
+      "id": "b-ris-outcome",
+      "content": [
+        {
+          "text": "Severe lymphopenia during chemoradiation is common in "
+        },
+        {
+          "text": "glioblastoma",
+          "concept": "ro-glioblastoma"
+        },
+        {
+          "text": ", pancreatic, oesophageal, lung, cervical and head and neck cancer, and it is consistently "
+        },
+        {
+          "text": "linked with shorter survival",
+          "bold": true
+        },
+        {
+          "text": " (Grossman, Clin Cancer Res 2011, in glioblastoma; a systematic review by Venkatesulu, Crit Rev Oncol Hematol 2018). Counts can stay low for months, and the mix shifts: after head and neck chemoradiation, CD4 helper cells fall while suppressive CD39+ Tregs rise and stay raised for years. A high "
+        },
+        {
+          "text": "neutrophil-to-lymphocyte ratio",
+          "bold": true
+        },
+        {
+          "text": " predicts poorer survival across many cancers (Templeton, JNCI 2014). Association is not cause: frail patients with big tumours get big fields and also die sooner. And not every immune cell is fragile: "
+        },
+        {
+          "text": "tissue-resident T cells",
+          "bold": true
+        },
+        {
+          "text": " in the tumour, activated B cells and tissue macrophages and DCs survive radiation better than their circulating, naive relatives."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-reduce",
+      "content": [
+        {
+          "text": "What a planner can do now: keep fields tight and "
+        },
+        {
+          "text": "avoid elective volumes that the evidence does not require",
+          "bold": true
+        },
+        {
+          "text": "; prefer "
+        },
+        {
+          "text": "fewer fractions",
+          "bold": true
+        },
+        {
+          "text": " where a short schedule is proven; use IMRT or VMAT and, where available, "
+        },
+        {
+          "text": "protons",
+          "bold": true
+        },
+        {
+          "text": " to reduce the low-dose bath to the heart, great vessels, spleen and vertebral marrow (in neoadjuvant chemoradiation for "
+        },
+        {
+          "text": "oesophageal cancer",
+          "concept": "ro-oesophageal-cancer-types"
+        },
+        {
+          "text": ", a propensity-matched series of 136 pairs found grade 4 lymphopenia in about 18% after protons vs 40% after IMRT; Shiraishi, Radiother Oncol 2018); and avoid steroids that are not needed. Dose models of the circulating blood ('effective dose to immune cells') are research tools. "
+        },
+        {
+          "text": "No randomised trial yet shows that sparing lymphocytes improves survival",
+          "bold": true
+        },
+        {
+          "text": "; it is a hypothesis under test."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-rebound",
+      "content": [
+        {
+          "text": "Rebound immune suppression",
+          "bold": true
+        },
+        {
+          "text": ", the chapter authors' term, is the counter-regulation that follows. Radiation induces "
+        },
+        {
+          "text": "HIF-1α",
+          "bold": true
+        },
+        {
+          "text": ", which drives "
+        },
+        {
+          "text": "CXCL12",
+          "bold": true
+        },
+        {
+          "text": " (acting on CXCR4), "
+        },
+        {
+          "text": "CCL2",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "CSF1",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "VEGF",
+          "bold": true
+        },
+        {
+          "text": "; these recruit bone-marrow-derived "
+        },
+        {
+          "text": "MDSCs",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "tumour-associated macrophages",
+          "bold": true
+        },
+        {
+          "text": ", which tilt towards the suppressive M2 type. Radiation also activates latent "
+        },
+        {
+          "text": "TGF-β",
+          "bold": true
+        },
+        {
+          "text": " in the matrix, and both interferon-γ and HIF-1α raise "
+        },
+        {
+          "text": "PD-L1",
+          "bold": true
+        },
+        {
+          "text": " on tumour and myeloid cells. Interferon induces "
+        },
+        {
+          "text": "IDO",
+          "bold": true
+        },
+        {
+          "text": ", which uses up tryptophan and expands Tregs. Tumour and regulatory cells turn released ATP into suppressive "
+        },
+        {
+          "text": "adenosine",
+          "bold": true
+        },
+        {
+          "text": " through CD39 and CD73. Persistent interferon signalling can itself make tumour cells resistant to T-cell attack (Benci, Cell 2016). Soon after radiation, circulating myeloid cells dip, which may open a short window for immunotherapy before suppression builds."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ris-suppressors",
+      "caption": "Suppressive pathways that radiation switches on, and drugs tested against them",
+      "rowHeaders": true,
+      "columns": [
+        "Pathway",
+        "How radiation triggers it",
+        "Drug tested and status"
+      ],
+      "rows": [
+        {
+          "id": "r-sup-pdl1",
+          "cells": [
+            [
+              {
+                "text": "PD-L1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Interferon-γ and HIF-1α raise it on tumour and myeloid cells"
+              }
+            ],
+            [
+              {
+                "text": "Anti-PD-1 or anti-PD-L1: approved; the usual partner"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-tgfb",
+          "cells": [
+            [
+              {
+                "text": "TGF-β",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Activated from its latent form in the irradiated matrix"
+              }
+            ],
+            [
+              {
+                "text": "Fresolimumab, bintrafusp alfa: trials; bintrafusp alfa failed in NSCLC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-myeloid",
+          "cells": [
+            [
+              {
+                "text": "MDSCs and macrophages",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "HIF-1α drives CXCL12, CCL2 and CSF1"
+              }
+            ],
+            [
+              {
+                "text": "CXCR4, CCR2 or CSF1R blockade: preclinical or early trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-ido",
+          "cells": [
+            [
+              {
+                "text": "IDO",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Induced by interferon"
+              }
+            ],
+            [
+              {
+                "text": "Epacadostat: failed with pembrolizumab in melanoma (ECHO-301)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-ado",
+          "cells": [
+            [
+              {
+                "text": "Adenosine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CD39 and CD73 convert ATP released by dying cells"
+              }
+            ],
+            [
+              {
+                "text": "Anti-CD73: early trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-treg",
+          "cells": [
+            [
+              {
+                "text": "Tregs",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Relatively radioresistant; proportion rises after radiation"
+              }
+            ],
+            [
+              {
+                "text": "Anti-CTLA-4 (ipilimumab)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-rebound",
+      "questionId": "q-ris-rebound"
+    },
+    {
+      "type": "heading",
+      "id": "h-ris-dose",
+      "level": 1,
+      "text": "Dose and fractionation: several drugs, not one",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ris-drugs",
+      "content": [
+        {
+          "text": "The chapter's most useful idea: "
+        },
+        {
+          "text": "radiation is not one immune drug but several",
+          "bold": true
+        },
+        {
+          "text": ". Dose per fraction, number of fractions and volume decide which one you give. Four rough groups, with blurred edges:"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ris-four",
+      "caption": "Four ways of giving radiation, seen through the immune system",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "Typical schedule",
+        "Main immune effects",
+        "Clinical status"
+      ],
+      "rows": [
+        {
+          "id": "r-four-low",
+          "cells": [
+            [
+              {
+                "text": "Low dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 2 Gy per fraction, few fractions; not meant to kill the tumour"
+              }
+            ],
+            [
+              {
+                "text": "Raises MHC I; reprogrammes macrophages and remodels vessels; little lymphocyte kill outside a small field"
+              }
+            ],
+            [
+              {
+                "text": "Added to dual checkpoint blockade in randomised phase II trials: no benefit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-four-std",
+          "cells": [
+            [
+              {
+                "text": "Standard fractionation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1.8 to 2 Gy daily over weeks, often with elective nodes"
+              }
+            ],
+            [
+              {
+                "text": "Repeated exposure of the blood pool; most lymphopenia; draining nodes irradiated"
+              }
+            ],
+            [
+              {
+                "text": "Yet the setting of the biggest success so far (PACIFIC, drug given after radiation)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-four-hypo",
+          "cells": [
+            [
+              {
+                "text": "Hypofractionation (subablative)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "For example 8 Gy x 3 or 6 Gy x 5"
+              }
+            ],
+            [
+              {
+                "text": "Strong cGAS-STING signal without TREX1; abscopal control with anti-CTLA-4 in mice"
+              }
+            ],
+            [
+              {
+                "text": "Common in radiation-plus-ICI trials ("
+              },
+              {
+                "text": "PEMBRO-RT",
+                "concept": "ro-pembro-rt"
+              },
+              {
+                "text": " used 8 Gy x 3)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-four-abl",
+          "cells": [
+            [
+              {
+                "text": "Ablative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over 10 Gy per fraction in 1 to 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Much immunogenic cell death; vascular injury at high doses; small field; very large single doses may induce TREX1"
+              }
+            ],
+            [
+              {
+                "text": "Early-stage lung trials (I-SABR); best dose for immunity unknown"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-ablative",
+      "content": [
+        {
+          "text": "The data conflict. Single doses of 20 to 30 Gy cured mouse tumours through CD8+ T cells (Lee 2009; Filatenkov 2015), yet with anti-CTLA-4, 8 Gy x 3 beat 20 Gy x 1 (Dewan 2009), later explained by TREX1. In patients, benefit has been reported with both ablative and hypofractionated schedules in early-stage lung cancer, but "
+        },
+        {
+          "text": "no trial has compared schedules head to head for immune benefit",
+          "bold": true
+        },
+        {
+          "text": ". Treat the '8 Gy x 3 sweet spot' as a hypothesis from mice. The radiobiology of large fractions is in 'SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-lowdose",
+      "content": [
+        {
+          "text": "Low-dose radiation is attractive because it might modulate many lesions without much lymphocyte kill; in mice, very low doses (for example 0.5 Gy x 4) reprogrammed macrophages and remodelled vessels. But two randomised phase II trials from the US National Cancer Institute's Experimental Therapeutics Clinical Trials Network added low-dose or hypofractionated radiation to "
+        },
+        {
+          "text": "durvalumab plus tremelimumab",
+          "bold": true
+        },
+        {
+          "text": ", in metastatic NSCLC resistant to prior PD-(L)1 therapy (Schoenfeld, Lancet Oncol 2022) and in microsatellite-stable colorectal cancer (Monjazeb, Clin Cancer Res 2021): "
+        },
+        {
+          "text": "neither showed a clinical benefit",
+          "bold": true
+        },
+        {
+          "text": ". Welsh's group at MD Anderson proposes a high dose to one lesion (to vaccinate) with low dose to the others; that evidence is still early-phase."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-standard",
+      "content": [
+        {
+          "text": "Standard fractionation looks worst on paper: big fields, nodal basins and weeks of blood exposure. In "
+        },
+        {
+          "text": "locally advanced pancreatic cancer",
+          "concept": "ro-locally-advanced-pancreatic-cancer"
+        },
+        {
+          "text": ", conventional chemoradiation caused severe lymphopenia far more often than SBRT (Wild, IJROBP 2016), and the chapter authors' own neoadjuvant series found the same: conventional chemoradiation caused deep and prolonged lymphocyte loss that hypofractionation avoided. Escalating dose beyond a threshold has not helped in several sites ("
+        },
+        {
+          "text": "RTOG 0617",
+          "concept": "ro-rtog-0617"
+        },
+        {
+          "text": " in NSCLC, oesophageal cancer, gliomas), and immune damage is one suggested reason. Yet the clearest survival gain from radiation plus immunotherapy, PACIFIC, came after "
+        },
+        {
+          "text": "standard-fractionation chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ": do not write it off."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-etctn",
+      "questionId": "q-ris-etctn"
+    },
+    {
+      "type": "trap",
+      "id": "b-ris-trap",
+      "title": "Where people go wrong: 'more dose per fraction, more immunity'",
+      "content": [
+        {
+          "text": "Very large single doses may switch the interferon pathway off through TREX1, and an ablative schedule to a big field or many lesions still irradiates a lot of blood. The immune effect depends on "
+        },
+        {
+          "text": "dose per fraction, number of fractions, volume, site and the partner drug together",
+          "bold": true
+        },
+        {
+          "text": ". Choose the schedule on its tumour-control evidence first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-wild",
+      "questionId": "q-ris-wild"
+    },
+    {
+      "type": "heading",
+      "id": "h-ris-field",
+      "level": 1,
+      "text": "Field, irradiated site, sequencing and beam",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ris-eni",
+      "content": [
+        {
+          "text": "Draining lymph nodes are where T cells are primed.",
+          "bold": true
+        },
+        {
+          "text": " In mouse models, irradiating the draining nodes together with the tumour reduced chemokine signalling and CD8+ T-cell traffic and blunted the benefit of radiation plus checkpoint blockade (Marciscano, Clin Cancer Res 2018). In head and neck models, elective nodal irradiation lowered antigen-specific T cells and epitope spreading, but leaving the nodes out increased nodal recurrence (Darragh, Nat Commun 2022). These data do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " justify dropping evidence-based elective volumes in patients. They do give one explanation for why chemoradiation plus a checkpoint inhibitor failed in head and neck cancer, where elective nodes are routine. An old clinical puzzle may fit too: in "
+        },
+        {
+          "text": "RTOG 9413",
+          "concept": "ro-rtog-9413"
+        },
+        {
+          "text": " the benefit of whole-pelvic radiation depended on the timing of androgen deprivation, an interaction that a later meta-analysis suggested could be immune."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-site",
+      "content": [
+        {
+          "text": "Where you irradiate matters.",
+          "bold": true
+        },
+        {
+          "text": " The liver is tolerogenic: liver metastases predict poorer response to checkpoint inhibitors, and in mice, liver metastases removed activated CD8+ T cells through macrophages, an effect that liver radiation reversed (Yu, Nat Med 2021). McGee (IJROBP 2018) found that SBRT to parenchymal organs (lung, liver) raised circulating activated memory T cells more than SBRT to bone or brain. Choosing which lesion to treat for an immune purpose is still guesswork."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-eni",
+      "questionId": "q-ris-eni"
+    },
+    {
+      "type": "text",
+      "id": "b-ris-seq",
+      "content": [
+        {
+          "text": "Sequencing",
+          "bold": true
+        },
+        {
+          "text": " has no consensus. In mice, "
+        },
+        {
+          "text": "anti-CTLA-4 worked best given before",
+          "bold": true
+        },
+        {
+          "text": " a 20 Gy fraction (it depletes Tregs), an "
+        },
+        {
+          "text": "OX40 agonist",
+          "bold": true
+        },
+        {
+          "text": " worked best "
+        },
+        {
+          "text": "one day after",
+          "bold": true
+        },
+        {
+          "text": ", at the peak of antigen presentation (Young, Cancer Immunol Res 2016), and "
+        },
+        {
+          "text": "anti-PD-L1",
+          "bold": true
+        },
+        {
+          "text": " helped when given "
+        },
+        {
+          "text": "with",
+          "bold": true
+        },
+        {
+          "text": " fractionated radiation but not when started a week after it (Dovedi, Cancer Res 2014). Clinical trials have used every order, mostly without a biological reason."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ris-pacific2",
+      "content": [
+        {
+          "text": "The clearest clinical clue: "
+        },
+        {
+          "text": "PACIFIC",
+          "bold": true
+        },
+        {
+          "text": " (durvalumab started within 42 days "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " chemoradiation, only in patients who had not progressed) improved survival, while "
+        },
+        {
+          "text": "PACIFIC-2",
+          "bold": true
+        },
+        {
+          "text": " (durvalumab "
+        },
+        {
+          "text": "during",
+          "bold": true
+        },
+        {
+          "text": " and after chemoradiation, 328 patients randomised 2:1) did not improve progression-free survival (median 13.8 vs 9.4 months, HR 0.85, P = 0.25) or overall survival (Bradley, J Clin Oncol 2025). Explanations: PACIFIC selected patients who had tolerated chemoradiation and not progressed; concurrent large-field chemoradiation may kill the T cells the drug is trying to rescue; or chemoradiation first may prime the response. Concurrent checkpoint inhibitors with chemoradiation also failed in head and neck cancer (JAVELIN, KEYNOTE-412) and cervical cancer (CALLA), though "
+        },
+        {
+          "text": "KEYNOTE-A18",
+          "concept": "ro-keynote-a18"
+        },
+        {
+          "text": " succeeded. Trial details: 'Radiation with immunotherapy: PACIFIC, PEMBRO-RT, the negative trials and combined toxicity'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-seq",
+      "questionId": "q-ris-seq"
+    },
+    {
+      "type": "text",
+      "id": "b-ris-sfrt",
+      "content": [
+        {
+          "text": "Spatially fractionated radiation",
+          "bold": true,
+          "concept": "ro-sfrt-grid-lattice"
+        },
+        {
+          "text": " and FLASH",
+          "bold": true
+        },
+        {
+          "text": " might spare immunity. In "
+        },
+        {
+          "text": "GRID or lattice",
+          "bold": true
+        },
+        {
+          "text": " plans, the peaks give ablative, immunogenic doses and the valleys give low doses that may modulate the microenvironment; a small uncontrolled series of bulky tumours given partial SBRT to the hypoxic core reported bystander responses in 96% and abscopal responses in 52% (Tubin, Radiat Oncol 2019). "
+        },
+        {
+          "text": "FLASH",
+          "bold": true
+        },
+        {
+          "text": " (dose rates above about 40 Gy/s) irradiates far less blood during delivery; one model put lymphocyte kill at about 90 to 100% with conventional delivery and 5 to 10% with FLASH, a gap that grows with dose per fraction and disappears near 2 Gy. Both are covered in 'FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ris-q-pacific2",
+      "questionId": "q-ris-pacific2"
+    },
+    {
+      "type": "text",
+      "id": "b-ris-particles",
+      "content": [
+        {
+          "text": "Particles.",
+          "bold": true
+        },
+        {
+          "text": " Protons put less low dose into the body and are linked with less lymphopenia (see the oesophageal data above). Carbon ions have high LET and kill hypoxic cells and cells in any phase of the cycle; in mice they brought in more lymphocytes and fewer MDSCs than photons and combined better with checkpoint inhibitors. No clinical comparison of immune outcomes exists. Physics: 'Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty'."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ris-india",
+      "content": [
+        {
+          "text": "Indian practice already uses several lymphocyte-sparing tools, chosen for other reasons. "
+        },
+        {
+          "text": "Hypofractionation",
+          "bold": true
+        },
+        {
+          "text": " saves machine time and travel: 26 Gy in 5 fractions (FAST-Forward) or 40 Gy in 15 for the breast, short-course pelvic radiation for rectal cancer, and 5-fraction SBRT where available. "
+        },
+        {
+          "text": "IMRT",
+          "bold": true
+        },
+        {
+          "text": " for cervical cancer (the Tata Memorial PARCER trial roughly halved late bowel toxicity) can also be planned to lower pelvic marrow dose. Where large pelvic fields on cobalt units cannot be avoided, a weekly absolute lymphocyte count is cheap if you want to document the effect. Whether any of this changes survival through immunity is unproven: choose schedules on their tumour-control evidence."
+        }
+      ],
+      "sources": [
+        "Murray Brunt A et al. (FAST-Forward) Lancet 2020",
+        "Chopra S et al. (PARCER) J Clin Oncol 2021",
+        "ICMR consensus document for management of cancer cervix"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ris-summary",
+      "points": [
+        {
+          "id": "p-ris-1",
+          "text": [
+            {
+              "text": "Lymphocytes die in interphase after small doses; many fractions over a large field irradiate nearly all circulating blood (Yovino: 99% at least 0.5 Gy over 30 fractions; 5% after one)."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-2",
+          "text": [
+            {
+              "text": "Lymphopenia grades (CTCAE v5): under 800, 500 and 200/µL for grades 2, 3, 4; severe lymphopenia is linked with worse survival."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-3",
+          "text": [
+            {
+              "text": "Reduce it with tight fields, fewer fractions, less low-dose bath to heart, vessels, spleen and marrow; protons help. Not yet proven to improve survival."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-4",
+          "text": [
+            {
+              "text": "Rebound suppression: HIF-1α drives CXCL12, CCL2, CSF1 and VEGF (MDSCs, M2 macrophages); TGF-β, PD-L1, IDO and adenosine rise."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-5",
+          "text": [
+            {
+              "text": "Radiation is several drugs: low dose, standard, hypofractionated and ablative schedules have different immune effects; no head-to-head clinical trial exists."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-6",
+          "text": [
+            {
+              "text": "Low-dose or hypofractionated RT added to durvalumab plus tremelimumab gave no benefit in ICI-resistant NSCLC or MSS colorectal cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-7",
+          "text": [
+            {
+              "text": "SBRT spares lymphocytes compared with conventional chemoradiation (Wild 2016, pancreas), yet PACIFIC's benefit followed standard fractionation."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-8",
+          "text": [
+            {
+              "text": "Irradiating draining nodes blunts priming in mice, but omitting them raised nodal recurrence; do not drop evidence-based elective volumes."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-9",
+          "text": [
+            {
+              "text": "Mouse sequencing: anti-CTLA-4 before, OX40 agonist 1 day after, anti-PD-L1 concurrent. Clinic: PACIFIC (after) positive, PACIFIC-2 (concurrent) negative."
+            }
+          ]
+        },
+        {
+          "id": "p-ris-10",
+          "text": [
+            {
+              "text": "Liver metastases blunt ICI; parenchymal SBRT raises memory T cells more than bone or brain SBRT."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ris-yovino",
+      "stem": "Two plans are compared for the same patient: 60 Gy in 30 fractions to a large field, or SBRT in 5 fractions to the gross tumour only. Why does the first usually cause more lymphopenia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Higher dose per fraction kills more lymphocytes"
+        },
+        {
+          "key": "B",
+          "text": "The blood pool is exposed again and again in small doses, and lymphocytes die after doses of the order of 1 to 2 Gy"
+        },
+        {
+          "key": "C",
+          "text": "Only bone marrow dose matters, and the large field always includes more marrow"
+        },
+        {
+          "key": "D",
+          "text": "Lymphopenia comes only from the concurrent chemotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Dose per fraction drives tumour and late-tissue effects, but lymphocytes are killed by low doses, so a long course over a big field exposes far more of them."
+            }
+          ],
+          "C": [
+            {
+              "text": "Marrow dose does contribute, but modelling shows the circulating blood exposure across many fractions is a major cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Chemotherapy adds to lymphopenia, but radiation alone causes it, and the field and fraction number predict it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lymphocytes die after "
+          },
+          {
+            "text": "small doses",
+            "bold": true
+          },
+          {
+            "text": ". Each fraction irradiates the blood passing through the field, so "
+          },
+          {
+            "text": "many fractions over a large field",
+            "bold": true
+          },
+          {
+            "text": " expose almost the whole blood pool (Yovino: about 99% at 0.5 Gy or more over 30 fractions), whereas a single fraction exposes about 5%."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lymphopenia = field size x number of fractions."
+            }
+          ],
+          [
+            {
+              "text": "The blood circulates through the beam."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Marrow is only part."
+            }
+          ],
+          "D": [
+            {
+              "text": "RT alone causes it."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Yovino S et al. Cancer Invest 2013"
+          },
+          {
+            "source": "Wild AT et al. IJROBP 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lymphopenia",
+        "fractionation"
+      ],
+      "teaches": [
+        "b-ris-lympho"
+      ],
+      "concepts": [
+        "ro-radiation-lymphopenia"
+      ]
+    },
+    {
+      "id": "q-ris-rebound",
+      "stem": "Ten days after an ablative dose, a mouse tumour fills with MDSCs and M2 macrophages. Which signal most directly recruits them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HMGB1 acting on TLR4 of dendritic cells"
+        },
+        {
+          "key": "B",
+          "text": "HIF-1α-driven CXCL12, CCL2 and CSF1"
+        },
+        {
+          "key": "C",
+          "text": "Calreticulin on the surface of dying cells"
+        },
+        {
+          "key": "D",
+          "text": "NKG2D ligands on surviving tumour cells"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "HMGB1 is a radiation-induced danger signal, but it activates DCs for priming rather than recruiting suppressive myeloid cells."
+            }
+          ],
+          "C": [
+            {
+              "text": "Calreticulin is part of the same response, but it is an 'eat me' signal for DCs."
+            }
+          ],
+          "D": [
+            {
+              "text": "NKG2D ligands do rise after radiation, but they mark cells for NK killing."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation induces "
+          },
+          {
+            "text": "HIF-1α",
+            "bold": true
+          },
+          {
+            "text": ", which drives "
+          },
+          {
+            "text": "CXCL12 (CXCR4), CCL2 and CSF1",
+            "bold": true
+          },
+          {
+            "text": " (and VEGF). These bring bone-marrow-derived "
+          },
+          {
+            "text": "MDSCs and macrophages",
+            "bold": true
+          },
+          {
+            "text": " into the tumour and tilt them to suppression: the rebound that follows the early inflammatory window."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After the alarm, HIF-1α calls the myeloid suppressors."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Pro-priming."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Eat me."
+            }
+          ],
+          "D": [
+            {
+              "text": "NK target."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kozin SV et al. Cancer Res 2010"
+          },
+          {
+            "source": "Monjazeb AM et al. Clin Cancer Res 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "suppression"
+      ],
+      "teaches": [
+        "b-ris-rebound"
+      ]
+    },
+    {
+      "id": "q-ris-etctn",
+      "stem": "A man with metastatic NSCLC progressing on pembrolizumab asks whether low-dose radiation added to durvalumab plus tremelimumab could 'reawaken' his immune response. What does randomised evidence show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It improves overall survival"
+        },
+        {
+          "key": "B",
+          "text": "No clinical benefit over the drugs alone"
+        },
+        {
+          "key": "C",
+          "text": "Benefit only in PD-L1-negative tumours"
+        },
+        {
+          "key": "D",
+          "text": "It has never been tested"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The biology is appealing, but the ETCTN randomised phase II trial (Schoenfeld 2022) showed no benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "PD-L1-negative tumours gained most in PEMBRO-RT, a different setting (ICI-naive, 8 Gy x 3, single agent)."
+            }
+          ],
+          "D": [
+            {
+              "text": "It sounds experimental, but it has been tested in randomised phase II trials."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In ICI-refractory NSCLC (Schoenfeld, Lancet Oncol 2022) and in MSS colorectal cancer (Monjazeb, Clin Cancer Res 2021), adding "
+          },
+          {
+            "text": "low-dose or hypofractionated radiation to durvalumab plus tremelimumab gave no clinical benefit",
+            "bold": true
+          },
+          {
+            "text": ". Radiation did not rescue checkpoint resistance."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radiation has not rescued ICI resistance in randomised trials."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not shown."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is PEMBRO-RT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Schoenfeld JD et al. Lancet Oncol 2022"
+          },
+          {
+            "source": "Monjazeb AM et al. Clin Cancer Res 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "low-dose"
+      ],
+      "teaches": [
+        "b-ris-lowdose"
+      ]
+    },
+    {
+      "id": "q-ris-wild",
+      "stem": "Which observation best supports hypofractionation as a lymphocyte-sparing strategy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In locally advanced pancreatic cancer, SBRT caused severe lymphopenia far less often than conventional chemoradiation"
+        },
+        {
+          "key": "B",
+          "text": "RTOG 0617 found 74 Gy worse than 60 Gy"
+        },
+        {
+          "key": "C",
+          "text": "PACIFIC improved survival after standard fractionation"
+        },
+        {
+          "key": "D",
+          "text": "Dewan found 8 Gy x 3 better than 20 Gy x 1 with anti-CTLA-4"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "RTOG 0617 is often linked to immune and cardiac harm, but it compared doses, not fraction size, and did not measure lymphocytes as its endpoint."
+            }
+          ],
+          "C": [
+            {
+              "text": "PACIFIC is the key success, but it argues the other way: benefit after standard fractionation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dewan is about abscopal efficacy in mice, not lymphocyte counts."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Wild (IJROBP 2016) compared SBRT with conventional chemoradiation in locally advanced pancreatic cancer: "
+          },
+          {
+            "text": "severe lymphopenia was far less common after SBRT",
+            "bold": true
+          },
+          {
+            "text": ". The chapter authors' neoadjuvant series found the same."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fewer fractions, smaller field, fewer dead lymphocytes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Dose, not fraction size."
+            }
+          ],
+          "C": [
+            {
+              "text": "Opposite direction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Efficacy, not counts."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wild AT et al. IJROBP 2016"
+          },
+          {
+            "source": "Bradley JD et al. (RTOG 0617) Lancet Oncol 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lymphopenia",
+        "fractionation"
+      ],
+      "teaches": [
+        "b-ris-standard"
+      ]
+    },
+    {
+      "id": "q-ris-eni",
+      "stem": "In head and neck cancer mouse models of radiation plus checkpoint blockade, what did adding elective nodal irradiation do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Improved systemic immunity and cured more mice"
+        },
+        {
+          "key": "B",
+          "text": "Reduced antigen-specific T cells and systemic control, although leaving nodes out raised nodal recurrence"
+        },
+        {
+          "key": "C",
+          "text": "Had no measurable immune effect"
+        },
+        {
+          "key": "D",
+          "text": "Abolished all tumour control in the primary"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Treating more disease sounds better, but the nodes are where priming happens, and irradiating them reduced the immune response."
+            }
+          ],
+          "C": [
+            {
+              "text": "It might seem too small a volume to matter, but the effect on T cells was clear."
+            }
+          ],
+          "D": [
+            {
+              "text": "The primary still received its dose; the harm was to the systemic, immune part of the response."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Darragh (Nat Commun 2022) found "
+          },
+          {
+            "text": "elective nodal irradiation blunted antigen-specific T cells and epitope spreading",
+            "bold": true
+          },
+          {
+            "text": ", worsening local and distant control with immunotherapy, but "
+          },
+          {
+            "text": "omitting nodes increased nodal recurrence",
+            "bold": true
+          },
+          {
+            "text": ". A warning about immune cost, not licence to drop nodes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nodes are the training ground; irradiating them costs priming."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Opposite."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Effect seen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Overstated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Darragh LB et al. Nat Commun 2022"
+          },
+          {
+            "source": "Marciscano AE et al. Clin Cancer Res 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "field",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-ris-eni"
+      ]
+    },
+    {
+      "id": "q-ris-seq",
+      "stem": "In mouse studies with a 20 Gy fraction, when did anti-CTLA-4 work best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Before radiation"
+        },
+        {
+          "key": "B",
+          "text": "One day after radiation"
+        },
+        {
+          "key": "C",
+          "text": "One week after radiation"
+        },
+        {
+          "key": "D",
+          "text": "Timing made no difference"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "One day after was best for the OX40 agonist, at the peak of antigen presentation; anti-CTLA-4 behaved differently."
+            }
+          ],
+          "C": [
+            {
+              "text": "Late dosing suits consolidation in the clinic (PACIFIC), but in mice anti-CTLA-4 was best early."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is tempting to assume timing is irrelevant, but each drug had a best window."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Young (Cancer Immunol Res 2016): "
+          },
+          {
+            "text": "anti-CTLA-4 was best given before radiation",
+            "bold": true
+          },
+          {
+            "text": ", probably by depleting Tregs before priming; the "
+          },
+          {
+            "text": "OX40 agonist",
+            "bold": true
+          },
+          {
+            "text": " was best "
+          },
+          {
+            "text": "one day after",
+            "bold": true
+          },
+          {
+            "text": ". Dovedi (2014) found anti-PD-L1 best "
+          },
+          {
+            "text": "concurrently",
+            "bold": true
+          },
+          {
+            "text": " with fractionated radiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CTLA-4 before, OX40 the day after, PD-L1 alongside."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "OX40 agonist."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not in this model."
+            }
+          ],
+          "D": [
+            {
+              "text": "Timing mattered."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Young KH et al. Cancer Immunol Res 2016"
+          },
+          {
+            "source": "Dovedi SJ et al. Cancer Res 2014"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "sequencing"
+      ],
+      "teaches": [
+        "b-ris-seq"
+      ]
+    },
+    {
+      "id": "q-ris-pacific2",
+      "stem": "Why is the contrast between PACIFIC and PACIFIC-2 central to the sequencing debate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Durvalumab after chemoradiation improved survival, while durvalumab given during and after chemoradiation did not improve PFS"
+        },
+        {
+          "key": "B",
+          "text": "PACIFIC-2 used SBRT instead of conventional fractionation"
+        },
+        {
+          "key": "C",
+          "text": "PACIFIC-2 tested ipilimumab instead of durvalumab"
+        },
+        {
+          "key": "D",
+          "text": "PACIFIC-2 stopped because pneumonitis killed most patients"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Fractionation is part of the immune debate, but both trials used conventional chemoradiation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Changing the drug would also explain a difference, but both trials used durvalumab."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity is a natural guess, but the trial was negative on efficacy, not stopped for pneumonitis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Same drug, same disease, same conventional chemoradiation: "
+          },
+          {
+            "text": "after",
+            "bold": true
+          },
+          {
+            "text": " (PACIFIC, in non-progressors) helped; "
+          },
+          {
+            "text": "concurrent",
+            "bold": true
+          },
+          {
+            "text": " (PACIFIC-2) did not. Patient selection, lymphocyte kill during concurrent large-field treatment, or priming by chemoradiation first could explain it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "PACIFIC after: yes. PACIFIC-2 during: no."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Both conventional."
+            }
+          ],
+          "C": [
+            {
+              "text": "Both durvalumab."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the reason."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Antonia SJ et al. (PACIFIC) NEJM 2017"
+          },
+          {
+            "source": "Bradley JD et al. (PACIFIC-2) J Clin Oncol 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sequencing",
+        "trials"
+      ],
+      "teaches": [
+        "b-ris-pacific2"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ris-sens",
+      "front": [
+        {
+          "text": "Why are lymphocytes so sensitive to radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "They die in interphase by apoptosis after small doses (about half by roughly 1.5 to 2 Gy)."
+        }
+      ],
+      "sourceBlockId": "b-ris-lympho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-yovino",
+      "front": [
+        {
+          "text": "Yovino's blood-dose model: 30-fraction brain course versus one fraction?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 99% of circulating blood gets at least 0.5 Gy (mean about 2 Gy) over 30 fractions; about 5% after one fraction."
+        }
+      ],
+      "sourceBlockId": "b-ris-lympho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-ctcae",
+      "front": [
+        {
+          "text": "CTCAE v5 lymphopenia grade 3 and 4 thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Grade 3: under 500 to 200/µL. Grade 4: under 200/µL."
+        }
+      ],
+      "sourceBlockId": "b-ris-ctcae",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-rebound",
+      "front": [
+        {
+          "text": "What drives rebound immune suppression after radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HIF-1α (CXCL12, CCL2, CSF1, VEGF) recruiting MDSCs and M2 macrophages; plus TGF-β, PD-L1, IDO and adenosine."
+        }
+      ],
+      "sourceBlockId": "b-ris-rebound",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-nlr",
+      "front": [
+        {
+          "text": "Prognostic meaning of a high neutrophil-to-lymphocyte ratio?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Poorer survival across many cancers (Templeton, JNCI 2014)."
+        }
+      ],
+      "sourceBlockId": "b-ris-outcome",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-four",
+      "front": [
+        {
+          "text": "Four immune 'drugs' of radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Low dose (under 2 Gy, few fractions), standard (1.8 to 2 Gy for weeks), hypofractionated (8 x 3, 6 x 5), ablative (over 10 Gy in 1 to 5)."
+        }
+      ],
+      "sourceBlockId": "b-ris-four",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-noh2h",
+      "front": [
+        {
+          "text": "Has any trial compared fractionation schedules for immune benefit?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No; ablative and hypofractionated schedules have both shown signals, never head to head."
+        }
+      ],
+      "sourceBlockId": "b-ris-ablative",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-etctn",
+      "front": [
+        {
+          "text": "Low-dose or hypofractionated RT plus durvalumab-tremelimumab in ICI-refractory NSCLC or MSS colorectal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No clinical benefit (Schoenfeld 2022; Monjazeb 2021)."
+        }
+      ],
+      "sourceBlockId": "b-ris-lowdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-wild",
+      "front": [
+        {
+          "text": "SBRT versus conventional chemoradiation for lymphopenia in pancreatic cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severe lymphopenia far less common after SBRT (Wild, IJROBP 2016)."
+        }
+      ],
+      "sourceBlockId": "b-ris-standard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-paradox",
+      "front": [
+        {
+          "text": "The standard-fractionation paradox?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Worst for lymphocytes on paper, yet PACIFIC (durvalumab after conventional CRT) is the clearest success."
+        }
+      ],
+      "sourceBlockId": "b-ris-standard",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-eni",
+      "front": [
+        {
+          "text": "Elective nodal irradiation and immunotherapy in mouse models?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Blunts priming and systemic response; omitting nodes raised nodal recurrence."
+        }
+      ],
+      "sourceBlockId": "b-ris-eni",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-liver",
+      "front": [
+        {
+          "text": "Why do liver metastases matter for immunotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "They predict poorer ICI response; in mice they removed activated CD8+ T cells, reversed by liver RT (Yu 2021)."
+        }
+      ],
+      "sourceBlockId": "b-ris-site",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-seq",
+      "front": [
+        {
+          "text": "Mouse sequencing rules for radiation with immune drugs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Anti-CTLA-4 before; OX40 agonist 1 day after; anti-PD-L1 concurrent."
+        }
+      ],
+      "sourceBlockId": "b-ris-seq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-pacific2",
+      "front": [
+        {
+          "text": "PACIFIC versus PACIFIC-2?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Durvalumab after CRT (non-progressors): survival gain. During and after CRT: no PFS gain."
+        }
+      ],
+      "sourceBlockId": "b-ris-pacific2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ris-flash",
+      "front": [
+        {
+          "text": "FLASH and circulating lymphocytes in modelling?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Kill about 90 to 100% with conventional delivery versus 5 to 10% with FLASH at high dose per fraction; gap vanishes near 2 Gy."
+        }
+      ],
+      "sourceBlockId": "b-ris-sfrt",
+      "kind": "manual"
+    }
+  ]
+}

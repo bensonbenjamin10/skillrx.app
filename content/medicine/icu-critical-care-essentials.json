@@ -59,6 +59,48 @@
     "q-icu-peak",
     "q-icu-camicu"
   ],
+  "concepts": [
+    {
+      "slug": "apache-ii",
+      "name": "APACHE II",
+      "definition": [
+        {
+          "text": "ICU score from 0 to 71, from the worst values in the first 24 hours plus age and chronic disease. Higher means higher hospital mortality for a group; it does not decide one patient's treatment."
+        }
+      ],
+      "block": "b-icu-apache"
+    },
+    {
+      "slug": "rass",
+      "name": "Richmond Agitation-Sedation Scale (RASS)",
+      "definition": [
+        {
+          "text": "Scale from +4 (combative) through 0 (alert and calm, the target for most) to -5 (unrousable). -2 is light sedation: wakes briefly to voice, with eye contact under 10 seconds."
+        }
+      ],
+      "block": "b-icu-rass"
+    },
+    {
+      "slug": "icu-acquired-weakness",
+      "name": "ICU-acquired weakness",
+      "definition": [
+        {
+          "text": "Symmetrical flaccid limb weakness arising in critical illness, with the face largely spared. MRC sum score below 48 of 60. Prevent with early mobilisation, light sedation and glucose control."
+        }
+      ],
+      "block": "b-icu-icuaw"
+    },
+    {
+      "slug": "post-intensive-care-syndrome",
+      "name": "Post-intensive care syndrome",
+      "definition": [
+        {
+          "text": "New weakness, poorer memory and concentration, and anxiety, depression or post-traumatic stress after an ICU stay. ICU diaries, early rehabilitation and a follow-up clinic help."
+        }
+      ],
+      "block": "b-icu-pics"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -99,7 +141,8 @@
         },
         {
           "text": "SOFA score",
-          "bold": true
+          "bold": true,
+          "concept": "sofa-score"
         },
         {
           "text": " grades six organs from 0 to 4 each: lungs (PaO2/FiO2), clotting (platelets), liver (bilirubin), circulation (blood pressure and vasopressor dose), brain (GCS) and kidneys (creatinine or urine output). The total runs 0 to 24, and it is repeated every day to show whether organ failure is getting better or worse. A rise of 2 or more with infection defines sepsis; the full table sits in the sepsis recognition note. A revised version, "
@@ -271,7 +314,14 @@
           "bold": true
         },
         {
-          "text": ", drawn up by an expert panel. They list organ failure needing support, or a high risk of it, as reasons to admit; advise against admission when care is judged futile or limited by an advance directive; and say a patient or family who refuses ICU care after being told the facts should not be admitted against their wishes. Indian ICUs often run short of beds, so the same guidance asks units to triage by who will benefit most. The multicentre "
+          "text": ", drawn up by an expert panel. They list organ failure needing support, or a high risk of it, as reasons to admit; advise against admission when care is judged futile or limited by an "
+        },
+        {
+          "text": "advance directive",
+          "concept": "advance-directive"
+        },
+        {
+          "text": "; and say a patient or family who refuses ICU care after being told the facts should not be admitted against their wishes. Indian ICUs often run short of beds, so the same guidance asks units to triage by who will benefit most. The multicentre "
         },
         {
           "text": "INDICAPS",
@@ -331,7 +381,14 @@
           "bold": true
         },
         {
-          "text": " and rising PaCO2, and cardiogenic pulmonary oedema. High-flow nasal oxygen is an option for many with hypoxaemic failure, but it must not delay a needed intubation."
+          "text": " and rising PaCO2, and cardiogenic pulmonary oedema. "
+        },
+        {
+          "text": "High-flow nasal oxygen",
+          "concept": "high-flow-nasal-oxygen"
+        },
+        {
+          "text": " is an option for many with hypoxaemic failure, but it must not delay a needed intubation."
         }
       ]
     },
@@ -510,7 +567,12 @@
           "id": "i-plat",
           "text": [
             {
-              "text": "Plateau pressure:",
+              "text": "Plateau pressure",
+              "bold": true,
+              "concept": "plateau-pressure"
+            },
+            {
+              "text": ":",
               "bold": true
             },
             {
@@ -681,7 +743,12 @@
           "text": ": oxygenation adequate on FiO2 0.4 to 0.5 and PEEP 8 or less, haemodynamically stable on no or low-dose vasopressor, rousable, and able to cough. If the screen is passed, give a "
         },
         {
-          "text": "spontaneous breathing trial (SBT)",
+          "text": "spontaneous breathing trial",
+          "bold": true,
+          "concept": "spontaneous-breathing-trial"
+        },
+        {
+          "text": " (SBT)",
           "bold": true
         },
         {
@@ -1106,7 +1173,8 @@
         },
         {
           "text": "CAM-ICU",
-          "bold": true
+          "bold": true,
+          "concept": "cam-icu"
         },
         {
           "text": " or the ICDSC, once the patient is rousable (RASS -3 or lighter). CAM-ICU is positive with feature 1, an "
@@ -1278,7 +1346,8 @@
         },
         {
           "text": "ABCDEF bundle",
-          "bold": true
+          "bold": true,
+          "concept": "abcdef-bundle"
         },
         {
           "text": " puts the PADIS advice into a daily routine. In a study of over 15,000 adults across 68 ICUs (Pun 2019), the more of the bundle a patient received, the lower their death rate, the fewer days of coma and delirium, and the less often they were restrained or readmitted to the ICU. The "
@@ -1707,7 +1776,11 @@
       "title": "Where people go wrong: a PPI for everyone, forever",
       "content": [
         {
-          "text": "Stress ulcer prophylaxis is started in the ICU and quietly carried on to the ward and home. A proton pump inhibitor without a risk factor brings "
+          "text": "Stress ulcer prophylaxis",
+          "concept": "stress-ulcer-prophylaxis"
+        },
+        {
+          "text": " is started in the ICU and quietly carried on to the ward and home. A proton pump inhibitor without a risk factor brings "
         },
         {
           "text": "C. difficile",
@@ -1957,6 +2030,9 @@
       ],
       "teaches": [
         "b-icu-apache"
+      ],
+      "concepts": [
+        "apache-ii"
       ]
     },
     {
@@ -2897,6 +2973,9 @@
       ],
       "teaches": [
         "b-icu-icuaw"
+      ],
+      "concepts": [
+        "icu-acquired-weakness"
       ]
     }
   ],

@@ -88,7 +88,7 @@ export class LearningService {
       this.listening.resume(doctorId, slug),
       this.reports.reported(doctorId, slug, key.version),
     ]);
-    // Only what she has answered in the note: the numbers never come before her own pick (R1-270).
+    // Only what she has answered in the note: the numbers never come before her own pick (R1-271).
     const others = await this.others.of(doctorId, slug, key, counted.filter((a) => a.phase === 'note').map((a) => a.questionId));
     return {
       slug,

@@ -53,6 +53,38 @@
     "q-oc-silicotb",
     "q-oc-plaque"
   ],
+  "concepts": [
+    {
+      "slug": "silicosis",
+      "name": "Silicosis",
+      "definition": [
+        {
+          "text": "Dust disease of stone and quartz workers. Chronic form: small upper-zone nodules and eggshell hilar nodes after 10 years or more; may progress to massive fibrosis. Heavy exposure gives an acute form."
+        }
+      ],
+      "block": "b-oc-forms"
+    },
+    {
+      "slug": "mesothelioma",
+      "name": "Mesothelioma",
+      "definition": [
+        {
+          "text": "Cancer that follows asbestos exposure, often light, after 30 to 40 years. Shows as a unilateral pleural effusion and rind. Not linked to smoking."
+        }
+      ],
+      "block": "b-oc-asb-table"
+    },
+    {
+      "slug": "household-air-pollution",
+      "name": "Biomass smoke (household air pollution)",
+      "definition": [
+        {
+          "text": "Smoke from cooking on wood, dung or crop waste in a chulha. Causes COPD in women who have never smoked and pneumonia in young children, and adds to the risk of TB and lung cancer."
+        }
+      ],
+      "block": "b-oc-hap"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -96,7 +128,16 @@
       "id": "b-oc-pearl",
       "content": [
         {
-          "text": "Upper zones: silica and coal. Lower zones and pleura: asbestos. No shadows, only airways: cotton (byssinosis) and occupational asthma.",
+          "text": "Upper zones: silica and coal. Lower zones and pleura: asbestos. No shadows, only airways: cotton (byssinosis) and occupational ",
+          "bold": true
+        },
+        {
+          "text": "asthma",
+          "bold": true,
+          "concept": "asthma"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -183,7 +224,12 @@
           "text": ", even after exposure stops. Silica-exposed workers also get more lung cancer (silica is a group 1 carcinogen), COPD, chronic kidney disease, and autoimmune disease: rheumatoid arthritis, and "
         },
         {
-          "text": "systemic sclerosis (Erasmus syndrome)",
+          "text": "systemic sclerosis",
+          "bold": true,
+          "concept": "systemic-sclerosis"
+        },
+        {
+          "text": " (Erasmus syndrome)",
           "bold": true
         },
         {
@@ -194,7 +240,14 @@
           "bold": true
         },
         {
-          "text": ", stopping smoking, vaccination, screening for TB and treating latent infection, managing complications, and lung transplant for end-stage disease."
+          "text": ", stopping smoking, vaccination, screening for TB and treating latent infection, managing complications, and "
+        },
+        {
+          "text": "lung transplant",
+          "concept": "lung-transplant"
+        },
+        {
+          "text": " for end-stage disease."
         }
       ]
     },
@@ -303,7 +356,18 @@
           "cells": [
             "Mesothelioma",
             "Asbestos, often light; latency 30 to 40 years",
-            "Unilateral pleural effusion and rind; not linked to smoking"
+            [
+              {
+                "text": "Unilateral "
+              },
+              {
+                "text": "pleural effusion",
+                "concept": "pleural-effusion"
+              },
+              {
+                "text": " and rind; not linked to smoking"
+              }
+            ]
           ]
         },
         {
@@ -368,7 +432,14 @@
           "bold": true
         },
         {
-          "text": " A worker with plaques needs smoking cessation and watching for mesothelioma and cancer, not antifibrotics."
+          "text": " A worker with plaques needs smoking cessation and watching for mesothelioma and cancer, not "
+        },
+        {
+          "text": "antifibrotics",
+          "concept": "antifibrotics"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -602,6 +673,9 @@
       ],
       "teaches": [
         "b-oc-forms"
+      ],
+      "concepts": [
+        "silicosis"
       ]
     },
     {
@@ -654,6 +728,9 @@
       ],
       "teaches": [
         "b-oc-asb-table"
+      ],
+      "concepts": [
+        "mesothelioma"
       ]
     },
     {
@@ -706,6 +783,9 @@
       ],
       "teaches": [
         "b-oc-asb-table"
+      ],
+      "concepts": [
+        "mesothelioma"
       ]
     },
     {
@@ -759,6 +839,9 @@
       ],
       "teaches": [
         "b-oc-hap"
+      ],
+      "concepts": [
+        "household-air-pollution"
       ]
     }
   ],

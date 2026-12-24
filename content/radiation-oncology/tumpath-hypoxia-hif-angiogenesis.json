@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tumpath-hypoxia-hif-angiogenesis",
+    "title": "Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation",
+    "book": "perez-brady-8e",
+    "chapter": 4,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Tumour hypoxia",
+      "HIF-1 alpha",
+      "Angiogenic switch",
+      "Hypoxia PET",
+      "Nimorazole and hypoxic modification"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 491,
+      "to": 545
+    },
+    "guidelines": [
+      "Hanahan D. Hallmarks of cancer: new dimensions. Cancer Discov 2022",
+      "Overgaard J. Hypoxic modification of radiotherapy, systematic review and meta-analysis. Radiother Oncol 2011",
+      "DAHANCA national guidelines: nimorazole with radiotherapy for head and neck cancer",
+      "ASCO/ASH guideline: management of cancer-associated anemia with ESAs (2019)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-tp-phd",
+    "q-tp-dahanca"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-tumour-hypoxia",
+      "name": "Tumour hypoxia",
+      "definition": [
+        {
+          "text": "Low oxygen in a tumour, which predicts local failure and distant spread independently of stage. In cervical cancer a median pO2 of 10 mmHg or less did worse after surgery as well as radiation."
+        }
+      ],
+      "block": "b-tp-prog"
+    },
+    {
+      "slug": "ro-hypoxia-inducible-factor",
+      "name": "Hypoxia-inducible factor (HIF)",
+      "definition": [
+        {
+          "text": "Transcription factor that is destroyed in oxygen (through VHL) and switches on hypoxia response genes when oxygen falls. VHL loss keeps it on in clear cell renal cancer."
+        }
+      ],
+      "block": "b-tp-hif"
+    },
+    {
+      "slug": "ro-bevacizumab",
+      "name": "Bevacizumab (anti-VEGF)",
+      "definition": [
+        {
+          "text": "Antibody against VEGF-A. Reduces oedema and steroid need in brain radiation necrosis; no survival gain in glioblastoma. Risks: poor wound healing, bleeding, bowel perforation or fistula."
+        }
+      ],
+      "block": "b-tp-aat"
+    },
+    {
+      "slug": "ro-angiogenesis",
+      "name": "Tumour angiogenesis",
+      "definition": [
+        {
+          "text": "Growth of new vessels when pro-angiogenic factors such as VEGF-A outweigh inhibitors. Without it a tumour would stay about 1 to 2 mm across, the size oxygen diffusion can feed."
+        }
+      ],
+      "block": "b-tp-switch"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tp-tme",
+      "level": 1,
+      "text": "The microenvironment and why tumours are hypoxic",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tp-tme",
+      "content": [
+        {
+          "text": "A tumour is not a ball of cancer cells. It is an organ built badly: cancer cells sit in a "
+        },
+        {
+          "text": "stroma",
+          "bold": true
+        },
+        {
+          "text": " of blood and lymphatic vessels (endothelial cells and pericytes), "
+        },
+        {
+          "text": "cancer-associated fibroblasts (CAFs)",
+          "bold": true
+        },
+        {
+          "text": " and the matrix they lay down, and immune cells (macrophages, regulatory T cells, myeloid suppressor cells, effector T cells). Three processes make that stroma abnormal: "
+        },
+        {
+          "text": "runaway angiogenesis",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "desmoplasia",
+          "bold": true
+        },
+        {
+          "text": " (fibrosis) and "
+        },
+        {
+          "text": "chronic inflammation",
+          "bold": true
+        },
+        {
+          "text": ". Each one lowers blood flow, and low flow means low oxygen. So whether a fraction of radiation kills depends not only on the cell's own repair machinery but on the oxygen, pH and immune cells around it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tp-hallmarks",
+      "caption": "Hallmarks of cancer that live in the microenvironment, read for radiation (Hanahan and Weinberg 2000, 2011; Hanahan 2022)",
+      "rowHeaders": true,
+      "columns": [
+        "Hallmark",
+        "What it means in the tissue",
+        "Why a radiation oncologist cares"
+      ],
+      "rows": [
+        {
+          "id": "r-hm-vasc",
+          "cells": [
+            [
+              {
+                "text": "Inducing or accessing vasculature"
+              }
+            ],
+            [
+              {
+                "text": "Vessels grow fast but never mature"
+              }
+            ],
+            [
+              {
+                "text": "Leaky, unstable flow gives chronic and acute hypoxia: a two- to threefold loss of X-ray kill in hypoxic cells"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-energy",
+          "cells": [
+            [
+              {
+                "text": "Deregulating cellular metabolism"
+              }
+            ],
+            [
+              {
+                "text": "Glycolysis even with oxygen (Warburg), lactate, acid pH"
+              }
+            ],
+            [
+              {
+                "text": "Antioxidant reserve (NADPH, glutathione) mops up radiation free radicals"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-immune",
+          "cells": [
+            [
+              {
+                "text": "Avoiding immune destruction"
+              }
+            ],
+            [
+              {
+                "text": "Tregs, suppressive macrophages, checkpoint ligands"
+              }
+            ],
+            [
+              {
+                "text": "Limits the immune share of radiation kill and the effect of checkpoint drugs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-inflam",
+          "cells": [
+            [
+              {
+                "text": "Tumour-promoting inflammation"
+              }
+            ],
+            [
+              {
+                "text": "Cytokines and growth factors from stroma"
+              }
+            ],
+            [
+              {
+                "text": "Survival and repopulation signals after each fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm-plastic",
+          "cells": [
+            [
+              {
+                "text": "Phenotypic plasticity (added 2022)"
+              }
+            ],
+            [
+              {
+                "text": "Cells move between stem-like and differentiated states"
+              }
+            ],
+            [
+              {
+                "text": "Stem-like clonogens in hypoxic niches decide local control"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tp-vessels",
+      "caption": "Normal vessels against tumour vessels",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Normal tissue",
+        "Tumour"
+      ],
+      "rows": [
+        {
+          "id": "r-v-endo",
+          "cells": [
+            [
+              {
+                "text": "Endothelium"
+              }
+            ],
+            [
+              {
+                "text": "Aligned with flow, tight junctions"
+              }
+            ],
+            [
+              {
+                "text": "Misaligned, loosely joined, cells bulge into lumen or out"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-peri",
+          "cells": [
+            [
+              {
+                "text": "Pericytes and basement membrane"
+              }
+            ],
+            [
+              {
+                "text": "Even pericyte cover; continuous basement membrane"
+              }
+            ],
+            [
+              {
+                "text": "Sparse, loosely attached, less contractile pericytes; membrane thick in places, missing in others"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-tree",
+          "cells": [
+            [
+              {
+                "text": "Branching"
+              }
+            ],
+            [
+              {
+                "text": "Ordered artery to arteriole to capillary to venule"
+              }
+            ],
+            [
+              {
+                "text": "Saccular, tortuous, dilated, no clear hierarchy; calibre changes along one vessel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-leak",
+          "cells": [
+            [
+              {
+                "text": "Permeability"
+              }
+            ],
+            [
+              {
+                "text": "Uniform and low"
+              }
+            ],
+            [
+              {
+                "text": "High and patchy (VEGF opens gaps and vesicle channels)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-space",
+          "cells": [
+            [
+              {
+                "text": "Spacing"
+              }
+            ],
+            [
+              {
+                "text": "Capillaries about 100 to 200 µm apart"
+              }
+            ],
+            [
+              {
+                "text": "Avascular zones up to millimetres across"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-flow",
+          "cells": [
+            [
+              {
+                "text": "Flow"
+              }
+            ],
+            [
+              {
+                "text": "Steady, one direction"
+              }
+            ],
+            [
+              {
+                "text": "Slow, stopping and even reversing; some vessels squeezed shut"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tp-flow",
+      "content": [
+        {
+          "text": "Why do more vessels not mean more oxygen? "
+        },
+        {
+          "text": "Leakiness defeats flow.",
+          "bold": true
+        },
+        {
+          "text": " Plasma escapes through the wall, so red cells pack together and blood thickens; the pressure drop that drives blood along the vessel is lost upstream; and nothing regulates where blood goes, so flow wanders and stops. Meanwhile dividing cancer cells and stiff matrix press on vessels ("
+        },
+        {
+          "text": "solid stress",
+          "bold": true
+        },
+        {
+          "text": "), narrowing or collapsing them; one collapsed feeder starves everything downstream. Compressed lymphatics cannot drain the leaked fluid, so "
+        },
+        {
+          "text": "interstitial fluid pressure (IFP)",
+          "bold": true
+        },
+        {
+          "text": " rises towards vascular pressure and convection of drugs into the tumour fails. Oxygen diffuses only about 70 to 150 µm from a capillary in respiring tissue (Thomlinson and Gray 1955), so cells beyond that are "
+        },
+        {
+          "text": "chronically (diffusion-limited) hypoxic",
+          "bold": true
+        },
+        {
+          "text": "; vessels that close and reopen add "
+        },
+        {
+          "text": "acute (perfusion-limited, cycling) hypoxia",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "oxygen enhancement ratio",
+          "concept": "ro-oxygen-enhancement-ratio"
+        },
+        {
+          "text": " and reoxygenation between fractions are taught in "
+        },
+        {
+          "text": "Fractionation radiobiology: the five Rs and the linear-quadratic model",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tp-paradox",
+      "content": [
+        {
+          "text": "High vessel density and low oxygen both predict a worse outcome.",
+          "bold": true
+        },
+        {
+          "text": " The two fit once you see that the vessels are many but useless: dense, immature, leaky networks deliver less oxygen than fewer mature ones."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-flow",
+      "questionId": "q-tp-flow"
+    },
+    {
+      "type": "trap",
+      "id": "b-tp-trap-enhance",
+      "title": "Where people go wrong: reading enhancement as oxygenation",
+      "content": [
+        {
+          "text": "A tumour that enhances brightly on contrast CT or MRI is not therefore well oxygenated. Enhancement largely measures "
+        },
+        {
+          "text": "leakage of contrast",
+          "bold": true
+        },
+        {
+          "text": " out of permeable vessels. The same leakiness slows flow and raises interstitial pressure, so a brightly enhancing tumour can still hold large hypoxic regions. Oxygenation needs its own measure (see the last section)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-ifp",
+      "questionId": "q-tp-ifp"
+    },
+    {
+      "type": "heading",
+      "id": "h-tp-hif",
+      "level": 1,
+      "text": "HIF signalling: how hypoxia drives progression and resistance",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-tp-hif",
+      "content": [
+        {
+          "text": "Hypoxia-inducible factor (HIF)",
+          "bold": true
+        },
+        {
+          "text": " is a pair: an oxygen-sensitive alpha subunit ("
+        },
+        {
+          "text": "HIF-1α",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "HIF-2α",
+          "bold": true
+        },
+        {
+          "text": ", or HIF-3α) and a stable beta subunit (HIF-1β, also called ARNT). In well-oxygenated cells, "
+        },
+        {
+          "text": "prolyl hydroxylases (PHD1 to 3)",
+          "bold": true
+        },
+        {
+          "text": " use molecular oxygen to hydroxylate two prolines on HIF-α; the "
+        },
+        {
+          "text": "von Hippel-Lindau (VHL)",
+          "bold": true
+        },
+        {
+          "text": " protein then tags it for the proteasome, and its half-life is minutes. A second oxygen-using enzyme, "
+        },
+        {
+          "text": "FIH",
+          "bold": true
+        },
+        {
+          "text": ", hydroxylates an asparagine so the coactivator p300/CBP cannot bind. When oxygen falls, hydroxylation stops, HIF-α survives, pairs with HIF-1β in the nucleus and switches on genes carrying "
+        },
+        {
+          "text": "hypoxia response elements",
+          "bold": true
+        },
+        {
+          "text": ". Kaelin, Ratcliffe and Semenza shared the 2019 Nobel Prize for this pathway. HIF can also be on without hypoxia: loss of VHL in "
+        },
+        {
+          "text": "clear cell renal cancer",
+          "bold": true
+        },
+        {
+          "text": " stabilises HIF-2α, which is why the HIF-2α inhibitor "
+        },
+        {
+          "text": "belzutifan",
+          "bold": true
+        },
+        {
+          "text": " works there (FDA 2021 for "
+        },
+        {
+          "text": "VHL disease",
+          "concept": "ro-von-hippel-lindau-disease"
+        },
+        {
+          "text": ", 2023 for advanced renal cancer); PI3K-mTOR and RAS signalling raise HIF-α translation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tp-targets",
+      "caption": "What HIF switches on, and what it does to treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Programme",
+        "Examples of target genes",
+        "Effect on treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-tg-angio",
+          "cells": [
+            [
+              {
+                "text": "Angiogenesis and cell recruitment"
+              }
+            ],
+            [
+              {
+                "text": "VEGF-A, angiopoietin-2, SDF-1 (CXCL12)"
+              }
+            ],
+            [
+              {
+                "text": "More immature vessels; recruits bone marrow cells that rebuild vessels after radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-glyc",
+          "cells": [
+            [
+              {
+                "text": "Glycolysis and pH control"
+              }
+            ],
+            [
+              {
+                "text": "GLUT1, hexokinase 2, LDHA, PDK1, carbonic anhydrase IX (CA9)"
+              }
+            ],
+            [
+              {
+                "text": "Lactate and acid pH; antioxidant reserve; acid neutralises weak-base drugs such as doxorubicin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-inv",
+          "cells": [
+            [
+              {
+                "text": "Invasion and spread"
+              }
+            ],
+            [
+              {
+                "text": "Lysyl oxidase (LOX), MMPs, CXCR4, EMT drivers (SNAIL, TWIST)"
+              }
+            ],
+            [
+              {
+                "text": "Escape from the irradiated volume; distant metastasis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-imm",
+          "cells": [
+            [
+              {
+                "text": "Immune suppression"
+              }
+            ],
+            [
+              {
+                "text": "PD-L1, CD73 and adenosine, chemokines that draw in Tregs"
+              }
+            ],
+            [
+              {
+                "text": "Blunts the immune component of radiation and checkpoint drug response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tg-stem",
+          "cells": [
+            [
+              {
+                "text": "Stemness"
+              }
+            ],
+            [
+              {
+                "text": "OCT4 and NOTCH targets (mostly HIF-2α)"
+              }
+            ],
+            [
+              {
+                "text": "Keeps radioresistant stem-like clonogens alive"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tp-resist",
+      "content": [
+        {
+          "text": "Hypoxia blunts radiation in three layers. "
+        },
+        {
+          "text": "Chemistry:",
+          "bold": true
+        },
+        {
+          "text": " without oxygen, radiation-damaged DNA radicals are chemically restored instead of being fixed as breaks, so X-rays kill two to three times less (oxygen fixation; see the five Rs note). "
+        },
+        {
+          "text": "Biology:",
+          "bold": true
+        },
+        {
+          "text": " HIF pushes cells to glycolysis; lactate further stabilises HIF (a feed-forward loop), and NADPH and glutathione from the pentose phosphate pathway scavenge radiation-induced reactive oxygen species. "
+        },
+        {
+          "text": "Radiation itself turns HIF on:",
+          "bold": true
+        },
+        {
+          "text": " as oxic cells die, oxygen reaches hypoxic cells, and the reoxygenation burst of free radicals plus breakup of stress granules releases stored HIF-1 mRNA for translation (Moeller 2004). The VEGF that follows protects tumour endothelium from radiation. Hypoxia also hampers the other treatments: "
+        },
+        {
+          "text": "chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " reaches poorly perfused regions badly and kills quiescent hypoxic cells poorly; "
+        },
+        {
+          "text": "immunotherapy",
+          "bold": true
+        },
+        {
+          "text": " fails because hypoxic regions are poorly perfused, T cells move slowly there, and hypoxia recruits Tregs and raises checkpoint ligands."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-phd",
+      "questionId": "q-tp-phd"
+    },
+    {
+      "type": "list",
+      "id": "b-tp-progress",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pr-select",
+          "text": [
+            {
+              "text": "Selection:",
+              "bold": true
+            },
+            {
+              "text": " hypoxia triggers apoptosis, so clones that resist it (for example p53-deficient cells) are selected (Graeber 1996)."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-epi",
+          "text": [
+            {
+              "text": "Silencing:",
+              "bold": true
+            },
+            {
+              "text": " the TET enzymes that remove DNA methylation need oxygen; hypoxia leaves tumour suppressor genes hypermethylated (Thienpont 2016)."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-repair",
+          "text": [
+            {
+              "text": "Genetic instability:",
+              "bold": true
+            },
+            {
+              "text": " chronic hypoxia lowers "
+            },
+            {
+              "text": "homologous recombination",
+              "concept": "ro-homologous-recombination"
+            },
+            {
+              "text": " and mismatch repair proteins (RAD51, BRCA1, MLH1), so mutations pile up."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-emt",
+          "text": [
+            {
+              "text": "Invasion:",
+              "bold": true
+            },
+            {
+              "text": " epithelial-to-mesenchymal transition and stem-like states are favoured."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-met",
+          "text": [
+            {
+              "text": "Metastasis:",
+              "bold": true
+            },
+            {
+              "text": " matrix-cutting and pro-migration factors help cells invade, enter vessels and seed distant organs (Brizel 1996: hypoxic sarcomas metastasised more)."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-imm",
+          "text": [
+            {
+              "text": "Immune escape:",
+              "bold": true
+            },
+            {
+              "text": " suppressive cytokines and cells accumulate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tp-csc",
+      "content": [
+        {
+          "text": "Stem-like cells",
+          "bold": true,
+          "concept": "ro-cancer-stem-cells"
+        },
+        {
+          "text": " sit where radiation works worst.",
+          "bold": true
+        },
+        {
+          "text": " A tumour is controlled only when its last clonogen dies, and the cells most able to regrow it gather in "
+        },
+        {
+          "text": "hypoxic, perinecrotic niches",
+          "bold": true
+        },
+        {
+          "text": " and beside vessels. HIF-2α maintains the stem-like state in glioma (Li 2009). Such cells also carry stronger DNA damage checkpoints (CD133-positive glioma cells, Bao 2006) and lower free radical levels (Diehn 2009), so the hypoxic niche adds microenvironmental protection to cell-intrinsic resistance. Hypoxia can even turn stem-like glioma cells into endothelial-like cells that line vessels. The cell-intrinsic biology of cancer stem cells belongs to the molecular radiation biology chapter; what matters here is that their protection is partly "
+        },
+        {
+          "text": "where they live",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tp-repop",
+      "content": [
+        {
+          "text": "Repopulation is partly a microenvironmental response.",
+          "bold": true
+        },
+        {
+          "text": " During a course, surviving clonogens divide faster: in head and neck cancer, from about "
+        },
+        {
+          "text": "3 to 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " a delay costs roughly 0.6 Gy a day (Withers 1988). Part of the drive comes from the changed tissue: dying cells free up oxygen and nutrients, contact inhibition is lost, stem-like cells switch to symmetric divisions, and dying cells signal survivors to grow. One such signal is "
+        },
+        {
+          "text": "caspase-3 cleaving phospholipase A2 to release prostaglandin E2",
+          "bold": true
+        },
+        {
+          "text": ", which stimulates surviving cells (Huang 2011, the \"Phoenix Rising\" pathway). Concurrent chemotherapy blunts repopulation. The time factor and gap compensation are worked in "
+        },
+        {
+          "text": "BED, EQD2 and overall treatment time: calculations and treatment gaps",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tp-hif-pearl",
+      "content": [
+        {
+          "text": "HIF-1 is switched on after radiation, not only by hypoxia.",
+          "bold": true
+        },
+        {
+          "text": " Reoxygenation after a fraction releases HIF-1 translation, and the VEGF that follows shields tumour vessels: one reason HIF and VEGF blockade were tested with radiation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-repop",
+      "questionId": "q-tp-repop"
+    },
+    {
+      "type": "heading",
+      "id": "h-tp-angio",
+      "level": 1,
+      "text": "Angiogenesis: the switch, the routes and the drugs",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tp-switch",
+      "content": [
+        {
+          "text": "New vessel growth is held in check by a balance of "
+        },
+        {
+          "text": "pro-angiogenic",
+          "bold": true
+        },
+        {
+          "text": " factors (VEGF-A, FGF-2, angiopoietin-2, PDGF-B, IL-8) against "
+        },
+        {
+          "text": "anti-angiogenic",
+          "bold": true
+        },
+        {
+          "text": " ones (thrombospondin-1, angiostatin, endostatin, interferons). In adults the "
+        },
+        {
+          "text": "angiogenic switch",
+          "bold": true
+        },
+        {
+          "text": " turns on only briefly: in the embryo, in wound healing, in the corpus luteum and the endometrium. A tumour tips the balance and keeps it tipped. "
+        },
+        {
+          "text": "Folkman (NEJM 1971)",
+          "bold": true
+        },
+        {
+          "text": " proposed that tumours depend on new vessels and that blocking angiogenesis would hold them as small dormant nodules, roughly 1 to 2 mm across, a size oxygen diffusion can feed; later work showed the switch can occur in premalignant lesions."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tp-sprout",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sp-1",
+          "text": [
+            {
+              "text": "VEGF from hypoxic cells reaches a vessel; "
+            },
+            {
+              "text": "angiopoietin-2",
+              "bold": true
+            },
+            {
+              "text": " loosens pericytes from it."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-2",
+          "text": [
+            {
+              "text": "Proteases (MMPs) digest the basement membrane and matrix."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-3",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "tip cell",
+              "bold": true
+            },
+            {
+              "text": " leads the sprout up the VEGF gradient; DLL4-Notch signalling keeps neighbours as proliferating "
+            },
+            {
+              "text": "stalk cells",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-4",
+          "text": [
+            {
+              "text": "A lumen forms and sprouts join (anastomose) so blood can flow."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-5",
+          "text": [
+            {
+              "text": "Normally PDGF-B recruits pericytes and a basement membrane is laid down; "
+            },
+            {
+              "text": "in tumours this last step fails",
+              "bold": true
+            },
+            {
+              "text": ", so vessels stay immature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tp-routes",
+      "caption": "Six ways tumours get blood vessels",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "What happens",
+        "Clinical note"
+      ],
+      "rows": [
+        {
+          "id": "r-rt-sprout",
+          "cells": [
+            [
+              {
+                "text": "Sprouting angiogenesis"
+              }
+            ],
+            [
+              {
+                "text": "New branches grow from existing vessels (steps above)"
+              }
+            ],
+            [
+              {
+                "text": "The main target of anti-VEGF drugs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt-coopt",
+          "cells": [
+            [
+              {
+                "text": "Vessel co-option"
+              }
+            ],
+            [
+              {
+                "text": "Cancer cells grow along existing normal vessels as perivascular cuffs"
+              }
+            ],
+            [
+              {
+                "text": "Common in brain, lung and liver metastases; a route of resistance to anti-VEGF therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt-intus",
+          "cells": [
+            [
+              {
+                "text": "Intussusception"
+              }
+            ],
+            [
+              {
+                "text": "A tissue pillar splits one vessel into two"
+              }
+            ],
+            [
+              {
+                "text": "Fast, needs little cell division"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt-vascgen",
+          "cells": [
+            [
+              {
+                "text": "Vasculogenesis"
+              }
+            ],
+            [
+              {
+                "text": "Bone marrow-derived cells (endothelial precursors and CD11b myeloid cells) build vessels"
+              }
+            ],
+            [
+              {
+                "text": "After radiation destroys local vessels, HIF-1 and SDF-1 (CXCL12) recruit these cells; blocking CXCR4 delayed glioblastoma regrowth in mice (Kioi 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt-mimic",
+          "cells": [
+            [
+              {
+                "text": "Vascular mimicry"
+              }
+            ],
+            [
+              {
+                "text": "Cancer cells themselves line blood channels"
+              }
+            ],
+            [
+              {
+                "text": "First described in uveal melanoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt-trans",
+          "cells": [
+            [
+              {
+                "text": "Transdifferentiation"
+              }
+            ],
+            [
+              {
+                "text": "Stem-like cancer cells become endothelial cells"
+              }
+            ],
+            [
+              {
+                "text": "Shown in glioblastoma (2010 reports)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tp-rt-vessels",
+      "content": [
+        {
+          "text": "Radiation acts on vessels as well as cancer cells. Conventional 2 Gy fractions mainly kill "
+        },
+        {
+          "text": "dividing endothelial cells",
+          "bold": true
+        },
+        {
+          "text": ", pruning immature vessels; whether that improves or worsens oxygenation depends on how much is pruned. At large single doses, rapid endothelial apoptosis may add to tumour kill; the evidence and debate are covered in "
+        },
+        {
+          "text": "SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data",
+          "bold": true
+        },
+        {
+          "text": ". The tumour answers by "
+        },
+        {
+          "text": "rebuilding vessels from bone marrow cells",
+          "bold": true
+        },
+        {
+          "text": " (vasculogenesis), which local sprouting cannot do after the endothelium is irradiated; this is a reason to think about SDF-1/CXCR4 and HIF blockade after radiation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-coopt",
+      "questionId": "q-tp-coopt"
+    },
+    {
+      "type": "table",
+      "id": "b-tp-aat",
+      "caption": "Antiangiogenic drugs and where they meet radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Examples",
+        "Notes for radiation practice"
+      ],
+      "rows": [
+        {
+          "id": "r-aat-ab",
+          "cells": [
+            [
+              {
+                "text": "Antibodies and traps"
+              }
+            ],
+            [
+              {
+                "text": "Bevacizumab (anti-VEGF-A), ramucirumab (anti-VEGFR2), aflibercept (VEGF trap)"
+              }
+            ],
+            [
+              {
+                "text": "Bevacizumab was the first, approved in 2004 after it lengthened survival with chemotherapy in metastatic colorectal cancer (Hurwitz, NEJM 2004: about 20 vs 16 months)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aat-tki",
+          "cells": [
+            [
+              {
+                "text": "Multi-target tyrosine kinase inhibitors"
+              }
+            ],
+            [
+              {
+                "text": "Sunitinib, sorafenib, pazopanib, axitinib, lenvatinib, cabozantinib, regorafenib, cediranib (investigational)"
+              }
+            ],
+            [
+              {
+                "text": "Several now pair with checkpoint drugs (next note)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aat-gbm",
+          "cells": [
+            [
+              {
+                "text": "Glioblastoma with radiation"
+              }
+            ],
+            [
+              {
+                "text": "Bevacizumab added to radiation and temozolomide"
+              }
+            ],
+            [
+              {
+                "text": "Longer progression-free survival, no overall survival gain (AVAglio and RTOG 0825, NEJM 2014); see "
+              },
+              {
+                "text": "Glioblastoma: Stupp chemoradiation, short courses for older patients, ",
+                "bold": true
+              },
+              {
+                "text": "TTFields",
+                "bold": true,
+                "concept": "ro-ttfields"
+              },
+              {
+                "text": " and recurrence",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aat-nec",
+          "cells": [
+            [
+              {
+                "text": "Radiation necrosis of the brain"
+              }
+            ],
+            [
+              {
+                "text": "Bevacizumab"
+              }
+            ],
+            [
+              {
+                "text": "Reduces oedema and steroid need (randomised, Levin 2011); see "
+              },
+              {
+                "text": "Radionecrosis after radiosurgery, fractionated and staged SRS, and radiosurgery for benign tumours and gliomas",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aat-tox",
+          "cells": [
+            [
+              {
+                "text": "Safety with radiation"
+              }
+            ],
+            [
+              {
+                "text": "All classes"
+              }
+            ],
+            [
+              {
+                "text": "Impaired wound healing, bleeding and bowel perforation or fistula, worse where bowel lies in a high-dose field; stop before surgery"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tp-trap-starve",
+      "title": "Where people go wrong: \"antiangiogenic drugs starve the tumour\"",
+      "content": [
+        {
+          "text": "The original idea was starvation, but most of the benefit of bevacizumab has come "
+        },
+        {
+          "text": "with",
+          "bold": true
+        },
+        {
+          "text": " chemotherapy, and anti-VEGF drugs alone rarely shrink most solid tumours. A leading explanation is that a well-judged dose "
+        },
+        {
+          "text": "normalises",
+          "bold": true
+        },
+        {
+          "text": " the remaining vessels so drugs and oxygen get in better. Too much prunes vessels away, deepens hypoxia and can select invasive, co-opting cells. The normalisation idea is developed in "
+        },
+        {
+          "text": "Normalising the tumour microenvironment: vessels, stroma, immunity and radiation combinations",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-aat",
+      "questionId": "q-tp-aat"
+    },
+    {
+      "type": "heading",
+      "id": "h-tp-clinic",
+      "level": 1,
+      "text": "Measuring and overcoming hypoxia in the clinic",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-tp-prog",
+      "content": [
+        {
+          "text": "Hypoxia predicts outcome independently of stage. With polarographic needle electrodes (Eppendorf), "
+        },
+        {
+          "text": "Höckel (Cancer Res 1996)",
+          "bold": true
+        },
+        {
+          "text": " found that women with cervical cancer whose median tumour pO2 was 10 mmHg or less fared worse, "
+        },
+        {
+          "text": "after surgery as well as after radiation",
+          "bold": true
+        },
+        {
+          "text": ", which shows that hypoxia marks aggressive biology and not only radioresistance. In a pooled study of "
+        },
+        {
+          "text": "397 head and neck cancers",
+          "bold": true
+        },
+        {
+          "text": ", the fraction of readings at or below 2.5 mmHg predicted survival after radiation (Nordsmark 2005). In soft tissue sarcoma, hypoxic tumours more often metastasised (Brizel 1996). Hypoxia raises both local failure and distant spread."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tp-methods",
+      "caption": "Ways to measure tumour hypoxia",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How",
+        "Strength",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-m-eppendorf",
+          "cells": [
+            [
+              {
+                "text": "Needle electrode (Eppendorf)"
+              }
+            ],
+            [
+              {
+                "text": "pO2 readings along needle tracks"
+              }
+            ],
+            [
+              {
+                "text": "Direct, historical reference"
+              }
+            ],
+            [
+              {
+                "text": "Invasive; accessible tumours only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-exo",
+          "cells": [
+            [
+              {
+                "text": "Injected markers"
+              }
+            ],
+            [
+              {
+                "text": "Pimonidazole or EF5 given before biopsy; bound adducts stained"
+              }
+            ],
+            [
+              {
+                "text": "Cell-level map"
+              }
+            ],
+            [
+              {
+                "text": "Needs planned biopsy; sampling error"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-endo",
+          "cells": [
+            [
+              {
+                "text": "Endogenous markers"
+              }
+            ],
+            [
+              {
+                "text": "HIF-1α, CA9, GLUT1 on immunohistochemistry"
+              }
+            ],
+            [
+              {
+                "text": "Cheap, on archived tissue"
+              }
+            ],
+            [
+              {
+                "text": "Also switched on without hypoxia (for example VHL loss)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-genes",
+          "cells": [
+            [
+              {
+                "text": "Gene signatures"
+              }
+            ],
+            [
+              {
+                "text": "15-gene head and neck classifier (Toustrup); 26-gene head and neck signature (used in NIMRAD); bladder signature (Yang 2017)"
+              }
+            ],
+            [
+              {
+                "text": "Picked who gained from nimorazole (DAHANCA 5) and from carbogen-nicotinamide ("
+              },
+              {
+                "text": "BCON",
+                "concept": "ro-bcon-trial"
+              },
+              {
+                "text": ") in trial reanalyses"
+              }
+            ],
+            [
+              {
+                "text": "Needs tissue; NIMRAD found no nimorazole gain in its signature-hypoxic group, so prospective validation is mixed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-pet",
+          "cells": [
+            [
+              {
+                "text": "Hypoxia PET"
+              }
+            ],
+            [
+              {
+                "text": "FMISO, FAZA, HX4, Cu-ATSM"
+              }
+            ],
+            [
+              {
+                "text": "Non-invasive, three-dimensional, repeatable during treatment"
+              }
+            ],
+            [
+              {
+                "text": "Low contrast; imaging 2 to 4 hours after injection; few centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-mri",
+          "cells": [
+            [
+              {
+                "text": "MRI"
+              }
+            ],
+            [
+              {
+                "text": "BOLD, oxygen-enhanced MRI, DCE perfusion"
+              }
+            ],
+            [
+              {
+                "text": "No radiation; perfusion as a surrogate"
+              }
+            ],
+            [
+              {
+                "text": "Indirect; not yet standard"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tp-fmiso-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3ad02f9709bb9a519bf161f316c92f77981919e408a127d2f219c4190f088ee3",
+        "width": 715,
+        "height": 950
+      },
+      "alt": "Four axial images through the neck of a patient with oral cavity cancer: a planning CT; an FMISO PET slice with a bright region outlined in blue; the CT with target and isodose outlines; and a colour dose map with the hottest red and yellow dose inside the outlined hypoxic region.",
+      "caption": "Hypoxia PET used for planning. The FMISO-avid subvolume (blue outline, top right) is mapped onto the planning CT and given a higher dose than the rest of the target (bottom right: the hottest colours sit inside the hypoxic region). Dose painting to hypoxia remains investigational.",
+      "source": {
+        "origin": "open-licence",
+        "title": "FMISO PET-guided dose escalation to a hypoxic subvolume in oral cavity cancer (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9410424/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan and plan: J Pers Med 2022;12(8):1245, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-signal",
+      "questionId": "q-tp-signal"
+    },
+    {
+      "type": "table",
+      "id": "b-tp-strategies",
+      "caption": "Strategies against hypoxia and their evidence",
+      "rowHeaders": true,
+      "columns": [
+        "Strategy",
+        "Example and trial",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-s-hbo",
+          "cells": [
+            [
+              {
+                "text": "Breathe more oxygen"
+              }
+            ],
+            [
+              {
+                "text": "Hyperbaric oxygen (British MRC trials, 1970s to 80s)"
+              }
+            ],
+            [
+              {
+                "text": "Better control in head and neck and cervix, but impractical; abandoned"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-arcon",
+          "cells": [
+            [
+              {
+                "text": "Carbogen",
+                "concept": "ro-arcon-carbogen-nicotinamide"
+              },
+              {
+                "text": " plus nicotinamide"
+              }
+            ],
+            [
+              {
+                "text": "ARCON in larynx (Janssens 2012); BCON in bladder (Hoskin 2010)"
+              }
+            ],
+            [
+              {
+                "text": "Larynx: local control the same, 5-year regional control better (93% vs 86%), the gain concentrated in pimonidazole-hypoxic tumours. Bladder: better 3-year survival (about 59% vs 46%); see "
+              },
+              {
+                "text": "Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-sens",
+          "cells": [
+            [
+              {
+                "text": "Nitroimidazole sensitisers (mimic oxygen)"
+              }
+            ],
+            [
+              {
+                "text": "Misonidazole (too neurotoxic); "
+              },
+              {
+                "text": "nimorazole",
+                "bold": true
+              },
+              {
+                "text": ", DAHANCA 5 (Overgaard 1998)"
+              }
+            ],
+            [
+              {
+                "text": "Nimorazole: 5-year locoregional control about 49% vs 33% in supraglottic and pharyngeal cancer; standard in Denmark. NIMRAD (UK, patients unfit for concurrent cisplatin or cetuximab, IMRT 65 Gy in 30 fractions; Thomson 2024) showed no gain in locoregional control or survival, even in the hypoxic subgroup"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-cyto",
+          "cells": [
+            [
+              {
+                "text": "Drugs that kill hypoxic cells"
+              }
+            ],
+            [
+              {
+                "text": "Tirapazamine",
+                "concept": "ro-tirapazamine"
+              },
+              {
+                "text": " (HeadSTART, Rischin 2010); evofosfamide"
+              }
+            ],
+            [
+              {
+                "text": "No survival gain in phase 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-hb",
+          "cells": [
+            [
+              {
+                "text": "Correct anaemia"
+              }
+            ],
+            [
+              {
+                "text": "Transfusion"
+              }
+            ],
+            [
+              {
+                "text": "Low haemoglobin predicts failure, but randomised transfusion of anaemic patients in DAHANCA 5 did not improve control (Hoff 2011)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-esa",
+          "cells": [
+            [
+              {
+                "text": "Erythropoiesis-stimulating agents"
+              }
+            ],
+            [
+              {
+                "text": "Epoetin (ENHANCE, Henke 2003); darbepoetin (DAHANCA 10)"
+              }
+            ],
+            [
+              {
+                "text": "Worse",
+                "bold": true
+              },
+              {
+                "text": " locoregional control; not used with curative-intent treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-o2use",
+          "cells": [
+            [
+              {
+                "text": "Lower oxygen consumption"
+              }
+            ],
+            [
+              {
+                "text": "Metformin, atovaquone"
+              }
+            ],
+            [
+              {
+                "text": "Investigational"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-dose",
+          "cells": [
+            [
+              {
+                "text": "Give hypoxic regions more dose"
+              }
+            ],
+            [
+              {
+                "text": "Dose painting to FMISO or FAZA volumes"
+              }
+            ],
+            [
+              {
+                "text": "Investigational"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tp-meta",
+      "content": [
+        {
+          "text": "Hypoxic modification works, but mostly in head and neck squamous cancer.",
+          "bold": true
+        },
+        {
+          "text": " Across all sites, a review of 86 randomised trials and about 10,000 patients found better locoregional control and survival (Overgaard, J Clin Oncol 2007). The head and neck meta-analysis (Overgaard 2011: 32 trials, 4805 patients treated by radiation alone) gave an odds ratio of 0.71 for locoregional control and 0.87 for overall survival. In DAHANCA 5, nimorazole helped p16-negative tumours and not p16-positive ones (Lassen 2010)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tp-india",
+      "content": [
+        {
+          "text": "Anaemia is the hypoxia problem Indian clinics meet most.",
+          "bold": true
+        },
+        {
+          "text": " In NFHS-5 (2019 to 2021), about 57% of Indian women aged 15 to 49 were anaemic, and women with cervical cancer often add bleeding. Low haemoglobin during radiation goes with worse pelvic control (Grogan 1999), so check it at the start and weekly, treat iron deficiency, and transfuse when it falls low (common practice, also in the cervix notes, is to keep it at about 10 g/dL or more; this is practice, not trial evidence). Avoid erythropoietin with curative intent. Nimorazole is cheap and oral but is little used outside Denmark, and hypoxia PET is available at only a few centres, so in India hypoxia is managed chiefly by correcting anaemia, keeping overall treatment time short and giving concurrent chemotherapy."
+        }
+      ],
+      "sources": [
+        "NFHS-5 (2019-21) National Report, MoHFW",
+        "Grogan M et al. Cancer 1999",
+        "ASCO/ASH guideline on ESAs in cancer, 2019",
+        "Overgaard J et al. Radiother Oncol 1998 (DAHANCA 5)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-dahanca",
+      "questionId": "q-tp-dahanca"
+    },
+    {
+      "type": "question",
+      "id": "b-tp-q-esa",
+      "questionId": "q-tp-esa"
+    },
+    {
+      "type": "summary",
+      "id": "b-tp-summary",
+      "points": [
+        {
+          "id": "p-tp-1",
+          "text": [
+            {
+              "text": "Tumour stroma is abnormal by angiogenesis, desmoplasia and inflammation; all three lower flow and oxygen."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-2",
+          "text": [
+            {
+              "text": "Leaky vessels, solid stress and high interstitial pressure explain why dense vessels still leave tumours hypoxic."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-3",
+          "text": [
+            {
+              "text": "PHD enzymes and VHL destroy HIF-α in oxygen; hypoxia (or VHL loss) lets HIF switch on VEGF, glycolysis, invasion, immune suppression and stemness."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-4",
+          "text": [
+            {
+              "text": "Radiation itself activates HIF-1 through reoxygenation; VEGF then protects tumour vessels."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-5",
+          "text": [
+            {
+              "text": "Stem-like clonogens live in hypoxic niches; repopulation is driven partly by signals from dying cells (caspase-3, PGE2)."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-6",
+          "text": [
+            {
+              "text": "Six vessel routes: sprouting, co-option, intussusception, vasculogenesis (rebuilds vessels after RT), mimicry, transdifferentiation."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-7",
+          "text": [
+            {
+              "text": "Hypoxia predicts worse outcome after surgery and radiation (Höckel 1996; Nordsmark 2005)."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-8",
+          "text": [
+            {
+              "text": "Nimorazole (DAHANCA 5) and carbogen-nicotinamide (BCON) work; tirapazamine and ESAs do not; ESAs harm."
+            }
+          ]
+        },
+        {
+          "id": "p-tp-9",
+          "text": [
+            {
+              "text": "In India: correct anaemia, keep overall time short, give concurrent chemotherapy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tp-flow",
+      "stem": "Tumour A has twice the microvessel density of tumour B on histology, yet needle electrode readings show tumour A is more hypoxic. Which explanation fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tumour A's vessels are immature and leaky, so flow is slow and unstable"
+        },
+        {
+          "key": "B",
+          "text": "Higher vessel density always reduces oxygen by competition between vessels"
+        },
+        {
+          "key": "C",
+          "text": "Tumour A must have a higher haemoglobin, thickening the blood"
+        },
+        {
+          "key": "D",
+          "text": "Needle electrodes are unreliable in vascular tumours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Competition sounds plausible, but vessels do not compete for oxygen; the problem is the quality of flow, not the number of vessels.",
+          "C": "Blood does thicken in tumour vessels, but because plasma leaks out locally, not because of a raised haemoglobin.",
+          "D": "Electrodes have sampling limits, but the dense-yet-hypoxic pattern is a real, repeated finding."
+        },
+        "whyRight": "Tumour vessels are many but **immature and leaky**: plasma escapes, blood thickens, the pressure gradient that drives flow is lost and flow becomes slow, intermittent and misdirected. Dense, abnormal networks therefore deliver less oxygen, which is why both high vessel density and hypoxia predict a poor outcome.",
+        "memoryCues": [
+          "Many vessels, little flow.",
+          "Leak kills flow."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Vessel number is not the problem.",
+          "C": "Local haemoconcentration from leakage, not systemic haemoglobin.",
+          "D": "The finding is real."
+        },
+        "references": [
+          {
+            "source": "Martin JD, Seano G, Jain RK. Annu Rev Physiol 2019"
+          },
+          {
+            "source": "Thomlinson RH, Gray LH. Br J Cancer 1955"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "microenvironment",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-tp-vessels",
+        "b-tp-flow"
+      ]
+    },
+    {
+      "id": "q-tp-ifp",
+      "stem": "Why is interstitial fluid pressure raised in many solid tumours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leaky vessels pour fluid out while compressed lymphatics cannot drain it"
+        },
+        {
+          "key": "B",
+          "text": "Cancer cells actively pump sodium into the interstitium"
+        },
+        {
+          "key": "C",
+          "text": "Arterial blood pressure is transmitted directly through tight tumour capillaries"
+        },
+        {
+          "key": "D",
+          "text": "Lymphatic vessels in tumours are dilated and overactive"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ion pumps change cell volume, not bulk tissue pressure; the cause is fluid in and fluid not out.",
+          "C": "Tumour capillaries are leaky, not tight, and the high pressure arises in the tissue, not by direct transmission.",
+          "D": "Tumour lymphatics at the edge may be enlarged, but inside the mass they are squeezed shut, which is the point."
+        },
+        "whyRight": "High IFP comes from **inflow without outflow**: hyperpermeable vessels leak plasma, and solid stress collapses intratumoural lymphatics, so the fluid cannot drain; dense matrix traps it too. When IFP approaches vascular pressure, convection of drugs and antibodies into the tumour stops.",
+        "memoryCues": [
+          "Leak in, no drain out.",
+          "High IFP blocks drug delivery."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the mechanism.",
+          "C": "Capillaries are leaky, not tight.",
+          "D": "Intratumoural lymphatics are compressed."
+        },
+        "references": [
+          {
+            "source": "Jain RK. J Clin Oncol 2013"
+          },
+          {
+            "source": "Stylianopoulos T et al. PNAS 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "microenvironment"
+      ],
+      "teaches": [
+        "b-tp-flow"
+      ]
+    },
+    {
+      "id": "q-tp-phd",
+      "stem": "In a well-oxygenated cell, which step directly marks HIF-1α for destruction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prolyl hydroxylation, which lets the VHL protein bind"
+        },
+        {
+          "key": "B",
+          "text": "Asparagine hydroxylation by FIH, which lets VHL bind"
+        },
+        {
+          "key": "C",
+          "text": "Phosphorylation by mTOR"
+        },
+        {
+          "key": "D",
+          "text": "Binding to HIF-1β (ARNT) in the cytoplasm"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "FIH is the other oxygen sensor, but it blocks coactivator binding (p300/CBP); it does not target HIF for the proteasome.",
+          "C": "mTOR raises HIF-α translation; it does not destroy it.",
+          "D": "Pairing with HIF-1β happens in the nucleus under hypoxia and activates HIF; it does not mark it for breakdown."
+        },
+        "whyRight": "**PHD enzymes** use oxygen to hydroxylate prolines on HIF-α; hydroxylated HIF-α is recognised by **VHL**, ubiquitinated and degraded in minutes. Low oxygen stops the hydroxylation, so HIF-α survives. Loss of VHL (clear cell renal cancer) gives the same result without hypoxia.",
+        "memoryCues": [
+          "PHD + VHL = HIF gone.",
+          "FIH silences, VHL destroys."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "FIH blocks coactivator binding.",
+          "C": "mTOR increases synthesis.",
+          "D": "Dimerisation activates."
+        },
+        "references": [
+          {
+            "source": "Semenza GL. Mol Aspects Med 2016"
+          },
+          {
+            "source": "Kaelin WG, Ratcliffe PJ. Mol Cell 2008"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HIF",
+        "molecular"
+      ],
+      "teaches": [
+        "b-tp-hif"
+      ],
+      "concepts": [
+        "ro-hypoxia-inducible-factor"
+      ]
+    },
+    {
+      "id": "q-tp-repop",
+      "stem": "Which mechanism links dying tumour cells to faster growth of surviving clonogens during a course of radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caspase-3 activates phospholipase A2, releasing prostaglandin E2 that stimulates survivors"
+        },
+        {
+          "key": "B",
+          "text": "Dying cells release thrombospondin-1, which drives proliferation"
+        },
+        {
+          "key": "C",
+          "text": "Radiation-induced p53 activation in survivors speeds the cell cycle"
+        },
+        {
+          "key": "D",
+          "text": "Hypoxia in the dying regions directly accelerates mitosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Thrombospondin-1 is an anti-angiogenic factor; it does not drive regrowth.",
+          "C": "p53 activation arrests the cycle; it does not accelerate it.",
+          "D": "Hypoxia slows proliferation; it is reoxygenation and nutrient release that help survivors."
+        },
+        "whyRight": "In the \"Phoenix Rising\" pathway, **caspase-3** in dying cells cleaves **phospholipase A2**, producing arachidonic acid and **PGE2**, which stimulates surviving tumour cells (Huang, Nat Med 2011). Together with freed oxygen and nutrients and stem-like cells switching to symmetric division, this helps explain accelerated repopulation from about 3 to 4 weeks.",
+        "memoryCues": [
+          "Dying cells feed the survivors.",
+          "Caspase-3 to PGE2: phoenix rising."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Anti-angiogenic factor.",
+          "C": "p53 arrests.",
+          "D": "Hypoxia slows division."
+        },
+        "references": [
+          {
+            "source": "Huang Q et al. Nat Med 2011"
+          },
+          {
+            "source": "Withers HR et al. Acta Oncol 1988"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "repopulation"
+      ],
+      "teaches": [
+        "b-tp-repop"
+      ]
+    },
+    {
+      "id": "q-tp-coopt",
+      "stem": "A patient's lung metastases keep growing on bevacizumab, yet show little new sprouting on biopsy; cancer cells are wrapped around the normal alveolar capillaries. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vessel co-option"
+        },
+        {
+          "key": "B",
+          "text": "Vascular mimicry"
+        },
+        {
+          "key": "C",
+          "text": "Intussusceptive angiogenesis"
+        },
+        {
+          "key": "D",
+          "text": "Vasculogenesis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Mimicry means cancer cells line the channels themselves; here they surround normal capillaries.",
+          "C": "Intussusception splits an existing vessel; it does not describe cells cuffing normal vessels.",
+          "D": "Vasculogenesis builds new vessels from bone marrow-derived cells."
+        },
+        "whyRight": "In **vessel co-option**, cancer cells grow along pre-existing normal vessels. It is common in lung, liver and brain metastases and needs no sprouting, so anti-VEGF drugs miss it: a known route of resistance.",
+        "memoryCues": [
+          "Co-opt: borrow normal vessels.",
+          "Anti-VEGF cannot hit what is not sprouting."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cancer cells line channels.",
+          "C": "Vessel splitting.",
+          "D": "Bone marrow-derived."
+        },
+        "references": [
+          {
+            "source": "Carmeliet P, Jain RK. Nature 2011"
+          },
+          {
+            "source": "Kuczynski EA et al. Nat Rev Clin Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "angiogenesis"
+      ],
+      "teaches": [
+        "b-tp-routes"
+      ]
+    },
+    {
+      "id": "q-tp-aat",
+      "stem": "A 52-year-old with glioblastoma asks whether adding bevacizumab to radiation and temozolomide will help her live longer. What does the phase 3 evidence show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longer progression-free survival but no overall survival gain"
+        },
+        {
+          "key": "B",
+          "text": "Longer overall survival of about four months"
+        },
+        {
+          "key": "C",
+          "text": "No effect on any endpoint"
+        },
+        {
+          "key": "D",
+          "text": "Worse overall survival, so it is contraindicated"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bevacizumab did delay progression, so a survival gain feels likely; it did not follow.",
+          "C": "There was an effect: on progression-free survival.",
+          "D": "Survival was not worse; the drug is simply not shown to lengthen life upfront."
+        },
+        "whyRight": "AVAglio and RTOG 0825 (NEJM 2014) both added bevacizumab to Stupp chemoradiation: **progression-free survival lengthened, overall survival did not**. Bevacizumab remains useful for symptomatic radiation necrosis and oedema.",
+        "memoryCues": [
+          "PFS yes, OS no.",
+          "Bevacizumab: for necrosis, not upfront GBM."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No OS gain.",
+          "C": "PFS improved.",
+          "D": "Not worse."
+        },
+        "references": [
+          {
+            "source": "Chinot OL et al. (AVAglio) NEJM 2014"
+          },
+          {
+            "source": "Gilbert MR et al. (RTOG 0825) NEJM 2014"
+          },
+          {
+            "source": "Levin VA et al. IJROBP 2011"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "angiogenesis",
+        "trials"
+      ],
+      "teaches": [
+        "b-tp-aat"
+      ],
+      "concepts": [
+        "ro-bevacizumab"
+      ]
+    },
+    {
+      "id": "q-tp-signal",
+      "stem": "Which way of assessing tumour hypoxia also selected the patients who gained from nimorazole when DAHANCA 5 was reanalysed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 15-gene hypoxia classifier on tumour tissue"
+        },
+        {
+          "key": "B",
+          "text": "Eppendorf electrode measurements"
+        },
+        {
+          "key": "C",
+          "text": "FMISO PET before treatment"
+        },
+        {
+          "key": "D",
+          "text": "Pretreatment haemoglobin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The electrode was the historical reference, but DAHANCA 5 tissue was reanalysed by gene expression, not electrodes.",
+          "C": "FMISO PET is attractive for planning, but it was not used to reanalyse DAHANCA 5.",
+          "D": "Haemoglobin was prognostic, but it was not the marker that separated nimorazole benefit."
+        },
+        "whyRight": "Toustrup and colleagues built a **15-gene hypoxia classifier**; in DAHANCA 5 tissue, \"more hypoxic\" tumours gained from nimorazole and \"less hypoxic\" ones did not (Toustrup 2012). Gene signatures work on archived tissue, which makes them practical for trials.",
+        "memoryCues": [
+          "15 genes picked the nimorazole winners."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not used in the reanalysis.",
+          "C": "Not used in the reanalysis.",
+          "D": "Not the selecting marker."
+        },
+        "references": [
+          {
+            "source": "Toustrup K et al. Cancer Res 2011"
+          },
+          {
+            "source": "Toustrup K et al. Radiother Oncol 2012"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hypoxia",
+        "biomarkers"
+      ],
+      "teaches": [
+        "b-tp-methods"
+      ]
+    },
+    {
+      "id": "q-tp-dahanca",
+      "stem": "A 58-year-old smoker has p16-negative pharyngeal squamous cancer. Which hypoxic modifier has randomised evidence of better locoregional control with radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nimorazole"
+        },
+        {
+          "key": "B",
+          "text": "Tirapazamine"
+        },
+        {
+          "key": "C",
+          "text": "Darbepoetin"
+        },
+        {
+          "key": "D",
+          "text": "Misonidazole at full dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tirapazamine targets hypoxic cells directly, which sounds ideal, but HeadSTART showed no survival gain.",
+          "C": "Raising haemoglobin should raise oxygen, but ESAs worsened locoregional control.",
+          "D": "Misonidazole was the first nitroimidazole tried, but its neurotoxicity capped the dose too low to help."
+        },
+        "whyRight": "**DAHANCA 5** (Overgaard 1998) gave nimorazole with radiation for supraglottic and pharyngeal cancer: 5-year locoregional control about **49% vs 33%**. Benefit is confined to p16-negative tumours (Lassen 2010). It is cheap and oral and standard in Denmark.",
+        "memoryCues": [
+          "Danish nimorazole, p16-negative.",
+          "ESAs make it worse."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Negative phase 3.",
+          "C": "Harmful.",
+          "D": "Too neurotoxic."
+        },
+        "references": [
+          {
+            "source": "Overgaard J et al. Radiother Oncol 1998"
+          },
+          {
+            "source": "Lassen P et al. Radiother Oncol 2010"
+          },
+          {
+            "source": "Rischin D et al. J Clin Oncol 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoxia",
+        "head-and-neck"
+      ],
+      "teaches": [
+        "b-tp-strategies",
+        "b-tp-meta"
+      ]
+    },
+    {
+      "id": "q-tp-esa",
+      "stem": "A woman with stage IIIB cervical cancer has a haemoglobin of 8.5 g/dL before chemoradiation. Which step is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct with transfusion and iron, and avoid erythropoietin"
+        },
+        {
+          "key": "B",
+          "text": "Start erythropoietin so she reaches 14 g/dL by mid-treatment"
+        },
+        {
+          "key": "C",
+          "text": "Ignore it, since cisplatin is a radiosensitiser anyway"
+        },
+        {
+          "key": "D",
+          "text": "Delay radiation for 6 weeks until oral iron works"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Raising haemoglobin sounds like raising oxygen, but ESA trials (ENHANCE, DAHANCA 10) gave worse locoregional control.",
+          "C": "Cisplatin does not remove the link between low haemoglobin and poor pelvic control.",
+          "D": "A 6-week delay costs far more through repopulation and overall time than anaemia does."
+        },
+        "whyRight": "Low haemoglobin during radiation predicts worse pelvic control, so **correct it with transfusion and iron**; no randomised trial has proved that transfusion improves control (in DAHANCA 5 it did not), but it is safe and common practice. **ESAs worsened outcomes** and are avoided with curative intent. Do not delay radiation.",
+        "memoryCues": [
+          "Transfuse, do not stimulate.",
+          "Never delay for anaemia."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "ESAs harm.",
+          "C": "Anaemia still matters.",
+          "D": "Delay costs control."
+        },
+        "references": [
+          {
+            "source": "Grogan M et al. Cancer 1999"
+          },
+          {
+            "source": "Henke M et al. Lancet 2003"
+          },
+          {
+            "source": "ASCO/ASH ESA guideline 2019"
+          },
+          {
+            "source": "Hoff CM et al. Radiother Oncol 2011 (transfusion in DAHANCA 5)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypoxia",
+        "india"
+      ],
+      "teaches": [
+        "b-tp-strategies",
+        "b-tp-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tp-stroma",
+      "front": "Three processes that make tumour stroma abnormal and hypoxic?",
+      "back": "Runaway angiogenesis, desmoplasia (fibrosis) and chronic inflammation.",
+      "sourceBlockId": "b-tp-tme",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-paradox",
+      "front": "Why do dense tumour vessels still leave hypoxia?",
+      "back": "They are immature and leaky: thick blood, lost pressure gradient, unstable flow, compressed vessels.",
+      "sourceBlockId": "b-tp-flow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-diff",
+      "front": "How far does oxygen diffuse from a capillary in respiring tissue?",
+      "back": "About 70 to 150 µm (Thomlinson and Gray 1955).",
+      "sourceBlockId": "b-tp-flow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-ifp",
+      "front": "Cause of raised interstitial fluid pressure?",
+      "back": "Leaky vessels plus compressed lymphatics and dense matrix: fluid in, none out.",
+      "sourceBlockId": "b-tp-flow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-spacing",
+      "front": "Normal capillary spacing vs tumour avascular zones?",
+      "back": "About 100 to 200 µm apart normally; tumours have avascular zones up to millimetres across.",
+      "sourceBlockId": "b-tp-vessels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-phd",
+      "front": "How is HIF-α destroyed in oxygen?",
+      "back": "PHD enzymes hydroxylate prolines; VHL binds and sends it to the proteasome.",
+      "sourceBlockId": "b-tp-hif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-belz",
+      "front": "Why does belzutifan work in clear cell renal cancer?",
+      "back": "VHL loss stabilises HIF-2α without hypoxia; belzutifan inhibits HIF-2α.",
+      "sourceBlockId": "b-tp-hif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-moeller",
+      "front": "How does radiation itself switch on HIF-1?",
+      "back": "Reoxygenation free radicals and stress granule breakup release HIF-1 mRNA for translation (Moeller 2004).",
+      "sourceBlockId": "b-tp-resist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-phoenix",
+      "front": "Phoenix Rising pathway?",
+      "back": "Caspase-3 in dying cells activates PLA2, releasing PGE2 that drives survivor repopulation.",
+      "sourceBlockId": "b-tp-repop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-csc",
+      "front": "Where do stem-like clonogens gather?",
+      "back": "Hypoxic perinecrotic and perivascular niches; HIF-2α keeps them stem-like.",
+      "sourceBlockId": "b-tp-csc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-coopt",
+      "front": "Which vessel route resists anti-VEGF in lung, liver and brain metastases?",
+      "back": "Vessel co-option.",
+      "sourceBlockId": "b-tp-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-kioi",
+      "front": "How do tumours rebuild vessels after radiation?",
+      "back": "Vasculogenesis: HIF-1 and SDF-1/CXCR4 recruit bone marrow-derived CD11b myeloid cells (Kioi 2010).",
+      "sourceBlockId": "b-tp-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-bev",
+      "front": "Bevacizumab added to Stupp chemoradiation for glioblastoma?",
+      "back": "Longer PFS, no OS gain (AVAglio, RTOG 0825).",
+      "sourceBlockId": "b-tp-aat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-hockel",
+      "front": "What did Höckel 1996 show in cervical cancer?",
+      "back": "Median pO2 10 mmHg or less predicted worse survival after surgery as well as radiation.",
+      "sourceBlockId": "b-tp-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-pet",
+      "front": "Four hypoxia PET tracers?",
+      "back": "FMISO, FAZA, HX4 and Cu-ATSM.",
+      "sourceBlockId": "b-tp-methods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-dah5",
+      "front": "DAHANCA 5 result?",
+      "back": "Nimorazole with RT: 5-year locoregional control about 49% vs 33%; benefit in p16-negative tumours.",
+      "sourceBlockId": "b-tp-strategies",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-esa",
+      "front": "ESAs with curative radiation?",
+      "back": "Avoid: ENHANCE and DAHANCA 10 showed worse locoregional control.",
+      "sourceBlockId": "b-tp-strategies",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tp-india",
+      "front": "Hypoxia management in a typical Indian clinic?",
+      "back": "Correct anaemia (transfusion, iron), keep overall time short, give concurrent chemotherapy; no ESAs.",
+      "sourceBlockId": "b-tp-india",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,2780 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "stsrt-staging-surgery-margins",
+    "title": "Soft tissue sarcoma of limb and trunk: biology, workup, staging, surgery and margins",
+    "book": "perez-brady-8e",
+    "chapter": 89,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "STS extremity",
+      "Limb sarcoma",
+      "FNCLCC grade",
+      "CARE sarcomas nodes",
+      "Unplanned excision sarcoma",
+      "Whoops procedure",
+      "NCI limb-sparing trial",
+      "Planned positive margin",
+      "AJCC sarcoma staging",
+      "Sarcoma surgery alone"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5817,
+      "to": 5875
+    },
+    "guidelines": [
+      "NCCN Guidelines: Soft Tissue Sarcoma (current version)",
+      "ASTRO guideline: radiation therapy for soft tissue sarcoma in adults (2021)",
+      "ESMO-EURACAN-GENTURIS guideline: soft tissue and visceral sarcomas (2021)",
+      "AJCC Cancer Staging Manual 8th edition (2017): trunk and extremity STS",
+      "WHO Classification of Soft Tissue and Bone Tumours, 5th edition (2020)",
+      "ICMR consensus document for the management of soft tissue sarcoma",
+      "Tata Memorial Centre evidence-based management guidelines: bone and soft tissue sarcoma"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-st1-care",
+    "q-st1-unplanned"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-soft-tissue-sarcoma",
+      "name": "Soft tissue sarcoma",
+      "definition": [
+        {
+          "text": "Family of cancers of mesenchymal tissue that spread by blood, to the lung first. Nodes are involved in only 2 to 4%, more often in clear cell, angio-, rhabdomyo- and epithelioid sarcoma."
+        }
+      ],
+      "block": "b-st1-spread"
+    },
+    {
+      "slug": "ro-fnclcc-grade",
+      "name": "FNCLCC sarcoma grade",
+      "definition": [
+        {
+          "text": "French grading of soft tissue sarcoma: adds scores for differentiation (1 to 3), mitotic count (1 to 3) and necrosis (0 to 2). Total 2 or 3 is grade 1, 4 or 5 grade 2, and 6 to 8 grade 3."
+        }
+      ],
+      "block": "b-st1-grade"
+    },
+    {
+      "slug": "ro-unplanned-excision",
+      "name": "Unplanned excision of a sarcoma",
+      "definition": [
+        {
+          "text": "A lump thought benign is shelled out and proves to be sarcoma. Re-excision finds residual tumour in a quarter to over 80%, so the standard response is re-excision by a sarcoma surgeon."
+        }
+      ],
+      "block": "b-st1-unplanned"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-st1-bio",
+      "level": 1,
+      "text": "How soft tissue sarcoma behaves",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-st1-epi",
+      "content": [
+        {
+          "text": "Soft tissue sarcomas (STS) are a family of more than 50 malignant tumours of mesenchymal tissue: fat, fibrous tissue, muscle, vessels and nerve sheath. Together they make up "
+        },
+        {
+          "text": "under 1% of adult cancers",
+          "bold": true
+        },
+        {
+          "text": ", so most radiation oncologists see only a handful a year. Age depends on type: "
+        },
+        {
+          "text": "embryonal rhabdomyosarcoma in children, synovial sarcoma in young adults",
+          "bold": true
+        },
+        {
+          "text": ", and undifferentiated pleomorphic sarcoma (UPS), liposarcoma and leiomyosarcoma in older adults (median age in the 60s). About half arise in a limb, most often the "
+        },
+        {
+          "text": "thigh",
+          "bold": true
+        },
+        {
+          "text": "; the trunk wall, retroperitoneum and head and neck share the rest. This note covers limb and trunk-wall disease; "
+        },
+        {
+          "text": "retroperitoneal sarcoma",
+          "concept": "ro-retroperitoneal-sarcoma"
+        },
+        {
+          "text": " has its own chapter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-cause",
+      "content": [
+        {
+          "text": "Most cases have no cause. The known ones are worth asking about because they change the workup: "
+        },
+        {
+          "text": "previous radiation",
+          "bold": true
+        },
+        {
+          "text": " (sarcoma in the field years later), chemicals such as vinyl chloride and phenoxy herbicides, "
+        },
+        {
+          "text": "chronic lymphoedema",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "angiosarcoma",
+          "concept": "ro-angiosarcoma"
+        },
+        {
+          "text": " after mastectomy, the Stewart-Treves pattern), immune suppression and HHV-8 (Kaposi sarcoma). Inherited syndromes include "
+        },
+        {
+          "text": "Li-Fraumeni (TP53)",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "neurofibromatosis type 1",
+          "bold": true
+        },
+        {
+          "text": " (malignant peripheral nerve sheath tumour, MPNST), Werner syndrome and familial adenomatous polyposis (desmoid tumours). Look for "
+        },
+        {
+          "text": "cafe-au-lait spots and neurofibromas",
+          "bold": true
+        },
+        {
+          "text": " when you examine a patient with a mass on a nerve. A germline TP53 carrier has a high risk of a second, radiation-induced cancer, so the 2026 ESTRO guideline (endorsed by ASTRO) treats Li-Fraumeni as a "
+        },
+        {
+          "text": "relative contraindication to RT",
+          "bold": true
+        },
+        {
+          "text": ": lean on surgery where it can be done safely."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st1-path",
+      "caption": "Subtypes a radiation oncologist meets most, and the marker that helps confirm them (WHO 2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Typical patient and site",
+        "Molecular hallmark",
+        "Why it matters for RT"
+      ],
+      "rows": [
+        {
+          "id": "r-st1-path-1",
+          "cells": [
+            [
+              {
+                "text": "Undifferentiated pleomorphic sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Older adult, deep thigh"
+              }
+            ],
+            [
+              {
+                "text": "None specific (diagnosis of exclusion)"
+              }
+            ],
+            [
+              {
+                "text": "Commonest high-grade limb sarcoma; standard RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-2",
+          "cells": [
+            [
+              {
+                "text": "Myxoid liposarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Adult, thigh"
+              }
+            ],
+            [
+              {
+                "text": "t(12;16) FUS-DDIT3"
+              }
+            ],
+            [
+              {
+                "text": "Unusually radiosensitive",
+                "bold": true
+              },
+              {
+                "text": "; spreads to spine and soft tissue"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-3",
+          "cells": [
+            [
+              {
+                "text": "Atypical lipomatous tumour (well-differentiated liposarcoma)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Older adult, large fatty limb mass"
+              }
+            ],
+            [
+              {
+                "text": "MDM2 amplification"
+              }
+            ],
+            [
+              {
+                "text": "Does not metastasise; marginal excision usually enough"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-4",
+          "cells": [
+            [
+              {
+                "text": "Synovial sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Young adult, near a joint"
+              }
+            ],
+            [
+              {
+                "text": "t(X;18) SS18-SSX"
+              }
+            ],
+            [
+              {
+                "text": "Chemosensitive; nodes not more common than other STS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-5",
+          "cells": [
+            [
+              {
+                "text": "Myxofibrosarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Older adult, often superficial"
+              }
+            ],
+            [
+              {
+                "text": "Complex karyotype"
+              }
+            ],
+            [
+              {
+                "text": "Infiltrative tails",
+                "bold": true
+              },
+              {
+                "text": ": high positive-margin and local relapse rates"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-6",
+          "cells": [
+            [
+              {
+                "text": "MPNST",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "NF1 or sporadic, along a nerve"
+              }
+            ],
+            [
+              {
+                "text": "Loss of NF1, often PRC2 changes"
+              }
+            ],
+            [
+              {
+                "text": "Infiltrative; PET helps tell it from a benign neurofibroma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-path-7",
+          "cells": [
+            [
+              {
+                "text": "Clear cell sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Young adult, foot and tendons"
+              }
+            ],
+            [
+              {
+                "text": "t(12;22) EWSR1-ATF1"
+              }
+            ],
+            [
+              {
+                "text": "Node spread; behaves like melanoma"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-grade",
+      "content": [
+        {
+          "text": "WHO 2020 sorts soft tissue tumours by behaviour into four groups: benign, intermediate and locally aggressive (desmoid fibromatosis), intermediate and rarely metastasising, and malignant. Among the malignant ones, grade drives distant spread, so it decides who needs systemic therapy and how big a risk the patient carries. The "
+        },
+        {
+          "text": "FNCLCC system",
+          "bold": true
+        },
+        {
+          "text": " (French) is preferred over the NCI system because it is easier to repeat between pathologists. It adds three scores: "
+        },
+        {
+          "text": "differentiation (1 to 3), mitotic count (1 to 3) and necrosis (0 to 2)",
+          "bold": true
+        },
+        {
+          "text": ". A total of 2 or 3 is grade 1, 4 or 5 grade 2, and 6 to 8 grade 3. Some subtypes are not graded because the name already tells you how they behave: rhabdomyosarcoma, alveolar soft part sarcoma, clear cell sarcoma, epithelioid sarcoma and Ewing sarcoma. Because the subtypes are many and rare, "
+        },
+        {
+          "text": "every biopsy should be read or reviewed by a sarcoma pathologist",
+          "bold": true
+        },
+        {
+          "text": " before treatment starts."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-local",
+      "content": [
+        {
+          "text": "Locally, a sarcoma grows by pushing tissue aside. Around it forms a "
+        },
+        {
+          "text": "pseudocapsule",
+          "bold": true
+        },
+        {
+          "text": ": a compressed rim and an outer reactive zone of oedema and inflammation. The reactive zone holds "
+        },
+        {
+          "text": "tumour cells",
+          "bold": true
+        },
+        {
+          "text": ", and microscopic tongues of tumour reach "
+        },
+        {
+          "text": "beyond",
+          "bold": true
+        },
+        {
+          "text": " it, so shelling a sarcoma out through its pseudocapsule leaves disease behind. The tumour spreads mainly "
+        },
+        {
+          "text": "lengthwise along muscle and fascial planes",
+          "bold": true
+        },
+        {
+          "text": ", rarely crosses an intact fascia and seldom invades bone. This is why radiation margins are long in the axis of the muscle and short across it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-spread",
+      "content": [
+        {
+          "text": "Nodes are uncommon: about "
+        },
+        {
+          "text": "2 to 4%",
+          "bold": true
+        },
+        {
+          "text": " of patients at presentation. Remember the higher-risk types with "
+        },
+        {
+          "text": "CARE",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "lear cell sarcoma, cutaneous "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ngiosarcoma, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "habdomyosarcoma and "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "pithelioid sarcoma (each roughly 10 to 35%). Synovial sarcoma used to be on this list; newer series do not show a higher node rate. Distant spread is by blood, to the "
+        },
+        {
+          "text": "lung",
+          "bold": true
+        },
+        {
+          "text": " first. About one patient in five has metastases at diagnosis. Some types break the rules: "
+        },
+        {
+          "text": "myxoid liposarcoma",
+          "bold": true,
+          "concept": "ro-myxoid-liposarcoma"
+        },
+        {
+          "text": " goes to soft tissue (trunk wall, retroperitoneum) and "
+        },
+        {
+          "text": "bone, especially the spine",
+          "bold": true
+        },
+        {
+          "text": ", often without lung disease; "
+        },
+        {
+          "text": "epithelioid sarcoma",
+          "bold": true
+        },
+        {
+          "text": " can skip along a limb; "
+        },
+        {
+          "text": "myxofibrosarcoma",
+          "bold": true
+        },
+        {
+          "text": " relapses locally more and spreads to lung less."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-st1-pearl",
+      "content": [
+        {
+          "text": "Long along the muscle, short across it.",
+          "bold": true
+        },
+        {
+          "text": " Every sarcoma volume, surgical or radiation, follows the way these tumours spread: lengthwise in the compartment, held back by fascia and bone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-care",
+      "questionId": "q-st1-care"
+    },
+    {
+      "type": "heading",
+      "id": "h-st1-workup",
+      "level": 1,
+      "text": "Workup, biopsy and staging",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-st1-exam",
+      "content": [
+        {
+          "text": "Most patients bring a "
+        },
+        {
+          "text": "painless, enlarging lump",
+          "bold": true
+        },
+        {
+          "text": ". Ask how long it has been there, how fast it grew, whether it hurts, and about earlier radiation and family cancers. Examine size, depth (above or below the fascia), fixation, skin changes and the nerves and pulses beyond it. A useful rule for when to refer: a soft tissue mass "
+        },
+        {
+          "text": "larger than 5 cm, deep to fascia, growing, or painful",
+          "bold": true
+        },
+        {
+          "text": " is a sarcoma until proven otherwise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-mri",
+      "content": [
+        {
+          "text": "Image the primary "
+        },
+        {
+          "text": "before any biopsy or surgery",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "MRI with contrast",
+          "bold": true
+        },
+        {
+          "text": " is the test of choice for limb, trunk and head and neck tumours. Use "
+        },
+        {
+          "text": "T1 with gadolinium",
+          "bold": true
+        },
+        {
+          "text": " to see the tumour and its relation to vessels, nerves and bone, and "
+        },
+        {
+          "text": "T2 (or STIR)",
+          "bold": true
+        },
+        {
+          "text": " to see the surrounding oedema. The oedema matters because it can hold tumour cells, and both the surgeon and the radiation oncologist plan around it. CT shows bone and calcification better and is used when MRI is not possible."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-biopsy",
+      "content": [
+        {
+          "text": "Diagnosis needs tissue. The preferred method is an "
+        },
+        {
+          "text": "image-guided core needle biopsy",
+          "bold": true
+        },
+        {
+          "text": ": accurate, safe, able to sample several parts of the mass, and quick. Rules that save limbs: the "
+        },
+        {
+          "text": "biopsy track must lie where the later resection will remove it",
+          "bold": true
+        },
+        {
+          "text": ", ideally planned with (or done by) the sarcoma surgeon; it must "
+        },
+        {
+          "text": "not cross an uninvolved compartment or joint",
+          "bold": true
+        },
+        {
+          "text": "; an open biopsy, if needed, uses a "
+        },
+        {
+          "text": "longitudinal",
+          "bold": true
+        },
+        {
+          "text": " incision in the line of the future operation. "
+        },
+        {
+          "text": "Excisional biopsy is wrong",
+          "bold": true
+        },
+        {
+          "text": " for a suspected sarcoma, and fine needle aspiration is usually not enough for a first diagnosis (it can confirm a recurrence)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-stage",
+      "content": [
+        {
+          "text": "After the diagnosis, stage for the likely spread. "
+        },
+        {
+          "text": "CT of the chest",
+          "bold": true
+        },
+        {
+          "text": " is standard for most patients; for low-grade or small (5 cm or less) high-grade tumours it is still a reasonable baseline. Add tests by subtype: "
+        },
+        {
+          "text": "MRI of the spine (or whole-body MRI) and CT of the abdomen and pelvis for myxoid liposarcoma",
+          "bold": true
+        },
+        {
+          "text": ", nodal imaging for the CARE group, and brain imaging for alveolar soft part sarcoma and angiosarcoma (NCCN). "
+        },
+        {
+          "text": "PET-CT is not routine",
+          "bold": true
+        },
+        {
+          "text": "; it can help tell MPNST from a benign plexiform neurofibroma in NF1, judge response to chemotherapy, and look for nodes in high-risk subtypes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st1-ajcc",
+      "caption": "AJCC 8th edition stage groups for trunk and extremity STS (T1 5 cm or less; T2 over 5 to 10; T3 over 10 to 15; T4 over 15 cm)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Grade",
+        "Size",
+        "Nodes and metastases"
+      ],
+      "rows": [
+        {
+          "id": "r-st1-ajcc-1",
+          "cells": [
+            [
+              {
+                "text": "IA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "G1 or GX"
+              }
+            ],
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "N0 M0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-ajcc-2",
+          "cells": [
+            [
+              {
+                "text": "IB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "G1 or GX"
+              }
+            ],
+            [
+              {
+                "text": "T2 to T4"
+              }
+            ],
+            [
+              {
+                "text": "N0 M0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-ajcc-3",
+          "cells": [
+            [
+              {
+                "text": "II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "G2 or G3"
+              }
+            ],
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "N0 M0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-ajcc-4",
+          "cells": [
+            [
+              {
+                "text": "IIIA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "G2 or G3"
+              }
+            ],
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "N0 M0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-ajcc-5",
+          "cells": [
+            [
+              {
+                "text": "IIIB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "G2 or G3"
+              }
+            ],
+            [
+              {
+                "text": "T3 or T4"
+              }
+            ],
+            [
+              {
+                "text": "N0 M0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-ajcc-6",
+          "cells": [
+            [
+              {
+                "text": "IV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ],
+            [
+              {
+                "text": "N1 (any M)",
+                "bold": true
+              },
+              {
+                "text": ", or M1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-ajcc-notes",
+      "content": [
+        {
+          "text": "Three things changed in the 8th edition and are often asked: "
+        },
+        {
+          "text": "depth (above or below fascia) was dropped",
+          "bold": true
+        },
+        {
+          "text": ", because it did not predict outcome once size was known; size now has "
+        },
+        {
+          "text": "four T groups",
+          "bold": true
+        },
+        {
+          "text": "; and "
+        },
+        {
+          "text": "N1 moved to stage IV",
+          "bold": true
+        },
+        {
+          "text": ", because node-positive patients do as badly as those with distant spread. Subtype is still not in the stage. Separate AJCC chapters cover retroperitoneum, head and neck and visceral sites. As of the 2026 AJCC list, the "
+        },
+        {
+          "text": "8th edition remains current",
+          "bold": true
+        },
+        {
+          "text": " for trunk and extremity STS (no version 9 chapter yet)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-prog",
+      "content": [
+        {
+          "text": "For survival, "
+        },
+        {
+          "text": "grade is the strongest single factor",
+          "bold": true
+        },
+        {
+          "text": ", then size and site. Five-year disease-free survival is 90% or more for low-grade tumours but only about half to two thirds for high-grade ones. Head and neck and retroperitoneal sarcomas do worse than limb ones, mainly because wide margins are harder to get. Among subtypes, leiomyosarcoma, synovial sarcoma, MPNST and vascular sarcomas carry more risk than liposarcoma, myxofibrosarcoma and UPS (Callegaro nomograms, the basis of the "
+        },
+        {
+          "text": "Sarculator",
+          "bold": true
+        },
+        {
+          "text": " app). For "
+        },
+        {
+          "text": "local recurrence",
+          "bold": true
+        },
+        {
+          "text": ", the strongest factor is the "
+        },
+        {
+          "text": "margin",
+          "bold": true
+        },
+        {
+          "text": ": roughly 30 to 55% with a positive margin against 0 to 20% with a negative one. Recurrent disease at presentation, older age, large size and hard sites also raise local risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-stage",
+      "questionId": "q-st1-stage"
+    },
+    {
+      "type": "trap",
+      "id": "b-st1-trap-oedema",
+      "title": "Where people go wrong: ignoring the T2 oedema",
+      "content": [
+        {
+          "text": "The tumour on T1 contrast is the "
+        },
+        {
+          "text": "GTV",
+          "concept": "ro-gross-tumour-volume"
+        },
+        {
+          "text": ", but the "
+        },
+        {
+          "text": "T2 oedema around it can hold sarcoma cells",
+          "bold": true
+        },
+        {
+          "text": ": in one pathology study, cells sat 1 to 4 cm beyond the visible tumour in two thirds of specimens, and their position did not match the oedema neatly. Report the oedema, fuse the MRI to the planning CT, and include suspicious oedema in the "
+        },
+        {
+          "text": "CTV",
+          "concept": "ro-clinical-target-volume"
+        },
+        {
+          "text": " when it does not force a much larger field."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-st1-surgery",
+      "level": 1,
+      "text": "Surgery, margins and the unplanned excision",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-st1-surg-types",
+      "content": [
+        {
+          "text": "Resection is the core of cure. Surgeons describe three levels. A "
+        },
+        {
+          "text": "marginal excision",
+          "bold": true
+        },
+        {
+          "text": " shells the tumour out through its pseudocapsule (the "
+        },
+        {
+          "text": "shell-out or whoops",
+          "bold": true
+        },
+        {
+          "text": " operation, usually done when nobody suspected a sarcoma); local relapse after it alone runs at "
+        },
+        {
+          "text": "50% or more",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "radical resection",
+          "bold": true
+        },
+        {
+          "text": " takes the whole compartment or the limb: local relapse is low (under about 20%) but the cost in function is high. A "
+        },
+        {
+          "text": "wide resection",
+          "bold": true
+        },
+        {
+          "text": " removes the tumour in one piece inside a cuff of normal tissue, from about 1 cm to a few centimetres, or a fascial plane: the "
+        },
+        {
+          "text": "limb-sparing",
+          "bold": true
+        },
+        {
+          "text": " operation. Alone it still relapses in roughly a quarter to over half of high-risk cases, which is why radiation is added."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-amput",
+      "content": [
+        {
+          "text": "Amputation is now needed in only about "
+        },
+        {
+          "text": "5% of limb sarcomas",
+          "bold": true
+        },
+        {
+          "text": ": when no limb-sparing plan can clear the tumour, for example extensive bone, joint, multi-compartment or major nerve and artery involvement, or when the patient cannot tolerate a complex reconstruction. Vessels can be replaced with grafts, so arterial contact alone is rarely a reason to amputate."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st1-margin",
+      "caption": "Margins after limb-sparing surgery: what each means and what usually follows",
+      "rowHeaders": true,
+      "columns": [
+        "Margin",
+        "Meaning",
+        "Usual next step"
+      ],
+      "rows": [
+        {
+          "id": "r-st1-margin-1",
+          "cells": [
+            [
+              {
+                "text": "Wide negative (R0)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tumour removed with a cuff of normal tissue or an intact fascial plane"
+              }
+            ],
+            [
+              {
+                "text": "RT by risk (size, grade, depth, site)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-margin-2",
+          "cells": [
+            [
+              {
+                "text": "Close negative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "R0 but under about 1 cm of tissue"
+              }
+            ],
+            [
+              {
+                "text": "Usually acceptable if RT is given; matters most without RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-margin-3",
+          "cells": [
+            [
+              {
+                "text": "Planned positive (R1)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Surgeon deliberately leaves microscopic disease on a nerve, vessel or bone to save function, with RT planned"
+              }
+            ],
+            [
+              {
+                "text": "Low local relapse (about 4% in Gerrand's series)",
+                "bold": true
+              },
+              {
+                "text": "; no re-excision"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-margin-4",
+          "cells": [
+            [
+              {
+                "text": "Unplanned positive (R1)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Unexpected tumour at the margin"
+              }
+            ],
+            [
+              {
+                "text": "Re-excision if it will not cost function; otherwise RT, higher dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-margin-5",
+          "cells": [
+            [
+              {
+                "text": "Gross residual (R2)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Visible tumour left"
+              }
+            ],
+            [
+              {
+                "text": "Re-resection whenever possible"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-planned",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "planned positive margin",
+          "bold": true
+        },
+        {
+          "text": " is not a failure. When getting a clear margin would mean cutting the sciatic nerve or the femoral artery, a function-sparing operation that leaves microscopic tumour on that structure, with radiation planned, gives good control. In Gerrand's series (J Bone Joint Surg Br 2001), planned positive margins against critical structures relapsed in about "
+        },
+        {
+          "text": "4%",
+          "bold": true
+        },
+        {
+          "text": ", against roughly "
+        },
+        {
+          "text": "a third",
+          "bold": true
+        },
+        {
+          "text": " for unplanned positive margins. Margins also mean different things by subtype: "
+        },
+        {
+          "text": "myxofibrosarcoma and MPNST",
+          "bold": true
+        },
+        {
+          "text": " spread beyond what imaging shows and need wider margins, while an "
+        },
+        {
+          "text": "atypical lipomatous tumour",
+          "bold": true
+        },
+        {
+          "text": " with a positive margin, and a "
+        },
+        {
+          "text": "desmoid tumour",
+          "bold": true
+        },
+        {
+          "text": ", can often simply be watched."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-unplanned",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "unplanned excision",
+          "bold": true
+        },
+        {
+          "text": " is the commonest way sarcomas are mismanaged: a lump called a lipoma is shelled out and the report says sarcoma. Residual tumour is found in roughly "
+        },
+        {
+          "text": "a quarter to over 80%",
+          "bold": true
+        },
+        {
+          "text": " of re-excisions. The standard response is a "
+        },
+        {
+          "text": "re-excision by a sarcoma surgeon",
+          "bold": true
+        },
+        {
+          "text": ". Everything the first operation may have seeded goes out in one block with the bed: scar, biopsy track, drain exit sites and the tissue planes that were opened. So the second operation is usually bigger, and costs more function, than a well-planned first one. Radiation can be given "
+        },
+        {
+          "text": "before the re-excision",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "after the first excision",
+          "bold": true
+        },
+        {
+          "text": " when re-excision is not possible. Some centres watch carefully selected small, superficial, low-risk cases with clear-looking margins and keep surgery and RT for relapse."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-st1-centre",
+      "content": [
+        {
+          "text": "Sarcomas do better in "
+        },
+        {
+          "text": "high-volume sarcoma centres",
+          "bold": true
+        },
+        {
+          "text": ": national data from Sweden, the UK, the US and Canada show more limb-sparing surgery and better survival. Refer before the first cut, not after it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-unplanned",
+      "questionId": "q-st1-unplanned"
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-planned",
+      "questionId": "q-st1-planned"
+    },
+    {
+      "type": "heading",
+      "id": "h-st1-trials",
+      "level": 1,
+      "text": "The trials that put radiation beside limb-sparing surgery",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-st1-trials-intro",
+      "content": [
+        {
+          "text": "Three randomised trials, all with "
+        },
+        {
+          "text": "postoperative",
+          "bold": true
+        },
+        {
+          "text": " radiation, built today's standard: limb-sparing surgery plus radiation for most high-grade limb and trunk sarcomas. They proved better "
+        },
+        {
+          "text": "local control",
+          "bold": true
+        },
+        {
+          "text": ", never better survival. A fourth, from Canada, later moved the radiation "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " surgery (see the note 'Soft tissue sarcoma: preoperative versus postoperative radiation, dose and hypofractionation')."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st1-trials",
+      "caption": "The randomised trials of radiation with limb-sparing surgery (own summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who and what",
+        "Local relapse",
+        "Survival"
+      ],
+      "rows": [
+        {
+          "id": "r-st1-trials-1",
+          "cells": [
+            [
+              {
+                "text": "NCI I (Rosenberg, Ann Surg 1982)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "43 high-grade limb STS: amputation vs wide excision + EBRT 60 to 70 Gy; chemotherapy in both arms"
+              }
+            ],
+            [
+              {
+                "text": "0% vs 15% (not significant)"
+              }
+            ],
+            [
+              {
+                "text": "No difference: "
+              },
+              {
+                "text": "limb sparing became standard",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-trials-2",
+          "cells": [
+            [
+              {
+                "text": "NCI II (Yang, JCO 1998)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "141 limb STS: wide excision alone vs + EBRT 63 Gy; chemotherapy for high grade"
+              }
+            ],
+            [
+              {
+                "text": "High grade about 20% vs 0%; low grade about 33% vs 4%"
+              }
+            ],
+            [
+              {
+                "text": "No difference, also at 20 years (Beane 2014)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-trials-3",
+          "cells": [
+            [
+              {
+                "text": "MSKCC (Pisters, JCO 1996)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "164 limb and superficial trunk STS: wide excision alone vs + iridium-192 brachytherapy 42 to 45 Gy over 4 to 6 days"
+              }
+            ],
+            [
+              {
+                "text": "High grade 30% vs 9%; "
+              },
+              {
+                "text": "low grade no benefit",
+                "bold": true
+              },
+              {
+                "text": " (26% vs 36%)"
+              }
+            ],
+            [
+              {
+                "text": "No difference"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st1-trials-4",
+          "cells": [
+            [
+              {
+                "text": "NCIC SR2",
+                "bold": true,
+                "concept": "ro-ncic-sr2"
+              },
+              {
+                "text": " (O'Sullivan, Lancet 2002)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "190 limb STS: 50 Gy before surgery vs 66 Gy after"
+              }
+            ],
+            [
+              {
+                "text": "About 7% vs 8% at 5 years"
+              }
+            ],
+            [
+              {
+                "text": "No difference; preop doubled wound complications"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-trials-read",
+      "content": [
+        {
+          "text": "How to read them: radiation cut local relapse from roughly one in five, or more, to under one in ten for high-grade tumours. "
+        },
+        {
+          "text": "Brachytherapy alone did not help low-grade tumours",
+          "bold": true
+        },
+        {
+          "text": " in the MSKCC trial, while external beam did in NCI II, which is one reason external beam is the usual choice for low-grade tumours that need RT. In modern series, local relapse after wide excision plus radiation is "
+        },
+        {
+          "text": "under about 15%",
+          "bold": true
+        },
+        {
+          "text": ", often under 10%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st1-alone",
+      "content": [
+        {
+          "text": "Not every patient needs radiation. Surgery alone gives local relapse of about "
+        },
+        {
+          "text": "10% or less",
+          "bold": true
+        },
+        {
+          "text": " in selected patients. In a prospective MD Anderson study (Pisters, Ann Surg 2007) of T1 tumours resected with clear margins, local relapse at 10 years was about "
+        },
+        {
+          "text": "11%",
+          "bold": true
+        },
+        {
+          "text": ". In a Dana-Farber series (Baldini, JCO 1999) the 10-year local relapse was about 7%, and "
+        },
+        {
+          "text": "no tumour resected with margins of 1 cm or more",
+          "bold": true
+        },
+        {
+          "text": " came back. Think of three checks before you leave RT out. The tumour: a "
+        },
+        {
+          "text": "first presentation, low grade or small, and either above the fascia or contained in one muscle",
+          "bold": true
+        },
+        {
+          "text": ". The operation: a "
+        },
+        {
+          "text": "wide margin",
+          "bold": true
+        },
+        {
+          "text": " achieved. The fallback: a site where a relapse "
+        },
+        {
+          "text": "could still be salvaged",
+          "bold": true
+        },
+        {
+          "text": " without amputation, and a patient who will keep coming to follow-up. An MSKCC nomogram estimates local relapse after surgery alone from age, size, grade, subtype and margin."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-st1-alg",
+      "title": "Does this primary limb or trunk sarcoma need radiation? (ASTRO 2021, NCCN)",
+      "nodes": [
+        {
+          "id": "n-risk",
+          "text": "Is the local relapse risk raised: high grade, larger than about 5 cm, deep, or close or positive margins expected?",
+          "branches": [
+            {
+              "label": "No: small, superficial, low grade, wide margin possible",
+              "outcome": "Wide excision alone, with follow-up. RT only if margins come back close or positive or salvage would be hard."
+            },
+            {
+              "label": "Yes",
+              "to": "n-seq"
+            }
+          ]
+        },
+        {
+          "id": "n-seq",
+          "text": "Is the sequence still open (no surgery yet)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Preoperative RT (50 Gy in 25) then wide excision, unless the wound risk clearly outweighs the late-effect risk."
+            },
+            {
+              "label": "No: already resected",
+              "to": "n-post"
+            }
+          ]
+        },
+        {
+          "id": "n-post",
+          "text": "Was it an unplanned excision, or are there adverse features on the final histology?",
+          "branches": [
+            {
+              "label": "Unplanned excision",
+              "outcome": "Re-excision at a sarcoma centre with RT before or after, as the team decides."
+            },
+            {
+              "label": "Planned resection with close or positive margin, high grade or large",
+              "outcome": "Postoperative RT (60 to 66 Gy)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-lowgrade",
+      "questionId": "q-st1-lowgrade"
+    },
+    {
+      "type": "india",
+      "id": "b-st1-india",
+      "content": [
+        {
+          "text": "In India, many limb sarcomas reach a sarcoma team "
+        },
+        {
+          "text": "after a whoops excision",
+          "bold": true
+        },
+        {
+          "text": " in a general surgical setting, or as "
+        },
+        {
+          "text": "large tumours",
+          "bold": true
+        },
+        {
+          "text": " after months of delay, and tissue is sometimes taken by an open biopsy across a compartment. Treating teams at Tata Memorial Centre and other regional cancer centres repeatedly stress three things: "
+        },
+        {
+          "text": "image before you biopsy, use a core needle along the future incision, and refer before the first operation",
+          "bold": true
+        },
+        {
+          "text": ". The ICMR consensus document and the Tata Memorial evidence-based guidelines follow the same pattern as NCCN: limb-sparing surgery plus radiation for high-risk tumours, preferably before surgery. Pathology review matters too, because a sarcoma pathologist and molecular tests (FISH for MDM2, FUS-DDIT3 and SS18) are found mainly in tertiary centres."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for the management of soft tissue sarcoma",
+        "Tata Memorial Centre evidence-based management guidelines: bone and soft tissue sarcoma",
+        "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st1-alone",
+      "questionId": "q-st1-alone"
+    },
+    {
+      "type": "summary",
+      "id": "b-st1-summary",
+      "points": [
+        {
+          "id": "p-st1-summary-1",
+          "text": [
+            {
+              "text": "STS spreads lengthwise along muscle planes and rarely crosses fascia or bone; cells lie in and beyond the pseudocapsule."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-2",
+          "text": [
+            {
+              "text": "Nodes are rare (2 to 4%) except CARE: clear cell, angiosarcoma, rhabdomyosarcoma, epithelioid."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-3",
+          "text": [
+            {
+              "text": "Myxoid liposarcoma spreads to spine and soft tissue: add spine or whole-body MRI and CT abdomen-pelvis."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-4",
+          "text": [
+            {
+              "text": "MRI before biopsy; core biopsy along the future incision; never an excisional biopsy."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-5",
+          "text": [
+            {
+              "text": "AJCC 8th: T at 5, 10, 15 cm; depth dropped; N1 is stage IV."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-6",
+          "text": [
+            {
+              "text": "FNCLCC grade = differentiation + mitoses + necrosis; grade is the strongest survival factor; margin is the strongest local factor."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-7",
+          "text": [
+            {
+              "text": "Planned positive margins on critical structures relapse in about 4%; unplanned positive about a third."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-8",
+          "text": [
+            {
+              "text": "NCI I, NCI II and MSKCC: RT improves local control, not survival; brachytherapy did not help low grade."
+            }
+          ]
+        },
+        {
+          "id": "p-st1-summary-9",
+          "text": [
+            {
+              "text": "Surgery alone for small, superficial, low-grade, primary tumours with wide margins."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-st1-care",
+      "stem": [
+        {
+          "text": "A 24-year-old man has a 6 cm firm mass on the dorsum of the foot attached to the extensor tendons. Core biopsy shows a sarcoma with an EWSR1-ATF1 fusion. Which extra staging step is most justified?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "MRI of the whole spine for bone metastases"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Assessment of the regional nodes (examination, imaging and consideration of sentinel node biopsy)"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No staging beyond chest CT because sarcomas do not spread to nodes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Bone scan of the whole skeleton"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Spine MRI is the right add-on for myxoid liposarcoma, which favours bone. This tumour is clear cell sarcoma."
+            }
+          ],
+          "C": [
+            {
+              "text": "True for most sarcomas (2 to 4% node rate), which is why it feels safe, but clear cell sarcoma is one of the exceptions."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone scans have little role in routine STS staging; nothing here points to bone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "EWSR1-ATF1 is the fusion of "
+          },
+          {
+            "text": "clear cell sarcoma",
+            "bold": true
+          },
+          {
+            "text": ", the "
+          },
+          {
+            "text": "C of CARE",
+            "bold": true
+          },
+          {
+            "text": ". Clear cell, cutaneous angiosarcoma, rhabdomyosarcoma and epithelioid sarcoma reach regional nodes far more often than other STS, so nodes need active staging. Some centres use "
+          },
+          {
+            "text": "sentinel node biopsy",
+            "bold": true
+          },
+          {
+            "text": " for these types."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CARE: Clear cell, Angiosarcoma, Rhabdomyosarcoma, Epithelioid."
+            }
+          ],
+          [
+            {
+              "text": "Myxoid liposarcoma: spine and soft tissue, not nodes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong subtype rule."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: clear cell sarcoma spreads to nodes."
+            }
+          ],
+          "C": [
+            {
+              "text": "The general rule, but this is an exception."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a routine STS test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          },
+          {
+            "source": "WHO Classification of Soft Tissue and Bone Tumours, 5th edition (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "natural history"
+      ],
+      "teaches": [
+        "b-st1-spread",
+        "b-st1-path"
+      ],
+      "concepts": [
+        "ro-soft-tissue-sarcoma"
+      ]
+    },
+    {
+      "id": "q-st1-stage",
+      "stem": [
+        {
+          "text": "A 58-year-old woman has a 12 cm, FNCLCC grade 3 undifferentiated pleomorphic sarcoma of the posterior thigh, deep to fascia. Chest CT is clear and there are no enlarged nodes. What is her AJCC 8th edition stage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stage IIIA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stage IIIB"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stage II"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stage IV because it is deep"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "IIIA is a high-grade tumour over 5 and up to 10 cm (T2). At 12 cm she is T3."
+            }
+          ],
+          "C": [
+            {
+              "text": "Stage II is a high-grade tumour of 5 cm or less."
+            }
+          ],
+          "D": [
+            {
+              "text": "Depth was removed from AJCC 8th staging; only nodes or metastases make stage IV."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A 12 cm tumour is "
+          },
+          {
+            "text": "T3",
+            "bold": true
+          },
+          {
+            "text": " (over 10 to 15 cm). Grade 3 with T3 or T4, N0 M0, is "
+          },
+          {
+            "text": "stage IIIB",
+            "bold": true
+          },
+          {
+            "text": ". Depth no longer counts."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "T cut-offs 5, 10, 15 cm."
+            }
+          ],
+          [
+            {
+              "text": "High grade: T1 = II, T2 = IIIA, T3/T4 = IIIB; any N1 = IV."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "T2 with high grade."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "T1 with high grade."
+            }
+          ],
+          "D": [
+            {
+              "text": "Depth is no longer staged."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual 8th edition (2017): soft tissue sarcoma of the trunk and extremities"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-st1-ajcc",
+        "b-st1-ajcc-notes"
+      ]
+    },
+    {
+      "id": "q-st1-unplanned",
+      "stem": [
+        {
+          "text": "A 45-year-old man had a 4 cm 'lipoma' removed from his calf through a transverse incision in a small clinic. Histology shows grade 3 sarcoma reaching the inked margin. MRI now shows postoperative change only. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Observation with MRI every 3 months, since no tumour is visible"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Postoperative RT to the scar alone, 50 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Referral to a sarcoma centre for re-excision of the whole operative bed and scar, with radiation planned by the team"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Amputation below the knee because the bed is contaminated"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A clear MRI feels reassuring, but residual tumour is found in a large share of re-excisions after a whoops procedure; a high-grade tumour with a positive margin should not be watched."
+            }
+          ],
+          "B": [
+            {
+              "text": "RT does help, but 50 Gy to the scar alone neither covers the bed nor deals with residual disease; if RT is the only treatment, the volume is the whole bed and the dose higher."
+            }
+          ],
+          "D": [
+            {
+              "text": "Contamination usually makes the re-excision larger, not an amputation; limb-sparing re-excision is almost always possible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After an "
+          },
+          {
+            "text": "unplanned excision",
+            "bold": true
+          },
+          {
+            "text": " of a high-grade sarcoma with a positive margin, a "
+          },
+          {
+            "text": "sarcoma team re-excises the whole field",
+            "bold": true
+          },
+          {
+            "text": " (scar, tracks and bed). Radiation is given before the re-excision or after it, as the team decides. The transverse incision makes the re-excision wider, which is why biopsy and excision incisions should be longitudinal."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Whoops procedure: re-excise the whole bed, scar and tracks."
+            }
+          ],
+          [
+            {
+              "text": "Biopsy and excision incisions run along the limb."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe: high residual-disease rate."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong volume and dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too radical; limb sparing is the norm."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          },
+          {
+            "source": "ASTRO clinical practice guideline: radiation therapy for soft tissue sarcoma in adults (Salerno, Pract Radiat Oncol 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-st1-unplanned",
+        "b-st1-biopsy"
+      ],
+      "concepts": [
+        "ro-unplanned-excision"
+      ]
+    },
+    {
+      "id": "q-st1-planned",
+      "stem": [
+        {
+          "text": "A 50-year-old woman has a grade 2 leiomyosarcoma of the popliteal fossa that abuts the tibial nerve. The surgeon proposes to peel the tumour off the nerve rather than sacrifice it, after preoperative RT. Histology later shows microscopic tumour at the nerve surface only. What does the evidence say about this margin?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It carries the same high relapse risk as any positive margin, so she needs amputation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It is a planned positive margin, with a low local relapse rate after RT; no further surgery is needed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "She needs a further 30 Gy postoperative boost to 80 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "She should have the nerve resected at a second operation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Positive margins do raise relapse overall, so this feels logical, but planned positive margins on a critical structure behave much better than unplanned ones."
+            }
+          ],
+          "C": [
+            {
+              "text": "A postoperative boost after preoperative RT is not routine, and 80 Gy would be harmful; even when a boost is used it is 16 to 20 Gy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Sacrificing the tibial nerve would undo the point of a function-sparing plan for little gain."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is a "
+          },
+          {
+            "text": "planned positive margin",
+            "bold": true
+          },
+          {
+            "text": ": the team chose to leave microscopic disease on the nerve to keep function, with RT planned. Such margins relapse locally in only about "
+          },
+          {
+            "text": "4%",
+            "bold": true
+          },
+          {
+            "text": " (Gerrand 2001), far below unplanned positive margins (about one in three)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Planned positive on a nerve or vessel after RT: low relapse."
+            }
+          ],
+          [
+            {
+              "text": "Unplanned positive: about one in three."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstates the risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not routine and the dose is wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Loses function for little gain."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gerrand CH et al. J Bone Joint Surg Br 2001;83:1149-55"
+          },
+          {
+            "source": "ASTRO clinical practice guideline: radiation therapy for soft tissue sarcoma in adults (Salerno, Pract Radiat Oncol 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "margins"
+      ],
+      "teaches": [
+        "b-st1-planned",
+        "b-st1-margin"
+      ]
+    },
+    {
+      "id": "q-st1-lowgrade",
+      "stem": [
+        {
+          "text": "In the MSKCC randomised trial of adjuvant brachytherapy after limb-sparing surgery, what happened to low-grade tumours?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Local relapse fell from 30% to 9%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "There was no reduction in local relapse"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Overall survival improved"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wound complications fell"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "These are the high-grade numbers from the same trial, which is why they come to mind."
+            }
+          ],
+          "C": [
+            {
+              "text": "None of the radiation trials improved survival, at any grade."
+            }
+          ],
+          "D": [
+            {
+              "text": "Brachytherapy did not reduce wound problems; early loading of catheters actually raised them."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the "
+          },
+          {
+            "text": "MSKCC trial (Pisters 1996)",
+            "bold": true
+          },
+          {
+            "text": ", brachytherapy cut local relapse in "
+          },
+          {
+            "text": "high-grade",
+            "bold": true
+          },
+          {
+            "text": " tumours (30% to 9%) but "
+          },
+          {
+            "text": "not in low-grade",
+            "bold": true
+          },
+          {
+            "text": " ones (26% vs 36%). The NCI II trial, with external beam, did lower relapse in low-grade tumours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Brachytherapy alone: works for high grade, not low grade."
+            }
+          ],
+          [
+            {
+              "text": "No sarcoma RT trial improved survival."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "High-grade result."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No survival gain."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a result of the trial."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pisters PW et al. J Clin Oncol 1996;14:859-68"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-st1-trials",
+        "b-st1-trials-read"
+      ]
+    },
+    {
+      "id": "q-st1-alone",
+      "stem": [
+        {
+          "text": "Which patient is the best candidate for wide excision without radiation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A 70-year-old with an 11 cm grade 3 UPS of the deep thigh"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A 35-year-old with a 3 cm grade 1 sarcoma inside the subcutaneous fat of the forearm, excisable with a 2 cm margin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 60-year-old with a locally recurrent myxofibrosarcoma of the arm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A 40-year-old with a 6 cm synovial sarcoma next to the sciatic nerve"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Being older can make you want to spare treatment, but a large, deep, high-grade tumour has a high local relapse risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "A recurrent tumour, and an infiltrative subtype, both raise local relapse risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "A deep, mid-sized tumour on a major nerve means a close or positive margin; RT is needed."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Surgery alone suits "
+          },
+          {
+            "text": "small, low-grade, superficial, primary",
+            "bold": true
+          },
+          {
+            "text": " tumours that can be removed with a "
+          },
+          {
+            "text": "wide margin",
+            "bold": true
+          },
+          {
+            "text": " (about 1 cm or more) where a relapse could still be salvaged. The others carry high local risk."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Surgery alone: small, superficial, low grade, primary, wide margin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "High risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Recurrent and infiltrative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Margin will be close at the nerve."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASTRO clinical practice guideline: radiation therapy for soft tissue sarcoma in adults (Salerno, Pract Radiat Oncol 2021)"
+          },
+          {
+            "source": "Baldini EH et al. J Clin Oncol 1999;17:3252-9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "selection"
+      ],
+      "teaches": [
+        "b-st1-alone"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-st1-care",
+      "front": [
+        {
+          "text": "Which STS subtypes spread to nodes (mnemonic)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CARE: clear cell sarcoma, cutaneous angiosarcoma, rhabdomyosarcoma, epithelioid sarcoma."
+        }
+      ],
+      "sourceBlockId": "b-st1-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-mlps-spread",
+      "front": [
+        {
+          "text": "Where does myxoid liposarcoma spread?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Extrapulmonary soft tissue and bone, especially the spine; image with spine or whole-body MRI."
+        }
+      ],
+      "sourceBlockId": "b-st1-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-fnclcc",
+      "front": [
+        {
+          "text": "FNCLCC grade components and totals?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Differentiation 1-3, mitoses 1-3, necrosis 0-2. Total 2-3 = G1, 4-5 = G2, 6-8 = G3."
+        }
+      ],
+      "sourceBlockId": "b-st1-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-fusions",
+      "front": [
+        {
+          "text": "Fusions: synovial sarcoma, myxoid liposarcoma, clear cell sarcoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SS18-SSX t(X;18); FUS-DDIT3 t(12;16); EWSR1-ATF1 t(12;22)."
+        }
+      ],
+      "sourceBlockId": "b-st1-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-pseudo",
+      "front": [
+        {
+          "text": "Why is a shell-out excision inadequate?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour cells lie in the reactive zone of the pseudocapsule and beyond it."
+        }
+      ],
+      "sourceBlockId": "b-st1-local",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-mri",
+      "front": [
+        {
+          "text": "Which MRI sequences define GTV and oedema?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1 with gadolinium for the tumour; T2 or STIR for peritumoral oedema."
+        }
+      ],
+      "sourceBlockId": "b-st1-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-biopsy",
+      "front": [
+        {
+          "text": "Preferred first biopsy for a suspected limb sarcoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Image-guided core needle biopsy, along the line of the future resection."
+        }
+      ],
+      "sourceBlockId": "b-st1-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-ajcc",
+      "front": [
+        {
+          "text": "AJCC 8th T categories for limb and trunk STS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1 5 cm or less; T2 over 5-10; T3 over 10-15; T4 over 15 cm. Depth no longer used."
+        }
+      ],
+      "sourceBlockId": "b-st1-ajcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-n1",
+      "front": [
+        {
+          "text": "Where does N1 sit in AJCC 8th limb STS staging?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stage IV."
+        }
+      ],
+      "sourceBlockId": "b-st1-ajcc-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-lr-factor",
+      "front": [
+        {
+          "text": "Strongest factor for local relapse? For survival?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Margin status for local relapse; grade for survival."
+        }
+      ],
+      "sourceBlockId": "b-st1-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-amp",
+      "front": [
+        {
+          "text": "What share of limb sarcomas now need amputation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 5%."
+        }
+      ],
+      "sourceBlockId": "b-st1-amput",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-planned",
+      "front": [
+        {
+          "text": "Local relapse with a planned positive margin vs unplanned (Gerrand)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 4% vs about one in three."
+        }
+      ],
+      "sourceBlockId": "b-st1-planned",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-residual",
+      "front": [
+        {
+          "text": "Residual tumour at re-excision after an unplanned excision?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Roughly a quarter to over 80% of cases."
+        }
+      ],
+      "sourceBlockId": "b-st1-unplanned",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-nci1",
+      "front": [
+        {
+          "text": "NCI I trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Amputation vs limb sparing + RT: similar survival; limb sparing became standard."
+        }
+      ],
+      "sourceBlockId": "b-st1-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-nci2",
+      "front": [
+        {
+          "text": "NCI II: what did 63 Gy postoperative RT do?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lowered local relapse in high and low grade; no survival change."
+        }
+      ],
+      "sourceBlockId": "b-st1-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-mskcc",
+      "front": [
+        {
+          "text": "MSKCC brachytherapy trial in low-grade tumours?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No reduction in local relapse."
+        }
+      ],
+      "sourceBlockId": "b-st1-trials-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st1-alone",
+      "front": [
+        {
+          "text": "Margin with no relapses after surgery alone (Baldini)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 cm or more."
+        }
+      ],
+      "sourceBlockId": "b-st1-alone",
+      "kind": "manual"
+    }
+  ]
+}

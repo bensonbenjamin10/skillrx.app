@@ -51,6 +51,58 @@
     "q-ai-pig",
     "q-ai-crisis"
   ],
+  "concepts": [
+    {
+      "slug": "adrenal-insufficiency",
+      "name": "Adrenal insufficiency",
+      "definition": [
+        {
+          "text": "Too little cortisol. An 8 am cortisol below about 5 µg/dL (140 nmol/L) with a high ACTH strongly suggests primary disease; the short Synacthen test confirms."
+        }
+      ],
+      "block": "b-ai-tests"
+    },
+    {
+      "slug": "addison-disease",
+      "name": "Addison disease",
+      "definition": [
+        {
+          "text": "Primary adrenal insufficiency. High ACTH gives pigmentation and lost aldosterone gives hyperkalaemia with salt craving; secondary disease spares both. Hyponatraemia occurs in either."
+        }
+      ],
+      "block": "b-ai-pp"
+    },
+    {
+      "slug": "adrenal-crisis",
+      "name": "Adrenal crisis",
+      "definition": [
+        {
+          "text": "Life-threatening cortisol lack. Give hydrocortisone 100 mg IV or IM at once and 0.9% saline 1 L in the first hour, then hydrocortisone 200 mg per 24 hours. Never wait for the cortisol result."
+        }
+      ],
+      "block": "b-ai-crisis-tx"
+    },
+    {
+      "slug": "short-synacthen-test",
+      "name": "Short Synacthen test",
+      "definition": [
+        {
+          "text": "Tetracosactide 250 µg IV or IM, cortisol at 30 or 60 minutes. A peak below about 18 µg/dL (500 nmol/L) on older assays, 14 to 15 µg/dL on newer ones, means adrenal insufficiency."
+        }
+      ],
+      "block": "b-ai-tests"
+    },
+    {
+      "slug": "glucocorticoid-induced-adrenal-insufficiency",
+      "name": "Glucocorticoid-induced adrenal insufficiency",
+      "definition": [
+        {
+          "text": "Any glucocorticoid above physiological dose, even inhaled or topical, can suppress the axis. Courses under 3 to 4 weeks can usually stop without a taper; taper longer ones."
+        }
+      ],
+      "block": "b-ai-gcai"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -184,7 +236,14 @@
             ],
             [
               {
-                "text": "Metastases, adrenoleukodystrophy (young men), congenital adrenal hyperplasia, bilateral adrenalectomy, drugs (ketoconazole, mitotane, etomidate)"
+                "text": "Metastases, adrenoleukodystrophy (young men), "
+              },
+              {
+                "text": "congenital adrenal hyperplasia",
+                "concept": "congenital-adrenal-hyperplasia"
+              },
+              {
+                "text": ", bilateral adrenalectomy, drugs (ketoconazole, mitotane, etomidate)"
               }
             ],
             [
@@ -323,14 +382,16 @@
         },
         {
           "text": "APS-1",
-          "bold": true
+          "bold": true,
+          "concept": "aps-1"
         },
         {
           "text": " (AIRE gene, childhood onset) combines chronic mucocutaneous candidiasis, hypoparathyroidism and adrenal failure. "
         },
         {
           "text": "APS-2",
-          "bold": true
+          "bold": true,
+          "concept": "aps-2"
         },
         {
           "text": ", commoner and adult-onset, joins Addison disease with autoimmune thyroid disease and often type 1 diabetes. Check TSH, glucose and B12 at diagnosis and every year or two."
@@ -396,7 +457,21 @@
           "bold": true
         },
         {
-          "text": " (especially in children), mild hypercalcaemia, eosinophilia and a normocytic anaemia; a raised TSH that falls with steroid replacement is common."
+          "text": " (especially in children), mild "
+        },
+        {
+          "text": "hypercalcaemia",
+          "concept": "hypercalcaemia"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "eosinophilia",
+          "concept": "eosinophilia"
+        },
+        {
+          "text": " and a normocytic anaemia; a raised TSH that falls with steroid replacement is common."
         }
       ]
     },
@@ -426,7 +501,14 @@
       "title": "Where people go wrong: calling it SIADH",
       "content": [
         {
-          "text": "A drowsy older patient has sodium 122 mmol/L, a concentrated urine and no oedema. SIADH is written in the notes and fluid is restricted. Cortisol deficiency gives exactly the same picture, and "
+          "text": "A drowsy older patient has sodium 122 mmol/L, a concentrated urine and no oedema. "
+        },
+        {
+          "text": "SIADH",
+          "concept": "siadh"
+        },
+        {
+          "text": " is written in the notes and fluid is restricted. Cortisol deficiency gives exactly the same picture, and "
         },
         {
           "text": "SIADH cannot be diagnosed until adrenal insufficiency and hypothyroidism are excluded",
@@ -1116,7 +1198,14 @@
       "title": "Where people go wrong: thyroxine first",
       "content": [
         {
-          "text": "A patient with hypopituitarism or APS-2 is found to be hypothyroid and is started on levothyroxine. Days later she collapses. Thyroxine speeds cortisol clearance and raises demand, and can "
+          "text": "A patient with "
+        },
+        {
+          "text": "hypopituitarism",
+          "concept": "hypopituitarism"
+        },
+        {
+          "text": " or APS-2 is found to be hypothyroid and is started on levothyroxine. Days later she collapses. Thyroxine speeds cortisol clearance and raises demand, and can "
         },
         {
           "text": "precipitate adrenal crisis",
@@ -1150,7 +1239,14 @@
           "bold": true
         },
         {
-          "text": ", commonly doubled, for as long as rifampicin is given. The same applies to phenytoin and carbamazepine."
+          "text": ", commonly doubled, for as long as rifampicin is given. The same applies to "
+        },
+        {
+          "text": "phenytoin",
+          "concept": "phenytoin"
+        },
+        {
+          "text": " and carbamazepine."
         }
       ]
     },
@@ -1489,6 +1585,9 @@
       "teaches": [
         "b-ai-pp",
         "b-ai-causes"
+      ],
+      "concepts": [
+        "addison-disease"
       ]
     },
     {
@@ -1855,6 +1954,9 @@
       "teaches": [
         "b-ai-crisis-tx",
         "b-ai-crisis"
+      ],
+      "concepts": [
+        "adrenal-crisis"
       ]
     },
     {
@@ -2214,6 +2316,9 @@
       "teaches": [
         "b-ai-taper",
         "b-ai-gcai"
+      ],
+      "concepts": [
+        "glucocorticoid-induced-adrenal-insufficiency"
       ]
     }
   ],

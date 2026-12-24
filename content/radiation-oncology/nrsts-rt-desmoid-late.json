@@ -1,0 +1,3390 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "nrsts-rt-desmoid-late",
+    "title": "Paediatric NRSTS radiotherapy: indications, preop versus postop dose and volumes, desmoid, infantile fibrosarcoma and late effects",
+    "book": "perez-brady-8e",
+    "chapter": 94,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "NRSTS radiation dose",
+      "Paediatric sarcoma preoperative radiation",
+      "Desmoid tumour radiotherapy",
+      "Desmoid fibromatosis children",
+      "Infantile fibrosarcoma",
+      "Larotrectinib fibrosarcoma",
+      "Desmoplastic small round cell tumour radiotherapy",
+      "Whole lung irradiation synovial sarcoma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6102,
+      "to": 6124
+    },
+    "guidelines": [
+      "COG ARST0332 and ARST1321 radiotherapy guidelines",
+      "EpSSG NRSTS 2005 radiotherapy guidelines",
+      "Desmoid Tumor Working Group global consensus for adult and paediatric patients (Eur J Cancer 2020)",
+      "NCCN Guidelines: Soft Tissue Sarcoma (current version; desmoid tumours)",
+      "COG Long-Term Follow-Up Guidelines version 6 (2023)",
+      "CTCAE version 5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-nr2-indic",
+    "q-nr2-dose"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-infantile-fibrosarcoma",
+      "name": "Infantile fibrosarcoma",
+      "definition": [
+        {
+          "text": "Fast-growing limb mass before age 2, usually with an ETV6::NTRK3 fusion; survival is about 90% or better. Excise if easy and safe, else chemotherapy or larotrectinib. Radiation has almost no role."
+        }
+      ],
+      "block": "b-nr2-ifs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nr2-indic",
+      "level": 1,
+      "text": "Who needs radiation, and before or after surgery",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-intro",
+      "content": [
+        {
+          "text": "In a child the question is not only whether radiation lowers local failure but whether that gain is worth decades of late effects. The ARST0332 and EpSSG risk rules (see \"Paediatric non-rhabdomyosarcoma soft tissue sarcoma: histologies, grading, ARST0332 risk groups and the trials\") were built to answer it: many children with "
+        },
+        {
+          "text": "NRSTS",
+          "concept": "ro-nrsts"
+        },
+        {
+          "text": " get "
+        },
+        {
+          "text": "no radiation at all",
+          "bold": true
+        },
+        {
+          "text": ". This note covers who does, how much, to what volume, and the two tumours where radiation is rarely the right first answer, "
+        },
+        {
+          "text": "desmoid fibromatosis",
+          "concept": "ro-desmoid-tumour"
+        },
+        {
+          "text": " and infantile fibrosarcoma."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr2-indic",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nr2-indic-1",
+          "text": [
+            {
+              "text": "High grade, 5 cm or less, positive margin (R1)",
+              "bold": true
+            },
+            {
+              "text": ": adjuvant radiation, after re-excision has been considered."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-indic-2",
+          "text": [
+            {
+              "text": "High grade, over 5 cm",
+              "bold": true
+            },
+            {
+              "text": ": radiation whatever the margin, with chemotherapy, because local failure is common without it."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-indic-3",
+          "text": [
+            {
+              "text": "Unresectable now, or delayed resection planned",
+              "bold": true
+            },
+            {
+              "text": ": preoperative chemoradiation, then surgery."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-indic-4",
+          "text": [
+            {
+              "text": "Gross residual disease",
+              "bold": true
+            },
+            {
+              "text": " that cannot be re-resected: radiation to a higher dose."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-indic-5",
+          "text": [
+            {
+              "text": "Low grade, completely resected",
+              "bold": true
+            },
+            {
+              "text": ": no radiation unless there is a specific concern."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-indic-6",
+          "text": [
+            {
+              "text": "Metastatic",
+              "bold": true
+            },
+            {
+              "text": ": the primary as for intermediate risk; metastases by number, site and symptoms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-lowgrade",
+      "content": [
+        {
+          "text": "The hard case is a "
+        },
+        {
+          "text": "low-grade tumour with a microscopically positive margin",
+          "bold": true
+        },
+        {
+          "text": ". On ARST0332 such children had no radiation and about "
+        },
+        {
+          "text": "18% recurred locally",
+          "bold": true
+        },
+        {
+          "text": ". Most teams prefer "
+        },
+        {
+          "text": "re-excision",
+          "bold": true
+        },
+        {
+          "text": " to get a clean margin; if that is not possible without harm, "
+        },
+        {
+          "text": "observation with close MRI",
+          "bold": true
+        },
+        {
+          "text": " is reasonable, because a local relapse of a low-grade tumour can usually still be resected, and radiation is kept for a relapse or a site where relapse would be disabling."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nr2-sequence",
+      "caption": "Preoperative versus postoperative radiation in a child",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Preoperative",
+        "Postoperative"
+      ],
+      "rows": [
+        {
+          "id": "r-nr2-sequence-1",
+          "cells": [
+            [
+              {
+                "text": "Dose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 Gy (ARST0332, with chemotherapy) or 50.4 Gy (EpSSG)"
+              }
+            ],
+            [
+              {
+                "text": "54 to 55.8 Gy; 59.4 to 64.8 Gy for gross residual"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-sequence-2",
+          "cells": [
+            [
+              {
+                "text": "Volume",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Smaller: the tumour is in place and much of the treated tissue is removed"
+              }
+            ],
+            [
+              {
+                "text": "Larger: the whole operative bed, scar and drain sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-sequence-3",
+          "cells": [
+            [
+              {
+                "text": "Margins",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Better chance of an R0 resection"
+              }
+            ],
+            [
+              {
+                "text": "Margin already decided"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-sequence-4",
+          "cells": [
+            [
+              {
+                "text": "Wound complications",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 15% with modern technique on ARST0332 (about 35% in older series)"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-sequence-5",
+          "cells": [
+            [
+              {
+                "text": "Late effects",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Less fibrosis; growth plates easier to spare"
+              }
+            ],
+            [
+              {
+                "text": "More fibrosis, oedema and growth disturbance"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nr2-pearl",
+      "content": [
+        {
+          "text": "When surgery and radiation are both planned, give the radiation first.",
+          "bold": true
+        },
+        {
+          "text": " The case is even stronger in children than in adults: a lower dose to a smaller volume protects growth plates and soft tissue that still have decades to grow, and modern wound complication rates (under 15% on ARST0332) are far below the 35% of the adult "
+        },
+        {
+          "text": "NCIC SR2",
+          "concept": "ro-ncic-sr2"
+        },
+        {
+          "text": " trial. For the adult evidence see \"Soft tissue sarcoma: preoperative versus postoperative radiation, dose, hypofractionation and myxoid liposarcoma\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-indic",
+      "questionId": "q-nr2-indic"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-lowgrade",
+      "questionId": "q-nr2-lowgrade"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr2-dose",
+      "level": 1,
+      "text": "Dose and target volumes",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-nr2-dose",
+      "caption": "Radiation dose for childhood NRSTS by sequence and margin (1.8 Gy per fraction; ARST0332 pattern)",
+      "rowHeaders": true,
+      "columns": [
+        "Margin after surgery",
+        "Preoperative course",
+        "Postoperative course"
+      ],
+      "rows": [
+        {
+          "id": "r-nr2-dose-1",
+          "cells": [
+            [
+              {
+                "text": "R0",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 Gy with concurrent chemotherapy (up to 50.4 Gy without); no boost"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy plus 9 to 10.8 Gy boost: 54 to 55.8 Gy (when RT is indicated)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-dose-2",
+          "cells": [
+            [
+              {
+                "text": "R1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 Gy; ARST0332 added a 10.8 Gy boost and ARST1321 made a 16.2 Gy boost optional, but the evidence does not support a routine boost (see below)"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy plus 9 to 10.8 Gy: 54 to 55.8 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-dose-3",
+          "cells": [
+            [
+              {
+                "text": "R2 or unresected",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 Gy plus a 14.4 to 19.8 Gy boost to gross disease: 59.4 to 64.8 Gy"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy plus 14.4 to 19.8 Gy: 59.4 to 64.8 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-dose-4",
+          "cells": [
+            [
+              {
+                "text": "EpSSG NRSTS 2005",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy"
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy (R0, over 5 cm, grade 2); 54 Gy (R1); up to 59.4 Gy gross"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-nr2-mn",
+      "mnemonic": "45 before, 55.8 after, 64.8 for what is left",
+      "expansion": [
+        {
+          "text": "45 Gy",
+          "bold": true
+        },
+        {
+          "text": " before surgery with chemotherapy; "
+        },
+        {
+          "text": "55.8 Gy",
+          "bold": true
+        },
+        {
+          "text": " after surgery for a resected bed; "
+        },
+        {
+          "text": "64.8 Gy",
+          "bold": true
+        },
+        {
+          "text": " for gross residual or unresected disease. Every number is a multiple of 1.8 Gy: 25, 31 and 36 fractions."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr2-vol",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nr2-vol-1",
+          "text": [
+            {
+              "text": "GTV",
+              "bold": true
+            },
+            {
+              "text": ": the tumour on pre-treatment MRI or CT (T1 contrast, with T2 for oedema), plus involved nodes."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-vol-2",
+          "text": [
+            {
+              "text": "CTV in a growing child",
+              "bold": true
+            },
+            {
+              "text": ": GTV plus "
+            },
+            {
+              "text": "at least 1.5 cm",
+              "bold": true
+            },
+            {
+              "text": ", covering likely microscopic spread and involved nodal regions, cut back at bone, fascia and other barriers the tumour has not crossed."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-vol-3",
+          "text": [
+            {
+              "text": "CTV in a skeletally mature patient (over 18) with a limb tumour",
+              "bold": true
+            },
+            {
+              "text": ": intermediate or high grade and 5 cm or more, "
+            },
+            {
+              "text": "3 cm along the limb and 1.5 cm radially",
+              "bold": true
+            },
+            {
+              "text": "; other tumours, "
+            },
+            {
+              "text": "2 cm and 1 cm",
+              "bold": true
+            },
+            {
+              "text": ". This borrows the "
+            },
+            {
+              "text": "RTOG 0630",
+              "concept": "ro-rtog-0630"
+            },
+            {
+              "text": " margins, though RTOG 0630 used an 8 cm size cut (see \"Soft tissue sarcoma: target volumes (RTOG 0630), planning, toxicity, brachytherapy and other roles\")."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-vol-4",
+          "text": [
+            {
+              "text": "PTV",
+              "bold": true
+            },
+            {
+              "text": ": CTV plus about "
+            },
+            {
+              "text": "5 mm",
+              "bold": true
+            },
+            {
+              "text": ", set by immobilisation and image guidance. Proton plans use beam-specific margins for range and setup uncertainty."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-vol-5",
+          "text": [
+            {
+              "text": "Prescription",
+              "bold": true
+            },
+            {
+              "text": ": at least "
+            },
+            {
+              "text": "95% of the dose to 100% of the PTV",
+              "bold": true
+            },
+            {
+              "text": ", and no more than "
+            },
+            {
+              "text": "10% of the PTV above 110%",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-postvol",
+      "content": [
+        {
+          "text": "Postoperative volumes",
+          "bold": true
+        },
+        {
+          "text": " start from where the tumour was. CTV1 is built on the "
+        },
+        {
+          "text": "pre-operative tumour extent",
+          "bold": true
+        },
+        {
+          "text": ", but where the tumour only pushed into a cavity (lung, bowel) that has since returned to its normal place, that part is left out. The "
+        },
+        {
+          "text": "boost (CTV2)",
+          "bold": true
+        },
+        {
+          "text": " covers any gross residual disease and the "
+        },
+        {
+          "text": "tumour bed as shown by the operative note, the pathology report and surgical clips",
+          "bold": true
+        },
+        {
+          "text": ". Ask the surgeon to place clips at the margins of the bed; they turn a guess into a contour."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nr2-boost",
+      "title": "Where people go wrong: boosting a positive margin after preoperative radiation",
+      "content": [
+        {
+          "text": "ARST0332 gave a "
+        },
+        {
+          "text": "10.8 Gy postoperative boost",
+          "bold": true
+        },
+        {
+          "text": " after preoperative RT for an R1 margin. Yet many of those local recurrences arose "
+        },
+        {
+          "text": "inside the 100% isodose",
+          "bold": true
+        },
+        {
+          "text": ", so the boost did not buy control. ARST1321 already "
+        },
+        {
+          "text": "made the microscopic-margin boost optional",
+          "bold": true
+        },
+        {
+          "text": " (16.2 Gy, while a 21.6 Gy boost or re-resection stayed mandatory for gross residual disease). Adult data agree: a postoperative boost after preoperative RT and a positive margin did not lower local recurrence, and the 2026 ESTRO guideline advises against a routine boost (see \"Soft tissue sarcoma: preoperative versus postoperative radiation, dose, hypofractionation and myxoid liposarcoma\"). Keep a boost for gross residual disease or a margin the whole team is worried about."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-dose",
+      "questionId": "q-nr2-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-ctv",
+      "questionId": "q-nr2-ctv"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-boost",
+      "questionId": "q-nr2-boost"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr2-tech",
+      "level": 1,
+      "text": "Technique, organs at risk, sites and metastases",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-tech",
+      "content": [
+        {
+          "text": "3D conformal RT, IMRT and protons are all used. A secondary dosimetric analysis of ARST0332 found that "
+        },
+        {
+          "text": "IMRT improved CTV coverage and lowered the skin and nearby joint volume receiving 45 Gy",
+          "bold": true
+        },
+        {
+          "text": " compared with 3D plans. "
+        },
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " cut the "
+        },
+        {
+          "text": "integral dose",
+          "concept": "ro-integral-dose"
+        },
+        {
+          "text": ", which matters for second cancers and growth in young children, but the gain depends on site: for many limb tumours a good photon plan is as good, while head and neck, paraspinal, pelvic and retroperitoneal tumours often gain most. Daily image guidance supports the 5 mm PTV."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nr2-oar",
+      "caption": "Organ limits used on paediatric NRSTS protocols (1.8 Gy fractions; check the protocol you treat on)",
+      "rowHeaders": true,
+      "columns": [
+        "Region",
+        "Organ: limit",
+        "What you protect"
+      ],
+      "rows": [
+        {
+          "id": "r-nr2-oar-1",
+          "cells": [
+            [
+              {
+                "text": "Head and neck",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Optic chiasm and nerves: 54 Gy; lens: 6 Gy; whole eye: 45 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Vision, cataract"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-oar-2",
+          "cells": [
+            [
+              {
+                "text": "Spine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Spinal cord: 50.4 Gy to any volume"
+              }
+            ],
+            [
+              {
+                "text": "Myelopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-oar-3",
+          "cells": [
+            [
+              {
+                "text": "Chest",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Whole heart: 30 Gy; half the oesophagus: 40 Gy; lung low-dose volume kept small"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac disease, stricture, fibrosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-oar-4",
+          "cells": [
+            [
+              {
+                "text": "Abdomen",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Both kidneys whole: 14.4 Gy (half of both: 24 Gy); whole liver: 23.4 Gy (half: 30 Gy); three-quarters of small bowel: 45 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Nephropathy, liver injury, obstruction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-oar-5",
+          "cells": [
+            [
+              {
+                "text": "Pelvis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Whole bladder and whole rectum: 45 Gy; ovaries and testes as low as achievable"
+              }
+            ],
+            [
+              {
+                "text": "Bladder and bowel function, fertility"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr2-sites",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nr2-sites-1",
+          "text": [
+            {
+              "text": "Limb",
+              "bold": true
+            },
+            {
+              "text": ": keep a "
+            },
+            {
+              "text": "1 to 2 cm strip",
+              "bold": true
+            },
+            {
+              "text": " of skin and soft tissue out of the high dose to prevent lymphoedema. If the tumour does not cross the joint, a smaller margin toward it can keep the "
+            },
+            {
+              "text": "growth plate",
+              "bold": true
+            },
+            {
+              "text": " out: the knee, shoulder and wrist physes contribute most growth."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-sites-2",
+          "text": [
+            {
+              "text": "Head and neck",
+              "bold": true
+            },
+            {
+              "text": ": often unresectable because of nearby structures. Limit dose to brain, cochlea, chiasm, optic nerves, eye and lacrimal gland, using IMRT or protons."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-sites-3",
+          "text": [
+            {
+              "text": "Chest wall and inside the chest",
+              "bold": true
+            },
+            {
+              "text": ": the GTV is the pre-treatment tumour "
+            },
+            {
+              "text": "minus the part that bulged into lung and has fallen back",
+              "bold": true
+            },
+            {
+              "text": " after surgery or chemotherapy. Include every area of pleural involvement."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-sites-4",
+          "text": [
+            {
+              "text": "Abdomen and retroperitoneum",
+              "bold": true
+            },
+            {
+              "text": ": the same rule for tumour that displaced bowel. Include all peritoneal or mesenteric involvement. Whole-abdomen RT is not used for diffuse peritoneal disease or ascites, with one exception."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-dsrct",
+      "content": [
+        {
+          "text": "The exception is "
+        },
+        {
+          "text": "desmoplastic small round cell tumour",
+          "bold": true,
+          "concept": "ro-desmoplastic-small-round-cell-tumour"
+        },
+        {
+          "text": ". After intensive chemotherapy and debulking surgery, Memorial Sloan Kettering adds "
+        },
+        {
+          "text": "whole abdominopelvic RT of 30 Gy in 20 fractions of 1.5 Gy",
+          "bold": true
+        },
+        {
+          "text": " (Goodman, IJROBP 2002), now usually by IMRT or VMAT, sometimes with a simultaneous boost to residual disease. Toxicity is substantial: in the first series most patients had grade 4 thrombocytopenia and a third later developed small-bowel obstruction. Outcomes remain poor (3-year relapse-free survival about 19%), so it is given within an expert team. For other NRSTS, peritoneal spread, malignant effusions and tumour spill are not treated with large-field radiation."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nr2-wap-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "99cbe54db74dabb162ddd514369eb55b2677f23c2761aada12cc46f0dc8185d9",
+        "width": 778,
+        "height": 465
+      },
+      "alt": "Four CT views of a child's abdomen and pelvis with a colour dose wash. On the left the whole peritoneal cavity from the dome of the diaphragm to the pelvic floor is coloured; on the right only the pelvis. Beside them a dose-volume graph shows curves for lung, left and right kidney and liver up to 30 Gy.",
+      "caption": "What a whole abdominopelvic field looks like: a VMAT plan of 30 Gy in 20 fractions to the entire peritoneal cavity (left pair), then a pelvic boost (right pair). The graph shows why kidneys and liver set the limit. This child had peritoneal rhabdomyosarcoma; desmoplastic small round cell tumour is treated with the same schedule.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Whole abdominopelvic IMRT plan, 30 Gy in 20 fractions, with dose-volume histogram (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6631617/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan and graph: Radiat Oncol 2019;14:127, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-mets",
+      "content": [
+        {
+          "text": "Metastases.",
+          "bold": true
+        },
+        {
+          "text": " Radiation for metastatic disease depends on number, site, symptoms and whether the lesions can be removed. For "
+        },
+        {
+          "text": "oligometastases",
+          "bold": true
+        },
+        {
+          "text": ", dose-escalated conformal treatment such as "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " can give durable local control. "
+        },
+        {
+          "text": "Whole-lung RT is not routine",
+          "bold": true
+        },
+        {
+          "text": " in NRSTS, unlike "
+        },
+        {
+          "text": "Ewing sarcoma",
+          "concept": "ro-ewing-sarcoma"
+        },
+        {
+          "text": ". The exception studied is "
+        },
+        {
+          "text": "synovial sarcoma",
+          "bold": true
+        },
+        {
+          "text": ": in a Memorial Sloan Kettering series of 14 patients, nearly all with gross lung disease, whole-lung IMRT of "
+        },
+        {
+          "text": "15 Gy in 10 fractions",
+          "bold": true
+        },
+        {
+          "text": " was well tolerated but "
+        },
+        {
+          "text": "pulmonary failure-free survival was only about 14% at 18 months",
+          "bold": true
+        },
+        {
+          "text": "; two of three who also had an SBRT boost (25 to 30 Gy in 5 fractions) to gross nodules held local control. Palliative RT for painful or bleeding metastases is always worth considering."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-site",
+      "questionId": "q-nr2-site"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-wli",
+      "questionId": "q-nr2-wli"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr2-special",
+      "level": 1,
+      "text": "Desmoid fibromatosis and infantile fibrosarcoma: when radiation is not the answer",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-desmoid",
+      "content": [
+        {
+          "text": "Desmoid fibromatosis",
+          "bold": true
+        },
+        {
+          "text": " is a clonal fibroblastic tumour driven by "
+        },
+        {
+          "text": "CTNNB1 (beta-catenin)",
+          "bold": true
+        },
+        {
+          "text": " mutations, or by "
+        },
+        {
+          "text": "APC",
+          "bold": true
+        },
+        {
+          "text": " in familial adenomatous polyposis, where it favours the abdominal wall and mesentery, often after surgery. It "
+        },
+        {
+          "text": "never metastasises",
+          "bold": true
+        },
+        {
+          "text": " but can infiltrate and destroy locally. Its course is unpredictable: a large share "
+        },
+        {
+          "text": "stabilise or shrink without treatment",
+          "bold": true
+        },
+        {
+          "text": ", some grow, and the S45F mutation predicts a higher relapse rate after surgery."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr2-desmoid-mgmt",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nr2-desmoid-mgmt-1",
+          "text": [
+            {
+              "text": "First, active surveillance",
+              "bold": true
+            },
+            {
+              "text": " (Desmoid Tumor Working Group consensus 2020, for adults and children): MRI within 1 to 2 months, then every 3 to 6 months. The 8e chapter agrees."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-desmoid-mgmt-2",
+          "text": [
+            {
+              "text": "Treat only persistent progression on more than one scan, symptoms, or a threat to function or organ.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-desmoid-mgmt-3",
+          "text": [
+            {
+              "text": "First treatment in a child is usually systemic",
+              "bold": true
+            },
+            {
+              "text": ": low-dose weekly "
+            },
+            {
+              "text": "methotrexate with vinblastine or vinorelbine",
+              "bold": true
+            },
+            {
+              "text": ". Other options: "
+            },
+            {
+              "text": "sorafenib",
+              "bold": true
+            },
+            {
+              "text": " (Gounder, NEJM 2018) and the gamma-secretase inhibitor "
+            },
+            {
+              "text": "nirogacestat",
+              "bold": true
+            },
+            {
+              "text": " (DeFi, Gounder NEJM 2023; FDA approval for adults 2023, paediatric studies under way)."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-desmoid-mgmt-4",
+          "text": [
+            {
+              "text": "Surgery",
+              "bold": true
+            },
+            {
+              "text": " is no longer first line for most sites: relapse after resection is common and an R1 margin is accepted. The 8e text reserves surgery for failed observation; current guidance puts systemic therapy ahead of it for most progressing tumours."
+            }
+          ]
+        },
+        {
+          "id": "i-nr2-desmoid-mgmt-5",
+          "text": [
+            {
+              "text": "Radiation",
+              "bold": true
+            },
+            {
+              "text": " is rarely used in children, because of growth disturbance and second cancers. Keep it for a "
+            },
+            {
+              "text": "progressive, symptomatic tumour that cannot be removed safely and has failed systemic therapy",
+              "bold": true
+            },
+            {
+              "text": ", mostly in older adolescents: "
+            },
+            {
+              "text": "50 to 56 Gy in 1.8 to 2 Gy fractions",
+              "bold": true
+            },
+            {
+              "text": " (EORTC 62991: 56 Gy gave about 82% local control at 3 years)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nr2-desmoid-trap",
+      "title": "Where people go wrong: chasing a slow desmoid response",
+      "content": [
+        {
+          "text": "A desmoid can "
+        },
+        {
+          "text": "take a year or more to shrink after radiation",
+          "bold": true
+        },
+        {
+          "text": ", and many never shrink but stop growing. Persistent mass or T2 signal on an early MRI is "
+        },
+        {
+          "text": "not failure",
+          "bold": true
+        },
+        {
+          "text": ". Judge response by symptoms and growth over time, and never re-irradiate or add surgery for a stable residual."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-ifs",
+      "content": [
+        {
+          "text": "Infantile fibrosarcoma",
+          "bold": true
+        },
+        {
+          "text": " appears before age 2, often at birth, usually on a limb, as a fast-growing, sometimes ulcerated mass. Most carry "
+        },
+        {
+          "text": "ETV6::NTRK3, t(12;15)(p13;q25)",
+          "bold": true
+        },
+        {
+          "text": "; unlike adult-type fibrosarcoma, which arises after about age 10 without this fusion, it rarely metastasises and "
+        },
+        {
+          "text": "survival is about 90% or better",
+          "bold": true
+        },
+        {
+          "text": ". Treatment aims for cure without a mutilating operation: excise if it is easy and safe; if not, give "
+        },
+        {
+          "text": "chemotherapy (vincristine with actinomycin D, as in EpSSG)",
+          "bold": true
+        },
+        {
+          "text": ", or increasingly a "
+        },
+        {
+          "text": "TRK inhibitor",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Larotrectinib",
+          "bold": true
+        },
+        {
+          "text": " gave responses in nearly all infants with NTRK-fusion fibrosarcoma in early trials, often enough to allow a conservative resection or none. "
+        },
+        {
+          "text": "Radiation has essentially no role in an infant",
+          "bold": true
+        },
+        {
+          "text": " with this tumour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nr2-targets",
+      "caption": "Childhood NRSTS with a matched drug: radiation becomes a later choice",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Target",
+        "Drug"
+      ],
+      "rows": [
+        {
+          "id": "r-nr2-targets-1",
+          "cells": [
+            [
+              {
+                "text": "Infantile fibrosarcoma; NTRK-rearranged spindle cell tumour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "NTRK fusion"
+              }
+            ],
+            [
+              {
+                "text": "Larotrectinib, entrectinib"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-2",
+          "cells": [
+            [
+              {
+                "text": "Dermatofibrosarcoma protuberans",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "COL1A1::PDGFB"
+              }
+            ],
+            [
+              {
+                "text": "Imatinib"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-3",
+          "cells": [
+            [
+              {
+                "text": "Inflammatory myofibroblastic tumour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ALK fusion"
+              }
+            ],
+            [
+              {
+                "text": "Crizotinib and other ALK inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-4",
+          "cells": [
+            [
+              {
+                "text": "Desmoid fibromatosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wnt and Notch pathway"
+              }
+            ],
+            [
+              {
+                "text": "Methotrexate-vinca, sorafenib, nirogacestat"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-5",
+          "cells": [
+            [
+              {
+                "text": "Epithelioid sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "SMARCB1 loss (EZH2 dependence)"
+              }
+            ],
+            [
+              {
+                "text": "Tazemetostat (adolescents and adults)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-6",
+          "cells": [
+            [
+              {
+                "text": "Alveolar soft part sarcoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "TFE3 fusion; immunogenic"
+              }
+            ],
+            [
+              {
+                "text": "Atezolizumab and other checkpoint inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-targets-7",
+          "cells": [
+            [
+              {
+                "text": "Kaposiform haemangioendothelioma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "mTOR pathway"
+              }
+            ],
+            [
+              {
+                "text": "Sirolimus"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-desmoid",
+      "questionId": "q-nr2-desmoid"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-ifs",
+      "questionId": "q-nr2-ifs"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr2-late",
+      "level": 1,
+      "text": "Late effects, follow-up and survivorship",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nr2-late",
+      "caption": "Late effects after childhood NRSTS treatment and how to look for them (COG Long-Term Follow-Up Guidelines)",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Late effects",
+        "Surveillance"
+      ],
+      "rows": [
+        {
+          "id": "r-nr2-late-1",
+          "cells": [
+            [
+              {
+                "text": "Limb RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fibrosis, short or deformed limb, oedema, nerve injury, fracture"
+              }
+            ],
+            [
+              {
+                "text": "Growth and leg length checks; physiotherapy; imaging for pain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-late-2",
+          "cells": [
+            [
+              {
+                "text": "Chest or trunk RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lung fibrosis, breast and chest wall hypoplasia, scoliosis, heart disease"
+              }
+            ],
+            [
+              {
+                "text": "Lung function; early breast screening after radiation to the breast at any dose (COG v6)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-late-3",
+          "cells": [
+            [
+              {
+                "text": "Abdominal or pelvic RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Kidney damage, bowel stricture, ovarian or testicular failure"
+              }
+            ],
+            [
+              {
+                "text": "Blood pressure, renal function, puberty and hormone levels"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-late-4",
+          "cells": [
+            [
+              {
+                "text": "Any RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Second cancer in the field, years later; higher with Li-Fraumeni or NF1"
+              }
+            ],
+            [
+              {
+                "text": "Examine the field at every visit; low threshold to image a new mass"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-late-5",
+          "cells": [
+            [
+              {
+                "text": "Doxorubicin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dose-related cardiomyopathy, worse with heart in the RT field"
+              }
+            ],
+            [
+              {
+                "text": "Echocardiogram at intervals set by cumulative dose and chest RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nr2-late-6",
+          "cells": [
+            [
+              {
+                "text": "Ifosfamide",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Proximal tubulopathy (Fanconi-type), low phosphate and rickets, reduced GFR, bladder fibrosis, gonadal failure"
+              }
+            ],
+            [
+              {
+                "text": "Electrolytes, phosphate and urine; growth; fertility review"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-dox",
+      "content": [
+        {
+          "text": "Both trials "
+        },
+        {
+          "text": "capped cumulative doxorubicin at 375 mg/m²",
+          "bold": true
+        },
+        {
+          "text": ", because cardiomyopathy rises steeply at higher doses, classically above about 500 mg/m². There is no safe dose, so every survivor who had an anthracycline stays on cardiac screening for life. Before alkylating chemotherapy, offer "
+        },
+        {
+          "text": "sperm banking",
+          "bold": true
+        },
+        {
+          "text": " to pubertal boys and discuss "
+        },
+        {
+          "text": "ovarian tissue cryopreservation",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "ovarian transposition",
+          "concept": "ro-ovarian-transposition"
+        },
+        {
+          "text": " for girls facing pelvic radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr2-follow",
+      "content": [
+        {
+          "text": "Disease follow-up is MRI of the primary and chest imaging every few months for the first years, when most relapses happen, then longer intervals. Survivorship care is broader than scans: "
+        },
+        {
+          "text": "physiotherapy, occupational therapy, nutrition and psychosocial support",
+          "bold": true
+        },
+        {
+          "text": " reduce pain, disability, lost schooling, money problems, anxiety and depression. Grade toxicity with CTCAE v5. For the late effects shared with rhabdomyosarcoma, see \"Rhabdomyosarcoma by site: orbit, parameningeal, bladder-prostate brachytherapy, other sites and late effects\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nr2-india",
+      "content": [
+        {
+          "text": "In India, a child with NRSTS who needs radiation often needs "
+        },
+        {
+          "text": "daily anaesthesia",
+          "bold": true
+        },
+        {
+          "text": ", so book the slot when chemotherapy starts. "
+        },
+        {
+          "text": "Paediatric proton therapy",
+          "bold": true
+        },
+        {
+          "text": " is available at the Apollo Proton Cancer Centre, Chennai and at Tata Memorial's ACTREC proton centre, Navi Mumbai, which suits young children with head and neck, paraspinal or pelvic tumours. "
+        },
+        {
+          "text": "TRK inhibitors and nirogacestat are costly",
+          "bold": true
+        },
+        {
+          "text": "; methotrexate-vinblastine for desmoid and vincristine-actinomycin D for infantile fibrosarcoma are inexpensive, effective first steps. Patient-assistance programmes can sometimes provide targeted drugs. Give every family a "
+        },
+        {
+          "text": "written treatment summary",
+          "bold": true
+        },
+        {
+          "text": " (doses, fields, cumulative doxorubicin and ifosfamide) to carry to future doctors."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre Evidence Based Management Guidelines (paediatric solid tumours)",
+        "Apollo Proton Cancer Centre, Chennai",
+        "Tata Memorial Centre proton therapy facility, ACTREC"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr2-late",
+      "questionId": "q-nr2-late"
+    },
+    {
+      "type": "summary",
+      "id": "b-nr2-summary",
+      "points": [
+        {
+          "id": "p-nr2-summary-1",
+          "text": [
+            {
+              "text": "Adjuvant RT: high grade 5 cm or less with R1, or high grade over 5 cm whatever the margin. Low grade: no RT; for R1, re-excise or watch."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-2",
+          "text": [
+            {
+              "text": "Preoperative RT is preferred when surgery is delayed or the tumour is unresectable: smaller volume, better margins, wound complications under 15%."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-3",
+          "text": [
+            {
+              "text": "COG doses: 45 Gy preop; 54 to 55.8 Gy postop; 59.4 to 64.8 Gy for gross disease. EpSSG: 50.4 Gy preop, 50.4 to 59.4 Gy overall."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-4",
+          "text": [
+            {
+              "text": "No routine boost for R1 after preoperative RT (ARST0332 in-field failures; optional on ARST1321; adult data). Gross residual: always boost."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-5",
+          "text": [
+            {
+              "text": "CTV in a growing child: GTV plus 1.5 cm; skeletally mature limb, high grade 5 cm or more: 3 cm and 1.5 cm; PTV about 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-6",
+          "text": [
+            {
+              "text": "Spare a limb strip and growth plates; leave out displaced tissue that has fallen back, but keep pleural or peritoneal involvement."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-7",
+          "text": [
+            {
+              "text": "Whole abdominopelvic RT only for DSRCT; whole-lung RT not routine (synovial sarcoma series: poor lung control); SBRT for oligometastases."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-8",
+          "text": [
+            {
+              "text": "Desmoid: watch, then methotrexate-vinca or newer drugs; RT 50 to 56 Gy only when all else fails."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-9",
+          "text": [
+            {
+              "text": "Infantile fibrosarcoma: chemotherapy or larotrectinib, conservative surgery, no RT."
+            }
+          ]
+        },
+        {
+          "id": "p-nr2-summary-10",
+          "text": [
+            {
+              "text": "Late effects: growth, fibrosis, fracture, second cancers; doxorubicin capped at 375 mg/m²; ifosfamide tubulopathy; lifelong COG LTFU care."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nr2-indic",
+      "stem": [
+        {
+          "text": "A 13-year-old has a 7 cm POG grade 3 undifferentiated sarcoma of the thigh resected with a 1 cm margin all round (R0). Staging is negative. What local treatment follows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "None: the margin is wide"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Postoperative radiation 55.8 Gy, with ifosfamide-doxorubicin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Postoperative radiation 64.8 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Brachytherapy to the bed alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A 1 cm margin is generous by paediatric standards, so radiation seems unnecessary."
+            }
+          ],
+          "C": [
+            {
+              "text": "A big high-grade tumour makes the top dose feel safer, but 64.8 Gy is for gross residual."
+            }
+          ],
+          "D": [
+            {
+              "text": "Brachytherapy is used in adult sarcoma, but it is not the paediatric trial standard for this case."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "high-grade tumour over 5 cm",
+            "bold": true
+          },
+          {
+            "text": " is intermediate risk on ARST0332 and gets "
+          },
+          {
+            "text": "radiation whatever the margin",
+            "bold": true
+          },
+          {
+            "text": ": postoperatively "
+          },
+          {
+            "text": "45 Gy plus a 10.8 Gy boost to 55.8 Gy",
+            "bold": true
+          },
+          {
+            "text": ", given with ifosfamide-doxorubicin for distant risk."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "High grade over 5 cm: radiation regardless of margin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Local failure risk too high."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Dose for gross residual."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the trial standard."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Spunt SL et al. Lancet Oncol 2020;21(1):145-161 (ARST0332)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "indications"
+      ],
+      "teaches": [
+        "b-nr2-indic"
+      ]
+    },
+    {
+      "id": "q-nr2-lowgrade",
+      "stem": [
+        {
+          "text": "A 10-year-old has a 6 cm low-grade fibromyxoid sarcoma of the back excised with a microscopically positive margin. Re-excision is feasible without loss of function. What do you recommend?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Re-excision to a negative margin, without radiation if clear"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Postoperative radiation 55.8 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Ifosfamide-doxorubicin and radiation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Observation is never acceptable after R1"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A positive margin feels like it always needs radiation, as it would for a high-grade tumour."
+            }
+          ],
+          "C": [
+            {
+              "text": "Size over 5 cm triggers chemotherapy on ARST0332, but only for high grade."
+            }
+          ],
+          "D": [
+            {
+              "text": "R1 sounds unacceptable, yet ARST0332 observed low-grade R1 tumours and most did not recur."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Low-grade tumours are "
+          },
+          {
+            "text": "low risk at any size",
+            "bold": true
+          },
+          {
+            "text": ". Without radiation about 18% of low-grade R1 tumours recurred on ARST0332, so the best fix here is a "
+          },
+          {
+            "text": "safe re-excision",
+            "bold": true
+          },
+          {
+            "text": "; radiation is kept for a relapse or when no further surgery is possible and relapse would be harmful."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low grade, R1: re-excise or watch, not irradiate."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not routine for low grade."
+            }
+          ],
+          "C": [
+            {
+              "text": "Over-treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "Observation is an option."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          },
+          {
+            "source": "Spunt SL et al. Lancet Oncol 2020;21(1):145-161 (ARST0332)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "low grade",
+        "margins"
+      ],
+      "teaches": [
+        "b-nr2-lowgrade"
+      ]
+    },
+    {
+      "id": "q-nr2-dose",
+      "stem": [
+        {
+          "text": "A 15-year-old with a 10 cm high-grade sarcoma of the pelvis received 45 Gy preoperative chemoradiation. At surgery 2 cm of tumour had to be left on the sacral plexus (R2), marked with clips. What postoperative boost is standard?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "None: 45 Gy is complete"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10.8 Gy to the bed (total 55.8 Gy)"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "14.4 to 19.8 Gy to the residual disease (total 59.4 to 64.8 Gy)"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "21 Gy to the whole pelvis"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The microscopic-margin boost has fallen out of favour, which can be misremembered as dropping every boost."
+            }
+          ],
+          "B": [
+            {
+              "text": "10.8 Gy is the old R1 boost, the number most often seen on ARST0332 charts."
+            }
+          ],
+          "D": [
+            {
+              "text": "Large pelvic fields are familiar from other cancers, but the boost goes to the residual, not the pelvis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Gross residual after preoperative RT gets a "
+          },
+          {
+            "text": "boost of 14.4 to 19.8 Gy",
+            "bold": true
+          },
+          {
+            "text": " to the residual disease and clips, for a "
+          },
+          {
+            "text": "total of 59.4 to 64.8 Gy",
+            "bold": true
+          },
+          {
+            "text": ", within bowel and plexus limits. Both COG trials made a gross-residual boost mandatory (19.8 Gy on ARST0332, 21.6 Gy on ARST1321)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "R2: boost to 59.4 to 64.8 Gy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Leaves gross disease underdosed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Old R1 boost."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong volume and dose."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          },
+          {
+            "source": "Weiss AR et al. Lancet Oncol 2020;21(8):1110-1122 (ARST1321)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "boost"
+      ],
+      "teaches": [
+        "b-nr2-dose",
+        "b-nr2-mn"
+      ]
+    },
+    {
+      "id": "q-nr2-ctv",
+      "stem": [
+        {
+          "text": "A 9-year-old is to have preoperative RT for a 7 cm high-grade sarcoma of the thigh. What is the minimum CTV margin around the GTV on the paediatric protocol?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 mm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1.5 cm, edited at anatomical barriers"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 cm along the limb and 1.5 cm radially"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5 cm along the limb"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "5 mm is the PTV margin, so it is a familiar number to see in a plan."
+            }
+          ],
+          "C": [
+            {
+              "text": "3 cm and 1.5 cm is right for a skeletally mature patient over 18 with a large high-grade limb tumour, not a 9-year-old."
+            }
+          ],
+          "D": [
+            {
+              "text": "5 cm margins come from older adult postoperative fields."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For a growing child the CTV is "
+          },
+          {
+            "text": "GTV plus at least 1.5 cm",
+            "bold": true
+          },
+          {
+            "text": ", edited at bone and fascia and widened where spread is likely. The larger RTOG 0630-style margins are kept for "
+          },
+          {
+            "text": "skeletally mature",
+            "bold": true
+          },
+          {
+            "text": " patients, so that a growth plate and normal tissue can be spared in a young child."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Child: 1.5 cm; adult limb, high grade 5 cm or more: 3 and 1.5 cm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "PTV, not CTV."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "For skeletally mature patients."
+            }
+          ],
+          "D": [
+            {
+              "text": "Outdated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          },
+          {
+            "source": "Spunt SL et al. Lancet Oncol 2020;21(1):145-161 (ARST0332)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CTV"
+      ],
+      "teaches": [
+        "b-nr2-vol"
+      ]
+    },
+    {
+      "id": "q-nr2-boost",
+      "stem": [
+        {
+          "text": "After preoperative 45 Gy and resection, a 17-year-old's forearm synovial sarcoma has a microscopically positive margin at one point. What does current evidence support?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A routine 10.8 Gy boost to the margin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No routine boost; discuss re-excision and follow closely"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 19.8 Gy boost"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Re-irradiate the whole forearm to 66 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "ARST0332 gave exactly this boost, so it looks like the protocol answer."
+            }
+          ],
+          "C": [
+            {
+              "text": "A boost of about 20 Gy is the gross-residual boost (19.8 Gy on ARST0332), which some apply to any positive margin."
+            }
+          ],
+          "D": [
+            {
+              "text": "66 Gy is the adult postoperative dose for a positive margin, but this patient already had preoperative RT."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Failures after an R1 boost on ARST0332 fell "
+          },
+          {
+            "text": "inside the high-dose region",
+            "bold": true
+          },
+          {
+            "text": ", ARST1321 made the R1 boost optional, and adult series show no benefit. So "
+          },
+          {
+            "text": "no routine boost",
+            "bold": true
+          },
+          {
+            "text": ": consider re-excision if it is harmless, and follow with MRI."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Preop RT then R1: no routine boost."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not supported now."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "For gross residual."
+            }
+          ],
+          "D": [
+            {
+              "text": "Excessive."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          },
+          {
+            "source": "Al Yami A et al. IJROBP 2010;77(4):1191-1197 (postoperative boost after preoperative RT)"
+          },
+          {
+            "source": "Weiss AR et al. Lancet Oncol 2020;21(8):1110-1122 (ARST1321)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "boost"
+      ],
+      "teaches": [
+        "b-nr2-boost"
+      ]
+    },
+    {
+      "id": "q-nr2-site",
+      "stem": [
+        {
+          "text": "A 12-year-old's 8 cm chest wall sarcoma bulged into the thorax, compressing lung. After chemotherapy and resection the lung has re-expanded. How is the postoperative GTV drawn?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The full pre-treatment tumour, including the part that pushed into the thorax"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The pre-treatment tumour minus the intrathoracic bulge now occupied by normal lung, plus all pleural involvement"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Only the surgical clips"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The whole hemithorax"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Drawing the original tumour feels safest, and it is the rule for infiltrating edges."
+            }
+          ],
+          "C": [
+            {
+              "text": "Clips mark the bed, so they seem to define it, but they guide the boost."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hemithorax RT is used for pleural spread in some tumours, which can seem to apply here."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Where the tumour only "
+          },
+          {
+            "text": "displaced",
+            "bold": true
+          },
+          {
+            "text": " lung that has returned to place, that part is "
+          },
+          {
+            "text": "left out of the GTV",
+            "bold": true
+          },
+          {
+            "text": ", but "
+          },
+          {
+            "text": "every area of pleural involvement stays in",
+            "bold": true
+          },
+          {
+            "text": ". The same rule applies to bowel in the abdomen. It keeps normal lung out of a large field."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pushed, not invaded: leave it out; pleura touched: keep it in."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Irradiates normal lung needlessly."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Clips guide the boost, not the GTV."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not indicated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes",
+        "chest wall"
+      ],
+      "teaches": [
+        "b-nr2-sites"
+      ]
+    },
+    {
+      "id": "q-nr2-wli",
+      "stem": [
+        {
+          "text": "A 17-year-old with synovial sarcoma has multiple lung metastases after chemotherapy. The team asks about whole-lung irradiation. What is the most accurate answer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Whole-lung 15 Gy in 10 is standard for every metastatic NRSTS"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Whole-lung RT is not routine in NRSTS; it has been tried in synovial sarcoma with poor durable lung control, and SBRT to gross nodules may help"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Whole-lung RT is contraindicated in synovial sarcoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Whole-lung 30 Gy is needed for gross nodules"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Whole-lung RT is standard in metastatic Ewing sarcoma and Wilms tumour, so it is easy to extend it to all childhood sarcomas."
+            }
+          ],
+          "C": [
+            {
+              "text": "Because it is not routine, some think it is forbidden; it was in fact tested."
+            }
+          ],
+          "D": [
+            {
+              "text": "Gross nodules need more dose, but not to the whole lung."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Whole-lung RT is "
+          },
+          {
+            "text": "not routine for NRSTS",
+            "bold": true
+          },
+          {
+            "text": ". A Memorial Sloan Kettering synovial sarcoma series gave "
+          },
+          {
+            "text": "15 Gy in 10",
+            "bold": true
+          },
+          {
+            "text": " by IMRT with little toxicity, but "
+          },
+          {
+            "text": "lung control at 18 months was only about 14%",
+            "bold": true
+          },
+          {
+            "text": ". Gross nodules need more: an "
+          },
+          {
+            "text": "SBRT boost",
+            "bold": true
+          },
+          {
+            "text": " (25 to 30 Gy in 5) helped in a few patients."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "NRSTS lungs: SBRT the nodules; whole lung only in synovial, and not reliably."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not standard."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not contraindicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsafe dose."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metastases",
+        "whole lung"
+      ],
+      "teaches": [
+        "b-nr2-mets"
+      ]
+    },
+    {
+      "id": "q-nr2-desmoid",
+      "stem": [
+        {
+          "text": "A 14-year-old has a 6 cm desmoid tumour of the shoulder girdle found on MRI for a painless lump. There is no functional problem. What is the first step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Wide resection with a negative margin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiation 56 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Active surveillance with repeat MRI"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Methotrexate and vinblastine at once"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Surgery seems definitive for a solid tumour, but desmoids often recur after it and an R1 margin is accepted anyway."
+            }
+          ],
+          "B": [
+            {
+              "text": "EORTC 62991 showed 56 Gy controls desmoids, but that was in progressive disease and mostly adults."
+            }
+          ],
+          "D": [
+            {
+              "text": "Methotrexate-vinca is the first treatment when treatment is needed; a painless, unproven-growth tumour does not yet need it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For an asymptomatic desmoid without threat to function, "
+          },
+          {
+            "text": "active surveillance first",
+            "bold": true
+          },
+          {
+            "text": ": repeat MRI at 1 to 2 months, then every 3 to 6 months. Many stabilise or shrink. Treatment, usually systemic in a child, starts only for "
+          },
+          {
+            "text": "persistent progression, symptoms or a threat to function",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Desmoid: watch first, drugs next, radiation last."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not first-line."
+            }
+          ],
+          "B": [
+            {
+              "text": "Kept for refractory disease."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Premature."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Desmoid Tumor Working Group. Eur J Cancer 2020;127:96-107"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "desmoid"
+      ],
+      "teaches": [
+        "b-nr2-desmoid-mgmt"
+      ]
+    },
+    {
+      "id": "q-nr2-ifs",
+      "stem": [
+        {
+          "text": "A 4-month-old has a 7 cm fibrosarcoma of the forearm that cannot be excised without amputation. Sequencing shows ETV6::NTRK3. What is the best initial plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Amputation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiation 50.4 Gy, then surgery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Systemic therapy (a TRK inhibitor such as larotrectinib, or vincristine-actinomycin D), then conservative surgery if needed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ifosfamide-doxorubicin with 45 Gy preoperative RT, as for intermediate-risk NRSTS"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Amputation gives a clean margin in a tumour that grows fast, so it can look like the safe choice."
+            }
+          ],
+          "B": [
+            {
+              "text": "Preoperative RT works well in older children with large sarcomas."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is the ARST0332 intermediate-risk plan, but infantile fibrosarcoma is a different disease and an infant pays a high price for RT and doxorubicin."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Infantile fibrosarcoma is "
+          },
+          {
+            "text": "chemosensitive and exquisitely TRK-inhibitor sensitive",
+            "bold": true
+          },
+          {
+            "text": ". Systemic therapy first, with "
+          },
+          {
+            "text": "larotrectinib",
+            "bold": true
+          },
+          {
+            "text": " or "
+          },
+          {
+            "text": "vincristine-actinomycin D",
+            "bold": true
+          },
+          {
+            "text": ", usually shrinks it enough for a limb-sparing operation or none. "
+          },
+          {
+            "text": "Radiation is avoided in infants.",
+            "bold": true
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Infant, NTRK fusion: drug first, no RT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Mutilating and unnecessary."
+            }
+          ],
+          "B": [
+            {
+              "text": "RT avoided in infants."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Over-treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Laetsch TW et al. Lancet Oncol 2018;19(5):705-714 (larotrectinib in children)"
+          },
+          {
+            "source": "Orbach D et al. J Clin Oncol 2010;28(2):318-323 (infantile fibrosarcoma, European experience)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "infantile fibrosarcoma",
+        "NTRK"
+      ],
+      "teaches": [
+        "b-nr2-ifs"
+      ],
+      "concepts": [
+        "ro-infantile-fibrosarcoma"
+      ]
+    },
+    {
+      "id": "q-nr2-late",
+      "stem": [
+        {
+          "text": "A 19-year-old who had ifosfamide-doxorubicin and thigh radiation for synovial sarcoma at age 12 has bone pain and a low serum phosphate with glycosuria and normal blood glucose. What is the likely cause?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiation-induced osteosarcoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ifosfamide proximal tubulopathy with hypophosphataemic bone disease"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Doxorubicin cardiomyopathy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Recurrent synovial sarcoma"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Bone pain in an irradiated limb should raise the alarm for a second sarcoma, and it must be imaged."
+            }
+          ],
+          "C": [
+            {
+              "text": "Doxorubicin is the late effect everyone is told to screen for."
+            }
+          ],
+          "D": [
+            {
+              "text": "New pain in a sarcoma survivor raises fear of relapse."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Glycosuria with normal glucose and a low phosphate",
+            "bold": true
+          },
+          {
+            "text": " point to a "
+          },
+          {
+            "text": "Fanconi-type proximal tubulopathy from ifosfamide",
+            "bold": true
+          },
+          {
+            "text": ", which causes "
+          },
+          {
+            "text": "hypophosphataemic rickets or osteomalacia",
+            "bold": true
+          },
+          {
+            "text": " and bone pain. Check electrolytes, phosphate and urine, and still image the limb to exclude a second tumour."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ifosfamide: phosphate wasting, glycosuria, rickets."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Must be excluded, but labs point elsewhere."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Does not cause this picture."
+            }
+          ],
+          "D": [
+            {
+              "text": "Labs do not fit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "COG Long-Term Follow-Up Guidelines version 6 (2023)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 94"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "late effects",
+        "ifosfamide"
+      ],
+      "teaches": [
+        "b-nr2-late"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nr2-indic",
+      "front": [
+        {
+          "text": "Childhood NRSTS: two situations for adjuvant RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High grade 5 cm or less with R1; high grade over 5 cm whatever the margin."
+        }
+      ],
+      "sourceBlockId": "b-nr2-indic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-lowg",
+      "front": [
+        {
+          "text": "Low-grade NRSTS with R1, no RT on ARST0332: local recurrence?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 18%; re-excision or observation preferred."
+        }
+      ],
+      "sourceBlockId": "b-nr2-lowgrade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-wound",
+      "front": [
+        {
+          "text": "Major wound complications after preoperative chemoradiation on ARST0332?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 11% (under 15%); older series about 35%."
+        }
+      ],
+      "sourceBlockId": "b-nr2-sequence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-preop",
+      "front": [
+        {
+          "text": "Preoperative RT dose for childhood NRSTS: COG and EpSSG?"
+        }
+      ],
+      "back": [
+        {
+          "text": "COG 45 Gy in 25 fractions (with chemotherapy); EpSSG 50.4 Gy."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-postop",
+      "front": [
+        {
+          "text": "Postoperative RT dose after R0 or R1 (COG)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "45 Gy plus 9 to 10.8 Gy boost: 54 to 55.8 Gy."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-r2",
+      "front": [
+        {
+          "text": "Dose for gross residual or unresected NRSTS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "45 Gy plus 14.4 to 19.8 Gy boost: 59.4 to 64.8 Gy."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-ctv",
+      "front": [
+        {
+          "text": "CTV margin for a growing child with NRSTS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTV plus at least 1.5 cm, edited at barriers; PTV about 5 mm."
+        }
+      ],
+      "sourceBlockId": "b-nr2-vol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-adultctv",
+      "front": [
+        {
+          "text": "CTV for a skeletally mature patient, high grade limb tumour 5 cm or more?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 cm longitudinal, 1.5 cm radial (others 2 cm and 1 cm)."
+        }
+      ],
+      "sourceBlockId": "b-nr2-vol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-imrt",
+      "front": [
+        {
+          "text": "ARST0332 dosimetric analysis: IMRT versus 3D?"
+        }
+      ],
+      "back": [
+        {
+          "text": "IMRT gave better CTV coverage and lower skin and joint V45."
+        }
+      ],
+      "sourceBlockId": "b-nr2-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-strip",
+      "front": [
+        {
+          "text": "Limb NRSTS: what to spare?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A 1 to 2 cm strip of tissue (lymphoedema) and, where possible, the growth plate (knee, shoulder, wrist most active)."
+        }
+      ],
+      "sourceBlockId": "b-nr2-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-thorax",
+      "front": [
+        {
+          "text": "Chest or abdominal NRSTS that pushed into a cavity: GTV rule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Leave out tissue that has returned to normal position; include all pleural or peritoneal involvement."
+        }
+      ],
+      "sourceBlockId": "b-nr2-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-dsrct",
+      "front": [
+        {
+          "text": "Which NRSTS gets whole abdominopelvic RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Desmoplastic small round cell tumour: 30 Gy in 20 fractions of 1.5 Gy, after chemotherapy and debulking."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dsrct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-wli",
+      "front": [
+        {
+          "text": "Synovial sarcoma whole-lung RT (MSKCC): dose and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "15 Gy in 10; pulmonary failure-free survival about 14% at 18 months."
+        }
+      ],
+      "sourceBlockId": "b-nr2-mets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-desmoid1",
+      "front": [
+        {
+          "text": "Desmoid fibromatosis: first-line management?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Active surveillance with MRI; treat only persistent progression, symptoms or threat to function."
+        }
+      ],
+      "sourceBlockId": "b-nr2-desmoid-mgmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-desmoidsys",
+      "front": [
+        {
+          "text": "First systemic therapy for a child with a progressing desmoid?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Low-dose weekly methotrexate with vinblastine or vinorelbine (alternatives sorafenib, nirogacestat)."
+        }
+      ],
+      "sourceBlockId": "b-nr2-desmoid-mgmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-desmoidrt",
+      "front": [
+        {
+          "text": "Desmoid RT dose and evidence?"
+        }
+      ],
+      "back": [
+        {
+          "text": "50 to 56 Gy in 1.8 to 2 Gy fractions; EORTC 62991 56 Gy: about 82% local control at 3 years."
+        }
+      ],
+      "sourceBlockId": "b-nr2-desmoid-mgmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-ifs",
+      "front": [
+        {
+          "text": "Infantile fibrosarcoma: treatment if unresectable?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Larotrectinib or vincristine-actinomycin D, then conservative surgery; radiation essentially never."
+        }
+      ],
+      "sourceBlockId": "b-nr2-ifs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-ntrk",
+      "front": [
+        {
+          "text": "DFSP and IMT: matched drugs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DFSP: imatinib (PDGFB). IMT: ALK inhibitors such as crizotinib."
+        }
+      ],
+      "sourceBlockId": "b-nr2-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-dox",
+      "front": [
+        {
+          "text": "Cumulative doxorubicin cap in ARST0332 and EpSSG NRSTS 2005?"
+        }
+      ],
+      "back": [
+        {
+          "text": "375 mg/m²."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-ifos",
+      "front": [
+        {
+          "text": "Ifosfamide renal late effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Proximal (Fanconi-type) tubulopathy: phosphate wasting, rickets, reduced GFR."
+        }
+      ],
+      "sourceBlockId": "b-nr2-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr2-fert",
+      "front": [
+        {
+          "text": "Fertility steps before alkylators or pelvic RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sperm banking for pubertal boys; ovarian tissue cryopreservation or ovarian transposition for girls."
+        }
+      ],
+      "sourceBlockId": "b-nr2-dox",
+      "kind": "manual"
+    }
+  ]
+}

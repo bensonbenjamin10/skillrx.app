@@ -1,0 +1,2810 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "stsrt-volumes-technique",
+    "title": "Soft tissue sarcoma: target volumes (RTOG 0630), planning, toxicity, brachytherapy and other roles",
+    "book": "perez-brady-8e",
+    "chapter": 89,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "RTOG 0630",
+      "Sarcoma CTV margins",
+      "VORTEX trial",
+      "Sarcoma bone dose constraints",
+      "Spare a strip limb",
+      "Sarcoma brachytherapy",
+      "Sarcoma SBRT oligometastases",
+      "Unresectable sarcoma radiation",
+      "Isolated limb perfusion"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5817,
+      "to": 5875
+    },
+    "guidelines": [
+      "NCCN Guidelines: Soft Tissue Sarcoma (current version)",
+      "ASTRO guideline: radiation therapy for soft tissue sarcoma in adults (2021)",
+      "RTOG 0630 protocol and Wang, J Clin Oncol 2015",
+      "ABS consensus statement on soft tissue sarcoma brachytherapy (2017)",
+      "QUANTEC (Int J Radiat Oncol Biol Phys 2010)",
+      "CTCAE version 5.0",
+      "ESMO-EURACAN-GENTURIS guideline: soft tissue and visceral sarcomas (2021)",
+      "ESTRO guideline: radiotherapy for adult soft tissue sarcoma of extremities and trunk wall (2026, ASTRO-endorsed)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-st3-0630",
+    "q-st3-bone"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-rtog-0630",
+      "name": "RTOG 0630 trial",
+      "definition": [
+        {
+          "text": "Phase 2 study behind smaller preoperative limb sarcoma volumes with daily image guidance: 3 cm along the limb and 1.5 cm across if high risk, else 2 cm and 1 cm. All 5 local failures were in-field."
+        }
+      ],
+      "block": "b-st3-0630"
+    },
+    {
+      "slug": "ro-isolated-limb-perfusion",
+      "name": "Isolated limb perfusion",
+      "definition": [
+        {
+          "text": "The limb's circulation is connected to a pump and treated with high-dose melphalan and tumour necrosis factor, often with heating. A limb-saving option for extensive relapse or unresectable sarcoma."
+        }
+      ],
+      "block": "b-st3-ilp"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-st3-vol",
+      "level": 1,
+      "text": "Target volumes before and after surgery",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-st3-hist",
+      "content": [
+        {
+          "text": "Sarcoma fields used to be long: "
+        },
+        {
+          "text": "at least 5 cm, at times over 10 cm, along the limb",
+          "bold": true
+        },
+        {
+          "text": ", often the whole compartment. They were designed before MRI could show where the tumour ended and before daily imaging could show where the limb lay each day. With MRI fusion, IMRT and image guidance, volumes have shrunk, and the brachytherapy experience (good control with only about 2 cm around the bed) showed that smaller can be safe."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st3-preop",
+      "caption": "Preoperative volumes for limb and trunk-wall STS (ASTRO 2021, RTOG 0630)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "How to draw it"
+      ],
+      "rows": [
+        {
+          "id": "r-st3-preop-1",
+          "cells": [
+            [
+              {
+                "text": "GTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tumour on "
+              },
+              {
+                "text": "T1 post-gadolinium MRI",
+                "bold": true
+              },
+              {
+                "text": ", fused to the planning CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-2",
+          "cells": [
+            [
+              {
+                "text": "CTV (deep, intramuscular tumour)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "GTV + "
+              },
+              {
+                "text": "3 to 4 cm longitudinally",
+                "bold": true
+              },
+              {
+                "text": " (along the muscle) and "
+              },
+              {
+                "text": "1.5 cm radially",
+                "bold": true
+              },
+              {
+                "text": "; include "
+              },
+              {
+                "text": "suspicious T2 oedema",
+                "bold": true
+              },
+              {
+                "text": " and the "
+              },
+              {
+                "text": "biopsy track",
+                "bold": true
+              },
+              {
+                "text": " where feasible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-3",
+          "cells": [
+            [
+              {
+                "text": "CTV limits",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Do not extend into "
+              },
+              {
+                "text": "bone",
+                "bold": true
+              },
+              {
+                "text": ", out of the "
+              },
+              {
+                "text": "skin",
+                "bold": true
+              },
+              {
+                "text": ", or beyond an uninvolved compartment; only about 0.5 to 1 cm across an "
+              },
+              {
+                "text": "intact fascial plane",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-4",
+          "cells": [
+            [
+              {
+                "text": "CTV (subcutaneous tumour)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "GTV + "
+              },
+              {
+                "text": "3 to 4 cm all round",
+                "bold": true
+              },
+              {
+                "text": " in the fat, and 0.5 to 1 cm into the uninvolved muscle below"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-8",
+          "cells": [
+            [
+              {
+                "text": "Infiltrative subtypes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Myxofibrosarcoma (and MPNST) spread beyond what MRI shows: the 2026 ESTRO guideline allows a longitudinal CTV margin of "
+              },
+              {
+                "text": "up to 4 cm",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-5",
+          "cells": [
+            [
+              {
+                "text": "Skin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Usually crop the target about "
+              },
+              {
+                "text": "0.5 cm under the skin",
+                "bold": true
+              },
+              {
+                "text": "; confirm with the surgeon which skin will be removed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-6",
+          "cells": [
+            [
+              {
+                "text": "Nodes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not treated electively",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-preop-7",
+          "cells": [
+            [
+              {
+                "text": "PTV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CTV + "
+              },
+              {
+                "text": "0.5 to 1 cm",
+                "bold": true
+              },
+              {
+                "text": ", depending on immobilisation and how often you image"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-0630",
+      "content": [
+        {
+          "text": "RTOG 0630",
+          "bold": true
+        },
+        {
+          "text": " (Wang, JCO 2015) is the trial behind these smaller volumes. It was a phase 2 study of preoperative RT with "
+        },
+        {
+          "text": "daily image guidance",
+          "bold": true
+        },
+        {
+          "text": " for limb sarcoma; the main cohort had "
+        },
+        {
+          "text": "79 eligible patients",
+          "bold": true
+        },
+        {
+          "text": " treated without chemotherapy. CTV size followed risk: for "
+        },
+        {
+          "text": "intermediate or high grade and 8 cm or more",
+          "bold": true
+        },
+        {
+          "text": ", GTV + "
+        },
+        {
+          "text": "3 cm longitudinal and 1.5 cm radial",
+          "bold": true
+        },
+        {
+          "text": "; for "
+        },
+        {
+          "text": "low grade or under 8 cm",
+          "bold": true
+        },
+        {
+          "text": ", GTV + "
+        },
+        {
+          "text": "2 cm and 1 cm",
+          "bold": true
+        },
+        {
+          "text": "; T2 oedema was included; PTV was 5 mm. Results: "
+        },
+        {
+          "text": "5 local failures, all inside the field",
+          "bold": true
+        },
+        {
+          "text": " (three had positive margins), and grade 2 or worse "
+        },
+        {
+          "text": "late toxicity in about 11% at 2 years against 37% in ",
+          "bold": true
+        },
+        {
+          "text": "SR2",
+          "bold": true,
+          "concept": "ro-ncic-sr2"
+        },
+        {
+          "text": "'s preoperative arm",
+          "bold": true
+        },
+        {
+          "text": ". Wound complications were about 37%, all in the lower limb, much as in SR2. Note: the 8e text prints '2-year local control was 11%'; the trial report gives five in-field failures among 79 patients (about 6%), and the 11% figure is the late-toxicity rate."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-st3-img-ctv",
+      "kind": "scan",
+      "asset": {
+        "sha256": "40c09699a22748d0f587c0447d432474296389f47c88e2406108d924febe6e0c",
+        "width": 708,
+        "height": 740
+      },
+      "alt": "Axial planning CT through the upper thighs and pelvis with a large soft tissue mass in the right proximal thigh outlined in yellow; a red outline surrounds it with a margin and stops at the femur. Smaller sagittal and coronal views below show the yellow and red outlines extending along the length of the thigh.",
+      "caption": "Preoperative target volumes for a proximal thigh sarcoma: the GTV (yellow) and the PTV (red). The outer volume follows the tumour along the limb and is held back where it meets bone. The sagittal and coronal views show why margins are drawn longer along the muscle than across it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Target delineation for a thigh soft tissue sarcoma: GTV and PTV on planning CT (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702420/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Eur J Orthop Surg Traumatol 2021;31(8):1583-96, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-0630",
+      "questionId": "q-st3-0630"
+    },
+    {
+      "type": "text",
+      "id": "b-st3-postop",
+      "content": [
+        {
+          "text": "Postoperative volumes are larger because the whole operative field may be seeded. Rebuild a "
+        },
+        {
+          "text": "pseudo-GTV",
+          "bold": true
+        },
+        {
+          "text": " where the tumour was, from the preoperative MRI and surgical clips. "
+        },
+        {
+          "text": "CTV1",
+          "bold": true
+        },
+        {
+          "text": " (to 50 Gy) = tumour bed + "
+        },
+        {
+          "text": "3 to 4 cm longitudinally and 1.5 cm radially",
+          "bold": true
+        },
+        {
+          "text": ", and must take in the "
+        },
+        {
+          "text": "scar, drain sites and all postoperative change",
+          "bold": true
+        },
+        {
+          "text": " where feasible. "
+        },
+        {
+          "text": "CTV2",
+          "bold": true
+        },
+        {
+          "text": " (the boost to 60 to 66 Gy) = tumour bed + about "
+        },
+        {
+          "text": "2 cm longitudinally and 1.5 cm radially",
+          "bold": true
+        },
+        {
+          "text": ". For subcutaneous tumours: 3 to 4 cm all round for CTV1 and 1.5 to 2 cm for CTV2, with 0.5 to 1 cm into muscle (0.5 cm for CTV2). Edit for bone, intact fascia and skin as before; the PTV is again 0.5 to 1 cm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-vortex",
+      "content": [
+        {
+          "text": "Can postoperative volumes shrink too? The UK "
+        },
+        {
+          "text": "VORTEX",
+          "bold": true
+        },
+        {
+          "text": " trial (216 patients) randomised standard fields (CTV with "
+        },
+        {
+          "text": "5 cm longitudinal",
+          "bold": true
+        },
+        {
+          "text": " and 2 cm radial margins to 50 Gy, then a boost) against a "
+        },
+        {
+          "text": "2 cm margin to the full 66 Gy",
+          "bold": true
+        },
+        {
+          "text": ". Reported at CTOS 2016, it showed "
+        },
+        {
+          "text": "no better limb function",
+          "bold": true
+        },
+        {
+          "text": " at 2 years, and local relapses were few and similar in both arms, too few to prove non-inferiority. So "
+        },
+        {
+          "text": "do not cut postoperative margins",
+          "bold": true
+        },
+        {
+          "text": " below the standard outside a trial."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-postvol",
+      "questionId": "q-st3-postvol"
+    },
+    {
+      "type": "heading",
+      "id": "h-st3-plan",
+      "level": 1,
+      "text": "Simulation and planning",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-st3-sim",
+      "content": [
+        {
+          "text": "Simulate in a "
+        },
+        {
+          "text": "comfortable, neutral position",
+          "bold": true
+        },
+        {
+          "text": " the patient can repeat for weeks, usually supine, prone if lying on the tumour would flatten it. Upper limb: arm abducted on a board, or prone with the arm overhead (the "
+        },
+        {
+          "text": "swimmer position",
+          "bold": true
+        },
+        {
+          "text": ") for hand, forearm and distal arm. Lower limb: treated leg straight, other leg moved away (or in a "
+        },
+        {
+          "text": "frog-leg position",
+          "bold": true
+        },
+        {
+          "text": " for a proximal thigh tumour). Use a "
+        },
+        {
+          "text": "custom cast indexed to the couch",
+          "bold": true
+        },
+        {
+          "text": ", with the "
+        },
+        {
+          "text": "foot",
+          "bold": true
+        },
+        {
+          "text": " (lower limb) or "
+        },
+        {
+          "text": "hand",
+          "bold": true
+        },
+        {
+          "text": " (upper limb) in the mould. Tattoo along the length of the limb, for example three anterior marks 15 to 20 cm apart with a lateral mark at each level, so the whole limb, not just the isocentre, is reproduced. Scan with slices of "
+        },
+        {
+          "text": "3 mm or less",
+          "bold": true
+        },
+        {
+          "text": ", put "
+        },
+        {
+          "text": "wires on scars, biopsy and drain sites",
+          "bold": true
+        },
+        {
+          "text": ", and fuse the diagnostic MRI."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-fert",
+      "content": [
+        {
+          "text": "Think about "
+        },
+        {
+          "text": "fertility and genitals",
+          "bold": true
+        },
+        {
+          "text": " for any proximal thigh, groin, buttock or lower trunk-wall tumour. Move the scrotum and penis to the other side (mesh or a sling), keep the testes as far from the field as possible, and offer "
+        },
+        {
+          "text": "sperm banking",
+          "bold": true
+        },
+        {
+          "text": " first. Women with fields near the ovaries should see a fertility specialist before treatment (oocyte or embryo freezing, or "
+        },
+        {
+          "text": "ovarian transposition",
+          "concept": "ro-ovarian-transposition"
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st3-oar",
+      "caption": "Organ-at-risk goals for limb sarcoma (RTOG 0630 protocol, ASTRO 2021, Dickie 2009)",
+      "rowHeaders": true,
+      "columns": [
+        "Structure",
+        "Goal",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-st3-oar-1",
+          "cells": [
+            [
+              {
+                "text": "Longitudinal strip of skin and subcutaneous tissue",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Keep a strip with "
+              },
+              {
+                "text": "no more than 50% receiving 20 Gy",
+                "bold": true
+              },
+              {
+                "text": "; spare as much circumference as possible"
+              }
+            ],
+            [
+              {
+                "text": "Lymphoedema, pain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-oar-2",
+          "cells": [
+            [
+              {
+                "text": "Weight-bearing bone (long bone from 2 cm above to 2 cm below the PTV)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "V40 under 64%, mean under 37 Gy, maximum under 59 Gy",
+                "bold": true
+              },
+              {
+                "text": "; less than 50% of the bone in the field to 50 Gy; never the full circumference"
+              }
+            ],
+            [
+              {
+                "text": "Fracture"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-oar-3",
+          "cells": [
+            [
+              {
+                "text": "Joint",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 50% of the joint to 50 Gy; avoid treating the whole joint"
+              }
+            ],
+            [
+              {
+                "text": "Stiffness"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-oar-4",
+          "cells": [
+            [
+              {
+                "text": "Skin over joints, shin and future flaps",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low dose and no hot spots; crop PTV under skin that will be removed"
+              }
+            ],
+            [
+              {
+                "text": "Wounds, ulcers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-oar-5",
+          "cells": [
+            [
+              {
+                "text": "Other limb, perineum, genitals, gonads",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No entry or exit dose through the other limb; minimise dose"
+              }
+            ],
+            [
+              {
+                "text": "Toxicity, fertility"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-oar-6",
+          "cells": [
+            [
+              {
+                "text": "Trunk organs (bowel, kidney, lung, heart, cord)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC limits; check the other kidney works if one may be lost"
+              }
+            ],
+            [
+              {
+                "text": "Organ function"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-bolus",
+      "content": [
+        {
+          "text": "Do not use bolus",
+          "bold": true
+        },
+        {
+          "text": " before surgery: the skin over a superficial tumour is usually removed with the specimen, and higher skin dose raises wound complications. After surgery bolus is seldom needed either; in the MSKCC brachytherapy trial, leaving the scar and drain sites without full dose did not lead to scar recurrences. Use bolus only when the "
+        },
+        {
+          "text": "tumour involves skin or subcutaneous tissue",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-imrt",
+      "content": [
+        {
+          "text": "3D conformal RT and IMRT (including VMAT) are both acceptable, but "
+        },
+        {
+          "text": "IMRT is preferred",
+          "bold": true
+        },
+        {
+          "text": " for most limb and trunk sarcomas. The trade is simple: IMRT shrinks the high-dose volume in bone, skin and joint and holds target coverage at least as well, but spreads more low dose around the limb. Series with IMRT report fewer late effects and less "
+        },
+        {
+          "text": "bone dose and fracture",
+          "bold": true
+        },
+        {
+          "text": ". For a hand, forearm, foot or lower-leg tumour, a well-made 3D plan can still win, because opposed or angled beams can leave part of the limb's circumference wholly unirradiated; keep skin hot spots out of it if surgery follows. "
+        },
+        {
+          "text": "Daily image guidance",
+          "bold": true
+        },
+        {
+          "text": " (kV images or cone-beam CT, with at least weekly volumetric imaging) is now standard; a RTOG 0630 analysis found that "
+        },
+        {
+          "text": "without daily IGRT the PTV margin would need to be about 1.5 cm",
+          "bold": true
+        },
+        {
+          "text": ". Imaging during treatment also catches weight change and the shrinkage of "
+        },
+        {
+          "text": "myxoid liposarcoma",
+          "bold": true,
+          "concept": "ro-myxoid-liposarcoma"
+        },
+        {
+          "text": ", allowing a new plan."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-st3-img-dose",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ffde28fadea1e4417403dd88b878bb2568499bb59f2f93eff081a899b359768f",
+        "width": 708,
+        "height": 809
+      },
+      "alt": "Axial CT of the upper thighs with a colour dose wash over a large right proximal thigh tumour (yellow outline); the red 50 Gy region hugs the target, with orange, green and blue lower-dose bands spreading outward. The legend lists isodose levels from 1000 to 5500 cGy. Sagittal and coronal views below show the dose shaped along the thigh.",
+      "caption": "VMAT plan for the same proximal thigh sarcoma. The high-dose region (red) conforms to the target, while lower doses (orange, green) spread more widely: the trade-off of arc therapy. When you review such a plan, check the femur dose against the fracture limits, the skin strip, and the dose to the perineum and the other thigh.",
+      "source": {
+        "origin": "open-licence",
+        "title": "VMAT isodose distribution for a thigh soft tissue sarcoma (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702420/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Eur J Orthop Surg Traumatol 2021;31(8):1583-96, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-bone",
+      "questionId": "q-st3-bone"
+    },
+    {
+      "type": "heading",
+      "id": "h-st3-tox",
+      "level": 1,
+      "text": "Toxicity and follow-up",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-st3-acute",
+      "content": [
+        {
+          "text": "Acute effects of limb RT are skin redness and peeling, worst in folds and where the tumour reaches the skin, local hair loss and tiredness; trunk fields can add nausea, oesophagitis or bowel upset. Grade dermatitis with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ": grade 1 faint redness or dry peeling; grade 2 brisk redness or "
+        },
+        {
+          "text": "patchy moist peeling mostly in skin folds",
+          "bold": true
+        },
+        {
+          "text": "; grade 3 "
+        },
+        {
+          "text": "moist peeling outside folds",
+          "bold": true
+        },
+        {
+          "text": " or bleeding with minor injury; grade 4 full-thickness necrosis or ulceration. Moist peeling is painful for a few weeks, then settles once treatment ends. The main acute problem is the "
+        },
+        {
+          "text": "wound",
+          "bold": true
+        },
+        {
+          "text": ": about 35 to 37% after preoperative RT (SR2 and RTOG 0630) against 17% after postoperative RT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-late",
+      "content": [
+        {
+          "text": "The late effects that limit function are "
+        },
+        {
+          "text": "fibrosis under the skin, limb swelling (oedema), joint stiffness, loss of muscle strength and pain",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "fracture",
+          "bold": true
+        },
+        {
+          "text": " rarer but the most serious. With older 2D and 3D techniques, rates ran about "
+        },
+        {
+          "text": "10 to 20% for oedema, 30 to 60% for fibrosis",
+          "bold": true
+        },
+        {
+          "text": ", and up to several percent for fracture, rising with dose over 60 to 63 Gy and with field size. IMRT series report much lower grade 2 or worse rates: oedema about 5 to 11%, fibrosis about 5 to 9%, joint stiffness about 4 to 6%. No randomised trial has compared IMRT and 3D directly. Late effects directly lower limb function scores, which is why planning time spent sparing a strip, a joint or the femur is well spent."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-fu",
+      "content": [
+        {
+          "text": "Follow-up after treatment of a stage II or III (high-grade) tumour (NCCN): history, examination and "
+        },
+        {
+          "text": "chest imaging every 3 to 6 months for 2 to 3 years",
+          "bold": true
+        },
+        {
+          "text": ", then every 6 months for the next 2 years, then yearly. For stage I, NCCN gives chest imaging every 6 to 12 months. Image the primary site (usually MRI) at intervals set by the local relapse risk and how well the site can be examined. Ask about function, oedema and bone pain at every visit: a "
+        },
+        {
+          "text": "new pain over an irradiated femur",
+          "bold": true
+        },
+        {
+          "text": " is a fracture until proved otherwise. A sarcoma that arises in the field years later may be "
+        },
+        {
+          "text": "radiation-associated",
+          "bold": true
+        },
+        {
+          "text": " and is usually high grade."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-st3-trap",
+      "title": "Where people go wrong: blaming every late lump or pain on fibrosis",
+      "content": [
+        {
+          "text": "Fibrosis is firm, slowly evolving and usually painless. A "
+        },
+        {
+          "text": "new mass, a growing area of induration or new bone pain",
+          "bold": true
+        },
+        {
+          "text": " in an irradiated limb needs imaging: it may be a local relapse, a fracture or, years later, a "
+        },
+        {
+          "text": "radiation-associated sarcoma",
+          "concept": "ro-radiation-induced-sarcoma"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-tox",
+      "questionId": "q-st3-tox"
+    },
+    {
+      "type": "heading",
+      "id": "h-st3-brachy",
+      "level": 1,
+      "text": "Brachytherapy, intraoperative RT and particles",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-st3-brachy-role",
+      "content": [
+        {
+          "text": "Interstitial brachytherapy places "
+        },
+        {
+          "text": "afterloading catheters across the tumour bed at surgery",
+          "bold": true
+        },
+        {
+          "text": " and treats the bed a few days later. Its strengths are a "
+        },
+        {
+          "text": "small treated volume",
+          "bold": true
+        },
+        {
+          "text": " and a short course (days, not weeks). The "
+        },
+        {
+          "text": "MSKCC trial",
+          "bold": true
+        },
+        {
+          "text": " (Pisters 1996) showed that brachytherapy alone, about 45 Gy over 4 to 6 days with iridium-192, cut local relapse for "
+        },
+        {
+          "text": "high-grade",
+          "bold": true
+        },
+        {
+          "text": " tumours but "
+        },
+        {
+          "text": "not low-grade",
+          "bold": true
+        },
+        {
+          "text": " ones. Used "
+        },
+        {
+          "text": "alone",
+          "bold": true
+        },
+        {
+          "text": ", it suits a "
+        },
+        {
+          "text": "high-grade tumour excised with negative margins",
+          "bold": true
+        },
+        {
+          "text": ". With a "
+        },
+        {
+          "text": "positive or close margin",
+          "bold": true
+        },
+        {
+          "text": ", or a hard site, it works better as a "
+        },
+        {
+          "text": "boost with external beam",
+          "bold": true
+        },
+        {
+          "text": ". It is also useful for "
+        },
+        {
+          "text": "re-irradiation",
+          "bold": true
+        },
+        {
+          "text": ", because the dose stays close to the bed."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-st3-brachy-tech",
+      "caption": "Sarcoma brachytherapy in practice (ABS 2017 consensus, MSKCC trial)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Practice"
+      ],
+      "rows": [
+        {
+          "id": "r-st3-brachy-tech-1",
+          "cells": [
+            [
+              {
+                "text": "Catheters",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Parallel, about "
+              },
+              {
+                "text": "1 to 1.5 cm apart",
+                "bold": true
+              },
+              {
+                "text": ", across the bed; cover the bed with about 1.5 to 2 cm longitudinally and 1 to 1.5 cm laterally"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-brachy-tech-2",
+          "cells": [
+            [
+              {
+                "text": "When to load",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not before about day 5 to 6 after surgery",
+                "bold": true
+              },
+              {
+                "text": "; earlier loading raised wound complications in the MSKCC series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-brachy-tech-3",
+          "cells": [
+            [
+              {
+                "text": "Alone, LDR",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 45 Gy over 4 to 6 days (42 to 45 Gy in the MSKCC trial)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-brachy-tech-4",
+          "cells": [
+            [
+              {
+                "text": "Alone, HDR",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fractionated twice daily over several days (ABS ranges)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-brachy-tech-5",
+          "cells": [
+            [
+              {
+                "text": "Boost with EBRT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EBRT 45 to 50 Gy plus a brachytherapy boost of about 15 to 25 Gy LDR equivalent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st3-brachy-tech-6",
+          "cells": [
+            [
+              {
+                "text": "Limits",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Keep catheters off the skin and neurovascular bundle where possible; limit skin and nerve dose"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-iort",
+      "content": [
+        {
+          "text": "Intraoperative RT (IORT)",
+          "bold": true
+        },
+        {
+          "text": " gives a single dose, usually about 10 to 20 Gy with electrons, to the exposed bed while normal tissue is moved aside. In limb and trunk sarcoma it is mainly a "
+        },
+        {
+          "text": "boost",
+          "bold": true
+        },
+        {
+          "text": " for close or positive margins at sites where external beam cannot safely add more, combined with preoperative or postoperative external beam. Peripheral nerves within the IORT field are at risk of neuropathy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-particles",
+      "content": [
+        {
+          "text": "Protons and carbon ions",
+          "bold": true
+        },
+        {
+          "text": " stop sharply ("
+        },
+        {
+          "text": "Bragg peak",
+          "concept": "ro-bragg-peak"
+        },
+        {
+          "text": "), so they can spare nearby organs, lower the "
+        },
+        {
+          "text": "integral dose",
+          "concept": "ro-integral-dose"
+        },
+        {
+          "text": " and allow dose escalation. There is "
+        },
+        {
+          "text": "no randomised comparison with photons",
+          "bold": true
+        },
+        {
+          "text": " in STS, and most data come from bone sarcomas and children. Reasonable uses: "
+        },
+        {
+          "text": "children and young adults",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "pelvic or paraspinal",
+          "bold": true
+        },
+        {
+          "text": " tumours near the bowel, cord or ovaries, "
+        },
+        {
+          "text": "unresectable",
+          "bold": true
+        },
+        {
+          "text": " tumours that need high dose, and "
+        },
+        {
+          "text": "re-irradiation",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-st3-india",
+      "content": [
+        {
+          "text": "HDR brachytherapy with iridium-192 is widely available in India because of cervical cancer, so many centres already have the afterloader, planning system and physics support for "
+        },
+        {
+          "text": "interstitial HDR sarcoma implants",
+          "bold": true
+        },
+        {
+          "text": ", which need only a few days in hospital. What is often missing is the coordination: the surgeon and radiation oncologist must agree before the operation to place catheters. For patients who cannot return daily for five to six weeks of postoperative EBRT, an implant (alone for high-grade tumours with clear margins, or as a boost) can shorten treatment. Proton therapy is available at a few centres (for example Apollo Proton Cancer Centre, Chennai, and Tata Memorial Centre's proton facility in Navi Mumbai) for children and selected adults."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre evidence-based management guidelines: bone and soft tissue sarcoma",
+        "American Brachytherapy Society consensus statement for soft tissue sarcoma brachytherapy (Naghavi, Brachytherapy 2017)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-brachy",
+      "questionId": "q-st3-brachy"
+    },
+    {
+      "type": "heading",
+      "id": "h-st3-beyond",
+      "level": 1,
+      "text": "Beyond the standard case: SBRT, unresectable disease, re-irradiation and drugs",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-st3-sbrt",
+      "content": [
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " gives a few large, ablative fractions to a small target. In sarcoma its main use is "
+        },
+        {
+          "text": "oligometastatic disease",
+          "bold": true
+        },
+        {
+          "text": ", most often in the "
+        },
+        {
+          "text": "lung",
+          "bold": true
+        },
+        {
+          "text": ", where it is now an alternative to metastasectomy. Choosing between them depends on performance status, disease-free interval, number and site of lesions, subtype, response to drugs and the morbidity of each. Published series report "
+        },
+        {
+          "text": "1- and 2-year local control above about 90%",
+          "bold": true
+        },
+        {
+          "text": " with little toxicity, in the lung and also in spine, liver, soft tissue and nodes. For a selected unresectable primary near sensitive organs (for example a small leiomyosarcoma of the inferior vena cava), definitive SBRT is possible at expert centres. In SBRT the target is the "
+        },
+        {
+          "text": "GTV plus a PTV, with no CTV",
+          "bold": true
+        },
+        {
+          "text": ". For spine and lung SBRT detail see 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation' and 'Lung cancer: workup, staging and SBRT for early-stage NSCLC'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-unres",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "unresectable or medically inoperable",
+          "bold": true
+        },
+        {
+          "text": " disease, or a patient who declines amputation, radiation alone can still control the tumour, though less often than surgery plus RT. Control is best for "
+        },
+        {
+          "text": "smaller tumours",
+          "bold": true
+        },
+        {
+          "text": " and improves with "
+        },
+        {
+          "text": "dose above about 63 Gy",
+          "bold": true
+        },
+        {
+          "text": ", but toxicity climbs above about "
+        },
+        {
+          "text": "68 Gy",
+          "bold": true
+        },
+        {
+          "text": " (Kepka, IJROBP 2005). Modern IMRT, SBRT and protons have widened the margin of safety, and hypofractionated courses can give lasting control and symptom relief. Volumes: GTV, a "
+        },
+        {
+          "text": "smaller CTV of about 1.5 cm",
+          "bold": true
+        },
+        {
+          "text": ", and the usual PTV. Systemic therapy, chemoradiation, isolated limb perfusion and "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "ro-hyperthermia"
+        },
+        {
+          "text": " are other options for locally advanced disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-reirr",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "local relapse inside an old field",
+          "bold": true
+        },
+        {
+          "text": " is best treated by "
+        },
+        {
+          "text": "wide re-excision",
+          "bold": true
+        },
+        {
+          "text": ", which may mean amputation. Adding "
+        },
+        {
+          "text": "re-irradiation",
+          "bold": true
+        },
+        {
+          "text": " is worth discussing when a further relapse would be disabling, or when radical surgery is not possible or is refused. It brings a real risk of "
+        },
+        {
+          "text": "wound breakdown and other complications",
+          "bold": true
+        },
+        {
+          "text": ", so it needs a full team discussion and the patient's informed choice. "
+        },
+        {
+          "text": "Brachytherapy, protons and highly conformal photons",
+          "bold": true
+        },
+        {
+          "text": " are used to keep the new dose close to the target."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-chemo",
+      "content": [
+        {
+          "text": "High-risk patients (high grade, large, some subtypes) still have "
+        },
+        {
+          "text": "distant relapse and death rates of 50% or more",
+          "bold": true
+        },
+        {
+          "text": ", which is the case for drugs. Doxorubicin and ifosfamide are the main agents. Chemotherapy is standard for "
+        },
+        {
+          "text": "rhabdomyosarcoma and ",
+          "bold": true
+        },
+        {
+          "text": "Ewing sarcoma",
+          "bold": true,
+          "concept": "ro-ewing-sarcoma"
+        },
+        {
+          "text": ", but "
+        },
+        {
+          "text": "unproven for other adult STS",
+          "bold": true
+        },
+        {
+          "text": ": the large EORTC 62931 adjuvant trial was negative, and the ISG-STS 1001 trial found "
+        },
+        {
+          "text": "histology-tailored neoadjuvant regimens no better",
+          "bold": true
+        },
+        {
+          "text": " than epirubicin and ifosfamide. Reasonable to discuss for "
+        },
+        {
+          "text": "fit patients with large (over about 8 to 10 cm), high-grade tumours",
+          "bold": true
+        },
+        {
+          "text": ", borderline resectable tumours or chemosensitive subtypes (synovial sarcoma, myxoid liposarcoma), as a shared decision. Concurrent chemoradiation is feasible but more toxic, so it stays in expert centres. Newer than the 8e: in "
+        },
+        {
+          "text": "SU2C-SARC032",
+          "bold": true
+        },
+        {
+          "text": " (Lancet 2024), adding "
+        },
+        {
+          "text": "pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " to preoperative RT and surgery improved disease-free survival for high-grade limb UPS and dedifferentiated or pleomorphic liposarcoma; the 2026 ESTRO guideline does not yet make it routine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-st3-ilp",
+      "content": [
+        {
+          "text": "Ways to save a limb when nothing else will: "
+        },
+        {
+          "text": "isolated limb perfusion",
+          "bold": true
+        },
+        {
+          "text": " (the limb's circulation is connected to a pump and treated with high-dose "
+        },
+        {
+          "text": "melphalan and tumour necrosis factor",
+          "bold": true
+        },
+        {
+          "text": ", often with heating) has high limb-salvage rates in Europe; "
+        },
+        {
+          "text": "isolated limb infusion",
+          "bold": true
+        },
+        {
+          "text": " is a simpler low-flow version with similar results and fewer side effects. "
+        },
+        {
+          "text": "Regional hyperthermia with chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " improved disease-free survival in a randomised trial (EORTC 62961, Issels, Lancet Oncol 2010), with an overall survival benefit in later follow-up. All are complex and toxic; their place is extensive relapse after surgery and RT, unresectable tumours, and in-transit spread of epithelioid or clear cell sarcoma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-unres",
+      "questionId": "q-st3-unres"
+    },
+    {
+      "type": "pearl",
+      "id": "b-st3-pearl",
+      "content": [
+        {
+          "text": "SBRT for sarcoma metastases or an inoperable primary has no CTV.",
+          "bold": true
+        },
+        {
+          "text": " Treat what you see (GTV), add a PTV, and keep the CTV thinking for wide-excision cases."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-st3-chemo",
+      "questionId": "q-st3-chemo"
+    },
+    {
+      "type": "summary",
+      "id": "b-st3-summary",
+      "points": [
+        {
+          "id": "p-st3-summary-1",
+          "text": [
+            {
+              "text": "Preop CTV: GTV (T1 contrast) + 3 to 4 cm along the muscle, 1.5 cm across, with T2 oedema and biopsy track; edit at bone, fascia, skin; PTV 0.5 to 1 cm."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-2",
+          "text": [
+            {
+              "text": "RTOG 0630: 2/1 cm for low grade or under 8 cm, 3/1.5 cm for high grade 8 cm or more; daily IGRT; all 5 failures in-field; late toxicity about 11% vs 37% in SR2."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-3",
+          "text": [
+            {
+              "text": "Postop CTV1: bed + 3 to 4 cm and 1.5 cm with scar and drains; CTV2 about 2 cm and 1.5 cm. VORTEX did not support smaller postop margins."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-4",
+          "text": [
+            {
+              "text": "Bone: V40 under 64%, mean under 37 Gy, max under 59 Gy; spare a skin strip (under 50% at 20 Gy) and part of each joint."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-5",
+          "text": [
+            {
+              "text": "No bolus preop; IMRT preferred; daily IGRT (without it the PTV would need about 1.5 cm)."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-6",
+          "text": [
+            {
+              "text": "Brachytherapy alone: high grade, negative margins; load from day 5 to 6; not for low grade."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-7",
+          "text": [
+            {
+              "text": "SBRT: GTV + PTV, no CTV; oligometastases with local control above 90%."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-8",
+          "text": [
+            {
+              "text": "Unresectable: 63 Gy or more helps control; toxicity rises above about 68 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-st3-summary-9",
+          "text": [
+            {
+              "text": "Chemotherapy is unproven in most adult STS; discuss for large high-grade tumours in fit patients."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-st3-0630",
+      "stem": [
+        {
+          "text": "In RTOG 0630, what CTV was used for a 6 cm high-grade sarcoma of the forearm treated before surgery?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "GTV + 3 cm longitudinal and 1.5 cm radial"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "GTV + 2 cm longitudinal and 1 cm radial"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "GTV + 5 cm longitudinal and 2 cm radial"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The whole flexor compartment"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the margin for intermediate or high-grade tumours of 8 cm or more; the size rule is easy to forget."
+            }
+          ],
+          "C": [
+            {
+              "text": "These are the older, pre-IGRT margins (and VORTEX's standard postoperative arm)."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-compartment fields belong to the 2D era."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "RTOG 0630 used "
+          },
+          {
+            "text": "2 cm longitudinal and 1 cm radial",
+            "bold": true
+          },
+          {
+            "text": " for low-grade tumours or any tumour "
+          },
+          {
+            "text": "under 8 cm",
+            "bold": true
+          },
+          {
+            "text": ", and 3 cm and 1.5 cm for intermediate or high grade of 8 cm or more, with daily IGRT and a 5 mm PTV. All five local failures were in-field."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "RTOG 0630: 8 cm and high grade = 3/1.5; otherwise 2/1; PTV 5 mm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "For 8 cm or more, high grade."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Older margins."
+            }
+          ],
+          "D": [
+            {
+              "text": "Obsolete."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wang D et al. RTOG 0630: significant reduction of late toxicities in patients with extremity sarcoma treated with IGRT to a reduced target volume. J Clin Oncol 2015;33:2231-8"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes"
+      ],
+      "teaches": [
+        "b-st3-0630"
+      ],
+      "concepts": [
+        "ro-rtog-0630"
+      ]
+    },
+    {
+      "id": "q-st3-postvol",
+      "stem": [
+        {
+          "text": "Which structure must the postoperative CTV1 cover after limb-sparing surgery for a thigh sarcoma, but would not be in a preoperative CTV?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The whole femur"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The surgical scar, drain sites and all tissue disturbed by surgery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The inguinal nodes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The contralateral thigh"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The CTV is edited out of bone in both settings; covering bone raises fracture risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Nodes are not treated electively in STS, before or after surgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "The other limb is an organ at risk, not a target."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After surgery the "
+          },
+          {
+            "text": "whole operative field",
+            "bold": true
+          },
+          {
+            "text": " may hold tumour cells, so CTV1 includes the "
+          },
+          {
+            "text": "scar, drain sites and postoperative change",
+            "bold": true
+          },
+          {
+            "text": " as far as feasible. This is the main reason postoperative fields, and their late effects, are larger."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Postop CTV1: bed + 3 to 4 cm long, 1.5 cm radial, plus scar and drains."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Bone is excluded."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No elective nodes."
+            }
+          ],
+          "D": [
+            {
+              "text": "OAR."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASTRO clinical practice guideline: radiation therapy for soft tissue sarcoma in adults (Salerno, Pract Radiat Oncol 2021)"
+          },
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "volumes"
+      ],
+      "teaches": [
+        "b-st3-postop"
+      ]
+    },
+    {
+      "id": "q-st3-bone",
+      "stem": [
+        {
+          "text": "You are reviewing a preoperative IMRT plan for a 9 cm sarcoma of the anterior thigh. Which femur dose meets the fracture-risk goals used in sarcoma planning?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "V40 70%, mean 40 Gy, maximum 52 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "V40 55%, mean 33 Gy, maximum 56 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Full circumference of the femur to 50 Gy over 10 cm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "V40 60%, mean 39 Gy, maximum 62 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The maximum is fine, which can make the plan look safe, but V40 and the mean exceed the limits (under 64% and under 37 Gy)."
+            }
+          ],
+          "C": [
+            {
+              "text": "Full circumferential bone dose is the pattern most linked with fracture."
+            }
+          ],
+          "D": [
+            {
+              "text": "V40 passes, but the mean (39) and maximum (62) both exceed the goals."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Bone goals from Dickie (Princess Margaret, 2009), used by RTOG 0630 and ASTRO: "
+          },
+          {
+            "text": "V40 under 64%, mean under 37 Gy, maximum under 59 Gy",
+            "bold": true
+          },
+          {
+            "text": ", and never the full circumference to high dose. Only option B meets all three."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Femur: V40 < 64%, mean < 37, max < 59 Gy (64-37-59)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "V40 and mean too high."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Worst pattern."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mean and max too high."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Dickie CI et al. Int J Radiat Oncol Biol Phys 2009;75:1119-24"
+          },
+          {
+            "source": "Wang D et al. RTOG 0630: significant reduction of late toxicities in patients with extremity sarcoma treated with IGRT to a reduced target volume. J Clin Oncol 2015;33:2231-8"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning"
+      ],
+      "teaches": [
+        "b-st3-oar"
+      ]
+    },
+    {
+      "id": "q-st3-tox",
+      "stem": [
+        {
+          "text": "Eighteen months after 66 Gy postoperative RT to the medial thigh, a 68-year-old woman has new aching pain in the irradiated femur on walking, with a clear chest CT. What should come first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Reassurance: late soft tissue fibrosis often aches"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Imaging of the femur (radiograph, then MRI or CT if needed) for a stress or insufficiency fracture, with orthopaedic input"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start pentoxifylline and vitamin E for fibrosis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Palliative RT to the femur for presumed bone metastasis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Fibrosis is common after postoperative RT, so blaming it feels natural, but new weight-bearing pain in an irradiated femur must be checked for fracture."
+            }
+          ],
+          "C": [
+            {
+              "text": "These drugs are used for established fibrosis; they come after a fracture has been ruled out."
+            }
+          ],
+          "D": [
+            {
+              "text": "Metastasis is possible but needs imaging and often a biopsy; more RT to an irradiated femur would be harmful."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Postoperative 66 Gy, an older woman and the femur are all fracture risk factors. "
+          },
+          {
+            "text": "New weight-bearing pain",
+            "bold": true
+          },
+          {
+            "text": " needs imaging for a "
+          },
+          {
+            "text": "radiation-related fracture",
+            "bold": true
+          },
+          {
+            "text": " and early orthopaedic review; a fracture caught before it displaces may be fixed before it becomes a non-union."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "New pain in an irradiated femur: image for fracture."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Misses fracture."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Premature."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unproven and harmful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          },
+          {
+            "source": "Dickie CI et al. Int J Radiat Oncol Biol Phys 2009;75:1119-24"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-st3-fu",
+        "b-st3-late"
+      ]
+    },
+    {
+      "id": "q-st3-brachy",
+      "stem": [
+        {
+          "text": "A 52-year-old man has a 7 cm grade 3 sarcoma of the posterior thigh resected with clear margins of 1 cm or more. Catheters were placed in the bed at surgery. When should the implant be loaded, and is brachytherapy alone appropriate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Load on day 1; brachytherapy alone is not appropriate for high grade"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Load from about day 5 to 6; brachytherapy alone is appropriate for a high-grade tumour with negative margins"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Load on day 1; it is appropriate only for low-grade tumours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Load after 6 weeks when the wound has healed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Early loading sounds efficient, but loading before about day 5 raised wound complications at MSKCC; and high grade with clear margins is exactly where brachytherapy alone worked."
+            }
+          ],
+          "C": [
+            {
+              "text": "The MSKCC trial found no benefit for low-grade tumours; the benefit was in high grade."
+            }
+          ],
+          "D": [
+            {
+              "text": "Catheters cannot stay in place for 6 weeks; at that point external beam would be used."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Brachytherapy alone suits a "
+          },
+          {
+            "text": "high-grade",
+            "bold": true
+          },
+          {
+            "text": " tumour excised with "
+          },
+          {
+            "text": "negative margins",
+            "bold": true
+          },
+          {
+            "text": " (MSKCC trial). Loading is delayed to about "
+          },
+          {
+            "text": "day 5 to 6",
+            "bold": true
+          },
+          {
+            "text": " to let the wound start healing, which lowered wound complications."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Brachy alone: high grade, clear margins; load from day 5 to 6."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early, wrong indication."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong grade."
+            }
+          ],
+          "D": [
+            {
+              "text": "Impractical."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "American Brachytherapy Society consensus statement for soft tissue sarcoma brachytherapy (Naghavi, Brachytherapy 2017)"
+          },
+          {
+            "source": "Pisters PW et al. J Clin Oncol 1996;14:859-68"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy"
+      ],
+      "teaches": [
+        "b-st3-brachy-role",
+        "b-st3-brachy-tech"
+      ]
+    },
+    {
+      "id": "q-st3-unres",
+      "stem": [
+        {
+          "text": "An 81-year-old man unfit for surgery has a 5 cm high-grade sarcoma of the forearm and declines amputation. What is the best evidence-based radiation approach with curative intent?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50 Gy in 25 fractions, as for preoperative RT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Definitive RT to about 63 Gy or more with IMRT, keeping dose under about 68 Gy where possible, to the GTV with a margin of about 1.5 cm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "20 Gy in 5 fractions"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Whole-arm RT to 70 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "50 Gy is enough for microscopic disease before surgery, which is why it comes to mind, but gross tumour without surgery needs more."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is a palliative dose; it will not give lasting control of a high-grade tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-limb fields and high doses cause severe lymphoedema and fibrosis; doses above about 68 Gy raise toxicity sharply."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation alone controls smaller tumours best and needs "
+          },
+          {
+            "text": "dose above about 63 Gy",
+            "bold": true
+          },
+          {
+            "text": "; toxicity rises above "
+          },
+          {
+            "text": "about 68 Gy",
+            "bold": true
+          },
+          {
+            "text": " (Kepka 2005). A conformal plan to the GTV with a modest CTV (about 1.5 cm) balances both. A hypofractionated or SBRT course is an alternative in an elderly patient."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Unresectable STS: 63 Gy or more, but watch above 68 Gy; small tumours do best."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too low for gross disease."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Palliative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too toxic."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kepka L et al. Results of radiation therapy for unresected soft-tissue sarcomas. Int J Radiat Oncol Biol Phys 2005;63:852-9"
+          },
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "unresectable"
+      ],
+      "teaches": [
+        "b-st3-unres"
+      ]
+    },
+    {
+      "id": "q-st3-chemo",
+      "stem": [
+        {
+          "text": "Which statement about chemotherapy for a localised high-grade sarcoma of the thigh in an adult is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Adjuvant doxorubicin and ifosfamide is proven to improve overall survival and is standard for all"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Its benefit is unproven outside rhabdomyosarcoma and Ewing sarcoma; it may be discussed for fit patients with large high-grade tumours"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Histology-tailored regimens beat anthracycline and ifosfamide (ISG-STS 1001)"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Concurrent chemoradiation is the standard preoperative treatment"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Some meta-analyses show small gains, so it can feel proven, but the large EORTC 62931 trial was negative."
+            }
+          ],
+          "C": [
+            {
+              "text": "ISG-STS 1001 found tailored regimens no better than epirubicin and ifosfamide."
+            }
+          ],
+          "D": [
+            {
+              "text": "Concurrent approaches are feasible but more toxic and are not standard."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For adult STS other than "
+          },
+          {
+            "text": "rhabdomyosarcoma and Ewing sarcoma",
+            "bold": true
+          },
+          {
+            "text": ", chemotherapy is "
+          },
+          {
+            "text": "unproven",
+            "bold": true
+          },
+          {
+            "text": " for localised disease. It can be offered, after discussion, to fit patients with large high-grade tumours or chemosensitive subtypes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Adult STS chemo: unproven; discuss for large, high-grade, fit patients."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reversed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not standard."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Woll PJ et al. EORTC 62931. Lancet Oncol 2012;13:1045-54"
+          },
+          {
+            "source": "Gronchi A et al. ISG-STS 1001. Lancet Oncol 2017;18:812-22"
+          },
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic"
+      ],
+      "teaches": [
+        "b-st3-chemo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-st3-ctv",
+      "front": [
+        {
+          "text": "Standard preop CTV margins for deep limb STS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 to 4 cm longitudinal, 1.5 cm radial, including T2 oedema and biopsy track."
+        }
+      ],
+      "sourceBlockId": "b-st3-preop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-0630",
+      "front": [
+        {
+          "text": "RTOG 0630 CTV for high grade 8 cm or more vs others?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 cm long / 1.5 cm radial vs 2 cm / 1 cm; PTV 5 mm; daily IGRT."
+        }
+      ],
+      "sourceBlockId": "b-st3-0630",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-0630-tox",
+      "front": [
+        {
+          "text": "RTOG 0630 late grade 2+ toxicity vs SR2 preop arm?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 11% vs 37%."
+        }
+      ],
+      "sourceBlockId": "b-st3-0630",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-ctv2",
+      "front": [
+        {
+          "text": "Postop CTV2 (boost) margins?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumour bed + about 2 cm longitudinal and 1.5 cm radial."
+        }
+      ],
+      "sourceBlockId": "b-st3-postop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-vortex",
+      "front": [
+        {
+          "text": "VORTEX result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Smaller postop margins (2 cm) did not improve limb function; non-inferiority for control not shown."
+        }
+      ],
+      "sourceBlockId": "b-st3-vortex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-bone",
+      "front": [
+        {
+          "text": "Femur dose goals?"
+        }
+      ],
+      "back": [
+        {
+          "text": "V40 under 64%, mean under 37 Gy, max under 59 Gy; no full circumference."
+        }
+      ],
+      "sourceBlockId": "b-st3-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-strip",
+      "front": [
+        {
+          "text": "Skin strip goal for limb RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No more than 50% of a longitudinal strip of skin and subcutis receives 20 Gy."
+        }
+      ],
+      "sourceBlockId": "b-st3-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-joint",
+      "front": [
+        {
+          "text": "Joint goal?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Under 50% of the joint receives 50 Gy."
+        }
+      ],
+      "sourceBlockId": "b-st3-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-bolus",
+      "front": [
+        {
+          "text": "Bolus before sarcoma surgery?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: skin is usually removed and higher skin dose raises wound complications."
+        }
+      ],
+      "sourceBlockId": "b-st3-bolus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-igrt",
+      "front": [
+        {
+          "text": "PTV needed without daily IGRT (RTOG 0630 analysis)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.5 cm."
+        }
+      ],
+      "sourceBlockId": "b-st3-imrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-derm",
+      "front": [
+        {
+          "text": "CTCAE v5 grade 3 radiation dermatitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Moist desquamation outside skin folds, or bleeding with minor trauma."
+        }
+      ],
+      "sourceBlockId": "b-st3-acute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-trap",
+      "front": [
+        {
+          "text": "New firm, growing mass in an irradiated limb: fibrosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Image it: relapse, fracture or a radiation-associated sarcoma must be excluded."
+        }
+      ],
+      "sourceBlockId": "b-st3-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-fu",
+      "front": [
+        {
+          "text": "Chest imaging after high-grade STS (NCCN)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Every 3 to 6 months for 2 to 3 years, then 6-monthly for 2 years, then yearly."
+        }
+      ],
+      "sourceBlockId": "b-st3-fu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-load",
+      "front": [
+        {
+          "text": "When are sarcoma brachytherapy catheters loaded?"
+        }
+      ],
+      "back": [
+        {
+          "text": "From about day 5 to 6 after surgery."
+        }
+      ],
+      "sourceBlockId": "b-st3-brachy-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-brachy-low",
+      "front": [
+        {
+          "text": "Brachytherapy alone for low-grade STS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No benefit in the MSKCC trial."
+        }
+      ],
+      "sourceBlockId": "b-st3-brachy-role",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-sbrt",
+      "front": [
+        {
+          "text": "Which volume is left out in sarcoma SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The CTV: GTV plus PTV only."
+        }
+      ],
+      "sourceBlockId": "b-st3-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-unres",
+      "front": [
+        {
+          "text": "Dose for unresectable STS (Kepka)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Above about 63 Gy for control; toxicity rises above about 68 Gy."
+        }
+      ],
+      "sourceBlockId": "b-st3-unres",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st3-ilp",
+      "front": [
+        {
+          "text": "Drugs used in isolated limb perfusion?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Melphalan and tumour necrosis factor, often with hyperthermia."
+        }
+      ],
+      "sourceBlockId": "b-st3-ilp",
+      "kind": "manual"
+    }
+  ]
+}

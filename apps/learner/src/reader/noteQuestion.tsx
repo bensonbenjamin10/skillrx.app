@@ -16,7 +16,7 @@ interface Args {
   /** To the block that teaches a question; null where the note shows none. */
   onTaught: (q: Question) => (() => void) | null;
   onAsk: (q: Question) => void;
-  /** "Report an error" on a question (R1-270). */
+  /** "Report an error" on a question (R1-271). */
   reportOf: (q: Question) => QuestionReport;
   /** Whether her pen's notes have the margin beside a question: what else there is to say stays behind its link. */
   inked: (qid: string) => boolean;

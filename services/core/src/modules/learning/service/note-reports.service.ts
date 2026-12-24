@@ -8,7 +8,7 @@ import { NOTE_REPORTS, type NoteReports } from '../repository/note-reports';
 const DAY_MS = 24 * 3600_000;
 
 /**
- * "Report an error" in a note (R1-270): on a question from its explanation, or on the note where the doctor is reading,
+ * "Report an error" in a note (R1-271): on a question from its explanation, or on the note where the doctor is reading,
  * from Contents. Free, like a card's report: the meter is never asked. It is kept for a reviewer and changes nothing for
  * the doctor; Undo takes it back.
  */

@@ -25,7 +25,7 @@ export interface SectionListProps {
   onMissed: () => void;
   /** The door to My marks, with how many there are. */
   door: { count: number; onOpen: () => void };
-  /** "Report an error" where she is reading (R1-270). */
+  /** "Report an error" where she is reading (R1-271). */
   onReport: () => void;
 }
 

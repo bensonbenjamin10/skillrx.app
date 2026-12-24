@@ -1,0 +1,2198 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "oral-rt-technique",
+    "title": "Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare",
+    "book": "perez-brady-8e",
+    "chapter": 50,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Oral cavity IMRT contouring",
+      "Tongue brachytherapy",
+      "Intraoral cone",
+      "Buccal mucosa radiotherapy",
+      "Osteoradionecrosis mandible"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3129,
+      "to": 3220
+    },
+    "guidelines": [
+      "Gregoire V et al. neck node level delineation, Radiother Oncol 2014",
+      "QUANTEC (IJROBP 2010) and RTOG/NRG protocol constraints (RTOG 1216)",
+      "GEC-ESTRO ACROP head and neck brachytherapy recommendations (Kovacs, Radiother Oncol 2017)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "CTCAE v5.0",
+      "TMC evidence-based management guidelines: oral cavity cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-oral-rss",
+    "q-oral-orn"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-osteoradionecrosis",
+      "name": "Osteoradionecrosis",
+      "definition": [
+        {
+          "text": "Irradiated bone that is exposed and fails to heal, commonest in the mandible. Follows high dose and extractions after radiation. Start with rinses and antibiotics; resect extensive disease."
+        }
+      ],
+      "block": "b-oral-orn"
+    },
+    {
+      "slug": "ro-intraoral-cone",
+      "name": "Intraoral cone therapy",
+      "definition": [
+        {
+          "text": "Orthovoltage x-rays or electrons through a cone placed in the mouth against a superficial tumour up to about 3 cm. Spares the mandible; given before external beam."
+        }
+      ],
+      "block": "b-oral-cone"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oral-imrt",
+      "level": 1,
+      "text": "Postoperative IMRT: simulation, volumes and organs at risk",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oral-sim",
+      "content": [
+        {
+          "text": "Simulate "
+        },
+        {
+          "text": "supine with the neck extended",
+          "bold": true
+        },
+        {
+          "text": " in a thermoplastic mask that includes the shoulders (five-point), or a head mask with a shoulder device. Use a "
+        },
+        {
+          "text": "mouth bite or tongue-depressing stent",
+          "bold": true
+        },
+        {
+          "text": " for almost every oral cavity case: it pushes the tongue down and away from the palate (or holds it in a fixed position), opens the mouth reproducibly and moves normal mucosa out of the beam. A cork with a tongue blade works where custom acrylic stents are not available. Acquire a "
+        },
+        {
+          "text": "contrast CT",
+          "bold": true
+        },
+        {
+          "text": " with slices of "
+        },
+        {
+          "text": "3 mm or less",
+          "bold": true
+        },
+        {
+          "text": ", from the vertex to the carina, and fuse the preoperative CT, MRI or PET to place the tumour bed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-ctv",
+      "content": [
+        {
+          "text": "Most patients are treated after surgery, when the landmarks are gone and a flap sits where the tumour was. Draw from the "
+        },
+        {
+          "text": "preoperative imaging, the operative note and the pathology",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "CTV60",
+          "bold": true
+        },
+        {
+          "text": " covers the "
+        },
+        {
+          "text": "entire operative bed",
+          "bold": true
+        },
+        {
+          "text": " (including the whole flap) and the "
+        },
+        {
+          "text": "dissected node-positive hemineck",
+          "bold": true
+        },
+        {
+          "text": ", usually levels I to IV. "
+        },
+        {
+          "text": "CTV66",
+          "bold": true
+        },
+        {
+          "text": " is a small volume around the "
+        },
+        {
+          "text": "site of ENE or a close or positive margin",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "CTV54-56",
+          "bold": true
+        },
+        {
+          "text": " covers the elective, lower-risk neck. Nodal levels follow the "
+        },
+        {
+          "text": "2013 consensus guideline (Grégoire, Radiother Oncol 2014)",
+          "bold": true
+        },
+        {
+          "text": "; the cranial limit of level II in a node-negative neck is the "
+        },
+        {
+          "text": "bottom of C1",
+          "bold": true
+        },
+        {
+          "text": ", which spares parotid and upper pharynx."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oral-ctv-rules",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rule-rs",
+          "text": [
+            {
+              "text": "Upper level II node positive",
+              "bold": true
+            },
+            {
+              "text": ": extend CTV60 up the "
+            },
+            {
+              "text": "retrostyloid space",
+              "bold": true,
+              "concept": "ro-retrostyloid-space"
+            },
+            {
+              "text": " to the skull base (marginal recurrences occur there)."
+            }
+          ]
+        },
+        {
+          "id": "i-rule-muscle",
+          "text": [
+            {
+              "text": "Node invading muscle",
+              "bold": true
+            },
+            {
+              "text": " (sternocleidomastoid, paraspinal): include that muscle at the level involved."
+            }
+          ]
+        },
+        {
+          "id": "i-rule-edge",
+          "text": [
+            {
+              "text": "Node on the border of a level",
+              "bold": true
+            },
+            {
+              "text": " not otherwise covered: extend CTV60 into the next level."
+            }
+          ]
+        },
+        {
+          "id": "i-rule-scf",
+          "text": [
+            {
+              "text": "Level IV or Vb involved",
+              "bold": true
+            },
+            {
+              "text": ": add the "
+            },
+            {
+              "text": "supraclavicular fossa",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-rule-flap",
+          "text": [
+            {
+              "text": "Free flap",
+              "bold": true
+            },
+            {
+              "text": ": include the "
+            },
+            {
+              "text": "whole flap",
+              "bold": true
+            },
+            {
+              "text": ", especially when there was ENE."
+            }
+          ]
+        },
+        {
+          "id": "i-rule-pni",
+          "text": [
+            {
+              "text": "Named-nerve perineural invasion",
+              "bold": true
+            },
+            {
+              "text": ": follow the nerve (V2 or V3) back to the "
+            },
+            {
+              "text": "skull base",
+              "bold": true
+            },
+            {
+              "text": " (foramen rotundum or ovale)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oral-oar-table",
+      "caption": "Organ-at-risk limits for head and neck IMRT (QUANTEC, IJROBP 2010, with the tighter RTOG 0920 and 1216 protocol values; individual protocols differ)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-o-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC: maximum "
+              },
+              {
+                "text": "50 Gy",
+                "bold": true
+              },
+              {
+                "text": " to the cord; protocols hold the cord PRV (plus 5 mm) to about 45 to 48 Gy at 0.03 cc"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-bs",
+          "cells": [
+            [
+              {
+                "text": "Brainstem (PRV)"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC: maximum "
+              },
+              {
+                "text": "54 Gy",
+                "bold": true
+              },
+              {
+                "text": "; protocols hold the brainstem PRV to about 52 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-parotid",
+          "cells": [
+            [
+              {
+                "text": "Parotid (each spared gland)"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC: mean "
+              },
+              {
+                "text": "under 25 Gy to both, or under 20 Gy to one",
+                "bold": true
+              },
+              {
+                "text": "; RTOG protocols: mean 26 Gy or less to one gland"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-larynx",
+          "cells": [
+            [
+              {
+                "text": "Glottic and supraglottic larynx"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "44 Gy or less",
+                "bold": true
+              },
+              {
+                "text": " (QUANTEC, for oedema)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-pcm",
+          "cells": [
+            [
+              {
+                "text": "Pharyngeal constrictors",
+                "concept": "ro-pharyngeal-constrictors"
+              }
+            ],
+            [
+              {
+                "text": "Mean "
+              },
+              {
+                "text": "under 50 Gy",
+                "bold": true
+              },
+              {
+                "text": " (protocols aim for about 45 Gy) to reduce dysphagia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-plexus",
+          "cells": [
+            [
+              {
+                "text": "Brachial plexus"
+              }
+            ],
+            [
+              {
+                "text": "Maximum about "
+              },
+              {
+                "text": "66 Gy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-mandible",
+          "cells": [
+            [
+              {
+                "text": "Mandible"
+              }
+            ],
+            [
+              {
+                "text": "No hot spots over the prescription; keep the high-dose volume off bone that is not target"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-igrt",
+      "content": [
+        {
+          "text": "With "
+        },
+        {
+          "text": "daily IGRT",
+          "bold": true
+        },
+        {
+          "text": " (kV imaging or cone-beam CT), CTV-to-PTV margins of "
+        },
+        {
+          "text": "2 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " are usual. Use larger margins, up to 10 mm, where the target moves between fractions: a tongue without a stent, a bulky flap, or a low neck when the shoulders shift. Prescribe so that "
+        },
+        {
+          "text": "95% of each PTV gets 95% of its dose",
+          "bold": true
+        },
+        {
+          "text": ". A single SIB plan through the whole course gives a more conformal result than a series of sequential plans. Where the low neck is uninvolved, an "
+        },
+        {
+          "text": "anterior split field",
+          "bold": true
+        },
+        {
+          "text": " matched below an IMRT upper field lowers laryngeal dose."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oral-ctv-pearl",
+      "content": [
+        {
+          "text": "IMRT punishes a missed target.",
+          "bold": true
+        },
+        {
+          "text": " Conformal plans drop dose steeply outside the CTV. A dissected neck level, the retrostyloid space or a nerve path that is not contoured gets a fraction of the dose, and the recurrence will sit right there. Contour the "
+        },
+        {
+          "text": "whole operative bed",
+          "bold": true
+        },
+        {
+          "text": ", not just the tumour you remember."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-3d",
+      "content": [
+        {
+          "text": "IMRT is not always needed. A "
+        },
+        {
+          "text": "T1 to T2 floor of mouth or alveolar cancer with a negative neck dissection",
+          "bold": true
+        },
+        {
+          "text": " can be treated with "
+        },
+        {
+          "text": "opposed lateral fields",
+          "bold": true
+        },
+        {
+          "text": " that cover the mouth and spare most of both parotids. In the 2D era, the lateral fields put the upper border 1.5 to 2 cm above the tumour bed, the lower border at the thyroid notch, and the posterior border at mid-vertebra (behind the spine only when level V needed treatment), with the cord taken off at about "
+        },
+        {
+          "text": "45 Gy",
+          "bold": true
+        },
+        {
+          "text": " and electrons to the posterior neck; a matched anterior field treated the lower neck with a larynx block."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oral-india-resource",
+      "content": [
+        {
+          "text": "Many Indian centres still treat oral cancer on "
+        },
+        {
+          "text": "cobalt or with 3D conformal plans",
+          "bold": true
+        },
+        {
+          "text": ", and waiting lists push package times beyond 11 weeks. The "
+        },
+        {
+          "text": "ICMR consensus document",
+          "bold": true
+        },
+        {
+          "text": " and TMC guidelines accept "
+        },
+        {
+          "text": "conventional or 3D techniques",
+          "bold": true
+        },
+        {
+          "text": " when IMRT is not available, provided the mouth bite, the field borders and the cord limit are respected. Prioritise "
+        },
+        {
+          "text": "IMRT for patients whose salivary glands or contralateral neck can actually be spared",
+          "bold": true
+        },
+        {
+          "text": " (lateralised primaries, bilateral necks with one side elective). The "
+        },
+        {
+          "text": "PARSPORT",
+          "bold": true,
+          "concept": "ro-parsport"
+        },
+        {
+          "text": " trial (Nutting, Lancet Oncol 2011) showed parotid-sparing IMRT halves grade 2 or worse xerostomia; that benefit is lost when a buccal primary with ipsilateral disease is treated with ipsilateral fields anyway."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for management of head and neck cancer",
+        "TMC evidence-based management guidelines: oral cavity cancer",
+        "Nutting CM et al. (PARSPORT) Lancet Oncol 2011"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-rss",
+      "questionId": "q-oral-rss"
+    },
+    {
+      "type": "heading",
+      "id": "h-oral-definitive",
+      "level": 1,
+      "text": "Definitive radiation, brachytherapy and intraoral cone",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oral-def-role",
+      "content": [
+        {
+          "text": "When surgery is not possible, radiation must reach a high dose in a site surrounded by bone. "
+        },
+        {
+          "text": "External beam alone",
+          "bold": true
+        },
+        {
+          "text": " needs "
+        },
+        {
+          "text": "about 66 to 70 Gy",
+          "bold": true
+        },
+        {
+          "text": " even for small tumours, and control of larger tumours is poor even with IMRT; add "
+        },
+        {
+          "text": "cisplatin",
+          "bold": true
+        },
+        {
+          "text": " if the patient is fit, or accelerate (six fractions a week) if not (see the locally advanced head and neck note). For "
+        },
+        {
+          "text": "small, accessible primaries",
+          "bold": true
+        },
+        {
+          "text": " a "
+        },
+        {
+          "text": "boost by brachytherapy or intraoral cone",
+          "bold": true
+        },
+        {
+          "text": " gives better control and less bone injury than a higher external dose. Treat the neck electively (50 to 56 Gy) whenever a dissection is not done."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-bt",
+      "content": [
+        {
+          "text": "Interstitial brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " suits "
+        },
+        {
+          "text": "T1 to T2 (and selected small T3) tongue, floor of mouth, buccal and lip",
+          "bold": true
+        },
+        {
+          "text": " cancers that lie "
+        },
+        {
+          "text": "away from the mandible",
+          "bold": true
+        },
+        {
+          "text": ". Afterloading catheters or plastic tubes are placed through the tumour (often from below, through the submental skin) about 1 to 1.5 cm apart, in one plane for tumours under about 1 cm thick and two planes or a volume implant for thicker ones, covering the tumour with about a 1 cm margin. "
+        },
+        {
+          "text": "Classic LDR iridium-192",
+          "bold": true
+        },
+        {
+          "text": " gave "
+        },
+        {
+          "text": "65 to 75 Gy over 6 to 7 days",
+          "bold": true
+        },
+        {
+          "text": " as sole treatment at "
+        },
+        {
+          "text": "0.4 to 0.6 Gy per hour",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "about 25 to 30 Gy as a boost after 45 to 50 Gy",
+          "bold": true
+        },
+        {
+          "text": " of external beam for tumours over about 2.5 cm. "
+        },
+        {
+          "text": "HDR and ",
+          "bold": true
+        },
+        {
+          "text": "pulsed dose rate",
+          "bold": true,
+          "concept": "ro-pdr-brachytherapy"
+        },
+        {
+          "text": " have replaced LDR in most centres; the "
+        },
+        {
+          "text": "GEC-ESTRO ACROP recommendations (2017)",
+          "bold": true
+        },
+        {
+          "text": " list schedules, and fractions of "
+        },
+        {
+          "text": "6 Gy or more are avoided",
+          "bold": true
+        },
+        {
+          "text": " because of late soft tissue and bone injury."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-oral-bt-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "034fc2ee7ed213a6b432e0b580e95d0f6e991a2792766df6eba00e21c6424b58",
+        "width": 714,
+        "height": 353
+      },
+      "alt": "Four-panel brachytherapy planning view: axial, sagittal and coronal CT slices through the oral tongue and floor of mouth showing several catheters entering from below, each surrounded by coloured isodose lines enclosing a shaded target, and a three-dimensional rendering of the catheters within the dose cloud.",
+      "caption": [
+        {
+          "text": "An interstitial "
+        },
+        {
+          "text": "oral cavity implant",
+          "bold": true
+        },
+        {
+          "text": " planned on CT: parallel catheters enter from below the jaw, and the isodose lines wrap the target with high-dose sleeves around each catheter. A "
+        },
+        {
+          "text": "lead or silicone spacer",
+          "bold": true
+        },
+        {
+          "text": " between the implant and the jaw (not seen in this plan) keeps the mandible out of the high-dose region."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Postoperative interstitial brachytherapy plan for early oral cavity carcinoma: catheters, isodose lines and 3D view (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11794165/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Clin Transl Radiat Oncol 2025;51:100922, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-oral-cone",
+      "content": [
+        {
+          "text": "Intraoral cone",
+          "bold": true
+        },
+        {
+          "text": " therapy treats a superficial lesion through a cone placed in the mouth against the tumour, using "
+        },
+        {
+          "text": "orthovoltage x-rays (100 to 250 kVp) or electrons (6 to 12 MeV)",
+          "bold": true
+        },
+        {
+          "text": ". It suits "
+        },
+        {
+          "text": "accessible lesions up to about 3 cm",
+          "bold": true
+        },
+        {
+          "text": ", best in "
+        },
+        {
+          "text": "edentulous",
+          "bold": true
+        },
+        {
+          "text": " patients with an anterior tumour, and it "
+        },
+        {
+          "text": "spares the mandible",
+          "bold": true
+        },
+        {
+          "text": " because the beam enters through the mucosa. It is given "
+        },
+        {
+          "text": "before external beam",
+          "bold": true
+        },
+        {
+          "text": ", while the tumour is still visible, and the physician checks the cone position daily through a periscope. Like brachytherapy, it depends on a practised operator."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oral-bt-trap",
+      "title": "Where people go wrong: implanting a tumour that sits on the mandible",
+      "content": [
+        {
+          "text": "A floor of mouth or gingival tumour "
+        },
+        {
+          "text": "abutting or invading the mandible",
+          "bold": true
+        },
+        {
+          "text": " should not be implanted: the bone receives the high-dose sleeve and "
+        },
+        {
+          "text": "osteoradionecrosis",
+          "bold": true
+        },
+        {
+          "text": " follows. Use surgery, or external beam with care, and always place a "
+        },
+        {
+          "text": "mandibular spacer",
+          "bold": true
+        },
+        {
+          "text": " when implanting near bone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-bt",
+      "questionId": "q-oral-bt"
+    },
+    {
+      "type": "heading",
+      "id": "h-oral-subsites",
+      "level": 1,
+      "text": "Subsite by subsite",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oral-lip",
+      "content": [
+        {
+          "text": "Lip.",
+          "bold": true
+        },
+        {
+          "text": " Small lip cancers are cured by excision or radiation, and the choice turns on function and appearance. Surgery suits most; "
+        },
+        {
+          "text": "radiation is preferred for a superficial tumour that occupies much of the lip",
+          "bold": true
+        },
+        {
+          "text": ", where excision would leave a tight mouth. Treat the tumour with a "
+        },
+        {
+          "text": "1.5 to 2 cm margin",
+          "bold": true
+        },
+        {
+          "text": ", using "
+        },
+        {
+          "text": "electrons (6 to 9 MeV, with bolus)",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "orthovoltage",
+          "bold": true
+        },
+        {
+          "text": ", with a "
+        },
+        {
+          "text": "lead shield behind the lip",
+          "bold": true
+        },
+        {
+          "text": " to protect gums, teeth and mandible: about "
+        },
+        {
+          "text": "50 Gy over 4.5 to 5 weeks for small and 60 Gy over 5 to 6 weeks for larger lesions",
+          "bold": true
+        },
+        {
+          "text": ", or brachytherapy alone for small to intermediate tumours. Nodes are uncommon in T1 to T2; treat the neck for T3 to T4."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-tongue-fom",
+      "content": [
+        {
+          "text": "Oral tongue and floor of mouth.",
+          "bold": true
+        },
+        {
+          "text": " Surgery is preferred: partial glossectomy for most, with the neck dissected for all but the thinnest tumours. In the postoperative CTV60 for "
+        },
+        {
+          "text": "tongue",
+          "bold": true
+        },
+        {
+          "text": ", include the "
+        },
+        {
+          "text": "intrinsic and extrinsic muscles, the floor of mouth, base of tongue, glossotonsillar sulcus and anterior tonsillar pillar",
+          "bold": true
+        },
+        {
+          "text": ", with the dissected neck. For "
+        },
+        {
+          "text": "floor of mouth",
+          "bold": true
+        },
+        {
+          "text": ", include "
+        },
+        {
+          "text": "genioglossus and geniohyoid",
+          "bold": true
+        },
+        {
+          "text": " on both sides, the "
+        },
+        {
+          "text": "sublingual and submandibular glands",
+          "bold": true
+        },
+        {
+          "text": " (both sides if the tumour is central), the adjacent "
+        },
+        {
+          "text": "mandible and alveolus",
+          "bold": true
+        },
+        {
+          "text": ", and the root of tongue; treat "
+        },
+        {
+          "text": "both necks",
+          "bold": true
+        },
+        {
+          "text": " because these tumours sit near the midline. A thin (under 2 mm) floor of mouth tumour with no adverse features and a negative neck may be observed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-buccal",
+      "content": [
+        {
+          "text": "Buccal mucosa and gingivobuccal complex.",
+          "bold": true
+        },
+        {
+          "text": " These tumours spread along the cheek into the "
+        },
+        {
+          "text": "buccinator, buccal fat, skin, the masticator space and infratemporal fossa",
+          "bold": true
+        },
+        {
+          "text": ", and recur locally often. The postoperative CTV covers the "
+        },
+        {
+          "text": "whole inner cheek",
+          "bold": true
+        },
+        {
+          "text": ", up to about the "
+        },
+        {
+          "text": "orbital rim above",
+          "bold": true
+        },
+        {
+          "text": " back to the "
+        },
+        {
+          "text": "retromolar trigone",
+          "bold": true
+        },
+        {
+          "text": ", and adds the "
+        },
+        {
+          "text": "masticator space and infratemporal fossa",
+          "bold": true
+        },
+        {
+          "text": " for T3 to T4 or N2 to N3 disease. Treat the "
+        },
+        {
+          "text": "ipsilateral neck",
+          "bold": true
+        },
+        {
+          "text": "; the contralateral neck is at the physician's discretion and usually spared for a lateralised primary. "
+        },
+        {
+          "text": "Verrucous carcinoma",
+          "bold": true
+        },
+        {
+          "text": " of the buccal mucosa needs excision only."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oral-india-itf",
+      "content": [
+        {
+          "text": "Gingivobuccal cancer is India's oral cancer.",
+          "bold": true
+        },
+        {
+          "text": " It is common enough that Indian and Taiwanese surgeons subdivided "
+        },
+        {
+          "text": "masticator space (T4b) disease",
+          "bold": true
+        },
+        {
+          "text": ": tumours extending "
+        },
+        {
+          "text": "below the sigmoid notch (infranotch)",
+          "bold": true
+        },
+        {
+          "text": " can be removed by "
+        },
+        {
+          "text": "compartmental infratemporal fossa clearance",
+          "bold": true
+        },
+        {
+          "text": " with outcomes close to T4a disease, while "
+        },
+        {
+          "text": "supranotch",
+          "bold": true
+        },
+        {
+          "text": " extension to the skull base or pterygoid plates generally cannot. So an AJCC T4b label in a buccal cancer is not automatically 'unresectable': ask the head and neck surgeon. Postoperatively, the infratemporal fossa and the V3 pathway to the foramen ovale belong in the CTV."
+        }
+      ],
+      "sources": [
+        "TMC evidence-based management guidelines: oral cavity cancer",
+        "Liao CT et al. (Taiwan) masticator space resection series",
+        "Trivedi NP et al. infratemporal fossa clearance, India"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oral-subsite-rt-table",
+      "caption": "What to add to the postoperative CTV by subsite",
+      "rowHeaders": true,
+      "columns": [
+        "Subsite",
+        "Add to the CTV",
+        "Neck"
+      ],
+      "rows": [
+        {
+          "id": "r-s-tongue",
+          "cells": [
+            [
+              {
+                "text": "Oral tongue"
+              }
+            ],
+            [
+              {
+                "text": "Whole tongue muscle bulk, floor of mouth, base of tongue, glossotonsillar sulcus"
+              }
+            ],
+            [
+              {
+                "text": "Ipsilateral I to IV; both if near midline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-fom",
+          "cells": [
+            [
+              {
+                "text": "Floor of mouth"
+              }
+            ],
+            [
+              {
+                "text": "Genioglossus, geniohyoid, sublingual and submandibular glands, adjacent mandible"
+              }
+            ],
+            [
+              {
+                "text": "Usually "
+              },
+              {
+                "text": "both",
+                "bold": true
+              },
+              {
+                "text": " sides"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-buccal",
+          "cells": [
+            [
+              {
+                "text": "Buccal, gingivobuccal"
+              }
+            ],
+            [
+              {
+                "text": "Whole cheek mucosa; masticator space and ITF if T3-4 or N2-3"
+              }
+            ],
+            [
+              {
+                "text": "Ipsilateral"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-rmt",
+          "cells": [
+            [
+              {
+                "text": "Retromolar trigone"
+              }
+            ],
+            [
+              {
+                "text": "Pterygoid muscles, ITF if extensive or PNI; check HPV (may be tonsil)"
+              }
+            ],
+            [
+              {
+                "text": "Ipsilateral; contralateral by judgement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-palate",
+          "cells": [
+            [
+              {
+                "text": "Hard palate, upper alveolus"
+              }
+            ],
+            [
+              {
+                "text": "Whole surgical bed; "
+              },
+              {
+                "text": "V2 to foramen rotundum",
+                "bold": true
+              },
+              {
+                "text": " if PNI"
+              }
+            ],
+            [
+              {
+                "text": "Elective only if high grade or advanced; image "
+              },
+              {
+                "text": "retropharyngeal nodes",
+                "concept": "ro-retropharyngeal-nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-rmt-palate",
+      "content": [
+        {
+          "text": "Retromolar trigone",
+          "bold": true
+        },
+        {
+          "text": " cancers invade bone early and reach the pterygoids, the masticator space and the tonsil; most need composite resection and postoperative radiation, with the "
+        },
+        {
+          "text": "infratemporal fossa",
+          "bold": true
+        },
+        {
+          "text": " in the CTV for extensive or perineural disease. Because a "
+        },
+        {
+          "text": "tonsil cancer can extend onto the trigone",
+          "bold": true
+        },
+        {
+          "text": ", test for "
+        },
+        {
+          "text": "p16 and HPV",
+          "bold": true
+        },
+        {
+          "text": ": an HPV-positive tonsil primary is better treated non-surgically. "
+        },
+        {
+          "text": "Hard palate",
+          "bold": true
+        },
+        {
+          "text": " cancers are rare, often of "
+        },
+        {
+          "text": "minor salivary gland",
+          "bold": true
+        },
+        {
+          "text": " origin, and spread along the "
+        },
+        {
+          "text": "greater palatine nerve to V2",
+          "bold": true
+        },
+        {
+          "text": "; the defect is closed with an "
+        },
+        {
+          "text": "obturator",
+          "bold": true
+        },
+        {
+          "text": " or a flap, and postoperative radiation covers the whole bed and the nerve path when PNI is present."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-buccal",
+      "questionId": "q-oral-buccal"
+    },
+    {
+      "type": "heading",
+      "id": "h-oral-toxicity",
+      "level": 1,
+      "text": "Dental care, toxicity and follow-up",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oral-dental",
+      "content": [
+        {
+          "text": "Dental work comes before the mask.",
+          "bold": true
+        },
+        {
+          "text": " Every patient gets a dental examination and an "
+        },
+        {
+          "text": "orthopantomogram",
+          "bold": true
+        },
+        {
+          "text": " before radiation. Extract teeth that will sit in the high-dose volume and are "
+        },
+        {
+          "text": "unrestorable, severely diseased, or likely to need extraction later",
+          "bold": true
+        },
+        {
+          "text": ", ideally "
+        },
+        {
+          "text": "10 to 14 days before",
+          "bold": true
+        },
+        {
+          "text": " radiation starts so the sockets begin to heal. Start "
+        },
+        {
+          "text": "daily topical fluoride",
+          "bold": true
+        },
+        {
+          "text": " (1% sodium fluoride gel in custom trays, Dreizen's regimen) for life, with brushing and flossing. During treatment, a thin "
+        },
+        {
+          "text": "mouth guard or wax over metal fillings",
+          "bold": true
+        },
+        {
+          "text": " absorbs scattered electrons and prevents hot-spot mucositis on the cheek and tongue."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-acute",
+      "content": [
+        {
+          "text": "Acute effects",
+          "bold": true
+        },
+        {
+          "text": ", graded with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": ": oral "
+        },
+        {
+          "text": "mucositis",
+          "bold": true
+        },
+        {
+          "text": " (peaks in weeks 4 to 6), dermatitis, taste loss, thick saliva, odynophagia and weight loss. Weigh the patient weekly; plan a "
+        },
+        {
+          "text": "feeding tube",
+          "bold": true
+        },
+        {
+          "text": " (nasogastric or gastrostomy) for those who lose more than about 10% of body weight or cannot swallow. "
+        },
+        {
+          "text": "Late effects",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "xerostomia",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "radiation caries",
+          "bold": true
+        },
+        {
+          "text": " that follows it, "
+        },
+        {
+          "text": "trismus",
+          "bold": true,
+          "concept": "ro-trismus"
+        },
+        {
+          "text": " (stretching exercises from the start), fibrosis, dysphagia, "
+        },
+        {
+          "text": "hypothyroidism",
+          "bold": true
+        },
+        {
+          "text": " in about a fifth to a quarter after neck radiation, and "
+        },
+        {
+          "text": "osteoradionecrosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-oral-orn-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "b96fe147c003f814ebcb4dc15dd61ac7c6a8c7660e3896bfcd03b5f35e4d27a3",
+        "width": 1416,
+        "height": 615
+      },
+      "alt": "Two panels. Left: an intraoral photograph of the back of the lower jaw showing a yellow-brown area of exposed bone in the gum behind a molar tooth, with inflamed surrounding mucosa. Right: a panoramic radiograph of the left mandible showing an irregular, poorly defined lucent area in the body of the mandible where a tooth is missing.",
+      "caption": [
+        {
+          "text": "Osteoradionecrosis of the mandible",
+          "bold": true
+        },
+        {
+          "text": " after a pre-radiation extraction: exposed, devitalised bone in the mouth (left), and an ill-defined lytic area in the mandibular body on the panoramic film (right). Exposed bone that fails to heal for 3 months in an irradiated field is ORN until proved otherwise; biopsy if recurrence is possible."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Osteoradionecrosis of the mandible: clinical photograph and panoramic radiograph (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13569415/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo and radiograph: Br Dent J 2026;241(5):306-12, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-oral-orn",
+      "content": [
+        {
+          "text": "Osteoradionecrosis (ORN)",
+          "bold": true
+        },
+        {
+          "text": " is irradiated bone that is exposed and fails to heal. It is commonest in the "
+        },
+        {
+          "text": "mandible",
+          "bold": true
+        },
+        {
+          "text": ", especially the molar region, and follows "
+        },
+        {
+          "text": "high mandibular dose, extractions after radiation",
+          "bold": true
+        },
+        {
+          "text": ", smoking, poor dental health and surgical trauma to the bone (marginal mandibulectomy plus mandibulotomy is a particular risk). With IMRT and dental care, rates are around "
+        },
+        {
+          "text": "5 to 7%",
+          "bold": true
+        },
+        {
+          "text": ". Small lesions are treated conservatively with "
+        },
+        {
+          "text": "antiseptic rinses, antibiotics for infection and removal of loose sequestra",
+          "bold": true
+        },
+        {
+          "text": "; the "
+        },
+        {
+          "text": "pentoxifylline-tocopherol",
+          "bold": true,
+          "concept": "ro-pentoxifylline-vitamin-e"
+        },
+        {
+          "text": " (PENTO, with or without clodronate)",
+          "bold": true
+        },
+        {
+          "text": " combination helps some; "
+        },
+        {
+          "text": "hyperbaric oxygen",
+          "bold": true
+        },
+        {
+          "text": " is contested (the HOPON trial found no clear benefit for preventing ORN after extraction); fracture, fistula or extensive necrosis needs "
+        },
+        {
+          "text": "segmental resection and a free fibula flap",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oral-follow",
+      "content": [
+        {
+          "text": "Follow-up",
+          "bold": true
+        },
+        {
+          "text": ": NCCN suggests a head and neck examination about every "
+        },
+        {
+          "text": "1 to 3 months in year 1",
+          "bold": true
+        },
+        {
+          "text": ", 2 to 6 months in year 2, 4 to 8 months in years 3 to 5, then yearly. Get "
+        },
+        {
+          "text": "baseline imaging",
+          "bold": true
+        },
+        {
+          "text": " of the primary and neck within about 6 months; after definitive (chemo)radiation, "
+        },
+        {
+          "text": "PET-CT at about 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " (not earlier, to avoid false positives). Check "
+        },
+        {
+          "text": "TSH every 6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": ", keep the dentist involved for life, and support tobacco and areca nut cessation. About "
+        },
+        {
+          "text": "30% of patients recur",
+          "bold": true
+        },
+        {
+          "text": ", mostly "
+        },
+        {
+          "text": "locally",
+          "bold": true
+        },
+        {
+          "text": " and within 2 years."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-orn",
+      "questionId": "q-oral-orn"
+    },
+    {
+      "type": "text",
+      "id": "b-oral-recur",
+      "content": [
+        {
+          "text": "Recurrence.",
+          "bold": true
+        },
+        {
+          "text": " Salvage surgery is the best option when the recurrence is resectable, with postoperative re-irradiation or chemoradiation by pathology; patients with a "
+        },
+        {
+          "text": "longer disease-free interval",
+          "bold": true
+        },
+        {
+          "text": " do better. Survival after salvage is about "
+        },
+        {
+          "text": "20 to 30%",
+          "bold": true
+        },
+        {
+          "text": " overall. Re-irradiation (IMRT or protons) is considered for unresectable local recurrence in fit patients, ideally in a trial. For incurable disease, first-line treatment is "
+        },
+        {
+          "text": "pembrolizumab with or without platinum and 5-FU",
+          "bold": true
+        },
+        {
+          "text": " (KEYNOTE-048) by PD-L1 CPS, or the platinum-5FU-cetuximab regimen (EXTREME); "
+        },
+        {
+          "text": "nivolumab",
+          "bold": true
+        },
+        {
+          "text": " improved survival after platinum failure (CheckMate 141)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oral-india-palliative",
+      "content": [
+        {
+          "text": "Most Indian patients with recurrent or metastatic oral cancer cannot afford standard immunotherapy. TMC trials offer an evidence-based, low-cost path: "
+        },
+        {
+          "text": "oral metronomic chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " (methotrexate with celecoxib, with or without erlotinib) is cheap and well tolerated, and "
+        },
+        {
+          "text": "Patil et al. (JCO 2023)",
+          "bold": true
+        },
+        {
+          "text": " showed that adding "
+        },
+        {
+          "text": "low-dose nivolumab (20 mg every 3 weeks)",
+          "bold": true
+        },
+        {
+          "text": " to triple metronomic therapy improved "
+        },
+        {
+          "text": "1-year overall survival from about 16% to 43%",
+          "bold": true
+        },
+        {
+          "text": ". Short palliative radiation courses relieve pain and bleeding."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. J Clin Oncol 2023",
+        "TMC evidence-based management guidelines: oral cavity cancer"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-dental",
+      "questionId": "q-oral-dental"
+    },
+    {
+      "type": "question",
+      "id": "b-oral-q-metronomic",
+      "questionId": "q-oral-metronomic"
+    },
+    {
+      "type": "summary",
+      "id": "b-oral-summary3",
+      "points": [
+        {
+          "id": "p-sim",
+          "text": [
+            {
+              "text": "Simulate with a mouth bite or tongue stent, contrast CT 3 mm or less, fused pre-op imaging."
+            }
+          ]
+        },
+        {
+          "id": "p-ctv",
+          "text": [
+            {
+              "text": "CTV60 = whole bed, flap and dissected positive neck; CTV66 = ENE or margin; CTV54-56 = elective neck; level II top at C1 if N0."
+            }
+          ]
+        },
+        {
+          "id": "p-rules",
+          "text": [
+            {
+              "text": "Upper level II node: cover retrostyloid space; level IV or Vb: add supraclavicular fossa; PNI: follow nerve to skull base."
+            }
+          ]
+        },
+        {
+          "id": "p-bt",
+          "text": [
+            {
+              "text": "Brachytherapy: LDR 65-75 Gy alone or 25-30 Gy boost after 45-50 Gy EBRT; HDR fractions under 6 Gy; never on the mandible."
+            }
+          ]
+        },
+        {
+          "id": "p-lip",
+          "text": [
+            {
+              "text": "Lip: 1.5-2 cm margin, electrons or orthovoltage with a lead shield, 50 to 60 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-buccal",
+          "text": [
+            {
+              "text": "Buccal: whole cheek, masticator space and ITF for T3-4; infranotch ITF disease can be resectable."
+            }
+          ]
+        },
+        {
+          "id": "p-dental",
+          "text": [
+            {
+              "text": "Dental work and extractions before radiation; fluoride for life; ORN about 5 to 7% with IMRT."
+            }
+          ]
+        },
+        {
+          "id": "p-palliative",
+          "text": [
+            {
+              "text": "Recurrent disease: salvage surgery if possible; India: metronomic plus low-dose nivolumab (TMC 2023)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oral-rss",
+      "stem": "A postoperative patient with oral tongue cancer had a 2.5 cm positive node in upper level IIa without ENE. Which change to a standard node-negative neck volume is needed on the involved side?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None; level II starts at the bottom of C1 in every case"
+        },
+        {
+          "key": "B",
+          "text": "Extend CTV60 up the retrostyloid space to the skull base"
+        },
+        {
+          "key": "C",
+          "text": "Add the supraclavicular fossa"
+        },
+        {
+          "key": "D",
+          "text": "Add the retropharyngeal nodes on both sides"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stopping level II at C1 is the familiar parotid-sparing rule, so it feels standard, but it applies to the node-negative neck.",
+          "C": "The supraclavicular fossa is added for level IV or Vb disease, not upper level II.",
+          "D": "Retropharyngeal nodes matter in pharyngeal primaries; in oral cavity cancer they are rarely involved and covering them adds pharyngeal dose."
+        },
+        "whyRight": "When **upper level II** is involved, the **retrostyloid space** (the cranial continuation of level II to the skull base) goes into CTV60, because marginal recurrences occur above C1. The C1 limit is for the **node-negative** neck.",
+        "memoryCues": [
+          "Upper II node: retrostyloid space.",
+          "IV or Vb node: supraclavicular fossa."
+        ],
+        "allOptions": {
+          "A": "N0 rule only.",
+          "B": "Correct.",
+          "C": "Wrong trigger.",
+          "D": "Rarely needed in oral cavity."
+        },
+        "references": [
+          {
+            "source": "Gregoire V et al. Radiother Oncol 2014"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 50"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes"
+      ],
+      "teaches": [
+        "b-oral-ctv",
+        "b-oral-ctv-rules"
+      ]
+    },
+    {
+      "id": "q-oral-bt",
+      "stem": "An 80-year-old unfit for surgery has a 1.5 cm cancer of the lateral oral tongue, 2 cm from the mandible, DOI about 5 mm, cN0. Which radiation approach offers the best local control with the least bone injury?",
+      "options": [
+        {
+          "key": "A",
+          "text": "External beam alone to 60 Gy"
+        },
+        {
+          "key": "B",
+          "text": "External beam to the primary and neck, then an interstitial brachytherapy boost"
+        },
+        {
+          "key": "C",
+          "text": "Interstitial implant with HDR fractions of 8 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Electron beam alone through the cheek"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A modern IMRT plan seems enough for a small tumour, but external beam alone needs about 66 to 70 Gy and still controls tongue tumours less well than an implant boost.",
+          "C": "An implant is right, but 8 Gy fractions are too large: fractions of 6 Gy or more raise late soft tissue and bone injury.",
+          "D": "Electrons through the cheek would irradiate the mandible and skin and cannot reach the tongue well."
+        },
+        "whyRight": "For a small, accessible tongue cancer away from the mandible in a patient unfit for surgery, **external beam to the primary and elective neck followed by an interstitial boost** (or a tongue implant alone for very superficial lesions) gives the best local control. Keep HDR fractions **under 6 Gy** and use a spacer.",
+        "memoryCues": [
+          "Tongue away from bone: implant.",
+          "HDR: fractions under 6 Gy."
+        ],
+        "allOptions": {
+          "A": "Dose too low, control worse.",
+          "B": "Correct.",
+          "C": "Fraction size too big.",
+          "D": "Wrong technique."
+        },
+        "references": [
+          {
+            "source": "GEC-ESTRO ACROP head and neck brachytherapy recommendations (Kovacs, Radiother Oncol 2017)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 50"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brachytherapy"
+      ],
+      "teaches": [
+        "b-oral-def-role",
+        "b-oral-bt"
+      ]
+    },
+    {
+      "id": "q-oral-buccal",
+      "stem": "After resection of a pT4a N2b squamous cancer of the left buccal mucosa with a free flap, which target is essential in the postoperative CTV60?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left buccal mucosa and flap only"
+        },
+        {
+          "key": "B",
+          "text": "Whole left cheek mucosa, flap, left masticator space and infratemporal fossa, and the dissected left neck"
+        },
+        {
+          "key": "C",
+          "text": "Both necks and the oral tongue"
+        },
+        {
+          "key": "D",
+          "text": "Left neck only, as the primary was excised with clear margins"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Covering the flap and mucosa feels sufficient after clear margins, but T4 buccal cancers recur along the masticator space and infratemporal fossa.",
+          "C": "Bilateral necks feel safer, but a lateralised buccal primary rarely spreads contralaterally; the tongue is not a target.",
+          "D": "The primary bed is the commonest site of failure in buccal cancer; leaving it out is a serious error."
+        },
+        "whyRight": "For **advanced buccal cancer**, the CTV60 covers the **whole inner cheek** (up to the orbital rim and back to the retromolar trigone), the **flap**, the **masticator space and infratemporal fossa**, and the **dissected ipsilateral neck**. The contralateral neck is usually spared for a lateralised primary.",
+        "memoryCues": [
+          "Buccal T3-4: add masticator space and ITF.",
+          "Lateralised: one neck."
+        ],
+        "allOptions": {
+          "A": "Too small.",
+          "B": "Correct.",
+          "C": "Wrong targets.",
+          "D": "Misses the bed."
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 50"
+          },
+          {
+            "source": "TMC evidence-based management guidelines: oral cavity cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes",
+        "india"
+      ],
+      "teaches": [
+        "b-oral-buccal",
+        "b-oral-subsite-rt-table"
+      ]
+    },
+    {
+      "id": "q-oral-orn",
+      "stem": "Which factor carries the highest risk of mandibular osteoradionecrosis after oral cavity radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pre-radiation extraction of a hopeless tooth 2 weeks before treatment"
+        },
+        {
+          "key": "B",
+          "text": "Extraction of a tooth in the high-dose field after radiation"
+        },
+        {
+          "key": "C",
+          "text": "Daily fluoride gel use"
+        },
+        {
+          "key": "D",
+          "text": "Parotid-sparing IMRT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any extraction near radiation sounds risky, but a planned extraction 10 to 14 days before radiation lets the socket heal and lowers later risk.",
+          "C": "Fluoride protects teeth and so prevents the caries that lead to later extractions.",
+          "D": "IMRT lowers mandibular dose and the ORN rate; it is protective, not a risk."
+        },
+        "whyRight": "**Extraction after radiation** in a high-dose field is the classic trigger for **osteoradionecrosis**, because irradiated bone heals poorly. That is why doubtful teeth are removed **before** radiation and why lifelong fluoride and dental care matter.",
+        "memoryCues": [
+          "Extract before, not after.",
+          "Fluoride for life."
+        ],
+        "allOptions": {
+          "A": "Protective.",
+          "B": "Correct.",
+          "C": "Protective.",
+          "D": "Protective."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 50"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-oral-dental",
+        "b-oral-orn"
+      ],
+      "concepts": [
+        "ro-osteoradionecrosis"
+      ]
+    },
+    {
+      "id": "q-oral-dental",
+      "stem": "Which follow-up test should be added for every patient who has had neck radiation for oral cancer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum calcium every 3 months"
+        },
+        {
+          "key": "B",
+          "text": "TSH every 6 to 12 months"
+        },
+        {
+          "key": "C",
+          "text": "Annual bone scan"
+        },
+        {
+          "key": "D",
+          "text": "Annual echocardiogram"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Calcium comes to mind because parathyroids sit in the neck, but radiation hypoparathyroidism is rare.",
+          "C": "Bone scans do not help: distant spread is mostly to the lungs, and routine scans find nothing actionable.",
+          "D": "Cardiac checks are for thoracic radiation, not head and neck."
+        },
+        "whyRight": "**Hypothyroidism** develops in about a fifth to a quarter of patients after neck radiation, often years later. Check **TSH every 6 to 12 months** as part of follow-up.",
+        "memoryCues": [
+          "Neck RT: TSH every 6-12 months."
+        ],
+        "allOptions": {
+          "A": "Not routine.",
+          "B": "Correct.",
+          "C": "Not useful.",
+          "D": "Not relevant."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "follow-up"
+      ],
+      "teaches": [
+        "b-oral-acute",
+        "b-oral-follow"
+      ]
+    },
+    {
+      "id": "q-oral-metronomic",
+      "stem": "A 48-year-old in Pune has recurrent, unresectable buccal cancer after surgery and chemoradiation. Pembrolizumab is unaffordable. Which regimen has randomised evidence of a survival gain at low cost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single-agent weekly methotrexate"
+        },
+        {
+          "key": "B",
+          "text": "Triple oral metronomic chemotherapy with low-dose nivolumab"
+        },
+        {
+          "key": "C",
+          "text": "Best supportive care alone"
+        },
+        {
+          "key": "D",
+          "text": "Cetuximab monotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Weekly methotrexate is cheap and familiar, but it is the old comparator, not the newer low-cost regimen with a survival gain.",
+          "C": "Supportive care is always part of the plan, but a fit patient has a cheap option that prolongs survival.",
+          "D": "Cetuximab monotherapy is expensive and has modest activity."
+        },
+        "whyRight": "**Patil et al. (JCO 2023)**, a TMC trial, added **low-dose nivolumab 20 mg every 3 weeks** to triple metronomic therapy (methotrexate, celecoxib, erlotinib) and raised **1-year overall survival from about 16% to 43%**, at a fraction of the cost of standard-dose immunotherapy.",
+        "memoryCues": [
+          "Low-dose nivolumab plus metronomic: TMC 2023."
+        ],
+        "allOptions": {
+          "A": "Older and weaker.",
+          "B": "Correct.",
+          "C": "Withholds an effective option.",
+          "D": "Expensive, modest."
+        },
+        "references": [
+          {
+            "source": "Patil VM et al. J Clin Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "recurrence"
+      ],
+      "teaches": [
+        "b-oral-india-palliative"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oral-stent",
+      "front": "Why use a mouth bite or tongue stent?",
+      "back": "Reproducible mouth opening; moves tongue or palate out of the high-dose region.",
+      "sourceBlockId": "b-oral-sim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-ctv60",
+      "front": "Postoperative oral cavity CTV60?",
+      "back": "Whole operative bed including flap, plus the dissected node-positive hemineck.",
+      "sourceBlockId": "b-oral-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-c1",
+      "front": "Cranial limit of level II in the node-negative neck?",
+      "back": "Bottom of C1 (spares parotid).",
+      "sourceBlockId": "b-oral-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-rss",
+      "front": "When to cover the retrostyloid space?",
+      "back": "When upper level II nodes are involved.",
+      "sourceBlockId": "b-oral-ctv-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-parotid",
+      "front": "Mean parotid dose limit for a spared gland?",
+      "back": "About 26 Gy (QUANTEC: under 25 Gy both, or under 20 Gy one).",
+      "sourceBlockId": "b-oral-oar-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-ebrt-alone",
+      "front": "Dose needed with external beam alone for a small oral primary?",
+      "back": "About 66 to 70 Gy.",
+      "sourceBlockId": "b-oral-def-role",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-ldr",
+      "front": "LDR brachytherapy dose as sole treatment for oral tongue?",
+      "back": "65 to 75 Gy over 6 to 7 days at 0.4 to 0.6 Gy/h.",
+      "sourceBlockId": "b-oral-bt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-hdr-fx",
+      "front": "HDR fraction size to avoid in oral brachytherapy?",
+      "back": "6 Gy or more per fraction.",
+      "sourceBlockId": "b-oral-bt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-cone",
+      "front": "Intraoral cone: energies and size limit?",
+      "back": "100-250 kVp or 6-12 MeV electrons; lesions up to about 3 cm; before EBRT.",
+      "sourceBlockId": "b-oral-cone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-lip-dose",
+      "front": "Lip cancer radiation dose and margin?",
+      "back": "1.5 to 2 cm margin; about 50 Gy (small) to 60 Gy (larger).",
+      "sourceBlockId": "b-oral-lip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-fom-ctv",
+      "front": "Floor of mouth CTV additions?",
+      "back": "Genioglossus, geniohyoid, sublingual and submandibular glands, adjacent mandible; both necks.",
+      "sourceBlockId": "b-oral-tongue-fom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-buccal-ctv",
+      "front": "Buccal T3-4 CTV additions?",
+      "back": "Whole cheek mucosa, masticator space and infratemporal fossa.",
+      "sourceBlockId": "b-oral-buccal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-infranotch",
+      "front": "Infranotch vs supranotch ITF disease?",
+      "back": "Below the sigmoid notch: often resectable by compartmental clearance; above: generally not.",
+      "sourceBlockId": "b-oral-india-itf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-rmt-hpv",
+      "front": "Why test p16/HPV in a retromolar trigone cancer?",
+      "back": "It may be a tonsil primary, better treated non-surgically.",
+      "sourceBlockId": "b-oral-rmt-palate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-extract",
+      "front": "When to extract doubtful teeth before radiation?",
+      "back": "About 10 to 14 days before starting.",
+      "sourceBlockId": "b-oral-dental",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-orn-rate",
+      "front": "ORN rate with IMRT and dental care?",
+      "back": "About 5 to 7%.",
+      "sourceBlockId": "b-oral-orn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-tsh",
+      "front": "Thyroid follow-up after neck RT?",
+      "back": "TSH every 6 to 12 months; hypothyroidism in about 20 to 25%.",
+      "sourceBlockId": "b-oral-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-patil",
+      "front": "Patil JCO 2023 result?",
+      "back": "Low-dose nivolumab plus triple metronomic: 1-year OS about 43% vs 16%.",
+      "sourceBlockId": "b-oral-india-palliative",
+      "kind": "manual"
+    }
+  ]
+}

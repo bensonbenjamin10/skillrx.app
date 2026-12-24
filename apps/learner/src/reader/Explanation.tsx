@@ -26,7 +26,7 @@ interface Props {
  * Medico's fuller explanation (canon 07 part 2), opened from the verdict in the note (`QuestionVerdict`) where there is
  * no margin for it (`QuestionMore`). Its sheet lies over the question, so it says the question and the verdict again, then the tabs (why your pick felt right, why the answer is right, the clue, all options, references) and a way
  * back to the teaching block. She has read why the answer is right in the note, so it opens on what is new to her. The options say how
- * others answered (R1-270), and the last link reports an error. Rx's memory line is not built yet.
+ * others answered (R1-271), and the last link reports an error. Rx's memory line is not built yet.
  */
 export function Explanation({ question: q, answer, showBlock, report }: Props) {
   const t = useReaderTheme();

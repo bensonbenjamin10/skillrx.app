@@ -1,0 +1,2749 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sbrt-radiobiology-sites",
+    "title": "SBRT radiobiology and site evidence: the high-dose LQ debate, vascular and immune effects, and liver, pancreas, prostate and kidney data",
+    "book": "perez-brady-8e",
+    "chapter": 17,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Universal survival curve",
+      "LQ-L model",
+      "Endothelial apoptosis hypothesis",
+      "SBRT versus RFA for HCC",
+      "Prostate SBRT dose ceiling",
+      "SBRT with immunotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1399,
+      "to": 1429
+    },
+    "guidelines": [
+      "ASTRO clinical practice guideline: radiation therapy for HCC (Apisarnthanarax, Pract Radiat Oncol 2022)",
+      "BCLC strategy for prognosis prediction and treatment recommendation, 2022 update (Reig, J Hepatol 2022)",
+      "NCCN Guidelines: Hepatocellular Carcinoma (current version)",
+      "NCCN Guidelines: Pancreatic Adenocarcinoma (current version)",
+      "NCCN Guidelines: Prostate Cancer (current version)",
+      "ESTRO-ACROP Delphi consensus on salvage SBRT for intraprostatic relapse (Jereczek-Fossa, Cancer Treat Rev 2021)",
+      "EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (current version)",
+      "INASL Puri II recommendations on HCC (Kumar, J Clin Exp Hepatol 2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-sr-moding",
+    "q-sr-ceiling"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-heat-sink-effect",
+      "name": "Heat-sink effect",
+      "definition": [
+        {
+          "text": "Blood flow in a large vessel carries heat away and weakens thermal ablation of a lesion beside it. SBRT is strongest there, and for liver tumours over 2 to 3 cm."
+        }
+      ],
+      "block": "b-sr-heatsink"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sr-lq",
+      "level": 1,
+      "text": "Does the linear-quadratic model hold at ablative doses?",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sr-why",
+      "content": [
+        {
+          "text": "SBRT rests on one idea: cell kill rises "
+        },
+        {
+          "text": "faster than linearly",
+          "bold": true
+        },
+        {
+          "text": " with dose per fraction, so one to five large fractions can be far more potent than the same total dose in 2 Gy steps. The linear-quadratic (LQ) model expresses this through its βd² term, and its survival curve keeps "
+        },
+        {
+          "text": "bending downward",
+          "bold": true
+        },
+        {
+          "text": " as the dose rises. Measured survival curves for many cell lines, however, "
+        },
+        {
+          "text": "straighten out",
+          "bold": true
+        },
+        {
+          "text": " above some dose, losing a constant fraction of a log of cells per extra gray. If that is right, LQ "
+        },
+        {
+          "text": "overestimates",
+          "bold": true
+        },
+        {
+          "text": " the kill from fractions of about 8 to 10 Gy or more. The basic exchange between Kirkpatrick and Brenner is in 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology'; this section sets out the alternatives and what they change."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sr-models",
+      "caption": "Four ways to estimate the effect of a large fraction (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Model",
+        "The idea",
+        "Effect at large doses per fraction",
+        "Where it is used"
+      ],
+      "rows": [
+        {
+          "id": "r-md-lq",
+          "cells": [
+            [
+              {
+                "text": "Standard LQ",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Kill = αd + βd² per fraction; the curve bends forever"
+              }
+            ],
+            [
+              {
+                "text": "Highest estimate of kill and BED"
+              }
+            ],
+            [
+              {
+                "text": "All everyday BED and EQD2 work; the BED10 ≥ 100 Gy lung threshold"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-md-lql",
+          "cells": [
+            [
+              {
+                "text": "LQ-L (Guerrero and Li, 2004)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Built from Curtis's lethal-potentially lethal repair model; the curve becomes a straight line above a threshold dose"
+              }
+            ],
+            [
+              {
+                "text": "Lower BED than LQ for big fractions"
+              }
+            ],
+            [
+              {
+                "text": "Modelling and comparisons of schedules; not routine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-md-usc",
+          "cells": [
+            [
+              {
+                "text": "Universal survival curve (Park and Timmerman, 2008)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "LQ below a transition dose; above it, the straight final slope of the multitarget model"
+              }
+            ],
+            [
+              {
+                "text": "Lower BED; introduces the single-fraction equivalent dose (SFED)"
+              }
+            ],
+            [
+              {
+                "text": "Comparing SBRT schedules with each other"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-md-g",
+          "cells": [
+            [
+              {
+                "text": "Dose-protraction factor (",
+                "bold": true
+              },
+              {
+                "text": "Lea-Catcheside",
+                "bold": true,
+                "concept": "ro-lea-catcheside-factor"
+              },
+              {
+                "text": ")",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sublethal damage is repaired during a long fraction, shrinking the β contribution"
+              }
+            ],
+            [
+              {
+                "text": "Effect falls when one fraction takes 30 minutes or more, most for low α/β tissue"
+              }
+            ],
+            [
+              {
+                "text": "Long robotic, gated or multi-isocentre deliveries"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-repair",
+      "content": [
+        {
+          "text": "Delivery time is a radiobiological variable.",
+          "bold": true
+        },
+        {
+          "text": " Repair of sublethal damage starts within minutes, with half-times of the order of tens of minutes. When a single fraction is stretched over 30 to 60 minutes by gating, many beams or repeated imaging, part of the damage made early is repaired before the fraction ends, and laboratory studies of linac radiosurgery have produced correction factors for this loss. The penalty is greater for tissues with a low α/β, such as prostate and late-responding normal tissue. In practice: deliver efficiently (flattening-filter-free beams, few interruptions), and be cautious about comparing the 'same' prescription given in 15 minutes and in 60."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-usc",
+      "questionId": "q-sr-usc"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-hypoxia",
+      "content": [
+        {
+          "text": "Hypoxia is the strongest biological argument against a single huge fraction.",
+          "bold": true
+        },
+        {
+          "text": " Between fractions, hypoxic cells reoxygenate and become sensitive; with one fraction they do not get the chance. Modelling studies (for example Carlson and Brown, 2011) predict that a tumour with even a modest hypoxic fraction loses more control from a single fraction than LQ suggests, and that 3 to 5 fractions a day or more apart recover much of it. Clinically the penalty has not been obvious in small tumours: single-fraction lung SBRT matched multifraction schedules in RTOG 0915 and SAFRON II. For bulky targets, most centres still prefer to fractionate."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sr-currency",
+      "content": [
+        {
+          "text": "Use BED as a currency, not as a count of dead cells.",
+          "bold": true
+        },
+        {
+          "text": " The clinical yardstick for lung SBRT (BED10 of 100 Gy or more, from Onishi and others) was itself calculated with plain LQ. So LQ works as a consistent ranking tool between schedules even if its absolute kill is wrong at high doses."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sr-mixing",
+      "title": "Where people go wrong: mixing models",
+      "content": [
+        {
+          "text": "The universal survival curve and LQ-L give "
+        },
+        {
+          "text": "lower",
+          "bold": true
+        },
+        {
+          "text": " BEDs for ablative schedules than LQ does. Calculating a schedule with one of them and then comparing the result with the LQ-derived 'BED10 of 100 Gy' threshold mixes two currencies and wrongly labels a proven schedule as too weak. Compare like with like: one model throughout, and the threshold derived with that model."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-protraction",
+      "questionId": "q-sr-protraction"
+    },
+    {
+      "type": "heading",
+      "id": "h-sr-vasc",
+      "level": 1,
+      "text": "Vascular and immune effects: hypothesis and counter-evidence",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sr-vasc",
+      "content": [
+        {
+          "text": "The vascular hypothesis.",
+          "bold": true
+        },
+        {
+          "text": " Garcia-Barros and colleagues (Science 2003) grew tumours in mice lacking acid sphingomyelinase, whose endothelial cells resist radiation-induced apoptosis through the ceramide pathway. Those tumours resisted single doses of 15 to 20 Gy that controlled tumours in normal mice. The proposal: above a threshold of roughly "
+        },
+        {
+          "text": "8 to 10 Gy",
+          "bold": true
+        },
+        {
+          "text": ", endothelial apoptosis collapses tumour blood flow and kills tumour cells indirectly, a second mechanism that LQ ignores. Indirect clinical support came from rises in serum markers of apoptosis after SBRT, reported by the Colorado group."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-moding",
+      "content": [
+        {
+          "text": "The counter-evidence.",
+          "bold": true
+        },
+        {
+          "text": " Kirsch and colleagues (Moding, J Clin Invest 2014 and Sci Transl Med 2015) built primary sarcomas in genetically engineered mice and switched off the DNA-damage gene "
+        },
+        {
+          "text": "ATM",
+          "bold": true
+        },
+        {
+          "text": " in one cell type at a time. Radiosensitising the "
+        },
+        {
+          "text": "endothelium",
+          "bold": true
+        },
+        {
+          "text": " made the vessels more vulnerable but did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " raise the cure rate after an SBRT-like single dose; radiosensitising the "
+        },
+        {
+          "text": "tumour cells",
+          "bold": true
+        },
+        {
+          "text": " did. In that model, tumour eradication depended on damage to tumour cells, not on vascular collapse. Brown and colleagues have argued in parallel that the clinical results of SBRT are explained by its very high LQ dose, without a new mechanism."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-immune",
+      "content": [
+        {
+          "text": "The immune hypothesis.",
+          "bold": true
+        },
+        {
+          "text": " In a mouse melanoma model, Lee and colleagues (Blood 2009) found that a single ablative 20 Gy dose eradicated tumours only when "
+        },
+        {
+          "text": "CD8+ T cells",
+          "bold": true
+        },
+        {
+          "text": " were present, and that the same total dose in smaller fractions worked less well. Filatenkov (Clin Cancer Res 2015) saw durable remissions after one 30 Gy dose in a colon cancer model, which depended on CD8+ T cells, while 3 Gy × 10 did not produce them. Sharabi (Cancer Immunol Res 2015) showed that SBRT increased cross-presentation of tumour antigen and that adding PD-1 blockade amplified the response."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-moding",
+      "questionId": "q-sr-moding"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-ceiling",
+      "content": [
+        {
+          "text": "There seems to be a "
+        },
+        {
+          "text": "ceiling",
+          "bold": true
+        },
+        {
+          "text": ". With CTLA-4 blockade, three fractions of 8 Gy produced better out-of-field (abscopal) responses than one 20 Gy fraction (Dewan, 2009), and later work tied very large single doses to induction of the DNA exonuclease TREX1, which clears the cytoplasmic DNA that switches on the interferon response (the mechanism is set out in 'Oligometastatic disease: ESTRO-EORTC classification, SABR-COMET and the trials, and SBRT for liver and lung metastases'). So the immune effect is not simply 'more dose per fraction is better'; moderate SBRT fractions may suit immunotherapy best."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-lympho",
+      "content": [
+        {
+          "text": "SBRT also "
+        },
+        {
+          "text": "spares the immune system",
+          "bold": true
+        },
+        {
+          "text": ". Circulating lymphocytes are among the most radiosensitive cells in the body; large fields treated over many weeks irradiate much of the blood volume and commonly cause lymphopenia, which is linked to worse survival in several cancers. A small target treated in a few fractions irradiates far less blood. This is one reason why SBRT, rather than conventional fractionation, is the usual partner in trials with checkpoint inhibitors."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sr-three-mn",
+      "mnemonic": "Dose, Vessels, T cells",
+      "expansion": [
+        {
+          "text": "Three explanations for ablative tumour control: "
+        },
+        {
+          "text": "Dose",
+          "bold": true
+        },
+        {
+          "text": " (plain LQ with a very high BED), "
+        },
+        {
+          "text": "Vessels",
+          "bold": true
+        },
+        {
+          "text": " (endothelial apoptosis above about 8 to 10 Gy), "
+        },
+        {
+          "text": "T cells",
+          "bold": true
+        },
+        {
+          "text": " (antigen release and priming). Only the first is needed to explain the clinical data; the other two are still argued."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-lee",
+      "questionId": "q-sr-lee"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-io-clinical",
+      "content": [
+        {
+          "text": "In patients, combining SBRT with immunotherapy has produced signals rather than proof. In a phase II trial of ipilimumab with SBRT to a liver or lung lesion (Welsh, Cancer Immunol Res 2019), a minority of patients had responses in lesions outside the field. The randomised phase II I-SABR trial in early-stage lung cancer (see 'Lung cancer: workup, staging and SBRT for early-stage NSCLC') and "
+        },
+        {
+          "text": "PEMBRO-RT",
+          "concept": "ro-pembro-rt"
+        },
+        {
+          "text": " in metastatic lung cancer are the strongest randomised data; phase III confirmation that the combination improves survival is still lacking, and SBRT with immunotherapy belongs in trials or carefully chosen cases."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sr-liver",
+      "level": 1,
+      "text": "Liver: SBRT against ablation, resection and as a bridge to transplant",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sr-hcc-why",
+      "content": [
+        {
+          "text": "The chapter gives three reasons to consider SBRT for hepatocellular carcinoma (HCC): "
+        },
+        {
+          "text": "cirrhosis makes many patients unfit for surgery",
+          "bold": true
+        },
+        {
+          "text": ", other non-surgical treatments often fail locally, and HCC "
+        },
+        {
+          "text": "responds to large doses per fraction",
+          "bold": true
+        },
+        {
+          "text": ". Untreated, unresectable HCC has a median survival of only a few months. RTOG 1112, technique and liver tolerance are in 'HCC radiotherapy: SBRT, protons, RTOG 1112 and liver tolerance (RILD, Child-Pugh)'; "
+        },
+        {
+          "text": "BCLC",
+          "concept": "ro-bclc-stage"
+        },
+        {
+          "text": " staging and "
+        },
+        {
+          "text": "TACE",
+          "concept": "ro-tace"
+        },
+        {
+          "text": " are in 'Hepatocellular carcinoma for the radiation oncologist: liver function, BCLC, TACE, radioembolisation and portal vein thrombus'. This section covers how SBRT compares with the other local treatments."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sr-naive",
+      "caption": "First-line SBRT for HCC in prospective studies of untreated patients",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Patients and dose",
+        "Control and survival",
+        "Toxicity"
+      ],
+      "rows": [
+        {
+          "id": "r-nv-france",
+          "cells": [
+            [
+              {
+                "text": "Durand-Labrunie (France, IJROBP 2020), phase II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "43 untreated patients unsuitable for standard local treatment; 45 Gy in 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "2-year local control 98%, overall survival 69%"
+              }
+            ],
+            [
+              {
+                "text": "Grade 3 or worse in about a third, mostly laboratory changes in liver tests"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nv-japan",
+          "cells": [
+            [
+              {
+                "text": "STRSPH (Kimura, Hepatol Res 2021), multicentre",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "36 untreated solitary HCC; 40 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "3-year local control about 90%, overall survival about 78%"
+              }
+            ],
+            [
+              {
+                "text": "Grade 3 or worse about 11%; closed early for slow accrual"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-rfa",
+      "content": [
+        {
+          "text": "SBRT or thermal ablation?",
+          "bold": true
+        },
+        {
+          "text": " No large randomised trial has settled it; the evidence is meta-analyses of non-randomised series. Wang (2020; 7 studies, about 7,900 patients) found "
+        },
+        {
+          "text": "better local control with SBRT",
+          "bold": true
+        },
+        {
+          "text": " (hazard ratio about 0.54), with the gain coming from "
+        },
+        {
+          "text": "tumours over 2 cm",
+          "bold": true
+        },
+        {
+          "text": "; below 2 cm there was no significant difference. Facciorusso (2021) found better recurrence-free survival at 2 and 3 years with SBRT. Neither showed a survival difference, and a third analysis (Pan, 2020) found "
+        },
+        {
+          "text": "worse survival after SBRT",
+          "bold": true
+        },
+        {
+          "text": ", most likely because SBRT patients had larger tumours and poorer livers. A Korean randomised trial against RFA used protons, not photon SBRT, for recurrent small HCC (APROH; see the HCC radiotherapy note)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sr-heatsink",
+      "content": [
+        {
+          "text": "SBRT is strongest exactly where radiofrequency ablation is weakest: "
+        },
+        {
+          "text": "tumours over 2 to 3 cm",
+          "bold": true
+        },
+        {
+          "text": ", lesions "
+        },
+        {
+          "text": "next to large vessels",
+          "bold": true
+        },
+        {
+          "text": " (blood flow carries the heat away, the heat-sink effect), and sites hard to reach with a needle, "
+        },
+        {
+          "text": "under the diaphragm",
+          "bold": true
+        },
+        {
+          "text": " or near the gallbladder and hilum. For a small, accessible lesion, ablation remains the usual first choice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-resect",
+      "content": [
+        {
+          "text": "SBRT or resection?",
+          "bold": true
+        },
+        {
+          "text": " Only propensity-matched comparisons exist. Su (2017; small HCC) and Sun (2020; HBV- or HCV-related HCC of 5 cm or less) found similar 5-year survival, about 70%, after matching. Nakano (2018, Japan) found the opposite: survival and progression-free survival favoured surgery, especially in patients with fewer and smaller tumours. Matching cannot remove the reasons a surgeon declined a patient, so "
+        },
+        {
+          "text": "resection remains the standard",
+          "bold": true
+        },
+        {
+          "text": " for a resectable tumour in a good liver, and SBRT is for those who cannot or will not have it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-rfa",
+      "questionId": "q-sr-rfa"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-bridge",
+      "content": [
+        {
+          "text": "Bridge to transplant.",
+          "bold": true
+        },
+        {
+          "text": " A patient waiting for a liver must not progress beyond the transplant criteria. In a small Baylor series (O'Connor, Liver Transpl 2012), all 11 patients given 33 to 54 Gy in 3 fractions reached transplant; about a quarter had a complete pathological response, more at the highest dose. An intention-to-treat comparison from Toronto (Sapisochin, J Hepatol 2017) found dropout from the list and survival after transplant similar with SBRT, TACE and RFA as bridges. SBRT is therefore a reasonable bridge when TACE or ablation is unsuitable."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sr-india-liver",
+      "content": [
+        {
+          "text": "Most liver transplants in India come from "
+        },
+        {
+          "text": "living donors",
+          "bold": true
+        },
+        {
+          "text": ", so the wait for a liver is usually short and bridging therapy matters less than in countries that rely on deceased donors; downstaging a tumour to become eligible matters more. The INASL Puri II consensus advises bridging therapy where the wait for a deceased-donor liver exceeds about 6 months, accepts downstaging into the "
+        },
+        {
+          "text": "Milan criteria",
+          "concept": "ro-milan-criteria"
+        },
+        {
+          "text": ", notes that living-donor centres often use expanded criteria, and discusses external beam radiotherapy mainly as a partner to TACE. Many centres without SBRT give moderately hypofractionated IMRT with daily cone-beam CT instead; check the liver function rules in the HCC radiotherapy note before choosing either."
+        }
+      ],
+      "sources": [
+        "INASL Puri II recommendations on HCC (Kumar A et al., J Clin Exp Hepatol 2020)",
+        "NOTTO (National Organ and Tissue Transplant Organisation) annual reports"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sr-panpro",
+      "level": 1,
+      "text": "Pancreas and prostate: failure at the vessels and the dose ceiling",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sr-panc-vessel",
+      "content": [
+        {
+          "text": "Early single-fraction pancreatic SBRT taught centres to use "
+        },
+        {
+          "text": "small volumes and tight margins",
+          "bold": true
+        },
+        {
+          "text": " to protect the duodenum. Patterns of failure have since pushed back. In a phase II trial of chemotherapy then 33 Gy in 5 fractions before surgery (Kharofa, Am J Clin Oncol 2019), local failures clustered at the margin, and the protocol was amended to add 25 Gy to the at-risk vessels; those who received it did better. A series of 510 patients from China (Zhu, IJROBP 2019) found local recurrence in about 42%, and "
+        },
+        {
+          "text": "more than half of those arose at the coeliac trunk or superior mesenteric artery",
+          "bold": true
+        },
+        {
+          "text": ". Most protocols now include the tumour-vessel interface and the origin of these arteries, often with a boost to the interface."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-panc-trials",
+      "content": [
+        {
+          "text": "The randomised data on SBRT after modern chemotherapy are thin and mixed. Alliance "
+        },
+        {
+          "text": "A021501",
+          "concept": "ro-alliance-a021501"
+        },
+        {
+          "text": " closed its SBRT arm at interim, but was not designed to compare the arms (its pitfalls are in 'Pancreatic cancer: adjuvant and neoadjuvant therapy (ESPAC, RTOG 9704, PREOPANC)'). Two other ideas have been tested: "
+        },
+        {
+          "text": "ablative MR-guided doses",
+          "bold": true
+        },
+        {
+          "text": " of 50 Gy in 5 fractions (the SMART trial, in 'Locally advanced pancreatic cancer: LAP07, SBRT, MR-guided adaptive RT and palliation'), and "
+        },
+        {
+          "text": "superoxide dismutase mimetics",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "avasopasem",
+          "concept": "ro-sod-mimetics-avasopasem"
+        },
+        {
+          "text": ", rucosopasem), drugs meant to protect the bowel so that 50 Gy in 5 can be given safely; a phase I/II study was encouraging, but the randomised GRECO-2 trial of rucosopasem with 50 Gy in 5 was closed for futility in 2023 after 177 patients, and its report (ASTRO 2026) showed no gain in survival or local control. Neither ablative MR-guided SBRT nor these drugs is standard."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-panc",
+      "questionId": "q-sr-panc"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-pros-ceiling",
+      "content": [
+        {
+          "text": "Prostate SBRT has a dose ceiling, and the rectum sets it.",
+          "bold": true
+        },
+        {
+          "text": " UT Southwestern escalated five-fraction SBRT through 45, 47.5 and 50 Gy (Boike, JCO 2011). At "
+        },
+        {
+          "text": "50 Gy in 5",
+          "bold": true
+        },
+        {
+          "text": ", 6 men developed high-grade rectal toxicity (6.6% of the 91 in the trial, all at the top dose level) and 5 of them needed a colostomy (Kim, IJROBP 2014). Late grade 3 or worse rectal injury tracked the "
+        },
+        {
+          "text": "volume of rectal wall receiving 50 Gy (over 3 cc)",
+          "bold": true
+        },
+        {
+          "text": " and treating "
+        },
+        {
+          "text": "more than 35% of the rectal circumference to 39 Gy",
+          "bold": true
+        },
+        {
+          "text": "; acute grade 2 or worse tracked "
+        },
+        {
+          "text": "more than half the circumference at 24 Gy",
+          "bold": true
+        },
+        {
+          "text": ". The lesson is that 36.25 Gy in 5 (with up to 40 Gy to the prostate, as in PACE-B) sits in a safe window that escalation beyond does not justify."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sr-circ-trap",
+      "title": "Where people go wrong: watching only the rectal maximum dose",
+      "content": [
+        {
+          "text": "A plan can meet a rectal point-dose limit and still wrap a high dose around much of the rectal wall. The UT Southwestern data show that "
+        },
+        {
+          "text": "circumference",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "volume at high dose",
+          "bold": true
+        },
+        {
+          "text": " predicted fistula and colostomy. Look at the rectal wall slice by slice near the prostate, and use a spacer or MR guidance when the anatomy is unfavourable (see 'External beam for low-risk prostate cancer: moderate hypofractionation, SBRT, technique, toxicity and spacers')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-ceiling",
+      "questionId": "q-sr-ceiling"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-pros-salvage",
+      "content": [
+        {
+          "text": "Salvage SBRT for a recurrence inside a previously irradiated prostate.",
+          "bold": true
+        },
+        {
+          "text": " An ESTRO-ACROP Delphi consensus (Jereczek-Fossa, Cancer Treat Rev 2021) set the frame: no upper age limit but "
+        },
+        {
+          "text": "ECOG 0 to 1",
+          "bold": true
+        },
+        {
+          "text": " and a reasonable life expectancy, "
+        },
+        {
+          "text": "biopsy-confirmed",
+          "bold": true
+        },
+        {
+          "text": " local recurrence, "
+        },
+        {
+          "text": "multiparametric MRI",
+          "bold": true
+        },
+        {
+          "text": " to define the target, full staging to exclude nodal and distant disease, and "
+        },
+        {
+          "text": "no routine concurrent ADT",
+          "bold": true
+        },
+        {
+          "text": ". The 8e text names choline PET for staging; "
+        },
+        {
+          "text": "PSMA PET has since replaced it",
+          "bold": true
+        },
+        {
+          "text": " as the staging test for recurrent prostate cancer in current EAU and NCCN guidance. Focal or whole-gland reirradiation must respect the cumulative rectal and urethral dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-pros-hr",
+      "content": [
+        {
+          "text": "Higher-risk disease.",
+          "bold": true
+        },
+        {
+          "text": " A consortium pooled 344 high-risk men from seven prospective series of SBRT, 7 to 8 Gy × 5, mostly with ADT (van Dams, IJROBP 2021): 4-year biochemical recurrence-free survival about 82% and distant metastasis-free survival about 89%, late grade 3 or worse urinary toxicity about 2% and bowel toxicity about 1%; fractions of 8 Gy or more were more toxic. These are single-arm data. The randomised answer for intermediate and high-risk disease is PACE-C (36.25 Gy in 5 against 60 Gy in 20, both with 6 months of ADT): its 2025 report found similar acute bowel and urinary toxicity, and disease-control results are awaited (see 'Intermediate- and high-risk prostate cancer: risk groups, PSMA staging and definitive radiation')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-salvage",
+      "questionId": "q-sr-salvage"
+    },
+    {
+      "type": "heading",
+      "id": "h-sr-other",
+      "level": 1,
+      "text": "Kidney, spine and lung: what the chapter adds",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sr-kidney",
+      "content": [
+        {
+          "text": "For a primary kidney cancer, the IROCK pooled analysis of 223 patients (Siva, Cancer 2018) compared "
+        },
+        {
+          "text": "single-fraction",
+          "bold": true
+        },
+        {
+          "text": " SBRT (median 25 Gy) with "
+        },
+        {
+          "text": "multifraction",
+          "bold": true
+        },
+        {
+          "text": " schedules (median 40 Gy in 2 to 10). Local control at 4 years was about 98% in both. Survival and progression-free survival were better after single fractions, but that group was younger, fitter and had smaller tumours, so the comparison cannot show that one fraction is better; single fractions caused more nausea. The 5-year IROCK data, "
+        },
+        {
+          "text": "FASTRACK II",
+          "concept": "ro-fastrack-ii"
+        },
+        {
+          "text": " and dose choice are in 'Renal cell carcinoma: staging, the radioresistance myth and SABR for the primary tumour'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-kidney-io",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "metastatic",
+          "bold": true
+        },
+        {
+          "text": " kidney cancer, phase II trials have combined SBRT to one or two lesions with checkpoint inhibitors: RADVAX RCC with ipilimumab and nivolumab, and NIVES with nivolumab plus 30 Gy in 3 fractions to one lesion (Masini, Eur Urol 2022), whose response rate of 17% fell well short of its 40% target. They show that the combination is safe, not that it adds survival; randomised trials are needed. Practical rules for SBRT with targeted drugs and for cytoreduction are in 'Kidney cancer radiation: oligometastases, cytoreduction, palliation and upper tract urothelial cancer'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-kidney",
+      "questionId": "q-sr-kidney"
+    },
+    {
+      "type": "text",
+      "id": "b-sr-spine",
+      "content": [
+        {
+          "text": "The early MD Anderson phase I/II work (Chang, 2004 and 2007), with a CT on rails in the treatment room, 27 Gy in 3 or 30 Gy in 5 and a cord maximum of about 10 Gy, found two typical sites of failure: "
+        },
+        {
+          "text": "bone next to the treated volume",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "the epidural space beside the cord",
+          "bold": true
+        },
+        {
+          "text": ". Those patterns are why consensus contouring treats whole anatomical sectors of the vertebra. "
+        },
+        {
+          "text": "For the spine, the chapter adds one approach to the trial data in 'Spinal metastases: SINS, NOMS, prognosis, spine SBRT and reirradiation'. Because high single doses raise "
+        },
+        {
+          "text": "vertebral fracture",
+          "bold": true
+        },
+        {
+          "text": " risk (most with lytic disease over 40% of the body, location at or below T10, age over 55, an existing fracture or pain at baseline), UT Southwestern gave a "
+        },
+        {
+          "text": "dose-painted single fraction",
+          "bold": true
+        },
+        {
+          "text": ", 20 Gy to the gross tumour and 14 Gy to the ISRC clinical target, followed by "
+        },
+        {
+          "text": "prophylactic vertebroplasty",
+          "bold": true
+        },
+        {
+          "text": " (Wardak, IJROBP 2019). Pain control at 3 months was about 95%, local control about 92% and freedom from fracture over 90% beyond a year: a phase II result, not yet a standard."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sr-lung",
+      "content": [
+        {
+          "text": "For lung, two cohort analyses complement the trials in 'Lung cancer: workup, staging and SBRT for early-stage NSCLC'. A meta-analysis adjusting for age and operability (Zheng, IJROBP 2014) found similar survival after SBRT and surgery for stage I disease. A prospective screening-programme cohort of 1,115 patients with tumours of 2 cm or less (Henschke, J Thorac Oncol 2024) found 10-year lung cancer-specific survival of about 88% after SBRT and 90% after surgery, not significantly different. Neither is randomised; trials such as STABLEMATES and VALOR are meant to settle it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sr-q-spine",
+      "questionId": "q-sr-spine"
+    },
+    {
+      "type": "summary",
+      "id": "b-sr-summary",
+      "points": [
+        {
+          "id": "p-sr-1",
+          "text": [
+            {
+              "text": "LQ may overestimate kill above about 8 to 10 Gy per fraction; LQ-L and USC give lower BEDs; never mix models with the LQ-derived BED10 ≥ 100 Gy threshold."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-2",
+          "text": [
+            {
+              "text": "Long fractions lose effect through repair; single fractions lose reoxygenation."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-3",
+          "text": [
+            {
+              "text": "Endothelial apoptosis (Garcia-Barros 2003) is challenged by Moding 2015: tumour cells, not vessels, decided cure."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-4",
+          "text": [
+            {
+              "text": "Ablative doses prime CD8+ T cells in mice, with a ceiling (8 Gy × 3 beat 20 Gy × 1 for abscopal effects); SBRT spares lymphocytes."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-5",
+          "text": [
+            {
+              "text": "HCC: SBRT beats RFA on local control above 2 cm (meta-analyses), no proven survival gain; resection stays standard; SBRT is a valid transplant bridge."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-6",
+          "text": [
+            {
+              "text": "Pancreas: local failures cluster at the coeliac trunk and SMA; cover the tumour-vessel interface."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-7",
+          "text": [
+            {
+              "text": "Prostate: 50 Gy in 5 caused colostomies; rectal circumference and V50 matter; 36.25 Gy in 5 is the window."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-8",
+          "text": [
+            {
+              "text": "Salvage prostate SBRT: ECOG 0 to 1, biopsy, MRI, PSMA PET (not choline), no routine ADT."
+            }
+          ]
+        },
+        {
+          "id": "p-sr-9",
+          "text": [
+            {
+              "text": "Kidney single-fraction advantage is confounded; spine 20/14 Gy with vertebroplasty is phase II."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sr-usc",
+      "stem": [
+        {
+          "text": "How does the universal survival curve differ from the standard LQ model for a 20 Gy single fraction?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It predicts more cell kill, because it adds a vascular term"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It switches to a straight line above a transition dose, predicting less kill than LQ"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is identical to LQ at all doses"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It ignores the α term"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "No vascular term is in the USC; it is a purely cellular survival model."
+            }
+          ],
+          "C": [
+            {
+              "text": "It matches LQ only below the transition dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "It keeps the LQ α and β terms below the transition dose."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "universal survival curve",
+            "bold": true
+          },
+          {
+            "text": " (Park and Timmerman, 2008) follows LQ up to a "
+          },
+          {
+            "text": "transition dose",
+            "bold": true
+          },
+          {
+            "text": ", then follows the straight final slope of the multitarget model. For large fractions it therefore predicts "
+          },
+          {
+            "text": "less",
+            "bold": true
+          },
+          {
+            "text": " kill and a lower BED than LQ, and introduces the single-fraction equivalent dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "USC: LQ then a straight line."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No vascular term."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Only below the transition dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Keeps α."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Park C et al. IJROBP 2008"
+          },
+          {
+            "source": "Guerrero M, Li XA. Phys Med Biol 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "LQ"
+      ],
+      "teaches": [
+        "b-sr-models"
+      ]
+    },
+    {
+      "id": "q-sr-protraction",
+      "stem": [
+        {
+          "text": "A prostate SBRT fraction of 7.25 Gy usually takes 10 minutes. On a day with repeated re-imaging it takes 50 minutes. What is the expected biological effect?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Higher effect, because the dose rate is lower"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Slightly lower effect, because sublethal damage is repaired during the long fraction, most for low α/β tissue"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No change; only total dose matters"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Higher effect through reoxygenation within the fraction"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Lower dose rate reduces, not raises, the effect of a given dose for repair-competent cells."
+            }
+          ],
+          "C": [
+            {
+              "text": "LQ with the Lea-Catcheside factor shows that time within a fraction matters for the βd² part."
+            }
+          ],
+          "D": [
+            {
+              "text": "Reoxygenation takes hours, not minutes, and is not the main process within a fraction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "During a long fraction, repair of "
+          },
+          {
+            "text": "sublethal damage",
+            "bold": true
+          },
+          {
+            "text": " reduces the effective β contribution (Lea-Catcheside dose-protraction factor). The loss is greatest for "
+          },
+          {
+            "text": "low α/β",
+            "bold": true
+          },
+          {
+            "text": " tissue such as prostate. Deliver efficiently."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Long fraction: repair steals dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Time within the fraction matters."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too slow a process."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Guerrero M, Li XA. Phys Med Biol 2004"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radiobiology",
+        "delivery time"
+      ],
+      "teaches": [
+        "b-sr-repair",
+        "b-sr-models"
+      ]
+    },
+    {
+      "id": "q-sr-moding",
+      "stem": [
+        {
+          "text": "In genetically engineered mouse sarcomas, Kirsch's group radiosensitised either the endothelium or the tumour cells by deleting ATM, then gave an SBRT-like dose. What did they find?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiosensitising the endothelium increased cures; tumour-cell sensitisation did not"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiosensitising tumour cells increased cures; endothelial sensitisation did not"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Both increased cures equally"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Neither changed cure rates"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is the result the vascular hypothesis predicted, which is why the study mattered: it found the reverse."
+            }
+          ],
+          "C": [
+            {
+              "text": "The two manipulations had clearly different effects."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tumour-cell sensitisation did change the outcome."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Moding and colleagues found that sensitising "
+          },
+          {
+            "text": "tumour cells",
+            "bold": true
+          },
+          {
+            "text": " raised the cure rate, while sensitising "
+          },
+          {
+            "text": "endothelial cells",
+            "bold": true
+          },
+          {
+            "text": " did not, despite more vascular damage. In this model, eradication depended on tumour-cell DNA damage, challenging the endothelial apoptosis hypothesis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Moding: tumour cells, not vessels."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Reverse of the finding."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Different effects."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tumour-cell arm changed cure."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Moding EJ et al. Sci Transl Med 2015"
+          },
+          {
+            "source": "Garcia-Barros M et al. Science 2003"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "vascular"
+      ],
+      "teaches": [
+        "b-sr-moding"
+      ]
+    },
+    {
+      "id": "q-sr-lee",
+      "stem": [
+        {
+          "text": "Which observation from mouse studies of ablative radiation supports an immune mechanism?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A single 20 Gy dose eradicated tumours only when CD8+ T cells were present"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tumours in acid sphingomyelinase-deficient mice resisted 20 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hypoxic tumours responded less to single fractions"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Prolonged fractions reduced cell kill in vitro"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "That is the vascular (endothelial apoptosis) experiment, not an immune one."
+            }
+          ],
+          "C": [
+            {
+              "text": "That concerns hypoxia and reoxygenation."
+            }
+          ],
+          "D": [
+            {
+              "text": "That concerns repair during long fractions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lee and colleagues (Blood 2009) showed that ablative single-dose control of a mouse tumour "
+          },
+          {
+            "text": "required CD8+ T cells",
+            "bold": true
+          },
+          {
+            "text": "; depleting them removed the effect. Filatenkov and Sharabi extended this. Note the ceiling: 8 Gy × 3 beat 20 Gy × 1 for abscopal effects with CTLA-4 blockade."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ablative dose plus CD8 T cells."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Vascular evidence."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoxia."
+            }
+          ],
+          "D": [
+            {
+              "text": "Repair."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee Y et al. Blood 2009"
+          },
+          {
+            "source": "Filatenkov A et al. Clin Cancer Res 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "immune"
+      ],
+      "teaches": [
+        "b-sr-immune"
+      ]
+    },
+    {
+      "id": "q-sr-rfa",
+      "stem": [
+        {
+          "text": "A 68-year-old with Child-Pugh A cirrhosis has a 3.5 cm HCC under the right hemidiaphragm, abutting the right hepatic vein. He declines surgery. Why might SBRT be preferred over radiofrequency ablation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SBRT has proven better overall survival than RFA in randomised trials"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "RFA control falls for larger tumours and next to large vessels (heat sink), and the site is hard to reach; SBRT is not limited by these"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "RFA is contraindicated in Child-Pugh A cirrhosis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SBRT needs no motion management under the diaphragm"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "No randomised photon SBRT versus RFA trial has shown a survival gain; meta-analyses show local control, not survival, benefits."
+            }
+          ],
+          "C": [
+            {
+              "text": "Child-Pugh A patients are the usual RFA candidates."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dome tumours move the most; motion management is essential."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Meta-analyses (Wang 2020, Facciorusso 2021) show "
+          },
+          {
+            "text": "better local control with SBRT above 2 cm",
+            "bold": true
+          },
+          {
+            "text": ", without proven survival gain. RFA struggles with "
+          },
+          {
+            "text": "size, the heat-sink effect",
+            "bold": true
+          },
+          {
+            "text": " near vessels and "
+          },
+          {
+            "text": "subdiaphragmatic",
+            "bold": true
+          },
+          {
+            "text": " access. This tumour has all three problems."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Big, near a vessel, under the dome: think SBRT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No survival proof."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dome moves most."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wang L et al. Int J Hyperthermia 2020"
+          },
+          {
+            "source": "Facciorusso A et al. Expert Rev Anticancer Ther 2021"
+          },
+          {
+            "source": "Apisarnthanarax S et al. ASTRO HCC guideline, Pract Radiat Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HCC",
+        "ablation"
+      ],
+      "teaches": [
+        "b-sr-rfa",
+        "b-sr-heatsink"
+      ],
+      "concepts": [
+        "ro-heat-sink-effect"
+      ]
+    },
+    {
+      "id": "q-sr-panc",
+      "stem": [
+        {
+          "text": "After SBRT for pancreatic adenocarcinoma, where do local recurrences most often arise according to large patterns-of-failure series?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "In the peripancreatic fat far from the vessels"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "At the coeliac trunk and superior mesenteric artery, near the tumour-vessel interface"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "In the liver hilum"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "In the para-aortic nodes below the renal veins"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Failures cluster where tight margins left perivascular tissue under-dosed, not in fat away from the vessels."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hepatic spread is distant failure, not local."
+            }
+          ],
+          "D": [
+            {
+              "text": "Para-aortic nodal failures occur but were not the dominant local pattern."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the 510-patient series (Zhu, IJROBP 2019), more than half of local recurrences were at the "
+          },
+          {
+            "text": "coeliac trunk or SMA",
+            "bold": true
+          },
+          {
+            "text": "; Kharofa's phase II found marginal failures and amended to treat the vessels. Cover the "
+          },
+          {
+            "text": "tumour-vessel interface",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pancreas fails along the arteries."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the pattern."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Distant, not local."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the dominant site."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Zhu X et al. IJROBP 2019"
+          },
+          {
+            "source": "Kharofa J et al. Am J Clin Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancreas",
+        "target volume"
+      ],
+      "teaches": [
+        "b-sr-panc-vessel"
+      ]
+    },
+    {
+      "id": "q-sr-ceiling",
+      "stem": [
+        {
+          "text": "In the UT Southwestern prostate SBRT dose escalation, what happened at 50 Gy in 5 fractions?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Biochemical control improved with no added toxicity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 7% of the men in the trial, all at the top dose, developed high-grade rectal toxicity and 5 needed a colostomy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Urinary retention was the dose-limiting toxicity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The trial showed no relation between rectal dose and toxicity"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The escalation found serious rectal injury at the top dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rectal, not urinary, toxicity defined the ceiling."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rectal wall V50 over 3 cc and circumference at 39 Gy predicted late injury."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "At "
+          },
+          {
+            "text": "50 Gy in 5",
+            "bold": true
+          },
+          {
+            "text": ", 6 of the 91 men in the trial had high-grade rectal toxicity and "
+          },
+          {
+            "text": "5 needed a colostomy",
+            "bold": true
+          },
+          {
+            "text": ". Late injury correlated with "
+          },
+          {
+            "text": "rectal wall V50 > 3 cc",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "> 35% of the circumference at 39 Gy",
+            "bold": true
+          },
+          {
+            "text": ". Practice settled on 36.25 Gy in 5."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "50 in 5: the rectum says no."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rectum, not bladder."
+            }
+          ],
+          "D": [
+            {
+              "text": "Clear dose relation."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Boike TP et al. J Clin Oncol 2011"
+          },
+          {
+            "source": "Kim DWN et al. IJROBP 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-sr-pros-ceiling"
+      ]
+    },
+    {
+      "id": "q-sr-salvage",
+      "stem": [
+        {
+          "text": "A 72-year-old, ECOG 1, had prostate EBRT 7 years ago. PSA is rising; MRI shows a lesion in the left peripheral zone. Before salvage SBRT, what is the most appropriate step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start ADT and give SBRT concurrently as routine"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Confirm local recurrence by biopsy and stage with PSMA PET"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stage with choline PET, as the 8e text advises, and treat without biopsy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Refuse treatment because of age"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The ESTRO-ACROP consensus did not recommend routine concurrent ADT with salvage reirradiation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Choline PET is outdated; PSMA PET is the current staging test, and biopsy confirmation is required."
+            }
+          ],
+          "D": [
+            {
+              "text": "The consensus set no upper age limit; performance status and life expectancy matter."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Salvage SBRT needs "
+          },
+          {
+            "text": "biopsy-proven",
+            "bold": true
+          },
+          {
+            "text": " local recurrence, "
+          },
+          {
+            "text": "MRI",
+            "bold": true
+          },
+          {
+            "text": " for the target and staging to exclude nodes and metastases. "
+          },
+          {
+            "text": "PSMA PET",
+            "bold": true
+          },
+          {
+            "text": " has replaced choline PET (EAU, NCCN). No routine ADT; ECOG 0 to 1; no age cut-off."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Biopsy, MRI, PSMA, then reirradiate."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No routine ADT."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Outdated test, no biopsy."
+            }
+          ],
+          "D": [
+            {
+              "text": "No age limit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Jereczek-Fossa BA et al. ESTRO-ACROP Delphi. Cancer Treat Rev 2021"
+          },
+          {
+            "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG prostate cancer guideline (current)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate",
+        "reirradiation"
+      ],
+      "teaches": [
+        "b-sr-pros-salvage"
+      ]
+    },
+    {
+      "id": "q-sr-kidney",
+      "stem": [
+        {
+          "text": "The IROCK pooled analysis found better survival after single-fraction than multifraction SBRT for primary kidney cancer. How should this be read?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Single fractions are proven superior and should always be used"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The single-fraction patients were younger, fitter and had smaller tumours, so the survival difference may reflect selection"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Multifraction SBRT gave worse local control"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Single fractions caused less nausea, which explains the survival gain"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A non-randomised pooled comparison cannot prove superiority."
+            }
+          ],
+          "C": [
+            {
+              "text": "Local control was about 98% in both groups."
+            }
+          ],
+          "D": [
+            {
+              "text": "Single fractions caused more nausea, and nausea does not drive survival."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Local control was similar (about 98% at 4 years). The survival edge after single fractions came from a "
+          },
+          {
+            "text": "healthier, younger group with smaller tumours",
+            "bold": true
+          },
+          {
+            "text": ": classic "
+          },
+          {
+            "text": "selection bias",
+            "bold": true
+          },
+          {
+            "text": ". The fraction number still needs prospective testing."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pooled, not randomised: suspect selection."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not proven."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Control was equal."
+            }
+          ],
+          "D": [
+            {
+              "text": "More nausea, not less."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Siva S et al. Cancer 2018"
+          },
+          {
+            "source": "Siva S et al. Lancet Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "kidney",
+        "evidence"
+      ],
+      "teaches": [
+        "b-sr-kidney"
+      ]
+    },
+    {
+      "id": "q-sr-spine",
+      "stem": [
+        {
+          "text": "In the UT Southwestern phase II spine protocol, what was combined with single-fraction SBRT to lower fracture risk?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A lower dose (14 Gy) to the ISRC clinical target, 20 Gy to the gross tumour, then prophylactic vertebroplasty"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "24 Gy to the whole vertebra with a bisphosphonate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Conventional 30 Gy in 10 fractions first"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A brace for 3 months instead of cement"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "24 Gy to the whole vertebra would raise, not lower, fracture risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "No conventional course was given first."
+            }
+          ],
+          "D": [
+            {
+              "text": "The protocol used vertebroplasty, not bracing."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Wardak (IJROBP 2019): "
+          },
+          {
+            "text": "20 Gy to the GTV, 14 Gy to the ISRC CTV",
+            "bold": true
+          },
+          {
+            "text": " in one fraction, then "
+          },
+          {
+            "text": "prophylactic vertebroplasty",
+            "bold": true
+          },
+          {
+            "text": ". Pain control about 95% at 3 months, local control about 92%, freedom from fracture over 90%."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Paint the dose, then cement."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Higher fracture risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not part of it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cement, not brace."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wardak Z et al. IJROBP 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "spine",
+        "fracture"
+      ],
+      "teaches": [
+        "b-sr-spine"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sr-lqover",
+      "front": [
+        {
+          "text": "What does LQ predict at large doses per fraction, compared with measured survival curves?"
+        }
+      ],
+      "back": [
+        {
+          "text": "LQ keeps bending, so it may overestimate kill above about 8 to 10 Gy; measured curves straighten."
+        }
+      ],
+      "sourceBlockId": "b-sr-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-usc",
+      "front": [
+        {
+          "text": "Universal survival curve in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "LQ below a transition dose, straight multitarget slope above; gives single-fraction equivalent dose (Park, Timmerman 2008)."
+        }
+      ],
+      "sourceBlockId": "b-sr-models",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-repair",
+      "front": [
+        {
+          "text": "Effect of stretching one fraction to 50 minutes?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Repair during delivery lowers the effect, most for low α/β tissue."
+        }
+      ],
+      "sourceBlockId": "b-sr-repair",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-hypoxia",
+      "front": [
+        {
+          "text": "Biological drawback of one very large fraction?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No reoxygenation between fractions; hypoxic cells survive."
+        }
+      ],
+      "sourceBlockId": "b-sr-hypoxia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-mix",
+      "front": [
+        {
+          "text": "Why not judge a USC-calculated BED against BED10 ≥ 100 Gy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "That threshold was derived with LQ; mixing models undervalues proven schedules."
+        }
+      ],
+      "sourceBlockId": "b-sr-mixing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-gb",
+      "front": [
+        {
+          "text": "Garcia-Barros 2003 in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumours in acid sphingomyelinase-deficient mice resisted 15 to 20 Gy: endothelial apoptosis hypothesis."
+        }
+      ],
+      "sourceBlockId": "b-sr-vasc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-moding",
+      "front": [
+        {
+          "text": "Moding 2015 (Kirsch) result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sensitising tumour cells, not endothelium, raised cure after SBRT-like doses."
+        }
+      ],
+      "sourceBlockId": "b-sr-moding",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-cd8",
+      "front": [
+        {
+          "text": "Lee 2009 (Blood): what did ablative 20 Gy need to control tumours?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CD8+ T cells."
+        }
+      ],
+      "sourceBlockId": "b-sr-immune",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-ceiling",
+      "front": [
+        {
+          "text": "Immune ceiling: which beat which for abscopal effect with CTLA-4 blockade?"
+        }
+      ],
+      "back": [
+        {
+          "text": "8 Gy × 3 beat 20 Gy × 1 (Dewan 2009); large single doses induce TREX1."
+        }
+      ],
+      "sourceBlockId": "b-sr-ceiling",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-lympho",
+      "front": [
+        {
+          "text": "Why is SBRT the usual partner for checkpoint inhibitors?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Small volume, few fractions: less blood irradiated, less lymphopenia."
+        }
+      ],
+      "sourceBlockId": "b-sr-lympho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-rfa",
+      "front": [
+        {
+          "text": "SBRT vs RFA for HCC in meta-analyses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Better local control with SBRT, driven by tumours over 2 cm; no proven survival difference."
+        }
+      ],
+      "sourceBlockId": "b-sr-rfa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-heatsink",
+      "front": [
+        {
+          "text": "Where is RFA weakest?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumours over 2 to 3 cm, next to large vessels (heat sink), under the diaphragm or near the hilum."
+        }
+      ],
+      "sourceBlockId": "b-sr-heatsink",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-resect",
+      "front": [
+        {
+          "text": "SBRT vs resection for HCC: evidence level?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Propensity-matched only, conflicting; resection stays standard."
+        }
+      ],
+      "sourceBlockId": "b-sr-resect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-bridge",
+      "front": [
+        {
+          "text": "Sapisochin 2017 on bridging to transplant?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SBRT, TACE and RFA gave similar dropout and post-transplant survival."
+        }
+      ],
+      "sourceBlockId": "b-sr-bridge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-panc",
+      "front": [
+        {
+          "text": "Where do pancreatic SBRT local failures cluster?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Coeliac trunk and SMA (over half in Zhu 2019): cover the tumour-vessel interface."
+        }
+      ],
+      "sourceBlockId": "b-sr-panc-vessel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-50in5",
+      "front": [
+        {
+          "text": "Prostate SBRT at 50 Gy in 5 (UTSW)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "6 of the 91 men (6.6%), all at 50 Gy in 5, had high-grade rectal toxicity; 5 needed a colostomy."
+        }
+      ],
+      "sourceBlockId": "b-sr-pros-ceiling",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-rectpred",
+      "front": [
+        {
+          "text": "Predictors of late rectal injury in prostate SBRT (Kim 2014)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rectal wall V50 over 3 cc; over 35% of circumference at 39 Gy."
+        }
+      ],
+      "sourceBlockId": "b-sr-pros-ceiling",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-sharp",
+      "front": [
+        {
+          "text": "High-risk prostate SBRT pooled consortium (344 men)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "4-year bRFS about 82%, DMFS about 89%; 8 Gy or more per fraction more toxic."
+        }
+      ],
+      "sourceBlockId": "b-sr-pros-hr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-salv",
+      "front": [
+        {
+          "text": "Salvage prostate SBRT selection (ESTRO-ACROP)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ECOG 0 to 1, biopsy-proven, MRI, PSMA PET staging, no routine ADT, no age limit."
+        }
+      ],
+      "sourceBlockId": "b-sr-pros-salvage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-kidney",
+      "front": [
+        {
+          "text": "IROCK 2018: single vs multifraction kidney SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Local control about 98% both; survival edge for single fraction confounded by selection; more nausea."
+        }
+      ],
+      "sourceBlockId": "b-sr-kidney",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-spine",
+      "front": [
+        {
+          "text": "UTSW single-fraction spine protocol?"
+        }
+      ],
+      "back": [
+        {
+          "text": "20 Gy GTV, 14 Gy ISRC CTV, then prophylactic vertebroplasty."
+        }
+      ],
+      "sourceBlockId": "b-sr-spine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sr-henschke",
+      "front": [
+        {
+          "text": "Henschke 2024 cohort: SBRT vs surgery for tumours 2 cm or less?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10-year lung cancer-specific survival about 88% vs 90%, not different."
+        }
+      ],
+      "sourceBlockId": "b-sr-lung",
+      "kind": "manual"
+    }
+  ]
+}

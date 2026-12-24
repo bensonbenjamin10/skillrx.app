@@ -1,0 +1,2078 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "rb-five-rs-lq",
+  "title": "Fractionation radiobiology: the five Rs and the linear-quadratic model",
+  "book": "hall-radiobiology-8e",
+  "chapter": 900,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 32
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Five Rs of radiobiology",
+   "4 Rs of radiotherapy",
+   "Linear-quadratic model",
+   "Alpha/beta ratio",
+   "Cell survival curve",
+   "Early and late responding tissues"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1
+  },
+  "guidelines": [
+   "Hall and Giaccia, Radiobiology for the Radiologist 8e",
+   "RCR unscheduled treatment interruptions, 4th ed. (2019)",
+   "QUANTEC (2010)",
+   "EMBRACE II protocol (2018)",
+   "ICRU Report 89 (2016)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-19T12:00:00Z"
+ },
+ "warmup": [
+  "q-rb-abdef",
+  "q-rb-early-late"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-rb-rs",
+   "level": 1,
+   "text": "Why we split the dose: the five Rs",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-rb-why",
+   "content": [
+    {
+     "text": "A single dose large enough to control a tumour would also destroy the normal tissue around it. In the 1920s Regaud found that a ram's testis could be sterilised without breaking down the scrotal skin if the dose was "
+    },
+    {
+     "text": "spread over days",
+     "bold": true
+    },
+    {
+     "text": ", and Coutard went on to cure head and neck cancers with protracted courses. Fractionation works because tumours and normal tissues behave differently in the hours and days between fractions. Withers (1975) described "
+    },
+    {
+     "text": "four Rs",
+     "bold": true
+    },
+    {
+     "text": "; Steel and colleagues (1989) added a fifth, "
+    },
+    {
+     "text": "intrinsic radiosensitivity",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rb-rs-table",
+   "caption": "The five Rs of fractionated radiotherapy",
+   "rowHeaders": true,
+   "columns": [
+    "The R",
+    "What happens between fractions",
+    "What it means clinically"
+   ],
+   "rows": [
+    {
+     "id": "r-repair",
+     "cells": [
+      [
+       {
+        "text": "Repair",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Cells mend sublethal DNA damage within hours"
+       }
+      ],
+      [
+       {
+        "text": "Spares late-responding normal tissues most; needs a full interval between fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-redist",
+     "cells": [
+      [
+       {
+        "text": "Redistribution",
+        "bold": true
+       },
+       {
+        "text": " (reassortment)"
+       }
+      ],
+      [
+       {
+        "text": "Survivors move from resistant phases (late S) into sensitive ones (G2, M)"
+       }
+      ],
+      [
+       {
+        "text": "Sensitises fast-cycling tumour cells and acute tissues, not slowly cycling late tissues"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-repop",
+     "cells": [
+      [
+       {
+        "text": "Repopulation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Surviving cells divide, and in many squamous tumours divide faster after a lag"
+       }
+      ],
+      [
+       {
+        "text": "Lets acute tissues heal during the course; harms tumour control if the course is prolonged"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-reox",
+     "cells": [
+      [
+       {
+        "text": "Reoxygenation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Hypoxic tumour cells regain oxygen as oxic cells die"
+       }
+      ],
+      [
+       {
+        "text": "Makes the tumour more sensitive to later fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-radiosens",
+     "cells": [
+      [
+       {
+        "text": "Radiosensitivity",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Fixed by cell type, not by the interval"
+       }
+      ],
+      [
+       {
+        "text": "Sets how much each fraction kills (the initial slope of the survival curve)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-repair",
+   "content": [
+    {
+     "text": "Elkind and Sutton (1959) split a dose into two parts a few hours apart and found that more cells survived than after the same dose given at once: the "
+    },
+    {
+     "text": "shoulder of the survival curve came back",
+     "bold": true
+    },
+    {
+     "text": ", because cells had repaired "
+    },
+    {
+     "text": "sublethal damage",
+     "bold": true
+    },
+    {
+     "text": ". Repair is largely complete within hours in most tissues, but slower in some late-responding tissues such as the spinal cord. When two fractions are given in one day, the gap must be "
+    },
+    {
+     "text": "at least 6 hours",
+     "bold": true
+    },
+    {
+     "text": " (RCR 2019 guidance; the RTOG hyperfractionation protocols); a shorter gap leaves repair incomplete, which adds hidden dose to late tissues. "
+    },
+    {
+     "text": "Potentially lethal damage repair",
+     "bold": true
+    },
+    {
+     "text": " is a separate process: cells held in poor growth conditions after irradiation survive better, which may protect cells in poorly perfused parts of a tumour."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-6h-pearl",
+   "content": [
+    {
+     "text": "Two fractions a day: at least 6 hours apart.",
+     "bold": true
+    },
+    {
+     "text": " Incomplete repair is invisible on the plan but shows up years later in the spinal cord and other late tissues."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-interval",
+   "questionId": "q-rb-interval"
+  },
+  {
+   "type": "text",
+   "id": "b-rb-cycle",
+   "content": [
+    {
+     "text": "Radiosensitivity varies around the cell cycle. Cells are "
+    },
+    {
+     "text": "most sensitive in mitosis and late G2",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "most resistant in late S phase",
+     "bold": true
+    },
+    {
+     "text": " (Terasima and Tolmach; Sinclair). A fraction kills the sensitive cells first, so the survivors are partly synchronised in resistant phases. Over the next hours they move on round the cycle and some reach sensitive phases before the next fraction. This "
+    },
+    {
+     "text": "redistribution",
+     "bold": true
+    },
+    {
+     "text": " helps against fast-cycling tumour cells and acute tissues. It does little in late-responding tissues, whose cells rarely divide."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-reox",
+   "content": [
+    {
+     "text": "Oxygen fixes radiation damage to DNA so that it cannot be chemically restored. For X-rays, hypoxic cells need about "
+    },
+    {
+     "text": "2.5 to 3 times the dose",
+     "bold": true
+    },
+    {
+     "text": " of well-oxygenated cells for the same kill: the "
+    },
+    {
+     "text": "oxygen enhancement ratio",
+     "bold": true
+    },
+    {
+     "text": " (OER). Thomlinson and Gray (1955) saw that tumour cords grew necrotic centres beyond the distance oxygen can diffuse from a capillary: "
+    },
+    {
+     "text": "chronic (diffusion-limited) hypoxia",
+     "bold": true
+    },
+    {
+     "text": ". Vessels that close and reopen give "
+    },
+    {
+     "text": "acute (perfusion-limited) hypoxia",
+     "bold": true
+    },
+    {
+     "text": ". As each fraction kills oxic cells, oxygen reaches cells that were hypoxic: "
+    },
+    {
+     "text": "reoxygenation",
+     "bold": true
+    },
+    {
+     "text": ". Large tumours and anaemia make hypoxia worse."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rb-hypoxia-trap",
+   "title": "Where people go wrong: forgetting that few fractions mean few chances to reoxygenate",
+   "content": [
+    {
+     "text": "In a 30-fraction course hypoxic cells have many chances to reoxygenate. With "
+    },
+    {
+     "text": "one to five large fractions",
+     "bold": true
+    },
+    {
+     "text": " (SBRT, SRS) they have few, so the hypoxic fraction can limit control more than it does in conventional courses. Do not assume the oxygen effect is cancelled just because the total biological dose is high."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-cycle",
+   "questionId": "q-rb-cycle"
+  },
+  {
+   "type": "text",
+   "id": "b-rb-repop",
+   "content": [
+    {
+     "text": "Repopulation",
+     "bold": true
+    },
+    {
+     "text": " cuts both ways. Acute-responding tissues such as oral mucosa start to regenerate in the second or third week of a course, which is why mucositis can heal while treatment continues. Tumour clonogens also regrow, and in head and neck squamous cancers they "
+    },
+    {
+     "text": "speed up after about 4 weeks",
+     "bold": true
+    },
+    {
+     "text": " (Withers 1988; see the topic on BED and treatment time). The fifth R, "
+    },
+    {
+     "text": "intrinsic radiosensitivity",
+     "bold": true
+    },
+    {
+     "text": ", explains why some tumours are cured by modest doses: Deacon, Peckham and Steel (1984) found that survival after 2 Gy was lowest in cell lines from the most curable tumours (lymphomas, neuroblastoma) and highest in glioblastoma and melanoma. Some authors add a sixth R, "
+    },
+    {
+     "text": "reactivation of the antitumour immune response",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-rb-india-anaemia",
+   "content": [
+    {
+     "text": "Two of the Rs meet Indian practice through "
+    },
+    {
+     "text": "anaemia",
+     "bold": true
+    },
+    {
+     "text": ". NFHS-5 (2019-21) found anaemia in "
+    },
+    {
+     "text": "57% of Indian women aged 15 to 49",
+     "bold": true
+    },
+    {
+     "text": ", and many women with cervical cancer start radiotherapy anaemic from bleeding as well. A low haemoglobin during radiotherapy goes with worse pelvic control (Grogan et al. 1999), consistent with more hypoxia. Check and correct haemoglobin before and during chemoradiation; transfusion is used, but trials have not shown that raising haemoglobin improves control, and erythropoietin-stimulating agents are not advised. Nimorazole, a cheap hypoxic radiosensitiser, improved locoregional control in DAHANCA 5 (Overgaard 1998) but is not routine in India."
+    }
+   ],
+   "sources": [
+    "NFHS-5 India fact sheet 2019-21",
+    "Grogan M et al. Cancer 1999;86:1528-36",
+    "Overgaard J et al. Radiother Oncol 1998 (DAHANCA 5)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-reox",
+   "questionId": "q-rb-reox"
+  },
+  {
+   "type": "heading",
+   "id": "h-rb-lq",
+   "level": 1,
+   "text": "The cell survival curve and the linear-quadratic model",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-rb-curve",
+   "content": [
+    {
+     "text": "A cell 'survives' radiation if it can still form a colony: the "
+    },
+    {
+     "text": "clonogenic assay",
+     "bold": true
+    },
+    {
+     "text": " of Puck and Marcus (1956). Survival is plotted on a log scale against dose. For X-rays the curve has an initial slope, then "
+    },
+    {
+     "text": "bends downward",
+     "bold": true
+    },
+    {
+     "text": " (the shoulder) as dose rises; for densely ionising radiation it is close to a straight line. The shape of the shoulder is what fractionation exploits."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-lq",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "linear-quadratic (LQ) model",
+     "bold": true
+    },
+    {
+     "text": " describes the curve as S = e^-(αD + βD²). The "
+    },
+    {
+     "text": "α term",
+     "bold": true
+    },
+    {
+     "text": " is killing proportional to dose: one track causes a lethal lesion. The "
+    },
+    {
+     "text": "β term",
+     "bold": true
+    },
+    {
+     "text": " rises with the square of the dose: two separate tracks cause sublethal lesions that interact. Only the β damage can be repaired between fractions, so splitting the dose spares the β component. For n fractions of dose d with full repair between them, the effect is E = n(αd + βd²). The ratio "
+    },
+    {
+     "text": "α/β",
+     "bold": true
+    },
+    {
+     "text": " is the dose (in Gy) at which the two kinds of killing are equal."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-ab-pearl",
+   "content": [
+    {
+     "text": "α/β is a dose: the dose at which linear and quadratic killing are equal.",
+     "bold": true
+    },
+    {
+     "text": " A high α/β means a straighter curve that cares little about fraction size; a low α/β means a curved one that is spared by small fractions."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-dose-rate",
+   "content": [
+    {
+     "text": "Lowering the "
+    },
+    {
+     "text": "dose rate",
+     "bold": true
+    },
+    {
+     "text": " works like splitting the dose into many tiny fractions: repair happens during the exposure, so the β term shrinks. The effect is greatest between about 1 Gy per minute and 0.01 Gy per minute (Hall and Giaccia), which is why continuous low-dose-rate brachytherapy needs a correction to the LQ formula for incomplete repair (Dale 1985). Some cells show an "
+    },
+    {
+     "text": "inverse dose-rate effect",
+     "bold": true
+    },
+    {
+     "text": ": within a narrow range of low dose rates, cycling cells progress into G2 and are held there, a sensitive phase, so lowering the rate further kills more cells."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-mt",
+   "content": [
+    {
+     "text": "The older "
+    },
+    {
+     "text": "multitarget model",
+     "bold": true
+    },
+    {
+     "text": " fitted a straight final slope (D0, the dose that cuts survival to 37% on that slope) and a shoulder width (n or Dq). It fits single high doses well. The LQ curve, by contrast, keeps bending, which matters for doses above about 8 to 10 Gy per fraction (see the topic on altered fractionation and SBRT). In a fractionated course each fraction repeats the shoulder, so the overall "
+    },
+    {
+     "text": "effective survival curve",
+     "bold": true
+    },
+    {
+     "text": " is a straight line on the log plot, shallower than the single-dose curve."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rb-lq-trap",
+   "title": "Where people go wrong: using LQ outside the range it was built for",
+   "content": [
+    {
+     "text": "LQ was fitted to doses of roughly 1 to 8 Gy per fraction. Below about 0.5 Gy many cells show "
+    },
+    {
+     "text": "low-dose hyper-radiosensitivity",
+     "bold": true
+    },
+    {
+     "text": " (Joiner), more kill than LQ predicts. Above about 8 to 10 Gy per fraction the model's predictions are debated. LQ also assumes "
+    },
+    {
+     "text": "complete repair",
+     "bold": true
+    },
+    {
+     "text": " between fractions and has "
+    },
+    {
+     "text": "no time term",
+     "bold": true
+    },
+    {
+     "text": " unless you add one."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-abdef",
+   "questionId": "q-rb-abdef"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-beta",
+   "questionId": "q-rb-beta"
+  },
+  {
+   "type": "heading",
+   "id": "h-rb-tissues",
+   "level": 1,
+   "text": "Early and late tissues: what alpha/beta tells you",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-rb-early-late",
+   "content": [
+    {
+     "text": "Early-responding",
+     "bold": true
+    },
+    {
+     "text": " tissues (skin epidermis, oral and gut mucosa, bone marrow) and most squamous carcinomas have a "
+    },
+    {
+     "text": "high α/β, about 10 Gy",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Late-responding",
+     "bold": true
+    },
+    {
+     "text": " tissues (spinal cord, brain, kidney, lung, connective tissue that becomes fibrosis) have a "
+    },
+    {
+     "text": "low α/β, about 3 Gy or less",
+     "bold": true
+    },
+    {
+     "text": ". Late tissues are therefore much more sensitive to "
+    },
+    {
+     "text": "fraction size",
+     "bold": true
+    },
+    {
+     "text": ": smaller fractions spare them, larger ones hurt them. Acute reactions depend more on "
+    },
+    {
+     "text": "overall time",
+     "bold": true
+    },
+    {
+     "text": " and total dose, because acute tissues repopulate during the course."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-rb-ab-table",
+   "caption": "Working α/β values and where they come from (all are estimates with wide confidence intervals)",
+   "rowHeaders": true,
+   "columns": [
+    "Tissue or tumour",
+    "α/β used",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-ab-acute",
+     "cells": [
+      [
+       {
+        "text": "Acute normal tissue reactions (mucosa, skin)"
+       }
+      ],
+      [
+       {
+        "text": "About 10 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Hall and Giaccia; Thames, Withers and colleagues (1982)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-scc",
+     "cells": [
+      [
+       {
+        "text": "Squamous carcinomas (head and neck, cervix), most other carcinomas"
+       }
+      ],
+      [
+       {
+        "text": "About 10 Gy (convention)"
+       }
+      ],
+      [
+       {
+        "text": "Hall and Giaccia; EMBRACE II and ICRU 89 use 10 Gy for the cervix target"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-late",
+     "cells": [
+      [
+       {
+        "text": "Late normal tissue effects (fibrosis, bladder, rectum)"
+       }
+      ],
+      [
+       {
+        "text": "About 3 Gy (convention)"
+       }
+      ],
+      [
+       {
+        "text": "Hall and Giaccia; EMBRACE II and ICRU 89 use 3 Gy for organs at risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-cord",
+     "cells": [
+      [
+       {
+        "text": "Spinal cord"
+       }
+      ],
+      [
+       {
+        "text": "About 2 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Hall and Giaccia; RCR 2019 working value (the QUANTEC cord review's own model used 0.87 Gy)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-breast",
+     "cells": [
+      [
+       {
+        "text": "Breast cancer (local-regional relapse)"
+       }
+      ],
+      [
+       {
+        "text": "About 3.5 Gy (95% CI 1.2 to 5.7)"
+       }
+      ],
+      [
+       {
+        "text": "START trials, 10-year analysis (Haviland 2013)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ab-prostate",
+     "cells": [
+      [
+       {
+        "text": "Prostate cancer"
+       }
+      ],
+      [
+       {
+        "text": "About 1.5 to 1.8 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Brenner and Hall 1999; CHHiP (Dearnaley 2016)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-isoeffect",
+   "content": [
+    {
+     "text": "Plot the total dose needed for a fixed effect against dose per fraction and you get "
+    },
+    {
+     "text": "isoeffect curves",
+     "bold": true
+    },
+    {
+     "text": " (Thames, Withers and colleagues 1982). The curves for late effects are "
+    },
+    {
+     "text": "steeper",
+     "bold": true
+    },
+    {
+     "text": " than those for acute effects and most tumours. Two rules follow. "
+    },
+    {
+     "text": "Hyperfractionation",
+     "bold": true
+    },
+    {
+     "text": " (smaller fractions, more of them) lets you give more total dose to the tumour for the same late effect. "
+    },
+    {
+     "text": "Hypofractionation",
+     "bold": true
+    },
+    {
+     "text": " (larger fractions) costs late tissue more than it gains on a high-α/β tumour, unless the tumour's own α/β is as low as the late tissue's."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-rb-hypo-pearl",
+   "content": [
+    {
+     "text": "Hypofractionation is safe when the tumour's α/β is as low as the late tissue's.",
+     "bold": true
+    },
+    {
+     "text": " Prostate (about 1.5) sits below rectum (about 3), so larger fractions lose nothing and may gain; breast (about 3.5) sits level with breast fibrosis."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-rb-time-size",
+   "content": [
+    {
+     "text": "Put simply: "
+    },
+    {
+     "text": "fraction size decides late effects; overall time decides acute effects and tumour repopulation.",
+     "bold": true
+    },
+    {
+     "text": " Shortening a course worsens mucositis but not, by itself, fibrosis, unless the acute reaction is so severe that it leaves a "
+    },
+    {
+     "text": "consequential late effect",
+     "bold": true
+    },
+    {
+     "text": " (a chronic ulcer or stricture from mucosa that never healed). Raising fraction size worsens fibrosis even if total time is unchanged."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-rb-ab-trap",
+   "title": "Where people go wrong: treating α/β values as exact",
+   "content": [
+    {
+     "text": "Every α/β value comes from one set of patients and one endpoint, with "
+    },
+    {
+     "text": "wide confidence intervals",
+     "bold": true
+    },
+    {
+     "text": " (breast 1.2 to 5.7 in START). Concurrent chemotherapy, volume effects and dose heterogeneity are not in the formula. Use α/β to compare schedules close to clinical experience, not to justify a schedule nobody has tested."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-early-late",
+   "questionId": "q-rb-early-late"
+  },
+  {
+   "type": "question",
+   "id": "b-rb-q-prostate",
+   "questionId": "q-rb-prostate"
+  },
+  {
+   "type": "summary",
+   "id": "b-rb1-summary",
+   "points": [
+    {
+     "id": "p-rb1-rs",
+     "text": [
+      {
+       "text": "The five Rs: repair, redistribution, repopulation, reoxygenation, radiosensitivity (Withers 1975; Steel 1989)."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-6h",
+     "text": [
+      {
+       "text": "Two fractions a day need at least 6 hours between them for repair."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-cycle",
+     "text": [
+      {
+       "text": "Most sensitive in G2 and mitosis; most resistant in late S."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-oer",
+     "text": [
+      {
+       "text": "OER for X-rays about 2.5 to 3; few large fractions give few chances to reoxygenate."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-lq",
+     "text": [
+      {
+       "text": "S = e^-(αD + βD²); α/β is the dose where both components are equal; fractionation and low dose rate remove β kill."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-ab",
+     "text": [
+      {
+       "text": "α/β about 10 for acute tissues and most carcinomas, about 3 for late tissues, about 2 for cord, about 3.5 for breast and 1.5 to 1.8 for prostate cancer."
+      }
+     ]
+    },
+    {
+     "id": "p-rb1-rule",
+     "text": [
+      {
+       "text": "Fraction size decides late effects; overall time decides acute effects and repopulation."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-rb-interval",
+   "stem": [
+    {
+     "text": "A head and neck patient is to have two fractions a day to catch up after a gap. Why must the fractions be at least 6 hours apart?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "To let the tumour reoxygenate between fractions"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "To let normal tissues complete repair of sublethal damage"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "To let surviving tumour cells redistribute into the G2 phase"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "To allow acute mucosal repopulation to begin"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Reoxygenation does happen between fractions, but the 6-hour rule exists to protect normal tissue, not to make the tumour more sensitive."
+      }
+     ],
+     "C": [
+      {
+       "text": "Redistribution helps kill cycling tumour cells; it is not the reason for a minimum gap."
+      }
+     ],
+     "D": [
+      {
+       "text": "Mucosal repopulation takes days to weeks, not hours, so a 6-hour gap does nothing for it."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The interval protects "
+     },
+     {
+      "text": "late-responding normal tissues",
+      "bold": true
+     },
+     {
+      "text": ", which repair sublethal damage over hours. If the second fraction comes before "
+     },
+     {
+      "text": "repair is complete",
+      "bold": true
+     },
+     {
+      "text": ", its effect adds to unrepaired damage from the first, and the late-tissue dose is higher than the plan shows. At least 6 hours is the accepted minimum (RCR 2019)."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Six hours for repair."
+      }
+     ],
+     [
+      {
+       "text": "Late tissues need the gap."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not the purpose of the gap."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not the purpose of the gap."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong timescale."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     },
+     {
+      "source": "RCR. Timely delivery of radical radiotherapy: unscheduled treatment interruptions, 4th ed. (2019)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "repair",
+    "fractionation"
+   ],
+   "teaches": [
+    "b-rb-repair"
+   ]
+  },
+  {
+   "id": "q-rb-cycle",
+   "stem": [
+    {
+     "text": "Which phase of the cell cycle is most resistant to X-rays?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Mitosis"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Late G2"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Late S"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Early G1"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Mitosis is the most sensitive phase, the opposite end."
+      }
+     ],
+     "B": [
+      {
+       "text": "Late G2 is close to mitosis and almost as sensitive."
+      }
+     ],
+     "D": [
+      {
+       "text": "Early G1 is intermediate in many cell lines, and resistant in some with a long G1, but late S is the classic resistant phase."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Cells are "
+     },
+     {
+      "text": "most resistant in late S phase",
+      "bold": true
+     },
+     {
+      "text": ", when homologous recombination can use the newly copied sister chromatid to repair breaks. They are most sensitive in "
+     },
+     {
+      "text": "G2 and mitosis",
+      "bold": true
+     },
+     {
+      "text": ". After a fraction, the survivors are enriched in resistant phases; redistribution moves them on before the next fraction."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Late S survives."
+      }
+     ],
+     [
+      {
+       "text": "G2 and M die."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Most sensitive."
+      }
+     ],
+     "B": [
+      {
+       "text": "Sensitive."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Intermediate."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "cell cycle",
+    "redistribution"
+   ],
+   "teaches": [
+    "b-rb-cycle"
+   ]
+  },
+  {
+   "id": "q-rb-reox",
+   "stem": [
+    {
+     "text": "For X-rays at clinical doses, roughly how much more dose do fully hypoxic cells need than well-oxygenated cells for the same kill?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "About the same"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "About 1.5 times"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "About 2.5 to 3 times"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "About 10 times"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "That is true only of very densely ionising radiation such as alpha particles, where the OER approaches 1."
+      }
+     ],
+     "B": [
+      {
+       "text": "An OER near 1.5 to 2 is seen at very low doses per fraction or for neutrons, not for X-rays at clinical doses."
+      }
+     ],
+     "D": [
+      {
+       "text": "Ten times is far beyond any measured oxygen effect."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The "
+     },
+     {
+      "text": "oxygen enhancement ratio",
+      "bold": true
+     },
+     {
+      "text": " for X-rays is about "
+     },
+     {
+      "text": "2.5 to 3",
+      "bold": true
+     },
+     {
+      "text": " at high doses, a little lower at low doses. Hypoxic cells are therefore a real source of resistance, which "
+     },
+     {
+      "text": "reoxygenation",
+      "bold": true
+     },
+     {
+      "text": " between fractions partly overcomes."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "OER about 3 for X-rays."
+      }
+     ],
+     [
+      {
+       "text": "High LET, OER near 1."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "High-LET only."
+      }
+     ],
+     "B": [
+      {
+       "text": "Too low for X-rays."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Too high."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "oxygen effect",
+    "reoxygenation"
+   ],
+   "teaches": [
+    "b-rb-reox"
+   ]
+  },
+  {
+   "id": "q-rb-abdef",
+   "stem": [
+    {
+     "text": "In the linear-quadratic model, what does an α/β ratio of 3 Gy mean?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "At 3 Gy, the linear and quadratic components of cell kill are equal"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "At 3 Gy, survival falls to 37%"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The tissue tolerates 3 Gy per fraction"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Three fractions give the same effect as one"
+      }
+     ]
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": [
+      {
+       "text": "Survival of 37% defines D0 in the multitarget model, not α/β."
+      }
+     ],
+     "C": [
+      {
+       "text": "α/β says nothing about a tolerance dose; it describes the curve's shape."
+      }
+     ],
+     "D": [
+      {
+       "text": "This confuses the ratio with a fraction count."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "From αD = βD², the two components are equal when "
+     },
+     {
+      "text": "D = α/β",
+      "bold": true
+     },
+     {
+      "text": ". A ratio of 3 Gy means that at 3 Gy half the log cell kill comes from the linear term and half from the quadratic term. Low ratios mark tissues whose response depends strongly on "
+     },
+     {
+      "text": "fraction size",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "αD = βD² at D = α/β."
+      }
+     ],
+     [
+      {
+       "text": "Low α/β, fraction size matters."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "B": [
+      {
+       "text": "That is D0."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not a tolerance."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not a fraction count."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     },
+     {
+      "source": "Fowler JF. Br J Radiol 1989;62:679-94"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "linear-quadratic",
+    "alpha/beta"
+   ],
+   "teaches": [
+    "b-rb-lq",
+    "b-rb-ab-pearl"
+   ]
+  },
+  {
+   "id": "q-rb-beta",
+   "stem": [
+    {
+     "text": "Fractionation and lowering the dose rate spare normal tissue mainly by reducing which part of the cell kill?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The α (single-track) component"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The β (two-track) component"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Both equally"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Neither; they act by reoxygenation"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Single-track lesions are lethal at once; time between doses cannot undo them, so α kill per gray is unchanged by fractionation."
+      }
+     ],
+     "C": [
+      {
+       "text": "The α component is unaffected by splitting the dose."
+      }
+     ],
+     "D": [
+      {
+       "text": "Reoxygenation acts on the tumour, not on the sparing of normal tissue."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The "
+     },
+     {
+      "text": "β component",
+      "bold": true
+     },
+     {
+      "text": " comes from interaction of sublethal lesions made by separate tracks. Given time, cells repair these lesions before they interact, so splitting the dose or lowering the dose rate "
+     },
+     {
+      "text": "removes β kill",
+      "bold": true
+     },
+     {
+      "text": " and leaves α kill unchanged."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Time removes β."
+      }
+     ],
+     [
+      {
+       "text": "α does not care about time."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Unchanged by fractionation."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Only β changes."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not the mechanism."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "linear-quadratic",
+    "dose rate"
+   ],
+   "teaches": [
+    "b-rb-lq",
+    "b-rb-dose-rate"
+   ]
+  },
+  {
+   "id": "q-rb-early-late",
+   "stem": [
+    {
+     "text": "A department changes from 2 Gy to 3 Gy per fraction, keeping the tumour EQD2 the same for a head and neck squamous cancer. Which effect is most likely to get worse?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Acute mucositis"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Late fibrosis and other late effects"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Tumour control"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Bone marrow suppression"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Acute tissues have a high α/β like the tumour, so their effect changes little when tumour EQD2 is held constant."
+      }
+     ],
+     "C": [
+      {
+       "text": "Tumour control was held constant by design."
+      }
+     ],
+     "D": [
+      {
+       "text": "Marrow is an early-responding tissue and, unless the course is shortened greatly, changes little."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "With a high-α/β tumour held at the same EQD2, larger fractions raise the "
+     },
+     {
+      "text": "late-tissue EQD2",
+      "bold": true
+     },
+     {
+      "text": " because late tissues (α/β about 3) are more sensitive to "
+     },
+     {
+      "text": "fraction size",
+      "bold": true
+     },
+     {
+      "text": ". Fibrosis, cord and other late effects get worse; acute effects track the tumour."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Fraction size hurts late tissue."
+      }
+     ],
+     [
+      {
+       "text": "Low α/β, big penalty for big fractions."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Changes little."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Held constant."
+      }
+     ],
+     "D": [
+      {
+       "text": "Changes little."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th ed."
+     },
+     {
+      "source": "Thames HD et al. Int J Radiat Oncol Biol Phys 1982;8:219-26"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "alpha/beta",
+    "late effects"
+   ],
+   "teaches": [
+    "b-rb-early-late",
+    "b-rb-isoeffect"
+   ]
+  },
+  {
+   "id": "q-rb-prostate",
+   "stem": [
+    {
+     "text": "Why does moderate hypofractionation (for example 60 Gy in 20 fractions) suit prostate cancer?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Prostate cancer has a high α/β, so it is insensitive to fraction size"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Prostate cancer's α/β (about 1.5) is lower than the rectum's (about 3), so large fractions favour the tumour"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Larger fractions reoxygenate the prostate faster"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Shorter courses stop accelerated repopulation, the main cause of failure"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "It is the reverse: the prostate's α/β is low, which is why it responds strongly to fraction size."
+      }
+     ],
+     "C": [
+      {
+       "text": "Reoxygenation is not the argument; fewer fractions give fewer chances to reoxygenate."
+      }
+     ],
+     "D": [
+      {
+       "text": "Prostate cancer grows slowly; repopulation during the course is not the main issue."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "When the "
+     },
+     {
+      "text": "tumour's α/β is lower than that of the late-responding organ at risk",
+      "bold": true
+     },
+     {
+      "text": ", increasing the fraction size raises the tumour's EQD2 more than the rectum's. Hypofractionation then keeps or widens the therapeutic ratio and saves visits. CHHiP confirmed that "
+     },
+     {
+      "text": "60 Gy in 20 fractions",
+      "bold": true
+     },
+     {
+      "text": " is non-inferior to 74 Gy in 37."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Low tumour α/β, hypofractionate."
+      }
+     ],
+     [
+      {
+       "text": "Prostate 1.5, rectum 3."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Wrong direction."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not the reason."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not the reason."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Brenner DJ, Hall EJ. Int J Radiat Oncol Biol Phys 1999;43:1095-1101"
+     },
+     {
+      "source": "Dearnaley D et al. Lancet Oncol 2016;17:1047-60 (CHHiP)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "alpha/beta",
+    "prostate",
+    "hypofractionation"
+   ],
+   "teaches": [
+    "b-rb-ab-table",
+    "b-rb-hypo-pearl"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-rb-rs",
+   "front": [
+    {
+     "text": "Name the five Rs of radiotherapy."
+    }
+   ],
+   "back": [
+    {
+     "text": "Repair, redistribution (reassortment), repopulation, reoxygenation, radiosensitivity."
+    }
+   ],
+   "sourceBlockId": "b-rb-rs-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-6h",
+   "front": [
+    {
+     "text": "Minimum gap between two fractions on one day, and why?"
+    }
+   ],
+   "back": [
+    {
+     "text": "At least 6 hours, so late-responding tissues complete repair of sublethal damage."
+    }
+   ],
+   "sourceBlockId": "b-rb-6h-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-elkind",
+   "front": [
+    {
+     "text": "What did Elkind and Sutton's split-dose experiment show?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The shoulder of the survival curve returns when a dose is split by a few hours: sublethal damage repair."
+    }
+   ],
+   "sourceBlockId": "b-rb-repair",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-cycle",
+   "front": [
+    {
+     "text": "Most sensitive and most resistant cell-cycle phases?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Most sensitive: G2 and mitosis. Most resistant: late S."
+    }
+   ],
+   "sourceBlockId": "b-rb-cycle",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-oer",
+   "front": [
+    {
+     "text": "OER for X-rays at clinical doses?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 2.5 to 3."
+    }
+   ],
+   "sourceBlockId": "b-rb-reox",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-lq",
+   "front": [
+    {
+     "text": "Write the LQ survival equation for n fractions of dose d."
+    }
+   ],
+   "back": [
+    {
+     "text": "S = e^-n(αd + βd²), assuming full repair between fractions."
+    }
+   ],
+   "sourceBlockId": "b-rb-lq",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-abdef",
+   "front": [
+    {
+     "text": "What is the α/β ratio?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The dose at which linear (α) and quadratic (β) cell kill are equal."
+    }
+   ],
+   "sourceBlockId": "b-rb-ab-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-doserate",
+   "front": [
+    {
+     "text": "Over what dose-rate range is the dose-rate effect greatest?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Roughly 1 Gy per minute down to 0.01 Gy per minute."
+    }
+   ],
+   "sourceBlockId": "b-rb-dose-rate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-lqlimits",
+   "front": [
+    {
+     "text": "Where is the LQ model least reliable?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Below about 0.5 Gy (hyper-radiosensitivity) and above about 8 to 10 Gy per fraction; it also has no time term."
+    }
+   ],
+   "sourceBlockId": "b-rb-lq-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-earlylate",
+   "front": [
+    {
+     "text": "α/β of early versus late tissues?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Early tissues and most carcinomas about 10 Gy; late tissues about 3 Gy; spinal cord about 2 Gy."
+    }
+   ],
+   "sourceBlockId": "b-rb-early-late",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-prostate-ab",
+   "front": [
+    {
+     "text": "α/β for prostate and breast cancer?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Prostate about 1.5 to 1.8 Gy; breast about 3.5 Gy (START)."
+    }
+   ],
+   "sourceBlockId": "b-rb-ab-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-hypo",
+   "front": [
+    {
+     "text": "When is hypofractionation radiobiologically safe?"
+    }
+   ],
+   "back": [
+    {
+     "text": "When the tumour's α/β is as low as, or lower than, the late-responding organ's."
+    }
+   ],
+   "sourceBlockId": "b-rb-hypo-pearl",
+   "kind": "auto"
+  },
+  {
+   "id": "c-rb-sizetime",
+   "front": [
+    {
+     "text": "What does fraction size decide, and what does overall time decide?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Fraction size: late effects. Overall time: acute effects and tumour repopulation."
+    }
+   ],
+   "sourceBlockId": "b-rb-time-size",
+   "kind": "manual"
+  },
+  {
+   "id": "c-rb-consequential",
+   "front": [
+    {
+     "text": "What is a consequential late effect?"
+    }
+   ],
+   "back": [
+    {
+     "text": "A late injury (ulcer, stricture) that follows an acute reaction so severe it never healed."
+    }
+   ],
+   "sourceBlockId": "b-rb-time-size",
+   "kind": "manual"
+  }
+ ]
+}

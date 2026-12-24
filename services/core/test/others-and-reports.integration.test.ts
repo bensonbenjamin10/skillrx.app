@@ -16,9 +16,10 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9183${run}`;
-const doctorPhone = `+9182${run}`;
-const otherPhone = `+9181${run}`;
+// Prefixes whose every number is a mobile: others are refused at some times of day.
+const adminPhone = `+9190${run}`;
+const doctorPhone = `+9191${run}`;
+const otherPhone = `+9194${run}`;
 const book = `others-book-${run}`;
 const slug = `others-topic-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
@@ -84,7 +85,7 @@ const others = async (n: number, chosen: string, year: number | null, questionId
 };
 const shares = (o: Json) => Object.fromEntries(o.shares.map((s: Json) => [s.key, s.percent]));
 
-describe('how others answered a question, and reporting an error (R1-270)', () => {
+describe('how others answered a question, and reporting an error (R1-271)', () => {
   it('a resident answers: with too few answers there is nothing to compare with', async () => {
     await republish(() => undefined);
     expect((await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 2, specialtyId: 'general-medicine' })).status).toBe(200);

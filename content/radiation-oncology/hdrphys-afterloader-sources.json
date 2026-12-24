@@ -1,0 +1,1882 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hdrphys-afterloader-sources",
+    "title": "HDR brachytherapy physics: the stepping-source afterloader, iridium-192 and cobalt-60 sources, and the room",
+    "book": "perez-brady-8e",
+    "chapter": 23,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "HDR afterloader design",
+      "Cobalt-60 HDR",
+      "Iridium-192 versus cobalt-60",
+      "Stepping source",
+      "HDR room shielding",
+      "HDR versus LDR brachytherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1740,
+      "to": 1792
+    },
+    "guidelines": [
+      "AAPM TG-59: HDR brachytherapy treatment delivery (Kubo, Med Phys 1998)",
+      "AAPM MPPG 13.a: HDR brachytherapy, part A (JACMP 2023)",
+      "AAPM TG-43U1 (Rivard, Med Phys 2004)",
+      "ICRU Report 38 (1985)",
+      "NCRP Report 151 (2005)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-hpa-rate",
+    "q-hpa-batch"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-hdr-brachytherapy",
+      "name": "High dose rate (HDR) brachytherapy",
+      "definition": [
+        {
+          "text": "Brachytherapy above 12 Gy per hour at the specification point (ICRU 38). One small, intense source stops at a series of dwell positions for times set by the plan."
+        }
+      ],
+      "block": "b-hpa-history"
+    },
+    {
+      "slug": "ro-cobalt-60-hdr",
+      "name": "Cobalt-60 HDR source",
+      "definition": [
+        {
+          "text": "Half-life 5.27 years against 73.8 days for iridium-192: changed about once in five years, not four times a year. Its harder photons need more shielding (tenth-value layer about 4 cm of lead)."
+        }
+      ],
+      "block": "b-hpa-compare"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hpa-why",
+      "level": 1,
+      "text": "What a stepping source buys, and what it costs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-history",
+      "content": [
+        {
+          "text": "Classical brachytherapy used "
+        },
+        {
+          "text": "many sources of fixed strength",
+          "bold": true
+        },
+        {
+          "text": " left in place for a day to a week, because radium and its successors could not be packed densely enough to do the job faster. From the 1960s, units carrying a few intense sources on cables began to move them through the target in under an hour. Modern units, from the 1980s on, carry "
+        },
+        {
+          "text": "one small, intense source",
+          "bold": true
+        },
+        {
+          "text": " that stops at a series of "
+        },
+        {
+          "text": "dwell positions",
+          "bold": true,
+          "concept": "ro-dwell-time"
+        },
+        {
+          "text": " for "
+        },
+        {
+          "text": "dwell times",
+          "bold": true
+        },
+        {
+          "text": " set by the plan. ICRU 38 calls a dose rate above "
+        },
+        {
+          "text": "12 Gy per hour",
+          "bold": true
+        },
+        {
+          "text": " at the specification point high dose rate; a fresh HDR source gives many times that. The dose-rate classes themselves are in \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpa-gains",
+      "caption": "What HDR gains over LDR, why, and where the gain disappears",
+      "rowHeaders": true,
+      "columns": [
+        "Gain",
+        "Why it follows",
+        "Where it does not hold"
+      ],
+      "rows": [
+        {
+          "id": "r-hpa-g-uniform",
+          "cells": [
+            [
+              {
+                "text": "Even dose along a track"
+              }
+            ],
+            [
+              {
+                "text": "One source visits each position; dwell steps of 2.5 to 5 mm (shorter than the source itself if wanted), with no gaps between capsules as in a chain of seeds"
+              }
+            ],
+            [
+              {
+                "text": "Little: this holds everywhere"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-opt",
+          "cells": [
+            [
+              {
+                "text": "Optimisation"
+              }
+            ],
+            [
+              {
+                "text": "Every dwell time can differ, in steps of about 0.1 s, so dose can be shaped to the target"
+              }
+            ],
+            [
+              {
+                "text": "Where the geometry is not stable enough to deliver a highly modulated plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-stable",
+          "cells": [
+            [
+              {
+                "text": "Stability"
+              }
+            ],
+            [
+              {
+                "text": "Minutes of treatment: applicator and patient can be fixed to the couch"
+              }
+            ],
+            [
+              {
+                "text": "Interstitial needles still drift between fractions; well-anchored LDR head and neck catheters were already stable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-oar",
+          "cells": [
+            [
+              {
+                "text": "Organs pushed away"
+              }
+            ],
+            [
+              {
+                "text": "Packing or a rectal retractor is tolerable for minutes, not for a day"
+              }
+            ],
+            [
+              {
+                "text": "Intraluminal (oesophagus, bronchus) and most interstitial work: the tissue is fixed around the catheter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-thin",
+          "cells": [
+            [
+              {
+                "text": "Thin applicators"
+              }
+            ],
+            [
+              {
+                "text": "A source about 1 mm across allows a tandem of about 3 mm instead of about 7 mm: less cervical dilatation, often only sedation"
+              }
+            ],
+            [
+              {
+                "text": "Not relevant to "
+              },
+              {
+                "text": "surface moulds",
+                "concept": "ro-surface-mould"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-out",
+          "cells": [
+            [
+              {
+                "text": "Outpatient care, no staff exposure"
+              }
+            ],
+            [
+              {
+                "text": "Each fraction takes minutes behind a shielded door; no nursing at a radioactive bedside"
+              }
+            ],
+            [
+              {
+                "text": "Multi-fraction implants with indwelling needles keep the patient admitted"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-flex",
+          "cells": [
+            [
+              {
+                "text": "No waiting for sources"
+              }
+            ],
+            [
+              {
+                "text": "One source serves every plan, so a changed plan in theatre needs no new order"
+              }
+            ],
+            [
+              {
+                "text": "Not relevant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-g-iort",
+          "cells": [
+            [
+              {
+                "text": "Intraoperative use"
+              }
+            ],
+            [
+              {
+                "text": "A few minutes of delivery fits inside an operation (see \"Intraoperative radiotherapy: biology, electrons, HDR and low-kV methods, tolerance and dose\")"
+              }
+            ],
+            [
+              {
+                "text": "Needs a shielded operating room"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-costs",
+      "content": [
+        {
+          "text": "The costs are just as physical. "
+        },
+        {
+          "text": "Radiobiology",
+          "bold": true
+        },
+        {
+          "text": ": a large dose per fraction spares late-reacting normal tissue less than continuous low dose rate does, so the "
+        },
+        {
+          "text": "therapeutic ratio",
+          "concept": "ro-therapeutic-ratio"
+        },
+        {
+          "text": " for most tumours is worse unless the course is "
+        },
+        {
+          "text": "fractionated",
+          "bold": true
+        },
+        {
+          "text": " (prostate, with its low α/β, is the exception that favours large fractions). "
+        },
+        {
+          "text": "Error hazard",
+          "bold": true
+        },
+        {
+          "text": ": the procedure is complex and compressed into minutes, leaving little time to catch a mistake. "
+        },
+        {
+          "text": "Consequence of failure",
+          "bold": true
+        },
+        {
+          "text": ": a fresh iridium source gives "
+        },
+        {
+          "text": "several Gy per minute at 1 cm",
+          "bold": true
+        },
+        {
+          "text": ", so a stuck or detached source injures quickly. "
+        },
+        {
+          "text": "Resources",
+          "bold": true
+        },
+        {
+          "text": ": the oncologist, physicist, therapist and often an anaesthetist must be free at the same time, and the unit, the shielded room and the source contract are a large capital and running cost."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-fractions",
+      "content": [
+        {
+          "text": "Each extra fraction improves the tumour-to-late-tissue ratio, but "
+        },
+        {
+          "text": "each added fraction gains less than the one before",
+          "bold": true
+        },
+        {
+          "text": ", while each costs an insertion, staff time and patient discomfort. Practice settles on a compromise: about "
+        },
+        {
+          "text": "four to six fractions",
+          "bold": true
+        },
+        {
+          "text": " when the applicator is inserted each time (cervix), more fractions twice daily when an interstitial implant stays in, and "
+        },
+        {
+          "text": "three or four",
+          "bold": true
+        },
+        {
+          "text": " for small volumes such as the vaginal vault or bronchus. Twice-daily fractions are kept at least "
+        },
+        {
+          "text": "6 hours",
+          "bold": true
+        },
+        {
+          "text": " apart for repair. To translate an LDR experience into an HDR schedule, set the "
+        },
+        {
+          "text": "BED",
+          "bold": true
+        },
+        {
+          "text": " equal and solve for dose per fraction, remembering that LDR itself needs the dose-rate (repair during irradiation) term; the arithmetic is in \"BED, EQD2 and overall treatment time: calculations and treatment gaps\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpa-sum-trap",
+      "title": "Where people go wrong: adding physical HDR dose to external beam dose",
+      "content": [
+        {
+          "text": "Four fractions of 7 Gy are not 28 Gy of \"ordinary\" dose. "
+        },
+        {
+          "text": "Convert every HDR fraction to EQD2 before adding it",
+          "bold": true
+        },
+        {
+          "text": " to 45 Gy in 25 fractions: 4 × 7 Gy is about 40 Gy EQD2 to a tumour with α/β 10 and much more to late tissue with α/β 3."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpa-why-pearl",
+      "content": [
+        {
+          "text": "HDR trades radiobiology for geometry; fractionation buys the radiobiology back.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-fractions",
+      "questionId": "q-hpa-fractions"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-limit",
+      "questionId": "q-hpa-limit"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpa-unit",
+      "level": 1,
+      "text": "Inside the afterloader",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-parts",
+      "content": [
+        {
+          "text": "Every modern unit, whatever its maker, has the same parts. A "
+        },
+        {
+          "text": "tungsten safe",
+          "bold": true
+        },
+        {
+          "text": " holds the source when it is not in use. The source sits at the tip of a "
+        },
+        {
+          "text": "flexible drive cable",
+          "bold": true
+        },
+        {
+          "text": ", wound on a reel and driven by a "
+        },
+        {
+          "text": "stepper motor",
+          "bold": true
+        },
+        {
+          "text": ". An "
+        },
+        {
+          "text": "indexer",
+          "bold": true
+        },
+        {
+          "text": " (a rotating turret of numbered ports) chooses the channel, and a "
+        },
+        {
+          "text": "transfer tube",
+          "bold": true
+        },
+        {
+          "text": " joins each port to one catheter or applicator channel. A "
+        },
+        {
+          "text": "check cable",
+          "bold": true
+        },
+        {
+          "text": ", identical to the source cable but not radioactive, runs each path first. Outside the room is the "
+        },
+        {
+          "text": "treatment console",
+          "bold": true
+        },
+        {
+          "text": ". Inside the unit, an "
+        },
+        {
+          "text": "encoder",
+          "bold": true
+        },
+        {
+          "text": " compares the cable length actually paid out with the motor pulses sent, and a rise in friction tells the unit that a path is kinked or blocked. An "
+        },
+        {
+          "text": "optical sensor",
+          "bold": true
+        },
+        {
+          "text": " at the safe exit confirms when the cable leaves and returns. If the stepper motor cannot pull the source back, a separate "
+        },
+        {
+          "text": "high-torque emergency motor",
+          "bold": true
+        },
+        {
+          "text": " does, and a "
+        },
+        {
+          "text": "battery",
+          "bold": true
+        },
+        {
+          "text": " keeps retraction and the treatment record working through a power cut."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hpa-run",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-hpa-run-i1",
+          "text": [
+            {
+              "text": "The check cable travels to the programmed length in the first channel and back. If the tube is not locked, no applicator is attached or the path is blocked, the unit refuses to send the source."
+            }
+          ]
+        },
+        {
+          "id": "b-hpa-run-i2",
+          "text": [
+            {
+              "text": "The active source leaves the safe and travels to its first dwell position."
+            }
+          ]
+        },
+        {
+          "id": "b-hpa-run-i3",
+          "text": [
+            {
+              "text": "It steps through the dwell positions of that channel, pausing at each for its planned time."
+            }
+          ]
+        },
+        {
+          "id": "b-hpa-run-i4",
+          "text": [
+            {
+              "text": "It returns to the safe; the indexer turns to the next channel and the cycle repeats."
+            }
+          ]
+        },
+        {
+          "id": "b-hpa-run-i5",
+          "text": [
+            {
+              "text": "Opening the door or pressing interrupt retracts the source at once; the unit can resume from the exact dwell where it stopped."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-stepping",
+      "content": [
+        {
+          "text": "Units differ in "
+        },
+        {
+          "text": "stepping direction",
+          "bold": true
+        },
+        {
+          "text": ". Some send the source to the dwell nearest the unit and step outward; then any slack in the cable cannot shift positions. Others drive to the most distal dwell first and step back, and must correct for cable slack. Know which your unit does, because it changes how a position error looks on a check film. Dwell times run from a fraction of a second to several hundred seconds in about "
+        },
+        {
+          "text": "0.1 s",
+          "bold": true
+        },
+        {
+          "text": " steps; step sizes of 1 to 10 mm are available, 2.5 or 5 mm in routine use. The number of channels varies by model. When an implant has "
+        },
+        {
+          "text": "more catheters than channels",
+          "bold": true
+        },
+        {
+          "text": ", it is treated in batches, disconnecting and reconnecting, and that is when a catheter from the first batch gets joined to a port meant for the second."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-transit",
+      "content": [
+        {
+          "text": "The source also gives dose while it is "
+        },
+        {
+          "text": "moving",
+          "bold": true
+        },
+        {
+          "text": ": out to the first dwell, between dwells and back. This "
+        },
+        {
+          "text": "transit dose",
+          "bold": true
+        },
+        {
+          "text": " is usually small beside the planned dose, because the source moves fast, but it grows with many channels, many very short dwells and a fresh source, and most planning systems do not model it. It is one reason timer checks look at the difference between readings rather than a single reading (see \"HDR brachytherapy physics: applicator commissioning, daily and source-exchange QA, and the stuck-source emergency\")."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpa-batch-trap",
+      "title": "Where people go wrong: the second batch of a large implant",
+      "content": [
+        {
+          "text": "Gynaecological applicator sets have "
+        },
+        {
+          "text": "keyed connectors",
+          "bold": true
+        },
+        {
+          "text": " that fit only the right tube and port. Interstitial needles have "
+        },
+        {
+          "text": "no such interlock",
+          "bold": true
+        },
+        {
+          "text": ". When a large implant is split between batches, "
+        },
+        {
+          "text": "label every catheter, keep a written map, and have a second person check each connection",
+          "bold": true
+        },
+        {
+          "text": " against the plan before every batch."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpa-unit-pearl",
+      "content": [
+        {
+          "text": "The plan sets only times. The indexer, the transfer tube and the applicator set where the source actually goes.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-friction",
+      "questionId": "q-hpa-friction"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-batch",
+      "questionId": "q-hpa-batch"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpa-sources",
+      "level": 1,
+      "text": "Iridium-192 and cobalt-60: the same job, different numbers",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-capsule",
+      "content": [
+        {
+          "text": "An HDR source must be "
+        },
+        {
+          "text": "intense yet tiny",
+          "bold": true
+        },
+        {
+          "text": ", because it has to pass through needles. The active core is a few millimetres long and well under 1 mm across, sealed in a capsule with an outer diameter of about "
+        },
+        {
+          "text": "0.6 to 1 mm",
+          "bold": true
+        },
+        {
+          "text": ". In most designs the steel capsule is welded to the end of the steel cable; in one design the core sits in a hole drilled in a nickel-titanium cable, sealed by welding. Dose around the source is "
+        },
+        {
+          "text": "anisotropic",
+          "bold": true
+        },
+        {
+          "text": ": along the axis, especially behind it through the cable, the core and capsule absorb part of the radiation. Iridium-192 dominates in the United States and Europe; "
+        },
+        {
+          "text": "cobalt-60",
+          "bold": true
+        },
+        {
+          "text": " sources made to similar dimensions are widely used in Asia, India included."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hpa-compare",
+      "caption": "Iridium-192 and cobalt-60 HDR sources compared (nuclear data; dose-rate constants from published TG-43 consensus data; typical new-source values)",
+      "rowHeaders": true,
+      "columns": [
+        "Property",
+        "Iridium-192",
+        "Cobalt-60"
+      ],
+      "rows": [
+        {
+          "id": "r-hpa-c-half",
+          "cells": [
+            [
+              {
+                "text": "Half-life"
+              }
+            ],
+            [
+              {
+                "text": "73.8 days"
+              }
+            ],
+            [
+              {
+                "text": "5.27 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-energy",
+          "cells": [
+            [
+              {
+                "text": "Photons"
+              }
+            ],
+            [
+              {
+                "text": "Many lines; mean about 0.38 MeV"
+              }
+            ],
+            [
+              {
+                "text": "1.17 and 1.33 MeV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-act",
+          "cells": [
+            [
+              {
+                "text": "Typical new source"
+              }
+            ],
+            [
+              {
+                "text": "About 370 to 440 GBq (10 to 12 Ci); S_K about 40,000 to 48,000 U"
+              }
+            ],
+            [
+              {
+                "text": "About 74 GBq (2 Ci); S_K about 22,000 U"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-lambda",
+          "cells": [
+            [
+              {
+                "text": "Dose-rate constant Λ"
+              }
+            ],
+            [
+              {
+                "text": "About 1.11 cGy h⁻¹ U⁻¹"
+              }
+            ],
+            [
+              {
+                "text": "About 1.09 cGy h⁻¹ U⁻¹"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-rate",
+          "cells": [
+            [
+              {
+                "text": "Dose rate in water at 1 cm (new source)"
+              }
+            ],
+            [
+              {
+                "text": "About 7 to 9 Gy per minute"
+              }
+            ],
+            [
+              {
+                "text": "About 4 Gy per minute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-month",
+          "cells": [
+            [
+              {
+                "text": "Strength lost in 30 days"
+              }
+            ],
+            [
+              {
+                "text": "About 25%"
+              }
+            ],
+            [
+              {
+                "text": "About 1%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-change",
+          "cells": [
+            [
+              {
+                "text": "Source exchanges"
+              }
+            ],
+            [
+              {
+                "text": "About four a year"
+              }
+            ],
+            [
+              {
+                "text": "About one in five years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpa-c-tvl",
+          "cells": [
+            [
+              {
+                "text": "Tenth-value layer (broad beam, approximate)"
+              }
+            ],
+            [
+              {
+                "text": "Lead about 1.6 cm; concrete about 15 cm"
+              }
+            ],
+            [
+              {
+                "text": "Lead about 4 cm; concrete about 22 cm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-equiv",
+      "content": [
+        {
+          "text": "Within a few centimetres of the implant the two give "
+        },
+        {
+          "text": "practically the same dose distribution",
+          "bold": true
+        },
+        {
+          "text": " for the same plan. For iridium-192, scatter build-up offsets attenuation so the radial dose function stays close to 1 out to about 5 cm; for cobalt-60 it falls slowly with distance. Further out, cobalt-60 gives somewhat "
+        },
+        {
+          "text": "more dose",
+          "bold": true
+        },
+        {
+          "text": ", so integral and peripheral dose are a little higher. Its harder photons also make "
+        },
+        {
+          "text": "tungsten shields",
+          "bold": true
+        },
+        {
+          "text": " inside applicators (for example in some ovoids) far less effective, and its lower S_K roughly "
+        },
+        {
+          "text": "doubles treatment time",
+          "bold": true
+        },
+        {
+          "text": " compared with a fresh iridium source, though that time stays almost constant for years. Both are calculated with the "
+        },
+        {
+          "text": "TG-43",
+          "concept": "ro-tg-43"
+        },
+        {
+          "text": " formalism, explained in \"The TG-43 dose formalism, dose-rate classes and implant systems\"; calibration in a well chamber, for each source model, is in \"Brachytherapy sources, source strength and calibration\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hpa-india-co",
+      "content": [
+        {
+          "text": "For Indian centres the choice is mostly "
+        },
+        {
+          "text": "logistics",
+          "bold": true
+        },
+        {
+          "text": ". An iridium source must be bought, cleared through customs, approved by "
+        },
+        {
+          "text": "AERB",
+          "bold": true,
+          "concept": "ro-aerb"
+        },
+        {
+          "text": " for procurement and shipped about "
+        },
+        {
+          "text": "four times a year",
+          "bold": true
+        },
+        {
+          "text": ", and a delayed consignment stops treatment for every patient in the middle of a course. A cobalt-60 source is replaced about once in "
+        },
+        {
+          "text": "five years",
+          "bold": true
+        },
+        {
+          "text": ", so source changes and their paperwork almost disappear and the running cost falls. In exchange, cobalt-60 needs a "
+        },
+        {
+          "text": "thicker-walled room",
+          "bold": true
+        },
+        {
+          "text": " and its layout must be approved for that nuclide, treatments take longer, and the planning system must hold the TG-43 data for that cobalt source model. For EQD2-based cervix brachytherapy the clinical schedules do not change with the nuclide."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code: Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+        "Strohmaier S, Zwierzchowski G. Comparison of 60Co and 192Ir sources in HDR brachytherapy. J Contemp Brachytherapy 2011"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpa-co-trap",
+      "title": "Where people go wrong: a cobalt source in an iridium room",
+      "content": [
+        {
+          "text": "A cobalt-60 source has about half the S_K of a fresh iridium source, so it can look \"weaker\". Its photons are far more penetrating: a tenth-value layer of lead is about "
+        },
+        {
+          "text": "2.5 times thicker",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "A room shielded for iridium-192 must be re-evaluated, and usually thickened, before a cobalt-60 unit goes in.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpa-src-pearl",
+      "content": [
+        {
+          "text": "Half-life decides the logistics; photon energy decides the walls.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-rate",
+      "questionId": "q-hpa-rate"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-tungsten",
+      "questionId": "q-hpa-tungsten"
+    },
+    {
+      "type": "heading",
+      "id": "h-hpa-room",
+      "level": 1,
+      "text": "The room: shielding, monitoring and imaging",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-limits",
+      "content": [
+        {
+          "text": "Shielding is designed to dose limits. In the United States the public limit is "
+        },
+        {
+          "text": "1 mSv a year",
+          "bold": true
+        },
+        {
+          "text": ", with no more than "
+        },
+        {
+          "text": "0.02 mSv in any one hour",
+          "bold": true
+        },
+        {
+          "text": " in an unrestricted area; workers are kept well below their limit by the ALARA principle. India's limits are AERB's (summarised in \"HDR afterloading: quality assurance, radiation protection and emergencies\"). Because the source can sit anywhere in the room and points in every direction, every wall, the floor, the ceiling and the door are treated as "
+        },
+        {
+          "text": "primary barriers",
+          "bold": true
+        },
+        {
+          "text": ". The method for computing barriers is in "
+        },
+        {
+          "text": "NCRP Report 151",
+          "bold": true
+        },
+        {
+          "text": "; the national regulator approves the layout before construction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-shield-calc",
+      "content": [
+        {
+          "text": "A worked estimate shows the scale. A fresh iridium source of 40,000 U gives an air "
+        },
+        {
+          "text": "kerma",
+          "concept": "ro-kerma"
+        },
+        {
+          "text": " rate of "
+        },
+        {
+          "text": "40 mGy per hour at 1 m",
+          "bold": true
+        },
+        {
+          "text": ". At a point "
+        },
+        {
+          "text": "4 m",
+          "bold": true
+        },
+        {
+          "text": " away the rate is 40 ÷ 16 = "
+        },
+        {
+          "text": "2.5 mGy per hour",
+          "bold": true
+        },
+        {
+          "text": ". To bring that to 0.02 mGy per hour if the source were out all hour needs a factor of 125, which is log₁₀(125) ≈ "
+        },
+        {
+          "text": "2.1 tenth-value layers",
+          "bold": true
+        },
+        {
+          "text": ": about "
+        },
+        {
+          "text": "32 cm of concrete",
+          "bold": true
+        },
+        {
+          "text": " for iridium-192. A 22,000 U cobalt source at the same spot gives about 1.4 mGy per hour, needs about 1.8 tenth-value layers, but each is about 22 cm: about "
+        },
+        {
+          "text": "40 cm of concrete",
+          "bold": true
+        },
+        {
+          "text": ". Real designs also weigh how long the source is out each hour and week and who sits behind the wall, so this is a teaching estimate, not a design. Typical iridium rooms end up with roughly 50 cm of concrete or the equivalent in lead or steel; a bigger room needs less, because of inverse square."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hpa-roomkit",
+      "content": [
+        {
+          "text": "Beyond the walls an HDR room needs a "
+        },
+        {
+          "text": "door interlock",
+          "bold": true
+        },
+        {
+          "text": ", an "
+        },
+        {
+          "text": "area radiation monitor",
+          "bold": true
+        },
+        {
+          "text": " that is independent of the unit, with a source-out light at the console and its own battery, "
+        },
+        {
+          "text": "video and two-way audio",
+          "bold": true
+        },
+        {
+          "text": " to watch the patient, "
+        },
+        {
+          "text": "emergency-off switches",
+          "bold": true
+        },
+        {
+          "text": " at the console, inside the room and on the unit, and an "
+        },
+        {
+          "text": "emergency container",
+          "bold": true
+        },
+        {
+          "text": " with long forceps and a cable cutter kept in the room. Space for "
+        },
+        {
+          "text": "anaesthesia",
+          "bold": true
+        },
+        {
+          "text": " helps interstitial work. Imaging in or next to the room (fluoroscopy, CT on rails, or an MRI suite close by) means the patient moves less between imaging and treatment, so the applicator moves less. When the HDR room shares a wall with a linac bunker, both sources count towards the dose in the shared areas."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hpa-move-trap",
+      "title": "Where people go wrong: the journey from scanner to treatment room",
+      "content": [
+        {
+          "text": "An applicator that is imaged in CT or MRI and then wheeled across the department can shift by millimetres, and the plan describes the geometry at the scanner. "
+        },
+        {
+          "text": "Move the patient as a unit with the applicator fixed, keep the transfer short, and check the applicator position (and catheter depth for needles) just before treatment.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hpa-room-pearl",
+      "content": [
+        {
+          "text": "Every surface is a primary barrier in an HDR room: the source points everywhere.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-barrier",
+      "questionId": "q-hpa-barrier"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hpa-monitor",
+      "questionId": "q-hpa-monitor"
+    },
+    {
+      "type": "summary",
+      "id": "b-hpa-summary",
+      "points": [
+        {
+          "id": "p-hpa-step",
+          "text": [
+            {
+              "text": "One intense source steps through dwell positions; dwell times are the variables the plan controls."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-gain",
+          "text": [
+            {
+              "text": "Gains: uniformity, optimisation, stability, packing, thin applicators, outpatients, no staff exposure."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-cost",
+          "text": [
+            {
+              "text": "Costs: radiobiology (so fractionate), compressed error-prone workflow, several Gy per minute at 1 cm, staffing and capital."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-frac",
+          "text": [
+            {
+              "text": "Four to six fractions with re-insertion; three or four for small volumes; at least 6 h between twice-daily fractions."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-unit",
+          "text": [
+            {
+              "text": "Safe, cable, stepper motor, indexer, transfer tubes, check cable, encoder, optical sensor, emergency motor, battery."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-batch",
+          "text": [
+            {
+              "text": "Interstitial channels have no interlock: map and double-check every connection."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-co",
+          "text": [
+            {
+              "text": "Ir-192: 73.8 days, about 40,000 U, four changes a year. Co-60: 5.27 years, about 22,000 U, one change in five years."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-equiv",
+          "text": [
+            {
+              "text": "Same dose near the implant; Co-60 gives more far away, longer treatments and weaker applicator shielding."
+            }
+          ]
+        },
+        {
+          "id": "p-hpa-walls",
+          "text": [
+            {
+              "text": "Co-60 tenth-value layers are about 2.5 times thicker in lead: re-evaluate the room before switching nuclide."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hpa-fractions",
+      "stem": "A centre plans to treat cervical cancer with HDR brachytherapy, inserting the applicator for each fraction. A colleague proposes ten fractions to maximise the therapeutic ratio. What is the best physics-and-biology answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ten is right: every added fraction improves the ratio by the same amount"
+        },
+        {
+          "key": "B",
+          "text": "Four to six is the usual compromise: each extra fraction gains less, and each costs an insertion"
+        },
+        {
+          "key": "C",
+          "text": "One large fraction is best because HDR has no repair"
+        },
+        {
+          "key": "D",
+          "text": "The number of fractions does not matter if the EQD2 is matched"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More fractions do help, which makes this feel right, but the gain shrinks with each fraction while the burden does not.",
+          "C": "HDR has a short delivery, not an absence of repair; a single large fraction gives the worst therapeutic ratio for most tumours.",
+          "D": "Matching EQD2 to the tumour sounds complete, but the late-tissue EQD2 still depends on dose per fraction, which is why fraction number matters."
+        },
+        "whyRight": "Fractionation recovers the therapeutic ratio that a high dose per fraction loses, but with **diminishing returns**. Each fraction with re-insertion costs anaesthesia or sedation, staff and discomfort, so most centres use **four to six** fractions.",
+        "memoryCues": [
+          "Each fraction helps less than the last.",
+          "Insertions are the price of fractions."
+        ],
+        "allOptions": {
+          "A": "Gains shrink with each fraction.",
+          "B": "Correct.",
+          "C": "Worst ratio for most tumours.",
+          "D": "Late-tissue dose still depends on fraction size."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "ABS consensus guidelines for locally advanced cervical cancer (Viswanathan, Brachytherapy 2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fractionation",
+        "radiobiology"
+      ],
+      "teaches": [
+        "b-hpa-fractions",
+        "b-hpa-costs"
+      ]
+    },
+    {
+      "id": "q-hpa-limit",
+      "stem": "In which HDR application does the short treatment time give the least gain in pushing normal tissue away from the source?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tandem and ovoids for cervical cancer"
+        },
+        {
+          "key": "B",
+          "text": "Endobronchial brachytherapy for an obstructing tumour"
+        },
+        {
+          "key": "C",
+          "text": "Vaginal packing during a vault cylinder treatment"
+        },
+        {
+          "key": "D",
+          "text": "Using a rectal retractor during a tandem and ring treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cervix is where packing and retractors matter most, so it feels like a candidate, but it is the best example of the gain, not the least.",
+          "C": "A cylinder already distends the vagina, but packing and positioning still help; the gain is real here.",
+          "D": "A retractor is exactly what minutes of treatment make tolerable."
+        },
+        "whyRight": "In **intraluminal** work such as the bronchus or oesophagus, the catheter lies in a tube whose wall is the target and the normal tissue at once; nothing can be packed between them. The displacement advantage belongs to **intracavitary** gynaecological and oral treatments.",
+        "memoryCues": [
+          "Intraluminal: no room to push anything away."
+        ],
+        "allOptions": {
+          "A": "Large gain from packing.",
+          "B": "Correct.",
+          "C": "Some gain.",
+          "D": "Large gain."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-hpa-gains"
+      ]
+    },
+    {
+      "id": "q-hpa-friction",
+      "stem": "Halfway through a source run on channel 4 of an interstitial implant, the unit retracts the source and reports increased friction. What is the most likely cause and the right first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A failing source; replace it before treating"
+        },
+        {
+          "key": "B",
+          "text": "A kinked or obstructed transfer tube or catheter; inspect the path and run the check cable again"
+        },
+        {
+          "key": "C",
+          "text": "A timer fault; recalibrate the timer"
+        },
+        {
+          "key": "D",
+          "text": "Door interlock; close the door and resume"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A source problem is frightening and so comes to mind, but friction is a mechanical sign about the path, not the source.",
+          "C": "Timer faults change dose, not cable friction.",
+          "D": "A door opening also retracts the source, but the unit would report the door, not friction."
+        },
+        "whyRight": "The drive system compares the cable movement with the motor pulses and senses resistance. **Rising friction means a kink, a sharp bend or an obstruction** in the transfer tube or catheter. Straighten or replace it, rerun the check cable, then resume from the dwell where treatment stopped.",
+        "memoryCues": [
+          "Friction is about the path, not the source."
+        ],
+        "allOptions": {
+          "A": "Not what friction indicates.",
+          "B": "Correct.",
+          "C": "Timer faults do not cause friction.",
+          "D": "Door would be reported as door."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          },
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "afterloader",
+        "safety"
+      ],
+      "teaches": [
+        "b-hpa-parts"
+      ]
+    },
+    {
+      "id": "q-hpa-batch",
+      "stem": "A 26-catheter breast implant is treated on a unit with 18 channels, in two batches. Which error is this set-up most prone to?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wrong source strength in the plan"
+        },
+        {
+          "key": "B",
+          "text": "A catheter from one batch connected to a port meant for the other"
+        },
+        {
+          "key": "C",
+          "text": "Transit dose exceeding the planned dose"
+        },
+        {
+          "key": "D",
+          "text": "A wrong step size"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A wrong strength is a real HDR error, but it does not depend on batching.",
+          "C": "Transit dose rises a little with more channels, which makes it feel linked, but it stays small.",
+          "D": "Step size is set in the plan, not by reconnection."
+        },
+        "whyRight": "Interstitial catheters have **no keyed connectors**. When the implant is split into batches and the second batch is again connected starting at port 1, a catheter can be joined to the wrong port, and the plan still looks perfect. **Label, map and double-check every connection.**",
+        "memoryCues": [
+          "Batches mean reconnection; reconnection means mix-ups."
+        ],
+        "allOptions": {
+          "A": "Independent of batching.",
+          "B": "Correct.",
+          "C": "Small.",
+          "D": "Set in the plan."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "afterloader",
+        "errors"
+      ],
+      "teaches": [
+        "b-hpa-stepping"
+      ]
+    },
+    {
+      "id": "q-hpa-rate",
+      "stem": "A new cobalt-60 HDR source has S_K = 22,000 U. With Λ = 1.09 cGy h⁻¹ U⁻¹, what is the approximate dose rate in water at 1 cm on the transverse axis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 0.4 Gy per minute"
+        },
+        {
+          "key": "B",
+          "text": "About 4 Gy per minute"
+        },
+        {
+          "key": "C",
+          "text": "About 24 Gy per minute"
+        },
+        {
+          "key": "D",
+          "text": "About 240 Gy per minute"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the answer if the cGy-to-Gy step is done twice.",
+          "C": "This mixes up per hour and per minute after converting to Gy.",
+          "D": "240 is the rate in Gy per hour, not per minute."
+        },
+        "whyRight": "Dose rate at 1 cm = S_K × Λ = 22,000 × 1.09 ≈ **24,000 cGy per hour** = 240 Gy per hour = **4 Gy per minute**. A fresh iridium source of 40,000 U gives about 7.4 Gy per minute.",
+        "memoryCues": [
+          "S_K × Λ gives cGy per hour at 1 cm.",
+          "Divide by 100 for Gy, by 60 for minutes."
+        ],
+        "allOptions": {
+          "A": "Unit error.",
+          "B": "Correct.",
+          "C": "Unit error.",
+          "D": "That is per hour."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard, Med Phys 2004)"
+          },
+          {
+            "source": "AAPM/ESTRO HEBD report (Perez-Calatayud, Med Phys 2012): consensus cobalt-60 HDR data (Λ about 1.09)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calculation",
+        "sources"
+      ],
+      "teaches": [
+        "b-hpa-compare"
+      ],
+      "concepts": [
+        "ro-cobalt-60-hdr"
+      ]
+    },
+    {
+      "id": "q-hpa-tungsten",
+      "stem": "A centre switching from iridium-192 to cobalt-60 HDR asks whether its shielded ovoids will still protect the rectum and bladder as before. What is the best answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes; shielding depends only on the shield's thickness"
+        },
+        {
+          "key": "B",
+          "text": "No; the harder cobalt photons pass through the tungsten far more, so the shields do much less"
+        },
+        {
+          "key": "C",
+          "text": "Shields work better with cobalt because its dose rate is lower"
+        },
+        {
+          "key": "D",
+          "text": "It does not matter because the TG-43 calculation includes the shields"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Thickness matters, but so does photon energy; the same tungsten attenuates 1.25 MeV photons far less.",
+          "C": "Lower dose rate changes treatment time, not how a shield attenuates.",
+          "D": "TG-43 assumes water all round and ignores applicator shields altogether."
+        },
+        "whyRight": "Shield attenuation depends on **photon energy**. Iridium's mean energy is about 0.38 MeV; cobalt's photons are 1.17 and 1.33 MeV, and its tenth-value layer in lead is roughly 2.5 times thicker. Ovoid shields designed for iridium therefore do little with cobalt, and TG-43 would not show their effect for either.",
+        "memoryCues": [
+          "Hard photons go through small shields."
+        ],
+        "allOptions": {
+          "A": "Energy matters too.",
+          "B": "Correct.",
+          "C": "Dose rate is not attenuation.",
+          "D": "TG-43 ignores shields."
+        },
+        "references": [
+          {
+            "source": "Strohmaier S, Zwierzchowski G. J Contemp Brachytherapy 2011"
+          },
+          {
+            "source": "AAPM TG-186 (Beaulieu, Med Phys 2012)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "sources",
+        "shielding"
+      ],
+      "teaches": [
+        "b-hpa-equiv",
+        "b-hpa-compare"
+      ],
+      "concepts": [
+        "ro-cobalt-60-hdr"
+      ]
+    },
+    {
+      "id": "q-hpa-barrier",
+      "stem": "Why are all walls, the floor, the ceiling and the door of an HDR room treated as primary barriers, unlike most walls of a linac bunker?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because HDR photons are more energetic than linac photons"
+        },
+        {
+          "key": "B",
+          "text": "Because the bare source radiates in all directions and can be anywhere in the room"
+        },
+        {
+          "key": "C",
+          "text": "Because regulations ignore scatter for brachytherapy"
+        },
+        {
+          "key": "D",
+          "text": "Because the patient adds no attenuation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Energy decides how thick a barrier must be, not which barriers are primary; linac beams are in fact more energetic.",
+          "C": "Regulations do count scatter; this is not the reason.",
+          "D": "The patient does attenuate, but it is not relied on."
+        },
+        "whyRight": "A linac beam is collimated and points only at certain walls. An HDR source is **unshielded and isotropic** once it leaves the safe, and its position varies with each patient, so **every surface faces the primary radiation** (use factor 1).",
+        "memoryCues": [
+          "Isotropic source: every wall is primary."
+        ],
+        "allOptions": {
+          "A": "Wrong direction.",
+          "B": "Correct.",
+          "C": "Not true.",
+          "D": "Not the reason."
+        },
+        "references": [
+          {
+            "source": "NCRP Report 151 (2005)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shielding"
+      ],
+      "teaches": [
+        "b-hpa-limits"
+      ]
+    },
+    {
+      "id": "q-hpa-monitor",
+      "stem": "Why must the room's area radiation monitor be independent of the afterloader and have its own battery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "So that it keeps working and tells the truth if the unit fails or power is lost while the source is out"
+        },
+        {
+          "key": "B",
+          "text": "Because the regulator bills it separately"
+        },
+        {
+          "key": "C",
+          "text": "So that it can be calibrated by the vendor"
+        },
+        {
+          "key": "D",
+          "text": "To record staff doses"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Billing is not a safety argument.",
+          "C": "Calibration is needed, but independence is about failure.",
+          "D": "Personal dosimeters record staff dose, not the area monitor."
+        },
+        "whyRight": "The monitor is the **independent witness** to where the source is. The console can report \"source home\" when it is not, and a power failure is exactly when a source might fail to retract. **Independence and a battery** keep the warning alive in those moments.",
+        "memoryCues": [
+          "Trust the monitor, not the console."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Irrelevant.",
+          "C": "Not the reason.",
+          "D": "Badges do that."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo, Med Phys 1998)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 23"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "safety"
+      ],
+      "teaches": [
+        "b-hpa-roomkit"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hpa-icru38",
+      "front": "Dose rate that ICRU 38 calls high dose rate?",
+      "back": "Above 12 Gy per hour at the dose specification point.",
+      "sourceBlockId": "b-hpa-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-dwell",
+      "front": "What does an HDR plan actually vary?",
+      "back": "The dwell times at each dwell position of one stepping source.",
+      "sourceBlockId": "b-hpa-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-noopt",
+      "front": "Where does HDR not help push normal tissue away?",
+      "back": "Intraluminal (bronchus, oesophagus) and most interstitial implants.",
+      "sourceBlockId": "b-hpa-gains",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-cost",
+      "front": "Four costs of HDR against LDR?",
+      "back": "Worse radiobiology unless fractionated; error-prone compressed workflow; several Gy/min if the source sticks; staff and capital.",
+      "sourceBlockId": "b-hpa-costs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-frac",
+      "front": "Usual HDR fraction numbers?",
+      "back": "Four to six with re-insertion; three or four for small volumes; at least 6 h between twice-daily fractions.",
+      "sourceBlockId": "b-hpa-fractions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-parts",
+      "front": "Name the core parts of a remote afterloader.",
+      "back": "Tungsten safe, drive cable and stepper motor, indexer, transfer tubes, check cable, encoder, optical sensor, emergency motor, battery, console.",
+      "sourceBlockId": "b-hpa-parts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-friction",
+      "front": "What does rising cable friction tell the unit?",
+      "back": "A kink, sharp bend or obstruction in the path.",
+      "sourceBlockId": "b-hpa-parts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-slack",
+      "front": "Which stepping direction avoids cable-slack errors?",
+      "back": "Stepping outward from the dwell nearest the unit.",
+      "sourceBlockId": "b-hpa-stepping",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-transit",
+      "front": "What is transit dose?",
+      "back": "Dose given while the source moves to, between and from dwells; usually small and not modelled by most planning systems.",
+      "sourceBlockId": "b-hpa-transit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-irco",
+      "front": "Half-lives and typical new S_K of Ir-192 and Co-60 HDR sources?",
+      "back": "Ir-192: 73.8 days, about 40,000 U. Co-60: 5.27 years, about 22,000 U.",
+      "sourceBlockId": "b-hpa-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-rate",
+      "front": "Dose rate at 1 cm from a 40,000 U Ir-192 source?",
+      "back": "S_K × Λ ≈ 44,000 cGy/h, about 7.4 Gy per minute.",
+      "sourceBlockId": "b-hpa-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-equiv",
+      "front": "How do Ir-192 and Co-60 dose distributions differ?",
+      "back": "Same within a few cm; Co-60 more dose far away, longer treatments, weaker effect of applicator shields.",
+      "sourceBlockId": "b-hpa-equiv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-tvl",
+      "front": "Approximate lead TVL for Ir-192 and Co-60?",
+      "back": "About 1.6 cm for Ir-192; about 4 cm for Co-60.",
+      "sourceBlockId": "b-hpa-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-india",
+      "front": "Main reason Indian centres choose Co-60 HDR?",
+      "back": "Logistics: one source change in about five years instead of four imports a year, avoiding treatment gaps.",
+      "sourceBlockId": "b-hpa-india-co",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-primary",
+      "front": "Why is every HDR wall a primary barrier?",
+      "back": "The bare source radiates in all directions and can be anywhere in the room.",
+      "sourceBlockId": "b-hpa-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-hour",
+      "front": "US limit in an unrestricted area per hour?",
+      "back": "0.02 mSv in any one hour (public 1 mSv a year).",
+      "sourceBlockId": "b-hpa-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-calc",
+      "front": "At 4 m from a 40,000 U Ir-192 source, unshielded air kerma rate?",
+      "back": "40 mGy/h at 1 m ÷ 16 = 2.5 mGy/h.",
+      "sourceBlockId": "b-hpa-shield-calc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hpa-roomkit",
+      "front": "Room safety features of an HDR suite?",
+      "back": "Door interlock, independent battery-backed area monitor, video and audio, emergency-off switches, emergency container with forceps and cutter.",
+      "sourceBlockId": "b-hpa-roomkit",
+      "kind": "manual"
+    }
+  ]
+}

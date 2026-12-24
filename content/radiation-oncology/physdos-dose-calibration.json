@@ -1,0 +1,2540 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "physdos-dose-calibration",
+  "title": "Dose quantities, beam calibration (IAEA TRS-398, AAPM TG-51) and radiation detectors",
+  "book": "perez-brady-8e",
+  "chapter": 6,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 36
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "TRS-398 calibration",
+   "TG-51 protocol",
+   "Kerma and absorbed dose",
+   "Charged particle equilibrium",
+   "Bragg-Gray cavity theory",
+   "kQ beam quality factor",
+   "Temperature-pressure correction",
+   "TLD and OSLD",
+   "Radiochromic film",
+   "Diode in vivo dosimetry",
+   "Equivalent dose and effective dose"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 601,
+   "to": 705
+  },
+  "guidelines": [
+   "IAEA TRS-398 Rev. 1: absorbed dose determination in external beam radiotherapy (2024)",
+   "AAPM TG-51 (Almond, Med Phys 1999) and photon addendum (McEwen, Med Phys 2014)",
+   "AAPM WGTG51 Report 374: guidance for TG-51 reference dosimetry (Muir, Med Phys 2022)",
+   "ICRU Report 90: key data for dosimetry (2016)",
+   "ICRP Publication 103 (2007)",
+   "AAPM TG-191: TLDs and OSLDs (Kry, Med Phys 2020)",
+   "AAPM TG-235: radiochromic film (Niroomand-Rad, Med Phys 2020)",
+   "AAPM Report 87: diode in vivo dosimetry (2005)",
+   "IAEA TRS-483: small static fields (2017)",
+   "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-pd-buildup",
+  "q-pd-tpr"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-trs-398-tg-51",
+   "name": "TRS-398 and TG-51 beam calibration",
+   "definition": [
+    {
+     "text": "The IAEA and AAPM protocols for calibrating a beam in dose to water: the corrected chamber reading x its cobalt-60 calibration factor x kQ, which converts to the user's beam."
+    }
+   ],
+   "block": "b-pd-formula"
+  },
+  {
+   "slug": "ro-kerma",
+   "name": "Kerma",
+   "definition": [
+    {
+     "text": "Kinetic energy released per unit mass: the energy photons hand to electrons, in grays. Absorbed dose is the energy those electrons then deposit."
+    }
+   ],
+   "block": "b-pd-chain"
+  },
+  {
+   "slug": "ro-effective-dose",
+   "name": "Effective dose (sievert)",
+   "definition": [
+    {
+     "text": "Radiation-protection quantity in sieverts: organ doses weighted for radiation type and tissue. It compares stochastic risk; never use it for a patient's tumour or organ dose."
+    }
+   ],
+   "block": "b-pd-protect"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pd-quantities",
+   "level": 1,
+   "text": "Fluence, kerma, exposure and absorbed dose",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pd-chain",
+   "content": [
+    {
+     "text": "A photon beam deposits dose in "
+    },
+    {
+     "text": "two steps",
+     "bold": true
+    },
+    {
+     "text": ". First the photons, which are "
+    },
+    {
+     "text": "indirectly ionising",
+     "bold": true
+    },
+    {
+     "text": ", hand energy to electrons through the interactions in \"Radiation physics for the oncologist: atoms, radioactive decay, x-ray production and how photons and particles interact with matter\". Then those electrons, which are "
+    },
+    {
+     "text": "directly ionising",
+     "bold": true
+    },
+    {
+     "text": ", spend it along their tracks. Each step has its own quantity. "
+    },
+    {
+     "text": "Kerma",
+     "bold": true
+    },
+    {
+     "text": " (kinetic energy released per unit mass) measures step one: K = Ψ × (μtr/ρ), where Ψ is the "
+    },
+    {
+     "text": "energy fluence",
+     "bold": true
+    },
+    {
+     "text": " (photon energy crossing unit area). "
+    },
+    {
+     "text": "Absorbed dose",
+     "bold": true
+    },
+    {
+     "text": " measures step two: energy actually deposited per unit mass. Both are in grays (1 Gy = 1 J/kg). Kerma splits into a "
+    },
+    {
+     "text": "collision",
+     "bold": true
+    },
+    {
+     "text": " part, which stays local, and a "
+    },
+    {
+     "text": "radiative",
+     "bold": true
+    },
+    {
+     "text": " part that leaves as "
+    },
+    {
+     "text": "bremsstrahlung",
+     "concept": "ro-bremsstrahlung"
+    },
+    {
+     "text": "; the collision kerma is Kcol = Ψ × (μen/ρ). The radiative share is small in water and air at therapy energies (about 0.3% for Co-60 in air) and grows with energy and Z."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-cpe",
+   "content": [
+    {
+     "text": "Kerma is given where the photon interacts; dose is given where the electron stops, a few millimetres to centimetres downstream. The two are equal only under "
+    },
+    {
+     "text": "charged particle equilibrium (CPE)",
+     "bold": true
+    },
+    {
+     "text": ": for each electron that carries energy out of a small volume, another of the same energy carries it in, and then "
+    },
+    {
+     "text": "D = Kcol",
+     "bold": true
+    },
+    {
+     "text": ". CPE needs a uniform photon fluence over a region wider than the electron range. It fails at the "
+    },
+    {
+     "text": "surface",
+     "bold": true
+    },
+    {
+     "text": ", at "
+    },
+    {
+     "text": "interfaces",
+     "bold": true
+    },
+    {
+     "text": " (lung, air cavities, metal), at "
+    },
+    {
+     "text": "field edges",
+     "bold": true
+    },
+    {
+     "text": " and in "
+    },
+    {
+     "text": "small fields",
+     "bold": true
+    },
+    {
+     "text": ", and the failure grows with beam energy. Below the surface of a megavoltage beam kerma is highest at entry while dose starts low and "
+    },
+    {
+     "text": "builds up",
+     "bold": true
+    },
+    {
+     "text": " to a maximum at dmax, roughly the range of the forward "
+    },
+    {
+     "text": "Compton",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": " electrons: this is "
+    },
+    {
+     "text": "skin sparing",
+     "bold": true
+    },
+    {
+     "text": ". Beyond dmax, both fall with attenuation and dose runs slightly above collision kerma ("
+    },
+    {
+     "text": "transient CPE",
+     "bold": true
+    },
+    {
+     "text": "). The same physics causes dose to dip at the edge of a small field inside lung, which is one reason 6 MV is preferred to 15 to 18 MV for lung SBRT."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-exposure",
+   "content": [
+    {
+     "text": "Exposure",
+     "bold": true
+    },
+    {
+     "text": " (X) is the older, narrower quantity: the charge of one sign released "
+    },
+    {
+     "text": "in air",
+     "bold": true
+    },
+    {
+     "text": ", per unit mass of air, by photons, with all the freed electrons stopped in air. Its unit is the roentgen (1 R = 2.58 × 10⁻⁴ C/kg). Exposure is defined "
+    },
+    {
+     "text": "only for photons and only in air",
+     "bold": true
+    },
+    {
+     "text": ", and it can be measured with a free-air chamber only up to about "
+    },
+    {
+     "text": "3 MeV",
+     "bold": true
+    },
+    {
+     "text": ": above that the electron ranges are too long to contain. Exposure converts to air kerma through the energy needed per ion pair, "
+    },
+    {
+     "text": "W/e = 33.97 J/C",
+     "bold": true
+    },
+    {
+     "text": " (so 1 R corresponds to 0.876 cGy in air). Multiplying by the ratio of energy-absorption coefficients gives dose to a medium, the "
+    },
+    {
+     "text": "f-factor",
+     "bold": true
+    },
+    {
+     "text": ": about "
+    },
+    {
+     "text": "0.96 cGy/R for water or muscle",
+     "bold": true
+    },
+    {
+     "text": " across the megavoltage range, but up to about 4 for bone at low kV, the "
+    },
+    {
+     "text": "photoelectric effect",
+     "concept": "ro-photoelectric-effect"
+    },
+    {
+     "text": " again."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-buildup",
+   "questionId": "q-pd-buildup"
+  },
+  {
+   "type": "table",
+   "id": "b-pd-protect",
+   "caption": "Physical dose against the radiation-protection quantities",
+   "rowHeaders": true,
+   "columns": [
+    "Quantity",
+    "How it is formed",
+    "Unit",
+    "Used for"
+   ],
+   "rows": [
+    {
+     "id": "r-p-d",
+     "cells": [
+      [
+       {
+        "text": "Absorbed dose, D",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Energy deposited per kg; measurable"
+       }
+      ],
+      [
+       {
+        "text": "Gy"
+       }
+      ],
+      [
+       {
+        "text": "Every prescription and plan"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-rbe",
+     "cells": [
+      [
+       {
+        "text": "RBE-weighted dose",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Absorbed dose × RBE (1.1 for protons; model-based for carbon)"
+       }
+      ],
+      [
+       {
+        "text": "Gy (RBE)"
+       }
+      ],
+      [
+       {
+        "text": "Proton and ion prescriptions (ICRU 78, ICRU 93)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-h",
+     "cells": [
+      [
+       {
+        "text": "Equivalent dose, H(T)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Organ dose × radiation weighting factor wR: photons and electrons 1, protons 2, alpha particles and heavy ions 20, neutrons a smooth function of energy (peak about 20)"
+       }
+      ],
+      [
+       {
+        "text": "Sv"
+       }
+      ],
+      [
+       {
+        "text": "Staff and public protection, organ limits"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-p-e",
+     "cells": [
+      [
+       {
+        "text": "Effective dose, E",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Sum of equivalent doses × tissue weighting factors wT (which add to 1)"
+       }
+      ],
+      [
+       {
+        "text": "Sv"
+       }
+      ],
+      [
+       {
+        "text": "Comparing stochastic risk of imaging or exposure; never a patient's tumour or organ dose"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pd-sv-trap",
+   "title": "Where people go wrong: sieverts for a tumour",
+   "content": [
+    {
+     "text": "The sievert belongs to "
+    },
+    {
+     "text": "radiation protection",
+     "bold": true
+    },
+    {
+     "text": ": it weights dose for stochastic risk in a population. A tumour or organ dose in a treatment plan is always in "
+    },
+    {
+     "text": "Gy",
+     "bold": true
+    },
+    {
+     "text": ", and a particle prescription in "
+    },
+    {
+     "text": "Gy (RBE)",
+     "bold": true
+    },
+    {
+     "text": ". The 8e table lists the older term \"dose equivalent\"; ICRP 103 now uses "
+    },
+    {
+     "text": "equivalent dose",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "effective dose",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-exposure",
+   "questionId": "q-pd-exposure"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-cavity",
+   "level": 1,
+   "text": "From chamber reading to dose: cavity theory and the protocols before TG-51",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-pd-bg",
+   "content": [
+    {
+     "text": "An ion chamber measures charge in a small air cavity; we want dose to the water around it. "
+    },
+    {
+     "text": "Bragg-Gray theory",
+     "bold": true
+    },
+    {
+     "text": " links them: if the cavity is so small that it does not disturb the electrons crossing it, and those electrons are all produced in the surrounding medium, then dose to the medium = (charge / mass of air) × (W/e) × the "
+    },
+    {
+     "text": "water-to-air stopping-power ratio",
+     "bold": true
+    },
+    {
+     "text": ". Spencer and Attix refined this with "
+    },
+    {
+     "text": "restricted stopping powers",
+     "bold": true
+    },
+    {
+     "text": " (a cut-off near 10 keV) so that energetic delta rays leaving the cavity are handled properly. The water-to-air ratio is about "
+    },
+    {
+     "text": "1.13 for Co-60",
+     "bold": true
+    },
+    {
+     "text": " and changes slowly across photon beams, but in "
+    },
+    {
+     "text": "electron beams",
+     "concept": "ro-electron-beam"
+    },
+    {
+     "text": " it changes markedly with energy and depth, which is why electron calibrations are made at a defined depth."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-pert",
+   "content": [
+    {
+     "text": "A real chamber is not an ideal cavity, and "
+    },
+    {
+     "text": "perturbation factors",
+     "bold": true
+    },
+    {
+     "text": " correct for the difference: the wall is not water (wall correction); the cavity displaces water, so the chamber reads as if it sat a little upstream of its centre (displacement correction: the "
+    },
+    {
+     "text": "effective point of measurement",
+     "bold": true
+    },
+    {
+     "text": " lies about 0.6 of the cavity radius upstream for photons and 0.5 for electrons); the air cavity changes the electron fluence, a large effect in electron beams with cylindrical chambers (fluence correction); and the central electrode adds a small effect of its own. Plane-parallel chambers with a thin front window and a guard ring keep these corrections small in electron beams."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-history",
+   "content": [
+    {
+     "text": "Calibration protocols have passed through three generations. "
+    },
+    {
+     "text": "Exposure-based",
+     "bold": true
+    },
+    {
+     "text": ": a chamber with a Co-60 exposure factor (Nx), the f-factor and an in-air reading converted to dose in phantom with the backscatter factor; usable only up to Co-60. "
+    },
+    {
+     "text": "Air-kerma-based",
+     "bold": true
+    },
+    {
+     "text": ": AAPM "
+    },
+    {
+     "text": "TG-21 (1983)",
+     "bold": true
+    },
+    {
+     "text": " and IAEA TRS-277 derived a cavity-gas factor (Ngas) from the Co-60 calibration and then applied stopping-power ratios and several perturbation factors, many of them calculated by the user, which made errors easy. "
+    },
+    {
+     "text": "Absorbed-dose-to-water",
+     "bold": true
+    },
+    {
+     "text": ": AAPM "
+    },
+    {
+     "text": "TG-51 (1999)",
+     "bold": true
+    },
+    {
+     "text": " and IAEA "
+    },
+    {
+     "text": "TRS-398 (2000)",
+     "bold": true
+    },
+    {
+     "text": " give the chamber a factor in the very quantity we want, measured in water against a primary standard, and replace the calculations with one tabulated factor, kQ. The combined standard uncertainty in reference dose fell to about 1.5% for megavoltage photons (about 1% in TRS-398 Rev. 1)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-primary",
+   "content": [
+    {
+     "text": "The traceability chain starts at a "
+    },
+    {
+     "text": "primary standards dosimetry laboratory",
+     "bold": true
+    },
+    {
+     "text": " (for example BIPM, NIST, NPL or PTB), which measures absorbed dose with a "
+    },
+    {
+     "text": "calorimeter",
+     "bold": true
+    },
+    {
+     "text": " (1 Gy warms water by only about 0.24 mK) or, historically, with "
+    },
+    {
+     "text": "Fricke",
+     "bold": true
+    },
+    {
+     "text": " ferrous sulphate chemistry; air kerma for kV beams is measured with a free-air chamber. "
+    },
+    {
+     "text": "Secondary standards laboratories (SSDLs)",
+     "bold": true
+    },
+    {
+     "text": " calibrate hospitals' reference chambers against those standards, usually in Co-60. The hospital physicist uses that chamber, re-calibrated about "
+    },
+    {
+     "text": "every two years",
+     "bold": true
+    },
+    {
+     "text": " and checked between calibrations with a check source or by cross-comparison, to set the monitor-unit calibration of every beam."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-protocols",
+   "questionId": "q-pd-protocols"
+  },
+  {
+   "type": "india",
+   "id": "b-pd-india",
+   "content": [
+    {
+     "text": "India's national SSDL is at "
+    },
+    {
+     "text": "BARC (Radiological Physics and Advisory Division, Mumbai)",
+     "bold": true
+    },
+    {
+     "text": ", a member of the IAEA/WHO SSDL network; hospital reference chambers are calibrated there in absorbed dose to water, and Indian centres calibrate their beams with "
+    },
+    {
+     "text": "IAEA TRS-398",
+     "bold": true
+    },
+    {
+     "text": ". BARC also runs a "
+    },
+    {
+     "text": "postal dose audit",
+     "bold": true
+    },
+    {
+     "text": " with passive dosimeters, and the IAEA/WHO postal audit is open to Indian centres; the IAEA/WHO audit accepts a result within 5% of the stated dose, and a result outside the audit's acceptance window triggers an investigation. AERB requires calibration at commissioning and at set intervals as a licence condition. The machine QA side is in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\"."
+    }
+   ],
+   "sources": [
+    "BARC Radiological Physics and Advisory Division: SSDL services",
+    "IAEA/WHO SSDL network and postal dose audit service",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-bg",
+   "questionId": "q-pd-bg"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-ref",
+   "level": 1,
+   "text": "Reference dosimetry today: TRS-398 and TG-51",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-pd-formula",
+   "content": [
+    {
+     "text": "Both protocols use one equation: "
+    },
+    {
+     "text": "Dw,Q = MQ × ND,w,Q0 × kQ,Q0",
+     "bold": true
+    },
+    {
+     "text": ". ND,w,Q0 is the chamber's absorbed-dose-to-water calibration factor in the laboratory beam Q0 (usually Co-60). "
+    },
+    {
+     "text": "kQ",
+     "bold": true
+    },
+    {
+     "text": " converts it to the user's beam quality Q and is read from a table for that chamber model. MQ is the reading corrected for everything that differs from the laboratory: air density ("
+    },
+    {
+     "text": "kTP",
+     "bold": true
+    },
+    {
+     "text": ", called PTP in TG-51), ion "
+    },
+    {
+     "text": "recombination",
+     "bold": true
+    },
+    {
+     "text": " (ks or Pion), "
+    },
+    {
+     "text": "polarity",
+     "bold": true
+    },
+    {
+     "text": " (kpol or Ppol), "
+    },
+    {
+     "text": "electrometer",
+     "bold": true
+    },
+    {
+     "text": " calibration (kelec or Pelec) and, in the TG-51 addendum, "
+    },
+    {
+     "text": "leakage",
+     "bold": true
+    },
+    {
+     "text": " (Pleak). Humidity needs no correction between about 20% and 80% relative humidity."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pd-compare",
+   "caption": "TRS-398 and TG-51 compared (what a resident is asked)",
+   "rowHeaders": true,
+   "columns": [
+    "Item",
+    "IAEA TRS-398",
+    "AAPM TG-51"
+   ],
+   "rows": [
+    {
+     "id": "r-c-pq",
+     "cells": [
+      [
+       {
+        "text": "Photon beam quality",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "TPR20,10",
+        "bold": true
+       },
+       {
+        "text": ": ratio of doses at 20 and 10 cm depth at a fixed source-chamber distance of 100 cm, 10 × 10 cm at the chamber"
+       }
+      ],
+      [
+       {
+        "text": "%dd(10)x",
+        "bold": true
+       },
+       {
+        "text": ": photon-only "
+       },
+       {
+        "text": "percentage depth dose",
+        "concept": "ro-percentage-depth-dose"
+       },
+       {
+        "text": " at 10 cm, SSD 100 cm, 10 × 10 cm; a 1 mm lead foil removes contaminant electrons at the higher energies"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-c-pref",
+     "cells": [
+      [
+       {
+        "text": "Photon reference depth and set-up",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "10 g/cm² (5 g/cm² also allowed for Co-60); SSD or SAD set-up"
+       }
+      ],
+      [
+       {
+        "text": "10 cm; SSD or SAD set-up"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-c-eq",
+     "cells": [
+      [
+       {
+        "text": "Electron beam quality and reference depth",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "R50; zref = 0.6 R50 − 0.1 g/cm²"
+       }
+      ],
+      [
+       {
+        "text": "R50; dref = 0.6 R50 − 0.1 cm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-c-ech",
+     "cells": [
+      [
+       {
+        "text": "Chamber for electrons",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Plane-parallel recommended for all energies; required when R50 is under 3 g/cm² (about 8 MeV) in Rev. 1 (under 4 g/cm² in the 2000 edition)"
+       }
+      ],
+      [
+       {
+        "text": "Plane-parallel required when R50 is 2.6 cm or less (about 6 MeV); cylindrical allowed above"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-c-tp",
+     "cells": [
+      [
+       {
+        "text": "Reference air conditions",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "20 °C, 101.325 kPa"
+       }
+      ],
+      [
+       {
+        "text": "22 °C, 101.33 kPa"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-c-scope",
+     "cells": [
+      [
+       {
+        "text": "Beams covered",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "kV x-rays, Co-60, MV photons, electrons, protons and heavier ions"
+       }
+      ],
+      [
+       {
+        "text": "Co-60, MV photons and electrons only (kV: TG-61; protons: TRS-398)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-corr",
+   "content": [
+    {
+     "text": "Each correction is worth understanding by its size. "
+    },
+    {
+     "text": "kTP",
+     "bold": true
+    },
+    {
+     "text": " is (273.2 + T)/(273.2 + T0) × P0/P and is often 1% to 4% at sea level, but at a hill-station hospital it can reach 20% or more, so local pressure must be read on a calibrated barometer in the room. "
+    },
+    {
+     "text": "Recombination",
+     "bold": true
+    },
+    {
+     "text": " is found by the two-voltage method: readings at full and at half (or a third of) the voltage; it is usually under 1% but larger with the high dose per pulse of "
+    },
+    {
+     "text": "flattening-filter-free",
+     "concept": "ro-flattening-filter-free"
+    },
+    {
+     "text": " beams. "
+    },
+    {
+     "text": "Polarity",
+     "bold": true
+    },
+    {
+     "text": " is the mean of readings at both polarities divided by the usual one; it is small for Farmer chambers in photons and larger for plane-parallel chambers in electrons. "
+    },
+    {
+     "text": "kQ",
+     "bold": true
+    },
+    {
+     "text": " for a Farmer chamber is about 0.99 at 6 MV and about 0.97 at 18 MV, so leaving it out overstates dose by 1% to 3%."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-tpr",
+   "questionId": "q-pd-tpr"
+  },
+  {
+   "type": "trap",
+   "id": "b-pd-ktp-trap",
+   "title": "Where people go wrong: the weather-report pressure",
+   "content": [
+    {
+     "text": "Weather services report pressure "
+    },
+    {
+     "text": "corrected to sea level",
+     "bold": true
+    },
+    {
+     "text": ". At a hospital 2,000 m up, where the real pressure is about 80 kPa, entering the reported 101 kPa makes kTP about 21% too small. The calculated dose is then too low, the output is turned up to match the plan, and "
+    },
+    {
+     "text": "every patient is overdosed by about a quarter",
+     "bold": true
+    },
+    {
+     "text": ". Read the pressure "
+    },
+    {
+     "text": "in the room",
+     "bold": true
+    },
+    {
+     "text": " on a barometer that is itself calibrated."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-newer",
+   "content": [
+    {
+     "text": "The 8e text describes TG-51 with its 2014 photon addendum and the 2022 implementation guidance; three newer points apply. "
+    },
+    {
+     "text": "TRS-398 Rev. 1 (IAEA 2024)",
+     "bold": true
+    },
+    {
+     "text": " keeps the same formalism but updates kQ values to the "
+    },
+    {
+     "text": "ICRU 90",
+     "bold": true
+    },
+    {
+     "text": " key data and Monte Carlo data for many more chamber models, and adds guidance for flattening-filter-free beams. The "
+    },
+    {
+     "text": "TG-51 addendum",
+     "bold": true
+    },
+    {
+     "text": " sets specifications for a "
+    },
+    {
+     "text": "reference-class chamber",
+     "bold": true
+    },
+    {
+     "text": " (low leakage, small polarity and recombination effects, stable over time) and recommends a volume-averaging correction in FFF beams. Fields too small for these conditions (radiosurgery cones, small MLC fields, Gamma Knife, CyberKnife) follow "
+    },
+    {
+     "text": "IAEA ",
+     "bold": true
+    },
+    {
+     "text": "TRS-483",
+     "bold": true,
+     "concept": "ro-small-field-dosimetry"
+    },
+    {
+     "text": " with machine-specific reference fields and detector-specific output correction factors, covered in \"SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients\". MR-linacs need extra chamber corrections for the magnetic field."
+    }
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-pd-lesson",
+   "title": "A TRS-398 output calibration of a 6 MV beam, by hand",
+   "minutes": 6,
+   "reason": "Reference dosimetry is a chain of multiplications in which one wrong factor is a systematic error for every patient. Working one calibration by hand shows what each factor does and how big it is.",
+   "intro": "Turn a Farmer chamber reading into dose to water and decide whether the beam needs adjusting.",
+   "case": [
+    {
+     "text": "A 6 MV beam is calibrated with an isocentric set-up: chamber centre at "
+    },
+    {
+     "text": "10 cm depth in water",
+     "bold": true
+    },
+    {
+     "text": ", SAD 100 cm, "
+    },
+    {
+     "text": "10 × 10 cm",
+     "bold": true
+    },
+    {
+     "text": " field, "
+    },
+    {
+     "text": "100 MU",
+     "bold": true
+    },
+    {
+     "text": ". Measured beam quality "
+    },
+    {
+     "text": "TPR20,10 = 0.670",
+     "bold": true
+    },
+    {
+     "text": ". The Farmer chamber has "
+    },
+    {
+     "text": "ND,w = 53.5 mGy/nC",
+     "bold": true
+    },
+    {
+     "text": " (Co-60, from the SSDL), and the TRS-398 table gives "
+    },
+    {
+     "text": "kQ = 0.992",
+     "bold": true
+    },
+    {
+     "text": " for it at this quality (an illustrative value: always read kQ from the current Rev. 1 table for the chamber model in use). Raw reading "
+    },
+    {
+     "text": "14.35 nC",
+     "bold": true
+    },
+    {
+     "text": ". Water temperature "
+    },
+    {
+     "text": "27 °C",
+     "bold": true
+    },
+    {
+     "text": ", local pressure "
+    },
+    {
+     "text": "100.0 kPa",
+     "bold": true
+    },
+    {
+     "text": ". Recombination "
+    },
+    {
+     "text": "ks = 1.004",
+     "bold": true
+    },
+    {
+     "text": ", polarity "
+    },
+    {
+     "text": "kpol = 1.001",
+     "bold": true
+    },
+    {
+     "text": ", electrometer calibrated with the chamber ("
+    },
+    {
+     "text": "kelec = 1",
+     "bold": true
+    },
+    {
+     "text": "). The planning system expects "
+    },
+    {
+     "text": "0.790 Gy",
+     "bold": true
+    },
+    {
+     "text": " at this point (machine calibrated 1 cGy/MU at dmax for 10 × 10 cm at 100 cm; TMR(10 cm, 10 × 10) = 0.790)."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-pd-ktp-dir",
+     "prompt": "Before any arithmetic: will the temperature-pressure correction kTP be above or below 1 here?",
+     "hint": "Reference conditions in TRS-398 are 20 °C and 101.325 kPa. Think about how many air molecules are in the cavity.",
+     "why": [
+      {
+       "text": "Warmer air and lower pressure both mean "
+      },
+      {
+       "text": "fewer air molecules in the vented cavity",
+       "bold": true
+      },
+      {
+       "text": ", so fewer ions per unit dose and a low raw reading. kTP = [(273.2 + T)/(273.2 + 20)] × [101.325/P] corrects it "
+      },
+      {
+       "text": "upwards",
+       "bold": true
+      },
+      {
+       "text": ": both brackets exceed 1 here."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-ktp-up",
+       "text": "Above 1: the air in the cavity is less dense than at reference conditions",
+       "right": true
+      },
+      {
+       "id": "op-ktp-down",
+       "text": "Below 1: warm air ionises more easily",
+       "why": "Ionisation per molecule does not change with temperature; the number of molecules in the vented cavity does."
+      },
+      {
+       "id": "op-ktp-one",
+       "text": "Exactly 1: the SSDL factor already includes room conditions",
+       "why": "The SSDL factor is quoted at reference conditions; the user corrects to them every time."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-pd-ktp-val",
+     "prompt": "Work out kTP.",
+     "hint": "Multiply the temperature ratio by the pressure ratio.",
+     "why": [
+      {
+       "text": "Temperature: 300.2/293.2 = "
+      },
+      {
+       "text": "1.0239",
+       "bold": true
+      },
+      {
+       "text": ". Pressure: 101.325/100.0 = "
+      },
+      {
+       "text": "1.0133",
+       "bold": true
+      },
+      {
+       "text": ". Product "
+      },
+      {
+       "text": "1.037",
+       "bold": true
+      },
+      {
+       "text": ": ignoring it would understate dose by almost 4%."
+      }
+     ],
+     "answer": [
+      {
+       "text": "kTP = (300.2 / 293.2) × (101.325 / 100.0) ≈ "
+      },
+      {
+       "text": "1.037",
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-pd-dose",
+     "prompt": "Now find the fully corrected reading and the dose to water at 10 cm.",
+     "hint": "M = Mraw × kTP × ks × kpol × kelec; then Dw = M × ND,w × kQ.",
+     "why": [
+      {
+       "text": "Every correction here is small except kTP. kQ is below 1 because the chamber was calibrated in Co-60 and the 6 MV beam has a slightly different stopping-power ratio and perturbation."
+      }
+     ],
+     "answer": [
+      {
+       "text": "M = 14.35 × 1.037 × 1.004 × 1.001 ≈ "
+      },
+      {
+       "text": "14.96 nC",
+       "bold": true
+      },
+      {
+       "text": ". Dw = 14.96 nC × 53.5 mGy/nC × 0.992 ≈ "
+      },
+      {
+       "text": "794 mGy = 0.794 Gy",
+       "bold": true
+      },
+      {
+       "text": " per 100 MU."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-pd-act",
+     "prompt": "Expected 0.790 Gy; measured 0.794 Gy. What do you do?",
+     "hint": "Work out the percentage and compare it with the TG-142 tolerance for annual reference dosimetry.",
+     "why": [
+      {
+       "text": "0.794/0.790 = "
+      },
+      {
+       "text": "+0.5%",
+       "bold": true
+      },
+      {
+       "text": ", inside the "
+      },
+      {
+       "text": "1% tolerance",
+       "bold": true
+      },
+      {
+       "text": " that TG-142 sets for annual reference calibration. Record it and trend it; the output is retuned only when a result falls outside the centre's action level."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-act-ok",
+       "text": "Record it: +0.5% is within the 1% TG-142 tolerance",
+       "right": true
+      },
+      {
+       "id": "op-act-mu",
+       "text": "Cut every patient's MU by 0.5% from today",
+       "why": "Patient MU are never edited to chase a within-tolerance result; if needed the machine output is adjusted and re-measured."
+      },
+      {
+       "id": "op-act-cal",
+       "text": "Send the chamber to the SSDL at once",
+       "why": "A 0.5% agreement is evidence that the chamber and the beam are behaving; re-calibration follows its normal cycle."
+      },
+      {
+       "id": "op-act-inc",
+       "text": "File a radiation incident report",
+       "why": "A within-tolerance measurement is not an incident."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Reference dose to water under TRS-398 is Dw = M × ND,w × kQ. M is the raw reading multiplied by kTP, ks, kpol and kelec. Here kTP = (300.2/293.2) × (101.325/100.0) ≈ 1.037, so M = 14.35 × 1.037 × 1.004 × 1.001 ≈ 14.96 nC, and Dw = 14.96 × 53.5 × 0.992 ≈ 794 mGy per 100 MU at 10 cm. Against the expected 0.790 Gy this is +0.5%, within the 1% TG-142 tolerance for annual reference dosimetry, so it is recorded and trended."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-ktp",
+   "questionId": "q-pd-ktp"
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-echamber",
+   "questionId": "q-pd-echamber"
+  },
+  {
+   "type": "heading",
+   "id": "h-pd-detectors",
+   "level": 1,
+   "text": "Detectors for relative and in vivo dosimetry",
+   "minutes": 9
+  },
+  {
+   "type": "table",
+   "id": "b-pd-det",
+   "caption": "Radiotherapy detectors at a glance",
+   "rowHeaders": true,
+   "columns": [
+    "Detector",
+    "How it reads dose",
+    "Strengths",
+    "Limits",
+    "Typical use"
+   ],
+   "rows": [
+    {
+     "id": "r-d-ic",
+     "cells": [
+      [
+       {
+        "text": "Ion chamber",
+        "bold": true
+       },
+       {
+        "text": " (Farmer 0.6 cm³, scanning 0.01 to 0.13 cm³, plane-parallel)"
+       }
+      ],
+      [
+       {
+        "text": "Charge from ionised air in a vented cavity"
+       }
+      ],
+      [
+       {
+        "text": "The reference standard; stable; well-understood corrections"
+       }
+      ],
+      [
+       {
+        "text": "Volume averaging in small fields and steep gradients; needs bias voltage and kTP"
+       }
+      ],
+      [
+       {
+        "text": "Calibration, depth dose, profiles, output factors in large fields"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-tld",
+     "cells": [
+      [
+       {
+        "text": "TLD",
+        "bold": true
+       },
+       {
+        "text": " (LiF:Mg,Ti, effective Z about 8.2)"
+       }
+      ],
+      [
+       {
+        "text": "Trapped charge released as light on heating (glow curve)"
+       }
+      ],
+      [
+       {
+        "text": "Small, passive, near tissue-equivalent, no cable"
+       }
+      ],
+      [
+       {
+        "text": "Slow read-out, reading erases the signal, needs annealing and chip calibration, fading"
+       }
+      ],
+      [
+       {
+        "text": "Postal audits, in vivo points, TBI and skin dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-osl",
+     "cells": [
+      [
+       {
+        "text": "OSLD",
+        "bold": true
+       },
+       {
+        "text": " (Al₂O₃:C, effective Z about 11)"
+       }
+      ],
+      [
+       {
+        "text": "Trapped charge released by light"
+       }
+      ],
+      [
+       {
+        "text": "Fast read-out in minutes, can be re-read, passive"
+       }
+      ],
+      [
+       {
+        "text": "Over-responds to low-energy photons (higher Z); needs a light-tight case; few suppliers"
+       }
+      ],
+      [
+       {
+        "text": "In vivo dosimetry",
+        "concept": "ro-in-vivo-dosimetry"
+       },
+       {
+        "text": ", audits, imaging dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-film",
+     "cells": [
+      [
+       {
+        "text": "Radiographic film",
+        "bold": true
+       },
+       {
+        "text": " (silver bromide)"
+       }
+      ],
+      [
+       {
+        "text": "Optical density = log₁₀(I₀/I) after processing"
+       }
+      ],
+      [
+       {
+        "text": "High resolution"
+       }
+      ],
+      [
+       {
+        "text": "Silver (Z = 47) over-responds to low-energy scatter; needs a processor; now largely obsolete"
+       }
+      ],
+      [
+       {
+        "text": "Formerly electron beam and field checks"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-rc",
+     "cells": [
+      [
+       {
+        "text": "Radiochromic film",
+        "bold": true
+       },
+       {
+        "text": " (for example EBT3 or EBT4)"
+       }
+      ],
+      [
+       {
+        "text": "A dye polymerises and darkens directly, no processing"
+       }
+      ],
+      [
+       {
+        "text": "Near tissue-equivalent, weak energy dependence, very high spatial resolution, 2D"
+       }
+      ],
+      [
+       {
+        "text": "Read on a flatbed scanner with a calibrated protocol; wait about a day after exposure; orientation and uniformity effects"
+       }
+      ],
+      [
+       {
+        "text": "IMRT and SRS QA, small fields, brachytherapy, skin dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-diode",
+     "cells": [
+      [
+       {
+        "text": "Silicon diode",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Charge carriers swept across a p-n junction, no bias needed"
+       }
+      ],
+      [
+       {
+        "text": "Very sensitive (small volume), instant read-out, robust"
+       }
+      ],
+      [
+       {
+        "text": "Energy, temperature, angle and dose-rate dependence; sensitivity drifts with accumulated dose"
+       }
+      ],
+      [
+       {
+        "text": "In vivo entrance dose, beam scanning, arrays, small fields (unshielded types)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-mos",
+     "cells": [
+      [
+       {
+        "text": "MOSFET",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Threshold voltage shift as charge builds in the oxide"
+       }
+      ],
+      [
+       {
+        "text": "Tiny, real-time read-out, integrates dose"
+       }
+      ],
+      [
+       {
+        "text": "Limited lifetime, angular and temperature effects"
+       }
+      ],
+      [
+       {
+        "text": "In vivo in cavities, brachytherapy, imaging dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-scint",
+     "cells": [
+      [
+       {
+        "text": "Plastic scintillator",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Light, proportional to dose, carried by optical fibre"
+       }
+      ],
+      [
+       {
+        "text": "Water-equivalent, no energy dependence above about 100 keV, about 1 mm in size"
+       }
+      ],
+      [
+       {
+        "text": "Cherenkov light in the fibre must be removed"
+       }
+      ],
+      [
+       {
+        "text": "Small fields, MR-linac, brachytherapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-d-gel",
+     "cells": [
+      [
+       {
+        "text": "Polymer gel",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Radiation-induced polymerisation read by MRI or optical CT"
+       }
+      ],
+      [
+       {
+        "text": "True 3D dose"
+       }
+      ],
+      [
+       {
+        "text": "Laborious, sensitive to oxygen and temperature; still mainly research"
+       }
+      ],
+      [
+       {
+        "text": "3D verification of complex plans"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-tld",
+   "content": [
+    {
+     "text": "Luminescent dosimeters work because impurities in a crystal create "
+    },
+    {
+     "text": "traps",
+     "bold": true
+    },
+    {
+     "text": " in the gap between the valence and conduction bands. Radiation lifts electrons into the conduction band and some are caught in the traps. Light emitted at once is fluorescence; light emitted slowly is phosphorescence; light released only when the crystal is "
+    },
+    {
+     "text": "heated",
+     "bold": true
+    },
+    {
+     "text": " is "
+    },
+    {
+     "text": "thermoluminescence",
+     "bold": true
+    },
+    {
+     "text": ", and when it is released by "
+    },
+    {
+     "text": "light",
+     "bold": true
+    },
+    {
+     "text": " it is optically stimulated luminescence. The light output, read as a glow curve, is proportional to dose over the clinical range, becoming supralinear at a few gray. Each batch (or each chip) is calibrated against an ion chamber, and LiF is annealed before reuse (the 8e text gives 1 hour at 400 °C then 24 hours at 80 °C). AAPM TG-191 (2020) sets out the clinical use of both."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pd-diode",
+   "content": [
+    {
+     "text": "Diodes are the commonest real-time "
+    },
+    {
+     "text": "in vivo",
+     "bold": true
+    },
+    {
+     "text": " detector. Each is calibrated against an ion chamber under reference conditions, then given correction factors for SSD, field size, wedge, beam angle and temperature (sensitivity rises by roughly 0.3% per °C as the diode warms on the skin). A buildup cap matched to the beam energy is placed on the skin so the diode reads the dose at dmax; the cap itself shadows the tissue beneath. Sensitivity falls as the diode accumulates dose, so calibration is repeated regularly. AAPM Report 87 describes a programme; a common action level is a difference of about 5% from the expected entrance dose, which is aimed at catching wrong set-ups, wrong wedges or wrong MU rather than small dosimetric drift."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-tld",
+   "questionId": "q-pd-tld"
+  },
+  {
+   "type": "trap",
+   "id": "b-pd-film-trap",
+   "title": "Where people go wrong: radiographic film for photon depth doses",
+   "content": [
+    {
+     "text": "Silver bromide film has an effective Z far above tissue, so the "
+    },
+    {
+     "text": "photoelectric effect",
+     "bold": true
+    },
+    {
+     "text": " makes it over-respond to the low-energy scattered photons that build up at depth and outside large fields. A depth dose measured with it reads "
+    },
+    {
+     "text": "too high at depth",
+     "bold": true
+    },
+    {
+     "text": ". It was acceptable for electron beams; for photons, use radiochromic film or a chamber."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pd-choose",
+   "content": [
+    {
+     "text": "Match the detector to the job.",
+     "bold": true
+    },
+    {
+     "text": " Absolute dose: an ion chamber in water (TRS-398/TG-51). Depth doses and profiles: a small chamber, or a diode for fine detail. Small fields: small detectors with TRS-483 corrections. IMRT and VMAT QA: arrays, EPID or film. In vivo: diodes, OSLD or MOSFET. Audits: TLD or OSLD by post."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-diode",
+   "questionId": "q-pd-diode"
+  },
+  {
+   "type": "question",
+   "id": "b-pd-q-film",
+   "questionId": "q-pd-film"
+  },
+  {
+   "type": "summary",
+   "id": "b-pd-summary",
+   "points": [
+    {
+     "id": "p-pd-1",
+     "text": [
+      {
+       "text": "Kerma is energy handed to electrons; dose is energy they deposit; D = Kcol under CPE, which fails at surfaces, interfaces, edges and small fields."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-2",
+     "text": [
+      {
+       "text": "Exposure: photons, in air, below about 3 MeV; 1 R = 2.58 × 10⁻⁴ C/kg = 0.876 cGy in air; W/e = 33.97 J/C; f-factor about 0.96 cGy/R for water."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-3",
+     "text": [
+      {
+       "text": "Gy for doses, Gy (RBE) for particles, Sv only for protection (equivalent and effective dose, ICRP 103)."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-4",
+     "text": [
+      {
+       "text": "Bragg-Gray: dose = charge/mass × W/e × stopping-power ratio (about 1.13 water-to-air at Co-60), plus perturbation factors."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-5",
+     "text": [
+      {
+       "text": "Protocols: exposure based, then TG-21 (Ngas), now TG-51 and TRS-398 (ND,w and kQ); uncertainty about 1.5%."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-6",
+     "text": [
+      {
+       "text": "Dw = M × ND,w × kQ; M corrected for kTP, recombination, polarity, electrometer."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-7",
+     "text": [
+      {
+       "text": "Beam quality: TPR20,10 (TRS-398) or %dd(10)x (TG-51); electrons R50, zref = 0.6 R50 − 0.1; plane-parallel chambers for low-energy electrons."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-8",
+     "text": [
+      {
+       "text": "Read pressure in the room: a sea-level value at altitude overdoses everyone."
+      }
+     ]
+    },
+    {
+     "id": "p-pd-9",
+     "text": [
+      {
+       "text": "TLD (LiF) and OSLD (Al₂O₃) for audits and in vivo; radiochromic film for 2D QA; diodes for real-time in vivo; scintillators for small fields; TRS-483 for small-field output."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pd-buildup",
+   "stem": "Why is the skin dose of a 6 MV photon beam much lower than the dose at 1.5 cm depth?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The skin absorbs fewer photons because it is less dense"
+    },
+    {
+     "key": "B",
+     "text": "Kerma is highest at the surface, but the Compton electrons it sets in motion travel forward and deposit their energy deeper"
+    },
+    {
+     "key": "C",
+     "text": "The flattening filter removes low-energy photons that would dose the skin"
+    },
+    {
+     "key": "D",
+     "text": "Pair production does not start until 1.5 cm depth"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Skin density is close to water. The photon fluence, and so the kerma, is actually highest at the surface.",
+     "C": "Filtration does harden the beam, but skin sparing exists even for a monoenergetic beam: it is about where the electrons go.",
+     "D": "Pair production has an energy threshold, not a depth threshold, and is a minor process at 6 MV."
+    },
+    "whyRight": "At megavoltage the Compton electrons are thrown **forward** with ranges of about a centimetre. Near the surface few electrons arrive from shallower layers, so **dose is below kerma**; it **builds up** until electron equilibrium is reached at **dmax** (about 1.5 cm at 6 MV). Bolus, trays close to the skin and oblique incidence all reduce this sparing.",
+    "memoryCues": [
+     "Kerma at entry, dose a centimetre later."
+    ],
+    "allOptions": {
+     "A": "Density is not the cause.",
+     "B": "Correct.",
+     "C": "Not the cause.",
+     "D": "Wrong process."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 85a (2011)"
+     },
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dosimetry",
+    "buildup"
+   ],
+   "teaches": [
+    "b-pd-cpe"
+   ]
+  },
+  {
+   "id": "q-pd-exposure",
+   "stem": "Why can an 18 MV linac not be calibrated in exposure (roentgens), as cobalt units once were?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Exposure is defined only for gamma-rays from radioactive sources"
+    },
+    {
+     "key": "B",
+     "text": "Above about 3 MeV the freed electrons travel too far to be contained in a free-air chamber, so exposure cannot be measured"
+    },
+    {
+     "key": "C",
+     "text": "The roentgen was withdrawn by law"
+    },
+    {
+     "key": "D",
+     "text": "Exposure applies only to kilovoltage beams under 300 kV"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Exposure covers x-rays and gamma-rays alike; the limit is energy, not origin.",
+     "C": "The roentgen is no longer an SI special unit, but the reason it cannot be used at 18 MV is physical.",
+     "D": "Exposure was measured routinely for Co-60 (1.25 MeV); the practical ceiling is around 3 MeV."
+    },
+    "whyRight": "Measuring exposure needs every freed electron to spend its energy in the collecting air, that is, CPE in air. Above about **3 MeV** the secondary electrons have ranges of metres in air, so no **free-air chamber** can contain them and buildup caps become too thick. Megavoltage beams are therefore calibrated with chambers carrying an **absorbed-dose-to-water** calibration factor (TRS-398, TG-51).",
+    "memoryCues": [
+     "Exposure: photons, air, under about 3 MeV."
+    ],
+    "allOptions": {
+     "A": "Origin is irrelevant.",
+     "B": "Correct.",
+     "C": "Not the reason.",
+     "D": "Limit too low."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 85a (2011)"
+     },
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "units"
+   ],
+   "teaches": [
+    "b-pd-exposure"
+   ]
+  },
+  {
+   "id": "q-pd-protocols",
+   "stem": "What is the main advantage of absorbed-dose-to-water protocols (TG-51, TRS-398) over the air-kerma-based TG-21?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They need no ion chamber, only TLD"
+    },
+    {
+     "key": "B",
+     "text": "The chamber is calibrated in the quantity of interest, in water, and a single tabulated kQ replaces several user-calculated factors"
+    },
+    {
+     "key": "C",
+     "text": "They remove the need for temperature and pressure corrections"
+    },
+    {
+     "key": "D",
+     "text": "They allow calibration in plastic phantoms instead of water"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Both generations rest on ion chambers; TLD is an audit and in vivo tool.",
+     "C": "Air density still changes the chamber's response, so kTP is still applied.",
+     "D": "TG-51 in fact requires water for reference dosimetry, a deliberate tightening over TG-21."
+    },
+    "whyRight": "An **ND,w** calibration measured against a calorimetric standard, used in **water**, with one **kQ** factor per chamber and beam quality, removes the chain of stopping-power ratios, Ngas and perturbation factors that users had to compute under TG-21. Fewer steps mean fewer errors and an uncertainty of about **1.5%**.",
+    "memoryCues": [
+     "Calibrate in what you prescribe: dose to water."
+    ],
+    "allOptions": {
+     "A": "Wrong detector.",
+     "B": "Correct.",
+     "C": "kTP still needed.",
+     "D": "Water is required."
+    },
+    "references": [
+     {
+      "source": "Almond PR et al. AAPM TG-51. Med Phys 1999"
+     },
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "calibration"
+   ],
+   "teaches": [
+    "b-pd-history"
+   ]
+  },
+  {
+   "id": "q-pd-bg",
+   "stem": "An electron beam is measured with a cylindrical Farmer chamber at several depths. Why do the readings need a depth-specific conversion to give dose to water?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The W value of air changes with depth"
+    },
+    {
+     "key": "B",
+     "text": "The water-to-air stopping-power ratio changes as the electron spectrum slows with depth"
+    },
+    {
+     "key": "C",
+     "text": "The chamber collects fewer ions at depth because of recombination"
+    },
+    {
+     "key": "D",
+     "text": "Temperature falls with depth in a water phantom"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "W/e for air is treated as constant (33.97 J/C) across therapy beams.",
+     "C": "Recombination depends on dose per pulse and voltage, not on depth itself.",
+     "D": "Water temperature is uniform; kTP is applied once for the whole set."
+    },
+    "whyRight": "By Bragg-Gray theory the reading is converted with the **water-to-air stopping-power ratio**. In an electron beam the electrons lose energy steadily with depth, and the ratio changes by several per cent between the surface and the practical range, so each depth needs its own value. (In addition, cylindrical chambers need a fluence correction in electron beams, which is why plane-parallel chambers are preferred.)",
+    "memoryCues": [
+     "Electrons slow with depth; so does the stopping-power ratio."
+    ],
+    "allOptions": {
+     "A": "Constant.",
+     "B": "Correct.",
+     "C": "Not depth-driven.",
+     "D": "Not relevant."
+    },
+    "references": [
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     },
+     {
+      "source": "Spencer LV, Attix FH. Radiat Res 1955"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "dosimetry",
+    "cavity theory"
+   ],
+   "teaches": [
+    "b-pd-bg",
+    "b-pd-pert"
+   ]
+  },
+  {
+   "id": "q-pd-tpr",
+   "stem": "Why does TRS-398 specify photon beam quality by TPR20,10 rather than by the depth dose at 10 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "TPR20,10 is a ratio of two depths beyond the reach of contaminant electrons, at a fixed source distance, so it is insensitive to electron contamination and to SSD errors"
+    },
+    {
+     "key": "B",
+     "text": "TPR20,10 includes the dose at dmax and so captures electron contamination"
+    },
+    {
+     "key": "C",
+     "text": "TPR20,10 can be measured in air"
+    },
+    {
+     "key": "D",
+     "text": "TPR20,10 equals the nominal MV divided by ten"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The point of TPR20,10 is the opposite: neither measurement depth is at dmax, where contaminant electrons add dose.",
+     "C": "Both measurements are in water, at 10 and 20 cm depth.",
+     "D": "A 6 MV beam has a TPR20,10 near 0.67; it is not a simple scaling of the label."
+    },
+    "whyRight": "**TPR20,10** compares doses at 20 and 10 cm with the chamber kept at 100 cm from the source and the field fixed at the chamber. Both depths lie well beyond the range of head-scatter electrons, and the fixed distance removes the inverse-square effect, so the ratio depends almost only on the **photon spectrum**. TG-51 gets the same robustness from %dd(10)x by using a lead foil to remove contaminant electrons.",
+    "memoryCues": [
+     "TPR20,10: two deep points, fixed distance, photons only."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Reversed.",
+     "C": "Measured in water.",
+     "D": "No such rule."
+    },
+    "references": [
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     },
+     {
+      "source": "Almond PR et al. AAPM TG-51. Med Phys 1999"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "beam quality"
+   ],
+   "teaches": [
+    "b-pd-compare"
+   ]
+  },
+  {
+   "id": "q-pd-ktp",
+   "stem": "A new radiotherapy centre in the hills at about 2,000 m calibrates its linac using the sea-level pressure from a weather website (101 kPa) instead of the local reading (80 kPa). What happens to patients?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nothing: pressure affects only sealed chambers"
+    },
+    {
+     "key": "B",
+     "text": "They are underdosed by about 20%"
+    },
+    {
+     "key": "C",
+     "text": "They are overdosed by about 25%"
+    },
+    {
+     "key": "D",
+     "text": "The error cancels because the planning system uses the same pressure"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Therapy chambers are vented: the mass of air in the cavity follows room pressure, which is exactly what kTP corrects.",
+     "B": "The direction is reversed. Too small a kTP makes the measured dose look low, so the output is turned up.",
+     "D": "The planning system knows nothing of air pressure; the error is built into the machine's calibration."
+    },
+    "whyRight": "The true pressure correction is 101.3/80 ≈ **1.27**; using 101 kPa gives about 1.00. The physicist computes a dose about 21% below the truth, raises the output to match the plan, and the machine then delivers about **1/0.79 ≈ 1.27 times** the intended dose. Read the pressure in the room.",
+    "memoryCues": [
+     "Low air pressure: kTP above 1, and large at altitude."
+    ],
+    "allOptions": {
+     "A": "Vented chambers respond.",
+     "B": "Wrong direction.",
+     "C": "Correct.",
+     "D": "No cancellation."
+    },
+    "references": [
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     },
+     {
+      "source": "IAEA Safety Reports Series 17: lessons from accidental exposures in radiotherapy (2000)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "dosimetry",
+    "calibration",
+    "safety"
+   ],
+   "teaches": [
+    "b-pd-corr",
+    "b-pd-ktp-trap"
+   ]
+  },
+  {
+   "id": "q-pd-echamber",
+   "stem": "A 6 MeV electron beam (R50 about 2.4 cm) is to be calibrated. Which chamber do both TRS-398 and TG-51 call for?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A 0.6 cm³ Farmer cylindrical chamber at dmax"
+    },
+    {
+     "key": "B",
+     "text": "A plane-parallel chamber at 0.6 R50 − 0.1 cm"
+    },
+    {
+     "key": "C",
+     "text": "A diode at the surface"
+    },
+    {
+     "key": "D",
+     "text": "A free-air chamber in air"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "At low electron energies a cylindrical cavity distorts the electron fluence and its effective point is uncertain in the steep gradient; both protocols require a plane-parallel chamber here.",
+     "C": "Diodes are relative detectors; they are never used for reference calibration.",
+     "D": "Free-air chambers measure air kerma for kilovoltage photons at standards laboratories."
+    },
+    "whyRight": "For low-energy electrons (TG-51: R50 2.6 cm or less; TRS-398 Rev. 1: under 3 g/cm²) a **plane-parallel chamber** is required, placed at the reference depth **zref = 0.6 R50 − 0.1**, which is close to dmax at low energies and avoids the steep fall-off at higher energies.",
+    "memoryCues": [
+     "Low-energy electrons: flat chamber, 0.6 R50 − 0.1."
+    ],
+    "allOptions": {
+     "A": "Wrong chamber and depth.",
+     "B": "Correct.",
+     "C": "Relative only.",
+     "D": "Wrong instrument."
+    },
+    "references": [
+     {
+      "source": "IAEA TRS-398 Rev. 1 (2024)"
+     },
+     {
+      "source": "Almond PR et al. AAPM TG-51. Med Phys 1999"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "electrons"
+   ],
+   "teaches": [
+    "b-pd-compare"
+   ]
+  },
+  {
+   "id": "q-pd-tld",
+   "stem": "A radiotherapy centre takes part in a postal dose audit. The audit dosimeter arrives, is irradiated to 2 Gy, and is posted back. Which property makes LiF TLD (or OSLD) suited to this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It gives a reading in real time over a cable"
+    },
+    {
+     "key": "B",
+     "text": "It is small, passive and needs no cable or power, and it stores the dose until read out in the audit laboratory"
+    },
+    {
+     "key": "C",
+     "text": "Its signal is unaffected by heat"
+    },
+    {
+     "key": "D",
+     "text": "It needs no calibration"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Real-time read-out is the strength of diodes and MOSFETs; a postal audit needs a passive device read later.",
+     "C": "The opposite: heat releases the TLD signal, which is why storage temperature and fading are controlled.",
+     "D": "Every batch is calibrated against an ion chamber in the audit laboratory."
+    },
+    "whyRight": "A **passive integrating dosimeter** stores the absorbed dose in trapped charge until the laboratory reads it. TLD and OSLD need no cable, power or local reader, survive the post, and are near tissue-equivalent (LiF especially), so one laboratory can audit many centres against its own calibrated chain.",
+    "memoryCues": [
+     "Postal audit: passive, stores dose, read centrally."
+    ],
+    "allOptions": {
+     "A": "Diode property.",
+     "B": "Correct.",
+     "C": "Heat erases it.",
+     "D": "Calibration needed."
+    },
+    "references": [
+     {
+      "source": "Kry SF et al. AAPM TG-191. Med Phys 2020"
+     },
+     {
+      "source": "IAEA/WHO postal dose audit service"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "detectors",
+    "audit"
+   ],
+   "teaches": [
+    "b-pd-det",
+    "b-pd-tld"
+   ]
+  },
+  {
+   "id": "q-pd-diode",
+   "stem": "On day one of a tangential breast course, an entrance diode on the skin reads 8% below its expected value. What is the first thing to check?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nothing: diodes always read low on day one"
+    },
+    {
+     "key": "B",
+     "text": "Set-up, wedge and MU against the plan, and the diode's correction factors and placement"
+    },
+    {
+     "key": "C",
+     "text": "Recalibrate the linac at once"
+    },
+    {
+     "key": "D",
+     "text": "Repeat the reading after the course ends"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "An 8% difference exceeds a typical 5% action level; it must be explained before the next fraction.",
+     "C": "A single patient's in vivo reading does not justify retuning the machine; daily output checks and other patients will show a machine fault.",
+     "D": "In vivo dosimetry is useful only if acted on early, while the course can still be corrected."
+    },
+    "whyRight": "The purpose of **in vivo diode dosimetry** is to catch **gross errors**: wrong MU, missing or wrong wedge, wrong SSD or energy. First confirm the treatment parameters against the plan, then the diode itself: placement (on a slope, under the wedge heel), buildup cap, and the correction factors for angle, field size and temperature. Only then consider a dosimetric cause.",
+    "memoryCues": [
+     "In vivo action level about 5%: find the cause before the next fraction."
+    ],
+    "allOptions": {
+     "A": "Unsafe.",
+     "B": "Correct.",
+     "C": "Premature.",
+     "D": "Too late."
+    },
+    "references": [
+     {
+      "source": "Yorke E et al. AAPM Report 87 (2005)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "detectors",
+    "in vivo",
+    "safety"
+   ],
+   "teaches": [
+    "b-pd-diode"
+   ]
+  },
+  {
+   "id": "q-pd-film",
+   "stem": "Why is radiochromic film preferred to radiographic film for verifying a VMAT plan in a phantom?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It is cheaper per sheet"
+    },
+    {
+     "key": "B",
+     "text": "It needs no processing, is close to tissue-equivalent with weak energy dependence, and has very high spatial resolution"
+    },
+    {
+     "key": "C",
+     "text": "It gives an instant reading without a scanner"
+    },
+    {
+     "key": "D",
+     "text": "It measures absolute dose without calibration"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radiochromic film is usually dearer per sheet; the reasons are physical.",
+     "C": "It is read on a flatbed scanner, ideally a day after exposure for the colour to stabilise.",
+     "D": "Like every relative detector it needs a calibration curve from known doses."
+    },
+    "whyRight": "Radiochromic film darkens **without chemical processing**, its low effective Z gives **little over-response** to low-energy scatter (unlike silver-halide film), and its **resolution** is far finer than any array, which suits steep gradients. It still needs a calibration curve, a consistent scanner protocol and attention to film orientation.",
+    "memoryCues": [
+     "Radiochromic: no processor, near water, fine detail."
+    ],
+    "allOptions": {
+     "A": "Not the reason.",
+     "B": "Correct.",
+     "C": "Needs a scanner.",
+     "D": "Needs calibration."
+    },
+    "references": [
+     {
+      "source": "Niroomand-Rad A et al. AAPM TG-235. Med Phys 2020"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "detectors",
+    "film"
+   ],
+   "teaches": [
+    "b-pd-det",
+    "b-pd-film-trap"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pd-kerma",
+   "front": "Kerma vs absorbed dose?",
+   "back": "Kerma: energy handed from photons to charged particles per kg (step 1). Dose: energy those particles deposit per kg (step 2).",
+   "sourceBlockId": "b-pd-chain",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-cpe",
+   "front": "When does absorbed dose equal collision kerma?",
+   "back": "Under charged particle equilibrium: as many electrons of each energy enter a small volume as leave it.",
+   "sourceBlockId": "b-pd-cpe",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-1r",
+   "front": "1 R in C/kg and in cGy to air?",
+   "back": "2.58 × 10⁻⁴ C/kg; 0.876 cGy in air.",
+   "sourceBlockId": "b-pd-exposure",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-w",
+   "front": "W/e for air?",
+   "back": "33.97 J/C (33.97 eV per ion pair).",
+   "sourceBlockId": "b-pd-exposure",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-wr",
+   "front": "Radiation weighting factors in ICRP 103?",
+   "back": "Photons and electrons 1; protons 2; alpha and heavy ions 20; neutrons energy-dependent (up to about 20).",
+   "sourceBlockId": "b-pd-protect",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-bg",
+   "front": "Bragg-Gray relation in words?",
+   "back": "Dose to medium = (charge / air mass) × W/e × (stopping power ratio, medium to air), for a small cavity that does not disturb the electron fluence.",
+   "sourceBlockId": "b-pd-bg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-sw",
+   "front": "Water-to-air stopping-power ratio for Co-60?",
+   "back": "About 1.13; it varies strongly with depth and energy in electron beams.",
+   "sourceBlockId": "b-pd-bg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-epom",
+   "front": "Effective point of measurement of a cylindrical chamber?",
+   "back": "About 0.6 × cavity radius upstream for photons, 0.5 × radius for electrons.",
+   "sourceBlockId": "b-pd-pert",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-gen",
+   "front": "Three generations of calibration protocol?",
+   "back": "Exposure (Nx, f-factor); air kerma/Ngas (TG-21, TRS-277); absorbed dose to water (TG-51, TRS-398).",
+   "sourceBlockId": "b-pd-history",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-ssdl",
+   "front": "India's SSDL?",
+   "back": "BARC, Radiological Physics and Advisory Division, Mumbai (IAEA/WHO SSDL network).",
+   "sourceBlockId": "b-pd-india",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-dw",
+   "front": "The absorbed-dose-to-water equation?",
+   "back": "Dw,Q = MQ × ND,w,Q0 × kQ,Q0 (M corrected for kTP, recombination, polarity, electrometer).",
+   "sourceBlockId": "b-pd-formula",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-tpr",
+   "front": "Photon beam quality specifier: TRS-398 vs TG-51?",
+   "back": "TRS-398: TPR20,10. TG-51: %dd(10)x (photon component, lead foil at higher energies).",
+   "sourceBlockId": "b-pd-compare",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-zref",
+   "front": "Electron reference depth?",
+   "back": "0.6 R50 − 0.1 (g/cm² or cm), in both TRS-398 and TG-51.",
+   "sourceBlockId": "b-pd-compare",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-ktp",
+   "front": "kTP formula?",
+   "back": "[(273.2 + T)/(273.2 + T0)] × [P0/P]; T0 20 °C (TRS-398) or 22 °C (TG-51); P0 101.325 kPa.",
+   "sourceBlockId": "b-pd-corr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-kq",
+   "front": "Approximate kQ of a Farmer chamber at 6 MV and 18 MV?",
+   "back": "About 0.99 at 6 MV and about 0.97 at 18 MV.",
+   "sourceBlockId": "b-pd-corr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-lif",
+   "front": "Effective Z of LiF TLD and of Al₂O₃ OSLD?",
+   "back": "LiF about 8.2 (near tissue); Al₂O₃:C about 11 (over-responds at low energy).",
+   "sourceBlockId": "b-pd-det",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-rc",
+   "front": "Why radiochromic film over radiographic film?",
+   "back": "Self-developing, near tissue-equivalent, weak energy dependence, high resolution.",
+   "sourceBlockId": "b-pd-det",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-tl",
+   "front": "Fluorescence, phosphorescence, thermoluminescence?",
+   "back": "Prompt light; slow light at room temperature; light released only on heating trapped charge.",
+   "sourceBlockId": "b-pd-tld",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-diode-temp",
+   "front": "Main corrections for an in vivo diode?",
+   "back": "SSD, field size, wedge, beam angle, temperature (about 0.3%/°C), accumulated dose.",
+   "sourceBlockId": "b-pd-diode",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pd-film-z",
+   "front": "Why does silver-halide film over-respond in photon beams?",
+   "back": "High-Z silver (47): photoelectric absorption of low-energy scatter at depth.",
+   "sourceBlockId": "b-pd-film-trap",
+   "kind": "manual"
+  }
+ ]
+}

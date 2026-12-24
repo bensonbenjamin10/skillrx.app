@@ -35,7 +35,7 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
-/** What a report from Contents is about (R1-270): the section she is in, or the note before its first. */
+/** What a report from Contents is about (R1-271): the section she is in, or the note before its first. */
 export const placeName = (sections: readonly Section[], at: number, title: string): string => {
   const s = sections[sectionIndexAt(sections, at)];
   return s ? `This section: ${s.title}` : `This note: ${title}`;

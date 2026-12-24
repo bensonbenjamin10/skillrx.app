@@ -6,7 +6,7 @@ import { NoteReportsService } from '../service/note-reports.service';
 
 const r = routes.noteReports;
 
-/** "Report an error" in a note, and its Undo (R1-270). Free: the meter is never asked. */
+/** "Report an error" in a note, and its Undo (R1-271). Free: the meter is never asked. */
 @Controller()
 @UseGuards(AuthGuard)
 export class NoteReportsController {

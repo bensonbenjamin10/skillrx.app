@@ -53,6 +53,58 @@
     "q-pm-aspirin",
     "q-pm-thyroid"
   ],
+  "concepts": [
+    {
+      "slug": "pre-eclampsia",
+      "name": "Pre-eclampsia",
+      "definition": [
+        {
+          "text": "New hypertension (140/90 or more) after 20 weeks with proteinuria, maternal organ dysfunction or fetal growth restriction. Proteinuria is not essential."
+        }
+      ],
+      "block": "b-pm-htn-types"
+    },
+    {
+      "slug": "eclampsia",
+      "name": "Eclampsia",
+      "definition": [
+        {
+          "text": "Seizure with hypertension after 20 weeks, or up to 6 weeks after delivery, until proven otherwise. Magnesium, not diazepam or phenytoin, is the drug; then control BP and plan delivery."
+        }
+      ],
+      "block": "b-pm-mg-trap"
+    },
+    {
+      "slug": "hellp-syndrome",
+      "name": "HELLP syndrome",
+      "definition": [
+        {
+          "text": "Haemolysis, high transaminases and platelets below 100,000 with epigastric pain, in the third trimester or postpartum. Stabilise, give magnesium and deliver."
+        }
+      ],
+      "block": "b-pm-liver"
+    },
+    {
+      "slug": "gestational-diabetes",
+      "name": "Gestational diabetes",
+      "definition": [
+        {
+          "text": "Diabetes found in pregnancy; India uses the single-step DIPSI test. Targets: fasting 95 mg/dL or less, 2 hours after meals 120 or less. If not met after 2 weeks of diet and walking, insulin first."
+        }
+      ],
+      "block": "b-pm-gdm"
+    },
+    {
+      "slug": "cholestasis-of-pregnancy",
+      "name": "Intrahepatic cholestasis of pregnancy",
+      "definition": [
+        {
+          "text": "Itching of palms and soles without a rash in late pregnancy, with raised bile acids. Stillbirth risk rises sharply at 100 micromol/L or more. Ursodeoxycholic acid for itch; time the delivery."
+        }
+      ],
+      "block": "b-pm-liver"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -359,7 +411,12 @@
             ],
             [
               {
-                "text": "Isotretinoin, acitretin, methotrexate",
+                "text": "Isotretinoin",
+                "bold": true,
+                "concept": "isotretinoin"
+              },
+              {
+                "text": ", acitretin, methotrexate",
                 "bold": true
               }
             ],
@@ -462,7 +519,14 @@
       "title": "Where people go wrong: stopping every drug the day the test is positive",
       "content": [
         {
-          "text": "Stopping asthma inhalers, antiepileptics, thyroxine or antidepressants abruptly harms mother and fetus: status epilepticus, acute asthma and relapse are the danger, not the drugs. The "
+          "text": "Stopping asthma inhalers, antiepileptics, thyroxine or antidepressants abruptly harms mother and fetus: status epilepticus, "
+        },
+        {
+          "text": "acute asthma",
+          "concept": "acute-severe-asthma"
+        },
+        {
+          "text": " and relapse are the danger, not the drugs. The "
         },
         {
           "text": "FDA dropped its A, B, C, D, X letter categories in 2015",
@@ -506,7 +570,14 @@
           "bold": true
         },
         {
-          "text": ", and continues after delivery, is dewormed in the second trimester, and is tested for Hb at each visit. Moderate or severe anaemia is treated with IV ferric carboxymaltose or iron sucrose in the second and third trimesters."
+          "text": ", and continues after delivery, is dewormed in the second trimester, and is tested for Hb at each visit. Moderate or severe anaemia is treated with IV "
+        },
+        {
+          "text": "ferric carboxymaltose",
+          "concept": "ferric-carboxymaltose"
+        },
+        {
+          "text": " or iron sucrose in the second and third trimesters."
         }
       ],
       "sources": [
@@ -1083,7 +1154,8 @@
           "cells": [
             [
               {
-                "text": "Subclinical hypothyroidism"
+                "text": "Subclinical hypothyroidism",
+                "concept": "subclinical-hypothyroidism"
               }
             ],
             [
@@ -1098,7 +1170,8 @@
           "cells": [
             [
               {
-                "text": "Gestational transient thyrotoxicosis"
+                "text": "Gestational transient thyrotoxicosis",
+                "concept": "gestational-transient-thyrotoxicosis"
               }
             ],
             [
@@ -1139,7 +1212,8 @@
           "cells": [
             [
               {
-                "text": "Postpartum thyroiditis"
+                "text": "Postpartum thyroiditis",
+                "concept": "painless-postpartum-thyroiditis"
               }
             ],
             [
@@ -1487,7 +1561,11 @@
           "cells": [
             [
               {
-                "text": "Pulmonary arterial hypertension, including Eisenmenger syndrome"
+                "text": "Pulmonary arterial hypertension, including "
+              },
+              {
+                "text": "Eisenmenger syndrome",
+                "concept": "eisenmenger-syndrome"
               }
             ],
             [
@@ -1627,7 +1705,8 @@
         },
         {
           "text": "Peripartum cardiomyopathy",
-          "bold": true
+          "bold": true,
+          "concept": "peripartum-cardiomyopathy"
         },
         {
           "text": " is also common in India and is covered in Cardiomyopathies: naming the phenotype, dilated and arrhythmogenic."
@@ -2196,6 +2275,10 @@
       ],
       "teaches": [
         "b-pm-liver"
+      ],
+      "concepts": [
+        "hellp-syndrome",
+        "cholestasis-of-pregnancy"
       ]
     },
     {
@@ -2252,6 +2335,10 @@
       "teaches": [
         "b-pm-liver",
         "b-pm-hev-trap"
+      ],
+      "concepts": [
+        "hellp-syndrome",
+        "cholestasis-of-pregnancy"
       ]
     },
     {

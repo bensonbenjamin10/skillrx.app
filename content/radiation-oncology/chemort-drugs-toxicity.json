@@ -1,0 +1,3592 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "chemort-drugs-toxicity",
+    "title": "Radiosensitising drugs and overlapping toxicity: platinum, fluoropyrimidines, gemcitabine, taxanes, temozolomide, cetuximab and hypoxic modifiers",
+    "book": "perez-brady-8e",
+    "chapter": 31,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 50
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      }
+    ],
+    "aliases": [
+      "Radiosensitising chemotherapy",
+      "Cisplatin with radiation",
+      "Capecitabine with radiation",
+      "Gemcitabine radiosensitisation",
+      "Nimorazole",
+      "Tirapazamine",
+      "Amifostine",
+      "Radiation recall",
+      "Cetuximab with radiation",
+      "Hypoxic cell sensitisers"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2112,
+      "to": 2155
+    },
+    "guidelines": [
+      "Perez & Brady 8e, chapter 31 (2025)",
+      "NCCN Guidelines (current versions)",
+      "MASCC/ISOO mucositis guideline 2020",
+      "QUANTEC (IJROBP 2010)",
+      "EMA DPD testing recommendation 2020",
+      "TMC evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-chd-cis",
+    "q-chd-tmz"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-radiation-recall",
+      "name": "Radiation recall",
+      "definition": [
+        {
+          "text": "Inflammatory reaction that flares in a previously irradiated area when a drug is given weeks to years later. Radiation enhancement differs: the drug is given during or just around radiation."
+        }
+      ],
+      "block": "b-chd-recall"
+    },
+    {
+      "slug": "ro-concurrent-cisplatin",
+      "name": "Cisplatin with radiation",
+      "definition": [
+        {
+          "text": "Radiosensitiser given at 100 mg/m² every 3 weeks (head and neck) or 40 mg/m² weekly (cervix). Watch kidney, hearing, nerves and vomiting; check creatinine clearance before each dose."
+        }
+      ],
+      "block": "b-chd-cis-use"
+    },
+    {
+      "slug": "ro-capecitabine-with-radiation",
+      "name": "Capecitabine",
+      "definition": [
+        {
+          "text": "Oral prodrug of 5-FU; radiation raises the enzyme that activates it in tumours. The usual sensitising dose is 825 mg/m² twice daily on radiation days. Hand-foot syndrome; interacts with warfarin."
+        }
+      ],
+      "block": "b-chd-cape"
+    },
+    {
+      "slug": "ro-gemcitabine-with-radiation",
+      "name": "Gemcitabine",
+      "definition": [
+        {
+          "text": "Chemotherapy drug (deoxycytidine analogue) and very potent radiosensitiser. Full doses with wide head and neck or chest fields caused severe mucositis and pneumonitis, so shrink the field or the dose."
+        }
+      ],
+      "block": "b-chd-gem-use"
+    },
+    {
+      "slug": "ro-cetuximab-with-radiation",
+      "name": "Cetuximab",
+      "definition": [
+        {
+          "text": "Antibody against EGFR. With radiation it beat radiation alone in head and neck cancer (median survival 49 vs 29 months) but lost to cisplatin; use it only when cisplatin is contraindicated."
+        }
+      ],
+      "block": "b-chd-cetux"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-chd-platinum",
+      "level": 1,
+      "text": "The drugs at a glance, and the platinum compounds",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-chd-map",
+      "caption": "Radiosensitising drugs: how each works with radiation and where it is standard",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Main sensitising mechanism",
+        "Standard with radiation in",
+        "Toxicity that adds to radiation's"
+      ],
+      "rows": [
+        {
+          "id": "r-map-cis",
+          "cells": [
+            [
+              {
+                "text": "Cisplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "DNA adducts block repair of radiation damage; fixes radical damage"
+              }
+            ],
+            [
+              {
+                "text": "Head and neck, cervix, oesophagus, lung, bladder, nasopharynx"
+              }
+            ],
+            [
+              {
+                "text": "Mucositis, nausea; kidney, ear, nerve (outside the field)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-fu",
+          "cells": [
+            [
+              {
+                "text": "5-FU / capecitabine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Thymidylate synthase block; cells enter S phase with unbalanced nucleotides"
+              }
+            ],
+            [
+              {
+                "text": "Rectum, anus, oesophagus, bladder; selected pancreas and stomach"
+              }
+            ],
+            [
+              {
+                "text": "Diarrhoea, mucositis, skin of perineum, hand-foot (capecitabine)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-gem",
+          "cells": [
+            [
+              {
+                "text": "Gemcitabine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "dATP depletion; S-phase kill and synchrony; repair block"
+              }
+            ],
+            [
+              {
+                "text": "Pancreas, bladder (low dose)"
+              }
+            ],
+            [
+              {
+                "text": "Severe mucosal and lung toxicity if fields are large"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-tax",
+          "cells": [
+            [
+              {
+                "text": "Paclitaxel, docetaxel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mitotic (G2/M) arrest; reoxygenation; apoptosis"
+              }
+            ],
+            [
+              {
+                "text": "Oesophagus (CROSS), lung, head and neck (docetaxel when cisplatin unsafe)"
+              }
+            ],
+            [
+              {
+                "text": "Oesophagitis, pneumonitis, mucositis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-tmz",
+          "cells": [
+            [
+              {
+                "text": "Temozolomide",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "O6-methylguanine lesions; double-strand break repair impaired"
+              }
+            ],
+            [
+              {
+                "text": "Glioblastoma, grade 3 gliomas"
+              }
+            ],
+            [
+              {
+                "text": "Lymphopenia (PCP risk), thrombocytopenia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-mmc",
+          "cells": [
+            [
+              {
+                "text": "Mitomycin C",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bioreductive alkylator, most active in hypoxic cells"
+              }
+            ],
+            [
+              {
+                "text": "Anus, bladder (with 5-FU)"
+              }
+            ],
+            [
+              {
+                "text": "Marrow (delayed); skin with 5-FU"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-map-cet",
+          "cells": [
+            [
+              {
+                "text": "Cetuximab",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EGFR blockade: less repair and repopulation"
+              }
+            ],
+            [
+              {
+                "text": "Head and neck when cisplatin is contraindicated"
+              }
+            ],
+            [
+              {
+                "text": "Acneiform rash, worse radiation dermatitis, infusion reactions"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cis-mech",
+      "content": [
+        {
+          "text": "Cisplatin, found to stop tumour growth by Rosenberg in the late 1960s, is the reference sensitiser. Inside the cell, where chloride is low, it loses its chloride ligands and binds the N7 of guanine, mostly forming "
+        },
+        {
+          "text": "intrastrand cross-links",
+          "bold": true
+        },
+        {
+          "text": " between neighbouring guanines, with a smaller share of interstrand links; these block DNA synthesis and transcription. With radiation it acts in two ways that the 8e text emphasises: its adducts "
+        },
+        {
+          "text": "hinder repair",
+          "bold": true
+        },
+        {
+          "text": " of radiation-induced breaks, and the platinum can capture electrons formed by radiation and so "
+        },
+        {
+          "text": "fix damage",
+          "bold": true
+        },
+        {
+          "text": " that would otherwise be repaired. Supra-additive effects are most consistent with "
+        },
+        {
+          "text": "fractionated",
+          "bold": true
+        },
+        {
+          "text": " radiation, which fits inhibition of sublethal damage repair between fractions. It is standard with radiation in head and neck, cervix, oesophagus, lung, bladder and nasopharyngeal cancers."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cis-use",
+      "content": [
+        {
+          "text": "Three schedules are used with radiation: "
+        },
+        {
+          "text": "100 mg/m² every 3 weeks",
+          "bold": true
+        },
+        {
+          "text": " (head and neck, nasopharynx), "
+        },
+        {
+          "text": "weekly 40 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " (cervix, often capped at 70 mg a dose, and increasingly head and neck after "
+        },
+        {
+          "text": "JCOG1008",
+          "concept": "ro-jcog1008"
+        },
+        {
+          "text": " and ConCERT) and, in older lung trials, small daily doses. Its own toxicities are mostly "
+        },
+        {
+          "text": "outside the field",
+          "bold": true
+        },
+        {
+          "text": ", which suits Steel's principle of independent toxicity: "
+        },
+        {
+          "text": "nephrotoxicity",
+          "bold": true
+        },
+        {
+          "text": " (prevent with hydration, magnesium and avoidance of nephrotoxins; check creatinine clearance before each dose), "
+        },
+        {
+          "text": "ototoxicity",
+          "bold": true
+        },
+        {
+          "text": " (high-frequency hearing loss and tinnitus, made worse when the cochlea is in the field), "
+        },
+        {
+          "text": "peripheral neuropathy",
+          "bold": true
+        },
+        {
+          "text": " and severe "
+        },
+        {
+          "text": "emesis",
+          "bold": true
+        },
+        {
+          "text": " (give an NK1 antagonist, a 5-HT3 antagonist and dexamethasone, with olanzapine as needed). Who should not receive it, and the alternatives, are covered in 'Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-carbo",
+      "content": [
+        {
+          "text": "Carboplatin",
+          "bold": true
+        },
+        {
+          "text": " forms the same kind of adducts with a gentler profile: less kidney, ear and nerve damage and less vomiting, but more "
+        },
+        {
+          "text": "myelosuppression",
+          "bold": true
+        },
+        {
+          "text": ", especially thrombocytopenia. It is dosed by target AUC with the "
+        },
+        {
+          "text": "Calvert formula",
+          "bold": true,
+          "concept": "ro-calvert-formula"
+        },
+        {
+          "text": " (dose in mg = target AUC x (GFR + 25)). Weekly carboplatin AUC 2 with weekly paclitaxel is the concurrent regimen in CROSS for oesophageal cancer and a common one in stage III NSCLC; weekly carboplatin (commonly AUC 2) is also the NCCN alternative when cisplatin is unsafe in cervical cancer. "
+        },
+        {
+          "text": "Oxaliplatin",
+          "bold": true
+        },
+        {
+          "text": " forms bulkier adducts that mismatch-repair proteins do not recognise, so it stays active in some cisplatin-resistant cells. With radiation its record is poor: in rectal cancer, adding it to fluoropyrimidine chemoradiation added diarrhoea without benefit in STAR-01, ACCORD 12, NSABP R-04 and PETACC-6 (CAO/ARO/AIO-04 was the one positive trial); in oesophageal cancer, FOLFOX with radiation was as good as cisplatin-5-FU and more convenient (PRODIGE5/ACCORD17, Conroy 2014)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cis-daily",
+      "content": [
+        {
+          "text": "Why does the schedule matter for a drug that sensitises through repair? Because the lesions it blocks are made at every fraction. A drug present only on day 1 of a 7-week course sensitises only the fractions given while it lingers, while a weekly or daily schedule keeps some drug in the tissue throughout. Against that, the 3-weekly schedule gives higher peak doses and more systemic effect. Trials comparing them in head and neck cancer give different answers by weekly dose: "
+        },
+        {
+          "text": "30 mg/m² weekly was worse",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "40 mg/m² weekly was non-inferior",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-oxali",
+      "questionId": "q-chd-oxali"
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-cis",
+      "questionId": "q-chd-cis"
+    },
+    {
+      "type": "heading",
+      "id": "h-chd-antimet",
+      "level": 1,
+      "text": "Antimetabolites: 5-FU, capecitabine, gemcitabine and pemetrexed",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-chd-5fu-mech",
+      "content": [
+        {
+          "text": "5-FU",
+          "bold": true
+        },
+        {
+          "text": " has three actions: its metabolite FdUMP, with reduced folate, locks "
+        },
+        {
+          "text": "thymidylate synthase",
+          "bold": true
+        },
+        {
+          "text": " in a stable complex and starves the cell of thymidine; FUTP is built into "
+        },
+        {
+          "text": "RNA",
+          "bold": true
+        },
+        {
+          "text": " and disrupts its processing; and FdUTP is built into "
+        },
+        {
+          "text": "DNA",
+          "bold": true
+        },
+        {
+          "text": ". The radiosensitising effect seems to need a combination of these and arises when cells with depleted, unbalanced nucleotide pools "
+        },
+        {
+          "text": "keep moving through S phase",
+          "bold": true
+        },
+        {
+          "text": " and fail to repair radiation damage. Two practical rules follow from the laboratory: the dose must be "
+        },
+        {
+          "text": "cytotoxic",
+          "bold": true
+        },
+        {
+          "text": " to sensitise, and the drug must be present "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " each fraction for many hours. That is why it is given as a "
+        },
+        {
+          "text": "continuous infusion",
+          "bold": true
+        },
+        {
+          "text": " with radiation rather than as a bolus; in rectal adjuvant treatment, protracted infusion beat bolus 5-FU during radiation (O'Connell, NEJM 1994)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-5fu-use",
+      "content": [
+        {
+          "text": "5-FU-based chemoradiation is standard in rectal, anal, oesophageal and bladder cancers, and is used in selected gastric, pancreatic and head and neck cancers. Common schedules are an infusion of "
+        },
+        {
+          "text": "225 mg/m² a day",
+          "bold": true
+        },
+        {
+          "text": " through the radiation course (rectum) and "
+        },
+        {
+          "text": "1,000 mg/m² a day for 4 days in weeks 1 and 5",
+          "bold": true
+        },
+        {
+          "text": " with mitomycin (anus, "
+        },
+        {
+          "text": "ACT II",
+          "concept": "ro-act-ii-trial"
+        },
+        {
+          "text": "). Toxicities that add to pelvic and head and neck radiation are "
+        },
+        {
+          "text": "diarrhoea, mucositis and perineal skin breakdown",
+          "bold": true
+        },
+        {
+          "text": "; others are hand-foot syndrome, myelosuppression and coronary vasospasm (chest pain needs the infusion stopped). Patients with "
+        },
+        {
+          "text": "DPD deficiency",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "DPYD",
+          "concept": "ro-dpyd"
+        },
+        {
+          "text": " variants) clear the drug poorly and can die from a standard dose; the EMA advises testing before treatment (2020), and the dose is reduced or the drug avoided according to the genotype."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cape",
+      "content": [
+        {
+          "text": "Capecitabine",
+          "bold": true
+        },
+        {
+          "text": " is an oral prodrug converted to 5-FU in three steps: carboxylesterase in the liver, cytidine deaminase, and finally "
+        },
+        {
+          "text": "thymidine phosphorylase",
+          "bold": true
+        },
+        {
+          "text": ", which is more active in many tumours than in normal tissue. Radiation "
+        },
+        {
+          "text": "raises thymidine phosphorylase",
+          "bold": true
+        },
+        {
+          "text": " in tumours, so more 5-FU is made where the beam has passed: a built-in reason to pair them. Taken twice a day, it mimics a continuous infusion without a pump or central line. In rectal cancer it was non-inferior to infused 5-FU (Hofheinz, Lancet Oncol 2012) and equal for pCR and sphincter saving in NSABP R-04, and "
+        },
+        {
+          "text": "825 mg/m² twice daily",
+          "bold": true
+        },
+        {
+          "text": " on radiation days (or every day) is now the usual sensitising dose. It causes more hand-foot syndrome and proctitis but less leucopenia, interacts with warfarin, and needs the same DPYD caution. The rectal trials are in 'Rectal cancer neoadjuvant therapy: German trial, short course and TNT'."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-chd-5fu-pearl",
+      "content": [
+        {
+          "text": "A fluoropyrimidine sensitises only the fractions it is present for.",
+          "bold": true
+        },
+        {
+          "text": " Give it as an infusion running through the course, or as capecitabine on every radiation day; a weekly bolus wastes the effect."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-gem-mech",
+      "content": [
+        {
+          "text": "Gemcitabine",
+          "bold": true
+        },
+        {
+          "text": " (difluorodeoxycytidine) is a deoxycytidine analogue whose diphosphate inhibits "
+        },
+        {
+          "text": "ribonucleotide reductase",
+          "bold": true
+        },
+        {
+          "text": ", emptying the cell's "
+        },
+        {
+          "text": "dATP",
+          "bold": true
+        },
+        {
+          "text": " pool, and whose triphosphate is built into DNA, where one more nucleotide is added before synthesis stops ('masked' chain termination). It is one of the most potent radiosensitisers known, with enhancement ratios of about 1.1 to 2.5 in the laboratory, often at "
+        },
+        {
+          "text": "non-cytotoxic",
+          "bold": true
+        },
+        {
+          "text": " concentrations. Its mechanisms: nucleotide depletion and repair inhibition, killing of radioresistant S-phase cells by apoptosis, a wave of survivors into G2/M, and reoxygenation. In a mouse sarcoma, radiation "
+        },
+        {
+          "text": "24 to 60 hours after",
+          "bold": true
+        },
+        {
+          "text": " the drug gave the greatest growth delay, and better local control with gemcitabine went with fewer lung metastases (Milas 1999; Mason 1999)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-cape",
+      "questionId": "q-chd-cape"
+    },
+    {
+      "type": "text",
+      "id": "b-chd-gem-use",
+      "content": [
+        {
+          "text": "Potency cuts both ways. Full-dose weekly gemcitabine with wide head and neck or thoracic fields caused severe mucositis, oesophagitis and pneumonitis, and in head and neck cancer, weekly doses of 50 to 300 mg/m² with full-dose radiation all caused severe mucosal and pharyngeal toxicity; only 10 mg/m² weekly was free of dose-limiting toxicity (Eisbruch, JCO 2001). The way through is to "
+        },
+        {
+          "text": "shrink the field or the dose",
+          "bold": true
+        },
+        {
+          "text": ": full-dose gemcitabine with radiation limited to the "
+        },
+        {
+          "text": "gross tumour",
+          "bold": true
+        },
+        {
+          "text": " in pancreatic cancer (Michigan approach), gemcitabine 600 mg/m² weekly with 50.4 Gy in "
+        },
+        {
+          "text": "locally advanced pancreatic cancer",
+          "concept": "ro-locally-advanced-pancreatic-cancer"
+        },
+        {
+          "text": " (E4201, Loehrer JCO 2011: median survival 11.1 vs 9.2 months against gemcitabine alone), or "
+        },
+        {
+          "text": "low-dose twice-weekly",
+          "bold": true
+        },
+        {
+          "text": " gemcitabine with bladder radiation, a cisplatin-free option in trimodality therapy (NRG/RTOG 0712, Coen JCO 2019). It also causes "
+        },
+        {
+          "text": "radiation recall",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chd-gem-trap",
+      "title": "Where people go wrong: full-dose gemcitabine with a big field",
+      "content": [
+        {
+          "text": "Gemcitabine at its systemic dose (1,000 mg/m² weekly) is safe on its own and unsafe with radiation to large volumes of mucosa, oesophagus, lung or bowel. If the plan includes elective nodes or a large bowel volume, use a reduced sensitising dose or another drug; if full systemic dose is needed, limit radiation to the gross tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-pem",
+      "content": [
+        {
+          "text": "Pemetrexed",
+          "bold": true
+        },
+        {
+          "text": " inhibits several folate-dependent enzymes at once (thymidylate synthase, dihydrofolate reductase and GARFT) and sensitises cells in the laboratory, apparently without depending on cell-cycle phase. In non-squamous stage III NSCLC, PROCLAIM (Senan, JCO 2016; 598 patients) compared cisplatin-pemetrexed with cisplatin-etoposide during radiation: survival was "
+        },
+        {
+          "text": "not better",
+          "bold": true
+        },
+        {
+          "text": " (median about 27 vs 25 months; the trial stopped for futility), but neutropenia was less, so it remains an accepted alternative. It needs "
+        },
+        {
+          "text": "folic acid and vitamin B12",
+          "bold": true
+        },
+        {
+          "text": " before starting to prevent severe marrow and mucosal toxicity."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-gem",
+      "questionId": "q-chd-gem"
+    },
+    {
+      "type": "heading",
+      "id": "h-chd-targeted",
+      "level": 1,
+      "text": "Taxanes, topoisomerase I inhibitors, temozolomide and cetuximab",
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-chd-tax-mech",
+      "content": [
+        {
+          "text": "Paclitaxel and docetaxel",
+          "bold": true
+        },
+        {
+          "text": " bind β-tubulin and "
+        },
+        {
+          "text": "stabilise microtubules",
+          "bold": true
+        },
+        {
+          "text": ", so the mitotic spindle cannot come apart and cells stall in "
+        },
+        {
+          "text": "G2/M",
+          "bold": true
+        },
+        {
+          "text": ", the most radiosensitive phase. Laboratory enhancement ratios with paclitaxel before radiation were about 1.5 to 1.8, best when cycling cells were exposed to moderate concentrations for about 24 hours. The effect is not only about the cell cycle. In MD Anderson mouse work (Milas), taxanes caused "
+        },
+        {
+          "text": "apoptosis around vessels",
+          "bold": true
+        },
+        {
+          "text": ", the tumour lost cells and "
+        },
+        {
+          "text": "reoxygenated",
+          "bold": true
+        },
+        {
+          "text": ", and making the tumour hypoxic at irradiation largely removed the enhancement. So in tumours that respond to the taxane, reoxygenation dominates and a weekly dose a day or more before radiation fits; in taxane-resistant tumours, mitotic arrest peaks 6 to 12 hours after the dose and daily dosing fits. Conditions that weaken the effect include a G1 block and exposure too short to arrest cells."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-tax-use",
+      "content": [
+        {
+          "text": "Clinically, taxanes are partners more than lead sensitisers. "
+        },
+        {
+          "text": "CROSS",
+          "bold": true
+        },
+        {
+          "text": " (van Hagen, NEJM 2012) gave weekly paclitaxel 50 mg/m² with carboplatin AUC 2 and 41.4 Gy in 23 fractions before oesophagectomy: pCR 29% overall (49% in squamous cancer) and median survival 49 vs 24 months. Weekly carboplatin-paclitaxel with 60 Gy is a common stage III NSCLC regimen. In head and neck cancer, "
+        },
+        {
+          "text": "weekly docetaxel 15 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " with radiation improved survival over radiation alone in cisplatin-ineligible patients (Tata Memorial, Patil JCO 2023). Taxanes add "
+        },
+        {
+          "text": "oesophagitis, pneumonitis and mucositis",
+          "bold": true
+        },
+        {
+          "text": " in the field and hypersensitivity (premedicate) and neuropathy outside it. "
+        },
+        {
+          "text": "Nab-paclitaxel",
+          "bold": true
+        },
+        {
+          "text": ", paclitaxel bound to albumin, needs no Cremophor vehicle, causes fewer hypersensitivity reactions and is taken up through albumin transport; it sensitises in the laboratory and has been combined with radiation in early-phase lung and head and neck studies. The polymer conjugate paclitaxel poliglumex, designed to collect in tumours through leaky vessels (the enhanced permeability and retention effect), never reached approval."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-tax",
+      "questionId": "q-chd-tax"
+    },
+    {
+      "type": "text",
+      "id": "b-chd-topo",
+      "content": [
+        {
+          "text": "Topoisomerase I inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (camptothecin derivatives: irinotecan and its active metabolite SN-38, topotecan) trap topoisomerase I on DNA at the single-strand nick it makes to relax supercoiling. When a replication fork reaches this trapped complex, the single-strand break becomes a "
+        },
+        {
+          "text": "double-strand break",
+          "bold": true
+        },
+        {
+          "text": ". With radiation, three mechanisms are proposed: inhibited repair of radiation strand breaks, redistribution into G2, and conversion of radiation-induced single-strand breaks into double-strand breaks at trapped complexes. Exposure "
+        },
+        {
+          "text": "before or during",
+          "bold": true
+        },
+        {
+          "text": " radiation sensitised far more than exposure after. They have been tested with radiation in lung, brain and rectal cancer but are not standard partners; irinotecan's diarrhoea, worse in patients with the UGT1A1*28 genotype, adds directly to pelvic radiation toxicity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-tmz-mech",
+      "content": [
+        {
+          "text": "Temozolomide",
+          "bold": true
+        },
+        {
+          "text": " is an oral alkylating agent with nearly complete absorption that crosses the blood-brain barrier (CSF levels about 30 to 40% of plasma in the 8e text). At body pH it breaks down without enzymes to the methylating agent "
+        },
+        {
+          "text": "MTIC",
+          "bold": true
+        },
+        {
+          "text": ", which methylates DNA: N7-guanine is the commonest lesion, but the lethal one is "
+        },
+        {
+          "text": "O6-methylguanine",
+          "bold": true
+        },
+        {
+          "text": ". During replication it pairs with thymine, mismatch repair removes the new strand again and again, and the futile cycles produce "
+        },
+        {
+          "text": "double-strand breaks",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "mitotic catastrophe",
+          "concept": "ro-mitotic-catastrophe"
+        },
+        {
+          "text": ". With radiation, temozolomide impairs double-strand break repair, and it sensitises best in cells lacking "
+        },
+        {
+          "text": "MGMT",
+          "bold": true
+        },
+        {
+          "text": ", the enzyme that removes the O6 methyl group (and is used up in doing so). Tumours whose "
+        },
+        {
+          "text": "MGMT promoter is methylated",
+          "bold": true
+        },
+        {
+          "text": " make little MGMT; in the EORTC-NCIC trial they gained most from temozolomide with radiation (Hegi, NEJM 2005)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-tmz-use",
+      "content": [
+        {
+          "text": "The Stupp regimen (NEJM 2005) is the template: "
+        },
+        {
+          "text": "75 mg/m² every day",
+          "bold": true
+        },
+        {
+          "text": " of the 6-week, 60 Gy course, including weekends, then "
+        },
+        {
+          "text": "150 to 200 mg/m² on days 1 to 5 every 28 days for 6 cycles",
+          "bold": true
+        },
+        {
+          "text": ". Concurrent temozolomide causes a marked "
+        },
+        {
+          "text": "CD4 lymphopenia",
+          "bold": true
+        },
+        {
+          "text": ", so pneumocystis prophylaxis (co-trimoxazole) is given during the concurrent phase, with weekly blood counts for thrombocytopenia. Trial details, MGMT-based choices for older patients and grade 3 gliomas are in 'Glioblastoma: Stupp chemoradiation, short courses for older patients, TTFields and recurrence'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-tmz",
+      "questionId": "q-chd-tmz"
+    },
+    {
+      "type": "pearl",
+      "id": "b-chd-mgmt-pearl",
+      "content": [
+        {
+          "text": "MGMT is the temozolomide resistance gene.",
+          "bold": true
+        },
+        {
+          "text": " Methylated promoter: little MGMT, O6 lesions persist, temozolomide and radiation work best. Unmethylated: the tumour repairs the lesion, and temozolomide adds much less."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cetux",
+      "content": [
+        {
+          "text": "Cetuximab",
+          "bold": true
+        },
+        {
+          "text": ", a chimeric IgG1 antibody against "
+        },
+        {
+          "text": "EGFR",
+          "bold": true
+        },
+        {
+          "text": ", is the targeted sensitiser with the most randomised data; it is not covered in its own section of the 8e chapter. Radiation activates EGFR even without ligand; the receptor moves to the nucleus, where it helps DNA-PK repair double-strand breaks, and EGFR signalling drives "
+        },
+        {
+          "text": "accelerated repopulation",
+          "bold": true
+        },
+        {
+          "text": " during a course. Blocking it reduces repair, slows repopulation, causes some G1 arrest and recruits immune killing (antibody-dependent cytotoxicity). Bonner (NEJM 2006; 424 patients) showed that cetuximab with radiation beat radiation alone in head and neck cancer (median survival 49 vs 29 months; 5-year survival about 46% vs 36%), and patients with a grade 2 or worse rash did better. But against cisplatin it "
+        },
+        {
+          "text": "lost",
+          "bold": true
+        },
+        {
+          "text": ": RTOG 1016 and De-ESCALaTE (both 2019) found worse survival with cetuximab in HPV-positive oropharyngeal cancer, and adding it to cisplatin did nothing (RTOG 0522). It is used only when cisplatin is contraindicated (trial detail in 'Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction')."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-cetux-tox",
+      "content": [
+        {
+          "text": "Cetuximab's toxicity overlaps radiation's in the "
+        },
+        {
+          "text": "skin",
+          "bold": true
+        },
+        {
+          "text": ". Besides the acneiform rash on the face and trunk, it makes "
+        },
+        {
+          "text": "radiation dermatitis",
+          "bold": true
+        },
+        {
+          "text": " in the neck field come earlier and more severely, with more moist desquamation; a minority get grade 4 skin reactions. Mucositis is also more severe in practice. "
+        },
+        {
+          "text": "Infusion reactions",
+          "bold": true
+        },
+        {
+          "text": ", sometimes fatal, occur mostly with the first dose (more common in some regions where patients carry IgE against the galactose-α-1,3-galactose sugar on the antibody), and hypomagnesaemia is common. Its dose with radiation is a 400 mg/m² loading dose a week before radiation and then 250 mg/m² weekly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-cetux",
+      "questionId": "q-chd-cetux"
+    },
+    {
+      "type": "heading",
+      "id": "h-chd-hypoxia",
+      "level": 1,
+      "text": "Mitomycin C and drugs aimed at hypoxia",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-chd-mmc",
+      "content": [
+        {
+          "text": "Mitomycin C",
+          "bold": true
+        },
+        {
+          "text": " is a quinone that must be "
+        },
+        {
+          "text": "reduced",
+          "bold": true
+        },
+        {
+          "text": " to become an alkylating, cross-linking agent, and reduction happens more readily in "
+        },
+        {
+          "text": "hypoxic",
+          "bold": true
+        },
+        {
+          "text": " cells, the ones radiation spares. Given before radiation it is supra-additive in mouse tumours, probably through hypoxic cell killing and less repopulation; because normal tissues are rarely hypoxic, the gain should favour the tumour. Its limit is "
+        },
+        {
+          "text": "myelosuppression",
+          "bold": true
+        },
+        {
+          "text": ", which is delayed and cumulative; haemolytic uraemic syndrome is a rare serious effect. With 5-FU it is the standard with radiation for "
+        },
+        {
+          "text": "anal cancer",
+          "bold": true
+        },
+        {
+          "text": " (in RTOG 87-04, adding mitomycin to 5-FU and radiation cut the 4-year colostomy rate from 22% to 9%; ACT II showed cisplatin is no better) and for "
+        },
+        {
+          "text": "bladder preservation",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "BC2001",
+          "concept": "ro-bc2001-trial"
+        },
+        {
+          "text": ", James NEJM 2012: locoregional disease-free survival improved, 67% vs 54% at 2 years). Site details: 'Anal cancer: anatomy, HIV, AJCC 9th staging and the chemoradiation trials' and 'Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chd-hyp-table",
+      "caption": "Ways to overcome hypoxia, and how they fared",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "Agent",
+        "How it works",
+        "Best evidence and status"
+      ],
+      "rows": [
+        {
+          "id": "r-hyp-nitro",
+          "cells": [
+            [
+              {
+                "text": "Oxygen-mimetic sensitiser",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Misonidazole; nimorazole"
+              }
+            ],
+            [
+              {
+                "text": "Electron-affinic nitroimidazoles fix radiation damage as oxygen does, in hypoxic cells only"
+              }
+            ],
+            [
+              {
+                "text": "Misonidazole: neurotoxic, mostly negative. Nimorazole: DAHANCA 5 positive; standard in Denmark only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyp-cyto",
+          "cells": [
+            [
+              {
+                "text": "Hypoxic cytotoxin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tirapazamine"
+              }
+            ],
+            [
+              {
+                "text": "Reduced in hypoxia to a DNA-breaking radical"
+              }
+            ],
+            [
+              {
+                "text": "Phase III head and neck (TROG 02.02) and cervix (GOG 0219) negative; development stopped"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyp-bio",
+          "cells": [
+            [
+              {
+                "text": "Bioreductive alkylator",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mitomycin C"
+              }
+            ],
+            [
+              {
+                "text": "Reduced to a cross-linker, more readily in hypoxia"
+              }
+            ],
+            [
+              {
+                "text": "Standard in anal and bladder chemoradiation (with 5-FU)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyp-o2",
+          "cells": [
+            [
+              {
+                "text": "More oxygen delivery",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hyperbaric oxygen; "
+              },
+              {
+                "text": "carbogen",
+                "concept": "ro-arcon-carbogen-nicotinamide"
+              },
+              {
+                "text": " with nicotinamide (ARCON, BCON)"
+              }
+            ],
+            [
+              {
+                "text": "Raise the oxygen carried and reduce acute (perfusion) hypoxia"
+              }
+            ],
+            [
+              {
+                "text": "Some positive trials (BCON in bladder); impractical, rarely used"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyp-hb",
+          "cells": [
+            [
+              {
+                "text": "Correct anaemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Transfusion; erythropoietin"
+              }
+            ],
+            [
+              {
+                "text": "Raise haemoglobin"
+              }
+            ],
+            [
+              {
+                "text": "Transfusion reasonable when low; erythropoietin worsened outcomes and is not advised"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-tpz",
+      "content": [
+        {
+          "text": "Tirapazamine",
+          "bold": true
+        },
+        {
+          "text": " is the clearest example of a hypoxic cytotoxin. In low oxygen it accepts an electron and forms a radical that breaks DNA; when oxygen is present the electron passes to oxygen, regenerating the parent drug and a far less harmful superoxide. No other drug separates hypoxic from oxygenated cells as sharply. Early trials were encouraging, but the phase III TROG 02.02 (HeadSTART; Rischin, JCO 2010; 861 patients) found "
+        },
+        {
+          "text": "no survival gain",
+          "bold": true
+        },
+        {
+          "text": " when it was added to cisplatin chemoradiation in head and neck cancer, and the GOG cervix trial closed early without benefit (and for lack of drug). The lesson came from a TROG phase II substudy: patients whose tumours were hypoxic on "
+        },
+        {
+          "text": "FMISO PET",
+          "bold": true
+        },
+        {
+          "text": " had more locoregional failure on standard treatment and seemed to gain from tirapazamine. "
+        },
+        {
+          "text": "Hypoxia-targeted drugs need patients selected for hypoxia.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-nimo",
+      "content": [
+        {
+          "text": "Nimorazole",
+          "bold": true
+        },
+        {
+          "text": " is a 5-nitroimidazole with much less neurotoxicity than misonidazole, so it can be given at an effective dose (about 1.2 g/m² by mouth before each fraction); nausea and vomiting are the main side effects. In DAHANCA 5 (Overgaard, Radiother Oncol 1998; 422 patients with supraglottic and pharyngeal cancer having radiation alone), it improved "
+        },
+        {
+          "text": "5-year locoregional control from 33% to 49%",
+          "bold": true
+        },
+        {
+          "text": ", and it has been standard in Denmark since. Later trials have not settled it elsewhere: the IAEA-HypoX trial with accelerated radiation closed after 104 of 600 planned patients, and NIMRAD (Thomson, IJROBP 2024; 338 older or less fit patients unable to have cisplatin or cetuximab, all treated with IMRT) found no improvement in locoregional control or survival, even in tumours scored as hypoxic by a 26-gene signature (a result newer than the 8e text). Current trials use a "
+        },
+        {
+          "text": "15-gene hypoxia classifier",
+          "bold": true
+        },
+        {
+          "text": " to pick patients (EORTC 1219 / DAHANCA 29, DAHANCA 30)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chd-hyp-trap",
+      "title": "Where people go wrong: judging hypoxia drugs in unselected patients",
+      "content": [
+        {
+          "text": "Most hypoxic modification trials enrolled everyone and diluted any benefit with patients whose tumours were not hypoxic. When reading or designing a trial, ask how hypoxia was measured (FMISO PET, gene signature, pO2) and whether the drug was tested in the hypoxic group. A negative trial in unselected patients does not show the principle is wrong."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-nimo",
+      "questionId": "q-chd-nimo"
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-tpz",
+      "questionId": "q-chd-tpz"
+    },
+    {
+      "type": "heading",
+      "id": "h-chd-tox",
+      "level": 1,
+      "text": "Overlapping toxicity, late interactions and normal tissue protection",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-chd-overlap",
+      "content": [
+        {
+          "text": "The rule from Steel's 'independent toxicity' is simple: "
+        },
+        {
+          "text": "a drug adds to radiation toxicity wherever its target tissue lies inside the field",
+          "bold": true
+        },
+        {
+          "text": ". Acute overlap is expected and usually reversible; late overlap is rarer but permanent. Before prescribing, list the organs in the field, the drug's own toxic organs, and where the two lists meet; then decide whether to change the drug, the dose, the timing or the plan. Late interactions come from damage to one organ by two routes; the combined effect is worse than either alone, and the order of treatment can matter."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chd-acute-table",
+      "caption": "Where acute toxicities overlap, and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Tissue in the field",
+        "Drugs that add",
+        "What you see",
+        "Practical step"
+      ],
+      "rows": [
+        {
+          "id": "r-ac-mucosa",
+          "cells": [
+            [
+              {
+                "text": "Oral and pharyngeal mucosa",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin, 5-FU, cetuximab, docetaxel, gemcitabine"
+              }
+            ],
+            [
+              {
+                "text": "Earlier, confluent mucositis; pain, weight loss"
+              }
+            ],
+            [
+              {
+                "text": "IMRT sparing of oral cavity; nutrition plan and feeding tube criteria before starting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-oeso",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Platinum doublets, taxanes, gemcitabine (lung CRT)"
+              }
+            ],
+            [
+              {
+                "text": "Oesophagitis grade 3 in about 1 in 5 with concurrent lung CRT"
+              }
+            ],
+            [
+              {
+                "text": "Limit mean oesophageal dose; soft diet, analgesia, PPI"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-bowel",
+          "cells": [
+            [
+              {
+                "text": "Small bowel and rectum",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5-FU, capecitabine, irinotecan"
+              }
+            ],
+            [
+              {
+                "text": "Diarrhoea, proctitis"
+              }
+            ],
+            [
+              {
+                "text": "Bowel-bag constraints, IMRT, full bladder; loperamide early"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-skin",
+          "cells": [
+            [
+              {
+                "text": "Skin and perineum",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cetuximab; 5-FU and mitomycin in anal and vulval CRT"
+              }
+            ],
+            [
+              {
+                "text": "Early moist desquamation"
+              }
+            ],
+            [
+              {
+                "text": "Skin care, IMRT to spare the perineum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-marrow",
+          "cells": [
+            [
+              {
+                "text": "Bone marrow (pelvis, spine)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mitomycin, cisplatin, temozolomide, carboplatin"
+              }
+            ],
+            [
+              {
+                "text": "Neutropenia, thrombocytopenia"
+              }
+            ],
+            [
+              {
+                "text": "Weekly counts; marrow-sparing IMRT in pelvic fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gemcitabine, taxanes, bleomycin; immunotherapy"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonitis"
+              }
+            ],
+            [
+              {
+                "text": "Keep lung V20 and mean dose low; see 'Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models'"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-ear",
+          "cells": [
+            [
+              {
+                "text": "Cochlea",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin"
+              }
+            ],
+            [
+              {
+                "text": "High-frequency hearing loss"
+              }
+            ],
+            [
+              {
+                "text": "Baseline audiometry; keep cochlear dose low (QUANTEC: mean 45 Gy or less, lower with cisplatin)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-kidney",
+          "cells": [
+            [
+              {
+                "text": "Kidney",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin, ifosfamide"
+              }
+            ],
+            [
+              {
+                "text": "Rising creatinine"
+              }
+            ],
+            [
+              {
+                "text": "Limit renal dose in para-aortic fields; hydrate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chd-late-table",
+      "caption": "Late drug-radiation interactions to plan around",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Late injury",
+        "Why the pair is worse",
+        "How to plan"
+      ],
+      "rows": [
+        {
+          "id": "r-lt-bleo",
+          "cells": [
+            [
+              {
+                "text": "Bleomycin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pneumonitis and lung fibrosis"
+              }
+            ],
+            [
+              {
+                "text": "Both injure alveolar cells and macrophages; risk rises with total bleomycin dose"
+              }
+            ],
+            [
+              {
+                "text": "Count cumulative dose; avoid mediastinal RT soon after high doses; keep lung dose low (Hodgkin lymphoma)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-act",
+          "cells": [
+            [
+              {
+                "text": "Actinomycin D",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Liver damage (veno-occlusive picture); radiation recall"
+              }
+            ],
+            [
+              {
+                "text": "Irradiated liver clears the drug less well, which raises exposure and worsens injury"
+              }
+            ],
+            [
+              {
+                "text": "Reduce dose after liver or whole-abdomen RT (Wilms, rhabdomyosarcoma)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-dox",
+          "cells": [
+            [
+              {
+                "text": "Doxorubicin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cardiomyopathy"
+              }
+            ],
+            [
+              {
+                "text": "Radiation damages capillary endothelium; doxorubicin damages myocytes and stroma; effects add"
+              }
+            ],
+            [
+              {
+                "text": "Keep mean heart dose low; avoid concurrent anthracycline with chest RT; watch cumulative dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-mtx",
+          "cells": [
+            [
+              {
+                "text": "Methotrexate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Leukoencephalopathy"
+              }
+            ],
+            [
+              {
+                "text": "Radiation breaks the blood-brain barrier and slows clearance, so brain levels rise"
+              }
+            ],
+            [
+              {
+                "text": "Avoid high-dose or intrathecal methotrexate after cranial RT when possible (primary CNS lymphoma, ALL)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-cis",
+          "cells": [
+            [
+              {
+                "text": "Cisplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sensorineural hearing loss"
+              }
+            ],
+            [
+              {
+                "text": "Drug and cochlear dose both damage hair cells"
+              }
+            ],
+            [
+              {
+                "text": "Baseline and follow-up audiometry; spare the cochlea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lt-alk",
+          "cells": [
+            [
+              {
+                "text": "Alkylators, etoposide, anthracyclines",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Second cancers and leukaemia"
+              }
+            ],
+            [
+              {
+                "text": "Both are carcinogenic; risks add"
+              }
+            ],
+            [
+              {
+                "text": "Smallest fields and doses (Hodgkin lymphoma, paediatrics)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-recall",
+      "content": [
+        {
+          "text": "Two different things are often confused. "
+        },
+        {
+          "text": "Radiation enhancement",
+          "bold": true
+        },
+        {
+          "text": " is a worse reaction in the field when the drug is given "
+        },
+        {
+          "text": "during",
+          "bold": true
+        },
+        {
+          "text": " or just around radiation. "
+        },
+        {
+          "text": "Radiation recall",
+          "bold": true
+        },
+        {
+          "text": " is an inflammatory reaction that flares in a "
+        },
+        {
+          "text": "previously irradiated",
+          "bold": true
+        },
+        {
+          "text": " area when a drug is given "
+        },
+        {
+          "text": "weeks to years later",
+          "bold": true
+        },
+        {
+          "text": ", after the radiation reaction has healed. Skin is the commonest site, but lung, mucosa, bowel and muscle can recall. Doxorubicin and actinomycin D are the classic triggers; taxanes, gemcitabine, capecitabine and immune checkpoint inhibitors do it too. Treatment is to pause the drug, give steroids (topical or systemic) and supportive care; rechallenge often, but not always, recalls again."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chd-amifostine",
+      "content": [
+        {
+          "text": "Amifostine",
+          "bold": true
+        },
+        {
+          "text": " (WR-2721) is the only approved radioprotector. It is a thiol prodrug: "
+        },
+        {
+          "text": "alkaline phosphatase",
+          "bold": true
+        },
+        {
+          "text": " on capillary walls converts it to the active WR-1065, and normal tissue takes it up actively and quickly, while tumours, with poor vessels, less of the enzyme and an acidic milieu, take up much less. Inside cells it "
+        },
+        {
+          "text": "scavenges free radicals",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "donates hydrogen",
+          "bold": true
+        },
+        {
+          "text": " to repair damaged DNA chemically. In head and neck radiation without chemotherapy, a randomised trial (Brizel, JCO 2000; 303 patients) cut grade 2 or worse acute xerostomia from 78% to 51% and chronic xerostomia from 57% to 34% without loss of tumour control; it also lessens cisplatin's kidney, ear and nerve damage. It is little used now: it must be given intravenously 15 to 30 minutes before each fraction, causes "
+        },
+        {
+          "text": "hypotension",
+          "bold": true
+        },
+        {
+          "text": ", nausea and skin reactions, its benefit with concurrent chemotherapy is uncertain, and "
+        },
+        {
+          "text": "parotid-sparing IMRT",
+          "bold": true
+        },
+        {
+          "text": " achieves the same aim. For oral mucositis, MASCC/ISOO found the trials too conflicting to make any guideline, for or against ('no guideline possible'; 2013 review, unchanged in the 2020 update)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-recall",
+      "questionId": "q-chd-recall"
+    },
+    {
+      "type": "trap",
+      "id": "b-chd-prot-trap",
+      "title": "Where people go wrong: assuming a protector cannot protect the tumour",
+      "content": [
+        {
+          "text": "Selective uptake is a matter of degree. A protector is worth giving only if trials show tumour control is kept; amifostine has that evidence with radiation alone in head and neck cancer, much less with chemoradiation. Plant extracts and other 'radioprotective' supplements have no such evidence and should not be added on a patient's or family's request without that discussion."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-chd-india",
+      "content": [
+        {
+          "text": "Cost and access decide many drug choices in Indian departments. "
+        },
+        {
+          "text": "Cetuximab",
+          "bold": true
+        },
+        {
+          "text": " costs several lakh rupees over a course, so for cisplatin-ineligible head and neck patients Tata Memorial Centre tested cheap "
+        },
+        {
+          "text": "weekly docetaxel 15 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " with radiation and found better survival than radiation alone (Patil, JCO 2023); "
+        },
+        {
+          "text": "nimotuzumab",
+          "bold": true
+        },
+        {
+          "text": ", an anti-EGFR antibody made in India, improved locoregional control when added to weekly cisplatin chemoradiation (Patil, JCO 2019) but is not in NCCN or ESMO guidance. "
+        },
+        {
+          "text": "DPYD testing",
+          "bold": true
+        },
+        {
+          "text": " before 5-FU or capecitabine is available in few centres, so start with careful counts and early review in week 1, and stop at the first sign of severe mucositis or diarrhoea. High rates of anaemia and undernutrition make marrow and mucosal overlap worse: check haemoglobin and weight before chemoradiation and plan nutrition support early."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. J Clin Oncol 2023 (docetaxel)",
+        "Patil VM et al. J Clin Oncol 2019 (nimotuzumab)",
+        "TMC evidence-based management guidelines: head and neck cancers",
+        "NFHS-5 India fact sheet 2019-21"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chd-q-amif",
+      "questionId": "q-chd-amif"
+    },
+    {
+      "type": "summary",
+      "id": "b-chd-summary",
+      "points": [
+        {
+          "id": "p-chd-1",
+          "text": [
+            {
+              "text": "Cisplatin: adducts block repair and fix radiation damage; best with fractionated RT; 100 mg/m² 3-weekly or 40 mg/m² weekly; kidney, ear, nerve, emesis."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-2",
+          "text": [
+            {
+              "text": "Carboplatin: more marrow, less kidney and ear; Calvert dose = AUC x (GFR + 25). Oxaliplatin during rectal CRT adds diarrhoea, not benefit."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-3",
+          "text": [
+            {
+              "text": "5-FU needs cytotoxic doses present after each fraction: infuse it. DPYD variants can make a standard dose lethal."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-4",
+          "text": [
+            {
+              "text": "Capecitabine is activated last by thymidine phosphorylase, higher in tumour and raised by radiation; 825 mg/m² twice daily."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-5",
+          "text": [
+            {
+              "text": "Gemcitabine: dATP depletion, S-phase kill, G2/M wave at 1 to 2 days; potent and toxic; full dose only with gross-tumour fields."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-6",
+          "text": [
+            {
+              "text": "Taxanes: G2/M arrest and reoxygenation; CROSS paclitaxel 50 mg/m² + carboplatin AUC 2 with 41.4 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-7",
+          "text": [
+            {
+              "text": "Temozolomide: O6-methylguanine is lethal, MGMT removes it; 75 mg/m² daily with RT then 150 to 200 mg/m² days 1 to 5; PCP prophylaxis."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-8",
+          "text": [
+            {
+              "text": "Cetuximab blocks EGFR-driven repair and repopulation; beats RT alone (Bonner), loses to cisplatin (RTOG 1016, De-ESCALaTE)."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-9",
+          "text": [
+            {
+              "text": "Mitomycin is reductively activated in hypoxia; standard with 5-FU in anal and bladder CRT. Tirapazamine failed in unselected patients; nimorazole won DAHANCA 5 (33% to 49%)."
+            }
+          ]
+        },
+        {
+          "id": "p-chd-10",
+          "text": [
+            {
+              "text": "Overlap where the drug's target tissue is in the field; recall is a later drug flaring an old field; amifostine is the only approved radioprotector."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-chd-oxali",
+      "stem": "A 55-year-old with a low cT3N1 rectal cancer is starting long-course chemoradiation. A colleague suggests adding oxaliplatin to capecitabine during radiation because 'it works in metastatic disease'. What does the randomised evidence show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oxaliplatin during radiation doubled pathological complete response in most trials"
+        },
+        {
+          "key": "B",
+          "text": "Most phase III trials found more diarrhoea and no meaningful gain, so oxaliplatin is kept out of the radiation phase"
+        },
+        {
+          "key": "C",
+          "text": "Oxaliplatin is the preferred sensitiser because it is not affected by mismatch repair loss"
+        },
+        {
+          "key": "D",
+          "text": "Oxaliplatin is safe only with short-course radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Phase II results were encouraging, which is why the idea persists, but in phase III trials pCR did not improve in a useful way."
+            }
+          ],
+          "C": [
+            {
+              "text": "The mismatch-repair point is true in the laboratory, but laboratory activity in cisplatin-resistant cells did not translate into better results with radiation."
+            }
+          ],
+          "D": [
+            {
+              "text": "No trial supports oxaliplatin as a sensitiser with short-course radiation; in total neoadjuvant therapy it is given as systemic chemotherapy in a separate phase."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "STAR-01, ACCORD 12, NSABP R-04 and PETACC-6 all found "
+          },
+          {
+            "text": "more grade 3 to 4 diarrhoea",
+            "bold": true
+          },
+          {
+            "text": " and no meaningful gain in pCR or survival when oxaliplatin was added during radiation; CAO/ARO/AIO-04 was the exception. Use "
+          },
+          {
+            "text": "capecitabine 825 mg/m² twice daily",
+            "bold": true
+          },
+          {
+            "text": " (or infused 5-FU) during radiation and keep oxaliplatin for the systemic phase of TNT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rectal CRT: fluoropyrimidine only; oxaliplatin belongs in the systemic phase."
+            }
+          ],
+          [
+            {
+              "text": "Four of five phase III oxaliplatin-CRT trials were negative."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "pCR was not doubled."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Laboratory point; no clinical gain."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsupported."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Rödel C et al. (CAO/ARO/AIO-04) Lancet Oncol 2015"
+          },
+          {
+            "source": "Allegra CJ et al. (NSABP R-04) J Natl Cancer Inst 2015"
+          },
+          {
+            "source": "NCCN Guidelines: Rectal Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "oxaliplatin",
+        "rectum"
+      ],
+      "teaches": [
+        "b-chd-carbo"
+      ]
+    },
+    {
+      "id": "q-chd-cis",
+      "stem": "Which pairing of a cisplatin toxicity with the best preventive step is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ototoxicity: give cisplatin as a faster infusion"
+        },
+        {
+          "key": "B",
+          "text": "Nephrotoxicity: pre- and post-hydration with magnesium, and checking creatinine clearance before each dose"
+        },
+        {
+          "key": "C",
+          "text": "Emesis: a 5-HT3 antagonist alone is enough"
+        },
+        {
+          "key": "D",
+          "text": "Neuropathy: give amifostine routinely with every dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A faster infusion raises the peak concentration, if anything worsening ear and kidney damage. Hearing is protected by audiometry, dose limits and keeping cochlear dose down."
+            }
+          ],
+          "C": [
+            {
+              "text": "A 5-HT3 antagonist alone is not enough for a highly emetogenic drug; guidelines add an NK1 antagonist and dexamethasone, often with olanzapine."
+            }
+          ],
+          "D": [
+            {
+              "text": "Amifostine does reduce some cisplatin toxicities, but it is not routine: it causes hypotension and nausea and is little used."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cisplatin injures the proximal tubule. "
+          },
+          {
+            "text": "Hydration",
+            "bold": true
+          },
+          {
+            "text": " before and after, "
+          },
+          {
+            "text": "magnesium",
+            "bold": true
+          },
+          {
+            "text": " replacement, avoiding other nephrotoxins and checking "
+          },
+          {
+            "text": "creatinine clearance",
+            "bold": true
+          },
+          {
+            "text": " before each dose are the standard protection; a falling clearance means changing the dose or switching drug."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cisplatin: protect the kidney with fluids and magnesium; test the ear; four-drug antiemetic."
+            }
+          ],
+          [
+            {
+              "text": "Its dose-limiting toxicities are mostly outside the field."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Insufficient for highly emetogenic therapy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not routine."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Antiemesis (current version)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 31"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cisplatin",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-chd-cis-use"
+      ],
+      "concepts": [
+        "ro-concurrent-cisplatin"
+      ]
+    },
+    {
+      "id": "q-chd-cape",
+      "stem": "What is the biological reason that capecitabine pairs well with radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is activated by cytochrome P450 in irradiated liver"
+        },
+        {
+          "key": "B",
+          "text": "Its final activating enzyme, thymidine phosphorylase, is higher in tumours and is increased further by radiation"
+        },
+        {
+          "key": "C",
+          "text": "It crosses the blood-brain barrier"
+        },
+        {
+          "key": "D",
+          "text": "It is a hypoxic cytotoxin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Capecitabine's first step is in the liver, which makes a liver mechanism sound plausible, but it uses carboxylesterase, not cytochrome P450, and the liver is not where the selective step happens."
+            }
+          ],
+          "C": [
+            {
+              "text": "Penetrating the brain is the point of temozolomide, not capecitabine."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hypoxia-activated drugs are tirapazamine and mitomycin C; capecitabine has no such selectivity."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The last step to 5-FU is catalysed by "
+          },
+          {
+            "text": "thymidine phosphorylase",
+            "bold": true
+          },
+          {
+            "text": ", which many tumours overexpress, and "
+          },
+          {
+            "text": "radiation increases its expression",
+            "bold": true
+          },
+          {
+            "text": " in tumour tissue. So more active drug is made where the radiation has been given, on top of the convenience of an oral 'infusion'."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Capecitabine: liver, then cytidine deaminase, then thymidine phosphorylase (tumour, up-regulated by RT)."
+            }
+          ],
+          [
+            {
+              "text": "825 mg/m² twice daily with radiation."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong enzyme."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is temozolomide."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is tirapazamine or mitomycin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sawada N et al. Clin Cancer Res 1999"
+          },
+          {
+            "source": "Hofheinz RD et al. Lancet Oncol 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "capecitabine",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-chd-cape"
+      ],
+      "concepts": [
+        "ro-capecitabine-with-radiation"
+      ]
+    },
+    {
+      "id": "q-chd-gem",
+      "stem": "A trial proposes full-dose weekly gemcitabine (1,000 mg/m²) with radiation for locally advanced pancreatic cancer. Which radiation plan is consistent with how this has been given safely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elective nodal radiation to the coeliac and superior mesenteric nodes plus the tumour, 50.4 Gy"
+        },
+        {
+          "key": "B",
+          "text": "Radiation to the gross tumour only, without elective nodes"
+        },
+        {
+          "key": "C",
+          "text": "Whole-abdomen radiation to 30 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Any field, because gemcitabine sensitises only tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Elective nodes are routine with 5-FU-based chemoradiation, so it seems natural to keep them, but with full-dose gemcitabine the extra bowel volume is what causes severe toxicity."
+            }
+          ],
+          "C": [
+            {
+              "text": "A whole-abdomen field would place the most bowel and marrow alongside the most potent sensitiser."
+            }
+          ],
+          "D": [
+            {
+              "text": "Gemcitabine sensitises normal tissue too; that is exactly why field size matters."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Full systemic gemcitabine has been combined with radiation safely only when the field is confined to the "
+          },
+          {
+            "text": "gross tumour",
+            "bold": true
+          },
+          {
+            "text": ", keeping duodenum and small bowel volumes small (the Michigan approach). Otherwise a reduced dose is used, as in E4201 (600 mg/m² weekly with 50.4 Gy)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Full-dose gemcitabine: gross tumour only."
+            }
+          ],
+          [
+            {
+              "text": "Bigger field: lower gemcitabine dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too much bowel with full-dose drug."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Most dangerous option."
+            }
+          ],
+          "D": [
+            {
+              "text": "It sensitises normal tissue too."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Murphy JD et al. Int J Radiat Oncol Biol Phys 2007"
+          },
+          {
+            "source": "Loehrer PJ et al. (E4201) J Clin Oncol 2011"
+          },
+          {
+            "source": "NCCN Guidelines: Pancreatic Adenocarcinoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "gemcitabine",
+        "pancreas"
+      ],
+      "teaches": [
+        "b-chd-gem-use",
+        "b-chd-gem-trap"
+      ],
+      "concepts": [
+        "ro-gemcitabine-with-radiation"
+      ]
+    },
+    {
+      "id": "q-chd-tax",
+      "stem": "In mice, paclitaxel enhanced the radiation response of taxane-sensitive tumours most when given 1 to 3 days before irradiation, and the enhancement largely disappeared if the tumours were made hypoxic during irradiation. What does this point to as the main mechanism in these tumours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inhibition of sublethal damage repair"
+        },
+        {
+          "key": "B",
+          "text": "Reoxygenation after drug-induced cell death"
+        },
+        {
+          "key": "C",
+          "text": "Increased initial DNA breaks per gray"
+        },
+        {
+          "key": "D",
+          "text": "Inhibition of thymidylate synthase"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Repair inhibition needs the drug at the time of each fraction, not days before, and would not depend on oxygen."
+            }
+          ],
+          "C": [
+            {
+              "text": "More breaks per gray would be expected under any oxygen condition; the loss of effect under hypoxia argues against it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thymidylate synthase is the target of fluoropyrimidines and pemetrexed, not taxanes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A delay of days and a dependence on "
+          },
+          {
+            "text": "oxygen at the time of irradiation",
+            "bold": true
+          },
+          {
+            "text": " both point to "
+          },
+          {
+            "text": "reoxygenation",
+            "bold": true
+          },
+          {
+            "text": ": the taxane kills well-oxygenated perivascular cells, which frees oxygen and lowers tissue pressure for the hypoxic survivors. That supports weekly dosing ahead of the fraction in taxane-sensitive tumours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Days of delay plus oxygen dependence equals reoxygenation."
+            }
+          ],
+          [
+            {
+              "text": "Taxane-resistant tumours: mitotic arrest at 6 to 12 hours, daily dosing."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Would need the drug present at each fraction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Would not depend on oxygen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong drug class."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Milas L et al. Cancer Res 1995"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 31"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "taxanes",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-chd-tax-mech"
+      ]
+    },
+    {
+      "id": "q-chd-tmz",
+      "stem": "Which DNA lesion made by temozolomide is chiefly responsible for its cytotoxicity, and what removes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "N7-methylguanine, removed by base excision repair"
+        },
+        {
+          "key": "B",
+          "text": "O6-methylguanine, removed by MGMT"
+        },
+        {
+          "key": "C",
+          "text": "N3-methyladenine, removed by nucleotide excision repair"
+        },
+        {
+          "key": "D",
+          "text": "Interstrand cross-links, removed by homologous recombination"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "N7-methylguanine is the most frequent lesion, so it looks like the obvious answer, but it is quickly repaired and contributes little to killing."
+            }
+          ],
+          "C": [
+            {
+              "text": "N3-methyladenine is a minor lesion handled by base excision repair; it is not the basis of MGMT-related benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Interstrand cross-links are typical of cisplatin and mitomycin, not monofunctional methylators such as temozolomide."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The cytotoxic lesion is "
+          },
+          {
+            "text": "O6-methylguanine",
+            "bold": true
+          },
+          {
+            "text": ", which mispairs with thymine and drives futile mismatch-repair cycles that end in double-strand breaks. "
+          },
+          {
+            "text": "MGMT",
+            "bold": true
+          },
+          {
+            "text": " removes the methyl group directly. Silencing of MGMT by promoter methylation predicts benefit from temozolomide with radiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Commonest lesion (N7) is not the lethal one (O6)."
+            }
+          ],
+          [
+            {
+              "text": "MGMT methylated: lesion persists, drug works."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Commonest, not lethal."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Minor lesion."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cisplatin and mitomycin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hegi ME et al. N Engl J Med 2005"
+          },
+          {
+            "source": "Stupp R et al. N Engl J Med 2005"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "temozolomide",
+        "mgmt"
+      ],
+      "teaches": [
+        "b-chd-tmz-mech"
+      ]
+    },
+    {
+      "id": "q-chd-cetux",
+      "stem": "How does EGFR blockade with cetuximab most plausibly improve the effect of a 7-week head and neck radiation course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is a hypoxic cell sensitiser"
+        },
+        {
+          "key": "B",
+          "text": "It reduces DNA double-strand break repair and slows accelerated repopulation"
+        },
+        {
+          "key": "C",
+          "text": "It holds cells in mitosis"
+        },
+        {
+          "key": "D",
+          "text": "It depletes dATP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hypoxic sensitisers such as nimorazole mimic oxygen; cetuximab has no such chemistry."
+            }
+          ],
+          "C": [
+            {
+              "text": "Mitotic arrest is the taxane mechanism. EGFR blockade, if anything, causes some G1 arrest."
+            }
+          ],
+          "D": [
+            {
+              "text": "dATP depletion is the gemcitabine mechanism."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Radiation switches on EGFR, which moves to the nucleus and helps "
+          },
+          {
+            "text": "DNA-PK repair double-strand breaks",
+            "bold": true
+          },
+          {
+            "text": ", and EGFR signalling drives "
+          },
+          {
+            "text": "repopulation",
+            "bold": true
+          },
+          {
+            "text": " late in the course. Cetuximab blocks both, and adds antibody-dependent immune killing. That is why it beat radiation alone (Bonner 2006), though it is less effective than cisplatin."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "EGFR: repair and repopulation; block it to sensitise."
+            }
+          ],
+          [
+            {
+              "text": "Better than RT alone, worse than cisplatin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong class."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Taxanes."
+            }
+          ],
+          "D": [
+            {
+              "text": "Gemcitabine."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bonner JA et al. N Engl J Med 2006"
+          },
+          {
+            "source": "Gillison ML et al. (RTOG 1016) Lancet 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cetuximab",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-chd-cetux"
+      ],
+      "concepts": [
+        "ro-cetuximab-with-radiation"
+      ]
+    },
+    {
+      "id": "q-chd-nimo",
+      "stem": "What did DAHANCA 5 show about nimorazole?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No benefit, because neurotoxicity prevented effective doses"
+        },
+        {
+          "key": "B",
+          "text": "Improved locoregional control with radiation in supraglottic and pharyngeal cancer, with acceptable toxicity"
+        },
+        {
+          "key": "C",
+          "text": "Improved survival when added to cisplatin chemoradiation"
+        },
+        {
+          "key": "D",
+          "text": "Benefit only in HPV-positive oropharyngeal cancer"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That was the story of misonidazole. Nimorazole was chosen precisely because it is far less neurotoxic, so effective doses could be given."
+            }
+          ],
+          "C": [
+            {
+              "text": "DAHANCA 5 tested nimorazole with radiation alone; it did not include cisplatin."
+            }
+          ],
+          "D": [
+            {
+              "text": "The trial predates HPV testing; later Danish data suggest HPV-positive tumours are less hypoxia-dependent and gain less, not more."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "DAHANCA 5",
+            "bold": true
+          },
+          {
+            "text": " (1998), nimorazole with conventional radiation for supraglottic and pharyngeal cancer improved "
+          },
+          {
+            "text": "5-year locoregional control from 33% to 49%",
+            "bold": true
+          },
+          {
+            "text": " with tolerable nausea and vomiting. It is standard in Denmark; elsewhere, trials in selected hypoxic tumours continue."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nimorazole: DAHANCA 5, locoregional control 33% to 49%."
+            }
+          ],
+          [
+            {
+              "text": "Misonidazole failed because of neurotoxicity."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is misonidazole."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Radiation alone in DAHANCA 5."
+            }
+          ],
+          "D": [
+            {
+              "text": "Opposite direction, and not tested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Overgaard J et al. Radiother Oncol 1998;46:135-46"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 31"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypoxia",
+        "nimorazole"
+      ],
+      "teaches": [
+        "b-chd-nimo"
+      ]
+    },
+    {
+      "id": "q-chd-tpz",
+      "stem": "Why is tirapazamine much less toxic to well-oxygenated cells than to hypoxic cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oxygenated cells pump it out"
+        },
+        {
+          "key": "B",
+          "text": "In the presence of oxygen its radical is oxidised back to the parent drug, releasing a much less damaging superoxide"
+        },
+        {
+          "key": "C",
+          "text": "It needs acidic pH to enter cells"
+        },
+        {
+          "key": "D",
+          "text": "It is activated only by thymidine phosphorylase"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Drug efflux pumps cause resistance to many cytotoxics, but they do not explain tirapazamine's selectivity."
+            }
+          ],
+          "C": [
+            {
+              "text": "Some drugs are designed to exploit tumour acidity, but tirapazamine's selectivity comes from oxygen, not pH."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thymidine phosphorylase is the activating enzyme of capecitabine."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Tirapazamine is reduced by one electron to a "
+          },
+          {
+            "text": "DNA-damaging radical",
+            "bold": true
+          },
+          {
+            "text": ". If "
+          },
+          {
+            "text": "oxygen",
+            "bold": true
+          },
+          {
+            "text": " is present, the electron is passed to oxygen, the drug returns to its inactive form, and only "
+          },
+          {
+            "text": "superoxide",
+            "bold": true
+          },
+          {
+            "text": " (far less toxic) is made. In hypoxia the radical survives and breaks DNA."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Tirapazamine: oxygen undoes the activation."
+            }
+          ],
+          [
+            {
+              "text": "Best differential of any hypoxic cytotoxin, but phase III negative in unselected patients."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the mechanism."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "pH is not the switch."
+            }
+          ],
+          "D": [
+            {
+              "text": "Capecitabine."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Brown JM. Cancer Res 1999"
+          },
+          {
+            "source": "Rischin D et al. (TROG 02.02) J Clin Oncol 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoxia",
+        "tirapazamine"
+      ],
+      "teaches": [
+        "b-chd-tpz"
+      ]
+    },
+    {
+      "id": "q-chd-recall",
+      "stem": "Eight months after palliative radiation to a rib metastasis, a woman starts docetaxel. Two weeks later a sharply outlined red, tender patch appears exactly over the old field. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation enhancement"
+        },
+        {
+          "key": "B",
+          "text": "Radiation recall"
+        },
+        {
+          "key": "C",
+          "text": "Late radiation fibrosis"
+        },
+        {
+          "key": "D",
+          "text": "Cetuximab rash"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Enhancement is the right word when the drug is given during or just around radiation; here the radiation finished 8 months ago and the reaction had healed."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fibrosis develops slowly, is firm rather than red and tender, and does not flare within days of a new drug."
+            }
+          ],
+          "D": [
+            {
+              "text": "Acneiform rash from EGFR antibodies is follicular, on the face and trunk, and does not follow a field outline."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A flare confined to an "
+          },
+          {
+            "text": "old radiation field",
+            "bold": true
+          },
+          {
+            "text": ", starting soon after a "
+          },
+          {
+            "text": "new drug",
+            "bold": true
+          },
+          {
+            "text": " given long after radiation, is "
+          },
+          {
+            "text": "radiation recall",
+            "bold": true
+          },
+          {
+            "text": ". Taxanes, anthracyclines, gemcitabine and capecitabine are common triggers. Pause the drug and give steroids; it may recur on rechallenge."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Recall: old field, new drug, weeks to years later."
+            }
+          ],
+          [
+            {
+              "text": "Enhancement: drug during radiation."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong timing."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong time course and look."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong drug and pattern."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Burris HA, Hurtig J. Oncologist 2010"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 31"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity",
+        "recall"
+      ],
+      "teaches": [
+        "b-chd-recall"
+      ],
+      "concepts": [
+        "ro-radiation-recall"
+      ]
+    },
+    {
+      "id": "q-chd-amif",
+      "stem": "Why does amifostine protect normal tissues more than tumours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is activated by alkaline phosphatase on capillary endothelium and is actively taken up by well-perfused normal tissue, while tumours, with poor vessels and low pH, take up less"
+        },
+        {
+          "key": "B",
+          "text": "It binds EGFR on normal epithelium"
+        },
+        {
+          "key": "C",
+          "text": "It is activated only in hypoxic tissue"
+        },
+        {
+          "key": "D",
+          "text": "It blocks the enhanced permeability and retention effect in tumours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "EGFR binding is cetuximab's action. Amifostine is a thiol that works by radical scavenging, not receptor binding."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoxic activation is the property of tirapazamine and mitomycin, and it would favour tumours, the opposite of what a protector needs."
+            }
+          ],
+          "D": [
+            {
+              "text": "The EPR effect describes how large molecules collect in tumours; it has nothing to do with amifostine."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Amifostine's selectivity depends on its "
+          },
+          {
+            "text": "activation",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "uptake",
+            "bold": true
+          },
+          {
+            "text": ": alkaline phosphatase in normal capillaries converts the prodrug to "
+          },
+          {
+            "text": "WR-1065",
+            "bold": true
+          },
+          {
+            "text": ", which normal cells take up actively, whereas tumours have less enzyme, poorer perfusion and an "
+          },
+          {
+            "text": "acidic",
+            "bold": true
+          },
+          {
+            "text": " milieu. The active thiol then scavenges radicals and donates hydrogen for chemical repair."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Amifostine: prodrug, alkaline phosphatase, WR-1065, thiol scavenger."
+            }
+          ],
+          [
+            {
+              "text": "Brizel 2000: acute xerostomia 78% to 51%."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is cetuximab."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hypoxic activation is tirapazamine; it would favour tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unrelated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Brizel DM et al. J Clin Oncol 2000;18:3339-45"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 31"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radioprotector",
+        "amifostine"
+      ],
+      "teaches": [
+        "b-chd-amifostine"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-chd-cis-mech",
+      "front": [
+        {
+          "text": "Two ways cisplatin sensitises cells to radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Its DNA adducts hinder repair of radiation breaks (including sublethal damage between fractions), and the platinum captures electrons and fixes radical damage."
+        }
+      ],
+      "sourceBlockId": "b-chd-cis-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-cis-sched",
+      "front": [
+        {
+          "text": "Cisplatin schedules with radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "100 mg/m² every 3 weeks (head and neck, nasopharynx); 40 mg/m² weekly (cervix, cap 70 mg; head and neck after JCOG1008 and ConCERT)."
+        }
+      ],
+      "sourceBlockId": "b-chd-cis-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-calvert",
+      "front": [
+        {
+          "text": "Calvert formula?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Carboplatin dose (mg) = target AUC x (GFR + 25)."
+        }
+      ],
+      "sourceBlockId": "b-chd-carbo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-oxali",
+      "front": [
+        {
+          "text": "Why does oxaliplatin stay active in some cisplatin-resistant cells?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Its bulky DACH adducts are not recognised by mismatch repair, whose loss causes cisplatin resistance."
+        }
+      ],
+      "sourceBlockId": "b-chd-carbo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-5fu",
+      "front": [
+        {
+          "text": "Three actions of 5-FU?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Thymidylate synthase inhibition (FdUMP with folate), incorporation into RNA (FUTP), incorporation into DNA (FdUTP)."
+        }
+      ],
+      "sourceBlockId": "b-chd-5fu-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-dpyd",
+      "front": [
+        {
+          "text": "Which genetic deficiency makes standard 5-FU or capecitabine dangerous?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DPD deficiency (DPYD variants); EMA advises testing before treatment."
+        }
+      ],
+      "sourceBlockId": "b-chd-5fu-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-cape",
+      "front": [
+        {
+          "text": "Capecitabine's three activation steps?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Carboxylesterase (liver), cytidine deaminase, thymidine phosphorylase (higher in tumours, raised by radiation)."
+        }
+      ],
+      "sourceBlockId": "b-chd-cape",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-gem",
+      "front": [
+        {
+          "text": "Gemcitabine's main radiosensitising mechanism?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ribonucleotide reductase inhibition with dATP depletion; also S-phase kill, G2/M synchrony, repair inhibition and reoxygenation."
+        }
+      ],
+      "sourceBlockId": "b-chd-gem-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-e4201",
+      "front": [
+        {
+          "text": "E4201 (Loehrer 2011): gemcitabine with radiation in locally advanced pancreatic cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Gemcitabine 600 mg/m² weekly + 50.4 Gy improved median survival over gemcitabine alone (11.1 vs 9.2 months)."
+        }
+      ],
+      "sourceBlockId": "b-chd-gem-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-tax",
+      "front": [
+        {
+          "text": "Two main mechanisms of taxane radiosensitisation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "G2/M (mitotic) arrest and reoxygenation after perivascular apoptosis; also apoptosis itself."
+        }
+      ],
+      "sourceBlockId": "b-chd-tax-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-cross",
+      "front": [
+        {
+          "text": "CROSS concurrent regimen?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Weekly paclitaxel 50 mg/m² + carboplatin AUC 2 with 41.4 Gy in 23 fractions, then surgery."
+        }
+      ],
+      "sourceBlockId": "b-chd-tax-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-topo",
+      "front": [
+        {
+          "text": "How do topoisomerase I inhibitors make double-strand breaks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "They trap topoisomerase I on a single-strand nick; a replication fork hitting the trapped complex converts it to a double-strand break."
+        }
+      ],
+      "sourceBlockId": "b-chd-topo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-tmz",
+      "front": [
+        {
+          "text": "Temozolomide's lethal lesion and the enzyme that removes it?"
+        }
+      ],
+      "back": [
+        {
+          "text": "O6-methylguanine; MGMT (silenced by promoter methylation, which predicts benefit)."
+        }
+      ],
+      "sourceBlockId": "b-chd-tmz-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-bonner",
+      "front": [
+        {
+          "text": "Bonner 2006: cetuximab with radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "424 patients; better locoregional control and survival than RT alone (median 49 vs 29 months). But inferior to cisplatin (RTOG 1016, De-ESCALaTE)."
+        }
+      ],
+      "sourceBlockId": "b-chd-cetux",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-mmc",
+      "front": [
+        {
+          "text": "Why is mitomycin C a logical radiation partner?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It is reductively activated to a cross-linker, more readily in hypoxic cells, which radiation spares."
+        }
+      ],
+      "sourceBlockId": "b-chd-mmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-tpz",
+      "front": [
+        {
+          "text": "Tirapazamine phase III results?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Negative in unselected patients (TROG 02.02 head and neck, GOG cervix); possible gain only in FMISO-PET hypoxic tumours."
+        }
+      ],
+      "sourceBlockId": "b-chd-tpz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-dahanca5",
+      "front": [
+        {
+          "text": "DAHANCA 5 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Nimorazole with radiation: 5-year locoregional control 33% to 49% in supraglottic and pharyngeal cancer."
+        }
+      ],
+      "sourceBlockId": "b-chd-nimo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-mtx",
+      "front": [
+        {
+          "text": "Why is methotrexate after cranial radiation dangerous?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Radiation impairs the blood-brain barrier and drug clearance, raising brain levels; leukoencephalopathy."
+        }
+      ],
+      "sourceBlockId": "b-chd-late-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-recall",
+      "front": [
+        {
+          "text": "Radiation recall versus enhancement?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Recall: a drug given weeks to years later inflames an old, healed field. Enhancement: a worse reaction when the drug is given during radiation."
+        }
+      ],
+      "sourceBlockId": "b-chd-recall",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chd-amif",
+      "front": [
+        {
+          "text": "Brizel 2000 amifostine trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "With head and neck RT alone, grade 2+ acute xerostomia 78% to 51%, chronic 57% to 34%; tumour control kept."
+        }
+      ],
+      "sourceBlockId": "b-chd-amifostine",
+      "kind": "manual"
+    }
+  ]
+}

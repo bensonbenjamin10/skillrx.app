@@ -1,0 +1,2003 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "photon-heterogeneity-wedges",
+  "title": "Photon dose algorithms, tissue heterogeneities and beam modifiers: corrections, interfaces, wedges, compensators and bolus",
+  "book": "perez-brady-8e",
+  "chapter": 8,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "Heterogeneity correction",
+   "Batho power law",
+   "Convolution superposition",
+   "Wedge hinge angle",
+   "Universal wedge",
+   "Dynamic wedge",
+   "Bolus"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 766,
+   "to": 855
+  },
+  "guidelines": [
+   "AAPM Report 85 (TG-65, Papanikolaou 2004)",
+   "AAPM TG-63 (Reft, Med Phys 2003)",
+   "AAPM TG-105 (Chetty, Med Phys 2007)",
+   "AAPM TG-157 (Ma, Med Phys 2020)",
+   "ICRU Report 24 (1976)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-ph-lung",
+  "q-ph-hinge"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-bolus",
+   "name": "Bolus on the skin",
+   "definition": [
+    {
+     "text": "Tissue-equivalent material laid on the skin to remove skin sparing on purpose or fill a deficit. Skin dose is full when it is about as thick as the depth of maximum dose; avoid air gaps."
+    }
+   ],
+   "block": "b-ph-bolus"
+  },
+  {
+   "slug": "ro-dose-algorithms",
+   "name": "Dose algorithms: type a, type b and Monte Carlo",
+   "definition": [
+    {
+     "text": "Pencil-beam (type a) methods overestimate dose at a lung-tumour edge. Convolution-superposition (type b) models electron spread approximately; Monte Carlo models it explicitly."
+    }
+   ],
+   "block": "b-ph-algos"
+  },
+  {
+   "slug": "ro-wedge-pair",
+   "name": "Wedge and hinge angle",
+   "definition": [
+    {
+     "text": "A wedge tilts the isodoses. Two wedged beams give a flat dose region when wedge angle = 90° minus half the angle between the beams, with the heels together."
+    }
+   ],
+   "block": "b-ph-hinge"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ph-algo",
+   "level": 1,
+   "text": "From correction factors to model-based algorithms",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ph-intro",
+   "content": [
+    {
+     "text": "Beam data come from a water tank with a flat surface. A patient has a curved surface, air gaps under an oblique beam, and lungs, bone, air cavities and sometimes metal inside. The older answer was to "
+    },
+    {
+     "text": "correct",
+     "bold": true
+    },
+    {
+     "text": " the water dose point by point; the modern answer is to "
+    },
+    {
+     "text": "model",
+     "bold": true
+    },
+    {
+     "text": " how photons release electrons and how those electrons carry energy through the patient's real densities. Knowing what each method ignores tells you when to distrust a number."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-surface",
+   "content": [
+    {
+     "text": "Sloping or curved surfaces.",
+     "bold": true
+    },
+    {
+     "text": " Under an oblique surface, tissue is missing above some points (an air gap h) and added above others. Three correction methods: the "
+    },
+    {
+     "text": "ratio of TARs (or TMRs)",
+     "bold": true
+    },
+    {
+     "text": ", which multiplies the dose by TAR(d − h)/TAR(d) for the depth actually present; the "
+    },
+    {
+     "text": "effective SSD",
+     "bold": true
+    },
+    {
+     "text": " method, which slides the isodose chart down by the gap, reads the "
+    },
+    {
+     "text": "PDD",
+     "concept": "ro-percentage-depth-dose"
+    },
+    {
+     "text": " there and corrects for inverse square; and the "
+    },
+    {
+     "text": "isodose shift",
+     "bold": true
+    },
+    {
+     "text": " method, which moves each isodose line by a fraction of the gap. All three treat the missing tissue as a change in depth along one ray."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-rtar",
+   "content": [
+    {
+     "text": "Inhomogeneities along a ray.",
+     "bold": true
+    },
+    {
+     "text": " The simplest correction replaces physical depth with "
+    },
+    {
+     "text": "water-equivalent (radiological) depth",
+     "bold": true
+    },
+    {
+     "text": ", the sum of thickness × relative electron density, and multiplies by TAR(d_eff)/TAR(d). It accounts for depth and field size but assumes the inhomogeneity is an "
+    },
+    {
+     "text": "infinite slab",
+     "bold": true
+    },
+    {
+     "text": " across the whole beam, and it does not care where the point sits relative to it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-batho",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Batho power-law",
+     "bold": true
+    },
+    {
+     "text": " method (generalised by Young and Gaylord, then by Sontag and Cunningham for points inside the inhomogeneity and for materials of different atomic number) raises TARs to powers set by the densities of the layers above the point. It therefore knows "
+    },
+    {
+     "text": "how far the point is from the inhomogeneity",
+     "bold": true
+    },
+    {
+     "text": ", but still not its width or shape, and it ignores the change in electron transport at interfaces."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-conv",
+   "content": [
+    {
+     "text": "Convolution-superposition",
+     "bold": true
+    },
+    {
+     "text": " splits the job in two. First, the energy fluence leaving the head (target, flattening filter, jaws, MLC, wedge) is modelled and attenuated through the patient to give "
+    },
+    {
+     "text": "TERMA",
+     "bold": true
+    },
+    {
+     "text": ", the total energy released per unit mass. Second, that energy is spread by a "
+    },
+    {
+     "text": "dose kernel",
+     "bold": true
+    },
+    {
+     "text": " (point spread function), precomputed by Monte Carlo, describing where electrons and scattered photons from one interaction site deposit it. In tissue of varying density the kernel is "
+    },
+    {
+     "text": "scaled by radiological distance",
+     "bold": true
+    },
+    {
+     "text": ", so the effect of lung or bone anywhere around the point, in three dimensions, is included. "
+    },
+    {
+     "text": "Collapsed-cone",
+     "bold": true
+    },
+    {
+     "text": " and AAA-type engines are fast versions of this idea."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-mc",
+   "content": [
+    {
+     "text": "Monte Carlo",
+     "bold": true
+    },
+    {
+     "text": " follows millions of individual photons and electrons through the CT-derived materials using known interaction probabilities; given enough histories it is the reference method in every situation, including interfaces between very different materials (lung and tumour, tissue and metal) and the magnetic field of an "
+    },
+    {
+     "text": "MR-linac",
+     "concept": "ro-mr-linac"
+    },
+    {
+     "text": ". AAPM TG-105 covers its clinical use and TG-157 its commissioning. "
+    },
+    {
+     "text": "Linear Boltzmann transport",
+     "bold": true
+    },
+    {
+     "text": " (Acuros XB in Eclipse) solves the transport equations deterministically for the whole volume and reaches Monte Carlo-like accuracy in heterogeneous tissue without statistical noise."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ph-algos",
+   "caption": "Dose algorithms by what they model (our summary; type a and type b after Knöös 2006)",
+   "rowHeaders": true,
+   "columns": [
+    "Method",
+    "Heterogeneity handling",
+    "Lateral electron transport",
+    "Where it fails"
+   ],
+   "rows": [
+    {
+     "id": "r-al-water",
+     "cells": [
+      [
+       {
+        "text": "Water only (no correction)"
+       }
+      ],
+      [
+       {
+        "text": "None"
+       }
+      ],
+      [
+       {
+        "text": "Fixed, as in water"
+       }
+      ],
+      [
+       {
+        "text": "Any lung or bone path: ignores the extra transmission through lung (understates dose beyond it) and every interface effect"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-al-1d",
+     "cells": [
+      [
+       {
+        "text": "Ratio of TARs, Batho, pencil beam ("
+       },
+       {
+        "text": "type a",
+        "bold": true
+       },
+       {
+        "text": ")"
+       }
+      ],
+      [
+       {
+        "text": "Along the ray (1D path length)"
+       }
+      ],
+      [
+       {
+        "text": "Not changed with density"
+       }
+      ],
+      [
+       {
+        "text": "Small fields and tumours in lung, interfaces, high energy: overestimates dose at a lung-tumour edge"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-al-cs",
+     "cells": [
+      [
+       {
+        "text": "Convolution-superposition, collapsed cone, AAA ("
+       },
+       {
+        "text": "type b",
+        "bold": true
+       },
+       {
+        "text": ")"
+       }
+      ],
+      [
+       {
+        "text": "3D, radiological scaling of kernels"
+       }
+      ],
+      [
+       {
+        "text": "Approximately modelled"
+       }
+      ],
+      [
+       {
+        "text": "Small errors at sharp high-Z interfaces and in very low density"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-al-mc",
+     "cells": [
+      [
+       {
+        "text": "Monte Carlo, Boltzmann transport"
+       }
+      ],
+      [
+       {
+        "text": "3D, by material"
+       }
+      ],
+      [
+       {
+        "text": "Explicitly modelled"
+       }
+      ],
+      [
+       {
+        "text": "Statistical noise (MC) or long run times if poorly set up; needs correct materials from CT"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ph-algo-pearl",
+   "content": [
+    {
+     "text": "When a centre changes algorithm, "
+    },
+    {
+     "text": "the dose prescribed has not changed but the number has",
+     "bold": true
+    },
+    {
+     "text": ". Turning on heterogeneity correction usually lowers the MU for a point beyond lung, because lung transmits more; moving from a type a to a type b or Monte Carlo engine usually shows less dose at a lung-tumour edge, so the same coverage needs more MU. AAPM TG-65 (Report 85) recommends heterogeneity-corrected planning, with a planned transition so clinicians know how old prescriptions map to the new numbers."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-batho",
+   "questionId": "q-ph-batho"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-conv",
+   "questionId": "q-ph-conv"
+  },
+  {
+   "type": "heading",
+   "id": "h-ph-hetero",
+   "level": 1,
+   "text": "Heterogeneities in the patient: lung, air cavities, bone and metal",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-ph-twoeffects",
+   "content": [
+    {
+     "text": "An inhomogeneity changes dose in two separate ways. "
+    },
+    {
+     "text": "Photon transport:",
+     "bold": true
+    },
+    {
+     "text": " less dense tissue attenuates less, so dose beyond it rises (and the reverse for bone); this matters most at low energy. "
+    },
+    {
+     "text": "Electron transport:",
+     "bold": true
+    },
+    {
+     "text": " at an interface, more or fewer electrons enter than leave, so equilibrium is lost over about the electrons' range; this matters most at "
+    },
+    {
+     "text": "high energy",
+     "bold": true
+    },
+    {
+     "text": ", because faster electrons travel farther. The first effect is captured by path-length corrections; the second is what 1D methods miss."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-lung",
+   "content": [
+    {
+     "text": "Lung.",
+     "bold": true
+    },
+    {
+     "text": " Behind about 10 cm of lung, dose rises by roughly "
+    },
+    {
+     "text": "15% for cobalt or 6 MV and about 5% for 18 MV",
+     "bold": true
+    },
+    {
+     "text": ", because there is less tissue to attenuate. But inside low-density lung, electrons travel sideways further, so a "
+    },
+    {
+     "text": "small field loses dose on its axis and its ",
+     "bold": true
+    },
+    {
+     "text": "penumbra",
+     "bold": true,
+     "concept": "ro-penumbra"
+    },
+    {
+     "text": " widens",
+     "bold": true
+    },
+    {
+     "text": "; the tumour edge sits in a new build-up region. Measurements at 15 MV showed about a 10% dip for a 5 × 5 cm field, recovering over several centimetres beyond the lung. Hence TG-65's advice to use "
+    },
+    {
+     "text": "12 MV or less for lung",
+     "bold": true
+    },
+    {
+     "text": " and a type b or Monte Carlo algorithm wherever the tumour borders lung. The Radiological Physics Center's anthropomorphic thorax phantom audit (Davidson, Med Phys 2008) found the largest dose errors in planning systems with algorithms simpler than convolution-superposition. SBRT-specific issues are in 'SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-air",
+   "content": [
+    {
+     "text": "Air cavities",
+     "bold": true
+    },
+    {
+     "text": " (larynx, nasal cavity, sinuses) break equilibrium more severely than lung. Just beyond a laryngeal air column, cobalt measurements show a loss of about 12% that recovers within about 5 mm; at 10 MV the loss is about 15% and takes about 2 cm to rebuild. With "
+    },
+    {
+     "text": "parallel-opposed",
+     "concept": "ro-parallel-opposed-fields"
+    },
+    {
+     "text": " fields the combined loss at the interfaces is still about 10%. This is the physics behind treating "
+    },
+    {
+     "text": "early glottic cancer",
+     "bold": true,
+     "concept": "ro-early-glottic-cancer"
+    },
+    {
+     "text": ", especially with anterior commissure disease, with cobalt or 4 to 6 MV",
+     "bold": true
+    },
+    {
+     "text": " rather than high-energy photons: the mucosal surface next to the air is the target."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-bone",
+   "content": [
+    {
+     "text": "Bone and metal.",
+     "bold": true
+    },
+    {
+     "text": " At a bone-tissue interface, backscattered electrons raise the dose just upstream (about 10% at 6 MV) and the dose just downstream can dip (about 5% at 6 MV) before recovering within a few millimetres. Metal is worse: upstream of a steel layer, backscatter adds about "
+    },
+    {
+     "text": "30%",
+     "bold": true
+    },
+    {
+     "text": " regardless of energy; downstream, the beam is attenuated but high-energy beams show a local rise from electrons generated in the metal. Titanium dental implants raise the dose on their upstream surface by about 20% and lower it beyond them by roughly 10 to 14%. "
+    },
+    {
+     "text": "Silicone breast implants",
+     "bold": true
+    },
+    {
+     "text": " are near tissue density but of different composition: about 6% more dose upstream and 9% less downstream."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ph-tg65",
+   "caption": "When a simple correction is enough, by site (our summary of AAPM TG-65, Report 85)",
+   "rowHeaders": true,
+   "columns": [
+    "Site",
+    "1D path-length correction acceptable for",
+    "Use type b or Monte Carlo for"
+   ],
+   "rows": [
+    {
+     "id": "r-tg-hn",
+     "cells": [
+      [
+       {
+        "text": "Head and neck",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Points well beyond the mandible or ear cavities"
+       }
+      ],
+      [
+       {
+        "text": "Targets or tissue next to air cavities; larynx with anterior commissure disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tg-lung",
+     "cells": [
+      [
+       {
+        "text": "Lung",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Points far beyond the lung interface"
+       }
+      ],
+      [
+       {
+        "text": "Any tumour-lung interface; small fields; prefer 12 MV or less"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tg-breast",
+     "cells": [
+      [
+       {
+        "text": "Breast",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Simple intact-breast tangents"
+       }
+      ],
+      [
+       {
+        "text": "Chest wall after mastectomy, where the target lies against lung"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tg-gi",
+     "cells": [
+      [
+       {
+        "text": "Upper abdomen",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Most fields"
+       }
+      ],
+      [
+       {
+        "text": "Barium or other high-Z contrast left in the CT (override its density)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tg-pelvis",
+     "cells": [
+      [
+       {
+        "text": "Pelvis and prostate",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Most fields"
+       }
+      ],
+      [
+       {
+        "text": "High-Z hip prostheses (AAPM TG-63)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-hip",
+   "content": [
+    {
+     "text": "Hip prostheses",
+     "bold": true
+    },
+    {
+     "text": " (AAPM TG-63, Report 81). First choose beam angles that "
+    },
+    {
+     "text": "avoid passing through the prosthesis",
+     "bold": true
+    },
+    {
+     "text": "; for prostate, oblique or anterior-oblique beams or arcs with avoidance sectors. If a beam must cross it, the planning system needs the right material and density (CT streak artefacts must be contoured and overridden), because a steel or cobalt-chrome head can attenuate the beam by tens of per cent. The same thinking applies to spinal rods, humeral heads and other implants."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ph-hetero-trap",
+   "title": "Where people go wrong: trusting the CT numbers blindly",
+   "content": [
+    {
+     "text": "The planning system turns CT numbers into densities. "
+    },
+    {
+     "text": "Oral or rectal contrast, streak artefacts from metal and dental fillings, and a CT done with a different couch top",
+     "bold": true
+    },
+    {
+     "text": " all give wrong densities. Contour and override contrast to water or the tissue it fills, override artefact streaks, use metal-artefact reduction where available, and make sure the CT-to-density curve is the one commissioned for that scanner and kV."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-lung",
+   "questionId": "q-ph-lung"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-larynx",
+   "questionId": "q-ph-larynx"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-metal",
+   "questionId": "q-ph-metal"
+  },
+  {
+   "type": "heading",
+   "id": "h-ph-wedge",
+   "level": 1,
+   "text": "Wedges: angle, hinge angle and the universal wedge",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ph-wedge-def",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "wedge",
+     "bold": true
+    },
+    {
+     "text": " tilts the isodose lines. The "
+    },
+    {
+     "text": "wedge angle",
+     "bold": true
+    },
+    {
+     "text": " is the angle through which an isodose curve is turned at a stated depth, measured from the line perpendicular to the central axis. Most current beam data state it at "
+    },
+    {
+     "text": "10 cm depth",
+     "bold": true
+    },
+    {
+     "text": "; older cobalt practice used the 50% isodose and some linac data used the 80% line, so always check which definition a machine's data use. Standard physical wedges are "
+    },
+    {
+     "text": "15°, 30°, 45° and 60°",
+     "bold": true
+    },
+    {
+     "text": "; the thick end is the "
+    },
+    {
+     "text": "heel",
+     "bold": true
+    },
+    {
+     "text": ", the thin end the "
+    },
+    {
+     "text": "toe",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-wedge-types",
+   "content": [
+    {
+     "text": "Three kinds exist. "
+    },
+    {
+     "text": "Physical wedges",
+     "bold": true
+    },
+    {
+     "text": " (metal on a tray, or internal) harden the beam, reduce output (the wedge factor) and limit field size. A "
+    },
+    {
+     "text": "universal (motorised) wedge",
+     "bold": true
+    },
+    {
+     "text": ", a single 60° wedge inside the head, gives any lesser angle by delivering part of the MU with the wedge in and part with it out. "
+    },
+    {
+     "text": "Dynamic or virtual wedges",
+     "bold": true
+    },
+    {
+     "text": " move one jaw across the field while the dose rate varies, making a wedge-shaped profile with "
+    },
+    {
+     "text": "no beam hardening",
+     "bold": true
+    },
+    {
+     "text": ", many angles and large, asymmetric fields (for example up to 30 cm in the wedge direction), at the cost of more complex commissioning and QA."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-universal",
+   "content": [
+    {
+     "text": "Mixing open and wedged beams.",
+     "bold": true
+    },
+    {
+     "text": " To get an effective angle θ from a universal wedge of angle θw, the fraction of dose given wedged is about "
+    },
+    {
+     "text": "B = tan θ ÷ tan θw",
+     "bold": true
+    },
+    {
+     "text": ". The simple linear rule B = θ ÷ θw (Tatcher) is acceptable only for wedges under 45°, so it fails for the common 60° universal wedge. Example: for an effective 30° from a 60° wedge, B = 0.577 ÷ 1.732 = "
+    },
+    {
+     "text": "0.33",
+     "bold": true
+    },
+    {
+     "text": ", so one third of the dose is wedged; the linear rule would have said one half and produced too steep a wedge. The tangent rule holds to within about 3° for fields up to 20 × 20 cm."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-hinge",
+   "content": [
+    {
+     "text": "Two wedged beams meeting at an angle (the "
+    },
+    {
+     "text": "hinge angle",
+     "bold": true
+    },
+    {
+     "text": ", φ) give a flat dose region when "
+    },
+    {
+     "text": "wedge angle = 90° − φ/2",
+     "bold": true
+    },
+    {
+     "text": ", with the "
+    },
+    {
+     "text": "heels together",
+     "bold": true
+    },
+    {
+     "text": " on the side where the beams overlap. Each beam's isodoses then lie parallel to the bisector of the hinge angle, and their tilts cancel."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ph-hinge-tab",
+   "caption": "Choosing the wedge for a wedge pair (wedge = 90° − hinge/2)",
+   "rowHeaders": true,
+   "columns": [
+    "Hinge angle between beams",
+    "Ideal wedge angle",
+    "Typical use"
+   ],
+   "rows": [
+    {
+     "id": "r-hg-60",
+     "cells": [
+      [
+       {
+        "text": "60°"
+       }
+      ],
+      [
+       {
+        "text": "60°"
+       }
+      ],
+      [
+       {
+        "text": "Narrow-angle pair on a small lateral target"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hg-90",
+     "cells": [
+      [
+       {
+        "text": "90° (orthogonal)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "45°",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Maxillary antrum (anterior and lateral), parotid"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hg-120",
+     "cells": [
+      [
+       {
+        "text": "120°"
+       }
+      ],
+      [
+       {
+        "text": "30°"
+       }
+      ],
+      [
+       {
+        "text": "Wider pair, for example posterior oblique pairs"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hg-150",
+     "cells": [
+      [
+       {
+        "text": "150°"
+       }
+      ],
+      [
+       {
+        "text": "15°"
+       }
+      ],
+      [
+       {
+        "text": "Near-opposed beams on a curved surface"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-wedge-comp",
+   "content": [
+    {
+     "text": "Wedges are also used as "
+    },
+    {
+     "text": "tissue compensators",
+     "bold": true
+    },
+    {
+     "text": ". In breast tangents the beam passes through less tissue near the nipple than at the chest wall, so the apex runs hot; a wedge with its heel towards the apex flattens the dose. Field-in-field segments (a few MLC subfields) now do the same job with less scatter to the opposite breast. In 3D conformal plans with three or four beams, wedges are chosen by the planner's eye or the optimiser rather than by the hinge formula."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ph-wedge-pearl",
+   "content": [
+    {
+     "text": "Heels together, wedge = 90° − half the hinge angle; 90° apart means 45° wedges.",
+     "bold": true
+    },
+    {
+     "text": " For a universal wedge, split the MU by tangents, not by angles."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-hinge",
+   "questionId": "q-ph-hinge"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-universal",
+   "questionId": "q-ph-universal"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-dynamic",
+   "questionId": "q-ph-dynamic"
+  },
+  {
+   "type": "heading",
+   "id": "h-ph-bolus",
+   "level": 1,
+   "text": "Compensators and bolus",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-ph-comp",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "compensator",
+     "bold": true
+    },
+    {
+     "text": " replaces missing tissue without losing skin sparing. It is a custom filter (metal or wax) placed "
+    },
+    {
+     "text": "upstream, well away from the skin",
+     "bold": true
+    },
+    {
+     "text": ", shaped to the patient's surface contour so the dose at a chosen depth plane is even. Because it sits far from the patient and scatters less than the tissue it replaces, it is made "
+    },
+    {
+     "text": "thinner than the missing tissue",
+     "bold": true
+    },
+    {
+     "text": " (a thickness ratio of about 0.7 is often quoted, set by measurement). Physical compensators are now rare: "
+    },
+    {
+     "text": "IMRT",
+     "concept": "ro-imrt"
+    },
+    {
+     "text": ", field-in-field and electronic compensation do the job, although some IMRT systems still deliver modulated fields through milled compensators."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-bolus",
+   "content": [
+    {
+     "text": "Bolus",
+     "bold": true
+    },
+    {
+     "text": " is tissue-equivalent material placed "
+    },
+    {
+     "text": "directly on the skin",
+     "bold": true
+    },
+    {
+     "text": " to remove skin sparing on purpose or to fill a tissue deficit. It should match tissue in density, electron density and atomic number and lie flat without air gaps. Options include commercial gel sheets (Superflab and similar), paraffin wax, petroleum-jelly gauze, rice or soda bags and, increasingly, "
+    },
+    {
+     "text": "3D-printed custom bolus",
+     "bold": true
+    },
+    {
+     "text": ". Skin dose rises with bolus thickness and reaches full dose when the bolus is about "
+    },
+    {
+     "text": "d_max thick",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ph-bolus-vs",
+   "caption": "Bolus and compensator compared",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Bolus",
+    "Compensator"
+   ],
+   "rows": [
+    {
+     "id": "r-bc-where",
+     "cells": [
+      [
+       {
+        "text": "Where it sits",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "On the skin"
+       }
+      ],
+      [
+       {
+        "text": "In the beam, far upstream"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bc-skin",
+     "cells": [
+      [
+       {
+        "text": "Skin dose",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Raised (skin sparing lost)"
+       }
+      ],
+      [
+       {
+        "text": "Skin sparing kept"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bc-why",
+     "cells": [
+      [
+       {
+        "text": "Why use it",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Skin or scar is target (chest wall, skin involvement, superficial nodes); smooth an irregular surface"
+       }
+      ],
+      [
+       {
+        "text": "Even dose under an irregular surface without raising skin dose"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bc-thick",
+     "cells": [
+      [
+       {
+        "text": "Thickness",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Up to about d_max for full surface dose"
+       }
+      ],
+      [
+       {
+        "text": "Less than the missing tissue (ratio below 1)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ph-bolus-use",
+   "content": [
+    {
+     "text": "Use bolus only when the skin is at risk of disease: postmastectomy chest wall in high-risk or skin-involved disease (often on part of the course), skin cancers, scars, or a nodal mass invading the dermis. "
+    },
+    {
+     "text": "Unnecessary bolus causes ",
+     "bold": true
+    },
+    {
+     "text": "moist desquamation",
+     "bold": true,
+     "concept": "ro-moist-desquamation"
+    },
+    {
+     "text": " with no gain. Check the planning CT and the daily set-up: an air gap of a few millimetres under bolus on a curved chest wall reduces the surface dose it was meant to raise. Electron and "
+    },
+    {
+     "text": "kilovoltage",
+     "concept": "ro-orthovoltage"
+    },
+    {
+     "text": " bolus are covered in 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma'."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ph-bolus-trap",
+   "title": "Where people go wrong: bolus on the plan but not on the patient (or the reverse)",
+   "content": [
+    {
+     "text": "If bolus is in the planning CT or added as a virtual structure, the MU assume it. "
+    },
+    {
+     "text": "Forgetting it at the machine underdoses the skin and shifts the dose at depth; adding it unplanned overdoses the skin.",
+     "bold": true
+    },
+    {
+     "text": " Name bolus, its thickness and its days in the prescription, photograph the set-up, and check it at the first fraction and on chart checks."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ph-india",
+   "content": [
+    {
+     "text": "Many Indian centres still treat with cobalt-60 and with linacs whose planning systems may run older algorithms. Two practical points follow. First, "
+    },
+    {
+     "text": "know the algorithm type",
+     "bold": true
+    },
+    {
+     "text": " of your planning system and what it does in lung and next to air; a pencil-beam or 1D-corrected plan for a lung or post-mastectomy target overstates coverage, and TG-65's transition advice applies when upgrading. Second, cobalt's "
+    },
+    {
+     "text": "low energy and short d_max suit larynx and other air-bordering mucosa",
+     "bold": true
+    },
+    {
+     "text": " and need less bolus to reach full skin dose. Where commercial bolus is scarce, "
+    },
+    {
+     "text": "paraffin wax sheets",
+     "bold": true
+    },
+    {
+     "text": " made in the mould room are an accepted tissue-equivalent alternative; check thickness and fit at simulation. Dental amalgam and metal crowns are common, so artefact override is part of every oral cavity plan."
+    }
+   ],
+   "sources": [
+    "AAPM Report 85 (TG-65, Papanikolaou 2004)",
+    "AAPM TG-63 (Reft, Med Phys 2003)",
+    "AERB Safety Code AERB/RF-MED/SC-1"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ph-bolus",
+   "questionId": "q-ph-bolus"
+  },
+  {
+   "type": "summary",
+   "id": "b-ph-summary",
+   "points": [
+    {
+     "id": "p-ph-1",
+     "text": [
+      {
+       "text": "Sloping surface: ratio of TARs, effective SSD or isodose shift (all treat missing tissue as a depth change)."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-2",
+     "text": [
+      {
+       "text": "RTAR: radiological depth, slab geometry. Batho: knows the point's distance from the inhomogeneity, not its shape."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-3",
+     "text": [
+      {
+       "text": "Convolution-superposition: TERMA × kernel scaled by density, in 3D. Monte Carlo and Boltzmann transport are the reference."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-4",
+     "text": [
+      {
+       "text": "Type a (pencil beam, 1D) overestimates dose at lung-tumour edges; use type b or Monte Carlo (TG-65)."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-5",
+     "text": [
+      {
+       "text": "Behind 10 cm of lung: about +15% at cobalt or 6 MV, +5% at 18 MV; small fields lose dose in lung; ≤12 MV for lung."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-6",
+     "text": [
+      {
+       "text": "Air cavities: 10 to 15% loss beyond the air; lower energy for larynx."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-7",
+     "text": [
+      {
+       "text": "Metal: about +30% backscatter upstream; avoid beams through hip prostheses (TG-63); override artefacts and contrast."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-8",
+     "text": [
+      {
+       "text": "Wedge angle at 10 cm depth; heels together; wedge = 90° − hinge/2."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-9",
+     "text": [
+      {
+       "text": "Universal wedge: wedged fraction = tan θ ÷ tan θw; dynamic wedges have no beam hardening."
+      }
+     ]
+    },
+    {
+     "id": "p-ph-10",
+     "text": [
+      {
+       "text": "Bolus on the skin raises skin dose (full at about d_max); compensators upstream keep skin sparing."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ph-batho",
+   "stem": "What does the Batho power-law correction take into account that the simple ratio-of-TARs (radiological depth) method does not?",
+   "options": [
+    {
+     "key": "A",
+     "text": "How far the calculation point lies from the inhomogeneity"
+    },
+    {
+     "key": "B",
+     "text": "The lateral width and shape of the inhomogeneity"
+    },
+    {
+     "key": "C",
+     "text": "Loss of electron equilibrium at the interface"
+    },
+    {
+     "key": "D",
+     "text": "Scatter from tissue outside the plane of calculation"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Width and shape are what both methods ignore; that is the slab assumption.",
+     "C": "Electron transport is not modelled by any 1D correction; it needs a kernel or transport method.",
+     "D": "Out-of-plane scatter is a 3D effect handled by convolution-superposition or Monte Carlo."
+    },
+    "whyRight": "Batho raises TARs to powers set by the layers above the point, so the **position of the point relative to the inhomogeneity** changes the answer. Both methods still assume slab geometry and ignore electron transport.",
+    "memoryCues": [
+     "Batho knows where, not how wide."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Neither method.",
+     "C": "Neither method.",
+     "D": "3D methods only."
+    },
+    "references": [
+     {
+      "source": "Batho HF, J Can Assoc Radiol 1964"
+     },
+     {
+      "source": "Sontag MR, Cunningham JR, Med Phys 1977"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "heterogeneity"
+   ],
+   "teaches": [
+    "b-ph-rtar",
+    "b-ph-batho"
+   ]
+  },
+  {
+   "id": "q-ph-conv",
+   "stem": "In a convolution-superposition algorithm, how is the presence of lung around the calculation point taken into account?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The dose kernel is scaled by radiological (density-weighted) distance in three dimensions"
+    },
+    {
+     "key": "B",
+     "text": "A single correction factor is applied along the ray from the source to the point"
+    },
+    {
+     "key": "C",
+     "text": "The kernel is recomputed by Monte Carlo for every patient"
+    },
+    {
+     "key": "D",
+     "text": "Lung is ignored; only bone is corrected"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That is a 1D correction, the type a approach convolution was designed to improve on.",
+     "C": "Kernels are precomputed once by Monte Carlo for monoenergetic photons and reused; only full Monte Carlo transports each patient.",
+     "D": "Lung is the main reason heterogeneity handling matters."
+    },
+    "whyRight": "TERMA is convolved with a precomputed kernel, and in heterogeneous tissue **distances in the kernel are replaced by radiological distances**, so density anywhere around the point, in 3D, changes the dose.",
+    "memoryCues": [
+     "TERMA times kernel, kernel stretched by density."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Type a.",
+     "C": "Precomputed.",
+     "D": "Wrong."
+    },
+    "references": [
+     {
+      "source": "Mackie TR et al, Med Phys 1985"
+     },
+     {
+      "source": "Ahnesjö A, Aspradakis MM, Phys Med Biol 1999"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "algorithm"
+   ],
+   "teaches": [
+    "b-ph-conv"
+   ]
+  },
+  {
+   "id": "q-ph-lung",
+   "stem": "A 2.5 cm peripheral lung tumour is to be treated with small conformal fields. Which choice best matches AAPM TG-65 guidance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 or 10 MV with a type b or Monte Carlo algorithm"
+    },
+    {
+     "key": "B",
+     "text": "18 MV to penetrate the chest with a pencil-beam algorithm"
+    },
+    {
+     "key": "C",
+     "text": "Any energy, calculated without heterogeneity correction to match old prescriptions"
+    },
+    {
+     "key": "D",
+     "text": "18 MV with a Batho correction"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "High energy worsens lateral electron disequilibrium in lung, and a pencil beam overestimates dose at the tumour edge; this pairing compounds both errors.",
+     "C": "TG-65 recommends heterogeneity corrections, with a planned transition, rather than ignoring lung.",
+     "D": "Batho is still a 1D method that misses the lateral electron transport problem, and 18 MV makes it worse."
+    },
+    "whyRight": "In lung, electrons travel farther sideways, so small fields lose central dose and the penumbra widens, more so at high energy. TG-65 advises **12 MV or less** and **type b or Monte Carlo** calculation at tumour-lung interfaces.",
+    "memoryCues": [
+     "Lung: low energy, good algorithm."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Two errors.",
+     "C": "Against TG-65.",
+     "D": "1D method, high energy."
+    },
+    "references": [
+     {
+      "source": "AAPM Report 85 (TG-65, 2004)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "lung",
+    "heterogeneity"
+   ],
+   "teaches": [
+    "b-ph-lung",
+    "b-ph-algos"
+   ],
+   "concepts": [
+    "ro-dose-algorithms"
+   ]
+  },
+  {
+   "id": "q-ph-larynx",
+   "stem": "Why is cobalt-60 or 4 to 6 MV preferred over 18 MV for early glottic cancer involving the anterior commissure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The air column causes under-dosing just beyond it, and the loss and its rebuild distance grow with energy"
+    },
+    {
+     "key": "B",
+     "text": "Higher energy has a wider penumbra"
+    },
+    {
+     "key": "C",
+     "text": "18 MV gives too much dose to the skin of the neck"
+    },
+    {
+     "key": "D",
+     "text": "Low energy reduces dose to the spinal cord"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Linac penumbra is narrow at all energies; cobalt's is the widest, so penumbra argues the other way.",
+     "C": "18 MV has the most skin sparing, which is part of the problem: a superficial target sits in a build-up region.",
+     "D": "Opposed lateral larynx fields do not reach the cord; that is not the reason."
+    },
+    "whyRight": "Beyond an air cavity a new build-up region forms. The loss is about 12% at cobalt recovering in about 5 mm, but about 15% at 10 MV needing about 2 cm. The **anterior commissure mucosa lies right at the air interface**, so lower energy is safer.",
+    "memoryCues": [
+     "Air then tissue: build-up again; higher energy, longer climb."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Reversed.",
+     "C": "18 MV spares skin.",
+     "D": "Not relevant."
+    },
+    "references": [
+     {
+      "source": "Epp ER et al, Int J Radiat Oncol Biol Phys 1977"
+     },
+     {
+      "source": "AAPM Report 85 (TG-65, 2004)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "air-cavity",
+    "larynx"
+   ],
+   "teaches": [
+    "b-ph-air"
+   ]
+  },
+  {
+   "id": "q-ph-metal",
+   "stem": "A patient with a left steel hip prosthesis needs pelvic radiation. What is the first planning step recommended by AAPM TG-63?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Choose beam angles that avoid passing through the prosthesis"
+    },
+    {
+     "key": "B",
+     "text": "Add 30% more MU to the lateral beam through the prosthesis"
+    },
+    {
+     "key": "C",
+     "text": "Plan without heterogeneity correction so the metal does not distort the dose"
+    },
+    {
+     "key": "D",
+     "text": "Use 18 MV so the beam penetrates the metal"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A flat MU increase is a guess; attenuation depends on the material, thickness and energy, and dose upstream would also rise.",
+     "C": "Ignoring the metal hides a real, large attenuation; the plan would overestimate dose beyond it.",
+     "D": "Higher energy penetrates a little better but adds electron scatter and neutrons; avoidance comes first."
+    },
+    "whyRight": "TG-63's first recommendation is **avoidance**: beam arrangements (or arc sectors) that do not cross the prosthesis. If one must, model the correct material and density, contour artefacts and override them.",
+    "memoryCues": [
+     "Metal hip: go around it, not through it."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Guesswork.",
+     "C": "Hides the error.",
+     "D": "Not the first step."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-63 (Reft, Med Phys 2003)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "prosthesis"
+   ],
+   "teaches": [
+    "b-ph-hip"
+   ]
+  },
+  {
+   "id": "q-ph-hinge",
+   "stem": "Two wedged photon beams are set with a hinge angle of 120°. Which wedge angle gives the most uniform dose in the overlap?",
+   "options": [
+    {
+     "key": "A",
+     "text": "30°"
+    },
+    {
+     "key": "B",
+     "text": "60°"
+    },
+    {
+     "key": "C",
+     "text": "45°"
+    },
+    {
+     "key": "D",
+     "text": "15°"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "60° matches a 60° hinge, a much narrower pair.",
+     "C": "45° is right for orthogonal (90°) beams only.",
+     "D": "15° suits nearly opposed beams, about 150° apart."
+    },
+    "whyRight": "Wedge = 90° − hinge/2 = 90° − 60° = **30°**, heels together.",
+    "memoryCues": [
+     "90 minus half the hinge."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "For 60° hinge.",
+     "C": "For 90° hinge.",
+     "D": "For 150° hinge."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "wedge"
+   ],
+   "teaches": [
+    "b-ph-hinge",
+    "b-ph-hinge-tab"
+   ],
+   "concepts": [
+    "ro-wedge-pair"
+   ]
+  },
+  {
+   "id": "q-ph-universal",
+   "stem": "A linac has a single 60° motorised (universal) wedge. Roughly what fraction of the dose must be delivered with the wedge in to give an effective 30° wedge?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About one third"
+    },
+    {
+     "key": "B",
+     "text": "One half"
+    },
+    {
+     "key": "C",
+     "text": "About two thirds"
+    },
+    {
+     "key": "D",
+     "text": "All of it, with a 30° collimator rotation"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "One half comes from the linear rule (30 ÷ 60), which is valid only for wedges under 45° and gives too steep a result here.",
+     "C": "That would give an effective angle of about 49°.",
+     "D": "Rotating the collimator turns the wedge direction; it does not change the wedge angle."
+    },
+    "whyRight": "Wedged fraction ≈ tan 30° ÷ tan 60° = 0.577 ÷ 1.732 = **0.33**.",
+    "memoryCues": [
+     "Universal wedge: tangents, not angles."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Linear rule.",
+     "C": "Too much.",
+     "D": "Wrong mechanism."
+    },
+    "references": [
+     {
+      "source": "Petti PL, Siddon RL, Phys Med Biol 1985"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "wedge",
+    "calculation"
+   ],
+   "teaches": [
+    "b-ph-universal"
+   ]
+  },
+  {
+   "id": "q-ph-dynamic",
+   "stem": "What is the main dosimetric difference between a dynamic (virtual) wedge and a physical wedge?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The dynamic wedge does not harden the beam, so depth dose matches the open field"
+    },
+    {
+     "key": "B",
+     "text": "The dynamic wedge gives a lower skin dose because it removes electrons"
+    },
+    {
+     "key": "C",
+     "text": "The dynamic wedge can only make 15° and 30° angles"
+    },
+    {
+     "key": "D",
+     "text": "The dynamic wedge needs no wedge factor or QA"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Skin dose is not the distinguishing feature; a physical wedge on a tray may change electron contamination, but the key difference is beam quality.",
+     "C": "Dynamic wedges offer more angles and larger fields, not fewer.",
+     "D": "They still have an effective wedge factor and need their own commissioning and QA, arguably more of it."
+    },
+    "whyRight": "A dynamic wedge moves a jaw while varying dose rate; no metal is in the beam, so there is **no beam hardening** and depth dose is that of the open field.",
+    "memoryCues": [
+     "No metal, no hardening."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not the main difference.",
+     "C": "Reversed.",
+     "D": "Needs QA."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     },
+     {
+      "source": "Khan's The Physics of Radiation Therapy 6e"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "wedge"
+   ],
+   "teaches": [
+    "b-ph-wedge-types"
+   ]
+  },
+  {
+   "id": "q-ph-bolus",
+   "stem": "A 6 MV postmastectomy chest wall plan requires full dose at the skin over the scar. What is the approach?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tissue-equivalent bolus directly on the skin (commonly 0.5 to 1 cm, full surface dose at about d_max), without air gaps, on the days prescribed"
+    },
+    {
+     "key": "B",
+     "text": "A compensator mounted on the tray"
+    },
+    {
+     "key": "C",
+     "text": "Raise the energy to 15 MV"
+    },
+    {
+     "key": "D",
+     "text": "A 5 mm acrylic sheet 20 cm above the skin"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A compensator sits upstream and is designed to keep skin sparing, the opposite of what is needed.",
+     "C": "Higher energy moves d_max deeper and lowers the skin dose further.",
+     "D": "Material far from the skin adds a little electron contamination but does not bring the surface to full dose."
+    },
+    "whyRight": "**Bolus on the skin** removes the build-up region; 0.5 to 1 cm brings the surface close to full dose and about d_max (1.5 cm at 6 MV) gives full dose, with the thickness and days chosen per the centre's policy and checked for air gaps.",
+    "memoryCues": [
+     "Skin is target: bolus on, gaps out."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Keeps sparing.",
+     "C": "Lowers skin dose.",
+     "D": "Too far away."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 8"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "bolus",
+    "breast"
+   ],
+   "teaches": [
+    "b-ph-bolus",
+    "b-ph-bolus-use"
+   ],
+   "concepts": [
+    "ro-bolus"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ph-surface",
+   "front": "Three corrections for a sloping surface?",
+   "back": "Ratio of TARs (or TMRs), effective SSD, isodose shift.",
+   "sourceBlockId": "b-ph-surface",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-rtar",
+   "front": "Main limitation of the ratio-of-TARs (radiological depth) correction?",
+   "back": "Slab geometry: it ignores the inhomogeneity's shape and the point's position relative to it.",
+   "sourceBlockId": "b-ph-rtar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-batho",
+   "front": "What does Batho add, and what does it still miss?",
+   "back": "The point's distance from the inhomogeneity; still misses lateral extent and electron transport.",
+   "sourceBlockId": "b-ph-batho",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-terma",
+   "front": "Convolution-superposition in one line?",
+   "back": "Dose = TERMA convolved with a Monte Carlo kernel, scaled by radiological distance in 3D.",
+   "sourceBlockId": "b-ph-conv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-types",
+   "front": "Type a versus type b algorithms?",
+   "back": "Type a (pencil beam, 1D): no change in lateral electron transport with density. Type b (collapsed cone, AAA): approximates it.",
+   "sourceBlockId": "b-ph-algos",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-lung",
+   "front": "Dose rise behind 10 cm of lung?",
+   "back": "About 15% for cobalt or 6 MV, about 5% for 18 MV.",
+   "sourceBlockId": "b-ph-lung",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-lungmv",
+   "front": "TG-65 energy advice for lung?",
+   "back": "12 MV or less, with type b or Monte Carlo at tumour-lung interfaces.",
+   "sourceBlockId": "b-ph-lung",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-air",
+   "front": "Dose loss beyond a laryngeal air column?",
+   "back": "About 12% for cobalt (recovers in about 5 mm); about 15% at 10 MV (about 2 cm to rebuild).",
+   "sourceBlockId": "b-ph-air",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-metal",
+   "front": "Dose just upstream of steel?",
+   "back": "About 30% higher, from backscattered electrons, whatever the energy.",
+   "sourceBlockId": "b-ph-bone",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-hip",
+   "front": "First step for a pelvic plan with a hip prosthesis (TG-63)?",
+   "back": "Avoid beams through the prosthesis; if not possible, model its material and override artefacts.",
+   "sourceBlockId": "b-ph-hip",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-wangle",
+   "front": "How is wedge angle defined now?",
+   "back": "The tilt of the isodose at 10 cm depth from the perpendicular to the central axis (the usual modern convention).",
+   "sourceBlockId": "b-ph-wedge-def",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-hinge",
+   "front": "Wedge angle for a hinge angle φ?",
+   "back": "90° − φ/2, heels together (orthogonal beams: 45°).",
+   "sourceBlockId": "b-ph-hinge",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-univ",
+   "front": "Wedged fraction for a universal wedge?",
+   "back": "B ≈ tan θ ÷ tan θw (30° from 60°: one third).",
+   "sourceBlockId": "b-ph-universal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-dyn",
+   "front": "Dynamic wedge versus physical wedge?",
+   "back": "A moving jaw with varying dose rate: no beam hardening, more angles, larger and asymmetric fields.",
+   "sourceBlockId": "b-ph-wedge-types",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-comp",
+   "front": "Why is a compensator thinner than the missing tissue?",
+   "back": "It sits far upstream and scatters less into the point than the tissue it replaces (ratio about 0.7).",
+   "sourceBlockId": "b-ph-comp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-bolus",
+   "front": "Bolus thickness for full skin dose?",
+   "back": "About d_max (1.5 cm at 6 MV, 0.5 cm for cobalt); no air gaps.",
+   "sourceBlockId": "b-ph-bolus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ph-bolustrap",
+   "front": "Bolus safety rule?",
+   "back": "Name it, its thickness and days in the prescription; check it at the first fraction.",
+   "sourceBlockId": "b-ph-bolus-trap",
+   "kind": "manual"
+  }
+ ]
+}

@@ -1,0 +1,3001 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rps-strass-surgery",
+    "title": "Retroperitoneal sarcoma: anatomy, histology, workup, surgery and the STRASS trials",
+    "book": "perez-brady-8e",
+    "chapter": 82,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 45
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "RPS",
+      "Retroperitoneal liposarcoma",
+      "STRASS trial",
+      "EORTC 62092",
+      "STRASS 2",
+      "STREXIT",
+      "Retroperitoneal leiomyosarcoma",
+      "TARPSWG consensus",
+      "Extended resection sarcoma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5457,
+      "to": 5493
+    },
+    "guidelines": [
+      "NCCN Guidelines: Soft Tissue Sarcoma (current version), retroperitoneal/intra-abdominal section",
+      "Trans-Atlantic RPS Working Group consensus (Ann Surg Oncol 2021)",
+      "ESMO-EURACAN-GENTURIS guideline: soft tissue and visceral sarcomas (2021)",
+      "AJCC Cancer Staging Manual, 8th edition",
+      "Tata Memorial Centre evidence-based management guidelines: bone and soft tissue sarcoma"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rp1-pattern",
+    "q-rp1-strass"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-retroperitoneal-sarcoma",
+      "name": "Retroperitoneal sarcoma",
+      "definition": [
+        {
+          "text": "About 15% of soft tissue sarcomas. Complete resection is the only curative treatment for localised disease; encasement of the superior mesenteric vessels usually makes it unresectable."
+        }
+      ],
+      "block": "b-rp1-resect"
+    },
+    {
+      "slug": "ro-strass-trial",
+      "name": "STRASS trial",
+      "definition": [
+        {
+          "text": "Randomised 266 patients with resectable retroperitoneal sarcoma to surgery alone or after 50.4 Gy in 28 fractions. Abdominal recurrence-free survival did not differ (HR 1.01)."
+        }
+      ],
+      "block": "b-rp1-strass-tab"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rp1-what",
+      "level": 1,
+      "text": "The space, the tumours and the workup",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-space",
+      "content": [
+        {
+          "text": "The retroperitoneum is the space behind the "
+        },
+        {
+          "text": "posterior parietal peritoneum",
+          "bold": true
+        },
+        {
+          "text": " and in front of the "
+        },
+        {
+          "text": "transversalis fascia",
+          "bold": true
+        },
+        {
+          "text": ", running from the diaphragm down to the pelvic floor. Radiologists split it into three spaces: the "
+        },
+        {
+          "text": "anterior pararenal",
+          "bold": true
+        },
+        {
+          "text": " space (pancreas, duodenum, ascending and descending colon), the "
+        },
+        {
+          "text": "perirenal",
+          "bold": true
+        },
+        {
+          "text": " space inside the renal fascia (kidney, adrenal) and the "
+        },
+        {
+          "text": "posterior pararenal",
+          "bold": true
+        },
+        {
+          "text": " space (fat only). Beneath the kidneys the anterior and posterior compartments join into one infrarenal space that is open to the pelvis below, and the aorta and IVC lie in a separate fatty channel on the front of the vertebral bodies and psoas. For the radiation oncologist the point is simple: a tumour here sits on "
+        },
+        {
+          "text": "bowel, kidney, liver, duodenum, spinal cord and lumbar nerves",
+          "bold": true
+        },
+        {
+          "text": ", and those organs, not the tumour, set the dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-epi",
+      "content": [
+        {
+          "text": "Primary retroperitoneal tumours are rare: about "
+        },
+        {
+          "text": "0.1 to 0.2% of all cancers",
+          "bold": true
+        },
+        {
+          "text": ", and most of them are malignant. Ages show two peaks: young children (neuroblastoma, germ cell tumours, "
+        },
+        {
+          "text": "Wilms tumour",
+          "concept": "ro-wilms-tumour"
+        },
+        {
+          "text": ") and adults in their "
+        },
+        {
+          "text": "50s to 70s",
+          "bold": true
+        },
+        {
+          "text": " (mesenchymal tumours). In adults the largest group by far is "
+        },
+        {
+          "text": "soft tissue sarcoma",
+          "bold": true
+        },
+        {
+          "text": ", roughly three quarters of malignant primaries in registry data. "
+        },
+        {
+          "text": "Retroperitoneal sarcoma (RPS)",
+          "bold": true
+        },
+        {
+          "text": " makes up about "
+        },
+        {
+          "text": "15% of all soft tissue sarcomas",
+          "bold": true
+        },
+        {
+          "text": ", about 2 to 3 new cases per million people a year. Lymphoma, germ cell tumours, schwannoma and "
+        },
+        {
+          "text": "desmoid",
+          "concept": "ro-desmoid-tumour"
+        },
+        {
+          "text": " are the main other diagnoses; they are covered in the note 'Retroperitoneal sarcoma radiation: preoperative volumes, dose, the high-risk margin boost, organ limits, IORT and other retroperitoneal tumours'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-present",
+      "content": [
+        {
+          "text": "Because the space is roomy and soft, these tumours "
+        },
+        {
+          "text": "grow silently",
+          "bold": true
+        },
+        {
+          "text": " and are often over 15 to 20 cm, sometimes tens of kilograms, when found. The usual complaints are a "
+        },
+        {
+          "text": "mass or abdominal fullness",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "abdominal or back pain",
+          "bold": true
+        },
+        {
+          "text": "; weight loss, early satiety, nausea, "
+        },
+        {
+          "text": "leg oedema",
+          "bold": true
+        },
+        {
+          "text": " (venous compression) and leg numbness or weakness (lumbar plexus or femoral nerve) come later. Many are found on a scan done for something else."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-imaging",
+      "content": [
+        {
+          "text": "Workup: "
+        },
+        {
+          "text": "contrast CT of chest, abdomen and pelvis",
+          "bold": true
+        },
+        {
+          "text": " stages the disease and maps the vessels; an arterial phase helps the surgeon. "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " adds detail for pelvic tumours, the psoas, the spine and the neural foramina. FDG-PET is not routine. Imaging already hints at the subtype: a mainly "
+        },
+        {
+          "text": "fatty mass is well-differentiated liposarcoma until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": " (in the retroperitoneum a large 'lipoma' is almost never benign), a solid non-fatty nodule within a fatty mass suggests "
+        },
+        {
+          "text": "dedifferentiation",
+          "bold": true
+        },
+        {
+          "text": ", and a solid mass with necrosis arising from the "
+        },
+        {
+          "text": "IVC or a large vein",
+          "bold": true
+        },
+        {
+          "text": " suggests leiomyosarcoma. A homogeneous mass wrapping vessels without compressing them suggests lymphoma, and a midline mass in a young man suggests a germ cell tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-biopsy",
+      "content": [
+        {
+          "text": "Image-guided core needle biopsy",
+          "bold": true
+        },
+        {
+          "text": " (several cores, from the solid, enhancing part, through a "
+        },
+        {
+          "text": "retroperitoneal rather than transperitoneal",
+          "bold": true
+        },
+        {
+          "text": " route) is the standard before any treatment, and it is essential when preoperative therapy is being considered. It confirms the subtype, rules out lymphoma, germ cell tumour, GIST and metastatic carcinoma, and allows "
+        },
+        {
+          "text": "MDM2 amplification",
+          "bold": true
+        },
+        {
+          "text": " testing. Avoid "
+        },
+        {
+          "text": "fine-needle aspiration",
+          "bold": true
+        },
+        {
+          "text": " (too little tissue) and "
+        },
+        {
+          "text": "open or laparoscopic biopsy",
+          "bold": true
+        },
+        {
+          "text": " (contaminates the peritoneum). If a kidney may be removed en bloc, measure "
+        },
+        {
+          "text": "split renal function",
+          "bold": true
+        },
+        {
+          "text": " with a radioisotope renogram first."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp1-fat",
+      "content": [
+        {
+          "text": "A fatty retroperitoneal mass is liposarcoma until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Ask for MDM2 testing on the core, and do not let it be shelled out as a lipoma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-biopsy",
+      "questionId": "q-rp1-biopsy"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp1-hist",
+      "level": 1,
+      "text": "Histology decides how it fails",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-rp1-histtab",
+      "caption": "Main RPS subtypes and how they behave (own summary; Gronchi 2016, TARPSWG 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Share and markers",
+        "How it usually fails",
+        "What it means for RT and drugs"
+      ],
+      "rows": [
+        {
+          "id": "r-rp1-histtab-1",
+          "cells": [
+            [
+              {
+                "text": "Well-differentiated liposarcoma (WDLPS)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About a quarter of RPS; MDM2 and CDK4 amplified (12q13-15); mostly fat"
+              }
+            ],
+            [
+              {
+                "text": "Local recurrence",
+                "bold": true
+              },
+              {
+                "text": ", often late; distant spread almost never unless it dedifferentiates"
+              }
+            ],
+            [
+              {
+                "text": "The best case for preoperative RT in selected patients; chemotherapy has no role"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-histtab-2",
+          "cells": [
+            [
+              {
+                "text": "Dedifferentiated liposarcoma (DDLPS), grade 1-2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About a third of RPS together with grade 3; MDM2 amplified; solid non-fatty component"
+              }
+            ],
+            [
+              {
+                "text": "Mostly local",
+                "bold": true
+              },
+              {
+                "text": ", some distant"
+              }
+            ],
+            [
+              {
+                "text": "Preoperative RT may help selected patients (STREXIT)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-histtab-3",
+          "cells": [
+            [
+              {
+                "text": "DDLPS, grade 3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "As above, higher grade"
+              }
+            ],
+            [
+              {
+                "text": "Local "
+              },
+              {
+                "text": "and distant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No proven RT benefit; studied in STRASS 2 (preoperative chemotherapy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-histtab-4",
+          "cells": [
+            [
+              {
+                "text": "Leiomyosarcoma (LMS)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About a fifth; from IVC, renal or gonadal veins"
+              }
+            ],
+            [
+              {
+                "text": "Distant",
+                "bold": true
+              },
+              {
+                "text": " (lung, liver) far more than local"
+              }
+            ],
+            [
+              {
+                "text": "RT does little for survival; preoperative chemotherapy tested in STRASS 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-histtab-5",
+          "cells": [
+            [
+              {
+                "text": "Solitary fibrous tumour",
+                "bold": true,
+                "concept": "ro-solitary-fibrous-tumour"
+              }
+            ],
+            [
+              {
+                "text": "Small share; NAB2-STAT6 fusion"
+              }
+            ],
+            [
+              {
+                "text": "Late local or distant relapse, often years later"
+              }
+            ],
+            [
+              {
+                "text": "Surgery; long follow-up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-histtab-6",
+          "cells": [
+            [
+              {
+                "text": "MPNST, undifferentiated pleomorphic sarcoma, others",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Small shares; MPNST linked to NF1"
+              }
+            ],
+            [
+              {
+                "text": "Local and distant"
+              }
+            ],
+            [
+              {
+                "text": "Case by case"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-patterns",
+      "content": [
+        {
+          "text": "The big multi-centre series from the Trans-Atlantic RPS Working Group (TARPSWG; Gronchi, Ann Surg 2016, about 1000 patients) showed that "
+        },
+        {
+          "text": "the subtype, not the site, sets the pattern of failure",
+          "bold": true
+        },
+        {
+          "text": ". Liposarcoma fails mainly "
+        },
+        {
+          "text": "in the abdomen",
+          "bold": true
+        },
+        {
+          "text": ", and a low-grade one can keep coming back for decades; leiomyosarcoma fails mainly "
+        },
+        {
+          "text": "at a distance",
+          "bold": true
+        },
+        {
+          "text": ". This is why, unlike limb sarcoma where most first relapses are distant, about "
+        },
+        {
+          "text": "half of all RPS patients relapse locally",
+          "bold": true
+        },
+        {
+          "text": " within 5 years after surgery alone, and local relapse is the commonest way patients die of it. It is also why any local therapy (wider surgery, radiation) can only help the subtypes that fail locally."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-myxoid",
+      "content": [
+        {
+          "text": "Two more rules. "
+        },
+        {
+          "text": "Myxoid liposarcoma",
+          "bold": true,
+          "concept": "ro-myxoid-liposarcoma"
+        },
+        {
+          "text": " almost never starts in the retroperitoneum",
+          "bold": true
+        },
+        {
+          "text": ": a myxoid liposarcoma found there is usually a metastasis from a limb primary, so look for one (see 'Soft tissue sarcoma: preoperative versus postoperative radiation, dose, hypofractionation and myxoid liposarcoma'). And "
+        },
+        {
+          "text": "well-differentiated and dedifferentiated liposarcoma are different diseases",
+          "bold": true
+        },
+        {
+          "text": " that share MDM2 amplification: the dedifferentiated one grows faster, spreads more and recurs sooner."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-stage",
+      "content": [
+        {
+          "text": "Staging uses the "
+        },
+        {
+          "text": "AJCC 8th edition retroperitoneum chapter",
+          "bold": true
+        },
+        {
+          "text": ": T by size at "
+        },
+        {
+          "text": "5, 10 and 15 cm",
+          "bold": true
+        },
+        {
+          "text": " (T1 up to 5 cm, T4 over 15 cm), "
+        },
+        {
+          "text": "FNCLCC",
+          "concept": "ro-fnclcc-grade"
+        },
+        {
+          "text": " grade, nodes and metastases. Two differences from the limb chapter are asked: there is "
+        },
+        {
+          "text": "no depth",
+          "bold": true
+        },
+        {
+          "text": " (every RPS is deep), and "
+        },
+        {
+          "text": "N1 is stage IIIB, not stage IV",
+          "bold": true
+        },
+        {
+          "text": ". Nodal spread is rare anyway. The stage predicts poorly, because it ignores subtype, multifocality and the completeness of resection, so teams prefer the "
+        },
+        {
+          "text": "Sarculator RPS nomogram",
+          "bold": true
+        },
+        {
+          "text": " (Gronchi, JCO 2013), which adds age, size, grade, histology, multifocality and resection status to estimate survival and recurrence. As of 2026 the AJCC 8th edition is still the current sarcoma staging (no version 9 sarcoma chapter yet)."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-rp1-mn",
+      "mnemonic": "LPS stays, LMS strays",
+      "expansion": [
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "iposarcoma "
+        },
+        {
+          "text": "stays",
+          "bold": true
+        },
+        {
+          "text": " in the abdomen and comes back there; "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "eiomyosarcoma "
+        },
+        {
+          "text": "strays",
+          "bold": true
+        },
+        {
+          "text": " to lung and liver. Local therapy helps the one that stays."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-pattern",
+      "questionId": "q-rp1-pattern"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-stage",
+      "questionId": "q-rp1-stage"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp1-surg",
+      "level": 1,
+      "text": "Surgery is the cure: margins and centres",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-resect",
+      "content": [
+        {
+          "text": "Complete surgical resection is the only curative treatment",
+          "bold": true
+        },
+        {
+          "text": " for localised RPS, and the first operation is the best chance: each re-operation is harder and less likely to clear. The first question is resectability. Disease is usually "
+        },
+        {
+          "text": "not resectable",
+          "bold": true
+        },
+        {
+          "text": " when it encases the "
+        },
+        {
+          "text": "superior mesenteric vessels or the root of the mesentery",
+          "bold": true
+        },
+        {
+          "text": ", invades the "
+        },
+        {
+          "text": "spinal canal",
+          "bold": true
+        },
+        {
+          "text": ", has "
+        },
+        {
+          "text": "peritoneal implants",
+          "bold": true
+        },
+        {
+          "text": " or distant spread. Even in good hands complete (R0 or R1) resection is achieved in only about half to two thirds of patients in older series. A Memorial Sloan Kettering series showed what is at stake: median survival was about "
+        },
+        {
+          "text": "103 months after complete gross resection against about 18 months after incomplete resection",
+          "bold": true
+        },
+        {
+          "text": ", which was no better than leaving the tumour alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-extended",
+      "content": [
+        {
+          "text": "Because the tumour has no true capsule and fat-predominant liposarcoma blends into normal fat, high-volume centres in Milan and Paris moved to "
+        },
+        {
+          "text": "frontline extended (compartmental) resection",
+          "bold": true
+        },
+        {
+          "text": ": the tumour is removed "
+        },
+        {
+          "text": "en bloc with adjacent organs even if they are not visibly invaded",
+          "bold": true
+        },
+        {
+          "text": ", usually the colon, kidney, psoas fascia and surrounding fat, while sparing structures whose loss is costly (liver, pancreatic head, duodenum, major vessels, femoral nerve, spine) unless they are directly invaded. Retrospective data link this to "
+        },
+        {
+          "text": "fewer local recurrences",
+          "bold": true
+        },
+        {
+          "text": " in low- and intermediate-grade tumours (Gronchi 2009 and 2012; Bonvalot 2009); there is no randomised proof, and morbidity is real, but TARPSWG endorses it. Microscopic margins are hard to read on huge specimens, so "
+        },
+        {
+          "text": "macroscopically complete resection",
+          "bold": true
+        },
+        {
+          "text": " is the practical goal, and an R1 margin carries more local relapse and, in registry data, worse survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-outcome",
+      "content": [
+        {
+          "text": "What the margin buys. After a complete resection of non-metastatic RPS, 5-year overall survival in the large single-centre series runs from about "
+        },
+        {
+          "text": "49 to 70%",
+          "bold": true
+        },
+        {
+          "text": ", far below limb sarcoma. In a National Cancer Database analysis (Stahl, Eur J Surg Oncol 2017) median survival was about "
+        },
+        {
+          "text": "92 months after R0 against 70 months after R1",
+          "bold": true
+        },
+        {
+          "text": ", and patients who had preoperative RT were more likely to have an R0 margin. Because AJCC stage misses subtype, the MD Anderson group proposed a "
+        },
+        {
+          "text": "histology-based system with three prognostic groups",
+          "bold": true
+        },
+        {
+          "text": " (Anaya, Ann Surg Oncol 2009) and Memorial Sloan Kettering built a "
+        },
+        {
+          "text": "liposarcoma-specific nomogram",
+          "bold": true
+        },
+        {
+          "text": " by subtype (Dalal, Ann Surg 2006); the Sarculator RPS nomogram is the tool most teams use now."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-centre",
+      "content": [
+        {
+          "text": "Volume matters.",
+          "bold": true
+        },
+        {
+          "text": " Treatment at high-volume sarcoma centres is linked to lower postoperative mortality, fewer relapses and "
+        },
+        {
+          "text": "better overall survival",
+          "bold": true
+        },
+        {
+          "text": " (French NetSarc and US National Cancer Database studies). Every RPS should be discussed "
+        },
+        {
+          "text": "before any surgery",
+          "bold": true
+        },
+        {
+          "text": " by a sarcoma multidisciplinary team with surgical, radiation and medical oncologists, a sarcoma pathologist and a radiologist. The commonest avoidable harm is an opportunistic 'lipoma' excision at a general hospital that leaves tumour behind and spills it."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rp1-india",
+      "content": [
+        {
+          "text": "In India most patients reach a sarcoma team late, with very large tumours, and many have had an attempted excision or open biopsy first. Tata Memorial Centre's evidence-based guidelines for bone and soft tissue sarcoma follow the TARPSWG and NCCN approach: "
+        },
+        {
+          "text": "core biopsy, review by a sarcoma pathologist, and en bloc resection at a high-volume centre",
+          "bold": true
+        },
+        {
+          "text": ", with radiation and chemotherapy selected by subtype. MDM2 FISH and expert sarcoma pathology are largely confined to tertiary centres (Tata Memorial, AIIMS and a few others), so sending the core or the block for review is worth the delay. Referral before the first operation, not after a failed one, is the single most useful step a district surgeon or radiation oncologist can take."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre evidence-based management guidelines: bone and soft tissue sarcoma",
+        "Trans-Atlantic RPS Working Group consensus, Ann Surg Oncol 2021"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-surg",
+      "questionId": "q-rp1-surg"
+    },
+    {
+      "type": "trap",
+      "id": "b-rp1-trap",
+      "title": "Where people go wrong: treating R2 as a reason to irradiate",
+      "content": [
+        {
+          "text": "After an incomplete (R2) resection, external beam to gross tumour in the abdomen cannot reach a curative dose without harming bowel. The first move is to ask whether an "
+        },
+        {
+          "text": "expert centre can re-resect",
+          "bold": true
+        },
+        {
+          "text": ". Radiation after surgery is a poor rescue for poor surgery."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rp1-strass",
+      "level": 1,
+      "text": "Preoperative radiation: STRASS and its liposarcoma signal",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-why",
+      "content": [
+        {
+          "text": "Why the question was hard. Radiation works for limb sarcoma, and in RPS local failure is common, so radiation seemed logical. But "
+        },
+        {
+          "text": "after surgery",
+          "bold": true
+        },
+        {
+          "text": " the bowel falls into the empty bed, the volume is huge and 50 to 60 Gy is not safe. "
+        },
+        {
+          "text": "Before surgery",
+          "bold": true
+        },
+        {
+          "text": " the tumour itself pushes bowel out of the way and gives a clear target, so the question moved there. The US randomised trial, "
+        },
+        {
+          "text": "ACOSOG Z9031",
+          "bold": true
+        },
+        {
+          "text": ", closed for poor accrual, leaving Europe to answer it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-oldev",
+      "content": [
+        {
+          "text": "The pre-STRASS evidence, in numbers worth knowing. "
+        },
+        {
+          "text": "Registry:",
+          "bold": true
+        },
+        {
+          "text": " the first NCDB study (Nussbaum, Lancet Oncol 2016) matched patients and found longer survival with "
+        },
+        {
+          "text": "preoperative RT (HR about 0.70)",
+          "bold": true
+        },
+        {
+          "text": " and with "
+        },
+        {
+          "text": "postoperative RT (HR about 0.78)",
+          "bold": true
+        },
+        {
+          "text": "; the second (Ma, JAMA Netw Open 2020) gave an HR of about "
+        },
+        {
+          "text": "0.88 for preoperative RT",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Postoperative series:",
+          "bold": true
+        },
+        {
+          "text": " in the French Sarcoma Group (Stoeckle, Cancer 2001) patients not irradiated after complete excision had about "
+        },
+        {
+          "text": "3 times the risk of local relapse",
+          "bold": true
+        },
+        {
+          "text": ", and in Toronto (Catton, IJROBP 1994) the time to local relapse rose from about "
+        },
+        {
+          "text": "30 to 103 months",
+          "bold": true
+        },
+        {
+          "text": " with RT; "
+        },
+        {
+          "text": "neither showed a survival gain",
+          "bold": true
+        },
+        {
+          "text": ". Registry and retrospective data cannot remove the bias of who was chosen for RT, which is why the randomised answer mattered."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-strass-design",
+      "content": [
+        {
+          "text": "STRASS",
+          "bold": true
+        },
+        {
+          "text": " (EORTC 62092, Bonvalot, Lancet Oncol 2020) was the first completed randomised trial. "
+        },
+        {
+          "text": "266 adults",
+          "bold": true
+        },
+        {
+          "text": " with primary, localised, resectable RPS were randomised to "
+        },
+        {
+          "text": "surgery alone",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "preoperative RT of 50.4 Gy in 28 fractions",
+          "bold": true
+        },
+        {
+          "text": " (3D conformal or IMRT) followed by surgery. Surgery aimed at a macroscopically complete en bloc resection. The primary endpoint was "
+        },
+        {
+          "text": "abdominal recurrence-free survival (ARFS)",
+          "bold": true
+        },
+        {
+          "text": ", in which an event was a local relapse, but also progression during RT that made the tumour unresectable, or an incomplete (R2) resection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-strass-result",
+      "content": [
+        {
+          "text": "Result: "
+        },
+        {
+          "text": "no difference in ARFS",
+          "bold": true
+        },
+        {
+          "text": " (median about 4.5 years with RT against 5.0 years without; HR 1.01, P = 0.95; at 3 years about 60% vs 59%) after a median follow-up of 43 months, and no difference in overall survival. Radiation added toxicity: "
+        },
+        {
+          "text": "serious adverse events were more common in the RT arm",
+          "bold": true
+        },
+        {
+          "text": ", with grade 3 to 4 "
+        },
+        {
+          "text": "lymphopenia",
+          "bold": true,
+          "concept": "ro-radiation-lymphopenia"
+        },
+        {
+          "text": " the most frequent event, though surgical complications were similar. Some patients had "
+        },
+        {
+          "text": "radiological growth during RT",
+          "bold": true
+        },
+        {
+          "text": " that counted as an event even when they were still resected; a sensitivity analysis that did not count such imaging-only growth moved the result towards RT, but not to significance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-lps",
+      "content": [
+        {
+          "text": "The signal that keeps the debate alive is in "
+        },
+        {
+          "text": "liposarcoma",
+          "bold": true
+        },
+        {
+          "text": " (about three quarters of the trial). In the exploratory liposarcoma subgroup, 3-year ARFS was about 65% with RT against 60% without (HR 0.83, not significant). The often-quoted "
+        },
+        {
+          "text": "10-point gain",
+          "bold": true
+        },
+        {
+          "text": " comes from a sensitivity analysis that did not count growth on imaging during RT when the tumour was still removed completely: about 76% against 65% (HR 0.62, confidence interval just crossing 1). Leiomyosarcoma and high-grade tumours showed no gain, because they fail distantly. The off-trial companion series "
+        },
+        {
+          "text": "STREXIT",
+          "bold": true
+        },
+        {
+          "text": " (Callegaro and colleagues, Ann Surg 2023), which matched patients treated outside the trial at STRASS centres and pooled them with the trial, found better ARFS with RT in pooled liposarcoma (HR about 0.61) and in "
+        },
+        {
+          "text": "well-differentiated plus grade 1 to 2 dedifferentiated liposarcoma",
+          "bold": true
+        },
+        {
+          "text": " (HR about 0.63), but not in grade 3 DDLPS or LMS, and no effect on overall survival. These are subgroup and non-randomised findings: they "
+        },
+        {
+          "text": "select patients for discussion; they do not prove benefit",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp1-strass-tab",
+      "caption": "STRASS at a glance (own summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "r-rp1-strass-tab-1",
+          "cells": [
+            [
+              {
+                "text": "Population",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "266 patients, primary resectable RPS, 2012 to 2017"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-2",
+          "cells": [
+            [
+              {
+                "text": "Arms",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Surgery alone vs 50.4 Gy in 28 fractions then surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-3",
+          "cells": [
+            [
+              {
+                "text": "Primary endpoint",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Abdominal recurrence-free survival: "
+              },
+              {
+                "text": "no difference",
+                "bold": true
+              },
+              {
+                "text": " (HR 1.01)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-4",
+          "cells": [
+            [
+              {
+                "text": "Overall survival",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No difference"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-5",
+          "cells": [
+            [
+              {
+                "text": "Toxicity",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More serious adverse events with RT; lymphopenia the commonest grade 3 to 4 event"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-6",
+          "cells": [
+            [
+              {
+                "text": "Liposarcoma subgroup",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3-year ARFS about 65% vs 60% (HR 0.83); about 76% vs 65% in a sensitivity analysis (exploratory)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-7",
+          "cells": [
+            [
+              {
+                "text": "Leiomyosarcoma, high grade",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No gain: these fail distantly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp1-strass-tab-8",
+          "cells": [
+            [
+              {
+                "text": "Practice message",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not for all comers",
+                "bold": true
+              },
+              {
+                "text": "; discuss for selected low- to intermediate-grade liposarcoma"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-practice",
+      "content": [
+        {
+          "text": "How guidelines read it now (newer than the 8e text). NCCN and the "
+        },
+        {
+          "text": "2021 TARPSWG consensus",
+          "bold": true
+        },
+        {
+          "text": " say preoperative RT is "
+        },
+        {
+          "text": "not standard for every patient",
+          "bold": true
+        },
+        {
+          "text": "; it may be considered, ideally within a trial or registry, for selected patients at high risk of local relapse, chiefly "
+        },
+        {
+          "text": "well-differentiated and grade 1 to 2 dedifferentiated liposarcoma",
+          "bold": true
+        },
+        {
+          "text": ", and not for leiomyosarcoma or high-grade DDLPS. "
+        },
+        {
+          "text": "Postoperative RT is discouraged",
+          "bold": true
+        },
+        {
+          "text": ": observe after surgery and keep preoperative RT for a local relapse. One exception named in the chapter is a site where a local relapse would itself be crippling (for example around the spine or a major nerve), where the team may still choose postoperative treatment. If RT is given, it should be "
+        },
+        {
+          "text": "IMRT with daily image guidance",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp1-pearl",
+      "content": [
+        {
+          "text": "STRASS was negative for all comers and positive only where local failure is the enemy.",
+          "bold": true
+        },
+        {
+          "text": " The question for each patient is 'liposarcoma of low or intermediate grade?' If not, radiation is unlikely to change the outcome."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-strass",
+      "questionId": "q-rp1-strass"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-lps",
+      "questionId": "q-rp1-lps"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp1-sys",
+      "level": 1,
+      "text": "Chemotherapy, STRASS 2, relapse and follow-up",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-chemo",
+      "content": [
+        {
+          "text": "Chemotherapy has no proven role after complete resection of RPS. In an early NCI randomised trial, adjuvant chemotherapy helped some limb patients, but patients with "
+        },
+        {
+          "text": "trunk and retroperitoneal",
+          "bold": true
+        },
+        {
+          "text": " tumours did no better (5-year survival about 40% in both arms), and the Sarcoma Meta-analysis Collaboration (Lancet 1997) agreed. Registry data even linked "
+        },
+        {
+          "text": "preoperative chemotherapy with worse survival",
+          "bold": true
+        },
+        {
+          "text": " (Ma 2020; HR about 1.5, likely confounded by selection). Chemotherapy is reasonable to "
+        },
+        {
+          "text": "shrink a borderline or unresectable tumour",
+          "bold": true
+        },
+        {
+          "text": " of a chemosensitive subtype, or for metastatic disease (anthracycline-based for most; trabectedin or eribulin for liposarcoma in later lines). Combined approaches were tested early: an MD Anderson phase 1 study (Pisters, JCO 2003) gave "
+        },
+        {
+          "text": "doxorubicin with preoperative RT (up to 50.4 Gy) and a 15 Gy ",
+          "bold": true
+        },
+        {
+          "text": "IORT",
+          "bold": true,
+          "concept": "ro-iort"
+        },
+        {
+          "text": " boost",
+          "bold": true
+        },
+        {
+          "text": ", and most patients who reached surgery had a macroscopically complete resection. The 8e text also lists "
+        },
+        {
+          "text": "olaratumab",
+          "bold": true
+        },
+        {
+          "text": " as a drug under test; that hope ended when the phase 3 ANNOUNCE trial (Tap, JAMA 2020) showed no survival gain with doxorubicin, and the drug was withdrawn."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-strass2",
+      "content": [
+        {
+          "text": "STRASS 2",
+          "bold": true
+        },
+        {
+          "text": " (EORTC 1809; NCT04031677; run in the US as ECOG-ACRIN EA7211) asks the next question for the subtypes that STRASS could not help. It takes resectable, untreated "
+        },
+        {
+          "text": "leiomyosarcoma of any grade over 5 cm",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "high-risk dedifferentiated liposarcoma",
+          "bold": true
+        },
+        {
+          "text": " (grade 3, or grade 2 with features of aggressive behaviour) and randomises them to "
+        },
+        {
+          "text": "surgery alone",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "three cycles of preoperative chemotherapy then surgery",
+          "bold": true
+        },
+        {
+          "text": ", with the regimen matched to subtype (doxorubicin with ifosfamide for DDLPS, doxorubicin with dacarbazine for LMS). The primary endpoint is disease-free survival. Note the logic: these subtypes fail "
+        },
+        {
+          "text": "distantly",
+          "bold": true
+        },
+        {
+          "text": ", so the trial tests a systemic treatment, not radiation. It was still recruiting in 2025 and has not reported; until it does, preoperative chemotherapy for resectable RPS is a "
+        },
+        {
+          "text": "trial question",
+          "bold": true
+        },
+        {
+          "text": ". (The 8e text describes the population loosely as high-risk LMS or LPS.)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-relapse",
+      "content": [
+        {
+          "text": "Local relapse",
+          "bold": true
+        },
+        {
+          "text": " is common, and evidence is thin. In TARPSWG data on about 400 relapsing patients (MacNeill, Cancer 2017), the median time to local relapse was about 2 years, about half were re-resected, and "
+        },
+        {
+          "text": "5-year survival after local relapse was about 29%: about 43% after re-resection against about 11% without",
+          "bold": true
+        },
+        {
+          "text": ". Choose re-resection for slow, localised relapses (a well-differentiated liposarcoma growing slowly can also be watched for a while), offer "
+        },
+        {
+          "text": "preoperative RT if none was given before",
+          "bold": true
+        },
+        {
+          "text": ", and consider IORT as a boost. Unresectable disease is palliated with systemic therapy, palliative surgery (high morbidity and mortality in MSKCC data) or radiation; "
+        },
+        {
+          "text": "carbon ion",
+          "bold": true,
+          "concept": "ro-carbon-ion-radiotherapy"
+        },
+        {
+          "text": " therapy",
+          "bold": true
+        },
+        {
+          "text": " in a Japanese series (Serizawa 2009) gave 5-year local control of about 69% for unresectable RPS."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp1-follow",
+      "content": [
+        {
+          "text": "Follow-up",
+          "bold": true
+        },
+        {
+          "text": ": clinical review with "
+        },
+        {
+          "text": "CT (or MRI) of the abdomen and pelvis plus chest imaging every 3 to 6 months for 2 to 3 years",
+          "bold": true
+        },
+        {
+          "text": ", every 6 months for the next 2 years, then yearly. Liposarcoma can relapse "
+        },
+        {
+          "text": "10 or more years",
+          "bold": true
+        },
+        {
+          "text": " later, so do not discharge early. Long-term survivors have more nerve symptoms than expected (in a cross-sectional study about three quarters reported some sensory loss in the legs) but generally good leg function and mild pain; renal function after en bloc nephrectomy is usually well preserved if the other kidney is healthy."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rp1-alg",
+      "title": "Deciding on radiation for primary RPS",
+      "nodes": [
+        {
+          "id": "n-res",
+          "text": "Resectable on expert review (no root-of-mesentery encasement, no spinal canal invasion, no peritoneal or distant spread)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Systemic therapy if chemosensitive, then re-assess; palliation or particle therapy for local control; trial."
+            },
+            {
+              "label": "Yes",
+              "to": "n-hist"
+            }
+          ]
+        },
+        {
+          "id": "n-hist",
+          "text": "Subtype and grade on core biopsy?",
+          "branches": [
+            {
+              "label": "WDLPS or grade 1-2 DDLPS",
+              "to": "n-feas"
+            },
+            {
+              "label": "Grade 3 DDLPS or LMS",
+              "outcome": "Surgery alone; offer STRASS 2-type trial of preoperative chemotherapy. RT not recommended."
+            },
+            {
+              "label": "Other subtypes",
+              "outcome": "Surgery; discuss RT case by case in the sarcoma MDT."
+            }
+          ]
+        },
+        {
+          "id": "n-feas",
+          "text": "Can 50 to 50.4 Gy be given within bowel, kidney and liver limits, and is there no need for urgent surgery?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Discuss preoperative RT 50.4 Gy in 28 (IMRT, daily IGRT), then surgery in about 4 to 8 weeks."
+            },
+            {
+              "label": "No",
+              "outcome": "Surgery alone; keep RT for a later local relapse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-strass2",
+      "questionId": "q-rp1-strass2"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp1-post",
+      "questionId": "q-rp1-post"
+    },
+    {
+      "type": "summary",
+      "id": "b-rp1-summary",
+      "points": [
+        {
+          "id": "p-rp1-summary-1",
+          "text": [
+            {
+              "text": "RPS is about 15% of soft tissue sarcoma; tumours are large at diagnosis and sit on bowel, kidney and liver."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-2",
+          "text": [
+            {
+              "text": "Core biopsy by a retroperitoneal route before treatment; no FNA, no open biopsy; check split renal function if nephrectomy is possible."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-3",
+          "text": [
+            {
+              "text": "A fatty retroperitoneal mass is liposarcoma until proved otherwise (MDM2 amplification)."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-4",
+          "text": [
+            {
+              "text": "Liposarcoma fails locally, leiomyosarcoma distantly; about half of patients relapse locally after surgery alone."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-5",
+          "text": [
+            {
+              "text": "AJCC 8th retroperitoneum: T at 5, 10, 15 cm; N1 is stage IIIB; the Sarculator nomogram predicts better."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-6",
+          "text": [
+            {
+              "text": "Complete en bloc (often extended) resection at a high-volume centre is the only cure; R2 means re-resection, not radiation."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-7",
+          "text": [
+            {
+              "text": "STRASS: 50.4 Gy in 28 before surgery did not improve ARFS overall (HR 1.01); a liposarcoma signal (exploratory), sharpened by STREXIT for WDLPS and grade 1-2 DDLPS."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-8",
+          "text": [
+            {
+              "text": "Postoperative RT is discouraged; preoperative RT only for selected WDLPS or grade 1-2 DDLPS."
+            }
+          ]
+        },
+        {
+          "id": "p-rp1-summary-9",
+          "text": [
+            {
+              "text": "STRASS 2 tests preoperative chemotherapy for high-risk DDLPS and LMS; results awaited."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rp1-biopsy",
+      "stem": [
+        {
+          "text": "A 55-year-old man has a 22 cm mostly fatty mass in the left retroperitoneum with a 5 cm enhancing solid nodule. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Laparoscopic excision of the mass as a presumed lipoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "CT-guided core biopsy of the solid nodule through a retroperitoneal route, with MDM2 testing"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Fine-needle aspiration of the fatty part"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Open incisional biopsy at laparotomy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The mass looks fatty, but a large retroperitoneal fatty mass is liposarcoma until proved otherwise, and shelling it out leaves tumour behind."
+            }
+          ],
+          "C": [
+            {
+              "text": "FNA is quick, but it gives too little tissue for grading and molecular tests, and sampling the fat would miss the dedifferentiated part."
+            }
+          ],
+          "D": [
+            {
+              "text": "An open biopsy gives plenty of tissue but contaminates the peritoneal cavity and makes the definitive operation harder."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Multiple "
+          },
+          {
+            "text": "core biopsies from the solid, enhancing nodule",
+            "bold": true
+          },
+          {
+            "text": ", taken through a "
+          },
+          {
+            "text": "retroperitoneal route",
+            "bold": true
+          },
+          {
+            "text": ", give the subtype and grade and allow "
+          },
+          {
+            "text": "MDM2 amplification",
+            "bold": true
+          },
+          {
+            "text": " testing. The nodule is the likely dedifferentiated part, which decides treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Core, retroperitoneal route, solid part."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: risks incomplete excision."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too little tissue."
+            }
+          ],
+          "D": [
+            {
+              "text": "Spills tumour."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Trans-Atlantic RPS Working Group. Management of primary retroperitoneal sarcoma in the adult: an updated consensus approach. Ann Surg Oncol 2021;28:7873-88"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "workup"
+      ],
+      "teaches": [
+        "b-rp1-biopsy",
+        "b-rp1-imaging"
+      ]
+    },
+    {
+      "id": "q-rp1-pattern",
+      "stem": [
+        {
+          "text": "After complete resection, which retroperitoneal sarcoma subtype is most likely to fail first at distant sites rather than in the abdomen?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Well-differentiated liposarcoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Grade 1 dedifferentiated liposarcoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Leiomyosarcoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Atypical lipomatous tumour pattern with no solid component"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Well-differentiated liposarcoma is the classic local recurrer; it almost never metastasises unless it dedifferentiates."
+            }
+          ],
+          "B": [
+            {
+              "text": "Low-grade DDLPS recurs mostly in the abdomen; distant spread rises only with grade 3."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is just well-differentiated liposarcoma by another name; it recurs locally."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Leiomyosarcoma",
+            "bold": true
+          },
+          {
+            "text": " spreads mainly by blood to "
+          },
+          {
+            "text": "lung and liver",
+            "bold": true
+          },
+          {
+            "text": ", so distant failure dominates (TARPSWG, Gronchi 2016). Liposarcomas fail mainly in the abdomen."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "LPS stays, LMS strays."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Local."
+            }
+          ],
+          "B": [
+            {
+              "text": "Mostly local."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Local."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gronchi A et al. Variability in patterns of recurrence after resection of primary retroperitoneal sarcoma: 1007 patients. Ann Surg 2016;263:1002-9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "biology"
+      ],
+      "teaches": [
+        "b-rp1-histtab",
+        "b-rp1-patterns"
+      ]
+    },
+    {
+      "id": "q-rp1-stage",
+      "stem": [
+        {
+          "text": "A patient has a 12 cm grade 3 retroperitoneal leiomyosarcoma with one pathologically involved regional node and no distant spread. What is the AJCC 8th edition stage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stage IIIA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stage IIIB"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stage IV"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stage II"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "IIIA fits a 5 to 10 cm high-grade tumour without nodes; this one is larger and node positive."
+            }
+          ],
+          "C": [
+            {
+              "text": "In the limb and trunk chapter N1 is stage IV, which is why this is a common slip; the retroperitoneum chapter puts N1 at IIIB."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stage II is a small (up to 5 cm) high-grade tumour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the "
+          },
+          {
+            "text": "AJCC 8th retroperitoneum chapter",
+            "bold": true
+          },
+          {
+            "text": ", any "
+          },
+          {
+            "text": "N1 M0",
+            "bold": true
+          },
+          {
+            "text": " disease is "
+          },
+          {
+            "text": "stage IIIB",
+            "bold": true
+          },
+          {
+            "text": ", as is a T3 or T4 high-grade tumour. N1 is stage IV only in the limb and trunk chapter."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Retroperitoneum N1 = IIIB; limb N1 = IV."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too low."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Limb rule, not retroperitoneum."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too low."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition: soft tissue sarcoma of the retroperitoneum"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-rp1-stage"
+      ]
+    },
+    {
+      "id": "q-rp1-surg",
+      "stem": [
+        {
+          "text": "Which statement about surgery for primary retroperitoneal sarcoma is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Incomplete (R2) resection gives survival similar to complete resection if postoperative RT follows"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Frontline extended resection removes adjacent uninvolved organs en bloc and is linked to fewer local recurrences in low- and intermediate-grade tumours"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The liver, duodenum and major vessels are routinely removed en bloc"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Treatment volume of the hospital does not affect survival"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It feels as if radiation could mop up, but survival after incomplete resection is no better than with no resection, and abdominal RT cannot reach a curative dose on gross disease."
+            }
+          ],
+          "C": [
+            {
+              "text": "Extended resection takes organs that are cheap to lose (colon, kidney, psoas fascia); costly ones are spared unless directly invaded."
+            }
+          ],
+          "D": [
+            {
+              "text": "Several national studies show lower mortality and better survival at high-volume centres."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Extended (compartmental) resection",
+            "bold": true
+          },
+          {
+            "text": " takes the tumour "
+          },
+          {
+            "text": "en bloc with adjacent organs",
+            "bold": true
+          },
+          {
+            "text": " such as colon and kidney, even when they are not visibly invaded, and is associated with "
+          },
+          {
+            "text": "better local control",
+            "bold": true
+          },
+          {
+            "text": " in low- to intermediate-grade disease (retrospective; endorsed by TARPSWG)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Take the cheap organs, spare the costly ones."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "R2 = poor survival."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Spared unless invaded."
+            }
+          ],
+          "D": [
+            {
+              "text": "Volume matters."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Trans-Atlantic RPS Working Group. Management of primary retroperitoneal sarcoma in the adult: an updated consensus approach. Ann Surg Oncol 2021;28:7873-88"
+          },
+          {
+            "source": "Gronchi A et al. Frontline extended surgery is associated with improved survival in retroperitoneal low- to intermediate-grade soft tissue sarcomas. Ann Oncol 2012;23:1067-73"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-rp1-resect",
+        "b-rp1-extended",
+        "b-rp1-centre"
+      ],
+      "concepts": [
+        "ro-retroperitoneal-sarcoma"
+      ]
+    },
+    {
+      "id": "q-rp1-strass",
+      "stem": [
+        {
+          "text": "In the EORTC STRASS trial, what was the result for the primary endpoint?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Preoperative RT improved abdominal recurrence-free survival in all patients"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Preoperative RT improved overall survival"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No difference in abdominal recurrence-free survival (HR about 1.0)"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The trial closed early for poor accrual"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Registry studies and the limb data led many to expect this, but the overall result was flat; the gain was only suggested in liposarcoma."
+            }
+          ],
+          "B": [
+            {
+              "text": "Overall survival did not differ either."
+            }
+          ],
+          "D": [
+            {
+              "text": "That was the US ACOSOG Z9031 trial, not STRASS, which completed accrual of 266 patients."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "STRASS randomised "
+          },
+          {
+            "text": "266 patients",
+            "bold": true
+          },
+          {
+            "text": " to "
+          },
+          {
+            "text": "50.4 Gy in 28 fractions then surgery",
+            "bold": true
+          },
+          {
+            "text": " or surgery alone; "
+          },
+          {
+            "text": "ARFS did not differ (HR 1.01)",
+            "bold": true
+          },
+          {
+            "text": " and neither did overall survival, while serious adverse events were more frequent with RT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "STRASS: 50.4 in 28, HR 1.01, no OS gain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Only in liposarcoma, exploratory."
+            }
+          ],
+          "B": [
+            {
+              "text": "No OS difference."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "That was ACOSOG Z9031."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bonvalot S et al. Preoperative radiotherapy plus surgery versus surgery alone for primary retroperitoneal sarcoma (EORTC-62092: STRASS). Lancet Oncol 2020;21:1366-77"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-rp1-strass-design",
+        "b-rp1-strass-result"
+      ]
+    },
+    {
+      "id": "q-rp1-lps",
+      "stem": [
+        {
+          "text": "A 62-year-old has a resectable 18 cm retroperitoneal tumour; core biopsy shows well-differentiated liposarcoma. Function is good and a 50.4 Gy plan meets bowel and kidney limits. How should preoperative RT be presented?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "As standard of care proven by STRASS for all RPS"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "As an option to discuss, ideally in a trial or registry, because STRASS and STREXIT suggest lower abdominal recurrence in low- to intermediate-grade liposarcoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "As contraindicated because STRASS was negative"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "As postoperative RT to 60 Gy instead, to avoid delaying surgery"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "STRASS was negative overall; the liposarcoma gain is exploratory and cannot be called proven."
+            }
+          ],
+          "C": [
+            {
+              "text": "A negative overall result does not erase a consistent subgroup signal where local failure dominates; guidelines allow selective use."
+            }
+          ],
+          "D": [
+            {
+              "text": "Postoperative RT in the abdomen means a larger volume with bowel in the bed, and guidelines discourage it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Well-differentiated and grade 1 to 2 dedifferentiated liposarcoma fail "
+          },
+          {
+            "text": "locally",
+            "bold": true
+          },
+          {
+            "text": ", and both the "
+          },
+          {
+            "text": "STRASS liposarcoma subgroup",
+            "bold": true
+          },
+          {
+            "text": " and the "
+          },
+          {
+            "text": "STREXIT",
+            "bold": true
+          },
+          {
+            "text": " pooled analysis (HR about 0.63 for ARFS in this group) suggest better abdominal control. NCCN and TARPSWG 2021 allow "
+          },
+          {
+            "text": "preoperative RT for selected patients",
+            "bold": true
+          },
+          {
+            "text": ", preferably in a trial or registry."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low-grade LPS: discuss preop RT. LMS, G3: do not."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too absolute."
+            }
+          ],
+          "D": [
+            {
+              "text": "Postop discouraged."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bonvalot S et al. Preoperative radiotherapy plus surgery versus surgery alone for primary retroperitoneal sarcoma (EORTC-62092: STRASS). Lancet Oncol 2020;21:1366-77"
+          },
+          {
+            "source": "Callegaro D et al. Preoperative radiotherapy in patients with primary retroperitoneal sarcoma: EORTC-62092 trial (STRASS) versus off-trial (STREXIT) results. Ann Surg 2023;278:127-34"
+          },
+          {
+            "source": "Trans-Atlantic RPS Working Group. Management of primary retroperitoneal sarcoma in the adult: an updated consensus approach. Ann Surg Oncol 2021;28:7873-88"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "decision"
+      ],
+      "teaches": [
+        "b-rp1-lps",
+        "b-rp1-practice"
+      ]
+    },
+    {
+      "id": "q-rp1-strass2",
+      "stem": [
+        {
+          "text": "What does the STRASS 2 trial test?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Preoperative RT with a high-risk margin boost against standard preoperative RT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Preoperative chemotherapy then surgery against surgery alone in high-risk dedifferentiated liposarcoma and leiomyosarcoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Postoperative chemotherapy in well-differentiated liposarcoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Carbon ion RT against surgery for resectable RPS"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The high-risk margin boost is an experimental idea in single-centre studies, not the STRASS 2 question."
+            }
+          ],
+          "C": [
+            {
+              "text": "Well-differentiated liposarcoma is chemoresistant and rarely metastasises; it is the subtype least likely to gain from chemotherapy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Carbon ions have only been reported for unresectable disease in small series."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "STRASS 2 (EORTC 1809)",
+            "bold": true
+          },
+          {
+            "text": " randomises patients with resectable "
+          },
+          {
+            "text": "high-risk DDLPS and LMS",
+            "bold": true
+          },
+          {
+            "text": ", the subtypes that fail distantly and gained nothing from RT in STRASS, to "
+          },
+          {
+            "text": "three cycles of subtype-matched preoperative chemotherapy",
+            "bold": true
+          },
+          {
+            "text": " then surgery, or surgery alone."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "STRASS 1: RT for the local failers. STRASS 2: chemo for the distant failers."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not this trial."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong subtype and timing."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not this trial."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ClinicalTrials.gov NCT04031677 (EORTC 1809, STRASS 2)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-rp1-strass2"
+      ]
+    },
+    {
+      "id": "q-rp1-post",
+      "stem": [
+        {
+          "text": "A 50-year-old had an R0 resection at an expert centre of a 15 cm grade 2 dedifferentiated liposarcoma with en bloc left nephrectomy and colectomy. No preoperative RT was given. What is the usual recommendation now?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Postoperative RT 50 Gy to the tumour bed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Adjuvant doxorubicin and ifosfamide"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Observation with CT every 3 to 6 months, keeping preoperative RT for a local relapse"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Whole-abdominal RT"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Local relapse is the risk, so RT feels logical, but after resection bowel fills the bed, there are no agreed volumes, and guidelines discourage it."
+            }
+          ],
+          "B": [
+            {
+              "text": "Adjuvant chemotherapy has not improved survival in RPS and is not standard after complete resection."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-abdominal RT has no role in RPS and would be highly toxic."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After complete resection, NCCN and TARPSWG advise "
+          },
+          {
+            "text": "observation",
+            "bold": true
+          },
+          {
+            "text": ", with imaging every 3 to 6 months for 2 to 3 years, and keep "
+          },
+          {
+            "text": "preoperative RT for a local relapse",
+            "bold": true
+          },
+          {
+            "text": ", when the tumour again displaces bowel and gives a target."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After surgery: watch. At relapse: preop RT, then re-resect."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Discouraged."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not standard."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "No role."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Soft Tissue Sarcoma (current version), retroperitoneal/intra-abdominal section"
+          },
+          {
+            "source": "Trans-Atlantic RPS Working Group. Management of primary retroperitoneal sarcoma in the adult: an updated consensus approach. Ann Surg Oncol 2021;28:7873-88"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "decision"
+      ],
+      "teaches": [
+        "b-rp1-practice",
+        "b-rp1-follow"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rp1-space",
+      "front": [
+        {
+          "text": "Borders of the retroperitoneum?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Posterior parietal peritoneum in front, transversalis fascia behind, diaphragm to pelvic floor."
+        }
+      ],
+      "sourceBlockId": "b-rp1-space",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-share",
+      "front": [
+        {
+          "text": "What share of soft tissue sarcomas arise in the retroperitoneum?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 15%."
+        }
+      ],
+      "sourceBlockId": "b-rp1-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-biopsy",
+      "front": [
+        {
+          "text": "Preferred biopsy for a retroperitoneal mass?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Image-guided multiple core biopsy via a retroperitoneal route, from the solid enhancing part; no FNA or open biopsy."
+        }
+      ],
+      "sourceBlockId": "b-rp1-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-renal",
+      "front": [
+        {
+          "text": "What test before a possible en bloc nephrectomy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Split renal function by radioisotope renogram."
+        }
+      ],
+      "sourceBlockId": "b-rp1-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-mdm2",
+      "front": [
+        {
+          "text": "Molecular marker of well-differentiated and dedifferentiated liposarcoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "MDM2 (and CDK4) amplification, 12q13-15."
+        }
+      ],
+      "sourceBlockId": "b-rp1-histtab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-lms",
+      "front": [
+        {
+          "text": "Main failure pattern of retroperitoneal leiomyosarcoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Distant (lung, liver)."
+        }
+      ],
+      "sourceBlockId": "b-rp1-histtab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-local",
+      "front": [
+        {
+          "text": "About how many RPS patients relapse locally by 5 years after surgery alone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About half."
+        }
+      ],
+      "sourceBlockId": "b-rp1-patterns",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-myxoid",
+      "front": [
+        {
+          "text": "Myxoid liposarcoma in the retroperitoneum usually means?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A metastasis from a limb primary; look for it."
+        }
+      ],
+      "sourceBlockId": "b-rp1-myxoid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-n1",
+      "front": [
+        {
+          "text": "AJCC 8th: N1 retroperitoneal sarcoma is which stage?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stage IIIB (stage IV only in the limb and trunk chapter)."
+        }
+      ],
+      "sourceBlockId": "b-rp1-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-unres",
+      "front": [
+        {
+          "text": "Features that usually make RPS unresectable?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Encased SMA or root of mesentery, spinal canal invasion, peritoneal implants, distant spread."
+        }
+      ],
+      "sourceBlockId": "b-rp1-resect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-ext",
+      "front": [
+        {
+          "text": "What is frontline extended resection?"
+        }
+      ],
+      "back": [
+        {
+          "text": "En bloc removal of tumour with adjacent uninvolved organs (colon, kidney, psoas fascia, fat)."
+        }
+      ],
+      "sourceBlockId": "b-rp1-extended",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-strass",
+      "front": [
+        {
+          "text": "STRASS design?"
+        }
+      ],
+      "back": [
+        {
+          "text": "266 patients; surgery alone vs 50.4 Gy in 28 fractions then surgery; endpoint abdominal recurrence-free survival."
+        }
+      ],
+      "sourceBlockId": "b-rp1-strass-design",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-strassres",
+      "front": [
+        {
+          "text": "STRASS primary result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No difference in ARFS (HR 1.01) or overall survival."
+        }
+      ],
+      "sourceBlockId": "b-rp1-strass-result",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-lpssig",
+      "front": [
+        {
+          "text": "Which RPS subgroups may gain from preoperative RT (STRASS, STREXIT)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Well-differentiated and grade 1-2 dedifferentiated liposarcoma."
+        }
+      ],
+      "sourceBlockId": "b-rp1-lps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-postop",
+      "front": [
+        {
+          "text": "Postoperative RT after RPS resection?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Discouraged; observe and keep preoperative RT for local relapse."
+        }
+      ],
+      "sourceBlockId": "b-rp1-practice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-strass2",
+      "front": [
+        {
+          "text": "STRASS 2 question?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Preoperative chemotherapy (3 cycles, subtype-matched) then surgery vs surgery alone for high-risk DDLPS and LMS."
+        }
+      ],
+      "sourceBlockId": "b-rp1-strass2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-relapse",
+      "front": [
+        {
+          "text": "5-year survival after local relapse, re-resected vs not (TARPSWG)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 43% vs 11%."
+        }
+      ],
+      "sourceBlockId": "b-rp1-relapse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-fu",
+      "front": [
+        {
+          "text": "RPS follow-up imaging schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CT abdomen-pelvis plus chest every 3-6 months for 2-3 years, 6-monthly for 2 years, then yearly; long-term for liposarcoma."
+        }
+      ],
+      "sourceBlockId": "b-rp1-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-r0",
+      "front": [
+        {
+          "text": "NCDB median survival after R0 vs R1 resection of RPS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 92 vs 70 months (Stahl 2017); preoperative RT linked to more R0 margins."
+        }
+      ],
+      "sourceBlockId": "b-rp1-outcome",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp1-ncdb",
+      "front": [
+        {
+          "text": "Nussbaum NCDB 2016: survival HR with preoperative and postoperative RT for RPS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 0.70 (preoperative) and 0.78 (postoperative); registry data, selection bias."
+        }
+      ],
+      "sourceBlockId": "b-rp1-oldev",
+      "kind": "manual"
+    }
+  ]
+}

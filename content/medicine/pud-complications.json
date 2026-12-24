@@ -55,6 +55,38 @@
     "q-cx-gbs",
     "q-cx-zes"
   ],
+  "concepts": [
+    {
+      "slug": "glasgow-blatchford-score",
+      "name": "Glasgow-Blatchford score",
+      "definition": [
+        {
+          "text": "Upper GI bleed score (0 to 23) from urea, haemoglobin, systolic pressure, pulse, melaena, syncope, liver disease and heart failure. A score of 0 or 1 can go home with outpatient endoscopy."
+        }
+      ],
+      "block": "b-cx-gbs-pearl"
+    },
+    {
+      "slug": "gastric-outlet-obstruction",
+      "name": "Gastric outlet obstruction",
+      "definition": [
+        {
+          "text": "Vomiting of undigested food eaten hours before, without bile, with early satiety and weight loss. From ulcer scarring or cancer, so biopsy. Causes hypochloraemic, hypokalaemic alkalosis."
+        }
+      ],
+      "block": "b-cx-goo"
+    },
+    {
+      "slug": "stress-ulcer-prophylaxis",
+      "name": "Stress ulcer prophylaxis",
+      "definition": [
+        {
+          "text": "A PPI or H2 blocker for ICU patients with coagulopathy, shock or chronic liver disease; REVISE also supports it in ventilated patients. Stop it when the risk ends, at the latest at ICU discharge."
+        }
+      ],
+      "block": "b-cx-sup-who"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -230,7 +262,8 @@
           "text": [
             {
               "text": "Restrictive transfusion",
-              "bold": true
+              "bold": true,
+              "concept": "restrictive-transfusion-threshold"
             },
             {
               "text": ": at haemoglobin 7 g/dL or below, aiming for 7 to 9; with cardiovascular disease, at 8 or below, aiming for 10 or more (ESGE)"
@@ -241,7 +274,14 @@
           "id": "i-anticoag",
           "text": [
             {
-              "text": "Hold anticoagulants. Warfarin with unstable bleeding: prothrombin complex concentrate and vitamin K. DOACs: hold; specific reversal only if life-threatening"
+              "text": "Hold anticoagulants. Warfarin with unstable bleeding: "
+            },
+            {
+              "text": "prothrombin complex concentrate",
+              "concept": "prothrombin-complex-concentrate"
+            },
+            {
+              "text": " and vitamin K. DOACs: hold; specific reversal only if life-threatening"
             }
           ]
         },
@@ -921,8 +961,13 @@
           "text": "In Indian surgical series, perforated duodenal ulcer is the "
         },
         {
-          "text": "leading cause of secondary peritonitis",
+          "text": "leading cause of ",
           "bold": true
+        },
+        {
+          "text": "secondary peritonitis",
+          "bold": true,
+          "concept": "secondary-peritonitis"
         },
         {
           "text": ": 57% of 504 cases in one north Indian series, ahead of appendicitis, gastric and typhoid ileal perforation. The typical patient is a young man (mean age about 37; five men to every woman), and half reach hospital more than 24 hours after the pain began. Late presentation and older age predicted death; delay is the one we can change. Do not miss the diagnosis in an older patient on steroids, who may have few signs."
@@ -1016,8 +1061,13 @@
           "text": "Vomiting acid gives "
         },
         {
-          "text": "hypochloraemic, hypokalaemic metabolic alkalosis",
+          "text": "hypochloraemic, hypokalaemic ",
           "bold": true
+        },
+        {
+          "text": "metabolic alkalosis",
+          "bold": true,
+          "concept": "metabolic-alkalosis"
         },
         {
           "text": ". Volume loss drives aldosterone, so the kidney trades sodium for potassium and hydrogen, and the urine turns "
@@ -1064,7 +1114,11 @@
       "id": "b-cx-zes",
       "content": [
         {
-          "text": "Zollinger-Ellison syndrome is severe ulcer disease from a "
+          "text": "Zollinger-Ellison syndrome",
+          "concept": "gastrinoma"
+        },
+        {
+          "text": " is severe ulcer disease from a "
         },
         {
           "text": "gastrin-secreting neuroendocrine tumour",
@@ -1082,7 +1136,8 @@
         },
         {
           "text": "MEN1",
-          "bold": true
+          "bold": true,
+          "concept": "men1"
         },
         {
           "text": " (parathyroid, pituitary, pancreas). Many are malignant, spreading to lymph nodes and liver, and liver metastases set the prognosis."
@@ -1233,7 +1288,14 @@
           "bold": true
         },
         {
-          "text": " (often omeprazole 60 mg a day or more, divided) heals the ulcers and stops the diarrhoea in almost everyone, and is continued indefinitely. Then the tumour: a sporadic, localised gastrinoma is removed surgically. In MEN1, treat hyperparathyroidism first, which lowers gastrin, and operate on pancreatic tumours above about 2 cm. Metastatic disease is treated with somatostatin analogues, peptide receptor radionuclide therapy (lutetium-177 DOTATATE), everolimus or sunitinib."
+          "text": " (often omeprazole 60 mg a day or more, divided) heals the ulcers and stops the diarrhoea in almost everyone, and is continued indefinitely. Then the tumour: a sporadic, localised gastrinoma is removed surgically. In MEN1, treat hyperparathyroidism first, which lowers gastrin, and operate on pancreatic tumours above about 2 cm. Metastatic disease is treated with "
+        },
+        {
+          "text": "somatostatin analogues",
+          "concept": "somatostatin-analogues"
+        },
+        {
+          "text": ", peptide receptor radionuclide therapy (lutetium-177 DOTATATE), everolimus or sunitinib."
         }
       ]
     },
@@ -1363,7 +1425,14 @@
           "bold": true
         },
         {
-          "text": " trial (2024) randomised about 4,800 ventilated adults to pantoprazole 40 mg IV daily or placebo. Pantoprazole cut clinically important upper GI bleeding (about 1% against 3.5%) without changing 90-day mortality, and without the feared rise in ventilator-associated pneumonia or C. difficile infection. The SCCM/ASHP 2024 guideline suggests prophylaxis for critically ill adults with coagulopathy, shock or chronic liver disease, and suggests against it for low-risk patients who are fed enterally."
+          "text": " trial (2024) randomised about 4,800 ventilated adults to pantoprazole 40 mg IV daily or placebo. Pantoprazole cut clinically important upper GI bleeding (about 1% against 3.5%) without changing 90-day mortality, and without the feared rise in "
+        },
+        {
+          "text": "ventilator-associated pneumonia",
+          "concept": "ventilator-associated-pneumonia"
+        },
+        {
+          "text": " or C. difficile infection. The SCCM/ASHP 2024 guideline suggests prophylaxis for critically ill adults with coagulopathy, shock or chronic liver disease, and suggests against it for low-risk patients who are fed enterally."
         }
       ]
     },
@@ -1583,6 +1652,9 @@
       "teaches": [
         "b-cx-gbs",
         "b-cx-gbs-pearl"
+      ],
+      "concepts": [
+        "glasgow-blatchford-score"
       ]
     },
     {
@@ -2264,6 +2336,9 @@
       "teaches": [
         "b-cx-goo",
         "b-cx-goo-pearl"
+      ],
+      "concepts": [
+        "gastric-outlet-obstruction"
       ]
     },
     {
@@ -2603,6 +2678,9 @@
       ],
       "teaches": [
         "b-cx-sup-who"
+      ],
+      "concepts": [
+        "stress-ulcer-prophylaxis"
       ]
     }
   ],

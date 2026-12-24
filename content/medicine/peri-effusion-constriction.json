@@ -52,6 +52,48 @@
     "q-pet-echo",
     "q-pet-cp-cath"
   ],
+  "concepts": [
+    {
+      "slug": "cardiac-tamponade",
+      "name": "Cardiac tamponade",
+      "definition": [
+        {
+          "text": "Pericardial fluid under pressure that stops the heart filling. Beck's triad: hypotension, raised JVP, soft heart sounds; the lungs are clear. The triad is often incomplete when tamponade is slow."
+        }
+      ],
+      "block": "b-pet-beck"
+    },
+    {
+      "slug": "constrictive-pericarditis",
+      "name": "Constrictive pericarditis",
+      "definition": [
+        {
+          "text": "Stiff pericardium encasing the heart: right heart failure with a quiet heart. JVP with rapid x and y descents, Kussmaul's sign, a pericardial knock, and ascites out of proportion to leg oedema."
+        }
+      ],
+      "block": "b-pet-cp-signs"
+    },
+    {
+      "slug": "tuberculous-pericarditis",
+      "name": "Tuberculous pericarditis",
+      "definition": [
+        {
+          "text": "TB of the pericardium. Most diagnoses are probable: a lymphocytic exudate with ADA above about 40 U/L, or TB proved elsewhere. Fluid smear is almost always negative; Xpert and culture miss many."
+        }
+      ],
+      "block": "b-pet-tb-dx"
+    },
+    {
+      "slug": "pericardial-effusion",
+      "name": "Pericardial effusion",
+      "definition": [
+        {
+          "text": "Fluid in the pericardial sac. Echo is the test: small under 10 mm, moderate 10 to 20 mm, large over 20 mm in diastole. Tamponade is a clinical diagnosis; the patient's state decides urgency."
+        }
+      ],
+      "block": "b-pet-echo-size"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -140,7 +182,8 @@
         },
         {
           "text": "Pulsus paradoxus",
-          "bold": true
+          "bold": true,
+          "concept": "pulsus-paradoxus"
         },
         {
           "text": " is an inspiratory fall in systolic pressure of "
@@ -168,7 +211,25 @@
           "id": "r-other-causes",
           "cells": [
             "Pulsus without tamponade",
-            "Severe asthma and COPD, massive pulmonary embolism, RV infarction, hypovolaemic shock, constrictive pericarditis (in some, especially with effusion)"
+            [
+              {
+                "text": "Severe asthma and COPD, massive pulmonary embolism, "
+              },
+              {
+                "text": "RV infarction",
+                "concept": "right-ventricular-infarction"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "hypovolaemic shock",
+                "concept": "hypovolaemic-shock"
+              },
+              {
+                "text": ", constrictive pericarditis (in some, especially with effusion)"
+              }
+            ]
           ]
         },
         {
@@ -397,7 +458,14 @@
           "bold": true
         },
         {
-          "text": " is preferred for purulent pericarditis that needs thorough drainage, loculated or posterior collections, recurrent malignant effusions (a pericardial window) and bleeding from trauma or surgery. ESC suggests a triage score that weighs aetiology, clinical state and echo signs to time drainage when the patient is not in extremis."
+          "text": " is preferred for purulent "
+        },
+        {
+          "text": "pericarditis",
+          "concept": "acute-pericarditis"
+        },
+        {
+          "text": " that needs thorough drainage, loculated or posterior collections, recurrent malignant effusions (a pericardial window) and bleeding from trauma or surgery. ESC suggests a triage score that weighs aetiology, clinical state and echo signs to time drainage when the patient is not in extremis."
         }
       ]
     },
@@ -771,7 +839,8 @@
         },
         {
           "text": "Kussmaul's sign",
-          "bold": true
+          "bold": true,
+          "concept": "kussmaul-sign"
         },
         {
           "text": " (the JVP rises, instead of falling, on inspiration), a "
@@ -815,7 +884,15 @@
           "cells": [
             "Clues",
             "TB, cardiac surgery, radiation, pericarditis",
-            "Amyloidosis, sarcoidosis, haemochromatosis, endomyocardial fibrosis"
+            [
+              {
+                "text": "Amyloidosis, sarcoidosis, haemochromatosis, "
+              },
+              {
+                "text": "endomyocardial fibrosis",
+                "concept": "endomyocardial-fibrosis"
+              }
+            ]
           ]
         },
         {
@@ -961,7 +1038,14 @@
           "bold": true
         },
         {
-          "text": ": removal of as much of the pericardium as possible. It is major surgery with a real operative mortality, highest in radiation-induced disease and in advanced heart failure, so it is better done "
+          "text": ": removal of as much of the pericardium as possible. It is major surgery with a real operative mortality, highest in radiation-induced disease and in "
+        },
+        {
+          "text": "advanced heart failure",
+          "concept": "advanced-heart-failure-referral"
+        },
+        {
+          "text": ", so it is better done "
         },
         {
           "text": "before",
@@ -1076,7 +1160,14 @@
           "bold": true
         },
         {
-          "text": " (NTEP: 2 months HRZE, then 4 months HRE), longer if the patient is not responding, and drain a large or tamponading effusion. "
+          "text": " (NTEP: 2 months "
+        },
+        {
+          "text": "HRZE",
+          "concept": "standard-tb-regimen"
+        },
+        {
+          "text": ", then 4 months HRE), longer if the patient is not responding, and drain a large or tamponading effusion. "
         },
         {
           "text": "Adjunctive corticosteroids",
@@ -1313,6 +1404,9 @@
       "teaches": [
         "b-pet-beck",
         "b-pet-pressure"
+      ],
+      "concepts": [
+        "cardiac-tamponade"
       ]
     },
     {
@@ -1536,6 +1630,9 @@
       "teaches": [
         "b-pet-cp-signs",
         "b-pet-cp-what"
+      ],
+      "concepts": [
+        "constrictive-pericarditis"
       ]
     },
     {
@@ -1707,6 +1804,9 @@
       "teaches": [
         "b-pet-fluid",
         "b-pet-tb-dx"
+      ],
+      "concepts": [
+        "tuberculous-pericarditis"
       ]
     },
     {

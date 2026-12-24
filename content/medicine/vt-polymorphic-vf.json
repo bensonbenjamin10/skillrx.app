@@ -54,6 +54,58 @@
     "q-vtp-mg",
     "q-vtp-lqt1"
   ],
+  "concepts": [
+    {
+      "slug": "torsades-de-pointes",
+      "name": "Torsades de pointes",
+      "definition": [
+        {
+          "text": "Polymorphic VT with a long QT. Give magnesium sulphate 2 g IV even if the level is normal, stop QT drugs, raise potassium to 4.5 to 5 mmol/L. Defibrillate if sustained. Avoid amiodarone."
+        }
+      ],
+      "block": "b-vtp-acute"
+    },
+    {
+      "slug": "long-qt-syndrome",
+      "name": "Congenital long QT syndrome",
+      "definition": [
+        {
+          "text": "Inherited QTc of 480 ms or more on repeated ECGs, a high Schwartz score or a pathogenic variant. All take nadolol or propranolol and avoid QT-prolonging drugs; ICD after a cardiac arrest."
+        }
+      ],
+      "block": "b-vtp-lqts"
+    },
+    {
+      "slug": "brugada-syndrome",
+      "name": "Brugada syndrome",
+      "definition": [
+        {
+          "text": "Sodium-channel disease with coved ST elevation of 2 mm or more and a negative T wave in V1 or V2. Events come at rest, at night and with fever. ICD after a cardiac arrest; treat every fever promptly."
+        }
+      ],
+      "block": "b-vtp-brugada"
+    },
+    {
+      "slug": "cpvt",
+      "name": "Catecholaminergic polymorphic VT (CPVT)",
+      "definition": [
+        {
+          "text": "Exercise or emotion brings syncope or sudden death in a child or young adult with a normal resting ECG. The exercise test shows it; nadolol for all, with flecainide if events continue."
+        }
+      ],
+      "block": "b-vtp-cpvt"
+    },
+    {
+      "slug": "electrical-storm",
+      "name": "Electrical storm",
+      "definition": [
+        {
+          "text": "Three or more sustained VT or VF episodes in 24 hours, at least 5 minutes apart, each needing treatment to stop. Sedate, give a beta-blocker (often propranolol) and amiodarone, correct K and Mg."
+        }
+      ],
+      "block": "b-vtp-storm"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,7 +123,14 @@
           "bold": true
         },
         {
-          "text": " is a ventricular tachycardia whose QRS shape "
+          "text": " is a "
+        },
+        {
+          "text": "ventricular tachycardia",
+          "concept": "ventricular-tachycardia"
+        },
+        {
+          "text": " whose QRS shape "
         },
         {
           "text": "changes from beat to beat",
@@ -88,7 +147,16 @@
           "text": ", a chaotic rhythm with no QRS complexes and no output. The single most useful question is: "
         },
         {
-          "text": "what is the QT interval in sinus rhythm, before the run?",
+          "text": "what is the ",
+          "bold": true
+        },
+        {
+          "text": "QT interval",
+          "bold": true,
+          "concept": "corrected-qt"
+        },
+        {
+          "text": " in sinus rhythm, before the run?",
           "bold": true
         },
         {
@@ -298,7 +366,15 @@
           "id": "r-gi",
           "cells": [
             "Antiemetics and others",
-            "Ondansetron, domperidone, methadone"
+            [
+              {
+                "text": "Ondansetron, domperidone, "
+              },
+              {
+                "text": "methadone",
+                "concept": "methadone"
+              }
+            ]
           ]
         }
       ]
@@ -387,7 +463,14 @@
           "bold": true
         },
         {
-          "text": " is common in rheumatology clinics. Drug-resistant TB regimens under the "
+          "text": " is common in rheumatology clinics. "
+        },
+        {
+          "text": "Drug-resistant TB",
+          "concept": "drug-resistant-tb"
+        },
+        {
+          "text": " regimens under the "
         },
         {
           "text": "National TB Elimination Programme",
@@ -408,7 +491,14 @@
           "bold": true
         },
         {
-          "text": " during treatment, with correction of potassium and magnesium and a pause of the culprit drugs if the QTc passes 500 ms. Organophosphate poisoning, common in rural India, also prolongs the QT and can cause torsades days after admission."
+          "text": " during treatment, with correction of potassium and magnesium and a pause of the culprit drugs if the QTc passes 500 ms. "
+        },
+        {
+          "text": "Organophosphate poisoning",
+          "concept": "organophosphate-poisoning"
+        },
+        {
+          "text": ", common in rural India, also prolongs the QT and can cause torsades days after admission."
         }
       ],
       "sources": [
@@ -699,7 +789,14 @@
           "bold": true
         },
         {
-          "text": " is recommended after a cardiac arrest, and considered for syncope or VT despite beta-blockers. "
+          "text": " is recommended after a "
+        },
+        {
+          "text": "cardiac arrest",
+          "concept": "cardiac-arrest"
+        },
+        {
+          "text": ", and considered for syncope or VT despite beta-blockers. "
         },
         {
           "text": "Left cardiac sympathetic denervation",
@@ -909,7 +1006,14 @@
           "bold": true
         },
         {
-          "text": ": high-quality CPR at 30:2 until the defibrillator arrives, "
+          "text": ": high-quality "
+        },
+        {
+          "text": "CPR",
+          "concept": "cardiopulmonary-resuscitation"
+        },
+        {
+          "text": " at 30:2 until the defibrillator arrives, "
         },
         {
           "text": "one shock",
@@ -1320,6 +1424,9 @@
       ],
       "teaches": [
         "b-vtp-acute"
+      ],
+      "concepts": [
+        "torsades-de-pointes"
       ]
     },
     {
@@ -1489,6 +1596,9 @@
       ],
       "teaches": [
         "b-vtp-brugada"
+      ],
+      "concepts": [
+        "brugada-syndrome"
       ]
     },
     {
@@ -1545,6 +1655,9 @@
       ],
       "teaches": [
         "b-vtp-cpvt"
+      ],
+      "concepts": [
+        "cpvt"
       ]
     },
     {
@@ -1654,6 +1767,9 @@
       ],
       "teaches": [
         "b-vtp-storm"
+      ],
+      "concepts": [
+        "electrical-storm"
       ]
     },
     {

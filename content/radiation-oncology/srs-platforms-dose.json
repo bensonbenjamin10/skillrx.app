@@ -1,0 +1,2991 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "srs-platforms-dose",
+  "title": "Stereotactic radiosurgery of the CNS: radiobiology, platforms, plan quality, dose by size and normal-tissue risk",
+  "book": "perez-brady-8e",
+  "chapter": 16,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 37
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "SRS technique",
+   "Gamma Knife",
+   "CyberKnife",
+   "Linac radiosurgery",
+   "RTOG 90-05",
+   "Paddick conformity index",
+   "Gradient index",
+   "SRS dose by size",
+   "Frameless radiosurgery"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1347,
+   "to": 1398
+  },
+  "guidelines": [
+   "ASTRO brain metastases radiation guideline (Gondi, PRO 2022)",
+   "HyTEC brain, optic and tumour control reports (IJROBP 2021)",
+   "AAPM TG-42, TG-101, TG-135 and TG-178",
+   "IAEA TRS-483 (small-field dosimetry)",
+   "RTOG radiosurgery QA guidelines (Shaw 1993)",
+   "AERB radiotherapy safety code"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-sp-9005",
+  "q-sp-nerve"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-stereotactic-radiosurgery",
+   "name": "Stereotactic radiosurgery (SRS)",
+   "definition": [
+    {
+     "text": "A single session of radiation aimed to within about a millimetre using a fixed 3D coordinate system. The same treatment split into 2 to 5 sessions is best called fractionated SRS."
+    }
+   ],
+   "block": "b-sp-terms"
+  },
+  {
+   "slug": "ro-gamma-knife",
+   "name": "Gamma Knife",
+   "definition": [
+    {
+     "text": "Radiosurgery unit that focuses many cobalt-60 sources (192 in the Perfexion) on one point through 4, 8 or 16 mm collimators. The Icon adds cone-beam CT and a mask, allowing fractionation."
+    }
+   ],
+   "block": "b-sp-gk"
+  },
+  {
+   "slug": "ro-gradient-index",
+   "name": "Paddick conformity and gradient index",
+   "definition": [
+    {
+     "text": "Paddick conformity index: close to 1 is best; it penalises missed target and spill. Gradient index: 50% isodose volume divided by prescription isodose volume; under about 3 is the usual aim."
+    }
+   ],
+   "block": "b-sp-metrics"
+  },
+  {
+   "slug": "ro-rtog-90-05",
+   "name": "RTOG 90-05",
+   "definition": [
+    {
+     "text": "Phase I trial that set single-fraction SRS dose by size in previously irradiated brain: 24 Gy up to 20 mm, 18 Gy for 21 to 30 mm, 15 Gy for 31 to 40 mm. At 24 Gy the toxicity limit was not reached."
+    }
+   ],
+   "block": "b-sp-9005"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-sp-what",
+   "level": 1,
+   "text": "What makes treatment stereotactic",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-sp-terms",
+   "content": [
+    {
+     "text": "Stereotactic",
+     "bold": true
+    },
+    {
+     "text": " means the target is located in a fixed three-dimensional coordinate system, so the beam can be aimed at it to within about a millimetre. The words that follow describe how many sessions are used. "
+    },
+    {
+     "text": "Stereotactic radiosurgery (SRS)",
+     "bold": true
+    },
+    {
+     "text": " strictly means one session. The same precise, conformal treatment split into "
+    },
+    {
+     "text": "2 to 5 sessions",
+     "bold": true
+    },
+    {
+     "text": " is best called "
+    },
+    {
+     "text": "fractionated SRS (fSRS)",
+     "bold": true
+    },
+    {
+     "text": ", also written hypofractionated stereotactic radiotherapy. "
+    },
+    {
+     "text": "Stereotactic radiotherapy (SRT)",
+     "bold": true
+    },
+    {
+     "text": ", and in the body "
+    },
+    {
+     "text": "SBRT",
+     "bold": true
+    },
+    {
+     "text": " or "
+    },
+    {
+     "text": "SABR",
+     "bold": true
+    },
+    {
+     "text": ", usually means 6 or more fractions with non-invasive immobilisation, though the labels are used loosely for 2 to 5 fractions too. Strictly, any plan built from beams that each treat only part of the target is intensity-modulated, so a multi-shot SRS plan qualifies; in everyday use 'stereotactic IMRT' means a plan shaped with a multileaf collimator, and SRS means cones, shots or small fields."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-sp-require",
+   "caption": "Five conditions for safe stereotactic irradiation, and what goes wrong without them",
+   "rowHeaders": true,
+   "columns": [
+    "Condition",
+    "Why it matters",
+    "What happens if it is missing"
+   ],
+   "rows": [
+    {
+     "id": "r-sp-req1",
+     "cells": [
+      [
+       {
+        "text": "Small target",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Tolerance of brain falls steeply as the high-dose volume grows"
+       }
+      ],
+      [
+       {
+        "text": "A large lesion forces a lower dose, and control falls"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-req2",
+     "cells": [
+      [
+       {
+        "text": "Sharp edge on imaging",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "No margin is needed for uncertainty about where tumour ends"
+       }
+      ],
+      [
+       {
+        "text": "Infiltrative disease (most gliomas) is under-covered at the edge"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-req3",
+     "cells": [
+      [
+       {
+        "text": "Accurate delivery",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Removes the 5 to 20 mm set-up margin of conventional RT"
+       }
+      ],
+      [
+       {
+        "text": "Set-up error either misses tumour or irradiates more brain"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-req4",
+     "cells": [
+      [
+       {
+        "text": "Conformal dose",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "The high-dose shape matches the target"
+       }
+      ],
+      [
+       {
+        "text": "Excess normal brain in the prescription volume raises necrosis risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-req5",
+     "cells": [
+      [
+       {
+        "text": "Critical structures outside the target",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Optic apparatus, brainstem and cochlea can be held under their limits"
+       }
+      ],
+      [
+       {
+        "text": "A nerve inside or touching the target limits dose; fractionate instead"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-radiobio",
+   "content": [
+    {
+     "text": "For decades the rule was that "
+    },
+    {
+     "text": "fractionation always spares normal tissue more than tumour",
+     "bold": true
+    },
+    {
+     "text": ". That rule came from fast-growing malignant tumours and cell culture. Radiosurgery tested it in the clinic and showed that "
+    },
+    {
+     "text": "slow-growing benign tumours",
+     "bold": true
+    },
+    {
+     "text": " (schwannoma, meningioma, adenoma) and "
+    },
+    {
+     "text": "AVMs",
+     "bold": true,
+     "concept": "ro-arteriovenous-malformation"
+    },
+    {
+     "text": " are controlled by single doses of 12 to 25 Gy with little harm, because their cells behave like late-responding tissue with a "
+    },
+    {
+     "text": "low alpha/beta ratio",
+     "bold": true
+    },
+    {
+     "text": ": splitting the dose spares them almost as much as it spares brain. Above roughly "
+    },
+    {
+     "text": "8 to 10 Gy per fraction",
+     "bold": true
+    },
+    {
+     "text": " other mechanisms join simple DNA killing: laboratory work points to "
+    },
+    {
+     "text": "endothelial cell injury",
+     "bold": true
+    },
+    {
+     "text": " in tumour vessels (apoptosis through the ceramide pathway), and pathology of treated tumours and AVMs shows a vascular response with vessel-wall thickening and closure. Large single doses also release tumour antigens and can "
+    },
+    {
+     "text": "prime an immune response",
+     "bold": true
+    },
+    {
+     "text": ", which is one reason SRS is combined with checkpoint inhibitors."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-sp-lq-trap",
+   "title": "Where people go wrong: trusting the LQ model at radiosurgery doses",
+   "content": [
+    {
+     "text": "The linear-quadratic model was fitted to doses of about 1 to 8 Gy per fraction. Above that, it probably "
+    },
+    {
+     "text": "overestimates the cell kill of a single large fraction",
+     "bold": true
+    },
+    {
+     "text": ", and it ignores vascular and immune effects. BED and EQD2 numbers for SRS are useful for "
+    },
+    {
+     "text": "comparing schedules of the same kind",
+     "bold": true
+    },
+    {
+     "text": ", not as exact equivalents to 2 Gy fractions. Clinical dose-response data (RTOG 90-05, HyTEC) decide SRS doses, not LQ conversions."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-sp-benign-pearl",
+   "content": [
+    {
+     "text": "Fractionation helps when a sensitive normal structure lies inside or against the target",
+     "bold": true
+    },
+    {
+     "text": ", not because the tumour needs it. For a "
+    },
+    {
+     "text": "vestibular schwannoma",
+     "concept": "ro-vestibular-schwannoma"
+    },
+    {
+     "text": " wrapped around the cochlear nerve, or an adenoma touching the chiasm, splitting the dose lets the nerve repair between fractions while the low alpha/beta tumour is controlled as well as with one session."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-benign",
+   "questionId": "q-sp-benign"
+  },
+  {
+   "type": "heading",
+   "id": "h-sp-platforms",
+   "level": 1,
+   "text": "Platforms, immobilisation and judging a plan",
+   "minutes": 11
+  },
+  {
+   "type": "text",
+   "id": "b-sp-gk",
+   "content": [
+    {
+     "text": "Gamma Knife.",
+     "bold": true
+    },
+    {
+     "text": " Lars Leksell built the first unit in 1967, after earlier stereotactic work with orthovoltage X-rays and protons. It focuses many "
+    },
+    {
+     "text": "cobalt-60 sources",
+     "bold": true
+    },
+    {
+     "text": " (201 in the classic models) on one point to make small, almost spherical dose clouds with a very steep edge. The models moved from the "
+    },
+    {
+     "text": "U",
+     "bold": true
+    },
+    {
+     "text": " (hemispherical source array, awkward to reload) to the "
+    },
+    {
+     "text": "B",
+     "bold": true
+    },
+    {
+     "text": " (sources in a ring, easier reloading), the "
+    },
+    {
+     "text": "C",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "4C",
+     "bold": true
+    },
+    {
+     "text": " (robotic positioning of the head to the planned coordinates), the "
+    },
+    {
+     "text": "Perfexion",
+     "bold": true
+    },
+    {
+     "text": " (2006; larger aperture, 192 sources in "
+    },
+    {
+     "text": "8 sectors",
+     "bold": true
+    },
+    {
+     "text": ", each able to open to a "
+    },
+    {
+     "text": "4, 8 or 16 mm",
+     "bold": true
+    },
+    {
+     "text": " collimator or be blocked, reaching every intracranial target and the upper cervical spine) and the "
+    },
+    {
+     "text": "Icon",
+     "bold": true
+    },
+    {
+     "text": " (adds "
+    },
+    {
+     "text": "cone-beam CT",
+     "bold": true
+    },
+    {
+     "text": ", a thermoplastic mask and infrared tracking of a nose marker, which allows "
+    },
+    {
+     "text": "fractionated Gamma Knife",
+     "bold": true
+    },
+    {
+     "text": " treatment). Co-60 decays with a "
+    },
+    {
+     "text": "half-life of about 5.3 years",
+     "bold": true
+    },
+    {
+     "text": ", so treatment times lengthen until the sources are replaced."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-sp-platforms",
+   "caption": "SRS platforms compared",
+   "rowHeaders": true,
+   "columns": [
+    "Platform",
+    "How the dose is shaped",
+    "Positioning and image guidance",
+    "Best use",
+    "Limits"
+   ],
+   "rows": [
+    {
+     "id": "r-sp-pl-gk",
+     "cells": [
+      [
+       {
+        "text": "Gamma Knife",
+        "bold": true
+       },
+       {
+        "text": " (Perfexion, Icon)"
+       }
+      ],
+      [
+       {
+        "text": "Many fixed Co-60 beams; sector collimators 4, 8, 16 mm; many isocentres ('shots')"
+       }
+      ],
+      [
+       {
+        "text": "Frame (sub-millimetre) or, on Icon, mask with cone-beam CT and infrared motion tracking"
+       }
+      ],
+      [
+       {
+        "text": "Small targets, many metastases, "
+       },
+       {
+        "text": "trigeminal neuralgia",
+        "concept": "ro-trigeminal-neuralgia"
+       },
+       {
+        "text": ", functional targets"
+       }
+      ],
+      [
+       {
+        "text": "Head and upper neck only; long treatments with many shots; source decay"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-pl-rgs",
+     "cells": [
+      [
+       {
+        "text": "Rotating gamma system",
+        "bold": true
+       },
+       {
+        "text": " (China)"
+       }
+      ],
+      [
+       {
+        "text": "About 30 Co-60 sources on a rotating hemispherical shell"
+       }
+      ],
+      [
+       {
+        "text": "Frame"
+       }
+      ],
+      [
+       {
+        "text": "Same indications as Gamma Knife"
+       }
+      ],
+      [
+       {
+        "text": "Little published experience"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-pl-linac",
+     "cells": [
+      [
+       {
+        "text": "Linac",
+        "bold": true
+       },
+       {
+        "text": " with cones, micro-MLC, dynamic arcs or VMAT"
+       }
+      ],
+      [
+       {
+        "text": "Arcs with circular cones, or shaped and intensity-modulated fields; one isocentre can treat several metastases"
+       }
+      ],
+      [
+       {
+        "text": "Frame or mask; cone-beam CT, surface or kV X-ray monitoring; 6-axis couch"
+       }
+      ],
+      [
+       {
+        "text": "Any site, any size; brain and body on one machine"
+       }
+      ],
+      [
+       {
+        "text": "Accuracy depends on commissioning and QA; small-field dosimetry is demanding"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-pl-ck",
+     "cells": [
+      [
+       {
+        "text": "CyberKnife",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "6 MV linac on a robotic arm; many non-coplanar fixed beams; cones, iris or MLC"
+       }
+      ],
+      [
+       {
+        "text": "Frameless; paired orthogonal kV images repeated during treatment (often about every minute) with automatic beam correction"
+       }
+      ],
+      [
+       {
+        "text": "Frameless single or fractionated treatment, skull base and spine"
+       }
+      ],
+      [
+       {
+        "text": "Long treatment times; no exit-dose saving over other photons"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-pl-tomo",
+     "cells": [
+      [
+       {
+        "text": "TomoTherapy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Rotating fan beam with binary MLC while the couch moves (a CT-like design)"
+       }
+      ],
+      [
+       {
+        "text": "Megavoltage CT before treatment"
+       }
+      ],
+      [
+       {
+        "text": "Large or multiple targets, craniospinal and whole-brain work"
+       }
+      ],
+      [
+       {
+        "text": "Less steep fall-off than dedicated SRS units for tiny targets"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-pl-proton",
+     "cells": [
+      [
+       {
+        "text": "Protons",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Spread-out Bragg peak",
+        "concept": "ro-spread-out-bragg-peak"
+       },
+       {
+        "text": "; no exit dose"
+       }
+      ],
+      [
+       {
+        "text": "Frame or mask with image guidance"
+       }
+      ],
+      [
+       {
+        "text": "Larger irregular benign skull-base targets, children"
+       }
+      ],
+      [
+       {
+        "text": "Few centres, cost; penumbra not sharper than photons at very small sizes; range uncertainty"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-sp-plan-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "2b23308d5b9b1d1a82aa342055e9fdf6bb49e1797e29b85525cf2085c37e578d",
+    "width": 753,
+    "height": 467
+   },
+   "alt": "Six CT images of the head in two rows, axial above and sagittal below, each showing the same small target near one internal auditory canal surrounded by tight coloured isodose lines from 105% down to 10%. In the left column the low isodose lines spread into a long thin tail; in the middle and right columns they stay compact around the target.",
+   "caption": "Three single-fraction plans for the same vestibular schwannoma: a robotic linac plan (left) and two non-coplanar linac arc plans (middle and right). All conform the high dose tightly; they differ in how far the low-dose spill (the 10 to 20% lines) spreads into brain, which is what the gradient index measures.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Axial and sagittal isodose distributions for a vestibular schwannoma planned on three SRS platforms (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13114464/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cancers (Basel) 2026;18(8):1207, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-sp-frame",
+   "content": [
+    {
+     "text": "Frame or mask.",
+     "bold": true
+    },
+    {
+     "text": " An invasive head frame fixed to the skull gives the smallest error (well under 1 mm), needs no PTV margin and also serves as the MRI reference, so no MRI-to-CT fusion error is added. Its costs are discomfort, same-day planning and the impossibility of fractionation. A "
+    },
+    {
+     "text": "thermoplastic mask with image guidance",
+     "bold": true
+    },
+    {
+     "text": " allows fractionation and planning days ahead, but the head can move inside it. On a mask-based Gamma Knife, motion beyond about "
+    },
+    {
+     "text": "1 to 1.5 mm",
+     "bold": true
+    },
+    {
+     "text": " that forces a repeat cone-beam CT is commoner in sessions over "
+    },
+    {
+     "text": "about 30 minutes",
+     "bold": true
+    },
+    {
+     "text": " and in patients who doze off; long treatments, children and sedated patients are easier with a frame. Typical "
+    },
+    {
+     "text": "PTV margins are 0 mm with a frame and 1 to 2 mm with a mask",
+     "bold": true
+    },
+    {
+     "text": ". A small randomised trial (Kirkpatrick, IJROBP 2015; 49 patients, 80 metastases, 1 mm against 3 mm) found that a "
+    },
+    {
+     "text": "3 mm margin did not improve local control over 1 mm",
+     "bold": true
+    },
+    {
+     "text": ", while 5 of the 6 biopsy-proven radionecroses were in the 3 mm arm (a trend, P = 0.10), so margins should be no larger than the measured set-up error requires."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-sp-metrics",
+   "caption": "How an SRS plan is judged",
+   "rowHeaders": true,
+   "columns": [
+    "Measure",
+    "How it is calculated",
+    "What a good plan shows"
+   ],
+   "rows": [
+    {
+     "id": "r-sp-m-rtog",
+     "cells": [
+      [
+       {
+        "text": "RTOG conformity index",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Prescription isodose volume (PIV) divided by target volume (TV)"
+       }
+      ],
+      [
+       {
+        "text": "1 to 2 (RTOG radiosurgery QA guideline); it ignores whether the PIV actually sits on the target"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-m-paddick",
+     "cells": [
+      [
+       {
+        "text": "Paddick conformity index",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "(Target volume inside the PIV)² divided by (TV × PIV)"
+       }
+      ],
+      [
+       {
+        "text": "Close to 1; penalises both missed target and spill into normal brain; above about 0.7 is good for metastases"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-m-gi",
+     "cells": [
+      [
+       {
+        "text": "Gradient index (Paddick)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Volume of the 50% prescription isodose divided by the PIV"
+       }
+      ],
+      [
+       {
+        "text": "As low as possible; under about 3 is commonly aimed for; drives V12 and necrosis risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-m-cov",
+     "cells": [
+      [
+       {
+        "text": "Coverage",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Fraction of the target receiving the prescription"
+       }
+      ],
+      [
+       {
+        "text": "Usually 95 to 99% or more; deliberate under-coverage only to protect an adjacent organ"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-m-hom",
+     "cells": [
+      [
+       {
+        "text": "Maximum dose / prescription dose",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dmax divided by prescription"
+       }
+      ],
+      [
+       {
+        "text": "2 or less in the RTOG guideline; hot centres are accepted in metastases"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-m-v12",
+     "cells": [
+      [
+       {
+        "text": "Brain V12 Gy",
+        "bold": true
+       },
+       {
+        "text": " (single fraction)"
+       }
+      ],
+      [
+       {
+        "text": "Volume of brain plus target receiving 12 Gy or more"
+       }
+      ],
+      [
+       {
+        "text": "Kept as low as possible (see the tolerance note)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-isodose",
+   "content": [
+    {
+     "text": "Why Gamma Knife plans are prescribed to about the 50% isodose and linac plans to about 70 to 90%.",
+     "bold": true
+    },
+    {
+     "text": " A Gamma Knife shot has its steepest dose gradient near the 50% line, so placing the target edge there gives the sharpest fall-off into brain, at the price of a centre that receives about twice the margin dose. Linac plans use flatter beams and prescribe higher on the profile. In a metastasis, central hot spots are harmless and may help control the hypoxic centre. Where a functioning structure runs "
+    },
+    {
+     "text": "through",
+     "bold": true
+    },
+    {
+     "text": " the target (the facial and cochlear nerves in a schwannoma), many planners keep the maximum lower. Quality assurance for SRS goes beyond normal linac checks: "
+    },
+    {
+     "text": "Winston-Lutz tests",
+     "bold": true
+    },
+    {
+     "text": " of beam and couch isocentre coincidence, "
+    },
+    {
+     "text": "end-to-end tests",
+     "bold": true,
+     "concept": "ro-end-to-end-test"
+    },
+    {
+     "text": " through imaging, planning and delivery with a phantom, "
+    },
+    {
+     "text": "small-field dosimetry",
+     "bold": true
+    },
+    {
+     "text": " with suitable detectors and correction factors (IAEA TRS-483), and checks of "
+    },
+    {
+     "text": "MRI geometric distortion",
+     "bold": true
+    },
+    {
+     "text": " and image fusion (AAPM TG-42 for radiosurgery, TG-101 for SBRT, TG-135 for robotic systems, TG-178 for Gamma Knife dosimetry)."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-sp-mri-trap",
+   "title": "Where people go wrong: planning on an old MRI",
+   "content": [
+    {
+     "text": "Metastases grow and new ones appear in the weeks between the diagnostic scan and treatment. Plan on a "
+    },
+    {
+     "text": "thin-slice (1 mm or less) contrast MRI",
+     "bold": true
+    },
+    {
+     "text": " taken as close to treatment as practical, ideally within about "
+    },
+    {
+     "text": "1 to 2 weeks",
+     "bold": true
+    },
+    {
+     "text": ", and fuse it carefully to the planning CT. A 1 mm fusion error matters when the margin is 0 to 1 mm."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-paddick",
+   "questionId": "q-sp-paddick"
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-mask",
+   "questionId": "q-sp-mask"
+  },
+  {
+   "type": "heading",
+   "id": "h-sp-dose",
+   "level": 1,
+   "text": "Dose by size: what RTOG 90-05 set and what controls tumours",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-sp-9005",
+   "content": [
+    {
+     "text": "RTOG 90-05",
+     "bold": true
+    },
+    {
+     "text": " (Shaw, IJROBP 2000) is the source of single-fraction dose by size, and its design explains its limits. It was a "
+    },
+    {
+     "text": "phase I dose-escalation study",
+     "bold": true
+    },
+    {
+     "text": " in "
+    },
+    {
+     "text": "156 patients whose brain metastases or primary brain tumours had recurred after earlier fractionated radiation",
+     "bold": true
+    },
+    {
+     "text": "; brainstem lesions were excluded. Starting doses were "
+    },
+    {
+     "text": "18, 15 and 12 Gy",
+     "bold": true
+    },
+    {
+     "text": " for lesions of "
+    },
+    {
+     "text": "20 mm or less, 21 to 30 mm and 31 to 40 mm",
+     "bold": true
+    },
+    {
+     "text": " across, raised in "
+    },
+    {
+     "text": "3 Gy steps",
+     "bold": true
+    },
+    {
+     "text": " until irreversible severe (grade 3) or grade 4 to 5 neurotoxicity exceeded about 20% within 3 months. The maximum tolerated doses became "
+    },
+    {
+     "text": "24, 18 and 15 Gy",
+     "bold": true
+    },
+    {
+     "text": ". For the smallest lesions the toxicity limit was never reached; the investigators simply chose not to go above 24 Gy. Size was the strongest predictor of serious toxicity: lesions of 21 to 40 mm carried about 7 to 16 times the risk of grade 3 to 5 neurotoxicity of lesions 20 mm or smaller. Later follow-up beyond 3 months was fitted to dose-response curves for late toxicity."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-interp",
+   "content": [
+    {
+     "text": "In practice the three steps are smoothed. Many centres "
+    },
+    {
+     "text": "interpolate near the boundaries",
+     "bold": true
+    },
+    {
+     "text": " (for example about 20 Gy for an 18 to 22 mm lesion and about 16 to 17 Gy for a 28 to 32 mm lesion) and lower the dose for eloquent sites, earlier SRS to the same spot, or a large summed V12. The current ASTRO guideline (Gondi, PRO 2022) keeps the RTOG 90-05 framework: "
+    },
+    {
+     "text": "20 to 24 Gy for lesions under 2 cm, 18 Gy for 2 to 2.9 cm and 15 Gy for 3 to 3.9 cm",
+     "bold": true
+    },
+    {
+     "text": ", with fractionated SRS as an option for larger lesions or those near critical structures. The full dose table for intact lesions and cavities is in Brain metastases: surgery, radiosurgery dose, SRS versus WBRT and "
+    },
+    {
+     "text": "postoperative SRS",
+     "concept": "ro-cavity-srs"
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-sp-hytec",
+   "caption": "HyTEC (Redmond, IJROBP 2021): what these doses actually control at 1 year, from about 13,000 treated metastases",
+   "rowHeaders": true,
+   "columns": [
+    "Lesion size",
+    "Schedule",
+    "Approximate 1-year local control"
+   ],
+   "rows": [
+    {
+     "id": "r-sp-h1",
+     "cells": [
+      [
+       {
+        "text": "20 mm or less",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "18 Gy single fraction"
+       }
+      ],
+      [
+       {
+        "text": "More than 85%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-h2",
+     "cells": [
+      [
+       {
+        "text": "20 mm or less"
+       }
+      ],
+      [
+       {
+        "text": "24 Gy",
+        "bold": true
+       },
+       {
+        "text": " single fraction"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "95%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-h3",
+     "cells": [
+      [
+       {
+        "text": "21 to 30 mm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "18 Gy single fraction"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "75%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-h4",
+     "cells": [
+      [
+       {
+        "text": "31 to 40 mm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "15 Gy single fraction"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "69%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-h5",
+     "cells": [
+      [
+       {
+        "text": "21 to 40 mm"
+       }
+      ],
+      [
+       {
+        "text": "27 to 35 Gy in 3 to 5 fractions",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "80%",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-hytec-read",
+   "content": [
+    {
+     "text": "The HyTEC numbers turn RTOG 90-05 on its head. Its doses were "
+    },
+    {
+     "text": "toxicity ceilings in previously irradiated brain",
+     "bold": true
+    },
+    {
+     "text": "; for previously untreated lesions they are "
+    },
+    {
+     "text": "adequate for small lesions but leave roughly a quarter to a third of larger lesions uncontrolled at a year",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Radioresistant histologies",
+     "bold": true
+    },
+    {
+     "text": " need more: in HyTEC, melanoma metastases needed a mean of about "
+    },
+    {
+     "text": "23 to 24 Gy",
+     "bold": true
+    },
+    {
+     "text": " for a 90% chance of control, where 18 Gy sufficed for most small lesions of other types. These are the reasons fractionated SRS has spread for lesions over about 2 to 3 cm (taught in "
+    },
+    {
+     "text": "Radionecrosis",
+     "concept": "ro-radionecrosis"
+    },
+    {
+     "text": " after radiosurgery, fractionated and staged SRS, and radiosurgery for benign tumours and gliomas)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-sp-size-pearl",
+   "content": [
+    {
+     "text": "RTOG 90-05 tells you how much is safe, not how much works.",
+     "bold": true
+    },
+    {
+     "text": " For a small lesion give the most the safety data allow (about 20 to 24 Gy); for a large lesion, the safe single dose controls too few, so fractionate, operate, or both."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-9005",
+   "questionId": "q-sp-9005"
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-hytec",
+   "questionId": "q-sp-hytec"
+  },
+  {
+   "type": "heading",
+   "id": "h-sp-tol",
+   "level": 1,
+   "text": "Normal-tissue risk: location, nerves and second tumours",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-sp-tol-factors",
+   "content": [
+    {
+     "text": "Whether brain tolerates an SRS plan depends on "
+    },
+    {
+     "text": "dose, volume, which tissue, earlier radiation and the individual",
+     "bold": true
+    },
+    {
+     "text": ". Individual sensitivity is rarely known in advance: ataxia-telangiectasia and some connective tissue diseases are the recognised exceptions, so plans rest on population data. "
+    },
+    {
+     "text": "A previous fractionated course",
+     "bold": true
+    },
+    {
+     "text": " adds little to the risk of oedema or neurological injury in brain parenchyma after SRS, but it does "
+    },
+    {
+     "text": "lowers optic nerve tolerance",
+     "bold": true
+    },
+    {
+     "text": ". The single-fraction and multi-fraction "
+    },
+    {
+     "text": "brain V12",
+     "concept": "ro-brain-v12"
+    },
+    {
+     "text": ", V20 and V24 limits from HyTEC, and the optic, brainstem and cochlear limits, are tabulated in Brain, optic pathway, brainstem, cochlea and spinal cord: dose limits for conventional RT, SRS and SBRT; this section adds what location and nerve type change."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-location",
+   "content": [
+    {
+     "text": "Location changes the consequence, not the imaging.",
+     "bold": true
+    },
+    {
+     "text": " In the Pittsburgh AVM experience (Kano, Stroke 2017; 755 patients followed at least 2 years) T2 changes around the nidus appeared at similar rates throughout the brain, but whether they caused symptoms depended strongly on site. At a "
+    },
+    {
+     "text": "12 Gy volume of 10 cm³",
+     "bold": true
+    },
+    {
+     "text": " the predicted chance of symptomatic sequelae was about "
+    },
+    {
+     "text": "4% in the hemispheres, about 15% in the thalamus and about 28% in the brainstem",
+     "bold": true
+    },
+    {
+     "text": ", and the permanent fraction showed the same gradient. "
+    },
+    {
+     "text": "Brainstem metastases",
+     "bold": true
+    },
+    {
+     "text": " were excluded from RTOG 90-05 and most SRS trials, yet single-fraction treatment, usually with lower doses of about 14 to 16 Gy, is common: an international Gamma Knife series of 547 patients with 596 brainstem lesions (Trifiletti, IJROBP 2016) reported grade 3 or worse toxicity in about "
+    },
+    {
+     "text": "7%",
+     "bold": true
+    },
+    {
+     "text": " of lesions, and a pooled analysis of about 1,450 patients found about "
+    },
+    {
+     "text": "2 to 3%",
+     "bold": true
+    },
+    {
+     "text": ". Fractionated SRS is often chosen for larger brainstem lesions."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-sp-nerves",
+   "caption": "Cranial nerves are not equally sensitive to radiosurgery",
+   "rowHeaders": true,
+   "columns": [
+    "Nerve group",
+    "Examples",
+    "Behaviour after SRS"
+   ],
+   "rows": [
+    {
+     "id": "r-sp-n1",
+     "cells": [
+      [
+       {
+        "text": "Special sensory",
+        "bold": true
+       },
+       {
+        "text": " (most sensitive)"
+       }
+      ],
+      [
+       {
+        "text": "Optic nerves and chiasm (II); cochlear nerve (VIII)"
+       }
+      ],
+      [
+       {
+        "text": "Optic neuropathy about 1% at a maximum of "
+       },
+       {
+        "text": "10 Gy in 1, 20 Gy in 3 or 25 Gy in 5 fractions",
+        "bold": true
+       },
+       {
+        "text": " (HyTEC 2021); hearing falls in 30 to 50% after vestibular schwannoma treatment by any schedule"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-n2",
+     "cells": [
+      [
+       {
+        "text": "Somatic sensory",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Trigeminal (V)"
+       }
+      ],
+      [
+       {
+        "text": "Numbness in about "
+       },
+       {
+        "text": "2 to 3%",
+        "bold": true
+       },
+       {
+        "text": " after vestibular schwannoma SRS and about "
+       },
+       {
+        "text": "3%",
+        "bold": true
+       },
+       {
+        "text": " after cavernous sinus meningioma SRS"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-sp-n3",
+     "cells": [
+      [
+       {
+        "text": "Motor",
+        "bold": true
+       },
+       {
+        "text": " (least sensitive)"
+       }
+      ],
+      [
+       {
+        "text": "III, IV, VI in the cavernous sinus; VII; IX to XII"
+       }
+      ],
+      [
+       {
+        "text": "Injury uncommon; cavernous sinus motor nerves have tolerated single doses well above the optic limit. Facial weakness after modern schwannoma SRS is about "
+       },
+       {
+        "text": "0.5% or less",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-optic-history",
+   "content": [
+    {
+     "text": "The optic limit has moved upward with better imaging. The first analysis (Harvard and Pittsburgh, 1993) advised "
+    },
+    {
+     "text": "8 Gy",
+     "bold": true
+    },
+    {
+     "text": "; doses then were read off isodose lines on CT, so the true maximum to poorly seen parts of the nerve was probably higher. Later MRI-based series found neuropathy rare at "
+    },
+    {
+     "text": "10 Gy",
+     "bold": true
+    },
+    {
+     "text": " and about 1 to 3% near "
+    },
+    {
+     "text": "12 to 13 Gy",
+     "bold": true
+    },
+    {
+     "text": ", with most cases in patients "
+    },
+    {
+     "text": "previously irradiated",
+     "bold": true
+    },
+    {
+     "text": " to the optic pathway. Today's HyTEC limit is a 10 Gy single-fraction maximum. For any nerve, "
+    },
+    {
+     "text": "the length of nerve irradiated",
+     "bold": true
+    },
+    {
+     "text": " matters as well as the maximum point dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-sp-second",
+   "content": [
+    {
+     "text": "Second tumours",
+     "bold": true
+    },
+    {
+     "text": " worry patients with benign disease and decades to live. They are rare after SRS. A Mayo Clinic review of 1,142 patients treated with single-fraction Gamma Knife for AVM or benign tumours (no earlier RT, no tumour syndrome, at least 5 years of imaging) found "
+    },
+    {
+     "text": "no radiation-induced tumour in over 11,000 patient-years",
+     "bold": true
+    },
+    {
+     "text": " (median 9 years); malignant transformation was seen in about "
+    },
+    {
+     "text": "1%",
+     "bold": true
+    },
+    {
+     "text": " of the benign tumours, mostly meningiomas, which may reflect their natural history. An international cohort of 4,905 patients from five centres in the Czech Republic, Spain and the USA (Wolf, Lancet Oncol 2019) put the incidence of radiation-associated intracranial malignancy at roughly "
+    },
+    {
+     "text": "7 per 100,000 patient-years",
+     "bold": true
+    },
+    {
+     "text": ", similar to the background rate of primary brain malignancy. Caveats: follow-up of about a decade is short for a risk that can surface 30 years later, and extracranial low-dose exposure was not counted."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-sp-counsel-pearl",
+   "content": [
+    {
+     "text": "For a young patient with a benign tumour, quote the numbers honestly:",
+     "bold": true
+    },
+    {
+     "text": " a second tumour after SRS is a rare event, under about 1 in 1,000 over the first decade, against a surgical risk to hearing, face or vision that is often far larger. Long-term MRI follow-up is part of the treatment."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-location",
+   "questionId": "q-sp-location"
+  },
+  {
+   "type": "india",
+   "id": "b-sp-india",
+   "content": [
+    {
+     "text": "Most Indian radiosurgery is given on "
+    },
+    {
+     "text": "linacs",
+     "bold": true
+    },
+    {
+     "text": " with cones or micro-MLC, a thermoplastic mask and cone-beam CT, because they also serve the rest of the department; dedicated "
+    },
+    {
+     "text": "Gamma Knife units are few",
+     "bold": true
+    },
+    {
+     "text": " and sit in large city centres. Two practical points follow. First, a Co-60 unit needs "
+    },
+    {
+     "text": "source replacement every several years",
+     "bold": true
+    },
+    {
+     "text": " as the 5.3-year half-life stretches treatment times, and import, transport and loading of a high-activity source in India need "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": " approval, which adds cost and downtime. Second, linac SRS stands or falls on "
+    },
+    {
+     "text": "commissioning and QA",
+     "bold": true
+    },
+    {
+     "text": ": small-field output factors measured with suitable detectors and corrected as in "
+    },
+    {
+     "text": "IAEA TRS-483",
+     "bold": true
+    },
+    {
+     "text": ", Winston-Lutz and end-to-end tests, and MRI distortion checks before the first patient. A department starting SRS should audit its first cases against published conformity and gradient indices."
+    }
+   ],
+   "sources": [
+    "AERB Safety Code: Radiation Therapy Sources, Equipment and Installations (AERB/RF-MED/SC-1, Rev. 1)",
+    "IAEA TRS-483: Dosimetry of small static fields used in external beam radiotherapy (2017)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-nerve",
+   "questionId": "q-sp-nerve"
+  },
+  {
+   "type": "question",
+   "id": "b-sp-q-second",
+   "questionId": "q-sp-second"
+  },
+  {
+   "type": "summary",
+   "id": "b-sp-summary",
+   "points": [
+    {
+     "id": "p-sp1",
+     "text": [
+      {
+       "text": "SRS is one session; 2 to 5 sessions is fractionated SRS; 6 or more is SRT. The defining feature is millimetre accuracy with no or minimal margin."
+      }
+     ]
+    },
+    {
+     "id": "p-sp2",
+     "text": [
+      {
+       "text": "Benign tumours and AVMs behave like low alpha/beta tissue: single fractions control them; fractionate when a nerve lies in or against the target."
+      }
+     ]
+    },
+    {
+     "id": "p-sp3",
+     "text": [
+      {
+       "text": "Gamma Knife: Co-60, 4, 8, 16 mm sectors (Perfexion), cone-beam CT and mask on Icon; prescribed near 50%. Linac: 70 to 90%. CyberKnife: robotic 6 MV with repeated kV tracking."
+      }
+     ]
+    },
+    {
+     "id": "p-sp4",
+     "text": [
+      {
+       "text": "Frame: 0 mm PTV; mask with IGRT: 1 to 2 mm; a 3 mm margin gave no better control and a trend to more necrosis."
+      }
+     ]
+    },
+    {
+     "id": "p-sp5",
+     "text": [
+      {
+       "text": "Plan quality: Paddick CI close to 1, gradient index as low as possible (under about 3), RTOG CI 1 to 2."
+      }
+     ]
+    },
+    {
+     "id": "p-sp6",
+     "text": [
+      {
+       "text": "RTOG 90-05: phase I in previously irradiated tumours; 24, 18, 15 Gy for up to 2, 2.1 to 3, 3.1 to 4 cm are safety ceilings."
+      }
+     ]
+    },
+    {
+     "id": "p-sp7",
+     "text": [
+      {
+       "text": "HyTEC 1-year control: about 95% (24 Gy, 2 cm or less), 75% (18 Gy, 2 to 3 cm), 69% (15 Gy, 3 to 4 cm), 80% with 27 to 35 Gy in 3 to 5."
+      }
+     ]
+    },
+    {
+     "id": "p-sp8",
+     "text": [
+      {
+       "text": "Same V12, different risk: brainstem and thalamus lesions become symptomatic far more often than hemispheric ones."
+      }
+     ]
+    },
+    {
+     "id": "p-sp9",
+     "text": [
+      {
+       "text": "Nerve sensitivity: optic and cochlear most, trigeminal next, motor nerves least; optic limit 10 Gy (1), 20 Gy (3), 25 Gy (5)."
+      }
+     ]
+    },
+    {
+     "id": "p-sp10",
+     "text": [
+      {
+       "text": "Radiation-induced tumours after SRS are rare (about the background rate in the first decade)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-sp-benign",
+   "stem": [
+    {
+     "text": "A 45-year-old has a 2 cm meningioma 5 mm from the optic chiasm. A colleague argues that because fractionation always favours normal tissue over tumour, conventional fractionation must give a better therapeutic ratio than single-fraction SRS. What is the best reply?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Correct: benign tumours have a high alpha/beta ratio, so fractionation always wins"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Benign tumours behave like low alpha/beta tissue, so a single fraction controls them well; fractionation is chosen for the nearby chiasm, not for the tumour"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Single fractions are always better because they kill endothelial cells, so fractionation should never be used for meningioma"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Fractionation helps only malignant tumours because of reoxygenation, so the choice is irrelevant here"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The old dogma came from fast-growing cancers with high alpha/beta. Slow benign tumours behave the other way."
+      }
+     ],
+     "C": [
+      {
+       "text": "Vascular effects are real above about 10 Gy, but fractionation still has a place when a nerve sits next to the target."
+      }
+     ],
+     "D": [
+      {
+       "text": "Reoxygenation is one argument, but the real issue here is the chiasm's tolerance."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Meningiomas, schwannomas and adenomas are slow-growing and respond like "
+     },
+     {
+      "text": "late-responding, low alpha/beta tissue",
+      "bold": true
+     },
+     {
+      "text": ", so single-fraction SRS controls them as well as fractionation. The reason to fractionate is a "
+     },
+     {
+      "text": "sensitive structure in or against the target",
+      "bold": true
+     },
+     {
+      "text": ": a chiasm 5 mm away may sit inside the steep fall-off, and splitting the dose lets it repair."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Benign tumour: low alpha/beta; fractionate for the neighbour, not the tumour."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Wrong direction: benign tumours have a low alpha/beta."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Overstates the vascular mechanism; fractionation still protects nerves."
+      }
+     ],
+     "D": [
+      {
+       "text": "Misses the point about the chiasm."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 16"
+     },
+     {
+      "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8e"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology"
+   ],
+   "teaches": [
+    "b-sp-radiobio"
+   ]
+  },
+  {
+   "id": "q-sp-paddick",
+   "stem": [
+    {
+     "text": "An SRS plan for a 2.0 cm³ metastasis has a prescription isodose volume of 2.5 cm³, of which 1.8 cm³ lies inside the target. What is the Paddick conformity index?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "About 0.65"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "1.25"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "0.90"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "About 0.72"
+      }
+     ]
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": [
+      {
+       "text": "1.25 is PIV/TV, the RTOG index, which looks good here but ignores that 0.7 cm³ of the PIV lies outside the target."
+      }
+     ],
+     "C": [
+      {
+       "text": "0.90 is target coverage (1.8/2.0), only one half of the Paddick formula."
+      }
+     ],
+     "D": [
+      {
+       "text": "0.72 is the selectivity (1.8/2.5), the other half on its own."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Paddick CI = (TV inside PIV)² / (TV × PIV) = 1.8² / (2.0 × 2.5) = 3.24 / 5 = "
+     },
+     {
+      "text": "about 0.65",
+      "bold": true
+     },
+     {
+      "text": ". It multiplies coverage (0.90) by selectivity (0.72), so it falls if the plan either misses target or spills into brain."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Paddick = coverage × selectivity."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "B": [
+      {
+       "text": "RTOG CI (PIV/TV)."
+      }
+     ],
+     "C": [
+      {
+       "text": "Coverage only."
+      }
+     ],
+     "D": [
+      {
+       "text": "Selectivity only."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Paddick I. J Neurosurg 2000;93 Suppl 3:219-222"
+     },
+     {
+      "source": "Shaw E et al. IJROBP 1993;27:1231-1239 (RTOG radiosurgery QA guidelines)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "planning"
+   ],
+   "teaches": [
+    "b-sp-metrics"
+   ],
+   "concepts": [
+    "ro-gradient-index"
+   ]
+  },
+  {
+   "id": "q-sp-mask",
+   "stem": [
+    {
+     "text": "Which statement about frameless (mask-based) radiosurgery is best supported?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "It needs a 3 mm PTV margin, which improves local control compared with 1 mm"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "It removes the need for MRI-to-CT image fusion"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "It allows fractionation, but long sessions increase intrafraction motion, so frames suit long or sedated treatments"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Its accuracy equals the frame only if no image guidance is used"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A margin feels safer, but the randomised comparison found 3 mm gave no better control and a trend to more biopsy-proven necrosis."
+      }
+     ],
+     "B": [
+      {
+       "text": "That is the advantage of an MR-compatible frame, not a mask."
+      }
+     ],
+     "D": [
+      {
+       "text": "The opposite: masks rely on image guidance to approach frame accuracy."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Masks make "
+     },
+     {
+      "text": "fractionated SRS",
+      "bold": true
+     },
+     {
+      "text": " possible and planning flexible. Motion grows with time: on a mask-based Gamma Knife, deviations over about 1 to 1.5 mm are commoner in sessions over 30 minutes and in sleeping patients, so "
+     },
+     {
+      "text": "long treatments, children and sedated patients",
+      "bold": true
+     },
+     {
+      "text": " are easier with a frame. Margins of "
+     },
+     {
+      "text": "1 to 2 mm",
+      "bold": true
+     },
+     {
+      "text": " are usual; 3 mm gave no better control and a trend to more necrosis (Kirkpatrick 2015)."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Mask: fractionation possible, time is the enemy."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "3 mm did not improve control."
+      }
+     ],
+     "B": [
+      {
+       "text": "Frames avoid fusion error, masks do not."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Masks need image guidance."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Kirkpatrick JP et al. IJROBP 2015;91(1):100-108"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 16"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "technique"
+   ],
+   "teaches": [
+    "b-sp-frame"
+   ]
+  },
+  {
+   "id": "q-sp-9005",
+   "stem": [
+    {
+     "text": "Why is it a mistake to treat the RTOG 90-05 doses (24, 18 and 15 Gy by size) as doses proven to control metastases?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "They were derived for gliomas only"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "They were maximum tolerated doses from a phase I toxicity study in previously irradiated tumours, not tumour-control endpoints"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "They were calculated by the LQ model from fractionated data"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "They apply only to Gamma Knife and not to linac SRS"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "About a third had primary brain tumours, but most had recurrent metastases."
+      }
+     ],
+     "C": [
+      {
+       "text": "They came from clinical escalation, which is their strength."
+      }
+     ],
+     "D": [
+      {
+       "text": "Both Gamma Knife and linac units took part; the doses are used on all platforms."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "RTOG 90-05 escalated dose in "
+     },
+     {
+      "text": "previously irradiated",
+      "bold": true
+     },
+     {
+      "text": " recurrent tumours until toxicity became unacceptable. Its endpoint was "
+     },
+     {
+      "text": "neurotoxicity",
+      "bold": true
+     },
+     {
+      "text": ", so its numbers are "
+     },
+     {
+      "text": "ceilings",
+      "bold": true
+     },
+     {
+      "text": ". Control in untreated larger lesions at those doses is modest (HyTEC: about 75% and 69% at 1 year for 2 to 3 and 3 to 4 cm)."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "90-05 = how much is safe, not how much works."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Mixed metastases and primary tumours."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Clinical, not modelled."
+      }
+     ],
+     "D": [
+      {
+       "text": "Platform-independent."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Shaw E et al. IJROBP 2000;47(2):291-298"
+     },
+     {
+      "source": "Redmond KJ et al. IJROBP 2021;110(1):53-67 (HyTEC tumour control)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "trials",
+    "dose"
+   ],
+   "teaches": [
+    "b-sp-9005",
+    "b-sp-hytec-read"
+   ],
+   "concepts": [
+    "ro-rtog-90-05"
+   ]
+  },
+  {
+   "id": "q-sp-hytec",
+   "stem": [
+    {
+     "text": "A 1.5 cm melanoma metastasis is planned for 18 Gy in one fraction because 'HyTEC shows over 85% control at 18 Gy for lesions of 2 cm or less'. What is the best change?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "No change; 18 Gy is adequate for all histologies of this size"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Escalate towards 22 to 24 Gy if the V12 and location allow, because melanoma needs a higher dose for the same control"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Switch to 15 Gy to lower necrosis risk"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Give 30 Gy in 10 fractions instead"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The 85% figure is for mixed histologies; melanoma did worse at that dose."
+      }
+     ],
+     "C": [
+      {
+       "text": "Lowering dose trades away control without a size-based reason."
+      }
+     ],
+     "D": [
+      {
+       "text": "Conventional fractions lose the ablative dose; 30 Gy in 10 is a whole-brain style schedule."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "HyTEC found that a 1-year control near 95% for small lesions needs about "
+     },
+     {
+      "text": "24 Gy",
+      "bold": true
+     },
+     {
+      "text": ", and that "
+     },
+     {
+      "text": "melanoma",
+      "bold": true
+     },
+     {
+      "text": " needed a mean of about "
+     },
+     {
+      "text": "23 to 24 Gy",
+      "bold": true
+     },
+     {
+      "text": " for 90% control. For a small lesion away from eloquent brain, use the most the safety data allow."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Radioresistant histology, small lesion: push to 22 to 24 Gy."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Histology matters."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "No reason to de-escalate."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not an ablative schedule."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Redmond KJ et al. IJROBP 2021;110(1):53-67"
+     },
+     {
+      "source": "Gondi V et al. Pract Radiat Oncol 2022;12(4):265-282 (ASTRO)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dose"
+   ],
+   "teaches": [
+    "b-sp-hytec",
+    "b-sp-hytec-read"
+   ]
+  },
+  {
+   "id": "q-sp-location",
+   "stem": [
+    {
+     "text": "Two patients receive SRS with an identical 12 Gy volume of 10 cm³: one for a frontal AVM, one for a pontine AVM. What is expected?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Identical risk, because V12 is the only predictor"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Similar rates of T2 change on MRI, but a much higher chance of symptoms in the pons"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "More T2 change in the frontal lobe because white matter is more sensitive"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No difference, because AVMs are vascular lesions and spare the surrounding brain"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "V12 predicts imaging change, but location decides whether it causes symptoms."
+      }
+     ],
+     "C": [
+      {
+       "text": "Imaging change rates were similar across sites."
+      }
+     ],
+     "D": [
+      {
+       "text": "Brain around an AVM receives the same fall-off dose as around a tumour."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In the Pittsburgh AVM model (Kano 2017), imaging changes were similar everywhere, but at V12 10 cm³ the risk of symptomatic sequelae was about "
+     },
+     {
+      "text": "4% in the hemispheres, 15% in the thalamus and 28% in the brainstem",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Same V12, deeper site, more symptoms."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Location matters."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Imaging rates were similar."
+      }
+     ],
+     "D": [
+      {
+       "text": "Normal brain is at risk."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Kano H et al. Stroke 2017;48(1):84-90"
+     },
+     {
+      "source": "Milano MT et al. IJROBP 2021;110(1):68-86 (HyTEC brain)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-sp-location"
+   ]
+  },
+  {
+   "id": "q-sp-nerve",
+   "stem": [
+    {
+     "text": "Rank cranial nerves from most to least sensitive to single-fraction radiosurgery."
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Optic and cochlear, then trigeminal, then motor nerves (III, IV, VI, VII)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Motor nerves, then trigeminal, then optic"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Trigeminal, then optic, then cochlear"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "All cranial nerves have the same tolerance; only length irradiated matters"
+      }
+     ]
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": [
+      {
+       "text": "Motor nerves look delicate because their loss is visible, but they tolerate the most."
+      }
+     ],
+     "C": [
+      {
+       "text": "Trigeminal numbness is a known risk, but the special sensory nerves fail at lower doses."
+      }
+     ],
+     "D": [
+      {
+       "text": "Length matters, but nerve type matters too."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Special sensory nerves",
+      "bold": true
+     },
+     {
+      "text": " (optic, cochlear) are most sensitive, then "
+     },
+     {
+      "text": "somatic sensory",
+      "bold": true
+     },
+     {
+      "text": " (trigeminal), then "
+     },
+     {
+      "text": "motor",
+      "bold": true
+     },
+     {
+      "text": " nerves. After schwannoma SRS hearing falls in 30 to 50%, facial numbness in 2 to 3% and facial weakness in 0.5% or less."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "See and hear first, feel next, move last."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "B": [
+      {
+       "text": "Reversed."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong order."
+      }
+     ],
+     "D": [
+      {
+       "text": "Type and length both matter."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 16"
+     },
+     {
+      "source": "Milano MT et al. IJROBP 2021;110(1):87-99 (HyTEC optic)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-sp-nerves"
+   ]
+  },
+  {
+   "id": "q-sp-second",
+   "stem": [
+    {
+     "text": "A 32-year-old with a vestibular schwannoma asks about the risk of a radiation-induced brain cancer after Gamma Knife. What is the most accurate answer?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "About 5% at 10 years, so surgery is safer"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Very low: large cohorts found no excess, or a rate close to the background rate of brain tumours, over about a decade of follow-up"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Zero; radiosurgery cannot cause tumours"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "About 1% per year after 5 years"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "This overstates it many times; no large series supports such a figure."
+      }
+     ],
+     "C": [
+      {
+       "text": "The risk is real in principle and can surface after decades, so 'zero' is not honest."
+      }
+     ],
+     "D": [
+      {
+       "text": "No cohort shows anything like this."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The Mayo series found no induced tumour in over 11,000 patient-years, and Wolf (Lancet Oncol 2019) found about "
+     },
+     {
+      "text": "7 per 100,000 patient-years",
+      "bold": true
+     },
+     {
+      "text": ", similar to the background rate. Follow-up is still short compared with a latency that can reach 30 years."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Rare, not zero; follow for life."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Gross overestimate."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not zero."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not supported."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Wolf A et al. Lancet Oncol 2019;20(1):159-164"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 16"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "toxicity",
+    "counselling"
+   ],
+   "teaches": [
+    "b-sp-second",
+    "b-sp-counsel-pearl"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-sp-terms",
+   "front": [
+    {
+     "text": "SRS, fSRS and SRT: how many fractions?"
+    }
+   ],
+   "back": [
+    {
+     "text": "SRS 1; fractionated SRS 2 to 5; SRT 6 or more (labels used loosely)."
+    }
+   ],
+   "sourceBlockId": "b-sp-terms",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-alpha",
+   "front": [
+    {
+     "text": "Why do benign tumours do well with single-fraction SRS?"
+    }
+   ],
+   "back": [
+    {
+     "text": "They behave like low alpha/beta, late-responding tissue, so fractionation spares them about as much as brain."
+    }
+   ],
+   "sourceBlockId": "b-sp-radiobio",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-vascular",
+   "front": [
+    {
+     "text": "Above about what dose per fraction do vascular (endothelial) effects add to direct cell kill?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 8 to 10 Gy."
+    }
+   ],
+   "sourceBlockId": "b-sp-radiobio",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-gk",
+   "front": [
+    {
+     "text": "Gamma Knife Perfexion collimator sizes and sectors?"
+    }
+   ],
+   "back": [
+    {
+     "text": "4, 8 and 16 mm, in 8 independently set sectors; Icon adds cone-beam CT and a mask."
+    }
+   ],
+   "sourceBlockId": "b-sp-gk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-iso",
+   "front": [
+    {
+     "text": "Usual prescription isodose: Gamma Knife vs linac?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 50% (Gamma Knife) vs about 70 to 90% (linac)."
+    }
+   ],
+   "sourceBlockId": "b-sp-isodose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-paddick",
+   "front": [
+    {
+     "text": "Paddick conformity index formula?"
+    }
+   ],
+   "back": [
+    {
+     "text": "(Target volume within PIV)² / (target volume × PIV); ideal 1."
+    }
+   ],
+   "sourceBlockId": "b-sp-metrics",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-gi",
+   "front": [
+    {
+     "text": "Gradient index?"
+    }
+   ],
+   "back": [
+    {
+     "text": "V50% of prescription / PIV; lower means steeper fall-off; under about 3 is the usual aim."
+    }
+   ],
+   "sourceBlockId": "b-sp-metrics",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-margin",
+   "front": [
+    {
+     "text": "PTV margin with a frame vs a mask?"
+    }
+   ],
+   "back": [
+    {
+     "text": "0 mm with a frame; 1 to 2 mm with mask and image guidance."
+    }
+   ],
+   "sourceBlockId": "b-sp-frame",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-9005",
+   "front": [
+    {
+     "text": "RTOG 90-05 maximum tolerated single doses?"
+    }
+   ],
+   "back": [
+    {
+     "text": "24 Gy (20 mm or less), 18 Gy (21 to 30 mm), 15 Gy (31 to 40 mm); phase I, previously irradiated tumours."
+    }
+   ],
+   "sourceBlockId": "b-sp-9005",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-hytec",
+   "front": [
+    {
+     "text": "HyTEC 1-year control at 18 Gy for 2 to 3 cm, and 15 Gy for 3 to 4 cm?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 75% and about 69%."
+    }
+   ],
+   "sourceBlockId": "b-sp-hytec",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-melanoma",
+   "front": [
+    {
+     "text": "HyTEC: dose for 90% control of a small melanoma metastasis?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 23 to 24 Gy."
+    }
+   ],
+   "sourceBlockId": "b-sp-hytec-read",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-location",
+   "front": [
+    {
+     "text": "Symptomatic risk at V12 10 cm³ by site (AVM data)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 4% hemispheres, 15% thalamus, 28% brainstem."
+    }
+   ],
+   "sourceBlockId": "b-sp-location",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-optic",
+   "front": [
+    {
+     "text": "HyTEC optic pathway maximum for 1, 3 and 5 fractions?"
+    }
+   ],
+   "back": [
+    {
+     "text": "10, 20 and 25 Gy (about 1% risk)."
+    }
+   ],
+   "sourceBlockId": "b-sp-nerves",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-nerve-order",
+   "front": [
+    {
+     "text": "Cranial nerve sensitivity order?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Special sensory (II, VIII) > somatic sensory (V) > motor nerves."
+    }
+   ],
+   "sourceBlockId": "b-sp-nerves",
+   "kind": "manual"
+  },
+  {
+   "id": "c-sp-second",
+   "front": [
+    {
+     "text": "Radiation-associated intracranial malignancy after SRS (Wolf 2019)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 7 per 100,000 patient-years, close to background."
+    }
+   ],
+   "sourceBlockId": "b-sp-second",
+   "kind": "manual"
+  }
+ ]
+}

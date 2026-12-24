@@ -58,6 +58,48 @@
     "q-sleep-cbti",
     "q-sleep-rbd"
   ],
+  "concepts": [
+    {
+      "slug": "insomnia",
+      "name": "Insomnia",
+      "definition": [
+        {
+          "text": "Trouble falling or staying asleep despite the chance to sleep, with daytime harm; chronic at 3 nights a week for 3 months. CBT-I is first-line; use drugs short term, at the lowest dose."
+        }
+      ],
+      "block": "b-sleep-insomnia-def"
+    },
+    {
+      "slug": "narcolepsy",
+      "name": "Narcolepsy",
+      "definition": [
+        {
+          "text": "Irresistible daytime sleep attacks, usually from the teens or twenties. Type 1 adds cataplexy (muscle tone lost with laughter) from loss of orexin neurons. Confirm by sleep study and MSLT."
+        }
+      ],
+      "block": "b-sleep-narco"
+    },
+    {
+      "slug": "restless-legs-syndrome",
+      "name": "Restless legs syndrome",
+      "definition": [
+        {
+          "text": "Urge to move the legs, worse at rest and in the evening, relieved by moving. Check iron in everyone: treat if ferritin is 75 microgram/L or less, then prefer gabapentin or pregabalin."
+        }
+      ],
+      "block": "b-sleep-rls"
+    },
+    {
+      "slug": "rem-sleep-behaviour-disorder",
+      "name": "REM sleep behaviour disorder",
+      "definition": [
+        {
+          "text": "Acting out dreams (punching, shouting) late in the night, mostly in men over 50. Most develop Parkinson disease, Lewy body dementia or MSA in 10 to 15 years. Melatonin or clonazepam helps."
+        }
+      ],
+      "block": "b-sleep-parasomnia"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -99,7 +141,14 @@
           "bold": true
         },
         {
-          "text": " (movements, behaviours, breathing pauses). Take the history with the bed partner, and ask about the full 24 hours: bedtime, time to fall asleep, wakings, wake time, naps, shift work, caffeine, alcohol, screens and drugs. The "
+          "text": " (movements, behaviours, breathing pauses). Take the history with the bed partner, and ask about the full 24 hours: bedtime, time to fall asleep, wakings, wake time, naps, "
+        },
+        {
+          "text": "shift work",
+          "concept": "shift-work"
+        },
+        {
+          "text": ", caffeine, alcohol, screens and drugs. The "
         },
         {
           "text": "Epworth Sleepiness Scale",
@@ -149,7 +198,15 @@
           "cells": [
             "Sleepy by day, snoring, witnessed pauses",
             "Obstructive sleep apnoea",
-            "STOP-BANG, then a sleep study"
+            [
+              {
+                "text": "STOP-BANG",
+                "concept": "stop-bang"
+              },
+              {
+                "text": ", then a sleep study"
+              }
+            ]
           ]
         },
         {
@@ -228,7 +285,21 @@
           "bold": true
         },
         {
-          "text": ". About 1 in 10 adults has chronic insomnia. It is often kept going by habits learned during a bad patch: lying in bed awake, worrying about sleep, napping, sleeping in. Look for what feeds it: depression and anxiety, pain, nocturia, reflux, hyperthyroidism, alcohol, caffeine, steroids, beta agonists and SSRIs."
+          "text": ". About 1 in 10 adults has chronic insomnia. It is often kept going by habits learned during a bad patch: lying in bed awake, worrying about sleep, napping, sleeping in. Look for what feeds it: depression and anxiety, pain, "
+        },
+        {
+          "text": "nocturia",
+          "concept": "nocturia"
+        },
+        {
+          "text": ", reflux, hyperthyroidism, alcohol, caffeine, steroids, beta agonists and "
+        },
+        {
+          "text": "SSRIs",
+          "concept": "ssris"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -587,7 +658,14 @@
           "bold": true
         },
         {
-          "text": " (higher than the cut-off for anaemia): intravenous ferric carboxymaltose has the strongest evidence, oral iron is an option. For drugs, the 2024 AASM guideline prefers "
+          "text": " (higher than the cut-off for anaemia): intravenous "
+        },
+        {
+          "text": "ferric carboxymaltose",
+          "concept": "ferric-carboxymaltose"
+        },
+        {
+          "text": " has the strongest evidence, oral iron is an option. For drugs, the 2024 AASM guideline prefers "
         },
         {
           "text": "gabapentin, gabapentin enacarbil or pregabalin",
@@ -681,8 +759,22 @@
             "Benign; sleep, safety, treat triggers (sleep loss, alcohol, apnoea)",
             [
               {
-                "text": "Most develop Parkinson disease, DLB or multiple system atrophy",
+                "text": "Most develop Parkinson disease, ",
                 "bold": true
+              },
+              {
+                "text": "DLB",
+                "bold": true,
+                "concept": "dementia-with-lewy-bodies"
+              },
+              {
+                "text": " or ",
+                "bold": true
+              },
+              {
+                "text": "multiple system atrophy",
+                "bold": true,
+                "concept": "multiple-system-atrophy"
               },
               {
                 "text": " within 10 to 15 years; melatonin or clonazepam, safe bedroom"
@@ -793,7 +885,14 @@
           "bold": true
         },
         {
-          "text": " and night shifts are a high-risk group for sleep deprivation, shift work disorder, drowsy driving and errors. Narcolepsy is diagnosed late in India, often after years labelled as laziness or epilepsy, because MSLT is available mainly in larger centres."
+          "text": " and night shifts are a high-risk group for sleep deprivation, shift work disorder, drowsy driving and errors. Narcolepsy is diagnosed late in India, often after years labelled as laziness or "
+        },
+        {
+          "text": "epilepsy",
+          "concept": "epilepsy"
+        },
+        {
+          "text": ", because MSLT is available mainly in larger centres."
         }
       ],
       "sources": [
@@ -1094,6 +1193,9 @@
       ],
       "teaches": [
         "b-sleep-parasomnia"
+      ],
+      "concepts": [
+        "rem-sleep-behaviour-disorder"
       ]
     },
     {

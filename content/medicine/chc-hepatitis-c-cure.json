@@ -53,6 +53,38 @@
     "q-chc-test",
     "q-chc-regimen"
   ],
+  "concepts": [
+    {
+      "slug": "hepatitis-c",
+      "name": "Hepatitis C",
+      "definition": [
+        {
+          "text": "RNA virus that becomes chronic in about 70%. It has no reservoir in the nucleus, so it can be cured, but a cured person can be infected again. Genotype 3 is the commonest in India."
+        }
+      ],
+      "block": "b-chc-virus"
+    },
+    {
+      "slug": "direct-acting-antivirals",
+      "name": "Direct-acting antivirals (DAAs) for hepatitis C",
+      "definition": [
+        {
+          "text": "Tablets that block the NS5B polymerase, NS5A or NS3/4A protease of hepatitis C. Two or three classes together for 8 to 12 weeks cure more than 95% of patients of all genotypes."
+        }
+      ],
+      "block": "b-chc-daa"
+    },
+    {
+      "slug": "hcv-rna",
+      "name": "HCV RNA test",
+      "definition": [
+        {
+          "text": "Confirms current hepatitis C. Anti-HCV shows only past or present exposure: about a quarter to a third of antibody-positive people have cleared the virus, and it stays positive after cure."
+        }
+      ],
+      "block": "b-chc-test"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -129,7 +161,12 @@
         {
           "id": "r-e-gn",
           "cells": [
-            "Membranoproliferative glomerulonephritis",
+            [
+              {
+                "text": "Membranoproliferative glomerulonephritis",
+                "concept": "mpgn"
+              }
+            ],
             "Proteinuria, haematuria, low complement",
             "Usually with cryoglobulinaemia"
           ]
@@ -137,7 +174,12 @@
         {
           "id": "r-e-pct",
           "cells": [
-            "Porphyria cutanea tarda",
+            [
+              {
+                "text": "Porphyria cutanea tarda",
+                "concept": "porphyria-cutanea-tarda"
+              }
+            ],
             "Blisters and fragile skin on sun-exposed hands",
             "Iron and HCV both drive it"
           ]
@@ -153,7 +195,15 @@
         {
           "id": "r-e-nhl",
           "cells": [
-            "B-cell non-Hodgkin lymphoma",
+            [
+              {
+                "text": "B-cell "
+              },
+              {
+                "text": "non-Hodgkin lymphoma",
+                "concept": "non-hodgkin-lymphoma"
+              }
+            ],
             "Splenic marginal zone lymphoma",
             "Low-grade lymphomas may regress after the virus is cured"
           ]
@@ -339,7 +389,21 @@
               "bold": true
             },
             {
-              "text": " APRI (above 2) or liver stiffness (above 12.5 kPa), with FIB-4 above 3.25 marking advanced fibrosis, with examination and platelets. Cirrhosis changes the follow-up, and sometimes the regimen."
+              "text": " "
+            },
+            {
+              "text": "APRI",
+              "concept": "apri"
+            },
+            {
+              "text": " (above 2) or liver stiffness (above 12.5 kPa), with "
+            },
+            {
+              "text": "FIB-4",
+              "concept": "fib-4"
+            },
+            {
+              "text": " above 3.25 marking advanced fibrosis, with examination and platelets. Cirrhosis changes the follow-up, and sometimes the regimen."
             }
           ]
         },
@@ -399,7 +463,15 @@
         {
           "id": "r-d-induce",
           "cells": [
-            "Rifampicin, carbamazepine, phenytoin, St John's wort",
+            [
+              {
+                "text": "Rifampicin, carbamazepine, phenytoin, "
+              },
+              {
+                "text": "St John's wort",
+                "concept": "st-johns-wort"
+              }
+            ],
             "Strong inducers cut DAA levels and cause failure",
             "Do not combine; switch the other drug if possible"
           ]
@@ -496,7 +568,14 @@
           "bold": true
         },
         {
-          "text": ", cures more than 95% of patients of all genotypes. Interferon and, mostly, ribavirin are history. WHO 2022 recommends treating "
+          "text": ", cures more than 95% of patients of all genotypes. Interferon and, mostly, "
+        },
+        {
+          "text": "ribavirin",
+          "concept": "ribavirin"
+        },
+        {
+          "text": " are history. WHO 2022 recommends treating "
         },
         {
           "text": "everyone with chronic HCV aged 3 years or more",
@@ -729,7 +808,18 @@
         },
         {
           "id": "i-a-harm",
-          "text": "Prevention: needle and syringe programmes and opioid agonist therapy for people who inject drugs, safe injections and blood safety in health care."
+          "text": [
+            {
+              "text": "Prevention: needle and syringe programmes and "
+            },
+            {
+              "text": "opioid agonist therapy",
+              "concept": "opioid-substitution-therapy"
+            },
+            {
+              "text": " for people who inject drugs, safe injections and blood safety in health care."
+            }
+          ]
         }
       ]
     },
@@ -930,6 +1020,9 @@
       ],
       "teaches": [
         "b-chc-test"
+      ],
+      "concepts": [
+        "hcv-rna"
       ]
     },
     {
@@ -1043,6 +1136,9 @@
       "teaches": [
         "b-chc-daa",
         "b-chc-regimens"
+      ],
+      "concepts": [
+        "direct-acting-antivirals"
       ]
     },
     {

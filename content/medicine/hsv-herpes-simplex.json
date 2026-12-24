@@ -52,6 +52,48 @@
     "q-hsv-keratitis",
     "q-hsv-genital"
   ],
+  "concepts": [
+    {
+      "slug": "herpes-simplex-virus",
+      "name": "Herpes simplex virus (HSV)",
+      "definition": [
+        {
+          "text": "HSV-1 classically infects the mouth and face, HSV-2 the genitals. After the first infection it stays latent for life in the trigeminal or sacral ganglia and reactivates in the same area."
+        }
+      ],
+      "block": "b-hsv-virus"
+    },
+    {
+      "slug": "genital-herpes",
+      "name": "Genital herpes",
+      "definition": [
+        {
+          "text": "Multiple painful vesicles that break into shallow ulcers, with tender inguinal nodes and fever. A first episode lasts 2 to 3 weeks untreated; recurrences are smaller, one-sided and last about a week."
+        }
+      ],
+      "block": "b-hsv-genital-primary"
+    },
+    {
+      "slug": "eczema-herpeticum",
+      "name": "Eczema herpeticum",
+      "definition": [
+        {
+          "text": "Herpes simplex spreading over skin damaged by atopic eczema or burns: widespread punched-out erosions. It can be life-threatening and needs systemic acyclovir."
+        }
+      ],
+      "block": "b-hsv-skin"
+    },
+    {
+      "slug": "tzanck-smear",
+      "name": "Tzanck smear",
+      "definition": [
+        {
+          "text": "Smear from a vesicle or ulcer that shows multinucleated giant cells in herpes infection. It cannot separate HSV from VZV and misses many cases; PCR of a lesion swab is the test of choice."
+        }
+      ],
+      "block": "b-hsv-dx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -208,7 +250,14 @@
               "bold": true
             },
             {
-              "text": " (Kaposi varicelliform eruption): widespread punched-out erosions on skin damaged by atopic eczema or burns. It can be life-threatening and needs systemic acyclovir."
+              "text": " (Kaposi varicelliform eruption): widespread punched-out erosions on skin damaged by "
+            },
+            {
+              "text": "atopic eczema",
+              "concept": "atopic-dermatitis"
+            },
+            {
+              "text": " or burns. It can be life-threatening and needs systemic acyclovir."
             }
           ]
         },
@@ -242,7 +291,14 @@
           "bold": true
         },
         {
-          "text": ". Corneal sensation is reduced. It is treated with topical ganciclovir gel or trifluridine, or oral acyclovir. After a previous attack, oral acyclovir 400 mg twice a day for a year cuts recurrences by about 40% (Herpetic Eye Disease Study). Repeated attacks cause "
+          "text": ". Corneal sensation is reduced. It is treated with topical "
+        },
+        {
+          "text": "ganciclovir",
+          "concept": "ganciclovir"
+        },
+        {
+          "text": " gel or trifluridine, or oral acyclovir. After a previous attack, oral acyclovir 400 mg twice a day for a year cuts recurrences by about 40% (Herpetic Eye Disease Study). Repeated attacks cause "
         },
         {
           "text": "stromal keratitis",
@@ -363,7 +419,14 @@
           "bold": true
         },
         {
-          "text": " in some, which can recur (Mollaret meningitis). Recurrent episodes are smaller, one-sided and last about a week."
+          "text": " in some, which can recur ("
+        },
+        {
+          "text": "Mollaret meningitis",
+          "concept": "mollaret-meningitis"
+        },
+        {
+          "text": "). Recurrent episodes are smaller, one-sided and last about a week."
         }
       ]
     },
@@ -456,7 +519,21 @@
           "bold": true
         },
         {
-          "text": ", as chancroid and donovanosis have fallen. Under "
+          "text": ", as "
+        },
+        {
+          "text": "chancroid",
+          "concept": "chancroid"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "donovanosis",
+          "concept": "donovanosis"
+        },
+        {
+          "text": " have fallen. Under "
         },
         {
           "text": "NACO's syndromic management",
@@ -733,7 +810,14 @@
           "bold": true
         },
         {
-          "text": " (small punched-out ulcers, unlike the plaques of Candida), pneumonitis and hepatitis, which can present as fulminant liver failure in pregnancy or immunosuppression."
+          "text": " (small punched-out ulcers, unlike the plaques of Candida), pneumonitis and hepatitis, which can present as "
+        },
+        {
+          "text": "fulminant liver failure",
+          "concept": "acute-liver-failure"
+        },
+        {
+          "text": " in pregnancy or immunosuppression."
         }
       ]
     },
@@ -762,7 +846,8 @@
         },
         {
           "text": "foscarnet",
-          "bold": true
+          "bold": true,
+          "concept": "foscarnet"
         },
         {
           "text": " (IV), or cidofovir or topical options, and send the virus for susceptibility testing."
@@ -775,7 +860,8 @@
       "content": [
         {
           "text": "HSV encephalitis",
-          "bold": true
+          "bold": true,
+          "concept": "hsv-encephalitis"
         },
         {
           "text": " (temporal lobe, mostly HSV-1, in adults usually from reactivation) is covered in the note enceph-viral-hsv: start IV acyclovir 10 mg/kg every 8 hours on suspicion and do not stop on an early negative PCR. In this note, remember the other HSV syndromes of the nervous system: "
@@ -924,6 +1010,9 @@
       ],
       "teaches": [
         "b-hsv-skin"
+      ],
+      "concepts": [
+        "eczema-herpeticum"
       ]
     },
     {
@@ -1192,6 +1281,9 @@
       ],
       "teaches": [
         "b-hsv-dx"
+      ],
+      "concepts": [
+        "tzanck-smear"
       ]
     },
     {

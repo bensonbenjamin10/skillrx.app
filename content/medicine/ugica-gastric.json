@@ -52,6 +52,48 @@
     "q-gca-ulcer",
     "q-gca-flot"
   ],
+  "concepts": [
+    {
+      "slug": "gastric-cancer",
+      "name": "Gastric cancer",
+      "definition": [
+        {
+          "text": "Silent early. Late: weight loss, early satiety, epigastric pain, vomiting, iron deficiency anaemia. Dyspepsia with an alarm feature needs endoscopy, not a PPI trial. H. pylori is the main cause."
+        }
+      ],
+      "block": "b-gca-present"
+    },
+    {
+      "slug": "hereditary-diffuse-gastric-cancer",
+      "name": "Hereditary diffuse gastric cancer",
+      "definition": [
+        {
+          "text": "Germline CDH1 variant with a high lifetime risk of diffuse gastric and lobular breast cancer. Endoscopy misses early foci, so carriers are offered prophylactic total gastrectomy."
+        }
+      ],
+      "block": "b-gca-hered"
+    },
+    {
+      "slug": "gist",
+      "name": "Gastrointestinal stromal tumour (GIST)",
+      "definition": [
+        {
+          "text": "Tumour of the interstitial cells of Cajal, most often in the stomach; stains for KIT (CD117) and DOG1. Resect it; imatinib for high-risk or metastatic disease."
+        }
+      ],
+      "block": "b-gca-other"
+    },
+    {
+      "slug": "correa-cascade",
+      "name": "Correa cascade",
+      "definition": [
+        {
+          "text": "Steps from long-standing H. pylori infection to gastric cancer: chronic gastritis, atrophy, intestinal metaplasia, dysplasia, cancer. Treating H. pylori helps most before atrophy is advanced."
+        }
+      ],
+      "block": "b-gca-hp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -110,7 +152,8 @@
         },
         {
           "text": "autoimmune gastritis",
-          "bold": true
+          "bold": true,
+          "concept": "autoimmune-gastritis"
         },
         {
           "text": " with pernicious anaemia, a "
@@ -297,7 +340,21 @@
           "bold": true
         },
         {
-          "text": ", since endoscopy misses the early foci. Lynch syndrome, familial adenomatous polyposis, Peutz-Jeghers and juvenile polyposis also raise the risk."
+          "text": ", since endoscopy misses the early foci. "
+        },
+        {
+          "text": "Lynch syndrome",
+          "concept": "lynch-syndrome"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "familial adenomatous polyposis",
+          "concept": "familial-adenomatous-polyposis"
+        },
+        {
+          "text": ", Peutz-Jeghers and juvenile polyposis also raise the risk."
         }
       ]
     },
@@ -512,7 +569,11 @@
             ],
             [
               {
-                "text": "Sudden crops of seborrhoeic keratoses (Leser-Trélat), acanthosis nigricans"
+                "text": "Sudden crops of seborrhoeic keratoses (Leser-Trélat), "
+              },
+              {
+                "text": "acanthosis nigricans",
+                "concept": "acanthosis-nigricans"
               }
             ],
             [
@@ -664,7 +725,14 @@
           "bold": true
         },
         {
-          "text": " and, when the first biopsies were few or the ulcer looked suspicious, confirm healing with repeat endoscopy and biopsies. A PPI trial in an older patient with alarm features can buy months for the cancer."
+          "text": " and, when the first biopsies were few or the ulcer looked suspicious, confirm healing with repeat endoscopy and biopsies. A PPI trial in an older patient with "
+        },
+        {
+          "text": "alarm features",
+          "concept": "gi-alarm-features"
+        },
+        {
+          "text": " can buy months for the cancer."
         }
       ]
     },
@@ -791,7 +859,14 @@
           "bold": true
         },
         {
-          "text": " capecitabine and oxaliplatin (CLASSIC) or S-1 (ACTS-GC) after D2 gastrectomy is the standard. MSI-high tumours gain little from chemotherapy and respond to immunotherapy."
+          "text": " capecitabine and oxaliplatin (CLASSIC) or S-1 (ACTS-GC) after D2 gastrectomy is the standard. "
+        },
+        {
+          "text": "MSI-high",
+          "concept": "mismatch-repair-deficiency"
+        },
+        {
+          "text": " tumours gain little from chemotherapy and respond to immunotherapy."
         }
       ]
     },
@@ -1007,7 +1082,12 @@
           "text": "Two other gastric tumours turn up in the same clinic. "
         },
         {
-          "text": "Gastric MALT lymphoma",
+          "text": "Gastric MALT",
+          "bold": true,
+          "concept": "malt-lymphoma"
+        },
+        {
+          "text": " lymphoma",
           "bold": true
         },
         {
@@ -1025,7 +1105,14 @@
           "bold": true
         },
         {
-          "text": ", and is most often in the stomach; it is resected, and imatinib is given for high-risk or metastatic disease."
+          "text": ", and is most often in the stomach; it is resected, and "
+        },
+        {
+          "text": "imatinib",
+          "concept": "imatinib"
+        },
+        {
+          "text": " is given for high-risk or metastatic disease."
         }
       ]
     },
@@ -1399,6 +1486,9 @@
       "teaches": [
         "b-gca-hered",
         "b-gca-lauren"
+      ],
+      "concepts": [
+        "hereditary-diffuse-gastric-cancer"
       ]
     },
     {
@@ -1686,6 +1776,9 @@
       ],
       "teaches": [
         "b-gca-other"
+      ],
+      "concepts": [
+        "gist"
       ]
     }
   ],

@@ -1,0 +1,3303 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hypo-advanced-preservation",
+    "title": "Hypopharyngeal cancer: larynx preservation, laryngopharyngectomy, radiation planning and recurrence",
+    "book": "perez-brady-8e",
+    "chapter": 52,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "EORTC 24891",
+      "GORTEC 2000-01",
+      "Laryngopharyngectomy",
+      "Pyriform sinus larynx preservation",
+      "Hypopharynx IMRT",
+      "Pharyngo-oesophageal stricture",
+      "QUAD shot"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3269,
+      "to": 3321
+    },
+    "guidelines": [
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "ASCO larynx preservation guideline (Forastiere, J Clin Oncol 2018)",
+      "Grégoire V et al. CTV delineation consensus, Radiother Oncol 2018",
+      "Biau J et al. elective nodal volumes, Radiother Oncol 2019",
+      "QUANTEC (IJROBP 2010)",
+      "CTCAE v5.0",
+      "TMC evidence-based management guidelines: head and neck cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-hx2-24891",
+    "q-hx2-t4a"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-eortc-24891",
+      "name": "EORTC 24891 trial",
+      "definition": [
+        {
+          "text": "Pyriform sinus cancer: induction cisplatin and 5-FU, then 70 Gy for complete responders, gave survival equal to laryngectomy. Only about 9% were alive with a working larynx at 10 years."
+        }
+      ],
+      "block": "b-hx2-24891"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hx2-choice",
+      "level": 1,
+      "text": "Advanced disease: laryngopharyngectomy or larynx preservation",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-routes",
+      "content": [
+        {
+          "text": "Most hypopharyngeal cancers are "
+        },
+        {
+          "text": "T3-T4 or node-positive",
+          "bold": true
+        },
+        {
+          "text": " at diagnosis. Surgery for them almost always means "
+        },
+        {
+          "text": "total laryngectomy with partial or total pharyngectomy",
+          "bold": true
+        },
+        {
+          "text": " and neck dissection, followed by radiation or chemoradiation. The alternative is "
+        },
+        {
+          "text": "larynx preservation",
+          "bold": true,
+          "concept": "ro-larynx-preservation"
+        },
+        {
+          "text": ": concurrent cisplatin chemoradiation, or induction chemotherapy used to pick the responders for radiation, with "
+        },
+        {
+          "text": "salvage laryngopharyngectomy",
+          "bold": true
+        },
+        {
+          "text": " in reserve. Survival is similar in the trials for patients who fit them; the decision turns on whether the larynx is worth keeping, what the patient wants, and whether salvage surgery is truly available. Staging and workup are covered in \"Hypopharyngeal cancer: subsites, spread, workup, staging and early disease\"."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hx2-alg",
+      "title": "Choosing the primary treatment for hypopharyngeal cancer (NCCN, the 8e chapter)",
+      "nodes": [
+        {
+          "id": "n-ext",
+          "text": "Would surgery need a total laryngectomy?",
+          "branches": [
+            {
+              "label": "No (T1-T2, selected N0-N1)",
+              "outcome": "Definitive radiation (altered fractionation, or cisplatin if N1 or bulky), or larynx-sparing transoral surgery with neck dissection and adjuvant treatment by pathology."
+            },
+            {
+              "label": "Yes",
+              "to": "n-func"
+            }
+          ]
+        },
+        {
+          "id": "n-func",
+          "text": "Is the larynx still working, and is there no gross cartilage destruction or extension into the neck?",
+          "branches": [
+            {
+              "label": "Working larynx, T2-T3 or limited T4a",
+              "to": "n-fit"
+            },
+            {
+              "label": "Aspiration, fixed airway needing tracheostomy, cartilage destroyed or tumour in the neck soft tissues",
+              "outcome": "Total laryngopharyngectomy with neck dissection and flap reconstruction, then radiation or chemoradiation by pathology."
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Fit for cisplatin?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Concurrent cisplatin chemoradiation to 70 Gy, or TPF induction: responders go on to radiation or chemoradiation, poor responders to laryngopharyngectomy. Surgery remains a valid choice."
+            },
+            {
+              "label": "No, or over about 70 with comorbidity",
+              "outcome": "Radiation alone with altered fractionation, or surgery if fit for it; palliative radiation if performance status is poor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-population",
+      "content": [
+        {
+          "text": "Population data pull the other way.",
+          "bold": true
+        },
+        {
+          "text": " US SEER (Hochfelder, Laryngoscope 2020) and National Cancer Database (Hochfelder, Oral Oncol 2021) analyses found better survival with "
+        },
+        {
+          "text": "upfront surgery and adjuvant treatment",
+          "bold": true
+        },
+        {
+          "text": " than with chemoradiation for advanced hypopharyngeal cancer. Both carry heavy selection bias: only about 12% of the database patients had surgery, radiation dose was not recorded, and the chemoradiation group held more incurable stage IVB disease. They do not overturn the randomised evidence, but they support surgery for bulky, destructive T4a tumours, as with the larynx (\"Laryngeal cancer: larynx preservation, the T4a rule, supraglottic and subglottic disease\")."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hx2-dysfunction-trap",
+      "title": "Where people go wrong: preserving a larynx that no longer works",
+      "content": [
+        {
+          "text": "A patient who already "
+        },
+        {
+          "text": "aspirates",
+          "bold": true
+        },
+        {
+          "text": ", depends on a "
+        },
+        {
+          "text": "feeding tube",
+          "bold": true
+        },
+        {
+          "text": " and breathes through a "
+        },
+        {
+          "text": "tracheostomy",
+          "bold": true
+        },
+        {
+          "text": " gains nothing from keeping the larynx. Chemoradiation will scar a damaged larynx further, and if the tumour is controlled the patient keeps the tube and the stoma. These patients, and those with "
+        },
+        {
+          "text": "cartilage destruction",
+          "bold": true
+        },
+        {
+          "text": ", are best served by laryngopharyngectomy and adjuvant treatment."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx2-india-choice",
+      "content": [
+        {
+          "text": "In Indian practice most patients arrive with T3-T4 disease, many with "
+        },
+        {
+          "text": "airway obstruction",
+          "bold": true
+        },
+        {
+          "text": " and some with an emergency tracheostomy, and many "
+        },
+        {
+          "text": "refuse laryngectomy",
+          "bold": true
+        },
+        {
+          "text": " because of the stoma, the loss of voice and the cost of rehabilitation. Chemoradiation therefore dominates, including for tumours that would do better with surgery. Three things make preservation safe: an honest discussion of the T4a evidence, "
+        },
+        {
+          "text": "nutritional support",
+          "bold": true
+        },
+        {
+          "text": " started before treatment (often a feeding tube, since most patients have lost weight), and an assured route to "
+        },
+        {
+          "text": "salvage surgery with flap reconstruction",
+          "bold": true
+        },
+        {
+          "text": ". Where free-flap surgery is not available, the pectoralis major flap and gastric pull-up remain workable reconstructions for laryngopharyngectomy."
+        }
+      ],
+      "sources": [
+        "TMC evidence-based management guidelines: head and neck cancers",
+        "AROI/ICMR consensus document for head and neck cancers",
+        "NCCN Guidelines: Head and Neck Cancers (current version)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-t4a",
+      "questionId": "q-hx2-t4a"
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-surgery",
+      "content": [
+        {
+          "text": "When surgery is chosen, the reconstruction decides swallowing. If a strip of posterior pharyngeal mucosa at least about "
+        },
+        {
+          "text": "3 to 3.5 cm wide",
+          "bold": true
+        },
+        {
+          "text": " remains after total laryngectomy with partial pharyngectomy, it can be closed primarily; narrower strips are patched with a pedicled or free flap. A "
+        },
+        {
+          "text": "circumferential",
+          "bold": true
+        },
+        {
+          "text": " defect after total laryngopharyngectomy needs a tube: historically gastric pull-up, the free jejunum or a tubed pectoralis major flap; now mostly the "
+        },
+        {
+          "text": "anterolateral thigh or radial forearm free flap",
+          "bold": true
+        },
+        {
+          "text": ". Fistula, flap failure and "
+        },
+        {
+          "text": "stricture",
+          "bold": true
+        },
+        {
+          "text": " of the neopharynx are the main complications. "
+        },
+        {
+          "text": "Perioperative pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " (KEYNOTE-689, NEJM 2025) improved event-free survival in resectable stage III-IVA head and neck cancer, hypopharynx included, and is now an option with surgery for PD-L1-positive tumours where it is available."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hx2-trials",
+      "level": 1,
+      "text": "Larynx preservation in the hypopharynx: EORTC 24891 and after",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-24891",
+      "content": [
+        {
+          "text": "EORTC 24891",
+          "bold": true
+        },
+        {
+          "text": " (Lefebvre, JNCI 1996) is the founding trial for the hypopharynx. It randomised about 200 patients with resectable "
+        },
+        {
+          "text": "pyriform sinus",
+          "bold": true,
+          "concept": "ro-pyriform-sinus"
+        },
+        {
+          "text": " (and aryepiglottic fold) cancer, T2-T4 and N0-N2b, whose surgery would have required total laryngectomy. One arm had "
+        },
+        {
+          "text": "total laryngectomy with partial pharyngectomy and neck dissection, then radiation",
+          "bold": true
+        },
+        {
+          "text": ". The other had "
+        },
+        {
+          "text": "induction cisplatin and 5-FU",
+          "bold": true
+        },
+        {
+          "text": ": patients with a "
+        },
+        {
+          "text": "complete response",
+          "bold": true
+        },
+        {
+          "text": " at the primary after two or three cycles went on to "
+        },
+        {
+          "text": "radiation to 70 Gy",
+          "bold": true
+        },
+        {
+          "text": ", and the rest went to surgery and postoperative radiation. Survival was "
+        },
+        {
+          "text": "equivalent",
+          "bold": true
+        },
+        {
+          "text": " (median about 44 months with induction vs 25 months with surgery; the trial was designed to show non-inferiority, not superiority), and fewer distant metastases appeared in the induction arm. The "
+        },
+        {
+          "text": "10-year report",
+          "bold": true
+        },
+        {
+          "text": " (Lefebvre, Ann Oncol 2012) confirmed equal survival (about "
+        },
+        {
+          "text": "13%",
+          "bold": true
+        },
+        {
+          "text": " in both arms) but showed that only about "
+        },
+        {
+          "text": "9% of all patients",
+          "bold": true
+        },
+        {
+          "text": " in the induction arm were "
+        },
+        {
+          "text": "alive with a functioning larynx",
+          "bold": true
+        },
+        {
+          "text": " at 10 years."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx2-endpoint-pearl",
+      "content": [
+        {
+          "text": "The 8e chapter says two thirds of living patients in the induction arm kept the larynx. That is true of survivors at the early analysis, but because so few patients survive hypopharyngeal cancer long term, "
+        },
+        {
+          "text": "survival with a functioning larynx",
+          "bold": true
+        },
+        {
+          "text": " is the number to quote to a patient. Current trials use "
+        },
+        {
+          "text": "laryngo-oesophageal dysfunction-free survival",
+          "bold": true
+        },
+        {
+          "text": " (alive, no local relapse, no laryngectomy, no tracheostomy or feeding tube) for the same reason."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx2-trials-table",
+      "caption": "Trials that shape larynx preservation for hypopharyngeal cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Question",
+        "Result that matters"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-gortec",
+          "cells": [
+            [
+              {
+                "text": "GORTEC 2000-01",
+                "bold": true
+              },
+              {
+                "text": " (Pointreau, JNCI 2009; 10-year update Janoray, JNCI 2016)"
+              }
+            ],
+            [
+              {
+                "text": "TPF vs PF induction for larynx and hypopharynx cancer needing total laryngectomy; responders went on to radiation"
+              }
+            ],
+            [
+              {
+                "text": "Higher response (about 80% vs 59%) and "
+              },
+              {
+                "text": "3-year larynx preservation about 70% vs 58%",
+                "bold": true
+              },
+              {
+                "text": " with TPF; survival the same; the advantage held at 10 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-tax324",
+          "cells": [
+            [
+              {
+                "text": "TAX 324",
+                "bold": true
+              },
+              {
+                "text": " larynx and hypopharynx subgroup (Posner, Ann Oncol 2009)"
+              }
+            ],
+            [
+              {
+                "text": "TPF vs PF induction followed by carboplatin chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "TPF gave better survival and laryngectomy-free survival in this subgroup"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-tremplin",
+          "cells": [
+            [
+              {
+                "text": "TREMPLIN",
+                "bold": true
+              },
+              {
+                "text": " (Lefebvre, JCO 2013)"
+              }
+            ],
+            [
+              {
+                "text": "After response to TPF, radiation with cisplatin vs radiation with cetuximab"
+              }
+            ],
+            [
+              {
+                "text": "Larynx preservation similar (about 95% vs 93% at 3 months); only 43% received full-dose cisplatin after TPF (71% full cetuximab); neither concurrent agent was clearly better"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-24954",
+          "cells": [
+            [
+              {
+                "text": "EORTC 24954",
+                "bold": true
+              },
+              {
+                "text": " (Lefebvre, JNCI 2009)"
+              }
+            ],
+            [
+              {
+                "text": "Sequential PF then radiation vs alternating chemotherapy and radiation"
+              }
+            ],
+            [
+              {
+                "text": "No difference in survival with a functional larynx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-paradigm",
+          "cells": [
+            [
+              {
+                "text": "PARADIGM and DeCIDE",
+                "bold": true
+              },
+              {
+                "text": " (Haddad, Lancet Oncol 2013; Cohen, JCO 2014)"
+              }
+            ],
+            [
+              {
+                "text": "Induction followed by chemoradiation vs chemoradiation alone, all head and neck sites"
+              }
+            ],
+            [
+              {
+                "text": "No survival gain from adding induction; more toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-9111",
+          "cells": [
+            [
+              {
+                "text": "RTOG 91-11",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Concurrent vs induction vs radiation alone"
+              }
+            ],
+            [
+              {
+                "text": "Larynx only, "
+              },
+              {
+                "text": "no hypopharynx",
+                "bold": true
+              },
+              {
+                "text": "; concurrent chemoradiation is extrapolated to the hypopharynx from it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-reading",
+      "content": [
+        {
+          "text": "Putting it together for the hypopharynx. No randomised trial has compared "
+        },
+        {
+          "text": "concurrent chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " with surgery in this site; its use rests on "
+        },
+        {
+          "text": "RTOG 91-11",
+          "concept": "ro-rtog-91-11"
+        },
+        {
+          "text": " in the larynx and the "
+        },
+        {
+          "text": "MACH-NC",
+          "concept": "ro-mach-nc"
+        },
+        {
+          "text": " meta-analysis. "
+        },
+        {
+          "text": "Induction",
+          "bold": true
+        },
+        {
+          "text": " has its own hypopharyngeal evidence (EORTC 24891, GORTEC 2000-01, the TAX 324 subgroup), and it is particularly attractive here because response selects patients whose larynx is worth keeping and because distant metastases are common. If induction is used it should be "
+        },
+        {
+          "text": "TPF",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "poor responders go to surgery",
+          "bold": true
+        },
+        {
+          "text": " rather than on to radiation. NCCN lists both concurrent chemoradiation and induction followed by radiation or chemoradiation for T2-T3 disease that would need laryngectomy, with surgery as the third option. The detailed larynx trials are in \"Laryngeal cancer: larynx preservation, the T4a rule, supraglottic and subglottic disease\"; induction toxicity and TPF dosing are in \"Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-24891",
+      "questionId": "q-hx2-24891"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-tpf",
+      "questionId": "q-hx2-tpf"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-poor",
+      "questionId": "q-hx2-poor"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx2-rt",
+      "level": 1,
+      "text": "Radiation planning: doses, volumes and organs at risk",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-dose",
+      "content": [
+        {
+          "text": "Definitive chemoradiation is "
+        },
+        {
+          "text": "70 Gy in 35 fractions",
+          "bold": true
+        },
+        {
+          "text": " to gross disease with "
+        },
+        {
+          "text": "cisplatin 100 mg/m² every three weeks",
+          "bold": true
+        },
+        {
+          "text": " (or weekly 40 mg/m²), planned with IMRT or VMAT and a simultaneous integrated boost; intermediate-risk volumes receive about 60 to 63 Gy and elective volumes about 54 to 56 Gy in the same 35 fractions. "
+        },
+        {
+          "text": "Gross nodes also go to 70 Gy.",
+          "bold": true
+        },
+        {
+          "text": " The 8e chapter mentions holding involved nodes at 60 to 63 Gy when a planned neck dissection will follow; with PET-CT-guided neck management that policy has gone. In patients "
+        },
+        {
+          "text": "over about 70",
+          "bold": true
+        },
+        {
+          "text": ", MACH-NC and "
+        },
+        {
+          "text": "MARCH",
+          "concept": "ro-march"
+        },
+        {
+          "text": " show little or no gain from chemotherapy or altered fractionation, so once-daily radiation alone is reasonable when comorbidity is significant. Cetuximab with radiation ("
+        },
+        {
+          "text": "Bonner",
+          "concept": "ro-bonner-trial"
+        },
+        {
+          "text": ") showed no clear gain in its small hypopharynx subset and is a fallback only for patients who cannot have cisplatin. The full prescription, fractionation evidence and cisplatin alternatives are in \"Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription\"."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hx2-volumes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-v-gtv",
+          "text": [
+            {
+              "text": "GTV",
+              "bold": true
+            },
+            {
+              "text": ": primary and nodes from endoscopy, contrast CT, MRI and PET-CT together; draw the endoscopic extent onto the planning CT, since mucosal spread is invisible on imaging."
+            }
+          ]
+        },
+        {
+          "id": "i-v-ctvp",
+          "text": [
+            {
+              "text": "Primary CTV",
+              "bold": true
+            },
+            {
+              "text": " (Grégoire, Radiother Oncol 2018 consensus): a high-dose CTV of GTV plus about "
+            },
+            {
+              "text": "5 mm",
+              "bold": true
+            },
+            {
+              "text": " and an elective CTV of GTV plus about "
+            },
+            {
+              "text": "10 mm",
+              "bold": true
+            },
+            {
+              "text": ", edited at air and at bone or cartilage that is not invaded. Extend "
+            },
+            {
+              "text": "along the mucosa",
+              "bold": true
+            },
+            {
+              "text": ": the whole involved pyriform sinus and the adjacent "
+            },
+            {
+              "text": "paraglottic space",
+              "concept": "ro-paraglottic-pre-epiglottic-space"
+            },
+            {
+              "text": ", and longer up and down for posterior wall and postcricoid tumours, which spread under the mucosa."
+            }
+          ]
+        },
+        {
+          "id": "i-v-oeso",
+          "text": [
+            {
+              "text": "Inferior extent",
+              "bold": true
+            },
+            {
+              "text": ": when the apex, postcricoid area or cervical oesophagus is involved, cover the upper oesophagus with a generous margin below the visible tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-v-neck",
+          "text": [
+            {
+              "text": "Elective neck",
+              "bold": true
+            },
+            {
+              "text": ": both sides, "
+            },
+            {
+              "text": "levels II to IV",
+              "bold": true
+            },
+            {
+              "text": " in every case, with "
+            },
+            {
+              "text": "retropharyngeal nodes (VIIa)",
+              "bold": true
+            },
+            {
+              "text": " for posterior wall tumours and any node-positive neck."
+            }
+          ]
+        },
+        {
+          "id": "i-v-vi",
+          "text": [
+            {
+              "text": "Level VI",
+              "bold": true
+            },
+            {
+              "text": " (pre- and paratracheal) and the upper mediastinum when the tumour reaches the "
+            },
+            {
+              "text": "apex below the cricoid, the postcricoid area, the oesophagus or the subglottis",
+              "bold": true
+            },
+            {
+              "text": "; include a "
+            },
+            {
+              "text": "tracheostomy",
+              "bold": true
+            },
+            {
+              "text": " stoma when one exists."
+            }
+          ]
+        },
+        {
+          "id": "i-v-npos",
+          "text": [
+            {
+              "text": "Node-positive neck",
+              "bold": true
+            },
+            {
+              "text": ": add levels IB and V and the retrostyloid space (VIIb) near a high level II node, as in Biau (Radiother Oncol 2019)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx2-oar",
+      "caption": "Organ-at-risk limits for conventional fractionation (QUANTEC, IJROBP 2010, unless named)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "In hypopharyngeal cancer"
+      ],
+      "rows": [
+        {
+          "id": "r-o-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Maximum 50 Gy (about 0.2% myelopathy risk); most centres plan the cord PRV to 45 to 48 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Always respected"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-parotid",
+          "cells": [
+            [
+              {
+                "text": "Parotids",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean under 25 Gy for both, or under 20 Gy for at least one"
+              }
+            ],
+            [
+              {
+                "text": "Usually achievable for the contralateral parotid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-pcm",
+          "cells": [
+            [
+              {
+                "text": "Pharyngeal constrictors",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean under 50 Gy to reduce late dysphagia"
+              }
+            ],
+            [
+              {
+                "text": "Mostly impossible: the constrictors "
+              },
+              {
+                "text": "are",
+                "bold": true
+              },
+              {
+                "text": " the target; spare the superior constrictor if it is uninvolved"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-larynx",
+          "cells": [
+            [
+              {
+                "text": "Larynx",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean under 44 Gy and V50 under 27% to reduce aspiration and oedema"
+              }
+            ],
+            [
+              {
+                "text": "Not achievable when the larynx is beside or inside the high-dose volume; accept"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-plexus",
+          "cells": [
+            [
+              {
+                "text": "Brachial plexus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Maximum about 66 Gy (RTOG protocols)"
+              }
+            ],
+            [
+              {
+                "text": "Watch with low-neck nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-oral",
+          "cells": [
+            [
+              {
+                "text": "Oral cavity, mandible",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Keep oral cavity mean low; mandible maximum at or below the prescription"
+              }
+            ],
+            [
+              {
+                "text": "Easy to spare in this site"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-postop",
+      "content": [
+        {
+          "text": "Postoperative radiation",
+          "bold": true
+        },
+        {
+          "text": " is needed after almost every laryngopharyngectomy, because most specimens show "
+        },
+        {
+          "text": "pT3-T4, close or positive margins, cartilage invasion, perineural or lymphovascular invasion, more than one involved node or extranodal extension",
+          "bold": true
+        },
+        {
+          "text": ". Give about "
+        },
+        {
+          "text": "60 Gy",
+          "bold": true
+        },
+        {
+          "text": " to the operative bed and involved neck, "
+        },
+        {
+          "text": "63 to 66 Gy",
+          "bold": true
+        },
+        {
+          "text": " where a margin was positive or nodes had ENE, and about 50 to 56 Gy to the elective neck, covering the flap and both necks with IMRT, and the "
+        },
+        {
+          "text": "stoma and level VI",
+          "bold": true
+        },
+        {
+          "text": " when the tumour reached the apex, postcricoid area, oesophagus or subglottis. Add "
+        },
+        {
+          "text": "concurrent cisplatin",
+          "bold": true
+        },
+        {
+          "text": " for a positive margin or ENE (EORTC 22931 and RTOG 9501, pooled analysis). Start within about 6 weeks of surgery. Details of patient selection and dosing are in \"Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx2-india-rt",
+      "content": [
+        {
+          "text": "Many Indian centres still treat hypopharyngeal cancer with "
+        },
+        {
+          "text": "3D-conformal or cobalt-60",
+          "bold": true
+        },
+        {
+          "text": " two-lateral and anterior-neck fields. The cost is xerostomia and a field junction near the low neck nodes; IMRT should be used wherever it exists, because the PARSPORT trial showed it cuts severe xerostomia without losing control. When "
+        },
+        {
+          "text": "cisplatin",
+          "bold": true
+        },
+        {
+          "text": " is given weekly to reduce toxicity, use "
+        },
+        {
+          "text": "40 mg/m²",
+          "bold": true
+        },
+        {
+          "text": ": the Tata Memorial trial (Noronha, JCO 2018) showed weekly 30 mg/m² gave worse locoregional control than 100 mg/m² three-weekly, while the AIIMS ConCERT trial found 40 mg/m² weekly non-inferior. "
+        },
+        {
+          "text": "Nimotuzumab",
+          "bold": true
+        },
+        {
+          "text": " with weekly cisplatin chemoradiation (Patil, JCO 2019; larynx, hypopharynx and oropharynx included) improved locoregional control and progression-free survival and is used in some Indian centres, though not in NCCN or ESMO guidelines."
+        }
+      ],
+      "sources": [
+        "Noronha V et al. J Clin Oncol 2018",
+        "Patil VM et al. J Clin Oncol 2019",
+        "Sharma A et al. ConCERT, ASCO 2022",
+        "Nutting CM et al. PARSPORT, Lancet Oncol 2011"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-level6",
+      "questionId": "q-hx2-level6"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-elderly",
+      "questionId": "q-hx2-elderly"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-postop",
+      "questionId": "q-hx2-postop"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx2-after",
+      "level": 1,
+      "text": "After treatment: response, toxicity, follow-up, recurrence and palliation",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-response",
+      "content": [
+        {
+          "text": "Assess response with "
+        },
+        {
+          "text": "PET-CT about 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " after chemoradiation. In "
+        },
+        {
+          "text": "PET-NECK",
+          "bold": true
+        },
+        {
+          "text": " (Mehanna, NEJM 2016) PET-guided surveillance gave the same survival as planned neck dissection with far fewer operations; only about 10% of its patients had hypopharyngeal cancer, but the principle is accepted across head and neck sites. Dissect the neck only for an incomplete or equivocal response. At the primary, CT 3 to 4 months after radiation helps: complete resolution predicts a very low local failure rate, while "
+        },
+        {
+          "text": "less than 50% shrinkage",
+          "bold": true
+        },
+        {
+          "text": " predicted failure in almost every case in one series (Hermans, Radiology 2000). A neck dissection under anaesthesia is also a chance to examine and biopsy the primary."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx2-late",
+      "caption": "Late effects after radiation or chemoradiation for hypopharyngeal cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-l-dysph",
+          "cells": [
+            [
+              {
+                "text": "Dysphagia, aspiration and stricture",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The commonest serious late effect here, because the constrictors and upper oesophagus lie in the high-dose volume. Pharyngo-oesophageal "
+              },
+              {
+                "text": "stricture",
+                "bold": true
+              },
+              {
+                "text": " is treated by dilatation; silent aspiration causes pneumonia. Swallowing exercises during and after treatment, and early return to oral intake, protect function."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-oedema",
+          "cells": [
+            [
+              {
+                "text": "Laryngeal oedema",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Some oedema is almost universal; in about "
+              },
+              {
+                "text": "10% to 15%",
+                "bold": true
+              },
+              {
+                "text": " it threatens the airway or swallow and needs a tracheostomy. "
+              },
+              {
+                "text": "New or worsening oedema in the first two years",
+                "bold": true
+              },
+              {
+                "text": " is recurrence until proven otherwise."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-chondro",
+          "cells": [
+            [
+              {
+                "text": "Chondronecrosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pain, oedema and a foul smell months to years later; can mimic recurrence; may need laryngectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-thyroid",
+          "cells": [
+            [
+              {
+                "text": "Hypothyroidism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Common after neck radiation; check "
+              },
+              {
+                "text": "TSH every 6 to 12 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-xero",
+          "cells": [
+            [
+              {
+                "text": "Xerostomia and dental decay",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reduced by parotid-sparing IMRT more than by amifostine; fluoride trays for life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-other",
+          "cells": [
+            [
+              {
+                "text": "Rarer effects",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Carotid stenosis, cervical spine osteoradionecrosis (neck pain; can progress to abscess or myelopathy), fibrosis and lymphoedema"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx2-ctcae",
+      "caption": "Dysphagia grading (CTCAE v5.0)",
+      "rowHeaders": false,
+      "columns": [
+        "Grade",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptoms, but eats a normal diet"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptoms with altered eating or swallowing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Severely altered eating or swallowing; tube feeding, TPN or admission indicated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Life-threatening; urgent intervention needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c5",
+          "cells": [
+            [
+              {
+                "text": "5",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Death"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-followup",
+      "content": [
+        {
+          "text": "NCCN follow-up: history and examination with "
+        },
+        {
+          "text": "flexible endoscopy every 1 to 3 months in year 1",
+          "bold": true
+        },
+        {
+          "text": ", every 2 to 6 months in year 2, every 4 to 8 months in years 3 to 5 and yearly after that; post-treatment baseline imaging within 6 months, then imaging guided by symptoms and examination; "
+        },
+        {
+          "text": "TSH every 6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": "; ongoing speech, swallow, dental and nutrition care; and smoking cessation. Second primaries in the "
+        },
+        {
+          "text": "lung and oesophagus",
+          "bold": true
+        },
+        {
+          "text": " are the long-term threat; low-dose CT lung screening is reasonable for eligible smokers. The 8e chapter's schedule is similar. Post-treatment scans should be read by an experienced head and neck radiologist, since fibrosis and flap changes mimic tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-recurrence",
+      "content": [
+        {
+          "text": "Biopsy and restage",
+          "bold": true
+        },
+        {
+          "text": " every suspected recurrence. For local or regional recurrence after chemoradiation, "
+        },
+        {
+          "text": "salvage laryngopharyngectomy",
+          "bold": true
+        },
+        {
+          "text": " is the best chance of cure in operable patients; reinforcing the closure with "
+        },
+        {
+          "text": "vascularised tissue",
+          "bold": true
+        },
+        {
+          "text": " roughly halves the fistula rate (about 19% vs 37% with primary closure; Williamson, Laryngoscope 2024). Small recurrences can sometimes be removed by transoral laser. "
+        },
+        {
+          "text": "Reirradiation",
+          "bold": true
+        },
+        {
+          "text": " with chemotherapy is feasible (RTOG 9610 and 9911) and is now given with IMRT or SBRT to selected patients, but laryngeal and hypopharyngeal recurrences had "
+        },
+        {
+          "text": "more severe late toxicity",
+          "bold": true
+        },
+        {
+          "text": " after SBRT than oral cavity and oropharynx recurrences (Ling, IJROBP 2016), probably because of the cartilage in the field. For recurrent or metastatic disease not suitable for local treatment, first-line therapy is now "
+        },
+        {
+          "text": "pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": ", alone or with platinum and 5-FU, guided by PD-L1 CPS (KEYNOTE-048); the 8e chapter's cisplatin and cetuximab-based regimens are second choices. See \"Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx2-palliation",
+      "content": [
+        {
+          "text": "For patients too frail for curative treatment, short "
+        },
+        {
+          "text": "palliative radiation",
+          "bold": true
+        },
+        {
+          "text": " relieves dysphagia, pain and bleeding. Common schedules: the "
+        },
+        {
+          "text": "QUAD shot",
+          "bold": true,
+          "concept": "ro-quad-shot"
+        },
+        {
+          "text": ": four fractions of 3.5 to 3.7 Gy, twice daily over 2 consecutive days (14 Gy in the head and neck study of Corry 2005; 14.8 Gy in the original RTOG 85-02 pelvic scheme), repeated every 3 to 4 weeks for up to three cycles if it helps; "
+        },
+        {
+          "text": "30 Gy in 5 fractions twice weekly",
+          "bold": true
+        },
+        {
+          "text": " (the Hypo trial, Porceddu 2007), "
+        },
+        {
+          "text": "50 Gy in 16 fractions",
+          "bold": true
+        },
+        {
+          "text": " (the Christie scheme) for fitter patients, and 20 Gy in 5 fractions. A feeding gastrostomy and airway protection matter as much as the radiation. Rarely, laryngopharyngectomy is used for intractable aspiration or total obstruction."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx2-india-palliation",
+      "content": [
+        {
+          "text": "Two Tata Memorial trials changed palliative systemic treatment for Indian patients who cannot afford standard immunotherapy. "
+        },
+        {
+          "text": "Oral metronomic methotrexate and celecoxib",
+          "bold": true
+        },
+        {
+          "text": " was better than intravenous cisplatin for palliation of head and neck cancer (Patil, Lancet Glob Health 2020). Adding "
+        },
+        {
+          "text": "low-dose nivolumab (20 mg every 3 weeks)",
+          "bold": true
+        },
+        {
+          "text": " to metronomic chemotherapy improved 1-year survival from about 16% to 43% (Patil, JCO 2023). Hypofractionated palliative radiation such as the QUAD shot fits patients who travel long distances."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. Lancet Glob Health 2020",
+        "Patil VM et al. J Clin Oncol 2023",
+        "TMC evidence-based management guidelines: head and neck cancers"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx2-qol-pearl",
+      "content": [
+        {
+          "text": "Patients treated for hypopharyngeal cancer report the "
+        },
+        {
+          "text": "poorest quality of life",
+          "bold": true
+        },
+        {
+          "text": " of any head and neck site, mostly because of swallowing. IMRT can spare the parotids but not the constrictors that surround the tumour. In one large survey, "
+        },
+        {
+          "text": "needing a feeding tube",
+          "bold": true
+        },
+        {
+          "text": " was the single biggest negative influence on quality of life (Terrell, 2004). Swallowing rehabilitation is part of the treatment, not an afterthought."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-oedema",
+      "questionId": "q-hx2-oedema"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-quad",
+      "questionId": "q-hx2-quad"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx2-salvage",
+      "questionId": "q-hx2-salvage"
+    },
+    {
+      "type": "summary",
+      "id": "b-hx2-summary",
+      "points": [
+        {
+          "id": "p-routes",
+          "text": [
+            {
+              "text": "T3-T4: laryngopharyngectomy plus adjuvant treatment, or larynx preservation with salvage surgery in reserve."
+            }
+          ]
+        },
+        {
+          "id": "p-t4a",
+          "text": [
+            {
+              "text": "Destroyed cartilage, neck soft tissue invasion or a non-working larynx: surgery first."
+            }
+          ]
+        },
+        {
+          "id": "p-24891",
+          "text": [
+            {
+              "text": "EORTC 24891: PF induction then RT for complete responders matched surgery for survival; only about 9% alive with a functional larynx at 10 years."
+            }
+          ]
+        },
+        {
+          "id": "p-tpf",
+          "text": [
+            {
+              "text": "If induction, use TPF (GORTEC 2000-01: 3-year larynx preservation 70% vs 58%); poor responders to surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-dose",
+          "text": [
+            {
+              "text": "70 Gy in 35 with cisplatin; nodes to 70 Gy; elective bilateral II-IV, RP for posterior wall, level VI for postcricoid and apex."
+            }
+          ]
+        },
+        {
+          "id": "p-postop",
+          "text": [
+            {
+              "text": "PORT 60 Gy, 63 to 66 Gy for R1 or ENE, add cisplatin for R1 or ENE."
+            }
+          ]
+        },
+        {
+          "id": "p-after",
+          "text": [
+            {
+              "text": "PET-CT at 12 weeks; new oedema in 2 years means recurrence until proven otherwise; TSH every 6 to 12 months."
+            }
+          ]
+        },
+        {
+          "id": "p-recur",
+          "text": [
+            {
+              "text": "Salvage surgery with a flap; reirradiation for selected; pembrolizumab first line for recurrent or metastatic disease."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hx2-t4a",
+      "stem": [
+        {
+          "text": "A 61-year-old with a pyriform sinus cancer has a tracheostomy placed for stridor, aspirates on videofluoroscopy and is fed through a nasogastric tube. CT shows tumour "
+        },
+        {
+          "text": "through the thyroid cartilage into the strap muscles",
+          "bold": true
+        },
+        {
+          "text": " (T4aN2b). What is the best primary treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Total laryngopharyngectomy with neck dissection and flap reconstruction, then adjuvant chemoradiation by pathology"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Concurrent cisplatin chemoradiation to 70 Gy for larynx preservation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "TPF induction, then radiation if he responds"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radiation alone with altered fractionation"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Chemoradiation is the default for many advanced pharyngeal cancers, but here it would preserve a larynx that already fails at breathing and swallowing, and control of cartilage-destroying T4a disease is poor."
+            }
+          ],
+          "C": [
+            {
+              "text": "Induction selects responders, but a good response would not restore a destroyed, aspirating larynx."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation alone gives the poorest control of all and keeps the dysfunction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Gross cartilage destruction with extension into the neck",
+            "bold": true
+          },
+          {
+            "text": " and a "
+          },
+          {
+            "text": "non-functioning larynx",
+            "bold": true
+          },
+          {
+            "text": " (tracheostomy, aspiration, tube feeding) are the two classic reasons to choose "
+          },
+          {
+            "text": "laryngopharyngectomy",
+            "bold": true
+          },
+          {
+            "text": ". Preservation here would keep an organ that cannot work. After surgery, adjuvant radiation with cisplatin if there is ENE or a positive margin."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Destroyed cartilage or a dead larynx: take it out."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Preserves a useless larynx."
+            }
+          ],
+          "C": [
+            {
+              "text": "Same problem."
+            }
+          ],
+          "D": [
+            {
+              "text": "Worst control."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          },
+          {
+            "source": "Forastiere AA et al. ASCO larynx preservation guideline, J Clin Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "selection"
+      ],
+      "teaches": [
+        "b-hx2-alg",
+        "b-hx2-dysfunction-trap"
+      ]
+    },
+    {
+      "id": "q-hx2-24891",
+      "stem": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "EORTC 24891",
+          "bold": true
+        },
+        {
+          "text": " for pyriform sinus cancer, what happened to patients in the induction arm who did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " achieve a complete response at the primary after induction cisplatin and 5-FU?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "They had total laryngectomy with partial pharyngectomy and postoperative radiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "They continued to radiation to 70 Gy with concurrent cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "They received three more cycles of chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "They received palliative care only"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Concurrent chemoradiation is the modern default, which makes it feel right, but 24891 predated it and sent non-complete responders to surgery."
+            }
+          ],
+          "C": [
+            {
+              "text": "More cycles of the same drugs were not part of the design."
+            }
+          ],
+          "D": [
+            {
+              "text": "The trial was curative in intent for every patient."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In 24891 the induction arm was a "
+          },
+          {
+            "text": "selection strategy",
+            "bold": true
+          },
+          {
+            "text": ": only "
+          },
+          {
+            "text": "complete responders",
+            "bold": true
+          },
+          {
+            "text": " at the primary went on to radiation (70 Gy), and the rest had the same "
+          },
+          {
+            "text": "surgery and postoperative radiation",
+            "bold": true
+          },
+          {
+            "text": " as the control arm. Survival was equivalent between arms, but only about 9% of the induction arm were alive with a functional larynx at 10 years."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "24891: CR goes to radiation, the rest go to surgery."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not the design."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the design."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the design."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lefebvre JL et al. J Natl Cancer Inst 1996"
+          },
+          {
+            "source": "Lefebvre JL et al. Ann Oncol 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-hx2-24891"
+      ],
+      "concepts": [
+        "ro-eortc-24891"
+      ]
+    },
+    {
+      "id": "q-hx2-tpf",
+      "stem": [
+        {
+          "text": "A fit 55-year-old with T3N1 pyriform sinus cancer and a working larynx chooses induction chemotherapy for larynx preservation. Which regimen has the best randomised evidence for keeping the larynx?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Docetaxel, cisplatin and 5-FU (TPF)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cisplatin and 5-FU (PF)"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Cetuximab added to TPF"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Carboplatin and paclitaxel weekly"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "PF was the regimen of EORTC 24891 and the VA trial, so it feels like the classic choice; TPF beat it directly."
+            }
+          ],
+          "C": [
+            {
+              "text": "DeLOS-II found that adding cetuximab to TPF added nothing and caused early toxic deaths."
+            }
+          ],
+          "D": [
+            {
+              "text": "Weekly carboplatin and paclitaxel is used in some centres for frail patients but has not been tested for larynx preservation in a randomised trial."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "GORTEC 2000-01",
+            "bold": true
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "TPF",
+            "bold": true
+          },
+          {
+            "text": " gave higher response (about 80% vs 59%) and better "
+          },
+          {
+            "text": "3-year larynx preservation (about 70% vs 58%)",
+            "bold": true
+          },
+          {
+            "text": " than PF, with similar survival, and the advantage persisted at 10 years. TAX 324's larynx and hypopharynx subgroup also favoured TPF."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Induction for the larynx: TPF, not PF."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Inferior to TPF."
+            }
+          ],
+          "C": [
+            {
+              "text": "No benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Untested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pointreau Y et al. J Natl Cancer Inst 2009"
+          },
+          {
+            "source": "Janoray G et al. J Natl Cancer Inst 2016"
+          },
+          {
+            "source": "Posner MR et al. Ann Oncol 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "induction"
+      ],
+      "teaches": [
+        "b-hx2-trials-table"
+      ]
+    },
+    {
+      "id": "q-hx2-poor",
+      "stem": [
+        {
+          "text": "After two cycles of TPF for a T3N2b pyriform sinus cancer, endoscopy and CT show "
+        },
+        {
+          "text": "less than 50% shrinkage",
+          "bold": true
+        },
+        {
+          "text": " of the primary. The patient is fit. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Total laryngectomy with partial pharyngectomy and neck dissection, then adjuvant treatment"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Concurrent cisplatin chemoradiation to 70 Gy, as originally planned"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Two more cycles of TPF"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radiation alone, because cisplatin has failed"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Carrying on to chemoradiation feels like completing the plan, but poor response predicts poor control with radiation, and salvage after full chemoradiation is harder."
+            }
+          ],
+          "C": [
+            {
+              "text": "More of a drug combination that has not worked rarely changes the outcome and delays definitive treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "A tumour that resists chemotherapy is also likely to resist radiation alone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Induction is a "
+          },
+          {
+            "text": "selection tool",
+            "bold": true
+          },
+          {
+            "text": ": responders are offered larynx preservation; "
+          },
+          {
+            "text": "poor responders go to surgery",
+            "bold": true
+          },
+          {
+            "text": " while the tumour is operable and before radiation complicates healing. This was the design of EORTC 24891, GORTEC 2000-01 and the Michigan single-cycle approach."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Poor response to induction: go to the knife."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Poor responders do worse."
+            }
+          ],
+          "C": [
+            {
+              "text": "Delays definitive treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "Likely to fail."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          },
+          {
+            "source": "Lefebvre JL et al. J Natl Cancer Inst 1996"
+          },
+          {
+            "source": "Urba S et al. J Clin Oncol 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction"
+      ],
+      "teaches": [
+        "b-hx2-reading"
+      ]
+    },
+    {
+      "id": "q-hx2-level6",
+      "stem": [
+        {
+          "text": "You are contouring definitive chemoradiation for a T3N1 "
+        },
+        {
+          "text": "postcricoid",
+          "bold": true
+        },
+        {
+          "text": " cancer extending 1.5 cm into the cervical oesophagus. Which elective nodal region is most specific to this tumour and easily missed?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Level VI (paratracheal) nodes and the upper mediastinum"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Level IB"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Parotid nodes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Level IA"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Level IB is added for node-positive necks with bulky level II disease or oral spread, not specifically for postcricoid cancer."
+            }
+          ],
+          "C": [
+            {
+              "text": "Parotid nodes drain the face, scalp and parotid."
+            }
+          ],
+          "D": [
+            {
+              "text": "Level IA drains the lip, chin and floor of mouth."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Postcricoid and oesophageal extension drain "
+          },
+          {
+            "text": "downwards to the paratracheal (level VI) nodes and the upper mediastinum",
+            "bold": true
+          },
+          {
+            "text": ". Cover them together with a generous inferior margin along the oesophagus, as well as bilateral levels II to IV."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Postcricoid or apex below the cricoid: think VI and down."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not specific."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong basin."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong basin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Biau J et al. Radiother Oncol 2019"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-hx2-volumes"
+      ]
+    },
+    {
+      "id": "q-hx2-elderly",
+      "stem": [
+        {
+          "text": "A 78-year-old with ischaemic heart disease, creatinine clearance 45 mL/min and ECOG 2 has T3N1 pyriform sinus cancer. He declines surgery. What is the most reasonable curative-intent plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiation alone, about 70 Gy, without concurrent cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Concurrent cisplatin 100 mg/m² every 3 weeks with 70 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Three cycles of TPF induction, then chemoradiation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No treatment, because the outlook is poor at his age"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Cisplatin with radiation is standard for fit patients, but his kidneys, heart and age make high-dose cisplatin unsafe, and MACH-NC shows little or no benefit over 70."
+            }
+          ],
+          "C": [
+            {
+              "text": "TPF is the most toxic option and needs excellent fitness."
+            }
+          ],
+          "D": [
+            {
+              "text": "Curative radiation is still reasonable; age alone does not rule out cure."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In MACH-NC and MARCH the benefit of "
+          },
+          {
+            "text": "adding chemotherapy",
+            "bold": true
+          },
+          {
+            "text": " and of "
+          },
+          {
+            "text": "altered fractionation",
+            "bold": true
+          },
+          {
+            "text": " shrinks with age and is "
+          },
+          {
+            "text": "not seen over 70",
+            "bold": true
+          },
+          {
+            "text": ". With cisplatin contraindications and comorbidity, "
+          },
+          {
+            "text": "radiation alone",
+            "bold": true
+          },
+          {
+            "text": " to about 70 Gy (once daily, or moderately accelerated if he can tolerate it) is a reasonable curative choice."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Over 70 and unfit: radiation alone."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Unsafe and little benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too toxic."
+            }
+          ],
+          "D": [
+            {
+              "text": "Undertreats."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pignon JP et al. MACH-NC, Radiother Oncol 2009"
+          },
+          {
+            "source": "Bourhis J et al. MARCH, Lancet 2006"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "elderly",
+        "radiation"
+      ],
+      "teaches": [
+        "b-hx2-dose"
+      ]
+    },
+    {
+      "id": "q-hx2-postop",
+      "stem": [
+        {
+          "text": "After total laryngopharyngectomy and bilateral neck dissection for pT4aN2b pyriform sinus cancer, pathology shows "
+        },
+        {
+          "text": "extranodal extension",
+          "bold": true
+        },
+        {
+          "text": " in one node and clear margins. What adjuvant treatment is indicated?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiation with concurrent cisplatin, about 60 Gy to the bed and 63 to 66 Gy to the ENE region"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiation alone to 60 Gy, because the margins are clear"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Observation, because the whole larynx and pharynx were removed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Adjuvant cetuximab alone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Clear margins are reassuring, but ENE alone is one of the two features that justify adding cisplatin."
+            }
+          ],
+          "C": [
+            {
+              "text": "pT4a and multiple nodes would each need adjuvant radiation even without ENE."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cetuximab alone has no role as adjuvant therapy."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The pooled analysis of "
+          },
+          {
+            "text": "EORTC 22931 and RTOG 9501",
+            "bold": true
+          },
+          {
+            "text": " showed that "
+          },
+          {
+            "text": "ENE and positive margins",
+            "bold": true
+          },
+          {
+            "text": " are the features that benefit from "
+          },
+          {
+            "text": "cisplatin",
+            "bold": true
+          },
+          {
+            "text": " added to postoperative radiation. Dose about "
+          },
+          {
+            "text": "60 Gy",
+            "bold": true
+          },
+          {
+            "text": " to the bed and "
+          },
+          {
+            "text": "63 to 66 Gy",
+            "bold": true
+          },
+          {
+            "text": " where ENE was found, covering the flap and both necks."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After surgery, cisplatin for ENE or a positive margin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "ENE needs cisplatin."
+            }
+          ],
+          "C": [
+            {
+              "text": "Several indications present."
+            }
+          ],
+          "D": [
+            {
+              "text": "No role."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bernier J et al. Head Neck 2005"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "postoperative"
+      ],
+      "teaches": [
+        "b-hx2-postop"
+      ]
+    },
+    {
+      "id": "q-hx2-oedema",
+      "stem": [
+        {
+          "text": "Fourteen months after chemoradiation for T3N2b pyriform sinus cancer with a complete response on PET-CT, a patient has "
+        },
+        {
+          "text": "new laryngeal oedema",
+          "bold": true
+        },
+        {
+          "text": " and increasing odynophagia. What should be done?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Investigate for recurrence with PET-CT and biopsy under anaesthesia"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reassure: oedema is expected after radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start steroids and review in 6 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Arrange a tracheostomy and observe"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Some oedema after radiation is almost universal, which makes reassurance tempting; but oedema that is new or worsening in the first two years is recurrence until proven otherwise."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroids may help radiation oedema, but delaying diagnosis can make a salvageable recurrence inoperable."
+            }
+          ],
+          "D": [
+            {
+              "text": "A tracheostomy may be needed for the airway, but it does not answer the question."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After radiation, oedema should settle over months. "
+          },
+          {
+            "text": "New or increasing oedema, especially with pain, in the first two years",
+            "bold": true
+          },
+          {
+            "text": " must be treated as "
+          },
+          {
+            "text": "recurrence or chondronecrosis",
+            "bold": true
+          },
+          {
+            "text": " until proven otherwise: PET-CT, then "
+          },
+          {
+            "text": "biopsy",
+            "bold": true
+          },
+          {
+            "text": " under anaesthesia, so that salvage laryngopharyngectomy can be offered in time."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "New oedema after radiation: biopsy, don't reassure."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Unsafe."
+            }
+          ],
+          "C": [
+            {
+              "text": "Delays diagnosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Incomplete."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-hx2-late"
+      ]
+    },
+    {
+      "id": "q-hx2-quad",
+      "stem": [
+        {
+          "text": "An 80-year-old with ECOG 3 has an unresectable T4bN3b hypopharyngeal cancer causing dysphagia and pain. Which palliative radiation schedule is designed to be repeated in cycles if it helps?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3.5 to 3.7 Gy twice daily on 2 consecutive days, repeated every 3 to 4 weeks (QUAD shot)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "70 Gy in 35 fractions with cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8 Gy single fraction only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "81.6 Gy in 68 twice-daily fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "This is the curative regimen; at ECOG 3 it would cause more harm than good."
+            }
+          ],
+          "C": [
+            {
+              "text": "Single 8 Gy fractions are used for bone metastases; they are not a standard cyclical head and neck schedule."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is the RTOG 9003 hyperfractionated curative schedule."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "QUAD shot",
+            "bold": true
+          },
+          {
+            "text": " gives "
+          },
+          {
+            "text": "about 14 to 15 Gy in 4 twice-daily fractions over 2 days",
+            "bold": true
+          },
+          {
+            "text": ", repeated every 3 to 4 weeks for up to three cycles if the patient responds and tolerates it (Corry 2005 used 3.5 Gy fractions; the RTOG 85-02 version uses 3.7 Gy). Its short courses and low acute toxicity suit frail patients. Alternatives include 30 Gy in 5 twice-weekly fractions and 50 Gy in 16 for fitter patients."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "QUAD shot: four fractions in 2 days, repeat if it helps."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Curative."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a cyclical schedule."
+            }
+          ],
+          "D": [
+            {
+              "text": "Curative."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Corry J et al. Radiother Oncol 2005"
+          },
+          {
+            "source": "Chen AM et al. Head Neck 2008"
+          },
+          {
+            "source": "Porceddu SV et al. Radiother Oncol 2007"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "palliation"
+      ],
+      "teaches": [
+        "b-hx2-palliation"
+      ]
+    },
+    {
+      "id": "q-hx2-salvage",
+      "stem": [
+        {
+          "text": "A patient with a biopsy-proven local recurrence 10 months after chemoradiation for hypopharyngeal cancer is operable. What measure most reduces the risk of a pharyngocutaneous fistula after salvage laryngopharyngectomy?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Reconstruction or onlay with vascularised tissue, such as a pectoralis major or free flap"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Primary closure over a nasogastric tube"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Starting oral feeds on day 2"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Postoperative reirradiation"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Primary closure was standard in unirradiated necks, but in irradiated tissue it leaks far more often."
+            }
+          ],
+          "C": [
+            {
+              "text": "Early feeding is used in some unirradiated cases, but it does not protect an irradiated closure."
+            }
+          ],
+          "D": [
+            {
+              "text": "Reirradiation does not prevent a fistula and would impair healing."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Irradiated tissue heals poorly. Bringing in "
+          },
+          {
+            "text": "well-vascularised tissue",
+            "bold": true
+          },
+          {
+            "text": " (pedicled pectoralis major, or a free flap) roughly halves fistula rates after salvage laryngectomy, from about "
+          },
+          {
+            "text": "37% to 19%",
+            "bold": true
+          },
+          {
+            "text": " in a 2024 network meta-analysis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Salvage after radiation: bring in fresh blood supply."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "High fistula rate."
+            }
+          ],
+          "C": [
+            {
+              "text": "No protection."
+            }
+          ],
+          "D": [
+            {
+              "text": "Harmful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Williamson A et al. Laryngoscope 2024"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recurrence",
+        "surgery"
+      ],
+      "teaches": [
+        "b-hx2-recurrence"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hx2-routes",
+      "front": [
+        {
+          "text": "Two curative routes for T3-T4 hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Laryngopharyngectomy with neck dissection and adjuvant RT or CRT; or larynx preservation (CRT or induction-selection) with salvage surgery in reserve."
+        }
+      ],
+      "sourceBlockId": "b-hx2-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-surgery-first",
+      "front": [
+        {
+          "text": "Features that favour laryngopharyngectomy over preservation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Gross cartilage destruction or extension into neck soft tissue; non-functioning larynx (aspiration, tracheostomy, tube dependence)."
+        }
+      ],
+      "sourceBlockId": "b-hx2-dysfunction-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-database",
+      "front": [
+        {
+          "text": "Main flaw of the SEER and NCDB analyses favouring surgery?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Selection bias: few had surgery (about 12% in NCDB), no dose data, more stage IVB in the chemoradiation group."
+        }
+      ],
+      "sourceBlockId": "b-hx2-population",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-strip",
+      "front": [
+        {
+          "text": "Minimum posterior pharyngeal mucosa for primary closure after laryngectomy with partial pharyngectomy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 3 to 3.5 cm width; narrower needs a flap."
+        }
+      ],
+      "sourceBlockId": "b-hx2-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-circ",
+      "front": [
+        {
+          "text": "Commonest modern reconstruction of a circumferential laryngopharyngectomy defect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Anterolateral thigh or radial forearm free flap (older: jejunum, gastric pull-up, tubed pectoralis)."
+        }
+      ],
+      "sourceBlockId": "b-hx2-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-24891-design",
+      "front": [
+        {
+          "text": "EORTC 24891 design?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pyriform sinus T2-T4: surgery + RT vs PF induction; complete responders to RT 70 Gy, the rest to surgery."
+        }
+      ],
+      "sourceBlockId": "b-hx2-24891",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-24891-10y",
+      "front": [
+        {
+          "text": "EORTC 24891 at 10 years?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Survival about 13% in both arms; only about 9% of the induction arm alive with a functional larynx."
+        }
+      ],
+      "sourceBlockId": "b-hx2-24891",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-lodfs",
+      "front": [
+        {
+          "text": "Preferred end point for larynx preservation trials?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Laryngo-oesophageal dysfunction-free survival."
+        }
+      ],
+      "sourceBlockId": "b-hx2-endpoint-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-gortec",
+      "front": [
+        {
+          "text": "GORTEC 2000-01 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TPF vs PF induction: 3-year larynx preservation about 70% vs 58%; survival the same."
+        }
+      ],
+      "sourceBlockId": "b-hx2-trials-table",
+      "kind": "manual",
+      "sourcePart": "r-tr-gortec"
+    },
+    {
+      "id": "c-hx2-9111-hp",
+      "front": [
+        {
+          "text": "Did RTOG 91-11 include hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No; larynx only. Concurrent CRT for the hypopharynx is extrapolated."
+        }
+      ],
+      "sourceBlockId": "b-hx2-trials-table",
+      "kind": "manual",
+      "sourcePart": "r-tr-9111"
+    },
+    {
+      "id": "c-hx2-dose",
+      "front": [
+        {
+          "text": "Definitive chemoradiation prescription for advanced hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "70 Gy in 35 with cisplatin 100 mg/m² 3-weekly (or 40 weekly); gross nodes also 70 Gy."
+        }
+      ],
+      "sourceBlockId": "b-hx2-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-ctv",
+      "front": [
+        {
+          "text": "Grégoire 2018 primary CTV margins?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-dose CTV about GTV + 5 mm; elective CTV about GTV + 10 mm, edited at air and uninvolved bone or cartilage."
+        }
+      ],
+      "sourceBlockId": "b-hx2-volumes",
+      "kind": "manual",
+      "sourcePart": "i-v-ctvp"
+    },
+    {
+      "id": "c-hx2-vi",
+      "front": [
+        {
+          "text": "When are level VI and the upper mediastinum added?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Apex below the cricoid, postcricoid, oesophageal or subglottic extension; include any stoma."
+        }
+      ],
+      "sourceBlockId": "b-hx2-volumes",
+      "kind": "manual",
+      "sourcePart": "i-v-vi"
+    },
+    {
+      "id": "c-hx2-pcm",
+      "front": [
+        {
+          "text": "QUANTEC constraint for the pharyngeal constrictors, and is it met in hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean under 50 Gy; usually not, since the constrictors are the target."
+        }
+      ],
+      "sourceBlockId": "b-hx2-oar",
+      "kind": "manual",
+      "sourcePart": "r-o-pcm"
+    },
+    {
+      "id": "c-hx2-postop",
+      "front": [
+        {
+          "text": "Postoperative radiation doses after laryngopharyngectomy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 60 Gy to the bed; 63 to 66 Gy for R1 or ENE; 50 to 56 Gy elective; cisplatin for R1 or ENE."
+        }
+      ],
+      "sourceBlockId": "b-hx2-postop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-petct",
+      "front": [
+        {
+          "text": "When is response assessed with PET-CT after chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 12 weeks; neck dissection only for incomplete or equivocal response (PET-NECK)."
+        }
+      ],
+      "sourceBlockId": "b-hx2-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-oedema",
+      "front": [
+        {
+          "text": "Proportion needing tracheostomy for severe laryngeal oedema after radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 10% to 15%; new oedema in the first two years is recurrence until proven otherwise."
+        }
+      ],
+      "sourceBlockId": "b-hx2-late",
+      "kind": "manual",
+      "sourcePart": "r-l-oedema"
+    },
+    {
+      "id": "c-hx2-ctcae3",
+      "front": [
+        {
+          "text": "CTCAE v5 grade 3 dysphagia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severely altered eating or swallowing; tube feeding, TPN or admission indicated."
+        }
+      ],
+      "sourceBlockId": "b-hx2-ctcae",
+      "kind": "manual",
+      "sourcePart": "r-c3"
+    },
+    {
+      "id": "c-hx2-fistula",
+      "front": [
+        {
+          "text": "Fistula after salvage laryngectomy: primary closure vs flap (2024 meta-analysis)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 37% vs 19%."
+        }
+      ],
+      "sourceBlockId": "b-hx2-recurrence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx2-quad",
+      "front": [
+        {
+          "text": "QUAD shot schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3.5 to 3.7 Gy twice daily on 2 consecutive days (14 to 14.8 Gy), every 3 to 4 weeks, up to 3 cycles."
+        }
+      ],
+      "sourceBlockId": "b-hx2-palliation",
+      "kind": "manual"
+    }
+  ]
+}

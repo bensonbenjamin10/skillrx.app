@@ -53,6 +53,38 @@
     "q-dive-age",
     "q-dive-co"
   ],
+  "concepts": [
+    {
+      "slug": "decompression-sickness",
+      "name": "Decompression sickness",
+      "definition": [
+        {
+          "text": "Nitrogen bubbles from tissues after deep or long dives, within 6 hours in most: joint pain (the bends), skin marbling, spinal cord signs, vertigo. Treat by recompression."
+        }
+      ],
+      "block": "b-dive-dci-table"
+    },
+    {
+      "slug": "hyperbaric-oxygen-therapy",
+      "name": "Hyperbaric oxygen therapy",
+      "definition": [
+        {
+          "text": "Breathing 100% oxygen in a chamber at 2 atmospheres or more. It shrinks bubbles, speeds carbon monoxide removal and helps wounds. In gas gangrene it is an adjunct that never delays surgery."
+        }
+      ],
+      "block": "b-dive-hbot"
+    },
+    {
+      "slug": "carbon-monoxide-poisoning",
+      "name": "Carbon monoxide poisoning",
+      "definition": [
+        {
+          "text": "Headache, nausea and confusion, then coma. A pulse oximeter reads normal; only co-oximetry (COHb) shows it. Give high-flow oxygen at once: COHb half-life falls from about 5 hours to about 1 hour."
+        }
+      ],
+      "block": "b-dive-co"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -139,7 +171,11 @@
             ],
             [
               {
-                "text": "Pneumothorax, mediastinal emphysema, "
+                "text": "Pneumothorax",
+                "concept": "pneumothorax"
+              },
+              {
+                "text": ", mediastinal emphysema, "
               },
               {
                 "text": "arterial gas embolism",
@@ -331,7 +367,11 @@
                 "bold": true
               },
               {
-                "text": ": sudden hemiparesis, confusion, collapse, seizures; sometimes cardiac arrest"
+                "text": ": sudden hemiparesis, confusion, collapse, seizures; sometimes "
+              },
+              {
+                "text": "cardiac arrest",
+                "concept": "cardiac-arrest"
               }
             ]
           ]
@@ -423,7 +463,16 @@
       "id": "b-dive-pfo",
       "content": [
         {
-          "text": "Neurological DCS after a shallow, safe dive: think of a patent foramen ovale.",
+          "text": "Neurological DCS after a shallow, safe dive: think of a ",
+          "bold": true
+        },
+        {
+          "text": "patent foramen ovale",
+          "bold": true,
+          "concept": "patent-foramen-ovale"
+        },
+        {
+          "text": ".",
           "bold": true
         },
         {
@@ -497,7 +546,14 @@
           "bold": true
         },
         {
-          "text": ", constricts vessels to cut oedema, and helps leukocytes kill bacteria and wounds grow new vessels. In gas gangrene it is only an adjunct that never delays surgery (\"Gas gangrene and other clostridial infections: myonecrosis, penicillin plus clindamycin, debridement\")."
+          "text": ", constricts vessels to cut oedema, and helps leukocytes kill bacteria and wounds grow new vessels. In "
+        },
+        {
+          "text": "gas gangrene",
+          "concept": "gas-gangrene"
+        },
+        {
+          "text": " it is only an adjunct that never delays surgery (\"Gas gangrene and other clostridial infections: myonecrosis, penicillin plus clindamycin, debridement\")."
         }
       ]
     },
@@ -597,11 +653,16 @@
             ],
             [
               {
-                "text": "Central retinal artery occlusion, "
+                "text": "Central retinal artery occlusion",
+                "concept": "central-retinal-artery-occlusion"
+              },
+              {
+                "text": ", "
               },
               {
                 "text": "sudden sensorineural hearing loss",
-                "bold": true
+                "bold": true,
+                "concept": "sudden-sensorineural-hearing-loss"
               },
               {
                 "text": ", avascular necrosis, severe anaemia when blood cannot be given"
@@ -825,7 +886,18 @@
             ],
             [
               {
-                "text": "Bleomycin history (lung toxicity), uncontrolled seizures, severe COPD with bullae"
+                "text": "Bleomycin",
+                "concept": "bleomycin-lung-toxicity"
+              },
+              {
+                "text": " history (lung toxicity), uncontrolled seizures, severe "
+              },
+              {
+                "text": "COPD",
+                "concept": "copd"
+              },
+              {
+                "text": " with bullae"
               }
             ]
           ]
@@ -1071,6 +1143,9 @@
       "teaches": [
         "b-dive-dci-table",
         "b-dive-first"
+      ],
+      "concepts": [
+        "decompression-sickness"
       ]
     },
     {
@@ -1185,6 +1260,9 @@
       ],
       "teaches": [
         "b-dive-co"
+      ],
+      "concepts": [
+        "carbon-monoxide-poisoning"
       ]
     },
     {

@@ -1,7 +1,7 @@
 import { NOTE_REPORT_WORDS_MAX, NoteReportTarget, NoteReportWhat, Slug } from '@skillrx/contracts';
 import { z } from 'zod';
 
-/** A report she has begun and not sent: kept on the device until it is (R1-270). `id` goes with every send, so a retry is one report. */
+/** A report she has begun and not sent: kept on the device until it is (R1-271). `id` goes with every send, so a retry is one report. */
 export const ReportDraft = z.object({ id: z.uuid(), slug: Slug, target: NoteReportTarget, what: NoteReportWhat.nullable(), words: z.string().max(NOTE_REPORT_WORDS_MAX) });
 export type ReportDraft = z.infer<typeof ReportDraft>;
 

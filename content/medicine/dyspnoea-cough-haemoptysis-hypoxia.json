@@ -5,7 +5,11 @@
     "title": "Breathlessness, cough, haemoptysis and cyanosis: the bedside approach",
     "book": "harrisons-21e",
     "chapter": 37,
-    "alsoCovers": [38, 39, 40],
+    "alsoCovers": [
+      38,
+      39,
+      40
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -52,6 +56,48 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T19:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "massive-haemoptysis",
+      "name": "Massive haemoptysis",
+      "definition": [
+        {
+          "text": "Any lung bleed that threatens the airway, gas exchange or blood pressure. Protect the airway, lie the patient bleeding side down, then CT angiography and bronchial artery embolisation."
+        }
+      ],
+      "block": "b-dy-haem-massive"
+    },
+    {
+      "slug": "bronchial-artery-embolisation",
+      "name": "Bronchial artery embolisation",
+      "definition": [
+        {
+          "text": "First definitive treatment for life-threatening haemoptysis, as most bleeding comes from the bronchial arteries. CT angiography first finds the side and the vessel."
+        }
+      ],
+      "block": "b-dy-haem-massive"
+    },
+    {
+      "slug": "clubbing",
+      "name": "Clubbing",
+      "definition": [
+        {
+          "text": "Fingertip change that closes the diamond-shaped window between opposed nails (Schamroth sign). COPD alone does not cause it: look for lung cancer, bronchiectasis or fibrosis."
+        }
+      ],
+      "block": "b-dy-clubbing-trap"
+    },
+    {
+      "slug": "central-cyanosis",
+      "name": "Central cyanosis",
+      "definition": [
+        {
+          "text": "Blue tongue and lips as well as fingers, from desaturated arterial blood or an abnormal haemoglobin. In peripheral cyanosis the tongue stays pink and warming the hand improves the colour."
+        }
+      ],
+      "block": "b-dy-cyan-types"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,14 +118,28 @@
           "bold": true
         },
         {
-          "text": " First fix the tempo. Breathlessness over minutes to hours is an emergency: pulmonary embolism, pneumothorax, acute coronary syndrome or pulmonary oedema, an asthma attack, anaphylaxis, tamponade and metabolic acidosis (Kussmaul breathing in DKA, kidney failure or methanol poisoning). Breathlessness over weeks to months is a puzzle to solve by system. Ask what brings it on and how far the patient can walk (the mMRC scale grades this). "
+          "text": " First fix the tempo. Breathlessness over minutes to hours is an emergency: pulmonary embolism, pneumothorax, acute coronary syndrome or pulmonary oedema, an asthma attack, anaphylaxis, tamponade and metabolic acidosis (Kussmaul breathing in DKA, kidney failure or "
+        },
+        {
+          "text": "methanol poisoning",
+          "concept": "methanol-poisoning"
+        },
+        {
+          "text": "). Breathlessness over weeks to months is a puzzle to solve by system. Ask what brings it on and how far the patient can walk (the mMRC scale grades this). "
         },
         {
           "text": "Orthopnoea and waking breathless at night point to the heart",
           "bold": true
         },
         {
-          "text": ", though diaphragm weakness and severe COPD also cause orthopnoea. Breathlessness that worsens on sitting up and eases lying down (platypnoea) suggests a right-to-left shunt, as in hepatopulmonary syndrome."
+          "text": ", though "
+        },
+        {
+          "text": "diaphragm weakness",
+          "concept": "diaphragm-weakness"
+        },
+        {
+          "text": " and severe COPD also cause orthopnoea. Breathlessness that worsens on sitting up and eases lying down (platypnoea) suggests a right-to-left shunt, as in hepatopulmonary syndrome."
         }
       ]
     },
@@ -200,7 +260,14 @@
           "bold": true
         },
         {
-          "text": " (often post-infectious, or pertussis), and "
+          "text": " (often post-infectious, or "
+        },
+        {
+          "text": "pertussis",
+          "concept": "pertussis"
+        },
+        {
+          "text": "), and "
         },
         {
           "text": "chronic over 8 weeks",
@@ -263,7 +330,15 @@
           "cells": [
             "Cough worse at night or with cold air, wheeze",
             "Asthma (cough-variant)",
-            "Spirometry with reversibility, FeNO"
+            [
+              {
+                "text": "Spirometry with reversibility, "
+              },
+              {
+                "text": "FeNO",
+                "concept": "feno"
+              }
+            ]
           ]
         },
         {
@@ -303,7 +378,14 @@
           "bold": true
         },
         {
-          "text": " and of COPD in never-smokers from biomass smoke, so a chronic cough after treated TB needs a fresh look for bronchiectasis, aspergilloma, airflow obstruction and relapse. Over-the-counter cough syrups delay all of these diagnoses."
+          "text": " and of COPD in never-smokers from "
+        },
+        {
+          "text": "biomass smoke",
+          "concept": "household-air-pollution"
+        },
+        {
+          "text": ", so a chronic cough after treated TB needs a fresh look for bronchiectasis, aspergilloma, airflow obstruction and relapse. Over-the-counter cough syrups delay all of these diagnoses."
         }
       ],
       "sources": [
@@ -395,7 +477,12 @@
         {
           "id": "r8",
           "cells": [
-            "Paragonimiasis",
+            [
+              {
+                "text": "Paragonimiasis",
+                "concept": "paragonimiasis"
+              }
+            ],
             "North-east India, eating crabs or crayfish, eosinophilia; sputum AFB negative"
           ]
         }
@@ -550,7 +637,14 @@
           "bold": true
         },
         {
-          "text": " turns the patient slate-grey with chocolate-brown blood; the oximeter sits near 85% whatever the oxygen, while the blood gas PaO2 is normal (a saturation gap). Causes are dapsone, nitrites and nitrates, local anaesthetics such as benzocaine and prilocaine, and aniline dyes. Treat a symptomatic patient with methylene blue 1 to 2 mg/kg IV, but not in G6PD deficiency, where it can cause haemolysis. The A-a gradient that sorts low PaO2 is in \"Respiratory physiology at the bedside: spirometry, DLCO, the A-a gradient and chest procedures\"."
+          "text": " turns the patient slate-grey with chocolate-brown blood; the oximeter sits near 85% whatever the oxygen, while the blood gas PaO2 is normal (a saturation gap). Causes are dapsone, nitrites and nitrates, local anaesthetics such as benzocaine and prilocaine, and aniline dyes. Treat a symptomatic patient with methylene blue 1 to 2 mg/kg IV, but not in G6PD deficiency, where it can cause haemolysis. The "
+        },
+        {
+          "text": "A-a gradient",
+          "concept": "a-a-gradient"
+        },
+        {
+          "text": " that sorts low PaO2 is in \"Respiratory physiology at the bedside: spirometry, DLCO, the A-a gradient and chest procedures\"."
         }
       ]
     },
@@ -587,7 +681,14 @@
           "bold": true
         },
         {
-          "text": ", bronchiectasis or fibrosis. Check the Schamroth sign: when the backs of the two matching fingertips are held together, the small diamond-shaped window between the nails is lost in clubbing. Blue, clubbed toes with pink fingers (differential cyanosis) mean a patent ductus with Eisenmenger physiology, covered in \"Congenital heart disease in adults: shunts, coarctation, repaired Fallot and Eisenmenger\"."
+          "text": ", bronchiectasis or fibrosis. Check the Schamroth sign: when the backs of the two matching fingertips are held together, the small diamond-shaped window between the nails is lost in clubbing. Blue, clubbed toes with pink fingers (differential cyanosis) mean a patent ductus with "
+        },
+        {
+          "text": "Eisenmenger",
+          "concept": "eisenmenger-syndrome"
+        },
+        {
+          "text": " physiology, covered in \"Congenital heart disease in adults: shunts, coarctation, repaired Fallot and Eisenmenger\"."
         }
       ]
     },
@@ -874,6 +975,10 @@
       ],
       "teaches": [
         "b-dy-haem-massive"
+      ],
+      "concepts": [
+        "massive-haemoptysis",
+        "bronchial-artery-embolisation"
       ]
     },
     {

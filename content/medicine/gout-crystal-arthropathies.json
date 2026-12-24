@@ -55,6 +55,58 @@
     "q-gout-crystal",
     "q-gout-indication"
   ],
+  "concepts": [
+    {
+      "slug": "gout",
+      "name": "Gout",
+      "definition": [
+        {
+          "text": "Arthritis from monosodium urate crystals. Proved by needle-shaped, strongly negatively birefringent crystals in joint fluid or a tophus. Culture the fluid too: infection and crystals can coexist."
+        }
+      ],
+      "block": "b-gout-crystals"
+    },
+    {
+      "slug": "hyperuricaemia",
+      "name": "Hyperuricaemia",
+      "definition": [
+        {
+          "text": "High serum urate; above about 6.8 mg/dL crystals can form. Under-excretion by the kidney causes about 90%; high cell turnover, tumour lysis and rare enzyme defects cause the rest."
+        }
+      ],
+      "block": "b-gout-urate"
+    },
+    {
+      "slug": "allopurinol",
+      "name": "Allopurinol",
+      "definition": [
+        {
+          "text": "Xanthine oxidase inhibitor, first line to lower urate. Start at 100 mg a day or less (lower in CKD) to cut the risk of hypersensitivity. It raises azathioprine and mercaptopurine to toxic levels."
+        }
+      ],
+      "block": "b-gout-allopurinol"
+    },
+    {
+      "slug": "febuxostat",
+      "name": "Febuxostat",
+      "definition": [
+        {
+          "text": "Non-purine xanthine oxidase inhibitor that needs no kidney dose change. In CARES it had more cardiovascular deaths than allopurinol; ACR 2020 advises switching in cardiovascular disease."
+        }
+      ],
+      "block": "b-gout-febux"
+    },
+    {
+      "slug": "cppd",
+      "name": "Calcium pyrophosphate deposition (CPPD)",
+      "definition": [
+        {
+          "text": "Crystals in cartilage, mostly in the elderly: chondrocalcinosis without symptoms, gout-like flares of the knee or wrist (pseudogout), osteoarthritis in unusual joints, or arthritis that mimics RA."
+        }
+      ],
+      "block": "b-gout-cppd"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -96,7 +148,14 @@
           "bold": true
         },
         {
-          "text": "; over-production (high cell turnover, tumour lysis, rare enzyme defects such as HGPRT deficiency in Lesch-Nyhan syndrome) causes the rest."
+          "text": "; over-production (high cell turnover, tumour lysis, rare enzyme defects such as HGPRT deficiency in "
+        },
+        {
+          "text": "Lesch-Nyhan syndrome",
+          "concept": "lesch-nyhan-syndrome"
+        },
+        {
+          "text": ") causes the rest."
         }
       ]
     },
@@ -108,7 +167,16 @@
           "text": "Look for the things that raise urate: "
         },
         {
-          "text": "obesity, metabolic syndrome, CKD",
+          "text": "obesity, ",
+          "bold": true
+        },
+        {
+          "text": "metabolic syndrome",
+          "bold": true,
+          "concept": "metabolic-syndrome"
+        },
+        {
+          "text": ", CKD",
           "bold": true
         },
         {
@@ -166,7 +234,8 @@
         },
         {
           "text": "uric acid kidney stones",
-          "bold": true
+          "bold": true,
+          "concept": "uric-acid-stones"
         },
         {
           "text": "."
@@ -245,7 +314,14 @@
           "bold": true
         },
         {
-          "text": " as well: a septic joint can look the same, and infection and crystals can occur together."
+          "text": " as well: a "
+        },
+        {
+          "text": "septic joint",
+          "concept": "septic-arthritis"
+        },
+        {
+          "text": " can look the same, and infection and crystals can occur together."
         }
       ]
     },
@@ -756,7 +832,8 @@
         },
         {
           "text": "HLA-B*58:01",
-          "bold": true
+          "bold": true,
+          "concept": "hla-b-58-01"
         },
         {
           "text": ", a high starting dose, CKD and a thiazide. Allopurinol and febuxostat both raise "
@@ -1189,7 +1266,12 @@
           "text": ", sometimes with fever and a high CRP, and often triggered by illness, surgery or parathyroidectomy; "
         },
         {
-          "text": "osteoarthritis with CPPD",
+          "text": "osteoarthritis",
+          "bold": true,
+          "concept": "osteoarthritis"
+        },
+        {
+          "text": " with CPPD",
           "bold": true
         },
         {
@@ -1232,11 +1314,23 @@
           "text": " should prompt a search for a cause: "
         },
         {
-          "text": "hyperparathyroidism, haemochromatosis, hypomagnesaemia",
+          "text": "hyperparathyroidism, haemochromatosis, ",
           "bold": true
         },
         {
-          "text": " (including Gitelman syndrome) and "
+          "text": "hypomagnesaemia",
+          "bold": true,
+          "concept": "hypomagnesaemia"
+        },
+        {
+          "text": " (including "
+        },
+        {
+          "text": "Gitelman syndrome",
+          "concept": "gitelman-syndrome"
+        },
+        {
+          "text": ") and "
         },
         {
           "text": "hypophosphatasia",
@@ -1523,6 +1617,9 @@
       ],
       "teaches": [
         "b-gout-crystals"
+      ],
+      "concepts": [
+        "gout"
       ]
     },
     {
@@ -1807,6 +1904,9 @@
       ],
       "teaches": [
         "b-gout-febux"
+      ],
+      "concepts": [
+        "febuxostat"
       ]
     },
     {

@@ -43,7 +43,7 @@ interface Args {
 }
 
 /**
- * "Report an error" in the open note (R1-270): one report at a time, about a question or about where she is reading.
+ * "Report an error" in the open note (R1-271): one report at a time, about a question or about where she is reading.
  * What she picked and typed is kept on the device until it is sent, so closing it, or the note, loses nothing.
  */
 export function useReport({ slug, version, reported, say }: Args) {

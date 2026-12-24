@@ -1,0 +1,2251 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "oligo-sabr-metastases",
+  "title": "Oligometastatic disease: ESTRO-EORTC classification, SABR-COMET and the trials, and SBRT for liver and lung metastases",
+  "book": "perez-brady-8e",
+  "chapter": 104,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 50
+   },
+   {
+    "segment": "practice",
+    "minutes": 26
+   }
+  ],
+  "aliases": [
+   "Oligometastases",
+   "Oligometastatic disease",
+   "SABR-COMET",
+   "Oligoprogression",
+   "Oligorecurrence",
+   "Metastasis-directed therapy",
+   "SBRT liver metastases",
+   "SBRT lung metastases",
+   "Abscopal effect",
+   "ESTRO-EORTC oligometastatic classification"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 6523,
+   "to": 6557
+  },
+  "guidelines": [
+   "ESTRO-EORTC classification of oligometastatic disease (Guckenberger, Lancet Oncol 2020)",
+   "ESTRO-ASTRO consensus definition of oligometastatic disease (Lievens, Radiother Oncol 2020)",
+   "UK SABR Consortium guidelines (current version)",
+   "AAPM TG-101: stereotactic body radiation therapy",
+   "NCCN Guidelines: NSCLC; Prostate Cancer (current versions)",
+   "Tata Memorial Centre evidence-based management guidelines"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-om-class",
+  "q-om-comet"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-oligometastatic-disease",
+   "name": "Oligometastatic disease",
+   "definition": [
+    {
+     "text": "ESTRO-ASTRO definition: 1 to 5 metastases, all safely treatable; a controlled primary is preferred but not required. It assumes modern staging such as PET-CT, as many CT cases prove polymetastatic."
+    }
+   ],
+   "block": "b-om-definition"
+  },
+  {
+   "slug": "ro-oligoprogression",
+   "name": "Oligoprogression, oligorecurrence and oligopersistence",
+   "definition": [
+    {
+     "text": "Oligoprogression: a few lesions grow on systemic therapy that controls the rest. Oligorecurrence: lesions appear off therapy. Oligopersistence: a few remain after therapy controls the others."
+    }
+   ],
+   "block": "b-om-terms"
+  },
+  {
+   "slug": "ro-sabr-comet",
+   "name": "SABR-COMET trial",
+   "definition": [
+    {
+     "text": "Randomised phase II, 99 patients with a controlled primary and 1 to 5 metastases. SABR to every lesion raised 5-year survival from about 18% to 42%, with 3 treatment-related deaths (4.5%)."
+    }
+   ],
+   "block": "b-om-comet"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-om-concept",
+   "level": 1,
+   "text": "The oligometastatic state: definitions and the ESTRO-EORTC classification",
+   "minutes": 12
+  },
+  {
+   "type": "text",
+   "id": "b-om-concept",
+   "content": [
+    {
+     "text": "In "
+    },
+    {
+     "text": "1995 Hellman and Weichselbaum",
+     "bold": true
+    },
+    {
+     "text": " proposed that metastatic spread is not all-or-none. Between a localised cancer and widespread disease sits an "
+    },
+    {
+     "text": "oligometastatic state",
+     "bold": true
+    },
+    {
+     "text": ": a few metastases, limited in number and site, in which the cancer has not yet gained the ability to seed everywhere. If that is true, "
+    },
+    {
+     "text": "treating every visible deposit",
+     "bold": true
+    },
+    {
+     "text": " (surgery, ablation or radiation) could give long remissions and sometimes cure, especially when effective drugs deal with the invisible disease. In 1995 radiation could not ablate most metastases safely, and drugs were weak. "
+    },
+    {
+     "text": "Image-guided SBRT (also called SABR)",
+     "bold": true
+    },
+    {
+     "text": " and better systemic therapy are what turned the idea into trials."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-om-definition",
+   "content": [
+    {
+     "text": "The working definition comes from the "
+    },
+    {
+     "text": "ESTRO-ASTRO consensus (Lievens 2020)",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "1 to 5 metastatic lesions",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "controlled primary is preferred but not required",
+     "bold": true
+    },
+    {
+     "text": ", and, crucially, "
+    },
+    {
+     "text": "all metastatic sites must be safely treatable",
+     "bold": true
+    },
+    {
+     "text": ". The definition assumes modern staging: "
+    },
+    {
+     "text": "FDG PET-CT",
+     "bold": true
+    },
+    {
+     "text": " for most solid tumours, "
+    },
+    {
+     "text": "PSMA PET",
+     "bold": true,
+     "concept": "ro-psma-pet"
+    },
+    {
+     "text": " for prostate cancer, and "
+    },
+    {
+     "text": "brain MRI",
+     "bold": true
+    },
+    {
+     "text": " where the primary spreads to the brain (lung, melanoma, HER2 or triple-negative breast). Many 'oligometastases' on CT turn out to be polymetastatic on PET, which is why trial results depend on how patients were staged."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-om-classes",
+   "caption": "ESTRO-EORTC classification of oligometastatic disease (Guckenberger 2020): the decision tree in table form",
+   "rowHeaders": false,
+   "columns": [
+    "Question asked in order",
+    "Answer",
+    "State"
+   ],
+   "rows": [
+    {
+     "id": "r-om-classes-1",
+     "cells": [
+      [
+       {
+        "text": "1. Has the patient "
+       },
+       {
+        "text": "ever had polymetastatic disease",
+        "bold": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      [
+       {
+        "text": "Yes"
+       }
+      ],
+      [
+       {
+        "text": "Induced",
+        "bold": true
+       },
+       {
+        "text": " oligometastatic disease (few lesions left after drugs controlled widespread disease). Subtypes: induced oligorecurrence, oligoprogression or oligopersistence."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-classes-2",
+     "cells": [
+      [
+       {
+        "text": "2. If not, is this the "
+       },
+       {
+        "text": "first diagnosis",
+        "bold": true
+       },
+       {
+        "text": " of oligometastatic disease?"
+       }
+      ],
+      [
+       {
+        "text": "No, there was oligometastatic disease before"
+       }
+      ],
+      [
+       {
+        "text": "Repeat",
+        "bold": true
+       },
+       {
+        "text": " oligometastatic disease: repeat oligorecurrence, oligoprogression or oligopersistence."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-classes-3",
+     "cells": [
+      [
+       {
+        "text": "3. First diagnosis: how long after the primary was diagnosed?"
+       }
+      ],
+      [
+       {
+        "text": "6 months or less",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Synchronous",
+        "bold": true
+       },
+       {
+        "text": " oligometastatic disease (de novo)."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-classes-4",
+     "cells": [
+      [
+       {
+        "text": "3. (continued) Time from the primary"
+       }
+      ],
+      [
+       {
+        "text": "More than 6 months",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Metachronous",
+        "bold": true
+       },
+       {
+        "text": " disease (de novo), split by step 4."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-classes-5",
+     "cells": [
+      [
+       {
+        "text": "4. Metachronous: is the patient "
+       },
+       {
+        "text": "on active systemic therapy",
+        "bold": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      [
+       {
+        "text": "No"
+       }
+      ],
+      [
+       {
+        "text": "Metachronous oligorecurrence",
+        "bold": true
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-classes-6",
+     "cells": [
+      [
+       {
+        "text": "4. (continued) On active systemic therapy?"
+       }
+      ],
+      [
+       {
+        "text": "Yes"
+       }
+      ],
+      [
+       {
+        "text": "Metachronous oligoprogression",
+        "bold": true
+       },
+       {
+        "text": " (new or growing lesions while on drugs)."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-om-terms",
+   "content": [
+    {
+     "text": "Three words carry the classification. "
+    },
+    {
+     "text": "Oligorecurrence",
+     "bold": true
+    },
+    {
+     "text": ": lesions appear when the patient is "
+    },
+    {
+     "text": "off",
+     "bold": true
+    },
+    {
+     "text": " systemic therapy. "
+    },
+    {
+     "text": "Oligoprogression",
+     "bold": true
+    },
+    {
+     "text": ": a few lesions "
+    },
+    {
+     "text": "grow while on",
+     "bold": true
+    },
+    {
+     "text": " systemic therapy that is controlling the rest, so local treatment may let the patient stay on the working drug. "
+    },
+    {
+     "text": "Oligopersistence",
+     "bold": true
+    },
+    {
+     "text": ": a few lesions "
+    },
+    {
+     "text": "remain",
+     "bold": true
+    },
+    {
+     "text": " after systemic therapy has cleared or controlled the others. 'Genuine' oligometastatic disease is the umbrella term for de novo and repeat states, that is, patients "
+    },
+    {
+     "text": "never polymetastatic",
+     "bold": true
+    },
+    {
+     "text": ". Prognosis worsens roughly from genuine to induced, and the classification is used by the "
+    },
+    {
+     "text": "EORTC-ESTRO OligoCare",
+     "bold": true
+    },
+    {
+     "text": " registry to learn which states benefit."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-om-classes-pearl",
+   "content": [
+    {
+     "text": "Two numbers and two questions classify almost every patient",
+     "bold": true
+    },
+    {
+     "text": ": ever polymetastatic (induced)? first oligometastatic episode (de novo) or not (repeat)? "
+    },
+    {
+     "text": "6 months",
+     "bold": true
+    },
+    {
+     "text": " from primary (synchronous vs metachronous)? "
+    },
+    {
+     "text": "on drugs or not",
+     "bold": true
+    },
+    {
+     "text": " (oligoprogression vs oligorecurrence)? The class matters because most positive trials (SABR-COMET, ORIOLE, STOMP) enrolled "
+    },
+    {
+     "text": "metachronous oligorecurrence",
+     "bold": true
+    },
+    {
+     "text": " with a controlled primary."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-om-class-q",
+   "questionId": "q-om-class"
+  },
+  {
+   "type": "heading",
+   "id": "h-om-trials",
+   "level": 1,
+   "text": "SABR-COMET and the randomised evidence",
+   "minutes": 14
+  },
+  {
+   "type": "text",
+   "id": "b-om-comet",
+   "content": [
+    {
+     "text": "SABR-COMET (Palma, Lancet 2019)",
+     "bold": true
+    },
+    {
+     "text": " is the trial residents must know. It was a "
+    },
+    {
+     "text": "randomised phase II",
+     "bold": true
+    },
+    {
+     "text": " trial of "
+    },
+    {
+     "text": "99 patients",
+     "bold": true
+    },
+    {
+     "text": " with a "
+    },
+    {
+     "text": "controlled primary",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "1 to 5 metastases",
+     "bold": true
+    },
+    {
+     "text": " (most had 1 to 3), randomised "
+    },
+    {
+     "text": "1:2",
+     "bold": true
+    },
+    {
+     "text": " to standard palliative care or standard care "
+    },
+    {
+     "text": "plus SABR to every lesion",
+     "bold": true
+    },
+    {
+     "text": ". Commonest primaries were breast, colorectal, lung and prostate. Median overall survival rose from "
+    },
+    {
+     "text": "28 to 41 months",
+     "bold": true
+    },
+    {
+     "text": "; at 5 years OS was about "
+    },
+    {
+     "text": "18% vs 42%",
+     "bold": true
+    },
+    {
+     "text": ", and in the "
+    },
+    {
+     "text": "8-year update",
+     "bold": true
+    },
+    {
+     "text": " about "
+    },
+    {
+     "text": "14% vs 27%",
+     "bold": true
+    },
+    {
+     "text": ", with about a fifth of SABR patients alive without progression beyond 5 years. The cost: "
+    },
+    {
+     "text": "3 treatment-related deaths (4.5%)",
+     "bold": true
+    },
+    {
+     "text": " in the SABR arm and more grade 2 or worse toxicity (about 29% vs 9%). Two cautions: a phase II design that accepted a relaxed significance level (p under 0.20), and imbalances (more prostate cancer in the SABR arm). It is "
+    },
+    {
+     "text": "proof of principle, not proof of benefit for every primary",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-om-comet-next",
+   "caption": "The SABR-COMET programme and its successors",
+   "rowHeaders": true,
+   "columns": [
+    "Trial",
+    "Who",
+    "Design and what it asks"
+   ],
+   "rows": [
+    {
+     "id": "r-om-comet-next-1",
+     "cells": [
+      [
+       {
+        "text": "SABR-COMET-3",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "1 to 3",
+        "bold": true
+       },
+       {
+        "text": " metastases, controlled primary"
+       }
+      ],
+      [
+       {
+        "text": "Phase III, standard care with or without SABR; primary end point overall survival."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-comet-next-2",
+     "cells": [
+      [
+       {
+        "text": "SABR-COMET-10",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "4 to 10",
+        "bold": true
+       },
+       {
+        "text": " metastases"
+       }
+      ],
+      [
+       {
+        "text": "Phase III with deliberately moderate doses (for example 20 Gy in 1, 30 Gy in 3, 35 Gy in 5) to keep toxicity low with many targets; overall survival."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-comet-next-3",
+     "cells": [
+      [
+       {
+        "text": "SABR-5",
+        "bold": true
+       },
+       {
+        "text": " (British Columbia)"
+       }
+      ],
+      [
+       {
+        "text": "Up to 5 metastases, treated in routine practice"
+       }
+      ],
+      [
+       {
+        "text": "Single-arm phase II focused on toxicity; median PFS about 15 months, local control about 93% at 1 year and 87% at 3 years. Larger tumours, poorer performance status and more lesions predicted earlier progression."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-om-site-trials",
+   "caption": "Randomised trials of metastasis-directed therapy beyond SABR-COMET: positive, negative and why",
+   "rowHeaders": false,
+   "columns": [
+    "Setting",
+    "Trial",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-om-site-trials-1",
+     "cells": [
+      [
+       {
+        "text": "NSCLC, consolidation after first-line drugs",
+        "bold": true
+       },
+       {
+        "text": " (3 or fewer metastases)"
+       }
+      ],
+      [
+       {
+        "text": "Gomez (Lancet Oncol 2016; JCO 2019), phase II"
+       }
+      ],
+      [
+       {
+        "text": "PFS "
+       },
+       {
+        "text": "14.2 vs 4.4 months",
+        "bold": true
+       },
+       {
+        "text": "; OS "
+       },
+       {
+        "text": "41.2 vs 17.0 months",
+        "bold": true
+       },
+       {
+        "text": " with local consolidative therapy."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-2",
+     "cells": [
+      [
+       {
+        "text": "NSCLC, SABR then maintenance"
+       }
+      ],
+      [
+       {
+        "text": "Iyengar (JAMA Oncol 2018), phase II"
+       }
+      ],
+      [
+       {
+        "text": "PFS 9.7 vs 3.5 months; stopped early for benefit."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-3",
+     "cells": [
+      [
+       {
+        "text": "EGFR-mutant NSCLC",
+        "bold": true
+       },
+       {
+        "text": ", upfront"
+       }
+      ],
+      [
+       {
+        "text": "SINDAS (Wang, JCO 2023)"
+       }
+      ],
+      [
+       {
+        "text": "Radiation to all sites with a first-generation TKI: PFS about 20 vs 12.5 months and OS about 25.5 vs 17.4 months. Not yet tested with osimertinib."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-4",
+     "cells": [
+      [
+       {
+        "text": "NSCLC, 3 or fewer extracranial metastases after first-line drugs, consolidation plus maintenance (90% immunotherapy)"
+       }
+      ],
+      [
+       {
+        "text": "NRG-LU002 (Iyengar, J Clin Oncol 2026), randomised phase II part, 215 patients"
+       }
+      ],
+      [
+       {
+        "text": "No PFS gain",
+        "bold": true
+       },
+       {
+        "text": ": 2-year PFS about 40% vs 36% (HR 0.93), OS no different (HR 1.05), and grade 3 or worse pneumonitis 10% vs 1%. Did not proceed to phase III. Benefit may shrink as drugs improve."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-5",
+     "cells": [
+      [
+       {
+        "text": "Prostate, oligorecurrent (3 or fewer)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "STOMP (Ost, JCO 2018); ORIOLE (Phillips, JAMA Oncol 2020)"
+       }
+      ],
+      [
+       {
+        "text": "STOMP: ADT-free survival "
+       },
+       {
+        "text": "21 vs 13 months",
+        "bold": true
+       },
+       {
+        "text": ". ORIOLE: progression at 6 months "
+       },
+       {
+        "text": "19% vs 61%",
+        "bold": true
+       },
+       {
+        "text": "; untreated PSMA-avid lesions predicted progression."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-6",
+     "cells": [
+      [
+       {
+        "text": "Prostate, low-volume de novo M1",
+        "bold": true
+       },
+       {
+        "text": " (radiation to the primary)"
+       }
+      ],
+      [
+       {
+        "text": "STAMPEDE arm H",
+        "concept": "ro-stampede-arm-h"
+       },
+       {
+        "text": " (Parker, Lancet 2018); STOPCAP meta-analysis"
+       }
+      ],
+      [
+       {
+        "text": "OS gain only in low-volume disease (3-year OS about 81% vs 73%); meta-analysis: about "
+       },
+       {
+        "text": "7% better 3-year survival",
+        "bold": true
+       },
+       {
+        "text": " with fewer than 5 bone metastases. Schedules 36 Gy in 6 weekly or 55 Gy in 20."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-7",
+     "cells": [
+      [
+       {
+        "text": "Breast",
+        "bold": true
+       },
+       {
+        "text": ", newly diagnosed oligometastatic disease (4 or fewer metastases, primary controlled; most had relapsed after earlier breast cancer)"
+       }
+      ],
+      [
+       {
+        "text": "NRG-BR002 (Chmura, J Clin Oncol 2026), randomised phase II part, 125 patients"
+       }
+      ],
+      [
+       {
+        "text": "Negative",
+        "bold": true
+       },
+       {
+        "text": ": adding SBRT or surgery to first-line drugs did not improve PFS (median 23.0 vs 19.5 months, HR 0.92) or OS (4-year about 63% vs 60%, HR 0.94). Did not proceed to phase III."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-site-trials-8",
+     "cells": [
+      [
+       {
+        "text": "Oligoprogression",
+        "bold": true
+       },
+       {
+        "text": " (5 or fewer progressing sites)"
+       }
+      ],
+      [
+       {
+        "text": "CURB (Tsai, Lancet 2024), 106 patients, NSCLC or breast"
+       }
+      ],
+      [
+       {
+        "text": "PFS gain in "
+       },
+       {
+        "text": "NSCLC",
+        "bold": true
+       },
+       {
+        "text": " (median 10.0 vs 2.2 months, HR 0.41) but "
+       },
+       {
+        "text": "none in breast cancer",
+        "bold": true
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-om-negative-pearl",
+   "content": [
+    {
+     "text": "The negative trials teach as much as the positive ones.",
+     "bold": true
+    },
+    {
+     "text": " Benefit was clearest in "
+    },
+    {
+     "text": "metachronous, low-burden disease with slow biology",
+     "bold": true
+    },
+    {
+     "text": " (prostate, some NSCLC) and when systemic options were modest. It faded in "
+    },
+    {
+     "text": "breast cancer",
+     "bold": true
+    },
+    {
+     "text": " (NRG-BR002, CURB) and with "
+    },
+    {
+     "text": "highly effective modern maintenance",
+     "bold": true
+    },
+    {
+     "text": " (NRG-LU002). So the question for each patient is not 'can we ablate it?' but 'will ablating it change what the disease does next?'"
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-om-toxic-trap",
+   "title": "Where people go wrong: treating 'oligo' as low-risk because the doses are small-volume",
+   "content": [
+    {
+     "text": "Ablative doses near the "
+    },
+    {
+     "text": "bowel, stomach, central airway, brachial plexus or a previously irradiated organ",
+     "bold": true
+    },
+    {
+     "text": " can kill. SABR-COMET's three treatment-related deaths were radiation pneumonitis, a lung abscess, and a subdural haemorrhage after surgery to repair a gastric perforation caused by SABR. Respect the constraints, "
+    },
+    {
+     "text": "accept a lower dose",
+     "bold": true
+    },
+    {
+     "text": " when a lesion abuts a "
+    },
+    {
+     "text": "serial organ",
+     "concept": "ro-serial-parallel-organs"
+    },
+    {
+     "text": ", and never trade a modest survival gain for a fatal complication."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-om-comet-q",
+   "questionId": "q-om-comet"
+  },
+  {
+   "type": "question",
+   "id": "b-om-breast-q",
+   "questionId": "q-om-breast"
+  },
+  {
+   "type": "question",
+   "id": "b-om-prostate-q",
+   "questionId": "q-om-prostate"
+  },
+  {
+   "type": "heading",
+   "id": "h-om-liver-lung",
+   "level": 1,
+   "text": "SBRT for liver and lung metastases",
+   "minutes": 13
+  },
+  {
+   "type": "text",
+   "id": "b-om-liver",
+   "content": [
+    {
+     "text": "For one to three liver metastases, SBRT competes with resection and thermal ablation. "
+    },
+    {
+     "text": "Rusthoven (JCO 2009)",
+     "bold": true
+    },
+    {
+     "text": ", a multi-institutional phase I/II trial of 47 patients with "
+    },
+    {
+     "text": "1 to 3 lesions under 6 cm",
+     "bold": true
+    },
+    {
+     "text": ", escalated to "
+    },
+    {
+     "text": "60 Gy in 3 fractions",
+     "bold": true
+    },
+    {
+     "text": ": 2-year local control "
+    },
+    {
+     "text": "92%",
+     "bold": true
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "100% for lesions 3 cm or less",
+     "bold": true
+    },
+    {
+     "text": " (77% above 3 cm), grade 3 toxicity about 2%, no RILD. It required at least "
+    },
+    {
+     "text": "700 mL of normal liver to receive under 15 Gy",
+     "bold": true
+    },
+    {
+     "text": " in 3 fractions. "
+    },
+    {
+     "text": "Dose drives control",
+     "bold": true
+    },
+    {
+     "text": ": a UT Southwestern escalation found 2-year local control of about 56%, 89% and 100% for 30 Gy in 3, 50 Gy in 5 and 60 Gy in 5. A pooled colorectal analysis (Chang 2011) advised "
+    },
+    {
+     "text": "at least 48 Gy in 3",
+     "bold": true
+    },
+    {
+     "text": ", and the Milan group gave "
+    },
+    {
+     "text": "75 Gy in 3",
+     "bold": true
+    },
+    {
+     "text": " with 1-, 3- and 5-year control of about 94%, 78% and 78%."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-om-liver-select",
+   "caption": "Choosing local treatment for a liver metastasis: our comparison",
+   "rowHeaders": true,
+   "columns": [
+    "Option",
+    "Best for",
+    "Limits"
+   ],
+   "rows": [
+    {
+     "id": "r-om-liver-select-1",
+     "cells": [
+      [
+       {
+        "text": "Resection",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Resectable disease with enough future liver remnant"
+       }
+      ],
+      [
+       {
+        "text": "Cures about 12% to 36% of selected colorectal patients; better with clear margins, low CEA, a single metachronous lesion and node-negative primary."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-liver-select-2",
+     "cells": [
+      [
+       {
+        "text": "Thermal ablation",
+        "bold": true
+       },
+       {
+        "text": " (radiofrequency, microwave)"
+       }
+      ],
+      [
+       {
+        "text": "Lesions up to about 3 cm, away from large vessels and the hilum"
+       }
+      ],
+      [
+       {
+        "text": "Heat sink",
+        "concept": "ro-heat-sink-effect"
+       },
+       {
+        "text": " near vessels; hard near the diaphragm, bowel or bile ducts."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-liver-select-3",
+     "cells": [
+      [
+       {
+        "text": "SBRT",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Lesions not suited to surgery or ablation; up to about 5 to 6 cm; next to vessels"
+       }
+      ],
+      [
+       {
+        "text": "Needs motion management (4D CT, fiducials, breath-hold or gating); bowel and stomach constraints; colorectal needs high dose."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-liver-select-4",
+     "cells": [
+      [
+       {
+        "text": "Radioembolisation (Y-90) or HAI",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Many lesions, liver-dominant disease"
+       }
+      ],
+      [
+       {
+        "text": "Not a focal ablative treatment; needs "
+       },
+       {
+        "text": "lung shunt",
+        "concept": "ro-lung-shunt-fraction"
+       },
+       {
+        "text": " and hepatic artery mapping."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-om-lung",
+   "content": [
+    {
+     "text": "Lung metastases are the easiest SBRT targets: well seen on CT, surrounded by lung that tolerates small high-dose volumes. Rusthoven's lung trial (38 patients, "
+    },
+    {
+     "text": "1 to 3 lesions",
+     "bold": true
+    },
+    {
+     "text": ", cumulative diameter under 7 cm) escalated to "
+    },
+    {
+     "text": "60 Gy in 3",
+     "bold": true
+    },
+    {
+     "text": ": 2-year local control "
+    },
+    {
+     "text": "96%",
+     "bold": true
+    },
+    {
+     "text": ", symptomatic pneumonitis about 3%, grade 3 toxicity 8%. A German pooled series of "
+    },
+    {
+     "text": "700 patients",
+     "bold": true
+    },
+    {
+     "text": " gave 2-year local control of about "
+    },
+    {
+     "text": "81%",
+     "bold": true
+    },
+    {
+     "text": " and OS about "
+    },
+    {
+     "text": "54%",
+     "bold": true
+    },
+    {
+     "text": ", with grade 2 or worse pneumonitis about 6.5%. "
+    },
+    {
+     "text": "SAFRON II",
+     "bold": true
+    },
+    {
+     "text": " (Siva, JAMA Oncol 2021) found a "
+    },
+    {
+     "text": "single 28 Gy fraction",
+     "bold": true
+    },
+    {
+     "text": " as safe and effective as 48 Gy in 4 for peripheral lung metastases of 5 cm or less. "
+    },
+    {
+     "text": "Colorectal and sarcoma",
+     "bold": true
+    },
+    {
+     "text": " metastases need the higher end of the dose range. "
+    },
+    {
+     "text": "Central and ",
+     "bold": true
+    },
+    {
+     "text": "ultracentral",
+     "bold": true,
+     "concept": "ro-central-lung-tumour"
+    },
+    {
+     "text": " lesions need more fractions (for example 60 Gy in 8) because of bronchial and oesophageal risk; see \"Lung cancer: workup, staging and SBRT for early-stage NSCLC\"."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-om-schedules",
+   "caption": "SABR doses often used for metastases (examples; organ-at-risk constraints in UK SABR Consortium or AAPM TG-101 limits decide the final dose)",
+   "rowHeaders": true,
+   "columns": [
+    "Site",
+    "Common schedules",
+    "Main constraint to respect"
+   ],
+   "rows": [
+    {
+     "id": "r-om-schedules-1",
+     "cells": [
+      [
+       {
+        "text": "Lung, peripheral"
+       }
+      ],
+      [
+       {
+        "text": "54 Gy in 3",
+        "bold": true
+       },
+       {
+        "text": ", 48 Gy in 4, 55 Gy in 5, or "
+       },
+       {
+        "text": "28 to 34 Gy in 1",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Chest wall and ribs; lung V20"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-schedules-2",
+     "cells": [
+      [
+       {
+        "text": "Lung, central"
+       }
+      ],
+      [
+       {
+        "text": "60 Gy in 8",
+        "bold": true
+       },
+       {
+        "text": " or 50 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Proximal bronchial tree, oesophagus, great vessels"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-schedules-3",
+     "cells": [
+      [
+       {
+        "text": "Liver"
+       }
+      ],
+      [
+       {
+        "text": "45 to 60 Gy in 3",
+        "bold": true
+       },
+       {
+        "text": " or "
+       },
+       {
+        "text": "50 to 60 Gy in 5",
+        "bold": true
+       },
+       {
+        "text": "; aim BED10 of about 100 Gy or more if constraints allow"
+       }
+      ],
+      [
+       {
+        "text": "At least 700 mL of liver under 15 Gy (3 fractions); stomach, duodenum, bowel"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-schedules-4",
+     "cells": [
+      [
+       {
+        "text": "Adrenal and abdominal nodes"
+       }
+      ],
+      [
+       {
+        "text": "35 to 50 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Bowel, stomach, duodenum, kidney"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-om-schedules-5",
+     "cells": [
+      [
+       {
+        "text": "Bone (non-spine)"
+       }
+      ],
+      [
+       {
+        "text": "24 Gy in 2, 27 to 30 Gy in 3, 30 to 35 Gy in 5"
+       }
+      ],
+      [
+       {
+        "text": "Skin, nearby bowel, plexus"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-om-colorectal-trap",
+   "title": "Where people go wrong: one dose for every histology",
+   "content": [
+    {
+     "text": "In a dose-escalation trial of liver metastases (Rule 2011), 30 Gy in 3 gave only about 56% local control at 2 years. "
+    },
+    {
+     "text": "Colorectal metastases are relatively radioresistant",
+     "bold": true
+    },
+    {
+     "text": "; give the ablative end of the range ("
+    },
+    {
+     "text": "48 Gy or more in 3",
+     "bold": true
+    },
+    {
+     "text": ", BED10 about 100 Gy) when constraints allow, and if a bowel loop forbids it, consider ablation or surgery instead of a low dose."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-om-liver-dose-q",
+   "questionId": "q-om-liver-dose"
+  },
+  {
+   "type": "question",
+   "id": "b-om-safron-q",
+   "questionId": "q-om-safron"
+  },
+  {
+   "type": "heading",
+   "id": "h-om-practice",
+   "level": 1,
+   "text": "Safety, the abscopal effect and choosing patients",
+   "minutes": 11
+  },
+  {
+   "type": "text",
+   "id": "b-om-br001",
+   "content": [
+    {
+     "text": "Treating several metastases at once raises dose overlap and cumulative toxicity. "
+    },
+    {
+     "text": "NRG-BR001",
+     "bold": true
+    },
+    {
+     "text": ", a phase I trial in breast, prostate and NSCLC, gave SBRT to "
+    },
+    {
+     "text": "3 or 4 metastases, or 2 close together",
+     "bold": true
+    },
+    {
+     "text": ", with organ-specific doses; there were "
+    },
+    {
+     "text": "no dose-limiting toxicities or treatment deaths",
+     "bold": true
+    },
+    {
+     "text": ", but "
+    },
+    {
+     "text": "late grade 3 events",
+     "bold": true
+    },
+    {
+     "text": " appeared, which is why long follow-up matters. It set the safety base for NRG-BR002 and the multi-lesion arms of later trials."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-om-abscopal",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "abscopal effect",
+     "bold": true
+    },
+    {
+     "text": " is regression of a tumour outside the radiation field after local treatment (term coined by Mole in 1953). Radiation damages DNA, cytoplasmic DNA activates the "
+    },
+    {
+     "text": "cGAS-STING",
+     "bold": true,
+     "concept": "ro-cgas-sting"
+    },
+    {
+     "text": " pathway and type I interferon, and dendritic cells prime T cells against tumour antigens. Alone, the effect is "
+    },
+    {
+     "text": "rare and unpredictable",
+     "bold": true
+    },
+    {
+     "text": ". Case reports with "
+    },
+    {
+     "text": "ipilimumab",
+     "bold": true
+    },
+    {
+     "text": " (melanoma; Golden's lung adenocarcinoma case, 2013) revived interest, and laboratory work suggests "
+    },
+    {
+     "text": "moderate fractions (for example 8 Gy x 3) beat a single very large dose",
+     "bold": true
+    },
+    {
+     "text": ", which induces the DNA-clearing enzyme TREX1. In "
+    },
+    {
+     "text": "PEMBRO-RT",
+     "concept": "ro-pembro-rt"
+    },
+    {
+     "text": " (SBRT 24 Gy in 3 before pembrolizumab in NSCLC) the response rate roughly doubled but the difference was not significant. "
+    },
+    {
+     "text": "No trial yet supports giving radiation to one site to shrink others",
+     "bold": true
+    },
+    {
+     "text": " as standard care."
+    }
+   ]
+  },
+  {
+   "type": "algorithm",
+   "id": "b-om-alg",
+   "title": "Is metastasis-directed SBRT reasonable for this patient?",
+   "nodes": [
+    {
+     "id": "n-om-stage",
+     "text": "Staged with the right modern imaging (PET-CT, PSMA PET for prostate, brain MRI if indicated)?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Complete staging first; many 'oligo' patients are polymetastatic on PET."
+      },
+      {
+       "label": "Yes",
+       "to": "n-om-count"
+      }
+     ]
+    },
+    {
+     "id": "n-om-count",
+     "text": "5 or fewer lesions, all safely treatable, primary controlled or treatable?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Systemic therapy; palliative radiation for symptomatic sites."
+      },
+      {
+       "label": "Yes",
+       "to": "n-om-fit"
+      }
+     ]
+    },
+    {
+     "id": "n-om-fit",
+     "text": "Performance status 0 to 1 and life expectancy over about 6 months?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Palliative doses for symptoms only."
+      },
+      {
+       "label": "Yes",
+       "to": "n-om-class"
+      }
+     ]
+    },
+    {
+     "id": "n-om-class",
+     "text": "Which state and primary?",
+     "branches": [
+      {
+       "label": "Metachronous oligorecurrence, slow biology (prostate, renal, colorectal, NSCLC after first-line response)",
+       "outcome": "Offer SABR to all lesions after tumour board discussion; trial if available."
+      },
+      {
+       "label": "Oligoprogression on effective drugs",
+       "outcome": "SABR to the progressing sites to stay on the drug (best evidence in NSCLC, CURB); not shown in breast."
+      },
+      {
+       "label": "Breast cancer, or rapid progression on drugs",
+       "outcome": "Systemic therapy first; SABR for symptoms or within a trial (NRG-BR002 negative)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-om-india",
+   "content": [
+    {
+     "text": "Before calling a deposit metastatic, think of tuberculosis.",
+     "bold": true
+    },
+    {
+     "text": " In India, granulomas can mimic lung nodules, adrenal masses and PET-avid nodes; biopsy a solitary lesion when the result would change management. "
+    },
+    {
+     "text": "PSMA PET and FDG PET-CT",
+     "bold": true
+    },
+    {
+     "text": " are available in most metropolitan centres, and SABR-capable linacs (with 4D CT and cone-beam CT) are now in many regional cancer centres, but long waiting lists and out-of-pocket costs mean selection should favour patients most likely to benefit: "
+    },
+    {
+     "text": "metachronous, low-burden disease with a controlled primary",
+     "bold": true
+    },
+    {
+     "text": ". A single-fraction or 3-fraction schedule (SAFRON II, liver 3-fraction regimens) saves travel. Tata Memorial and other Indian centres treat oligometastatic patients within multidisciplinary boards; trials of consolidative radiation in Indian EGFR-mutant lung cancer populations matter because EGFR mutations are commoner here than in Western series."
+    }
+   ],
+   "sources": [
+    "Tata Memorial Centre evidence-based management guidelines: lung and genitourinary cancers",
+    "ICMR consensus document for the management of lung cancer",
+    "Noronha V et al. EGFR mutations in Indian lung cancer patients. Indian J Cancer 2013"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-om-abscopal-q",
+   "questionId": "q-om-abscopal"
+  },
+  {
+   "type": "summary",
+   "id": "b-om-summary",
+   "points": [
+    {
+     "id": "p-om1",
+     "text": [
+      {
+       "text": "Oligometastatic disease (ESTRO-ASTRO): 1 to 5 metastases, all safely treatable, staged with modern imaging."
+      }
+     ]
+    },
+    {
+     "id": "p-om2",
+     "text": [
+      {
+       "text": "ESTRO-EORTC: induced (ever polymetastatic) vs genuine; repeat vs de novo; synchronous (6 months or less) vs metachronous; oligorecurrence (off drugs) vs oligoprogression (on drugs)."
+      }
+     ]
+    },
+    {
+     "id": "p-om3",
+     "text": [
+      {
+       "text": "SABR-COMET (phase II, 99 patients, controlled primary, 1 to 5 lesions): median OS 28 to 41 months; 3 treatment deaths. COMET-3 (1 to 3) and COMET-10 (4 to 10) are the phase III tests."
+      }
+     ]
+    },
+    {
+     "id": "p-om4",
+     "text": [
+      {
+       "text": "Positive: Gomez and SINDAS (NSCLC), ORIOLE and STOMP (prostate), STAMPEDE arm H (low-volume M1, prostate RT). Negative: NRG-BR002 (breast), NRG-LU002."
+      }
+     ]
+    },
+    {
+     "id": "p-om5",
+     "text": [
+      {
+       "text": "Liver SBRT: 1 to 3 lesions, at least 48 Gy in 3 for colorectal; 700 mL of liver under 15 Gy; 100% control for lesions 3 cm or less at 60 Gy in 3."
+      }
+     ]
+    },
+    {
+     "id": "p-om6",
+     "text": [
+      {
+       "text": "Lung SBRT: 2-year control about 80% to 96%; SAFRON II: 28 Gy in 1 equals 48 Gy in 4 for peripheral lesions; central lesions need more fractions."
+      }
+     ]
+    },
+    {
+     "id": "p-om7",
+     "text": [
+      {
+       "text": "Abscopal effect: rare, cGAS-STING driven, not a standard indication."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-om-class",
+   "stem": "A woman had a lobectomy for NSCLC 2 years ago and received no further treatment. She was never found to have metastases until now: PET-CT shows two new liver lesions and nothing else. She is on no systemic therapy. How does the ESTRO-EORTC system classify her?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Synchronous oligometastatic disease"
+    },
+    {
+     "key": "B",
+     "text": "Metachronous oligorecurrence"
+    },
+    {
+     "key": "C",
+     "text": "Metachronous oligoprogression"
+    },
+    {
+     "key": "D",
+     "text": "Induced oligopersistence"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Synchronous needs metastases found within 6 months of the primary diagnosis; hers appeared 2 years later.",
+     "C": "Oligoprogression means lesions growing during active systemic therapy; she is on none.",
+     "D": "Induced states require a past history of polymetastatic disease, and persistence means lesions left after treatment; neither applies."
+    },
+    "whyRight": "First oligometastatic diagnosis (de novo), **more than 6 months** after the primary, **off systemic therapy**: **metachronous oligorecurrence**, the state best represented in the positive SABR trials.",
+    "memoryCues": [
+     "Over 6 months, off drugs: oligorecurrence.",
+     "On drugs and growing: oligoprogression."
+    ],
+    "allOptions": {
+     "A": "Wrong timing.",
+     "B": "Correct.",
+     "C": "She is not on therapy.",
+     "D": "Never polymetastatic."
+    },
+    "references": [
+     {
+      "source": "Guckenberger M et al. Characterisation and classification of oligometastatic disease: ESTRO-EORTC consensus. Lancet Oncol 2020"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "oligometastases",
+    "classification"
+   ],
+   "teaches": [
+    "b-om-classes",
+    "b-om-terms"
+   ],
+   "concepts": [
+    "ro-oligoprogression"
+   ]
+  },
+  {
+   "id": "q-om-comet",
+   "stem": "Which statement about SABR-COMET is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It was a phase III trial in patients with 1 to 10 metastases and an uncontrolled primary"
+    },
+    {
+     "key": "B",
+     "text": "It randomised patients with a controlled primary and 1 to 5 metastases, and the SABR arm lived longer, at the cost of about 4.5% treatment-related deaths"
+    },
+    {
+     "key": "C",
+     "text": "It showed better survival only in breast cancer patients"
+    },
+    {
+     "key": "D",
+     "text": "It found no difference in overall survival but better local control"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Larger, later trials (COMET-3, COMET-10) are phase III and COMET-10 takes up to 10 lesions; the original was phase II with 1 to 5 lesions and a controlled primary.",
+     "C": "Breast cancer was a common primary, but the trial was not powered by site, and later breast-specific trials were negative.",
+     "D": "Local control is expected with ablative doses; the headline was the overall survival gain (median 28 to 41 months)."
+    },
+    "whyRight": "SABR-COMET: **randomised phase II**, 99 patients, **controlled primary, 1 to 5 metastases**, median OS **28 vs 41 months**; **3 treatment-related deaths** (4.5%) in the SABR arm.",
+    "memoryCues": [
+     "COMET: 1 to 5, controlled primary, phase II.",
+     "OS gain; 3 deaths."
+    ],
+    "allOptions": {
+     "A": "Wrong phase, numbers and primary status.",
+     "B": "Correct.",
+     "C": "Not a breast-only effect.",
+     "D": "OS did improve."
+    },
+    "references": [
+     {
+      "source": "Palma DA et al. SABR-COMET. Lancet 2019; 5-year update J Clin Oncol 2020"
+     },
+     {
+      "source": "Harrow S et al. SABR-COMET 8-year update. Int J Radiat Oncol Biol Phys 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "trials",
+    "SABR"
+   ],
+   "teaches": [
+    "b-om-comet"
+   ],
+   "concepts": [
+    "ro-sabr-comet"
+   ]
+  },
+  {
+   "id": "q-om-breast",
+   "stem": "A woman with HR-positive, HER2-negative breast cancer has three bone metastases at diagnosis, responding well to an aromatase inhibitor with a CDK4/6 inhibitor. She asks whether SBRT to all three lesions will help her live longer. What does the best evidence show?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes: NRG-BR002 showed better overall survival with metastasis-directed therapy"
+    },
+    {
+     "key": "B",
+     "text": "No randomised benefit: NRG-BR002 found no PFS or OS gain from adding SBRT or surgery to standard drugs"
+    },
+    {
+     "key": "C",
+     "text": "Yes: SABR-COMET proved a survival gain specifically in breast cancer"
+    },
+    {
+     "key": "D",
+     "text": "SBRT is contraindicated with CDK4/6 inhibitors"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Many expected NRG-BR002 to be positive, but it found no PFS or OS improvement.",
+     "C": "SABR-COMET included breast cancer but was not powered to show benefit in any single primary.",
+     "D": "Concurrent use needs care (gut and marrow toxicity), but it is not an absolute contraindication; the issue is lack of benefit, not prohibition."
+    },
+    "whyRight": "In oligometastatic breast cancer, **NRG-BR002** found **no improvement in PFS or OS** when SBRT or surgery was added to standard systemic therapy, and CURB found no benefit for oligoprogressive breast cancer. SBRT stays an option for symptoms or within trials.",
+    "memoryCues": [
+     "Breast oligo: NRG-BR002 negative."
+    ],
+    "allOptions": {
+     "A": "Misstates the result.",
+     "B": "Correct.",
+     "C": "Not site-specific evidence.",
+     "D": "Not an absolute contraindication."
+    },
+    "references": [
+     {
+      "source": "Chmura SJ et al. NRG-BR002: metastasis-directed therapy for oligometastatic breast cancer (ASCO 2022; J Clin Oncol 2026)"
+     },
+     {
+      "source": "Tsai CJ et al. CURB. Lancet 2024"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "breast"
+   ],
+   "teaches": [
+    "b-om-site-trials"
+   ]
+  },
+  {
+   "id": "q-om-prostate",
+   "stem": "A man with biochemical recurrence after prostatectomy has two PSMA-avid pelvic nodes and one rib lesion, testosterone normal. He wants to delay hormones. Which trial evidence supports SBRT to all three lesions?",
+   "options": [
+    {
+     "key": "A",
+     "text": "STAMPEDE arm H"
+    },
+    {
+     "key": "B",
+     "text": "ORIOLE and STOMP"
+    },
+    {
+     "key": "C",
+     "text": "NRG-BR002"
+    },
+    {
+     "key": "D",
+     "text": "SABR-COMET-10"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "STAMPEDE arm H tested radiation to the prostate in newly diagnosed M1 disease, not metastasis-directed therapy for recurrence.",
+     "C": "NRG-BR002 was a breast cancer trial, and it was negative.",
+     "D": "SABR-COMET-10 enrols 4 to 10 metastases and was still running when the 8e was written; it is not prostate-specific."
+    },
+    "whyRight": "**ORIOLE** (progression at 6 months 19% vs 61%) and **STOMP** (ADT-free survival 21 vs 13 months) randomised men with **oligorecurrent prostate cancer** (3 or fewer lesions) to SBRT or observation. Complete treatment of all **PSMA-avid** lesions mattered in ORIOLE.",
+    "memoryCues": [
+     "Oligorecurrent prostate: ORIOLE, STOMP.",
+     "Low-volume de novo M1: STAMPEDE (prostate RT)."
+    ],
+    "allOptions": {
+     "A": "Primary-site RT in de novo M1.",
+     "B": "Correct.",
+     "C": "Breast, negative.",
+     "D": "Not prostate-specific."
+    },
+    "references": [
+     {
+      "source": "Phillips R et al. ORIOLE. JAMA Oncol 2020"
+     },
+     {
+      "source": "Ost P et al. STOMP. J Clin Oncol 2018"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "prostate"
+   ],
+   "teaches": [
+    "b-om-site-trials"
+   ]
+  },
+  {
+   "id": "q-om-liver-dose",
+   "stem": "A man with a single 3 cm colorectal liver metastasis, metachronous, is unfit for surgery and the lesion sits next to the hepatic vein (poor for ablation). The bowel is 3 cm away. Which SBRT prescription best balances control and safety?",
+   "options": [
+    {
+     "key": "A",
+     "text": "30 Gy in 3 fractions"
+    },
+    {
+     "key": "B",
+     "text": "54 Gy in 3 fractions with at least 700 mL of liver below 15 Gy"
+    },
+    {
+     "key": "C",
+     "text": "20 Gy in 5 fractions"
+    },
+    {
+     "key": "D",
+     "text": "8 Gy single fraction"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "30 Gy in 3 sounds safe, but liver metastases (mostly colorectal) showed only about 56% 2-year control at this dose in a dose-escalation trial.",
+     "C": "20 Gy in 5 is a palliative dose; it cannot ablate the lesion.",
+     "D": "A single 8 Gy fraction palliates pain; it is far below an ablative dose."
+    },
+    "whyRight": "**Colorectal liver metastases need an ablative dose**: at least **48 Gy in 3** (Chang pooled analysis), here 54 Gy in 3 with the Rusthoven liver constraint of **700 mL under 15 Gy**. Small lesions (3 cm or less) had near-100% control at 60 Gy in 3.",
+    "memoryCues": [
+     "Colorectal liver: 48 Gy or more in 3.",
+     "Spare 700 mL of liver under 15 Gy."
+    ],
+    "allOptions": {
+     "A": "Underdoses colorectal metastasis.",
+     "B": "Correct.",
+     "C": "Palliative dose.",
+     "D": "Palliative dose."
+    },
+    "references": [
+     {
+      "source": "Rusthoven KE et al. Multi-institutional phase I/II trial of SBRT for liver metastases. J Clin Oncol 2009"
+     },
+     {
+      "source": "Chang DT et al. SBRT for colorectal liver metastases: a pooled analysis. Cancer 2011"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "SBRT",
+    "liver"
+   ],
+   "teaches": [
+    "b-om-liver",
+    "b-om-schedules"
+   ]
+  },
+  {
+   "id": "q-om-safron",
+   "stem": "A patient has a single 2 cm peripheral lung metastasis from renal cancer. What did SAFRON II show about single-fraction SABR for such lesions?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single 28 Gy fraction was as safe and effective as 48 Gy in 4"
+    },
+    {
+     "key": "B",
+     "text": "Single fractions caused more grade 3 pneumonitis and were abandoned"
+    },
+    {
+     "key": "C",
+     "text": "Single fractions are suitable only for central lesions"
+    },
+    {
+     "key": "D",
+     "text": "Single fractions gave better survival than surgery"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Single high-dose fractions feel riskier, but toxicity was similar between arms.",
+     "C": "The opposite: central lesions need more fractions; SAFRON II tested peripheral lesions.",
+     "D": "SAFRON II compared two SABR schedules; it did not compare with surgery."
+    },
+    "whyRight": "**SAFRON II** randomised peripheral lung metastases (5 cm or less) to **28 Gy in 1** or **48 Gy in 4**; toxicity, local control and survival were similar, and the single fraction needs one visit.",
+    "memoryCues": [
+     "Peripheral lung met: one 28 Gy fraction is enough (SAFRON II)."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Toxicity was similar.",
+     "C": "Central lesions need more fractions.",
+     "D": "No surgical comparison."
+    },
+    "references": [
+     {
+      "source": "Siva S et al. SAFRON II. JAMA Oncol 2021"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "SBRT",
+    "lung"
+   ],
+   "teaches": [
+    "b-om-lung"
+   ]
+  },
+  {
+   "id": "q-om-abscopal",
+   "stem": "A patient with metastatic melanoma on a PD-1 inhibitor asks whether radiating one deposit will shrink the others. What is the most accurate answer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes, reliably: radiation with immunotherapy produces an abscopal response in most patients"
+    },
+    {
+     "key": "B",
+     "text": "It is possible but rare and unpredictable; no trial has made it a standard reason to irradiate"
+    },
+    {
+     "key": "C",
+     "text": "No, radiation always suppresses immunity and should be avoided with checkpoint inhibitors"
+    },
+    {
+     "key": "D",
+     "text": "Only a single fraction above 20 Gy can trigger it"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Striking case reports make it seem common, but trials (for example PEMBRO-RT) show at most modest, non-significant gains.",
+     "C": "Radiation can be immunosuppressive to lymphocytes in the field, but it also releases antigens and activates cGAS-STING; it is not an absolute reason to avoid combining.",
+     "D": "Laboratory data suggest very large single doses can blunt the effect through TREX1; moderate fractions (8 Gy x 3) worked better in models."
+    },
+    "whyRight": "The abscopal effect is **real but rare and unpredictable**; checkpoint inhibitors may increase it, but there is **no trial-proven indication** to irradiate one lesion to treat others. Radiate a lesion for its own reason (symptoms or ablation).",
+    "memoryCues": [
+     "Abscopal: real, rare, not a standard indication.",
+     "Moderate fractions beat one huge dose in models (TREX1)."
+    ],
+    "allOptions": {
+     "A": "Overstates the evidence.",
+     "B": "Correct.",
+     "C": "Not an absolute contraindication.",
+     "D": "Models suggest the opposite."
+    },
+    "references": [
+     {
+      "source": "Theelen WSME et al. PEMBRO-RT. JAMA Oncol 2019"
+     },
+     {
+      "source": "Vanpouille-Box C et al. DNA exonuclease Trex1 regulates radiotherapy-induced tumour immunogenicity. Nat Commun 2017"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "immunology",
+    "abscopal"
+   ],
+   "teaches": [
+    "b-om-abscopal"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-om-hellman",
+   "front": "Who proposed the oligometastatic state, and when?",
+   "back": "Hellman and Weichselbaum, 1995.",
+   "sourceBlockId": "b-om-concept",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-estro-astro",
+   "front": "ESTRO-ASTRO definition of oligometastatic disease?",
+   "back": "1 to 5 metastases, controlled primary optional, all sites safely treatable.",
+   "sourceBlockId": "b-om-definition",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-6mo",
+   "front": "Cut-off between synchronous and metachronous oligometastatic disease (ESTRO-EORTC)?",
+   "back": "6 months from diagnosis of the primary.",
+   "sourceBlockId": "b-om-classes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-induced",
+   "front": "What makes oligometastatic disease 'induced'?",
+   "back": "A previous history of polymetastatic disease (few lesions left or recurring after drugs).",
+   "sourceBlockId": "b-om-classes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-oligoprog",
+   "front": "Oligoprogression vs oligorecurrence?",
+   "back": "Oligoprogression: a few lesions grow during active systemic therapy. Oligorecurrence: lesions appear off therapy.",
+   "sourceBlockId": "b-om-terms",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-comet-os",
+   "front": "SABR-COMET median overall survival, control vs SABR?",
+   "back": "28 vs 41 months (5-year about 18% vs 42%; 8-year about 14% vs 27%).",
+   "sourceBlockId": "b-om-comet",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-comet-deaths",
+   "front": "Treatment-related deaths in the SABR-COMET SABR arm?",
+   "back": "3 of 66 (about 4.5%).",
+   "sourceBlockId": "b-om-comet",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-comet310",
+   "front": "SABR-COMET-3 vs -10: number of metastases?",
+   "back": "COMET-3: 1 to 3. COMET-10: 4 to 10 (moderate doses).",
+   "sourceBlockId": "b-om-comet-next",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-gomez",
+   "front": "Gomez trial (NSCLC consolidation) OS result?",
+   "back": "41.2 vs 17.0 months with local consolidative therapy.",
+   "sourceBlockId": "b-om-site-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-negative",
+   "front": "Two negative metastasis-directed therapy trials to remember?",
+   "back": "NRG-BR002 (breast) and NRG-LU002 (NSCLC with modern maintenance).",
+   "sourceBlockId": "b-om-site-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-rusthoven-liver",
+   "front": "Rusthoven liver SBRT trial: dose and 2-year local control?",
+   "back": "Up to 60 Gy in 3; 92% overall, 100% for lesions 3 cm or less.",
+   "sourceBlockId": "b-om-liver",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-700",
+   "front": "Liver SBRT volume constraint (Rusthoven)?",
+   "back": "At least 700 mL of normal liver below 15 Gy in 3 fractions.",
+   "sourceBlockId": "b-om-liver",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-crc-dose",
+   "front": "Minimum SBRT dose advised for colorectal liver metastases?",
+   "back": "At least 48 Gy in 3 fractions (BED10 about 100 Gy).",
+   "sourceBlockId": "b-om-colorectal-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-safron",
+   "front": "SAFRON II arms?",
+   "back": "28 Gy in 1 vs 48 Gy in 4 for peripheral lung metastases; similar outcomes.",
+   "sourceBlockId": "b-om-lung",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-central",
+   "front": "SBRT schedule for a central lung metastasis?",
+   "back": "For example 60 Gy in 8 (or 50 Gy in 5), not 3 large fractions.",
+   "sourceBlockId": "b-om-schedules",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-br001",
+   "front": "What did NRG-BR001 establish?",
+   "back": "SBRT to 3 to 4 metastases (or 2 close together) had no dose-limiting toxicity, but late grade 3 events need long follow-up.",
+   "sourceBlockId": "b-om-br001",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-sting",
+   "front": "Which pathway links radiation DNA damage to the abscopal immune response?",
+   "back": "cGAS-STING, leading to type I interferon and T-cell priming.",
+   "sourceBlockId": "b-om-abscopal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-trex1",
+   "front": "Why may a very large single dose reduce radiation immunogenicity?",
+   "back": "It induces TREX1, which clears cytoplasmic DNA and damps cGAS-STING.",
+   "sourceBlockId": "b-om-abscopal",
+   "kind": "manual"
+  },
+  {
+   "id": "c-om-tb",
+   "front": "In India, what mimic should be excluded before treating a solitary 'metastasis'?",
+   "back": "Tuberculosis (granuloma in lung, adrenal or nodes); biopsy when it changes management.",
+   "sourceBlockId": "b-om-india",
+   "kind": "manual"
+  }
+ ]
+}

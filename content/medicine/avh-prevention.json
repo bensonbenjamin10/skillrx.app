@@ -52,6 +52,38 @@
     "q-avh3-birth",
     "q-avh3-needle"
   ],
+  "concepts": [
+    {
+      "slug": "hepatitis-b-vaccine",
+      "name": "Hepatitis B vaccine",
+      "definition": [
+        {
+          "text": "Recombinant HBsAg given into the deltoid (thigh in infants), never the buttock. Three doses at 0, 1 and 6 months protect over 95% of infants and over 90% of young adults; responders need no booster."
+        }
+      ],
+      "block": "b-avh3-hbv-vaccine"
+    },
+    {
+      "slug": "hbig",
+      "name": "Hepatitis B immune globulin (HBIG)",
+      "definition": [
+        {
+          "text": "Ready-made antibody given after exposure to hepatitis B. Works best within 24 hours and is of little use after 7 days for a needle-stick. Dose 0.06 mL/kg IM, at a different site from the vaccine."
+        }
+      ],
+      "block": "b-avh3-hbig-pearl"
+    },
+    {
+      "slug": "nvhcp",
+      "name": "National Viral Hepatitis Control Programme (NVHCP)",
+      "definition": [
+        {
+          "text": "India's programme, launched on 28 July 2018, to eliminate hepatitis C as a public health threat by 2030 and cut hepatitis B and C deaths. Testing and treatment for both are free at its centres."
+        }
+      ],
+      "block": "b-avh3-india-nvhcp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -65,14 +97,25 @@
       "id": "b-avh3-wash",
       "content": [
         {
-          "text": "Hepatitis A and E are diseases of water and sanitation. "
+          "text": "Hepatitis A",
+          "concept": "hepatitis-a"
+        },
+        {
+          "text": " and E are diseases of water and sanitation. "
         },
         {
           "text": "Safe drinking water, sewage kept apart from water pipes, hand washing with soap after the toilet and before food, and safe food handling",
           "bold": true
         },
         {
-          "text": " prevent both. Boiling water inactivates both viruses; chlorination at the right dose inactivates them too. Hepatitis E genotype 3 is also prevented by cooking pork, boar and deer meat thoroughly. A patient with hepatitis A should not prepare food for others for about a week after jaundice begins."
+          "text": " prevent both. Boiling water inactivates both viruses; chlorination at the right dose inactivates them too. "
+        },
+        {
+          "text": "Hepatitis E",
+          "concept": "hepatitis-e"
+        },
+        {
+          "text": " genotype 3 is also prevented by cooking pork, boar and deer meat thoroughly. A patient with hepatitis A should not prepare food for others for about a week after jaundice begins."
         }
       ]
     },
@@ -286,11 +329,23 @@
           "text": "Before calling someone a non-responder, "
         },
         {
-          "text": "test HBsAg and anti-HBc",
+          "text": "test HBsAg and ",
           "bold": true
         },
         {
-          "text": ". A person who never makes anti-HBs may already carry hepatitis B, and that changes everything: they need assessment for chronic hepatitis B, not another round of vaccine."
+          "text": "anti-HBc",
+          "bold": true,
+          "concept": "anti-hbc"
+        },
+        {
+          "text": ". A person who never makes anti-HBs may already carry hepatitis B, and that changes everything: they need assessment for "
+        },
+        {
+          "text": "chronic hepatitis B",
+          "concept": "chronic-hepatitis-b"
+        },
+        {
+          "text": ", not another round of vaccine."
         }
       ]
     },
@@ -342,7 +397,12 @@
           "text": "Without prophylaxis, a baby born to a mother who is "
         },
         {
-          "text": "HBeAg positive or has a high viral load",
+          "text": "HBeAg",
+          "bold": true,
+          "concept": "hbeag"
+        },
+        {
+          "text": " positive or has a high viral load",
           "bold": true
         },
         {
@@ -565,11 +625,23 @@
           "text": ": no vaccine, no immune globulin, and antivirals are not given before infection is shown. Instead, test early and treat if infected. CDC advises "
         },
         {
-          "text": "HCV RNA at 3 to 6 weeks after the exposure",
+          "text": "HCV RNA",
+          "bold": true,
+          "concept": "hcv-rna"
+        },
+        {
+          "text": " at 3 to 6 weeks after the exposure",
           "bold": true
         },
         {
-          "text": ", and if that is negative, a final anti-HCV at 4 to 6 months. If infection appears, direct-acting antivirals cure it. Sexual exposure to a person with hepatitis B is handled like a needle-stick: HBIG and vaccine within 14 days for the unvaccinated."
+          "text": ", and if that is negative, a final anti-HCV at 4 to 6 months. If infection appears, "
+        },
+        {
+          "text": "direct-acting antivirals",
+          "concept": "direct-acting-antivirals"
+        },
+        {
+          "text": " cure it. Sexual exposure to a person with hepatitis B is handled like a needle-stick: HBIG and vaccine within 14 days for the unvaccinated."
         }
       ]
     },
@@ -635,7 +707,14 @@
           "bold": true
         },
         {
-          "text": " of hepatitis B and C at Model Treatment Centres and Treatment Centres in district hospitals, including tenofovir or entecavir and direct-acting antivirals for hepatitis C. It also covers "
+          "text": " of hepatitis B and C at Model Treatment Centres and Treatment Centres in district hospitals, including tenofovir or "
+        },
+        {
+          "text": "entecavir",
+          "concept": "entecavir"
+        },
+        {
+          "text": " and direct-acting antivirals for hepatitis C. It also covers "
         },
         {
           "text": "HBsAg testing of pregnant women with HBIG for babies of positive mothers",
@@ -950,6 +1029,9 @@
       "teaches": [
         "b-avh3-schedules",
         "b-avh3-hbv-vaccine"
+      ],
+      "concepts": [
+        "hepatitis-b-vaccine"
       ]
     },
     {
@@ -1279,6 +1361,9 @@
       ],
       "teaches": [
         "b-avh3-india-nvhcp"
+      ],
+      "concepts": [
+        "nvhcp"
       ]
     }
   ],

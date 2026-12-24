@@ -53,6 +53,28 @@
     "q-hypogly-whipple",
     "q-hypogly-factitious"
   ],
+  "concepts": [
+    {
+      "slug": "hypoglycaemia",
+      "name": "Hypoglycaemia",
+      "definition": [
+        {
+          "text": "Low blood glucose, below 70 mg/dL in diabetes. If alert: 15 to 20 g of fast glucose, recheck in 15 minutes. If unable to swallow: glucagon 1 mg IM or IV dextrose."
+        }
+      ],
+      "block": "b-hypogly-dm-treat"
+    },
+    {
+      "slug": "whipples-triad",
+      "name": "Whipple's triad",
+      "definition": [
+        {
+          "text": "Symptoms of hypoglycaemia, a low laboratory plasma glucose at that moment, and relief when glucose is raised. Without all three, a person without diabetes needs no hypoglycaemia work-up."
+        }
+      ],
+      "block": "b-hypogly-whipple"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -321,7 +343,8 @@
         },
         {
           "text": "hypoglycaemia unawareness",
-          "bold": true
+          "bold": true,
+          "concept": "hypoglycaemia-unawareness"
         },
         {
           "text": ". This is "
@@ -520,7 +543,8 @@
         },
         {
           "text": "CGM",
-          "bold": true
+          "bold": true,
+          "concept": "time-in-range"
         },
         {
           "text": " with low-glucose alerts. ADA 2026 sets the CGM goal for time below 70 mg/dL under 4%, and below 54 mg/dL under 1%."
@@ -608,7 +632,14 @@
           "bold": true
         },
         {
-          "text": " (insulinoma and its cousins) and "
+          "text": " ("
+        },
+        {
+          "text": "insulinoma",
+          "concept": "insulinoma"
+        },
+        {
+          "text": " and its cousins) and "
         },
         {
           "text": "accidental, surreptitious or malicious",
@@ -695,7 +726,14 @@
                 "bold": true
               },
               {
-                "text": " (Addison's, hypopituitarism); growth hormone in children"
+                "text": " (Addison's, "
+              },
+              {
+                "text": "hypopituitarism",
+                "concept": "hypopituitarism"
+              },
+              {
+                "text": "); growth hormone in children"
               }
             ],
             [
@@ -864,7 +902,14 @@
           "bold": true
         },
         {
-          "text": " that copies the meal that brings on the symptoms, with glucose, insulin, C-peptide and proinsulin drawn when symptoms come."
+          "text": " that copies the meal that brings on the symptoms, with glucose, insulin, "
+        },
+        {
+          "text": "C-peptide",
+          "concept": "c-peptide"
+        },
+        {
+          "text": " and proinsulin drawn when symptoms come."
         }
       ]
     },
@@ -1299,8 +1344,13 @@
           "text": ", spread evenly through the head, body and tail. About "
         },
         {
-          "text": "5 to 10% occur with MEN1",
+          "text": "5 to 10% occur with ",
           "bold": true
+        },
+        {
+          "text": "MEN1",
+          "bold": true,
+          "concept": "men1"
         },
         {
           "text": ", where they are often multiple; about 10% are malignant. Patients gain weight from eating to stop the symptoms, and are often first labelled as having epilepsy or a psychiatric disorder."
@@ -1407,7 +1457,14 @@
           "bold": true
         },
         {
-          "text": " most insulinomas: enucleation of a small superficial tumour, or a distal pancreatectomy or Whipple operation for deeper ones; laparoscopic resection is common. "
+          "text": " most insulinomas: enucleation of a small superficial tumour, or a distal pancreatectomy or "
+        },
+        {
+          "text": "Whipple operation",
+          "concept": "whipple-operation"
+        },
+        {
+          "text": " for deeper ones; laparoscopic resection is common. "
         },
         {
           "text": "Endoscopic ultrasound-guided ablation",
@@ -1421,7 +1478,14 @@
           "bold": true
         },
         {
-          "text": " (opens beta-cell potassium channels; causes oedema and hirsutism), and somatostatin analogues if the tumour has receptors (they can worsen lows by suppressing glucagon). Malignant insulinoma: "
+          "text": " (opens beta-cell potassium channels; causes oedema and hirsutism), and "
+        },
+        {
+          "text": "somatostatin analogues",
+          "concept": "somatostatin-analogues"
+        },
+        {
+          "text": " if the tumour has receptors (they can worsen lows by suppressing glucagon). Malignant insulinoma: "
         },
         {
           "text": "everolimus",
@@ -1840,6 +1904,9 @@
       "teaches": [
         "b-hypogly-whipple",
         "b-hypogly-triad-pearl"
+      ],
+      "concepts": [
+        "whipples-triad"
       ]
     },
     {
@@ -1899,6 +1966,9 @@
       "teaches": [
         "b-hypogly-dm-treat",
         "b-hypogly-su-trap"
+      ],
+      "concepts": [
+        "hypoglycaemia"
       ]
     },
     {

@@ -1,0 +1,2146 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "immob-motion-sgrt",
+    "title": "Motion management and surface guidance: 4D CT, compression, breath-hold, gating, tracking and SGRT",
+    "book": "perez-brady-8e",
+    "chapter": 7,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 37
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Respiratory motion management",
+      "Deep inspiration breath-hold",
+      "Surface-guided radiotherapy",
+      "Respiratory gating",
+      "Abdominal compression",
+      "AAPM TG-302",
+      "Cherenkov imaging"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 706,
+      "to": 765
+    },
+    "guidelines": [
+      "AAPM TG-76: management of respiratory motion (Keall, Med Phys 2006)",
+      "AAPM TG-302: surface-guided radiotherapy (Al-Hallaq, Med Phys 2022)",
+      "AAPM TG-101: stereotactic body radiation therapy (Benedict, Med Phys 2010)",
+      "AAPM TG-147: non-radiographic localisation and positioning systems (Willoughby, Med Phys 2012)",
+      "IAEA Human Health Reports No. 16: introduction of IGRT into clinical practice (2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ms-tg76",
+    "q-ms-sgrt"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-four-d-ct",
+      "name": "4D CT",
+      "definition": [
+        {
+          "text": "CT sorted by a breathing signal into about ten bins, to show how far a target moves. It feeds an ITV that encloses every position, or a mid-position plan with a smaller PTV."
+        }
+      ],
+      "block": "b-ms-4dct"
+    },
+    {
+      "slug": "ro-breath-hold",
+      "name": "Breath-hold and DIBH",
+      "definition": [
+        {
+          "text": "The beam runs only while the patient holds a deep breath. The heart drops away from the chest wall, out of left breast tangents; the usual surface tolerance is 3 to 5 mm."
+        }
+      ],
+      "block": "b-ms-dibh"
+    },
+    {
+      "slug": "ro-abdominal-compression",
+      "name": "Abdominal compression",
+      "definition": [
+        {
+          "text": "A plate or belt pressed into the upper abdomen to limit breathing motion. It helps lower-lobe lung and liver targets most and upper lobes little; always re-scan and plan with the device on."
+        }
+      ],
+      "block": "b-ms-comp"
+    },
+    {
+      "slug": "ro-respiratory-gating",
+      "name": "Respiratory gating",
+      "definition": [
+        {
+          "text": "The patient breathes freely and the beam is on only while a signal lies in a window, usually near end-exhale. Beam-on time is often 30 to 50%; residual motion still needs a margin."
+        }
+      ],
+      "block": "b-ms-gating"
+    },
+    {
+      "slug": "ro-surface-guidance",
+      "name": "Surface-guided radiotherapy (SGRT)",
+      "definition": [
+        {
+          "text": "Cameras track the skin surface against a reference during set-up and treatment, with sub-millimetre accuracy and no imaging dose. The surface is only a surrogate for deep targets."
+        }
+      ],
+      "block": "b-ms-sgrt"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ms-resp",
+      "level": 1,
+      "text": "Measuring breathing motion and choosing a strategy",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ms-motion",
+      "content": [
+        {
+          "text": "Breathing moves the lungs, liver, pancreas, kidneys, oesophagus, breast and chest wall. The size of the motion varies widely: "
+        },
+        {
+          "text": "lower-lobe tumours",
+          "bold": true
+        },
+        {
+          "text": " away from fixed structures move most, often a centimetre or more craniocaudally and sometimes two to three; upper-lobe tumours and those fixed to the chest wall or mediastinum move least; liver and kidney move a centimetre or two with the diaphragm. Three features make motion harder than its amplitude suggests. The path out may differ from the path in ("
+        },
+        {
+          "text": "hysteresis",
+          "bold": true
+        },
+        {
+          "text": "). The resting position can creep during a session ("
+        },
+        {
+          "text": "baseline drift",
+          "bold": true
+        },
+        {
+          "text": "), within minutes. And the pattern on treatment day may differ from the planning scan. AAPM TG-76 recommends active motion management when the target moves "
+        },
+        {
+          "text": "more than 5 mm",
+          "bold": true
+        },
+        {
+          "text": " or when managing it would spare a meaningful amount of normal tissue."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ms-4dct",
+      "content": [
+        {
+          "text": "Seeing the motion.",
+          "bold": true
+        },
+        {
+          "text": " A 4D CT sorts images by a breathing signal (a marker block, belt or surface camera) into about ten bins, either by "
+        },
+        {
+          "text": "phase",
+          "bold": true
+        },
+        {
+          "text": " (time within the cycle) or by "
+        },
+        {
+          "text": "amplitude",
+          "bold": true
+        },
+        {
+          "text": " (how far the signal has moved). Amplitude sorting copes better with irregular breathing; with either, irregular breaths create artefacts that can shorten, split or swell a tumour, so coach the patient and inspect every bin. Other measures are breath-hold CTs at chosen points, fluoroscopy, cine MRI, and at the machine "
+        },
+        {
+          "text": "4D cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": ", which checks that the motion seen at simulation is still the motion on the day. The images feed one of two planning approaches: an "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " that encloses every position (simple, robust, larger), or a "
+        },
+        {
+          "text": "mid-position",
+          "bold": true
+        },
+        {
+          "text": " plan on the time-weighted average position, with breathing added as a random error in the margin recipe; for moderate motion the second gives a smaller PTV. The ITV, MIP and average-CT details are in SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients, and the margin arithmetic in "
+        },
+        {
+          "text": "Set-up error",
+          "concept": "ro-set-up-error"
+        },
+        {
+          "text": ", PTV margins and image guidance: systematic and random error, the "
+        },
+        {
+          "text": "van Herk",
+          "concept": "ro-van-herk-margin"
+        },
+        {
+          "text": " recipe, IGRT modalities and correction protocols."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ms-algo",
+      "title": "Choosing a motion strategy for a thoracic or upper abdominal target (our decision guide)",
+      "nodes": [
+        {
+          "id": "n-ms-1",
+          "text": "Measured motion (4D CT or fluoroscopy) in any direction?",
+          "branches": [
+            {
+              "label": "5 mm or less",
+              "outcome": "Free breathing with an ITV or mid-position margin; verify on the day with CBCT or 4D CBCT"
+            },
+            {
+              "label": "More than 5 mm",
+              "to": "n-ms-2"
+            }
+          ]
+        },
+        {
+          "id": "n-ms-2",
+          "text": "Can the patient hold a comfortable, repeatable breath for about 20 seconds after coaching?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Breath-hold: deep inspiration for breast and many lung targets; consider end-exhale for upper abdomen; check hold-to-hold reproducibility at simulation"
+            },
+            {
+              "label": "No",
+              "to": "n-ms-3"
+            }
+          ]
+        },
+        {
+          "id": "n-ms-3",
+          "text": "Lower-lobe lung, liver or other diaphragm-driven target?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Try abdominal compression and repeat the 4D CT with it on; if motion is still large, gate or track"
+            },
+            {
+              "label": "No",
+              "outcome": "Gating or tracking with an internal check (fiducials, the tumour itself, or MR guidance); otherwise accept a larger ITV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-tg76",
+      "questionId": "q-ms-tg76"
+    },
+    {
+      "type": "heading",
+      "id": "h-ms-hold",
+      "level": 1,
+      "text": "Abdominal compression and breath-hold",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-ms-comp",
+      "content": [
+        {
+          "text": "Abdominal compression",
+          "bold": true
+        },
+        {
+          "text": " (forced shallow breathing) presses a plate into the upper abdomen a few centimetres below the xiphisternum, mounted on an arch indexed to the board; the screw setting is recorded so it is the same each fraction. A rigid plate suits lung targets, where beams avoid it; for abdominal targets an "
+        },
+        {
+          "text": "inflatable belt",
+          "bold": true
+        },
+        {
+          "text": " of lower density is kinder to beams passing through. Results vary. In one study of 27 lung SBRT patients scanned with and without compression, lower-lobe tumour motion fell by about 3.5 mm on average, upper-lobe motion by under 1 mm, and "
+        },
+        {
+          "text": "5 patients moved more",
+          "bold": true
+        },
+        {
+          "text": " with the plate; lung sparing on the plans barely changed. For the liver the effect is clearer: in a fluoroscopy series mean motion fell from about 40 mm to about 11 mm. Compression can also push motion sideways and displace bowel towards a pancreatic target, so always "
+        },
+        {
+          "text": "re-scan with the device on",
+          "bold": true
+        },
+        {
+          "text": " and plan on that scan."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ms-comp-workflow",
+      "content": [
+        {
+          "text": "For lung SBRT, "
+        },
+        {
+          "text": "measure first, compress second",
+          "bold": true
+        },
+        {
+          "text": ": take the 4D CT without compression, and add the plate (with a second 4D CT) only if motion is large, the tumour is in a lower lobe and the patient tolerates it. Compression is not free: discomfort leads to movement."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ms-bh",
+      "content": [
+        {
+          "text": "Breath-hold",
+          "bold": true
+        },
+        {
+          "text": " freezes the target at one point of the cycle. It can be voluntary (the patient holds, watched by a marker block, belt or surface camera, often with visual feedback in goggles or on a screen) or assisted by a spirometer valve that closes at a set lung volume (active breathing control). "
+        },
+        {
+          "text": "Deep inspiration",
+          "bold": true
+        },
+        {
+          "text": " expands the lungs, lowers lung density in the field and moves the heart away from the chest wall. "
+        },
+        {
+          "text": "End-exhale",
+          "bold": true
+        },
+        {
+          "text": " holds are shallower but often reproduce internal position better: cine MRI of abdominal organs showed less drift in exhale holds, and in a lung SBRT series 15 of 20 patients reproduced their end-exhale surface within 5 mm. The essential point is that "
+        },
+        {
+          "text": "one hold is never guaranteed to equal the next",
+          "bold": true
+        },
+        {
+          "text": ". Practical safeguards: acquire "
+        },
+        {
+          "text": "three breath-hold CTs",
+          "bold": true
+        },
+        {
+          "text": " at simulation to see the spread and build an ITV from them, and take each cone-beam CT over two or three separate holds so the match averages the positions. A 2022 survey of 87 Australian and New Zealand radiotherapy centres found breath-hold in use at 41% of them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-comp",
+      "questionId": "q-ms-comp"
+    },
+    {
+      "type": "text",
+      "id": "b-ms-dibh",
+      "content": [
+        {
+          "text": "DIBH for left breast and chest wall.",
+          "bold": true
+        },
+        {
+          "text": " In deep inspiration the heart drops and moves back from the anterior chest wall, out of the tangents; why that matters (the linear coronary risk per gray of "
+        },
+        {
+          "text": "mean heart dose",
+          "concept": "ro-mean-heart-dose"
+        },
+        {
+          "text": ") is in Whole-breast radiation: hypofractionation, "
+        },
+        {
+          "text": "the tumour-bed boost",
+          "concept": "ro-tumour-bed-boost"
+        },
+        {
+          "text": " and planning. With surface guidance, as TG-302 describes, the system holds two reference surfaces from simulation: "
+        },
+        {
+          "text": "free-breathing and DIBH",
+          "bold": true
+        },
+        {
+          "text": ". The therapists set the patient up to the free-breathing surface, then ask for a breath-hold and check it against the DIBH surface. The beam runs only while the surface stays within a tolerance window, typically "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": ", and many systems hold the beam automatically outside it. Before the first fraction, and per protocol thereafter, take portal or cone-beam images in breath-hold to confirm the chest wall and heart positions, apply any shift, and then capture a new reference if the workflow allows. Couch corrections belong to the free-breathing set-up step, not to the hold itself. Voluntary DIBH monitored this way was as reproducible as spirometer-controlled DIBH in the UK HeartSpare study, and patients preferred it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ms-select",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ms-s1",
+          "text": [
+            {
+              "text": "Can hold a comfortable breath for about "
+            },
+            {
+              "text": "20 seconds",
+              "bold": true
+            },
+            {
+              "text": ", several times, after a practice session."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-s2",
+          "text": [
+            {
+              "text": "Understands the instructions: coach in the patient's own language, with the same words at simulation and on the machine."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-s3",
+          "text": [
+            {
+              "text": "Can lie arms-up for the session without pain; breathlessness, anxiety or poor hearing make holds less reliable."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-s4",
+          "text": [
+            {
+              "text": "Shows a repeatable hold on the simulation breath-hold scans; if not, plan in free breathing rather than gamble."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ms-couch",
+      "title": "Where people go wrong: correcting a shallow breath-hold with the couch",
+      "content": [
+        {
+          "text": "The patient's breath-hold today is shallower than at simulation, so the chest surface sits a few millimetres low. Raising the couch makes the surface match, and the gate opens. But the lungs are less inflated, so the "
+        },
+        {
+          "text": "heart sits closer to the chest wall than planned",
+          "bold": true
+        },
+        {
+          "text": ": the match is cosmetic and the heart dose is higher. Write into the protocol which couch moves are allowed during set-up (usually only on free breathing) and that a poor hold is fixed by coaching the breath, not by moving the couch."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-dibh",
+      "questionId": "q-ms-dibh"
+    },
+    {
+      "type": "heading",
+      "id": "h-ms-gate",
+      "level": 1,
+      "text": "Gating and real-time tracking",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ms-gating",
+      "content": [
+        {
+          "text": "Gating",
+          "bold": true
+        },
+        {
+          "text": " lets the patient breathe freely and switches the beam on only while a signal lies in a window, usually around end-exhale, where the target lingers longest. "
+        },
+        {
+          "text": "Amplitude gating",
+          "bold": true
+        },
+        {
+          "text": " opens the beam when the signal is within a displacement range; "
+        },
+        {
+          "text": "phase gating",
+          "bold": true
+        },
+        {
+          "text": " opens it at a set fraction of each cycle, which can trigger at the wrong place if breaths vary in depth. The "
+        },
+        {
+          "text": "duty cycle",
+          "bold": true
+        },
+        {
+          "text": " (beam-on fraction of time) is often 30 to 50%, so delivery takes longer. Three things stay in the margin: the target's "
+        },
+        {
+          "text": "residual motion inside the window",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "latency",
+          "bold": true
+        },
+        {
+          "text": " between signal and beam, and any change in the link between the signal and the target. Before shrinking margins for gating, verify the target position during gated delivery, for example with kV images of implanted markers triggered in the gate."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ms-surrogates",
+      "caption": "What each motion signal actually measures (our comparison)",
+      "rowHeaders": true,
+      "columns": [
+        "Signal",
+        "What it measures",
+        "Main pitfall"
+      ],
+      "rows": [
+        {
+          "id": "r-sg-block",
+          "cells": [
+            [
+              {
+                "text": "Marker block or belt on the abdomen"
+              }
+            ],
+            [
+              {
+                "text": "One point of the anterior abdominal wall"
+              }
+            ],
+            [
+              {
+                "text": "Drift and hysteresis relative to the tumour; placement must be identical daily"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-surface",
+          "cells": [
+            [
+              {
+                "text": "Optical surface camera"
+              }
+            ],
+            [
+              {
+                "text": "The whole surface in a chosen region"
+              }
+            ],
+            [
+              {
+                "text": "Still external; skin and breast move differently from deep targets"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-spiro",
+          "cells": [
+            [
+              {
+                "text": "Spirometer volume"
+              }
+            ],
+            [
+              {
+                "text": "Air moved"
+              }
+            ],
+            [
+              {
+                "text": "Drifts over minutes; needs a mouthpiece and nose clip"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-fid",
+          "cells": [
+            [
+              {
+                "text": "Implanted fiducials seen on kV x-rays"
+              }
+            ],
+            [
+              {
+                "text": "Marker position near or in the tumour"
+              }
+            ],
+            [
+              {
+                "text": "Invasive; markers can migrate; x-ray dose for frequent images"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-em",
+          "cells": [
+            [
+              {
+                "text": "Electromagnetic beacons"
+              }
+            ],
+            [
+              {
+                "text": "Beacon position continuously, without dose"
+              }
+            ],
+            [
+              {
+                "text": "Few sites (mostly prostate); MRI artefact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-direct",
+          "cells": [
+            [
+              {
+                "text": "The target itself (cine MRI, ultrasound)"
+              }
+            ],
+            [
+              {
+                "text": "Tumour or organ directly"
+              }
+            ],
+            [
+              {
+                "text": "Equipment and session time; 2D planes on many systems"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ms-track",
+      "content": [
+        {
+          "text": "Tracking",
+          "bold": true
+        },
+        {
+          "text": " moves the beam with the target instead of waiting for it. A robotic linac builds a correlation model between external light markers and internal fiducials or the tumour, refreshes it with stereoscopic x-rays every so often, and steers the beam continuously. On gantry linacs the multileaf collimator or the couch can follow the target. For the prostate, which drifts with rectal gas and bladder filling, "
+        },
+        {
+          "text": "electromagnetic beacons",
+          "bold": true
+        },
+        {
+          "text": " report position continuously: in one electromagnetic-tracking series the gland moved more than 3 mm for at least 30 seconds in about 40% of fractions, and more than 5 mm in about 15%. On an "
+        },
+        {
+          "text": "MR-linac",
+          "concept": "ro-mr-linac"
+        },
+        {
+          "text": " the beam can be gated on the "
+        },
+        {
+          "text": "target itself",
+          "bold": true
+        },
+        {
+          "text": " seen on cine MRI. All tracking adds latency, prediction error and QA burden; TG-76 and, for non-radiographic systems, TG-147 set out what to commission."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-phase",
+      "questionId": "q-ms-phase"
+    },
+    {
+      "type": "trap",
+      "id": "b-ms-gatetrap",
+      "title": "Where people go wrong: treating the gate as a margin",
+      "content": [
+        {
+          "text": "Gating shrinks the motion the beam sees; it does not remove set-up error, delineation error, residual motion in the window or surrogate drift. A team that cuts the PTV to the size of a static target the day it starts gating has removed the margin for all of those. Measure residual motion inside the gate and the drift between surrogate and target, then set the margin from the numbers."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-em",
+      "questionId": "q-ms-em"
+    },
+    {
+      "type": "heading",
+      "id": "h-ms-sgrt",
+      "level": 1,
+      "text": "Surface guidance and new ways to watch the patient",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ms-sgrt",
+      "content": [
+        {
+          "text": "How surface-guided radiotherapy (SGRT) works.",
+          "bold": true
+        },
+        {
+          "text": " Ceiling-mounted units project a light pattern (a speckle pattern, a structured stripe or a scanning laser) onto the patient and stereoscopic cameras read how the pattern deforms, rebuilding the 3D surface many times a second. Software registers the live surface to a "
+        },
+        {
+          "text": "reference surface",
+          "bold": true
+        },
+        {
+          "text": " inside a "
+        },
+        {
+          "text": "region of interest",
+          "bold": true
+        },
+        {
+          "text": " chosen for the site and reports six offsets: three translations and three rotations. Accuracy is sub-millimetre, feedback is sub-second, and "
+        },
+        {
+          "text": "there is no imaging dose",
+          "bold": true
+        },
+        {
+          "text": ". Larger regions slow the frame rate; flat featureless regions (the back of a supine patient, a flat chest) register less well, which is why one hybrid system adds a thermal camera to give the surface texture, alongside room kV x-rays. A related laser-scanning unit at the CT simulator supplies the breathing signal for 4D CT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ms-ref",
+      "content": [
+        {
+          "text": "Which reference surface?",
+          "bold": true
+        },
+        {
+          "text": " The first one usually comes from the external contour of the planning CT (DICOM). After the first image-guided match, many teams "
+        },
+        {
+          "text": "capture a new reference",
+          "bold": true
+        },
+        {
+          "text": " with the cameras. A captured surface covers more of the body (elbows in an arms-up set-up, for instance), and it zeroes the small offsets between the approved treatment position and the CT surface, so that any change during the fraction stands out and tighter thresholds can be used with fewer false beam holds. The original CT reference stays available. TG-302 sets out when to capture, how to re-baseline, and the daily, monthly and annual QA of the system."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ms-uses",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ms-u1",
+          "text": [
+            {
+              "text": "Initial set-up",
+              "bold": true
+            },
+            {
+              "text": " at any site, guiding therapists in 6 degrees of freedom; some centres have dropped permanent tattoos in favour of surface set-up."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-u2",
+          "text": [
+            {
+              "text": "Intrafraction monitoring",
+              "bold": true
+            },
+            {
+              "text": " with automatic beam hold when the surface leaves a tolerance."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-u3",
+          "text": [
+            {
+              "text": "Breath-hold",
+              "bold": true
+            },
+            {
+              "text": " for left breast, and as a check of hold stability for lung and abdominal SBRT."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-u4",
+          "text": [
+            {
+              "text": "Frameless cranial radiosurgery",
+              "bold": true
+            },
+            {
+              "text": " in open-face masks: the skin is tracked directly rather than markers on the mask, with sub-millimetre performance reported."
+            }
+          ]
+        },
+        {
+          "id": "i-ms-u5",
+          "text": [
+            {
+              "text": "Limits:",
+              "bold": true
+            },
+            {
+              "text": " where the target does not move with the skin (prostate, cervix, pancreas, a lung tumour), surface guidance supports set-up and monitoring but "
+            },
+            {
+              "text": "does not replace internal imaging",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ms-watch",
+      "content": [
+        {
+          "text": "SGRT watches the "
+        },
+        {
+          "text": "patient",
+          "bold": true
+        },
+        {
+          "text": ", not the "
+        },
+        {
+          "text": "tumour",
+          "bold": true
+        },
+        {
+          "text": ". Trust it most where skin and target move together (brain in an open mask, breast and chest wall, limbs) and least where internal organs move on their own."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-sgrt",
+      "questionId": "q-ms-sgrt"
+    },
+    {
+      "type": "text",
+      "id": "b-ms-emerging",
+      "content": [
+        {
+          "text": "Two newer monitors.",
+          "bold": true
+        },
+        {
+          "text": " For "
+        },
+        {
+          "text": "uveal melanoma",
+          "bold": true
+        },
+        {
+          "text": " treated with stereotactic photons in a mask, the eye can still turn: one approach fixes the gaze on a small light and watches the eye with an infrared camera, holding the beam if it moves (the eye treatments themselves are in Uveal melanoma: "
+        },
+        {
+          "text": "COMS",
+          "concept": "ro-coms-trial"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "plaque brachytherapy",
+          "concept": "ro-eye-plaque-brachytherapy"
+        },
+        {
+          "text": ", protons and stereotactic radiation). "
+        },
+        {
+          "text": "Cherenkov imaging",
+          "bold": true
+        },
+        {
+          "text": " uses the faint blue light produced when charged particles move through tissue faster than light travels in that tissue (a light equivalent of a sonic boom). Cameras synchronised with the linac pulses film where the beam actually reaches the skin during treatment, which has revealed errors such as an arm or the contralateral breast in the field and bolus out of place; quantitative surface dosimetry from the light is in development."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ms-img-room",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "d9978f6423ec70d0b3b3b85d789a608a4d05bc41221db825660c0e2d8c65e75a",
+        "width": 675,
+        "height": 540
+      },
+      "alt": "Drawing of a linear accelerator treatment room. A patient lies supine on the treatment couch under the gantry, with a yellow beam labelled MV x-rays aimed at the chest. Two ceiling units labelled optical surface guidance system project red light onto the patient from either side, and a ceiling camera labelled Cherenkov camera receives blue light labelled Cherenkov emission coming from the irradiated skin.",
+      "longDescription": [
+        {
+          "text": "The drawing shows how the monitoring parts sit around the linac. The gantry is in the centre with the beam pointing down at the patient's chest. On the left and right of the ceiling are two surface-guidance units; each shines red light onto the patient and has two cameras that read the reflected pattern, shown by a double-headed arrow between unit and patient. At the right a separate camera points at the patient and receives blue light rising from the skin where the beam enters. The couch carries the patient into the gantry from the right. The point of the picture: surface cameras measure where the patient is, the Cherenkov camera shows where the beam lands, and neither adds radiation dose."
+        }
+      ],
+      "caption": "Two ways to watch a patient without extra dose, in one room: surface-guidance units project light onto the skin and read the surface, while a gated camera records the faint Cherenkov light given off where the beam enters the skin.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Treatment room with optical surface guidance units and a Cherenkov camera (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7210272/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Nat Commun 2020;11:2298, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "india",
+      "id": "b-ms-india",
+      "content": [
+        {
+          "text": "Surface systems are still uncommon outside large Indian centres, so most motion management relies on the linac's own imaging. Two approaches work without extra equipment. For left-sided breast cancer, "
+        },
+        {
+          "text": "voluntary DIBH",
+          "bold": true
+        },
+        {
+          "text": " monitored with the treatment-room camera, a simple external marker or a respiratory belt, verified with portal or cone-beam images in breath-hold, delivers most of the cardiac gain; HeartSpare showed voluntary holds can be as reproducible as device-assisted ones. For thoracic and upper abdominal targets, a 4D CT with an ITV, plus daily cone-beam CT matched on the tumour, is a robust default before compression, gating or tracking are added."
+        }
+      ],
+      "sources": [
+        "IAEA Human Health Reports No. 16 (2019): introduction of IGRT into clinical practice",
+        "Bartlett FR et al. UK HeartSpare, Radiother Oncol 2013"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ms-cherenkov",
+      "questionId": "q-ms-cherenkov"
+    },
+    {
+      "type": "summary",
+      "id": "b-ms-summary",
+      "points": [
+        {
+          "id": "p-ms-1",
+          "text": [
+            {
+              "text": "Breathing motion is largest in lower lobes, liver and kidneys; hysteresis and drift make it worse; TG-76 manages motion over 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-2",
+          "text": [
+            {
+              "text": "4D CT by phase or amplitude (amplitude better for irregular breathing); ITV or mid-position; check on the day with 4D CBCT."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-3",
+          "text": [
+            {
+              "text": "Compression helps lower lobes and liver; little for upper lobes and some move more; re-scan with it on."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-4",
+          "text": [
+            {
+              "text": "Breath-hold: DIBH for breast and many lungs, end-exhale often steadier for the abdomen; never assume hold equals hold."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-5",
+          "text": [
+            {
+              "text": "DIBH with SGRT: free-breathing and DIBH references, window 3 to 5 mm; fix a shallow hold by coaching, not the couch."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-6",
+          "text": [
+            {
+              "text": "Gating: amplitude beats phase for irregular breathing; duty cycle 30 to 50%; margin still covers residual motion, latency and drift."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-7",
+          "text": [
+            {
+              "text": "Tracking: robotic correlation models, MLC or couch tracking, prostate beacons, MR target gating."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-8",
+          "text": [
+            {
+              "text": "SGRT: sub-millimetre, sub-second, no dose; re-capture the reference after IGRT; watches the patient, not the tumour (TG-302)."
+            }
+          ]
+        },
+        {
+          "id": "p-ms-9",
+          "text": [
+            {
+              "text": "New monitors: infrared eye tracking for uveal melanoma; Cherenkov cameras show where the beam meets the skin."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ms-tg76",
+      "stem": [
+        {
+          "text": "A 2 cm left upper lobe tumour abutting the mediastinum moves 4 mm on 4D CT. The patient is planned for SBRT. What does TG-76 suggest about motion management?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Active motion management is required because any motion in SBRT must be controlled"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An ITV on free breathing is reasonable, because the motion is 5 mm or less"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Abdominal compression is the first choice because it works best for upper-lobe tumours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Gating is mandatory for all lung SBRT"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "SBRT does need motion to be measured and accounted for, but TG-76 sets the threshold for active management at more than 5 mm unless clear normal tissue gains are expected."
+            }
+          ],
+          "C": [
+            {
+              "text": "Compression helps lower-lobe and liver targets most; in a published comparison upper-lobe tumours gained under 1 mm on average, and some moved more."
+            }
+          ],
+          "D": [
+            {
+              "text": "No guideline makes gating mandatory; it is one option among several."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "TG-76 recommends active motion management when motion exceeds "
+          },
+          {
+            "text": "5 mm",
+            "bold": true
+          },
+          {
+            "text": " or would spare significant normal tissue. At 4 mm, an upper-lobe tumour fixed near the mediastinum is well handled by an "
+          },
+          {
+            "text": "ITV on free breathing",
+            "bold": true
+          },
+          {
+            "text": " with daily CBCT matched on the tumour."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "TG-76: over 5 mm, manage it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overstates the rule."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Compression helps lower lobes and liver."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not mandatory."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Keall PJ et al. AAPM TG-76. Med Phys 2006;33:3874-3900"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "motion",
+        "lung"
+      ],
+      "teaches": [
+        "b-ms-motion"
+      ]
+    },
+    {
+      "id": "q-ms-comp",
+      "stem": [
+        {
+          "text": "A frail man with a 1.8 cm right upper lobe tumour has 6 mm motion on 4D CT. A second 4D CT with abdominal compression shows 8 mm. He cannot hold his breath for more than 8 seconds. What is the most sensible plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Use compression anyway because it always reduces motion"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Treat without compression with an ITV from the uncompressed 4D CT, matched on the tumour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Ask him to perform deep-inspiration breath-holds of 20 seconds"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Abandon SBRT because motion over 5 mm cannot be treated"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Compression does reduce motion in many lower-lobe and liver cases, but here it increased motion, which is reported in a minority of patients."
+            }
+          ],
+          "C": [
+            {
+              "text": "Breath-hold works only if the patient can hold reproducibly; 8 seconds is too short for most deliveries."
+            }
+          ],
+          "D": [
+            {
+              "text": "Motion over 5 mm is managed, not a contraindication; an ITV is a valid way to manage it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Compression increased the motion, and he cannot hold his breath, so the robust option is an "
+          },
+          {
+            "text": "ITV from the free-breathing 4D CT",
+            "bold": true
+          },
+          {
+            "text": ", daily CBCT matched on the tumour, and a check of the ITV on each image. Upper-lobe tumours gain little from compression, and some move more with it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Compression: lower lobes and liver; check it, do not assume it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not always; here it made motion worse."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "He cannot hold long enough."
+            }
+          ],
+          "D": [
+            {
+              "text": "Motion is manageable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bouilhol G et al. Phys Med 2013"
+          },
+          {
+            "source": "Keall PJ et al. AAPM TG-76. Med Phys 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "motion",
+        "lung",
+        "sbrt"
+      ],
+      "teaches": [
+        "b-ms-comp",
+        "b-ms-comp-workflow"
+      ],
+      "concepts": [
+        "ro-abdominal-compression"
+      ]
+    },
+    {
+      "id": "q-ms-dibh",
+      "stem": [
+        {
+          "text": "During left breast DIBH, the surface system shows the breath-hold sits 4 mm below the DIBH reference vertically, at the edge of the window. The therapist proposes raising the couch 4 mm so that the gate stays open. What is the right response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Agree; the surface then matches and the dose will be as planned"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Decline; coach a deeper, repeatable hold, because raising the couch would hide a shallower breath that brings the heart closer"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Widen the gating window to 10 mm for this fraction"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to free breathing for the rest of the course without replanning"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The surface would match, which looks reassuring, but the internal anatomy of a shallow breath is not the planned anatomy: the heart sits closer to the field."
+            }
+          ],
+          "C": [
+            {
+              "text": "A wider window admits exactly the shallow breaths that raise heart dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "The plan was made in DIBH; delivering it in free breathing changes heart and lung doses unpredictably."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A couch move during the hold would "
+          },
+          {
+            "text": "mask a shallow breath-hold",
+            "bold": true
+          },
+          {
+            "text": ". With less lung inflation, the heart lies nearer the chest wall than in the plan. Coach the breath (visual feedback helps), confirm with imaging if in doubt, and allow couch adjustments only at the free-breathing set-up step, as TG-302 advises institutions to define."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fix the breath, not the couch."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Hides the problem."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lets the problem through."
+            }
+          ],
+          "D": [
+            {
+              "text": "Off-plan delivery."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Al-Hallaq HA et al. AAPM TG-302. Med Phys 2022"
+          },
+          {
+            "source": "Bartlett FR et al. (UK HeartSpare). Radiother Oncol 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast",
+        "dibh",
+        "sgrt"
+      ],
+      "teaches": [
+        "b-ms-dibh"
+      ],
+      "concepts": [
+        "ro-breath-hold"
+      ]
+    },
+    {
+      "id": "q-ms-phase",
+      "stem": [
+        {
+          "text": "A patient with an irregular breathing pattern (variable depth and rhythm) is to have liver SBRT with gating on an external marker. Which choice best limits the risk of the beam opening while the tumour is out of position?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Phase gating at 30 to 70% of the cycle"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Amplitude gating near end-exhale with coaching, and kV checks of implanted markers during gated delivery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Gating without any internal check, because the external marker moves with the liver"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Widening the gate to raise the duty cycle"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Phase gating works for regular breathers, but it opens at a set time in each cycle whatever the depth, so an irregular deep or shallow breath can put the tumour outside the planned window while the beam is on."
+            }
+          ],
+          "C": [
+            {
+              "text": "The marker and the liver are linked, but the link drifts (baseline drift, hysteresis); an internal check is needed before trusting small margins."
+            }
+          ],
+          "D": [
+            {
+              "text": "A wider gate shortens treatment but lets through more residual motion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Amplitude gating",
+            "bold": true
+          },
+          {
+            "text": " opens on displacement, not timing, so it copes better with irregular breathing; end-exhale is the most stable part of the cycle. Coaching makes the pattern steadier, and "
+          },
+          {
+            "text": "triggered kV images of implanted markers",
+            "bold": true
+          },
+          {
+            "text": " confirm that the target is where the gate assumes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Irregular breather: amplitude, not phase."
+            }
+          ],
+          [
+            {
+              "text": "Check inside, not just outside."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Vulnerable to irregular breaths."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Surrogate drift unchecked."
+            }
+          ],
+          "D": [
+            {
+              "text": "More residual motion."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Keall PJ et al. AAPM TG-76. Med Phys 2006"
+          },
+          {
+            "source": "Brandner ED et al. Med Phys 2017;44:2595-2612"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "motion",
+        "gating"
+      ],
+      "teaches": [
+        "b-ms-gating"
+      ],
+      "concepts": [
+        "ro-respiratory-gating"
+      ]
+    },
+    {
+      "id": "q-ms-em",
+      "stem": [
+        {
+          "text": "A prostate SBRT programme considers continuous electromagnetic beacon tracking. What is its main advantage over a single cone-beam CT before each fraction?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It shows the seminal vesicles and rectum in 3D"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It detects prostate drift during the fraction in real time, without imaging dose, so the beam can be held and the patient corrected"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It removes the need for any PTV margin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It works equally well for lung tumours"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Beacons report their own position only; they do not image soft tissue."
+            }
+          ],
+          "C": [
+            {
+              "text": "Margins still cover delineation, rotation and deformation that beacons do not capture."
+            }
+          ],
+          "D": [
+            {
+              "text": "Beacon systems have mostly been used for the prostate; lung use is limited."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A cone-beam CT is a snapshot before the beam. The prostate can drift during treatment with rectal gas and bladder filling; in one electromagnetic-tracking series it moved more than 3 mm for at least 30 seconds in about 40% of fractions. "
+          },
+          {
+            "text": "Beacons report position continuously without dose",
+            "bold": true
+          },
+          {
+            "text": ", so a drift can be caught and corrected during the fraction."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CBCT: snapshot. Beacons: a film of the fraction."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No soft-tissue image."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Margins still needed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mostly prostate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Langen KM et al. IJROBP 2008;71:1084-1090"
+          },
+          {
+            "source": "Willoughby T et al. AAPM TG-147. Med Phys 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate",
+        "tracking"
+      ],
+      "teaches": [
+        "b-ms-track"
+      ]
+    },
+    {
+      "id": "q-ms-sgrt",
+      "stem": [
+        {
+          "text": "A centre installs surface guidance and proposes stopping daily cone-beam CT for prostate radiotherapy, relying on the surface system for set-up and monitoring. What is the main objection?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Surface systems deliver too much imaging dose for daily use"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The prostate moves relative to the skin and bones with rectal and bladder filling, so a surface match does not locate it"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Surface systems cannot detect rotations"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Surface systems only work in the CT simulator"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The opposite: surface systems use visible or near-visible light and give no ionising dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "They report all six degrees of freedom, including rotations."
+            }
+          ],
+          "D": [
+            {
+              "text": "They are used both at simulation (for breathing signals) and in the treatment room."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Surface guidance is excellent for set-up and for spotting patient movement, but the skin is a "
+          },
+          {
+            "text": "surrogate",
+            "bold": true
+          },
+          {
+            "text": ". The prostate shifts independently of the skin with rectal gas and bladder filling, so internal imaging (cone-beam CT, markers or beacons) is still needed to place it. TG-302 makes the same point for any site where the surface does not correlate with the target."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Skin match is not a prostate match."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No dose from light."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Six degrees of freedom."
+            }
+          ],
+          "D": [
+            {
+              "text": "Used in the room."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Al-Hallaq HA et al. AAPM TG-302. Med Phys 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sgrt",
+        "prostate"
+      ],
+      "teaches": [
+        "b-ms-uses"
+      ]
+    },
+    {
+      "id": "q-ms-cherenkov",
+      "stem": [
+        {
+          "text": "During left breast radiotherapy, a Cherenkov camera shows light on the medial right breast during the medial tangent. What has it detected?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A higher-than-planned dose inside the left breast"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiation reaching skin that should be outside the field, such as the contralateral breast, which needs the set-up checked"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Normal scatter that every patient shows"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fluorescence from the thermoplastic mask"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Cherenkov light shows where charged particles move through tissue, mostly at the surface; it does not show dose deep inside the left breast."
+            }
+          ],
+          "C": [
+            {
+              "text": "Some low-level light is expected near the field edge, but a clear image on the contralateral breast means beam is reaching it."
+            }
+          ],
+          "D": [
+            {
+              "text": "No mask is used for breast; Cherenkov light comes from tissue the beam passes through."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cherenkov light is emitted where the beam deposits energy in tissue, so a camera "
+          },
+          {
+            "text": "shows where the beam meets the skin",
+            "bold": true
+          },
+          {
+            "text": " in real time. Light on the contralateral breast means it is inside the beam path: check arm, breast and set-up before the next field. Clinical Cherenkov imaging has caught exactly this kind of error."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cherenkov: see where the beam lands."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a deep dose map."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not expected on the other breast."
+            }
+          ],
+          "D": [
+            {
+              "text": "No mask here."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Jarvis LA et al. IJROBP 2021;109:1627-1637"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "monitoring"
+      ],
+      "teaches": [
+        "b-ms-emerging"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ms-tg76",
+      "front": [
+        {
+          "text": "TG-76 threshold for active respiratory motion management?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Motion over 5 mm in any direction, or when management would spare significant normal tissue."
+        }
+      ],
+      "sourceBlockId": "b-ms-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-hyst",
+      "front": [
+        {
+          "text": "Hysteresis and baseline drift: what is each?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hysteresis: a different path on inhalation and exhalation. Baseline drift: the resting position creeping during a session."
+        }
+      ],
+      "sourceBlockId": "b-ms-motion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-bins",
+      "front": [
+        {
+          "text": "Phase versus amplitude sorting in 4D CT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Phase: time within the cycle. Amplitude: displacement of the signal; copes better with irregular breathing."
+        }
+      ],
+      "sourceBlockId": "b-ms-4dct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-midp",
+      "front": [
+        {
+          "text": "ITV versus mid-position planning?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ITV encloses every position (robust, larger). Mid-position plans on the time-weighted mean with breathing in the margin as a random error (smaller for moderate motion)."
+        }
+      ],
+      "sourceBlockId": "b-ms-4dct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-comp",
+      "front": [
+        {
+          "text": "Abdominal compression: where does it help and what is the catch?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Helps lower-lobe and liver targets most; upper lobes gain little and some patients move more. Re-scan with the device on."
+        }
+      ],
+      "sourceBlockId": "b-ms-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-exhale",
+      "front": [
+        {
+          "text": "Why consider end-exhale rather than deep-inspiration breath-hold for upper abdominal SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "End-exhale holds often reproduce internal organ position better, with less drift."
+        }
+      ],
+      "sourceBlockId": "b-ms-bh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-3bh",
+      "front": [
+        {
+          "text": "Two safeguards for breath-hold SBRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Three breath-hold CTs at simulation to see the spread (and build an ITV); each CBCT acquired over two or three separate holds."
+        }
+      ],
+      "sourceBlockId": "b-ms-bh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-dibh",
+      "front": [
+        {
+          "text": "DIBH with surface guidance: the two reference surfaces and the usual window?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Free-breathing (for set-up) and DIBH (for the hold); window typically 3 to 5 mm."
+        }
+      ],
+      "sourceBlockId": "b-ms-dibh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-couch",
+      "front": [
+        {
+          "text": "Why not raise the couch to match a shallow breath-hold?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It hides a shallow breath; the heart lies closer to the chest wall than planned."
+        }
+      ],
+      "sourceBlockId": "b-ms-couch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-gatephase",
+      "front": [
+        {
+          "text": "Amplitude versus phase gating with irregular breathing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Amplitude gating copes better: it opens on displacement, not on a fixed point in time."
+        }
+      ],
+      "sourceBlockId": "b-ms-gating",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-gatemargin",
+      "front": [
+        {
+          "text": "Three things a gated margin must still cover?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Residual motion in the window, latency, and drift between surrogate and target (plus set-up and delineation)."
+        }
+      ],
+      "sourceBlockId": "b-ms-gating",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-prostate",
+      "front": [
+        {
+          "text": "How often does the prostate drift more than 3 mm for 30 s or longer during a fraction (beacon data)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "In about 40% of fractions; more than 5 mm in about 15% (Langen 2008)."
+        }
+      ],
+      "sourceBlockId": "b-ms-track",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-sgrt",
+      "front": [
+        {
+          "text": "What does an SGRT system report, and at what cost in dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Six offsets (three translations, three rotations) of the live surface against a reference, in a region of interest; no ionising dose."
+        }
+      ],
+      "sourceBlockId": "b-ms-sgrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-ref",
+      "front": [
+        {
+          "text": "Why capture a new reference surface after the image-guided match?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It zeroes residual offsets from the CT surface, so motion during the fraction stands out and tighter thresholds give fewer false beam holds."
+        }
+      ],
+      "sourceBlockId": "b-ms-ref",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-limit",
+      "front": [
+        {
+          "text": "When can SGRT not replace internal imaging?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When the target moves independently of the skin: prostate, cervix, pancreas, lung tumour."
+        }
+      ],
+      "sourceBlockId": "b-ms-uses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ms-cherenkov",
+      "front": [
+        {
+          "text": "What is Cherenkov light and what can a Cherenkov camera show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Light from charged particles moving faster than light in tissue; shows where the beam reaches the skin in real time (e.g. contralateral breast in the field)."
+        }
+      ],
+      "sourceBlockId": "b-ms-emerging",
+      "kind": "manual"
+    }
+  ]
+}

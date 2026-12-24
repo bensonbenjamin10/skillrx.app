@@ -1,0 +1,2389 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "immob-setup-margins-igrt",
+    "title": "Set-up error, PTV margins and image guidance: systematic and random error, the van Herk recipe, IGRT modalities and correction protocols",
+    "book": "perez-brady-8e",
+    "chapter": 7,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Offline set-up correction",
+      "Van Herk margin formula",
+      "Systematic and random set-up error",
+      "Image-guided radiotherapy",
+      "IGRT correction protocols",
+      "No action level protocol",
+      "Cone-beam CT matching"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 706,
+      "to": 765
+    },
+    "guidelines": [
+      "ICRU Report 50 (1993), 62 (1999) and 83 (2010): volumes and margins",
+      "van Herk M et al. PTV margin recipe (IJROBP 2000;47:1121-1135)",
+      "RCR, SCoR and IPEM: On target 2, updated guidance for IGRT (2021)",
+      "AAPM TG-142: QA of medical accelerators (Klein, Med Phys 2009)",
+      "AAPM TG-179: QA for CT-based IGRT (Bissonnette, Med Phys 2012)",
+      "AAPM TG-75 and TG-180: imaging dose in IGRT (2007, 2018)",
+      "IAEA Human Health Reports No. 16: introduction of IGRT into clinical practice (2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-sm-classify",
+    "q-sm-nal"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-image-guided-radiotherapy",
+      "name": "Image guidance (IGRT) and cone-beam CT",
+      "definition": [
+        {
+          "text": "Imaging the patient in the treatment room and shifting before the beam. Daily online correction removes most set-up error; matching error, later motion, deformation and delineation error remain."
+        }
+      ],
+      "block": "b-sm-online"
+    },
+    {
+      "slug": "ro-set-up-error",
+      "name": "Set-up error: systematic and random",
+      "definition": [
+        {
+          "text": "Difference between planned and actual position. A systematic error repeats every fraction and shifts the dose off the target; a random error varies from day to day and only blurs it."
+        }
+      ],
+      "block": "b-sm-kinds"
+    },
+    {
+      "slug": "ro-van-herk-margin",
+      "name": "Van Herk margin recipe",
+      "definition": [
+        {
+          "text": "PTV margin = 2.5 x systematic error + 0.7 x random error (standard deviations). Promises 90% of patients a minimum CTV dose of at least 95% of the prescription."
+        }
+      ],
+      "block": "b-sm-vanherk"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sm-err",
+      "level": 1,
+      "text": "Volumes, and the two kinds of error that margins must cover",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sm-volumes",
+      "content": [
+        {
+          "text": "The volumes themselves (GTV, CTV, "
+        },
+        {
+          "text": "ITV",
+          "concept": "ro-internal-target-volume"
+        },
+        {
+          "text": ", PTV, "
+        },
+        {
+          "text": "PRV",
+          "concept": "ro-planning-risk-volume"
+        },
+        {
+          "text": " and the remaining volume at risk of ICRU 50, 62 and 83) are taught in ICRU volumes, margins and dose reporting: GTV to PTV, ICRU 83 and plan evaluation. This note starts where that one stops: "
+        },
+        {
+          "text": "where the errors come from, how a department measures them, what image guidance removes, and how the margin follows.",
+          "bold": true
+        },
+        {
+          "text": " Keep one distinction in mind throughout: the "
+        },
+        {
+          "text": "internal margin",
+          "bold": true
+        },
+        {
+          "text": " (CTV to ITV) is for the target moving or changing inside the patient; the "
+        },
+        {
+          "text": "set-up margin",
+          "bold": true
+        },
+        {
+          "text": " (to PTV) is for the patient and machine not being where the plan assumes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sm-kinds",
+      "content": [
+        {
+          "text": "Geometric errors come in two kinds that behave differently. A "
+        },
+        {
+          "text": "systematic error",
+          "bold": true
+        },
+        {
+          "text": " is the same, or nearly so, in every fraction of one patient's course. Most arise during "
+        },
+        {
+          "text": "treatment preparation",
+          "bold": true
+        },
+        {
+          "text": ": the contour drawn on the CT, the organ caught in an unusual state on the planning scan (a distended rectum, a full stomach), a mask that shrank, a laser offset, a wrongly entered isocentre. A "
+        },
+        {
+          "text": "random error",
+          "bold": true
+        },
+        {
+          "text": " differs from fraction to fraction: how the patient lies today, today's bladder, a small movement during the beam. The difference matters because a systematic error "
+        },
+        {
+          "text": "shifts",
+          "bold": true
+        },
+        {
+          "text": " the whole cumulative dose distribution away from the CTV, whereas random errors "
+        },
+        {
+          "text": "blur",
+          "bold": true
+        },
+        {
+          "text": " it, smoothing the edge but leaving the high-dose region roughly centred."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sm-calc",
+      "content": [
+        {
+          "text": "Measuring them from your own images.",
+          "bold": true
+        },
+        {
+          "text": " The definitions are taught in ICRU volumes, margins and dose reporting; in one line: each patient's mean daily shift is that patient's systematic error and its standard deviation the random error. Across the group, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": " is the mean of the patient means, "
+        },
+        {
+          "text": "Σ",
+          "bold": true
+        },
+        {
+          "text": " the standard deviation of the means and "
+        },
+        {
+          "text": "σ",
+          "bold": true
+        },
+        {
+          "text": " the root mean square of the patient standard deviations; independent sources add in quadrature. The lesson below does this once on a small shift log, which that note does not."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sm-shift",
+      "content": [
+        {
+          "text": "Systematic errors shift; random errors blur.",
+          "bold": true
+        },
+        {
+          "text": " In the usual margin recipe each millimetre of Σ costs about three to four times as much margin as a millimetre of σ, so the cheapest way to shrink a PTV is to remove systematic error: better delineation, a good planning scan, and image guidance that corrects the mean."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sm-sources",
+      "caption": "Common sources sorted by kind (our examples)",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Usually systematic",
+        "Usually random"
+      ],
+      "rows": [
+        {
+          "id": "r-ss-delin",
+          "cells": [
+            [
+              {
+                "text": "Delineation"
+              }
+            ],
+            [
+              {
+                "text": "Yes: the contour is drawn once and used for every fraction"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss-ct",
+          "cells": [
+            [
+              {
+                "text": "Planning CT snapshot"
+              }
+            ],
+            [
+              {
+                "text": "Yes: an organ captured in an atypical state"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss-setup",
+          "cells": [
+            [
+              {
+                "text": "Daily set-up"
+              }
+            ],
+            [
+              {
+                "text": "Partly: a device or laser offset repeats"
+              }
+            ],
+            [
+              {
+                "text": "Mostly: day-to-day variation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss-organ",
+          "cells": [
+            [
+              {
+                "text": "Organ filling and motion"
+              }
+            ],
+            [
+              {
+                "text": "Partly: a habitual change from the planning state"
+              }
+            ],
+            [
+              {
+                "text": "Yes: day-to-day filling, peristalsis, breathing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss-machine",
+          "cells": [
+            [
+              {
+                "text": "Machine and imaging calibration"
+              }
+            ],
+            [
+              {
+                "text": "Yes: an isocentre or imaging offset"
+              }
+            ],
+            [
+              {
+                "text": "Small"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-classify",
+      "questionId": "q-sm-classify"
+    },
+    {
+      "type": "heading",
+      "id": "h-sm-recipe",
+      "level": 1,
+      "text": "Margin recipes: van Herk and the alternatives",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-sm-vanherk",
+      "content": [
+        {
+          "text": "Where the van Herk terms come from.",
+          "bold": true
+        },
+        {
+          "text": " The recipe, "
+        },
+        {
+          "text": "2.5 Σ + 0.7 σ",
+          "bold": true
+        },
+        {
+          "text": ", promises that "
+        },
+        {
+          "text": "90% of patients will receive a minimum cumulative CTV dose of at least 95% of the prescription",
+          "bold": true
+        },
+        {
+          "text": " (the formula beside Stroom's variant and McKenzie's PRV recipe, and a worked prostate margin, are in ICRU volumes, margins and dose reporting). The two terms come from different reasoning. The 2.5 Σ term asks how far the CTV must be allowed to shift, in three dimensions, to keep 90% of patients' systematic displacements inside the margin. The 0.7 σ term asks how much the 95% isodose surface moves inwards when random errors blur a beam edge that already has a "
+        },
+        {
+          "text": "penumbra",
+          "concept": "ro-penumbra"
+        },
+        {
+          "text": "; for a penumbra width typical of megavoltage beams in tissue it works out close to 0.7 σ (the exact form is 1.64 × (√(σ² + σp²) − σp), where σp describes the penumbra). The recipe assumes many fractions, roughly normal errors and a CTV that keeps its shape."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sm-recipes",
+      "caption": "The van Herk recipe against two other ways of handling error (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Recipe",
+        "Formula",
+        "Promise or use"
+      ],
+      "rows": [
+        {
+          "id": "r-mr-vh",
+          "cells": [
+            [
+              {
+                "text": "van Herk 2000"
+              }
+            ],
+            [
+              {
+                "text": "2.5 Σ + 0.7 σ"
+              }
+            ],
+            [
+              {
+                "text": "90% of patients get a CTV minimum dose of at least 95% of prescription"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mr-linear",
+          "cells": [
+            [
+              {
+                "text": "Linear addition"
+              }
+            ],
+            [
+              {
+                "text": "Sum of the largest errors"
+              }
+            ],
+            [
+              {
+                "text": "Not a recipe: treats every worst case as happening together and gives margins that are too large"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mr-resp",
+          "cells": [
+            [
+              {
+                "text": "Breathing as a random error"
+              }
+            ],
+            [
+              {
+                "text": "Add the breathing standard deviation to σ (a regular sine-like motion with peak-to-peak amplitude A has an SD of about 0.35 A)"
+              }
+            ],
+            [
+              {
+                "text": "Basis of mid-ventilation or mid-position planning, which needs a smaller margin than a full ITV for moderate motion"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sm-borrowed",
+      "title": "Where people go wrong: margins borrowed from someone else's paper",
+      "content": [
+        {
+          "text": "A margin is only as good as the Σ and σ behind it. Copying a 5 mm margin from a trial without matching its immobilisation, imaging frequency, matching surrogate and staff experience is a guess. Two other habits mislead: "
+        },
+        {
+          "text": "leaving out delineation and planning-scan errors",
+          "bold": true
+        },
+        {
+          "text": " (they are systematic and survive any image guidance), and applying a many-fraction recipe to "
+        },
+        {
+          "text": "one to five fractions",
+          "bold": true
+        },
+        {
+          "text": ", where random errors no longer average out and behave more like systematic ones. Measure your own errors for each site and technique, and re-measure when equipment or protocol changes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-vanherk",
+      "questionId": "q-sm-vanherk"
+    },
+    {
+      "type": "text",
+      "id": "b-sm-promise",
+      "content": [
+        {
+          "text": "Read the promise, not just the formula.",
+          "bold": true
+        },
+        {
+          "text": " Each recipe answers a stated question (what fraction of patients, what fraction of the CTV, what dose level). A department that wants every patient covered at 95% would need an even bigger margin; one that accepts a looser goal can use a smaller one. Where the PTV overlaps a PRV, the overlap is a "
+        },
+        {
+          "text": "clinical decision",
+          "bold": true
+        },
+        {
+          "text": " recorded in the plan (which one wins, and at what dose), not something the planner resolves silently. Rotations are handled separately: a recipe built on translations assumes rotations were corrected or are small, and the effect of a rotation grows with distance from the isocentre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-promise",
+      "questionId": "q-sm-promise"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sm-lesson",
+      "title": "From daily shifts to Σ, σ and a margin",
+      "minutes": 6,
+      "reason": "Residents quote 2.5 Σ + 0.7 σ but rarely know how Σ and σ come out of a shift log; doing it once on a small table, then seeing what an offline protocol does to Σ, makes the recipe usable.",
+      "intro": "Turn four patients' lateral shifts into M, Σ and σ, apply the recipe, then see what the NAL protocol buys.",
+      "case": [
+        {
+          "text": "A teaching extract from a head and neck audit (a real audit uses 20 to 30 patients). Lateral cone-beam CT shifts in mm over four fractions: patient 1: 2, 3, 1, 2. Patient 2: −1, 0, −2, −1. Patient 3: 4, 2, 3, 3. Patient 4: 0, −2, 1, −3."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-sm-means",
+          "prompt": "What are the four patient means, and the group mean M?",
+          "hint": "Average each patient's four shifts, then average the four means.",
+          "why": [
+            {
+              "text": "Means: 2.0, −1.0, 3.0 and −1.0 mm. M = (2 − 1 + 3 − 1) ÷ 4 = "
+            },
+            {
+              "text": "0.75 mm",
+              "bold": true
+            },
+            {
+              "text": ": a small bias for the whole group, worth checking against lasers and imaging isocentre."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sm-m075",
+              "text": "Means 2, −1, 3, −1 mm; M 0.75 mm",
+              "right": true
+            },
+            {
+              "id": "op-sm-m175",
+              "text": "Means 2, 1, 3, 1.5 mm; M 1.9 mm",
+              "why": "This drops the minus signs; direction matters for a mean."
+            },
+            {
+              "id": "op-sm-m0",
+              "text": "M is zero by definition",
+              "why": "M is zero only when the process has no group-wide bias; here it does not quite vanish."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sm-bigsigma",
+          "prompt": "What is Σ, the population systematic error?",
+          "hint": "Take the standard deviation of the four patient means (2, −1, 3, −1).",
+          "why": [
+            {
+              "text": "Deviations from 0.75: 1.25, −1.75, 2.25, −1.75. Squares sum to 12.75; divided by 3 gives 4.25; the square root is "
+            },
+            {
+              "text": "about 2.1 mm",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sm-s21",
+              "text": "About 2.1 mm",
+              "right": true
+            },
+            {
+              "id": "op-sm-s075",
+              "text": "0.75 mm",
+              "why": "That is M, the group mean, not the spread of the patient means."
+            },
+            {
+              "id": "op-sm-s12",
+              "text": "About 1.2 mm",
+              "why": "That is close to σ, the daily scatter within patients."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sm-smallsigma",
+          "prompt": "Each patient's own standard deviation is about 0.8, 0.8, 0.8 and 1.8 mm. What is σ?",
+          "hint": "Root mean square: square each, average, take the root.",
+          "why": [
+            {
+              "text": "(0.67 + 0.67 + 0.67 + 3.33) ÷ 4 = 1.33; √1.33 ≈ "
+            },
+            {
+              "text": "1.15 mm",
+              "bold": true
+            },
+            {
+              "text": ". A plain average (about 1.07 mm) slightly understates it."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sm-r115",
+              "text": "About 1.15 mm",
+              "right": true
+            },
+            {
+              "id": "op-sm-r18",
+              "text": "1.8 mm, the largest",
+              "why": "σ describes the whole group, not its worst patient."
+            },
+            {
+              "id": "op-sm-r21",
+              "text": "About 2.1 mm",
+              "why": "That is Σ; within-patient scatter here is much smaller than between-patient spread."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-sm-nal",
+          "prompt": "Set-up margin by van Herk? And if the team now uses the NAL protocol (correct each patient by the mean of fractions 1 to 3), what happens to Σ?",
+          "adds": [
+            {
+              "text": "Margin = 2.5 Σ + 0.7 σ. After NAL with N fractions, the residual systematic error is roughly σ ÷ √N."
+            }
+          ],
+          "why": [
+            {
+              "text": "Now: 2.5 × 2.06 + 0.7 × 1.15 ≈ 5.2 + 0.8 = "
+            },
+            {
+              "text": "about 6 mm",
+              "bold": true
+            },
+            {
+              "text": ". After NAL with 3 fractions: residual Σ ≈ 1.15 ÷ √3 ≈ 0.7 mm, so the set-up part falls to 2.5 × 0.7 + 0.8 ≈ "
+            },
+            {
+              "text": "about 2.5 mm",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Most of this group's error was "
+            },
+            {
+              "text": "between patients (Σ)",
+              "bold": true
+            },
+            {
+              "text": ", not day to day, which is exactly what an offline protocol fixes. Delineation error and intrafraction motion still have to be added before the PTV margin is final, and weekly images (eNAL) protect against trends."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "For each patient take the mean and standard deviation of the daily shifts. Here the means are 2, −1, 3 and −1 mm, so the group mean M is 0.75 mm. Σ is the standard deviation of the patient means: about 2.1 mm. σ is the root mean square of the patient standard deviations (about 0.8, 0.8, 0.8 and 1.8 mm): about 1.15 mm. The van Herk set-up margin is 2.5 × 2.1 + 0.7 × 1.15, about 6 mm. With a no action level protocol correcting each patient by the mean of the first 3 fractions, the residual Σ falls to about σ ÷ √3 ≈ 0.7 mm, and the set-up margin to about 2.5 mm, before delineation and intrafraction components are added."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sm-igrt",
+      "level": 1,
+      "text": "Image guidance: what each method sees",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-sm-modalities",
+      "caption": "In-room image guidance compared (our summary; SBRT-specific use is in the SBRT physics note)",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What it shows",
+        "Imaging dose",
+        "Watch out for"
+      ],
+      "rows": [
+        {
+          "id": "r-im-epid",
+          "cells": [
+            [
+              {
+                "text": "MV portal imaging (EPID)"
+              }
+            ],
+            [
+              {
+                "text": "2D bone and air edges with the treatment beam"
+              }
+            ],
+            [
+              {
+                "text": "Highest per image"
+              }
+            ],
+            [
+              {
+                "text": "Poor contrast; mostly superseded except for field-shape checks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-kv",
+          "cells": [
+            [
+              {
+                "text": "Orthogonal kV planar images"
+              }
+            ],
+            [
+              {
+                "text": "2D bone and implanted markers"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "No soft tissue; good for marker matching"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-stereo",
+          "cells": [
+            [
+              {
+                "text": "Room-mounted stereoscopic kV"
+              }
+            ],
+            [
+              {
+                "text": "Oblique pairs of bone or markers, repeatable during treatment"
+              }
+            ],
+            [
+              {
+                "text": "Low per pair"
+              }
+            ],
+            [
+              {
+                "text": "No 3D soft tissue"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-cbct",
+          "cells": [
+            [
+              {
+                "text": "kV cone-beam CT"
+              }
+            ],
+            [
+              {
+                "text": "3D soft tissue, bone, lung tumour"
+              }
+            ],
+            [
+              {
+                "text": "Moderate; adds up over a long course"
+              }
+            ],
+            [
+              {
+                "text": "Scatter, motion blur, limited field of view; poor liver contrast"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-mvct",
+          "cells": [
+            [
+              {
+                "text": "MV fan-beam CT or MV cone-beam CT"
+              }
+            ],
+            [
+              {
+                "text": "3D anatomy with the treatment beam"
+              }
+            ],
+            [
+              {
+                "text": "Higher than kV"
+              }
+            ],
+            [
+              {
+                "text": "Less soft-tissue contrast but "
+              },
+              {
+                "text": "few metal artefacts",
+                "bold": true
+              },
+              {
+                "text": " (hip prostheses, dental work)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-us",
+          "cells": [
+            [
+              {
+                "text": "Ultrasound"
+              }
+            ],
+            [
+              {
+                "text": "Prostate, bladder, some breast and abdominal targets"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Probe pressure moves the prostate; operator dependent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-em",
+          "cells": [
+            [
+              {
+                "text": "Electromagnetic transponders"
+              }
+            ],
+            [
+              {
+                "text": "Continuous position of implanted beacons"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Only the beacons; MRI artefacts; few sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-sgrt",
+          "cells": [
+            [
+              {
+                "text": "Surface guidance",
+                "concept": "ro-surface-guidance"
+              }
+            ],
+            [
+              {
+                "text": "The skin surface, continuously"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "The surface is a surrogate for internal anatomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-im-mr",
+          "cells": [
+            [
+              {
+                "text": "MR-guided linac"
+              }
+            ],
+            [
+              {
+                "text": "Soft tissue daily and on cine MRI during the beam"
+              }
+            ],
+            [
+              {
+                "text": "None from imaging"
+              }
+            ],
+            [
+              {
+                "text": "Long sessions, cost, few machines"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sm-surrogate",
+      "content": [
+        {
+          "text": "Choose the match structure before choosing the machine.",
+          "bold": true
+        },
+        {
+          "text": " Every method aligns something: bone, markers, soft tissue or skin. That is only as good as its link to the CTV. Bone works for brain and much of head and neck (match the region nearest the high-dose target, and watch the neck flex independently of the skull). The prostate moves relative to bone with rectal and bladder filling, so match on "
+        },
+        {
+          "text": "implanted gold markers",
+          "bold": true
+        },
+        {
+          "text": " or on the gland itself; markers settle after a week or so, rarely migrate, and do not show the seminal vesicles, which deform independently. Cervix and bladder change shape daily, so soft-tissue matching with a drinking protocol, and plan-of-the-day or online adaptive approaches where available. Lung tumours move relative to the spine: match on the tumour. Write the "
+        },
+        {
+          "text": "surrogate, the tolerance and who approves",
+          "bold": true
+        },
+        {
+          "text": " into each site protocol."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-metal",
+      "questionId": "q-sm-metal"
+    },
+    {
+      "type": "text",
+      "id": "b-sm-qa",
+      "content": [
+        {
+          "text": "The imaging chain needs its own QA.",
+          "bold": true
+        },
+        {
+          "text": " AAPM "
+        },
+        {
+          "text": "TG-142",
+          "concept": "ro-tg-142"
+        },
+        {
+          "text": " checks daily that the imaging and treatment isocentres coincide, to within "
+        },
+        {
+          "text": "2 mm",
+          "bold": true
+        },
+        {
+          "text": " for conventional work and "
+        },
+        {
+          "text": "1 mm",
+          "bold": true
+        },
+        {
+          "text": " for SRS and SBRT, plus monthly and annual image quality, scaling and couch-shift accuracy; TG-179 adds the specifics for CT-based IGRT. An imaging isocentre that is off by 2 mm corrects every patient by 2 mm in the wrong direction: a systematic error for everyone. The QA programme itself is in QA programmes in radiotherapy: TG-142 machine QA, "
+        },
+        {
+          "text": "TG-100",
+          "concept": "ro-tg-100-fmea"
+        },
+        {
+          "text": " FMEA, chart checks, peer review and AERB rules."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sm-dose",
+      "content": [
+        {
+          "text": "Imaging dose is real but rarely the deciding factor.",
+          "bold": true
+        },
+        {
+          "text": " AAPM TG-75 described doses from portal, kV planar and cone-beam imaging, and TG-180 advised that when imaging dose is expected to be more than about 5% of the prescribed dose it should be accounted for, ideally in the plan. kV images give less dose than MV images; daily cone-beam CT over a long course adds up, and matters most in "
+        },
+        {
+          "text": "children",
+          "bold": true
+        },
+        {
+          "text": " and in wide fields. Keep the protocol justified (lowest dose setting that still shows the match structure, limited scan length) but do not trade away the accuracy that lets you use small margins."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-iso",
+      "questionId": "q-sm-iso"
+    },
+    {
+      "type": "heading",
+      "id": "h-sm-protocol",
+      "level": 1,
+      "text": "Correction protocols: online, offline and adaptive",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sm-online",
+      "content": [
+        {
+          "text": "Online correction",
+          "bold": true
+        },
+        {
+          "text": " images before every fraction and shifts before the beam. It removes most of the set-up error present at that moment, both systematic and random, and leaves the residual: matching uncertainty, motion after the image, deformation and delineation. "
+        },
+        {
+          "text": "Offline protocols",
+          "bold": true
+        },
+        {
+          "text": " image some fractions and correct only the "
+        },
+        {
+          "text": "mean",
+          "bold": true
+        },
+        {
+          "text": ", so they reduce "
+        },
+        {
+          "text": "Σ",
+          "bold": true
+        },
+        {
+          "text": " but not σ. The shrinking action level (SAL, Bel 1993) corrects when the running mean exceeds a threshold that shrinks as more fractions are measured (α/√N). The "
+        },
+        {
+          "text": "no action level",
+          "bold": true
+        },
+        {
+          "text": " protocol (NAL, de Boer and Heijmen 2001) images the first few fractions (often three), and always corrects by their mean, however small; the systematic error left afterwards is roughly σ ÷ √N for N imaged fractions. The "
+        },
+        {
+          "text": "extended NAL",
+          "bold": true
+        },
+        {
+          "text": " (eNAL, 2007) adds weekly images to catch trends."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sm-algo",
+      "title": "Choosing a correction protocol (our decision guide)",
+      "nodes": [
+        {
+          "id": "n-sm-1",
+          "text": "Is the course stereotactic or hypofractionated with margins of a few millimetres?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Daily online volumetric imaging with translation and rotation correction, and intrafraction checks (repeat imaging or monitoring)"
+            },
+            {
+              "label": "No",
+              "to": "n-sm-2"
+            }
+          ]
+        },
+        {
+          "id": "n-sm-2",
+          "text": "Does the target move relative to bone (prostate, cervix, bladder, lung, upper abdomen)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Daily online soft-tissue or marker matching; consider plan-of-the-day or online adaptation where shape changes"
+            },
+            {
+              "label": "No",
+              "to": "n-sm-3"
+            }
+          ]
+        },
+        {
+          "id": "n-sm-3",
+          "text": "Bone is a good surrogate (brain, much of head and neck, extremity). Can daily volumetric imaging be resourced?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Daily online matching with a stated action threshold; weekly review of trends"
+            },
+            {
+              "label": "No",
+              "outcome": "Offline protocol (NAL or eNAL) with a margin derived from your own residual Σ and σ; online imaging on any day the set-up looks wrong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sm-trend",
+      "title": "Where people go wrong: the error that changes during the course",
+      "content": [
+        {
+          "text": "Offline protocols assume the systematic error is fixed. During head and neck chemoradiation it is not: weight loss and nodal shrinkage change the contour, the mask loosens and the match drifts week by week. A NAL correction from fractions 1 to 3 is stale by week 4. Watch for trends with weekly or daily images, check mask fit, and set "
+        },
+        {
+          "text": "replanning triggers",
+          "bold": true
+        },
+        {
+          "text": " (visible loss of fit, contour change, repeated large shifts) rather than tightening the mask."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-nal",
+      "questionId": "q-sm-nal"
+    },
+    {
+      "type": "text",
+      "id": "b-sm-action",
+      "content": [
+        {
+          "text": "Action levels and rotations.",
+          "bold": true
+        },
+        {
+          "text": " A protocol states what is corrected (translations only, or rotations too), the threshold below which no shift is applied, and what happens above an outer limit (for example, set the patient up again rather than move the couch a long way). Small rotations can be absorbed by a 6-degree-of-freedom couch; large ones mean the patient is lying differently and should be repositioned. A shift beyond the outer limit is also a question: is the planning scan unrepresentative, has the anatomy changed, has the wrong reference been loaded? Record every shift; your own record is next year's Σ and σ. The UK "
+        },
+        {
+          "text": "On target 2",
+          "bold": true
+        },
+        {
+          "text": " guidance (RCR, SCoR and IPEM, 2021) asks each department to keep site-specific protocols like these and to derive and audit its margins from its own data."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sm-india",
+      "content": [
+        {
+          "text": "Imaging capacity, not equipment, is often the limit in busy Indian departments: a linac treating well over 60 patients a day cannot always cone-beam CT every one. A practical, defensible pattern is "
+        },
+        {
+          "text": "daily online volumetric imaging where the target moves or margins are tight",
+          "bold": true
+        },
+        {
+          "text": " (prostate, cervix, lung, SBRT, "
+        },
+        {
+          "text": "re-irradiation",
+          "concept": "ro-reirradiation-types"
+        },
+        {
+          "text": "), and an "
+        },
+        {
+          "text": "offline NAL or eNAL protocol with weekly imaging",
+          "bold": true
+        },
+        {
+          "text": " for bone-surrogate sites, with margins set from the centre's own audited Σ and σ. "
+        },
+        {
+          "text": "Telecobalt",
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " units without on-board imaging rely on portal films or electronic portal checks; their margins must be larger, and that should be written down rather than assumed. The IAEA guidance on introducing IGRT describes this staged approach for resource-limited settings."
+        }
+      ],
+      "sources": [
+        "IAEA Human Health Reports No. 16 (2019): introduction of IGRT into clinical practice",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sm-trend",
+      "questionId": "q-sm-trend"
+    },
+    {
+      "type": "summary",
+      "id": "b-sm-summary",
+      "points": [
+        {
+          "id": "p-sm-1",
+          "text": [
+            {
+              "text": "Internal margin (CTV to ITV) is for target motion; set-up margin (to PTV) is for patient and machine position. The volumes are in the ICRU note."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-2",
+          "text": [
+            {
+              "text": "Systematic error (mostly preparation) shifts the dose; random error blurs it."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-3",
+          "text": [
+            {
+              "text": "M = mean of means; Σ = SD of means; σ = RMS of SDs; add sources in quadrature."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-4",
+          "text": [
+            {
+              "text": "Van Herk: 2.5 Σ + 0.7 σ, so 90% of patients get at least 95% minimum CTV dose; most of the margin comes from Σ."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-5",
+          "text": [
+            {
+              "text": "Delineation error survives image guidance; few-fraction courses break the many-fraction assumption."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-6",
+          "text": [
+            {
+              "text": "Pick the match structure first: bone, markers, soft tissue, tumour or skin."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-7",
+          "text": [
+            {
+              "text": "MV imaging tolerates metal; kV gives less dose; TG-180 counts imaging dose over about 5%."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-8",
+          "text": [
+            {
+              "text": "TG-142 daily imaging-treatment isocentre coincidence: 2 mm, 1 mm for SRS and SBRT."
+            }
+          ]
+        },
+        {
+          "id": "p-sm-9",
+          "text": [
+            {
+              "text": "Online corrects the day; offline (SAL, NAL, eNAL) corrects the mean; trends need replanning triggers."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sm-classify",
+      "stem": [
+        {
+          "text": "A prostate cancer patient's planning CT shows a rectum distended with gas, displacing the prostate anteriorly. Treatment is matched daily on the pelvic bones only. What kind of error does this create?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A random error that averages out over 39 fractions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A systematic error, because the plan is built around a prostate position that is unusual for this patient"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A machine error, which TG-142 QA will detect"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No error, because bone matching corrects it"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Rectal filling does vary day to day, which is random; but the plan was built on one unusual state, and that offset is repeated every fraction."
+            }
+          ],
+          "C": [
+            {
+              "text": "Nothing is wrong with the machine; the problem was made at the planning scan."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone matching aligns bones. The prostate moves relative to bone with rectal filling, so a bone match leaves the offset untouched."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The planning CT froze the prostate in an atypical position. Every day the plan aims at that position, while the gland usually sits further back: a "
+          },
+          {
+            "text": "systematic error",
+            "bold": true
+          },
+          {
+            "text": " made during preparation. It does not average out, and "
+          },
+          {
+            "text": "bone matching cannot see it",
+            "bold": true
+          },
+          {
+            "text": ". Prevent it with a bowel preparation and rescanning when the rectum is distended, and correct it with soft-tissue or fiducial matching."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "A bad planning scan repeats every day."
+            }
+          ],
+          [
+            {
+              "text": "Bones do not show the prostate."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Partly random day to day, but the planning offset is systematic."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a machine fault."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bone match cannot correct soft-tissue offset."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van Herk M. Semin Radiat Oncol 2004;14:52-64"
+          },
+          {
+            "source": "de Crevoisier R et al. IJROBP 2005 (rectal distension at planning and outcome)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "margins",
+        "prostate"
+      ],
+      "teaches": [
+        "b-sm-kinds"
+      ],
+      "concepts": [
+        "ro-set-up-error"
+      ]
+    },
+    {
+      "id": "q-sm-vanherk",
+      "stem": [
+        {
+          "text": "Your head and neck audit with daily cone-beam CT gives a total systematic error of 2 mm and a total random error of 3 mm in the lateral axis. Using the van Herk recipe, what lateral CTV-to-PTV margin do you need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 5 mm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 7 mm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "About 10 mm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "About 3.6 mm"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That counts only the systematic term (2.5 × 2 mm) and leaves out the random contribution."
+            }
+          ],
+          "C": [
+            {
+              "text": "That would come from multiplying both errors by 2.5 or adding them linearly; the random term carries only 0.7."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is the quadrature sum of the two errors, not a margin."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Margin = 2.5 Σ + 0.7 σ = 2.5 × 2 + 0.7 × 3 = 5 + 2.1 ≈ "
+          },
+          {
+            "text": "7 mm",
+            "bold": true
+          },
+          {
+            "text": ". Note how the 2 mm of systematic error costs more than twice as much margin as the 3 mm of random error."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "2.5 for the shift, 0.7 for the blur."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Missing the random term."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong multiplier on σ."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a margin recipe."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van Herk M et al. IJROBP 2000;47:1121-1135"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "margins",
+        "calculation"
+      ],
+      "teaches": [
+        "b-sm-vanherk"
+      ],
+      "concepts": [
+        "ro-van-herk-margin"
+      ]
+    },
+    {
+      "id": "q-sm-promise",
+      "stem": [
+        {
+          "text": "A colleague says the van Herk recipe guarantees that every patient's CTV receives 95% of the prescribed dose. What is the correct statement?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It ensures 90% of patients receive a minimum cumulative CTV dose of at least 95% of the prescription"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It ensures 95% of patients receive the full prescription to the whole CTV"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It ensures 99% of the CTV of every patient receives the prescription"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It ensures that 95% of fractions are delivered within 5 mm"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The 95% belongs to the dose level, not to the share of patients; and full prescription to every point is not the goal."
+            }
+          ],
+          "C": [
+            {
+              "text": "This mixes in Stroom's goal (99% of the CTV at 95% dose, on average) and adds a guarantee for every patient that no recipe gives."
+            }
+          ],
+          "D": [
+            {
+              "text": "The recipe speaks about cumulative dose to the CTV across the course, not about fraction-by-fraction displacement."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Van Herk's recipe is built so that "
+          },
+          {
+            "text": "90% of the patient population",
+            "bold": true
+          },
+          {
+            "text": " gets a "
+          },
+          {
+            "text": "minimum cumulative CTV dose of at least 95%",
+            "bold": true
+          },
+          {
+            "text": " of the prescription. One patient in ten may fall below; a stricter promise needs a larger margin. Stroom's 2 Σ + 0.7 σ answers a different question (99% of the CTV at 95%, on average)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Van Herk: 90% of patients, 95% of dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Numbers swapped."
+            }
+          ],
+          "C": [
+            {
+              "text": "That mixes in Stroom."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not what it measures."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van Herk M et al. IJROBP 2000;47:1121-1135"
+          },
+          {
+            "source": "Stroom JC et al. IJROBP 1999;43:905-919"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "margins"
+      ],
+      "teaches": [
+        "b-sm-vanherk",
+        "b-sm-recipes"
+      ],
+      "concepts": [
+        "ro-van-herk-margin"
+      ]
+    },
+    {
+      "id": "q-sm-metal",
+      "stem": [
+        {
+          "text": "A man with bilateral metal hip replacements is to receive prostate IMRT. Which image guidance gives the most usable 3D images of the pelvis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "kV cone-beam CT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "MV fan-beam or MV cone-beam CT, or kV planar matching on implanted markers"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Surface guidance alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Weekly MV portal films"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "kV CBCT has the best soft-tissue contrast in most pelvises, but metal hips cause streak artefacts that can hide the prostate."
+            }
+          ],
+          "C": [
+            {
+              "text": "Surface guidance sees the skin; the prostate moves independently of it."
+            }
+          ],
+          "D": [
+            {
+              "text": "Weekly portal films only show bone and miss daily prostate motion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Megavoltage photons are far less disturbed by high-density metal, so "
+          },
+          {
+            "text": "MV CT",
+            "bold": true
+          },
+          {
+            "text": " (fan-beam or cone-beam) gives usable 3D images despite bilateral prostheses. "
+          },
+          {
+            "text": "Implanted markers",
+            "bold": true
+          },
+          {
+            "text": " with kV planar imaging are another robust route, because the gold seeds remain visible. Plan the beams to avoid passing through the prostheses as well."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Metal: think MV, or markers."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Streak artefacts."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Skin is not the prostate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too infrequent and bone only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bissonnette JP et al. AAPM TG-179. Med Phys 2012"
+          },
+          {
+            "source": "RCR, SCoR, IPEM. On target 2 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "igrt",
+        "prostate"
+      ],
+      "teaches": [
+        "b-sm-modalities"
+      ]
+    },
+    {
+      "id": "q-sm-iso",
+      "stem": [
+        {
+          "text": "Daily QA finds that the kV imaging isocentre and the treatment isocentre now differ by 2.5 mm after a service visit. Patients are matched daily on cone-beam CT. What does this mean for them?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing: daily matching corrects any error"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Each patient is shifted by the same wrong amount every day: a systematic error for every patient until it is fixed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A random error that averages out over the course"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only SRS patients are affected"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Matching aligns the patient to the imaging isocentre; if that is off, the correction itself carries the error into every fraction."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is the same every day, so it is not random."
+            }
+          ],
+          "D": [
+            {
+              "text": "SRS tolerances are tighter (1 mm), but 2.5 mm is outside the conventional tolerance of 2 mm too."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Image guidance is only as accurate as the link between imaging and treatment geometry. An offset between the two isocentres is applied to "
+          },
+          {
+            "text": "every patient, every day",
+            "bold": true
+          },
+          {
+            "text": ": a systematic error for the whole caseload. TG-142 checks this coincidence daily (2 mm conventional, 1 mm stereotactic). Stop stereotactic treatment and recalibrate before continuing."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "IGRT corrects to the imaging isocentre: check that it is the treatment isocentre."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Matching passes the offset on."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not random."
+            }
+          ],
+          "D": [
+            {
+              "text": "All patients are affected."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Klein EE et al. AAPM TG-142. Med Phys 2009;36:4197-4212"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qa",
+        "igrt"
+      ],
+      "teaches": [
+        "b-sm-qa"
+      ]
+    },
+    {
+      "id": "q-sm-nal",
+      "stem": [
+        {
+          "text": "A department without daily cone-beam CT capacity adopts the no action level protocol for brain IMRT: images on fractions 1 to 3, then corrects by the mean shift. Which error does this protocol reduce?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Both systematic and random set-up error"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The systematic set-up error only"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The random set-up error only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Intrafraction motion"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Only daily online correction reduces the random part; an offline protocol corrects an average once."
+            }
+          ],
+          "C": [
+            {
+              "text": "Random errors change every day; a one-off correction cannot remove them."
+            }
+          ],
+          "D": [
+            {
+              "text": "Intrafraction motion happens during the beam; no pre-treatment correction protocol addresses it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Offline protocols estimate each patient's "
+          },
+          {
+            "text": "mean",
+            "bold": true
+          },
+          {
+            "text": " displacement from a few fractions and correct it, which shrinks "
+          },
+          {
+            "text": "Σ",
+            "bold": true
+          },
+          {
+            "text": " (the costlier error). The random error σ is untouched, so the margin must still include 0.7 σ, and the protocol misses errors that change over the course unless weekly checks (eNAL) are added."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Offline corrects the mean; online corrects the day."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is online correction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Random needs daily correction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Needs intrafraction monitoring."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "de Boer HC, Heijmen BJ. IJROBP 2001;50:1350-1365"
+          },
+          {
+            "source": "de Boer HC, Heijmen BJ. IJROBP 2007;67:1586-1595"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "igrt",
+        "protocols"
+      ],
+      "teaches": [
+        "b-sm-online"
+      ],
+      "concepts": [
+        "ro-image-guided-radiotherapy"
+      ]
+    },
+    {
+      "id": "q-sm-trend",
+      "stem": [
+        {
+          "text": "In week 4 of oropharynx chemoradiation, the daily cone-beam CT shifts have grown steadily, the mask has a visible gap at the neck and the patient has lost 7 kg. What is the best response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Keep correcting daily; the margin covers it"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tighten the mask with tape and continue"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Assess fit and anatomy, and re-mask and re-plan if the dose to the targets or cord has changed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to the NAL protocol to save time"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Daily shifts correct a rigid offset, but they cannot correct a changed neck contour or a loose mask that lets the head move during the beam."
+            }
+          ],
+          "B": [
+            {
+              "text": "Taping changes the geometry further and is not reproducible."
+            }
+          ],
+          "D": [
+            {
+              "text": "An offline protocol would make things worse: the error is changing, not fixed."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A steady trend with weight loss and a loose mask means the set-up and anatomy have changed: a "
+          },
+          {
+            "text": "replanning trigger",
+            "bold": true
+          },
+          {
+            "text": ". Check the contour on cone-beam CT, recompute or estimate the dose to the CTV and organs (parotids and cord move inward as the neck thins), and re-mask and re-plan if they have changed. This is adaptive radiotherapy driven by a planned trigger."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Trend plus loose mask: re-mask, re-plan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Does not address deformation or a loose mask."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not reproducible."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong direction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 7 (masks)"
+          },
+          {
+            "source": "RCR, SCoR, IPEM. On target 2 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "head-neck",
+        "adaptive"
+      ],
+      "teaches": [
+        "b-sm-trend"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sm-volumes",
+      "front": [
+        {
+          "text": "Internal margin versus set-up margin: what does each cover?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Internal margin (CTV to ITV): the target moving or changing inside the patient. Set-up margin (to PTV): patient and machine not where the plan assumes."
+        }
+      ],
+      "sourceBlockId": "b-sm-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-kinds",
+      "front": [
+        {
+          "text": "Systematic versus random error: definition and effect on dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Systematic: same every fraction (mostly preparation), shifts the dose distribution. Random: varies daily, blurs it."
+        }
+      ],
+      "sourceBlockId": "b-sm-kinds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-calc",
+      "front": [
+        {
+          "text": "How are M, Σ and σ calculated from a group of patients' daily shifts?"
+        }
+      ],
+      "back": [
+        {
+          "text": "M = mean of patient means; Σ = SD of patient means; σ = root mean square of patient SDs. Add independent sources in quadrature."
+        }
+      ],
+      "sourceBlockId": "b-sm-calc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-shift",
+      "front": [
+        {
+          "text": "Which error costs more margin per millimetre?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Systematic (Σ): roughly three to four times more than random (σ) in the van Herk recipe."
+        }
+      ],
+      "sourceBlockId": "b-sm-shift",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-vh",
+      "front": [
+        {
+          "text": "Van Herk PTV margin recipe and its promise?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2.5 Σ + 0.7 σ: 90% of patients get a minimum cumulative CTV dose of at least 95% of prescription."
+        }
+      ],
+      "sourceBlockId": "b-sm-vanherk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-delin",
+      "front": [
+        {
+          "text": "Which component of the margin survives daily image guidance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Delineation (and planning-scan) error: systematic, matched perfectly every day."
+        }
+      ],
+      "sourceBlockId": "b-sm-borrowed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-fewfx",
+      "front": [
+        {
+          "text": "Why do many-fraction margin recipes mislead in 1 to 5 fractions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Random errors no longer average out and behave more like systematic errors."
+        }
+      ],
+      "sourceBlockId": "b-sm-borrowed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-mvct",
+      "front": [
+        {
+          "text": "Advantage of MV CT imaging over kV CBCT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Few metal artefacts (hip prostheses, dental work); at the cost of soft-tissue contrast and more dose."
+        }
+      ],
+      "sourceBlockId": "b-sm-modalities",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-surr",
+      "front": [
+        {
+          "text": "Match structure by site: prostate, lung tumour, brain?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prostate: gold markers or the gland (not bone). Lung: the tumour. Brain: bone."
+        }
+      ],
+      "sourceBlockId": "b-sm-surrogate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-tg180",
+      "front": [
+        {
+          "text": "When should imaging dose be accounted for (TG-180)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "When it is expected to exceed about 5% of the prescribed dose; matters most in children and long courses."
+        }
+      ],
+      "sourceBlockId": "b-sm-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-tg142",
+      "front": [
+        {
+          "text": "TG-142 daily imaging and treatment isocentre coincidence tolerance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 mm for conventional treatment; 1 mm for SRS and SBRT."
+        }
+      ],
+      "sourceBlockId": "b-sm-qa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-online",
+      "front": [
+        {
+          "text": "Online versus offline correction: which errors does each reduce?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Online: systematic and random set-up error at the time of imaging. Offline (SAL, NAL, eNAL): systematic only."
+        }
+      ],
+      "sourceBlockId": "b-sm-online",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-nal",
+      "front": [
+        {
+          "text": "The NAL protocol in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Image the first few fractions (often 3), then always correct by their mean shift, without a threshold (de Boer and Heijmen 2001); eNAL adds weekly checks."
+        }
+      ],
+      "sourceBlockId": "b-sm-online",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sm-trend",
+      "front": [
+        {
+          "text": "Three replanning triggers in head and neck radiotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Visible loss of mask fit, contour or nodal change on CBCT, and repeated or trending large shifts."
+        }
+      ],
+      "sourceBlockId": "b-sm-trend",
+      "kind": "manual"
+    }
+  ]
+}

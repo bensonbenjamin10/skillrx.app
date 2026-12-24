@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * Every option with why it is right or not and, once enough doctors have answered, how others answered (R1-270, boards
+ * Every option with why it is right or not and, once enough doctors have answered, how others answered (R1-271, boards
  * Main, AfterRight, TooFew, Side): the share who picked it on their first answer, and a bar. With too few there are no
  * numbers, no bars and no word of it. The right one has the tick; hers says "Your answer.".
  */

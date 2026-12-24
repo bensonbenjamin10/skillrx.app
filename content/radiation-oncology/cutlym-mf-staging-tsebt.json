@@ -1,0 +1,3528 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cutlym-mf-staging-tsebt",
+    "title": "Mycosis fungoides and Sézary syndrome: TNMB staging, local radiation (8 Gy and 24 Gy) and total skin electron beam therapy (12 Gy versus 36 Gy)",
+    "book": "perez-brady-8e",
+    "chapter": 86,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Mycosis fungoides radiotherapy",
+      "Total skin electron beam therapy",
+      "TSEBT",
+      "TSET Stanford technique",
+      "Sezary syndrome staging",
+      "Low-dose 12 Gy total skin electrons",
+      "Cutaneous T-cell lymphoma radiation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5639,
+      "to": 5681
+    },
+    "guidelines": [
+      "NCCN Guidelines: Primary Cutaneous Lymphomas (current version)",
+      "ILROG guidelines for primary cutaneous lymphomas (Specht, IJROBP 2015)",
+      "EORTC consensus on total skin electron radiation (Jones, J Am Acad Dermatol 2002)",
+      "ISCL/EORTC staging of MF/SS (Olsen, Blood 2007) and ISCL/USCLC/EORTC update (Olsen, Blood 2022)",
+      "EORTC consensus recommendations for MF/SS treatment (Trautinger, Eur J Cancer 2017; update 2023)",
+      "CTCAE v5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-mf-stage",
+    "q-mf-8gy"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-mycosis-fungoides",
+      "name": "Mycosis fungoides",
+      "definition": [
+        {
+          "text": "Commonest primary cutaneous lymphoma: a cancer of skin-homing CD4-positive T cells. It makes up about half of cutaneous T-cell lymphomas; median age is in the mid to late 50s."
+        }
+      ],
+      "block": "b-mf-intro"
+    },
+    {
+      "slug": "ro-sezary-syndrome",
+      "name": "Sézary syndrome",
+      "definition": [
+        {
+          "text": "Leukaemic form of cutaneous T-cell lymphoma: erythroderma with at least 1,000 circulating Sézary-type cells per microlitre and a matching clone. It is always at least stage IV."
+        }
+      ],
+      "block": "b-mf-sezary"
+    },
+    {
+      "slug": "ro-total-skin-electron-therapy",
+      "name": "Total skin electron beam therapy (TSEBT)",
+      "definition": [
+        {
+          "text": "Shallow electron treatment of the whole skin for mycosis fungoides. 12 Gy has largely replaced 36 Gy: overall response is about 87 to 88%, toxicity is far lower and it can be repeated at relapse."
+        }
+      ],
+      "block": "b-ts-dose"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mf-dx",
+      "level": 1,
+      "text": "Mycosis fungoides and Sézary syndrome: lesions, diagnosis and work-up",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mf-intro",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "primary cutaneous lymphoma",
+          "bold": true
+        },
+        {
+          "text": " is a lymphoma confined to the skin when it is found, with no disease elsewhere after staging. That distinction matters: a nodal lymphoma that has spread to the skin is staged and treated as a systemic lymphoma. The "
+        },
+        {
+          "text": "WHO-EORTC classification",
+          "bold": true
+        },
+        {
+          "text": " (2005, updated 2018) and the 2022 WHO 5th edition and ICC group these diseases into cutaneous "
+        },
+        {
+          "text": "T and NK-cell lymphomas",
+          "bold": true
+        },
+        {
+          "text": ", cutaneous "
+        },
+        {
+          "text": "B-cell lymphomas",
+          "bold": true
+        },
+        {
+          "text": " and a rare "
+        },
+        {
+          "text": "precursor neoplasm",
+          "bold": true
+        },
+        {
+          "text": ". T-cell lymphomas make up roughly three quarters of the total in Western registries, and "
+        },
+        {
+          "text": "mycosis fungoides (MF)",
+          "bold": true
+        },
+        {
+          "text": " is the commonest single type, about half of all cutaneous T-cell lymphomas. MF is a malignancy of "
+        },
+        {
+          "text": "skin-homing CD4-positive memory T cells",
+          "bold": true
+        },
+        {
+          "text": ". It affects men more than women (about 1.6-2 to 1) with a median age in the mid to late 50s."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mf-lesions",
+      "caption": "The four lesion types of classic MF (ISCL/USCLC/EORTC definitions, in our words)",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "What you see and feel",
+        "Stage meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-ml-patch",
+          "cells": [
+            [
+              {
+                "text": "Patch",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Flat, scaly, pink or red area of any size, often on covered skin (buttocks, trunk, thighs); no thickening; may be poikilodermatous"
+              }
+            ],
+            [
+              {
+                "text": "T1 or T2 by surface area"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ml-plaque",
+          "cells": [
+            [
+              {
+                "text": "Plaque",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any size, raised or firm to touch; may crust"
+              }
+            ],
+            [
+              {
+                "text": "T1b or T2b when plaques are present"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ml-tumour",
+          "cells": [
+            [
+              {
+                "text": "Tumour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Solid nodule "
+              },
+              {
+                "text": "1 cm or more",
+                "bold": true
+              },
+              {
+                "text": " across, growing deep or vertically; may ulcerate"
+              }
+            ],
+            [
+              {
+                "text": "T3 (stage IIB) even if only one"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ml-ery",
+          "cells": [
+            [
+              {
+                "text": "Erythroderma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Confluent redness over "
+              },
+              {
+                "text": "more than 80% of the body surface",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "T4 (stage III, or IV with blood or node disease)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-path",
+      "content": [
+        {
+          "text": "Early biopsies are often unhelpful because malignant cells are scarce. The diagnostic picture is "
+        },
+        {
+          "text": "epidermotropism",
+          "bold": true
+        },
+        {
+          "text": " (atypical lymphocytes in the epidermis without much spongiosis), small to medium cells with "
+        },
+        {
+          "text": "cerebriform (convoluted) nuclei",
+          "bold": true
+        },
+        {
+          "text": ", often with a clear halo, and, less often but highly characteristic, "
+        },
+        {
+          "text": "Pautrier microabscesses",
+          "bold": true
+        },
+        {
+          "text": " (clusters of atypical lymphocytes in the epidermis). The cells are typically "
+        },
+        {
+          "text": "CD3+, CD4+, CD45RO+",
+          "bold": true
+        },
+        {
+          "text": " with loss of pan-T antigens such as "
+        },
+        {
+          "text": "CD7",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "CD26",
+          "bold": true
+        },
+        {
+          "text": ", and a "
+        },
+        {
+          "text": "clonal T-cell receptor (TCR) rearrangement",
+          "bold": true
+        },
+        {
+          "text": " supports the diagnosis. As lesions thicken, epidermotropism fades and the infiltrate moves into the dermis. Hypopigmented MF and some other variants are often "
+        },
+        {
+          "text": "CD8+",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mf-iscl",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-is-clin",
+          "text": [
+            {
+              "text": "Clinical (up to 2 points):",
+              "bold": true
+            },
+            {
+              "text": " persistent or growing patches or plaques, plus covered-skin location, variation in size and shape, or poikiloderma. Two or more of these extras score 2; one scores 1."
+            }
+          ]
+        },
+        {
+          "id": "i-is-hist",
+          "text": [
+            {
+              "text": "Histology (up to 2 points):",
+              "bold": true
+            },
+            {
+              "text": " superficial lymphoid infiltrate with epidermotropism without spongiosis (1) and with lymphoid atypia (1)."
+            }
+          ]
+        },
+        {
+          "id": "i-is-mol",
+          "text": [
+            {
+              "text": "Molecular (1 point):",
+              "bold": true
+            },
+            {
+              "text": " clonal TCR gene rearrangement."
+            }
+          ]
+        },
+        {
+          "id": "i-is-ihc",
+          "text": [
+            {
+              "text": "Immunopathology (1 point):",
+              "bold": true
+            },
+            {
+              "text": " fewer than half of T cells express CD2, CD3 or CD5; fewer than 10% express CD7; or epidermal T cells differ from dermal T cells in these markers."
+            }
+          ]
+        },
+        {
+          "id": "i-is-total",
+          "text": [
+            {
+              "text": "A total of 4 or more points",
+              "bold": true
+            },
+            {
+              "text": " makes the diagnosis of early classic MF. The scheme does not apply to MF variants."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mf-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-wk-skin",
+          "text": [
+            {
+              "text": "Skin:",
+              "bold": true
+            },
+            {
+              "text": " document the body surface area (BSA) involved (the patient's palm with fingers is about 1%), note any tumours and erythroderma, and "
+            },
+            {
+              "text": "photograph",
+              "bold": true
+            },
+            {
+              "text": " lesions for response. "
+            },
+            {
+              "text": "Biopsy at least two sites",
+              "bold": true
+            },
+            {
+              "text": ", choosing the thickest lesions, ideally after a few weeks off topical steroids. Ask for CD2, 3, 4, 5, 7, 8, 20, 30 and TCR clonality; a dermatopathologist should report it."
+            }
+          ]
+        },
+        {
+          "id": "i-wk-node",
+          "text": [
+            {
+              "text": "Nodes:",
+              "bold": true
+            },
+            {
+              "text": " excise a node that is "
+            },
+            {
+              "text": "1.5 cm or more",
+              "bold": true
+            },
+            {
+              "text": " (1 cm or more in the head and neck), firm, fixed or matted. Choose the largest node draining involved skin or the one with the highest "
+            },
+            {
+              "text": "SUV",
+              "concept": "ro-suv"
+            },
+            {
+              "text": " on PET; if equal, cervical before axillary before inguinal."
+            }
+          ]
+        },
+        {
+          "id": "i-wk-blood",
+          "text": [
+            {
+              "text": "Blood:",
+              "bold": true
+            },
+            {
+              "text": " full count, chemistry, "
+            },
+            {
+              "text": "LDH",
+              "bold": true
+            },
+            {
+              "text": ", and "
+            },
+            {
+              "text": "flow cytometry",
+              "bold": true
+            },
+            {
+              "text": " for CD4+CD7- or CD4+CD26- cells with a blood TCR clone, mainly when there is erythroderma, nodal or visceral disease."
+            }
+          ]
+        },
+        {
+          "id": "i-wk-img",
+          "text": [
+            {
+              "text": "Imaging:",
+              "bold": true
+            },
+            {
+              "text": " CT (or PET-CT) of chest, abdomen and pelvis for everyone except "
+            },
+            {
+              "text": "limited patch or plaque disease under 10% BSA",
+              "bold": true
+            },
+            {
+              "text": ", where a chest X-ray and node ultrasound are enough. PET is more sensitive than CT for nodes."
+            }
+          ]
+        },
+        {
+          "id": "i-wk-bm",
+          "text": [
+            {
+              "text": "Marrow:",
+              "bold": true
+            },
+            {
+              "text": " only if the blood or a visceral organ is involved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-sezary",
+      "content": [
+        {
+          "text": "Sézary syndrome (SS)",
+          "bold": true
+        },
+        {
+          "text": " is the leukaemic form: "
+        },
+        {
+          "text": "erythroderma together with B2 blood involvement",
+          "bold": true
+        },
+        {
+          "text": " (at least 1,000 circulating Sézary-type cells per microlitre with a matching clone). It may arise on its own or after long-standing MF; whether the two are different diseases is still argued. Patients have intense itch, scaling, lymphadenopathy, palmoplantar keratoderma and frequent skin infection. Because B2 places any patient in stage IVA1, "
+        },
+        {
+          "text": "SS is always at least stage IV",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mf-dx-trap",
+      "title": "Where people go wrong: one biopsy, on steroids, from a flat patch",
+      "content": [
+        {
+          "text": "Early MF mimics eczema and psoriasis, and a single biopsy of a thin patch taken while the patient uses potent topical steroids is often read as 'non-specific dermatitis'. Take "
+        },
+        {
+          "text": "two or more biopsies",
+          "bold": true
+        },
+        {
+          "text": " from the "
+        },
+        {
+          "text": "thickest",
+          "bold": true
+        },
+        {
+          "text": " lesions, stop topical steroids for a few weeks first, and use the "
+        },
+        {
+          "text": "ISCL point score",
+          "bold": true
+        },
+        {
+          "text": " with TCR clonality. A negative biopsy in a persistent eruption on covered skin means "
+        },
+        {
+          "text": "re-biopsy",
+          "bold": true
+        },
+        {
+          "text": ", not reassurance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-sezary",
+      "questionId": "q-mf-sezary"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-node",
+      "questionId": "q-mf-node"
+    },
+    {
+      "type": "heading",
+      "id": "h-mf-stage",
+      "level": 1,
+      "text": "TNMB staging and prognosis",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-mf-tnmb",
+      "caption": "ISCL/EORTC TNMB categories for MF and Sézary syndrome (2007, blood rules updated by ISCL/USCLC/EORTC 2022)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-tn-t1",
+          "cells": [
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "Patches, papules or plaques on "
+              },
+              {
+                "text": "less than 10%",
+                "bold": true
+              },
+              {
+                "text": " of the skin (T1a patch only, T1b with plaque)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-t2",
+          "cells": [
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "Patches, papules or plaques on "
+              },
+              {
+                "text": "10% or more",
+                "bold": true
+              },
+              {
+                "text": " (T2a, T2b as above)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-t3",
+          "cells": [
+            [
+              {
+                "text": "T3"
+              }
+            ],
+            [
+              {
+                "text": "At least one tumour",
+                "bold": true
+              },
+              {
+                "text": " of 1 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-t4",
+          "cells": [
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "Confluent erythema over "
+              },
+              {
+                "text": "more than 80%",
+                "bold": true
+              },
+              {
+                "text": " of the body surface"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-n",
+          "cells": [
+            [
+              {
+                "text": "N0-N3, Nx"
+              }
+            ],
+            [
+              {
+                "text": "N0 no clinically abnormal node; N1 abnormal node with low-grade histology (Dutch grade 1 or NCI LN0-2; N1a clone negative, N1b clone positive); N2 Dutch grade 2 or NCI LN3; "
+              },
+              {
+                "text": "N3 effaced node",
+                "bold": true
+              },
+              {
+                "text": " (Dutch 3-4 or NCI LN4); Nx abnormal node not biopsied"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-m",
+          "cells": [
+            [
+              {
+                "text": "M0-M1"
+              }
+            ],
+            [
+              {
+                "text": "M1 = visceral involvement, which needs pathological confirmation and the organ named"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tn-b",
+          "cells": [
+            [
+              {
+                "text": "B0-B2"
+              }
+            ],
+            [
+              {
+                "text": "B0 fewer than 250 atypical (CD4+CD26- or CD4+CD7-) cells per microlitre; B1 between B0 and B2; "
+              },
+              {
+                "text": "B2 1,000 per microlitre or more with a blood clone",
+                "bold": true
+              },
+              {
+                "text": ". A suffix a or b marks clone absent or present for B0 and B1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mf-groups",
+      "caption": "Stage groups",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "T",
+        "N",
+        "M",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "r-sg-ia",
+          "cells": [
+            [
+              {
+                "text": "IA"
+              }
+            ],
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "N0"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0-1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-ib",
+          "cells": [
+            [
+              {
+                "text": "IB"
+              }
+            ],
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "N0"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0-1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iia",
+          "cells": [
+            [
+              {
+                "text": "IIA"
+              }
+            ],
+            [
+              {
+                "text": "T1-2"
+              }
+            ],
+            [
+              {
+                "text": "N1-2"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0-1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iib",
+          "cells": [
+            [
+              {
+                "text": "IIB"
+              }
+            ],
+            [
+              {
+                "text": "T3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "N0-2"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0-1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iiia",
+          "cells": [
+            [
+              {
+                "text": "IIIA"
+              }
+            ],
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "N0-2"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iiib",
+          "cells": [
+            [
+              {
+                "text": "IIIB"
+              }
+            ],
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "N0-2"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iva1",
+          "cells": [
+            [
+              {
+                "text": "IVA1"
+              }
+            ],
+            [
+              {
+                "text": "T1-4"
+              }
+            ],
+            [
+              {
+                "text": "N0-2"
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B2",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-iva2",
+          "cells": [
+            [
+              {
+                "text": "IVA2"
+              }
+            ],
+            [
+              {
+                "text": "T1-4"
+              }
+            ],
+            [
+              {
+                "text": "N3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "M0"
+              }
+            ],
+            [
+              {
+                "text": "B0-2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sg-ivb",
+          "cells": [
+            [
+              {
+                "text": "IVB"
+              }
+            ],
+            [
+              {
+                "text": "T1-4"
+              }
+            ],
+            [
+              {
+                "text": "N0-3"
+              }
+            ],
+            [
+              {
+                "text": "M1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "B0-2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-stage-notes",
+      "content": [
+        {
+          "text": "Three rules make most staging questions easy. "
+        },
+        {
+          "text": "A single tumour makes the patient IIB",
+          "bold": true
+        },
+        {
+          "text": ", however little else there is. "
+        },
+        {
+          "text": "Erythroderma is stage III",
+          "bold": true
+        },
+        {
+          "text": " unless the blood is B2 or the nodes are effaced, which both make it "
+        },
+        {
+          "text": "IVA",
+          "bold": true
+        },
+        {
+          "text": ". Visceral disease is "
+        },
+        {
+          "text": "IVB",
+          "bold": true
+        },
+        {
+          "text": ". Most patients present early: in the Stanford series of 525 patients, about "
+        },
+        {
+          "text": "two thirds were stage I-IIA",
+          "bold": true
+        },
+        {
+          "text": " and only about 7% had blood involvement. The 8e table prints IIA with B0 only; the source table (Olsen, Blood 2007) and the 2022 ISCL/USCLC/EORTC update give IIA as B0-1, which we follow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-prog",
+      "content": [
+        {
+          "text": "Stage is the strongest prognostic factor. "
+        },
+        {
+          "text": "Stage IA",
+          "bold": true
+        },
+        {
+          "text": " carries "
+        },
+        {
+          "text": "no excess mortality",
+          "bold": true
+        },
+        {
+          "text": " against age-matched controls and progresses in only about "
+        },
+        {
+          "text": "16% over 20 years",
+          "bold": true
+        },
+        {
+          "text": ", so its treatment should never be more toxic than the disease. Survival falls steeply once tumours, erythroderma with blood involvement, effaced nodes or visceral disease appear. In advanced disease (IIB-IV), the "
+        },
+        {
+          "text": "Cutaneous Lymphoma International Consortium (CLIC)",
+          "bold": true
+        },
+        {
+          "text": " index uses four factors: "
+        },
+        {
+          "text": "stage IV, age over 60, raised LDH and large-cell transformation",
+          "bold": true
+        },
+        {
+          "text": "; 0-1, 2 and 3-4 factors give 5-year survival of roughly "
+        },
+        {
+          "text": "68%, 44% and 28%",
+          "bold": true
+        },
+        {
+          "text": ". The older CLIPi for early disease scores male sex, age over 60, plaques, folliculotropism and N1/Nx. "
+        },
+        {
+          "text": "Large-cell transformation",
+          "bold": true
+        },
+        {
+          "text": " (large cells exceeding 25% of the infiltrate) occurs in roughly 8-39% across series, is commoner with advanced stage and high LDH or beta-2 microglobulin, and shortens survival; treatment options include brentuximab vedotin for CD30-positive disease, systemic therapy, transplant and local radiation for localized transformed lesions."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mf-ia-pearl",
+      "content": [
+        {
+          "text": "Stage IA MF does not shorten life.",
+          "bold": true
+        },
+        {
+          "text": " Treat it with the gentlest effective skin-directed therapy, and keep total skin electron beam therapy for wider or thicker disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-stage",
+      "questionId": "q-mf-stage"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-ery",
+      "questionId": "q-mf-ery"
+    },
+    {
+      "type": "heading",
+      "id": "h-mf-local",
+      "level": 1,
+      "text": "Skin-directed therapy and local radiation for MF",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mf-sdt",
+      "content": [
+        {
+          "text": "MF is usually "
+        },
+        {
+          "text": "not curable",
+          "bold": true
+        },
+        {
+          "text": "; treatment aims to clear the skin, relieve itch and delay progression. Early disease starts with "
+        },
+        {
+          "text": "skin-directed therapy",
+          "bold": true
+        },
+        {
+          "text": ": potent topical steroids (complete response in about two thirds of T1 and a quarter of T2 disease), topical "
+        },
+        {
+          "text": "mechlorethamine (chlormethine)",
+          "bold": true
+        },
+        {
+          "text": ", carmustine or bexarotene gel, and phototherapy with "
+        },
+        {
+          "text": "narrowband UVB",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "PUVA",
+          "bold": true
+        },
+        {
+          "text": ". Radiation is the "
+        },
+        {
+          "text": "most effective single skin-directed treatment",
+          "bold": true
+        },
+        {
+          "text": ". Lymphocytes are very radiosensitive, and electron or low-energy photon beams confine the dose to the epidermis and dermis, sparing deeper tissue. ILROG (Specht, IJROBP 2015) sets field and dose for both local and total skin treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-local-tech",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "5% of stage IA",
+          "bold": true
+        },
+        {
+          "text": " patients have "
+        },
+        {
+          "text": "'minimal' disease",
+          "bold": true
+        },
+        {
+          "text": ": one lesion, or two or three lesions close enough to fit one field or abutting fields. Treat the "
+        },
+        {
+          "text": "visible and palpable lesion plus a 1-2 cm margin",
+          "bold": true
+        },
+        {
+          "text": ", shaped with a lead or Cerrobend cut-out on the skin. Use "
+        },
+        {
+          "text": "electrons",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "bolus",
+          "bold": true
+        },
+        {
+          "text": " to bring dose to the surface, or "
+        },
+        {
+          "text": "kilovoltage photons",
+          "bold": true
+        },
+        {
+          "text": ". The EORTC asks that the "
+        },
+        {
+          "text": "80% isodose reach the deep dermis",
+          "bold": true
+        },
+        {
+          "text": ", about "
+        },
+        {
+          "text": "4-5 mm",
+          "bold": true
+        },
+        {
+          "text": " for most lesions; thicker plaques, tumours and folliculotropic disease need deeper coverage (a higher electron energy). See 'Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma' for electron energy, bolus and cut-out choices."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mf-local-dose",
+      "caption": "Local radiation doses in MF (ILROG 2015 and NCCN Primary Cutaneous Lymphomas, current version)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Dose",
+        "Evidence"
+      ],
+      "rows": [
+        {
+          "id": "r-ld-cur",
+          "cells": [
+            [
+              {
+                "text": "Minimal (unilesional) stage IA, ",
+                "bold": true
+              },
+              {
+                "text": "curative intent",
+                "bold": true,
+                "concept": "ro-curative-intent"
+              }
+            ],
+            [
+              {
+                "text": "24-30 Gy",
+                "bold": true
+              },
+              {
+                "text": " in 2 Gy fractions (at least 24 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "Yale series of 21 patients: complete response 97%; local control 75% overall but 91% after 20 Gy or more. Cotter: 42% recurrence at 10 Gy or less, none above 30 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ld-pal",
+          "cells": [
+            [
+              {
+                "text": "Palliation of a symptomatic plaque or tumour",
+                "bold": true
+              },
+              {
+                "text": " in multifocal disease"
+              }
+            ],
+            [
+              {
+                "text": "8 Gy in 1 fraction",
+                "bold": true
+              },
+              {
+                "text": " (or 2 x 4 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "Patel (41 patients, 225 lesions): response 82% at 4 Gy against 92% at 8 Gy, with more durable control at 8 Gy. Single 7-8 Gy fractions give complete response above 90% (Thomas, IJROBP 2013)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ld-boost",
+          "cells": [
+            [
+              {
+                "text": "Thick tumour with TSEBT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Local boost "
+              },
+              {
+                "text": "before or at the start",
+                "bold": true
+              },
+              {
+                "text": " of TSEBT; dose chosen by thickness"
+              }
+            ],
+            [
+              {
+                "text": "Thins the lesion so the total skin electrons reach its base"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ld-node",
+          "cells": [
+            [
+              {
+                "text": "Symptomatic node or visceral mass",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "12-30 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Short palliative course; a similar dose may be used alongside TSEBT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ld-var",
+          "cells": [
+            [
+              {
+                "text": "Pagetoid reticulosis, folliculotropic lesion, transformed localized lesion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Curative-type dose (24-30 Gy, deeper coverage for follicles)"
+              }
+            ],
+            [
+              {
+                "text": "Local control is usually durable"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-local-tox",
+      "content": [
+        {
+          "text": "Local fields cause only "
+        },
+        {
+          "text": "mild dermatitis",
+          "bold": true
+        },
+        {
+          "text": ", temporary "
+        },
+        {
+          "text": "hair loss",
+          "bold": true
+        },
+        {
+          "text": " in the field and "
+        },
+        {
+          "text": "pigment change",
+          "bold": true
+        },
+        {
+          "text": ". Because skin tolerance is good and MF is so radiosensitive, lesions can be retreated, and "
+        },
+        {
+          "text": "small fields placed side by side",
+          "bold": true
+        },
+        {
+          "text": " are matched with care so that a junction does not leave an under-dosed strip."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mf-8gy-pearl",
+      "content": [
+        {
+          "text": "One fraction of 8 Gy",
+          "bold": true
+        },
+        {
+          "text": " controls most symptomatic MF lesions. Keep "
+        },
+        {
+          "text": "24 Gy or more",
+          "bold": true
+        },
+        {
+          "text": " for the rare patient in whom a single lesion is the whole disease and cure is the aim."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-unilesional",
+      "questionId": "q-mf-unilesional"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-8gy",
+      "questionId": "q-mf-8gy"
+    },
+    {
+      "type": "heading",
+      "id": "h-mf-tsebt",
+      "level": 1,
+      "text": "Total skin electron beam therapy: technique, dose and shielding",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ts-technique",
+      "content": [
+        {
+          "text": "Total skin electron beam therapy (TSEBT)",
+          "bold": true
+        },
+        {
+          "text": " treats the whole skin surface to a shallow depth. It is demanding and should be done only in centres with dedicated physics support. The common "
+        },
+        {
+          "text": "Stanford six-dual-field technique",
+          "bold": true
+        },
+        {
+          "text": ": the patient stands "
+        },
+        {
+          "text": "3-4 m",
+          "bold": true
+        },
+        {
+          "text": " from a linear accelerator (an extended distance to make a field large enough for the whole body) behind a "
+        },
+        {
+          "text": "scattering screen",
+          "bold": true
+        },
+        {
+          "text": " (polycarbonate or acrylic) that broadens and softens the beam and raises the surface dose. Nominal "
+        },
+        {
+          "text": "6-9 MeV",
+          "bold": true
+        },
+        {
+          "text": " electrons are degraded to lower energy by the screen and air. For each standing position, two fields are given with the gantry angled roughly "
+        },
+        {
+          "text": "15-20 degrees above and below horizontal",
+          "bold": true
+        },
+        {
+          "text": ", so the beams cover the body from head to foot while the photon contamination along the central axis falls away from the patient. "
+        },
+        {
+          "text": "Six positions",
+          "bold": true
+        },
+        {
+          "text": " (front, back and four obliques, 60 degrees apart) unfold the skin: three on day 1 and three on day 2 make one "
+        },
+        {
+          "text": "cycle",
+          "bold": true
+        },
+        {
+          "text": ". A typical Stanford-type depth dose has its maximum at about "
+        },
+        {
+          "text": "1 mm",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "80% at about 6-7 mm",
+          "bold": true
+        },
+        {
+          "text": " and 20% at about 12 mm."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts-eortc",
+      "caption": "EORTC consensus on TSEBT physics (Jones, J Am Acad Dermatol 2002), in our words",
+      "rowHeaders": true,
+      "columns": [
+        "Requirement",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-te-target",
+          "cells": [
+            [
+              {
+                "text": "Target"
+              }
+            ],
+            [
+              {
+                "text": "Epidermis, adnexa (hair follicles, sweat glands) and dermis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-depth",
+          "cells": [
+            [
+              {
+                "text": "Depth"
+              }
+            ],
+            [
+              {
+                "text": "80% isodose at least 4 mm",
+                "bold": true
+              },
+              {
+                "text": " below the surface; dose at "
+              },
+              {
+                "text": "20 mm",
+                "bold": true
+              },
+              {
+                "text": " below "
+              },
+              {
+                "text": "less than 20%",
+                "bold": true
+              },
+              {
+                "text": " of the surface maximum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-uni",
+          "cells": [
+            [
+              {
+                "text": "Uniformity"
+              }
+            ],
+            [
+              {
+                "text": "Within "
+              },
+              {
+                "text": "10%",
+                "bold": true
+              },
+              {
+                "text": " across the treatment plane at the patient; curved sites not above "
+              },
+              {
+                "text": "120%",
+                "bold": true
+              },
+              {
+                "text": " of the prescription"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-pos",
+          "cells": [
+            [
+              {
+                "text": "Positions"
+              }
+            ],
+            [
+              {
+                "text": "At least "
+              },
+              {
+                "text": "six",
+                "bold": true
+              },
+              {
+                "text": ", posed to unfold skin folds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-dist",
+          "cells": [
+            [
+              {
+                "text": "Distance"
+              }
+            ],
+            [
+              {
+                "text": "Source to patient about 3-8 m"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-oar",
+          "cells": [
+            [
+              {
+                "text": "Limits"
+              }
+            ],
+            [
+              {
+                "text": "Eye globe "
+              },
+              {
+                "text": "under 15%",
+                "bold": true
+              },
+              {
+                "text": " of the surface maximum when shielded; "
+              },
+              {
+                "text": "bremsstrahlung",
+                "concept": "ro-bremsstrahlung"
+              },
+              {
+                "text": " (photon) dose to marrow "
+              },
+              {
+                "text": "under 0.7 Gy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-te-dose",
+          "cells": [
+            [
+              {
+                "text": "Historic total"
+              }
+            ],
+            [
+              {
+                "text": "26 Gy or more at 4 mm depth, giving "
+              },
+              {
+                "text": "31-36 Gy",
+                "bold": true
+              },
+              {
+                "text": " at the trunk surface in 30-36 small fractions (about 1-1.2 Gy) over 6-10 weeks; fractions above 2-2.5 Gy add toxicity. Lower totals (10-12 Gy) are now usual"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts-shadow",
+      "content": [
+        {
+          "text": "Six positions still leave "
+        },
+        {
+          "text": "shadowed skin",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "soles",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "perineum and inner thighs",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "top of the scalp",
+          "bold": true
+        },
+        {
+          "text": ", under the breasts and a skin-fold apron, and the axillae. These get "
+        },
+        {
+          "text": "supplementary fields",
+          "bold": true
+        },
+        {
+          "text": " (low-energy electrons with bolus, or kilovoltage photons, often about 1 Gy per fraction for soles and perineum) or a scalp reflector, aiming for at least about "
+        },
+        {
+          "text": "20 Gy at 4 mm",
+          "bold": true
+        },
+        {
+          "text": " in a conventional-dose course. "
+        },
+        {
+          "text": "Shielding",
+          "bold": true
+        },
+        {
+          "text": " protects the most sensitive parts: "
+        },
+        {
+          "text": "internal (contact lens) ",
+          "bold": true
+        },
+        {
+          "text": "eye shields",
+          "bold": true,
+          "concept": "ro-eye-shield"
+        },
+        {
+          "text": " for part of the course, or external goggles when the eyelids are free of disease; lead "
+        },
+        {
+          "text": "finger and nail",
+          "bold": true
+        },
+        {
+          "text": " shields, footboards for part of the course, and a "
+        },
+        {
+          "text": "testicular",
+          "bold": true
+        },
+        {
+          "text": " shield. Thick tumours get a "
+        },
+        {
+          "text": "local boost",
+          "bold": true
+        },
+        {
+          "text": " before or at the start of TSEBT. Check delivered dose with "
+        },
+        {
+          "text": "in vivo dosimetry",
+          "bold": true
+        },
+        {
+          "text": " (diodes, TLD or OSLD) at the start of the course."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts-dose",
+      "content": [
+        {
+          "text": "Dose and response.",
+          "bold": true
+        },
+        {
+          "text": " Older series gave "
+        },
+        {
+          "text": "36 Gy",
+          "bold": true
+        },
+        {
+          "text": " over 9-10 weeks, and complete response rose with dose: under 20% below 10 Gy, about 55% at 10-20 Gy, two thirds to three quarters at 20-30 Gy and about "
+        },
+        {
+          "text": "94% at 30-36 Gy",
+          "bold": true
+        },
+        {
+          "text": ". Yet even complete responders relapse often, and high-dose TSEBT is the hardest MF treatment for patients to bear. The "
+        },
+        {
+          "text": "low-dose schedule",
+          "bold": true
+        },
+        {
+          "text": " has therefore largely replaced it. In the Stanford pooled analysis of three phase II trials (Hoppe, J Am Acad Dermatol 2015; 33 patients, stage IB-IIIA), "
+        },
+        {
+          "text": "12 Gy in 1 Gy fractions over 3 weeks",
+          "bold": true
+        },
+        {
+          "text": " gave an "
+        },
+        {
+          "text": "overall response of 88%",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "complete response in 27%",
+          "bold": true
+        },
+        {
+          "text": " (9 patients), response by a median of about 8 weeks and clinical benefit lasting a median of about 70 weeks, with far less toxicity. The UK Cutaneous Lymphoma Group (Morris, IJROBP 2017; 103 patients) gave "
+        },
+        {
+          "text": "12 Gy in 8 fractions over 2 weeks",
+          "bold": true
+        },
+        {
+          "text": ": overall response 87%, complete response 18%, median response duration about 12 months. Because 12 Gy is gentle, it "
+        },
+        {
+          "text": "can be repeated",
+          "bold": true
+        },
+        {
+          "text": " at relapse and combined with maintenance systemic or skin-directed therapy. NCCN lists "
+        },
+        {
+          "text": "12-36 Gy",
+          "bold": true
+        },
+        {
+          "text": ", with the lower end now usual. The 8e text describes the same shift to reduced doses (10-20 Gy) without naming these two studies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts-compare",
+      "caption": "Low-dose against conventional-dose TSEBT",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Low dose (12 Gy)",
+        "Conventional (30-36 Gy)"
+      ],
+      "rows": [
+        {
+          "id": "r-tc-sched",
+          "cells": [
+            [
+              {
+                "text": "Schedule"
+              }
+            ],
+            [
+              {
+                "text": "12 Gy in 8-12 fractions over 2-3 weeks"
+              }
+            ],
+            [
+              {
+                "text": "30-36 Gy in about 1-2 Gy fractions over 8-10 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tc-resp",
+          "cells": [
+            [
+              {
+                "text": "Response"
+              }
+            ],
+            [
+              {
+                "text": "Overall about 87-88%; complete about 18-27%"
+              }
+            ],
+            [
+              {
+                "text": "Complete response about 75-94% depending on T stage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tc-tox",
+          "cells": [
+            [
+              {
+                "text": "Toxicity"
+              }
+            ],
+            [
+              {
+                "text": "Mild erythema, dryness, temporary hair loss; nail loss and loss of sweating uncommon"
+              }
+            ],
+            [
+              {
+                "text": "Desquamation, nail loss, anhidrosis, foot oedema and blisters, epistaxis; more late skin damage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tc-repeat",
+          "cells": [
+            [
+              {
+                "text": "Repeat courses"
+              }
+            ],
+            [
+              {
+                "text": "Easy to repeat"
+              }
+            ],
+            [
+              {
+                "text": "Further courses limited by cumulative dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tc-use",
+          "cells": [
+            [
+              {
+                "text": "Typical use now"
+              }
+            ],
+            [
+              {
+                "text": "Default",
+                "bold": true
+              },
+              {
+                "text": " for most patients, alone or before maintenance therapy"
+              }
+            ],
+            [
+              {
+                "text": "Selected patients where a deep, durable clearance is sought, for example before allogeneic transplant (practice varies)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ts-trap",
+      "title": "Where people go wrong: chasing a 36 Gy complete response",
+      "content": [
+        {
+          "text": "A higher dose buys more complete responses but "
+        },
+        {
+          "text": "not longer survival",
+          "bold": true
+        },
+        {
+          "text": ", and most patients relapse whatever the dose. Starting with 36 Gy spends skin tolerance that a "
+        },
+        {
+          "text": "second or third course",
+          "bold": true
+        },
+        {
+          "text": " may need later. For most patients, "
+        },
+        {
+          "text": "12 Gy",
+          "bold": true
+        },
+        {
+          "text": " and then maintenance (topicals, phototherapy or systemic therapy) is the better plan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts-lowdose",
+      "questionId": "q-ts-lowdose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts-shadow",
+      "questionId": "q-ts-shadow"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts-depth",
+      "questionId": "q-ts-depth"
+    },
+    {
+      "type": "heading",
+      "id": "h-mf-results",
+      "level": 1,
+      "text": "TSEBT results by stage, toxicity, systemic therapy and MF variants",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-ts-results",
+      "caption": "What TSEBT achieves by T stage (conventional-dose series; outcomes from the 8e chapter and cited series)",
+      "rowHeaders": true,
+      "columns": [
+        "T stage",
+        "Result",
+        "Practice point"
+      ],
+      "rows": [
+        {
+          "id": "r-tr-t1",
+          "cells": [
+            [
+              {
+                "text": "T1 (under 10% BSA)"
+              }
+            ],
+            [
+              {
+                "text": "Complete response above 90%; about 40% relapse-free at 15 years (about 70% once small relapses are salvaged)"
+              }
+            ],
+            [
+              {
+                "text": "No longer recommended: skin-directed therapy or local RT suffices"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-t2",
+          "cells": [
+            [
+              {
+                "text": "T2 (10% or more)"
+              }
+            ],
+            [
+              {
+                "text": "Complete response 76-90%; relapse-free about 50% at 5 years"
+              }
+            ],
+            [
+              {
+                "text": "Adjuvant PUVA or topical mechlorethamine improves relapse-free survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-t3",
+          "cells": [
+            [
+              {
+                "text": "T3 (tumours)"
+              }
+            ],
+            [
+              {
+                "text": "Complete response about 44-54%, better than any other single treatment"
+              }
+            ],
+            [
+              {
+                "text": "Boost thick tumours",
+                "bold": true
+              },
+              {
+                "text": " before or with TSEBT; follow with maintenance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr-t4",
+          "cells": [
+            [
+              {
+                "text": "T4 (erythroderma)"
+              }
+            ],
+            [
+              {
+                "text": "Response 70-100% if node and blood negative; lower with blood or extracutaneous disease"
+              }
+            ],
+            [
+              {
+                "text": "Combine with "
+              },
+              {
+                "text": "extracorporeal photopheresis (ECP)",
+                "bold": true
+              },
+              {
+                "text": "; erythrodermic skin may need smaller daily doses"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ts-tox",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tt-acute",
+          "text": [
+            {
+              "text": "Acute:",
+              "bold": true
+            },
+            {
+              "text": " erythema, itch flare, dryness and dry desquamation, temporary loss of scalp and body hair, eyebrows and lashes; with higher doses nail shedding (they regrow), reduced sweating, swelling and blisters on the feet, nose dryness and bleeding, and rarely gynaecomastia. "
+            },
+            {
+              "text": "All are much milder after 12 Gy.",
+              "bold": true
+            },
+            {
+              "text": " Watch for "
+            },
+            {
+              "text": "skin infection",
+              "bold": true
+            },
+            {
+              "text": " (Staphylococcus) during treatment."
+            }
+          ]
+        },
+        {
+          "id": "i-tt-grade",
+          "text": [
+            {
+              "text": "Grading (CTCAE v5 ",
+              "bold": true
+            },
+            {
+              "text": "radiation dermatitis",
+              "bold": true,
+              "concept": "ro-radiation-dermatitis"
+            },
+            {
+              "text": "):",
+              "bold": true
+            },
+            {
+              "text": " grade 1 faint erythema or dry desquamation; grade 2 moderate to brisk erythema or patchy moist desquamation mostly in folds; grade 3 moist desquamation beyond folds or bleeding with minor trauma; grade 4 skin necrosis or full-thickness ulceration."
+            }
+          ]
+        },
+        {
+          "id": "i-tt-late",
+          "text": [
+            {
+              "text": "Late (dose related):",
+              "bold": true
+            },
+            {
+              "text": " chronic dryness, permanent patchy alopecia, nail dystrophy, telangiectasia, cataract (if eyes not shielded) and "
+            },
+            {
+              "text": "second skin cancers",
+              "bold": true
+            },
+            {
+              "text": " (basal and squamous cell carcinoma, melanoma), especially after PUVA or repeated courses. Lifelong skin checks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mf-bystage",
+      "caption": "A treatment frame by stage (consistent with NCCN Primary Cutaneous Lymphomas and EORTC consensus)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "First line",
+        "Radiation's place"
+      ],
+      "rows": [
+        {
+          "id": "r-bs-min",
+          "cells": [
+            [
+              {
+                "text": "Minimal IA"
+              }
+            ],
+            [
+              {
+                "text": "Local RT or topical therapy"
+              }
+            ],
+            [
+              {
+                "text": "Local RT 24-30 Gy can be curative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bs-ia",
+          "cells": [
+            [
+              {
+                "text": "IA-IIA"
+              }
+            ],
+            [
+              {
+                "text": "Topical steroids, mechlorethamine, bexarotene gel, NB-UVB or PUVA; observation for limited IA"
+              }
+            ],
+            [
+              {
+                "text": "Local RT 8 Gy for resistant lesions; "
+              },
+              {
+                "text": "TSEBT for widespread or refractory T2",
+                "bold": true
+              },
+              {
+                "text": " with adjuvant skin therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bs-iib",
+          "cells": [
+            [
+              {
+                "text": "IIB"
+              }
+            ],
+            [
+              {
+                "text": "TSEBT or local RT for few tumours, plus systemic therapy (bexarotene, interferon, methotrexate, "
+              },
+              {
+                "text": "brentuximab vedotin",
+                "bold": true
+              },
+              {
+                "text": " if CD30+)"
+              }
+            ],
+            [
+              {
+                "text": "TSEBT is a mainstay",
+                "bold": true
+              },
+              {
+                "text": "; boost tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bs-iii",
+          "cells": [
+            [
+              {
+                "text": "III and Sézary syndrome"
+              }
+            ],
+            [
+              {
+                "text": "ECP, "
+              },
+              {
+                "text": "mogamulizumab",
+                "bold": true
+              },
+              {
+                "text": " (high blood burden), interferon, bexarotene, methotrexate"
+              }
+            ],
+            [
+              {
+                "text": "Low-dose TSEBT with ECP or systemic therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bs-iv",
+          "cells": [
+            [
+              {
+                "text": "IVA-IVB"
+              }
+            ],
+            [
+              {
+                "text": "Systemic therapy (brentuximab vedotin, pralatrexate, HDAC inhibitors, pembrolizumab, single-agent chemotherapy); allogeneic transplant for fit refractory patients"
+              }
+            ],
+            [
+              {
+                "text": "Palliative TSEBT and local RT; TSEBT to clear skin before transplant"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mf-systemic",
+      "content": [
+        {
+          "text": "Systemic options grew after the 8e chapter's sources but its trials still define them. "
+        },
+        {
+          "text": "ALCANZA",
+          "bold": true
+        },
+        {
+          "text": " (Prince, Lancet 2017) randomised CD30-positive MF and primary cutaneous ALCL to "
+        },
+        {
+          "text": "brentuximab vedotin",
+          "bold": true
+        },
+        {
+          "text": " or physician's choice (methotrexate or bexarotene): response lasting at least 4 months "
+        },
+        {
+          "text": "56% against 13%",
+          "bold": true
+        },
+        {
+          "text": ", at the cost of peripheral neuropathy in about two thirds. "
+        },
+        {
+          "text": "MAVORIC",
+          "bold": true
+        },
+        {
+          "text": " (Kim, Lancet Oncol 2018) compared "
+        },
+        {
+          "text": "mogamulizumab",
+          "bold": true
+        },
+        {
+          "text": " (anti-CCR4) with vorinostat: median progression-free survival "
+        },
+        {
+          "text": "7.7 against 3.1 months",
+          "bold": true
+        },
+        {
+          "text": ", with most benefit in blood disease. Multi-agent chemotherapy gives short responses and is "
+        },
+        {
+          "text": "not first line",
+          "bold": true
+        },
+        {
+          "text": "; single agents are preferred. "
+        },
+        {
+          "text": "Autologous transplant does not work; allogeneic transplant",
+          "bold": true
+        },
+        {
+          "text": " offers durable remission to selected refractory patients, often after TSEBT to clear the skin."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mf-variants",
+      "caption": "MF variants that change radiation planning",
+      "rowHeaders": true,
+      "columns": [
+        "Variant",
+        "Features",
+        "Radiation"
+      ],
+      "rows": [
+        {
+          "id": "r-mv-folli",
+          "cells": [
+            [
+              {
+                "text": "Folliculotropic MF",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cells around hair follicles; head and neck; acne-like papules, cysts, alopecia; worse than classic MF stage for stage"
+              }
+            ],
+            [
+              {
+                "text": "Deeper target: higher electron energy for local RT; TSEBT works but less completely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mv-pag",
+          "cells": [
+            [
+              {
+                "text": "Pagetoid reticulosis (Woringer-Kolopp)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Single scaly plaque on a limb; very slow; CD4+ or CD8+ (exclude aggressive epidermotropic CD8+ lymphoma)"
+              }
+            ],
+            [
+              {
+                "text": "Local RT",
+                "bold": true
+              },
+              {
+                "text": " gives durable control"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mv-gss",
+          "cells": [
+            [
+              {
+                "text": "Granulomatous slack skin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lax folds of skin in axilla and groin; rare; risk of second lymphoma (Hodgkin, MF)"
+              }
+            ],
+            [
+              {
+                "text": "Excision or local RT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mv-hypo",
+          "cells": [
+            [
+              {
+                "text": "Hypopigmented MF",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Children and young adults with darker skin; pale patches on trunk and limbs; often "
+              },
+              {
+                "text": "CD8+",
+                "bold": true
+              },
+              {
+                "text": "; indolent"
+              }
+            ],
+            [
+              {
+                "text": "Phototherapy first; managed like classic MF"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mf-alg",
+      "title": "Choosing radiation for MF and Sézary syndrome",
+      "nodes": [
+        {
+          "id": "n-mf-extent",
+          "text": "How much skin is involved, and how thick?",
+          "branches": [
+            {
+              "label": "One lesion or a tight cluster (minimal IA)",
+              "outcome": "Local RT 24-30 Gy, lesion plus 1-2 cm, 80% isodose to the deep dermis."
+            },
+            {
+              "label": "Patches or plaques, under 10% BSA",
+              "outcome": "Topical or phototherapy; 8 Gy single fraction to any lesion that resists."
+            },
+            {
+              "label": "Widespread patches, plaques or tumours, or erythroderma",
+              "to": "n-mf-blood"
+            }
+          ]
+        },
+        {
+          "id": "n-mf-blood",
+          "text": "Blood B2, effaced nodes or visceral disease?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Low-dose TSEBT 12 Gy (boost thick tumours first), then maintenance skin-directed or systemic therapy; repeat TSEBT at relapse."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Systemic therapy (mogamulizumab, ECP, brentuximab vedotin if CD30+) with low-dose TSEBT for skin control; 12-30 Gy to symptomatic nodes; consider allogeneic transplant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mf-india",
+      "content": [
+        {
+          "text": "Indian cutaneous lymphoma series describe "
+        },
+        {
+          "text": "younger patients",
+          "bold": true
+        },
+        {
+          "text": " than Western ones and a strong "
+        },
+        {
+          "text": "T-cell predominance",
+          "bold": true
+        },
+        {
+          "text": ": a South Indian tertiary series of 24 primary cutaneous lymphomas (2016-2019) found "
+        },
+        {
+          "text": "23 T-cell and only 1 B-cell",
+          "bold": true
+        },
+        {
+          "text": " case, MF in 71%, half the patients under 50, and HTLV-1 positivity in 3 of 10 tested, so "
+        },
+        {
+          "text": "adult T-cell leukaemia/lymphoma",
+          "bold": true
+        },
+        {
+          "text": " belongs in the differential and HTLV-1 serology in the work-up. "
+        },
+        {
+          "text": "Hypopigmented MF",
+          "bold": true
+        },
+        {
+          "text": " is relatively common in Indian children and young adults and is easily mistaken for leprosy, pityriasis alba or vitiligo; biopsy persistent pale patches. "
+        },
+        {
+          "text": "TSEBT is available at only a few Indian centres",
+          "bold": true
+        },
+        {
+          "text": "; the Department of Radiotherapy at PGIMER Chandigarh, for example, has published how it commissioned the Stanford technique on its linear accelerator (a field about 80 x 160 cm at about 4 m, flat within about 5%). Where TSEBT is not available, phototherapy (widely available in dermatology departments), "
+        },
+        {
+          "text": "single-fraction 8 Gy local fields",
+          "bold": true
+        },
+        {
+          "text": " and referral for a "
+        },
+        {
+          "text": "12 Gy course",
+          "bold": true
+        },
+        {
+          "text": " keep travel and cost low."
+        }
+      ],
+      "sources": [
+        "Shana B et al. Primary cutaneous lymphoma case series, South India. Indian J Cancer 2024;61(1):172-9",
+        "Trivedi G et al. Commissioning the TSET technique. J Cancer Res Ther 2024;20(1):389-95",
+        "Parida DK, Barik SK. Life after total skin electron irradiation. J Cancer Res Ther 2023;19:1419-22"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ts-photo",
+      "kind": "photo",
+      "asset": {
+        "sha256": "43309a4f382ab6d29b9404c74a30483ee5ef010aca2b7aa03e81735ced5e3b59",
+        "width": 708,
+        "height": 220
+      },
+      "alt": "Three photographs of the front of an older man's trunk and arms, from the shoulders to the hips. Panel A shows many red-brown scaly plaques scattered over the chest, abdomen and arms. Panel B, a month later, shows the plaques flattened and faded to pale pink-brown marks. Panel C, a year later, shows mostly clear skin with faint residual pigmentation. No face is shown.",
+      "caption": "Disseminated plaque-stage mycosis fungoides before total skin electron beam therapy (A), one month after (B) and one year after (C). The plaques flatten within weeks; the brown staining left behind fades over the following year, though some may remain for good.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mycosis fungoides plaques before and after total skin electron beam therapy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11997445/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Front Oncol 2025;15:1498855, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "summary",
+      "id": "b-mf-summary",
+      "points": [
+        {
+          "id": "p-mf-1",
+          "text": [
+            {
+              "text": "MF: skin-homing CD4+ T cells; patches, plaques, tumours (1 cm or more) and erythroderma (over 80% BSA); diagnose with two or more biopsies and the ISCL point score."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-2",
+          "text": [
+            {
+              "text": "TNMB: T1 under 10%, T2 10% or more, T3 any tumour (IIB), T4 erythroderma (III); B2 or N3 makes IVA; visceral IVB. Sézary syndrome = erythroderma + B2."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-3",
+          "text": [
+            {
+              "text": "Stage IA has normal life expectancy; CLIC adverse factors in advanced disease: stage IV, age over 60, high LDH, large-cell transformation."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-4",
+          "text": [
+            {
+              "text": "Local RT: 24-30 Gy for unilesional cure; 8 Gy single fraction palliates a lesion; margin 1-2 cm, 80% isodose at about 4-5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-5",
+          "text": [
+            {
+              "text": "TSEBT: Stanford six positions, dual fields, 3-4 m, scatter screen; boost shadowed soles, perineum, scalp; shield eyes, nails, testes."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-6",
+          "text": [
+            {
+              "text": "12 Gy TSEBT gives about 88% response with little toxicity and can be repeated; 30-36 Gy adds complete responses but not survival."
+            }
+          ]
+        },
+        {
+          "id": "p-mf-7",
+          "text": [
+            {
+              "text": "Systemic: brentuximab vedotin (ALCANZA), mogamulizumab (MAVORIC), ECP for erythroderma; allogeneic, not autologous, transplant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts-t3",
+      "questionId": "q-ts-t3"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mf-alcanza",
+      "questionId": "q-mf-alcanza"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mf-sezary",
+      "stem": "A 64-year-old man has red, scaly skin over about 90% of his body, generalised itch and palpable axillary nodes. Flow cytometry shows 1,800 CD4+CD7- cells per microlitre with a T-cell clone matching the skin. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He has stage IIIB disease because erythroderma with blood involvement is stage III"
+        },
+        {
+          "key": "B",
+          "text": "He has Sézary syndrome, which is at least stage IVA1"
+        },
+        {
+          "key": "C",
+          "text": "He needs a visceral biopsy before he can be staged"
+        },
+        {
+          "key": "D",
+          "text": "His blood finding is B1 because the count is below 2,000 per microlitre"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stage IIIB is erythroderma with **B1** blood, not B2.",
+          "C": "Visceral disease would make him IVB, but staging does not need it to place him in IVA1 here.",
+          "D": "B2 starts at **1,000** per microlitre with a clone, not 2,000."
+        },
+        "whyRight": "Erythroderma plus **B2** blood (1,000 per microlitre or more with a clone) defines **Sézary syndrome**, and B2 puts any patient into **stage IVA1** at least.",
+        "memoryCues": [
+          "B2 + erythroderma = Sézary = stage IV."
+        ],
+        "allOptions": {
+          "A": "B1, not B2.",
+          "B": "Correct.",
+          "C": "Not needed.",
+          "D": "Threshold is 1,000."
+        },
+        "references": [
+          {
+            "source": "Olsen EA et al. ISCL/USCLC/EORTC staging update. Blood 2022;140:419-37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-mf-sezary",
+        "b-mf-groups"
+      ],
+      "concepts": [
+        "ro-sezary-syndrome"
+      ]
+    },
+    {
+      "id": "q-mf-node",
+      "stem": "A man with stage IB MF has three enlarged nodes: a 1.6 cm cervical node (SUVmax 3), a 2.4 cm inguinal node (SUVmax 7) draining involved thigh skin, and a 1.5 cm axillary node (SUVmax 3). Which node should be excised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cervical node, because cervical nodes always come first"
+        },
+        {
+          "key": "B",
+          "text": "The inguinal node"
+        },
+        {
+          "key": "C",
+          "text": "The axillary node"
+        },
+        {
+          "key": "D",
+          "text": "None; a fine-needle aspirate of any node is enough"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cervical nodes take priority only when size, uptake and drainage are otherwise equal.",
+          "C": "It is smaller with lower uptake than the inguinal node.",
+          "D": "Nodal grading (Dutch or NCI) needs node architecture, so an excision biopsy is required."
+        },
+        "whyRight": "Choose the **largest node draining involved skin or the one with the highest SUV**; here the inguinal node wins on both. Only when everything is equal does the cervical-axillary-inguinal order apply.",
+        "memoryCues": [
+          "Biggest, hottest, draining: then neck, axilla, groin."
+        ],
+        "allOptions": {
+          "A": "Only a tie-breaker.",
+          "B": "Correct.",
+          "C": "Smaller and cooler.",
+          "D": "Excise for grading."
+        },
+        "references": [
+          {
+            "source": "ISCL/EORTC staging recommendations (Olsen, Blood 2007)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "workup"
+      ],
+      "teaches": [
+        "b-mf-workup"
+      ]
+    },
+    {
+      "id": "q-mf-stage",
+      "stem": "A woman has MF patches and plaques over 15% of her skin and a single 1.5 cm nodule on the thigh. Nodes, blood and CT are normal. What is her stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IB"
+        },
+        {
+          "key": "B",
+          "text": "IIA"
+        },
+        {
+          "key": "C",
+          "text": "IIB"
+        },
+        {
+          "key": "D",
+          "text": "IIIA"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "IB would fit the patches and plaques alone (T2), but the nodule changes the T category.",
+          "B": "IIA needs abnormal nodes (N1-2) with T1-2 skin disease.",
+          "D": "IIIA needs erythroderma (T4)."
+        },
+        "whyRight": "A single tumour of 1 cm or more makes the skin **T3**, and T3 with N0-2, M0, B0-1 is **stage IIB**, whatever the surface area of the rest.",
+        "memoryCues": [
+          "One tumour = IIB."
+        ],
+        "allOptions": {
+          "A": "Ignores the tumour.",
+          "B": "Needs nodes.",
+          "C": "Correct.",
+          "D": "Needs erythroderma."
+        },
+        "references": [
+          {
+            "source": "Olsen E et al. ISCL/EORTC revisions to MF/SS staging. Blood 2007;110:1713-22"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-mf-groups",
+        "b-mf-stage-notes"
+      ]
+    },
+    {
+      "id": "q-mf-ery",
+      "stem": "Which finding most clearly predicts a poor outcome in a patient with stage IIB-IV MF, according to the CLIC prognostic index?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Folliculotropic histology"
+        },
+        {
+          "key": "B",
+          "text": "Large-cell transformation"
+        },
+        {
+          "key": "C",
+          "text": "Plaques rather than patches"
+        },
+        {
+          "key": "D",
+          "text": "Female sex"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Folliculotropism was an adverse factor in the early-stage CLIPi, not the advanced-stage CLIC index.",
+          "C": "Plaques count in the early-stage CLIPi.",
+          "D": "Male sex, not female, was adverse in CLIPi."
+        },
+        "whyRight": "The CLIC index for advanced MF/SS uses **stage IV, age over 60, raised LDH and large-cell transformation**; 3-4 factors give about 28% 5-year survival.",
+        "memoryCues": [
+          "CLIC: IV, 60, LDH, LCT."
+        ],
+        "allOptions": {
+          "A": "Early-stage index.",
+          "B": "Correct.",
+          "C": "Early-stage index.",
+          "D": "Male sex is adverse."
+        },
+        "references": [
+          {
+            "source": "Scarisbrick JJ et al. J Clin Oncol 2015;33:3766-73"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prognosis"
+      ],
+      "teaches": [
+        "b-mf-prog"
+      ]
+    },
+    {
+      "id": "q-mf-unilesional",
+      "stem": "A 45-year-old has a single 3 cm MF plaque on the buttock; staging shows nothing else. You plan curative local electrons. Which prescription is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 Gy in 1 fraction"
+        },
+        {
+          "key": "B",
+          "text": "12 Gy in 3 fractions"
+        },
+        {
+          "key": "C",
+          "text": "24-30 Gy in 2 Gy fractions with a 1-2 cm margin"
+        },
+        {
+          "key": "D",
+          "text": "36 Gy total skin electrons"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "8 Gy is the palliative standard; local recurrence is higher at low doses when cure is the aim.",
+          "B": "Doses of 20 Gy or less had more in-field recurrence in the Yale and Cotter series.",
+          "D": "TSEBT for a single lesion is overtreatment."
+        },
+        "whyRight": "Minimal, unilesional MF can be cured with **local RT of at least 24 Gy** (ILROG 24-30 Gy) to the lesion plus **1-2 cm**.",
+        "memoryCues": [
+          "Single lesion, curative: 24 Gy or more."
+        ],
+        "allOptions": {
+          "A": "Palliative.",
+          "B": "Too low.",
+          "C": "Correct.",
+          "D": "Overtreatment."
+        },
+        "references": [
+          {
+            "source": "Wilson LD et al. IJROBP 1998;40:109-15"
+          },
+          {
+            "source": "Specht L et al. ILROG guidelines. IJROBP 2015;92:32-9"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-mf-local-dose",
+        "b-mf-local-tech"
+      ]
+    },
+    {
+      "id": "q-mf-8gy",
+      "stem": "A man with stage IIB MF on systemic therapy has a painful, ulcerated 3 cm tumour on the forearm. What local radiation is standard?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 Gy in 1 fraction"
+        },
+        {
+          "key": "B",
+          "text": "8 Gy in 1 fraction"
+        },
+        {
+          "key": "C",
+          "text": "36 Gy in 18 fractions"
+        },
+        {
+          "key": "D",
+          "text": "50 Gy in 25 fractions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Too low for a T-cell tumour; 2 x 2 Gy is the B-cell palliative dose.",
+          "C": "Works, but needs weeks of visits for a palliative goal.",
+          "D": "MF never needs solid-tumour doses."
+        },
+        "whyRight": "A **single 8 Gy fraction** gives a response in about 90% of MF lesions and more durable control than 4 Gy.",
+        "memoryCues": [
+          "MF lesion palliation: one 8."
+        ],
+        "allOptions": {
+          "A": "B-cell dose, and too low.",
+          "B": "Correct.",
+          "C": "Unnecessary.",
+          "D": "Far too high."
+        },
+        "references": [
+          {
+            "source": "Thomas TO et al. IJROBP 2013;85:747-53"
+          },
+          {
+            "source": "Neelis KJ et al. IJROBP 2009;74:154-8"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose",
+        "palliation"
+      ],
+      "teaches": [
+        "b-mf-local-dose"
+      ]
+    },
+    {
+      "id": "q-ts-lowdose",
+      "stem": "Which statement about 12 Gy total skin electron beam therapy is supported by the evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its complete response rate equals that of 36 Gy"
+        },
+        {
+          "key": "B",
+          "text": "It gives a high overall response with little toxicity and can be repeated"
+        },
+        {
+          "key": "C",
+          "text": "It is reserved for erythrodermic disease"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be combined with systemic therapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Complete response is lower (about 18-27% against up to 94% at 30-36 Gy).",
+          "C": "It is used across stages IB-IV.",
+          "D": "It is often followed by or combined with systemic or skin-directed maintenance."
+        },
+        "whyRight": "Pooled Stanford phase II trials and the UK series show **about 87-88% overall response** after **12 Gy** with mild toxicity, and courses can be **repeated** at relapse.",
+        "memoryCues": [
+          "12 Gy: high response, low harm, repeatable."
+        ],
+        "allOptions": {
+          "A": "Lower CR.",
+          "B": "Correct.",
+          "C": "All stages.",
+          "D": "Combinable."
+        },
+        "references": [
+          {
+            "source": "Hoppe RT et al. J Am Acad Dermatol 2015;72:286-92"
+          },
+          {
+            "source": "Morris S et al. IJROBP 2017;99:627-33"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "trials"
+      ],
+      "teaches": [
+        "b-ts-dose",
+        "b-ts-compare"
+      ],
+      "concepts": [
+        "ro-total-skin-electron-therapy"
+      ]
+    },
+    {
+      "id": "q-ts-shadow",
+      "stem": "During Stanford-technique TSEBT, which pair of sites most needs supplementary fields because the six positions under-dose them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Forehead and anterior chest"
+        },
+        {
+          "key": "B",
+          "text": "Soles of the feet and perineum"
+        },
+        {
+          "key": "C",
+          "text": "Outer thighs and back"
+        },
+        {
+          "key": "D",
+          "text": "Upper arms and abdomen"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "These face the beam in the anterior positions.",
+          "C": "These are covered by the oblique and posterior positions.",
+          "D": "These are well exposed with the arms raised."
+        },
+        "whyRight": "The **soles, perineum and inner thighs** (and the scalp vertex and skin folds) are shadowed in every standing position and need **supplementary fields**.",
+        "memoryCues": [
+          "Soles, perineum, scalp top: shadowed."
+        ],
+        "allOptions": {
+          "A": "Well treated.",
+          "B": "Correct.",
+          "C": "Well treated.",
+          "D": "Well treated."
+        },
+        "references": [
+          {
+            "source": "Jones GW et al. EORTC TSEBT consensus. J Am Acad Dermatol 2002;47:364-70"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-ts-shadow"
+      ]
+    },
+    {
+      "id": "q-ts-depth",
+      "stem": "The EORTC consensus sets which depth-dose requirement for total skin electron beam therapy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "80% isodose at least 4 mm deep, and under 20% of maximum at 20 mm"
+        },
+        {
+          "key": "B",
+          "text": "Maximum dose at 1 cm, 50% at 2 cm"
+        },
+        {
+          "key": "C",
+          "text": "90% isodose at 10 mm"
+        },
+        {
+          "key": "D",
+          "text": "100% at the surface with no dose beyond 2 mm"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This describes a far more penetrating beam that would irradiate marrow and viscera.",
+          "C": "That would deepen the dose far beyond the dermis.",
+          "D": "Too shallow: the dermis and adnexa lie deeper than 2 mm."
+        },
+        "whyRight": "The target is the epidermis, adnexa and dermis, so the **80% isodose must reach at least 4 mm**, while dose at **20 mm must stay below 20%** of the maximum.",
+        "memoryCues": [
+          "80 at 4, under 20 at 20."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too deep.",
+          "C": "Too deep.",
+          "D": "Too shallow."
+        },
+        "references": [
+          {
+            "source": "Jones GW et al. J Am Acad Dermatol 2002;47:364-70"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "physics"
+      ],
+      "teaches": [
+        "b-ts-eortc"
+      ]
+    },
+    {
+      "id": "q-ts-t3",
+      "stem": "A patient with stage IIB MF has widespread plaques and three tumours, the thickest 2 cm deep. Low-dose TSEBT is planned. What should happen to the thick tumours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing extra; TSEBT treats them fully"
+        },
+        {
+          "key": "B",
+          "text": "Boost them locally before or at the start of TSEBT"
+        },
+        {
+          "key": "C",
+          "text": "Boost them only after TSEBT if they persist at 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Excise them first"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Total skin electrons lose dose quickly beyond about 6-7 mm, so a 2 cm tumour is under-dosed at its base.",
+          "C": "Waiting leaves the deep tumour under-treated during the whole course.",
+          "D": "Surgery is not needed; MF tumours are very radiosensitive."
+        },
+        "whyRight": "Thick tumours get a **local boost before or at the start of TSEBT** so they thin enough for the total skin electrons to reach their full depth.",
+        "memoryCues": [
+          "Tumour: boost first."
+        ],
+        "allOptions": {
+          "A": "Under-doses depth.",
+          "B": "Correct.",
+          "C": "Too late.",
+          "D": "Unneeded."
+        },
+        "references": [
+          {
+            "source": "Specht L et al. IJROBP 2015;92:32-9"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-ts-results",
+        "b-mf-local-dose"
+      ]
+    },
+    {
+      "id": "q-mf-alcanza",
+      "stem": "In ALCANZA, brentuximab vedotin was compared with physician's choice in CD30-positive MF and primary cutaneous ALCL. What was the main toxicity of the brentuximab arm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cardiomyopathy"
+        },
+        {
+          "key": "B",
+          "text": "Peripheral neuropathy"
+        },
+        {
+          "key": "C",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "D",
+          "text": "Severe skin rash"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Not a feature of brentuximab vedotin.",
+          "C": "Hypothyroidism is linked to bexarotene, one of the control drugs.",
+          "D": "Drug rash is linked more with mogamulizumab."
+        },
+        "whyRight": "Brentuximab vedotin carries monomethyl auristatin E, a microtubule poison, so **peripheral neuropathy** affected about two thirds of patients while response lasting 4 months rose to **56% from 13%**.",
+        "memoryCues": [
+          "Brentuximab: nerves."
+        ],
+        "allOptions": {
+          "A": "No.",
+          "B": "Correct.",
+          "C": "Bexarotene.",
+          "D": "Mogamulizumab."
+        },
+        "references": [
+          {
+            "source": "Prince HM et al. Lancet 2017;390:555-66"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic",
+        "trials"
+      ],
+      "teaches": [
+        "b-mf-systemic"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mf-cd",
+      "front": "Cell of origin of mycosis fungoides?",
+      "back": "Skin-homing CD4+ memory T cells (CD3+CD4+CD45RO+, often CD7- and CD26-).",
+      "sourceBlockId": "b-mf-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-tumour",
+      "front": "Size that defines an MF tumour?",
+      "back": "A solid nodule 1 cm or more with deep or vertical growth (T3).",
+      "sourceBlockId": "b-mf-lesions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-ery",
+      "front": "Erythroderma in MF staging?",
+      "back": "Confluent erythema over more than 80% of body surface (T4).",
+      "sourceBlockId": "b-mf-lesions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-iscl",
+      "front": "ISCL score needed for early MF?",
+      "back": "4 points or more (clinical, histology, clonality, immunophenotype).",
+      "sourceBlockId": "b-mf-iscl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-ss",
+      "front": "Definition of Sézary syndrome?",
+      "back": "Erythroderma plus B2 blood (1,000 or more Sézary-type cells per microlitre with clone); at least stage IVA1.",
+      "sourceBlockId": "b-mf-sezary",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-t1t2",
+      "front": "T1 versus T2 in MF?",
+      "back": "Patches or plaques under 10% of skin (T1) or 10% or more (T2).",
+      "sourceBlockId": "b-mf-tnmb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-iib",
+      "front": "Any tumour in MF makes the stage?",
+      "back": "IIB (T3, N0-2, M0, B0-1).",
+      "sourceBlockId": "b-mf-groups",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-clic",
+      "front": "CLIC adverse factors in advanced MF?",
+      "back": "Stage IV, age over 60, raised LDH, large-cell transformation.",
+      "sourceBlockId": "b-mf-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-lct",
+      "front": "Large-cell transformation?",
+      "back": "Large cells over 25% of the infiltrate; worse survival.",
+      "sourceBlockId": "b-mf-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-unidose",
+      "front": "Curative dose for unilesional MF?",
+      "back": "24-30 Gy (at least 24 Gy) with a 1-2 cm margin.",
+      "sourceBlockId": "b-mf-local-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-paldose",
+      "front": "Palliative dose for an MF lesion?",
+      "back": "8 Gy in one fraction (or 2 x 4 Gy).",
+      "sourceBlockId": "b-mf-local-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-stanford",
+      "front": "Stanford TSEBT set-up?",
+      "back": "Six positions, two angled fields each, 3-4 m from the linac, scatter screen; one cycle over 2 days.",
+      "sourceBlockId": "b-ts-technique",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-eortc",
+      "front": "EORTC TSEBT depth rule?",
+      "back": "80% isodose at least 4 mm; under 20% of maximum at 20 mm.",
+      "sourceBlockId": "b-ts-eortc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-marrow",
+      "front": "EORTC limit for photon contamination?",
+      "back": "Under 0.7 Gy to bone marrow.",
+      "sourceBlockId": "b-ts-eortc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-shadow",
+      "front": "Shadowed areas needing TSEBT supplements?",
+      "back": "Soles, perineum and inner thighs, scalp vertex, skin folds.",
+      "sourceBlockId": "b-ts-shadow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-12",
+      "front": "Low-dose TSEBT schedule and result?",
+      "back": "12 Gy over 2-3 weeks; overall response about 88%, complete about a quarter; repeatable.",
+      "sourceBlockId": "b-ts-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-t3",
+      "front": "TSEBT complete response in T3 disease?",
+      "back": "About 44-54%; boost tumours before or at the start.",
+      "sourceBlockId": "b-ts-results",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts-ecp",
+      "front": "TSEBT partner in erythrodermic MF?",
+      "back": "Extracorporeal photopheresis.",
+      "sourceBlockId": "b-ts-results",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-mavoric",
+      "front": "MAVORIC result?",
+      "back": "Mogamulizumab beat vorinostat: PFS 7.7 vs 3.1 months.",
+      "sourceBlockId": "b-mf-systemic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mf-hypo",
+      "front": "Hypopigmented MF?",
+      "back": "Children and young adults with darker skin; pale patches; often CD8+; indolent.",
+      "sourceBlockId": "b-mf-variants",
+      "kind": "manual"
+    }
+  ]
+}

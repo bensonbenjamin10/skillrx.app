@@ -25,7 +25,7 @@ export interface Attempts {
   /** Wrong answers per question (counted and practice, every version). */
   misses(doctorId: string, topicSlug: string): Promise<Record<string, number>>;
   /**
-   * What doctors picked on these questions (R1-270): each doctor's earliest counted answer to a question, in the warm-up
+   * What doctors picked on these questions (R1-271): each doctor's earliest counted answer to a question, in the warm-up
    * or the note, so none was given after its answer was shown;
    * only answers graded against the question's `correct` option now, as `stillApplies` does for the doctor's own. `year`: those who answered in that year of residency.
    */

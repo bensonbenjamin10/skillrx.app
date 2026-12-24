@@ -54,6 +54,28 @@
     "q-cam-lead",
     "q-cam-sjw"
   ],
+  "concepts": [
+    {
+      "slug": "st-johns-wort",
+      "name": "St John's wort",
+      "definition": [
+        {
+          "text": "Herbal product that induces CYP3A4 and P-gp. Levels of ciclosporin, tacrolimus, oral contraceptives, warfarin and HIV drugs fall; with SSRIs it can cause serotonin syndrome."
+        }
+      ],
+      "block": "b-cam-ddi"
+    },
+    {
+      "slug": "rasa-shastra",
+      "name": "Rasa shastra preparations (bhasmas)",
+      "definition": [
+        {
+          "text": "Ayurvedic preparations, some of which contain lead, mercury or arsenic by design. Colicky pain, constipation, anaemia with basophilic stippling or neuropathy: check a blood lead level."
+        }
+      ],
+      "block": "b-cam-metals"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -92,7 +114,14 @@
           "bold": true
         },
         {
-          "text": " (herbs, vitamins, probiotics), "
+          "text": " (herbs, vitamins, "
+        },
+        {
+          "text": "probiotics",
+          "concept": "probiotics"
+        },
+        {
+          "text": "), "
         },
         {
           "text": "mind and body practices",
@@ -182,7 +211,18 @@
           "id": "r-tai",
           "cells": [
             "**Tai chi**",
-            "**Falls prevention** and balance in older adults; knee osteoarthritis pain",
+            [
+              {
+                "text": "**Falls prevention** and balance in older adults; knee "
+              },
+              {
+                "text": "osteoarthritis",
+                "concept": "osteoarthritis"
+              },
+              {
+                "text": " pain"
+              }
+            ],
             "Disease reversal"
           ]
         },
@@ -190,7 +230,18 @@
           "id": "r-acu",
           "cells": [
             "**Acupuncture**",
-            "Modest benefit in chronic pain (back, neck, knee) and migraine prophylaxis",
+            [
+              {
+                "text": "Modest benefit in chronic pain (back, neck, knee) and "
+              },
+              {
+                "text": "migraine",
+                "concept": "migraine"
+              },
+              {
+                "text": " prophylaxis"
+              }
+            ],
             "Most other uses; effects over sham are small"
           ]
         },
@@ -333,7 +384,8 @@
         },
         {
           "text": "lead poisoning",
-          "bold": true
+          "bold": true,
+          "concept": "lead-poisoning"
         },
         {
           "text": " in a patient on such remedies with "
@@ -359,8 +411,13 @@
       "id": "b-cam-liver",
       "content": [
         {
-          "text": "Herbal and dietary supplements are a leading cause of drug-induced liver injury",
+          "text": "Herbal and dietary supplements are a leading cause of ",
           "bold": true
+        },
+        {
+          "text": "drug-induced liver injury",
+          "bold": true,
+          "concept": "drug-induced-liver-injury"
         },
         {
           "text": ", second only to anti-TB drugs in the Indian DILI network. During the COVID-19 years, Indian hepatologists reported "
@@ -419,7 +476,18 @@
         {
           "id": "r-liq",
           "cells": [
-            "**Liquorice (mulethi)**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Liquorice",
+                "concept": "liquorice-hypertension"
+              },
+              {
+                "text": " (mulethi)**"
+              }
+            ],
             "Diuretics, digoxin, antihypertensives",
             "**Hypokalaemia and hypertension** (pseudo-hyperaldosteronism)"
           ]
@@ -673,6 +741,9 @@
       ],
       "teaches": [
         "b-cam-metals"
+      ],
+      "concepts": [
+        "rasa-shastra"
       ]
     },
     {
@@ -786,6 +857,9 @@
       ],
       "teaches": [
         "b-cam-ddi"
+      ],
+      "concepts": [
+        "st-johns-wort"
       ]
     }
   ],

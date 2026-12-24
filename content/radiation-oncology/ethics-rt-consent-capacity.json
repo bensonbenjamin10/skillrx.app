@@ -1,0 +1,3054 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ethics-rt-consent-capacity",
+    "title": "Ethics in radiation oncology: principles, consent for radiotherapy, capacity, refusal and end-of-life law in India",
+    "book": "perez-brady-8e",
+    "chapter": 36,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Informed consent radiotherapy",
+      "Samira Kohli",
+      "Natanson v Kline",
+      "Capacity assessment",
+      "Informed refusal",
+      "Double effect",
+      "Belmont Report",
+      "Living will India",
+      "Common Cause judgment",
+      "Passive euthanasia India",
+      "Advance directive"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2360,
+      "to": 2392
+    },
+    "guidelines": [
+      "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations 2002",
+      "NMC RMP (Professional Conduct) Regulations 2023 (in abeyance)",
+      "Common Cause v. Union of India (2018; modified 2023)",
+      "Samira Kohli v. Prabha Manchanda (SC 2008)",
+      "Mental Healthcare Act 2017",
+      "ICMR National Ethical Guidelines (2017)",
+      "Charter of Patients' Rights (NHRC/MoHFW 2019)",
+      "The Belmont Report (1979)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-er1-kohli",
+    "q-er1-capacity"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-samira-kohli",
+      "name": "Samira Kohli judgment on consent",
+      "definition": [
+        {
+          "text": "2008 Supreme Court ruling on real and adequate consent: explain the procedure, benefits, substantial risks, alternatives and result of refusal. Consent for one procedure does not cover another."
+        }
+      ],
+      "block": "b-er1-india-kohli"
+    },
+    {
+      "slug": "ro-common-cause-living-will",
+      "name": "Living will in India (Common Cause)",
+      "definition": [
+        {
+          "text": "Common Cause (2018) recognised advance directives. Since 2023 a living will needs two witnesses and a notary or gazetted officer; withdrawing support needs two medical boards to agree."
+        }
+      ],
+      "block": "b-er1-india-eol"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-er1-reason",
+      "level": 1,
+      "text": "How doctors reason about ethics",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-er1-fiduciary",
+      "content": [
+        {
+          "text": "A patient who comes for radiation hands a stranger a dose they cannot see, measure or check. That is why the law treats the doctor-patient bond as a "
+        },
+        {
+          "text": "fiduciary relationship",
+          "bold": true
+        },
+        {
+          "text": ": one side holds expert knowledge, power and discretion, the other depends on it and is vulnerable. A fiduciary owes more than ordinary care. The doctor must "
+        },
+        {
+          "text": "use that power for the patient's benefit and not for their own",
+          "bold": true
+        },
+        {
+          "text": ". Every topic in this chapter, from consent to billing to disclosing an error, is a test of that one duty."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-er1-theories",
+      "caption": "Six ways of thinking about an ethical problem, applied to the radiation clinic",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "The question it asks",
+        "How it shows up in radiation oncology",
+        "Its weak spot"
+      ],
+      "rows": [
+        {
+          "id": "r-er1-theories-1",
+          "cells": [
+            [
+              {
+                "text": "Utilitarian (consequences)"
+              }
+            ],
+            [
+              {
+                "text": "Which choice gives the most good, or the least harm, overall?"
+              }
+            ],
+            [
+              {
+                "text": "Deciding which patients get the only linac slot this week; health policy on "
+              },
+              {
+                "text": "machines per million",
+                "concept": "ro-machines-per-million"
+              }
+            ],
+            [
+              {
+                "text": "Can justify harming one person for the many"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-theories-2",
+          "cells": [
+            [
+              {
+                "text": "Deontology (duties, after Kant)"
+              }
+            ],
+            [
+              {
+                "text": "What is my duty, whatever the result?"
+              }
+            ],
+            [
+              {
+                "text": "Always telling a patient the truth about a planning error"
+              }
+            ],
+            [
+              {
+                "text": "Rigid when duties clash"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-theories-3",
+          "cells": [
+            [
+              {
+                "text": "Casuistry (case-based)"
+              }
+            ],
+            [
+              {
+                "text": "What did we decide in the nearest similar case?"
+              }
+            ],
+            [
+              {
+                "text": "Using past ethics consults or court rulings as precedent"
+              }
+            ],
+            [
+              {
+                "text": "No precedent for a new technology"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-theories-4",
+          "cells": [
+            [
+              {
+                "text": "Virtue ethics"
+              }
+            ],
+            [
+              {
+                "text": "What would a good doctor do, and how?"
+              }
+            ],
+            [
+              {
+                "text": "Giving bad news with compassion, not just accurately"
+              }
+            ],
+            [
+              {
+                "text": "Says little about which action to choose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-theories-5",
+          "cells": [
+            [
+              {
+                "text": "Principlism"
+              }
+            ],
+            [
+              {
+                "text": "Which principles apply here, and which weighs most in this case?"
+              }
+            ],
+            [
+              {
+                "text": "The four principles below; the common language of ethics committees"
+              }
+            ],
+            [
+              {
+                "text": "Principles can conflict with no rule to rank them"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-theories-6",
+          "cells": [
+            [
+              {
+                "text": "Feminist and care ethics"
+              }
+            ],
+            [
+              {
+                "text": "Who is vulnerable or unheard, and what structures keep them so?"
+              }
+            ],
+            [
+              {
+                "text": "Women whose husbands sign their forms; poor patients travelling far for a short course"
+              }
+            ],
+            [
+              {
+                "text": "Less help with an individual bedside choice"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-principles",
+      "content": [
+        {
+          "text": "The four principles (Beauchamp and Childress) are "
+        },
+        {
+          "text": "prima facie",
+          "bold": true
+        },
+        {
+          "text": " duties: each binds unless a stronger duty outweighs it in the case at hand. "
+        },
+        {
+          "text": "Respect for autonomy",
+          "bold": true
+        },
+        {
+          "text": ": a capable adult chooses, and may refuse or change doctors at any time. "
+        },
+        {
+          "text": "Beneficence",
+          "bold": true
+        },
+        {
+          "text": ": act for the patient's good. "
+        },
+        {
+          "text": "Non-maleficence",
+          "bold": true
+        },
+        {
+          "text": ": do not cause harm that the benefit does not justify. "
+        },
+        {
+          "text": "Justice",
+          "bold": true
+        },
+        {
+          "text": ": distribute scarce resources (machine time, brachytherapy slots, funded schemes) fairly. When beneficence and non-maleficence pull apart, the "
+        },
+        {
+          "text": "doctrine of double effect",
+          "bold": true
+        },
+        {
+          "text": " can justify an act with a foreseen bad effect if four things hold: the act itself is good or neutral, only the good effect is intended, the bad effect is not the means to the good one, and the good outweighs the bad. Titrating morphine to relieve breathlessness in a dying patient fits; giving a dose meant to end life does not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-history",
+      "content": [
+        {
+          "text": "Radiation has its own dark history in research ethics. From the 1940s to the 1970s, thousands of US government-funded studies exposed people to radiation without their knowledge. In 1994 President Clinton set up the "
+        },
+        {
+          "text": "Advisory Committee on Human Radiation Experiments (ACHRE)",
+          "bold": true
+        },
+        {
+          "text": ", which included radiation oncologists and ethicists. It found that officials and investigators had failed people who could gain nothing from the studies, for example uranium miners whose radon exposure was already known to be hazardous were simply followed up, never warned and never protected by ventilating the mines; many later developed lung cancer and compensation was recommended. The "
+        },
+        {
+          "text": "Tuskegee syphilis study",
+          "bold": true
+        },
+        {
+          "text": " (1932 to 1972), in which treatment was withheld from 399 poor Black men with syphilis even after penicillin became standard, led to the 1974 National Research Act and the "
+        },
+        {
+          "text": "Belmont Report",
+          "bold": true
+        },
+        {
+          "text": ". Belmont's lasting point for the clinic: "
+        },
+        {
+          "text": "practice",
+          "bold": true
+        },
+        {
+          "text": " aims to help this patient with a reasonable chance of success; "
+        },
+        {
+          "text": "research",
+          "bold": true
+        },
+        {
+          "text": " tests a hypothesis for general knowledge. Departing from standard care for one patient can be good judgement, but a new technique meant to replace the standard should be tested formally, under an ethics committee. Trial ethics, consent forms and Indian trial rules are in the note 'Clinical trials in radiation oncology: ethics, phases, dose finding and trial designs'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-double",
+      "questionId": "q-er1-double"
+    },
+    {
+      "type": "table",
+      "id": "b-er1-codes",
+      "caption": "Codes and documents behind modern medical ethics",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Document",
+        "What it added"
+      ],
+      "rows": [
+        {
+          "id": "r-er1-codes-1",
+          "cells": [
+            [
+              {
+                "text": "About 5th century BCE"
+              }
+            ],
+            [
+              {
+                "text": "Hippocratic Oath (Corpus Hippocraticum, Cos)"
+              }
+            ],
+            [
+              {
+                "text": "Act for the patient's good and do no harm; confidentiality; still recited in updated forms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-2",
+          "cells": [
+            [
+              {
+                "text": "1803"
+              }
+            ],
+            [
+              {
+                "text": "Percival's Medical Ethics (Manchester)"
+              }
+            ],
+            [
+              {
+                "text": "Duties among colleagues and to patients; the poor to get the same care as the rich; model for the first AMA code"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-3",
+          "cells": [
+            [
+              {
+                "text": "1847, updated 2016"
+              }
+            ],
+            [
+              {
+                "text": "American Medical Association Code"
+              }
+            ],
+            [
+              {
+                "text": "Nine principles; responsibility to the patient is paramount; financial interest must never come before the patient's welfare"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-4",
+          "cells": [
+            [
+              {
+                "text": "1947"
+              }
+            ],
+            [
+              {
+                "text": "Nuremberg Code"
+              }
+            ],
+            [
+              {
+                "text": "Ten conditions for research; voluntary consent is essential; the subject may stop at any time"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-5",
+          "cells": [
+            [
+              {
+                "text": "1948"
+              }
+            ],
+            [
+              {
+                "text": "Declaration of Geneva (World Medical Association)"
+              }
+            ],
+            [
+              {
+                "text": "A modern physician's pledge: no discrimination by age, disease, creed, gender, race or social standing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-6",
+          "cells": [
+            [
+              {
+                "text": "1964, latest revision 2024"
+              }
+            ],
+            [
+              {
+                "text": "Declaration of Helsinki (WMA)"
+              }
+            ],
+            [
+              {
+                "text": "The research code for physicians; ethics committee review"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-7",
+          "cells": [
+            [
+              {
+                "text": "1979"
+              }
+            ],
+            [
+              {
+                "text": "Belmont Report (USA)"
+              }
+            ],
+            [
+              {
+                "text": "Respect for persons, beneficence, justice; separates practice from research"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-8",
+          "cells": [
+            [
+              {
+                "text": "1991, revised 2018"
+              }
+            ],
+            [
+              {
+                "text": "US Common Rule (45 CFR 46)"
+              }
+            ],
+            [
+              {
+                "text": "Regulations for research with extra protection for pregnant women, prisoners and children"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-9",
+          "cells": [
+            [
+              {
+                "text": "2002 and 2023"
+              }
+            ],
+            [
+              {
+                "text": "Indian Medical Council and NMC conduct regulations"
+              }
+            ],
+            [
+              {
+                "text": "IMC 2002 regulations: India's binding code for registered doctors. The NMC's 2023 replacement was notified and then held in abeyance (see the companion note)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-codes-10",
+          "cells": [
+            [
+              {
+                "text": "2017"
+              }
+            ],
+            [
+              {
+                "text": "ICMR National Ethical Guidelines for Biomedical and Health Research"
+              }
+            ],
+            [
+              {
+                "text": "India's research ethics framework"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-belmont",
+      "questionId": "q-er1-belmont"
+    },
+    {
+      "type": "heading",
+      "id": "h-er1-consent",
+      "level": 1,
+      "text": "Consent for radiotherapy",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-er1-natanson",
+      "content": [
+        {
+          "text": "Modern informed consent began with a radiation case. In "
+        },
+        {
+          "text": "Natanson v. Kline (Kansas Supreme Court, 1960)",
+          "bold": true
+        },
+        {
+          "text": ", a woman given cobalt radiation to the chest wall after mastectomy developed severe soft-tissue necrosis and sued. The court held that the doctor had a duty to explain, in plain language, the nature of the treatment and its likely risks. Since then, three standards of how much to disclose have competed. The "
+        },
+        {
+          "text": "professional standard",
+          "bold": true
+        },
+        {
+          "text": " asks what a responsible body of doctors would tell ("
+        },
+        {
+          "text": "Bolam",
+          "concept": "ro-bolam-test"
+        },
+        {
+          "text": ", England 1957). The "
+        },
+        {
+          "text": "reasonable patient standard",
+          "bold": true
+        },
+        {
+          "text": " asks what a reasonable person in the patient's place would want to know (Canterbury v. Spence, USA 1972). "
+        },
+        {
+          "text": "Montgomery v. Lanarkshire (UK Supreme Court, 2015)",
+          "bold": true
+        },
+        {
+          "text": " went further: disclose every "
+        },
+        {
+          "text": "material risk",
+          "bold": true
+        },
+        {
+          "text": ", meaning one this patient would think significant, and every reasonable alternative, through a dialogue."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-er1-india-kohli",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "Samira Kohli v. Dr Prabha Manchanda (Supreme Court, 2008)",
+          "bold": true
+        },
+        {
+          "text": " the Court set the Indian rule. It did not adopt the American full-disclosure standard. It required "
+        },
+        {
+          "text": "real and adequate consent",
+          "bold": true
+        },
+        {
+          "text": ": the patient must be told the nature and purpose of the procedure, its benefits, its "
+        },
+        {
+          "text": "substantial and grave risks",
+          "bold": true
+        },
+        {
+          "text": ", the alternatives and what follows refusal, but remote risks need not be listed, and the amount told is judged by accepted medical practice. It also held that "
+        },
+        {
+          "text": "consent for one procedure does not cover another",
+          "bold": true
+        },
+        {
+          "text": " (unless needed to save life in an emergency), and that a capable adult consents for themselves, not through a relative. Indian law therefore sets a floor close to Bolam, but good practice, and the trend of courts abroad, is to tell each patient the risks that matter to them. For general Indian consent law, see the medicine note 'Clinical ethics in India: consent, capacity, confidentiality and the law on living wills, transplant and abortion'."
+        }
+      ],
+      "sources": [
+        "Samira Kohli v. Prabha Manchanda, (2008) 2 SCC 1",
+        "Montgomery v. Lanarkshire Health Board [2015] UKSC 11",
+        "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations 2002"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-er1-rt-content",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "b-er1-rt-content-i1",
+          "text": [
+            {
+              "text": "The intent, in plain words",
+              "bold": true
+            },
+            {
+              "text": ": to cure, to lower the risk of return after surgery, or to ease a symptom. Say 'this is to ease the pain, not to remove the cancer' when that is the truth."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i2",
+          "text": [
+            {
+              "text": "What the course involves",
+              "bold": true
+            },
+            {
+              "text": ": number of visits and weeks, the planning scan, masks or moulds, skin marks or tattoos, contrast, fiducial markers, bladder and bowel preparation, and anaesthesia for brachytherapy."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i3",
+          "text": [
+            {
+              "text": "Expected benefit",
+              "bold": true
+            },
+            {
+              "text": ": the chance of control or relief, as a number where one exists, and how soon it comes."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i4",
+          "text": [
+            {
+              "text": "Acute effects",
+              "bold": true
+            },
+            {
+              "text": " for this site and when they peak and settle, and "
+            },
+            {
+              "text": "late effects",
+              "bold": true
+            },
+            {
+              "text": " that are rare but serious: myelopathy, brain necrosis, fistula, fracture, bowel or bladder damage, plexopathy, cognitive change, hypothyroidism, cardiac disease, and a "
+            },
+            {
+              "text": "second cancer",
+              "bold": true
+            },
+            {
+              "text": " after years."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i5",
+          "text": [
+            {
+              "text": "Fertility, pregnancy and sexual function",
+              "bold": true
+            },
+            {
+              "text": ": the need to avoid pregnancy, options to preserve fertility, ovarian or testicular dose, "
+            },
+            {
+              "text": "vaginal stenosis",
+              "concept": "ro-vaginal-stenosis"
+            },
+            {
+              "text": " and dilators."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i6",
+          "text": [
+            {
+              "text": "Alternatives",
+              "bold": true
+            },
+            {
+              "text": ": surgery, systemic therapy, a shorter or longer schedule, observation, and no treatment, each with its main trade-off."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i7",
+          "text": [
+            {
+              "text": "Interruptions",
+              "bold": true
+            },
+            {
+              "text": ": why missed days may lower the chance of cure, and what to do if side effects make it hard to continue."
+            }
+          ]
+        },
+        {
+          "id": "b-er1-rt-content-i8",
+          "text": [
+            {
+              "text": "Concurrent chemotherapy, research and records",
+              "bold": true
+            },
+            {
+              "text": ": separate consent for the drug and for any trial; consent for photographs, teaching and use of anonymised images or data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-written",
+      "content": [
+        {
+          "text": "Take "
+        },
+        {
+          "text": "written consent specific to the treatment",
+          "bold": true
+        },
+        {
+          "text": ", after the conversation, in a language the patient reads. A patient who cannot read has the form read aloud and gives a "
+        },
+        {
+          "text": "thumb impression before an independent witness",
+          "bold": true
+        },
+        {
+          "text": "; use a trained interpreter rather than a child or relative where you can. The doctor who consents should be one who "
+        },
+        {
+          "text": "can answer questions about the plan",
+          "bold": true
+        },
+        {
+          "text": ", not a junior who has never seen it. Consent is "
+        },
+        {
+          "text": "a continuing process",
+          "bold": true
+        },
+        {
+          "text": ": a capable patient may withdraw at any point, and fresh consent is needed when the plan materially changes, for example a dose escalation, an added boost or brachytherapy, a switch to re-irradiation, or entry to a trial. Record what was discussed, the questions asked and the leaflet given; the note matters more than the signature."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-kohli",
+      "questionId": "q-er1-kohli"
+    },
+    {
+      "type": "trap",
+      "id": "b-er1-trap-form",
+      "title": "Where people go wrong: treating the signed form as the consent",
+      "content": [
+        {
+          "text": "A resident hands a man a pre-printed English form at the simulation desk, says 'sign here, it is routine', and the therapists begin. Months later he has a rectal stricture and says no one told him. The signature proves only that a paper was signed. Courts, the consumer commissions and patients ask "
+        },
+        {
+          "text": "what was explained, by whom, in what language, and with what time to think",
+          "bold": true
+        },
+        {
+          "text": ". Write it down at the time."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-er1-intent-pearl",
+      "content": [
+        {
+          "text": "Say the intent out loud, and check it was heard.",
+          "bold": true
+        },
+        {
+          "text": " Ask the patient to tell you in their own words what the radiation is for. Many patients with incurable cancer believe palliative radiation will cure them; the consent is not informed until that belief is corrected."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-reconsent",
+      "questionId": "q-er1-reconsent"
+    },
+    {
+      "type": "heading",
+      "id": "h-er1-capacity",
+      "level": 1,
+      "text": "Capacity, refusal, children and families",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-er1-capacity",
+      "content": [
+        {
+          "text": "Capacity is "
+        },
+        {
+          "text": "assumed in an adult",
+          "bold": true
+        },
+        {
+          "text": " and judged "
+        },
+        {
+          "text": "for each decision",
+          "bold": true
+        },
+        {
+          "text": ". A patient has it if they can "
+        },
+        {
+          "text": "understand",
+          "bold": true
+        },
+        {
+          "text": " the information, "
+        },
+        {
+          "text": "retain",
+          "bold": true
+        },
+        {
+          "text": " it long enough, "
+        },
+        {
+          "text": "weigh",
+          "bold": true
+        },
+        {
+          "text": " it against their own values and situation, and "
+        },
+        {
+          "text": "communicate",
+          "bold": true
+        },
+        {
+          "text": " a choice. The Mental Healthcare Act 2017 uses the same functional idea. Radiation patients lose capacity for reasons that are often reversible: "
+        },
+        {
+          "text": "brain metastases with raised pressure, ",
+          "bold": true
+        },
+        {
+          "text": "delirium",
+          "bold": true,
+          "concept": "ro-delirium"
+        },
+        {
+          "text": ", hypercalcaemia, hyponatraemia, hepatic encephalopathy, sepsis, opioids or high-dose steroids",
+          "bold": true
+        },
+        {
+          "text": ". Treat the cause and reassess before deciding for them. A decision the doctor thinks unwise, old age, illiteracy or a psychiatric diagnosis does not by itself remove capacity. Record which of the four abilities was tested and how."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-surrogate",
+      "content": [
+        {
+          "text": "When a patient lacks capacity for a decision, look in order for: a "
+        },
+        {
+          "text": "valid advance directive",
+          "bold": true
+        },
+        {
+          "text": " that covers the situation; a "
+        },
+        {
+          "text": "nominated representative",
+          "bold": true
+        },
+        {
+          "text": " or next of kin who speaks for what the patient would have wanted ("
+        },
+        {
+          "text": "substituted judgement",
+          "bold": true
+        },
+        {
+          "text": "); and, where that is unknown, the patient's "
+        },
+        {
+          "text": "best interests",
+          "bold": true
+        },
+        {
+          "text": ". In an emergency, give the treatment needed to save life or prevent serious harm, such as steroids and urgent radiation for cord compression in a confused patient, and record why consent could not be obtained."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-capacity",
+      "questionId": "q-er1-capacity"
+    },
+    {
+      "type": "text",
+      "id": "b-er1-refusal",
+      "content": [
+        {
+          "text": "A capable patient may refuse radiation, accept only part of it, or ask to pause it. Take the example of a woman with stage IIIB cervical cancer who, in week 3 of chemoradiation, wants to stop for several weeks to take a herbal treatment. "
+        },
+        {
+          "text": "Respect does not mean silence.",
+          "bold": true
+        },
+        {
+          "text": " Ask why (fear, side effects, cost, lost wages, travel, a family elder's advice, faith). Correct what is wrong without contempt for her beliefs, and explain the harm of a gap in plain numbers: for squamous cancers of the cervix and head and neck, "
+        },
+        {
+          "text": "local control falls by roughly 0.5 to 1% for each day the course is prolonged",
+          "bold": true
+        },
+        {
+          "text": ". Offer what might let her continue: better control of side effects, a hostel bed near the centre, help with travel or a government scheme. Ask what the herbal product contains, since some interact with chemotherapy or harm the liver. If she still declines, record an "
+        },
+        {
+          "text": "informed refusal",
+          "bold": true
+        },
+        {
+          "text": ": what she was told, what she chose, and that she can come back at any time. Prejudice against a therapy you do not know is not a reason to withdraw care."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-relationship",
+      "content": [
+        {
+          "text": "A doctor has some freedom over "
+        },
+        {
+          "text": "whom to take on",
+          "bold": true
+        },
+        {
+          "text": ": a new patient whose expectations clash irreconcilably with the doctor's practice may be referred elsewhere, "
+        },
+        {
+          "text": "unless",
+          "bold": true
+        },
+        {
+          "text": " treatment is urgent or no other doctor with the needed skill is available, and emergency care is never refused. "
+        },
+        {
+          "text": "Ending an existing relationship",
+          "bold": true
+        },
+        {
+          "text": " is different: it needs reasonable notice and an active handover, so the patient is never left mid-course without a doctor. Abandonment during a radiation course is both unethical and a ground for a negligence claim."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-herbal",
+      "questionId": "q-er1-herbal"
+    },
+    {
+      "type": "text",
+      "id": "b-er1-children",
+      "content": [
+        {
+          "text": "In India a person under 18 is a minor, and a "
+        },
+        {
+          "text": "parent or legal guardian consents",
+          "bold": true
+        },
+        {
+          "text": ". The child should still be told what will happen in words they understand, and their "
+        },
+        {
+          "text": "assent",
+          "bold": true
+        },
+        {
+          "text": " sought; an adolescent's view carries real weight. Paediatric radiation brings particular consent topics: daily anaesthesia or sedation, growth and cognitive effects, endocrine late effects, fertility preservation, and second cancers decades later. Occasionally parents refuse a curative course, for example for "
+        },
+        {
+          "text": "medulloblastoma",
+          "concept": "ro-medulloblastoma"
+        },
+        {
+          "text": " or Hodgkin lymphoma, in favour of an unproven remedy. The duty to the child's best interests then weighs against parental authority: involve senior colleagues, the paediatric oncologist and an ethics committee, and seek legal advice; a court can authorise treatment."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-er1-india-family",
+      "content": [
+        {
+          "text": "In many Indian families the son or husband receives the diagnosis and makes the decisions, and relatives often ask the doctor "
+        },
+        {
+          "text": "not to tell the patient",
+          "bold": true
+        },
+        {
+          "text": " that the cancer is incurable. Do not refuse bluntly, and do not simply comply. Hear the family's fear, then ask the patient, alone if needed, how much they want to know and whom they want involved; some patients choose to let the family decide, and that choice is theirs to make. An "
+        },
+        {
+          "text": "adult woman consents for herself",
+          "bold": true
+        },
+        {
+          "text": ": a husband's signature is not needed and does not replace hers. The government's "
+        },
+        {
+          "text": "Charter of Patients' Rights",
+          "bold": true
+        },
+        {
+          "text": " (drafted by the NHRC and circulated by the Ministry of Health to the states for adoption) lists the right to information, to records, to a second opinion and to informed consent."
+        }
+      ],
+      "sources": [
+        "Samira Kohli v. Prabha Manchanda (Supreme Court, 2008)",
+        "Charter of Patients' Rights, NHRC and MoHFW (2018-2019)",
+        "Mental Healthcare Act 2017"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-genetics",
+      "content": [
+        {
+          "text": "Germline results raise a confidentiality problem. A patient with a "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "Lynch",
+          "concept": "ro-lynch-syndrome"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "TP53",
+          "bold": true
+        },
+        {
+          "text": " (Li-Fraumeni) variant may forbid you to tell their adult children, who could benefit from screening; the TP53 result also changes radiation decisions, because carriers are at high risk of radiation-induced cancers. Before testing, consent should cover what the result means for relatives and for insurance. After it, "
+        },
+        {
+          "text": "encourage the patient to share",
+          "bold": true
+        },
+        {
+          "text": " and offer a family letter. Disclosure against the patient's wishes is justified only rarely, when the risk to an identifiable relative is serious and preventable and persuasion has failed, and is best decided with a clinical ethics or genetics consult. In the USA the "
+        },
+        {
+          "text": "Genetic Information Nondiscrimination Act (2008)",
+          "bold": true
+        },
+        {
+          "text": " bars genetic discrimination in health insurance and employment only, not life or disability cover; India has "
+        },
+        {
+          "text": "no equivalent statute",
+          "bold": true
+        },
+        {
+          "text": ", so patients should be told that insurers may ask."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-child",
+      "questionId": "q-er1-child"
+    },
+    {
+      "type": "heading",
+      "id": "h-er1-eol",
+      "level": 1,
+      "text": "Radical, palliative or neither: the end of life and Indian law",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-er1-intensity",
+      "content": [
+        {
+          "text": "Matching the intensity of treatment to the person is an ethical duty, not only a clinical one. Picture a frail 88-year-old with a fungating oral cavity cancer, a painful neck node and poor intake, booked for 7 weeks of radical chemoradiation with a feeding tube and full dental clearance; by week 4 she is in hospital with confluent mucositis and is losing weight. A "
+        },
+        {
+          "text": "short palliative course",
+          "bold": true
+        },
+        {
+          "text": " aimed at pain, bleeding and swallowing would have served her better: for example the "
+        },
+        {
+          "text": "QUAD shot",
+          "bold": true,
+          "concept": "ro-quad-shot"
+        },
+        {
+          "text": " (14.8 Gy in 4 fractions, 3.7 Gy twice daily over 2 days, repeated every 3 to 4 weeks if it helps, RTOG 85-02) or a short hypofractionated schedule. Use a geriatric assessment, performance status, and her own goals to choose. The palliative-care trials, prognosis tools and the rule of fewest fractions near death are in '"
+        },
+        {
+          "text": "Early palliative care",
+          "concept": "ro-early-palliative-care"
+        },
+        {
+          "text": " in oncology: the Temel and ENABLE III trials, symptom screening and the radiation oncologist's role' and 'Prognosis, goals of care and radiation near the end of life: survival estimates, the 30-day mortality problem, breathlessness and delirium'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-futility",
+      "content": [
+        {
+          "text": "A doctor need not give treatment that cannot achieve its purpose, even when a family demands it: radiation to a patient who will die before any benefit arrives only adds travel, cost and suffering. Explain why, offer a second opinion, and put the effort into symptom control. "
+        },
+        {
+          "text": "Withholding and withdrawing",
+          "bold": true
+        },
+        {
+          "text": " a treatment are ethically the same; stopping a course that has become futile is not abandoning the patient. The opposite error also happens: a capable patient may accept a hard radical course with a small chance of cure, and that is their choice to make."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-frail",
+      "questionId": "q-er1-frail"
+    },
+    {
+      "type": "india",
+      "id": "b-er1-india-eol",
+      "content": [
+        {
+          "text": "India's law on the end of life came from the Supreme Court. "
+        },
+        {
+          "text": "Aruna Shanbaug v. Union of India (2011)",
+          "bold": true
+        },
+        {
+          "text": " allowed "
+        },
+        {
+          "text": "passive euthanasia",
+          "bold": true
+        },
+        {
+          "text": " (withholding or withdrawing life support) with High Court approval, while holding "
+        },
+        {
+          "text": "active euthanasia unlawful",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Common Cause v. Union of India (Constitution Bench, 9 March 2018)",
+          "bold": true
+        },
+        {
+          "text": " held that the right to die with dignity is part of the right to life under "
+        },
+        {
+          "text": "Article 21",
+          "bold": true
+        },
+        {
+          "text": ", recognised "
+        },
+        {
+          "text": "advance directives (living wills)",
+          "bold": true
+        },
+        {
+          "text": " and set a procedure. On "
+        },
+        {
+          "text": "24 January 2023",
+          "bold": true
+        },
+        {
+          "text": " the Court simplified that procedure: a living will is signed before two witnesses and attested by a notary or gazetted officer, and withdrawal needs the agreement of a primary and a secondary medical board, with the Judicial Magistrate informed. Physician-assisted suicide remains illegal. The Court can refine these directions again, so check for any later order before relying on the details. The steps of the boards and the medicine view are in 'Breaking bad news, living wills in India, and the last days of life'."
+        }
+      ],
+      "sources": [
+        "Aruna Ramchandra Shanbaug v. Union of India, (2011) 4 SCC 454",
+        "Common Cause v. Union of India, (2018) 5 SCC 1",
+        "Common Cause v. Union of India, order of 24 January 2023 (modification of 2018 directions)"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-er1-ad",
+      "caption": "Advance planning documents a radiation oncologist may be shown in India",
+      "rowHeaders": true,
+      "columns": [
+        "Document",
+        "Legal basis",
+        "What it covers",
+        "Practical point"
+      ],
+      "rows": [
+        {
+          "id": "r-er1-ad-1",
+          "cells": [
+            [
+              {
+                "text": "Living will (advance medical directive)"
+              }
+            ],
+            [
+              {
+                "text": "Common Cause 2018, as modified in 2023"
+              }
+            ],
+            [
+              {
+                "text": "Refusal of life-sustaining treatment if terminally ill or in a persistent vegetative state with no hope of recovery; may name a guardian"
+              }
+            ],
+            [
+              {
+                "text": "Signed by a capable adult before two witnesses, attested by a notary or gazetted officer; check it applies to the situation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-ad-2",
+          "cells": [
+            [
+              {
+                "text": "Mental health advance directive"
+              }
+            ],
+            [
+              {
+                "text": "Mental Healthcare Act 2017"
+              }
+            ],
+            [
+              {
+                "text": "How the person wishes to be treated, or not treated, for mental illness"
+              }
+            ],
+            [
+              {
+                "text": "Does not govern cancer treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-ad-3",
+          "cells": [
+            [
+              {
+                "text": "Nominated representative"
+              }
+            ],
+            [
+              {
+                "text": "Mental Healthcare Act 2017"
+              }
+            ],
+            [
+              {
+                "text": "A person chosen to support decisions about mental health care"
+              }
+            ],
+            [
+              {
+                "text": "Useful model for naming who speaks for the patient"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er1-ad-4",
+          "cells": [
+            [
+              {
+                "text": "Documented goals-of-care discussion"
+              }
+            ],
+            [
+              {
+                "text": "Good practice, no statute"
+              }
+            ],
+            [
+              {
+                "text": "Preferred place of care and death, limits on intensive care and resuscitation"
+              }
+            ],
+            [
+              {
+                "text": "Write it in the record and share it with the family and referring team"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-er1-trap-eol",
+      "title": "Where people go wrong: calling every end-of-life decision euthanasia",
+      "content": [
+        {
+          "text": "A registrar refuses to stop a futile course of whole-brain radiation for a dying man because 'euthanasia is illegal in India'. Stopping a treatment that no longer helps, with the patient's or family's agreement, is "
+        },
+        {
+          "text": "lawful good practice",
+          "bold": true
+        },
+        {
+          "text": ", and so is titrating opioids or sedatives to relieve suffering. What Indian law forbids is "
+        },
+        {
+          "text": "an act intended to end life",
+          "bold": true
+        },
+        {
+          "text": ", such as a lethal injection, and assisting suicide. Some US states allow capable terminally ill adults to take prescribed lethal medication under 'Death with Dignity' laws; India does not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er1-consult",
+      "content": [
+        {
+          "text": "When two defensible paths conflict (a patient's wish against their safety, confidentiality against a relative's risk, parents against a child's interest), do not decide alone. A "
+        },
+        {
+          "text": "clinical ethics consultation",
+          "bold": true
+        },
+        {
+          "text": " or committee brings people trained to sort the ethical, legal and social questions; few Indian hospitals have one apart from their research ethics committee, so a documented discussion with senior colleagues, the palliative team and, where needed, the hospital's legal adviser is the practical substitute. Write down the options considered and why one was chosen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-er1-livingwill",
+      "questionId": "q-er1-livingwill"
+    },
+    {
+      "type": "summary",
+      "id": "b-er1-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "The doctor is a fiduciary: power and knowledge are used for the patient, not for oneself."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Four prima facie principles: autonomy, beneficence, non-maleficence, justice; double effect needs good intent and proportion."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "ACHRE (1994) and Tuskegee shaped research ethics; Belmont separates practice from research."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Natanson v. Kline (1960), a cobalt chest-wall case, founded informed consent."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "India (Samira Kohli 2008): real and adequate consent, grave risks and alternatives; consent for one procedure does not cover another."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Good practice discloses material risks (Montgomery 2015), late and rare serious effects, fertility and second cancer."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Consent is a process: specific, written, in the patient's language; re-consent when the plan materially changes."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Capacity: understand, retain, weigh, communicate; look for reversible causes; refusal alone is not incapacity."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "Informed refusal is recorded and the door kept open; gaps cost about 0.5 to 1% local control per day in squamous cancers."
+            }
+          ]
+        },
+        {
+          "id": "p10",
+          "text": [
+            {
+              "text": "Minors: guardian consents, child assents; parental refusal of curative care goes to an ethics committee and court."
+            }
+          ]
+        },
+        {
+          "id": "p11",
+          "text": [
+            {
+              "text": "Shanbaug 2011 and Common Cause 2018 and 2023: passive euthanasia and living wills lawful; active euthanasia not."
+            }
+          ]
+        },
+        {
+          "id": "p12",
+          "text": [
+            {
+              "text": "Match intensity to the person: a short palliative course (QUAD shot) can be the right treatment."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-er1-double",
+      "stem": [
+        {
+          "text": "A man with incurable lung cancer is breathless and frightened. The team increases his morphine in small steps until he is comfortable, knowing it may shorten his life slightly. Which principle best justifies this?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Utilitarian calculation of the greatest good"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The doctrine of double effect"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Respect for the family's wishes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Passive euthanasia under Common Cause"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Weighing benefit against harm is part of it, but the specific justification for a foreseen bad effect is double effect, which also demands that the harm is not intended."
+            }
+          ],
+          "C": [
+            {
+              "text": "The family's support helps, but it is not what makes the act ethical; the intent and proportion are."
+            }
+          ],
+          "D": [
+            {
+              "text": "Passive euthanasia is withholding or withdrawing life support. Titrating morphine for a symptom is ordinary palliative care, not euthanasia."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "doctrine of double effect",
+            "bold": true
+          },
+          {
+            "text": " permits an act with a foreseen bad effect when the act is good in itself, "
+          },
+          {
+            "text": "only the good effect is intended",
+            "bold": true
+          },
+          {
+            "text": ", the bad effect is not the means to the good, and the good outweighs the bad. Titrated morphine for breathlessness meets all four."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Double effect: intend the relief, foresee the risk, keep it proportionate."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Consequence-weighing; not the specific principle."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Supportive, not the justification."
+            }
+          ],
+          "D": [
+            {
+              "text": "A different concept: withdrawing life support."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Beauchamp TL, Childress JF. Principles of Biomedical Ethics"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "principles"
+      ],
+      "teaches": [
+        "b-er1-principles"
+      ]
+    },
+    {
+      "id": "q-er1-belmont",
+      "stem": [
+        {
+          "text": "A consultant is convinced that a new 5-fraction schedule is better than the standard 20 fractions for a common tumour and plans to switch every patient in the department to it. What is the ethically correct step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Switch, because a clinician may use judgement for patients"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Use it only for patients who ask for fewer visits"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Test it in a formal protocol approved by an ethics committee"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ask the vendor whether the machine can deliver it safely"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Clinical judgement allows departure for an individual patient, but replacing the standard for everyone is an untested innovation, which Belmont says belongs in research."
+            }
+          ],
+          "B": [
+            {
+              "text": "Patient preference does not make an unproven schedule safe; they still need to know it is unproven, and the results need to be studied."
+            }
+          ],
+          "D": [
+            {
+              "text": "Machine capability is a physics question; it does not answer whether the schedule is safe and effective for patients."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "Belmont Report",
+            "bold": true
+          },
+          {
+            "text": " separates "
+          },
+          {
+            "text": "practice",
+            "bold": true
+          },
+          {
+            "text": " (aimed at this patient, with a reasonable expectation of success) from "
+          },
+          {
+            "text": "research",
+            "bold": true
+          },
+          {
+            "text": " (testing a hypothesis). A major innovation intended to replace standard care should be studied in a "
+          },
+          {
+            "text": "prospective protocol with ethics committee oversight",
+            "bold": true
+          },
+          {
+            "text": ", so toxicity and control are measured."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Changing it for one patient: judgement. Changing it for all: research."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Untested change of standard."
+            }
+          ],
+          "B": [
+            {
+              "text": "Still unproven."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong question."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "The Belmont Report (1979)"
+          },
+          {
+            "source": "ICMR National Ethical Guidelines for Biomedical and Health Research (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "research ethics"
+      ],
+      "teaches": [
+        "b-er1-history"
+      ]
+    },
+    {
+      "id": "q-er1-kohli",
+      "stem": [
+        {
+          "text": "A woman consents to an examination under anaesthesia and biopsy of a cervical mass. Under anaesthesia the gynaecologist thinks the tumour is suitable and inserts a brachytherapy applicator so treatment can start the next day. Under Indian law, what is the position?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Acceptable, because the extension was in her interest"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Acceptable if her husband agreed in the waiting area"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Not acceptable: consent for a diagnostic procedure does not cover a therapeutic one"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Acceptable, because brachytherapy is part of standard treatment"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Benefit to the patient is not enough. Samira Kohli held that an extension is allowed without consent only when it is needed to save life or prevent serious harm and she cannot be asked."
+            }
+          ],
+          "B": [
+            {
+              "text": "A capable adult consents for herself; a relative's agreement does not replace hers."
+            }
+          ],
+          "D": [
+            {
+              "text": "Standard care is still care she has not agreed to; she might have wanted surgery elsewhere, a second opinion or time."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "Samira Kohli (2008)",
+            "bold": true
+          },
+          {
+            "text": " the Supreme Court held that "
+          },
+          {
+            "text": "consent to a diagnostic procedure is not consent to a therapeutic one",
+            "bold": true
+          },
+          {
+            "text": ", unless the extension is needed to save life or prevent serious harm and the patient cannot be asked. The applicator should wait until she has been told and has agreed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Consent covers what was explained, nothing more."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Benefit alone does not suffice."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not her consent."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Still needs her consent."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Samira Kohli v. Prabha Manchanda (Supreme Court of India, 2008)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "consent",
+        "india"
+      ],
+      "teaches": [
+        "b-er1-india-kohli"
+      ],
+      "concepts": [
+        "ro-samira-kohli"
+      ]
+    },
+    {
+      "id": "q-er1-reconsent",
+      "stem": [
+        {
+          "text": "In week 4 of a 6-week course for head and neck cancer, a repeat scan shows nodal growth and the team decides to add a sequential boost of 10 Gy. The patient signed consent before planning. What is needed?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing; the original consent covers any change in the plan"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A new conversation and consent covering the boost and its added risks"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Consent from the family because the patient is tired"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only an entry in the physics log"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The original consent covered the plan as explained then. A material change, with new risks, needs a new conversation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Tiredness does not remove capacity; a capable adult consents for themselves."
+            }
+          ],
+          "D": [
+            {
+              "text": "The physics record documents the plan, not the patient's agreement."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Consent is a "
+          },
+          {
+            "text": "continuing process",
+            "bold": true
+          },
+          {
+            "text": ". A "
+          },
+          {
+            "text": "material change",
+            "bold": true
+          },
+          {
+            "text": ", such as a dose escalation or an added boost, carries new risks (more mucositis, higher late toxicity) and needs a fresh discussion and documented consent."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Plan changes materially: consent again."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Consent is not a blank cheque."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the patient's consent."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not consent."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations 2002"
+          },
+          {
+            "source": "Montgomery v. Lanarkshire Health Board [2015] UKSC 11"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "consent"
+      ],
+      "teaches": [
+        "b-er1-written"
+      ]
+    },
+    {
+      "id": "q-er1-capacity",
+      "stem": [
+        {
+          "text": "A 70-year-old retired teacher with T3N1 rectal cancer refuses short-course radiation. She explains, accurately, the benefit and risks, and says she would rather accept a higher chance of local recurrence than risk bowel dysfunction. The resident asks psychiatry to declare her incapable. What is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "She lacks capacity because the refusal is against medical advice"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "She has capacity; respect the refusal, explore alternatives and record it"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Her children should decide because she is elderly"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Treat her under emergency powers"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An unwise choice in the doctor's eyes is not incapacity. She understands, retains, weighs and communicates."
+            }
+          ],
+          "C": [
+            {
+              "text": "Age alone never transfers the decision to relatives."
+            }
+          ],
+          "D": [
+            {
+              "text": "There is no emergency; this is an elective decision by a capable adult."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Capacity is "
+          },
+          {
+            "text": "functional and decision-specific",
+            "bold": true
+          },
+          {
+            "text": ". She can "
+          },
+          {
+            "text": "understand, retain, weigh and communicate",
+            "bold": true
+          },
+          {
+            "text": ", so her "
+          },
+          {
+            "text": "informed refusal stands",
+            "bold": true
+          },
+          {
+            "text": ". Discuss other options (surgery alone, total neoadjuvant chemotherapy, a watch-and-wait discussion where suitable) and record the conversation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Disagreeing with the doctor is not losing capacity."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong test."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Age is not incapacity."
+            }
+          ],
+          "D": [
+            {
+              "text": "No emergency."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mental Healthcare Act 2017 (functional test of capacity)"
+          },
+          {
+            "source": "Clinical ethics note: consent and capacity"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "capacity"
+      ],
+      "teaches": [
+        "b-er1-capacity"
+      ]
+    },
+    {
+      "id": "q-er1-herbal",
+      "stem": [
+        {
+          "text": "A man in week 3 of radical radiation for laryngeal cancer says he will stop for a month to take a herbal medicine his village healer recommends. What is the best response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tell him that if he stops he cannot be treated here again"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Explore his reasons, explain the harm of a gap, offer support, and record an informed choice"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Agree, as autonomy means accepting any choice without comment"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ask his family to persuade him without involving him"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Threatening to withdraw care is coercive and amounts to abandonment; he must be able to return."
+            }
+          ],
+          "C": [
+            {
+              "text": "Respect for autonomy includes making sure the choice is informed; silence about the harm of a gap fails him."
+            }
+          ],
+          "D": [
+            {
+              "text": "Working around him undermines his autonomy and trust; involve the family only as he wishes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Respect for autonomy means an "
+          },
+          {
+            "text": "informed",
+            "bold": true
+          },
+          {
+            "text": " choice. Find out why he wants to stop, explain that "
+          },
+          {
+            "text": "a gap lowers the chance of control",
+            "bold": true
+          },
+          {
+            "text": " (roughly 0.5 to 1% per day in squamous cancers), address side effects, cost and travel, ask what the herbal product contains, and if he still stops, "
+          },
+          {
+            "text": "record an informed refusal and keep the door open",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Respect, inform, support, record, keep the door open."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Coercion and abandonment."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Uninformed autonomy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bypasses the patient."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations 2002"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "refusal"
+      ],
+      "teaches": [
+        "b-er1-refusal"
+      ]
+    },
+    {
+      "id": "q-er1-child",
+      "stem": [
+        {
+          "text": "The parents of a 9-year-old with standard-risk medulloblastoma, after surgery, refuse craniospinal radiation and want only an unproven alternative remedy. The team has explained the risks and benefits fully. What is the most appropriate next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Accept the refusal, since parents are the decision makers"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Treat the child anyway without telling the parents"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Involve senior colleagues and an ethics committee, and seek legal advice on protecting the child's interest"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ask the 9-year-old to decide"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Parents decide for children, but their authority is limited by the child's best interests when a curative treatment is refused."
+            }
+          ],
+          "B": [
+            {
+              "text": "Treating without lawful authority is assault and destroys the family's trust."
+            }
+          ],
+          "D": [
+            {
+              "text": "A child's assent matters, but a 9-year-old cannot be given a life-or-death decision alone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Parents normally consent for a minor, but "
+          },
+          {
+            "text": "the child's best interests limit parental authority",
+            "bold": true
+          },
+          {
+            "text": " when a highly effective curative treatment is refused. Keep talking with the family, involve the paediatric oncologist, senior colleagues and an "
+          },
+          {
+            "text": "ethics committee",
+            "bold": true
+          },
+          {
+            "text": ", and seek "
+          },
+          {
+            "text": "legal advice",
+            "bold": true
+          },
+          {
+            "text": "; a court can authorise treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Parents decide, within the child's best interests."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ignores the child's interest."
+            }
+          ],
+          "B": [
+            {
+              "text": "Unlawful."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too young to bear it alone."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ICMR National Ethical Guidelines (2017), section on children"
+          },
+          {
+            "source": "Indian Majority Act 1875 (age of majority 18)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "children"
+      ],
+      "teaches": [
+        "b-er1-children"
+      ]
+    },
+    {
+      "id": "q-er1-frail",
+      "stem": [
+        {
+          "text": "An 89-year-old with ECOG 3, poor oral intake and a bleeding, painful locally advanced oral cavity cancer asks for 'whatever will help'. Which plan best fits her?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radical chemoradiation to 70 Gy with a feeding tube"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A short palliative course such as the QUAD shot, with symptom care"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No radiation; refer to hospice only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Surgery with free-flap reconstruction"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Radical intent sounds like doing the most, but in a frail patient it risks admission, weight loss and death mid-course without benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hospice care matters, but radiation is an effective way to stop bleeding and ease pain, so withholding it denies her a benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Major surgery is not suited to ECOG 3 and poor nutrition, and her goal is symptom relief."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Match intensity to the person. A "
+          },
+          {
+            "text": "short palliative course",
+            "bold": true
+          },
+          {
+            "text": " such as the "
+          },
+          {
+            "text": "QUAD shot (14.8 Gy in 4 fractions over 2 days, repeated if helpful)",
+            "bold": true
+          },
+          {
+            "text": " controls pain and bleeding with little toxicity, alongside palliative care."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Frail and symptomatic: short and kind, not long and radical."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too toxic for her."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Withholds an effective palliation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsuitable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RTOG 85-02 (Spanos, IJROBP 1989/1993)"
+          },
+          {
+            "source": "Temel JS et al. NEJM 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "palliation"
+      ],
+      "teaches": [
+        "b-er1-intensity"
+      ]
+    },
+    {
+      "id": "q-er1-livingwill",
+      "stem": [
+        {
+          "text": "A patient in a persistent vegetative state after a stroke during radiotherapy has a living will refusing life-sustaining treatment, signed before two witnesses and attested by a notary. What does Indian law require before ventilation is withdrawn?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "An order from the High Court"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Agreement of a primary and a secondary medical board, with the Judicial Magistrate informed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Nothing; the treating doctor may stop at once"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Withdrawal is unlawful in India"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "High Court approval was the 2011 Shanbaug route; the 2018 and 2023 Common Cause directions replaced it with medical boards."
+            }
+          ],
+          "C": [
+            {
+              "text": "The directive is necessary but not sufficient; the boards must agree."
+            }
+          ],
+          "D": [
+            {
+              "text": "Passive euthanasia is lawful in India; only active euthanasia and assisted suicide are not."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Under "
+          },
+          {
+            "text": "Common Cause (2018), as simplified on 24 January 2023",
+            "bold": true
+          },
+          {
+            "text": ", a valid living will is acted on after a "
+          },
+          {
+            "text": "primary and then a secondary medical board",
+            "bold": true
+          },
+          {
+            "text": " agree, and the "
+          },
+          {
+            "text": "Judicial Magistrate",
+            "bold": true
+          },
+          {
+            "text": " is informed. Withdrawal of life support is lawful; active euthanasia is not."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "2011 High Court; 2018 and 2023: two boards."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Old route."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Boards needed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Passive euthanasia is lawful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Common Cause v. Union of India (2018); order of 24 January 2023"
+          },
+          {
+            "source": "Aruna Shanbaug v. Union of India (2011)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "end of life"
+      ],
+      "teaches": [
+        "b-er1-india-eol"
+      ],
+      "concepts": [
+        "ro-common-cause-living-will"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-er1-fiduciary",
+      "front": [
+        {
+          "text": "Why is the doctor-patient bond called fiduciary?"
+        }
+      ],
+      "back": [
+        {
+          "text": "One side holds expertise, power and discretion, the other is dependent; the doctor must use that power for the patient's benefit, not their own."
+        }
+      ],
+      "sourceBlockId": "b-er1-fiduciary",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-primafacie",
+      "front": [
+        {
+          "text": "What does 'prima facie' mean for the four principles?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Each binds unless outweighed by a stronger duty in the particular case."
+        }
+      ],
+      "sourceBlockId": "b-er1-principles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-double",
+      "front": [
+        {
+          "text": "Four conditions of double effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Act good or neutral; only the good effect intended; bad effect not the means; good outweighs bad."
+        }
+      ],
+      "sourceBlockId": "b-er1-principles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-achre",
+      "front": [
+        {
+          "text": "What did ACHRE (1994) investigate?"
+        }
+      ],
+      "back": [
+        {
+          "text": "US Cold War radiation experiments done without consent, such as uranium miners exposed to radon; it recommended compensation."
+        }
+      ],
+      "sourceBlockId": "b-er1-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-belmont",
+      "front": [
+        {
+          "text": "Belmont: practice versus research?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Practice aims to help this patient with a reasonable chance of success; research tests a hypothesis. Replacing a standard needs a formal protocol."
+        }
+      ],
+      "sourceBlockId": "b-er1-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-natanson",
+      "front": [
+        {
+          "text": "Natanson v. Kline (1960)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Kansas: cobalt chest-wall radiation caused necrosis; the doctor must explain risks in plain language. Founding US informed-consent case."
+        }
+      ],
+      "sourceBlockId": "b-er1-natanson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-montgomery",
+      "front": [
+        {
+          "text": "Montgomery (UK, 2015) disclosure standard?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Disclose material risks (those this patient would find significant) and reasonable alternatives, through dialogue."
+        }
+      ],
+      "sourceBlockId": "b-er1-natanson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-kohli",
+      "front": [
+        {
+          "text": "Samira Kohli (India, 2008): two holdings?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Real and adequate consent (nature, purpose, grave risks, alternatives; remote risks not required); consent for a diagnostic procedure does not cover a therapeutic one."
+        }
+      ],
+      "sourceBlockId": "b-er1-india-kohli",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-illiterate",
+      "front": [
+        {
+          "text": "Consent from a patient who cannot read?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Read the form aloud in their language; thumb impression before an independent witness; trained interpreter if possible."
+        }
+      ],
+      "sourceBlockId": "b-er1-written",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-reconsent",
+      "front": [
+        {
+          "text": "When is fresh consent needed mid-course?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Material change: dose escalation, added boost or brachytherapy, re-irradiation, trial entry."
+        }
+      ],
+      "sourceBlockId": "b-er1-written",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-cap4",
+      "front": [
+        {
+          "text": "Four abilities of capacity?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Understand, retain, weigh, communicate; decision-specific."
+        }
+      ],
+      "sourceBlockId": "b-er1-capacity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-reversible",
+      "front": [
+        {
+          "text": "Reversible causes of lost capacity in radiation patients?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Brain metastases with raised pressure, delirium, hypercalcaemia, hyponatraemia, hepatic encephalopathy, sepsis, opioids, steroids."
+        }
+      ],
+      "sourceBlockId": "b-er1-capacity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-gap",
+      "front": [
+        {
+          "text": "Cost of prolonging a course for squamous cancers?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 0.5 to 1% local control lost per day of prolongation (head and neck, cervix)."
+        }
+      ],
+      "sourceBlockId": "b-er1-refusal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-ending",
+      "front": [
+        {
+          "text": "Ending an existing doctor-patient relationship?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Reasonable notice and an active handover; never leave a patient mid-course without a doctor."
+        }
+      ],
+      "sourceBlockId": "b-er1-relationship",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-gina",
+      "front": [
+        {
+          "text": "What does the US GINA (2008) cover, and India?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Health insurance and employment only; India has no equivalent statute."
+        }
+      ],
+      "sourceBlockId": "b-er1-genetics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-quad",
+      "front": [
+        {
+          "text": "QUAD shot schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3.7 Gy twice daily for 2 days (14.8 Gy in 4), repeated every 3 to 4 weeks if helpful (RTOG 85-02)."
+        }
+      ],
+      "sourceBlockId": "b-er1-intensity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-withhold",
+      "front": [
+        {
+          "text": "Withholding versus withdrawing treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ethically equivalent; stopping a futile course is not abandonment."
+        }
+      ],
+      "sourceBlockId": "b-er1-futility",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-shanbaug",
+      "front": [
+        {
+          "text": "Aruna Shanbaug (2011)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Passive euthanasia allowed with High Court approval; active euthanasia unlawful."
+        }
+      ],
+      "sourceBlockId": "b-er1-india-eol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-commoncause",
+      "front": [
+        {
+          "text": "Common Cause (2018) and the 2023 order?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dignified death is part of Article 21; living wills recognised; 2023: two witnesses plus notary or gazetted officer, primary and secondary boards, magistrate informed."
+        }
+      ],
+      "sourceBlockId": "b-er1-india-eol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-er1-active",
+      "front": [
+        {
+          "text": "What does Indian law forbid at the end of life?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Active euthanasia (an act intended to end life) and assisted suicide."
+        }
+      ],
+      "sourceBlockId": "b-er1-trap-eol",
+      "kind": "manual"
+    }
+  ]
+}

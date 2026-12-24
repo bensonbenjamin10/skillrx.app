@@ -15,7 +15,7 @@ export interface NewNoteReport {
 /** What became of it: kept now, already kept (its id, for Undo), over the daily limit, or an id someone else has used. */
 export type NoteReportOutcome = { kind: 'created' | 'existing'; id: string } | { kind: 'limited' } | { kind: 'taken' };
 
-/** Port: doctors' reports of errors in notes (R1-270). Implemented by note-reports.repository.ts. */
+/** Port: doctors' reports of errors in notes (R1-271). Implemented by note-reports.repository.ts. */
 export interface NoteReports {
   /**
    * Records a report once per id (the same id again takes the later line and words), and a question once per doctor and version. Past `limit.max` new reports since

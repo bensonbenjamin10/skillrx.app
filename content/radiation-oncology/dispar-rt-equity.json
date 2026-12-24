@@ -1,0 +1,2106 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "dispar-rt-equity",
+    "title": "Disparities in radiation oncology: access, race, gender, the workforce and India",
+    "book": "perez-brady-8e",
+    "chapter": 38,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Health equity radiotherapy",
+      "Racial disparity radiotherapy",
+      "Socioeconomic status cancer survival",
+      "Radiation oncology workforce diversity",
+      "Rural access radiotherapy India",
+      "Intersectionality",
+      "Financial toxicity radiotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2460,
+      "to": 2486
+    },
+    "guidelines": [
+      "American Cancer Society report on the status of cancer disparities in the United States (Islami, CA Cancer J Clin 2022)",
+      "Mattes MD et al. Overcoming barriers to radiation oncology access in low-resource US settings, Adv Radiat Oncol 2021",
+      "National Family Health Survey 5 (NFHS-5), 2019-21, IIPS and MoHFW",
+      "National Health Accounts estimates for India 2022-23, MoHFW",
+      "Ayushman Bharat PM-JAY Health Benefit Package, National Health Authority"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-dispar-distance",
+    "q-dispar-equal"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dispar-words",
+      "level": 1,
+      "text": "Words and measures: disparity, socioeconomic status, sex, gender, race",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-why",
+      "content": [
+        {
+          "text": "Radiotherapy has become shorter, more precise and less toxic, but those gains have not reached every patient equally. A "
+        },
+        {
+          "text": "health disparity",
+          "bold": true
+        },
+        {
+          "text": " is a difference in disease burden, care or outcome between groups. It is a "
+        },
+        {
+          "text": "health inequity",
+          "bold": true
+        },
+        {
+          "text": " when the difference is avoidable and follows social disadvantage. Disparities show up at every step of the cancer pathway: exposure to risk, screening, stage at diagnosis, whether radiation is offered, whether it is started on time and finished, and survival. "
+        },
+        {
+          "text": "Narrowing the gap is itself the measure of progress",
+          "bold": true
+        },
+        {
+          "text": " toward equity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-ses",
+      "content": [
+        {
+          "text": "Socioeconomic status (SES)",
+          "bold": true
+        },
+        {
+          "text": " places a person or a community in a social ranking using markers such as "
+        },
+        {
+          "text": "income, education and occupation",
+          "bold": true
+        },
+        {
+          "text": ". These markers stand in for access to the things health depends on: food, housing, transport, education and care, including a daily radiotherapy course. SES shapes risk (tobacco, diet, inactivity, obesity) and, through income, schooling and insurance, decides how early cancer is found and whether treatment and palliation are reachable."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dispar-seer",
+      "caption": "How the US SEER programme codes area-level SES (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Census-tract attribute",
+        "How it is built",
+        "What it lets researchers compare"
+      ],
+      "rows": [
+        {
+          "id": "r-dispar-seer-1",
+          "cells": [
+            [
+              {
+                "text": "SES quintile (Yost index)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A composite score from income, house value, rent, education, share below 150% of the poverty line, working-class share and unemployment; tracts ranked into fifths"
+              }
+            ],
+            [
+              {
+                "text": "Lowest fifth (20th percentile or below) against highest fifth (80th or above)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-seer-2",
+          "cells": [
+            [
+              {
+                "text": "Rurality, commuting based"
+              }
+            ],
+            [
+              {
+                "text": "US Department of Agriculture Rural-Urban Commuting Areas: urban-focused commuting or not"
+              }
+            ],
+            [
+              {
+                "text": "Urban against rural incidence and survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-seer-3",
+          "cells": [
+            [
+              {
+                "text": "Rurality, census based"
+              }
+            ],
+            [
+              {
+                "text": "Share of the tract living in urban areas: all urban, mostly urban, mostly rural, all rural"
+              }
+            ],
+            [
+              {
+                "text": "A four-step gradient of rurality"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-seer-4",
+          "cells": [
+            [
+              {
+                "text": "Persistent poverty",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At least 20% of residents below the poverty line for about three decades (yes or no)"
+              }
+            ],
+            [
+              {
+                "text": "Long-standing deprivation, not a single bad year"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-biology",
+      "content": [
+        {
+          "text": "Deprivation also gets under the skin. In a nationally representative US sample, people in the most deprived neighbourhoods had "
+        },
+        {
+          "text": "shorter leukocyte telomeres",
+          "bold": true
+        },
+        {
+          "text": ", by about 95 base pairs, even after adjusting for their own SES; the authors equated this to roughly "
+        },
+        {
+          "text": "7.5 years of extra cellular ageing",
+          "bold": true
+        },
+        {
+          "text": ". A related idea is "
+        },
+        {
+          "text": "allostatic load",
+          "bold": true
+        },
+        {
+          "text": ": the cumulative wear of chronic stress on blood pressure, metabolism and inflammation, which is highest where low SES and racial disadvantage meet. Both are markers of pathway, not proof of cause."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-sexgender",
+      "content": [
+        {
+          "text": "Sex",
+          "bold": true
+        },
+        {
+          "text": " is biological: anatomy, physiology, chromosomes and hormones. "
+        },
+        {
+          "text": "Gender",
+          "bold": true
+        },
+        {
+          "text": " is a social and self-identified construct: identity (woman, man, trans man, nonbinary and others), expression and the expectations a society attaches to them. Gender identity can change over a lifetime and need not match sex at birth. In oncology both matter: sex decides some anatomy and screening, gender shapes how a person is treated by the system."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-race",
+      "content": [
+        {
+          "text": "Race",
+          "bold": true
+        },
+        {
+          "text": " is best understood as a "
+        },
+        {
+          "text": "social and political construct",
+          "bold": true
+        },
+        {
+          "text": ", not a biological category: there is "
+        },
+        {
+          "text": "more genetic variation within the usual racial groups than between them",
+          "bold": true
+        },
+        {
+          "text": ". US federal standards (Office of Management and Budget) define the categories used in US data, and notably place people with origins in the "
+        },
+        {
+          "text": "Indian subcontinent",
+          "bold": true
+        },
+        {
+          "text": " under \"Asian\", so Indian patients vanish into a very mixed group in US registries. "
+        },
+        {
+          "text": "Ethnicity",
+          "bold": true
+        },
+        {
+          "text": " refers to shared culture: origin, language, religion and traditions. Both are affiliations, and they act on health mostly through beliefs, how symptoms are expressed, exposure to discrimination and access to care."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-intersect",
+      "content": [
+        {
+          "text": "Intersectionality",
+          "bold": true
+        },
+        {
+          "text": " is the idea that a person's identities (race, gender, class, place, sexuality, disability) combine, and that the combined experience cannot be predicted by adding up each one. A person may be advantaged in one setting and disadvantaged in another. In cancer data this shows up as gaps that are "
+        },
+        {
+          "text": "largest where two disadvantages overlap",
+          "bold": true
+        },
+        {
+          "text": ": for example, Black-White gaps in prostate cancer treatment and death are wide in low-income areas and small or absent in high-income ones, and Black women show earlier physiological wear than either Black men or White women."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dispar-trap-race",
+      "title": "Where people go wrong: reading race as biology",
+      "content": [
+        {
+          "text": "When a registry shows worse survival for one racial group, the tempting explanation is tumour biology. Sometimes biology contributes (for example, more triple-negative breast cancer in young Black women), but "
+        },
+        {
+          "text": "most of the gap shrinks or disappears when access to the same care is equal",
+          "bold": true
+        },
+        {
+          "text": ". Ask first what the group did not receive: timely diagnosis, the standard treatment, a completed course."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-construct",
+      "questionId": "q-dispar-construct"
+    },
+    {
+      "type": "heading",
+      "id": "h-dispar-access",
+      "level": 1,
+      "text": "Money, insurance and distance: who reaches the linac",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-ses-gap",
+      "content": [
+        {
+          "text": "Across all cancers in the US, "
+        },
+        {
+          "text": "5-year survival is more than 10 percentage points higher in affluent areas than in poor ones",
+          "bold": true
+        },
+        {
+          "text": ", and the socioeconomic gap in cancer death has widened over three decades, most of all for "
+        },
+        {
+          "text": "preventable cancers",
+          "bold": true
+        },
+        {
+          "text": "; cervical cancer, preventable by HPV vaccination and screening and curable by chemoradiation, shows the widest gap. Compared with the richest areas, the poorest carry about "
+        },
+        {
+          "text": "twice the cervical cancer burden",
+          "bold": true
+        },
+        {
+          "text": ", with smaller excesses for liver, colorectal, lung and prostate cancer. People in poor areas are also diagnosed with colorectal cancer at a later stage. Poverty brings more risk exposure (tobacco marketing, poor diets, unsafe spaces to exercise), more comorbidity and later presentation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-insurance",
+      "content": [
+        {
+          "text": "In the US, "
+        },
+        {
+          "text": "affordability",
+          "bold": true
+        },
+        {
+          "text": " means insurance. Patients with "
+        },
+        {
+          "text": "Medicaid or no insurance",
+          "bold": true
+        },
+        {
+          "text": " present later and die sooner than those with other insurance. In SEER data from 2007 to 2012, among patients receiving radiation for prostate, cervical, breast or endometrial cancer, those on Medicaid or uninsured were "
+        },
+        {
+          "text": "markedly less likely to receive brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " (odds about half). In "
+        },
+        {
+          "text": "Hodgkin lymphoma",
+          "concept": "ro-hodgkin-lymphoma"
+        },
+        {
+          "text": ", Medicaid or no insurance meant slower radiation and chemotherapy, fewer academic referrals and worse survival after adjustment. Uninsured or Medicaid women were nearly twice as often diagnosed with "
+        },
+        {
+          "text": "stage III breast cancer",
+          "bold": true
+        },
+        {
+          "text": " (about 20% vs 11%)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-equalaccess",
+      "content": [
+        {
+          "text": "The strongest evidence that access drives the gap comes from "
+        },
+        {
+          "text": "equal-access systems",
+          "bold": true
+        },
+        {
+          "text": ". In the US "
+        },
+        {
+          "text": "Veterans Affairs",
+          "bold": true
+        },
+        {
+          "text": " system, African American men with prostate cancer had "
+        },
+        {
+          "text": "no more delay, no worse stage and no higher prostate cancer death",
+          "bold": true
+        },
+        {
+          "text": " than White men; their cancer-specific mortality was in fact slightly lower, though they lived in poorer areas (Riviere, Cancer 2020). Similar results come from Medicaid cohorts and from Medicare: the Black-White gap in overall cancer death narrows after age 65, when Medicare covers almost everyone. "
+        },
+        {
+          "text": "When Black and White men get the same treatment for the same stage and grade, survival is the same.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-distance",
+      "content": [
+        {
+          "text": "Accessibility",
+          "bold": true
+        },
+        {
+          "text": " means distance, and radiotherapy is unusually sensitive to it, because a course means "
+        },
+        {
+          "text": "a visit every weekday for up to 7 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Farther from a radiotherapy centre, women are less likely to choose "
+        },
+        {
+          "text": "breast-conserving surgery",
+          "concept": "ro-breast-conservation"
+        },
+        {
+          "text": " (in Florida, the odds fell by about 3% for every extra 5 miles), patients with stage II to III rectal cancer are less likely to receive radiation (Lin, IJROBP 2016), and treatment starts later. Access falls as rurality and area deprivation rise (Maroongroge, IJROBP 2022; Amiri, Value Health 2022). Radiation oncologists and linacs cluster in cities and academic centres."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-equal",
+      "questionId": "q-dispar-equal"
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-rural",
+      "content": [
+        {
+          "text": "Rural patients are diagnosed later and treated less, for layered reasons: fewer jobs that carry insurance, no public transport, poor broadband (which also blocks telehealth), hospital closures, and areas formally short of health professionals. A four-part series in *Advances in Radiation Oncology* (2017 to 2018) described shrinking radiotherapy access for "
+        },
+        {
+          "text": "African American, American Indian and Alaska Native, Hispanic American and Appalachian",
+          "bold": true
+        },
+        {
+          "text": " patients. Its findings: Black women with breast cancer were less likely to receive adjuvant radiation, partly because public transport took several times longer than a car; American Indian and Alaska Native patients present late and their cancer death rates have been rising while White rates fell; Hispanic patients have restricted access but smaller mortality gaps; Appalachian patients face low education, poverty and distance together. The hospital matters as well as the patient. Delays to adjuvant radiation or chemotherapy for stage I to III breast cancer are more common in "
+        },
+        {
+          "text": "smaller, rural, low-volume hospitals",
+          "bold": true
+        },
+        {
+          "text": " without American College of Surgeons cancer programme approval, and these hospitals treat a larger share of Black women. Children are not spared: in a study of about 12,000 children, those from lower-income or less-educated neighbourhoods, uninsured or on Medicaid were "
+        },
+        {
+          "text": "less likely to receive proton therapy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dispar-trap-noncompliant",
+      "title": "Where people go wrong: calling it non-compliance",
+      "content": [
+        {
+          "text": "A patient who misses fractions or never returns after simulation is often labelled non-compliant. In most cases the cause is "
+        },
+        {
+          "text": "bus fare, lost wages, no one to mind the children or nowhere to stay near the centre",
+          "bold": true
+        },
+        {
+          "text": ". Ask about these at the first visit and plan around them: the label closes the problem, the question opens a solution."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-distance",
+      "questionId": "q-dispar-distance"
+    },
+    {
+      "type": "heading",
+      "id": "h-dispar-race-rt",
+      "level": 1,
+      "text": "Race and radiotherapy: delay, definitive treatment, short courses, pain",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-delay",
+      "content": [
+        {
+          "text": "Starting late is the first gap. In a National Cancer Database study of definitive "
+        },
+        {
+          "text": "IMRT",
+          "bold": true,
+          "concept": "ro-imrt"
+        },
+        {
+          "text": " across 10 sites (prostate, lung, head and neck, rectum, oesophagus, anus, pancreas, stomach, cervix, uterus), a delayed start affected roughly "
+        },
+        {
+          "text": "27% to 40% of non-Hispanic White patients",
+          "bold": true
+        },
+        {
+          "text": " but up to "
+        },
+        {
+          "text": "about 59% of Hispanic and 58% of Black patients",
+          "bold": true
+        },
+        {
+          "text": ". After adjustment, Hispanic patients were more likely to be delayed at 9 of 10 sites, Asian patients at 8 and Black patients at 7 (Hutten, JCO Oncol Pract 2022). The need for "
+        },
+        {
+          "text": "prior authorisation",
+          "bold": true
+        },
+        {
+          "text": " for IMRT may add to the delay, since advanced techniques often wait for insurer approval."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dispar-prostate",
+      "caption": "High-risk prostate cancer: receipt of definitive treatment by race and area income, SEER 2004 to 2010 (our summary of Ziehr, Urol Oncol 2015)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Received surgery or radiation",
+        "Reading"
+      ],
+      "rows": [
+        {
+          "id": "r-dispar-prostate-1",
+          "cells": [
+            [
+              {
+                "text": "White men, high-income areas"
+              }
+            ],
+            [
+              {
+                "text": "About 90%"
+              }
+            ],
+            [
+              {
+                "text": "Best served group"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-prostate-2",
+          "cells": [
+            [
+              {
+                "text": "White men, low-income areas"
+              }
+            ],
+            [
+              {
+                "text": "About 84%"
+              }
+            ],
+            [
+              {
+                "text": "Income gap within White men"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-prostate-3",
+          "cells": [
+            [
+              {
+                "text": "Black men, high-income areas"
+              }
+            ],
+            [
+              {
+                "text": "About 88%"
+              }
+            ],
+            [
+              {
+                "text": "Close to White men when income is high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-prostate-4",
+          "cells": [
+            [
+              {
+                "text": "Black men, low-income areas"
+              }
+            ],
+            [
+              {
+                "text": "About 76%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two disadvantages together: the widest gap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-prostate-5",
+          "cells": [
+            [
+              {
+                "text": "Adjusted odds, Black vs White"
+              }
+            ],
+            [
+              {
+                "text": "About 0.5",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gap persists after adjusting for demographic and cancer factors"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-prostate-risk",
+      "content": [
+        {
+          "text": "The prostate pattern runs by risk group. There is "
+        },
+        {
+          "text": "no Black-White gap in definitive treatment for low-risk disease",
+          "bold": true
+        },
+        {
+          "text": ", a gap for intermediate-risk disease and the "
+        },
+        {
+          "text": "widest gap for high-risk disease",
+          "bold": true
+        },
+        {
+          "text": ", which is exactly where definitive treatment saves the most lives: poorly differentiated prostate cancer left without definitive treatment carries about 2.5 times the risk of prostate cancer death. Men whose cancer had spread beyond the prostate were about twice as likely to go untreated if Black."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-hypo",
+      "content": [
+        {
+          "text": "Shorter courses are an "
+        },
+        {
+          "text": "equity tool",
+          "bold": true
+        },
+        {
+          "text": ", but they have not been shared equally. In a National Cancer Database analysis of curative breast and prostate radiation (Dee, JCO Oncol Pract 2023), "
+        },
+        {
+          "text": "shorter regimens went with fewer unfinished courses",
+          "bold": true
+        },
+        {
+          "text": ". Black men on "
+        },
+        {
+          "text": "conventional fractionation",
+          "bold": true
+        },
+        {
+          "text": " were more likely than White men to stop early, but the gap "
+        },
+        {
+          "text": "disappeared with moderate hypofractionation or ",
+          "bold": true
+        },
+        {
+          "text": "SBRT",
+          "bold": true,
+          "concept": "ro-sbrt"
+        },
+        {
+          "text": ". Use of these short schedules rose from 2004 to 2017, yet "
+        },
+        {
+          "text": "Black patients were less likely to receive them",
+          "bold": true
+        },
+        {
+          "text": ", for breast (node-negative and node-positive) as well as prostate."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dispar-pearl-hypo",
+      "content": [
+        {
+          "text": "Every fraction you remove is a bus journey, a day's wage and a night's lodging the patient keeps.",
+          "bold": true
+        },
+        {
+          "text": " Where trials support it (moderate hypofractionation or SBRT for prostate, 15 or 5 fractions for breast), the short course is both good medicine and a disparity fix."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-hypo",
+      "questionId": "q-dispar-hypo"
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-pain",
+      "content": [
+        {
+          "text": "Pain relief shows the same pattern. Black and Hispanic patients with cancer pain are "
+        },
+        {
+          "text": "less likely to receive adequate analgesia",
+          "bold": true
+        },
+        {
+          "text": " than White patients, but the gap is "
+        },
+        {
+          "text": "absent in equal-access settings",
+          "bold": true
+        },
+        {
+          "text": " (the VA system, and Medicare beneficiaries with stage IV breast cancer). Closing it means equal pain assessment, equal opioid prescribing and equal access to other options, including "
+        },
+        {
+          "text": "palliative radiation",
+          "bold": true
+        },
+        {
+          "text": ". Practical opioid use is in \"Cancer pain: assessment, the WHO approach and opioids (titration, conversion, rotation, side effects)\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-peds",
+      "content": [
+        {
+          "text": "In children, minority and low-SES patients have more relapse, lower survival and worse psychosocial outcomes. "
+        },
+        {
+          "text": "Black children were less likely to receive proton therapy even when enrolled on Children's Oncology Group trials",
+          "bold": true
+        },
+        {
+          "text": " with standard protocols (Bitterman, JAMA Oncol 2020), which shows the gap arises at the referral and access step, not in the protocol. Losing insurance in adolescence and young adulthood goes with later-stage diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-survival",
+      "content": [
+        {
+          "text": "Survival gaps follow. In the US, "
+        },
+        {
+          "text": "American Indian and Alaska Native",
+          "bold": true
+        },
+        {
+          "text": " people have the highest cancer death rates, followed closely by "
+        },
+        {
+          "text": "Black",
+          "bold": true
+        },
+        {
+          "text": " people. The Black-White gap in overall cancer mortality has narrowed since its 1993 peak but persists, rooted in historical wealth gaps from systemic racism. It is "
+        },
+        {
+          "text": "not explained by income alone",
+          "bold": true
+        },
+        {
+          "text": ": among households earning $75,000 or more, 5-year relative survival was about 72% for White and 67% for Black patients (ACS disparities report, Islami, CA Cancer J Clin 2022). Black women develop breast cancer younger, more often triple-negative, and present later; Black and Hispanic women, rural or urban, have more late-stage breast cancer, less surgery, radiation and chemotherapy, and more breast cancer death than urban White women (Moore, Breast Cancer Res Treat 2023). "
+        },
+        {
+          "text": "A note on dates.",
+          "bold": true
+        },
+        {
+          "text": " The 8e chapter draws on data up to about 2020 and on US registries (SEER, the National Cancer Database). The direction of every finding here has held in later US reports, but exact percentages shift with each release, so learn the patterns (access closes gaps; short courses reduce non-completion; overlap of disadvantages widens gaps) rather than single numbers."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-peds",
+      "questionId": "q-dispar-peds"
+    },
+    {
+      "type": "heading",
+      "id": "h-dispar-gender",
+      "level": 1,
+      "text": "Gender, sexual minorities, trials and the radiation oncology workforce",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-trials",
+      "content": [
+        {
+          "text": "Women remain "
+        },
+        {
+          "text": "under-represented in cancer trials",
+          "bold": true
+        },
+        {
+          "text": ". Of about 5,000 patients in the trials behind the FDA's 17 new cancer drug approvals in 2018, "
+        },
+        {
+          "text": "only 38% were women",
+          "bold": true
+        },
+        {
+          "text": ". The shortfall is seen in NCI-sponsored colorectal, lung and surgical trials, and even in cancers where women make up a large share of patients (lung, melanoma, pancreas). Black women have lower breast and ovarian cancer incidence than White women but "
+        },
+        {
+          "text": "higher death rates",
+          "bold": true
+        },
+        {
+          "text": ", and join trials less. Hispanic women have higher cervical cancer incidence and death, and are under-represented in breast, ovarian and uterine trials. American Indian and Alaska Native women are rarely even reported in trial data. A trial that does not include a group cannot show that its result applies to them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-sgm",
+      "content": [
+        {
+          "text": "Sexual and gender minority",
+          "bold": true
+        },
+        {
+          "text": " patients carry specific gaps. Lesbian and bisexual women are less likely to start "
+        },
+        {
+          "text": "HPV vaccination",
+          "bold": true
+        },
+        {
+          "text": " and may be screened for cervical cancer less often; bisexual women and transgender people follow mammography advice less often. Sexual minority women may have higher breast cancer death and more oropharyngeal cancer. "
+        },
+        {
+          "text": "Men who have sex with men have higher anal cancer rates than other men whatever their HIV status.",
+          "bold": true
+        },
+        {
+          "text": " Transgender adults (about 0.5% of US adults) are nearly three times as likely to be unemployed, so more often uninsured, and screening rules are not built for them: a transgender woman with a prostate is advised the same prostate screening as a cisgender man, though her risk on oestrogen is lower."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-sgm-rt",
+      "content": [
+        {
+          "text": "For the radiation oncologist this is practical. Ask for the name and pronouns the patient uses and record them. Take an "
+        },
+        {
+          "text": "organ inventory",
+          "bold": true
+        },
+        {
+          "text": " (prostate, breasts, cervix, neovagina) rather than assume from appearance or records, because it decides screening, target volumes and organs at risk. Ask about "
+        },
+        {
+          "text": "hormone therapy and implants",
+          "bold": true
+        },
+        {
+          "text": " before planning chest or pelvic radiation, and about sexual function after pelvic treatment in plain, neutral language."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-workforce",
+      "content": [
+        {
+          "text": "The workforce does not look like the patients. In the US, "
+        },
+        {
+          "text": "women and under-represented minorities (Black, Hispanic, American Indian, Alaska Native, Native Hawaiian and Pacific Islander)",
+          "bold": true
+        },
+        {
+          "text": " are under-represented among radiation oncology "
+        },
+        {
+          "text": "residents, faculty and practising physicians",
+          "bold": true
+        },
+        {
+          "text": ", compared both with the US population (where these minority groups were about 30% in the 2010 census) and with "
+        },
+        {
+          "text": "medical school graduates and medical oncology fellows",
+          "bold": true
+        },
+        {
+          "text": ". In 2010 women were 48% of US medical graduates but 33% of radiation oncology residents (still more than their 26% of practising radiation oncologists), and under-represented minorities 16% of graduates but 7% of residents; diversity among trainees showed "
+        },
+        {
+          "text": "no clear rise over an 8-year span",
+          "bold": true
+        },
+        {
+          "text": " (Chapman, IJROBP 2013). Women also remain a minority of department chairs and senior authors."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dispar-concordance",
+      "content": [
+        {
+          "text": "Why diversity matters clinically: doctors from under-represented groups are "
+        },
+        {
+          "text": "more likely to work in underserved areas",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "racially discordant consultations",
+          "bold": true
+        },
+        {
+          "text": " tend to be shorter, less patient-centred and less warm, with the doctor talking more and the patient taking less part in decisions. A workforce that reflects its patients improves trust, trial recruitment and the questions research asks. The aim is not quotas but removing barriers: early exposure to the specialty, mentorship, transparent selection and fair promotion."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dispar-fixes",
+      "caption": "What reduces disparities in radiation oncology (our grouping of published strategies, e.g. Mattes, Adv Radiat Oncol 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Actions"
+      ],
+      "rows": [
+        {
+          "id": "r-dispar-fixes-1",
+          "cells": [
+            [
+              {
+                "text": "Patient"
+              }
+            ],
+            [
+              {
+                "text": "Financial help for modern technique; transport and lodging; shorter evidence-based schedules; addressing "
+              },
+              {
+                "text": "financial toxicity",
+                "bold": true
+              },
+              {
+                "text": " at the first visit; navigators who speak the patient's language"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-fixes-2",
+          "cells": [
+            [
+              {
+                "text": "Department"
+              }
+            ],
+            [
+              {
+                "text": "Measure start delay, non-completion and use of short courses by group; community partnerships; outreach and satellite centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-fixes-3",
+          "cells": [
+            [
+              {
+                "text": "Training and research"
+              }
+            ],
+            [
+              {
+                "text": "Diverse recruitment and mentorship; staff education on bias; remove barriers to trial entry (eligibility, travel, consent language); funding for disparity research"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dispar-fixes-4",
+          "cells": [
+            [
+              {
+                "text": "Policy"
+              }
+            ],
+            [
+              {
+                "text": "Insurance coverage, equal-access systems, machine placement by need not by market"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-workforce",
+      "questionId": "q-dispar-workforce"
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-sgm",
+      "questionId": "q-dispar-sgm"
+    },
+    {
+      "type": "heading",
+      "id": "h-dispar-india",
+      "level": 1,
+      "text": "The Indian picture: rural-urban, gender, caste and income gaps",
+      "minutes": 7
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-machines",
+      "content": [
+        {
+          "text": "Machines and distance.",
+          "bold": true
+        },
+        {
+          "text": " India has far fewer megavoltage machines than its cancer burden needs: IAEA DIRAC lists about 800 units (linacs and cobalt), about 0.55 per million people, "
+        },
+        {
+          "text": "about half",
+          "bold": true
+        },
+        {
+          "text": " of the one-per-million minimum and less than half of the estimated need, and they are concentrated in cities and in the southern and western states (see \"Global radiation oncology: the access gap, the GTFRCC, machines per million and India's position\"). Large parts of the north, east and northeast are served by few centres, so a patient from a village may travel hundreds of kilometres and stay for 5 to 7 weeks. Many still treat on "
+        },
+        {
+          "text": "cobalt-60",
+          "bold": true
+        },
+        {
+          "text": ". The machine count changes each year: the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " licence register is the source to check."
+        }
+      ],
+      "sources": [
+        "Atomic Energy Regulatory Board (AERB): licensed radiotherapy facilities register",
+        "IAEA Directory of Radiotherapy Centres (DIRAC)",
+        "Grover S et al. Radiation oncology in India: challenges and opportunities, Semin Radiat Oncol 2017"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-stage",
+      "content": [
+        {
+          "text": "Late stage is the Indian disparity.",
+          "bold": true
+        },
+        {
+          "text": " In ICMR hospital-based cancer registries, most patients with cervical, head and neck and breast cancer reach treatment with "
+        },
+        {
+          "text": "locally advanced or metastatic disease",
+          "bold": true
+        },
+        {
+          "text": ", and this is worse for rural, poorer and less-schooled patients. Screening reach is low: in NFHS-5 (2019-21), "
+        },
+        {
+          "text": "only about 2% (1.9%) of women aged 30 to 49 had ever had a cervical cancer screen",
+          "bold": true
+        },
+        {
+          "text": ", and under 1% a breast examination. Radical courses abandoned midway are common in public centres, driven by travel, cost and toxicity, and a lost course often means a lost cure."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR. Report of hospital based cancer registries (latest edition)",
+        "National Family Health Survey 5 (NFHS-5), 2019-21, IIPS and MoHFW"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-money",
+      "content": [
+        {
+          "text": "Income and ",
+          "bold": true
+        },
+        {
+          "text": "financial toxicity",
+          "bold": true,
+          "concept": "ro-financial-toxicity"
+        },
+        {
+          "text": ".",
+          "bold": true
+        },
+        {
+          "text": " Out-of-pocket payments were "
+        },
+        {
+          "text": "43.4% of India's health spending in 2022-23",
+          "bold": true
+        },
+        {
+          "text": " (National Health Accounts), and cancer is among the commonest causes of catastrophic spending: families sell land, borrow or stop treatment. "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true,
+          "concept": "ro-pm-jay"
+        },
+        {
+          "text": " gives eligible families "
+        },
+        {
+          "text": "Rs 5 lakh a year of cashless inpatient cover",
+          "bold": true
+        },
+        {
+          "text": " in empanelled public and private hospitals, portable across states, and includes "
+        },
+        {
+          "text": "radiotherapy packages",
+          "bold": true
+        },
+        {
+          "text": " (EBRT and brachytherapy) as well as surgery and chemotherapy; many states run their own schemes on top. What it does not pay is the hidden cost: "
+        },
+        {
+          "text": "travel, food, lodging and lost wages",
+          "bold": true
+        },
+        {
+          "text": " for a 6-week course, which is why dharamshalas, patient-stay homes and charity support decide completion as much as the scheme does."
+        }
+      ],
+      "sources": [
+        "National Health Accounts estimates for India 2022-23, National Health Systems Resource Centre, MoHFW",
+        "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana: Health Benefit Package (National Health Authority)"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-gender",
+      "content": [
+        {
+          "text": "Gender.",
+          "bold": true
+        },
+        {
+          "text": " Indian women reach hospital later and less often: at a large Delhi referral hospital, women were only about a third of outpatients (Kapoor, BMJ Open 2019), a pattern seen in cancer clinics too. A woman often needs a male relative to travel with her, money held by others, and someone to look after the home for six weeks. "
+        },
+        {
+          "text": "Breast and cervical cancer, the two commonest cancers in Indian women, are the ones most often seen late.",
+          "bold": true
+        },
+        {
+          "text": " Ask her directly about her symptoms, cost and who decides; offer a female doctor or chaperone for pelvic examination and brachytherapy where possible."
+        }
+      ],
+      "sources": [
+        "Kapoor M et al. Missing female patients: sex ratio among outpatients in an Indian public hospital, BMJ Open 2019",
+        "ICMR-NCDIR. Report of National Cancer Registry Programme 2020"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-caste",
+      "content": [
+        {
+          "text": "Caste and tribe.",
+          "bold": true
+        },
+        {
+          "text": " Scheduled Caste and Scheduled Tribe Indians die younger than others, and only part of that gap is explained by income (Vyas, PNAS 2022). They are less often screened and more often reach hospitals late; Scheduled Tribe communities live disproportionately in forested, hilly districts far from any radiotherapy centre. "
+        },
+        {
+          "text": "Indian cancer registries rarely record caste",
+          "bold": true
+        },
+        {
+          "text": ", so cancer-specific evidence is thin; a disparity that is not measured cannot be closed. The wider Indian picture is taught in \"Health disparities in India: caste, gender, rural and tribal health, and what a doctor can do\"."
+        }
+      ],
+      "sources": [
+        "Vyas S, Hathi P, Gupta A. Social disadvantage, economic inequality, and life expectancy in nine Indian states, PNAS 2022",
+        "National Family Health Survey 5 (NFHS-5), 2019-21, IIPS and MoHFW"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dispar-india-fixes",
+      "content": [
+        {
+          "text": "What Indian radiation oncology already does about it.",
+          "bold": true
+        },
+        {
+          "text": " Short evidence-based schedules: Indian centres widely use "
+        },
+        {
+          "text": "15-fraction and, increasingly, 5-fraction whole-breast",
+          "bold": true
+        },
+        {
+          "text": " radiation, short-course pelvic radiation for rectal cancer and "
+        },
+        {
+          "text": "single-fraction palliation",
+          "bold": true
+        },
+        {
+          "text": " for bone pain, all of which cut travel days. The "
+        },
+        {
+          "text": "National Cancer Grid",
+          "bold": true,
+          "concept": "ro-national-cancer-grid"
+        },
+        {
+          "text": " links about 380 member hospitals and organisations (2025) to share common guidelines (including Tata Memorial evidence-based guidelines), tele-tumour boards and training. "
+        },
+        {
+          "text": "Cobalt and HDR brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " keep curative cervical cancer treatment affordable in district and regional centres. The remaining gaps are machines outside cities, lodging, and data broken down by sex, place, income and caste. "
+        },
+        {
+          "text": "Workforce:",
+          "bold": true
+        },
+        {
+          "text": " The Indian workforce question is less studied. Women are now a large share of Indian MD and DNB radiation oncology trainees, but "
+        },
+        {
+          "text": "leadership, heads of department and authorship remain mostly male",
+          "bold": true
+        },
+        {
+          "text": ", and posts are concentrated in metropolitan centres; a published national count by sex and region was not available to us. Rural service bonds and new posts at government medical colleges and the regional cancer centres are the main levers for place; mentorship and fair selection are the levers for gender."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid (Tata Memorial Centre): membership and guidelines",
+        "Tata Memorial Centre evidence-based management guidelines"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dispar-trap-transfer",
+      "title": "Where people go wrong: importing the US frame unchanged",
+      "content": [
+        {
+          "text": "US papers measure race, Medicaid and miles. In India the axes that decide radiotherapy are "
+        },
+        {
+          "text": "distance and lodging, out-of-pocket cost, gender roles in the household, caste and tribe, and language",
+          "bold": true
+        },
+        {
+          "text": ". A US finding (for example, that equal access closes the gap) transfers; its variables do not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-india",
+      "questionId": "q-dispar-india"
+    },
+    {
+      "type": "question",
+      "id": "b-q-dispar-pmjay",
+      "questionId": "q-dispar-pmjay"
+    },
+    {
+      "type": "summary",
+      "id": "b-dispar-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Disparity: a difference between groups; inequity: one that is avoidable and follows disadvantage."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "SES: income, education, occupation; SEER codes it by census tract (Yost quintile, two rurality codes, persistent poverty)."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Race is a social construct: more genetic variation within groups than between them."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Intersectionality: overlapping disadvantages give the widest gaps (Black men in low-income areas)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Medicaid or uninsured: later stage, less brachytherapy, worse survival."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Equal-access systems (VA, Medicare) largely remove racial gaps: access, not biology, is the main driver."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Radiotherapy means daily visits for weeks: distance cuts use of BCS, rectal RT and timely start."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Short courses cut non-completion; Black patients received them less often (Dee 2023)."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "Women 38% of 2018 FDA-approval trial patients; women and minorities under-represented in the RO workforce."
+            }
+          ]
+        },
+        {
+          "id": "p10",
+          "text": [
+            {
+              "text": "India: few machines outside cities, late stage, 43% out-of-pocket; PM-JAY covers RT but not lodging or wages."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dispar-construct",
+      "stem": "A resident presenting a US registry study says the worse survival of Black patients with a cancer proves a genetic difference between races. Which statement best answers this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Race is a reliable genetic category, so the conclusion stands"
+        },
+        {
+          "key": "B",
+          "text": "There is more genetic variation within racial groups than between them, and gaps mostly narrow when access to care is equal"
+        },
+        {
+          "key": "C",
+          "text": "Registry data cannot show any difference in survival between groups"
+        },
+        {
+          "key": "D",
+          "text": "Survival gaps disappear once tumour stage is known"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Race categories are used in every registry, which makes them feel biological, but they are social and political groupings.",
+          "C": "Registries do show differences reliably; the question is what causes them.",
+          "D": "Stage explains part of the gap, but differences in treatment received persist at the same stage."
+        },
+        "whyRight": "Race is a **social construct**: genetic variation within groups exceeds that between them. Equal-access systems such as the VA show that most racial gaps in outcome shrink or vanish when patients receive the same care, so access and treatment received are the first explanations to test.",
+        "memoryCues": [
+          "Within-group variation exceeds between-group variation.",
+          "Equal access, equal outcome."
+        ],
+        "allOptions": {
+          "A": "Not a genetic category.",
+          "B": "Correct.",
+          "C": "Registries do show gaps.",
+          "D": "Stage explains only part."
+        },
+        "references": [
+          {
+            "source": "US Census Bureau. About the topic of race, 2022"
+          },
+          {
+            "source": "Riviere P et al. Survival of African American and non-Hispanic White men with prostate cancer in an equal-access health care system. Cancer 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "definitions"
+      ],
+      "teaches": [
+        "b-dispar-race"
+      ]
+    },
+    {
+      "id": "q-dispar-equal",
+      "stem": "In the US Veterans Affairs system, African American and White men with prostate cancer were compared. African American men lived in poorer areas. What did the study find for prostate cancer death?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About twice as high in African American men, as in national data"
+        },
+        {
+          "key": "B",
+          "text": "Higher in African American men because of more aggressive tumours"
+        },
+        {
+          "key": "C",
+          "text": "No higher, in fact slightly lower, in African American men"
+        },
+        {
+          "key": "D",
+          "text": "Not measurable because of short follow-up"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Nationally, African American men have about twice the prostate cancer death rate, so it is natural to expect the same in any US cohort.",
+          "B": "Biology is the reflex explanation, but in this system stage and aggressiveness at presentation did not differ.",
+          "D": "The study had enough follow-up to report cancer-specific mortality."
+        },
+        "whyRight": "In an **equal-access** system there was no excess delay, no worse stage and **no excess prostate cancer death** among African American men; mortality was slightly lower. The national twofold gap is therefore largely a gap in **access to timely, standard care**.",
+        "memoryCues": [
+          "VA: same access, no gap.",
+          "The gap is in the system, not the prostate."
+        ],
+        "allOptions": {
+          "A": "National pattern, not VA.",
+          "B": "No difference in aggressiveness.",
+          "C": "Correct.",
+          "D": "Follow-up adequate."
+        },
+        "references": [
+          {
+            "source": "Riviere P et al. Cancer 2020;126:1683-1690"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "equal-access"
+      ],
+      "teaches": [
+        "b-dispar-equalaccess"
+      ]
+    },
+    {
+      "id": "q-dispar-distance",
+      "stem": "Why is radiotherapy use more sensitive to travel distance than most other cancer treatments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation needs a visit most weekdays for several weeks"
+        },
+        {
+          "key": "B",
+          "text": "Radiation is more expensive than surgery in every health system"
+        },
+        {
+          "key": "C",
+          "text": "Radiation can only be given in academic centres"
+        },
+        {
+          "key": "D",
+          "text": "Patients far from centres usually have radiation-resistant tumours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cost matters, but a single operation can cost more; the problem is the number of trips.",
+          "C": "Most radiation is given in community centres; machines are unevenly placed, not restricted to academic sites.",
+          "D": "Tumour biology does not depend on distance from a linac."
+        },
+        "whyRight": "A conventional course means **daily visits for up to 7 weeks**, so every kilometre is multiplied by 25 to 35 trips. That is why distance cuts the use of breast-conserving surgery plus radiation and of rectal radiation, and why short schedules reduce non-completion.",
+        "memoryCues": [
+          "Distance times fractions.",
+          "Fewer fractions, fewer trips."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the main reason.",
+          "C": "Not true.",
+          "D": "No basis."
+        },
+        "references": [
+          {
+            "source": "Lin CC et al. Int J Radiat Oncol Biol Phys 2016;94:719-728"
+          },
+          {
+            "source": "Voti L et al. Cancer 2006;106:201-207"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "access"
+      ],
+      "teaches": [
+        "b-dispar-distance"
+      ]
+    },
+    {
+      "id": "q-dispar-hypo",
+      "stem": "A national US analysis of curative breast and prostate radiation looked at unfinished courses. Which finding did it report?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Black men were more likely to stop conventional courses early, but not moderately hypofractionated or SBRT courses"
+        },
+        {
+          "key": "B",
+          "text": "Non-completion was the same with any fractionation"
+        },
+        {
+          "key": "C",
+          "text": "Black patients received short courses more often than White patients"
+        },
+        {
+          "key": "D",
+          "text": "Women with breast cancer showed the largest racial gap in non-completion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is easy to assume fractionation is irrelevant to adherence, but shorter regimens went with fewer unfinished courses.",
+          "C": "Short courses would help those with the most barriers, yet Black patients received them less often.",
+          "D": "No racial gap in non-completion was seen among women with breast cancer."
+        },
+        "whyRight": "Dee and colleagues found **shorter regimens linked to fewer unfinished courses**. The excess non-completion among Black men was seen only with **conventional fractionation**, not with moderate hypofractionation or SBRT. Yet Black patients were **less likely to receive** these short schedules, so the tool that removes the gap is the one they get least.",
+        "memoryCues": [
+          "Short course, finished course.",
+          "The fix was offered least to those who needed it most."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Short regimens did better.",
+          "C": "The reverse.",
+          "D": "No gap in breast."
+        },
+        "references": [
+          {
+            "source": "Dee EC et al. JCO Oncol Pract 2023;19:e197-e212"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fractionation"
+      ],
+      "teaches": [
+        "b-dispar-hypo"
+      ]
+    },
+    {
+      "id": "q-dispar-peds",
+      "stem": "Black children enrolled on Children's Oncology Group trials with standard protocols were less likely than White children to receive proton therapy. What does this most suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proton therapy is less effective in Black children"
+        },
+        {
+          "key": "B",
+          "text": "The protocols specified photons for Black children"
+        },
+        {
+          "key": "C",
+          "text": "The gap arises at referral and access to proton centres, not in the protocol"
+        },
+        {
+          "key": "D",
+          "text": "Trial enrolment removes all access barriers"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A difference in use can look like a difference in benefit, but there is no evidence protons work differently by race.",
+          "B": "Trial protocols are the same for every child; they do not assign modality by race.",
+          "D": "Being on a trial standardises the regimen but not travel, insurance approval or referral to a distant centre."
+        },
+        "whyRight": "When the protocol is the same and the gap persists, the cause lies **outside the protocol**: which centre the child is referred to, insurance approval, travel and family resources. Trials standardise doses, not access.",
+        "memoryCues": [
+          "Same protocol, different access."
+        ],
+        "allOptions": {
+          "A": "No basis.",
+          "B": "Protocols are race-neutral.",
+          "C": "Correct.",
+          "D": "Trials do not remove travel barriers."
+        },
+        "references": [
+          {
+            "source": "Bitterman DS et al. JAMA Oncol 2020;6:1465-1468"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-dispar-peds"
+      ]
+    },
+    {
+      "id": "q-dispar-workforce",
+      "stem": "Which statement about the US radiation oncology workforce is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Women are represented among radiation oncology residents at about the same share as among medical graduates"
+        },
+        {
+          "key": "B",
+          "text": "Women and under-represented minorities are a smaller share of radiation oncology residents than of medical graduates"
+        },
+        {
+          "key": "C",
+          "text": "Under-represented minorities are over-represented among radiation oncology faculty"
+        },
+        {
+          "key": "D",
+          "text": "Diversity among trainees rose steadily over the 8 years studied"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Women now make up about half of medical graduates, so parity can seem to follow; it has not in radiation oncology.",
+          "C": "Minorities were about 8% of faculty against about 30% of the US population: under-represented, not over.",
+          "D": "The striking finding was the absence of a clear rise over 8 years."
+        },
+        "whyRight": "Women and Black, Hispanic, American Indian, Alaska Native and Pacific Islander doctors are **under-represented among radiation oncology residents, faculty and practising physicians** compared with medical graduates, medical oncology fellows and the population, with **no clear improvement over 8 years** (Chapman 2013).",
+        "memoryCues": [
+          "Fewer women and minorities in RO than among graduates."
+        ],
+        "allOptions": {
+          "A": "Lower than graduates.",
+          "B": "Correct.",
+          "C": "Under-represented.",
+          "D": "No clear change."
+        },
+        "references": [
+          {
+            "source": "Chapman CH, Hwang WT, Deville C. Int J Radiat Oncol Biol Phys 2013;85:912-918"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "workforce"
+      ],
+      "teaches": [
+        "b-dispar-workforce"
+      ]
+    },
+    {
+      "id": "q-dispar-sgm",
+      "stem": "A 52-year-old transgender woman on oestrogen for 15 years asks whether she still needs any prostate checks before her pelvic radiation planning for rectal cancer. What is the best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: transgender women do not have a prostate"
+        },
+        {
+          "key": "B",
+          "text": "Take an organ inventory; the prostate is usually still present and must be contoured as an organ at risk"
+        },
+        {
+          "key": "C",
+          "text": "Ask only about hormone use; anatomy is not relevant to planning"
+        },
+        {
+          "key": "D",
+          "text": "Record her sex at birth and plan as for any man, without further questions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gender-affirming surgery rarely removes the prostate, so it is usually present.",
+          "C": "Hormones matter, but the planning question is which organs are in the field.",
+          "D": "Assuming from records misses surgery such as a neovagina, and ignores the name and pronouns she uses."
+        },
+        "whyRight": "An **organ inventory** tells you what is there (prostate, neovagina, breasts) for both screening and planning. The prostate usually remains after gender-affirming care and lies in or near a rectal field. Her prostate cancer risk on oestrogen is lower than a cisgender man's, but current guidance still applies the same screening standards.",
+        "memoryCues": [
+          "Ask, do not assume: organ inventory."
+        ],
+        "allOptions": {
+          "A": "Prostate usually present.",
+          "B": "Correct.",
+          "C": "Anatomy decides contours.",
+          "D": "Assumes, misses surgery."
+        },
+        "references": [
+          {
+            "source": "Jackson SS et al. Cancer stage, treatment, and survival among transgender patients in the United States. J Natl Cancer Inst 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sexual-and-gender-minorities"
+      ],
+      "teaches": [
+        "b-dispar-sgm",
+        "b-dispar-sgm-rt"
+      ]
+    },
+    {
+      "id": "q-dispar-india",
+      "stem": "A 45-year-old woman from a village 300 km away has FIGO IIIB cervical cancer. She is eligible for PM-JAY. At the first visit she says she cannot stay in the city for six weeks. What is the most useful next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Offer palliative radiation only, since she cannot complete a radical course"
+        },
+        {
+          "key": "B",
+          "text": "Plan radical chemoradiation with brachytherapy, and arrange lodging (patient-stay home or dharamshala) and support for travel and lost wages at the start"
+        },
+        {
+          "key": "C",
+          "text": "Give neoadjuvant chemotherapy and surgery to avoid daily visits"
+        },
+        {
+          "key": "D",
+          "text": "Ask her to return when her family can arrange a stay"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Offering less looks realistic, but IIIB is curable and the barrier is practical, not medical.",
+          "C": "It avoids weeks of daily visits, but in the TMC trial (stage IB2 to IIB) neoadjuvant chemotherapy then surgery gave worse disease-free survival than chemoradiation, and for IIIB chemoradiation with brachytherapy is the standard.",
+          "D": "Delay lets the cancer progress; she may not return at all."
+        },
+        "whyRight": "Her disease is **curable by chemoradiation and brachytherapy**; PM-JAY pays for the treatment, but not for **lodging, food, travel and lost wages**, which decide whether she finishes. Solving those at the first visit is the disparity fix. Cervical cancer treatment details are in \"Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation\".",
+        "memoryCues": [
+          "PM-JAY pays the hospital, not the stay.",
+          "Solve lodging on day one."
+        ],
+        "allOptions": {
+          "A": "Undertreats curable disease.",
+          "B": "Correct.",
+          "C": "Inferior to chemoradiation.",
+          "D": "Delay."
+        },
+        "references": [
+          {
+            "source": "Gupta S et al. J Clin Oncol 2018;36:1548-1555"
+          },
+          {
+            "source": "Ayushman Bharat PM-JAY Health Benefit Package, National Health Authority"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india"
+      ],
+      "teaches": [
+        "b-dispar-india-money",
+        "b-dispar-india-gender"
+      ]
+    },
+    {
+      "id": "q-dispar-pmjay",
+      "stem": "Which statement about Ayushman Bharat PM-JAY is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It covers only government hospitals in the patient's home state"
+        },
+        {
+          "key": "B",
+          "text": "It gives eligible families cashless inpatient cover of Rs 5 lakh a year, including radiotherapy packages, portable across states"
+        },
+        {
+          "key": "C",
+          "text": "It reimburses travel and lodging during radiotherapy"
+        },
+        {
+          "key": "D",
+          "text": "It excludes cancer care"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many state schemes began this way, but PM-JAY includes empanelled private hospitals and is portable across states.",
+          "C": "Travel and lodging are exactly the costs it leaves to the family.",
+          "D": "Oncology packages, including radiotherapy, are a large part of its claims."
+        },
+        "whyRight": "PM-JAY gives eligible families **Rs 5 lakh per year of cashless hospital cover** at empanelled public and private hospitals anywhere in India, with **radiotherapy, chemotherapy and surgery packages**. The uncovered costs are non-medical: travel, food, lodging and lost earnings.",
+        "memoryCues": [
+          "5 lakh, cashless, portable, hospital care."
+        ],
+        "allOptions": {
+          "A": "Includes private, portable.",
+          "B": "Correct.",
+          "C": "Not covered.",
+          "D": "Cancer is covered."
+        },
+        "references": [
+          {
+            "source": "National Health Authority. Ayushman Bharat PM-JAY"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india"
+      ],
+      "teaches": [
+        "b-dispar-india-money"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dispar-inequity",
+      "front": "When does a health disparity become a health inequity?",
+      "back": "When the difference is avoidable and follows social disadvantage.",
+      "sourceBlockId": "b-dispar-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-poverty",
+      "front": "How does SEER define a persistently poor census tract?",
+      "back": "At least 20% of residents below the poverty line for about three decades.",
+      "sourceBlockId": "b-dispar-seer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-telomere",
+      "front": "What telomere finding links neighbourhood deprivation to biology?",
+      "back": "About 95 base pairs shorter leukocyte telomeres, roughly 7.5 years of extra cellular ageing.",
+      "sourceBlockId": "b-dispar-biology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-race",
+      "front": "Why is race not a biological category?",
+      "back": "Genetic variation within racial groups exceeds that between them; race is a social and political construct.",
+      "sourceBlockId": "b-dispar-race",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-intersect",
+      "front": "What is intersectionality?",
+      "back": "Overlapping identities (race, gender, class, place) combine into experiences not predicted by each alone; gaps are widest where disadvantages overlap.",
+      "sourceBlockId": "b-dispar-intersect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-ses-surv",
+      "front": "US 5-year survival, affluent vs poor areas, all cancers?",
+      "back": "More than 10 percentage points higher in affluent areas.",
+      "sourceBlockId": "b-dispar-ses-gap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-brachy",
+      "front": "Effect of Medicaid or no insurance on brachytherapy use (SEER 2007-12)?",
+      "back": "Odds of receiving brachytherapy about half those of other insured patients.",
+      "sourceBlockId": "b-dispar-insurance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-va",
+      "front": "Prostate cancer death in African American men in the equal-access VA system?",
+      "back": "No higher than in White men (slightly lower).",
+      "sourceBlockId": "b-dispar-equalaccess",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-bcs",
+      "front": "Distance and breast-conserving surgery (Florida data)?",
+      "back": "Odds fell about 3% for every extra 5 miles to a radiotherapy centre.",
+      "sourceBlockId": "b-dispar-distance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-iit",
+      "front": "Which groups had most delay to definitive IMRT start (NCDB, 10 sites)?",
+      "back": "Hispanic (9 of 10 sites), Asian (8) and Black (7) patients vs non-Hispanic White.",
+      "sourceBlockId": "b-dispar-delay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-prostate",
+      "front": "Which group of high-risk prostate cancer patients was least likely to receive definitive treatment?",
+      "back": "Black men in low-income areas (about 76%).",
+      "sourceBlockId": "b-dispar-prostate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-hypo",
+      "front": "Racial gap in non-completion disappeared with which schedules (Dee 2023)?",
+      "back": "Moderate hypofractionation and SBRT.",
+      "sourceBlockId": "b-dispar-hypo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-pain",
+      "front": "Where is the racial gap in cancer pain treatment absent?",
+      "back": "In equal-access systems: the VA and Medicare beneficiaries with stage IV breast cancer.",
+      "sourceBlockId": "b-dispar-pain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-protons",
+      "front": "Black children on COG trials and proton therapy?",
+      "back": "Less likely to receive protons despite the same protocols.",
+      "sourceBlockId": "b-dispar-peds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-trials",
+      "front": "Share of women in trials behind 2018 FDA cancer drug approvals?",
+      "back": "38%.",
+      "sourceBlockId": "b-dispar-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-msm",
+      "front": "Anal cancer in men who have sex with men?",
+      "back": "Higher than in other men, whatever the HIV status.",
+      "sourceBlockId": "b-dispar-sgm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-workforce",
+      "front": "US RO residents vs medical graduates: women?",
+      "back": "33% of RO residents against 48% of medical graduates (2010); no clear rise over 8 years (Chapman 2013).",
+      "sourceBlockId": "b-dispar-workforce",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-nfhs",
+      "front": "Women aged 30-49 ever screened for cervical cancer, NFHS-5?",
+      "back": "About 2% (1.9%); breast examination under 1%.",
+      "sourceBlockId": "b-dispar-india-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-pmjay",
+      "front": "What does PM-JAY not cover during a radiotherapy course?",
+      "back": "Travel, food, lodging and lost wages.",
+      "sourceBlockId": "b-dispar-india-money",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-oop",
+      "front": "Out-of-pocket share of Indian health spending, 2022-23?",
+      "back": "43.4% (National Health Accounts).",
+      "sourceBlockId": "b-dispar-india-money",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dispar-caste",
+      "front": "Why is cancer evidence on caste thin in India?",
+      "back": "Cancer registries rarely record caste.",
+      "sourceBlockId": "b-dispar-india-caste",
+      "kind": "manual"
+    }
+  ]
+}

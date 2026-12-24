@@ -1,0 +1,2567 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rtimmune-trials-toxicity",
+    "title": "Radiation with immunotherapy: PACIFIC, PEMBRO-RT, the negative trials and combined toxicity",
+    "book": "perez-brady-8e",
+    "chapter": 26,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Radiation plus immunotherapy",
+      "PEMBRO-RT trial",
+      "Checkpoint inhibitor with radiation",
+      "Immune-related pneumonitis",
+      "RT and ICI toxicity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1869,
+      "to": 1941
+    },
+    "guidelines": [
+      "Perez & Brady 8e, chapter 26 (2025)",
+      "ASCO guideline: immune-related adverse events (2021)",
+      "ESMO guideline: toxicities from immunotherapy (2022)",
+      "CTCAE v5.0",
+      "NCCN Guidelines: Non-Small Cell Lung Cancer (current version)",
+      "NCCN Guidelines: Cervical Cancer (current version)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rit-pembrort",
+    "q-rit-pneum"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-pembro-rt",
+      "name": "PEMBRO-RT trial",
+      "definition": [
+        {
+          "text": "Trial of pembrolizumab with or without SBRT 8 Gy x 3 to one lesion in 76 patients with advanced NSCLC. Response in unirradiated lesions rose from 18% to 36% but missed significance (P = 0.07)."
+        }
+      ],
+      "block": "b-rit-pembrort"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rit-why",
+      "level": 1,
+      "text": "Why combine, and additive versus synergistic",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rit-rationale",
+      "content": [
+        {
+          "text": "Each treatment can help the other. Radiation "
+        },
+        {
+          "text": "debulks",
+          "bold": true
+        },
+        {
+          "text": " tumour, releases antigen, raises MHC class I, draws T cells in and makes surviving cells easier to kill. Immunotherapy "
+        },
+        {
+          "text": "sustains the T cells",
+          "bold": true
+        },
+        {
+          "text": " that radiation primes and attacks disease "
+        },
+        {
+          "text": "outside the field",
+          "bold": true
+        },
+        {
+          "text": ". Radiation alone rarely controls distant disease, and most patients do not respond to a checkpoint inhibitor alone, so the hope is that the combination turns non-responders into responders. The biology is in 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect'; the dose, field and timing questions are in 'Radiation immune suppression and the dose, field and timing questions: lymphopenia, fractionation and sequencing'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rit-cycle",
+      "caption": "The cancer-immunity cycle (Chen and Mellman, Immunity 2013): what radiation adds at each step and the partners tested",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What radiation contributes",
+        "Partners tested with radiation"
+      ],
+      "rows": [
+        {
+          "id": "r-cyc-1",
+          "cells": [
+            [
+              {
+                "text": "1. Antigen release",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Immunogenic cell death",
+                "concept": "ro-immunogenic-cell-death"
+              },
+              {
+                "text": "; debris carrying neoantigens"
+              }
+            ],
+            [
+              {
+                "text": "Vaccines (DC vaccines, personalised neoantigen vaccines)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cyc-2",
+          "cells": [
+            [
+              {
+                "text": "2. Antigen presentation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "DAMPs and type I interferon activate DCs"
+              }
+            ],
+            [
+              {
+                "text": "TLR agonists (CpG, poly-ICLC), STING agonists, CD40 agonists, Flt3 ligand"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cyc-3",
+          "cells": [
+            [
+              {
+                "text": "3. Priming in the node",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cytokines for signal 3; harm if the node is irradiated"
+              }
+            ],
+            [
+              {
+                "text": "Anti-CTLA-4; OX40, 4-1BB or CD27 agonists; IL-2, IL-12"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cyc-45",
+          "cells": [
+            [
+              {
+                "text": "4-5. Trafficking and entry",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Adhesion molecules, chemokines, vessel normalisation"
+              }
+            ],
+            [
+              {
+                "text": "Low-dose radiation; anti-VEGF"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cyc-6",
+          "cells": [
+            [
+              {
+                "text": "6. Killing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More MHC I, Fas and NKG2D ligands, but PD-L1 rises too"
+              }
+            ],
+            [
+              {
+                "text": "Anti-PD-1 or PD-L1, anti-LAG-3, anti-TIM-3; epigenetic drugs to raise MHC I"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-additive",
+      "content": [
+        {
+          "text": "Additive or synergistic?",
+          "bold": true
+        },
+        {
+          "text": " The positive randomised trials added a checkpoint inhibitor to standard radiation or chemoradiation and showed a gain. That proves the combination is useful, but the gain may be "
+        },
+        {
+          "text": "two independent effects added together",
+          "bold": true
+        },
+        {
+          "text": " (the drug clearing micrometastases) rather than radiation making the drug work better. "
+        },
+        {
+          "text": "True synergy",
+          "bold": true
+        },
+        {
+          "text": " would show as radiation making a checkpoint inhibitor work where it otherwise fails: in disease that has become "
+        },
+        {
+          "text": "refractory",
+          "bold": true
+        },
+        {
+          "text": " to it, or in tumours that do not respond to it, such as microsatellite-stable colorectal cancer. Those tests (the ETCTN trials) have been negative."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rit-trap",
+      "title": "Where people go wrong: reading a positive trial as proof of the abscopal mechanism",
+      "content": [
+        {
+          "text": "PACIFIC",
+          "concept": "ro-pacific-trial"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "KEYNOTE-A18",
+          "concept": "ro-keynote-a18"
+        },
+        {
+          "text": " show that adding a drug to radiation helps; they do not show that radiation switched the immune system on. Equally, a negative trial does not disprove the biology: the timing, field, dose or patients may have been wrong."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-additive",
+      "questionId": "q-rit-additive"
+    },
+    {
+      "type": "heading",
+      "id": "h-rit-positive",
+      "level": 1,
+      "text": "Trials that changed practice, and the lung signals",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-rit-positive",
+      "caption": "Randomised trials where a checkpoint inhibitor with radiation changed practice",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Setting and design",
+        "Result",
+        "Read more in"
+      ],
+      "rows": [
+        {
+          "id": "r-pos-pacific",
+          "cells": [
+            [
+              {
+                "text": "PACIFIC",
+                "bold": true
+              },
+              {
+                "text": " (Antonia, NEJM 2017 and 2018)"
+              }
+            ],
+            [
+              {
+                "text": "Unresectable stage III NSCLC without progression after concurrent platinum chemoradiation; durvalumab or placebo for 12 months, starting 1 to 42 days after radiation"
+              }
+            ],
+            [
+              {
+                "text": "Median PFS 16.8 vs 5.6 months; 5-year OS about 43% vs 33%"
+              }
+            ],
+            [
+              {
+                "text": "Stage III NSCLC: chemoradiation, consolidation, PORT and lung dose limits"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pos-a18",
+          "cells": [
+            [
+              {
+                "text": "KEYNOTE-A18",
+                "bold": true
+              },
+              {
+                "text": " (Lorusso, Lancet 2024)"
+              }
+            ],
+            [
+              {
+                "text": "High-risk locally advanced cervical cancer (FIGO 2014 IB2 to IIB node-positive, or III to IVA); pembrolizumab with and after cisplatin chemoradiation and brachytherapy"
+              }
+            ],
+            [
+              {
+                "text": "24-month PFS 67.8% vs 57.3%; later 3-year OS about 83% vs 75%"
+              }
+            ],
+            [
+              {
+                "text": "Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pos-577",
+          "cells": [
+            [
+              {
+                "text": "CheckMate 577",
+                "bold": true,
+                "concept": "ro-checkmate-577"
+              },
+              {
+                "text": " (Kelly, NEJM 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Oesophageal or junctional cancer with residual disease after preoperative chemoradiation and resection; adjuvant nivolumab or placebo for 1 year"
+              }
+            ],
+            [
+              {
+                "text": "Median DFS 22.4 vs 11.0 months"
+              }
+            ],
+            [
+              {
+                "text": "Resectable oesophageal cancer: CROSS, "
+              },
+              {
+                "text": "ESOPEC",
+                "concept": "ro-esopec-trial"
+              },
+              {
+                "text": " and CheckMate 577"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pos-nivopostop",
+          "cells": [
+            [
+              {
+                "text": "NIVOPOSTOP",
+                "bold": true
+              },
+              {
+                "text": " (Bourhis, 2025)"
+              }
+            ],
+            [
+              {
+                "text": "High-risk resected head and neck squamous cancer; nivolumab with and after postoperative cisplatin-radiation"
+              }
+            ],
+            [
+              {
+                "text": "3-year DFS 63.1% vs 52.5% (newer than the 8e text)"
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced head and neck cancer: postoperative chemoradiation and choosing cisplatin, cetuximab or induction"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-pacific",
+      "content": [
+        {
+          "text": "PACIFIC is the landmark: the first time an immune drug added to radiation improved "
+        },
+        {
+          "text": "overall survival",
+          "bold": true
+        },
+        {
+          "text": " in a curative setting. Note what it tested. Durvalumab began "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " chemoradiation (within 42 days) and only in patients who had "
+        },
+        {
+          "text": "not progressed",
+          "bold": true
+        },
+        {
+          "text": "; the radiation was "
+        },
+        {
+          "text": "standard fractionation",
+          "bold": true
+        },
+        {
+          "text": " to involved fields; tumours with PD-L1 under 1% and EGFR-mutant tumours gained little. Concurrent use (PACIFIC-2) failed. The details, PD-L1 approvals and successors are in 'Stage III NSCLC: chemoradiation, consolidation, PORT and lung dose limits'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-a18",
+      "questionId": "q-rit-a18"
+    },
+    {
+      "type": "text",
+      "id": "b-rit-kn001",
+      "content": [
+        {
+          "text": "Earlier signals came from secondary analyses. In "
+        },
+        {
+          "text": "KEYNOTE-001",
+          "bold": true
+        },
+        {
+          "text": " (pembrolizumab for advanced NSCLC), among 97 patients treated at one centre, the 42 who had had "
+        },
+        {
+          "text": "any prior radiation",
+          "bold": true
+        },
+        {
+          "text": " lived longer on pembrolizumab than those who had not (Shaverdian, Lancet Oncol 2017; median OS about 10.7 vs 5.3 months). Treatment-related lung toxicity was more frequent after prior chest radiation (13% vs 1%), but grade 3 or worse occurred in only one patient in each group. It was retrospective and unrandomised: a hypothesis, not proof."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-pembrort",
+      "content": [
+        {
+          "text": "PEMBRO-RT",
+          "bold": true
+        },
+        {
+          "text": " (Theelen, JAMA Oncol 2019) is the key randomised test of radiation as an immune booster in metastatic disease. Seventy-six patients with advanced NSCLC received pembrolizumab alone or "
+        },
+        {
+          "text": "SBRT 8 Gy x 3 to one lesion",
+          "bold": true
+        },
+        {
+          "text": " followed by pembrolizumab. The 12-week objective response rate (measured in unirradiated lesions) doubled from "
+        },
+        {
+          "text": "18% to 36%",
+          "bold": true
+        },
+        {
+          "text": " but "
+        },
+        {
+          "text": "missed significance (P = 0.07)",
+          "bold": true
+        },
+        {
+          "text": " against its phase II threshold; median PFS (1.9 vs 6.6 months) and OS (7.6 vs 15.9 months) favoured radiation, and the gain was greatest in "
+        },
+        {
+          "text": "PD-L1-negative",
+          "bold": true
+        },
+        {
+          "text": " tumours. A parallel MD Anderson phase I/II trial showed no response gain (Welsh, J Immunother Cancer 2020). Pooling the two (148 patients; Theelen, Lancet Respir Med 2021) gave a higher out-of-field response rate (about 42% vs 20%) and longer PFS and OS with radiation. Suggestive, not definitive: there is no phase III confirmation. The role of SABR itself in oligometastatic disease is in 'Oligometastatic disease: ESTRO-EORTC classification, SABR-COMET and the trials, and SBRT for liver and lung metastases'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-early",
+      "content": [
+        {
+          "text": "Early-stage NSCLC.",
+          "bold": true
+        },
+        {
+          "text": " Inoperable patients treated with SBRT usually get no systemic therapy. In the phase II "
+        },
+        {
+          "text": "I-SABR",
+          "bold": true
+        },
+        {
+          "text": " trial (Chang, Lancet 2023), nivolumab with SBRT improved 4-year event-free survival (about 77% vs 53%). The first phase III result was negative: KEYNOTE-867 (pembrolizumab with and after SBRT, 448 patients) was stopped for futility in 2024, with no gain in event-free survival (HR 0.92), grade 3 to 5 treatment-related toxicity in 20% vs 4%, and all five treatment-related deaths on pembrolizumab (Jabbour, J Clin Oncol 2026). PACIFIC-4 (durvalumab after SBRT) and SWOG/NRG S1914 (atezolizumab before, during and after SBRT) test other drugs and timings; SBRT alone remains the standard. See 'Lung cancer: workup, staging and SBRT for early-stage NSCLC'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-pembrort",
+      "questionId": "q-rit-pembrort"
+    },
+    {
+      "type": "heading",
+      "id": "h-rit-negative",
+      "level": 1,
+      "text": "The negative trials and what they teach",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-rit-negative",
+      "caption": "Randomised trials of checkpoint inhibitors with radiation that did not help",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Setting",
+        "What was added",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-neg-p2",
+          "cells": [
+            [
+              {
+                "text": "PACIFIC-2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stage III NSCLC"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab during and after chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "No PFS gain (median 13.8 vs 9.4 months, HR 0.85) or OS gain (Bradley, J Clin Oncol 2025)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-javelin",
+          "cells": [
+            [
+              {
+                "text": "JAVELIN Head and Neck 100",
+                "bold": true
+              },
+              {
+                "text": " (Lee, Lancet Oncol 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced head and neck squamous cancer"
+              }
+            ],
+            [
+              {
+                "text": "Avelumab with and after cisplatin chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "No PFS gain; trend against"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-kn412",
+          "cells": [
+            [
+              {
+                "text": "KEYNOTE-412",
+                "bold": true
+              },
+              {
+                "text": " (Machiels, Lancet Oncol 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced head and neck squamous cancer"
+              }
+            ],
+            [
+              {
+                "text": "Pembrolizumab with and after chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Event-free survival not significantly better"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-hn004",
+          "cells": [
+            [
+              {
+                "text": "NRG-HN004",
+                "bold": true
+              },
+              {
+                "text": " (Mell, JCO 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin-ineligible head and neck cancer"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab instead of cetuximab with radiation"
+              }
+            ],
+            [
+              {
+                "text": "No better; more locoregional failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-calla",
+          "cells": [
+            [
+              {
+                "text": "CALLA",
+                "bold": true
+              },
+              {
+                "text": " (Monk, Lancet Oncol 2023)"
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced cervical cancer"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab with and after chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "No PFS gain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-gbm",
+          "cells": [
+            [
+              {
+                "text": "CheckMate 498 and 548",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Glioblastoma ("
+              },
+              {
+                "text": "MGMT",
+                "concept": "ro-mgmt-methylation"
+              },
+              {
+                "text": " unmethylated; methylated)"
+              }
+            ],
+            [
+              {
+                "text": "Nivolumab with radiation (instead of, or with, temozolomide)"
+              }
+            ],
+            [
+              {
+                "text": "No survival gain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-gi002",
+          "cells": [
+            [
+              {
+                "text": "NRG-GI002 pembrolizumab arm",
+                "bold": true
+              },
+              {
+                "text": " (Rahma, JAMA Oncol 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Locally advanced rectal cancer, total neoadjuvant therapy"
+              }
+            ],
+            [
+              {
+                "text": "Pembrolizumab with chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "No improvement in the neoadjuvant rectal score"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-mcbride",
+          "cells": [
+            [
+              {
+                "text": "McBride",
+                "bold": true
+              },
+              {
+                "text": " (JCO 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Metastatic head and neck squamous cancer"
+              }
+            ],
+            [
+              {
+                "text": "SBRT to one lesion with nivolumab, against nivolumab alone"
+              }
+            ],
+            [
+              {
+                "text": "No gain in out-of-field response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neg-etctn",
+          "cells": [
+            [
+              {
+                "text": "ETCTN trials",
+                "bold": true
+              },
+              {
+                "text": " (Schoenfeld, Lancet Oncol 2022; Monjazeb, Clin Cancer Res 2021)"
+              }
+            ],
+            [
+              {
+                "text": "ICI-refractory NSCLC; microsatellite-stable colorectal cancer"
+              }
+            ],
+            [
+              {
+                "text": "Low-dose or hypofractionated radiation with durvalumab plus tremelimumab"
+              }
+            ],
+            [
+              {
+                "text": "No benefit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-why-fail",
+      "content": [
+        {
+          "text": "Why have so many failed? Several reasons are plausible, none proven:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rit-reasons",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rs-timing",
+          "text": [
+            {
+              "text": "Timing:",
+              "bold": true
+            },
+            {
+              "text": " a checkpoint inhibitor given during weeks of large-field chemoradiation may be trying to rescue T cells that the radiation is killing."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-nodes",
+          "text": [
+            {
+              "text": "Elective nodes:",
+              "bold": true
+            },
+            {
+              "text": " routine in head and neck and cervical cancer, they irradiate the nodes where priming happens."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-lympho",
+          "text": [
+            {
+              "text": "Lymphopenia",
+              "bold": true
+            },
+            {
+              "text": " from radiation and high-dose cisplatin."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-pattern",
+          "text": [
+            {
+              "text": "Pattern of failure:",
+              "bold": true
+            },
+            {
+              "text": " head and neck cancer fails mostly in the neck and primary, where chemoradiation already does most of the work; checkpoint inhibitors act most on distant disease."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-select",
+          "text": [
+            {
+              "text": "No selection:",
+              "bold": true
+            },
+            {
+              "text": " trials were mostly unselected by PD-L1, HPV or immune phenotype, and no biomarker yet predicts benefit well."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-rush",
+          "text": [
+            {
+              "text": "Too many trials, too fast:",
+              "bold": true
+            },
+            {
+              "text": " the chapter's authors argue that a rush of small, uncoordinated trials built on thin science harmed the field."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-hn",
+      "questionId": "q-rit-hn"
+    },
+    {
+      "type": "text",
+      "id": "b-rit-pattern",
+      "content": [
+        {
+          "text": "A practical reading of the successes and failures. The successes gave the drug "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "through and beyond",
+          "bold": true
+        },
+        {
+          "text": ", radiation, in diseases with a high "
+        },
+        {
+          "text": "distant",
+          "bold": true
+        },
+        {
+          "text": " failure risk (stage III NSCLC, oesophageal cancer with residual disease, high-risk cervical cancer), and continued it for about a year. Most failures added the drug "
+        },
+        {
+          "text": "concurrently",
+          "bold": true
+        },
+        {
+          "text": " to large-field chemoradiation in diseases that fail "
+        },
+        {
+          "text": "locally",
+          "bold": true
+        },
+        {
+          "text": ". KEYNOTE-A18 (positive) and CALLA (negative), both concurrent in cervical cancer, show the rule has exceptions; differences in drug, population and design may explain them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-why",
+      "questionId": "q-rit-why"
+    },
+    {
+      "type": "text",
+      "id": "b-rit-other",
+      "content": [
+        {
+          "text": "Partners beyond checkpoint inhibitors.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Innate agonists",
+          "bold": true
+        },
+        {
+          "text": " gave the clearest synergy (low-dose radiation with injected CpG in indolent lymphoma), but a later CpG agent combined with a checkpoint inhibitor showed little activity, and STING agonists with radiation have no published clinical results. "
+        },
+        {
+          "text": "Co-stimulatory agonists",
+          "bold": true
+        },
+        {
+          "text": " (OX40, 4-1BB, CD40) with radiation cured mice, yet a small trial combining them with checkpoint inhibitors and radiation in gynaecological cancers had a response rate of about 3%. "
+        },
+        {
+          "text": "High-dose IL-2 with SABR",
+          "bold": true
+        },
+        {
+          "text": " gave more responses than expected from IL-2 alone in small studies in melanoma and kidney cancer (Seung, Sci Transl Med 2012). "
+        },
+        {
+          "text": "Interferon-α with chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " after pancreatic resection (the Virginia Mason regimen; about 42% 5-year survival in a single-arm series) proved toxic and was not confirmed in a German randomised trial. "
+        },
+        {
+          "text": "CAR-T",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "bridging radiation",
+          "concept": "ro-car-t-bridging-radiation"
+        },
+        {
+          "text": " for relapsed large B-cell lymphoma looks safe, with good outcomes in retrospective series. "
+        },
+        {
+          "text": "Vaccines",
+          "bold": true
+        },
+        {
+          "text": " with radiation have produced no practice-changing result."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rit-tox",
+      "level": 1,
+      "text": "Combined toxicity and practical safety",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-rit-tox-overall",
+      "content": [
+        {
+          "text": "In most randomised trials, adding a single PD-1 or PD-L1 inhibitor to radiation or chemoradiation added "
+        },
+        {
+          "text": "little serious toxicity",
+          "bold": true
+        },
+        {
+          "text": ", and early data with radiation plus dual CTLA-4 and PD-(L)1 blockade look similar. Watch the organ overlaps: lung, brain, bowel, liver, thyroid, heart and skin. Immune-related adverse events (irAEs) are graded with "
+        },
+        {
+          "text": "CTCAE v5",
+          "bold": true
+        },
+        {
+          "text": " and managed by the "
+        },
+        {
+          "text": "ASCO (2021)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "ESMO (2022)",
+          "bold": true
+        },
+        {
+          "text": " immune toxicity guidelines, jointly with the medical oncologist."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-pneum",
+      "content": [
+        {
+          "text": "Pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " is the main worry. In PACIFIC, pneumonitis of any grade (including radiation pneumonitis) occurred in about 34% with durvalumab vs 25% with placebo, but grade 3 to 4 in only about 3% in either arm (3.4% vs 2.6%). The two causes overlap. "
+        },
+        {
+          "text": "Radiation pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " usually appears 1 to 3 months (up to about 6) after radiation and "
+        },
+        {
+          "text": "follows the high-dose region",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "immune pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " can appear at any time on the drug and may be "
+        },
+        {
+          "text": "bilateral or outside the field",
+          "bold": true
+        },
+        {
+          "text": ". Exclude infection, embolism and progression in both. Both are treated with steroids, but immune pneumonitis also means holding or stopping the drug. Fuller management: 'Radiation side effects: pneumonitis, the heart, cystitis and sexual health'."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rit-pneum-grade",
+      "caption": "Immune-related pneumonitis: CTCAE v5 grade and action (ASCO 2021, ESMO 2022)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Definition",
+        "Checkpoint inhibitor",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-pg-1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No symptoms; imaging change only"
+              }
+            ],
+            [
+              {
+                "text": "Consider holding; re-image in about 3 to 4 weeks and resume if stable or better"
+              }
+            ],
+            [
+              {
+                "text": "None; watch symptoms and oxygen saturation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptoms; limits instrumental activities of daily living"
+              }
+            ],
+            [
+              {
+                "text": "Hold until grade 1 or better"
+              }
+            ],
+            [
+              {
+                "text": "Prednisolone 1 to 2 mg/kg/day; taper over at least 4 to 6 weeks; consider bronchoscopy to exclude infection; if no better in 48 to 72 hours, treat as grade 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Severe; limits self-care; oxygen needed"
+              }
+            ],
+            [
+              {
+                "text": "Stop permanently"
+              }
+            ],
+            [
+              {
+                "text": "Admit; IV methylprednisolone 1 to 2 mg/kg/day; if no better in 48 hours add infliximab, mycophenolate or IVIG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pg-4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Life-threatening respiratory compromise"
+              }
+            ],
+            [
+              {
+                "text": "Stop permanently"
+              }
+            ],
+            [
+              {
+                "text": "As grade 3, in intensive care"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rit-brain",
+      "content": [
+        {
+          "text": "Brain.",
+          "bold": true
+        },
+        {
+          "text": " Radiosurgery with a checkpoint inhibitor is effective for melanoma and NSCLC brain metastases, and retrospective series suggest better intracranial control when the two are given close together (within about 4 weeks). But "
+        },
+        {
+          "text": "symptomatic radionecrosis is more frequent",
+          "bold": true
+        },
+        {
+          "text": " (about 20% vs 7% in one series; Martin, JAMA Oncol 2018), and "
+        },
+        {
+          "text": "pseudoprogression",
+          "bold": true
+        },
+        {
+          "text": " is common: lesions that enlarge and enhance, then shrink. Repeat the MRI with perfusion before calling failure; see 'Radionecrosis after radiosurgery, fractionated and staged SRS, and radiosurgery for benign tumours and gliomas'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-pneum",
+      "questionId": "q-rit-pneum"
+    },
+    {
+      "type": "text",
+      "id": "b-rit-organs",
+      "content": [
+        {
+          "text": "Other overlaps.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Radiation recall",
+          "bold": true,
+          "concept": "ro-radiation-recall"
+        },
+        {
+          "text": ", an inflammatory flare in an old field, can be set off by checkpoint inhibitors. "
+        },
+        {
+          "text": "Diarrhoea",
+          "bold": true
+        },
+        {
+          "text": " during pelvic radiation is usually radiation enteritis, but bloody diarrhoea, symptoms that persist or begin well after the course, or colitis beyond the field point to "
+        },
+        {
+          "text": "immune colitis",
+          "bold": true
+        },
+        {
+          "text": ", which needs endoscopy and steroids. "
+        },
+        {
+          "text": "Hypothyroidism",
+          "bold": true
+        },
+        {
+          "text": " follows both neck radiation and checkpoint inhibitors: check TSH before and during treatment. After "
+        },
+        {
+          "text": "liver SBRT",
+          "bold": true
+        },
+        {
+          "text": ", rising transaminases may be "
+        },
+        {
+          "text": "immune hepatitis",
+          "bold": true
+        },
+        {
+          "text": " rather than radiation liver injury. "
+        },
+        {
+          "text": "Myocarditis",
+          "bold": true
+        },
+        {
+          "text": " on a checkpoint inhibitor is rare but often fatal; after chest radiation, a raised troponin or new arrhythmia needs urgent assessment. Skin reactions in the field may be more intense."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rit-q-pseudo",
+      "questionId": "q-rit-pseudo"
+    },
+    {
+      "type": "text",
+      "id": "b-rit-steroid",
+      "content": [
+        {
+          "text": "Steroids and timing.",
+          "bold": true
+        },
+        {
+          "text": " High-dose steroids blunt T cells: NSCLC patients taking "
+        },
+        {
+          "text": "10 mg or more of prednisone",
+          "bold": true
+        },
+        {
+          "text": " a day when starting a PD-(L)1 inhibitor did worse (Arbour, JCO 2018), though part of that reflects why the steroids were needed. Use the lowest steroid dose that controls brain oedema or cord compression, and taper it promptly. Most centres do not stop a checkpoint inhibitor for short palliative radiation; for thoracic, abdominal or large-field courses, agree the timing with the medical oncologist, and record the drug, last dose and any previous irAEs on the plan."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rit-alg",
+      "title": "A patient on a checkpoint inhibitor is referred for radiation",
+      "nodes": [
+        {
+          "id": "n-irae",
+          "text": "Is there an active immune-related adverse event, or steroids being given for one?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Settle the adverse event first; agree timing with the medical oncologist; avoid irradiating the affected organ until it has settled unless the indication is urgent."
+            },
+            {
+              "label": "No",
+              "to": "n-organ"
+            }
+          ]
+        },
+        {
+          "id": "n-organ",
+          "text": "Will the field include lung, bowel, liver or a large volume?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat with the usual dose limits; most centres continue the drug; watch skin and thyroid."
+            },
+            {
+              "label": "Yes",
+              "to": "n-lung"
+            }
+          ]
+        },
+        {
+          "id": "n-lung",
+          "text": "Is lung in the field?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Keep lung V20 and mean lung dose low, take baseline imaging, warn about cough and breathlessness, review at about 4 to 6 weeks, and treat new pneumonitis as possibly immune-related."
+            },
+            {
+              "label": "No",
+              "outcome": "Plan to the usual limits; agree whether to pause the drug around the course; separate radiation enteritis or liver injury from immune colitis or hepatitis by timing, extent and tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rit-india",
+      "content": [
+        {
+          "text": "In India, cost decides immunotherapy more often than eligibility. A year of full-dose durvalumab or pembrolizumab is beyond most families, so many patients who fit PACIFIC or KEYNOTE-A18 never receive it. Tata Memorial Centre showed that "
+        },
+        {
+          "text": "low-dose nivolumab (20 mg every 3 weeks) added to oral metronomic chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " improved 1-year survival in recurrent or metastatic head and neck cancer (about 43% vs 16%; Patil, JCO 2023), a model of fitting dose to resources, though not tested with radiation. India also carries a large burden of "
+        },
+        {
+          "text": "latent tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ": reactivation has been reported on checkpoint inhibitors, especially once steroids are given for an irAE, so new lung shadows after chest radiation and immunotherapy need TB excluded as well as other infection and pneumonitis."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. J Clin Oncol 2023;41(2):222-232",
+        "India TB Report, Central TB Division, MoHFW",
+        "ASCO irAE guideline (Schneider, JCO 2021)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-rit-summary",
+      "points": [
+        {
+          "id": "p-rit-1",
+          "text": [
+            {
+              "text": "Radiation debulks, releases antigen and recruits T cells; checkpoint inhibitors sustain them and reach distant disease."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-2",
+          "text": [
+            {
+              "text": "Positive trials show benefit, not synergy; radiation has not rescued ICI-refractory disease (ETCTN)."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-3",
+          "text": [
+            {
+              "text": "PACIFIC: durvalumab after CRT in non-progressors; PFS 16.8 vs 5.6 months; 5-year OS about 43% vs 33%."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-4",
+          "text": [
+            {
+              "text": "Also positive: KEYNOTE-A18 (cervix, concurrent and maintenance), CheckMate 577 (adjuvant, oesophagus), NIVOPOSTOP (postoperative head and neck)."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-5",
+          "text": [
+            {
+              "text": "PEMBRO-RT: 8 Gy x 3 before pembrolizumab; response 18% to 36% (P = 0.07); best in PD-L1-negative; pooled data positive, no phase III."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-6",
+          "text": [
+            {
+              "text": "Negative: PACIFIC-2, JAVELIN, KEYNOTE-412, NRG-HN004, CALLA, CheckMate 498/548, NRG-GI002, McBride, ETCTN; in early-stage NSCLC, KEYNOTE-867 (pembrolizumab with SBRT)."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-7",
+          "text": [
+            {
+              "text": "Failures share concurrent large-field CRT with elective nodes in locally failing diseases; successes gave the drug after or beyond RT."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-8",
+          "text": [
+            {
+              "text": "Immune pneumonitis: grade 2 hold and prednisolone 1 to 2 mg/kg; grade 3 to 4 stop permanently, IV steroids, add infliximab or mycophenolate at 48 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-9",
+          "text": [
+            {
+              "text": "SRS plus ICI: more radionecrosis (about 20% vs 7%) and pseudoprogression; repeat MRI before calling failure."
+            }
+          ]
+        },
+        {
+          "id": "p-rit-10",
+          "text": [
+            {
+              "text": "Prednisone 10 mg or more at ICI start predicts worse outcomes; use the lowest steroid dose."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rit-additive",
+      "stem": "Which result would best show true synergy between radiation and a PD-1 inhibitor, rather than two effects simply adding up?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Durvalumab after chemoradiation improves overall survival compared with placebo"
+        },
+        {
+          "key": "B",
+          "text": "In a randomised trial, radiation plus the PD-1 inhibitor produces responses in disease already refractory to the drug, while the drug alone does not"
+        },
+        {
+          "key": "C",
+          "text": "Patients who once had radiation live longer on pembrolizumab in a retrospective analysis"
+        },
+        {
+          "key": "D",
+          "text": "Adding the drug to radiation causes no extra toxicity"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "PACIFIC is the strongest positive trial, but the drug may simply control micrometastases on its own: additive."
+            }
+          ],
+          "C": [
+            {
+              "text": "KEYNOTE-001's analysis is a famous signal, but it was unrandomised and open to selection bias."
+            }
+          ],
+          "D": [
+            {
+              "text": "Safety is necessary for a combination, but it says nothing about how the two work together."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Synergy means radiation makes the drug work where it otherwise would not. The cleanest test is "
+          },
+          {
+            "text": "randomised rescue of ICI-refractory or ICI-insensitive disease",
+            "bold": true
+          },
+          {
+            "text": "; the ETCTN trials tried exactly this and were "
+          },
+          {
+            "text": "negative",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Additive: both help. Synergy: one makes the other work."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Could be additive."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Retrospective signal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Safety only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Schoenfeld JD et al. Lancet Oncol 2022"
+          },
+          {
+            "source": "Antonia SJ et al. (PACIFIC) NEJM 2017"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "trials",
+        "concepts"
+      ],
+      "teaches": [
+        "b-rit-additive"
+      ]
+    },
+    {
+      "id": "q-rit-a18",
+      "stem": "A 42-year-old has squamous cervical cancer, FIGO 2018 IIIC1r (pelvic nodes on PET-CT), fit for cisplatin. She asks about adding immunotherapy. What is the evidence-based option?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pembrolizumab with and after cisplatin chemoradiation and brachytherapy"
+        },
+        {
+          "key": "B",
+          "text": "Durvalumab with and after chemoradiation"
+        },
+        {
+          "key": "C",
+          "text": "Chemoradiation followed by four cycles of carboplatin-paclitaxel"
+        },
+        {
+          "key": "D",
+          "text": "SBRT to the nodes with nivolumab instead of chemoradiation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Durvalumab sounds like the same class, but CALLA was negative."
+            }
+          ],
+          "C": [
+            {
+              "text": "Adjuvant chemotherapy seems a logical add-on, but OUTBACK showed no survival gain."
+            }
+          ],
+          "D": [
+            {
+              "text": "SBRT with immunotherapy is fashionable in metastatic disease, but it has no place replacing curative chemoradiation."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "KEYNOTE-A18",
+            "bold": true
+          },
+          {
+            "text": " (high-risk: FIGO 2014 IB2 to IIB node-positive, or III to IVA) showed that "
+          },
+          {
+            "text": "pembrolizumab with and after chemoradiation",
+            "bold": true
+          },
+          {
+            "text": " improved PFS (24-month 67.8% vs 57.3%) and later overall survival. Node-positive disease (FIGO 2018 IIIC1) fits."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cervix: pembrolizumab yes (A18), durvalumab no (CALLA)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "CALLA negative."
+            }
+          ],
+          "C": [
+            {
+              "text": "OUTBACK negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not curative standard."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lorusso D et al. (KEYNOTE-A18) Lancet 2024"
+          },
+          {
+            "source": "Monk BJ et al. (CALLA) Lancet Oncol 2023"
+          },
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "cervix"
+      ],
+      "teaches": [
+        "b-rit-positive"
+      ]
+    },
+    {
+      "id": "q-rit-pembrort",
+      "stem": "In PEMBRO-RT, what did SBRT 8 Gy x 3 to one lesion before pembrolizumab achieve in advanced NSCLC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The response rate doubled (18% to 36%) but missed significance; the benefit was greatest in PD-L1-negative tumours"
+        },
+        {
+          "key": "B",
+          "text": "A significant overall survival gain that led to regulatory approval"
+        },
+        {
+          "key": "C",
+          "text": "No difference in any endpoint, with more toxicity"
+        },
+        {
+          "key": "D",
+          "text": "Benefit confined to PD-L1-high tumours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "OS did favour radiation (15.9 vs 7.6 months), but this was a phase II trial and its primary endpoint was not met; nothing was approved."
+            }
+          ],
+          "C": [
+            {
+              "text": "Calling it negative is understandable because P = 0.07, but every efficacy endpoint favoured radiation and toxicity was not increased."
+            }
+          ],
+          "D": [
+            {
+              "text": "PD-L1-high tumours respond well to pembrolizumab alone; the gain from radiation was largest in PD-L1-negative tumours."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "PEMBRO-RT (Theelen 2019, 76 patients): response at 12 weeks "
+          },
+          {
+            "text": "18% vs 36%, P = 0.07",
+            "bold": true
+          },
+          {
+            "text": "; PFS 1.9 vs 6.6 months and OS 7.6 vs 15.9 months; biggest gain in "
+          },
+          {
+            "text": "PD-L1-negative",
+            "bold": true
+          },
+          {
+            "text": " disease. The pooled analysis with the MD Anderson trial was positive, but there is no phase III confirmation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "PEMBRO-RT: doubled, not significant, PD-L1-negative gained."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Phase II only."
+            }
+          ],
+          "C": [
+            {
+              "text": "Endpoints favoured RT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Opposite."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Theelen WSME et al. (PEMBRO-RT) JAMA Oncol 2019"
+          },
+          {
+            "source": "Theelen WSME et al. Lancet Respir Med 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "lung",
+        "abscopal"
+      ],
+      "teaches": [
+        "b-rit-pembrort"
+      ],
+      "concepts": [
+        "ro-pembro-rt"
+      ]
+    },
+    {
+      "id": "q-rit-hn",
+      "stem": "A 58-year-old has HPV-negative oropharyngeal squamous cancer, T3N2c, fit for cisplatin. He has read that immunotherapy 'boosts radiation' and asks for it. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add pembrolizumab during and after chemoradiation"
+        },
+        {
+          "key": "B",
+          "text": "Cisplatin chemoradiation to 70 Gy without a checkpoint inhibitor, outside a trial"
+        },
+        {
+          "key": "C",
+          "text": "Add avelumab during and after chemoradiation"
+        },
+        {
+          "key": "D",
+          "text": "Replace cisplatin with durvalumab during radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Pembrolizumab works in recurrent disease, but KEYNOTE-412 did not significantly improve event-free survival with chemoradiation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Avelumab with chemoradiation was tested in JAVELIN Head and Neck 100, which was negative with a trend against."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dropping cisplatin's toxicity is tempting, but in NRG-HN004 durvalumab with radiation was no better than cetuximab even in cisplatin-ineligible patients, with more locoregional failure."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For fit patients, "
+          },
+          {
+            "text": "cisplatin chemoradiation remains standard",
+            "bold": true
+          },
+          {
+            "text": ". Adding a checkpoint inhibitor to definitive chemoradiation "
+          },
+          {
+            "text": "failed",
+            "bold": true
+          },
+          {
+            "text": " in JAVELIN and KEYNOTE-412, and durvalumab did not replace cetuximab in NRG-HN004."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Head and neck: checkpoint drugs with definitive CRT have failed."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "KEYNOTE-412 negative."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "JAVELIN negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "HN004 negative."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lee NY et al. (JAVELIN H&N 100) Lancet Oncol 2021"
+          },
+          {
+            "source": "Machiels JP et al. (KEYNOTE-412) Lancet Oncol 2024"
+          },
+          {
+            "source": "Mell LK et al. (NRG-HN004) J Clin Oncol 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "head and neck"
+      ],
+      "teaches": [
+        "b-rit-negative"
+      ]
+    },
+    {
+      "id": "q-rit-why",
+      "stem": "Which explanation for the failure of concurrent checkpoint inhibitors with head and neck chemoradiation is supported by mouse models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elective nodal irradiation damages the draining nodes where T cells are primed"
+        },
+        {
+          "key": "B",
+          "text": "Checkpoint inhibitors make tumour cells radioresistant"
+        },
+        {
+          "key": "C",
+          "text": "Cisplatin binds and inactivates the antibodies"
+        },
+        {
+          "key": "D",
+          "text": "Radiation removes PD-L1 from tumour cells, so there is nothing to block"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It sounds like a mechanism, but checkpoint antibodies act on immune cells, and there is no evidence they protect tumour cells from radiation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Drug interactions are a reasonable worry, but there is no evidence of such binding."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation actually raises PD-L1, through interferon-γ."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In mice, "
+          },
+          {
+            "text": "irradiating the draining nodes",
+            "bold": true
+          },
+          {
+            "text": " blunted T-cell priming, trafficking and epitope spreading with radiation plus checkpoint blockade (Marciscano 2018; Darragh 2022). Elective nodes are routine in head and neck chemoradiation, and lymphopenia from cisplatin adds to it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Irradiate the training ground, lose the trainees."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "No evidence."
+            }
+          ],
+          "C": [
+            {
+              "text": "No evidence."
+            }
+          ],
+          "D": [
+            {
+              "text": "PD-L1 rises."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Darragh LB et al. Nat Commun 2022"
+          },
+          {
+            "source": "Marciscano AE et al. Clin Cancer Res 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "trials"
+      ],
+      "teaches": [
+        "b-rit-reasons"
+      ]
+    },
+    {
+      "id": "q-rit-pneum",
+      "stem": "Four months after 60 Gy in 30 fractions with chemotherapy, a man on durvalumab has a new cough and breathlessness that stops him walking to the shops; he manages self-care. CT shows ground-glass change in and beyond the high-dose region; infection is excluded. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue durvalumab and give cough suppressants"
+        },
+        {
+          "key": "B",
+          "text": "Hold durvalumab and give prednisolone 1 to 2 mg/kg/day with a slow taper over at least 4 to 6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Stop durvalumab permanently and give infliximab as first treatment"
+        },
+        {
+          "key": "D",
+          "text": "Give antibiotics alone and continue durvalumab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Mild radiation pneumonitis can be watched, but symptoms that limit instrumental activities are grade 2, and change beyond the field suggests an immune cause."
+            }
+          ],
+          "C": [
+            {
+              "text": "Permanent stopping and infliximab belong to grade 3 to 4 or steroid-refractory disease, not first-line grade 2."
+            }
+          ],
+          "D": [
+            {
+              "text": "Infection must always be excluded, but it has been; antibiotics alone leave immune pneumonitis untreated."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "grade 2",
+            "bold": true
+          },
+          {
+            "text": " pneumonitis (symptoms limiting instrumental activities of daily living), possibly immune-related. ASCO and ESMO: "
+          },
+          {
+            "text": "hold the drug, prednisolone 1 to 2 mg/kg/day, taper over at least 4 to 6 weeks",
+            "bold": true
+          },
+          {
+            "text": ", and consider resuming when grade 1 or better."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Grade 2: hold and steroid. Grade 3 to 4: stop for good."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Undertreats grade 2."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Grade 3 to 4 or refractory."
+            }
+          ],
+          "D": [
+            {
+              "text": "Misses the diagnosis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Schneider BJ et al. (ASCO irAE guideline) J Clin Oncol 2021"
+          },
+          {
+            "source": "Haanen J et al. (ESMO immune toxicity) Ann Oncol 2022"
+          },
+          {
+            "source": "Antonia SJ et al. (PACIFIC) NEJM 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity",
+        "lung"
+      ],
+      "teaches": [
+        "b-rit-pneum",
+        "b-rit-pneum-grade"
+      ]
+    },
+    {
+      "id": "q-rit-pseudo",
+      "stem": "Six weeks after radiosurgery (21 Gy) to a melanoma brain metastasis in a patient on ipilimumab and nivolumab, MRI shows the lesion larger, with more enhancement and oedema. He is well, with no new symptoms. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whole-brain radiation for failure"
+        },
+        {
+          "key": "B",
+          "text": "Immediate resection"
+        },
+        {
+          "key": "C",
+          "text": "Continue treatment and repeat MRI with perfusion in about 6 to 8 weeks; give steroids only if symptoms develop"
+        },
+        {
+          "key": "D",
+          "text": "Stop immunotherapy permanently"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Growth after SRS looks like failure, but pseudoprogression is common with checkpoint inhibitors, and whole-brain radiation adds cognitive harm."
+            }
+          ],
+          "B": [
+            {
+              "text": "Surgery gives tissue, but in a well patient early enlargement often settles; operate for symptoms, steady growth or a result that changes management."
+            }
+          ],
+          "D": [
+            {
+              "text": "Enlargement worries about toxicity, but there is no symptomatic irAE here, and stopping loses systemic control."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lesions treated with SRS and checkpoint inhibitors often "
+          },
+          {
+            "text": "enlarge before shrinking",
+            "bold": true
+          },
+          {
+            "text": " (pseudoprogression), and symptomatic radionecrosis is more common (about 20% vs 7%). In a well patient, "
+          },
+          {
+            "text": "repeat MRI with perfusion",
+            "bold": true
+          },
+          {
+            "text": " before calling failure."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early growth after SRS plus ICI: wait and re-image."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Premature."
+            }
+          ],
+          "B": [
+            {
+              "text": "Premature."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unwarranted."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Martin AM et al. JAMA Oncol 2018"
+          },
+          {
+            "source": "NCCN Guidelines: Central Nervous System Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxicity",
+        "brain"
+      ],
+      "teaches": [
+        "b-rit-brain"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rit-cycle",
+      "front": [
+        {
+          "text": "Cancer-immunity cycle: where does radiation help most?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Antigen release and presentation (ICD, interferon), trafficking (adhesion molecules, chemokines) and killing (MHC I, Fas); it hurts priming if the nodes are irradiated."
+        }
+      ],
+      "sourceBlockId": "b-rit-cycle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-additive",
+      "front": [
+        {
+          "text": "Additive versus synergistic in RT plus ICI trials?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Positive trials add a drug to RT (could be additive); synergy needs RT to make the drug work where it fails, which has not been shown."
+        }
+      ],
+      "sourceBlockId": "b-rit-additive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-synergy-test",
+      "front": [
+        {
+          "text": "Best test of RT-ICI synergy, and its result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Randomised RT in ICI-refractory or ICI-insensitive disease (ETCTN NSCLC, MSS colorectal): negative."
+        }
+      ],
+      "sourceBlockId": "b-rit-additive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-rationale",
+      "front": [
+        {
+          "text": "What does each partner give in RT plus ICI?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RT: debulking, antigen, T-cell entry, sensitised survivors. ICI: sustained T cells and control outside the field."
+        }
+      ],
+      "sourceBlockId": "b-rit-rationale",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-pacific",
+      "front": [
+        {
+          "text": "PACIFIC design and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Durvalumab for 12 months, started 1 to 42 days after CRT in non-progressors; PFS 16.8 vs 5.6 months; 5-year OS about 43% vs 33%."
+        }
+      ],
+      "sourceBlockId": "b-rit-positive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-a18",
+      "front": [
+        {
+          "text": "KEYNOTE-A18 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pembrolizumab with and after cervix CRT: 24-month PFS 67.8% vs 57.3%; later OS gain."
+        }
+      ],
+      "sourceBlockId": "b-rit-positive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-577",
+      "front": [
+        {
+          "text": "CheckMate 577 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Adjuvant nivolumab after CRT and resection with residual disease: median DFS 22.4 vs 11.0 months."
+        }
+      ],
+      "sourceBlockId": "b-rit-positive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-pembrort",
+      "front": [
+        {
+          "text": "PEMBRO-RT result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SBRT 8 Gy x 3 before pembrolizumab: response 18% to 36% (P = 0.07); greatest gain in PD-L1-negative tumours."
+        }
+      ],
+      "sourceBlockId": "b-rit-pembrort",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-pooled",
+      "front": [
+        {
+          "text": "PEMBRO-RT plus MDACC pooled analysis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "148 patients: out-of-field response about 42% vs 20%, longer PFS and OS with RT; no phase III yet."
+        }
+      ],
+      "sourceBlockId": "b-rit-pembrort",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-p2",
+      "front": [
+        {
+          "text": "PACIFIC-2?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Durvalumab during and after CRT for stage III NSCLC (328 patients): no PFS gain (13.8 vs 9.4 months, HR 0.85) and no OS gain."
+        }
+      ],
+      "sourceBlockId": "b-rit-negative",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-hn",
+      "front": [
+        {
+          "text": "Checkpoint inhibitors with definitive head and neck CRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "JAVELIN H&N 100 and KEYNOTE-412 negative; NRG-HN004 durvalumab no better than cetuximab."
+        }
+      ],
+      "sourceBlockId": "b-rit-negative",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-calla",
+      "front": [
+        {
+          "text": "Durvalumab with cervix CRT (CALLA)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No PFS gain, unlike pembrolizumab in KEYNOTE-A18."
+        }
+      ],
+      "sourceBlockId": "b-rit-negative",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-why",
+      "front": [
+        {
+          "text": "Main suspected reasons RT plus ICI trials failed?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Concurrent timing with large fields, elective nodal RT, lymphopenia, local failure pattern, no selection, rushed trials."
+        }
+      ],
+      "sourceBlockId": "b-rit-reasons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-pattern",
+      "front": [
+        {
+          "text": "What do the positive RT plus ICI trials share?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Drug given after or beyond RT, for about a year, in diseases with high distant failure risk."
+        }
+      ],
+      "sourceBlockId": "b-rit-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-rp-vs-ici",
+      "front": [
+        {
+          "text": "Radiation versus immune pneumonitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RP: 1 to 3 (up to 6) months after RT, in the high-dose region. ICI: any time on the drug, may be bilateral or outside the field."
+        }
+      ],
+      "sourceBlockId": "b-rit-pneum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-g2",
+      "front": [
+        {
+          "text": "Grade 2 immune pneumonitis: action?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hold ICI; prednisolone 1 to 2 mg/kg/day; taper over at least 4 to 6 weeks."
+        }
+      ],
+      "sourceBlockId": "b-rit-pneum-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-g3",
+      "front": [
+        {
+          "text": "Grade 3 to 4 immune pneumonitis: action?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stop ICI permanently; IV methylprednisolone; add infliximab, mycophenolate or IVIG if no better in 48 hours."
+        }
+      ],
+      "sourceBlockId": "b-rit-pneum-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-steroid",
+      "front": [
+        {
+          "text": "Steroids at the start of a PD-(L)1 inhibitor?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prednisone 10 mg or more a day linked with worse outcomes in NSCLC (Arbour 2018); use the lowest dose."
+        }
+      ],
+      "sourceBlockId": "b-rit-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rit-srs",
+      "front": [
+        {
+          "text": "SRS with checkpoint inhibitors: two imaging cautions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "More symptomatic radionecrosis (about 20% vs 7%) and pseudoprogression; repeat MRI with perfusion before calling failure."
+        }
+      ],
+      "sourceBlockId": "b-rit-brain",
+      "kind": "manual"
+    }
+  ]
+}

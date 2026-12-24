@@ -55,6 +55,38 @@
     "q-fmf-attack",
     "q-fmf-pfapa"
   ],
+  "concepts": [
+    {
+      "slug": "autoinflammatory-disease",
+      "name": "Autoinflammatory disease",
+      "definition": [
+        {
+          "text": "Innate immune system firing without a trigger, often through interleukin-1, with no autoantibodies. Attacks of fever, serositis, rash or joint pain; well between attacks. AA amyloidosis can follow."
+        }
+      ],
+      "block": "b-fmf-basics"
+    },
+    {
+      "slug": "familial-mediterranean-fever",
+      "name": "Familial Mediterranean fever",
+      "definition": [
+        {
+          "text": "Hereditary periodic fever (MEFV gene): attacks of 12 to 72 hours with fever and peritonitis, pleuritis or arthritis of one joint, usually starting before 20. Well between attacks."
+        }
+      ],
+      "block": "b-fmf-clinical"
+    },
+    {
+      "slug": "vexas-syndrome",
+      "name": "VEXAS syndrome",
+      "definition": [
+        {
+          "text": "Acquired UBA1 mutation in blood stem cells, almost always in men over 50: recurrent fever, relapsing polychondritis, skin lesions, macrocytic anaemia and low platelets. UBA1 sequencing confirms."
+        }
+      ],
+      "block": "b-fmf-vexas"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -114,7 +146,8 @@
         },
         {
           "text": "AA amyloidosis",
-          "bold": true
+          "bold": true,
+          "concept": "aa-amyloidosis"
         },
         {
           "text": ", usually in the kidney. Most hereditary forms start in childhood; VEXAS is the exception, in older men."
@@ -164,7 +197,21 @@
           "bold": true
         },
         {
-          "text": "; gene panels are offered by private labs at a cost; IL-1 blockers are expensive and hard to get. AA amyloidosis in India is mostly from TB, bronchiectasis and rheumatoid arthritis (see \"Amyloidosis: AL, ATTR and AA\")."
+          "text": "; gene panels are offered by private labs at a cost; IL-1 blockers are expensive and hard to get. AA amyloidosis in India is mostly from TB, "
+        },
+        {
+          "text": "bronchiectasis",
+          "concept": "bronchiectasis"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "rheumatoid arthritis",
+          "concept": "rheumatoid-arthritis"
+        },
+        {
+          "text": " (see \"Amyloidosis: AL, ATTR and AA\")."
         }
       ],
       "sources": [
@@ -306,8 +353,13 @@
           "text": ", raised to a maximum of 3 mg; children by age (up to 0.5 mg under 5 years, 0.5 to 1 mg at 5 to 10, 1 to 1.5 mg over 10). Diarrhoea is the common side effect; split the dose or raise it slowly. Reduce the dose in kidney or liver failure, and watch for myopathy with "
         },
         {
-          "text": "clarithromycin, ciclosporin or statins",
+          "text": "clarithromycin, ciclosporin or ",
           "bold": true
+        },
+        {
+          "text": "statins",
+          "bold": true,
+          "concept": "statins"
         },
         {
           "text": ". "
@@ -362,7 +414,14 @@
           "bold": true
         },
         {
-          "text": ", then nephrotic syndrome and kidney failure. "
+          "text": ", then "
+        },
+        {
+          "text": "nephrotic syndrome",
+          "concept": "nephrotic-syndrome"
+        },
+        {
+          "text": " and kidney failure. "
         },
         {
           "text": "Colchicine is taken every day, for life, whatever the attack rate.",
@@ -406,7 +465,18 @@
             "**CAPS** (FCAS, Muckle-Wells, NOMID)",
             "**NLRP3** (cryopyrin), dominant",
             "Hours to a day, or near-constant",
-            "**Cold-induced urticaria-like rash**; Muckle-Wells adds **deafness** and amyloid; NOMID: neonatal rash, chronic meningitis, bony overgrowth of the knee",
+            [
+              {
+                "text": "**Cold-induced urticaria-like rash**; Muckle-Wells adds **deafness** and amyloid; NOMID: neonatal rash, "
+              },
+              {
+                "text": "chronic meningitis",
+                "concept": "chronic-meningitis"
+              },
+              {
+                "text": ", bony overgrowth of the knee"
+              }
+            ],
             "**IL-1 blockers**, dramatic response"
           ]
         },
@@ -534,7 +604,8 @@
         },
         {
           "text": "relapsing polychondritis",
-          "bold": true
+          "bold": true,
+          "concept": "relapsing-polychondritis"
         },
         {
           "text": " (ears, nose), "
@@ -579,7 +650,14 @@
           "bold": true
         },
         {
-          "text": ". JAK inhibitors (ruxolitinib), azacitidine and IL-6 blockade help some; "
+          "text": ". JAK inhibitors (ruxolitinib), "
+        },
+        {
+          "text": "azacitidine",
+          "concept": "azacitidine"
+        },
+        {
+          "text": " and IL-6 blockade help some; "
         },
         {
           "text": "allogeneic stem cell transplant",
@@ -750,6 +828,9 @@
       ],
       "teaches": [
         "b-fmf-clinical"
+      ],
+      "concepts": [
+        "familial-mediterranean-fever"
       ]
     },
     {
@@ -976,6 +1057,9 @@
       ],
       "teaches": [
         "b-fmf-vexas"
+      ],
+      "concepts": [
+        "vexas-syndrome"
       ]
     }
   ],

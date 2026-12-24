@@ -51,6 +51,28 @@
     "q-marine-seasnake",
     "q-marine-ciguatera"
   ],
+  "concepts": [
+    {
+      "slug": "scombroid-poisoning",
+      "name": "Scombroid poisoning",
+      "definition": [
+        {
+          "text": "Histamine poisoning from fish left warm after the catch, not a fish allergy. Flushing, headache and urticaria within minutes, often several people at one table. Antihistamines settle it within hours."
+        }
+      ],
+      "block": "b-marine-scomb"
+    },
+    {
+      "slug": "sea-snake-bite",
+      "name": "Sea snake bite",
+      "definition": [
+        {
+          "text": "Painless bite, then muscle breakdown within hours: aching, stiffness, trismus and dark urine. Hyperkalaemia, acute kidney injury and respiratory paralysis kill."
+        }
+      ],
+      "block": "b-marine-ss-clin"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -144,10 +166,26 @@
       "id": "b-marine-ss-tx",
       "content": [
         {
-          "text": "Treatment follows snakebite principles: immobilise, observe for at least 24 hours, and check CK, potassium, creatinine and urine. "
+          "text": "Treatment follows "
         },
         {
-          "text": "Indian polyvalent ASV does not cover sea snakes.",
+          "text": "snakebite",
+          "concept": "snakebite"
+        },
+        {
+          "text": " principles: immobilise, observe for at least 24 hours, and check CK, potassium, creatinine and urine. "
+        },
+        {
+          "text": "Indian polyvalent ",
+          "bold": true
+        },
+        {
+          "text": "ASV",
+          "bold": true,
+          "concept": "anti-snake-venom"
+        },
+        {
+          "text": " does not cover sea snakes.",
           "bold": true
         },
         {
@@ -326,7 +364,14 @@
               "bold": true
             },
             {
-              "text": " (household acetic acid) over the area for at least 30 seconds to stop undischarged nematocysts firing; start CPR at once if the person collapses."
+              "text": " (household acetic acid) over the area for at least 30 seconds to stop undischarged nematocysts firing; start "
+            },
+            {
+              "text": "CPR",
+              "concept": "cardiopulmonary-resuscitation"
+            },
+            {
+              "text": " at once if the person collapses."
             }
           ]
         },
@@ -624,7 +669,18 @@
           "cells": [
             "Vibrio vulnificus",
             "Seawater on a wound, or raw oysters, in a person with **cirrhosis**, iron overload or immunosuppression",
-            "Rapid cellulitis with **haemorrhagic bullae**, necrotising fasciitis and septic shock; very high mortality",
+            [
+              {
+                "text": "Rapid cellulitis with **haemorrhagic bullae**, "
+              },
+              {
+                "text": "necrotising fasciitis",
+                "concept": "necrotising-fasciitis"
+              },
+              {
+                "text": " and septic shock; very high mortality"
+              }
+            ],
             "Doxycycline with ceftazidime or a third-generation cephalosporin, and early surgical debridement"
           ]
         },
@@ -634,7 +690,18 @@
             "Mycobacterium marinum",
             "A scratch while cleaning a fish tank or handling fish",
             "**Fish tank granuloma**: a slow nodule on the hand, sometimes spreading in a line up the lymphatics",
-            "Clarithromycin with ethambutol (or rifampicin) for months"
+            [
+              {
+                "text": "Clarithromycin with "
+              },
+              {
+                "text": "ethambutol",
+                "concept": "ethambutol-eye-toxicity"
+              },
+              {
+                "text": " (or rifampicin) for months"
+              }
+            ]
           ]
         },
         {
@@ -665,7 +732,8 @@
         },
         {
           "text": "Vibrio vulnificus",
-          "bold": true
+          "bold": true,
+          "concept": "vibrio-vulnificus"
         },
         {
           "text": " until proved otherwise in anyone with liver disease. It is not ordinary cellulitis: start "
@@ -761,8 +829,13 @@
           "text": ", so cooking, freezing or smoking the fish does not help, and the fish looks and tastes normal. The hallmark is "
         },
         {
-          "text": "cold allodynia",
+          "text": "cold ",
           "bold": true
+        },
+        {
+          "text": "allodynia",
+          "bold": true,
+          "concept": "allodynia"
         },
         {
           "text": ": cold things feel burning hot, the so-called hot-cold reversal. Neurological symptoms can last weeks to months, and relapse after alcohol, fish or nuts. Intravenous mannitol was once standard, but a randomised trial found no benefit over saline; care is supportive, with amitriptyline or gabapentin for persistent pain or itch."
@@ -842,7 +915,14 @@
           "bold": true
         },
         {
-          "text": " spreading to the face and limbs, then weakness, difficulty speaking and swallowing, and respiratory failure. There is no antidote. Give activated charcoal if the patient arrives early with a protected airway, and "
+          "text": " spreading to the face and limbs, then weakness, difficulty speaking and swallowing, and respiratory failure. There is no antidote. Give "
+        },
+        {
+          "text": "activated charcoal",
+          "concept": "activated-charcoal"
+        },
+        {
+          "text": " if the patient arrives early with a protected airway, and "
         },
         {
           "text": "ventilate",
@@ -1040,6 +1120,9 @@
       "teaches": [
         "b-marine-ss-clin",
         "b-marine-ss-pearl"
+      ],
+      "concepts": [
+        "sea-snake-bite"
       ]
     },
     {
@@ -1367,6 +1450,9 @@
       "teaches": [
         "b-marine-scomb-trap",
         "b-marine-scomb"
+      ],
+      "concepts": [
+        "scombroid-poisoning"
       ]
     }
   ],

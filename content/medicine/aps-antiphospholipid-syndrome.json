@@ -53,6 +53,38 @@
     "q-aps-la",
     "q-aps-traps"
   ],
+  "concepts": [
+    {
+      "slug": "antiphospholipid-syndrome",
+      "name": "Antiphospholipid syndrome (APS)",
+      "definition": [
+        {
+          "text": "Persistent antiphospholipid antibodies with thrombosis, pregnancy morbidity or both. Clots can form in any vascular bed: veins, arteries or the microcirculation."
+        }
+      ],
+      "block": "b-aps-def"
+    },
+    {
+      "slug": "antiphospholipid-antibodies",
+      "name": "Antiphospholipid antibodies",
+      "definition": [
+        {
+          "text": "Lupus anticoagulant, anticardiolipin and anti-beta-2 glycoprotein I. A positive test must still be positive at least 12 weeks later. Lupus anticoagulant prolongs the aPTT yet causes clots."
+        }
+      ],
+      "block": "b-aps-tests"
+    },
+    {
+      "slug": "catastrophic-aps",
+      "name": "Catastrophic antiphospholipid syndrome",
+      "definition": [
+        {
+          "text": "Small-vessel thrombosis in three or more organs within a week, often after infection, surgery or stopping anticoagulation. Affects about 1% of patients with APS and kills about a third of them."
+        }
+      ],
+      "block": "b-aps-caps"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -324,7 +356,18 @@
                 "bold": true
               },
               {
-                "text": ", thrombocytopenia (usually mild), valve thickening and sterile vegetations (Libman-Sacks), cognitive dysfunction, chorea"
+                "text": ", thrombocytopenia (usually mild), valve thickening and sterile vegetations ("
+              },
+              {
+                "text": "Libman-Sacks",
+                "concept": "libman-sacks-endocarditis"
+              },
+              {
+                "text": "), cognitive dysfunction, "
+              },
+              {
+                "text": "chorea",
+                "concept": "chorea"
               }
             ],
             [
@@ -376,7 +419,14 @@
           "bold": true
         },
         {
-          "text": " Heparin should not be withheld because the aPTT is long, and unfractionated heparin may need anti-Xa monitoring instead of the aPTT."
+          "text": " Heparin should not be withheld because the aPTT is long, and "
+        },
+        {
+          "text": "unfractionated heparin",
+          "concept": "unfractionated-heparin"
+        },
+        {
+          "text": " may need anti-Xa monitoring instead of the aPTT."
         }
       ]
     },
@@ -528,7 +578,11 @@
             ],
             [
               {
-                "text": "VTE with a high-risk VTE profile (e.g. major surgery, cancer) 1; "
+                "text": "VTE",
+                "concept": "venous-thromboembolism"
+              },
+              {
+                "text": " with a high-risk VTE profile (e.g. major surgery, cancer) 1; "
               },
               {
                 "text": "VTE without one 3",
@@ -913,15 +967,21 @@
           "text": "Supportive steps matter: stop "
         },
         {
-          "text": "oestrogen-containing contraception and HRT",
+          "text": "oestrogen-containing contraception and ",
           "bold": true
+        },
+        {
+          "text": "HRT",
+          "bold": true,
+          "concept": "menopausal-hormone-therapy"
         },
         {
           "text": ", treat smoking, hypertension, lipids and diabetes, and use LMWH cover for surgery, immobility and long travel. "
         },
         {
           "text": "Hydroxychloroquine",
-          "bold": true
+          "bold": true,
+          "concept": "hydroxychloroquine"
         },
         {
           "text": " is used in SLE-associated APS and may help in refractory cases. Statins are an option in refractory disease. "
@@ -1229,7 +1289,21 @@
           "bold": true
         },
         {
-          "text": ": kidneys (acute kidney injury, hypertension), lungs (ARDS, alveolar haemorrhage), brain, heart, skin and adrenals, often with thrombocytopenia and schistocytes. About 60% of episodes have a trigger, infection most often: "
+          "text": ": kidneys (acute kidney injury, hypertension), lungs ("
+        },
+        {
+          "text": "ARDS",
+          "concept": "ards"
+        },
+        {
+          "text": ", alveolar haemorrhage), brain, heart, skin and adrenals, often with thrombocytopenia and "
+        },
+        {
+          "text": "schistocytes",
+          "concept": "schistocytes"
+        },
+        {
+          "text": ". About 60% of episodes have a trigger, infection most often: "
         },
         {
           "text": "infection, surgery, stopping anticoagulation, pregnancy",
@@ -1494,6 +1568,9 @@
       "teaches": [
         "b-aps-tests",
         "b-aps-prolonged-trap"
+      ],
+      "concepts": [
+        "antiphospholipid-antibodies"
       ]
     },
     {
@@ -1945,6 +2022,9 @@
       ],
       "teaches": [
         "b-aps-caps"
+      ],
+      "concepts": [
+        "catastrophic-aps"
       ]
     }
   ],

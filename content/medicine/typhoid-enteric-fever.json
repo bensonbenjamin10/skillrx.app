@@ -53,6 +53,28 @@
     "q-tef-widal",
     "q-tef-perforation"
   ],
+  "concepts": [
+    {
+      "slug": "enteric-fever",
+      "name": "Enteric fever (typhoid)",
+      "definition": [
+        {
+          "text": "Systemic illness from Salmonella Typhi or Paratyphi. Blood culture proves it: positive in roughly half, best in the first week and before any antibiotic. Draw 10 to 15 mL in an adult."
+        }
+      ],
+      "block": "b-tef-culture"
+    },
+    {
+      "slug": "widal-test",
+      "name": "Widal test",
+      "definition": [
+        {
+          "text": "Agglutinating antibodies to S. Typhi O and H antigens. Often negative early, and positive after past infection, vaccination or other fevers. Only a fourfold rise over 7 to 14 days carries real weight."
+        }
+      ],
+      "block": "b-tef-widal"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -144,7 +166,14 @@
           "bold": true
         },
         {
-          "text": " It strikes healthy children and young adults wherever water and sanitation fail. HIV raises the risk of non-typhoidal Salmonella bacteraemia far more than of typhoid."
+          "text": " It strikes healthy children and young adults wherever water and sanitation fail. HIV raises the risk of "
+        },
+        {
+          "text": "non-typhoidal Salmonella",
+          "concept": "non-typhoidal-salmonella"
+        },
+        {
+          "text": " bacteraemia far more than of typhoid."
         }
       ]
     },
@@ -297,10 +326,18 @@
           "text": [
             {
               "text": "Relative bradycardia",
-              "bold": true
+              "bold": true,
+              "concept": "relative-bradycardia"
             },
             {
-              "text": " (Faget sign): a pulse lower than the fever predicts. Seen in a minority; also in scrub typhus, leptospirosis, Legionella and dengue, so it suggests, never proves."
+              "text": " (Faget sign): a pulse lower than the fever predicts. Seen in a minority; also in scrub typhus, leptospirosis, "
+            },
+            {
+              "text": "Legionella",
+              "concept": "legionnaires-disease"
+            },
+            {
+              "text": " and dengue, so it suggests, never proves."
             }
           ]
         },
@@ -405,7 +442,18 @@
           "id": "r-d-dengue",
           "cells": [
             "Dengue",
-            "Abrupt high fever, myalgia, retro-orbital pain, flushing; leucopenia with **falling platelets and rising haematocrit**; NS1 early, IgM after day 5"
+            [
+              {
+                "text": "Abrupt high fever, myalgia, retro-orbital pain, flushing; leucopenia with **falling platelets and rising haematocrit**; "
+              },
+              {
+                "text": "NS1",
+                "concept": "dengue-ns1-antigen"
+              },
+              {
+                "text": " early, IgM after day 5"
+              }
+            ]
           ]
         },
         {
@@ -563,7 +611,14 @@
           "bold": true
         },
         {
-          "text": ", which carries the highest mortality and is the one setting where high-dose dexamethasone is given (Treating and preventing enteric fever covers it). True meningitis is rare and needs a lumbar puncture to separate it. Later neurological events include psychosis, cerebellar ataxia, Guillain-Barre syndrome and cranial nerve palsies."
+          "text": ", which carries the highest mortality and is the one setting where high-dose dexamethasone is given (Treating and preventing enteric fever covers it). True meningitis is rare and needs a lumbar puncture to separate it. Later neurological events include psychosis, "
+        },
+        {
+          "text": "cerebellar ataxia",
+          "concept": "cerebellar-ataxia"
+        },
+        {
+          "text": ", Guillain-Barre syndrome and cranial nerve palsies."
         }
       ]
     },
@@ -584,7 +639,8 @@
             },
             {
               "text": "acalculous cholecystitis",
-              "bold": true
+              "bold": true,
+              "concept": "acalculous-cholecystitis"
             },
             {
               "text": "."
@@ -633,7 +689,14 @@
               "bold": true
             },
             {
-              "text": ", more in sickle cell disease; glomerulonephritis; miscarriage in pregnancy."
+              "text": ", more in sickle cell disease; "
+            },
+            {
+              "text": "glomerulonephritis",
+              "concept": "glomerulonephritis"
+            },
+            {
+              "text": "; miscarriage in pregnancy."
             }
           ]
         },
@@ -949,7 +1012,14 @@
           "bold": true
         },
         {
-          "text": ". Nalidixic acid resistance flags reduced fluoroquinolone susceptibility, which can hide behind a ciprofloxacin result read with old breakpoints. A ceftriaxone-resistant isolate means an ESBL and possibly extensively drug-resistant (XDR) typhoid. What the results mean for the choice of drug is in Treating and preventing enteric fever."
+          "text": ". Nalidixic acid resistance flags reduced fluoroquinolone susceptibility, which can hide behind a ciprofloxacin result read with old breakpoints. A ceftriaxone-resistant isolate means an "
+        },
+        {
+          "text": "ESBL",
+          "concept": "esbl"
+        },
+        {
+          "text": " and possibly extensively drug-resistant (XDR) typhoid. What the results mean for the choice of drug is in Treating and preventing enteric fever."
         }
       ]
     },
@@ -1517,6 +1587,9 @@
       ],
       "teaches": [
         "b-tef-widal"
+      ],
+      "concepts": [
+        "widal-test"
       ]
     },
     {

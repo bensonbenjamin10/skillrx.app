@@ -7,7 +7,7 @@ import { othersOf } from '../domain/others';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 
 /**
- * How others answered the questions a doctor has answered (R1-270). It goes with the verdict and the topic's state, so
+ * How others answered the questions a doctor has answered (R1-271). It goes with the verdict and the topic's state, so
  * the reader has it before the explanation opens; a count that cannot be read is left out, and never fails either.
  */
 @Injectable()

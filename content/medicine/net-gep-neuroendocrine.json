@@ -58,6 +58,58 @@
     "q-net-5hiaa",
     "q-net-insulinoma"
   ],
+  "concepts": [
+    {
+      "slug": "neuroendocrine-tumour",
+      "name": "Neuroendocrine tumour",
+      "definition": [
+        {
+          "text": "Tumour of hormone-making cells, graded by Ki-67: G1 under 3%, G2 3 to 20%, G3 over 20% but well differentiated. Poorly differentiated neuroendocrine carcinoma is a separate, aggressive disease."
+        }
+      ],
+      "block": "b-net-who-table"
+    },
+    {
+      "slug": "carcinoid-syndrome",
+      "name": "Carcinoid syndrome",
+      "definition": [
+        {
+          "text": "Flushing, secretory diarrhoea, wheeze and late right heart valve disease from serotonin and other amines. A midgut tumour causes it only once it has spread to the liver. Test: 5-HIAA."
+        }
+      ],
+      "block": "b-net-cs"
+    },
+    {
+      "slug": "insulinoma",
+      "name": "Insulinoma",
+      "definition": [
+        {
+          "text": "Insulin-secreting pancreatic tumour. In an attack or a 72-hour fast: glucose under 55 mg/dL with high insulin, C-peptide and proinsulin and a negative sulfonylurea screen. Surgery treats it."
+        }
+      ],
+      "block": "b-net-insulinoma"
+    },
+    {
+      "slug": "gastrinoma",
+      "name": "Gastrinoma (Zollinger-Ellison syndrome)",
+      "definition": [
+        {
+          "text": "Gastrin-secreting tumour causing ulcers by acid excess. Fasting gastrin over 10 times the upper limit with gastric pH under 2 makes the diagnosis; PPIs also raise gastrin. High-dose PPI controls acid."
+        }
+      ],
+      "block": "b-net-gastrinoma"
+    },
+    {
+      "slug": "somatostatin-analogues",
+      "name": "Somatostatin analogues",
+      "definition": [
+        {
+          "text": "Octreotide and lanreotide: control flushing and diarrhoea and slow the growth of well-differentiated neuroendocrine tumours. Side effects: gallstones, steatorrhoea and glucose changes."
+        }
+      ],
+      "block": "b-net-ssa"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -220,7 +272,18 @@
           "id": "r-gastric1",
           "cells": [
             "Stomach, type 1 (most gastric NETs)",
-            "Small, multiple, with atrophic body gastritis and pernicious anaemia; high gastrin from achlorhydria",
+            [
+              {
+                "text": "Small, multiple, with atrophic body gastritis and "
+              },
+              {
+                "text": "pernicious anaemia",
+                "concept": "pernicious-anaemia"
+              },
+              {
+                "text": "; high gastrin from achlorhydria"
+              }
+            ],
             "Endoscopic removal or surveillance; rarely spread"
           ]
         },
@@ -314,7 +377,8 @@
         },
         {
           "text": "secretory diarrhoea",
-          "bold": true
+          "bold": true,
+          "concept": "secretory-diarrhoea"
         },
         {
           "text": ", abdominal cramps, wheeze, and late "
@@ -328,7 +392,8 @@
         },
         {
           "text": "pellagra",
-          "bold": true
+          "bold": true,
+          "concept": "pellagra"
         },
         {
           "text": " (dermatitis, diarrhoea, dementia), treated with niacin."
@@ -434,7 +499,14 @@
           "bold": true
         },
         {
-          "text": " and pulmonary stenosis or regurgitation, then right heart failure. The left valves are spared because the lung inactivates serotonin, unless there is a patent foramen ovale or a bronchial primary. Screen with "
+          "text": " and "
+        },
+        {
+          "text": "pulmonary stenosis",
+          "concept": "pulmonary-stenosis"
+        },
+        {
+          "text": " or regurgitation, then right heart failure. The left valves are spared because the lung inactivates serotonin, unless there is a patent foramen ovale or a bronchial primary. Screen with "
         },
         {
           "text": "NT-proBNP and echocardiography",
@@ -636,7 +708,16 @@
           "text": ". About one in five gastrinomas and a few percent of insulinomas occur in "
         },
         {
-          "text": "multiple endocrine neoplasia type 1 (MEN1)",
+          "text": "multiple endocrine neoplasia type 1 (",
+          "bold": true
+        },
+        {
+          "text": "MEN1",
+          "bold": true,
+          "concept": "men1"
+        },
+        {
+          "text": ")",
           "bold": true
         },
         {
@@ -659,7 +740,15 @@
           "id": "r-ins",
           "cells": [
             "Insulinoma",
-            "Whipple triad: fasting hypoglycaemia symptoms, glucose under 55 mg/dL, relief with glucose; weight gain",
+            [
+              {
+                "text": "Whipple triad",
+                "concept": "whipples-triad"
+              },
+              {
+                "text": ": fasting hypoglycaemia symptoms, glucose under 55 mg/dL, relief with glucose; weight gain"
+              }
+            ],
             "Usually single, under 2 cm, under 10% malignant"
           ]
         },
@@ -716,7 +805,16 @@
           "text": ", the patient has glucose under 55 mg/dL (3.0 mmol/L) with "
         },
         {
-          "text": "inappropriately high insulin (3 µU/mL or more), C-peptide (0.6 ng/mL or more) and proinsulin (5 pmol/L or more)",
+          "text": "inappropriately high insulin (3 µU/mL or more), ",
+          "bold": true
+        },
+        {
+          "text": "C-peptide",
+          "bold": true,
+          "concept": "c-peptide"
+        },
+        {
+          "text": " (0.6 ng/mL or more) and proinsulin (5 pmol/L or more)",
           "bold": true
         },
         {
@@ -1111,7 +1209,14 @@
           "bold": true
         },
         {
-          "text": ", which blocks serotonin synthesis, is added for diarrhoea not controlled by an SSA. For gallstones, see the note Gallstones and acute cholecystitis."
+          "text": ", which blocks serotonin synthesis, is added for diarrhoea not controlled by an SSA. For gallstones, see the note Gallstones and "
+        },
+        {
+          "text": "acute cholecystitis",
+          "concept": "acute-cholecystitis"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1372,6 +1477,9 @@
       "teaches": [
         "b-net-who-table",
         "b-net-g3-pearl"
+      ],
+      "concepts": [
+        "neuroendocrine-tumour"
       ]
     },
     {
@@ -1652,6 +1760,9 @@
       ],
       "teaches": [
         "b-net-insulinoma"
+      ],
+      "concepts": [
+        "insulinoma"
       ]
     },
     {
@@ -1710,6 +1821,9 @@
       "teaches": [
         "b-net-gastrinoma",
         "b-net-pnet"
+      ],
+      "concepts": [
+        "gastrinoma"
       ]
     },
     {
@@ -1765,6 +1879,9 @@
       ],
       "teaches": [
         "b-net-ssa"
+      ],
+      "concepts": [
+        "somatostatin-analogues"
       ]
     },
     {

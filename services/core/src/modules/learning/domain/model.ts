@@ -19,7 +19,7 @@ export interface StoredAttempt {
   answeredAt: Date;
 }
 
-/** `residencyYear`: a resident's year as they answer (R1-270); null for everyone else. */
+/** `residencyYear`: a resident's year as they answer (R1-271); null for everyone else. */
 export type NewAttempt = Omit<StoredAttempt, 'counted'> & { residencyYear: number | null };
 
 /** A counted answer to an in-note question, as a reading state needs it (domain/shelf.ts). */

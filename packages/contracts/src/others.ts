@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { OptionKey } from './content-document';
 
-/** How many doctors must have answered a question before a group's shares are shown (R1-270). */
+/** How many doctors must have answered a question before a group's shares are shown (R1-271). */
 export const OTHERS_MIN = 30;
 
 /**
- * How others answered a question (R1-270): the share of doctors who picked each option on their first answer, one answer
+ * How others answered a question (R1-271): the share of doctors who picked each option on their first answer, one answer
  * per doctor, the reader's own included. `group`: residents in the reader's own year once {@link OTHERS_MIN} of them have
  * answered, else every doctor once that many have; with fewer there is nothing to show and the server sends none.
  * `about` is rounded to the nearest ten. `shares` are whole percents that add up to 100.

@@ -52,6 +52,48 @@
     "q-mg-pupil",
     "q-mg-drug"
   ],
+  "concepts": [
+    {
+      "slug": "myasthenia-gravis",
+      "name": "Myasthenia gravis",
+      "definition": [
+        {
+          "text": "Antibody disease of the neuromuscular junction. Over half begin with ptosis and double vision that fluctuate and worsen in the evening; pupils, sensation and reflexes are normal."
+        }
+      ],
+      "block": "b-mg-clinical"
+    },
+    {
+      "slug": "myasthenic-crisis",
+      "name": "Myasthenic crisis",
+      "definition": [
+        {
+          "text": "Breathing or bulbar weakness severe enough to need ventilation or airway protection. Follow vital capacity, not oxygen saturation: under 20 mL/kg, or a weak cough with pooling saliva, means ICU."
+        }
+      ],
+      "block": "b-mg-crisis"
+    },
+    {
+      "slug": "lambert-eaton-syndrome",
+      "name": "Lambert-Eaton myasthenic syndrome",
+      "definition": [
+        {
+          "text": "Presynaptic calcium channel antibodies cause proximal leg weakness, reflexes that return after brief exercise and a dry mouth. About half have small-cell lung cancer."
+        }
+      ],
+      "block": "b-mg-lems"
+    },
+    {
+      "slug": "pyridostigmine",
+      "name": "Pyridostigmine",
+      "definition": [
+        {
+          "text": "Acetylcholinesterase inhibitor, first drug for myasthenia gravis: 30 to 60 mg three or four times a day. Works in 15 to 30 minutes, lasts 3 to 4 hours and treats symptoms only."
+        }
+      ],
+      "block": "b-mg-pyrido"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -379,7 +421,8 @@
         },
         {
           "text": "Thyroid eye disease",
-          "bold": true
+          "bold": true,
+          "concept": "graves-orbitopathy"
         },
         {
           "text": " (proptosis, lid retraction, restricted upgaze), "
@@ -389,7 +432,14 @@
           "bold": true
         },
         {
-          "text": " (symmetric, slow, rarely diplopia), oculopharyngeal muscular dystrophy, a brainstem lesion, Miller Fisher syndrome and a third nerve palsy can all imitate it. In a patient with ocular signs and negative antibodies, get SFEMG and imaging before committing to years of treatment."
+          "text": " (symmetric, slow, rarely diplopia), oculopharyngeal muscular dystrophy, a brainstem lesion, "
+        },
+        {
+          "text": "Miller Fisher syndrome",
+          "concept": "miller-fisher-syndrome"
+        },
+        {
+          "text": " and a third nerve palsy can all imitate it. In a patient with ocular signs and negative antibodies, get SFEMG and imaging before committing to years of treatment."
         }
       ]
     },
@@ -458,7 +508,14 @@
           "bold": true
         },
         {
-          "text": " is added when steroids cannot be cut: azathioprine (check TPMT; works in 6 to 12 months), mycophenolate, methotrexate or tacrolimus. "
+          "text": " is added when steroids cannot be cut: azathioprine (check "
+        },
+        {
+          "text": "TPMT",
+          "concept": "tpmt-nudt15"
+        },
+        {
+          "text": "; works in 6 to 12 months), mycophenolate, methotrexate or tacrolimus. "
         },
         {
           "text": "Rituximab",
@@ -503,7 +560,15 @@
         {
           "id": "r-b-ecu",
           "cells": [
-            "Eculizumab, ravulizumab",
+            [
+              {
+                "text": "Eculizumab",
+                "concept": "eculizumab"
+              },
+              {
+                "text": ", ravulizumab"
+              }
+            ],
             "Complement C5; IV",
             "AChR-positive only. **Meningococcal vaccination before the first dose**; risk of Neisseria infection"
           ]
@@ -583,7 +648,14 @@
           "bold": true
         },
         {
-          "text": " from maternal antibodies: a weak cry and poor sucking in the first days, settling over weeks. Magnesium sulphate for eclampsia can precipitate crisis."
+          "text": " from maternal antibodies: a weak cry and poor sucking in the first days, settling over weeks. Magnesium sulphate for "
+        },
+        {
+          "text": "eclampsia",
+          "concept": "eclampsia"
+        },
+        {
+          "text": " can precipitate crisis."
         }
       ],
       "segments": [
@@ -711,7 +783,14 @@
               "bold": true
             },
             {
-              "text": " D-penicillamine (induces MG), chloroquine and hydroxychloroquine, botulinum toxin, neuromuscular blockers (sensitive to non-depolarising agents)."
+              "text": " "
+            },
+            {
+              "text": "D-penicillamine",
+              "concept": "penicillamine"
+            },
+            {
+              "text": " (induces MG), chloroquine and hydroxychloroquine, botulinum toxin, neuromuscular blockers (sensitive to non-depolarising agents)."
             }
           ]
         }
@@ -1144,7 +1223,8 @@
       "content": [
         {
           "text": "Botulism",
-          "bold": true
+          "bold": true,
+          "concept": "botulism"
         },
         {
           "text": " comes from a toxin of Clostridium botulinum that cleaves the SNARE proteins needed for acetylcholine release. Sources are home-canned or fermented food, wounds (injected drugs), honey or soil in infants, and cosmetic toxin. It causes a "
@@ -1204,7 +1284,14 @@
           "bold": true
         },
         {
-          "text": " is advised to see whether a patient will respond to anticholinesterase while antivenom is given; krait venom acts presynaptically and responds poorly. Ptosis and ophthalmoplegia after a night on the floor, with or without a bite mark, is krait envenoming until proved otherwise."
+          "text": " is advised to see whether a patient will respond to anticholinesterase while antivenom is given; "
+        },
+        {
+          "text": "krait",
+          "concept": "krait-bite"
+        },
+        {
+          "text": " venom acts presynaptically and responds poorly. Ptosis and ophthalmoplegia after a night on the floor, with or without a bite mark, is krait envenoming until proved otherwise."
         }
       ],
       "sources": [
@@ -1399,6 +1486,9 @@
       "teaches": [
         "b-mg-pupil-pearl",
         "b-mg-clinical"
+      ],
+      "concepts": [
+        "myasthenia-gravis"
       ]
     },
     {
@@ -1855,6 +1945,9 @@
       "teaches": [
         "b-mg-lems",
         "b-mg-compare"
+      ],
+      "concepts": [
+        "lambert-eaton-syndrome"
       ]
     },
     {

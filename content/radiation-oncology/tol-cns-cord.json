@@ -1,0 +1,3021 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tol-cns-cord",
+    "title": "Brain, optic pathway, brainstem, cochlea and spinal cord: dose limits for conventional RT, SRS and SBRT",
+    "book": "perez-brady-8e",
+    "chapter": 12,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Radiation necrosis risk",
+      "V12 radiosurgery",
+      "Optic neuropathy dose",
+      "Spinal cord SBRT limits",
+      "Cord reirradiation",
+      "Brainstem tolerance",
+      "Hippocampal sparing limits",
+      "Radiation myelopathy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1048,
+      "to": 1147
+    },
+    "guidelines": [
+      "QUANTEC (IJROBP 2010): brain, optic, brainstem, hearing, cord",
+      "HyTEC (IJROBP 2021): brain, optic pathway, spinal cord",
+      "PENTEC (IJROBP 2021-2024): brain, ear, eye",
+      "AAPM TG-101 (Benedict, Med Phys 2010)",
+      "NRG CC001 and RTOG 0933 protocols",
+      "CTCAE version 5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-tol-v12",
+    "q-tol-cord-sbrt"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-brain-v12",
+      "name": "Brain V12 in radiosurgery",
+      "definition": [
+        {
+          "text": "Volume of brain plus target receiving 12 Gy or more in one fraction; it predicts necrosis. Symptomatic risk is about 10% at 5 cm³, 15% at 10 cm³ and 20% above 15 cm³."
+        }
+      ],
+      "block": "b-tol2-srs"
+    },
+    {
+      "slug": "ro-radiation-optic-neuropathy",
+      "name": "Radiation optic neuropathy",
+      "definition": [
+        {
+          "text": "Painless, usually permanent visual loss, typically 1 to 3 years after radiation. With 1.8 to 2 Gy fractions risk is about 2 to 3% or less under 55 Gy and climbs steeply above 60 Gy."
+        }
+      ],
+      "block": "b-tol2-optic"
+    },
+    {
+      "slug": "ro-radiation-myelopathy",
+      "name": "Radiation myelopathy",
+      "definition": [
+        {
+          "text": "Late cord injury with weakness, sensory loss or sphincter loss, rarely before 6 months. Risk in 2 Gy fractions: about 0.2% at 50 Gy, 6% at 60 Gy and 50% at about 69 Gy."
+        }
+      ],
+      "block": "b-tol2-cord-conv"
+    },
+    {
+      "slug": "ro-lhermitte-sign",
+      "name": "Lhermitte's sign",
+      "definition": [
+        {
+          "text": "An electric feeling down the spine on bending the neck, a few months after cord irradiation. It is transient demyelination, not radiation myelopathy."
+        }
+      ],
+      "block": "b-tol2-cord-ends"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tol2-brain",
+      "level": 1,
+      "text": "Brain: necrosis and cognition",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-brain-ends",
+      "content": [
+        {
+          "text": "Brain radiation causes early symptoms (headache, nausea, fatigue, occasionally seizures) that settle with steroids, and two kinds of late harm: "
+        },
+        {
+          "text": "radiation necrosis",
+          "bold": true
+        },
+        {
+          "text": ", a focal injury seen on MRI that may or may not cause symptoms, and "
+        },
+        {
+          "text": "neurocognitive decline",
+          "bold": true
+        },
+        {
+          "text": ", a diffuse loss of memory, processing speed and executive function. Whole-brain treatment mainly costs cognition; high focal doses mainly risk necrosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-brain-conv",
+      "caption": "Partial brain, conventional fractionation: necrosis risk (QUANTEC, Lawrence 2010)",
+      "rowHeaders": true,
+      "columns": [
+        "Dose (EQD2, alpha/beta 3)",
+        "Approximate risk of symptomatic necrosis",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-brain-conv-1",
+          "cells": [
+            [
+              {
+                "text": "60 Gy or less"
+              }
+            ],
+            [
+              {
+                "text": "Under about 3%"
+              }
+            ],
+            [
+              {
+                "text": "Practical ceiling: few tumours need more than 60 Gy to brain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-brain-conv-2",
+          "cells": [
+            [
+              {
+                "text": "About 72 Gy (range 60 to 84; BED about 120 Gy3)"
+              }
+            ],
+            [
+              {
+                "text": "About 5%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC estimate, less cautious than Emami's 60 Gy to one-third"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-brain-conv-3",
+          "cells": [
+            [
+              {
+                "text": "About 90 Gy (range 84 to 102; BED about 150 Gy3)"
+              }
+            ],
+            [
+              {
+                "text": "About 10%"
+              }
+            ],
+            [
+              {
+                "text": "Heterogeneous data; do not over-read"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-brain-conv-4",
+          "cells": [
+            [
+              {
+                "text": "Fractions over 2.5 Gy, or twice daily"
+              }
+            ],
+            [
+              {
+                "text": "Unpredictable, rises sharply"
+              }
+            ],
+            [
+              {
+                "text": "Brain is sensitive to large fractions and, unexpectedly, to twice-daily schedules (slow repair)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-srs",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "single-fraction radiosurgery",
+          "bold": true
+        },
+        {
+          "text": ", the classic dose ceiling came from "
+        },
+        {
+          "text": "RTOG 90-05",
+          "bold": true,
+          "concept": "ro-rtog-90-05"
+        },
+        {
+          "text": ", a dose-escalation study in previously irradiated patients: the maximum tolerated marginal dose was "
+        },
+        {
+          "text": "24 Gy for lesions up to 2 cm, 18 Gy for 2.1 to 3 cm and 15 Gy for 3.1 to 4 cm",
+          "bold": true
+        },
+        {
+          "text": ". HyTEC endorses these doses. The best normal-brain predictor is "
+        },
+        {
+          "text": "V12",
+          "bold": true
+        },
+        {
+          "text": " (brain plus target receiving 12 Gy or more): HyTEC put the symptomatic necrosis risk at about "
+        },
+        {
+          "text": "10% for V12 of 5 cm³, 15% for 10 cm³ and 20% for more than 15 cm³",
+          "bold": true
+        },
+        {
+          "text": ". For "
+        },
+        {
+          "text": "multi-fraction",
+          "bold": true
+        },
+        {
+          "text": " treatment, keeping brain-plus-target "
+        },
+        {
+          "text": "V20 under 20 cm³ in 3 fractions",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "V24 under 20 cm³ in 5 fractions",
+          "bold": true
+        },
+        {
+          "text": " gave under 10% risk of any necrosis or oedema and under 4% needing resection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-srs-size",
+      "content": [
+        {
+          "text": "V12 rises quickly with size: a plan's V12 is several times the lesion volume, so a 2 cm lesion treated to 18 to 24 Gy can already reach a V12 above 10 cm³. That is why lesions over about 2 to 3 cm, or near the brainstem or optic apparatus, are usually fractionated (for example "
+        },
+        {
+          "text": "27 Gy in 3",
+          "bold": true
+        },
+        {
+          "text": "), which HyTEC suggests may improve control without more toxicity. Location matters as much as volume: at the same V12, injury was far more often symptomatic in the brainstem, thalamus and basal ganglia than in the lobes."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol2-v12-pearl",
+      "content": [
+        {
+          "text": "V12 counts the target too.",
+          "bold": true
+        },
+        {
+          "text": " The HyTEC and QUANTEC brain V12 figures include the lesion. When several lesions are treated, judge each separately if they are far apart and together if they are close; with many lesions some centres also watch the total brain V12, though the best predictor there is unknown."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-v12",
+      "questionId": "q-tol-v12"
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-cog",
+      "content": [
+        {
+          "text": "Cognition",
+          "bold": true
+        },
+        {
+          "text": " is the main cost of whole-brain radiation. "
+        },
+        {
+          "text": "NRG CC001",
+          "bold": true
+        },
+        {
+          "text": " randomised 518 adults with brain metastases to whole-brain radiation with "
+        },
+        {
+          "text": "memantine",
+          "concept": "ro-memantine"
+        },
+        {
+          "text": ", with or without "
+        },
+        {
+          "text": "hippocampal avoidance",
+          "bold": true
+        },
+        {
+          "text": ": avoidance lowered the risk of cognitive failure (HR 0.74), with less loss of executive function at 4 months and of learning and memory at 6 months, and no difference in survival or intracranial control. The RTOG 0933 and CC001 hippocampal limits for 30 Gy in 10 are "
+        },
+        {
+          "text": "D100% 9 Gy and maximum 16 Gy",
+          "bold": true
+        },
+        {
+          "text": " (10 Gy and 17 Gy accepted as minor deviations). Treating only the lesions also protects cognition: in "
+        },
+        {
+          "text": "N0574",
+          "bold": true
+        },
+        {
+          "text": " cognitive decline at 3 months was 64% after SRS alone versus 92% after SRS with whole-brain RT, and in "
+        },
+        {
+          "text": "N107C",
+          "bold": true
+        },
+        {
+          "text": " after resection, SRS to the cavity beat whole-brain RT for cognition-free survival with equal overall survival. See "
+        },
+        {
+          "text": "Brain metastases: prognosis (GPA), steroids, whole-brain RT, hippocampal avoidance and systemic therapy",
+          "bold": true
+        },
+        {
+          "text": " for the trials in full."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-peds-brain",
+      "caption": "Children: brain dose and cognition (PENTEC and trials)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-peds-brain-1",
+          "cells": [
+            [
+              {
+                "text": "PENTEC: risk of IQ under 85"
+              }
+            ],
+            [
+              {
+                "text": "About 5% when 10%, 20%, 50% or 100% of the brain gets 35.7, 29.1, 22.2 or 18.1 Gy (2 Gy fractions, no methotrexate)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-brain-2",
+          "cells": [
+            [
+              {
+                "text": "Methotrexate"
+              }
+            ],
+            [
+              {
+                "text": "Adds as much IQ risk as about 6 Gy of uniform brain dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-brain-3",
+          "cells": [
+            [
+              {
+                "text": "PENTEC: necrosis"
+              }
+            ],
+            [
+              {
+                "text": "About 5% risk at about 59 Gy (2 Gy fractions) to any part of the brain, for first treatment or reirradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-brain-4",
+          "cells": [
+            [
+              {
+                "text": "ALL prophylaxis"
+              }
+            ],
+            [
+              {
+                "text": "24 Gy cranial radiation with chemotherapy cost a median of about 13 IQ points at 5 years; 18 Gy (or none) is used now"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-brain-5",
+          "cells": [
+            [
+              {
+                "text": "Medulloblastoma craniospinal dose"
+              }
+            ],
+            [
+              {
+                "text": "IQ 10 to 15 points higher after 23.4 Gy than after 36 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-brain-6",
+          "cells": [
+            [
+              {
+                "text": "Risk factors"
+              }
+            ],
+            [
+              {
+                "text": "Young age, female sex, NF1, hydrocephalus, extent of surgery, methotrexate, volume and site; children are not more prone to necrosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tol2-india",
+      "content": [
+        {
+          "text": "Tata Memorial Centre showed that precision matters for the developing brain. In a randomised trial of children and young adults with "
+        },
+        {
+          "text": "benign and low-grade brain tumours",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "stereotactic conformal radiotherapy",
+          "bold": true
+        },
+        {
+          "text": " kept cognitive and endocrine function better than conventional radiotherapy at the same dose, with equal tumour control. Where IMRT or stereotactic planning is available in India, use it for young patients with long expected survival, and contour the hippocampi and hypothalamic-pituitary axis as organs at risk."
+        }
+      ],
+      "sources": [
+        "Jalali R, Gupta T et al. JAMA Oncol 2017",
+        "TMC evidence-based management guidelines: paediatric CNS tumours"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-brain-special",
+      "content": [
+        {
+          "text": "Reirradiation of the whole brain",
+          "bold": true
+        },
+        {
+          "text": " for recurrent metastases is common; a pooled analysis found no necrosis when the cumulative dose stayed under about "
+        },
+        {
+          "text": "100 Gy EQD2 (alpha/beta 2)",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Primary CNS lymphoma",
+          "bold": true
+        },
+        {
+          "text": " is the exception to tolerance: after high-dose methotrexate, whole-brain radiation causes marked cognitive decline, especially over 60, so full-dose consolidation is avoided in older patients; a reduced "
+        },
+        {
+          "text": "23.4 Gy in 1.8 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " appears to spare cognition."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-pentec-iq",
+      "questionId": "q-tol-pentec-iq"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol2-optic",
+      "level": 1,
+      "text": "Optic nerves, chiasm and the eye",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-optic-contour",
+      "content": [
+        {
+          "text": "Radiation optic neuropathy (RION) is painless, usually permanent loss of acuity or field, typically 1 to 3 years after treatment. The nerves and chiasm are under 5 mm wide, so contour them on "
+        },
+        {
+          "text": "thin-slice MRI fused to CT",
+          "bold": true
+        },
+        {
+          "text": ", check in axial, coronal and sagittal views, and make sure the nerve-chiasm contour is "
+        },
+        {
+          "text": "continuous",
+          "bold": true
+        },
+        {
+          "text": ": a gap between slices can hide the hottest point. A full ophthalmic examination is the reference test when RION is suspected."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-optic",
+      "caption": "Optic nerve and chiasm limits",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Maximum dose",
+        "Risk",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-optic-1",
+          "cells": [
+            [
+              {
+                "text": "Conventional, 1.8 to 2 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 55 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under about 2 to 3%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Mayo 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-2",
+          "cells": [
+            [
+              {
+                "text": "Conventional"
+              }
+            ],
+            [
+              {
+                "text": "55 to 60 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 3 to 7%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-3",
+          "cells": [
+            [
+              {
+                "text": "Conventional"
+              }
+            ],
+            [
+              {
+                "text": "Over 60 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 7 to 20%"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC; steep above 60 Gy, worse with fractions of 1.9 Gy or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-4",
+          "cells": [
+            [
+              {
+                "text": "Pituitary tumours"
+              }
+            ],
+            [
+              {
+                "text": "45 to 48 Gy often used"
+              }
+            ],
+            [
+              {
+                "text": "RION reported from 46 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Series data; nerves already compressed or operated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-5",
+          "cells": [
+            [
+              {
+                "text": "Protons"
+              }
+            ],
+            [
+              {
+                "text": "About 54 Gy (RBE)"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Proton series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-6",
+          "cells": [
+            [
+              {
+                "text": "SRS, 1 fraction"
+              }
+            ],
+            [
+              {
+                "text": "Under 10 Gy recommended; risk stayed under 1% up to about 12 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 1%"
+              }
+            ],
+            [
+              {
+                "text": "HyTEC (Milano 2021), no prior RT to the pathway"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-7",
+          "cells": [
+            [
+              {
+                "text": "SRS, 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "20 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 1%"
+              }
+            ],
+            [
+              {
+                "text": "HyTEC (Milano 2021), no prior RT to the pathway"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-8",
+          "cells": [
+            [
+              {
+                "text": "SRS, 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "25 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Under 1%"
+              }
+            ],
+            [
+              {
+                "text": "HyTEC (Milano 2021), no prior RT to the pathway"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-9",
+          "cells": [
+            [
+              {
+                "text": "SRS, 1, 3 and 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "10, 17.4 and 25 Gy; 0.2 cm³ under 8, 15.3 and 23 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Grade 3 or worse neuritis (point and volume limits)"
+              }
+            ],
+            [
+              {
+                "text": "AAPM TG-101 (Benedict 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-optic-10",
+          "cells": [
+            [
+              {
+                "text": "SRS, 1 fraction, older estimate"
+              }
+            ],
+            [
+              {
+                "text": "Rare under 8 Gy; under 10% at 8 to 12 Gy; over 10% above 12 to 15 Gy"
+              }
+            ],
+            [
+              {
+                "text": "As stated"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Mayo 2010); the source of the 8 Gy figure used in some protocols"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-optic-risk",
+      "content": [
+        {
+          "text": "Age raises the risk: in one long series no patient aged 20 to 50 developed RION even above 60 Gy, whereas older patients did. "
+        },
+        {
+          "text": "Previous radiation",
+          "bold": true
+        },
+        {
+          "text": " to the pathway raised the SRS risk about tenfold in HyTEC; prior surgery did not. Fraction size matters: larger fractions gave more RION at the same total dose. The "
+        },
+        {
+          "text": "Emami",
+          "bold": true
+        },
+        {
+          "text": " estimate of 5% blindness at 50 Gy was too cautious."
+        },
+        {
+          "text": " Three single-fraction figures are in use: "
+        },
+        {
+          "text": "8 Gy",
+          "bold": true
+        },
+        {
+          "text": " (QUANTEC and early series), "
+        },
+        {
+          "text": "10 Gy",
+          "bold": true
+        },
+        {
+          "text": " (TG-101 maximum and the HyTEC recommendation) and "
+        },
+        {
+          "text": "12 Gy",
+          "bold": true
+        },
+        {
+          "text": " (the level below which HyTEC found the risk under 1%). Name the one you plan to, and use the lowest after previous radiation."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tol2-optic-trap",
+      "title": "Where people go wrong: the pituitary patient",
+      "content": [
+        {
+          "text": "Applying the 54 to 55 Gy limit to a patient with a "
+        },
+        {
+          "text": "pituitary adenoma",
+          "bold": true
+        },
+        {
+          "text": " who has already lost vision from compression or surgery. RION has been seen at about 46 Gy in these patients, sooner (average latency under a year) than in others. Keep the chiasm maximum near "
+        },
+        {
+          "text": "45 to 48 Gy at 1.8 Gy",
+          "bold": true
+        },
+        {
+          "text": " when it is part of the target's neighbourhood, and see "
+        },
+        {
+          "text": "Eye and orbit: lens, retina and optic nerve tolerance, ",
+          "bold": true
+        },
+        {
+          "text": "thyroid eye disease",
+          "bold": true,
+          "concept": "ro-thyroid-eye-disease"
+        },
+        {
+          "text": " and benign ocular radiation",
+          "bold": true
+        },
+        {
+          "text": " for the lens and retina."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-peds-eye",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "children",
+          "bold": true
+        },
+        {
+          "text": ", PENTEC modelled eye injuries: about 5% and 50% risk of "
+        },
+        {
+          "text": "retinopathy",
+          "bold": true
+        },
+        {
+          "text": " at 42 and 62 Gy, and of "
+        },
+        {
+          "text": "optic neuropathy",
+          "bold": true
+        },
+        {
+          "text": " at 57 and 64 Gy. "
+        },
+        {
+          "text": "Cataract",
+          "bold": true
+        },
+        {
+          "text": " is the low-dose effect: self-reported cataract reached about 5% at 12 Gy, and ophthalmologist-diagnosed cataract had a 50% risk at about 9 Gy (with some risk from chemotherapy alone)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-optic",
+      "questionId": "q-tol-optic"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol2-bs",
+      "level": 1,
+      "text": "Brainstem and cochlea",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-bs",
+      "content": [
+        {
+          "text": "Brainstem injury shows as cranial neuropathy, long-tract motor or sensory loss, ataxia, or global decline, and is hard to study because events are rare, survival is often short and progression can look the same. Contour it on MRI with care at the upper end and the peduncles; the adult brainstem is about 35 cm³. QUANTEC concluded that the "
+        },
+        {
+          "text": "whole brainstem can take 54 Gy",
+          "bold": true
+        },
+        {
+          "text": " in conventional fractions with little risk, that "
+        },
+        {
+          "text": "1 to 10 cm³ may reach 59 Gy",
+          "bold": true
+        },
+        {
+          "text": " at 2 Gy or less per fraction, and that risk climbs above "
+        },
+        {
+          "text": "64 Gy",
+          "bold": true
+        },
+        {
+          "text": ". In the largest skull-base proton-photon series (Debus, 367 patients), brainstem "
+        },
+        {
+          "text": "V60 over 0.9 cm³",
+          "bold": true
+        },
+        {
+          "text": ", two or more skull-base operations and "
+        },
+        {
+          "text": "diabetes",
+          "bold": true
+        },
+        {
+          "text": " predicted injury."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-bs-limits",
+      "caption": "Brainstem limits across fractionation",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Limit",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-bs-limits-1",
+          "cells": [
+            [
+              {
+                "text": "Conventional, whole brainstem"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 54 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Mayo 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-bs-limits-2",
+          "cells": [
+            [
+              {
+                "text": "Conventional, small volumes (1 to 10 cm³)"
+              }
+            ],
+            [
+              {
+                "text": "Up to 59 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC; over 64 Gy risk rises sharply"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-bs-limits-3",
+          "cells": [
+            [
+              {
+                "text": "Protons (skull base)"
+              }
+            ],
+            [
+              {
+                "text": "Surface about 63 to 64 Gy (RBE), centre about 53 to 54 Gy (RBE)"
+              }
+            ],
+            [
+              {
+                "text": "Proton series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-bs-limits-4",
+          "cells": [
+            [
+              {
+                "text": "SRS, 1 fraction"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 12.5 to 13 Gy for under 5% cranial neuropathy (vestibular schwannoma); TG-101 maximum 15 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC; AAPM TG-101"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-bs-limits-5",
+          "cells": [
+            [
+              {
+                "text": "SRS, 3 and 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 23.1 Gy (3) and 31 Gy (5)"
+              }
+            ],
+            [
+              {
+                "text": "AAPM TG-101"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-bs-models",
+      "content": [
+        {
+          "text": "The Emami limits (50, 53 and 60 Gy for the whole, two-thirds and one-third of brainstem) and their LKB fit look too cautious: they predict a 12% risk from 54 Gy to the whole brainstem, which does not match experience. Brainstem metastases treated with 15 to 20 Gy SRS show few complications, partly because these patients live a short time; the single-fraction "
+        },
+        {
+          "text": "vestibular schwannoma",
+          "concept": "ro-vestibular-schwannoma"
+        },
+        {
+          "text": " data, with longer follow-up, are the safer guide."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-cochlea",
+      "content": [
+        {
+          "text": "Hearing.",
+          "bold": true
+        },
+        {
+          "text": " Sensorineural loss is measured by pure-tone audiometry (bone conduction threshold at 0.5 to 4 kHz) after conventional radiation, and by the "
+        },
+        {
+          "text": "Gardner-Robertson",
+          "bold": true
+        },
+        {
+          "text": " grade (pure tones plus speech discrimination) after SRS. QUANTEC recommends a "
+        },
+        {
+          "text": "cochlear mean dose of 45 Gy or less",
+          "bold": true
+        },
+        {
+          "text": " (35 Gy or less if possible), which keeps the risk of loss at 4 kHz under about 30%. "
+        },
+        {
+          "text": "Cisplatin",
+          "bold": true
+        },
+        {
+          "text": " during or after radiation, poor baseline hearing and older age all add to the risk. For "
+        },
+        {
+          "text": "vestibular schwannoma",
+          "bold": true
+        },
+        {
+          "text": " SRS, a marginal dose of "
+        },
+        {
+          "text": "12 to 13 Gy",
+          "bold": true
+        },
+        {
+          "text": " (14 Gy or less in QUANTEC, with under 25% loss of serviceable hearing) and a low cochlear dose (mean about 4 to 6 Gy or less in later reviews) favour hearing preservation; hearing loss keeps increasing with time after either SRS or fractionated treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-peds-ear",
+      "caption": "Children: PENTEC on hearing",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-peds-ear-1",
+          "cells": [
+            [
+              {
+                "text": "Cochlear mean dose"
+              }
+            ],
+            [
+              {
+                "text": "Hearing loss risk under 5% below 35 Gy; about 30% at 50 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-ear-2",
+          "cells": [
+            [
+              {
+                "text": "Age"
+              }
+            ],
+            [
+              {
+                "text": "Children under 5 at diagnosis carry a 25 to 40% risk at any dose, falling to about 10% in older children; under 3 is worst"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-ear-3",
+          "cells": [
+            [
+              {
+                "text": "Platinum"
+              }
+            ],
+            [
+              {
+                "text": "Cumulative cisplatin of 300 mg/m² shifts the dose-response by about 7 Gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-peds-ear-4",
+          "cells": [
+            [
+              {
+                "text": "Pattern"
+              }
+            ],
+            [
+              {
+                "text": "High frequencies lost first; average onset about 3.6 years after radiation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-brainstem",
+      "questionId": "q-tol-brainstem"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-cochlea",
+      "questionId": "q-tol-cochlea"
+    },
+    {
+      "type": "heading",
+      "id": "h-tol2-cord",
+      "level": 1,
+      "text": "Spinal cord: conventional, SBRT and reirradiation",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-cord-ends",
+      "content": [
+        {
+          "text": "Myelopathy",
+          "bold": true
+        },
+        {
+          "text": " means grade 2 or worse myelitis: weakness, sensory loss, pain, sphincter loss or a Brown-Séquard picture, usually confirmed on MRI. It rarely starts before 6 months and most cases appear within 3 years. "
+        },
+        {
+          "text": "Lhermitte's sign",
+          "bold": true
+        },
+        {
+          "text": " (an electric feeling down the spine on neck flexion) a few months after treatment is transient demyelination and is not myelopathy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-cord-conv",
+      "caption": "Full-thickness cord, 2 Gy per fraction, no prior radiation (QUANTEC, Kirkpatrick 2010)",
+      "rowHeaders": true,
+      "columns": [
+        "Maximum dose",
+        "Risk of myelopathy"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-cord-conv-1",
+          "cells": [
+            [
+              {
+                "text": "50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 0.2%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-conv-2",
+          "cells": [
+            [
+              {
+                "text": "60 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 6%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-conv-3",
+          "cells": [
+            [
+              {
+                "text": "About 69 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 50%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tol2-cord-pearl",
+      "content": [
+        {
+          "text": "The acceptable risk depends on what you are treating.",
+          "bold": true
+        },
+        {
+          "text": " A 5 to 6% myelopathy risk at 60 Gy may be worth taking for a primary cord tumour; it is not acceptable for a lung or oesophageal cancer that merely passes near the cord. Most protocols therefore hold the cord at "
+        },
+        {
+          "text": "45 to 50 Gy",
+          "bold": true
+        },
+        {
+          "text": ", and many use a planning-risk volume (PRV) around it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-cord-sbrt",
+      "caption": "Cord limits for SBRT and SRS (no prior radiation to that level)",
+      "rowHeaders": true,
+      "columns": [
+        "Fractions",
+        "HyTEC maximum (risk 1 to 5%)",
+        "AAPM TG-101 maximum (volume limits)"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-cord-sbrt-1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "12.4 to 14 Gy"
+              }
+            ],
+            [
+              {
+                "text": "14 Gy (0.35 cm³ under 10 Gy; 1.2 cm³ under 7 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-sbrt-2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "17 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Not tabulated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-sbrt-3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "20.3 Gy"
+              }
+            ],
+            [
+              {
+                "text": "21.9 Gy (0.35 cm³ under 18 Gy; 1.2 cm³ under 12.3 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-sbrt-4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "23 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Not tabulated"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-cord-sbrt-5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "25.3 Gy"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy (0.35 cm³ under 23 Gy; 1.2 cm³ under 14.5 Gy)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-cord-sbrt-text",
+      "content": [
+        {
+          "text": "HyTEC pooled seven strict-entry spine SBRT studies: 3 myelopathies in 496 patients (0.6%). Its limits apply to the "
+        },
+        {
+          "text": "cord, or a thecal-sac or 1.5 to 2 mm cord PRV",
+          "bold": true
+        },
+        {
+          "text": ", reported as a maximum or, better, "
+        },
+        {
+          "text": "D0.03cm³",
+          "bold": true
+        },
+        {
+          "text": ", because a tiny change in the contour moves a point maximum a lot. Contour from MRI fused to CT and carry the partial-cord structure 5 to 6 mm beyond the target superiorly and inferiorly ("
+        },
+        {
+          "text": "RTOG 0631",
+          "concept": "ro-sc24-rtog-0631"
+        },
+        {
+          "text": " did this and limited the cord to 10 Gy to 0.35 cm³ or 10% of the partial cord and 14 Gy maximum). QUANTEC's earlier SRS estimate was similar (a maximum of about 13 Gy in 1 or 20 Gy in 3 fractions for under 1% risk), whereas the Schultheiss model fitted to conventional data over-predicts single-fraction risk (about 14% at 13 Gy) compared with clinical series. For TG-101 versus HyTEC at 5 fractions (30 versus 25.3 Gy), state which you used; HyTEC is the more cautious and the better supported by outcomes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-cord-sbrt",
+      "questionId": "q-tol-cord-sbrt"
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-reirr",
+      "content": [
+        {
+          "text": "Reirradiation.",
+          "bold": true
+        },
+        {
+          "text": " Cord recovers part of its tolerance with time. In rhesus monkeys given 44 Gy and then a second course 1 to 3 years later, the estimated recovery was about "
+        },
+        {
+          "text": "76% at 1 year, 85% at 2 and full at 3",
+          "bold": true
+        },
+        {
+          "text": ", or about 60% on cautious assumptions. In human series of conventional reirradiation, myelopathy was essentially absent below a "
+        },
+        {
+          "text": "cumulative EQD2 of about 60 Gy",
+          "bold": true
+        },
+        {
+          "text": ", and QUANTEC suggested at least "
+        },
+        {
+          "text": "25% recovery 6 months",
+          "bold": true
+        },
+        {
+          "text": " after a conventional first course. A widely used rule (Nieder) keeps the "
+        },
+        {
+          "text": "cumulative BED at or below about 135 Gy2",
+          "bold": true
+        },
+        {
+          "text": ", neither course above about 98 Gy2, and at least 6 months between courses."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tol2-reirr-sbrt",
+      "caption": "HyTEC rules for SBRT reirradiation of the spine after conventional radiation",
+      "rowHeaders": true,
+      "columns": [
+        "Rule",
+        "Value"
+      ],
+      "rows": [
+        {
+          "id": "r-tol2-reirr-sbrt-1",
+          "cells": [
+            [
+              {
+                "text": "Cumulative thecal sac maximum, EQD2 (alpha/beta 2)"
+              }
+            ],
+            [
+              {
+                "text": "70 Gy or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-reirr-sbrt-2",
+          "cells": [
+            [
+              {
+                "text": "SBRT course thecal sac maximum, EQD2"
+              }
+            ],
+            [
+              {
+                "text": "25 Gy or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-reirr-sbrt-3",
+          "cells": [
+            [
+              {
+                "text": "SBRT share of the cumulative dose"
+              }
+            ],
+            [
+              {
+                "text": "Under about 50%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tol2-reirr-sbrt-4",
+          "cells": [
+            [
+              {
+                "text": "Interval between courses"
+              }
+            ],
+            [
+              {
+                "text": "At least 5 months"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-reirr-example",
+      "content": [
+        {
+          "text": "Worked example (alpha/beta 2 Gy for cord): a first course of "
+        },
+        {
+          "text": "30 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": " gives EQD2 = 30 × (3 + 2) / (2 + 2) = "
+        },
+        {
+          "text": "37.5 Gy",
+          "bold": true
+        },
+        {
+          "text": ". A planned SBRT course of "
+        },
+        {
+          "text": "20 Gy in 2",
+          "bold": true
+        },
+        {
+          "text": " to the thecal sac maximum gives 20 × (10 + 2) / 4 = "
+        },
+        {
+          "text": "60 Gy EQD2",
+          "bold": true
+        },
+        {
+          "text": ", far over the 25 Gy SBRT limit. A thecal sac maximum of "
+        },
+        {
+          "text": "12 Gy in 2",
+          "bold": true
+        },
+        {
+          "text": " (6 Gy per fraction) gives 12 × 8 / 4 = "
+        },
+        {
+          "text": "24 Gy",
+          "bold": true
+        },
+        {
+          "text": ", inside the SBRT limit, and the cumulative 61.5 Gy is under 70 Gy, so the plan must be built to keep the thecal sac at about that level while the target gets more. Details and other examples: "
+        },
+        {
+          "text": "Spinal metastases: ",
+          "bold": true
+        },
+        {
+          "text": "SINS",
+          "bold": true,
+          "concept": "ro-sins"
+        },
+        {
+          "text": ", ",
+          "bold": true
+        },
+        {
+          "text": "NOMS",
+          "bold": true,
+          "concept": "ro-noms"
+        },
+        {
+          "text": ", prognosis, spine SBRT and reirradiation",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tol2-cord-peds",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "growing cord",
+          "bold": true
+        },
+        {
+          "text": " in animals is somewhat more sensitive and shows damage sooner, and myelopathy has been reported at modest doses after neurotoxic chemotherapy (for example intrathecal methotrexate or cytarabine). In children, follow the paediatric protocol limits, keep vertebral dose symmetric to avoid scoliosis, and treat chemotherapy as a risk factor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tol-reirr",
+      "questionId": "q-tol-reirr"
+    },
+    {
+      "type": "summary",
+      "id": "b-tol2-summary",
+      "points": [
+        {
+          "id": "p-tol2-summary-1",
+          "text": [
+            {
+              "text": "Partial brain, 2 Gy fractions: keep to 60 Gy or less; about 5% necrosis at about 72 Gy EQD2; large fractions and twice-daily schedules are riskier."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-2",
+          "text": [
+            {
+              "text": "SRS: 24, 18, 15 Gy by size (RTOG 90-05); V12 5, 10, over 15 cm³ means about 10, 15, 20% necrosis; fractionate big lesions."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-3",
+          "text": [
+            {
+              "text": "Hippocampal avoidance (CC001) and SRS instead of WBRT protect cognition; PENTEC links brain dose, age and methotrexate to IQ."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-4",
+          "text": [
+            {
+              "text": "Optic pathway: under 55 Gy rare; 10, 20, 25 Gy for 1, 3, 5 fractions (HyTEC); lower in pituitary patients."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-5",
+          "text": [
+            {
+              "text": "Brainstem: 54 Gy whole, 59 Gy small volumes, danger above 64 Gy; SRS 12.5 to 15 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-6",
+          "text": [
+            {
+              "text": "Cochlea mean 45 Gy or less (35 Gy better); cisplatin and age add risk; vestibular SRS 12 to 13 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-7",
+          "text": [
+            {
+              "text": "Cord: 50, 60, 69 Gy give 0.2, 6, 50%; HyTEC SBRT 14, 17, 20.3, 23, 25.3 Gy for 1 to 5 fractions."
+            }
+          ]
+        },
+        {
+          "id": "p-tol2-summary-8",
+          "text": [
+            {
+              "text": "Cord reirradiation: about 60 Gy EQD2 cumulative after 6 months conventionally; HyTEC SBRT 70 total, 25 course, 5 months."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tol-v12",
+      "stem": [
+        {
+          "text": "A 2.8 cm metastasis in the right frontal lobe is planned for single-fraction SRS to 18 Gy. The brain-plus-target V12 is 16 cm³. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Treat as planned: frontal lobe is non-eloquent so V12 does not matter"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Raise the dose to 24 Gy to improve control, as the lesion is under 3 cm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Fractionate, for example 27 Gy in 3, because the necrosis risk at this V12 is about 20%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Change to whole-brain radiation alone"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Location does modify the risk, which makes this tempting, but a V12 over 15 cm³ still carries about a 20% symptomatic necrosis risk in HyTEC's pooled data."
+            }
+          ],
+          "B": [
+            {
+              "text": "24 Gy is the RTOG 90-05 dose for lesions of 2 cm or less; a 2.8 cm lesion sits in the 18 Gy band, and more dose would raise V12 further."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-brain RT avoids a high focal dose, but it trades control and cognition for a problem that fractionated SRS solves."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "V12 above 15 cm³",
+            "bold": true
+          },
+          {
+            "text": " gives roughly a "
+          },
+          {
+            "text": "20%",
+            "bold": true
+          },
+          {
+            "text": " risk of symptomatic necrosis after single-fraction SRS. "
+          },
+          {
+            "text": "Hypofractionated SRS",
+            "bold": true
+          },
+          {
+            "text": " (27 Gy in 3 or 30 Gy in 5) keeps the dose high while sparing normal brain; aim for V20 under 20 cm³ in 3 fractions."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "V12: 5, 10, 15 cm³ go with about 10, 15, 20% necrosis."
+            }
+          ],
+          [
+            {
+              "text": "Big lesion: split the dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Risk still about 20%."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong size band."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unneeded trade-off."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Milano MT et al. HyTEC brain radionecrosis, IJROBP 2021"
+          },
+          {
+            "source": "Shaw E et al. RTOG 90-05, IJROBP 2000"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SRS",
+        "brain"
+      ],
+      "teaches": [
+        "b-tol2-srs",
+        "b-tol2-srs-size"
+      ],
+      "concepts": [
+        "ro-brain-v12"
+      ]
+    },
+    {
+      "id": "q-tol-pentec-iq",
+      "stem": [
+        {
+          "text": "A 6-year-old with standard-risk medulloblastoma is planned for craniospinal irradiation. Which change in practice most reduced the intellectual cost of treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Changing from 36 Gy to 23.4 Gy craniospinal dose with chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Adding methotrexate to allow a lower dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Using twice-daily fractions to the whole brain"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Omitting the posterior fossa boost"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Chemotherapy did allow dose reduction, but methotrexate itself harms cognition (PENTEC equates it to about 6 Gy), so adding it is not protective."
+            }
+          ],
+          "C": [
+            {
+              "text": "Hyperfractionation spares late-reacting tissue in theory, but brain data show unexpected sensitivity to twice-daily schedules."
+            }
+          ],
+          "D": [
+            {
+              "text": "The boost matters for control and adds dose to the cochleae and temporal lobes, but omitting it risks relapse and is not what spared IQ."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Reducing craniospinal dose from "
+          },
+          {
+            "text": "36 Gy to 23.4 Gy",
+            "bold": true
+          },
+          {
+            "text": " (with chemotherapy) gave IQ scores "
+          },
+          {
+            "text": "10 to 15 points higher",
+            "bold": true
+          },
+          {
+            "text": ". PENTEC models show brain dose, age and methotrexate each lower IQ independently."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "23.4 beats 36 for IQ."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Methotrexate adds risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Brain dislikes twice-daily."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the IQ gain."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mahajan A et al. PENTEC brain, IJROBP 2021 (PENTEC)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 12"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paediatric",
+        "brain"
+      ],
+      "teaches": [
+        "b-tol2-peds-brain"
+      ]
+    },
+    {
+      "id": "q-tol-optic",
+      "stem": [
+        {
+          "text": "A meningioma abutting the chiasm, in a patient with no prior radiation, is planned for SRS in 5 fractions. Which chiasm maximum dose keeps the risk of optic neuropathy under about 1% (HyTEC)?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "17.4 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "25 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "31 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "10 Gy is the single-fraction limit; applied to 5 fractions it would needlessly underdose the tumour edge."
+            }
+          ],
+          "B": [
+            {
+              "text": "17.4 Gy is the TG-101 three-fraction optic maximum, which makes it familiar, but it is not the 5-fraction value."
+            }
+          ],
+          "D": [
+            {
+              "text": "31 Gy is the TG-101 five-fraction brainstem maximum, not the optic pathway."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HyTEC found the RION risk was "
+          },
+          {
+            "text": "under 1%",
+            "bold": true
+          },
+          {
+            "text": " with maximum doses of about "
+          },
+          {
+            "text": "10 Gy in 1, 20 Gy in 3 and 25 Gy in 5 fractions",
+            "bold": true
+          },
+          {
+            "text": " to optic pathways not previously irradiated. Prior radiation raised the risk about tenfold."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Optic SRS: 10, 20, 25."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "One-fraction value."
+            }
+          ],
+          "B": [
+            {
+              "text": "TG-101, 3 fractions."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Brainstem, 5 fractions."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Milano MT et al. HyTEC optic pathway, IJROBP 2021"
+          },
+          {
+            "source": "Benedict SH et al. AAPM TG-101, Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SRS",
+        "optic"
+      ],
+      "teaches": [
+        "b-tol2-optic"
+      ],
+      "concepts": [
+        "ro-radiation-optic-neuropathy"
+      ]
+    },
+    {
+      "id": "q-tol-brainstem",
+      "stem": [
+        {
+          "text": "A clival chordoma is planned with IMRT to 70 Gy in 35 fractions. The whole-brainstem maximum is 58 Gy in 0.5 cm³ and the brainstem surface V60 is 0. The patient is diabetic and has had two skull-base operations. What is the most accurate statement?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The plan breaks the QUANTEC limit because any brainstem point over 54 Gy is unsafe"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Small brainstem volumes up to about 59 Gy are within QUANTEC, but diabetes and repeated surgery raise the risk, so push the dose down where coverage allows"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Diabetes is irrelevant to brainstem tolerance"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The safe limit for brainstem is 64 Gy to any volume"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "54 Gy is the whole-brainstem limit, so any higher number looks like a breach, but QUANTEC accepts 1 to 10 cm³ up to 59 Gy."
+            }
+          ],
+          "C": [
+            {
+              "text": "Diabetes seems unrelated, but it was an independent predictor of brainstem toxicity in the largest skull-base series."
+            }
+          ],
+          "D": [
+            {
+              "text": "64 Gy is where risk rises steeply, not a safe limit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "QUANTEC allows "
+          },
+          {
+            "text": "54 Gy to the whole brainstem",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "up to 59 Gy to small volumes",
+            "bold": true
+          },
+          {
+            "text": "; the risk rises above 64 Gy. In the Debus series, "
+          },
+          {
+            "text": "diabetes",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "two or more skull-base operations",
+            "bold": true
+          },
+          {
+            "text": " independently raised the risk, so this patient warrants extra care."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Brainstem: 54 whole, 59 small, 64 danger."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Misreads the limit."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: a risk factor."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is the danger zone."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mayo C et al. Brainstem (QUANTEC), IJROBP 2010"
+          },
+          {
+            "source": "Debus J et al. IJROBP 1997"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "brainstem",
+        "skull base"
+      ],
+      "teaches": [
+        "b-tol2-bs",
+        "b-tol2-bs-limits"
+      ]
+    },
+    {
+      "id": "q-tol-cochlea",
+      "stem": [
+        {
+          "text": "A 45-year-old with nasopharyngeal cancer will receive cisplatin with IMRT. The ipsilateral cochlear mean dose is 47 Gy. What is the best advice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Accept: the cochlea tolerates up to 60 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Accept: cisplatin does not interact with cochlear dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Re-optimise toward a mean of 45 Gy or less (35 Gy if achievable), and arrange audiometry before and after treatment"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Drop cisplatin rather than change the plan"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Cochlear injury needs high doses in some older series, which makes 60 Gy sound safe, but QUANTEC places the limit at a mean of 45 Gy."
+            }
+          ],
+          "B": [
+            {
+              "text": "Cisplatin is an ototoxic drug in its own right, and QUANTEC names it as adding to radiation hearing loss."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cisplatin is essential for survival in nasopharyngeal cancer; sparing the cochlea in the plan is the right lever."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "QUANTEC: keep the "
+          },
+          {
+            "text": "cochlear mean at 45 Gy or less",
+            "bold": true
+          },
+          {
+            "text": " (35 Gy or less is better) for under about 30% risk of loss at 4 kHz. "
+          },
+          {
+            "text": "Cisplatin",
+            "bold": true
+          },
+          {
+            "text": " adds to the risk. Get baseline and follow-up audiometry; a 10 dB rise in bone conduction threshold is clinically significant."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cochlea mean 45, better 35, worse with cisplatin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too high."
+            }
+          ],
+          "B": [
+            {
+              "text": "Cisplatin adds risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong lever."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Bhandare N et al. Hearing loss (QUANTEC), IJROBP 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cochlea",
+        "head and neck"
+      ],
+      "teaches": [
+        "b-tol2-cochlea"
+      ]
+    },
+    {
+      "id": "q-tol-cord-sbrt",
+      "stem": [
+        {
+          "text": "A T8 vertebral metastasis with no prior radiation will receive 27 Gy in 3 fractions. Which cord limit is supported by HyTEC for a myelopathy risk of about 1 to 5%?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Maximum 14 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Maximum 20.3 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Maximum 30 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Maximum 45 Gy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "14 Gy is a single-fraction maximum (HyTEC upper value and TG-101); it is too strict for 3 fractions."
+            }
+          ],
+          "C": [
+            {
+              "text": "30 Gy is the TG-101 limit for 5 fractions, not 3."
+            }
+          ],
+          "D": [
+            {
+              "text": "45 Gy is a common conventional-fraction cord limit; in 3 fractions it would be far beyond tolerance."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HyTEC cord maximum: "
+          },
+          {
+            "text": "12.4 to 14 Gy in 1, 17 Gy in 2, 20.3 Gy in 3, 23 Gy in 4, 25.3 Gy in 5 fractions",
+            "bold": true
+          },
+          {
+            "text": " for a 1 to 5% risk, applied to the cord or a thecal sac PRV, ideally as D0.03cm³."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HyTEC cord: 14, 17, 20, 23, 25."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "One fraction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "TG-101 five fractions."
+            }
+          ],
+          "D": [
+            {
+              "text": "Conventional."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sahgal A et al. HyTEC spinal cord, IJROBP 2021"
+          },
+          {
+            "source": "Benedict SH et al. AAPM TG-101, Med Phys 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cord",
+        "SBRT"
+      ],
+      "teaches": [
+        "b-tol2-cord-sbrt"
+      ]
+    },
+    {
+      "id": "q-tol-reirr",
+      "stem": [
+        {
+          "text": "Eight months after 30 Gy in 10 fractions to T10 (thecal sac EQD2 about 37.5 Gy, alpha/beta 2), a patient needs spine SBRT to the same level. Which thecal sac maximum for the SBRT course fits the HyTEC reirradiation rules?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "An SBRT maximum of about 60 Gy EQD2 (20 Gy in 2), as the interval exceeds 5 months"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "An SBRT maximum of about 25 Gy EQD2 or less, keeping the cumulative EQD2 under 70 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Any SBRT dose, because the cord fully recovers by 6 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No SBRT, because reirradiation of the cord is never allowed"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The interval rule is met, which makes this feel allowed, but 60 Gy EQD2 breaks both the 25 Gy course limit and the 70 Gy cumulative limit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Recovery is real but partial; QUANTEC suggested about 25% at 6 months, not full recovery."
+            }
+          ],
+          "D": [
+            {
+              "text": "Reirradiation used to be avoided, but cumulative dose rules now make it reasonably safe for selected patients."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HyTEC: thecal sac "
+          },
+          {
+            "text": "cumulative EQD2 (alpha/beta 2) 70 Gy or less",
+            "bold": true
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "SBRT course 25 Gy or less",
+            "bold": true
+          },
+          {
+            "text": ", SBRT under about half the total, and "
+          },
+          {
+            "text": "5 months or more",
+            "bold": true
+          },
+          {
+            "text": " between courses. Here 37.5 + 25 = 62.5 Gy fits."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Reirradiation: 70 total, 25 SBRT, 5 months."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Breaks both dose rules."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Recovery is partial."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too absolute."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sahgal A et al. HyTEC spinal cord, IJROBP 2021"
+          },
+          {
+            "source": "Nieder C et al. IJROBP 2006"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cord",
+        "reirradiation"
+      ],
+      "teaches": [
+        "b-tol2-reirr-sbrt",
+        "b-tol2-reirr-example"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tol2-brain5",
+      "front": [
+        {
+          "text": "Partial brain, 2 Gy fractions: dose for about 5% necrosis (QUANTEC)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 72 Gy EQD2 (BED about 120 Gy3); keep to 60 Gy or less in practice."
+        }
+      ],
+      "sourceBlockId": "b-tol2-brain-conv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-rtog9005",
+      "front": [
+        {
+          "text": "RTOG 90-05 maximum SRS doses by diameter?"
+        }
+      ],
+      "back": [
+        {
+          "text": "24 Gy (2 cm or less), 18 Gy (2.1 to 3 cm), 15 Gy (3.1 to 4 cm)."
+        }
+      ],
+      "sourceBlockId": "b-tol2-srs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-v12",
+      "front": [
+        {
+          "text": "HyTEC: V12 and symptomatic necrosis risk?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 10% at 5 cm³, 15% at 10 cm³, 20% above 15 cm³ (brain plus target)."
+        }
+      ],
+      "sourceBlockId": "b-tol2-srs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-hfsrs",
+      "front": [
+        {
+          "text": "Brain limits for 3- and 5-fraction SRS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "V20 under 20 cm³ (3 fractions) or V24 under 20 cm³ (5 fractions): under 10% necrosis or oedema."
+        }
+      ],
+      "sourceBlockId": "b-tol2-srs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-hippo",
+      "front": [
+        {
+          "text": "Hippocampal limits for 30 Gy in 10 (RTOG 0933 and CC001)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "D100% 9 Gy, maximum 16 Gy (10 and 17 Gy accepted as minor deviations)."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-optic-conv",
+      "front": [
+        {
+          "text": "Optic nerve and chiasm limit, conventional fractionation (QUANTEC)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dmax under 55 Gy: risk under about 3%; 55 to 60 Gy about 3 to 7%; over 60 Gy rises steeply."
+        }
+      ],
+      "sourceBlockId": "b-tol2-optic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-optic-srs",
+      "front": [
+        {
+          "text": "HyTEC optic pathway limits for 1, 3 and 5 fractions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 10 Gy (up to 12), 20 Gy and 25 Gy maximum: risk under 1% without prior RT."
+        }
+      ],
+      "sourceBlockId": "b-tol2-optic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-pit",
+      "front": [
+        {
+          "text": "Why a lower chiasm limit in pituitary adenoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "RION reported from about 46 Gy at 1.8 Gy, sooner, in nerves already compressed or operated."
+        }
+      ],
+      "sourceBlockId": "b-tol2-optic-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-cataract",
+      "front": [
+        {
+          "text": "PENTEC: dose for 50% risk of ophthalmologist-diagnosed cataract in children?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 9 Gy."
+        }
+      ],
+      "sourceBlockId": "b-tol2-peds-eye",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-bs-conv",
+      "front": [
+        {
+          "text": "QUANTEC brainstem limits, conventional fractionation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Whole brainstem 54 Gy; 1 to 10 cm³ up to 59 Gy; risk rises above 64 Gy."
+        }
+      ],
+      "sourceBlockId": "b-tol2-bs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-bs-srs",
+      "front": [
+        {
+          "text": "Brainstem maximum for single-fraction SRS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 12.5 to 13 Gy for under 5% neuropathy (vestibular data); TG-101 15 Gy."
+        }
+      ],
+      "sourceBlockId": "b-tol2-bs-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-cochlea",
+      "front": [
+        {
+          "text": "QUANTEC cochlear limit?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mean 45 Gy or less (35 Gy better); risk of 4 kHz loss under about 30%."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cochlea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-vs",
+      "front": [
+        {
+          "text": "Vestibular schwannoma SRS dose for hearing preservation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Marginal dose 12 to 13 Gy (14 Gy or less in QUANTEC) and a low cochlear dose."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cochlea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-pentec-ear",
+      "front": [
+        {
+          "text": "PENTEC: cisplatin and cochlear dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "300 mg/m² cisplatin shifts the dose-response by about 7 Gy; under 5% loss below a 35 Gy mean."
+        }
+      ],
+      "sourceBlockId": "b-tol2-peds-ear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-cord-conv",
+      "front": [
+        {
+          "text": "QUANTEC cord risk at 50, 60 and 69 Gy (2 Gy fractions)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 0.2%, 6% and 50%."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cord-conv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-cord-hytec",
+      "front": [
+        {
+          "text": "HyTEC cord maximum for 1 to 5 fractions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "12.4 to 14, 17, 20.3, 23 and 25.3 Gy (1 to 5% risk)."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cord-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-lhermitte",
+      "front": [
+        {
+          "text": "Is Lhermitte's sign myelopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: transient demyelination a few months after RT; myelopathy is grade 2 or worse myelitis with deficits."
+        }
+      ],
+      "sourceBlockId": "b-tol2-cord-ends",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-reirr",
+      "front": [
+        {
+          "text": "HyTEC SBRT reirradiation rules for the thecal sac?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cumulative EQD2 (alpha/beta 2) 70 Gy or less, SBRT 25 Gy or less, SBRT under half the total, at least 5 months apart."
+        }
+      ],
+      "sourceBlockId": "b-tol2-reirr-sbrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tol2-nieder",
+      "front": [
+        {
+          "text": "Conventional cord reirradiation rule (Nieder)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cumulative BED about 135 Gy2 or less, each course about 98 Gy2 or less, interval at least 6 months."
+        }
+      ],
+      "sourceBlockId": "b-tol2-reirr",
+      "kind": "manual"
+    }
+  ]
+}

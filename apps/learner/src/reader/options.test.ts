@@ -20,7 +20,7 @@ describe('the verdict in the note (board ReaderPhoneAnswered)', () => {
     expect(moreLink(false, 'A', false)).toBe('Why A felt right, and more');
     expect(moreLink(true, 'B', false)).toBe('The clue and the other options');
   });
-  it('the link names how others answered only when that is there, and whose answers they are (R1-270)', () => {
+  it('the link names how others answered only when that is there, and whose answers they are (R1-271)', () => {
     expect(moreLink(false, 'A', true)).toBe('Why A felt right, and how others answered');
     expect(moreLink(true, 'B', true)).toBe('The clue, and how others answered');
     expect(othersLine({ group: 'year', year: 2, about: 210, shares: [] })).toBe('First answers from about 210 residents in year 2');

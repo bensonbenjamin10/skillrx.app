@@ -1,0 +1,2368 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "palcare-supportive-symptoms",
+    "title": "Supportive care during radiation: fatigue, cachexia and nutrition, radiation nausea and vomiting, and everyday toxicities",
+    "book": "perez-brady-8e",
+    "chapter": 106,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Cancer-related fatigue",
+      "Cancer cachexia",
+      "Radiation-induced nausea and vomiting",
+      "RINV",
+      "Olanzapine for cachexia",
+      "Pilocarpine for xerostomia",
+      "Loperamide for radiation diarrhoea",
+      "Radiation dermatitis prevention",
+      "Fearon cachexia definition"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6581,
+      "to": 6615
+    },
+    "guidelines": [
+      "NCCN Guidelines: Cancer-Related Fatigue (current version)",
+      "ESPEN practical guideline: clinical nutrition in cancer (Muscaritoli, Clin Nutr 2021)",
+      "ASCO cancer cachexia guideline (Roeland, JCO 2020) and 2023 rapid update",
+      "MASCC/ESMO antiemetic guideline: radiotherapy (2016)",
+      "ASCO antiemetics guideline update (Hesketh, JCO 2020)",
+      "MASCC/ISOO mucositis guidelines (Elad, Cancer 2020)",
+      "MASCC radiation dermatitis guideline (Behroozian, Support Care Cancer 2023)",
+      "QUANTEC (IJROBP 2010)",
+      "CTCAE v5.0 (NCI, 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pcs-crf",
+    "q-pcs-rinv"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-cancer-cachexia",
+      "name": "Cancer cachexia",
+      "definition": [
+        {
+          "text": "Cytokine-driven muscle loss not fully reversed by feeding. Weight loss over 5% in 6 months, or loss over 2% with BMI under 20 or sarcopenia. Refractory stage: life expectancy under about 3 months."
+        }
+      ],
+      "block": "b-pcs-cachexia-def"
+    },
+    {
+      "slug": "ro-cancer-related-fatigue",
+      "name": "Cancer-related fatigue",
+      "definition": [
+        {
+          "text": "Tiredness out of proportion to activity and not relieved by rest. Exercise and psychological interventions reduced fatigue better than drugs in a meta-analysis of 113 trials."
+        }
+      ],
+      "block": "b-pcs-crf-nonpharm"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pcs-fatigue",
+      "level": 1,
+      "text": "Cancer-related and radiation fatigue",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-crf-def",
+      "content": [
+        {
+          "text": "Cancer-related fatigue",
+          "bold": true
+        },
+        {
+          "text": " is a persistent, distressing tiredness, physical, emotional or mental, that is out of proportion to recent activity, is not relieved by rest, and gets in the way of ordinary life. It affects most patients at some point: roughly half to three quarters at diagnosis, and the majority during chemotherapy or radiation. Causes overlap: the tumour, its treatment, and "
+        },
+        {
+          "text": "inflammatory cytokines",
+          "bold": true
+        },
+        {
+          "text": " (interleukin-1, interleukin-6, TNF-alpha) that act on the brain much as they do in an infection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-crf-screen",
+      "content": [
+        {
+          "text": "Screen everyone, at the start and at regular intervals, with one question: "
+        },
+        {
+          "text": "'How tired have you been over the past 7 days, from 0 to 10?'",
+          "bold": true
+        },
+        {
+          "text": " Scores of 1 to 3 are mild, 4 to 6 moderate, 7 to 10 severe. A score of "
+        },
+        {
+          "text": "4 or more",
+          "bold": true
+        },
+        {
+          "text": " calls for a focused history and examination: disease status, and the treatable contributors below. Treat what you find before reaching for a fatigue drug."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-pcs-crf-mn",
+      "mnemonic": "PADS MATH: what to correct before treating fatigue itself",
+      "expansion": [
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ain; "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "naemia; "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "epression and distress; "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "leep disturbance (including sleep apnoea); "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "edicines (opioids, sedatives, antihistamines, beta-blockers); "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ppetite and nutrition (weight, fluids, electrolytes); "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "hyroid and other organ problems (hypothyroidism after neck radiation, adrenal insufficiency after steroids, infection); "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ypoactivity (deconditioning)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-crf-nonpharm",
+      "content": [
+        {
+          "text": "Non-drug measures carry the best evidence. A meta-analysis of 113 trials (Mustian, JAMA Oncology 2017) found that "
+        },
+        {
+          "text": "exercise and psychological interventions",
+          "bold": true
+        },
+        {
+          "text": ", alone or combined, reduced fatigue during and after treatment, and did better than drugs. Randomised trials support "
+        },
+        {
+          "text": "yoga",
+          "bold": true
+        },
+        {
+          "text": " (breast and colorectal cancer), "
+        },
+        {
+          "text": "cognitive behavioural therapy",
+          "bold": true
+        },
+        {
+          "text": " and mindfulness-based programmes, and massage, mostly in breast cancer. Practical advice: walk most days, pace and prioritise tasks, do important things at the time of day when energy is best, delegate, keep a regular sleep routine, and limit daytime naps."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-crf-drugs",
+      "caption": "Drugs for cancer-related fatigue: what the trials found",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Evidence",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-pcs-dex",
+          "cells": [
+            [
+              {
+                "text": "Dexamethasone 4 mg twice daily for 14 days"
+              }
+            ],
+            [
+              {
+                "text": "Randomised, 84 evaluable patients with advanced cancer (Yennurajalingam, JCO 2013): less fatigue and better quality of life at 2 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Short courses only, in advanced cancer; side effects build up quickly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-mp",
+          "cells": [
+            [
+              {
+                "text": "Methylprednisolone 16 mg twice daily (32 mg/day) for 7 days"
+              }
+            ],
+            [
+              {
+                "text": "Randomised, 50 patients with advanced cancer on opioids (Paulsen, JCO 2014): pain at day 7, the primary endpoint, not improved; less fatigue and appetite loss. The 8e text gives 14 days; the trial gave 7"
+              }
+            ],
+            [
+              {
+                "text": "Same: short term, advanced disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-mph",
+          "cells": [
+            [
+              {
+                "text": "Methylphenidate"
+              }
+            ],
+            [
+              {
+                "text": "Meta-analysis of 5 small trials, 298 patients: modest fall in fatigue scores; no gain in cognition or quality of life; more anxiety, nausea, anorexia"
+              }
+            ],
+            [
+              {
+                "text": "Only when other measures fail; specialist advice"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-modaf",
+          "cells": [
+            [
+              {
+                "text": "Modafinil"
+              }
+            ],
+            [
+              {
+                "text": "208 patients with advanced NSCLC (Spathis, JCO 2014): no better than placebo"
+              }
+            ],
+            [
+              {
+                "text": "Not recommended"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcs-trap-steroid",
+      "title": "Where people go wrong: leaving a fatigued patient on dexamethasone",
+      "content": [
+        {
+          "text": "Steroids lift energy and appetite for one to two weeks. Kept on for months they cause "
+        },
+        {
+          "text": "hyperglycaemia, insomnia, agitation, myopathy (which worsens fatigue), GI bleeding and adrenal suppression",
+          "bold": true
+        },
+        {
+          "text": " on withdrawal. Prescribe a fixed short course with a stop date, or reserve longer use for the last weeks of life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-rtfatigue",
+      "content": [
+        {
+          "text": "Radiation fatigue",
+          "bold": true
+        },
+        {
+          "text": " is hard to separate from cancer fatigue. It builds through the course, usually "
+        },
+        {
+          "text": "peaks near the end of treatment",
+          "bold": true
+        },
+        {
+          "text": ", and then eases over weeks to a few months. It is generally milder and shorter than chemotherapy fatigue: women receiving adjuvant chemotherapy for breast cancer were more than twice as likely to report fatigue as those receiving radiation alone. In men having prostate radiation with "
+        },
+        {
+          "text": "ADT",
+          "concept": "ro-androgen-deprivation-therapy"
+        },
+        {
+          "text": ", moderate to severe fatigue rose from about 7% at baseline to about 32% at the end of radiation and was still above baseline 6 weeks later. Long-term breast cancer survivors generally return to their pre-treatment fatigue levels."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-rtvolume",
+      "content": [
+        {
+          "text": "Fatigue tracks the "
+        },
+        {
+          "text": "volume irradiated",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "which organs are in the field",
+          "bold": true
+        },
+        {
+          "text": ". Whole-breast radiation causes more fatigue than "
+        },
+        {
+          "text": "partial-breast radiation",
+          "concept": "ro-partial-breast-irradiation"
+        },
+        {
+          "text": ". In one survey of patients with brain metastases, about 69% reported severe fatigue after whole-brain radiation against about 5% after radiosurgery. In head and neck IMRT, dose to the "
+        },
+        {
+          "text": "posterior fossa (brainstem and cerebellum)",
+          "bold": true
+        },
+        {
+          "text": " has been linked to acute fatigue, an argument for keeping those doses down where the target allows."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcs-rt-pearl",
+      "content": [
+        {
+          "text": "Tell patients at the start: "
+        },
+        {
+          "text": "fatigue will probably peak in the last week and settle within weeks",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "staying active helps more than resting",
+          "bold": true
+        },
+        {
+          "text": ". Patients who expect it and keep walking cope better, and the warning stops them reading tiredness as a sign that the cancer is spreading."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-crf",
+      "questionId": "q-pcs-crf"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-cachexia",
+      "level": 1,
+      "text": "Weight loss, cachexia and nutrition during radiation",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-cachexia-def",
+      "content": [
+        {
+          "text": "Cancer cachexia",
+          "bold": true
+        },
+        {
+          "text": " is not simply starvation. It is a "
+        },
+        {
+          "text": "cytokine-driven metabolic syndrome",
+          "bold": true
+        },
+        {
+          "text": " in which muscle is broken down, with or without fat loss, and which cannot be fully reversed by feeding. The 2011 international consensus (Fearon, Lancet Oncology) defines it as "
+        },
+        {
+          "text": "weight loss over 5% in 6 months",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "BMI under 20 with ongoing loss over 2%",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "sarcopenia with ongoing loss over 2%",
+          "bold": true
+        },
+        {
+          "text": ". It runs in stages: "
+        },
+        {
+          "text": "pre-cachexia",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "cachexia",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "refractory cachexia",
+          "bold": true
+        },
+        {
+          "text": ", when the disease is advancing, the patient is catabolic and unresponsive to treatment, performance is poor and life expectancy is under about 3 months. Weight loss predicts shorter survival and worse tolerance of treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-nutrition",
+      "content": [
+        {
+          "text": "Every patient with weight loss, and every patient starting head and neck, oesophageal, upper abdominal or pelvic radiation, should see a "
+        },
+        {
+          "text": "dietitian",
+          "bold": true
+        },
+        {
+          "text": " early. Advice: small frequent energy-dense meals, oral nutritional supplements "
+        },
+        {
+          "text": "between",
+          "bold": true
+        },
+        {
+          "text": " meals rather than with them (less early fullness, more total intake), and enough fluid. Current ESPEN guidance (2021) aims for about "
+        },
+        {
+          "text": "25 to 30 kcal/kg/day",
+          "bold": true
+        },
+        {
+          "text": " and protein "
+        },
+        {
+          "text": "above 1 g/kg/day, up to 1.5 g/kg",
+          "bold": true
+        },
+        {
+          "text": " where tolerated; the 8e text quotes 1.5 to 2.0 g/kg, which is higher than ESPEN now advises. Weigh weekly on treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-tubes",
+      "caption": "When food by mouth is not enough",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "When",
+        "Points to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-pcs-ng",
+          "cells": [
+            [
+              {
+                "text": "Nasogastric or nasojejunal tube"
+              }
+            ],
+            [
+              {
+                "text": "Short-term support, expected under about 30 days"
+              }
+            ],
+            [
+              {
+                "text": "Easy to place; uncomfortable, visible, easily dislodged"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-peg",
+          "cells": [
+            [
+              {
+                "text": "Gastrostomy (endoscopic PEG or radiological RIG)"
+              }
+            ],
+            [
+              {
+                "text": "Support expected beyond about 30 days; often placed before treatment when severe mucositis or an obstructing tumour is expected"
+              }
+            ],
+            [
+              {
+                "text": "Minor complications are common (one series about 17%); serious ones (peritonitis, perforation, sepsis) about 3%. Prophylactic tubes may raise long-term tube dependence, so keep the patient swallowing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-jej",
+          "cells": [
+            [
+              {
+                "text": "Jejunostomy"
+              }
+            ],
+            [
+              {
+                "text": "Reflux, gastroparesis, recurrent aspiration or a small or resected stomach"
+              }
+            ],
+            [
+              {
+                "text": "Surgical or radiological placement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-tpn",
+          "cells": [
+            [
+              {
+                "text": "Parenteral nutrition"
+              }
+            ],
+            [
+              {
+                "text": "Only when the gut cannot be used: obstruction, severe malabsorption or short bowel, intractable vomiting"
+              }
+            ],
+            [
+              {
+                "text": "Costlier, more infections and metabolic problems; needs a nutrition team. Not for refractory cachexia at the end of life"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcs-enteral",
+      "content": [
+        {
+          "text": "If the gut works, use it.",
+          "bold": true
+        },
+        {
+          "text": " Enteral feeding keeps the gut lining healthy, is cheaper and safer than parenteral nutrition, and is the default during head and neck and oesophageal radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-appetite",
+      "content": [
+        {
+          "text": "Drugs only modestly help appetite, and none reverses muscle loss. ASCO's 2020 cachexia guideline and its "
+        },
+        {
+          "text": "2023 update",
+          "bold": true
+        },
+        {
+          "text": " say: offer "
+        },
+        {
+          "text": "low-dose olanzapine (2.5 mg once daily)",
+          "bold": true
+        },
+        {
+          "text": " to improve weight and appetite; if it is not tolerated, a "
+        },
+        {
+          "text": "short course of a corticosteroid",
+          "bold": true
+        },
+        {
+          "text": " or a "
+        },
+        {
+          "text": "progestin (megestrol acetate)",
+          "bold": true
+        },
+        {
+          "text": " may be tried. Megestrol (up to 800 mg/day) and dexamethasone gave similar weight gain in a head-to-head trial, but megestrol raises the risk of "
+        },
+        {
+          "text": "venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": " and adrenal suppression. "
+        },
+        {
+          "text": "Dronabinol",
+          "bold": true
+        },
+        {
+          "text": " was inferior to megestrol and is not recommended. Anamorelin is licensed in Japan but not widely elsewhere."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pcs-india-olz",
+      "content": [
+        {
+          "text": "The evidence for olanzapine comes from India. "
+        },
+        {
+          "text": "Sandhya and colleagues (JCO 2023)",
+          "bold": true
+        },
+        {
+          "text": " randomised 124 Indian patients with advanced gastric, hepatopancreaticobiliary or lung cancer starting chemotherapy to "
+        },
+        {
+          "text": "olanzapine 2.5 mg daily or placebo for 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ": weight gain over 5% in "
+        },
+        {
+          "text": "60% vs 9%",
+          "bold": true
+        },
+        {
+          "text": ", and better appetite. Olanzapine is cheap and on hospital formularies everywhere. Dietary advice must fit local food: dal, eggs, curd, paneer, groundnut and sattu are affordable protein; many families cannot afford commercial supplements, and fasting or religious food rules need asking about."
+        }
+      ],
+      "sources": [
+        "Sandhya L et al. J Clin Oncol 2023;41:2617-2627",
+        "ASCO cancer cachexia rapid recommendation update, 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-fearon",
+      "questionId": "q-pcs-fearon"
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-olz",
+      "questionId": "q-pcs-olz"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-rinv",
+      "level": 1,
+      "text": "Radiation-induced nausea and vomiting",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-rinv-factors",
+      "content": [
+        {
+          "text": "Radiation-induced nausea and vomiting",
+          "concept": "ro-radiation-nausea-vomiting"
+        },
+        {
+          "text": " is "
+        },
+        {
+          "text": "common and undertreated",
+          "bold": true
+        },
+        {
+          "text": ". The risk depends mostly on the "
+        },
+        {
+          "text": "site and volume",
+          "bold": true
+        },
+        {
+          "text": " irradiated (the upper abdomen and whole body are worst), on dose per fraction, and on "
+        },
+        {
+          "text": "concurrent chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ". Patient factors add to it: previous chemotherapy-induced nausea, anxiety, and younger age. Symptoms usually start within hours of a large fraction and are driven by serotonin released from the gut lining acting on vagal 5-HT3 receptors, which is why "
+        },
+        {
+          "text": "5-HT3 antagonists",
+          "bold": true
+        },
+        {
+          "text": " are the backbone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-rinv-table",
+      "caption": "Emetic risk of radiation and the matching plan (MASCC/ESMO 2016; ASCO antiemetic guideline 2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk level",
+        "Typical fields",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-pcs-rinv-high",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Total body irradiation",
+                "concept": "ro-total-body-irradiation"
+              }
+            ],
+            [
+              {
+                "text": "Prevent",
+                "bold": true
+              },
+              {
+                "text": " with a 5-HT3 antagonist plus dexamethasone before each fraction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-rinv-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate"
+              }
+            ],
+            [
+              {
+                "text": "Upper abdomen, "
+              },
+              {
+                "text": "craniospinal axis",
+                "concept": "ro-craniospinal-irradiation"
+              },
+              {
+                "text": " (and half-body or large upper abdominal palliative fields)"
+              }
+            ],
+            [
+              {
+                "text": "Prevent",
+                "bold": true
+              },
+              {
+                "text": " with a 5-HT3 antagonist before each fraction; add dexamethasone for the first 5 fractions (optional in MASCC/ESMO, advised by ASCO)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-rinv-low",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Brain, head and neck, thorax, pelvis"
+              }
+            ],
+            [
+              {
+                "text": "Rescue",
+                "bold": true
+              },
+              {
+                "text": " or prevention with a 5-HT3 antagonist; dexamethasone as rescue for brain fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-rinv-min",
+          "cells": [
+            [
+              {
+                "text": "Minimal"
+              }
+            ],
+            [
+              {
+                "text": "Breast, limbs"
+              }
+            ],
+            [
+              {
+                "text": "Rescue",
+                "bold": true
+              },
+              {
+                "text": " with a dopamine antagonist (metoclopramide, prochlorperazine) or a 5-HT3 antagonist"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-rinv-doses",
+      "content": [
+        {
+          "text": "Usual adult doses: "
+        },
+        {
+          "text": "ondansetron 8 mg",
+          "bold": true
+        },
+        {
+          "text": " by mouth once or twice daily on radiation days (first dose about an hour before treatment), or "
+        },
+        {
+          "text": "granisetron 1 to 2 mg",
+          "bold": true
+        },
+        {
+          "text": " once daily; "
+        },
+        {
+          "text": "dexamethasone 4 mg",
+          "bold": true
+        },
+        {
+          "text": " daily. With "
+        },
+        {
+          "text": "concurrent chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ", the antiemetic plan follows the chemotherapy's emetic risk if that is higher. Warn about constipation and headache with 5-HT3 antagonists."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcs-trap-hbi",
+      "title": "Where people go wrong: a single 8 Gy fraction to the upper abdomen without prophylaxis",
+      "content": [
+        {
+          "text": "A patient with painful liver or lower thoracic spine and coeliac-region metastases is given 8 Gy in 1 with an anterior field covering the stomach and is sent home with no antiemetic. He vomits through the night and loses faith in the treatment. Upper abdominal fields are "
+        },
+        {
+          "text": "moderate risk",
+          "bold": true
+        },
+        {
+          "text": ": give a 5-HT3 antagonist before treatment and send him home with more."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-rinv-other",
+      "content": [
+        {
+          "text": "When nausea persists or seems out of proportion, "
+        },
+        {
+          "text": "look for another cause",
+          "bold": true
+        },
+        {
+          "text": ": raised intracranial pressure from brain metastases (dexamethasone), bowel obstruction, gastric outlet obstruction, hypercalcaemia, uraemia, opioid start or dose increase, constipation, and anxiety. For nausea from several causes in advanced cancer, "
+        },
+        {
+          "text": "olanzapine 2.5 to 5 mg at night",
+          "bold": true
+        },
+        {
+          "text": " is effective and cheap. Mechanism-based antiemetic choice and the opioid causes are taught in the medicine note 'Palliative care: pain, opioids, breathlessness, nausea and delirium'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-rinv",
+      "questionId": "q-pcs-rinv"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-tox",
+      "level": 1,
+      "text": "Everyday toxicities: a quick reference",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-tox-intro",
+      "content": [
+        {
+          "text": "Beyond pain, the chapter's main supportive problems are the toxicities a radiation oncologist treats every week: dry mouth, mucositis, diarrhoea and proctitis, skin reactions, bladder irritation, and sexual problems. Each has its own depth in the site notes and in the radiation side effects chapter; the table below gathers the first steps, updated to current MASCC/ISOO guidance where it differs from the 8e text."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-tox-table",
+      "caption": "First steps for common radiation toxicities",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Prevent",
+        "Treat"
+      ],
+      "rows": [
+        {
+          "id": "r-pcs-xero",
+          "cells": [
+            [
+              {
+                "text": "Xerostomia"
+              }
+            ],
+            [
+              {
+                "text": "Parotid-sparing IMRT: mean dose to one parotid under about 20 Gy, or to both under about 25 Gy (QUANTEC); the 8e text quotes 26 Gy. Submandibular gland transfer in selected patients. Amifostine reduces dry mouth but is not routine (toxicity, cost)"
+              }
+            ],
+            [
+              {
+                "text": "Sips of water, saliva substitutes, sugar-free gum; "
+              },
+              {
+                "text": "pilocarpine",
+                "bold": true,
+                "concept": "ro-pilocarpine"
+              },
+              {
+                "text": " 5 mg three times daily",
+                "bold": true
+              },
+              {
+                "text": ", judged after 8 to 12 weeks; sweating is common; avoid in narrow-angle glaucoma, uncontrolled asthma and significant heart disease; acupuncture is an option. Fluoride and dental care for life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-muco",
+          "cells": [
+            [
+              {
+                "text": "Oral mucositis"
+              }
+            ],
+            [
+              {
+                "text": "Basic oral care for all (brushing, bland rinses, dental review before treatment). MASCC/ISOO 2020: "
+              },
+              {
+                "text": "benzydamine mouthwash",
+                "bold": true
+              },
+              {
+                "text": " in head and neck radiation (moderate dose, without chemotherapy; suggested with chemotherapy), and "
+              },
+              {
+                "text": "photobiomodulation",
+                "bold": true
+              },
+              {
+                "text": ". Chlorhexidine does not prevent it. "
+              },
+              {
+                "text": "Palifermin",
+                "concept": "ro-palifermin"
+              },
+              {
+                "text": " only in transplant conditioning"
+              }
+            ],
+            [
+              {
+                "text": "Systemic analgesics including opioids; morphine 0.2% mouthwash for pain (suggested in chemoradiation; doxepin rinse, suggested in 2014, has no 2020 guideline); a diphenhydramine-lidocaine-antacid 'magic mouthwash' eased pain against placebo in a 2019 trial (Alliance A221304); feeding support"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-diarr",
+          "cells": [
+            [
+              {
+                "text": "Acute diarrhoea in pelvic or abdominal radiation"
+              }
+            ],
+            [
+              {
+                "text": "IMRT and image guidance to spare bowel. Sulfasalazine: MASCC/ISOO suggests 500 mg twice daily (unchanged in 2020); the chapter quotes the 1 g twice daily trial that cut diarrhoea, but a later placebo-controlled trial at 1 g twice daily (Alliance N08C9, 2016) found no benefit and more grade 3 diarrhoea, so many centres no longer use it. Probiotics containing Lactobacillus are suggested. Oral sucralfate and oral mesalazine or olsalazine are recommended against; glutamine is unproven"
+              }
+            ],
+            [
+              {
+                "text": "Diet (small meals, soluble fibre, less lactose, caffeine and spice), fluids; "
+              },
+              {
+                "text": "loperamide 4 mg, then 2 mg after each loose stool, up to 16 mg/day, continued through the course",
+                "bold": true
+              },
+              {
+                "text": "; add an opioid antidiarrhoeal if needed; admit if dehydrated or febrile"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-proct",
+          "cells": [
+            [
+              {
+                "text": "Chronic radiation proctitis"
+              }
+            ],
+            [
+              {
+                "text": "Rectal dose limits; hydrogel spacer in prostate radiation"
+              }
+            ],
+            [
+              {
+                "text": "Sucralfate or steroid enemas, short-chain fatty acid enemas; "
+              },
+              {
+                "text": "argon plasma coagulation",
+                "bold": true
+              },
+              {
+                "text": " for bleeding (risk of ulcers and fistula); hyperbaric oxygen; surgery last"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-skin",
+          "cells": [
+            [
+              {
+                "text": "Radiation dermatitis"
+              }
+            ],
+            [
+              {
+                "text": "Washing with water and mild soap is allowed and helps; deodorant has not been shown to harm. MASCC 2023: "
+              },
+              {
+                "text": "topical corticosteroid (mometasone or betamethasone)",
+                "bold": true
+              },
+              {
+                "text": " and, in breast, "
+              },
+              {
+                "text": "Mepitel film",
+                "bold": true
+              },
+              {
+                "text": " or photobiomodulation; the 8e text calls steroids controversial, newer guidance recommends them"
+              }
+            ],
+            [
+              {
+                "text": "Grade 2 reactions (moist desquamation in folds) usually appear after 4 to 5 weeks and can peak 1 to 2 weeks after the last fraction, so review after treatment ends. "
+              },
+              {
+                "text": "Moist desquamation: keep clean and moist, non-adherent hydrocolloid or foam dressings, treat infection; late fibrosis: "
+              },
+              {
+                "text": "pentoxifylline 800 mg/day with vitamin E 1,000 IU/day",
+                "bold": true
+              },
+              {
+                "text": " for about 6 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-gu",
+          "cells": [
+            [
+              {
+                "text": "Radiation cystitis",
+                "concept": "ro-radiation-cystitis"
+              }
+            ],
+            [
+              {
+                "text": "Bladder filling protocol; bladder and urethral dose limits"
+              }
+            ],
+            [
+              {
+                "text": "Exclude infection; phenazopyridine (turns urine orange) for dysuria; antimuscarinics (oxybutynin, trospium, tolterodine) for frequency and urgency; haemorrhagic cystitis: bladder irrigation, intravesical hyaluronic acid, hyperbaric oxygen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-vag",
+          "cells": [
+            [
+              {
+                "text": "Vaginal and sexual effects in women"
+              }
+            ],
+            [
+              {
+                "text": "Regular vaginal dilator use after pelvic radiation and brachytherapy; local hygiene"
+              }
+            ],
+            [
+              {
+                "text": "Lubricants, "
+              },
+              {
+                "text": "topical oestrogen",
+                "bold": true
+              },
+              {
+                "text": ", hormone replacement for ovarian failure where safe; reconstructive surgery for severe stenosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcs-ed",
+          "cells": [
+            [
+              {
+                "text": "Erectile dysfunction after prostate radiation"
+              }
+            ],
+            [
+              {
+                "text": "Daily tadalafil during radiation did "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " preserve erections (RTOG 0831, JAMA 2014), though the 8e text lists tadalafil as beneficial"
+              }
+            ],
+            [
+              {
+                "text": "PDE5 inhibitors on demand, vacuum device, intracavernosal injection, penile prosthesis; counsel the couple. ADT adds loss of libido in up to about 90%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcs-loperamide",
+      "content": [
+        {
+          "text": "In radiation diarrhoea, keep loperamide going for the rest of the course.",
+          "bold": true
+        },
+        {
+          "text": " Unlike chemotherapy diarrhoea, which may settle after a few days, fractionated radiation injures the bowel lining again every day; stopping as soon as stools firm up invites relapse."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-adt",
+      "content": [
+        {
+          "text": "Sexual function deserves a direct question before treatment. ED after radiation comes on "
+        },
+        {
+          "text": "gradually, from about 6 months, and worsens over several years",
+          "bold": true
+        },
+        {
+          "text": ", mainly through vascular damage (smoking and hypertension add to it). In one trial's quality-of-life analysis, three quarters of men who had 4 to 8 months of ADT with radiation rated their sexual function poor or very poor at 2 years, against under half with radiation alone. Many couples have never been told about libido loss or genital shrinkage on ADT. Tell both partners, and offer counselling or a men's health clinic. Cross-references: 'Prostate cancer radiation with ADT: duration, pelvic nodes and metastatic disease', 'Breast radiation: toxicity, special situations and follow-up', 'Cervical cancer: toxicity, follow-up, recurrence and care in India'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-pilo",
+      "questionId": "q-pcs-pilo"
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-lop",
+      "questionId": "q-pcs-lop"
+    },
+    {
+      "type": "summary",
+      "id": "b-pcs-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Screen fatigue 0 to 10; work up 4 or more; correct PADS MATH contributors first."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Exercise and psychological approaches beat drugs for fatigue; steroids only in short courses; modafinil does not work."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Radiation fatigue peaks near the end of the course and depends on volume (whole breast more than partial; WBRT more than SRS)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Cachexia (Fearon 2011): over 5% loss in 6 months, or BMI under 20 or sarcopenia with over 2% loss."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Dietitian early; ESPEN 25 to 30 kcal/kg and protein over 1 g/kg; enteral before parenteral; gastrostomy for support beyond about 30 days."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "ASCO 2023: olanzapine 2.5 mg for appetite and weight, from an Indian trial (60% vs 9% gained over 5%)."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Radiation emesis: TBI high, upper abdomen and craniospinal moderate (prevent with 5-HT3 antagonist), brain, head and neck, thorax and pelvis low, breast and limbs minimal."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Loperamide through the whole pelvic course; pilocarpine needs 8 to 12 weeks; topical steroid prevents dermatitis (MASCC 2023); daily tadalafil did not prevent ED (RTOG 0831)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pcs-crf",
+      "stem": [
+        {
+          "text": "A woman in week 4 of breast radiation rates her fatigue 6 out of 10. Her haemoglobin, thyroid function and mood are normal, she sleeps well and has no pain. What is the best first intervention?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Modafinil"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A structured exercise programme such as daily walking"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Dexamethasone 4 mg twice daily for 3 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Advise complete rest until radiation ends"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A wakefulness drug sounds logical for tiredness, but modafinil was no better than placebo in a large trial."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroids help briefly in advanced cancer, but 3 months of dexamethasone causes harm, and she is on curative treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rest feels like the natural answer, but inactivity deconditions and worsens fatigue."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With treatable contributors excluded, "
+          },
+          {
+            "text": "exercise",
+            "bold": true
+          },
+          {
+            "text": " (and psychological approaches) has the best evidence for cancer-related fatigue (Mustian meta-analysis of 113 trials)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Move more, not rest more."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not effective."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Harmful at that length."
+            }
+          ],
+          "D": [
+            {
+              "text": "Worsens fatigue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mustian KM et al. JAMA Oncol 2017;3:961-968"
+          },
+          {
+            "source": "NCCN Guidelines: Cancer-Related Fatigue (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fatigue"
+      ],
+      "teaches": [
+        "b-pcs-crf-nonpharm"
+      ],
+      "concepts": [
+        "ro-cancer-related-fatigue"
+      ]
+    },
+    {
+      "id": "q-pcs-fearon",
+      "stem": [
+        {
+          "text": "Which patient meets the 2011 international consensus definition of cancer cachexia?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "BMI 24, 3% weight loss in 6 months"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "BMI 22, 6% weight loss in 6 months"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "BMI 26, no weight loss, poor appetite"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "BMI 21, 1% weight loss, normal muscle mass"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Any weight loss sounds worrying, but 3% is below the 5% threshold unless BMI is under 20 or sarcopenia is present."
+            }
+          ],
+          "C": [
+            {
+              "text": "Anorexia is part of the syndrome but the definition needs weight loss or sarcopenia."
+            }
+          ],
+          "D": [
+            {
+              "text": "BMI 21 is above the BMI-under-20 criterion, and 1% loss is too small."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cachexia: "
+          },
+          {
+            "text": "over 5% weight loss in 6 months",
+            "bold": true
+          },
+          {
+            "text": ", or "
+          },
+          {
+            "text": "BMI under 20 with over 2% loss",
+            "bold": true
+          },
+          {
+            "text": ", or "
+          },
+          {
+            "text": "sarcopenia with over 2% loss",
+            "bold": true
+          },
+          {
+            "text": " (Fearon 2011)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "5 in 6; or 20 and 2; or sarcopenia and 2."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Does not meet it."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: over 5% in 6 months."
+            }
+          ],
+          "C": [
+            {
+              "text": "No weight loss."
+            }
+          ],
+          "D": [
+            {
+              "text": "Does not meet it."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Fearon K et al. Lancet Oncol 2011;12:489-495"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cachexia"
+      ],
+      "teaches": [
+        "b-pcs-cachexia-def"
+      ],
+      "concepts": [
+        "ro-cancer-cachexia"
+      ]
+    },
+    {
+      "id": "q-pcs-olz",
+      "stem": [
+        {
+          "text": "A man with advanced gastric cancer has lost 8 kg and has no appetite. Dietary advice has not helped. Which drug does the 2023 ASCO update recommend first for appetite and weight?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Dronabinol"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Olanzapine 2.5 mg once daily"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Megestrol acetate 800 mg daily long term"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Parenteral nutrition"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Cannabinoids are popular for appetite, but dronabinol was inferior to megestrol and is not recommended."
+            }
+          ],
+          "C": [
+            {
+              "text": "Megestrol works modestly but carries thrombosis risk; ASCO now puts it after olanzapine."
+            }
+          ],
+          "D": [
+            {
+              "text": "Parenteral feeding does not reverse cachexia when the gut works and adds risk."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ASCO's 2023 rapid update recommends "
+          },
+          {
+            "text": "low-dose olanzapine",
+            "bold": true
+          },
+          {
+            "text": " for appetite and weight, based on the Indian randomised trial (weight gain over 5%: 60% vs 9%)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Olanzapine 2.5: the Indian trial."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not recommended."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Second choice; short courses."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: the gut works."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASCO cancer cachexia rapid recommendation update, J Clin Oncol 2023"
+          },
+          {
+            "source": "Sandhya L et al. J Clin Oncol 2023;41:2617-2627"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cachexia",
+        "India"
+      ],
+      "teaches": [
+        "b-pcs-appetite",
+        "b-pcs-india-olz"
+      ]
+    },
+    {
+      "id": "q-pcs-rinv",
+      "stem": [
+        {
+          "text": "A patient is starting 45 Gy in 25 fractions to the upper abdomen for pancreatic cancer, without concurrent chemotherapy. What antiemetic plan fits MASCC/ESMO guidance?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing until he vomits"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A 5-HT3 antagonist before each fraction, with optional short-course dexamethasone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Aprepitant, a 5-HT3 antagonist and dexamethasone daily"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Metoclopramide as needed only"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Rescue-only is the plan for low or minimal risk sites, not the upper abdomen."
+            }
+          ],
+          "C": [
+            {
+              "text": "Triple therapy belongs to highly emetogenic chemotherapy, not radiation alone."
+            }
+          ],
+          "D": [
+            {
+              "text": "A dopamine antagonist as rescue suits minimal-risk sites such as breast or limbs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "upper abdomen is moderate risk",
+            "bold": true
+          },
+          {
+            "text": ": give "
+          },
+          {
+            "text": "5-HT3 antagonist prophylaxis",
+            "bold": true
+          },
+          {
+            "text": " before each fraction, with dexamethasone for the first fractions as an option (ASCO advises it)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Upper abdomen: prevent, do not wait."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong for this site."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Overtreatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "Undertreatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Ruhlmann CH et al. MASCC/ESMO radiotherapy antiemetic guideline, Support Care Cancer 2017"
+          },
+          {
+            "source": "Hesketh PJ et al. ASCO antiemetics guideline update, J Clin Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nausea"
+      ],
+      "teaches": [
+        "b-pcs-rinv-table"
+      ]
+    },
+    {
+      "id": "q-pcs-pilo",
+      "stem": [
+        {
+          "text": "A man has severe dry mouth a year after head and neck radiation. You start pilocarpine. Which statement is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Judge the effect after 3 days; stop if no change"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The usual dose is 5 mg three times daily, and response may take 8 to 12 weeks"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is safe in narrow-angle glaucoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Its commonest side effect is dry eyes"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Most drugs show some effect quickly, but pilocarpine's best results came after 8 to 12 weeks of continuous use."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pilocarpine constricts the pupil and is contraindicated in narrow-angle glaucoma, as well as uncontrolled asthma."
+            }
+          ],
+          "D": [
+            {
+              "text": "As a cholinergic drug it causes sweating, the commonest side effect, not dryness."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Pilocarpine "
+          },
+          {
+            "text": "5 mg three times daily",
+            "bold": true
+          },
+          {
+            "text": " (up to 10 mg) helps about half of patients; give it "
+          },
+          {
+            "text": "8 to 12 weeks",
+            "bold": true
+          },
+          {
+            "text": " before judging. "
+          },
+          {
+            "text": "Sweating",
+            "bold": true
+          },
+          {
+            "text": " is the common side effect; avoid in narrow-angle glaucoma and uncontrolled asthma."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pilocarpine: patience and sweat."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Contraindicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Sweating is commonest."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Johnson JT et al. N Engl J Med 1993;329:390-395"
+          },
+          {
+            "source": "LeVeque FG et al. J Clin Oncol 1993"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "xerostomia"
+      ],
+      "teaches": [
+        "b-pcs-tox-table"
+      ]
+    },
+    {
+      "id": "q-pcs-lop",
+      "stem": [
+        {
+          "text": "A woman in week 3 of pelvic chemoradiation for cervical cancer has 5 loose stools a day. Loperamide controls it within 2 days. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop loperamide now that stools are formed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue a standard dose of loperamide for the rest of radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start octreotide"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Send stool cultures and start antibiotics"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Stopping on response is the chemotherapy approach; daily fractions keep injuring the bowel."
+            }
+          ],
+          "C": [
+            {
+              "text": "Octreotide is a second-line drug for diarrhoea that loperamide fails to control; hers is controlled, and octreotide given to prevent radiation diarrhoea (RTOG 0315) did not help."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cultures and antibiotics are for fever, dehydration or signs of infection, which she does not have."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Continue loperamide",
+            "bold": true
+          },
+          {
+            "text": " at a standard dose through the course, because each fraction re-injures the mucosa. Escalate (2 mg every 2 hours) if it persists beyond 24 hours, and add a second-line agent if needed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Daily injury, daily loperamide."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong for radiation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not indicated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 106"
+          },
+          {
+            "source": "Benson AB et al. J Clin Oncol 2004;22:2918-2926"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diarrhoea"
+      ],
+      "teaches": [
+        "b-pcs-tox-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pcs-screen",
+      "front": [
+        {
+          "text": "Fatigue screening question and threshold for a focused work-up?"
+        }
+      ],
+      "back": [
+        {
+          "text": "'0 to 10 over the past 7 days'; 4 or more."
+        }
+      ],
+      "sourceBlockId": "b-pcs-crf-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-mn",
+      "front": [
+        {
+          "text": "PADS MATH: contributors to correct in fatigue?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pain, Anaemia, Depression, Sleep, Medicines, Appetite/nutrition, Thyroid/organs, Hypoactivity."
+        }
+      ],
+      "sourceBlockId": "b-pcs-crf-mn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-dex",
+      "front": [
+        {
+          "text": "Dexamethasone dose and length in the fatigue trial (Yennurajalingam 2013)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "4 mg twice daily for 14 days."
+        }
+      ],
+      "sourceBlockId": "b-pcs-crf-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-rtpeak",
+      "front": [
+        {
+          "text": "When does radiation fatigue usually peak?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Near the end of the course; it settles over weeks to months."
+        }
+      ],
+      "sourceBlockId": "b-pcs-rtfatigue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-fearon",
+      "front": [
+        {
+          "text": "Fearon 2011 cachexia definition?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Over 5% weight loss in 6 months; or BMI under 20 plus over 2% loss; or sarcopenia plus over 2% loss."
+        }
+      ],
+      "sourceBlockId": "b-pcs-cachexia-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-protein",
+      "front": [
+        {
+          "text": "ESPEN 2021 energy and protein targets in cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 25 to 30 kcal/kg/day; protein above 1 g/kg/day, up to 1.5 g/kg."
+        }
+      ],
+      "sourceBlockId": "b-pcs-nutrition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-peg",
+      "front": [
+        {
+          "text": "Tube choice by expected duration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Under about 30 days: nasogastric. Longer: gastrostomy (PEG or RIG); jejunostomy if reflux, gastroparesis or aspiration."
+        }
+      ],
+      "sourceBlockId": "b-pcs-tubes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-olz",
+      "front": [
+        {
+          "text": "Olanzapine for cancer anorexia: dose and trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2.5 mg daily for 12 weeks; weight gain over 5% in 60% vs 9% (Sandhya, JCO 2023, India)."
+        }
+      ],
+      "sourceBlockId": "b-pcs-india-olz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-rinv-high",
+      "front": [
+        {
+          "text": "Highest emetic-risk radiation field?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Total body irradiation: 5-HT3 antagonist plus dexamethasone."
+        }
+      ],
+      "sourceBlockId": "b-pcs-rinv-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-rinv-mod",
+      "front": [
+        {
+          "text": "Moderate emetic-risk radiation fields?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Upper abdomen and craniospinal: 5-HT3 antagonist prophylaxis, dexamethasone optional."
+        }
+      ],
+      "sourceBlockId": "b-pcs-rinv-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-ond",
+      "front": [
+        {
+          "text": "Ondansetron dose for radiation nausea?"
+        }
+      ],
+      "back": [
+        {
+          "text": "8 mg once or twice daily on radiation days, first dose before treatment."
+        }
+      ],
+      "sourceBlockId": "b-pcs-rinv-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-rinv-other",
+      "front": [
+        {
+          "text": "Nausea out of proportion during brain radiation: what to think of?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Raised intracranial pressure: dexamethasone. Also hypercalcaemia, opioids, constipation, obstruction."
+        }
+      ],
+      "sourceBlockId": "b-pcs-rinv-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-pilo",
+      "front": [
+        {
+          "text": "Pilocarpine for radiation xerostomia: dose, time to judge, main side effect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "5 mg three times daily; 8 to 12 weeks; sweating."
+        }
+      ],
+      "sourceBlockId": "b-pcs-tox-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-lop",
+      "front": [
+        {
+          "text": "Loperamide in radiation diarrhoea: dose and duration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "4 mg then 2 mg after each loose stool, max 16 mg/day, continued through the course."
+        }
+      ],
+      "sourceBlockId": "b-pcs-loperamide",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-derm",
+      "front": [
+        {
+          "text": "MASCC 2023: what prevents radiation dermatitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Topical corticosteroid (mometasone or betamethasone); in breast also Mepitel film or photobiomodulation."
+        }
+      ],
+      "sourceBlockId": "b-pcs-tox-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-0831",
+      "front": [
+        {
+          "text": "RTOG 0831 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Daily tadalafil during prostate radiation did not preserve erectile function."
+        }
+      ],
+      "sourceBlockId": "b-pcs-tox-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-ed",
+      "front": [
+        {
+          "text": "Time course of ED after prostate radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Gradual, from about 6 months, worsening for several years; mainly vascular."
+        }
+      ],
+      "sourceBlockId": "b-pcs-adt",
+      "kind": "manual"
+    }
+  ]
+}

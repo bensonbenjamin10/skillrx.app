@@ -5,7 +5,7 @@ import { choicesFor, faultLine, faultOf } from './words';
 const doctor = '11111111-1111-4111-8111-111111111111';
 const draft = (id: string, words = 'The dose is wrong', kind: 'question' | 'block' = 'question'): ReportDraft => ({ id: '22222222-2222-4222-8222-222222222222', slug: 'infective-endocarditis', target: { kind, id }, what: 'fact', words });
 
-describe('a report begun and not sent (R1-270)', () => {
+describe('a report begun and not sent (R1-271)', () => {
   it('is kept once per question or place, the newest last, and let go once sent', () => {
     const all = withDraft(withDraft(withDraft([], draft('q-1')), draft('q-2')), draft('q-1', 'Changed'));
     expect(all.map((d) => d.words)).toEqual(['The dose is wrong', 'Changed']);

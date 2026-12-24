@@ -55,6 +55,18 @@
     "q-hccb-stage",
     "q-hccb-atezo"
   ],
+  "concepts": [
+    {
+      "slug": "bclc-staging",
+      "name": "BCLC staging",
+      "definition": [
+        {
+          "text": "HCC staging by tumour burden, liver function and ECOG. 0 and A: ablation, resection or transplant. B: TACE. C (portal invasion or spread): systemic therapy. D: supportive care."
+        }
+      ],
+      "block": "b-hccb-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,11 +83,27 @@
           "text": "HCC is staged differently from most cancers because two diseases share one organ. The tumour may be curable while the cirrhosis kills, or the reverse. The Barcelona Clinic Liver Cancer (BCLC) system, updated in 2022, weighs "
         },
         {
-          "text": "three things at once: the tumour burden, the liver function, and the patient's performance status (ECOG)",
+          "text": "three things at once: the tumour burden, the liver function, and the patient's ",
           "bold": true
         },
         {
-          "text": ", and links each stage to a treatment and an expected survival. Liver function is judged by Child-Pugh class, bilirubin and portal hypertension, and increasingly by the ALBI score (albumin and bilirubin)."
+          "text": "performance status",
+          "bold": true,
+          "concept": "ecog-performance-status"
+        },
+        {
+          "text": " (ECOG)",
+          "bold": true
+        },
+        {
+          "text": ", and links each stage to a treatment and an expected survival. Liver function is judged by "
+        },
+        {
+          "text": "Child-Pugh",
+          "concept": "child-pugh"
+        },
+        {
+          "text": " class, bilirubin and portal hypertension, and increasingly by the ALBI score (albumin and bilirubin)."
         }
       ]
     },
@@ -432,7 +460,14 @@
       "id": "b-hccb-india-lt",
       "content": [
         {
-          "text": "India runs one of the world's largest liver transplant programmes, and "
+          "text": "India runs one of the world's largest "
+        },
+        {
+          "text": "liver transplant",
+          "concept": "liver-transplantation"
+        },
+        {
+          "text": " programmes, and "
         },
         {
           "text": "most transplants are from living donors",
@@ -502,7 +537,15 @@
       "items": [
         {
           "id": "i-decomp",
-          "text": "Decompensated cirrhosis: jaundice, ascites, encephalopathy (Child-Pugh B above about 8 is a caution)."
+          "text": [
+            {
+              "text": "Decompensated cirrhosis",
+              "concept": "decompensated-cirrhosis"
+            },
+            {
+              "text": ": jaundice, ascites, encephalopathy (Child-Pugh B above about 8 is a caution)."
+            }
+          ]
         },
         {
           "id": "i-pv",
@@ -635,7 +678,25 @@
       "items": [
         {
           "id": "i-hbv",
-          "text": "HBsAg-positive patients take an antiviral (tenofovir or entecavir) through TACE and systemic therapy to prevent reactivation; see the note on hepatitis B treatment and reactivation."
+          "text": [
+            {
+              "text": "HBsAg-positive patients take an antiviral ("
+            },
+            {
+              "text": "tenofovir",
+              "concept": "tenofovir"
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "entecavir",
+              "concept": "entecavir"
+            },
+            {
+              "text": ") through TACE and systemic therapy to prevent reactivation; see the note on hepatitis B treatment and reactivation."
+            }
+          ]
         },
         {
           "id": "i-irae",
@@ -688,7 +749,14 @@
           "bold": true
         },
         {
-          "text": ", and offer good palliative care when they fail."
+          "text": ", and offer good "
+        },
+        {
+          "text": "palliative care",
+          "concept": "palliative-care"
+        },
+        {
+          "text": " when they fail."
         }
       ]
     },
@@ -817,6 +885,9 @@
       ],
       "teaches": [
         "b-hccb-table"
+      ],
+      "concepts": [
+        "bclc-staging"
       ]
     },
     {

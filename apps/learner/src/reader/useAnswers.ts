@@ -19,7 +19,7 @@ export interface Answer {
   /** The server's verdict; the app never decides it. */
   correct?: boolean;
   correctOption?: OptionKey;
-  /** How others answered it (R1-270): it came with the verdict; absent when too few have. */
+  /** How others answered it (R1-271): it came with the verdict; absent when too few have. */
   others?: OthersAnswered;
 }
 

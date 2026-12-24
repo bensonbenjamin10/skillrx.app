@@ -1,0 +1,3023 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hepbil-hcc-liver-directed",
+    "title": "Hepatocellular carcinoma for the radiation oncologist: liver function, BCLC, TACE, radioembolisation and portal vein thrombus",
+    "book": "perez-brady-8e",
+    "chapter": 66,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 45
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "HCC radiotherapy indications",
+      "Child-Pugh score",
+      "ALBI grade",
+      "BCLC staging 2022",
+      "TACE versus radiotherapy",
+      "Radioembolisation",
+      "SIRT Y-90",
+      "SARAH trial",
+      "SIRveNIB trial",
+      "START trial portal vein thrombus",
+      "Portal vein tumour thrombosis",
+      "Milan criteria"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4305,
+      "to": 4358
+    },
+    "guidelines": [
+      "BCLC prognosis and treatment strategy, 2022 update (Reig, J Hepatol 2022)",
+      "AASLD practice guidance on HCC (Singal, Hepatology 2023)",
+      "EASL clinical practice guidelines: management of HCC (2018; 2025 update)",
+      "ASTRO clinical practice guideline: EBRT for primary liver cancers (Apisarnthanarax, Pract Radiat Oncol 2022)",
+      "NCCN Guidelines: Hepatocellular Carcinoma (current version)",
+      "INASL Puri II consensus on HCC in India (Kumar, J Clin Exp Hepatol 2020)",
+      "CTCAE v5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T10:00:00Z"
+  },
+  "warmup": [
+    "q-h1-cp",
+    "q-h1-start"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-hepatocellular-carcinoma",
+      "name": "Hepatocellular carcinoma (HCC)",
+      "definition": [
+        {
+          "text": "Commonest primary liver cancer (70 to 90%). About four in five grow in a cirrhotic liver, so ask two things: can the tumour be treated, and will the liver survive the treatment?"
+        }
+      ],
+      "block": "b-h1-intro"
+    },
+    {
+      "slug": "ro-child-pugh-score",
+      "name": "Child-Pugh score",
+      "definition": [
+        {
+          "text": "Liver function from bilirubin, albumin, INR, ascites and encephalopathy, 1 to 3 points each. A is 5 to 6, B is 7 to 9, C is 10 to 15. Record the exact score: B7 behaves very differently from B9."
+        }
+      ],
+      "block": "b-h1-cp-class"
+    },
+    {
+      "slug": "ro-albi-grade",
+      "name": "ALBI grade",
+      "definition": [
+        {
+          "text": "Liver function grade from albumin and bilirubin alone. It splits Child-Pugh A into better and worse livers; grade 2 to 3 predicts liver toxicity after SBRT better than Child-Pugh alone."
+        }
+      ],
+      "block": "b-h1-albi"
+    },
+    {
+      "slug": "ro-bclc-stage",
+      "name": "Barcelona Clinic Liver Cancer (BCLC) stage",
+      "definition": [
+        {
+          "text": "Staging of hepatocellular carcinoma that combines tumour burden, liver function and performance status and links each stage to a treatment. Portal vein invasion makes it stage C."
+        }
+      ],
+      "block": "b-h1-bclc-intro"
+    },
+    {
+      "slug": "ro-milan-criteria",
+      "name": "Milan criteria",
+      "definition": [
+        {
+          "text": "Limits for liver transplant in hepatocellular carcinoma: one tumour up to 5 cm, or up to three each up to 3 cm, with no macrovascular invasion or spread. 5-year survival is about 70%."
+        }
+      ],
+      "block": "b-h1-surgery"
+    },
+    {
+      "slug": "ro-tace",
+      "name": "Transarterial chemoembolisation (TACE)",
+      "definition": [
+        {
+          "text": "Chemotherapy and embolic particles delivered into the hepatic artery branches that feed a liver cancer. Standard for BCLC B. Avoid it in decompensated cirrhosis."
+        }
+      ],
+      "block": "b-h1-tace"
+    },
+    {
+      "slug": "ro-portal-vein-tumour-thrombus",
+      "name": "Portal vein tumour thrombus",
+      "definition": [
+        {
+          "text": "Hepatocellular carcinoma growing in the portal vein, which makes it BCLC C. Tumour thrombus enhances in the arterial phase and expands the vein; bland thrombus does neither."
+        }
+      ],
+      "block": "b-h1-pvtt"
+    },
+    {
+      "slug": "ro-sarah-sirvenib",
+      "name": "SARAH and SIRveNIB",
+      "definition": [
+        {
+          "text": "Trials of resin radioembolisation against sorafenib in hepatocellular carcinoma. Median survival was no better (about 8.0 vs 9.9 and 8.8 vs 10.0 months), but there were fewer serious events."
+        }
+      ],
+      "block": "b-h1-sirt-trials"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-h1-liver",
+      "level": 1,
+      "text": "Two patients in one: the tumour and the liver",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-h1-intro",
+      "content": [
+        {
+          "text": "Hepatocellular carcinoma (HCC) makes up "
+        },
+        {
+          "text": "70 to 90%",
+          "bold": true
+        },
+        {
+          "text": " of primary liver cancers; intrahepatic "
+        },
+        {
+          "text": "cholangiocarcinoma",
+          "concept": "ro-cholangiocarcinoma"
+        },
+        {
+          "text": " is a distant second. About "
+        },
+        {
+          "text": "four in five",
+          "bold": true
+        },
+        {
+          "text": " HCCs grow in a cirrhotic liver, so every decision has two parts: can the tumour be treated, and will the liver survive the treatment? A radiation oncologist who looks only at the tumour will cause liver failure. Risk factors, surveillance and LI-RADS imaging diagnosis are taught in the medicine note \"Hepatocellular carcinoma: risk, surveillance and diagnosis\"; this note starts once the diagnosis is made. Rare primary liver tumours (sarcomas, "
+        },
+        {
+          "text": "hepatoblastoma",
+          "concept": "ro-hepatoblastoma"
+        },
+        {
+          "text": ") are treated mainly with surgery and chemotherapy; a symptomatic giant haemangioma that fails other measures responds to low doses of roughly 15 to 30 Gy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-couinaud",
+      "content": [
+        {
+          "text": "Liver anatomy for planning follows "
+        },
+        {
+          "text": "Couinaud's eight segments",
+          "bold": true
+        },
+        {
+          "text": ", defined by the hepatic veins (which run between segments) and the portal pedicles (which run into them). The "
+        },
+        {
+          "text": "middle hepatic vein",
+          "bold": true
+        },
+        {
+          "text": " splits the right and left liver along Cantlie's line, from the gallbladder fossa to the IVC. The "
+        },
+        {
+          "text": "right hepatic vein",
+          "bold": true
+        },
+        {
+          "text": " separates the anterior right segments (V, VIII) from the posterior ones (VI, VII); the "
+        },
+        {
+          "text": "left hepatic vein",
+          "bold": true
+        },
+        {
+          "text": " separates segments II and III from IV. The caudate lobe (I) drains straight into the IVC. For radiation the useful translation is: dome tumours (VII, VIII) sit under the heart and lung base, segment VI and the lower right liver lie on the duodenum and hepatic flexure, and segments II and III lie on the stomach."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h1-cp",
+      "caption": "Child-Pugh score (our layout; points 1, 2 or 3 for each item)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-h1-cp-1",
+          "cells": [
+            [
+              {
+                "text": "Bilirubin (mg/dL)"
+              }
+            ],
+            [
+              {
+                "text": "Under 2"
+              }
+            ],
+            [
+              {
+                "text": "2 to 3"
+              }
+            ],
+            [
+              {
+                "text": "Over 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-cp-2",
+          "cells": [
+            [
+              {
+                "text": "Albumin (g/dL)"
+              }
+            ],
+            [
+              {
+                "text": "Over 3.5"
+              }
+            ],
+            [
+              {
+                "text": "2.8 to 3.5"
+              }
+            ],
+            [
+              {
+                "text": "Under 2.8"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-cp-3",
+          "cells": [
+            [
+              {
+                "text": "INR (or PT prolonged, s)"
+              }
+            ],
+            [
+              {
+                "text": "Under 1.7 (under 4 s)"
+              }
+            ],
+            [
+              {
+                "text": "1.7 to 2.3 (4 to 6 s)"
+              }
+            ],
+            [
+              {
+                "text": "Over 2.3 (over 6 s)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-cp-4",
+          "cells": [
+            [
+              {
+                "text": "Ascites"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Mild or controlled by diuretics"
+              }
+            ],
+            [
+              {
+                "text": "Moderate to tense"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-cp-5",
+          "cells": [
+            [
+              {
+                "text": "Encephalopathy"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Grade 1 to 2"
+              }
+            ],
+            [
+              {
+                "text": "Grade 3 to 4"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-cp-class",
+      "content": [
+        {
+          "text": "Add the five items: "
+        },
+        {
+          "text": "Child-Pugh A is 5 to 6, B is 7 to 9, C is 10 to 15.",
+          "bold": true
+        },
+        {
+          "text": " Radiation series report the exact score, because "
+        },
+        {
+          "text": "B7",
+          "bold": true
+        },
+        {
+          "text": " behaves very differently from B9. Child-Pugh has weaknesses: ascites and encephalopathy are subjective, and albumin and INR move with nutrition and anticoagulants."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-albi",
+      "content": [
+        {
+          "text": "Two other measures help. The "
+        },
+        {
+          "text": "ALBI grade",
+          "bold": true
+        },
+        {
+          "text": " uses only albumin and bilirubin (ALBI = 0.66 x log10 bilirubin in µmol/L minus 0.085 x albumin in g/L; grade 1 is -2.60 or lower, grade 3 is above -1.39) and splits Child-Pugh A into better and worse livers; ALBI grade 2 to 3 predicts liver toxicity after SBRT better than Child-Pugh alone. The "
+        },
+        {
+          "text": "indocyanine green 15-minute retention (ICG-R15)",
+          "bold": true
+        },
+        {
+          "text": ", widely used in Japan, Taiwan and Korea, measures clearance; under 10% is normal. Some Asian centres scale the irradiated volume and dose to ICG-R15 and the spared liver fraction, and avoid radiation altogether when ICG retention is high and little liver can be spared. Finally, "
+        },
+        {
+          "text": "clinically significant portal hypertension",
+          "bold": true
+        },
+        {
+          "text": " (platelets under 100,000/µL with splenomegaly or varices, or hepatic venous pressure gradient 10 mmHg or more) argues against resection."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-h1-pearl",
+      "content": [
+        {
+          "text": "In HCC the dose is set by the liver you leave behind, not by the tumour.",
+          "bold": true
+        },
+        {
+          "text": " Write the Child-Pugh score, the ALBI grade, the platelet count and the HBV DNA on every liver plan request."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-cp",
+      "questionId": "q-h1-cp"
+    },
+    {
+      "type": "heading",
+      "id": "h-h1-bclc",
+      "level": 1,
+      "text": "BCLC 2022: who is cured, and where radiation fits",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-h1-bclc-intro",
+      "content": [
+        {
+          "text": "No staging system is universal, but most trials use "
+        },
+        {
+          "text": "Barcelona Clinic Liver Cancer (BCLC)",
+          "bold": true
+        },
+        {
+          "text": ", which combines tumour burden, liver function and performance status and links each stage to a treatment. The 2022 update replaced \"Child-Pugh A to B\" with "
+        },
+        {
+          "text": "\"preserved liver function\"",
+          "bold": true
+        },
+        {
+          "text": ", split intermediate stage B into three groups, and added clinical judgement (\"treatment stage migration\") when the first-line option is not feasible. AJCC TNM (8th edition) is used for pathology after resection; Okuda and CLIP are older prognostic scores."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h1-bclc-table",
+      "caption": "BCLC 2022 stages and where radiation fits (our summary of BCLC 2022, ASTRO 2022 and NCCN)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Definition",
+        "First-line treatment",
+        "Where radiation fits"
+      ],
+      "rows": [
+        {
+          "id": "r-h1-bclc-table-1",
+          "cells": [
+            [
+              {
+                "text": "0 very early"
+              }
+            ],
+            [
+              {
+                "text": "Single tumour 2 cm or less, PS 0, preserved liver function"
+              }
+            ],
+            [
+              {
+                "text": "Ablation; resection"
+              }
+            ],
+            [
+              {
+                "text": "SBRT when ablation is not feasible (dome, near vessels or bowel)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-bclc-table-2",
+          "cells": [
+            [
+              {
+                "text": "A early"
+              }
+            ],
+            [
+              {
+                "text": "Single tumour of any size, or 2 to 3 nodules each 3 cm or less, PS 0"
+              }
+            ],
+            [
+              {
+                "text": "Resection, transplant, ablation"
+              }
+            ],
+            [
+              {
+                "text": "SBRT or radioembolisation as an alternative to ablation; bridge to transplant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-bclc-table-3",
+          "cells": [
+            [
+              {
+                "text": "B intermediate"
+              }
+            ],
+            [
+              {
+                "text": "Multinodular beyond A, PS 0"
+              }
+            ],
+            [
+              {
+                "text": "Transplant (extended criteria), TACE, or systemic therapy if diffuse"
+              }
+            ],
+            [
+              {
+                "text": "SBRT or TACE plus RT for residual tumour after TACE; radioembolisation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-bclc-table-4",
+          "cells": [
+            [
+              {
+                "text": "C advanced"
+              }
+            ],
+            [
+              {
+                "text": "Portal invasion or extrahepatic spread, or PS 1 to 2"
+              }
+            ],
+            [
+              {
+                "text": "Atezolizumab-bevacizumab or durvalumab-tremelimumab"
+              }
+            ],
+            [
+              {
+                "text": "RT for portal vein thrombus (START); SBRT added to systemic therapy (RTOG 1112); palliation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-bclc-table-5",
+          "cells": [
+            [
+              {
+                "text": "D terminal"
+              }
+            ],
+            [
+              {
+                "text": "End-stage liver function or PS over 2, not a transplant candidate"
+              }
+            ],
+            [
+              {
+                "text": "Best supportive care"
+              }
+            ],
+            [
+              {
+                "text": "Short palliative RT for pain only"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-surgery",
+      "content": [
+        {
+          "text": "Resection",
+          "bold": true
+        },
+        {
+          "text": " suits a single tumour with preserved liver function and no clinically significant portal hypertension; the aim is a 1 to 2 cm margin. Five-year survival reaches "
+        },
+        {
+          "text": "50 to 70%",
+          "bold": true
+        },
+        {
+          "text": ", but about "
+        },
+        {
+          "text": "70% recur within 5 years",
+          "bold": true
+        },
+        {
+          "text": ", mostly in the liver remnant. "
+        },
+        {
+          "text": "Transplantation",
+          "bold": true
+        },
+        {
+          "text": " treats the tumour and the cirrhosis together. The "
+        },
+        {
+          "text": "Milan criteria",
+          "bold": true
+        },
+        {
+          "text": " (Mazzaferro, NEJM 1996) remain the benchmark: one tumour up to "
+        },
+        {
+          "text": "5 cm",
+          "bold": true
+        },
+        {
+          "text": ", or up to "
+        },
+        {
+          "text": "three tumours each up to 3 cm",
+          "bold": true
+        },
+        {
+          "text": ", with no macrovascular invasion or extrahepatic spread; 5-year survival is about 70%. AFP adds prognostic weight. Patients beyond Milan can be "
+        },
+        {
+          "text": "downstaged",
+          "bold": true
+        },
+        {
+          "text": " (the UCSF approach, Yao 2008) with TACE, ablation or radiation, and listed patients receive "
+        },
+        {
+          "text": "bridging",
+          "bold": true
+        },
+        {
+          "text": " treatment so they do not drop out while waiting. Outcomes after downstaging approach those of patients always within Milan (Tabrizian, JAMA Surg 2022)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-ablation",
+      "content": [
+        {
+          "text": "Ablation",
+          "bold": true
+        },
+        {
+          "text": " (radiofrequency or microwave) is curative for small tumours: first-line for a single tumour "
+        },
+        {
+          "text": "2 cm or less",
+          "bold": true
+        },
+        {
+          "text": ", and acceptable up to about "
+        },
+        {
+          "text": "3 cm",
+          "bold": true
+        },
+        {
+          "text": " when resection is not possible. It struggles when the tumour is over 3 to 4 cm, next to a large vessel (the "
+        },
+        {
+          "text": "heat-sink effect",
+          "bold": true,
+          "concept": "ro-heat-sink-effect"
+        },
+        {
+          "text": "), under the diaphragm, at the hilum, or touching the gallbladder or bowel. These are exactly the places where "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " works, because dose does not depend on heat conduction. No large randomised trial has compared SBRT with RFA; pooled data show equal or better local control with SBRT and mixed survival results, largely because SBRT patients had larger, harder tumours. ASTRO 2022 recommends EBRT as an option for patients with 1 to 3 tumours who are not candidates for curative surgery or ablation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-systemic",
+      "content": [
+        {
+          "text": "Systemic therapy",
+          "bold": true
+        },
+        {
+          "text": " defines BCLC C, and radiation trials are read against it. Sorafenib (SHARP, 2008: median OS 10.7 vs 7.9 months against placebo) was the only drug for a decade; lenvatinib was non-inferior (REFLECT: 13.6 vs 12.3 months). "
+        },
+        {
+          "text": "Atezolizumab plus ",
+          "bold": true
+        },
+        {
+          "text": "bevacizumab",
+          "bold": true,
+          "concept": "ro-bevacizumab"
+        },
+        {
+          "text": " then beat sorafenib (IMbrave150: 12-month OS about 67% vs 55%; PFS 6.8 vs 4.3 months), and "
+        },
+        {
+          "text": "durvalumab plus tremelimumab (STRIDE)",
+          "bold": true
+        },
+        {
+          "text": " did so in HIMALAYA (median OS about 16.4 vs 13.8 months). Bevacizumab needs varices treated first because of bleeding risk. Second-line options include regorafenib, cabozantinib and ramucirumab (AFP 400 ng/mL or more). Details are in the medicine note \"Hepatocellular carcinoma: BCLC staging and treatment\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-h1-trap-cp",
+      "title": "Where people go wrong: \"Child-Pugh B means no liver radiation\"",
+      "content": [
+        {
+          "text": "Child-Pugh "
+        },
+        {
+          "text": "B7",
+          "bold": true
+        },
+        {
+          "text": " patients can receive SBRT with lower doses and stricter liver limits, and should be counselled about a higher chance of decline. B8 to B9 need very careful selection (small target, large spared liver). "
+        },
+        {
+          "text": "Child-Pugh C",
+          "bold": true
+        },
+        {
+          "text": " is usually excluded unless only a tiny volume is treated or the patient is listed for transplant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-bclc",
+      "questionId": "q-h1-bclc"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-milan",
+      "questionId": "q-h1-milan"
+    },
+    {
+      "type": "heading",
+      "id": "h-h1-tace",
+      "level": 1,
+      "text": "TACE, and TACE combined with or compared with radiation",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-h1-tace",
+      "content": [
+        {
+          "text": "HCC takes most of its blood from the "
+        },
+        {
+          "text": "hepatic artery",
+          "bold": true
+        },
+        {
+          "text": ", while normal liver is fed mostly by the "
+        },
+        {
+          "text": "portal vein",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "TACE",
+          "bold": true
+        },
+        {
+          "text": " exploits this: a selective catheter delivers chemotherapy (usually doxorubicin mixed with "
+        },
+        {
+          "text": "lipiodol",
+          "bold": true
+        },
+        {
+          "text": ") and then embolic particles into the feeding arteries. Two randomised trials published in 2002 (Llovet; Lo) and a meta-analysis showed a survival gain over supportive care in intermediate-stage disease, and TACE became the BCLC B standard. "
+        },
+        {
+          "text": "Drug-eluting bead TACE",
+          "bold": true
+        },
+        {
+          "text": " gives steadier drug release and fewer systemic effects but did not improve response in the PRECISION V trial. Common problems are "
+        },
+        {
+          "text": "post-embolisation syndrome",
+          "bold": true
+        },
+        {
+          "text": " (fever, pain, nausea, transaminase rise), and TACE is avoided in decompensated cirrhosis and used with caution when the main portal vein is blocked."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-tace-limit",
+      "content": [
+        {
+          "text": "TACE alone "
+        },
+        {
+          "text": "rarely kills every cell",
+          "bold": true
+        },
+        {
+          "text": " in tumours over about 3 cm: the rim, often fed by portal or collateral flow, survives, and repeated sessions erode liver function. This is the rationale for adding radiation. A meta-analysis of 25 trials (Huo and Eslick, JAMA Oncol 2015; about 2,600 patients, mostly Chinese) found that "
+        },
+        {
+          "text": "TACE plus RT",
+          "bold": true
+        },
+        {
+          "text": " improved survival and complete response compared with TACE alone, at the price of more gastroduodenal ulcers and rises in bilirubin and transaminases. Lipiodol retained in the tumour is a useful "
+        },
+        {
+          "text": "contouring and matching landmark",
+          "bold": true
+        },
+        {
+          "text": ", but its outline is not the whole tumour: always contour on arterial and portal phase CT or MRI."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h1-tace-vs-rt",
+      "caption": "TACE and SBRT compared (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "TACE",
+        "SBRT"
+      ],
+      "rows": [
+        {
+          "id": "r-h1-tace-vs-rt-1",
+          "cells": [
+            [
+              {
+                "text": "How it works"
+              }
+            ],
+            [
+              {
+                "text": "Ischaemia plus intra-arterial chemotherapy"
+              }
+            ],
+            [
+              {
+                "text": "DNA damage from an ablative dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-tace-vs-rt-2",
+          "cells": [
+            [
+              {
+                "text": "Best target"
+              }
+            ],
+            [
+              {
+                "text": "Several nodules, intermediate stage"
+              }
+            ],
+            [
+              {
+                "text": "One to three discrete tumours up to about 5 to 6 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-tace-vs-rt-3",
+          "cells": [
+            [
+              {
+                "text": "Large or poorly vascular tumour"
+              }
+            ],
+            [
+              {
+                "text": "Incomplete necrosis is common"
+              }
+            ],
+            [
+              {
+                "text": "Not limited by blood supply"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-tace-vs-rt-4",
+          "cells": [
+            [
+              {
+                "text": "Tumour in the portal vein"
+              }
+            ],
+            [
+              {
+                "text": "Relative contraindication"
+              }
+            ],
+            [
+              {
+                "text": "Can treat the thrombus directly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-tace-vs-rt-5",
+          "cells": [
+            [
+              {
+                "text": "Sessions"
+              }
+            ],
+            [
+              {
+                "text": "Repeated on demand"
+              }
+            ],
+            [
+              {
+                "text": "Usually 3 to 5 fractions; retreatment limited by liver dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-tace-vs-rt-6",
+          "cells": [
+            [
+              {
+                "text": "Main harm"
+              }
+            ],
+            [
+              {
+                "text": "Post-embolisation syndrome, liver decompensation"
+              }
+            ],
+            [
+              {
+                "text": "Liver decline (Child-Pugh), GI ulcer near bowel"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-tace-rcts",
+      "content": [
+        {
+          "text": "Head-to-head evidence is small. In a US randomised trial of "
+        },
+        {
+          "text": "proton therapy versus TACE",
+          "bold": true
+        },
+        {
+          "text": " (Bush, IJROBP 2016; 69 patients within transplant criteria), protons gave a trend to better local control and progression-free survival, fewer days in hospital and more complete pathological responses in explanted livers, with no difference in overall survival. An Italian single-centre phase 3 trial of "
+        },
+        {
+          "text": "SBRT versus repeat TACE",
+          "bold": true
+        },
+        {
+          "text": " after incomplete response to TACE (Comito, Curr Oncol 2022) closed early with only 40 patients; local control was clearly better with SBRT (median not reached vs 8 months) and overall survival did not differ. A Michigan retrospective comparison of 209 patients, weighted by propensity score (Sapir, IJROBP 2018), reported 2-year local control of about "
+        },
+        {
+          "text": "91% with SBRT versus 23% with TACE",
+          "bold": true
+        },
+        {
+          "text": " for 1 to 2 tumours, with no survival difference. The consistent message: "
+        },
+        {
+          "text": "radiation controls the treated tumour better; survival is driven by the rest of the liver.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-h1-tace-pearl",
+      "content": [
+        {
+          "text": "After TACE, wait for the post-embolisation reaction to settle (usually 2 to 4 weeks) before SBRT,",
+          "bold": true
+        },
+        {
+          "text": " and re-check the Child-Pugh score: the liver you assessed before TACE may not be the liver you treat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-tacert",
+      "questionId": "q-h1-tacert"
+    },
+    {
+      "type": "heading",
+      "id": "h-h1-sirt",
+      "level": 1,
+      "text": "Radioembolisation (SIRT/TARE): SARAH, SIRveNIB and personalised dosimetry",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-h1-y90",
+      "content": [
+        {
+          "text": "Radioembolisation",
+          "bold": true,
+          "concept": "ro-radioembolisation"
+        },
+        {
+          "text": " delivers yttrium-90 on microspheres (glass or resin, about 20 to 60 µm) into the hepatic artery, where they lodge in the tumour's capillary bed. Y-90 is a "
+        },
+        {
+          "text": "pure beta emitter",
+          "bold": true
+        },
+        {
+          "text": " with a "
+        },
+        {
+          "text": "64-hour half-life",
+          "bold": true
+        },
+        {
+          "text": ", a mean tissue range of about "
+        },
+        {
+          "text": "2.5 mm",
+          "bold": true
+        },
+        {
+          "text": " (maximum about 11 mm) and no meaningful embolic effect with glass spheres, so there is little post-embolisation syndrome and it can be used with "
+        },
+        {
+          "text": "portal vein thrombus",
+          "bold": true
+        },
+        {
+          "text": ". Work-up is a mapping angiogram with "
+        },
+        {
+          "text": "technetium-99m MAA",
+          "bold": true
+        },
+        {
+          "text": ": the interventional radiologist coils vessels that would carry spheres to the stomach or duodenum, and the scan gives the "
+        },
+        {
+          "text": "lung shunt fraction",
+          "bold": true,
+          "concept": "ro-lung-shunt-fraction"
+        },
+        {
+          "text": ". Lung dose is kept under about "
+        },
+        {
+          "text": "30 Gy per treatment and 50 Gy cumulative",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-sirt-dose",
+      "content": [
+        {
+          "text": "Dose is calculated, not prescribed by habit. The simple body-surface method for resin spheres is being replaced by the "
+        },
+        {
+          "text": "partition model",
+          "bold": true
+        },
+        {
+          "text": " (separate tumour, normal liver and lung compartments) and "
+        },
+        {
+          "text": "voxel dosimetry",
+          "bold": true
+        },
+        {
+          "text": " on SPECT-CT. Treating a single segment to a very high dose is called "
+        },
+        {
+          "text": "radiation segmentectomy",
+          "bold": true
+        },
+        {
+          "text": "; treating a whole lobe can shrink it and make the other lobe grow (\"radiation lobectomy\") before surgery. The late liver toxicity specific to this treatment is "
+        },
+        {
+          "text": "radioembolisation-induced liver disease (REILD)",
+          "bold": true
+        },
+        {
+          "text": ": jaundice and ascites 4 to 8 weeks later, commoner after whole-liver or bilobar treatment. Other harms are gastric or duodenal ulcer from stray spheres, cholecystitis, and "
+        },
+        {
+          "text": "radiation pneumonitis",
+          "concept": "ro-radiation-pneumonitis"
+        },
+        {
+          "text": " if the lung shunt was underestimated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-h1-sirt-trials",
+      "caption": "Radioembolisation trials (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who and what",
+        "Result",
+        "Lesson"
+      ],
+      "rows": [
+        {
+          "id": "r-h1-sirt-trials-1",
+          "cells": [
+            [
+              {
+                "text": "SARAH (Vilgrain, Lancet Oncol 2017)"
+              }
+            ],
+            [
+              {
+                "text": "459 French patients, locally advanced HCC or failed TACE; resin SIRT vs sorafenib"
+              }
+            ],
+            [
+              {
+                "text": "Median OS about 8.0 vs 9.9 months, not significant; fewer grade 3+ events with SIRT"
+              }
+            ],
+            [
+              {
+                "text": "Not better than sorafenib in advanced disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-sirt-trials-2",
+          "cells": [
+            [
+              {
+                "text": "SIRveNIB (Chow, J Clin Oncol 2018)"
+              }
+            ],
+            [
+              {
+                "text": "360 Asia-Pacific patients, BCLC B to C; resin SIRT vs sorafenib"
+              }
+            ],
+            [
+              {
+                "text": "Median OS about 8.8 vs 10.0 months, not significant; fewer serious events"
+              }
+            ],
+            [
+              {
+                "text": "Same message in Asia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-sirt-trials-3",
+          "cells": [
+            [
+              {
+                "text": "SORAMIC (Ricke, J Hepatol 2019)"
+              }
+            ],
+            [
+              {
+                "text": "SIRT plus sorafenib vs sorafenib"
+              }
+            ],
+            [
+              {
+                "text": "No survival gain"
+              }
+            ],
+            [
+              {
+                "text": "Combination did not help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-sirt-trials-4",
+          "cells": [
+            [
+              {
+                "text": "DOSISPHERE-01 (Garin, Lancet Gastroenterol Hepatol 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Glass spheres: personalised (tumour 205 Gy or more) vs standard dosimetry"
+              }
+            ],
+            [
+              {
+                "text": "Response about 71% vs 36%; median OS about 26.6 vs 10.7 months"
+              }
+            ],
+            [
+              {
+                "text": "Dose to tumour matters"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-sirt-trials-5",
+          "cells": [
+            [
+              {
+                "text": "LEGACY (Salem, Hepatology 2021)"
+              }
+            ],
+            [
+              {
+                "text": "Single HCC up to 8 cm, glass spheres, single arm"
+              }
+            ],
+            [
+              {
+                "text": "Objective response about 88%; 3-year OS about 87%"
+              }
+            ],
+            [
+              {
+                "text": "Curative-intent option for solitary tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1-sirt-trials-6",
+          "cells": [
+            [
+              {
+                "text": "TRACE (Dhondt, Radiology 2022)"
+              }
+            ],
+            [
+              {
+                "text": "Intermediate HCC, glass TARE vs DEB-TACE"
+              }
+            ],
+            [
+              {
+                "text": "Longer time to progression (about 17 vs 10 months) and OS"
+              }
+            ],
+            [
+              {
+                "text": "Challenges TACE in BCLC B"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-h1-sirt-trap",
+      "title": "Where people go wrong: \"SARAH and SIRveNIB proved radioembolisation does not work\"",
+      "content": [
+        {
+          "text": "Both trials compared SIRT with "
+        },
+        {
+          "text": "sorafenib",
+          "bold": true
+        },
+        {
+          "text": " in mostly "
+        },
+        {
+          "text": "advanced",
+          "bold": true
+        },
+        {
+          "text": " disease, used "
+        },
+        {
+          "text": "standard (not personalised) dosimetry",
+          "bold": true
+        },
+        {
+          "text": ", and roughly 20 to 30% of patients randomised to SIRT never received it. They show SIRT is not a substitute for systemic therapy in BCLC C. In early and intermediate disease with personalised dosimetry (LEGACY, DOSISPHERE-01, TRACE) the picture is far more favourable, and BCLC 2022 lists radioembolisation for selected early-stage patients."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-sarah",
+      "questionId": "q-h1-sarah"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-lsf",
+      "questionId": "q-h1-lsf"
+    },
+    {
+      "type": "heading",
+      "id": "h-h1-pvtt",
+      "level": 1,
+      "text": "Portal vein tumour thrombus: START, surgery and systemic therapy",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-h1-pvtt",
+      "content": [
+        {
+          "text": "Portal vein tumour thrombus (PVTT)",
+          "bold": true
+        },
+        {
+          "text": " is present at diagnosis in roughly "
+        },
+        {
+          "text": "10 to 40%",
+          "bold": true
+        },
+        {
+          "text": " of HCC, more often in hepatitis B regions, and makes the disease BCLC C. Untreated, median survival is only a few months: the thrombus raises portal pressure (varices, ascites), cuts portal flow to the liver, and seeds the liver. The Japanese "
+        },
+        {
+          "text": "Vp classification",
+          "bold": true
+        },
+        {
+          "text": " grades it: "
+        },
+        {
+          "text": "Vp1",
+          "bold": true
+        },
+        {
+          "text": " beyond the second-order branches, "
+        },
+        {
+          "text": "Vp2",
+          "bold": true
+        },
+        {
+          "text": " in a second-order branch, "
+        },
+        {
+          "text": "Vp3",
+          "bold": true
+        },
+        {
+          "text": " in a first-order (right or left) branch, "
+        },
+        {
+          "text": "Vp4",
+          "bold": true
+        },
+        {
+          "text": " in the main trunk or the opposite branch. Chinese centres use Cheng's types I to IV in a similar way. Tumour thrombus enhances in the arterial phase and expands the vein; bland thrombus does neither."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-start",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "START",
+          "bold": true
+        },
+        {
+          "text": " trial from Asan Medical Centre (Yoon, JAMA Oncol 2018) is the key randomised evidence. Ninety Child-Pugh A patients with HCC invading the portal vein were randomised to "
+        },
+        {
+          "text": "TACE followed by RT",
+          "bold": true
+        },
+        {
+          "text": " (45 Gy at 2.5 to 3 Gy per fraction to the thrombus and adjacent tumour, starting within about 3 weeks) or to "
+        },
+        {
+          "text": "sorafenib",
+          "bold": true
+        },
+        {
+          "text": ". TACE-RT improved "
+        },
+        {
+          "text": "12-week progression-free survival (about 87% vs 34%)",
+          "bold": true
+        },
+        {
+          "text": ", response (33% vs 2%), time to progression (about 31 vs 12 weeks) and "
+        },
+        {
+          "text": "overall survival (about 55 vs 43 weeks)",
+          "bold": true
+        },
+        {
+          "text": ", without more serious adverse events, and 5 patients became resectable. The control arm, sorafenib, is no longer the standard first-line drug, so the trial has to be read against today's atezolizumab-bevacizumab."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-h1-pvtt-rt",
+      "content": [
+        {
+          "text": "Radiation for PVTT: the GTV is the thrombus plus the contiguous parenchymal tumour; the CTV adds a few millimetres along the vessel. Conventional or moderately hypofractionated courses (for example 45 to 50 Gy at 2.5 to 3 Gy) or SBRT (commonly 30 to 40 Gy in 5 fractions, liver permitting) are used. Recanalisation of the portal vein follows in a good share of patients and is linked to better survival. For resectable HCC whose thrombus reaches a first-order branch or the main trunk (Cheng type II to III), a Chinese multicentre randomised trial (Wei, J Clin Oncol 2019; 164 patients) gave "
+        },
+        {
+          "text": "18 Gy in 6 fractions",
+          "bold": true
+        },
+        {
+          "text": " before hepatectomy and improved 2-year survival ("
+        },
+        {
+          "text": "27.4% vs 9.4%",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "NRG/RTOG 1112",
+          "concept": "ro-rtog-1112"
+        },
+        {
+          "text": " also allowed macrovascular invasion, and its benefit (next note) included such patients."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-h1-pvtt-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b39b271e7799d1c2c913f9399126c3b35357c01e58983d762e98cb6923990ddc",
+        "width": 700,
+        "height": 817
+      },
+      "alt": "Six axial upper-abdomen images in three rows. Top left: fused PET-CT with a bright FDG-avid thrombus in the portal vein near the hilum (arrow) beside a left-lobe tumour. Top right: planning CT with contours around the thrombus and the left-lobe tumour and an outer line marking the planned dose. Middle row: PET-CT and contrast CT three months later, with the uptake gone and the thrombus smaller. Bottom row: the same views at one year, showing no active tumour.",
+      "caption": "HCC with portal vein tumour thrombus treated at an Indian liver institute: PET-CT before treatment (A), the radiotherapy plan with the thrombus contoured as GTV and the PTV inside the prescription line (B), and response at 3 months (C, D) and 1 year (E, F) after radiotherapy, systemic therapy and DEB-TACE. The series gave 12 to 31.5 Gy in 4 to 5 Gy fractions, choosing the fraction size by how much bowel lay next to the PTV.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Portal vein tumour thrombus in HCC: PET-CT, radiotherapy plan and response (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11909637/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: BJR Open 2025;7(1):tzaf002, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "algorithm",
+      "id": "b-h1-pvtt-alg",
+      "title": "HCC with portal vein tumour thrombus, Child-Pugh A (simplified; BCLC 2022, ASTRO 2022, START)",
+      "nodes": [
+        {
+          "id": "n-ps",
+          "text": "Performance status 0 to 1 and Child-Pugh A or B7?",
+          "branches": [
+            {
+              "label": "No (PS 2 or more, or Child-Pugh B8 or worse)",
+              "outcome": "Best supportive care; short palliative RT only for pain."
+            },
+            {
+              "label": "Yes",
+              "to": "n-resect"
+            }
+          ]
+        },
+        {
+          "id": "n-resect",
+          "text": "Resectable tumour with branch or limited main-trunk thrombus, at an experienced liver surgery centre?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Hepatectomy, with neoadjuvant RT as in Wei 2019 where that is local practice."
+            },
+            {
+              "label": "No",
+              "to": "n-sys"
+            }
+          ]
+        },
+        {
+          "id": "n-sys",
+          "text": "Fit for first-line atezolizumab-bevacizumab or durvalumab-tremelimumab?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Systemic therapy; consider RT (or TACE plus RT) to the thrombus if it threatens the main portal vein or the drug is unaffordable, ideally in a trial."
+            },
+            {
+              "label": "No or unaffordable",
+              "outcome": "TACE plus RT (START) or SBRT to the thrombus and tumour; lenvatinib or sorafenib if available."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-h1-india",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "hepatitis B",
+          "bold": true
+        },
+        {
+          "text": " is the leading cause of HCC, followed by alcohol and, increasingly, metabolic liver disease. The INASL Puri II consensus notes that most Indian patients are diagnosed late, often at BCLC C or D, and that "
+        },
+        {
+          "text": "portal vein invasion at presentation is common",
+          "bold": true
+        },
+        {
+          "text": ". The cost of atezolizumab-bevacizumab puts it out of reach of many patients, so "
+        },
+        {
+          "text": "TACE plus RT, lenvatinib and RT to the thrombus",
+          "bold": true
+        },
+        {
+          "text": " are used more often than in Western guidelines; an Institute of Liver and Biliary Sciences series (New Delhi) combined short-course RT to the thrombus with DEB-TACE and systemic therapy, and one patient was bridged to a living-donor transplant. Before any liver radiation, check "
+        },
+        {
+          "text": "HBsAg and HBV DNA",
+          "bold": true
+        },
+        {
+          "text": " and start "
+        },
+        {
+          "text": "tenofovir or entecavir",
+          "bold": true
+        },
+        {
+          "text": " in positive patients to prevent reactivation and a flare of hepatitis. SBRT capacity is growing but uneven: in a 2017 survey of 71 Indian radiation oncology professionals (Tata Memorial Centre authors), 29 delivered liver SBRT, and only about a third of respondents had formal SBRT training."
+        }
+      ],
+      "sources": [
+        "Kumar A et al. J Clin Exp Hepatol 2020;10:43 (INASL Puri II consensus on HCC)",
+        "Lewis S et al. Indian J Cancer 2021;58:532 (survey of liver and pancreatic SBRT practice in India)",
+        "Sahai P et al. BJR Open 2025;7:tzaf002 (RT in multimodality treatment of HCC with PVTT, ILBS New Delhi)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-start",
+      "questionId": "q-h1-start"
+    },
+    {
+      "type": "question",
+      "id": "b-q-h1-vp",
+      "questionId": "q-h1-vp"
+    },
+    {
+      "type": "summary",
+      "id": "b-h1-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "HCC sits in a cirrhotic liver: record Child-Pugh (A 5-6, B 7-9, C 10-15), ALBI and platelets before any plan."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "BCLC 2022 links stage to treatment; radiation enters at every stage as an alternative to ablation, after incomplete TACE, for portal vein thrombus and for palliation."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Milan: one tumour up to 5 cm or up to three up to 3 cm, no vascular invasion."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "TACE plus RT beats TACE alone for control and survival in meta-analysis; RT controls the target better than TACE in small randomised trials."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "SARAH and SIRveNIB: radioembolisation equals sorafenib for survival with less toxicity; personalised dosimetry (DOSISPHERE-01) and early-stage use (LEGACY) look better."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "START: TACE plus 45 Gy RT beat sorafenib for portal vein thrombus; interpret against today's immunotherapy."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "In India, HBV prophylaxis, late presentation and drug cost make TACE plus RT and RT to the thrombus common choices."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-h1-cp",
+      "stem": [
+        {
+          "text": "A man with HBV cirrhosis has bilirubin 2.5 mg/dL, albumin 3.0 g/dL, INR 1.5, mild ascites controlled with spironolactone and no encephalopathy. What is his Child-Pugh class and score?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A6"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "B7"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "B8"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "C10"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Counting only bilirubin and albumin as abnormal misses the ascites."
+            }
+          ],
+          "B": [
+            {
+              "text": "Easy to score the controlled ascites as none, but diuretic-controlled ascites still scores 2."
+            }
+          ],
+          "D": [
+            {
+              "text": "The INR is under 1.7, so it scores 1, not 2 or 3."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Bilirubin 2.5 = "
+          },
+          {
+            "text": "2",
+            "bold": true
+          },
+          {
+            "text": ", albumin 3.0 = "
+          },
+          {
+            "text": "2",
+            "bold": true
+          },
+          {
+            "text": ", INR 1.5 = "
+          },
+          {
+            "text": "1",
+            "bold": true
+          },
+          {
+            "text": ", mild ascites on diuretics = "
+          },
+          {
+            "text": "2",
+            "bold": true
+          },
+          {
+            "text": ", no encephalopathy = "
+          },
+          {
+            "text": "1",
+            "bold": true
+          },
+          {
+            "text": ". Total "
+          },
+          {
+            "text": "8: Child-Pugh B8",
+            "bold": true
+          },
+          {
+            "text": ", a liver in which SBRT is given only with great care, if at all."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "5-6 A, 7-9 B, 10-15 C."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too low."
+            }
+          ],
+          "B": [
+            {
+              "text": "One point short."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too high."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Pugh RN et al. Br J Surg 1973;60:646"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "liver-function"
+      ],
+      "teaches": [
+        "b-h1-cp",
+        "b-h1-cp-class"
+      ],
+      "concepts": [
+        "ro-child-pugh-score"
+      ]
+    },
+    {
+      "id": "q-h1-bclc",
+      "stem": [
+        {
+          "text": "A 2.8 cm single HCC lies directly under the right hemidiaphragm in segment VIII. The patient has Child-Pugh A5 cirrhosis with portal hypertension (platelets 80,000/µL, varices). Percutaneous ablation is judged unsafe because of the location. What is the most appropriate curative-intent local treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Right hepatectomy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "SBRT, for example 45 to 50 Gy in 3 to 5 fractions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Best supportive care"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Resection is curative for a single tumour, but clinically significant portal hypertension makes a major hepatectomy unsafe."
+            }
+          ],
+          "C": [
+            {
+              "text": "Systemic therapy is for advanced (BCLC C) disease; this is BCLC 0 to A."
+            }
+          ],
+          "D": [
+            {
+              "text": "Child-Pugh A with a small single tumour is a curable situation."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is early HCC in a patient unfit for resection, at a site where ablation is unsafe. "
+          },
+          {
+            "text": "SBRT",
+            "bold": true
+          },
+          {
+            "text": " delivers an ablative dose (BED10 near or above 100 Gy) irrespective of the diaphragm or heat sink, and is supported by ASTRO 2022 as an alternative when ablation is not feasible."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Where the needle cannot go, the beam can."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Portal hypertension rules it out."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong stage."
+            }
+          ],
+          "D": [
+            {
+              "text": "Undertreats."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Apisarnthanarax S et al. Pract Radiat Oncol 2022;12:28"
+          },
+          {
+            "source": "Reig M et al. J Hepatol 2022;76:681"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "BCLC",
+        "SBRT"
+      ],
+      "teaches": [
+        "b-h1-ablation",
+        "b-h1-bclc-table"
+      ]
+    },
+    {
+      "id": "q-h1-milan",
+      "stem": [
+        {
+          "text": "Which patient is within the Milan criteria for liver transplantation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Single 6 cm HCC, no vascular invasion"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Three nodules of 2.5, 2.8 and 3 cm, no vascular invasion"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Two nodules of 3 cm and 4 cm"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Single 3 cm HCC with segmental portal vein thrombus"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Single tumours are allowed, but only up to 5 cm."
+            }
+          ],
+          "C": [
+            {
+              "text": "Two nodules are allowed only if each is 3 cm or less."
+            }
+          ],
+          "D": [
+            {
+              "text": "Size fits, but macrovascular invasion excludes the patient."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Milan: "
+          },
+          {
+            "text": "one tumour up to 5 cm, or up to three tumours each up to 3 cm",
+            "bold": true
+          },
+          {
+            "text": ", with "
+          },
+          {
+            "text": "no macrovascular invasion and no extrahepatic spread",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Milan: 1 up to 5, or 3 up to 3."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Over 5 cm."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "4 cm nodule too large."
+            }
+          ],
+          "D": [
+            {
+              "text": "Vascular invasion."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mazzaferro V et al. N Engl J Med 1996;334:693"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transplant"
+      ],
+      "teaches": [
+        "b-h1-surgery"
+      ],
+      "concepts": [
+        "ro-milan-criteria"
+      ]
+    },
+    {
+      "id": "q-h1-tacert",
+      "stem": [
+        {
+          "text": "In the meta-analysis of 25 trials by Huo and Eslick (2015), what was the main harm of adding radiotherapy to TACE?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "More radiation pneumonitis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "More gastroduodenal ulcers and higher bilirubin and transaminases"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "More post-embolisation fever"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "More portal vein thrombosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The dome is near the lung, but pneumonitis was not the leading harm reported."
+            }
+          ],
+          "C": [
+            {
+              "text": "Post-embolisation syndrome comes from TACE itself, present in both arms."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation is used to treat portal vein thrombus; it was not reported to cause it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Adding RT to TACE improved survival and complete response, but "
+          },
+          {
+            "text": "gastroduodenal ulceration",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "liver enzyme and bilirubin rises",
+            "bold": true
+          },
+          {
+            "text": " were more frequent. Both follow from bowel next to the target and from the liver dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "TACE plus RT: better control, watch the bowel and the liver."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the main harm."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Seen in both arms."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not reported."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Huo YR, Eslick GD. JAMA Oncol 2015;1:756"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TACE"
+      ],
+      "teaches": [
+        "b-h1-tace-limit"
+      ]
+    },
+    {
+      "id": "q-h1-sarah",
+      "stem": [
+        {
+          "text": "What did the SARAH and SIRveNIB trials show?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radioembolisation improved overall survival compared with sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radioembolisation did not improve overall survival compared with sorafenib but was better tolerated"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radioembolisation plus sorafenib improved survival"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radioembolisation was more toxic than sorafenib"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Response rates were higher with SIRT, which is easy to confuse with survival."
+            }
+          ],
+          "C": [
+            {
+              "text": "That was the SORAMIC question, and it was negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Grade 3 or worse adverse events were fewer with SIRT."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Both trials compared resin-sphere SIRT with sorafenib in locally advanced or intermediate-to-advanced HCC: "
+          },
+          {
+            "text": "no overall survival difference",
+            "bold": true
+          },
+          {
+            "text": ", but "
+          },
+          {
+            "text": "fewer serious adverse events",
+            "bold": true
+          },
+          {
+            "text": " and better quality of life with SIRT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "SARAH and SIRveNIB: same survival, kinder treatment."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No OS gain."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "SORAMIC, negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Less toxic."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Vilgrain V et al. Lancet Oncol 2017;18:1624"
+          },
+          {
+            "source": "Chow PKH et al. J Clin Oncol 2018;36:1913"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SIRT"
+      ],
+      "teaches": [
+        "b-h1-sirt-trials"
+      ],
+      "concepts": [
+        "ro-sarah-sirvenib"
+      ]
+    },
+    {
+      "id": "q-h1-lsf",
+      "stem": [
+        {
+          "text": "A Tc-99m MAA scan before radioembolisation shows a high lung shunt fraction. What is the main concern?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiation pneumonitis from spheres lodging in the lung"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Gastric ulceration"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radioembolisation-induced liver disease"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Bone marrow suppression"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Gastric ulcer is a real risk, but it comes from spheres reaching gastric arteries, which the MAA angiogram finds separately."
+            }
+          ],
+          "C": [
+            {
+              "text": "REILD depends on the liver dose, not the lung shunt."
+            }
+          ],
+          "D": [
+            {
+              "text": "Y-90 is a short-range beta emitter fixed in capillaries; marrow toxicity is not the issue."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Spheres that pass through tumour arteriovenous shunts lodge in the lung. A high "
+          },
+          {
+            "text": "lung shunt fraction",
+            "bold": true
+          },
+          {
+            "text": " raises the lung dose, and "
+          },
+          {
+            "text": "radiation pneumonitis",
+            "bold": true
+          },
+          {
+            "text": " follows if the lung receives more than about 30 Gy in one treatment or 50 Gy cumulatively. The activity is reduced or the treatment abandoned."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MAA: find the shunts before the spheres do."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Different pathway."
+            }
+          ],
+          "C": [
+            {
+              "text": "Liver, not lung."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the issue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Salem R et al. Gastroenterology 2016;151:1155 (Y-90 review)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SIRT",
+        "physics"
+      ],
+      "teaches": [
+        "b-h1-y90"
+      ]
+    },
+    {
+      "id": "q-h1-start",
+      "stem": [
+        {
+          "text": "In the START trial (Yoon, JAMA Oncol 2018), what was compared in HCC with portal vein invasion?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SBRT vs sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "TACE plus external beam RT vs sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radioembolisation vs sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "TACE plus RT vs TACE alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "SBRT plus sorafenib vs sorafenib is RTOG 1112."
+            }
+          ],
+          "C": [
+            {
+              "text": "Radioembolisation vs sorafenib was SARAH and SIRveNIB, both negative for survival."
+            }
+          ],
+          "D": [
+            {
+              "text": "TACE plus RT vs TACE alone is the question of the meta-analyses, not START."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "START randomised 90 Child-Pugh A patients with portal vein invasion to "
+          },
+          {
+            "text": "TACE plus 45 Gy RT",
+            "bold": true
+          },
+          {
+            "text": " or "
+          },
+          {
+            "text": "sorafenib",
+            "bold": true
+          },
+          {
+            "text": ". TACE-RT improved 12-week PFS (about 87% vs 34%), response, time to progression and overall survival (about 55 vs 43 weeks)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "START: TACE and RT beat sorafenib for PVTT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is RTOG 1112."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is SARAH/SIRveNIB."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not START."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Yoon SM et al. JAMA Oncol 2018;4:661"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PVTT",
+        "evidence"
+      ],
+      "teaches": [
+        "b-h1-start"
+      ]
+    },
+    {
+      "id": "q-h1-vp",
+      "stem": [
+        {
+          "text": "On a contrast CT the tumour thrombus extends into the right portal vein but not the main trunk. What is its Vp grade?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Vp1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Vp2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Vp3"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Vp4"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Vp1 is beyond the second-order branches, the most peripheral grade."
+            }
+          ],
+          "B": [
+            {
+              "text": "Vp2 is a second-order (sectoral) branch, one step more peripheral."
+            }
+          ],
+          "D": [
+            {
+              "text": "Vp4 needs the main trunk or the contralateral branch."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The right and left portal veins are "
+          },
+          {
+            "text": "first-order branches",
+            "bold": true
+          },
+          {
+            "text": ": thrombus there is "
+          },
+          {
+            "text": "Vp3",
+            "bold": true
+          },
+          {
+            "text": ". Vp4 is the main trunk or the opposite branch."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Vp counts up toward the trunk: 1 peripheral, 4 main trunk."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too peripheral."
+            }
+          ],
+          "B": [
+            {
+              "text": "One step short."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Main trunk not involved."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Japan Society of Hepatology; Kudo M et al. Liver Cancer 2021 (JSH guideline)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PVTT",
+        "staging"
+      ],
+      "teaches": [
+        "b-h1-pvtt"
+      ],
+      "concepts": [
+        "ro-portal-vein-tumour-thrombus"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-h1-cp",
+      "front": [
+        {
+          "text": "Child-Pugh classes by score?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A 5 to 6; B 7 to 9; C 10 to 15 (bilirubin, albumin, INR, ascites, encephalopathy)."
+        }
+      ],
+      "sourceBlockId": "b-h1-cp-class",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-albi",
+      "front": [
+        {
+          "text": "What does the ALBI grade add to Child-Pugh?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Objective (albumin and bilirubin only); splits Child-Pugh A; grade 2 to 3 predicts liver toxicity after SBRT."
+        }
+      ],
+      "sourceBlockId": "b-h1-albi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-couinaud",
+      "front": [
+        {
+          "text": "Which hepatic vein separates the right and left liver?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The middle hepatic vein (Cantlie's line, gallbladder fossa to IVC)."
+        }
+      ],
+      "sourceBlockId": "b-h1-couinaud",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-milan",
+      "front": [
+        {
+          "text": "Milan criteria?"
+        }
+      ],
+      "back": [
+        {
+          "text": "One tumour up to 5 cm, or up to 3 tumours each up to 3 cm; no macrovascular invasion, no extrahepatic spread."
+        }
+      ],
+      "sourceBlockId": "b-h1-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-bclcc",
+      "front": [
+        {
+          "text": "What makes HCC BCLC C?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Portal (macrovascular) invasion or extrahepatic spread, or performance status 1 to 2, with preserved liver function."
+        }
+      ],
+      "sourceBlockId": "b-h1-bclc-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-rfa",
+      "front": [
+        {
+          "text": "Where does RFA fail and SBRT help?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumours over 3 cm, near large vessels (heat sink), under the diaphragm, at the hilum, or touching gallbladder or bowel."
+        }
+      ],
+      "sourceBlockId": "b-h1-ablation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-imbrave",
+      "front": [
+        {
+          "text": "IMbrave150 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Atezolizumab-bevacizumab vs sorafenib: 12-month OS about 67% vs 55%; PFS 6.8 vs 4.3 months; now first-line for BCLC C."
+        }
+      ],
+      "sourceBlockId": "b-h1-systemic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-resect",
+      "front": [
+        {
+          "text": "Main contraindications to resecting HCC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Poor liver function and clinically significant portal hypertension (platelets under 100,000 with splenomegaly or varices; HVPG 10 mmHg or more)."
+        }
+      ],
+      "sourceBlockId": "b-h1-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-tace-basis",
+      "front": [
+        {
+          "text": "Why does TACE spare normal liver?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HCC is fed mainly by the hepatic artery; normal liver mainly by the portal vein."
+        }
+      ],
+      "sourceBlockId": "b-h1-tace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-tace-rt",
+      "front": [
+        {
+          "text": "Huo and Eslick 2015 meta-analysis: TACE plus RT vs TACE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Better survival and complete response; more gastroduodenal ulcers and liver enzyme/bilirubin rises."
+        }
+      ],
+      "sourceBlockId": "b-h1-tace-limit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-bush",
+      "front": [
+        {
+          "text": "Bush 2016 protons vs TACE (69 patients): result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Trend to better local control and PFS, fewer hospital days, more pCR at transplant; no overall survival difference."
+        }
+      ],
+      "sourceBlockId": "b-h1-tace-rcts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-y90",
+      "front": [
+        {
+          "text": "Y-90 physical properties?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pure beta; half-life about 64 hours (2.7 days); mean tissue range about 2.5 mm, maximum about 11 mm."
+        }
+      ],
+      "sourceBlockId": "b-h1-y90",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-lung",
+      "front": [
+        {
+          "text": "Lung dose limits for radioembolisation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30 Gy per treatment and 50 Gy cumulative (from the MAA lung shunt fraction)."
+        }
+      ],
+      "sourceBlockId": "b-h1-y90",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-sarah",
+      "front": [
+        {
+          "text": "SARAH and SIRveNIB: result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SIRT vs sorafenib: no OS difference; fewer grade 3+ adverse events with SIRT."
+        }
+      ],
+      "sourceBlockId": "b-h1-sirt-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-dosisphere",
+      "front": [
+        {
+          "text": "DOSISPHERE-01 lesson?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Personalised dosimetry (tumour dose 205 Gy or more, glass) doubled response and lengthened survival vs standard dosimetry."
+        }
+      ],
+      "sourceBlockId": "b-h1-sirt-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-reild",
+      "front": [
+        {
+          "text": "What is REILD?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Radioembolisation-induced liver disease: jaundice and ascites 4 to 8 weeks after (often bilobar) Y-90."
+        }
+      ],
+      "sourceBlockId": "b-h1-sirt-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-vp",
+      "front": [
+        {
+          "text": "Vp classification of portal vein tumour thrombus?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Vp1 beyond 2nd-order branches; Vp2 2nd-order branch; Vp3 1st-order (right or left) branch; Vp4 main trunk or contralateral branch."
+        }
+      ],
+      "sourceBlockId": "b-h1-pvtt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-start",
+      "front": [
+        {
+          "text": "START trial (Yoon 2018): design and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "90 Child-Pugh A patients with PVTT; TACE plus 45 Gy RT vs sorafenib; better PFS, response and OS (about 55 vs 43 weeks)."
+        }
+      ],
+      "sourceBlockId": "b-h1-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-wei",
+      "front": [
+        {
+          "text": "Wei 2019 (JCO): neoadjuvant RT for PVTT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "18 Gy in 6 fractions before hepatectomy, thrombus in a first-order branch or main trunk (Cheng II to III), 164 patients: 2-year OS 27.4% vs 9.4%."
+        }
+      ],
+      "sourceBlockId": "b-h1-pvtt-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-h1-hbv",
+      "front": [
+        {
+          "text": "What must be checked before liver RT in HBV-positive patients?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HBV DNA; give tenofovir or entecavir prophylaxis to prevent reactivation."
+        }
+      ],
+      "sourceBlockId": "b-h1-india",
+      "kind": "manual"
+    }
+  ]
+}

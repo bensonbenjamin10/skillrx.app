@@ -52,6 +52,38 @@
     "q-mdt-hrp2-persist",
     "q-mdt-ne-act"
   ],
+  "concepts": [
+    {
+      "slug": "artemisinin-combination-therapy",
+      "name": "Artemisinin-based combination therapy (ACT)",
+      "definition": [
+        {
+          "text": "Three-day treatment for falciparum malaria: a fast, short-acting artemisinin plus a long-acting partner drug that kills the parasites left behind. Finish all 3 days even if fever settles on day 1."
+        }
+      ],
+      "block": "b-mdt-act"
+    },
+    {
+      "slug": "malaria-radical-cure",
+      "name": "Radical cure of vivax malaria",
+      "definition": [
+        {
+          "text": "Killing the liver hypnozoites that cause vivax relapse. Only primaquine and tafenoquine do it; India uses primaquine 0.25 mg/kg daily for 14 days. Test for G6PD deficiency first; not in pregnancy."
+        }
+      ],
+      "block": "b-mdt-radical"
+    },
+    {
+      "slug": "malaria-rapid-test",
+      "name": "Malaria rapid diagnostic test (RDT)",
+      "definition": [
+        {
+          "text": "Finger-prick antigen strip read in 15 to 20 minutes. HRP2 detects only falciparum and stays positive for 2 to 5 weeks after cure, so it is no test of cure; pLDH clears within days."
+        }
+      ],
+      "block": "b-mdt-rdt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -72,7 +104,14 @@
           "bold": true
         },
         {
-          "text": ". WHO calls this test, treat, track. Treating on clinical suspicion alone over-treats other fevers, hides dengue, typhoid and scrub typhus, and spends the drugs that resistance depends on. A negative test does not end the search if the fever goes on: repeat it."
+          "text": ". WHO calls this test, treat, track. Treating on clinical suspicion alone over-treats other fevers, hides dengue, typhoid and "
+        },
+        {
+          "text": "scrub typhus",
+          "concept": "scrub-typhus"
+        },
+        {
+          "text": ", and spends the drugs that resistance depends on. A negative test does not end the search if the fever goes on: repeat it."
         }
       ]
     },
@@ -301,7 +340,14 @@
           "bold": true
         },
         {
-          "text": " (histidine-rich protein 2) is made only by P. falciparum; it is the most sensitive target, but it "
+          "text": " (histidine-rich protein 2) is made only by "
+        },
+        {
+          "text": "P. falciparum",
+          "concept": "falciparum-malaria"
+        },
+        {
+          "text": "; it is the most sensitive target, but it "
         },
         {
           "text": "stays in the blood for 2 to 5 weeks after cure",
@@ -380,7 +426,14 @@
           "bold": true
         },
         {
-          "text": " (HRP2 for falciparum and pLDH for vivax), starts treatment the same day on a positive result; when the RDT is negative but malaria is still suspected, a blood film goes to the laboratory. Every confirmed case is reported to the programme. Microscopy remains the standard at PHCs and above. Testing every fever and treating only confirmed malaria is the base of India's elimination plan (National Framework for Malaria Elimination 2016 to 2030)."
+          "text": " (HRP2 for falciparum and pLDH for "
+        },
+        {
+          "text": "vivax",
+          "concept": "vivax-hypnozoite-relapse"
+        },
+        {
+          "text": "), starts treatment the same day on a positive result; when the RDT is negative but malaria is still suspected, a blood film goes to the laboratory. Every confirmed case is reported to the programme. Microscopy remains the standard at PHCs and above. Testing every fever and treating only confirmed malaria is the base of India's elimination plan (National Framework for Malaria Elimination 2016 to 2030)."
         }
       ],
       "sources": [
@@ -403,11 +456,23 @@
           "text": "Uncomplicated malaria means a positive test with "
         },
         {
-          "text": "none of the features of severe malaria",
+          "text": "none of the features of ",
           "bold": true
         },
         {
-          "text": ": the patient can swallow and keep tablets down, is fully conscious, is not in shock, is not breathless or bleeding, and has no jaundice, low urine output or very high parasitaemia. If any severe feature is present, oral treatment is not enough: give injectable artesunate and treat as severe malaria (topic 2). Vomiting everything is itself a reason to give parenteral treatment."
+          "text": "severe malaria",
+          "bold": true,
+          "concept": "severe-malaria"
+        },
+        {
+          "text": ": the patient can swallow and keep tablets down, is fully conscious, is not in shock, is not breathless or bleeding, and has no jaundice, low urine output or very high parasitaemia. If any severe feature is present, oral treatment is not enough: give "
+        },
+        {
+          "text": "injectable artesunate",
+          "concept": "artesunate"
+        },
+        {
+          "text": " and treat as severe malaria (topic 2). Vomiting everything is itself a reason to give parenteral treatment."
         }
       ]
     },
@@ -627,7 +692,14 @@
           "bold": true
         },
         {
-          "text": ", so a mosquito that bites the patient in the next days does not pick up the infection. WHO's single low dose (0.25 mg/kg) is safe enough to give without a G6PD test. It is a tool for elimination, not for cure."
+          "text": ", so a mosquito that bites the patient in the next days does not pick up the infection. WHO's single low dose (0.25 mg/kg) is safe enough to give without a "
+        },
+        {
+          "text": "G6PD",
+          "concept": "g6pd-deficiency"
+        },
+        {
+          "text": " test. It is a tool for elimination, not for cure."
         }
       ]
     },
@@ -995,7 +1067,14 @@
       "id": "b-mdt-pregnancy",
       "content": [
         {
-          "text": "Malaria in pregnancy is more severe for the mother (more hypoglycaemia, severe anaemia, pulmonary oedema) and harms the baby (low birthweight, preterm birth, miscarriage, stillbirth), because falciparum sequesters in the placenta. Treat every confirmed case promptly. "
+          "text": "Malaria in pregnancy is more severe for the mother (more "
+        },
+        {
+          "text": "hypoglycaemia",
+          "concept": "hypoglycaemia"
+        },
+        {
+          "text": ", severe anaemia, pulmonary oedema) and harms the baby (low birthweight, preterm birth, miscarriage, stillbirth), because falciparum sequesters in the placenta. Treat every confirmed case promptly. "
         },
         {
           "text": "In the second and third trimesters, ACTs are safe and are the treatment of choice.",
@@ -1717,6 +1796,9 @@
       ],
       "teaches": [
         "b-mdt-rdt"
+      ],
+      "concepts": [
+        "malaria-rapid-test"
       ]
     },
     {
@@ -1950,6 +2032,9 @@
       "teaches": [
         "b-mdt-radical",
         "b-mdt-relapse-trap"
+      ],
+      "concepts": [
+        "malaria-radical-cure"
       ]
     },
     {

@@ -52,6 +52,38 @@
     "q-aut-neuro",
     "q-aut-pots"
   ],
+  "concepts": [
+    {
+      "slug": "orthostatic-hypotension",
+      "name": "Orthostatic hypotension",
+      "definition": [
+        {
+          "text": "Sustained fall of 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing. Measure after 5 minutes lying down, then at 1 and 3 minutes after standing."
+        }
+      ],
+      "block": "b-aut-def"
+    },
+    {
+      "slug": "multiple-system-atrophy",
+      "name": "Multiple system atrophy",
+      "definition": [
+        {
+          "text": "Adult-onset synucleinopathy: autonomic failure plus poorly levodopa-responsive parkinsonism (MSA-P) or a cerebellar syndrome (MSA-C). Early falls, stridor and cold blue hands are red flags."
+        }
+      ],
+      "block": "b-aut-msa"
+    },
+    {
+      "slug": "midodrine",
+      "name": "Midodrine",
+      "definition": [
+        {
+          "text": "Alpha-1 agonist prodrug for orthostatic hypotension: 2.5 to 10 mg three times a day, by day only. Last dose at least 4 hours before bed, because of supine hypertension."
+        }
+      ],
+      "block": "b-aut-drugs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -123,7 +155,14 @@
           "bold": true
         },
         {
-          "text": " (alpha-blockers such as prazosin and tamsulosin, diuretics, nitrates, tricyclics, levodopa), "
+          "text": " (alpha-blockers such as prazosin and tamsulosin, diuretics, nitrates, tricyclics, "
+        },
+        {
+          "text": "levodopa",
+          "concept": "levodopa"
+        },
+        {
+          "text": "), "
         },
         {
           "text": "volume loss",
@@ -137,7 +176,14 @@
           "bold": true
         },
         {
-          "text": " means the baroreflex cannot squeeze the vessels: the synucleinopathies (Parkinson disease, Lewy body dementia, multiple system atrophy, pure autonomic failure), "
+          "text": " means the baroreflex cannot squeeze the vessels: the synucleinopathies (Parkinson disease, "
+        },
+        {
+          "text": "Lewy body dementia",
+          "concept": "dementia-with-lewy-bodies"
+        },
+        {
+          "text": ", multiple system atrophy, pure autonomic failure), "
         },
         {
           "text": "diabetes",
@@ -231,7 +277,21 @@
               "bold": true
             },
             {
-              "text": " (60 to 70 degrees, 10 minutes or more): delayed orthostatic hypotension, POTS and vasovagal syncope."
+              "text": " (60 to 70 degrees, 10 minutes or more): delayed orthostatic hypotension, "
+            },
+            {
+              "text": "POTS",
+              "concept": "pots"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "vasovagal syncope",
+              "concept": "vasovagal-syncope"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -415,14 +475,28 @@
           "bold": true
         },
         {
-          "text": ", often after a viral illness (including COVID-19), and overlaps with joint hypermobility and ME/CFS. Treatment starts with "
+          "text": ", often after a viral illness (including COVID-19), and overlaps with joint hypermobility and "
+        },
+        {
+          "text": "ME/CFS",
+          "concept": "me-cfs"
+        },
+        {
+          "text": ". Treatment starts with "
         },
         {
           "text": "2 to 3 L of fluid, extra salt, compression and graded recumbent exercise",
           "bold": true
         },
         {
-          "text": " (rowing, recumbent cycling, swimming); low-dose propranolol, ivabradine, midodrine, fludrocortisone or pyridostigmine are added for persisting symptoms."
+          "text": " (rowing, recumbent cycling, swimming); low-dose propranolol, ivabradine, midodrine, fludrocortisone or "
+        },
+        {
+          "text": "pyridostigmine",
+          "concept": "pyridostigmine"
+        },
+        {
+          "text": " are added for persisting symptoms."
         }
       ]
     },
@@ -458,7 +532,8 @@
         },
         {
           "text": "hypoglycaemia unawareness",
-          "bold": true
+          "bold": true,
+          "concept": "hypoglycaemia-unawareness"
         },
         {
           "text": ". ADA advises screening at diagnosis of type 2 and 5 years after diagnosis of type 1 diabetes. The foot and the peripheral nerves are covered in 'Diabetic neuropathy, the diabetic foot and cardiovascular risk'."
@@ -629,7 +704,15 @@
             "Fludrocortisone",
             "Mineralocorticoid; expands plasma volume",
             "0.1 to 0.2 mg daily",
-            "Hypokalaemia, oedema, heart failure, supine hypertension"
+            [
+              {
+                "text": "Hypokalaemia",
+                "concept": "hypokalaemia"
+              },
+              {
+                "text": ", oedema, heart failure, supine hypertension"
+              }
+            ]
           ]
         },
         {
@@ -772,6 +855,9 @@
       "teaches": [
         "b-aut-def",
         "b-aut-neuro"
+      ],
+      "concepts": [
+        "orthostatic-hypotension"
       ]
     },
     {
@@ -882,6 +968,9 @@
       ],
       "teaches": [
         "b-aut-msa"
+      ],
+      "concepts": [
+        "multiple-system-atrophy"
       ]
     },
     {
@@ -988,6 +1077,9 @@
       ],
       "teaches": [
         "b-aut-drugs"
+      ],
+      "concepts": [
+        "midodrine"
       ]
     }
   ],

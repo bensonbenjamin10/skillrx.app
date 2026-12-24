@@ -15,7 +15,7 @@ export const NoteReportTarget = z.object({ kind: z.enum(['question', 'block']), 
 export type NoteReportTarget = z.infer<typeof NoteReportTarget>;
 
 /**
- * "Report an error" (R1-270). `id` is made by the app (a uuid), so a retry is recorded once. `version`: the version the
+ * "Report an error" (R1-271). `id` is made by the app (a uuid), so a retry is recorded once. `version`: the version the
  * doctor read. A question already reported by this doctor in that version returns the first report (`created` false).
  * More than {@link NOTE_REPORTS_PER_DAY} new reports in 24 hours is RATE_LIMITED. A target the live note no longer has is
  * NOT_FOUND.

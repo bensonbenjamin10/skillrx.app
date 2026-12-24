@@ -1,0 +1,2885 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "ldr-pdr-principles",
+  "title": "LDR and PDR brachytherapy: dose rate, pulsed delivery, sources, radiobiology and implant care",
+  "book": "perez-brady-8e",
+  "chapter": 22,
+  "order": 1,
+  "highYield": false,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 22
+   }
+  ],
+  "aliases": [
+   "Pulsed dose rate brachytherapy",
+   "PDR brachytherapy",
+   "Low dose rate brachytherapy",
+   "LDR to PDR conversion",
+   "Dose-rate effect brachytherapy",
+   "Permanent seed isotopes"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1654,
+   "to": 1739
+  },
+  "guidelines": [
+   "ICRU Report 38 (1985) and ICRU Report 58 (1997)",
+   "GEC-ESTRO LDR to PDR conversion for gynaecology (Baker 2013)",
+   "GEC-ESTRO ACROP head and neck brachytherapy (Kovács 2017)",
+   "ABS cervix LDR and PDR consensus (Lee 2012)",
+   "AAPM TG-43U1",
+   "AERB safety code AERB/RF-MED/SC-1"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-ldp-pdr",
+  "q-ldp-rate"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-ldr-brachytherapy",
+   "name": "Low dose rate (LDR) brachytherapy",
+   "definition": [
+    {
+     "text": "ICRU 38 class of 0.4 to 2 Gy per hour (in practice 0.4 to 1). Medium dose rate is 2 to 12 and HDR above 12 Gy per hour. Permanent seeds work below LDR."
+    }
+   ],
+   "block": "b-ldp-classes"
+  },
+  {
+   "slug": "ro-pdr-brachytherapy",
+   "name": "Pulsed dose rate (PDR) brachytherapy",
+   "definition": [
+    {
+     "text": "One stepping iridium-192 source gives small pulses, usually hourly, to the same total dose and overall time as the LDR course it replaces. Repair between pulses mimics LDR."
+    }
+   ],
+   "block": "b-ldp-pdr-how"
+  },
+  {
+   "slug": "ro-d90",
+   "name": "D90",
+   "definition": [
+    {
+     "text": "Dose received by the hottest 90% of the target, that is, the minimum dose to the best-covered 90%. Used to judge coverage of prostate seeds and the cervix HR-CTV."
+    }
+   ],
+   "block": "b-ldp-report"
+  },
+  {
+   "slug": "ro-d2cc",
+   "name": "D2cm³",
+   "definition": [
+    {
+     "text": "Minimum dose to the hottest 2 cm³ of an organ. Used for rectum, bladder, sigmoid and bowel in gynaecological and other pelvic implants."
+    }
+   ],
+   "block": "b-ldp-report"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ldp-rates",
+   "level": 1,
+   "text": "Dose-rate classes and how pulsed delivery imitates low dose rate",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-why",
+   "content": [
+    {
+     "text": "Brachytherapy was the first conformal radiotherapy: the source sits in or against the tumour, so the dose falls steeply with distance and the tumour-to-normal-tissue dose ratio is high. Its use fell in the mid-twentieth century because rigid radium needles exposed the operator, needed surgical skill and speed, and could not reach many sites. It came back with "
+    },
+    {
+     "text": "artificial high-activity isotopes, afterloading, cross-sectional imaging and computer planning",
+     "bold": true
+    },
+    {
+     "text": ". Today the classic low dose rate (LDR) sources are disappearing: "
+    },
+    {
+     "text": "iridium-192 wire and caesium-137 tubes are no longer made for European use",
+     "bold": true
+    },
+    {
+     "text": ", so centres that want LDR biology have moved to "
+    },
+    {
+     "text": "pulsed dose rate (PDR)",
+     "bold": true
+    },
+    {
+     "text": ", and most others to HDR."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-classes",
+   "content": [
+    {
+     "text": "The dose-rate classes come from "
+    },
+    {
+     "text": "ICRU Report 38",
+     "bold": true
+    },
+    {
+     "text": ": LDR "
+    },
+    {
+     "text": "0.4 to 2 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": " (in practice 0.4 to 1), medium dose rate 2 to 12 Gy per hour, and HDR "
+    },
+    {
+     "text": "above 12 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": ". Permanent seed implants work below LDR, at "
+    },
+    {
+     "text": "under about 0.4 Gy per hour and falling",
+     "bold": true
+    },
+    {
+     "text": " as the seeds decay; they are often called very low dose rate. The class table and the classical implant systems are taught in \"The TG-43 dose formalism, dose-rate classes and implant systems\"; this note is about using LDR and PDR in the clinic."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-pdr-how",
+   "content": [
+    {
+     "text": "PDR was first used clinically in "
+    },
+    {
+     "text": "1992",
+     "bold": true
+    },
+    {
+     "text": " (San Francisco). A remote afterloader drives "
+    },
+    {
+     "text": "one stepping iridium-192 source of about 0.5 to 1 Ci (roughly 18 to 37 GBq)",
+     "bold": true
+    },
+    {
+     "text": ", about a tenth of an HDR source, through the implanted catheters. It gives "
+    },
+    {
+     "text": "the same total dose over the same overall time as the LDR schedule it replaces",
+     "bold": true
+    },
+    {
+     "text": ", but as many short pulses, usually "
+    },
+    {
+     "text": "one every hour",
+     "bold": true
+    },
+    {
+     "text": " (range 1 to 4 hours). Each pulse lasts about "
+    },
+    {
+     "text": "10 minutes when the source is new and up to about 30 minutes",
+     "bold": true
+    },
+    {
+     "text": " before it is changed. So the dose rate while the source is out is high (a 0.5 Gy pulse given over 10 minutes runs at about 3 Gy per hour, the figure the 8e quotes), but averaged over the whole course it stays at the LDR level of about 0.5 Gy per hour. The name is therefore misleading: what matters biologically is that "
+    },
+    {
+     "text": "pulses are small and close together",
+     "bold": true
+    },
+    {
+     "text": ", so repair between them mimics continuous irradiation."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ldp-compare",
+   "caption": "LDR, PDR and HDR side by side (our summary of the practical trade-offs)",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Classic LDR",
+    "PDR",
+    "HDR"
+   ],
+   "rows": [
+    {
+     "id": "r-ldp-compare-1",
+     "cells": [
+      [
+       {
+        "text": "Source"
+       }
+      ],
+      [
+       {
+        "text": "Many sources of fixed strength (wires, seeds, tubes); a stock to manage"
+       }
+      ],
+      [
+       {
+        "text": "One Ir-192 source, about 0.5 to 1 Ci"
+       }
+      ],
+      [
+       {
+        "text": "One Ir-192 (about 10 Ci) or Co-60 source"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-2",
+     "cells": [
+      [
+       {
+        "text": "Overall time"
+       }
+      ],
+      [
+       {
+        "text": "1 to 7 days, continuous"
+       }
+      ],
+      [
+       {
+        "text": "Same as LDR, in hourly pulses"
+       }
+      ],
+      [
+       {
+        "text": "Minutes per fraction; several fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-3",
+     "cells": [
+      [
+       {
+        "text": "Shaping the dose"
+       }
+      ],
+      [
+       {
+        "text": "Fixed loading by rules (Paris, Manchester)"
+       }
+      ],
+      [
+       {
+        "text": "Dwell-time optimisation"
+       }
+      ],
+      [
+       {
+        "text": "Dwell-time optimisation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-4",
+     "cells": [
+      [
+       {
+        "text": "Staff exposure"
+       }
+      ],
+      [
+       {
+        "text": "Present whenever nursing the patient (less with remote afterloading)"
+       }
+      ],
+      [
+       {
+        "text": "Nursing in the gaps between pulses"
+       }
+      ],
+      [
+       {
+        "text": "Negligible; patient treated in a bunker"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-5",
+     "cells": [
+      [
+       {
+        "text": "Patient"
+       }
+      ],
+      [
+       {
+        "text": "Inpatient, often bed rest for days"
+       }
+      ],
+      [
+       {
+        "text": "Inpatient, bed rest for days; one machine tied to one patient"
+       }
+      ],
+      [
+       {
+        "text": "Often outpatient (intracavitary); interstitial may stay in for several fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-6",
+     "cells": [
+      [
+       {
+        "text": "Radiobiology"
+       }
+      ],
+      [
+       {
+        "text": "Repair during exposure; the reference"
+       }
+      ],
+      [
+       {
+        "text": "Close to LDR if pulses are small and hourly"
+       }
+      ],
+      [
+       {
+        "text": "Large fractions; little repair during exposure"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-compare-7",
+     "cells": [
+      [
+       {
+        "text": "Cost and staff time"
+       }
+      ],
+      [
+       {
+        "text": "Low equipment cost; sources being withdrawn"
+       }
+      ],
+      [
+       {
+        "text": "Costlier than LDR; more physicist and doctor time; machine maintenance"
+       }
+      ],
+      [
+       {
+        "text": "Highest throughput per machine"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-pulse-rules",
+   "content": [
+    {
+     "text": "Converting an LDR prescription to PDR is safe only within limits. With "
+    },
+    {
+     "text": "hourly pulses of roughly the hourly LDR dose (about 0.5 to 0.7 Gy)",
+     "bold": true
+    },
+    {
+     "text": ", the same total dose can be given. As the "
+    },
+    {
+     "text": "interval lengthens or the pulse grows",
+     "bold": true
+    },
+    {
+     "text": ", late-reacting tissues, which repair slowly, see something closer to HDR fractions, and the total dose must be "
+    },
+    {
+     "text": "reduced",
+     "bold": true
+    },
+    {
+     "text": ". GEC-ESTRO published a radiobiological method for converting gynaecological LDR schedules to PDR (Baker, Clin Oncol 2013), and its head and neck group gives an example: a T1N0 oral tumour treated alone might get "
+    },
+    {
+     "text": "70 Gy with hourly pulses but about 60 Gy with 0.8 Gy pulses every 2 hours",
+     "bold": true
+    },
+    {
+     "text": " (8e). The calculations use the linear-quadratic model with incomplete repair; the arithmetic is in \"BED, EQD2 and overall treatment time: calculations and treatment gaps\"."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ldp-pulse-trap",
+   "title": "Where people go wrong: stretching the pulse interval",
+   "content": [
+    {
+     "text": "Spreading pulses to every 3 or 4 hours to free the machine or let the patient sleep feels harmless because the total dose and overall time are unchanged. It is not: each pulse becomes a larger dose delivered at a higher instantaneous dose rate, and "
+    },
+    {
+     "text": "late toxicity rises",
+     "bold": true
+    },
+    {
+     "text": ". If the interval must lengthen, "
+    },
+    {
+     "text": "recalculate and lower the total dose",
+     "bold": true
+    },
+    {
+     "text": "; never assume LDR equivalence."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-afterload",
+   "content": [
+    {
+     "text": "Afterloading changed staff safety. In "
+    },
+    {
+     "text": "manual afterloading",
+     "bold": true
+    },
+    {
+     "text": " the empty applicator is placed in theatre and the sources are inserted later in a shielded room; in "
+    },
+    {
+     "text": "remote afterloading",
+     "bold": true
+    },
+    {
+     "text": " the patient is connected to a machine that sends the sources in only when staff have left and withdraws them whenever someone enters. PDR "
+    },
+    {
+     "text": "needs",
+     "bold": true
+    },
+    {
+     "text": " a remote afterloader; LDR can use one. Throughout a multi-day implant, staff must check for "
+    },
+    {
+     "text": "applicator or source displacement",
+     "bold": true
+    },
+    {
+     "text": " (by direct inspection or imaging), and the patient must be safe to leave alone for short spells. PDR shortens those spells because nursing fits between pulses. Afterloader quality assurance and emergencies are covered in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-pdr",
+   "questionId": "q-ldp-pdr"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldp-sources",
+   "level": 1,
+   "text": "Sources for temporary, permanent and surface implants",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-ideal",
+   "content": [
+    {
+     "text": "An ideal brachytherapy isotope has a "
+    },
+    {
+     "text": "high specific activity",
+     "bold": true
+    },
+    {
+     "text": " (so the source is small and fits a fine needle), a "
+    },
+    {
+     "text": "half-life suited to the job",
+     "bold": true
+    },
+    {
+     "text": " (short for permanent seeds so the dose is delivered and the patient is safe within months; long for a reusable afterloader source), and "
+    },
+    {
+     "text": "photon or beta energy that penetrates far enough to cover the target but falls off fast",
+     "bold": true
+    },
+    {
+     "text": " beyond it. Low-energy seed emitters are also easy to shield, which simplifies theatre and ward protection."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ldp-src",
+   "caption": "Isotopes used in LDR, PDR, permanent and surface brachytherapy (physical data from standard tables; clinical uses as in 2026)",
+   "rowHeaders": true,
+   "columns": [
+    "Isotope",
+    "Half-life",
+    "Emission (typical energy)",
+    "Where it is used now"
+   ],
+   "rows": [
+    {
+     "id": "r-ldp-src-1",
+     "cells": [
+      [
+       {
+        "text": "Iridium-192"
+       }
+      ],
+      [
+       {
+        "text": "73.8 days"
+       }
+      ],
+      [
+       {
+        "text": "Photons, mean about 0.38 MeV"
+       }
+      ],
+      [
+       {
+        "text": "PDR and HDR afterloaders; LDR wires now scarce"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-2",
+     "cells": [
+      [
+       {
+        "text": "Caesium-137"
+       }
+      ],
+      [
+       {
+        "text": "30 years"
+       }
+      ],
+      [
+       {
+        "text": "Photons, 0.662 MeV"
+       }
+      ],
+      [
+       {
+        "text": "Former LDR gynaecological tubes; largely withdrawn"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-3",
+     "cells": [
+      [
+       {
+        "text": "Cobalt-60"
+       }
+      ],
+      [
+       {
+        "text": "5.3 years"
+       }
+      ],
+      [
+       {
+        "text": "Photons, 1.17 and 1.33 MeV"
+       }
+      ],
+      [
+       {
+        "text": "HDR afterloaders, especially in low- and middle-income countries"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-4",
+     "cells": [
+      [
+       {
+        "text": "Iodine-125"
+       }
+      ],
+      [
+       {
+        "text": "59.4 days"
+       }
+      ],
+      [
+       {
+        "text": "Photons, about 28 keV"
+       }
+      ],
+      [
+       {
+        "text": "Permanent seeds (prostate, lung mesh, brain, stents); eye plaques"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-5",
+     "cells": [
+      [
+       {
+        "text": "Palladium-103"
+       }
+      ],
+      [
+       {
+        "text": "17.0 days"
+       }
+      ],
+      [
+       {
+        "text": "Photons, about 21 keV"
+       }
+      ],
+      [
+       {
+        "text": "Permanent seeds (prostate, breast); eye plaques"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-6",
+     "cells": [
+      [
+       {
+        "text": "Caesium-131"
+       }
+      ],
+      [
+       {
+        "text": "9.7 days"
+       }
+      ],
+      [
+       {
+        "text": "Photons, about 30 keV"
+       }
+      ],
+      [
+       {
+        "text": "Permanent seeds (prostate; brain tiles after resection)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-7",
+     "cells": [
+      [
+       {
+        "text": "Strontium-90",
+        "concept": "ro-strontium-90-applicator"
+       },
+       {
+        "text": " (with yttrium-90)"
+       }
+      ],
+      [
+       {
+        "text": "28.8 years"
+       }
+      ],
+      [
+       {
+        "text": "Beta, maximum about 2.3 MeV from Y-90"
+       }
+      ],
+      [
+       {
+        "text": "Eye surface applicators ("
+       },
+       {
+        "text": "pterygium",
+        "concept": "ro-pterygium"
+       },
+       {
+        "text": ", conjunctival tumours)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-8",
+     "cells": [
+      [
+       {
+        "text": "Ruthenium-106 (with rhodium-106)"
+       }
+      ],
+      [
+       {
+        "text": "About 1 year"
+       }
+      ],
+      [
+       {
+        "text": "Beta, maximum about 3.5 MeV from Rh-106"
+       }
+      ],
+      [
+       {
+        "text": "Eye plaques for thinner intraocular and surface tumours"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-src-9",
+     "cells": [
+      [
+       {
+        "text": "Radium-224"
+       }
+      ],
+      [
+       {
+        "text": "3.6 days"
+       }
+      ],
+      [
+       {
+        "text": "Alpha (via diffusing daughters)"
+       }
+      ],
+      [
+       {
+        "text": "Diffusing alpha-emitter seeds; investigational"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-perm",
+   "content": [
+    {
+     "text": "The three permanent-seed isotopes differ mainly in "
+    },
+    {
+     "text": "half-life, and so in initial dose rate",
+     "bold": true
+    },
+    {
+     "text": ". For the same prescription, a shorter half-life means a higher starting dose rate: the initial rate is the total dose × 0.693 ÷ half-life. That makes "
+    },
+    {
+     "text": "caesium-131 and palladium-103 faster",
+     "bold": true
+    },
+    {
+     "text": " than iodine-125. In theory a faster isotope suits a faster-growing tumour (less repopulation during delivery), and a slower one may be gentler on normal tissue; in prostate cancer, clinical comparisons of iodine-125 and palladium-103 have shown "
+    },
+    {
+     "text": "no difference in control or long-term toxicity",
+     "bold": true
+    },
+    {
+     "text": ", though urinary symptoms settle sooner after palladium. Because their photons are so soft, all three are "
+    },
+    {
+     "text": "almost fully stopped by a thin lead sheet",
+     "bold": true
+    },
+    {
+     "text": ". Seed dosimetry and prostate prescriptions are in \"Prostate brachytherapy monotherapy: LDR seeds, TG-137 dosimetry, HDR and toxicity\"; source calibration in \"Brachytherapy sources, source strength and calibration\"."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ldp-rate-pearl",
+   "content": [
+    {
+     "text": "Initial dose rate = prescribed dose × 0.693 / half-life.",
+     "bold": true
+    },
+    {
+     "text": " For 145 Gy of iodine-125 that is about 0.07 Gy per hour; for 115 Gy of caesium-131 about 0.34 Gy per hour: roughly five times faster."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ldp-india-co",
+   "content": [
+    {
+     "text": "Cobalt-60 HDR afterloaders",
+     "bold": true
+    },
+    {
+     "text": " are common in Indian departments. With a half-life of about 5.3 years, one source lasts several years, against an iridium-192 source that is changed every 3 to 4 months, which cuts import, transport and licensing work, and cost. Dosimetric comparisons show cobalt-60 plans are clinically equivalent for cervix brachytherapy, with somewhat more shielding needed. Classic LDR and PDR units are rare in India, so the LDR and PDR doses in this chapter usually have to be "
+    },
+    {
+     "text": "converted to an HDR schedule",
+     "bold": true
+    },
+    {
+     "text": " before use. Every source, its import and its disposal need "
+    },
+    {
+     "text": "AERB",
+     "bold": true
+    },
+    {
+     "text": " authorisation."
+    }
+   ],
+   "sources": [
+    "Richter J et al. Strahlenther Onkol 2008 (Co-60 vs Ir-192 HDR)",
+    "AERB safety code AERB/RF-MED/SC-1 (Rev. 1)",
+    "IAEA DIRAC radiotherapy facilities database"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-cs131",
+   "questionId": "q-ldp-cs131"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldp-target",
+   "level": 1,
+   "text": "Choosing patients, defining the target and reporting the dose",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-suit",
+   "content": [
+    {
+     "text": "Brachytherapy "
+    },
+    {
+     "text": "alone",
+     "bold": true
+    },
+    {
+     "text": " suits a tumour with "
+    },
+    {
+     "text": "clear clinical and radiological edges",
+     "bold": true
+    },
+    {
+     "text": " and a "
+    },
+    {
+     "text": "low risk of nodal or distant spread",
+     "bold": true
+    },
+    {
+     "text": ". More often it is a "
+    },
+    {
+     "text": "boost",
+     "bold": true
+    },
+    {
+     "text": ": external beam treats the wider region at risk of microscopic and nodal spread, and the implant adds a high, tightly confined dose to gross or residual disease, keeping normal tissues within tolerance. Any site that can be reached can be implanted: tubes inside hollow organs (cervix, vagina; bile duct and oesophagus with endoscopic or radiological guidance), interstitial needles placed with or without imaging (prostate with transrectal ultrasound and a template; a freehand sarcoma bed), and surface moulds."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-volumes",
+   "content": [
+    {
+     "text": "Target terms follow those of external beam (ICRU 50 and 62), with two differences. First, a brachytherapy CTV can be split by risk: a "
+    },
+    {
+     "text": "high-risk CTV",
+     "bold": true
+    },
+    {
+     "text": " (gross residual disease, highest risk of local failure), an "
+    },
+    {
+     "text": "intermediate-risk CTV",
+     "bold": true
+    },
+    {
+     "text": " (where tumour was at diagnosis but has since regressed) and a "
+    },
+    {
+     "text": "low-risk CTV",
+     "bold": true
+    },
+    {
+     "text": " (possible microscopic spread). Second, because the sources move with the tissue, set-up error and organ motion matter less, so "
+    },
+    {
+     "text": "the PTV is usually the CTV",
+     "bold": true
+    },
+    {
+     "text": " with no added margin. A "
+    },
+    {
+     "text": "highly localised dose risks a marginal miss",
+     "bold": true
+    },
+    {
+     "text": " if the patient was badly chosen: brachytherapy gives little or no dose to the next echelon of spread."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-hetero",
+   "content": [
+    {
+     "text": "External-beam planning aims for a dose between "
+    },
+    {
+     "text": "95% and 107%",
+     "bold": true
+    },
+    {
+     "text": " of prescription across the PTV. A brachytherapy implant is the opposite: steep gradients around each source, from the "
+    },
+    {
+     "text": "inverse-square law",
+     "concept": "ro-inverse-square-law"
+    },
+    {
+     "text": ", leave "
+    },
+    {
+     "text": "small regions above 200%",
+     "bold": true
+    },
+    {
+     "text": ". The mean dose inside the implant is therefore well above the prescription at its edge. This is tolerated because of the "
+    },
+    {
+     "text": "volume effect",
+     "bold": true
+    },
+    {
+     "text": ": a cubic centimetre or two of normal tissue can take a dose that a whole organ could not. Away from the sources, normal tissue receives both "
+    },
+    {
+     "text": "a lower dose and a lower dose rate",
+     "bold": true
+    },
+    {
+     "text": ", which spares it further."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ldp-report",
+   "caption": "Dose-volume terms used to judge and report an implant",
+   "rowHeaders": true,
+   "columns": [
+    "Term",
+    "Meaning",
+    "Typical use"
+   ],
+   "rows": [
+    {
+     "id": "r-ldp-report-1",
+     "cells": [
+      [
+       {
+        "text": "D90"
+       }
+      ],
+      [
+       {
+        "text": "Dose received by the hottest 90% of the target (the minimum dose to the best-covered 90%)"
+       }
+      ],
+      [
+       {
+        "text": "Target coverage: prostate seeds, cervix HR-CTV"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-report-2",
+     "cells": [
+      [
+       {
+        "text": "V100"
+       }
+      ],
+      [
+       {
+        "text": "Fraction of the target receiving at least the prescription"
+       }
+      ],
+      [
+       {
+        "text": "Coverage; aim above about 95% for prostate seeds"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-report-3",
+     "cells": [
+      [
+       {
+        "text": "V150, V200"
+       }
+      ],
+      [
+       {
+        "text": "Volume receiving 150% or 200% of prescription"
+       }
+      ],
+      [
+       {
+        "text": "Hot spots; necrosis risk (breast, penis, sarcoma)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-report-4",
+     "cells": [
+      [
+       {
+        "text": "D2cm³"
+       }
+      ],
+      [
+       {
+        "text": "Minimum dose to the hottest 2 cm³ of an organ"
+       }
+      ],
+      [
+       {
+        "text": "Rectum, bladder, sigmoid, bowel in gynaecological and other pelvic implants"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-report-5",
+     "cells": [
+      [
+       {
+        "text": "D0.1cm³, D10, D30"
+       }
+      ],
+      [
+       {
+        "text": "Near-maximum dose to a tube-like organ (urethra)"
+       }
+      ],
+      [
+       {
+        "text": "Urethral limits in prostate and "
+       },
+       {
+        "text": "penile implants",
+        "concept": "ro-penile-brachytherapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-report-6",
+     "cells": [
+      [
+       {
+        "text": "Low-dose volume"
+       }
+      ],
+      [
+       {
+        "text": "Target volume below 90% of prescription"
+       }
+      ],
+      [
+       {
+        "text": "Cold spots; geographic miss"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ldp-geom-trap",
+   "title": "Where people go wrong: expecting optimisation to rescue a poor implant",
+   "content": [
+    {
+     "text": "Dwell-time optimisation makes a reasonable implant excellent, but it "
+    },
+    {
+     "text": "cannot fix poor geometry",
+     "bold": true
+    },
+    {
+     "text": ". Catheters too far apart leave cold regions between them and, if you push dwell times up to fill those gaps, "
+    },
+    {
+     "text": "large high-dose sleeves",
+     "bold": true
+    },
+    {
+     "text": " that cause necrosis; catheters too close to an organ give it a hot spot that no weighting removes. Place the applicators well first. The Paris spacing rules (wider spacing for longer lines, a limit on treatable thickness) remain the best guard."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-position",
+   "content": [
+    {
+     "text": "The dose to the target barely changes when the patient moves, because the sources move with the tumour. The "
+    },
+    {
+     "text": "organs at risk do move",
+     "bold": true
+    },
+    {
+     "text": ", and over a multi-day implant the rectum and bladder fill and empty. So "
+    },
+    {
+     "text": "treat a temporary implant in the position it was planned in",
+     "bold": true
+    },
+    {
+     "text": ", keep bladder filling consistent (usually a catheter on free drainage), and re-image if the applicator may have shifted. Dosimetry systems (Manchester, Quimby, Paris) were built for LDR with fixed-strength sources; computerised planning replaced lookup tables with optimised dwell times, which PDR can use and classic LDR cannot."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-ptv",
+   "questionId": "q-ldp-ptv"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldp-bio",
+   "level": 1,
+   "text": "Radiobiology of continuous and pulsed irradiation",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-repair",
+   "content": [
+    {
+     "text": "Repair",
+     "bold": true
+    },
+    {
+     "text": " is the R that matters most at low dose rate. Sublethal damage is repaired during a slow exposure, and "
+    },
+    {
+     "text": "late-reacting normal tissues repair it better than most tumours",
+     "bold": true
+    },
+    {
+     "text": ", so a continuous low dose rate widens the therapeutic ratio. The effect of dose rate is steepest between about "
+    },
+    {
+     "text": "1 Gy per minute and 0.01 Gy per minute",
+     "bold": true
+    },
+    {
+     "text": ". In HDR, the minutes-long fraction leaves no time for repair during exposure, which is why HDR must be fractionated. The five Rs and the linear-quadratic model are taught in \"Fractionation radiobiology: the five Rs and the linear-quadratic model\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-rate-evidence",
+   "content": [
+    {
+     "text": "Does the LDR dose rate itself matter? A French randomised trial in cervix cancer compared "
+    },
+    {
+     "text": "0.4 versus 0.8 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": ": local control and survival were the same, but "
+    },
+    {
+     "text": "late complications were more frequent at the higher rate",
+     "bold": true
+    },
+    {
+     "text": " (Lambin 1993; Haie-Meder 1994). "
+    },
+    {
+     "text": "Breast boost",
+     "concept": "ro-tumour-bed-boost"
+    },
+    {
+     "text": " and oral tongue series from Paris showed similar dose-rate effects. Other series found no difference in control across a moderate range. The practical rule: keep the LDR or PDR-equivalent dose rate at about "
+    },
+    {
+     "text": "0.3 to 1 Gy per hour",
+     "bold": true
+    },
+    {
+     "text": ", because of "
+    },
+    {
+     "text": "late effects",
+     "bold": true
+    },
+    {
+     "text": ", not local control. "
+    },
+    {
+     "text": "Above 1 Gy per hour, lower the total dose",
+     "bold": true
+    },
+    {
+     "text": ", calculated with the biologically effective dose (BED) formula with an incomplete-repair term."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ldp-rs",
+   "caption": "How the other Rs play out at low dose rate (our summary)",
+   "rowHeaders": true,
+   "columns": [
+    "R",
+    "At LDR or PDR",
+    "At HDR"
+   ],
+   "rows": [
+    {
+     "id": "r-ldp-rs-1",
+     "cells": [
+      [
+       {
+        "text": "Reassortment (redistribution)"
+       }
+      ],
+      [
+       {
+        "text": "Cells drift from resistant late S into sensitive G2 and M during exposure; shown in vitro, no proven clinical gain"
+       }
+      ],
+      [
+       {
+        "text": "Little redistribution within a fraction"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-rs-2",
+     "cells": [
+      [
+       {
+        "text": "Repopulation"
+       }
+      ],
+      [
+       {
+        "text": "Continuous delivery over days leaves little time for tumour regrowth; keep the whole course short"
+       }
+      ],
+      [
+       {
+        "text": "Depends on keeping fractions within a short overall time"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldp-rs-3",
+     "cells": [
+      [
+       {
+        "text": "Reoxygenation"
+       }
+      ],
+      [
+       {
+        "text": "Transient hypoxia can resolve during a multi-day exposure; between separate insertions, shrinkage reoxygenates chronic hypoxia"
+       }
+      ],
+      [
+       {
+        "text": "Little within a fraction; occurs between fractions"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ldp-otime-pearl",
+   "content": [
+    {
+     "text": "For squamous cancers (cervix, head and neck), "
+    },
+    {
+     "text": "prolonged overall treatment time loses tumour control",
+     "bold": true
+    },
+    {
+     "text": ". Book the implant so it follows external beam promptly; a perfect implant given weeks late cannot make up for repopulation."
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "id": "b-ldp-mn",
+   "mnemonic": "Low rate, four Rs: Repair wins, the rest are bonuses",
+   "expansion": [
+    {
+     "text": "Repair",
+     "bold": true
+    },
+    {
+     "text": " spares late tissues (the real gain); "
+    },
+    {
+     "text": "Redistribution",
+     "bold": true
+    },
+    {
+     "text": " helps only in theory; "
+    },
+    {
+     "text": "Repopulation",
+     "bold": true
+    },
+    {
+     "text": " is held off by continuous delivery; "
+    },
+    {
+     "text": "Reoxygenation",
+     "bold": true
+    },
+    {
+     "text": " may happen during a long implant. And geometry beats all four."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-rate",
+   "questionId": "q-ldp-rate"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-convert",
+   "questionId": "q-ldp-convert"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldp-gyn",
+   "level": 1,
+   "text": "Gynaecological PDR and caring for the patient during a multi-day implant",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-cx",
+   "content": [
+    {
+     "text": "Brachytherapy remains essential for curing all but the earliest cervix cancers. The randomised trials of "
+    },
+    {
+     "text": "LDR versus HDR",
+     "bold": true
+    },
+    {
+     "text": ", all done before concurrent chemotherapy, found "
+    },
+    {
+     "text": "equal local control and survival",
+     "bold": true
+    },
+    {
+     "text": ", with fewer rectal complications after HDR in pooled analyses. "
+    },
+    {
+     "text": "Image-guided adaptive brachytherapy",
+     "bold": true,
+     "concept": "ro-image-guided-adaptive-brachytherapy"
+    },
+    {
+     "text": " (volumes on MRI, dose to the "
+    },
+    {
+     "text": "HR-CTV",
+     "concept": "ro-high-risk-ctv-cervix"
+    },
+    {
+     "text": " and D2cm³ to the organs) depends on "
+    },
+    {
+     "text": "dwell-time optimisation",
+     "bold": true
+    },
+    {
+     "text": ", which pushed cervix practice away from classic LDR; centres that want LDR-like biology now use "
+    },
+    {
+     "text": "PDR",
+     "bold": true
+    },
+    {
+     "text": ", and the French image-guided PDR series (Mazeron 2015) showed clear dose-effect relationships for tumour and organs. The image-guided method itself is taught in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-cx-drift",
+   "content": [
+    {
+     "text": "A PDR fraction lasts a day or more, so anatomy changes under a fixed plan. Applicator shifts and organ filling can make the dose actually given to normal tissue "
+    },
+    {
+     "text": "differ from the plan by up to about a third",
+     "bold": true
+    },
+    {
+     "text": " (8e), and "
+    },
+    {
+     "text": "rectal volume tends to grow during PDR",
+     "bold": true
+    },
+    {
+     "text": ", so the accumulated rectal dose predicts late rectal toxicity better than the planned dose. Serial imaging with re-planning may be needed. The French multicentre phase II "
+    },
+    {
+     "text": "Tridicol",
+     "bold": true
+    },
+    {
+     "text": " trial (Charra-Brunaud 2022, 48 patients) aimed to escalate CTV dose with PDR but fell short of its 85 Gy goal, mostly because few parametrial needles were used; 5-year local control landed between the earlier French PDR cohort and "
+    },
+    {
+     "text": "retroEMBRACE",
+     "concept": "ro-embrace-i"
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Interstitial needles, not optimisation alone, deliver dose to bulky residual disease.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ldp-plan-trap",
+   "title": "Where people go wrong: trusting the day-1 plan for a 3-day PDR fraction",
+   "content": [
+    {
+     "text": "The plan was made on the scan taken just after insertion. By day 2 the rectum may hold gas and stool and the applicator may have slipped. "
+    },
+    {
+     "text": "Re-image when the course is long or the patient's bowel habit changes",
+     "bold": true
+    },
+    {
+     "text": ", and sum the delivered dose, not the planned dose."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ldp-india-aiims",
+   "content": [
+    {
+     "text": "A randomised comparison of "
+    },
+    {
+     "text": "PDR with HDR",
+     "bold": true
+    },
+    {
+     "text": " in cervix cancer came from "
+    },
+    {
+     "text": "AIIMS, New Delhi",
+     "bold": true
+    },
+    {
+     "text": " (Kumar, Sharma and colleagues, Brachytherapy 2016): 37 women with stage IIB to IIIB disease had, after external beam, either HDR 7 Gy × 3 or PDR 27 Gy in 0.7 Gy hourly pulses. Late rectal, bladder and vaginal toxicity and 4-year survival did not differ significantly, though a trial this "
+    },
+    {
+     "text": "small cannot prove equivalence",
+     "bold": true
+    },
+    {
+     "text": ". With HDR at least as good in practice, cheaper per patient and far more efficient for high-volume Indian departments, "
+    },
+    {
+     "text": "HDR (iridium-192 or cobalt-60) is the Indian standard",
+     "bold": true
+    },
+    {
+     "text": " for cervix brachytherapy, as in the Tata Memorial Centre guidelines."
+    }
+   ],
+   "sources": [
+    "Kumar P et al. Brachytherapy 2016;15(3):327-332 (AIIMS New Delhi; PMID 26996595)",
+    "TMC evidence-based management guidelines: cervical cancer"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldp-endom",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "medically inoperable endometrial cancer",
+     "bold": true
+    },
+    {
+     "text": ", brachytherapy carries the cure. Heyman-type capsules packed into the cavity give excellent coverage of an irregular uterus; double-channel tandems (Y-shaped) are simpler and more reproducible. With CT or MRI the whole uterus can be contoured and the dose prescribed to its outer contour, and PDR can reproduce optimised HDR plans. The 8e gives roughly "
+    },
+    {
+     "text": "70 to 80 Gy (LDR-equivalent) to the uterine outer contour as sole treatment",
+     "bold": true
+    },
+    {
+     "text": ", or 35 to 50 Gy after 30 to 45 Gy external beam. Selection and HDR schedules are in \"Endometrial cancer stage III-IV: chemoradiation trials, immunotherapy, EBRT technique and recurrence\". By contrast, "
+    },
+    {
+     "text": "PDR is a poor choice for adjuvant vaginal vault",
+     "bold": true
+    },
+    {
+     "text": " treatment: a low dose does not justify days in bed with a catheter, thrombosis risk and bowel slowing, and bladder filling alters the dose."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-ldp-care",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-ldp-care-1",
+     "text": [
+      {
+       "text": "Anaesthesia",
+       "bold": true
+      },
+      {
+       "text": ": general, or spinal with an indwelling catheter kept for the whole implant; spinal anaesthesia does not reduce tumour oxygenation."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-2",
+     "text": [
+      {
+       "text": "Bed rest flat",
+       "bold": true
+      },
+      {
+       "text": " for gynaecological and many pelvic implants, with "
+      },
+      {
+       "text": "thrombosis prophylaxis",
+       "bold": true
+      },
+      {
+       "text": " (stockings, low-molecular-weight heparin)."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-3",
+     "text": [
+      {
+       "text": "Bowel",
+       "bold": true
+      },
+      {
+       "text": ": low-residue diet and loperamide-type agents to avoid opening the bowels around the applicator."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-4",
+     "text": [
+      {
+       "text": "Urinary catheter",
+       "bold": true
+      },
+      {
+       "text": " throughout, on free drainage, to keep bladder filling constant."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-5",
+     "text": [
+      {
+       "text": "Antibiotics",
+       "bold": true
+      },
+      {
+       "text": " are not routine; consider them for interstitial implants."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-6",
+     "text": [
+      {
+       "text": "Analgesia",
+       "bold": true
+      },
+      {
+       "text": ": epidural or patient-controlled intravenous analgesia; a short-acting inhaled agent (methoxyflurane) helps at removal."
+      }
+     ]
+    },
+    {
+     "id": "i-ldp-care-7",
+     "text": [
+      {
+       "text": "Checks",
+       "bold": true
+      },
+      {
+       "text": ": applicator position and catheter connections at every shift, and before the next pulse after any disconnection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldp-pdrgyn",
+   "questionId": "q-ldp-pdrgyn"
+  },
+  {
+   "type": "summary",
+   "id": "b-ldp-summary",
+   "points": [
+    {
+     "id": "p-ldp-summary-1",
+     "text": [
+      {
+       "text": "ICRU 38: LDR 0.4 to 2 Gy/h (practice 0.4 to 1), MDR 2 to 12, HDR over 12; permanent seeds under about 0.4 Gy/h."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-2",
+     "text": [
+      {
+       "text": "PDR: one Ir-192 source of 0.5 to 1 Ci, same total dose and time as LDR, pulses usually hourly, 10 to 30 minutes long."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-3",
+     "text": [
+      {
+       "text": "Longer pulse intervals or larger pulses need a lower total dose (late effects)."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-4",
+     "text": [
+      {
+       "text": "Initial seed dose rate = dose × 0.693 / half-life: I-125 about 0.07, Pd-103 about 0.2, Cs-131 about 0.34 Gy/h."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-5",
+     "text": [
+      {
+       "text": "PTV usually equals CTV; report D90, V100, V150, D2cm³; geometry before optimisation."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-6",
+     "text": [
+      {
+       "text": "Keep LDR or PDR at 0.3 to 1 Gy/h; above 1 Gy/h lower the dose (cervix 0.4 vs 0.8 Gy/h: same control, more late damage)."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-7",
+     "text": [
+      {
+       "text": "Repair is the real gain at low dose rate; keep overall treatment time short for squamous cancers."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-8",
+     "text": [
+      {
+       "text": "Cervix: LDR = HDR for control; PDR and HDR similar in the small AIIMS trial; re-image long PDR fractions."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-9",
+     "text": [
+      {
+       "text": "Inoperable endometrium: whole uterus to the outer contour; PDR vault boosts not worthwhile."
+      }
+     ]
+    },
+    {
+     "id": "p-ldp-summary-10",
+     "text": [
+      {
+       "text": "During implants: flat bed rest, thrombosis prophylaxis, catheter, bowel slowing, regular position checks."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ldp-pdr",
+   "stem": [
+    {
+     "text": "A centre is replacing its manually afterloaded iridium-192 wires with pulsed dose rate (PDR) brachytherapy for interstitial implants. Which description of PDR is correct?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "A single stepping source of about 10 Ci gives one large fraction per day"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "A single stepping source of about 0.5 to 1 Ci gives short pulses, usually hourly, to the same total dose and overall time as LDR"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Many low-activity seeds are left in place and removed after the dose is given"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The dose rate during each pulse is below 1 Gy per hour, which is why it imitates LDR"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A single stepping source is right, but 10 Ci is an HDR source and one daily fraction is HDR, not PDR."
+      }
+     ],
+     "C": [
+      {
+       "text": "That describes classic LDR with fixed sources, which PDR was built to replace."
+      }
+     ],
+     "D": [
+      {
+       "text": "It sounds like the reason PDR imitates LDR, but the instantaneous rate in a pulse is high; the imitation comes from small, frequent pulses."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "PDR uses "
+     },
+     {
+      "text": "one iridium-192 source of about 0.5 to 1 Ci",
+      "bold": true
+     },
+     {
+      "text": ", roughly a tenth of an HDR source, and gives "
+     },
+     {
+      "text": "many short pulses, usually hourly",
+      "bold": true
+     },
+     {
+      "text": ", to "
+     },
+     {
+      "text": "the same total dose over the same overall time",
+      "bold": true
+     },
+     {
+      "text": " as LDR. The dose rate during a pulse is high; the low average rate and frequent small pulses give LDR-like repair."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "PDR: one small source, many small pulses, LDR totals."
+      }
+     ],
+     [
+      {
+       "text": "High rate inside the pulse, low rate overall."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "HDR."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Classic LDR."
+      }
+     ],
+     "D": [
+      {
+       "text": "Instantaneous rate is high."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICRU Report 38 (1985)"
+     },
+     {
+      "source": "Balgobind BV et al. Br J Radiol 2015 (PDR review)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "pdr"
+   ],
+   "teaches": [
+    "b-ldp-pdr-how"
+   ],
+   "concepts": [
+    "ro-pdr-brachytherapy"
+   ]
+  },
+  {
+   "id": "q-ldp-cs131",
+   "stem": [
+    {
+     "text": "Two permanent seed implants are prescribed: 145 Gy with iodine-125 (half-life 59.4 days) and 115 Gy with caesium-131 (half-life 9.7 days). About how do their initial dose rates compare?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Both start near 0.07 Gy per hour"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Iodine-125 starts about five times faster than caesium-131"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Caesium-131 starts about five times faster than iodine-125 (about 0.34 vs 0.07 Gy per hour)"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Initial dose rate depends only on seed strength, not half-life"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The prescriptions are similar, so the rates feel similar, but the half-lives differ six-fold."
+      }
+     ],
+     "B": [
+      {
+       "text": "The higher prescription of iodine-125 tempts this, but its long half-life spreads the dose thinly."
+      }
+     ],
+     "D": [
+      {
+       "text": "Seed strength is chosen to deliver the prescription over the decay, so half-life is built into the starting rate."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Initial dose rate = total dose × 0.693 ÷ half-life: "
+     },
+     {
+      "text": "145 × 0.693 ÷ (59.4 × 24) ≈ 0.07 Gy/h",
+      "bold": true
+     },
+     {
+      "text": " for iodine-125 and "
+     },
+     {
+      "text": "115 × 0.693 ÷ (9.7 × 24) ≈ 0.34 Gy/h",
+      "bold": true
+     },
+     {
+      "text": " for caesium-131, about "
+     },
+     {
+      "text": "five times faster",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Short half-life, fast start."
+      }
+     ],
+     [
+      {
+       "text": "Dose × 0.693 / half-life."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Only true for I-125."
+      }
+     ],
+     "B": [
+      {
+       "text": "Reversed."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Half-life sets the starting rate for a fixed total dose."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "AAPM TG-43U1 and TG-137"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "calculation",
+    "seeds"
+   ],
+   "teaches": [
+    "b-ldp-perm"
+   ]
+  },
+  {
+   "id": "q-ldp-ptv",
+   "stem": [
+    {
+     "text": "A resident plans an interstitial PDR implant of a sarcoma bed and adds a 5 mm PTV margin around the CTV, as for IMRT. What is the usual brachytherapy practice?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Keep the 5 mm margin to cover set-up error"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The PTV is usually the CTV, because the sources move with the tissue"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Add 1 cm, because brachytherapy dose falls off steeply"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Use no CTV; prescribe to the gross tumour only"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Set-up error dominates IMRT planning, so the habit carries over, but the implant moves with the target."
+      }
+     ],
+     "C": [
+      {
+       "text": "Steep fall-off tempts a bigger margin, but enlarging the volume adds dose to normal tissue and hot spots without covering any real uncertainty."
+      }
+     ],
+     "D": [
+      {
+       "text": "Gross-tumour-only planning ignores microscopic spread, which the CTV exists to cover."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In brachytherapy the applicators move with the tissue, so set-up and motion errors are small and "
+     },
+     {
+      "text": "the PTV is usually the same as the CTV",
+      "bold": true
+     },
+     {
+      "text": ". Coverage is judged with D90 and V100, hot spots with V150."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Sources ride with the target: PTV = CTV."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Unneeded."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Overtreats."
+      }
+     ],
+     "D": [
+      {
+       "text": "Misses microscopic disease."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICRU Reports 50, 62 and 58"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "target volumes"
+   ],
+   "teaches": [
+    "b-ldp-volumes"
+   ]
+  },
+  {
+   "id": "q-ldp-rate",
+   "stem": [
+    {
+     "text": "A randomised cervix cancer trial compared LDR brachytherapy at 0.4 Gy per hour with 0.8 Gy per hour to the same total dose. What did it show, and what is the practical rule?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Better local control at 0.8 Gy per hour; use the fastest LDR rate available"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Same control and survival, more late complications at 0.8 Gy per hour; keep 0.3 to 1 Gy per hour and lower the dose above 1 Gy per hour"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Same control and toxicity; dose rate within LDR does not matter"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Worse control at 0.4 Gy per hour; raise the dose for slow implants"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A higher rate does kill more cells per gray, but the extra kill showed up in late normal tissue, not in tumour control."
+      }
+     ],
+     "C": [
+      {
+       "text": "Several older series found no control difference, which makes it feel irrelevant; the trial's late complication finding is what changed practice."
+      }
+     ],
+     "D": [
+      {
+       "text": "Underdosing at slow rates is a real concern at the very low end, but this trial showed no control difference."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The French trial (Lambin 1993; Haie-Meder 1994) found "
+     },
+     {
+      "text": "no difference in local control or survival",
+      "bold": true
+     },
+     {
+      "text": " but "
+     },
+     {
+      "text": "more late complications at 0.8 Gy/h",
+      "bold": true
+     },
+     {
+      "text": ". Hence LDR or PDR-equivalent rates of "
+     },
+     {
+      "text": "0.3 to 1 Gy per hour",
+      "bold": true
+     },
+     {
+      "text": ", with a "
+     },
+     {
+      "text": "lower total dose above 1 Gy/h",
+      "bold": true
+     },
+     {
+      "text": " calculated by BED."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Faster LDR hurts late tissues, not tumours."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Control was the same."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Late toxicity differed."
+      }
+     ],
+     "D": [
+      {
+       "text": "Control was the same."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Lambin P et al. IJROBP 1993"
+     },
+     {
+      "source": "Haie-Meder C et al. IJROBP 1994"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology",
+    "dose rate"
+   ],
+   "teaches": [
+    "b-ldp-rate-evidence"
+   ]
+  },
+  {
+   "id": "q-ldp-convert",
+   "stem": [
+    {
+     "text": "A patient on an oral tongue PDR implant (hourly pulses of 0.5 Gy) asks to have pulses every 3 hours at night so he can sleep. The total dose and end time would not change. What is the right response?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Agree; total dose and overall time decide the biological effect"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Agree, and increase the total dose to compensate for the gaps"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Explain that larger, less frequent pulses act more like HDR fractions on late tissues; if the interval must change, recalculate and lower the total dose"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Switch to a single HDR fraction for the remaining dose"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "For a continuous LDR course this would be nearly true, which is why it sounds right; it ignores repair between pulses."
+      }
+     ],
+     "B": [
+      {
+       "text": "Gaps feel like lost dose, but the pulses grow to keep the total, which raises late effects."
+      }
+     ],
+     "D": [
+      {
+       "text": "It solves the sleep problem but replaces a planned PDR course with an uncalculated large fraction near the mandible."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "With PDR, the biological effect depends on "
+     },
+     {
+      "text": "pulse size and interval",
+      "bold": true
+     },
+     {
+      "text": ", not just total dose and overall time. Larger pulses given less often lose LDR-like sparing of "
+     },
+     {
+      "text": "late-reacting tissue",
+      "bold": true
+     },
+     {
+      "text": " (here mandible and tongue). Keep pulses small and hourly; if the interval must lengthen, "
+     },
+     {
+      "text": "recalculate with an incomplete-repair LQ model and lower the total dose",
+      "bold": true
+     },
+     {
+      "text": " (GEC-ESTRO)."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "PDR safe when pulses are small and hourly."
+      }
+     ],
+     [
+      {
+       "text": "Longer interval: lower total."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Ignores pulse size."
+      }
+     ],
+     "B": [
+      {
+       "text": "Wrong direction."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Uncalculated change."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "GEC-ESTRO head and neck brachytherapy recommendations (Mazeron 2009; Kovács 2017)"
+     },
+     {
+      "source": "Baker S et al. Clin Oncol 2013"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "radiobiology",
+    "pdr"
+   ],
+   "teaches": [
+    "b-ldp-pulse-rules",
+    "b-ldp-pulse-trap"
+   ]
+  },
+  {
+   "id": "q-ldp-pdrgyn",
+   "stem": [
+    {
+     "text": "On day 2 of a 3-day PDR cervix fraction, the patient becomes bloated and has not opened her bowels. Her day-1 plan met all organ limits. What is the best next step?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Continue; the plan met the limits and brachytherapy dose does not depend on position"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Re-image with the applicator in place and re-plan or adjust if the rectal or sigmoid dose has risen"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Remove the applicator and give the remaining dose by external beam"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Give a laxative and continue without imaging"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Target dose barely changes when the patient moves, which makes this tempting, but the organs at risk move relative to the applicator."
+      }
+     ],
+     "C": [
+      {
+       "text": "It discards a working implant for a change that re-planning can handle."
+      }
+     ],
+     "D": [
+      {
+       "text": "Treating the symptom may help comfort, but it does not tell you the dose the rectum is receiving now."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Over a long PDR fraction, "
+     },
+     {
+      "text": "rectal volume often grows",
+      "bold": true
+     },
+     {
+      "text": " and the applicator can shift, so the "
+     },
+     {
+      "text": "delivered",
+      "bold": true
+     },
+     {
+      "text": " organ dose can exceed the plan by up to about a third. "
+     },
+     {
+      "text": "Re-image and re-plan",
+      "bold": true
+     },
+     {
+      "text": ": the accumulated rectal dose predicts late toxicity better than the planned dose."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Long fraction, moving bowel: re-image."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Organs move."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Unnecessary."
+      }
+     ],
+     "D": [
+      {
+       "text": "Blind to dose."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "De Leeuw AA et al. Radiother Oncol 2009"
+     },
+     {
+      "source": "Morgia M et al. Radiother Oncol 2013"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "cervix",
+    "pdr",
+    "safety"
+   ],
+   "teaches": [
+    "b-ldp-cx-drift",
+    "b-ldp-plan-trap"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ldp-icru38",
+   "front": [
+    {
+     "text": "ICRU 38 dose-rate classes?"
+    }
+   ],
+   "back": [
+    {
+     "text": "LDR 0.4 to 2 Gy/h; MDR 2 to 12 Gy/h; HDR over 12 Gy/h."
+    }
+   ],
+   "sourceBlockId": "b-ldp-classes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-pdr",
+   "front": [
+    {
+     "text": "PDR source and pulse pattern?"
+    }
+   ],
+   "back": [
+    {
+     "text": "One Ir-192 source of 0.5 to 1 Ci; pulses usually hourly (1 to 4 h), 10 to 30 minutes each; LDR total dose and time."
+    }
+   ],
+   "sourceBlockId": "b-ldp-pdr-how",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-interval",
+   "front": [
+    {
+     "text": "What must change if PDR pulses are spaced further apart?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Lower the total dose: larger, less frequent pulses raise late effects."
+    }
+   ],
+   "sourceBlockId": "b-ldp-pulse-rules",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-hn-pulse",
+   "front": [
+    {
+     "text": "GEC-ESTRO example: T1N0 oral monotherapy with hourly vs 2-hourly pulses?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 70 Gy hourly; about 60 Gy with 0.8 Gy every 2 hours."
+    }
+   ],
+   "sourceBlockId": "b-ldp-pulse-rules",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-halflives",
+   "front": [
+    {
+     "text": "Half-lives of I-125, Pd-103 and Cs-131?"
+    }
+   ],
+   "back": [
+    {
+     "text": "59.4 days, 17 days, 9.7 days."
+    }
+   ],
+   "sourceBlockId": "b-ldp-src",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-initrate",
+   "front": [
+    {
+     "text": "Formula for initial dose rate of a permanent implant?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Total dose × 0.693 ÷ half-life."
+    }
+   ],
+   "sourceBlockId": "b-ldp-rate-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-co60",
+   "front": [
+    {
+     "text": "Why do many Indian centres use cobalt-60 HDR?"
+    }
+   ],
+   "back": [
+    {
+     "text": "5.3-year half-life: source lasts years (Ir-192 changed every 3 to 4 months); equivalent plans."
+    }
+   ],
+   "sourceBlockId": "b-ldp-india-co",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-ptv",
+   "front": [
+    {
+     "text": "Is a PTV margin added in brachytherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Usually not: the PTV is the CTV, because sources move with the tissue."
+    }
+   ],
+   "sourceBlockId": "b-ldp-volumes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-v150",
+   "front": [
+    {
+     "text": "What does V150 report?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Volume receiving at least 150% of the prescription: the hot-spot volume."
+    }
+   ],
+   "sourceBlockId": "b-ldp-report",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-geometry",
+   "front": [
+    {
+     "text": "Can dwell-time optimisation fix widely spaced catheters?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No: it creates high-dose sleeves and necrosis; geometry comes first."
+    }
+   ],
+   "sourceBlockId": "b-ldp-geom-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-rate-trial",
+   "front": [
+    {
+     "text": "Cervix LDR 0.4 vs 0.8 Gy/h trial result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Same control and survival; more late complications at 0.8 Gy/h."
+    }
+   ],
+   "sourceBlockId": "b-ldp-rate-evidence",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-window",
+   "front": [
+    {
+     "text": "Recommended LDR or PDR-equivalent dose-rate window?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 0.3 to 1 Gy/h; above 1 Gy/h reduce the total dose."
+    }
+   ],
+   "sourceBlockId": "b-ldp-rate-evidence",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-repair",
+   "front": [
+    {
+     "text": "Which R gives low dose rate its real therapeutic gain?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Repair: late-reacting normal tissues repair sublethal damage during exposure."
+    }
+   ],
+   "sourceBlockId": "b-ldp-repair",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-aiims",
+   "front": [
+    {
+     "text": "PDR vs HDR cervix randomised trial (AIIMS 2016)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No significant difference in late rectal, bladder or vaginal toxicity or survival; a small trial (37 patients)."
+    }
+   ],
+   "sourceBlockId": "b-ldp-india-aiims",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-drift",
+   "front": [
+    {
+     "text": "Why can delivered rectal dose exceed the plan in PDR cervix?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Rectal volume grows and the applicator shifts over the long fraction; re-image."
+    }
+   ],
+   "sourceBlockId": "b-ldp-cx-drift",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-endom",
+   "front": [
+    {
+     "text": "Inoperable endometrial cancer brachytherapy target?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Whole uterus, prescribed to its outer contour (with cervix and upper vagina)."
+    }
+   ],
+   "sourceBlockId": "b-ldp-endom",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldp-vault",
+   "front": [
+    {
+     "text": "Why is PDR rarely used for adjuvant vault brachytherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Low dose does not justify days in bed, catheter, thrombosis risk and bowel slowing."
+    }
+   ],
+   "sourceBlockId": "b-ldp-endom",
+   "kind": "manual"
+  }
+ ]
+}

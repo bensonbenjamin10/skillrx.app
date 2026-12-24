@@ -25,9 +25,9 @@ export function optionSaid(k: OptionKey, text: readonly Span[], state: OptionSta
 /** The verdict's one line, in the note and in the fuller explanation. */
 export const verdictLine = (correct: boolean, right: OptionKey): string => (correct ? `Right. It’s ${right}.` : `Not quite. It’s ${right}.`);
 
-/** The link to the fuller explanation names what is behind it: why her pick felt right, or what a right answer leaves to read; and how others answered, when that is there (R1-270). */
+/** The link to the fuller explanation names what is behind it: why her pick felt right, or what a right answer leaves to read; and how others answered, when that is there (R1-271). */
 export const moreLink = (correct: boolean, chosen: OptionKey, others: boolean): string =>
   others ? (correct ? 'The clue, and how others answered' : `Why ${chosen} felt right, and how others answered`) : correct ? 'The clue and the other options' : `Why ${chosen} felt right, and more`;
 
-/** Whose answers the shares are (R1-270): "First answers from about 210 residents in year 2". */
+/** Whose answers the shares are (R1-271): "First answers from about 210 residents in year 2". */
 export const othersLine = (o: OthersAnswered): string => `First answers from about ${o.about.toLocaleString('en-IN')} ${o.group === 'year' ? `residents in year ${o.year}` : 'doctors on SkillRx'}`;

@@ -52,6 +52,28 @@
     "q-scd-syncope",
     "q-scd-40days"
   ],
+  "concepts": [
+    {
+      "slug": "sudden-cardiac-death",
+      "name": "Sudden cardiac death",
+      "definition": [
+        {
+          "text": "Natural death from a cardiac cause within 1 hour of the first symptoms, or within 24 hours of being seen well if nobody saw it. Coronary disease causes about three in four adult cases."
+        }
+      ],
+      "block": "b-scd-define"
+    },
+    {
+      "slug": "pulseless-electrical-activity",
+      "name": "Pulseless electrical activity (PEA)",
+      "definition": [
+        {
+          "text": "Organised electrical activity with no cardiac output. Look for a mechanical or metabolic cause: hypovolaemia, tamponade, massive PE, severe hypoxia, acidosis. Survival is worse than with VF."
+        }
+      ],
+      "block": "b-scd-mechanism"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -217,7 +239,14 @@
           "bold": true
         },
         {
-          "text": " is the end of the line, often the late result of untreated VF. Bradyarrhythmias and asystole as the first event are more common in advanced heart failure and in the very ill."
+          "text": " is the end of the line, often the late result of untreated VF. Bradyarrhythmias and asystole as the first event are more common in "
+        },
+        {
+          "text": "advanced heart failure",
+          "concept": "advanced-heart-failure-referral"
+        },
+        {
+          "text": " and in the very ill."
         }
       ]
     },
@@ -280,7 +309,18 @@
           "id": "r-electric",
           "cells": [
             "Primary electrical disease",
-            "Long QT, Brugada, CPVT, short QT, WPW with AF, early repolarisation",
+            [
+              {
+                "text": "Long QT, Brugada, "
+              },
+              {
+                "text": "CPVT",
+                "concept": "cpvt"
+              },
+              {
+                "text": ", short QT, WPW with AF, early repolarisation"
+              }
+            ],
             "Young people with a normal-looking heart"
           ]
         },
@@ -440,7 +480,12 @@
         {
           "id": "r-lqt",
           "cells": [
-            "Long QT syndrome",
+            [
+              {
+                "text": "Long QT syndrome",
+                "concept": "long-qt-syndrome"
+              }
+            ],
             "QTc 480 ms or more on repeated ECGs (460 ms or more with arrhythmic syncope)",
             "LQT1 exercise and swimming; LQT2 a sudden noise or the postpartum period; LQT3 rest and sleep",
             "Beta-blocker (nadolol or propranolol); avoid QT-prolonging drugs; ICD after arrest"
@@ -531,7 +576,8 @@
       "content": [
         {
           "text": "Commotio cordis",
-          "bold": true
+          "bold": true,
+          "concept": "commotio-cordis"
         },
         {
           "text": " is VF from a blunt blow to a normal chest (a cricket ball, a hockey puck, a fist) landing in a narrow window on the "
@@ -647,7 +693,14 @@
       "title": "Where people go wrong: calling an exertional collapse a faint",
       "content": [
         {
-          "text": "A vasovagal faint happens "
+          "text": "A "
+        },
+        {
+          "text": "vasovagal faint",
+          "concept": "vasovagal-syncope"
+        },
+        {
+          "text": " happens "
         },
         {
           "text": "after",
@@ -789,7 +842,12 @@
           "text": " carries a high risk of another arrest. For them an "
         },
         {
-          "text": "implantable cardioverter-defibrillator (ICD)",
+          "text": "implantable cardioverter-defibrillator",
+          "bold": true,
+          "concept": "implantable-defibrillator"
+        },
+        {
+          "text": " (ICD)",
           "bold": true
         },
         {
@@ -859,7 +917,18 @@
         {
           "id": "r-nyha4",
           "cells": [
-            "NYHA IV not due for CRT, LVAD or transplant; life expectancy under 1 year",
+            [
+              {
+                "text": "NYHA IV not due for CRT, "
+              },
+              {
+                "text": "LVAD",
+                "concept": "lvad"
+              },
+              {
+                "text": " or transplant; life expectancy under 1 year"
+              }
+            ],
             "No"
           ]
         }
@@ -911,7 +980,14 @@
           "bold": true
         },
         {
-          "text": ", non-sustained VT, an apical aneurysm, extensive scar on MRI and an LVEF below 50%. ESC uses the "
+          "text": ", "
+        },
+        {
+          "text": "non-sustained VT",
+          "concept": "nsvt"
+        },
+        {
+          "text": ", an apical aneurysm, extensive scar on MRI and an LVEF below 50%. ESC uses the "
         },
         {
           "text": "HCM Risk-SCD",
@@ -1145,6 +1221,9 @@
       ],
       "teaches": [
         "b-scd-define"
+      ],
+      "concepts": [
+        "sudden-cardiac-death"
       ]
     },
     {
@@ -1202,6 +1281,9 @@
       "teaches": [
         "b-scd-epi",
         "b-scd-mechanism"
+      ],
+      "concepts": [
+        "pulseless-electrical-activity"
       ]
     },
     {

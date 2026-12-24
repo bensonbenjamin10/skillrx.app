@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "medrt-thymic-staging-surgery",
+    "title": "Thymoma and thymic carcinoma: presentation, WHO types, Masaoka-Koga and TNM staging, surgery",
+    "book": "perez-brady-8e",
+    "chapter": 58,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Thymoma",
+      "Thymic carcinoma",
+      "Masaoka-Koga staging",
+      "Thymic epithelial tumour",
+      "Anterior mediastinal mass",
+      "Thymic carcinoid",
+      "Thymectomy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3624,
+      "to": 3740
+    },
+    "guidelines": [
+      "NCCN Guidelines: Thymomas and Thymic Carcinomas (current version)",
+      "ESMO clinical practice guideline: thymic epithelial tumours (Girard, Ann Oncol 2015)",
+      "ITMIG Masaoka-Koga definitions (Detterbeck, J Thorac Oncol 2011)",
+      "ITMIG CT mediastinal compartments (Carter, J Thorac Oncol 2014)",
+      "AJCC Cancer Staging Manual 8th edition: thymus",
+      "IASLC thymic epithelial tumour staging proposals for the 9th edition (J Thorac Oncol 2023)",
+      "WHO Classification of Tumours: Thoracic Tumours, 5th edition (2021)",
+      "American Radium Society Appropriate Use Criteria: thymic carcinoma (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-mth-mg",
+    "q-mth-koga"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-thymoma",
+      "name": "Thymoma",
+      "definition": [
+        {
+          "text": "Commonest primary tumour of the anterior mediastinum in adults. Slow, spreads by direct invasion and pleural seeding, rarely to nodes. A third to a half of patients have myasthenia gravis."
+        }
+      ],
+      "block": "b-mth-epi"
+    },
+    {
+      "slug": "ro-thymic-carcinoma",
+      "name": "Thymic carcinoma",
+      "definition": [
+        {
+          "text": "Frank carcinoma of the thymus, most often squamous, usually CD5 and CD117 positive. Invades early, involves nodes in a third to a half, and has the worst survival of thymic epithelial tumours."
+        }
+      ],
+      "block": "b-mth-who"
+    },
+    {
+      "slug": "ro-masaoka-koga-stage",
+      "name": "Masaoka-Koga stage",
+      "definition": [
+        {
+          "text": "Thymoma stage by invasion. I: encapsulated; IIA: microscopic and IIB: macroscopic spread through the capsule; III: neighbouring organ; IVA: pleural or pericardial implants; IVB: nodes or blood."
+        }
+      ],
+      "block": "b-mth-mk"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mth-mass",
+      "level": 1,
+      "text": "The anterior mediastinal mass and how a thymic tumour presents",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mth-compart",
+      "content": [
+        {
+          "text": "For imaging and reporting, ITMIG divides the mediastinum on CT into three compartments with no true walls between them: the "
+        },
+        {
+          "text": "prevascular (anterior)",
+          "bold": true
+        },
+        {
+          "text": " compartment in front of the pericardium and great vessels, holding the thymus, fat and nodes; the "
+        },
+        {
+          "text": "visceral (middle)",
+          "bold": true
+        },
+        {
+          "text": " compartment with the heart, great vessels, trachea, oesophagus and nodes; and the "
+        },
+        {
+          "text": "paravertebral (posterior)",
+          "bold": true
+        },
+        {
+          "text": " compartment along the spine, with the sympathetic chain and intercostal nerves. Naming the compartment first shortens the differential more than any single feature of the mass."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mth-ddx",
+      "caption": "Mediastinal masses by ITMIG compartment: what to think of first",
+      "rowHeaders": true,
+      "columns": [
+        "Compartment",
+        "Commonest malignant lesions",
+        "Clue that points the way"
+      ],
+      "rows": [
+        {
+          "id": "r-ddx-ant",
+          "cells": [
+            [
+              {
+                "text": "Prevascular (anterior)"
+              }
+            ],
+            [
+              {
+                "text": "Thymoma and thymic carcinoma",
+                "bold": true
+              },
+              {
+                "text": ", lymphoma (Hodgkin, "
+              },
+              {
+                "text": "primary mediastinal B-cell",
+                "concept": "ro-primary-mediastinal-lymphoma"
+              },
+              {
+                "text": "), "
+              },
+              {
+                "text": "germ cell tumours",
+                "bold": true
+              },
+              {
+                "text": ", retrosternal thyroid"
+              }
+            ],
+            [
+              {
+                "text": "Myasthenia favours thymoma; B symptoms and nodes elsewhere favour lymphoma; a young man with raised AFP or beta-hCG has a germ cell tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ddx-mid",
+          "cells": [
+            [
+              {
+                "text": "Visceral (middle)"
+              }
+            ],
+            [
+              {
+                "text": "Nodal metastases, lymphoma, tracheal and oesophageal tumours"
+              }
+            ],
+            [
+              {
+                "text": "Airway or swallowing symptoms; nodes in a known primary"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ddx-post",
+          "cells": [
+            [
+              {
+                "text": "Paravertebral (posterior)"
+              }
+            ],
+            [
+              {
+                "text": "Neurogenic tumours",
+                "bold": true
+              },
+              {
+                "text": " (schwannoma, neurofibroma, malignant nerve sheath tumour; "
+              },
+              {
+                "text": "neuroblastoma",
+                "concept": "ro-neuroblastoma"
+              },
+              {
+                "text": " in children), sarcomas"
+              }
+            ],
+            [
+              {
+                "text": "Widened foramen or rib erosion on CT; NF1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-epi",
+      "content": [
+        {
+          "text": "Thymic epithelial tumours are rare: thymoma occurs in roughly "
+        },
+        {
+          "text": "1 to 2 per million people a year",
+          "bold": true
+        },
+        {
+          "text": ", mostly in the fifth to seventh decades, and is still the "
+        },
+        {
+          "text": "commonest primary tumour of the anterior mediastinum",
+          "bold": true
+        },
+        {
+          "text": " in adults. Thymoma grows slowly and spreads mainly by "
+        },
+        {
+          "text": "direct invasion and by seeding the pleura and pericardium",
+          "bold": true
+        },
+        {
+          "text": " (drop metastases); nodal spread is uncommon (about 2% in large surgical series) and blood-borne spread rare. Thymic carcinoma behaves like a carcinoma of any other organ: it invades early, involves "
+        },
+        {
+          "text": "nodes in about a third to a half",
+          "bold": true
+        },
+        {
+          "text": " of patients and metastasises to bone, liver and lung."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-para",
+      "content": [
+        {
+          "text": "About a third of thymomas are found by chance on a chest film or CT, a third present with local pressure (cough, chest pain, phrenic palsy, "
+        },
+        {
+          "text": "superior vena cava obstruction",
+          "concept": "ro-svc-obstruction"
+        },
+        {
+          "text": ") and a third with an "
+        },
+        {
+          "text": "autoimmune syndrome",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Myasthenia gravis",
+          "bold": true
+        },
+        {
+          "text": " is the leading one, seen in roughly a third to a half of patients with thymoma; conversely only about "
+        },
+        {
+          "text": "10 to 15% of people with myasthenia have a thymoma",
+          "bold": true
+        },
+        {
+          "text": ", most having thymic hyperplasia. Others are "
+        },
+        {
+          "text": "pure red cell aplasia",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "hypogammaglobulinaemia (Good syndrome)",
+          "bold": true
+        },
+        {
+          "text": " and a long list of autoimmune diseases. Patients with thymoma also carry an excess risk of a "
+        },
+        {
+          "text": "second cancer",
+          "bold": true
+        },
+        {
+          "text": ", so follow-up is lifelong. Thymic carcinoma rarely causes these syndromes."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mth-mg-pearl",
+      "content": [
+        {
+          "text": "Ask every patient with an anterior mediastinal mass about drooping eyelids, double vision and fatigable weakness, and check acetylcholine receptor antibodies before anyone gives an anaesthetic.",
+          "bold": true
+        },
+        {
+          "text": " Undiagnosed myasthenia can turn a routine thymectomy into a postoperative myasthenic crisis. Neurology optimises the patient first (see the note “Myasthenia gravis, Lambert-Eaton syndrome and botulism”)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-workup",
+      "content": [
+        {
+          "text": "Work-up: "
+        },
+        {
+          "text": "contrast CT of the chest",
+          "bold": true
+        },
+        {
+          "text": " is the base test; "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " helps when the mass is cystic or when vessel or pericardial invasion is uncertain; "
+        },
+        {
+          "text": "FDG PET-CT",
+          "bold": true
+        },
+        {
+          "text": " is most useful for suspected thymic carcinoma or advanced disease (a normal thymus in young adults and rebound hyperplasia after chemotherapy take up FDG too). Measure "
+        },
+        {
+          "text": "AFP and beta-hCG",
+          "bold": true
+        },
+        {
+          "text": " (and LDH) in every young man to exclude a germ cell tumour. A "
+        },
+        {
+          "text": "biopsy is not needed",
+          "bold": true
+        },
+        {
+          "text": " when the picture is typical of thymoma and the mass is clearly resectable: the operation gives the diagnosis. Biopsy first when the mass looks unresectable, when lymphoma or germ cell tumour is possible, or before induction therapy; use a "
+        },
+        {
+          "text": "core needle by an anterior, extrapleural route",
+          "bold": true
+        },
+        {
+          "text": " where possible to avoid crossing the pleura."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mth-trap-lymph",
+      "title": "Where people go wrong: sending every anterior mass straight to the surgeon",
+      "content": [
+        {
+          "text": "A large anterior mass in a young adult with fever, sweats, weight loss or nodes elsewhere is "
+        },
+        {
+          "text": "lymphoma until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ", and in a young man raised "
+        },
+        {
+          "text": "AFP or beta-hCG",
+          "bold": true
+        },
+        {
+          "text": " means a germ cell tumour that is treated with chemotherapy first. Neither should be resected. A bulky anterior mass can also "
+        },
+        {
+          "text": "compress the airway under general anaesthesia",
+          "bold": true
+        },
+        {
+          "text": ": get the anaesthetist and a CT of the airway involved before any procedure (see the note “Mediastinal masses by compartment, and hypoventilation: neuromuscular, chest wall and home NIV”)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-mg",
+      "questionId": "q-mth-mg"
+    },
+    {
+      "type": "heading",
+      "id": "h-mth-path",
+      "level": 1,
+      "text": "WHO types, molecular biology and thymic neuroendocrine tumours",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mth-who-intro",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "WHO classification (5th edition, 2021)",
+          "bold": true
+        },
+        {
+          "text": " sorts thymic epithelial tumours by the shape of the epithelial cells and how many immature T lymphocytes sit among them. Older systems (Bernatz, Muller-Hermelink) are of historical interest only. Agreement between pathologists is far better with the WHO scheme, and its two clearly distinct groups, "
+        },
+        {
+          "text": "type B3 and thymic carcinoma",
+          "bold": true
+        },
+        {
+          "text": ", are the ones that change treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mth-who",
+      "caption": "WHO 2021 thymic epithelial tumours: what the pathologist sees and what it means",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Epithelial cells and lymphocytes",
+        "Behaviour"
+      ],
+      "rows": [
+        {
+          "id": "r-who-a",
+          "cells": [
+            [
+              {
+                "text": "A",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bland spindle or oval cells; few lymphocytes"
+              }
+            ],
+            [
+              {
+                "text": "Indolent; nearly always stage I to II"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who-ab",
+          "cells": [
+            [
+              {
+                "text": "AB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Type A areas mixed with lymphocyte-rich areas"
+              }
+            ],
+            [
+              {
+                "text": "Indolent; mostly early stage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who-b1",
+          "cells": [
+            [
+              {
+                "text": "B1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Looks like normal thymic cortex; lymphocyte-rich, scattered epithelial cells"
+              }
+            ],
+            [
+              {
+                "text": "Low grade"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who-b2",
+          "cells": [
+            [
+              {
+                "text": "B2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More plump epithelial cells with clear nucleoli among many lymphocytes"
+              }
+            ],
+            [
+              {
+                "text": "Intermediate; often invasive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who-b3",
+          "cells": [
+            [
+              {
+                "text": "B3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sheets of polygonal, mildly atypical epithelial cells; few lymphocytes"
+              }
+            ],
+            [
+              {
+                "text": "Most aggressive thymoma; often stage III and more recurrence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who-tc",
+          "cells": [
+            [
+              {
+                "text": "Thymic carcinoma",
+                "bold": true
+              },
+              {
+                "text": " (old “type C”)"
+              }
+            ],
+            [
+              {
+                "text": "Frank carcinoma (squamous most common); usually "
+              },
+              {
+                "text": "CD5 and CD117 (KIT) positive",
+                "bold": true
+              },
+              {
+                "text": "; no immature TdT-positive T cells"
+              }
+            ],
+            [
+              {
+                "text": "Invasive, nodal and distant spread; worst survival"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-tc-path",
+      "content": [
+        {
+          "text": "Thymic carcinoma has subtypes: "
+        },
+        {
+          "text": "squamous cell",
+          "bold": true
+        },
+        {
+          "text": " (the commonest), basaloid, mucoepidermoid, lymphoepithelial, adenocarcinoma and the highly lethal "
+        },
+        {
+          "text": "NUT carcinoma",
+          "bold": true
+        },
+        {
+          "text": ". Low-grade subtypes (basaloid, mucoepidermoid) do better than high-grade ones. A "
+        },
+        {
+          "text": "multilocular thymic cyst",
+          "bold": true
+        },
+        {
+          "text": " can hide a carcinoma in its wall, so cystic lesions need thorough sampling. Before calling a thymic carcinoma primary, exclude a lung or other metastasis; CD5 and CD117 positivity favours a thymic origin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-molec",
+      "content": [
+        {
+          "text": "Molecular biology splits these tumours in two. Most "
+        },
+        {
+          "text": "type A and AB",
+          "bold": true
+        },
+        {
+          "text": " thymomas carry a unique "
+        },
+        {
+          "text": "GTF2I missense mutation (L424H)",
+          "bold": true
+        },
+        {
+          "text": ", found in no other cancer and linked with better survival. "
+        },
+        {
+          "text": "Type B3 thymoma and thymic carcinoma",
+          "bold": true
+        },
+        {
+          "text": " instead carry many copy-number changes (for example CDKN2A loss). The TCGA analysis (2018) found four molecular groups that broadly track WHO type. "
+        },
+        {
+          "text": "KIT is overexpressed",
+          "bold": true
+        },
+        {
+          "text": " in most thymic carcinomas but mutated in only a few percent; the rare KIT-mutated tumour may respond to a KIT inhibitor. "
+        },
+        {
+          "text": "EGFR",
+          "concept": "ro-egfr"
+        },
+        {
+          "text": " is often overexpressed without mutation, and EGFR inhibitors have not worked."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-ihc",
+      "questionId": "q-mth-ihc"
+    },
+    {
+      "type": "text",
+      "id": "b-mth-nets",
+      "content": [
+        {
+          "text": "Thymic neuroendocrine tumours",
+          "bold": true
+        },
+        {
+          "text": " (typical and atypical carcinoid, large cell neuroendocrine carcinoma, small cell carcinoma) make up a small share of anterior mediastinal tumours. They occur mostly in "
+        },
+        {
+          "text": "men in mid-life",
+          "bold": true
+        },
+        {
+          "text": ", and a quarter or more are linked with "
+        },
+        {
+          "text": "MEN1",
+          "bold": true
+        },
+        {
+          "text": " or with "
+        },
+        {
+          "text": "ectopic ACTH (Cushing syndrome)",
+          "bold": true
+        },
+        {
+          "text": ". They are often locally advanced with nodal spread at diagnosis and recur in many patients, sometimes years later. Treatment is "
+        },
+        {
+          "text": "complete resection",
+          "bold": true
+        },
+        {
+          "text": ", with radiation or chemotherapy after incomplete resection; staging borrows the thymoma systems. In a combined ESTS and ITMIG series five-year survival was about two thirds, but "
+        },
+        {
+          "text": "MEN1-associated tumours do much worse",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mth-stage",
+      "level": 1,
+      "text": "Staging: Masaoka-Koga, TNM 8th edition and the 9th edition changes",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mth-mk-intro",
+      "content": [
+        {
+          "text": "Masaoka-Koga",
+          "bold": true
+        },
+        {
+          "text": " is a surgical-pathological system built on how far the tumour has breached its capsule and what it has invaded. It is still the language of almost all the evidence on adjuvant radiation, so radiation oncologists must be fluent in it even after TNM became official."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mth-mk",
+      "caption": "Masaoka-Koga stage (as defined by ITMIG, 2011)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-mk-1",
+          "cells": [
+            [
+              {
+                "text": "I",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Grossly and microscopically completely encapsulated, including invasion into but not through the capsule"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mk-2a",
+          "cells": [
+            [
+              {
+                "text": "IIA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Microscopic",
+                "bold": true
+              },
+              {
+                "text": " invasion through the capsule"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mk-2b",
+          "cells": [
+            [
+              {
+                "text": "IIB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Macroscopic",
+                "bold": true
+              },
+              {
+                "text": " invasion into thymic or surrounding fat, or grossly adherent to (not through) mediastinal pleura or pericardium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mk-3",
+          "cells": [
+            [
+              {
+                "text": "III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Macroscopic invasion of a neighbouring organ: pericardium, great vessels, lung"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mk-4a",
+          "cells": [
+            [
+              {
+                "text": "IVA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pleural or pericardial metastases (implants)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mk-4b",
+          "cells": [
+            [
+              {
+                "text": "IVB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lymphatic or blood-borne metastasis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-book-note",
+      "content": [
+        {
+          "text": "The 8e text reprints the original "
+        },
+        {
+          "text": "1981 Masaoka table",
+          "bold": true
+        },
+        {
+          "text": ", which lists the two parts of stage II in the opposite order (macroscopic invasion first, microscopic capsular invasion second). "
+        },
+        {
+          "text": "Current practice uses the Koga 1994 modification as standardised by ITMIG (2011)",
+          "bold": true
+        },
+        {
+          "text": ": IIA is microscopic transcapsular invasion and IIB is macroscopic invasion of fat or adhesion to pleura or pericardium. Check which version a paper used before comparing stage II results."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mth-tnm",
+      "caption": "TNM for thymic epithelial tumours (AJCC/UICC 8th edition, from the ITMIG/IASLC proposals)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-t1a",
+          "cells": [
+            [
+              {
+                "text": "T1a",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Encapsulated or unencapsulated, with or without extension into mediastinal fat"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t1b",
+          "cells": [
+            [
+              {
+                "text": "T1b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Extension into the "
+              },
+              {
+                "text": "mediastinal pleura",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            [
+              {
+                "text": "T2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Invasion of the "
+              },
+              {
+                "text": "pericardium",
+                "bold": true
+              },
+              {
+                "text": " (partial or full thickness)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            [
+              {
+                "text": "T3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Invasion of "
+              },
+              {
+                "text": "lung, brachiocephalic vein, superior vena cava, phrenic nerve, chest wall",
+                "bold": true
+              },
+              {
+                "text": " or extrapericardial pulmonary vessels"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            [
+              {
+                "text": "T4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Invasion of "
+              },
+              {
+                "text": "aorta, arch vessels, intrapericardial pulmonary artery, myocardium, trachea or oesophagus",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            [
+              {
+                "text": "N1 / N2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "N1: anterior (perithymic) nodes. N2: deep intrathoracic or cervical nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            [
+              {
+                "text": "M1a / M1b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "M1a: separate pleural or pericardial nodules. M1b: lung parenchymal nodule or distant organ"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-groups",
+      "content": [
+        {
+          "text": "Stage groups (8th edition): "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": " T1 N0 M0; "
+        },
+        {
+          "text": "II",
+          "bold": true
+        },
+        {
+          "text": " T2 N0 M0; "
+        },
+        {
+          "text": "IIIA",
+          "bold": true
+        },
+        {
+          "text": " T3 N0 M0; "
+        },
+        {
+          "text": "IIIB",
+          "bold": true
+        },
+        {
+          "text": " T4 N0 M0; "
+        },
+        {
+          "text": "IVA",
+          "bold": true
+        },
+        {
+          "text": " any T with N1, or M1a (with N0 or N1); "
+        },
+        {
+          "text": "IVB",
+          "bold": true
+        },
+        {
+          "text": " any N2 or M1b. Note what TNM does not do: it "
+        },
+        {
+          "text": "does not separate an encapsulated tumour from one with capsular or fat invasion",
+          "bold": true
+        },
+        {
+          "text": ", so Masaoka-Koga I, IIA and IIB all become T1. Because the radiation evidence is written in Masaoka-Koga terms, ask the pathologist to report capsule, fat, pleura and margins explicitly."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-9th",
+      "content": [
+        {
+          "text": "The 9th edition (UICC TNM 9th edition, built on the IASLC proposals of Ruffini, J Thorac Oncol 2023)",
+          "bold": true
+        },
+        {
+          "text": " keeps N, M and the stage groups but redraws T. "
+        },
+        {
+          "text": "Size now counts in T1: T1a is 5 cm or less, T1b more than 5 cm",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "mediastinal pleura is dropped as a T descriptor",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Invasion of the lung or phrenic nerve moves down from T3 to T2",
+          "bold": true
+        },
+        {
+          "text": ", beside the pericardium; brachiocephalic vein, superior vena cava, chest wall and extrapericardial pulmonary vessels stay T3, and the T4 list is unchanged. Size entered because larger tumours relapse more even when fully resected. The 8e text predates these changes; check which edition a pathology report uses."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mth-pleura-pearl",
+      "content": [
+        {
+          "text": "A pleural nodule is M1a (stage IVA), not a T category.",
+          "bold": true
+        },
+        {
+          "text": " Thymoma that seeds the pleura is still often treated with "
+        },
+        {
+          "text": "curative intent",
+          "concept": "ro-curative-intent"
+        },
+        {
+          "text": " (induction chemotherapy, resection of implants, then radiation), which is why stage IVA patients appear in surgical and radiation series."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-koga",
+      "questionId": "q-mth-koga"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-tnm",
+      "questionId": "q-mth-tnm"
+    },
+    {
+      "type": "heading",
+      "id": "h-mth-mgmt",
+      "level": 1,
+      "text": "Prognosis, surgery, systemic therapy and follow-up",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-mth-prog",
+      "content": [
+        {
+          "text": "Two factors predict outcome in every large series: "
+        },
+        {
+          "text": "stage and completeness of resection (R0)",
+          "bold": true
+        },
+        {
+          "text": ". WHO type adds information (thymic carcinoma clearly worst, then B3), as does "
+        },
+        {
+          "text": "size",
+          "bold": true
+        },
+        {
+          "text": " (modern series find more relapse above about 4 to 5 cm, even in stage I). Myasthenia does not worsen survival and may improve it, probably because the tumour is found earlier. Survival for stage I and II thymoma is close to that of the general population; it falls in stage III and further in stage IV, while thymic carcinoma has much lower survival at every stage."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-surg",
+      "content": [
+        {
+          "text": "Complete en bloc thymectomy",
+          "bold": true
+        },
+        {
+          "text": " (the tumour with the whole thymus and perithymic fat) through a "
+        },
+        {
+          "text": "median sternotomy",
+          "bold": true
+        },
+        {
+          "text": " is the standard. Invaded pleura, pericardium, lung or brachiocephalic vein are removed with the tumour; one phrenic nerve may be sacrificed if lung function allows. "
+        },
+        {
+          "text": "Minimally invasive thymectomy (VATS or robotic)",
+          "bold": true
+        },
+        {
+          "text": " is acceptable for clinical stage I to II thymoma in experienced hands, provided the capsule is not breached and the oncological goals are the same as in open surgery; the American Radium Society advises "
+        },
+        {
+          "text": "against minimally invasive surgery for thymic carcinoma",
+          "bold": true
+        },
+        {
+          "text": ". Removing the tumour alone (thymomectomy) in patients without myasthenia is supported only by retrospective series. The surgeon should "
+        },
+        {
+          "text": "remove anterior (N1) nodes routinely and sample deep (N2) nodes",
+          "bold": true
+        },
+        {
+          "text": " in stage III disease and in thymic carcinoma, and should "
+        },
+        {
+          "text": "mark close margins and adherent areas with clips",
+          "bold": true
+        },
+        {
+          "text": " for the radiation oncologist."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-unres",
+      "content": [
+        {
+          "text": "When the tumour invades great vessels or is otherwise not resectable at presentation, treatment starts with "
+        },
+        {
+          "text": "induction therapy",
+          "bold": true
+        },
+        {
+          "text": ": cisplatin-based chemotherapy (for example cisplatin, doxorubicin and cyclophosphamide), which shrinks most thymomas and allows complete resection in a good share of patients, or "
+        },
+        {
+          "text": "induction chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " for those unfit for anthracyclines. Resection is then followed by postoperative radiation (see the note “Thymoma and thymic carcinoma: who needs PORT, doses, target volumes and technique”). Debulking an unresectable thymoma before radiation is debated; series disagree on whether it beats biopsy alone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mth-sys",
+      "caption": "Systemic therapy for advanced thymic epithelial tumours (NCCN, ESMO)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Thymoma",
+        "Thymic carcinoma"
+      ],
+      "rows": [
+        {
+          "id": "r-sys-1",
+          "cells": [
+            [
+              {
+                "text": "First line"
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin, doxorubicin and cyclophosphamide (CAP)",
+                "bold": true
+              },
+              {
+                "text": "; cisplatin with etoposide; carboplatin with paclitaxel"
+              }
+            ],
+            [
+              {
+                "text": "Carboplatin with paclitaxel",
+                "bold": true
+              },
+              {
+                "text": "; cisplatin-based combinations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sys-2",
+          "cells": [
+            [
+              {
+                "text": "Later lines"
+              }
+            ],
+            [
+              {
+                "text": "Octreotide with or without prednisone (if somatostatin-receptor positive), everolimus, pemetrexed"
+              }
+            ],
+            [
+              {
+                "text": "Lenvatinib",
+                "bold": true
+              },
+              {
+                "text": " or sunitinib (antiangiogenic), "
+              },
+              {
+                "text": "pembrolizumab",
+                "bold": true
+              },
+              {
+                "text": " in selected patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sys-3",
+          "cells": [
+            [
+              {
+                "text": "Checkpoint inhibitors"
+              }
+            ],
+            [
+              {
+                "text": "Avoid outside trials",
+                "bold": true
+              },
+              {
+                "text": ": high rates of severe immune myocarditis and myositis"
+              }
+            ],
+            [
+              {
+                "text": "Responses in about a fifth of patients; watch closely for myocarditis and myositis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mth-ici-trap",
+      "title": "Where people go wrong: treating thymoma like any other PD-L1-positive cancer",
+      "content": [
+        {
+          "text": "Thymoma is an organ of immune tolerance gone wrong. "
+        },
+        {
+          "text": "Immune checkpoint inhibitors",
+          "bold": true,
+          "concept": "ro-immune-checkpoint-inhibitors"
+        },
+        {
+          "text": " given for thymoma",
+          "bold": true
+        },
+        {
+          "text": " have caused severe "
+        },
+        {
+          "text": "myocarditis, myositis and myasthenia overlap",
+          "bold": true
+        },
+        {
+          "text": ", including complete heart block, in a large share of patients. They are not used for thymoma outside trials. In thymic carcinoma, where they are used, check "
+        },
+        {
+          "text": "troponin and CK",
+          "bold": true
+        },
+        {
+          "text": " at baseline and during the first cycles."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mth-fu",
+      "content": [
+        {
+          "text": "Thymoma recurs late, mostly on the "
+        },
+        {
+          "text": "pleura",
+          "bold": true
+        },
+        {
+          "text": ", with a median of about five years and reports beyond 20 years. NCCN advises "
+        },
+        {
+          "text": "CT of the chest every 6 months for 2 years, then yearly: for 5 years in thymic carcinoma and for 10 years in thymoma",
+          "bold": true
+        },
+        {
+          "text": "; many centres continue longer. A recurrence that can be completely re-resected has a good outlook, but repeat recurrence is common, so choose operations with care; radiation and chemotherapy treat the rest. Stay alert for second cancers and new autoimmune disease."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mth-india",
+      "content": [
+        {
+          "text": "In India, thymoma often reaches the radiation oncologist through "
+        },
+        {
+          "text": "neurology",
+          "bold": true
+        },
+        {
+          "text": ", after myasthenia gravis is diagnosed and a CT is done for the thymus. Ask early for the "
+        },
+        {
+          "text": "acetylcholine receptor antibody result and the neurologist's plan",
+          "bold": true
+        },
+        {
+          "text": ", since crisis management needs an ICU with ventilation and plasma exchange or IVIG. Thymic tumours are rare enough that most district hospitals see a few a year, so "
+        },
+        {
+          "text": "refer to a centre with a thoracic surgeon",
+          "bold": true
+        },
+        {
+          "text": " rather than attempting an occasional thymectomy. Thymectomy, chemotherapy and radiation are covered as packages under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true,
+          "concept": "ro-pm-jay"
+        },
+        {
+          "text": " in empanelled hospitals; "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": " availability is uneven, so it is kept for suspected carcinoma or advanced disease."
+        }
+      ],
+      "sources": [
+        "Ayushman Bharat PM-JAY health benefit packages",
+        "ICMR National Cancer Registry Programme reports"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mth-alg",
+      "title": "Anterior mediastinal mass with suspected thymic tumour",
+      "nodes": [
+        {
+          "id": "n-mth-1",
+          "text": "Young adult with B symptoms or nodes elsewhere, or a man with raised AFP or beta-hCG?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Biopsy (or diagnose by markers): lymphoma or germ cell tumour pathway, chemotherapy first; no upfront resection."
+            },
+            {
+              "label": "No",
+              "to": "n-mth-2"
+            }
+          ]
+        },
+        {
+          "id": "n-mth-2",
+          "text": "Check for myasthenia (AChR antibodies). Is the tumour clearly resectable on CT or MRI?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Complete en bloc thymectomy without biopsy (sternotomy; minimally invasive only for stage I to II thymoma, never for carcinoma). Adjuvant radiation by stage, histology and margin."
+            },
+            {
+              "label": "No or doubtful",
+              "to": "n-mth-3"
+            }
+          ]
+        },
+        {
+          "id": "n-mth-3",
+          "text": "Core biopsy by an extrapleural route. Fit for surgery after downstaging?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Induction chemotherapy (or chemoradiation), restage, resect, then postoperative radiation."
+            },
+            {
+              "label": "No",
+              "outcome": "Definitive radiation 60 to 70 Gy with concurrent platinum-etoposide if fit, or chemotherapy alone for widespread disease."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-vats",
+      "questionId": "q-mth-vats"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mth-ici",
+      "questionId": "q-mth-ici"
+    },
+    {
+      "type": "summary",
+      "id": "b-mth-summary",
+      "points": [
+        {
+          "id": "p-mth-1",
+          "text": [
+            {
+              "text": "Anterior mass: exclude lymphoma and germ cell tumour (AFP, beta-hCG) and check for myasthenia before any anaesthetic."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-2",
+          "text": [
+            {
+              "text": "Typical resectable thymoma: thymectomy without biopsy; biopsy (extrapleural core) only if unresectable or the diagnosis is in doubt."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-3",
+          "text": [
+            {
+              "text": "WHO 2021: A, AB, B1, B2, B3 and thymic carcinoma (CD5 and CD117 positive); B3 and carcinoma are the aggressive ones."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-4",
+          "text": [
+            {
+              "text": "Masaoka-Koga: IIA microscopic, IIB macroscopic or adherent; III organ invasion; IVA pleural implants; IVB nodes or distant."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-5",
+          "text": [
+            {
+              "text": "TNM 8th: fat T1a, pleura T1b, pericardium T2, vein and lung T3, aorta and trachea T4; pleural nodule M1a. 9th edition: T1 split at 5 cm, pleura dropped, lung and phrenic nerve become T2."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-6",
+          "text": [
+            {
+              "text": "Stage and R0 resection drive survival; open en bloc thymectomy with nodes for carcinoma; avoid checkpoint inhibitors in thymoma."
+            }
+          ]
+        },
+        {
+          "id": "p-mth-7",
+          "text": [
+            {
+              "text": "Follow up with CT chest for at least 10 years in thymoma: recurrences are late and pleural."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mth-mg",
+      "stem": "A 46-year-old woman has two months of evening ptosis and diplopia. CT shows a 5 cm smooth, encapsulated anterior mediastinal mass with clear fat planes; there are no enlarged nodes. AFP and beta-hCG are normal. What should happen next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT-guided transpleural fine-needle aspiration before any decision"
+        },
+        {
+          "key": "B",
+          "text": "Acetylcholine receptor antibodies and neurology optimisation, then complete thymectomy without a preoperative biopsy"
+        },
+        {
+          "key": "C",
+          "text": "PET-CT and definitive radiation to 60 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Induction cisplatin-based chemotherapy to shrink the mass first"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A tissue diagnosis feels safer, but for a typical, resectable thymoma the operation is both diagnosis and treatment, and a transpleural route risks pleural seeding.",
+          "C": "PET is useful for carcinoma and advanced disease, but a resectable thymoma is cured by surgery; radiation alone is for patients who cannot have an operation.",
+          "D": "Induction treatment is for tumours that look unresectable (great vessel or extensive invasion), not for an encapsulated 5 cm mass."
+        },
+        "whyRight": "Ptosis and diplopia with an anterior mass point to **thymoma with myasthenia gravis**. Confirm and **control the myasthenia before anaesthesia**, then perform a **complete en bloc thymectomy**. A biopsy is not required when the tumour is typical and resectable (NCCN, ESMO).",
+        "memoryCues": [
+          "Typical and resectable: operate without a biopsy.",
+          "Myasthenia is optimised before any anaesthetic."
+        ],
+        "allOptions": {
+          "A": "Not needed; transpleural route avoided.",
+          "B": "Correct.",
+          "C": "Not for a resectable tumour.",
+          "D": "For unresectable tumours only."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Thymomas and Thymic Carcinomas (current version)"
+          },
+          {
+            "source": "Girard N et al. Ann Oncol 2015 (ESMO thymic epithelial tumours)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "workup",
+        "surgery"
+      ],
+      "teaches": [
+        "b-mth-para",
+        "b-mth-workup"
+      ]
+    },
+    {
+      "id": "q-mth-ihc",
+      "stem": "A resected anterior mediastinal tumour shows sheets of keratinising squamous cells with marked atypia. Immunostains: CD5 positive, CD117 positive; the few lymphocytes present are mature and TdT negative. CT shows no lung mass. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Type B3 thymoma"
+        },
+        {
+          "key": "B",
+          "text": "Thymic squamous cell carcinoma"
+        },
+        {
+          "key": "C",
+          "text": "Type A thymoma"
+        },
+        {
+          "key": "D",
+          "text": "Metastatic squamous carcinoma of the lung"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "B3 is the most atypical thymoma, but it keeps immature TdT-positive T cells and is usually CD5 and CD117 negative.",
+          "C": "Type A is made of bland spindle cells, not atypical keratinising cells.",
+          "D": "Lung squamous carcinoma looks the same on H and E, but it is usually CD5 and CD117 negative, and there is no lung primary here."
+        },
+        "whyRight": "Overt squamous carcinoma with **CD5 and CD117 (KIT) positivity** and **no immature TdT-positive lymphocytes** is **thymic squamous cell carcinoma**, the commonest thymic carcinoma subtype (WHO 2021).",
+        "memoryCues": [
+          "Carcinoma + CD5 + CD117, no TdT T cells = thymic carcinoma."
+        ],
+        "allOptions": {
+          "A": "Has TdT-positive immature T cells.",
+          "B": "Correct.",
+          "C": "Bland spindle cells.",
+          "D": "Usually CD5 and CD117 negative; no primary."
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Tumours: Thoracic Tumours, 5th edition (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pathology"
+      ],
+      "teaches": [
+        "b-mth-who",
+        "b-mth-tc-path"
+      ],
+      "concepts": [
+        "ro-thymic-carcinoma"
+      ]
+    },
+    {
+      "id": "q-mth-koga",
+      "stem": "After thymectomy, the pathologist reports a 4 cm type B2 thymoma with microscopic invasion through the capsule into the surrounding fat. The mediastinal pleura and pericardium are free and the margins are clear. What are the Masaoka-Koga stage and the TNM 8th edition T category?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Masaoka-Koga IIA; T1a"
+        },
+        {
+          "key": "B",
+          "text": "Masaoka-Koga IIB; T1b"
+        },
+        {
+          "key": "C",
+          "text": "Masaoka-Koga IIA; T1b"
+        },
+        {
+          "key": "D",
+          "text": "Masaoka-Koga III; T2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IIB needs macroscopic invasion or gross adhesion, and T1b needs mediastinal pleural involvement; neither is present.",
+          "C": "The Masaoka-Koga stage is right, but in TNM fat invasion stays T1a; only pleural involvement makes T1b.",
+          "D": "Stage III and T2 need invasion of an organ such as the pericardium."
+        },
+        "whyRight": "Microscopic transcapsular invasion is **Masaoka-Koga IIA** (ITMIG definitions). In TNM 8th edition, tumour confined to the thymus or extending into **mediastinal fat is T1a**, whatever the capsule shows.",
+        "memoryCues": [
+          "IIA microscopic, IIB macroscopic.",
+          "TNM: fat is T1a, pleura T1b, pericardium T2."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs gross invasion or pleural involvement.",
+          "C": "Fat alone is T1a.",
+          "D": "Needs organ invasion."
+        },
+        "references": [
+          {
+            "source": "Detterbeck FC et al. J Thorac Oncol 2011 (ITMIG Masaoka-Koga definitions)"
+          },
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition: thymus"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-mth-mk",
+        "b-mth-tnm"
+      ],
+      "concepts": [
+        "ro-masaoka-koga-stage"
+      ]
+    },
+    {
+      "id": "q-mth-tnm",
+      "stem": "CT and surgery show a thymoma invading the left brachiocephalic vein and the adjacent lung, with one separate nodule on the parietal pleura. No nodes are involved. What is the TNM 8th edition stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage IIIA (T3 N0 M0)"
+        },
+        {
+          "key": "B",
+          "text": "Stage IIIB (T4 N0 M0)"
+        },
+        {
+          "key": "C",
+          "text": "Stage IVA (T3 N0 M1a)"
+        },
+        {
+          "key": "D",
+          "text": "Stage IVB (T3 N0 M1b)"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The vein and lung make T3, but the pleural nodule adds M1a and moves the stage to IVA.",
+          "B": "The brachiocephalic vein is a T3 structure; T4 is reserved for the aorta, arch vessels, intrapericardial pulmonary artery, myocardium, trachea and oesophagus.",
+          "D": "M1b is a lung parenchymal nodule or a distant organ; a pleural implant is M1a."
+        },
+        "whyRight": "Lung and **brachiocephalic vein invasion is T3**, and a **separate pleural nodule is M1a**, which places the tumour in **stage IVA** whatever the T and N0 or N1 status.",
+        "memoryCues": [
+          "Brachiocephalic vein and SVC are T3; aorta and arch vessels are T4.",
+          "Pleural implant = M1a = IVA."
+        ],
+        "allOptions": {
+          "A": "Misses M1a.",
+          "B": "Vein is T3.",
+          "C": "Correct.",
+          "D": "Pleural nodule is M1a."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition: thymus"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-mth-tnm",
+        "b-mth-groups"
+      ]
+    },
+    {
+      "id": "q-mth-vats",
+      "stem": "A 58-year-old man has a 4.5 cm anterior mediastinal mass. Core biopsy shows thymic squamous cell carcinoma. CT and PET show no nodal or distant disease and the tumour appears resectable. Which operation is advised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thoracoscopic (VATS) removal of the tumour alone to limit morbidity"
+        },
+        {
+          "key": "B",
+          "text": "Median sternotomy with complete en bloc thymectomy and lymph node dissection"
+        },
+        {
+          "key": "C",
+          "text": "Robotic thymectomy without node sampling, since nodes are PET negative"
+        },
+        {
+          "key": "D",
+          "text": "No operation: definitive chemoradiation is preferred for thymic carcinoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Small size tempts a minimally invasive, tumour-only operation, but thymic carcinoma infiltrates beyond what is seen, and minimally invasive surgery is advised against for it.",
+          "C": "PET misses small nodal deposits, and thymic carcinoma spreads to nodes far more often than thymoma; nodes should be dissected, not skipped.",
+          "D": "Chemoradiation is for unresectable or medically inoperable disease; complete resection is the cornerstone when it is possible."
+        },
+        "whyRight": "For resectable **thymic carcinoma**, the operation is an **open, complete en bloc thymectomy with lymph node dissection** (anterior and deep nodes), followed by adjuvant therapy as indicated. The American Radium Society advises against minimally invasive resection for thymic carcinoma; R0 resection is the strongest predictor of survival.",
+        "memoryCues": [
+          "Thymic carcinoma: open, en bloc, with nodes."
+        ],
+        "allOptions": {
+          "A": "Not for carcinoma.",
+          "B": "Correct.",
+          "C": "Nodes must be dissected.",
+          "D": "Surgery first when resectable."
+        },
+        "references": [
+          {
+            "source": "American Radium Society Appropriate Use Criteria: thymic carcinoma (2022)"
+          },
+          {
+            "source": "NCCN Guidelines: Thymomas and Thymic Carcinomas (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-mth-surg"
+      ]
+    },
+    {
+      "id": "q-mth-ici",
+      "stem": "A 49-year-old woman has recurrent type B2 thymoma with pleural disease after two lines of chemotherapy. Her tumour is strongly PD-L1 positive, and the family asks about pembrolizumab. What is the main reason to avoid it outside a trial?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thymoma never expresses PD-L1, so the test is unreliable"
+        },
+        {
+          "key": "B",
+          "text": "A high rate of severe immune-related myocarditis and myositis in thymoma"
+        },
+        {
+          "key": "C",
+          "text": "Pembrolizumab is contraindicated after previous mediastinal radiation"
+        },
+        {
+          "key": "D",
+          "text": "Response rates in thymoma are below 1%"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PD-L1 expression is in fact common in thymic tumours; the problem is toxicity, not the test.",
+          "C": "Prior radiation is not a contraindication to checkpoint inhibitors.",
+          "D": "Responses do occur in thymoma; the trials stopped short because of serious immune toxicity."
+        },
+        "whyRight": "In phase II studies of pembrolizumab and avelumab, **thymoma** patients had responses but a **high rate of grade 3 to 4 immune events, especially myocarditis and myositis**, sometimes with complete heart block. Guidelines advise **avoiding checkpoint inhibitors in thymoma outside trials**; in thymic carcinoma they are an option with close monitoring.",
+        "memoryCues": [
+          "Thymoma + checkpoint inhibitor = myocarditis risk."
+        ],
+        "allOptions": {
+          "A": "PD-L1 is often expressed.",
+          "B": "Correct.",
+          "C": "Not a contraindication.",
+          "D": "Responses do occur."
+        },
+        "references": [
+          {
+            "source": "Giaccone G et al. Lancet Oncol 2018 (pembrolizumab in thymic carcinoma)"
+          },
+          {
+            "source": "NCCN Guidelines: Thymomas and Thymic Carcinomas (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-mth-sys",
+        "b-mth-ici-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mth-ddx",
+      "front": "Commonest malignant lesions of the prevascular (anterior) mediastinum?",
+      "back": "Thymoma or thymic carcinoma, lymphoma, germ cell tumour, retrosternal thyroid.",
+      "sourceBlockId": "b-mth-ddx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-mg",
+      "front": "How often does a thymoma patient have myasthenia, and a myasthenia patient a thymoma?",
+      "back": "Thymoma: about a third to a half have myasthenia. Myasthenia: only about 10 to 15% have a thymoma.",
+      "sourceBlockId": "b-mth-para",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-biopsy",
+      "front": "When is a biopsy needed before thymoma surgery?",
+      "back": "Only if the mass looks unresectable, lymphoma or germ cell tumour is possible, or induction therapy is planned; a typical resectable thymoma goes straight to thymectomy.",
+      "sourceBlockId": "b-mth-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-spread",
+      "front": "How does thymoma usually spread?",
+      "back": "Locally and by pleural and pericardial seeding (drop metastases); nodes in only about 2%, blood-borne spread rare.",
+      "sourceBlockId": "b-mth-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-who-b3",
+      "front": "Which WHO types change treatment most?",
+      "back": "Type B3 thymoma and thymic carcinoma: both behave more aggressively and push towards adjuvant therapy.",
+      "sourceBlockId": "b-mth-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-ihc",
+      "front": "Immunostains that point to thymic carcinoma rather than thymoma or lung metastasis?",
+      "back": "CD5 and CD117 (KIT) positive, with no immature TdT-positive T lymphocytes.",
+      "sourceBlockId": "b-mth-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-gtf2i",
+      "front": "Signature mutation of type A and AB thymoma?",
+      "back": "GTF2I L424H missense mutation, unique to thymoma and linked with better survival.",
+      "sourceBlockId": "b-mth-molec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-net",
+      "front": "Two endocrine associations of thymic carcinoid?",
+      "back": "MEN1 and ectopic ACTH (Cushing syndrome); MEN1-associated tumours have a worse outlook.",
+      "sourceBlockId": "b-mth-nets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-iia-iib",
+      "front": "Masaoka-Koga IIA versus IIB?",
+      "back": "IIA: microscopic transcapsular invasion. IIB: macroscopic invasion into fat, or gross adhesion to pleura or pericardium.",
+      "sourceBlockId": "b-mth-mk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-t3t4",
+      "front": "TNM 8th: which structures make T3 and which T4?",
+      "back": "T3: lung, brachiocephalic vein, SVC, phrenic nerve, chest wall, extrapericardial pulmonary vessels. T4: aorta, arch vessels, intrapericardial pulmonary artery, myocardium, trachea, oesophagus.",
+      "sourceBlockId": "b-mth-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-iva",
+      "front": "TNM stage IVA for thymic tumours?",
+      "back": "Any T with N1 (anterior perithymic nodes), or M1a (pleural or pericardial nodules) with N0 or N1.",
+      "sourceBlockId": "b-mth-groups",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-9th",
+      "front": "Main T change in the 9th edition for thymic tumours?",
+      "back": "T1 split by size at 5 cm (T1a 5 cm or less, T1b over 5 cm); mediastinal pleura dropped; lung and phrenic nerve invasion move from T3 to T2. N, M and stage groups unchanged.",
+      "sourceBlockId": "b-mth-9th",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-prog",
+      "front": "Two factors that predict thymoma outcome in every large series?",
+      "back": "Stage and completeness of resection (R0).",
+      "sourceBlockId": "b-mth-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-surg",
+      "front": "Standard operation for thymoma?",
+      "back": "Complete en bloc thymectomy (tumour, whole thymus, perithymic fat) by sternotomy; minimally invasive only for stage I to II thymoma in expert hands.",
+      "sourceBlockId": "b-mth-surg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-sys",
+      "front": "First-line chemotherapy for advanced thymoma and for thymic carcinoma?",
+      "back": "Thymoma: cisplatin, doxorubicin, cyclophosphamide (CAP). Thymic carcinoma: carboplatin with paclitaxel.",
+      "sourceBlockId": "b-mth-sys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mth-fu",
+      "front": "NCCN follow-up after thymic tumour resection?",
+      "back": "CT chest every 6 months for 2 years, then yearly: 5 years for carcinoma, 10 years for thymoma.",
+      "sourceBlockId": "b-mth-fu",
+      "kind": "manual"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export function percents(counts: readonly number[]): number[] {
 }
 
 /**
- * How others answered one question (R1-270): the reader's own year of residency once {@link OTHERS_MIN} of them have
+ * How others answered one question (R1-271): the reader's own year of residency once {@link OTHERS_MIN} of them have
  * answered, else every doctor once that many have, else null (nothing is shown).
  */
 export function othersOf(options: readonly OptionKey[], tallies: readonly PickTally[], year: number | null): OthersAnswered | null {

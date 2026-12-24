@@ -5,7 +5,11 @@
     "title": "The practice of medicine, health promotion and screening: vaccine hesitancy, lead-time bias, NNS and NP-NCD",
     "book": "harrisons-21e",
     "chapter": 1,
-    "alsoCovers": [2, 3, 6],
+    "alsoCovers": [
+      2,
+      3,
+      6
+    ],
     "order": 1,
     "highYield": false,
     "segments": [
@@ -51,6 +55,38 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "np-ncd",
+      "name": "NP-NCD",
+      "definition": [
+        {
+          "text": "India's national NCD programme (NPCDCS until 2023). Everyone aged 30 and above is screened for hypertension, diabetes and oral cancer; women also for breast and cervical cancer."
+        }
+      ],
+      "block": "b-mp-india"
+    },
+    {
+      "slug": "number-needed-to-treat",
+      "name": "Number needed to treat",
+      "definition": [
+        {
+          "text": "How many people must be treated for one to benefit: 1 divided by the absolute risk reduction. Cutting a risk from 2% to 1% halves the relative risk, but the number needed to treat is 100."
+        }
+      ],
+      "block": "b-mp-abs"
+    },
+    {
+      "slug": "shared-decision-making",
+      "name": "Shared decision-making",
+      "definition": [
+        {
+          "text": "Laying out the real options with benefits and harms in plain absolute numbers, then choosing together. It matters most when the evidence is close or the choice depends on values."
+        }
+      ],
+      "block": "b-mp-shared"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,7 +107,14 @@
           "bold": true
         },
         {
-          "text": ". An 82-year-old with dementia and a 45-year-old executive with the same HbA1c need different targets. The history still does most of the diagnostic work: a careful history, with a focused examination, settles the diagnosis in most outpatients before any test is ordered."
+          "text": ". An 82-year-old with dementia and a 45-year-old executive with the same "
+        },
+        {
+          "text": "HbA1c",
+          "concept": "hba1c"
+        },
+        {
+          "text": " need different targets. The history still does most of the diagnostic work: a careful history, with a focused examination, settles the diagnosis in most outpatients before any test is ordered."
         }
       ]
     },
@@ -80,7 +123,14 @@
       "id": "b-mp-shared",
       "content": [
         {
-          "text": "Shared decision-making means laying out the real options, with their benefits and harms in plain numbers, and choosing together. It matters most when the evidence is close or the choice depends on values: screening tests, statins in the elderly, surgery against watchful waiting. Say \"of 100 people like you, about 3 avoid a heart attack over 10 years\" rather than \"cuts risk by 30%\". "
+          "text": "Shared decision-making means laying out the real options, with their benefits and harms in plain numbers, and choosing together. It matters most when the evidence is close or the choice depends on values: screening tests, "
+        },
+        {
+          "text": "statins",
+          "concept": "statins"
+        },
+        {
+          "text": " in the elderly, surgery against watchful waiting. Say \"of 100 people like you, about 3 avoid a heart attack over 10 years\" rather than \"cuts risk by 30%\". "
         },
         {
           "text": "Absolute numbers inform; relative numbers persuade.",
@@ -215,7 +265,21 @@
                 "bold": true
               },
               {
-                "text": "; offer nicotine replacement or varenicline and a follow-up date"
+                "text": "; offer "
+              },
+              {
+                "text": "nicotine replacement",
+                "concept": "nicotine-replacement"
+              },
+              {
+                "text": " or "
+              },
+              {
+                "text": "varenicline",
+                "concept": "varenicline"
+              },
+              {
+                "text": " and a follow-up date"
               }
             ]
           ]
@@ -274,7 +338,14 @@
           "bold": true
         },
         {
-          "text": " (the Wilson-Jungner principles, 1968). The test must be acceptable, safe and cheap enough, with a clear plan for positives. Every screen harms someone: false positives, biopsies, anxiety, and overdiagnosis."
+          "text": " (the Wilson-Jungner principles, 1968). The test must be acceptable, safe and cheap enough, with a clear plan for positives. Every screen harms someone: false positives, biopsies, anxiety, and "
+        },
+        {
+          "text": "overdiagnosis",
+          "concept": "overdiagnosis"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -458,7 +529,16 @@
           "text": ", renamed from NPCDCS in 2023. "
         },
         {
-          "text": "Every adult aged 30 and above is offered population-based screening for hypertension, diabetes and oral cancer, and every woman 30 and above for breast and cervical cancer",
+          "text": "Every adult aged 30 and above is offered population-based screening for hypertension, diabetes and ",
+          "bold": true
+        },
+        {
+          "text": "oral cancer",
+          "bold": true,
+          "concept": "oral-cancer"
+        },
+        {
+          "text": ", and every woman 30 and above for breast and cervical cancer",
           "bold": true
         },
         {
@@ -499,14 +579,36 @@
           "id": "r3",
           "cells": [
             "Cervical cancer",
-            "India: VIA, 30 to 65, every 5 years; HPV testing where available"
+            [
+              {
+                "text": "India: "
+              },
+              {
+                "text": "VIA",
+                "concept": "via-screening"
+              },
+              {
+                "text": ", 30 to 65, every 5 years; HPV testing where available"
+              }
+            ]
           ]
         },
         {
           "id": "r4",
           "cells": [
             "Breast cancer",
-            "India: clinical breast examination from 30; USPSTF 2024: mammography every 2 years, 40 to 74"
+            [
+              {
+                "text": "India: clinical breast examination from 30; USPSTF 2024: "
+              },
+              {
+                "text": "mammography",
+                "concept": "mammography"
+              },
+              {
+                "text": " every 2 years, 40 to 74"
+              }
+            ]
           ]
         },
         {
@@ -646,6 +748,9 @@
       ],
       "teaches": [
         "b-mp-abs"
+      ],
+      "concepts": [
+        "number-needed-to-treat"
       ]
     },
     {
@@ -862,6 +967,9 @@
       ],
       "teaches": [
         "b-mp-india"
+      ],
+      "concepts": [
+        "np-ncd"
       ]
     }
   ],

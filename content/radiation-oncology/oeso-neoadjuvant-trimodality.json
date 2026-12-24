@@ -1,0 +1,2477 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "oeso-neoadjuvant-trimodality",
+    "title": "Resectable oesophageal cancer: CROSS, ESOPEC and CheckMate 577",
+    "book": "perez-brady-8e",
+    "chapter": 59,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "CROSS trial",
+      "ESOPEC trial",
+      "CheckMate 577",
+      "Neoadjuvant chemoradiation oesophagus",
+      "NEOCRTEC5010"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3741,
+      "to": 3849
+    },
+    "guidelines": [
+      "NCCN Guidelines: Esophageal and Esophagogastric Junction Cancers (current version)",
+      "ESMO oesophageal cancer clinical practice guideline 2022",
+      "TMC evidence-based management guidelines: gastrointestinal cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-oeso-cross",
+    "q-oeso-nivo"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-cross-trial",
+      "name": "CROSS regimen",
+      "definition": [
+        {
+          "text": "41.4 Gy in 23 fractions with weekly carboplatin and paclitaxel before oesophagectomy. R0 resection 92% vs 69% and 10-year survival 38% vs 25% against surgery alone; largest benefit in squamous cancer."
+        }
+      ],
+      "block": "b-oeso-cross"
+    },
+    {
+      "slug": "ro-esopec-trial",
+      "name": "ESOPEC trial",
+      "definition": [
+        {
+          "text": "Perioperative FLOT against CROSS in resectable oesophageal or junction adenocarcinoma. FLOT won: 3-year survival about 57% vs 51%. It says nothing about squamous cancer."
+        }
+      ],
+      "block": "b-oeso-esopec"
+    },
+    {
+      "slug": "ro-checkmate-577",
+      "name": "CheckMate 577",
+      "definition": [
+        {
+          "text": "Up to a year of nivolumab when tumour remains in the specimen after chemoradiation and R0 oesophagectomy. Median disease-free survival 22.4 vs 11.0 months; no significant overall survival gain."
+        }
+      ],
+      "block": "b-oeso-cm577"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oeso-surg",
+      "level": 1,
+      "text": "Surgery, and why it is not enough",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-surg-types",
+      "content": [
+        {
+          "text": "Resection removes the tumour, a length of normal oesophagus and the draining nodes, and the stomach is pulled up as the conduit. The "
+        },
+        {
+          "text": "Ivor Lewis",
+          "bold": true
+        },
+        {
+          "text": " operation (laparotomy and right thoracotomy, "
+        },
+        {
+          "text": "anastomosis in the chest",
+          "bold": true
+        },
+        {
+          "text": ") suits mid and lower tumours. The "
+        },
+        {
+          "text": "McKeown",
+          "bold": true
+        },
+        {
+          "text": " three-incision operation puts the anastomosis in the neck, which suits higher tumours but leaks more often. The "
+        },
+        {
+          "text": "transhiatal",
+          "bold": true
+        },
+        {
+          "text": " route avoids a thoracotomy and has less lung morbidity, but clears fewer mediastinal nodes. In the Dutch "
+        },
+        {
+          "text": "HIVEX",
+          "bold": true
+        },
+        {
+          "text": " trial (Hulscher, NEJM 2002; 220 adenocarcinomas) transhiatal surgery had fewer complications and "
+        },
+        {
+          "text": "no significant survival difference",
+          "bold": true
+        },
+        {
+          "text": " from the extended transthoracic operation. Minimally invasive and hybrid operations (MIRO trial) cut pulmonary complications. Even in expert hands about half of patients have a complication, and 90-day mortality is a few per cent."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-cervical",
+      "content": [
+        {
+          "text": "Cervical ",
+          "bold": true
+        },
+        {
+          "text": "oesophageal cancer",
+          "bold": true,
+          "concept": "ro-oesophageal-cancer-types"
+        },
+        {
+          "text": " is the exception to surgery. Resection usually means a "
+        },
+        {
+          "text": "pharyngo-laryngo-oesophagectomy",
+          "bold": true
+        },
+        {
+          "text": " with loss of the voice, so "
+        },
+        {
+          "text": "definitive chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " is preferred: survival is similar and the larynx is kept. The approach mirrors hypopharyngeal cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-single",
+      "content": [
+        {
+          "text": "Single added treatments mostly failed. "
+        },
+        {
+          "text": "Preoperative radiation alone",
+          "bold": true
+        },
+        {
+          "text": " did not improve survival: the Oesophageal Cancer Collaborative Group meta-analysis of five trials found a "
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " of about 0.89 that "
+        },
+        {
+          "text": "did not reach significance",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Postoperative radiation alone",
+          "bold": true
+        },
+        {
+          "text": " lowered local recurrence in some trials but did not improve overall survival; a Hong Kong trial with "
+        },
+        {
+          "text": "3.5 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " actually shortened survival through toxicity, while a large Chinese trial (Xiao) suggested a gain in "
+        },
+        {
+          "text": "node-positive SCC",
+          "bold": true
+        },
+        {
+          "text": ". For resected junction adenocarcinoma, "
+        },
+        {
+          "text": "postoperative chemoradiation (",
+          "bold": true
+        },
+        {
+          "text": "INT 0116",
+          "bold": true,
+          "concept": "ro-int-0116"
+        },
+        {
+          "text": ", Macdonald 2001)",
+          "bold": true
+        },
+        {
+          "text": " improved survival, and it remains an option for patients who reach surgery without neoadjuvant treatment and have adverse pathology, or after an R1 resection (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oeso-r0-pearl",
+      "content": [
+        {
+          "text": "R0 or nothing.",
+          "bold": true
+        },
+        {
+          "text": " After resection alone, contemporary trials report "
+        },
+        {
+          "text": "locoregional failure of about 30 to 45%",
+          "bold": true
+        },
+        {
+          "text": " and 5-year survival around 20 to 35%. A margin-positive resection behaves like no resection. Every neoadjuvant strategy is judged first by how much it raises the R0 rate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-preoprt",
+      "questionId": "q-oeso-preoprt"
+    },
+    {
+      "type": "heading",
+      "id": "h-oeso-cross",
+      "level": 1,
+      "text": "Neoadjuvant chemoradiation: CROSS and NEOCRTEC5010",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-cross",
+      "content": [
+        {
+          "text": "CROSS",
+          "bold": true
+        },
+        {
+          "text": " (van Hagen, NEJM 2012; Shapiro, Lancet Oncol 2015; Eyck, JCO 2021) set today's standard. It randomised "
+        },
+        {
+          "text": "368",
+          "bold": true
+        },
+        {
+          "text": " patients with resectable "
+        },
+        {
+          "text": "T1N1 or T2 to T3, N0 to N1",
+          "bold": true
+        },
+        {
+          "text": " cancer (about three quarters adenocarcinoma) to surgery alone or "
+        },
+        {
+          "text": "41.4 Gy in 23 fractions with weekly carboplatin (AUC 2) and paclitaxel (50 mg/m²) for 5 weeks",
+          "bold": true
+        },
+        {
+          "text": ", then surgery. Results: "
+        },
+        {
+          "text": "R0 resection 92% vs 69%",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "pathological complete response 29%",
+          "bold": true
+        },
+        {
+          "text": " (about 49% in SCC, 23% in adenocarcinoma), the same in-hospital mortality (4%), and "
+        },
+        {
+          "text": "median survival about 49 vs 24 months",
+          "bold": true
+        },
+        {
+          "text": ". The gain lasted: "
+        },
+        {
+          "text": "10-year survival 38% vs 25%",
+          "bold": true
+        },
+        {
+          "text": ". The benefit was largest in "
+        },
+        {
+          "text": "SCC (median survival about 82 vs 21 months)",
+          "bold": true
+        },
+        {
+          "text": " but was also significant in adenocarcinoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-cross-fail",
+      "content": [
+        {
+          "text": "The CROSS recurrence analysis shows what the modest dose achieves. Neoadjuvant treatment cut "
+        },
+        {
+          "text": "locoregional recurrence from 34% to 14%",
+          "bold": true
+        },
+        {
+          "text": " and peritoneal spread from 14% to 4%. Few recurrences were inside the treated volume alone, and some fell outside it, which argues that "
+        },
+        {
+          "text": "41.4 Gy with a 4 cm longitudinal margin is enough before surgery",
+          "bold": true
+        },
+        {
+          "text": " and that distant spread, not the field, is the main problem left."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oeso-preop-table",
+      "caption": "Key trials of preoperative chemoradiation against surgery alone",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Patients",
+        "Regimen",
+        "Main result"
+      ],
+      "rows": [
+        {
+          "id": "r-oeso-preop-table-1",
+          "cells": [
+            [
+              {
+                "text": "CROSS (2012, 2021)"
+              }
+            ],
+            [
+              {
+                "text": "368; mostly adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "41.4 Gy/23 + weekly carboplatin-paclitaxel"
+              }
+            ],
+            [
+              {
+                "text": "Median OS about 49 vs 24 months; 10-year OS 38% vs 25%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-preop-table-2",
+          "cells": [
+            [
+              {
+                "text": "NEOCRTEC5010 (2018, 2021)"
+              }
+            ],
+            [
+              {
+                "text": "451; SCC stage IIB to III"
+              }
+            ],
+            [
+              {
+                "text": "40 Gy/20 + vinorelbine-cisplatin"
+              }
+            ],
+            [
+              {
+                "text": "pCR 43%; median OS about 100 vs 67 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-preop-table-3",
+          "cells": [
+            [
+              {
+                "text": "FFCD 9901 (2014)"
+              }
+            ],
+            [
+              {
+                "text": "195; stage I to II"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy/25 + cisplatin-5-FU"
+              }
+            ],
+            [
+              {
+                "text": "No OS gain; postoperative mortality 11.1% vs 3.4%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-preop-table-4",
+          "cells": [
+            [
+              {
+                "text": "EORTC (Bosset 1997)"
+              }
+            ],
+            [
+              {
+                "text": "282; SCC"
+              }
+            ],
+            [
+              {
+                "text": "Split course 37 Gy at 3.7 Gy + cisplatin"
+              }
+            ],
+            [
+              {
+                "text": "Better DFS, no OS gain; more postoperative deaths"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-preop-table-5",
+          "cells": [
+            [
+              {
+                "text": "Walsh (1996)"
+              }
+            ],
+            [
+              {
+                "text": "113; adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "40 Gy/15 + cisplatin-5-FU"
+              }
+            ],
+            [
+              {
+                "text": "3-year OS 32% vs 6%, but weak surgery arm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-cross",
+      "questionId": "q-oeso-cross"
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-neocrtec",
+      "content": [
+        {
+          "text": "NEOCRTEC5010",
+          "bold": true
+        },
+        {
+          "text": " (Yang, JCO 2018 and JAMA Surg 2021) confirmed the benefit in "
+        },
+        {
+          "text": "squamous",
+          "bold": true
+        },
+        {
+          "text": " cancer. It randomised "
+        },
+        {
+          "text": "451",
+          "bold": true
+        },
+        {
+          "text": " Chinese patients with "
+        },
+        {
+          "text": "stage IIB to III thoracic SCC",
+          "bold": true
+        },
+        {
+          "text": " to surgery alone or "
+        },
+        {
+          "text": "40 Gy in 20 fractions with vinorelbine and cisplatin",
+          "bold": true
+        },
+        {
+          "text": " followed by surgery. Pathological complete response was "
+        },
+        {
+          "text": "43%",
+          "bold": true
+        },
+        {
+          "text": ", R0 resection 98% vs 91%, and "
+        },
+        {
+          "text": "median survival about 100 vs 67 months",
+          "bold": true
+        },
+        {
+          "text": ", without more treatment deaths. For the SCC-dominant practice of India and Asia, this trial matters as much as CROSS."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oeso-early-trap",
+      "title": "Where people go wrong: neoadjuvant treatment for every operable tumour",
+      "content": [
+        {
+          "text": "FFCD 9901",
+          "bold": true
+        },
+        {
+          "text": " (Mariette, JCO 2014) tested chemoradiation before surgery in "
+        },
+        {
+          "text": "stage I and II",
+          "bold": true
+        },
+        {
+          "text": " disease and found "
+        },
+        {
+          "text": "no survival gain and higher postoperative mortality (11.1% vs 3.4%)",
+          "bold": true
+        },
+        {
+          "text": ". Small node-negative tumours do well with surgery alone. NCCN reserves neoadjuvant treatment for "
+        },
+        {
+          "text": "cT1b to T2 node-positive and cT3 to T4a",
+          "bold": true
+        },
+        {
+          "text": " disease, and for high-risk cT2N0 (large, poorly differentiated or with lymphovascular invasion)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oeso-dose-pearl",
+      "content": [
+        {
+          "text": "Preoperative dose: 41.4 to 50.4 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 1.8 Gy fractions (NCCN); the CROSS schedule of "
+        },
+        {
+          "text": "41.4 Gy in 23 fractions",
+          "bold": true
+        },
+        {
+          "text": " is the commonest choice. Old trials that failed often used "
+        },
+        {
+          "text": "large fractions or split courses",
+          "bold": true
+        },
+        {
+          "text": " (Bosset: 3.7 Gy fractions), which raised postoperative deaths."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-ffcd",
+      "questionId": "q-oeso-ffcd"
+    },
+    {
+      "type": "heading",
+      "id": "h-oeso-adeno",
+      "level": 1,
+      "text": "Adenocarcinoma: chemotherapy or chemoradiation?",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-periop",
+      "content": [
+        {
+          "text": "For adenocarcinoma, chemotherapy alone also works. The British "
+        },
+        {
+          "text": "OEO2",
+          "bold": true
+        },
+        {
+          "text": " trial (802 patients, two cycles of cisplatin-5-FU before surgery) improved 5-year survival from about 17% to 23%; the US "
+        },
+        {
+          "text": "INT 0113",
+          "bold": true
+        },
+        {
+          "text": " trial with three cycles did not. "
+        },
+        {
+          "text": "MAGIC",
+          "bold": true,
+          "concept": "ro-magic-trial"
+        },
+        {
+          "text": " (perioperative ECF; about a quarter lower oesophagus or junction) raised 5-year survival from 23% to 36%, and the French "
+        },
+        {
+          "text": "FNCLCC/FFCD ACCORD 07",
+          "bold": true
+        },
+        {
+          "text": " trial showed a similar gain. "
+        },
+        {
+          "text": "FLOT4-AIO",
+          "bold": true
+        },
+        {
+          "text": " (Al-Batran, Lancet 2019; 716 gastric and junction cancers) then beat ECF/ECX: "
+        },
+        {
+          "text": "median survival 50 vs 35 months",
+          "bold": true
+        },
+        {
+          "text": ", more pathological complete responses and more R0 resections. "
+        },
+        {
+          "text": "FLOT",
+          "concept": "ro-flot"
+        },
+        {
+          "text": " is now the perioperative chemotherapy of choice for fit patients."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oeso-head-table",
+      "caption": "Head-to-head trials: chemoradiation against chemotherapy before surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Population",
+        "Comparison",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-oeso-head-table-1",
+          "cells": [
+            [
+              {
+                "text": "POET (2009, 2017)"
+              }
+            ],
+            [
+              {
+                "text": "Junction adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Chemotherapy vs chemotherapy then 30 Gy CRT"
+              }
+            ],
+            [
+              {
+                "text": "Closed early; trend to better survival and local control with CRT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-head-table-2",
+          "cells": [
+            [
+              {
+                "text": "Neo-AEGIS (2023)"
+              }
+            ],
+            [
+              {
+                "text": "377; oesophageal and junction adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "CROSS vs perioperative MAGIC or FLOT (FLOT in a minority)"
+              }
+            ],
+            [
+              {
+                "text": "Similar survival; higher pCR and R0 with CROSS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-head-table-3",
+          "cells": [
+            [
+              {
+                "text": "TOPGEAR",
+                "concept": "ro-topgear-trial"
+              },
+              {
+                "text": " (2024)"
+              }
+            ],
+            [
+              {
+                "text": "Gastric and junction adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Perioperative chemotherapy with or without preoperative CRT"
+              }
+            ],
+            [
+              {
+                "text": "More pCR with CRT, no survival gain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-head-table-4",
+          "cells": [
+            [
+              {
+                "text": "ESOPEC (2025)"
+              }
+            ],
+            [
+              {
+                "text": "438; oesophageal and junction adenocarcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Perioperative FLOT vs CROSS"
+              }
+            ],
+            [
+              {
+                "text": "3-year OS 57% vs 51% (HR about 0.70), favouring FLOT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oeso-head-table-5",
+          "cells": [
+            [
+              {
+                "text": "JCOG1109 NExT (2024/25)"
+              }
+            ],
+            [
+              {
+                "text": "SCC (Japan)"
+              }
+            ],
+            [
+              {
+                "text": "CF vs DCF vs CF with 41.4 Gy"
+              }
+            ],
+            [
+              {
+                "text": "DCF improved survival over CF; adding radiation to CF did not significantly"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-esopec",
+      "content": [
+        {
+          "text": "ESOPEC",
+          "bold": true
+        },
+        {
+          "text": " (Hoeppner, NEJM 2025) is the trial that changed adenocarcinoma practice. "
+        },
+        {
+          "text": "438",
+          "bold": true
+        },
+        {
+          "text": " patients with resectable oesophageal or junction "
+        },
+        {
+          "text": "adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": " (cT1N+ or cT2 to T4a, any N) were randomised to "
+        },
+        {
+          "text": "perioperative FLOT",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "CROSS",
+          "bold": true
+        },
+        {
+          "text": " followed by surgery. "
+        },
+        {
+          "text": "Three-year survival was about 57% with FLOT vs 51% with CROSS",
+          "bold": true
+        },
+        {
+          "text": " (hazard ratio about 0.70), and progression-free survival was also better with FLOT. Points to weigh: the trial was open label, patients had to be fit for FLOT, the CROSS arm did not receive "
+        },
+        {
+          "text": "adjuvant nivolumab",
+          "bold": true
+        },
+        {
+          "text": " (not yet standard when it started), and it says "
+        },
+        {
+          "text": "nothing about SCC",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oeso-choice-pearl",
+      "content": [
+        {
+          "text": "Histology chooses the neoadjuvant route.",
+          "bold": true
+        },
+        {
+          "text": " Fit adenocarcinoma: "
+        },
+        {
+          "text": "perioperative FLOT",
+          "bold": true
+        },
+        {
+          "text": " (ESOPEC). Adenocarcinoma unfit for FLOT, or a bulky junction tumour where R0 is in doubt: "
+        },
+        {
+          "text": "CROSS",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "SCC: neoadjuvant chemoradiation (CROSS or NEOCRTEC5010)",
+          "bold": true
+        },
+        {
+          "text": " remains the standard in most guidelines; Japan uses DCF chemotherapy after NExT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-esopec",
+      "questionId": "q-oeso-esopec"
+    },
+    {
+      "type": "india",
+      "id": "b-oeso-india-tmc",
+      "content": [
+        {
+          "text": "India has its own evidence for squamous cancer. At "
+        },
+        {
+          "text": "Tata Memorial Centre",
+          "bold": true
+        },
+        {
+          "text": ", a phase III trial (Noronha, JNCI 2025) randomised "
+        },
+        {
+          "text": "420",
+          "bold": true
+        },
+        {
+          "text": " patients with resectable locally advanced "
+        },
+        {
+          "text": "SCC",
+          "bold": true
+        },
+        {
+          "text": " to three cycles of neoadjuvant "
+        },
+        {
+          "text": "paclitaxel with platinum",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "5-FU with platinum",
+          "bold": true
+        },
+        {
+          "text": ". Paclitaxel-platinum had "
+        },
+        {
+          "text": "less grade 3 or worse toxicity (52% vs 70%)",
+          "bold": true
+        },
+        {
+          "text": ", more patients completing all cycles and "
+        },
+        {
+          "text": "non-inferior survival (median about 27.5 vs 27.1 months)",
+          "bold": true
+        },
+        {
+          "text": ", so it should replace 5-FU-platinum when chemotherapy alone is chosen. A second TMC trial (Noronha, Int J Cancer 2024) showed that in "
+        },
+        {
+          "text": "advanced",
+          "bold": true
+        },
+        {
+          "text": " disease "
+        },
+        {
+          "text": "weekly paclitaxel",
+          "bold": true
+        },
+        {
+          "text": " with best supportive care nearly doubled median survival ("
+        },
+        {
+          "text": "9.2 vs 4.2 months",
+          "bold": true
+        },
+        {
+          "text": ") at low cost. Many Indian centres offer either CROSS-type chemoradiation or neoadjuvant chemotherapy for operable SCC; CROSS and NEOCRTEC5010 give the stronger survival data for chemoradiation."
+        }
+      ],
+      "sources": [
+        "Noronha V et al. J Natl Cancer Inst 2025;117(1):58",
+        "Noronha V et al. Int J Cancer 2024 (palliative paclitaxel vs BSC)",
+        "TMC evidence-based management guidelines: gastrointestinal cancers"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-scc",
+      "questionId": "q-oeso-scc"
+    },
+    {
+      "type": "heading",
+      "id": "h-oeso-adjuvant",
+      "level": 1,
+      "text": "After surgery: residual disease and nivolumab",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-cm577",
+      "content": [
+        {
+          "text": "CheckMate 577",
+          "bold": true
+        },
+        {
+          "text": " (Kelly, NEJM 2021) asked what to do for patients who still have tumour in the specimen. It randomised "
+        },
+        {
+          "text": "794",
+          "bold": true
+        },
+        {
+          "text": " patients who had "
+        },
+        {
+          "text": "neoadjuvant chemoradiation and an R0 resection but no pathological complete response",
+          "bold": true
+        },
+        {
+          "text": " (residual ypT or ypN disease) 2:1 to "
+        },
+        {
+          "text": "nivolumab for up to one year",
+          "bold": true
+        },
+        {
+          "text": " or placebo. "
+        },
+        {
+          "text": "Median disease-free survival doubled (22.4 vs 11.0 months; hazard ratio 0.69)",
+          "bold": true
+        },
+        {
+          "text": ", with benefit in both SCC and adenocarcinoma, and grade 3 to 4 treatment-related events in 13% vs 6%. The "
+        },
+        {
+          "text": "final overall survival analysis (2025) did not reach statistical significance",
+          "bold": true
+        },
+        {
+          "text": " (3-year survival about 57% vs 50%), but adjuvant nivolumab remains a guideline option (NCCN) for this group."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oeso-nivo-trap",
+      "title": "Where people go wrong: nivolumab for everyone after surgery",
+      "content": [
+        {
+          "text": "CheckMate 577 enrolled only patients with "
+        },
+        {
+          "text": "residual disease after chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " and an "
+        },
+        {
+          "text": "R0",
+          "bold": true
+        },
+        {
+          "text": " resection. It does not cover a "
+        },
+        {
+          "text": "pathological complete response",
+          "bold": true
+        },
+        {
+          "text": ", an R1 resection, or patients treated with "
+        },
+        {
+          "text": "perioperative FLOT",
+          "bold": true
+        },
+        {
+          "text": ", who complete their postoperative FLOT cycles instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-nivo",
+      "questionId": "q-oeso-nivo"
+    },
+    {
+      "type": "text",
+      "id": "b-oeso-organ",
+      "content": [
+        {
+          "text": "The interval to surgery after CROSS is usually "
+        },
+        {
+          "text": "6 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": "; whether a longer wait helps is still being studied. Some patients reach a "
+        },
+        {
+          "text": "clinical complete response",
+          "bold": true
+        },
+        {
+          "text": ". The Dutch "
+        },
+        {
+          "text": "preSANO",
+          "bold": true
+        },
+        {
+          "text": " study showed that "
+        },
+        {
+          "text": "bite-on-bite biopsies, EUS with FNA of suspicious nodes and PET-CT",
+          "bold": true
+        },
+        {
+          "text": " detect most residual disease. The "
+        },
+        {
+          "text": "SANO",
+          "bold": true
+        },
+        {
+          "text": " trial (van der Wilk, Lancet Oncol 2025; stepped-wedge design, 309 patients with a clinical complete response) then found "
+        },
+        {
+          "text": "active surveillance, with surgery only on regrowth, non-inferior for 2-year survival (about 74% vs 71%)",
+          "bold": true
+        },
+        {
+          "text": ". Surgery is still the default for fit patients after CROSS in most guidelines; surveillance is a reasonable shared decision in a centre that can run intensive endoscopic follow-up, and for patients who decline or carry high operative risk."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-oeso-resect-alg",
+      "title": "Resectable cT1b N+ or cT2 to T4a oesophageal cancer (NCCN, ESMO)",
+      "nodes": [
+        {
+          "id": "n-histo",
+          "text": "What is the histology?",
+          "branches": [
+            {
+              "label": "Squamous cell carcinoma",
+              "to": "n-scc"
+            },
+            {
+              "label": "Adenocarcinoma",
+              "to": "n-fit"
+            }
+          ]
+        },
+        {
+          "id": "n-scc",
+          "text": "SCC: plan neoadjuvant chemoradiation",
+          "branches": [
+            {
+              "label": "Fit for surgery",
+              "outcome": "CROSS (41.4 Gy/23 with carboplatin-paclitaxel) then oesophagectomy at 6 to 12 weeks; if R0 with residual disease, adjuvant nivolumab for one year."
+            },
+            {
+              "label": "Cervical or unfit",
+              "outcome": "Definitive chemoradiation to 50 to 50.4 Gy."
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Adenocarcinoma: fit for FLOT?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Perioperative FLOT, 4 cycles before and 4 after surgery (ESOPEC)."
+            },
+            {
+              "label": "No, or R0 doubtful",
+              "outcome": "CROSS then surgery; adjuvant nivolumab if R0 with residual disease."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oeso-q-nivo2",
+      "questionId": "q-oeso-nivo2"
+    },
+    {
+      "type": "summary",
+      "id": "b-oeso-sum2",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Surgery alone: locoregional failure 30 to 45%; R0 is the goal; cervical tumours get definitive chemoradiation."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Preoperative RT alone and postoperative RT alone: no clear survival gain."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "CROSS: 41.4 Gy/23 with weekly carboplatin-paclitaxel; R0 92% vs 69%; 10-year OS 38% vs 25%; best in SCC."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "NEOCRTEC5010: 40 Gy with vinorelbine-cisplatin in SCC; pCR 43%; median OS about 100 vs 67 months."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "FFCD 9901: no gain in stage I to II; do not give neoadjuvant treatment to every operable tumour."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "ESOPEC: perioperative FLOT beat CROSS for fit adenocarcinoma (3-year OS 57% vs 51%)."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "CheckMate 577: nivolumab for residual disease after CRT and R0 surgery doubled DFS; OS not significant."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oeso-preoprt",
+      "stem": [
+        {
+          "text": "Which statement about radiation alone added to oesophagectomy is best supported by randomised evidence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Preoperative radiation alone improves overall survival"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Postoperative radiation with 3.5 Gy fractions improves survival"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Neither preoperative nor postoperative radiation alone clearly improves overall survival"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Postoperative radiation is standard after every R0 resection"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Preoperative radiation does shrink tumours, but the meta-analysis hazard ratio of about 0.89 was not significant."
+            }
+          ],
+          "B": [
+            {
+              "text": "Large fractions sound efficient, but the Hong Kong trial with 3.5 Gy fractions shortened survival."
+            }
+          ],
+          "D": [
+            {
+              "text": "Postoperative radiation can cut local recurrence, but not survival, and is not routine after R0."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Single-modality radiation added to surgery "
+          },
+          {
+            "text": "did not clearly improve survival",
+            "bold": true
+          },
+          {
+            "text": ": the OCCG meta-analysis of preoperative RT and the postoperative trials were negative overall (a node-positive SCC subgroup gain in one Chinese trial). The gain came only when "
+          },
+          {
+            "text": "chemotherapy was combined",
+            "bold": true
+          },
+          {
+            "text": " with radiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radiation alone around surgery: local gain, no survival gain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not significant."
+            }
+          ],
+          "B": [
+            {
+              "text": "Harmful."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not routine."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Arnott SJ et al. (OCCG) Cochrane meta-analysis"
+          },
+          {
+            "source": "Fok M et al. Surgery 1993"
+          },
+          {
+            "source": "Xiao ZF et al. Ann Thorac Surg 2003"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "evidence",
+        "surgery"
+      ],
+      "teaches": [
+        "b-oeso-single"
+      ]
+    },
+    {
+      "id": "q-oeso-cross",
+      "stem": [
+        {
+          "text": "Which regimen was used in the CROSS trial?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50.4 Gy in 28 fractions with cisplatin and 5-FU"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "41.4 Gy in 23 fractions with weekly carboplatin AUC 2 and paclitaxel 50 mg/m²"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "40 Gy in 20 fractions with vinorelbine and cisplatin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "45 Gy in 25 fractions with weekly cisplatin 40 mg/m²"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the classic definitive regimen (INT 0123), not the preoperative CROSS schedule."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is NEOCRTEC5010, the Chinese SCC trial."
+            }
+          ],
+          "D": [
+            {
+              "text": "Weekly cisplatin is the cervix regimen; FFCD 9901 used 45 Gy with cisplatin-5-FU."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "CROSS gave "
+          },
+          {
+            "text": "41.4 Gy in 23 fractions of 1.8 Gy",
+            "bold": true
+          },
+          {
+            "text": " with "
+          },
+          {
+            "text": "weekly carboplatin AUC 2 and paclitaxel 50 mg/m² for 5 weeks",
+            "bold": true
+          },
+          {
+            "text": ", then surgery. It is gentle enough that about 95% completed it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CROSS: 41.4 in 23, carbo-pacli weekly."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Definitive regimen."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "NEOCRTEC5010."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not CROSS."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van Hagen P et al. NEJM 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "CROSS",
+        "dose"
+      ],
+      "teaches": [
+        "b-oeso-cross"
+      ],
+      "concepts": [
+        "ro-cross-trial"
+      ]
+    },
+    {
+      "id": "q-oeso-ffcd",
+      "stem": [
+        {
+          "text": "A fit 62-year-old has a 2 cm well-differentiated SCC, cT2 N0 on EUS and PET-CT, with no lymphovascular invasion. What does the evidence support?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "CROSS chemoradiation then surgery"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Oesophagectomy alone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Definitive chemoradiation to 60 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Perioperative FLOT"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "CROSS is standard for larger disease, but FFCD 9901 found no gain and more postoperative deaths in stage I to II."
+            }
+          ],
+          "C": [
+            {
+              "text": "Definitive chemoradiation is for unfit or unresectable patients; 60 Gy has not beaten 50 Gy."
+            }
+          ],
+          "D": [
+            {
+              "text": "FLOT is for adenocarcinoma, and this tumour does not need neoadjuvant treatment."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Small, low-risk "
+          },
+          {
+            "text": "cT2 N0",
+            "bold": true
+          },
+          {
+            "text": " disease does well with "
+          },
+          {
+            "text": "surgery alone",
+            "bold": true
+          },
+          {
+            "text": ". "
+          },
+          {
+            "text": "FFCD 9901",
+            "bold": true
+          },
+          {
+            "text": " showed neoadjuvant chemoradiation in stage I to II gave "
+          },
+          {
+            "text": "no survival gain and higher postoperative mortality (11.1% vs 3.4%)",
+            "bold": true
+          },
+          {
+            "text": ". NCCN considers neoadjuvant treatment for high-risk cT2N0 (large, poorly differentiated, lymphovascular invasion)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early and low risk: straight to surgery."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No benefit in early stage."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "For inoperable patients."
+            }
+          ],
+          "D": [
+            {
+              "text": "Adenocarcinoma regimen."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mariette C et al. (FFCD 9901) J Clin Oncol 2014"
+          },
+          {
+            "source": "NCCN Guidelines: Esophageal and Esophagogastric Junction Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "patient selection"
+      ],
+      "teaches": [
+        "b-oeso-early-trap"
+      ]
+    },
+    {
+      "id": "q-oeso-esopec",
+      "stem": [
+        {
+          "text": "A fit 60-year-old has a cT3 N1 adenocarcinoma of the distal oesophagus. Based on the most recent phase III evidence, which neoadjuvant approach is preferred?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "CROSS chemoradiation then surgery"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Perioperative FLOT with surgery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Definitive chemoradiation with surgery only for residual disease"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Surgery then adjuvant chemoradiation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "CROSS was the long-standing standard, but ESOPEC showed better survival with FLOT in fit adenocarcinoma patients."
+            }
+          ],
+          "C": [
+            {
+              "text": "Organ preservation is being tested in SANO; it is not the standard for a fit patient."
+            }
+          ],
+          "D": [
+            {
+              "text": "Upfront surgery leaves a 30 to 45% local failure rate; neoadjuvant treatment is better."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ESOPEC",
+            "bold": true
+          },
+          {
+            "text": " randomised 438 adenocarcinoma patients: "
+          },
+          {
+            "text": "perioperative FLOT gave 3-year survival of about 57% vs 51% with CROSS",
+            "bold": true
+          },
+          {
+            "text": " (HR about 0.70). For a fit patient with adenocarcinoma, FLOT is now preferred; CROSS remains an option when FLOT is not suitable."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Adenocarcinoma and fit: FLOT (ESOPEC)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Now second choice."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Investigational."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inferior."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hoeppner J et al. (ESOPEC) NEJM 2025"
+          },
+          {
+            "source": "Al-Batran SE et al. (FLOT4) Lancet 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adenocarcinoma",
+        "ESOPEC"
+      ],
+      "teaches": [
+        "b-oeso-esopec"
+      ],
+      "concepts": [
+        "ro-esopec-trial"
+      ]
+    },
+    {
+      "id": "q-oeso-scc",
+      "stem": [
+        {
+          "text": "A fit 54-year-old in Mumbai has a resectable cT3 N1 SCC of the mid-thoracic oesophagus. Which preoperative treatment has the strongest survival evidence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Perioperative FLOT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Neoadjuvant chemoradiation as in CROSS or NEOCRTEC5010"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Preoperative radiation alone, 40 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No neoadjuvant treatment; surgery alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "ESOPEC showed FLOT's advantage only in adenocarcinoma; it did not include SCC."
+            }
+          ],
+          "C": [
+            {
+              "text": "Radiation alone before surgery did not improve survival."
+            }
+          ],
+          "D": [
+            {
+              "text": "Surgery alone leaves high local failure; CROSS and NEOCRTEC5010 both improved survival in SCC."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For "
+          },
+          {
+            "text": "SCC",
+            "bold": true
+          },
+          {
+            "text": ", neoadjuvant chemoradiation has the strongest data: in CROSS the SCC subgroup had "
+          },
+          {
+            "text": "median survival about 82 vs 21 months",
+            "bold": true
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "NEOCRTEC5010",
+            "bold": true
+          },
+          {
+            "text": " (all SCC) showed "
+          },
+          {
+            "text": "about 100 vs 67 months",
+            "bold": true
+          },
+          {
+            "text": ". Paclitaxel-platinum chemotherapy (TMC trial) is an alternative when chemotherapy alone is used."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Squamous: chemoradiation first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Adenocarcinoma evidence."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No survival gain."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inferior."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "van Hagen P et al. (CROSS) NEJM 2012"
+          },
+          {
+            "source": "Yang H et al. (NEOCRTEC5010) J Clin Oncol 2018"
+          },
+          {
+            "source": "Noronha V et al. JNCI 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SCC",
+        "India"
+      ],
+      "teaches": [
+        "b-oeso-cross",
+        "b-oeso-neocrtec",
+        "b-oeso-choice-pearl"
+      ],
+      "concepts": [
+        "ro-cross-trial"
+      ]
+    },
+    {
+      "id": "q-oeso-nivo",
+      "stem": [
+        {
+          "text": "After CROSS and an R0 oesophagectomy, the specimen shows ypT2 N1 residual adenocarcinoma. What is the evidence-based next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Observation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Adjuvant nivolumab for up to one year"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Postoperative radiation to the tumour bed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Four cycles of postoperative FLOT"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Observation was the old norm, but CheckMate 577 doubled disease-free survival with nivolumab."
+            }
+          ],
+          "C": [
+            {
+              "text": "More radiation after 41.4 Gy and surgery adds toxicity without evidence."
+            }
+          ],
+          "D": [
+            {
+              "text": "Postoperative FLOT belongs to the perioperative FLOT pathway, not after CROSS."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "CheckMate 577",
+            "bold": true
+          },
+          {
+            "text": ": for "
+          },
+          {
+            "text": "residual disease after neoadjuvant chemoradiation and R0 resection",
+            "bold": true
+          },
+          {
+            "text": ", nivolumab for up to a year gave "
+          },
+          {
+            "text": "median DFS 22.4 vs 11.0 months",
+            "bold": true
+          },
+          {
+            "text": " (HR 0.69). The final OS analysis was not significant, but the DFS gain keeps it a guideline option."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Residual after CROSS: nivolumab."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Loses DFS benefit."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No evidence."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong pathway."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kelly RJ et al. (CheckMate 577) NEJM 2021"
+          },
+          {
+            "source": "NCCN Guidelines: Esophageal and Esophagogastric Junction Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "adjuvant",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-oeso-cm577"
+      ],
+      "concepts": [
+        "ro-checkmate-577"
+      ]
+    },
+    {
+      "id": "q-oeso-nivo2",
+      "stem": [
+        {
+          "text": "Which patient fits the CheckMate 577 eligibility for adjuvant nivolumab?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "ypT0 N0 after CROSS and R0 resection"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "ypT1 N1 after CROSS and R0 resection"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "ypT3 N0 after CROSS with a positive circumferential margin (R1)"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "ypT2 N0 after perioperative FLOT and R0 resection"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A complete response is the best outcome, which is why it was excluded: there is no residual disease to treat."
+            }
+          ],
+          "C": [
+            {
+              "text": "Residual disease is present, but the trial required an R0 resection."
+            }
+          ],
+          "D": [
+            {
+              "text": "Residual disease and R0 fit, but the trial required neoadjuvant chemoradiation, not chemotherapy."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "CheckMate 577 needed "
+          },
+          {
+            "text": "three things",
+            "bold": true
+          },
+          {
+            "text": ": neoadjuvant "
+          },
+          {
+            "text": "chemoradiation",
+            "bold": true
+          },
+          {
+            "text": ", an "
+          },
+          {
+            "text": "R0",
+            "bold": true
+          },
+          {
+            "text": " resection, and "
+          },
+          {
+            "text": "residual pathological disease",
+            "bold": true
+          },
+          {
+            "text": " (not ypT0N0)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CRT, R0, residual: the three keys."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "pCR excluded."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "R1 excluded."
+            }
+          ],
+          "D": [
+            {
+              "text": "FLOT not studied."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kelly RJ et al. (CheckMate 577) NEJM 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-oeso-nivo-trap",
+        "b-oeso-cm577"
+      ],
+      "concepts": [
+        "ro-checkmate-577"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oeso-hivex",
+      "front": [
+        {
+          "text": "HIVEX trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Transhiatal had fewer complications than extended transthoracic surgery, with no significant survival difference."
+        }
+      ],
+      "sourceBlockId": "b-oeso-surg-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cervical-rx",
+      "front": [
+        {
+          "text": "Standard treatment of cervical oesophageal SCC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Definitive chemoradiation; surgery would need laryngectomy."
+        }
+      ],
+      "sourceBlockId": "b-oeso-cervical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-surg-lrr",
+      "front": [
+        {
+          "text": "Locoregional failure after surgery alone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30 to 45% in contemporary trials."
+        }
+      ],
+      "sourceBlockId": "b-oeso-r0-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-int0116",
+      "front": [
+        {
+          "text": "Postoperative CRT trial for resected junction adenocarcinoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "INT 0116 (Macdonald 2001): survival gain."
+        }
+      ],
+      "sourceBlockId": "b-oeso-single",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cross-regimen",
+      "front": [
+        {
+          "text": "CROSS regimen?"
+        }
+      ],
+      "back": [
+        {
+          "text": "41.4 Gy in 23 fractions with weekly carboplatin AUC 2 and paclitaxel 50 mg/m² for 5 weeks."
+        }
+      ],
+      "sourceBlockId": "b-oeso-cross",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cross-results",
+      "front": [
+        {
+          "text": "CROSS headline results?"
+        }
+      ],
+      "back": [
+        {
+          "text": "R0 92% vs 69%; pCR 29%; median OS about 49 vs 24 months; 10-year OS 38% vs 25%."
+        }
+      ],
+      "sourceBlockId": "b-oeso-cross",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cross-lrr",
+      "front": [
+        {
+          "text": "How much did CROSS cut locoregional recurrence?"
+        }
+      ],
+      "back": [
+        {
+          "text": "From 34% to 14%."
+        }
+      ],
+      "sourceBlockId": "b-oeso-cross-fail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-neocrtec",
+      "front": [
+        {
+          "text": "NEOCRTEC5010 regimen and result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "40 Gy/20 with vinorelbine-cisplatin in SCC; pCR 43%; median OS about 100 vs 67 months."
+        }
+      ],
+      "sourceBlockId": "b-oeso-neocrtec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-ffcd9901",
+      "front": [
+        {
+          "text": "FFCD 9901 lesson?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No benefit of neoadjuvant CRT in stage I to II; postoperative mortality 11.1% vs 3.4%."
+        }
+      ],
+      "sourceBlockId": "b-oeso-early-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-flot4",
+      "front": [
+        {
+          "text": "FLOT4 vs ECF median survival?"
+        }
+      ],
+      "back": [
+        {
+          "text": "50 vs 35 months."
+        }
+      ],
+      "sourceBlockId": "b-oeso-periop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-esopec",
+      "front": [
+        {
+          "text": "ESOPEC result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Perioperative FLOT beat CROSS in adenocarcinoma: 3-year OS about 57% vs 51%, HR about 0.70."
+        }
+      ],
+      "sourceBlockId": "b-oeso-esopec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-neoaegis",
+      "front": [
+        {
+          "text": "Neo-AEGIS result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CROSS and perioperative chemotherapy gave similar survival; CROSS had more pCR and R0."
+        }
+      ],
+      "sourceBlockId": "b-oeso-head-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-tmc-nact",
+      "front": [
+        {
+          "text": "TMC trial of neoadjuvant chemotherapy in SCC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Paclitaxel-platinum vs 5-FU-platinum: less toxicity, non-inferior survival (Noronha, JNCI 2025)."
+        }
+      ],
+      "sourceBlockId": "b-oeso-india-tmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cm577",
+      "front": [
+        {
+          "text": "CheckMate 577 DFS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "22.4 vs 11.0 months (HR 0.69) with one year of nivolumab after CRT and R0 surgery with residual disease."
+        }
+      ],
+      "sourceBlockId": "b-oeso-cm577",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-cm577-who",
+      "front": [
+        {
+          "text": "Who is not covered by CheckMate 577?"
+        }
+      ],
+      "back": [
+        {
+          "text": "pCR, R1 resection, and patients treated with perioperative FLOT."
+        }
+      ],
+      "sourceBlockId": "b-oeso-nivo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oeso-presano",
+      "front": [
+        {
+          "text": "How was residual disease detected in preSANO?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bite-on-bite biopsies, EUS with FNA of suspicious nodes, and PET-CT."
+        }
+      ],
+      "sourceBlockId": "b-oeso-organ",
+      "kind": "manual"
+    }
+  ]
+}

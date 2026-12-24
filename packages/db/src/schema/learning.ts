@@ -94,7 +94,7 @@ export const attempts = learning.table(
     /** The right option when it was graded. Null only on answers recorded before migration 0007. */
     correctOption: text('correct_option'),
     counted: boolean('counted').notNull(),
-    /** A resident's year (1 to 3) as they answered, so "How others answered" can count their year alone (R1-270); null for everyone else and on answers before it. */
+    /** A resident's year (1 to 3) as they answered, so "How others answered" can count their year alone (R1-271); null for everyone else and on answers before it. */
     residencyYear: integer('residency_year'),
     /** When the doctor answered (the device's clock, never later than the server's: answers can sync later). */
     answeredAt: timestamp('answered_at', { withTimezone: true }).notNull(),
@@ -105,7 +105,7 @@ export const attempts = learning.table(
       .on(t.doctorId, t.topicSlug, t.questionId, t.phase)
       .where(sql`${t.counted}`),
     index('attempts_doctor_topic_idx').on(t.doctorId, t.topicSlug, t.answeredAt),
-    index('attempts_others_idx').on(t.topicSlug, t.questionId).where(sql`${t.counted}`), // how others answered (R1-270)
+    index('attempts_others_idx').on(t.topicSlug, t.questionId).where(sql`${t.counted}`), // how others answered (R1-271)
     check('attempts_residency_year_ck', sql`${t.residencyYear} between 1 and 3`),
     check('attempts_phase_ck', sql`${t.phase} in ('warmup', 'note')`),
     check('attempts_source_ck', sql`(${t.source} = 'tap' and ${t.confidence} in ('sure', 'guess')) or (${t.source} = 'voice' and ${t.confidence} = 'unasked')`),

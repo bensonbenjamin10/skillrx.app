@@ -1,0 +1,2494 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "ldr-head-neck-chest-brain",
+  "title": "LDR and PDR brachytherapy in head and neck, chest and brain: interstitial implants, seed meshes and cavity seeds",
+  "book": "perez-brady-8e",
+  "chapter": 22,
+  "order": 2,
+  "highYield": false,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 38
+   },
+   {
+    "segment": "practice",
+    "minutes": 21
+   }
+  ],
+  "aliases": [
+   "Head and neck interstitial brachytherapy",
+   "Lip brachytherapy",
+   "Rotterdam applicator",
+   "Iodine-125 lung mesh",
+   "ACOSOG Z4032",
+   "GammaTile",
+   "Caesium-131 brain brachytherapy",
+   "Dural plaque brachytherapy"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1654,
+   "to": 1739
+  },
+  "guidelines": [
+   "GEC-ESTRO ACROP head and neck brachytherapy (Kovács 2017)",
+   "ABS head and neck brachytherapy consensus",
+   "ABS thoracic brachytherapy consensus",
+   "ICRU Report 58 (1997)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-ldh-z4032",
+  "q-ldh-gbm"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-acosog-z4032",
+   "name": "ACOSOG Z4032",
+   "definition": [
+    {
+     "text": "222 high-risk patients with stage I NSCLC: an iodine-125 mesh after sublobar resection did not reduce local recurrence or improve survival. Not recommended outside a trial."
+    }
+   ],
+   "block": "b-ldh-z4032"
+  },
+  {
+   "slug": "ro-gammatile",
+   "name": "GammaTile (caesium-131 tiles)",
+   "definition": [
+    {
+     "text": "Caesium-131 seeds in small collagen tiles laid against the resection cavity wall for brain tumours. The 9.7-day half-life delivers most of the dose within about a month."
+    }
+   ],
+   "block": "b-ldh-cs131"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ldh-hn",
+   "level": 1,
+   "text": "Head and neck implants: who, how to prepare and how to pulse",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-role",
+   "content": [
+    {
+     "text": "In head and neck cancer an implant is used "
+    },
+    {
+     "text": "alone",
+     "bold": true
+    },
+    {
+     "text": " for small accessible primaries, as a "
+    },
+    {
+     "text": "boost after external beam",
+     "bold": true
+    },
+    {
+     "text": " for larger ones, and for "
+    },
+    {
+     "text": "curative re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " of a small local recurrence. It can spare a mutilating operation and keep an organ working. Decades of LDR iridium-192 data exist, and "
+    },
+    {
+     "text": "PDR",
+     "concept": "ro-pdr-brachytherapy"
+    },
+    {
+     "text": " reproduces those results. IMRT has made external-beam boosts the default in most centres, but CT-planned, optimised implants still give a "
+    },
+    {
+     "text": "smaller high-dose volume",
+     "bold": true
+    },
+    {
+     "text": " than any external technique, and the plan-quality rules (coverage, hot sleeves, spacing) are the same as for other interstitial implants. The oral cavity subsites, "
+    },
+    {
+     "text": "intraoral cone",
+     "concept": "ro-intraoral-cone"
+    },
+    {
+     "text": " and external-beam doses are in \"Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare\"; this section adds the implant craft."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-select",
+   "content": [
+    {
+     "text": "Selection is the main skill.",
+     "bold": true
+    },
+    {
+     "text": " A patient too frail for radical surgery may also be too frail for several days with catheters in the mouth or neck, a tracheostomy and bed rest. PDR has widened the field a little, because nursing fits between pulses. The best candidates have a tumour that is "
+    },
+    {
+     "text": "accessible, well defined and not involving bone",
+     "bold": true
+    },
+    {
+     "text": "; tumour on or invading the mandible is a reason to choose surgery or external beam. GEC-ESTRO (Mazeron 2009, updated by GEC-ESTRO ACROP in 2017) and the ABS have consensus statements on selection, dose and quality assurance."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-ldh-prep",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-ldh-prep-1",
+     "text": [
+      {
+       "text": "Dental assessment",
+       "bold": true
+      },
+      {
+       "text": " before the implant; extract teeth that would sit in the high-dose region or that are unsound."
+      }
+     ]
+    },
+    {
+     "id": "i-ldh-prep-2",
+     "text": [
+      {
+       "text": "A custom lead-lined mandibular shield or spacer",
+       "bold": true
+      },
+      {
+       "text": " for oral implants, worn throughout LDR or replaced before every PDR pulse, to cut the risk of "
+      },
+      {
+       "text": "osteoradionecrosis",
+       "concept": "ro-osteoradionecrosis"
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "i-ldh-prep-3",
+     "text": [
+      {
+       "text": "Nutrition",
+       "bold": true
+      },
+      {
+       "text": ": place a nasogastric or gastrostomy tube beforehand if swallowing will be poor."
+      }
+     ]
+    },
+    {
+     "id": "i-ldh-prep-4",
+     "text": [
+      {
+       "text": "Airway",
+       "bold": true
+      },
+      {
+       "text": ": for base of tongue and other oropharyngeal implants, a "
+      },
+      {
+       "text": "covering tracheostomy",
+       "bold": true
+      },
+      {
+       "text": " is usually needed, closed once the swelling settles."
+      }
+     ]
+    },
+    {
+     "id": "i-ldh-prep-5",
+     "text": [
+      {
+       "text": "During the implant: analgesia, "
+      },
+      {
+       "text": "mouthwashes",
+       "bold": true
+      },
+      {
+       "text": ", and regular checks for catheter displacement."
+      }
+     ]
+    },
+    {
+     "id": "i-ldh-prep-6",
+     "text": [
+      {
+       "text": "Removal",
+       "bold": true
+      },
+      {
+       "text": " of pharyngeal catheters can bleed: remove them in a controlled setting with wide-bore venous access, suction and surgical help to hand."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-tech",
+   "content": [
+    {
+     "text": "Most head and neck implants are placed "
+    },
+    {
+     "text": "freehand in theatre as a single or multiplane implant",
+     "bold": true
+    },
+    {
+     "text": " using hollow needles or trocars through which "
+    },
+    {
+     "text": "plastic afterloading catheters",
+     "bold": true
+    },
+    {
+     "text": " are threaded; afterloading is preferred for staff safety. Looped catheters suited iridium-192 wire, but a PDR stepping source "
+    },
+    {
+     "text": "cannot reliably pass a tight loop",
+     "bold": true
+    },
+    {
+     "text": ", so "
+    },
+    {
+     "text": "single button-ended catheters",
+     "bold": true
+    },
+    {
+     "text": " are used instead. On the tongue, a spacer can hold the catheters away from the dorsum to avoid a cold surface, or optimisation can fill it, taking care not to create a hot spot. Some standard applicators need no theatre: the "
+    },
+    {
+     "text": "Rotterdam nasopharyngeal applicator",
+     "bold": true
+    },
+    {
+     "text": " is placed through the nose under topical anaesthesia."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-prep",
+   "questionId": "q-ldh-prep"
+  },
+  {
+   "type": "table",
+   "id": "b-ldh-pdr",
+   "caption": "PDR schedules in head and neck brachytherapy (GEC-ESTRO, as summarised in the 8e; LDR-equivalent doses)",
+   "rowHeaders": true,
+   "columns": [
+    "Situation",
+    "Hourly pulses (about 0.4 to 0.5 Gy)",
+    "Two-hourly pulses (about 0.8 Gy)"
+   ],
+   "rows": [
+    {
+     "id": "r-ldh-pdr-1",
+     "cells": [
+      [
+       {
+        "text": "T1N0 oral or lip cancer, implant alone"
+       }
+      ],
+      [
+       {
+        "text": "About 65 to 70 Gy"
+       }
+      ],
+      [
+       {
+        "text": "About 60 Gy (total reduced)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldh-pdr-2",
+     "cells": [
+      [
+       {
+        "text": "Boost after 45 to 50 Gy external beam"
+       }
+      ],
+      [
+       {
+        "text": "About 20 to 30 Gy, depending on site and residual tumour"
+       }
+      ],
+      [
+       {
+        "text": "Lower total, recalculated by LQ"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ldh-pulse-trap",
+   "title": "Where people go wrong: keeping the hourly total with two-hourly pulses",
+   "content": [
+    {
+     "text": "Doubling the pulse to halve the number of night-time interruptions is reasonable, but "
+    },
+    {
+     "text": "the total must come down",
+     "bold": true
+    },
+    {
+     "text": " (by about 10 Gy in the GEC-ESTRO example). Late tissues here are bone and mucosa, and their slow repair punishes larger pulses."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-loop",
+   "questionId": "q-ldh-loop"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldh-sites",
+   "level": 1,
+   "text": "Site by site: lip, oral cavity, oropharynx, nasopharynx and re-irradiation",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-lip",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "lip",
+     "bold": true
+    },
+    {
+     "text": " is one of the best sites for brachytherapy. It suits most lip cancers: "
+    },
+    {
+     "text": "alone for tumours of about 0.5 to 5 cm",
+     "bold": true
+    },
+    {
+     "text": ", and as a "
+    },
+    {
+     "text": "boost after external beam for larger ones",
+     "bold": true
+    },
+    {
+     "text": ". A very superficial lesion can be treated with a "
+    },
+    {
+     "text": "surface mould",
+     "bold": true,
+     "concept": "ro-surface-mould"
+    },
+    {
+     "text": ", which leaves no puncture scars; most need "
+    },
+    {
+     "text": "two or three catheters across the tumour",
+     "bold": true
+    },
+    {
+     "text": ", placed freehand under local anaesthetic. The 8e gives a wide dose range (about 45 to 75 Gy at the Paris reference isodose, higher for bigger tumours at some cost to cosmesis). Five-year local control is about "
+    },
+    {
+     "text": "90 to 95% with LDR",
+     "bold": true
+    },
+    {
+     "text": " and similar (about 94%) with PDR. A wax bite block or metal gum shield, refitted before each pulse, keeps dose off the gums and teeth."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-oral",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "oral tongue",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "floor of mouth",
+     "bold": true
+    },
+    {
+     "text": ", an implant alone controls small superficial tumours at rates matching surgery while keeping the tongue mobile; larger tumours get a boost. Floor-of-mouth implants sit close to the mandible, and "
+    },
+    {
+     "text": "bone necrosis is commoner there than at any other oral site (up to about 30% in older series)",
+     "bold": true
+    },
+    {
+     "text": ", so many teams prefer "
+    },
+    {
+     "text": "surgery with reconstruction",
+     "bold": true
+    },
+    {
+     "text": " and treat an advanced neck by dissection. Implants are also used "
+    },
+    {
+     "text": "after surgery",
+     "bold": true
+    },
+    {
+     "text": " when the margin is close or positive and re-excision is not possible: in a series of 79 operated oral cancers treated by LDR or PDR (median 55 Gy at about 0.7 Gy per hour), 5-year local control was about 76%, "
+    },
+    {
+     "text": "PDR and LDR did equally",
+     "bold": true
+    },
+    {
+     "text": ", and a "
+    },
+    {
+     "text": "positive margin",
+     "bold": true
+    },
+    {
+     "text": " was the main predictor of failure."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-oroph",
+   "content": [
+    {
+     "text": "Oropharyngeal",
+     "bold": true
+    },
+    {
+     "text": " primaries (base of tongue, tonsil, soft palate) usually present late and surgery is disabling, so external beam was traditionally followed by an implant "
+    },
+    {
+     "text": "boost of about 20 to 30 Gy",
+     "bold": true
+    },
+    {
+     "text": ". The implant is done under general anaesthesia with "
+    },
+    {
+     "text": "nasal intubation",
+     "bold": true
+    },
+    {
+     "text": " and usually a "
+    },
+    {
+     "text": "covering tracheostomy",
+     "bold": true
+    },
+    {
+     "text": ". A PDR boost to base of tongue gave "
+    },
+    {
+     "text": "5-year local control of about 89%",
+     "bold": true
+    },
+    {
+     "text": ", at least as good as LDR. With IMRT, chemoradiation and transoral surgery, this boost is now rare (see \"Oropharyngeal cancer: radiation volumes, one neck or both, IMRT and follow-up\")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-npc",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "nasopharynx",
+     "bold": true
+    },
+    {
+     "text": " cannot be resected easily but is easy to reach with an intracavitary applicator, either the Rotterdam type under topical anaesthesia or, rarely, by open approach. The 8e gives about "
+    },
+    {
+     "text": "12 to 20 Gy as a boost",
+     "bold": true
+    },
+    {
+     "text": " and about "
+    },
+    {
+     "text": "60 Gy for re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " alone. An "
+    },
+    {
+     "text": "IAEA randomised trial (Rosenblatt 2014)",
+     "bold": true
+    },
+    {
+     "text": " (274 patients, stage III to IVA) found that a brachytherapy boost after induction chemotherapy and cisplatin chemoradiation to 70 Gy did not improve local control or survival, so the boost is now kept for "
+    },
+    {
+     "text": "persistent or small superficial recurrent disease",
+     "bold": true
+    },
+    {
+     "text": " (see \"Nasopharyngeal carcinoma: follow-up, late effects, recurrence and metastatic disease\")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-reirr",
+   "content": [
+    {
+     "text": "Re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " is where head and neck brachytherapy still shines: the dose stays within a few millimetres of the recurrence, sparing tissue already near tolerance. In an Erlangen series (Strnad 2015) of "
+    },
+    {
+     "text": "104 patients",
+     "bold": true
+    },
+    {
+     "text": " with recurrent head and neck cancer treated by PDR alone or as a boost (often with chemotherapy or "
+    },
+    {
+     "text": "hyperthermia",
+     "concept": "ro-hyperthermia"
+    },
+    {
+     "text": "), "
+    },
+    {
+     "text": "5-year local control was about 82%",
+     "bold": true
+    },
+    {
+     "text": " and only about 3% needed surgery for late toxicity. Permanent "
+    },
+    {
+     "text": "iodine-125 seeds",
+     "bold": true,
+     "concept": "ro-permanent-seed-implant"
+    },
+    {
+     "text": " placed under CT guidance are also used, mostly in China, for unresectable recurrent or residual disease, with acceptable control and toxicity in non-randomised series."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-fom",
+   "questionId": "q-ldh-fom"
+  },
+  {
+   "type": "india",
+   "id": "b-ldh-india",
+   "content": [
+    {
+     "text": "Oral cavity cancer is among the commonest cancers in Indian men (ICMR-NCDIR National Cancer Registry Programme), largely from smokeless tobacco and areca nut, and "
+    },
+    {
+     "text": "buccal mucosa and tongue",
+     "bold": true
+    },
+    {
+     "text": " dominate. Most patients present with disease too advanced or too close to bone for an implant alone, but early tongue and lip cancers and selected post-operative close margins remain good candidates. In India these implants are done with "
+    },
+    {
+     "text": "interstitial HDR",
+     "bold": true
+    },
+    {
+     "text": " (iridium-192 or cobalt-60), not LDR or PDR, so the doses here must be "
+    },
+    {
+     "text": "converted to HDR fractions",
+     "bold": true
+    },
+    {
+     "text": " with EQD2. The scarcity of trained brachytherapists, not equipment, is the limit; the "
+    },
+    {
+     "text": "Indian Brachytherapy Society",
+     "bold": true
+    },
+    {
+     "text": " runs hands-on workshops."
+    }
+   ],
+   "sources": [
+    "ICMR-NCDIR National Cancer Registry Programme report 2020",
+    "Indian Brachytherapy Society",
+    "GEC-ESTRO ACROP head and neck brachytherapy (Kovács 2017)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-npc",
+   "questionId": "q-ldh-npc"
+  },
+  {
+   "type": "pearl",
+   "id": "b-ldh-hn-pearl",
+   "content": [
+    {
+     "text": "Implant the lip, the small mobile tongue, the small recurrence; spare the mandible.",
+     "bold": true
+    },
+    {
+     "text": " Bone close to the sources is the commonest reason a head and neck implant turns into a complication."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-ldh-chest",
+   "level": 1,
+   "text": "The chest: iodine-125 seed meshes and seed implants",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-mesh-how",
+   "content": [
+    {
+     "text": "Intraoperative permanent iodine-125 implants",
+     "bold": true
+    },
+    {
+     "text": " are used when a thoracic tumour is removed with "
+    },
+    {
+     "text": "close or positive margins",
+     "bold": true
+    },
+    {
+     "text": ", or after a limited (sublobar) resection in a patient unfit for lobectomy, and occasionally to palliate inoperable disease. The surgeon identifies candidates beforehand, the patient consents to a possible implant, the brachytherapy team is on call, and frozen sections may decide whether it is needed. Seeds go in as a "
+    },
+    {
+     "text": "volume implant",
+     "bold": true
+    },
+    {
+     "text": " (needles or an applicator) or a "
+    },
+    {
+     "text": "planar implant",
+     "bold": true
+    },
+    {
+     "text": ": seeds held "
+    },
+    {
+     "text": "1 cm apart in absorbable polyglactin (Vicryl) suture",
+     "bold": true
+    },
+    {
+     "text": ", woven into a mesh or sutured straight onto the area at risk. The mesh can be ordered ready-made or built in theatre and placed open, thoracoscopically or robotically. The suture dissolves in about "
+    },
+    {
+     "text": "60 days",
+     "bold": true
+    },
+    {
+     "text": ", by which time most of the dose has been given and fibrosis holds the seeds."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-mesh-dose",
+   "content": [
+    {
+     "text": "After a sublobar resection the usual prescription is "
+    },
+    {
+     "text": "100 Gy at 5 mm from the mesh plane",
+     "bold": true
+    },
+    {
+     "text": ". With a positive margin the dose depends on nearby organs and any previous radiation. "
+    },
+    {
+     "text": "Curvature matters",
+     "bold": true
+    },
+    {
+     "text": ": on a curved surface the dose spreads unevenly. On the "
+    },
+    {
+     "text": "concave side",
+     "bold": true
+    },
+    {
+     "text": " the seeds converge, so the isodoses reach further out and the dose is higher than a flat-plane calculation predicts; on the "
+    },
+    {
+     "text": "convex side",
+     "bold": true
+    },
+    {
+     "text": " the seeds fan apart, the isodoses pull in towards the mesh, and the "
+    },
+    {
+     "text": "dose at the prescription depth falls short",
+     "bold": true
+    },
+    {
+     "text": ". The asymmetry grows as the radius of curvature shrinks (Cormack 2007). Staff exposure in theatre is very low. Afterwards, survey the theatre and the patient (at the skin over the implant, 0.5 m and 1 m); no special ward care is needed beyond the usual seed precautions around "
+    },
+    {
+     "text": "young children and pregnant women",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-z4032",
+   "content": [
+    {
+     "text": "Does a mesh at the staple line help after sublobar resection? "
+    },
+    {
+     "text": "ACOSOG Z4032",
+     "bold": true
+    },
+    {
+     "text": " (Fernando, JCO 2014) randomised "
+    },
+    {
+     "text": "222",
+     "bold": true
+    },
+    {
+     "text": " high-risk operable patients with stage I NSCLC to wedge or segmental resection with or without an iodine-125 mesh. "
+    },
+    {
+     "text": "Local recurrence was not reduced",
+     "bold": true
+    },
+    {
+     "text": ", and disease-free and overall survival did not differ; a possible benefit with positive staple-line cytology was only a trend. Margins were negative more often than expected, so the trial may have been underpowered for a small effect. The "
+    },
+    {
+     "text": "ABS",
+     "bold": true
+    },
+    {
+     "text": " does not recommend it outside a trial, and "
+    },
+    {
+     "text": "SBRT",
+     "bold": true
+    },
+    {
+     "text": " is now the standard for patients unfit for lobectomy (see \"Lung cancer: workup, staging and SBRT for early-stage NSCLC\")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-rsi",
+   "content": [
+    {
+     "text": "CT-guided seed implantation",
+     "bold": true
+    },
+    {
+     "text": " (radioactive seed implantation), developed mostly in China, places iodine-125 seeds percutaneously into lung tumours in patients who cannot have surgery or external beam, or for recurrences in the lung, mediastinum, chest wall, vertebrae and nodes. Series report prescriptions of about "
+    },
+    {
+     "text": "100 to 120 Gy",
+     "bold": true
+    },
+    {
+     "text": " and good short-term control, but there are no comparative trials; it is a "
+    },
+    {
+     "text": "last-line option",
+     "bold": true
+    },
+    {
+     "text": ", not a substitute for SBRT. For incompletely resected tumours such as a "
+    },
+    {
+     "text": "Pancoast",
+     "bold": true,
+     "concept": "ro-pancoast-tumour"
+    },
+    {
+     "text": " tumour with close margins",
+     "bold": true
+    },
+    {
+     "text": ", a custom mesh at the apex can add local dose where external beam is limited by the cord and plexus."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-z4032",
+   "questionId": "q-ldh-z4032"
+  },
+  {
+   "type": "table",
+   "id": "b-ldh-mesh-table",
+   "caption": "Thoracic seed brachytherapy at a glance (our summary)",
+   "rowHeaders": true,
+   "columns": [
+    "Situation",
+    "Role",
+    "Evidence"
+   ],
+   "rows": [
+    {
+     "id": "r-ldh-mesh-table-1",
+     "cells": [
+      [
+       {
+        "text": "Sublobar resection, stage I NSCLC"
+       }
+      ],
+      [
+       {
+        "text": "Not recommended outside trials"
+       }
+      ],
+      [
+       {
+        "text": "ACOSOG Z4032: no fall in local recurrence"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldh-mesh-table-2",
+     "cells": [
+      [
+       {
+        "text": "Close or positive margin after resection (including Pancoast)"
+       }
+      ],
+      [
+       {
+        "text": "Option when external beam is limited"
+       }
+      ],
+      [
+       {
+        "text": "Retrospective and prospective series; better than historical incomplete resection"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ldh-mesh-table-3",
+     "cells": [
+      [
+       {
+        "text": "Inoperable or recurrent tumour, no other option"
+       }
+      ],
+      [
+       {
+        "text": "Palliative or salvage"
+       }
+      ],
+      [
+       {
+        "text": "Non-randomised Chinese series"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-curve",
+   "questionId": "q-ldh-curve"
+  },
+  {
+   "type": "heading",
+   "id": "h-ldh-cns",
+   "level": 1,
+   "text": "Brain and spine: seeds in the cavity, caesium-131 tiles and dural plaques",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-gbm",
+   "content": [
+    {
+     "text": "Glioblastoma recurs mostly "
+    },
+    {
+     "text": "within 2 cm of the original cavity",
+     "bold": true
+    },
+    {
+     "text": ", inside a field that has already received about 60 Gy. At re-resection, "
+    },
+    {
+     "text": "iodine-125 seeds",
+     "bold": true
+    },
+    {
+     "text": " can be placed "
+    },
+    {
+     "text": "0.5 to 1 cm apart",
+     "bold": true
+    },
+    {
+     "text": " around the cavity wall to give a conformal re-irradiation dose; it suits only a "
+    },
+    {
+     "text": "small residual volume",
+     "bold": true
+    },
+    {
+     "text": ", because the dose falls away fast. Survival in such series compares well with similar patients, but there is no randomised proof. Adding seeds at "
+    },
+    {
+     "text": "first diagnosis",
+     "bold": true
+    },
+    {
+     "text": " was tested in two randomised trials (Laperriere, IJROBP 1998; BTCG 8701, Selker 2002) and "
+    },
+    {
+     "text": "did not improve survival",
+     "bold": true
+    },
+    {
+     "text": ", so the upfront boost was abandoned. The "
+    },
+    {
+     "text": "GliaSite",
+     "bold": true
+    },
+    {
+     "text": " balloon, filled with liquid iodine-125 through a port, is no longer made. Current recurrence management is in \"Glioblastoma: Stupp chemoradiation, short courses for older patients, TTFields and recurrence\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-cs131",
+   "content": [
+    {
+     "text": "Caesium-131",
+     "bold": true
+    },
+    {
+     "text": " has revived cavity brachytherapy, mainly after resection of a "
+    },
+    {
+     "text": "brain metastasis",
+     "bold": true
+    },
+    {
+     "text": ", including large (over 3 cm) and recurrent ones. Its "
+    },
+    {
+     "text": "9.7-day half-life",
+     "bold": true
+    },
+    {
+     "text": " gives a higher starting dose rate than iodine-125 (about 0.34 against 0.07 Gy per hour) and delivers most of the dose within about a month, so "
+    },
+    {
+     "text": "systemic therapy can start soon after surgery",
+     "bold": true
+    },
+    {
+     "text": "; the dose is prescribed at "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": " from the cavity surface. "
+    },
+    {
+     "text": "GammaTile",
+     "bold": true
+    },
+    {
+     "text": " embeds caesium-131 seeds in small collagen tiles laid against the cavity wall, with the seed placed off-centre so the tile can be turned to suit the bed (FDA cleared for recurrent brain tumours in 2018 and newly diagnosed malignant ones in 2020). Studies are testing it in glioblastoma and high-grade meningioma. Radiosurgery to the cavity remains the standard comparator (see \"Brain metastases: surgery, radiosurgery dose, SRS versus WBRT and postoperative SRS\")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ldh-spine",
+   "content": [
+    {
+     "text": "Near the spine, "
+    },
+    {
+     "text": "iodine-125 seeds",
+     "bold": true
+    },
+    {
+     "text": " have been placed in paraspinal tumour beds with low toxicity; one series reported no myelitis despite high calculated cumulative cord doses, which says more about seed dose gradients than about cord tolerance. "
+    },
+    {
+     "text": "Beta-emitting dural plaques",
+     "bold": true
+    },
+    {
+     "text": " (phosphorus-32 or yttrium-90 bonded to a thin flexible film) are placed in theatre against the dura after resection of a spinal or paraspinal sarcoma or "
+    },
+    {
+     "text": "chordoma",
+     "concept": "ro-chordoma"
+    },
+    {
+     "text": ": the dose at the dural surface is high and "
+    },
+    {
+     "text": "falls within millimetres",
+     "bold": true
+    },
+    {
+     "text": ", sparing the cord beneath. Local control in small series is promising with no reported plaque-related complications."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ldh-cns-pearl",
+   "content": [
+    {
+     "text": "Seeds treat millimetres, not centimetres.",
+     "bold": true
+    },
+    {
+     "text": " Cavity brachytherapy works only when what is left is thin; a bulky residue needs another tool."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-gbm",
+   "questionId": "q-ldh-gbm"
+  },
+  {
+   "type": "question",
+   "id": "b-q-ldh-cs131",
+   "questionId": "q-ldh-cs131"
+  },
+  {
+   "type": "summary",
+   "id": "b-ldh-summary",
+   "points": [
+    {
+     "id": "p-ldh-summary-1",
+     "text": [
+      {
+       "text": "Head and neck implants: alone for small accessible tumours, boost after EBRT, or curative re-irradiation."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-2",
+     "text": [
+      {
+       "text": "Prepare: dental work, lead mandibular shield, feeding tube, tracheostomy for oropharynx, controlled catheter removal."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-3",
+     "text": [
+      {
+       "text": "PDR: hourly 0.4 to 0.5 Gy pulses; with 2-hourly 0.8 Gy pulses, lower the total (about 70 to 60 Gy for T1N0)."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-4",
+     "text": [
+      {
+       "text": "Button-ended single catheters for PDR; loops block the stepping source."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-5",
+     "text": [
+      {
+       "text": "Lip: 90 to 95% control; floor of mouth: bone necrosis up to 30%, often surgery instead."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-6",
+     "text": [
+      {
+       "text": "Nasopharynx boost not beneficial after 70 Gy CRT (IAEA); keep for persistent or recurrent disease."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-7",
+     "text": [
+      {
+       "text": "Recurrent head and neck PDR (Erlangen, 104 patients): 5-year local control about 82%."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-8",
+     "text": [
+      {
+       "text": "Lung mesh: I-125 in Vicryl, 100 Gy at 5 mm; on a curve the convex side falls short; Z4032 negative."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-9",
+     "text": [
+      {
+       "text": "GBM: upfront I-125 boost failed in two RCTs; seeds only for small recurrent residue."
+      }
+     ]
+    },
+    {
+     "id": "p-ldh-summary-10",
+     "text": [
+      {
+       "text": "Cs-131 (9.7 days): cavity implants for brain metastases, GammaTile; beta dural plaques spare the cord."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ldh-prep",
+   "stem": [
+    {
+     "text": "A 58-year-old with a base of tongue cancer has completed 50 Gy external beam and is listed for an interstitial PDR boost. Which preparation is most specific to this site?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "A mandibular lead shield only"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "A covering tracheostomy, with feeding support"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Prophylactic antibiotics for 7 days"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No special preparation; the boost is small"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Shielding matters for oral cavity implants, which makes it feel right, but the life-threatening risk here is airway swelling."
+      }
+     ],
+     "C": [
+      {
+       "text": "Infection worries surround any implant, but antibiotics are not the site-specific step and are not routine."
+      }
+     ],
+     "D": [
+      {
+       "text": "The boost dose is modest, but the swelling from catheters in the tongue base is not."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Base of tongue and other oropharyngeal implants cause "
+     },
+     {
+      "text": "airway oedema",
+      "bold": true
+     },
+     {
+      "text": ", so a "
+     },
+     {
+      "text": "covering tracheostomy",
+      "bold": true
+     },
+     {
+      "text": " is usually placed (closed once swelling settles), with a feeding tube if swallowing will be poor. Catheters are removed in a controlled setting because of bleeding risk."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Tongue base implant: secure the airway first."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Useful for oral cavity, not the key step."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not routine."
+      }
+     ],
+     "D": [
+      {
+       "text": "Unsafe."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "GEC-ESTRO ACROP head and neck brachytherapy (Kovács 2017)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "head and neck",
+    "technique"
+   ],
+   "teaches": [
+    "b-ldh-prep"
+   ]
+  },
+  {
+   "id": "q-ldh-loop",
+   "stem": [
+    {
+     "text": "A department converting from iridium-192 wire to PDR asks why its looped tongue catheters are being replaced by single button-ended catheters. What is the reason?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Loops gave too low a dose at the tip"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "A stepping PDR source cannot reliably pass a tight loop"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Button-ended catheters need no anaesthesia"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Loops cannot be seen on CT"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Dose at the loop was a known issue with wire, which makes it plausible, but it is not why PDR changed the design."
+      }
+     ],
+     "C": [
+      {
+       "text": "Insertion still needs anaesthesia whatever the catheter type."
+      }
+     ],
+     "D": [
+      {
+       "text": "Plastic catheters are visible on CT with markers; imaging is not the problem."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Looped catheters suited flexible iridium-192 wire, but the "
+     },
+     {
+      "text": "stepping source of a PDR afterloader cannot reliably travel round a tight curve",
+      "bold": true
+     },
+     {
+      "text": ", so "
+     },
+     {
+      "text": "single button-ended catheters",
+      "bold": true
+     },
+     {
+      "text": " are used, and dwell-time optimisation shapes the dose."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Wire bends; a stepping source does not."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not the reason."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong."
+      }
+     ],
+     "D": [
+      {
+       "text": "Wrong."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "technique",
+    "pdr"
+   ],
+   "teaches": [
+    "b-ldh-tech"
+   ]
+  },
+  {
+   "id": "q-ldh-fom",
+   "stem": [
+    {
+     "text": "A 64-year-old has a 2.5 cm floor-of-mouth squamous cancer lying 3 mm from the lingual cortex of the mandible. He asks for an implant instead of surgery. What is the main concern?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Floor of mouth tumours do not respond to brachytherapy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Bone necrosis is commoner at this site than any other oral site, so surgery with reconstruction is often preferred"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Brachytherapy cannot treat tumours over 2 cm"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The implant would need a tracheostomy in every case"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Control rates with implants are reasonable for small tumours, so response is not the issue."
+      }
+     ],
+     "C": [
+      {
+       "text": "Size matters, but there is no fixed 2 cm ceiling; boosts treat larger tumours."
+      }
+     ],
+     "D": [
+      {
+       "text": "Tracheostomy is for oropharyngeal implants; it is not the main concern here."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Floor-of-mouth implants sit close to the mandible and "
+     },
+     {
+      "text": "bone necrosis reaches about 30%",
+      "bold": true
+     },
+     {
+      "text": " in series, more than at any other oral site. With a tumour this near the bone, "
+     },
+     {
+      "text": "surgery with reconstruction",
+      "bold": true
+     },
+     {
+      "text": " is usually preferred; implants suit tumours clear of the bone."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Near the mandible: cut, don't implant."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "They do respond."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "No fixed limit."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not routine here."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     },
+     {
+      "source": "GEC-ESTRO ACROP head and neck brachytherapy (Kovács 2017)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "head and neck",
+    "toxicity"
+   ],
+   "teaches": [
+    "b-ldh-oral"
+   ]
+  },
+  {
+   "id": "q-ldh-npc",
+   "stem": [
+    {
+     "text": "After induction chemotherapy and 70 Gy with concurrent cisplatin for T3N2 nasopharyngeal cancer, imaging shows complete response. Should an intracavitary brachytherapy boost be added?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Yes, it improves local control in all T stages"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "No: an IAEA randomised trial found no benefit after chemoradiation to 70 Gy; keep it for persistent or recurrent disease"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Yes, but only with PDR"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No, because brachytherapy cannot reach the nasopharynx"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Older 2D-era series suggested a gain, which is why this feels right, but they predate IMRT and chemotherapy."
+      }
+     ],
+     "C": [
+      {
+       "text": "The dose-rate choice does not change the lack of benefit."
+      }
+     ],
+     "D": [
+      {
+       "text": "The nasopharynx is easy to reach with a nasal applicator; access is not the problem."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The "
+     },
+     {
+      "text": "IAEA randomised trial (Rosenblatt 2014)",
+      "bold": true
+     },
+     {
+      "text": " found that a brachytherapy boost after chemoradiation to 70 Gy added nothing. Intracavitary brachytherapy is kept for "
+     },
+     {
+      "text": "persistent disease or small superficial recurrences",
+      "bold": true
+     },
+     {
+      "text": "."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "NPC boost: tested and not needed."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not shown in the modern era."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Irrelevant."
+      }
+     ],
+     "D": [
+      {
+       "text": "It can."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Rosenblatt E et al. Radiat Oncol 2014;9:67 (IAEA)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "head and neck",
+    "evidence"
+   ],
+   "teaches": [
+    "b-ldh-npc"
+   ]
+  },
+  {
+   "id": "q-ldh-z4032",
+   "stem": [
+    {
+     "text": "A 74-year-old with a 1.8 cm peripheral adenocarcinoma is unfit for lobectomy and has a wedge resection with clear margins. The surgeon offers an iodine-125 mesh on the staple line. What does the evidence say?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "ACOSOG Z4032 showed the mesh halves local recurrence"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "ACOSOG Z4032 found no reduction in local recurrence or survival gain; not recommended outside trials"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The mesh improves overall survival but not local control"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "There is no randomised evidence either way"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Seeds at the margin sound like they should lower local recurrence, but the trial did not show it."
+      }
+     ],
+     "C": [
+      {
+       "text": "No survival difference was seen either."
+      }
+     ],
+     "D": [
+      {
+       "text": "There is a randomised trial: Z4032."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "ACOSOG Z4032",
+      "bold": true
+     },
+     {
+      "text": " (222 patients) found "
+     },
+     {
+      "text": "no reduction in local recurrence",
+      "bold": true
+     },
+     {
+      "text": " and no difference in disease-free or overall survival. The ABS does not recommend the mesh outside a trial; "
+     },
+     {
+      "text": "SBRT",
+      "bold": true
+     },
+     {
+      "text": " is now standard for patients unfit for lobectomy."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Z4032: mesh on the staple line did nothing."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "No survival gain."
+      }
+     ],
+     "D": [
+      {
+       "text": "There is one."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Fernando HC et al. J Clin Oncol 2014 (ACOSOG Z4032)"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "lung",
+    "evidence"
+   ],
+   "teaches": [
+    "b-ldh-z4032"
+   ],
+   "concepts": [
+    "ro-acosog-z4032"
+   ]
+  },
+  {
+   "id": "q-ldh-curve",
+   "stem": [
+    {
+     "text": "An iodine-125 mesh is sutured over a curved surface after resection of a chest wall tumour with a close margin. Compared with the flat-plane calculation, where is the dose at the prescription depth likely to fall short?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "On the concave side"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "On the convex side, where the isodoses pull in towards the mesh"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Uniformly lower everywhere"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Nowhere; curvature does not change dose"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The 8e says the concave-side isodoses lie further from the surface, which reads like a shortfall; but isodoses further out mean more dose there, because the seeds converge on that side."
+      }
+     ],
+     "C": [
+      {
+       "text": "The change is asymmetric, not uniform: one side gains while the other loses."
+      }
+     ],
+     "D": [
+      {
+       "text": "A flat-plane plan ignores the geometry change, which is exactly the problem."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Over a curved surface the seeds "
+     },
+     {
+      "text": "converge on the concave side",
+      "bold": true
+     },
+     {
+      "text": " (isodoses reach further out, dose higher) and "
+     },
+     {
+      "text": "fan apart on the convex side",
+      "bold": true
+     },
+     {
+      "text": " (isodoses pull in, dose at 5 mm lower than planned). The asymmetry grows as the radius of curvature shrinks, so check the convex side of a tightly curved mesh."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Curved mesh: concave gains, convex loses."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "That side gets more, not less."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Asymmetric."
+      }
+     ],
+     "D": [
+      {
+       "text": "It does."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Cormack RA et al. Int J Radiat Oncol Biol Phys 2007;69:1310-1315"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "lung",
+    "physics"
+   ],
+   "teaches": [
+    "b-ldh-mesh-dose"
+   ]
+  },
+  {
+   "id": "q-ldh-gbm",
+   "stem": [
+    {
+     "text": "A resident proposes iodine-125 seed implantation of the resection cavity at first diagnosis of glioblastoma, before Stupp chemoradiation. What does randomised evidence show?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Better overall survival with the seed boost"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "No survival benefit in two randomised trials; the upfront boost was abandoned"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Better survival only for IDH-mutant tumours"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "It has not been tested in randomised trials"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Dose escalation to the cavity sounds logical because most recurrences are local, but the trials did not show a gain."
+      }
+     ],
+     "C": [
+      {
+       "text": "Molecular subgroups were not the basis of those trials and no such benefit is shown."
+      }
+     ],
+     "D": [
+      {
+       "text": "It was tested, twice."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Two randomised trials ("
+     },
+     {
+      "text": "Laperriere 1998; BTCG 8701, Selker 2002",
+      "bold": true
+     },
+     {
+      "text": ") found "
+     },
+     {
+      "text": "no survival benefit",
+      "bold": true
+     },
+     {
+      "text": " from an upfront interstitial boost. Seeds are now considered only for a "
+     },
+     {
+      "text": "small recurrence",
+      "bold": true
+     },
+     {
+      "text": " at re-resection."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "GBM upfront seeds: two trials, no gain."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "D": [
+      {
+       "text": "Tested."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Laperriere NJ et al. IJROBP 1998"
+     },
+     {
+      "source": "Selker RG et al. Neurosurgery 2002 (BTCG 8701)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "CNS",
+    "evidence"
+   ],
+   "teaches": [
+    "b-ldh-gbm"
+   ]
+  },
+  {
+   "id": "q-ldh-cs131",
+   "stem": [
+    {
+     "text": "Why has caesium-131 rather than iodine-125 been chosen for cavity brachytherapy after resection of brain metastases?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Higher photon energy reaches deeper into the brain"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Its 9.7-day half-life delivers most of the dose within about a month, so systemic therapy can start early"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "It needs no shielding"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "It is a beta emitter with a very short range"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Energy sounds like the obvious physics answer, but caesium-131 photons (about 30 keV) are similar to iodine-125."
+      }
+     ],
+     "C": [
+      {
+       "text": "All seed isotopes are easily shielded, but some shielding precautions still apply."
+      }
+     ],
+     "D": [
+      {
+       "text": "Caesium-131 emits low-energy photons, not betas."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Caesium-131's "
+     },
+     {
+      "text": "short half-life (9.7 days)",
+      "bold": true
+     },
+     {
+      "text": " gives a higher initial dose rate and delivers most of the dose within weeks, so "
+     },
+     {
+      "text": "systemic therapy can begin soon after surgery",
+      "bold": true
+     },
+     {
+      "text": "; it is the basis of GammaTile."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Cs-131: fast dose, early systemic therapy."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Energy similar to I-125."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not true."
+      }
+     ],
+     "D": [
+      {
+       "text": "Photon emitter."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Wernicke AG et al. J Neurosurg 2014"
+     },
+     {
+      "source": "Perez & Brady 8e, ch. 22"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "CNS",
+    "isotopes"
+   ],
+   "teaches": [
+    "b-ldh-cs131"
+   ],
+   "concepts": [
+    "ro-gammatile"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ldh-uses",
+   "front": [
+    {
+     "text": "Three roles of head and neck brachytherapy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Alone for small accessible tumours; boost after EBRT; curative re-irradiation."
+    }
+   ],
+   "sourceBlockId": "b-ldh-role",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-shield",
+   "front": [
+    {
+     "text": "Why a lead-lined mandibular shield in oral implants?"
+    }
+   ],
+   "back": [
+    {
+     "text": "To lower the risk of osteoradionecrosis; replaced before each PDR pulse."
+    }
+   ],
+   "sourceBlockId": "b-ldh-prep",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-trach",
+   "front": [
+    {
+     "text": "What airway step precedes a base of tongue implant?"
+    }
+   ],
+   "back": [
+    {
+     "text": "A covering tracheostomy, closed once the swelling settles."
+    }
+   ],
+   "sourceBlockId": "b-ldh-prep",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-button",
+   "front": [
+    {
+     "text": "Why button-ended catheters for PDR tongue implants?"
+    }
+   ],
+   "back": [
+    {
+     "text": "A stepping source cannot reliably pass tight loops."
+    }
+   ],
+   "sourceBlockId": "b-ldh-tech",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-pulses",
+   "front": [
+    {
+     "text": "T1N0 oral implant alone: total with hourly vs 2-hourly 0.8 Gy pulses?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 70 Gy hourly; about 60 Gy 2-hourly."
+    }
+   ],
+   "sourceBlockId": "b-ldh-pdr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-lip",
+   "front": [
+    {
+     "text": "Lip brachytherapy: when alone, when boost, and local control?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Alone for about 0.5 to 5 cm; boost if larger; 90 to 95% 5-year control."
+    }
+   ],
+   "sourceBlockId": "b-ldh-lip",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-fom",
+   "front": [
+    {
+     "text": "Floor of mouth implant: main late risk?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Mandibular necrosis, up to about 30%."
+    }
+   ],
+   "sourceBlockId": "b-ldh-oral",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-oroph",
+   "front": [
+    {
+     "text": "Oropharyngeal implant boost dose after EBRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 20 to 30 Gy."
+    }
+   ],
+   "sourceBlockId": "b-ldh-oroph",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-npc",
+   "front": [
+    {
+     "text": "IAEA trial of NPC brachytherapy boost after 70 Gy CRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No benefit; kept for persistent or recurrent disease."
+    }
+   ],
+   "sourceBlockId": "b-ldh-npc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-reirr",
+   "front": [
+    {
+     "text": "Erlangen PDR re-irradiation of recurrent head and neck cancer: 5-year local control?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 82% (104 patients)."
+    }
+   ],
+   "sourceBlockId": "b-ldh-reirr",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-mesh",
+   "front": [
+    {
+     "text": "Lung I-125 mesh: seed spacing and prescription?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Seeds 1 cm apart in Vicryl; 100 Gy at 5 mm from the mesh plane."
+    }
+   ],
+   "sourceBlockId": "b-ldh-mesh-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-z4032",
+   "front": [
+    {
+     "text": "ACOSOG Z4032 result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "I-125 mesh after sublobar resection did not reduce local recurrence or improve survival."
+    }
+   ],
+   "sourceBlockId": "b-ldh-z4032",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-curve",
+   "front": [
+    {
+     "text": "Curved I-125 mesh: which side falls short of the flat-plane dose?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The convex side (isodoses pull in); the concave side gets more."
+    }
+   ],
+   "sourceBlockId": "b-ldh-mesh-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-rsi",
+   "front": [
+    {
+     "text": "Role of CT-guided lung seed implantation?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Last-line option for inoperable or recurrent disease; no comparative trials."
+    }
+   ],
+   "sourceBlockId": "b-ldh-rsi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-gbm",
+   "front": [
+    {
+     "text": "Upfront I-125 boost for glioblastoma: randomised result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No survival benefit (Laperriere 1998; BTCG 8701)."
+    }
+   ],
+   "sourceBlockId": "b-ldh-gbm",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-cs131",
+   "front": [
+    {
+     "text": "Why Cs-131 for brain metastasis cavities?"
+    }
+   ],
+   "back": [
+    {
+     "text": "9.7-day half-life: dose given within weeks, systemic therapy can start early."
+    }
+   ],
+   "sourceBlockId": "b-ldh-cs131",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ldh-dural",
+   "front": [
+    {
+     "text": "What does a beta dural plaque do?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Gives a high dose to the dural surface that falls off within millimetres, sparing the cord."
+    }
+   ],
+   "sourceBlockId": "b-ldh-spine",
+   "kind": "manual"
+  }
+ ]
+}

@@ -1,0 +1,2967 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "econ-value-payment",
+    "title": "Value and payment in radiation oncology: the value equation, payment models, regulation and India's schemes",
+    "book": "perez-brady-8e",
+    "chapter": 37,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Value-based care in radiation oncology",
+      "Radiation Oncology Alternative Payment Model",
+      "RO-APM",
+      "Bundled payment",
+      "Fee-for-service",
+      "PM-JAY radiotherapy packages",
+      "CGHS rates",
+      "Financial toxicity",
+      "Choosing Wisely radiation oncology",
+      "510(k) clearance"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2393,
+      "to": 2459
+    },
+    "guidelines": [
+      "Porter ME, What is value in health care? NEJM 2010",
+      "Teckie S, McCloskey SA, Steinberg ML, Value: a framework for radiation oncology. JCO 2014",
+      "ASTRO Choosing Wisely list (2013)",
+      "CMS Radiation Oncology Model final rule (2020)",
+      "ASTRO Radiation Oncology Case Rate proposal (2023)",
+      "National Health Authority: PM-JAY Health Benefit Package 2022",
+      "National Health Accounts Estimates for India 2022-23 (NHSRC, MoHFW, 2026)",
+      "Medical Devices Rules, 2017 (CDSCO); AERB licensing of radiotherapy facilities"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ev-bundle",
+    "q-ev-510k"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-pm-jay",
+      "name": "Ayushman Bharat PM-JAY",
+      "definition": [
+        {
+          "text": "Cashless hospital cover of up to Rs 5 lakh per family a year for eligible families, and for everyone aged 70 or over. Radiation is paid by a fixed package per course and needs pre-authorisation."
+        }
+      ],
+      "block": "b-ev-pmjay"
+    },
+    {
+      "slug": "ro-financial-toxicity",
+      "name": "Financial toxicity",
+      "definition": [
+        {
+          "text": "Material and psychological harm from what cancer care costs a patient, measured by the COST score (lower is worse). Ask about cost and travel at the first visit; choose the shortest proven schedule."
+        }
+      ],
+      "block": "b-ev-fintox"
+    },
+    {
+      "slug": "ro-510k-clearance",
+      "name": "FDA 510(k) clearance",
+      "definition": [
+        {
+          "text": "US route for most radiation equipment (class II devices): the maker shows the device is substantially equivalent to one already on the market. No clinical trial is needed."
+        }
+      ],
+      "block": "b-ev-fda"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ev-value",
+      "level": 1,
+      "text": "Why radiation spending is watched, and what value means",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ev-why",
+      "content": [
+        {
+          "text": "Between a third and a half of people with cancer receive radiation at some point, yet in US Medicare radiation oncology has taken a "
+        },
+        {
+          "text": "small and stable share of spending, about 1.2 to 1.6% of allowed charges between 2002 and 2017",
+          "bold": true
+        },
+        {
+          "text": ", while medical oncology's share grew. The field drew scrutiny because Medicare spending on external beam roughly "
+        },
+        {
+          "text": "quadrupled between 2000 and 2009",
+          "bold": true
+        },
+        {
+          "text": ", driven mostly by IMRT, and has since flattened while average payments per service fell. The deeper cause is the way it is paid: when every fraction, plan, image and QA check is a separate billable unit, a system that pays per unit rewards "
+        },
+        {
+          "text": "more fractions and more complex techniques",
+          "bold": true
+        },
+        {
+          "text": " whether or not the patient gains."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-arrow",
+      "content": [
+        {
+          "text": "Health care does not behave like an ordinary market. In 1963 the economist "
+        },
+        {
+          "text": "Kenneth Arrow",
+          "bold": true
+        },
+        {
+          "text": " pointed out that patients cannot judge the quality of the service they buy, that the doctor knows far more than the patient ("
+        },
+        {
+          "text": "asymmetric information",
+          "bold": true
+        },
+        {
+          "text": "), that the doctor acts as the patient's agent and so can face conflicting incentives, and that care has effects on people outside the transaction ("
+        },
+        {
+          "text": "externalities",
+          "bold": true
+        },
+        {
+          "text": "). These are the reasons health systems lean on insurance, regulation, professional ethics and public payers rather than on price alone. Health policy deals with three things: "
+        },
+        {
+          "text": "access, cost and quality",
+          "bold": true
+        },
+        {
+          "text": "; health economics is the part that asks how scarce money is best spent."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-porter",
+      "content": [
+        {
+          "text": "The working definition most people use comes from "
+        },
+        {
+          "text": "Michael Porter (NEJM 2010)",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "value is the health outcome that matters to the patient, divided by the total cost of reaching it over the whole cycle of care",
+          "bold": true
+        },
+        {
+          "text": ". Two consequences follow. Outcomes are measured per condition and over time, with risk adjustment, not per service. Costs are counted for the whole episode, so spending more on one step (daily image guidance, peer review of contours) can raise value if it prevents costly toxicity later. Teckie, McCloskey and Steinberg (JCO 2014) adapted this for radiation oncology by putting "
+        },
+        {
+          "text": "quality, in Donabedian's three parts, in the numerator",
+          "bold": true
+        },
+        {
+          "text": ": value = quality (structure, process, outcome) / cost."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-donab",
+      "caption": "Donabedian's three dimensions of quality, applied to a radiation department",
+      "rowHeaders": true,
+      "columns": [
+        "Dimension",
+        "What it asks",
+        "Radiation oncology examples"
+      ],
+      "rows": [
+        {
+          "id": "r-dn-str",
+          "cells": [
+            [
+              {
+                "text": "Structure",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Is the setting able to give good care?"
+              }
+            ],
+            [
+              {
+                "text": "Machines with image guidance, enough physicists and therapists, written procedures, accreditation (ASTRO APEx since 2014; the multi-society 'Safety is No Accident' framework, 2012, updated 2019)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dn-pro",
+          "cells": [
+            [
+              {
+                "text": "Process",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Was the right thing done, in the right way and on time?"
+              }
+            ],
+            [
+              {
+                "text": "Peer review of contours and plans, physics plan checks, time from simulation to first fraction, use of evidence-based short schedules, how well the team explains and listens"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dn-out",
+          "cells": [
+            [
+              {
+                "text": "Outcome",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "What happened to the patient?"
+              }
+            ],
+            [
+              {
+                "text": "Survival, local control, CTCAE-graded toxicity, patient-reported symptoms, return to work, satisfaction"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-hier",
+      "caption": "Porter's outcome hierarchy, with radiation examples (higher tiers matter most)",
+      "rowHeaders": true,
+      "columns": [
+        "Tier",
+        "Level",
+        "Example in a patient treated with radiation"
+      ],
+      "rows": [
+        {
+          "id": "r-oh-1a",
+          "cells": [
+            [
+              {
+                "text": "Tier 1: health status achieved"
+              }
+            ],
+            [
+              {
+                "text": "Survival"
+              }
+            ],
+            [
+              {
+                "text": "Overall survival at 5 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oh-1b",
+          "cells": [
+            [
+              {
+                "text": "Tier 1"
+              }
+            ],
+            [
+              {
+                "text": "Degree of health or recovery"
+              }
+            ],
+            [
+              {
+                "text": "Voice after "
+              },
+              {
+                "text": "larynx preservation",
+                "concept": "ro-larynx-preservation"
+              },
+              {
+                "text": ", continence after prostate treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oh-2a",
+          "cells": [
+            [
+              {
+                "text": "Tier 2: process of recovery"
+              }
+            ],
+            [
+              {
+                "text": "Time to recovery and to return to normal life"
+              }
+            ],
+            [
+              {
+                "text": "Weeks until a patient can eat normally or go back to work"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oh-2b",
+          "cells": [
+            [
+              {
+                "text": "Tier 2"
+              }
+            ],
+            [
+              {
+                "text": "Disutility of care"
+              }
+            ],
+            [
+              {
+                "text": "Acute mucositis, daily travel for six weeks, a missed harvest"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oh-3a",
+          "cells": [
+            [
+              {
+                "text": "Tier 3: sustainability of health"
+              }
+            ],
+            [
+              {
+                "text": "Recurrence and its consequences"
+              }
+            ],
+            [
+              {
+                "text": "Local or distant relapse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oh-3b",
+          "cells": [
+            [
+              {
+                "text": "Tier 3"
+              }
+            ],
+            [
+              {
+                "text": "Long-term effects of treatment"
+              }
+            ],
+            [
+              {
+                "text": "Late xerostomia, fibrosis, a radiation-induced second cancer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ev-pearl",
+      "content": [
+        {
+          "text": "The cheapest course is not automatically the best value, and the most advanced one is not either.",
+          "bold": true
+        },
+        {
+          "text": " Value asks what the patient ends up with for the whole cost of the episode. Trade-offs across tiers are real: a patient may accept a small loss in tier 1 to avoid a large tier 3 harm."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-tier",
+      "questionId": "q-ev-tier"
+    },
+    {
+      "type": "text",
+      "id": "b-ev-process",
+      "content": [
+        {
+          "text": "Several process factors change outcomes and therefore value. "
+        },
+        {
+          "text": "Experience matters",
+          "bold": true
+        },
+        {
+          "text": ": in a Medicare study of head and neck cancer (Boero and colleagues), patients given IMRT by higher-volume radiation oncologists lived longer, with about a "
+        },
+        {
+          "text": "21% lower risk of death for every five extra patients a year",
+          "bold": true
+        },
+        {
+          "text": ", while no such volume effect was seen with conventional radiation; prostate "
+        },
+        {
+          "text": "seed implant",
+          "concept": "ro-permanent-seed-implant"
+        },
+        {
+          "text": " quality also improves along a learning curve. "
+        },
+        {
+          "text": "Multidisciplinary clinics",
+          "bold": true
+        },
+        {
+          "text": " improve guideline-concordant care and in some series lowered cost. "
+        },
+        {
+          "text": "Telemedicine",
+          "bold": true
+        },
+        {
+          "text": ", which spread during COVID-19, saves travel and lost work but cannot replace examination and can widen gaps for patients without devices or connectivity. "
+        },
+        {
+          "text": "Incident learning",
+          "concept": "ro-incident-learning-system"
+        },
+        {
+          "text": " (RO-ILS, run by ASTRO and AAPM since 2014) is covered in \"Safety culture, incident learning and root cause analysis in radiotherapy\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-pro",
+      "content": [
+        {
+          "text": "Outcomes the patient reports are now part of trials and of value. A "
+        },
+        {
+          "text": "patient-reported outcome (PRO)",
+          "bold": true
+        },
+        {
+          "text": " is a report of health status that comes from the patient without a clinician interpreting it. The NCI's "
+        },
+        {
+          "text": "PRO-CTCAE",
+          "bold": true
+        },
+        {
+          "text": " lets patients grade their own symptomatic adverse events alongside clinician CTCAE grading, because clinicians tend to under-record symptoms. Regular web-based symptom reporting during chemotherapy improved quality of life and, in one randomised trial, survival ("
+        },
+        {
+          "text": "Basch, JAMA 2017",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Decisional regret",
+          "bold": true
+        },
+        {
+          "text": ", the feeling that another choice would have turned out better, is a validated PRO that can separate modalities with similar cure rates; in a UCLA survey of men treated for localised prostate cancer, regret was lower after SBRT than after IMRT or HDR brachytherapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-volume",
+      "questionId": "q-ev-volume"
+    },
+    {
+      "type": "heading",
+      "id": "h-ev-device",
+      "level": 1,
+      "text": "From a new machine to a paid service: approval, billing codes and health technology assessment",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ev-fda",
+      "content": [
+        {
+          "text": "In the USA a linac, a planning system or an MR-guided unit is a "
+        },
+        {
+          "text": "medical device",
+          "bold": true
+        },
+        {
+          "text": ", regulated by the FDA's Center for Devices and Radiological Health. Devices fall into "
+        },
+        {
+          "text": "class I (low risk), class II (moderate) or class III (high risk, life-supporting)",
+          "bold": true
+        },
+        {
+          "text": "; most radiation equipment is "
+        },
+        {
+          "text": "class II",
+          "bold": true
+        },
+        {
+          "text": ". Class II devices usually reach the market through a "
+        },
+        {
+          "text": "510(k) clearance",
+          "bold": true
+        },
+        {
+          "text": ", which shows the new device is "
+        },
+        {
+          "text": "'substantially equivalent' to a device already on the market",
+          "bold": true
+        },
+        {
+          "text": " (the predicate). No clinical trial is needed, data come from the manufacturer, and a decision is due within about 90 days. Class III devices need "
+        },
+        {
+          "text": "premarket approval",
+          "bold": true
+        },
+        {
+          "text": ", usually with clinical data. The 510(k) route speeds innovation but has a weakness: many small changes over successive versions can leave the newest device far from its original predicate ("
+        },
+        {
+          "text": "'predicate creep'",
+          "bold": true
+        },
+        {
+          "text": "), which matters when software controls dose."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-cpt",
+      "caption": "US billing codes (CPT, run by the American Medical Association)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Used for",
+        "Point to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-cpt-1",
+          "cells": [
+            [
+              {
+                "text": "Category I",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Established services in routine use"
+              }
+            ],
+            [
+              {
+                "text": "Needs FDA clearance, wide use and published efficacy; then valued for the Medicare fee schedule by the AMA/Specialty Society RVS Update Committee (RUC) from physician work and practice expense"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpt-2",
+          "cells": [
+            [
+              {
+                "text": "Category II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tracking performance and quality"
+              }
+            ],
+            [
+              {
+                "text": "Supplementary codes; not paid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpt-3",
+          "cells": [
+            [
+              {
+                "text": "Category III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Emerging technology"
+              }
+            ],
+            [
+              {
+                "text": "Temporary; mainly for data collection; a payer may choose to pay"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ev-fda-trap",
+      "title": "Where people go wrong: clearance, codes and evidence",
+      "content": [
+        {
+          "text": "FDA clearance means a device is as safe and effective as its predicate. It does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " prove that patients benefit, and it does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " guarantee that anyone will pay. A Category I code needs published efficacy but "
+        },
+        {
+          "text": "not randomised evidence and not any test of cost",
+          "bold": true
+        },
+        {
+          "text": ", so neither step answers the value question."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-510k",
+      "questionId": "q-ev-510k"
+    },
+    {
+      "type": "text",
+      "id": "b-ev-hta",
+      "content": [
+        {
+          "text": "Health technology assessment",
+          "bold": true,
+          "concept": "ro-health-technology-assessment"
+        },
+        {
+          "text": " (HTA)",
+          "bold": true
+        },
+        {
+          "text": " fills that gap. It weighs clinical benefit, harms, cost-effectiveness, budget impact and wider effects to advise a payer. National bodies include "
+        },
+        {
+          "text": "NICE",
+          "bold": true
+        },
+        {
+          "text": " in England and Wales and "
+        },
+        {
+          "text": "IQWiG",
+          "bold": true
+        },
+        {
+          "text": " in Germany; the USA has no single national body, and the independent "
+        },
+        {
+          "text": "Institute for Clinical and Economic Review (ICER)",
+          "bold": true
+        },
+        {
+          "text": " publishes appraisals that payers may use. The methods are introduced in \"Evidence-based radiation oncology: levels of evidence, GRADE, comparative effectiveness and technology assessment\" and worked through in \"Cost-effectiveness and costing in radiation oncology: QALYs, ICERs, thresholds, sensitivity analysis and TDABC\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ev-india-reg",
+      "content": [
+        {
+          "text": "In India two regulators decide whether a radiation machine may be used. The "
+        },
+        {
+          "text": "CDSCO",
+          "bold": true
+        },
+        {
+          "text": " regulates medical devices under the "
+        },
+        {
+          "text": "Medical Devices Rules, 2017",
+          "bold": true
+        },
+        {
+          "text": ", which sort devices into risk "
+        },
+        {
+          "text": "classes A to D",
+          "bold": true
+        },
+        {
+          "text": ". Because the equipment emits radiation, the "
+        },
+        {
+          "text": "Atomic Energy Regulatory Board",
+          "bold": true,
+          "concept": "ro-aerb"
+        },
+        {
+          "text": " (AERB)",
+          "bold": true
+        },
+        {
+          "text": " must also approve it: type approval of the model, approval of the bunker layout and shielding, a licence to operate, and a named radiological safety officer, under the "
+        },
+        {
+          "text": "Atomic Energy (Radiation Protection) Rules, 2004",
+          "bold": true
+        },
+        {
+          "text": ". For payment decisions, "
+        },
+        {
+          "text": "HTAIn",
+          "bold": true
+        },
+        {
+          "text": " (Health Technology Assessment in India, in the Department of Health Research) appraises technologies and advises the Ministry, including on what the national insurance scheme should buy."
+        }
+      ],
+      "sources": [
+        "Medical Devices Rules, 2017 (CDSCO)",
+        "Atomic Energy (Radiation Protection) Rules, 2004; AERB licensing of radiotherapy facilities",
+        "HTAIn, Department of Health Research, MoHFW"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-cpt",
+      "questionId": "q-ev-cpt"
+    },
+    {
+      "type": "heading",
+      "id": "h-ev-payment",
+      "level": 1,
+      "text": "Payment models and how they shape radiation practice",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ev-ffs",
+      "content": [
+        {
+          "text": "Every payment model hands some risk to someone and so nudges behaviour. "
+        },
+        {
+          "text": "Fee-for-service",
+          "bold": true
+        },
+        {
+          "text": " pays for each unit of care, so it rewards volume: more fractions, more images, more complex plans. "
+        },
+        {
+          "text": "Pure prospective payment",
+          "bold": true
+        },
+        {
+          "text": " (a fixed sum per patient or per year, as in capitation or a global budget) rewards doing less, which shifts the cost risk to the provider and can lead to "
+        },
+        {
+          "text": "selecting easier patients ('cherry picking')",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "giving less care than needed ('stinting')",
+          "bold": true
+        },
+        {
+          "text": " and avoiding patients who need expensive treatment. Most reform tries to sit between the two and to tie payment to quality."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-models",
+      "caption": "Payment models compared",
+      "rowHeaders": true,
+      "columns": [
+        "Model",
+        "How the provider is paid",
+        "What it rewards",
+        "The risk for radiation patients"
+      ],
+      "rows": [
+        {
+          "id": "r-pm-ffs",
+          "cells": [
+            [
+              {
+                "text": "Fee-for-service",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Per fraction, plan, image and check"
+              }
+            ],
+            [
+              {
+                "text": "Volume and complexity"
+              }
+            ],
+            [
+              {
+                "text": "Long courses and costly techniques where a short or simple one would do"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm-cap",
+          "cells": [
+            [
+              {
+                "text": "Capitation or global budget",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fixed sum per person or per year"
+              }
+            ],
+            [
+              {
+                "text": "Doing less"
+              }
+            ],
+            [
+              {
+                "text": "Rationing, waiting lists, avoiding complex cases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm-epi",
+          "cells": [
+            [
+              {
+                "text": "Episode (bundled) payment",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One price for a defined course of care, often per cancer type"
+              }
+            ],
+            [
+              {
+                "text": "Efficient courses, short schedules"
+              }
+            ],
+            [
+              {
+                "text": "Avoiding high-risk or complex patients unless the price is risk-adjusted; slow uptake of new technology"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm-ss",
+          "cells": [
+            [
+              {
+                "text": "Shared savings (accountable care organisations)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fee-for-service plus a share of savings below a target"
+              }
+            ],
+            [
+              {
+                "text": "Lower total spending"
+              }
+            ],
+            [
+              {
+                "text": "Little evidence of savings in oncology; few radiation-specific data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm-path",
+          "cells": [
+            [
+              {
+                "text": "Clinical pathways",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bonus or higher fees for following agreed pathways (adherence expected in about 60 to 80% of cases)"
+              }
+            ],
+            [
+              {
+                "text": "Less unwarranted variation"
+              }
+            ],
+            [
+              {
+                "text": "Radiation decisions have many branches and much patient preference, which pathways handle poorly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm-p4p",
+          "cells": [
+            [
+              {
+                "text": "Pay for performance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bonus or penalty on quality measures"
+              }
+            ],
+            [
+              {
+                "text": "Whatever is measured"
+              }
+            ],
+            [
+              {
+                "text": "Measures that are easy to count rather than important"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-roapm",
+      "content": [
+        {
+          "text": "The US tried an episode model for radiation. The "
+        },
+        {
+          "text": "Radiation Oncology Alternative Payment Model (RO-APM)",
+          "bold": true
+        },
+        {
+          "text": ", designed by CMS and finalised in 2020, would have paid a "
+        },
+        {
+          "text": "fixed, site-neutral amount per 90-day episode for each of 16 cancer types",
+          "bold": true
+        },
+        {
+          "text": ", whatever the modality or number of fractions, with mandatory participation by practices in "
+        },
+        {
+          "text": "randomly chosen geographic areas (about 30% of episodes)",
+          "bold": true
+        },
+        {
+          "text": ". Payments were cut by built-in discount factors, its "
+        },
+        {
+          "text": "four quality measures",
+          "bold": true
+        },
+        {
+          "text": " (a pain plan, sending a treatment summary, depression screening, advance care planning) said little about radiation quality, and it had no way to pay for new technology. After strong opposition from ASTRO and others it was "
+        },
+        {
+          "text": "delayed twice by Congress and then, in an August 2022 CMS rule, put off to a date to be set by future rulemaking",
+          "bold": true
+        },
+        {
+          "text": ". ASTRO's replacement proposal, the "
+        },
+        {
+          "text": "Radiation Oncology Case Rate (ROCR, 2023)",
+          "bold": true
+        },
+        {
+          "text": ", is also site-neutral, cancer-specific and modality-agnostic, pays half at the start and half at the end of treatment or day 90, leaves out protons and brachytherapy, and adds payments for "
+        },
+        {
+          "text": "accreditation, incident-learning participation and screening for transport needs",
+          "bold": true
+        },
+        {
+          "text": ". It was introduced as a bill in May 2024 and reintroduced in March 2025 (S.1031 and H.R.2120); as of December 2026 ASTRO's own page reported no enactment, so check its status before quoting it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-bundle",
+      "questionId": "q-ev-bundle"
+    },
+    {
+      "type": "text",
+      "id": "b-ev-macra",
+      "content": [
+        {
+          "text": "The legal background is the "
+        },
+        {
+          "text": "Medicare Access and CHIP Reauthorization Act (MACRA, 2015)",
+          "bold": true
+        },
+        {
+          "text": ", which repealed the old sustainable growth rate formula and created the "
+        },
+        {
+          "text": "Quality Payment Program",
+          "bold": true
+        },
+        {
+          "text": ": doctors are paid through either a merit-based incentive system (MIPS) or an advanced alternative payment model. Quality measures for radiation remain thin. ASTRO and the US Veterans Affairs radiation programme agreed measures for five sites (breast, prostate, lung, rectum, head and neck), such as documenting performance status, "
+        },
+        {
+          "text": "starting treatment within 14 days of simulation",
+          "bold": true
+        },
+        {
+          "text": ", peer review of plans and a treatment summary. Critics note that many measures only check documentation and are not tied to payment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-cw",
+      "caption": "ASTRO's first Choosing Wisely list (2013): things not to do routinely",
+      "rowHeaders": true,
+      "columns": [
+        "Recommendation",
+        "Why it matters for value"
+      ],
+      "rows": [
+        {
+          "id": "r-cw-1",
+          "cells": [
+            [
+              {
+                "text": "Do not start whole-breast radiation for early invasive breast cancer in women aged 50 or over without considering shorter (hypofractionated) schedules"
+              }
+            ],
+            [
+              {
+                "text": "Shorter courses control cancer as well with similar or less toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-2",
+          "cells": [
+            [
+              {
+                "text": "Do not start management of "
+              },
+              {
+                "text": "low-risk prostate cancer",
+                "concept": "ro-low-risk-prostate-cancer"
+              },
+              {
+                "text": " without discussing active surveillance"
+              }
+            ],
+            [
+              {
+                "text": "Many men need no treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-3",
+          "cells": [
+            [
+              {
+                "text": "Do not routinely use more than 10 fractions to palliate bone metastases"
+              }
+            ],
+            [
+              {
+                "text": "Single 8 Gy or short courses relieve pain equally"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-4",
+          "cells": [
+            [
+              {
+                "text": "Do not routinely recommend proton therapy for prostate cancer outside a trial or registry"
+              }
+            ],
+            [
+              {
+                "text": "No proven advantage over photons"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cw-5",
+          "cells": [
+            [
+              {
+                "text": "Do not routinely use IMRT for whole-breast radiation"
+              }
+            ],
+            [
+              {
+                "text": "Simple forward-planned field-in-field techniques give good homogeneity"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-hypo",
+      "content": [
+        {
+          "text": "Hypofractionation",
+          "bold": true
+        },
+        {
+          "text": " is where payment and value pull apart most clearly. Trials in breast, prostate and rectum show shorter courses are as effective and as safe (see \"Whole-breast radiation: hypofractionation, the tumour-bed boost and planning\" and \"Palliative radiation for painful bone metastases: 8 Gy versus multiple fractions, pain flare and retreatment\"). Under fee-for-service a shorter course earns less per patient, although it frees machine time for more patients. For the patient it means "
+        },
+        {
+          "text": "fewer days of travel, lodging and lost wages and less caregiver time",
+          "bold": true
+        },
+        {
+          "text": ", and in low- and middle-income settings better completion of treatment. Economic models generally find the shorter schedules cheaper or cost-effective."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ev-bundle-trap",
+      "title": "Where people go wrong: assuming a bundle fixes everything",
+      "content": [
+        {
+          "text": "An episode price removes the reward for extra fractions, but it creates new risks: a centre may avoid frail or complex patients, under-treat to protect its margin, or delay a new technique that costs more. Bundles work only with "
+        },
+        {
+          "text": "risk adjustment, real quality measures and a route for new technology",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-cw",
+      "questionId": "q-ev-cw"
+    },
+    {
+      "type": "heading",
+      "id": "h-ev-india",
+      "level": 1,
+      "text": "Paying for radiation in India: PM-JAY, CGHS, state schemes and out-of-pocket costs",
+      "minutes": 9
+    },
+    {
+      "type": "india",
+      "id": "b-ev-india-oop",
+      "content": [
+        {
+          "text": "India's health spending has long leaned on families' own pockets. In the "
+        },
+        {
+          "text": "National Health Accounts estimates for 2022-23",
+          "bold": true
+        },
+        {
+          "text": ", out-of-pocket spending was about "
+        },
+        {
+          "text": "43% of total health expenditure",
+          "bold": true
+        },
+        {
+          "text": " (43.4%), up from 39.4% in 2021-22 but well below 64.2% in 2013-14; government spending was about 44% (48% in 2021-22, 29% in 2013-14). Spending is called "
+        },
+        {
+          "text": "catastrophic",
+          "bold": true
+        },
+        {
+          "text": " when it passes a set share of a household's budget (the SDG indicator uses more than 10% or 25% of household consumption or income). Cancer is among the costliest reasons for admission, and household surveys repeatedly find that a large share of families with a cancer patient meet catastrophic spending or resort to "
+        },
+        {
+          "text": "distress financing",
+          "bold": true
+        },
+        {
+          "text": ": borrowing at high interest or selling land, gold or livestock."
+        }
+      ],
+      "sources": [
+        "National Health Accounts Estimates for India 2022-23 (NHSRC, MoHFW, 2026)",
+        "SDG indicator 3.8.2 (WHO and World Bank)",
+        "NSS 75th round: Household social consumption on health (2017-18)"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ev-pmjay",
+      "content": [
+        {
+          "text": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+          "bold": true
+        },
+        {
+          "text": ", launched on 23 September 2018 and run by the "
+        },
+        {
+          "text": "National Health Authority",
+          "bold": true
+        },
+        {
+          "text": ", gives eligible families (about 12 crore families, the poorest 40% or so) "
+        },
+        {
+          "text": "cashless hospital cover of up to Rs 5 lakh per family per year",
+          "bold": true
+        },
+        {
+          "text": " for secondary and tertiary care at empanelled public and private hospitals; since late 2024 everyone aged 70 or over is covered as well. Hospitals are paid a "
+        },
+        {
+          "text": "fixed rate per package",
+          "bold": true
+        },
+        {
+          "text": " from the Health Benefit Package master (revised as HBP 2.0 in 2019, HBP 2.2 from November 2021, which raised radiation oncology rates among others, and HBP 2022). Radiation oncology has its own packages, priced "
+        },
+        {
+          "text": "per course and by technique",
+          "bold": true
+        },
+        {
+          "text": " (cobalt or 2D, 3D-CRT, IMRT and IGRT, stereotactic treatment, and brachytherapy by session or course), with "
+        },
+        {
+          "text": "pre-authorisation",
+          "bold": true
+        },
+        {
+          "text": ", for which the hospital uploads the biopsy, the imaging and the radiotherapy plan and dose. Rates can be raised for accredited hospitals and for some districts. Many states run the scheme together with their own (for example Tamil Nadu's CMCHIS and Maharashtra's MJPJAY). Look up the current rupee rate for a package on the NHA portal: rates are revised."
+        }
+      ],
+      "sources": [
+        "National Health Authority: PM-JAY Health Benefit Package 2022 (oncology and radiation oncology packages)",
+        "PM-JAY operational guidelines (NHA)",
+        "Ayushman Vay Vandana extension to all aged 70 or over (Cabinet decision, 2024)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-package",
+      "content": [
+        {
+          "text": "A PM-JAY radiation package is, in economic terms, an "
+        },
+        {
+          "text": "episode (bundled) payment",
+          "bold": true
+        },
+        {
+          "text": ": one price for the course, whatever the number of fractions. So a centre's margin "
+        },
+        {
+          "text": "rises with a short evidence-based schedule",
+          "bold": true
+        },
+        {
+          "text": " and falls if it gives more fractions than the package assumes. Two predictable pressures follow. Centres may drift toward the "
+        },
+        {
+          "text": "better-paid technique",
+          "bold": true
+        },
+        {
+          "text": " (IMRT rather than 3D-CRT) unless the indication rules are enforced, and a package priced below a centre's true cost (which costing studies from India have found for some complex procedures) discourages private hospitals from offering it. This is why honest costing, covered in \"Cost-effectiveness and costing in radiation oncology: QALYs, ICERs, thresholds, sensitivity analysis and TDABC\", matters for package design."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ev-cghs",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Central Government Health Scheme (CGHS)",
+          "bold": true
+        },
+        {
+          "text": ", running since 1954, covers central government employees, pensioners and their dependants. It works differently: CGHS publishes a "
+        },
+        {
+          "text": "rate list",
+          "bold": true
+        },
+        {
+          "text": " that empanelled private hospitals must accept, with "
+        },
+        {
+          "text": "separate rates for items",
+          "bold": true
+        },
+        {
+          "text": " (planning, each technique per course or per fraction, brachytherapy sessions), so it behaves more like a fixed fee schedule. The listed rates apply to "
+        },
+        {
+          "text": "NABH-accredited hospitals; non-accredited hospitals are paid 15% less",
+          "bold": true
+        },
+        {
+          "text": ". Since the revision effective 13 October 2025 (the broadest in about 15 years, covering nearly 2,000 procedures), rates are also about 20% lower in Tier-II and Tier-III cities (19% and 20%) and 15% higher in super-speciality hospitals of more than 200 beds. CGHS rates are widely used as a benchmark by other public employers and in reimbursement disputes; before 2025 they had gone many years without a broad revision, which hospitals said left complex procedures underpaid. The "
+        },
+        {
+          "text": "ESIC",
+          "bold": true
+        },
+        {
+          "text": " scheme for insured workers often buys care from tie-up hospitals at CGHS-linked rates, and private health insurance (regulated by "
+        },
+        {
+          "text": "IRDAI",
+          "bold": true
+        },
+        {
+          "text": ") must cover modern treatments such as IMRT and stereotactic radiation, sometimes with sub-limits."
+        }
+      ],
+      "sources": [
+        "CGHS rate lists for empanelled hospitals (MoHFW)",
+        "NABH accreditation and CGHS rate differential",
+        "IRDAI guidelines on standardisation of exclusions and modern treatment methods (2019)"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ev-schemes",
+      "caption": "How a radiation course is paid for in India",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "Who it covers",
+        "How radiation is paid",
+        "What to check before planning"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-pmjay",
+          "cells": [
+            [
+              {
+                "text": "PM-JAY and state schemes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Poorer families; all aged 70 or over"
+              }
+            ],
+            [
+              {
+                "text": "Fixed package per course by technique"
+              }
+            ],
+            [
+              {
+                "text": "Empanelment, pre-authorisation (biopsy and RT plan), the family's remaining annual cover"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-cghs",
+          "cells": [
+            [
+              {
+                "text": "CGHS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Central government staff and pensioners"
+              }
+            ],
+            [
+              {
+                "text": "City rate list by item; higher for NABH hospitals"
+              }
+            ],
+            [
+              {
+                "text": "Referral and permission rules; items not on the list"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-esic",
+          "cells": [
+            [
+              {
+                "text": "ESIC",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Insured workers in covered sectors"
+              }
+            ],
+            [
+              {
+                "text": "ESIC hospitals or tie-up hospitals"
+              }
+            ],
+            [
+              {
+                "text": "Referral from the ESIC facility"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-ins",
+          "cells": [
+            [
+              {
+                "text": "Private insurance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Policy holders"
+              }
+            ],
+            [
+              {
+                "text": "Reimbursement or cashless up to the sum insured"
+              }
+            ],
+            [
+              {
+                "text": "Sub-limits on 'modern treatments', room-rent caps, waiting periods"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-self",
+          "cells": [
+            [
+              {
+                "text": "Self-pay",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Everyone else"
+              }
+            ],
+            [
+              {
+                "text": "Hospital price"
+              }
+            ],
+            [
+              {
+                "text": "Total cost of the course plus travel, stay and lost earnings"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ev-fintox",
+      "content": [
+        {
+          "text": "Financial toxicity",
+          "bold": true
+        },
+        {
+          "text": " is the material and psychological harm of what cancer care costs a patient. The IOM and ASCO count cost conversations as part of good care. It can be measured with tools such as the "
+        },
+        {
+          "text": "COST score (Comprehensive Score for Financial Toxicity, 11 items; a lower score means worse toxicity)",
+          "bold": true
+        },
+        {
+          "text": ". Practical steps are to ask about cost and travel at the first visit, screen for health-related social needs (housing, food, transport, work), use navigators and scheme enrolment, choose the "
+        },
+        {
+          "text": "shortest evidence-based schedule",
+          "bold": true
+        },
+        {
+          "text": ", and avoid low-value care, such as advanced techniques in the last weeks of life (in US Medicare data the use of IMRT and radiosurgery in the final 30 days of life rose between 2000 and 2009). In India the largest hidden costs of a six-week course are usually "
+        },
+        {
+          "text": "lodging, travel and the wages lost by the patient and a companion",
+          "bold": true
+        },
+        {
+          "text": ", and they drive treatment abandonment. Who is left out of care altogether is the subject of \"Disparities in radiation oncology: access, race, gender, the workforce and India\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ev-cover-trap",
+      "title": "Where people go wrong: 'the scheme covers it'",
+      "content": [
+        {
+          "text": "Cashless cover pays the hospital for the package, not the family's other costs. A daily six-week course can still empty a household through "
+        },
+        {
+          "text": "travel, lodging, food, lost wages and items outside the package",
+          "bold": true
+        },
+        {
+          "text": ". Ask, and prefer short schedules where the evidence supports them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-pmjay",
+      "questionId": "q-ev-pmjay"
+    },
+    {
+      "type": "question",
+      "id": "b-ev-q-oop",
+      "questionId": "q-ev-oop"
+    },
+    {
+      "type": "summary",
+      "id": "b-ev-summary",
+      "points": [
+        {
+          "id": "p-ev-1",
+          "text": [
+            {
+              "text": "Value (Porter) = outcomes that matter to patients / total cost over the cycle of care; Teckie put Donabedian quality (structure, process, outcome) in the numerator."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-2",
+          "text": [
+            {
+              "text": "Porter's hierarchy: tier 1 health achieved, tier 2 recovery and its burden, tier 3 sustainability (recurrence, late effects)."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-3",
+          "text": [
+            {
+              "text": "PROs (PRO-CTCAE), decisional regret and provider volume (Boero: 21% lower mortality per 5 extra IMRT patients a year) are part of value."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-4",
+          "text": [
+            {
+              "text": "Most radiation devices are FDA class II, cleared by 510(k) substantial equivalence without trials; CPT codes do not test cost. India: CDSCO plus AERB licensing; HTAIn advises payers."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-5",
+          "text": [
+            {
+              "text": "Fee-for-service rewards volume; capitation rewards doing less; bundles reward efficient courses but need risk adjustment, quality measures and a route for new technology."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-6",
+          "text": [
+            {
+              "text": "RO-APM (CMS, 16 cancers, site-neutral, mandatory in random areas) was shelved in 2022; ASTRO's ROCR proposal followed."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-7",
+          "text": [
+            {
+              "text": "India: out-of-pocket about 43% of health spending (NHA 2022-23). PM-JAY pays a fixed package per RT course (a bundle), up to Rs 5 lakh per family per year; CGHS pays by an item rate list, adjusted for NABH accreditation and city tier."
+            }
+          ]
+        },
+        {
+          "id": "p-ev-8",
+          "text": [
+            {
+              "text": "Financial toxicity: ask, screen, navigate, and choose the shortest evidence-based schedule."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ev-tier",
+      "stem": [
+        {
+          "text": "A man treated for oropharyngeal cancer is disease-free at 3 years but has severe dry mouth that began a year after radiation. In Porter's outcome hierarchy, where does the dry mouth belong?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tier 1: health status achieved"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tier 2: disutility of the care process"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Tier 3: long-term consequences of treatment"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It is a process measure, not an outcome"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Survival and recovery sit in tier 1, and he has survived, which makes the whole picture feel like tier 1."
+            }
+          ],
+          "B": [
+            {
+              "text": "Toxicity of treatment sounds like 'disutility of care', but tier 2 covers the burden during and soon after treatment, such as acute mucositis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity grading is a routine clinical record, so it can feel like process, but what happened to the patient is an outcome."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Late effects that appear after treatment ends belong to "
+          },
+          {
+            "text": "tier 3, sustainability of health",
+            "bold": true
+          },
+          {
+            "text": ", beside recurrence. Acute mucositis would be tier 2; survival and the degree of recovery are tier 1."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Acute toxicity tier 2; late toxicity tier 3."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Tier 1 is survival and degree of recovery."
+            }
+          ],
+          "B": [
+            {
+              "text": "Tier 2 is acute burden and time to recovery."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: a late treatment effect."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is an outcome, not a process."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Porter ME. What is value in health care? N Engl J Med 2010"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "value"
+      ],
+      "teaches": [
+        "b-ev-hier"
+      ]
+    },
+    {
+      "id": "q-ev-volume",
+      "stem": [
+        {
+          "text": "A population study of Medicare patients with head and neck cancer looked at how many patients each radiation oncologist treated a year. What did it find?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Higher provider volume improved survival after both IMRT and conventional radiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Higher provider volume improved survival after IMRT, but not after conventional radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Provider volume made no difference once stage was adjusted"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Higher volume reduced toxicity but not mortality"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It seems natural that experience helps with every technique, but the benefit was confined to the complex technique."
+            }
+          ],
+          "C": [
+            {
+              "text": "Adjusting for stage removes much confounding, which makes a null result feel likely, yet a volume effect remained for IMRT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxicity did fall (fewer aspiration pneumonias), which makes D tempting, but mortality fell as well."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the study by Boero and colleagues, "
+          },
+          {
+            "text": "IMRT given by higher-volume providers was linked to better survival (about 21% lower all-cause mortality for every five extra patients a year)",
+            "bold": true
+          },
+          {
+            "text": ", fewer aspiration pneumonias and lower cancer-specific mortality. No volume effect was seen with conventional radiation, which suggests the learning curve belongs to the complex technique."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Complex technique, steep learning curve: volume matters for IMRT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not for conventional radiation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "A volume effect remained for IMRT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mortality also fell."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Boero IJ et al. Importance of radiation oncologist experience among patients with head-and-neck cancer treated with IMRT. J Clin Oncol 2016"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "process",
+        "quality"
+      ],
+      "teaches": [
+        "b-ev-process"
+      ]
+    },
+    {
+      "id": "q-ev-510k",
+      "stem": [
+        {
+          "text": "A vendor releases a new version of its linac control software and markets it in the USA through a 510(k) clearance. What has the FDA established?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "That the new version improves patient outcomes in a clinical trial"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "That it is substantially equivalent in safety and effectiveness to a device already legally marketed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "That Medicare will pay for treatments delivered with it"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "That it has passed premarket approval as a class III device"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "New devices are often promoted with outcome claims, but a 510(k) needs no clinical trial."
+            }
+          ],
+          "C": [
+            {
+              "text": "Clearance is often confused with coverage, but payment needs a code, valuation and a payer decision."
+            }
+          ],
+          "D": [
+            {
+              "text": "Linac software controls dose, which sounds high risk, yet most radiation equipment is class II and does not go through premarket approval."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "510(k)",
+            "bold": true
+          },
+          {
+            "text": " shows that a device is "
+          },
+          {
+            "text": "substantially equivalent to a predicate",
+            "bold": true
+          },
+          {
+            "text": " already on the market. Data come from the manufacturer, no trial is required and a decision is due within about 90 days. It says nothing about benefit to patients or about payment, and repeated small changes can lead to "
+          },
+          {
+            "text": "predicate creep",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "510(k) = 'same as the predicate', not 'better for patients'."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No trial is required."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Clearance is not coverage."
+            }
+          ],
+          "D": [
+            {
+              "text": "PMA is for class III devices."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "FDA, Premarket Notification 510(k)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "regulation"
+      ],
+      "teaches": [
+        "b-ev-fda"
+      ],
+      "concepts": [
+        "ro-510k-clearance"
+      ]
+    },
+    {
+      "id": "q-ev-cpt",
+      "stem": [
+        {
+          "text": "A new adaptive radiotherapy service has FDA clearance but little published outcome data and is used in only a few centres. Which US billing code is it most likely to receive first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Category I CPT code valued by the RUC"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Category II CPT code"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Category III CPT code"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No code until a randomised trial is published"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "FDA clearance is one condition for Category I, which makes it feel close, but Category I also needs wide use and published efficacy."
+            }
+          ],
+          "B": [
+            {
+              "text": "Category II sounds like the next step after I, but it is for quality tracking, not services."
+            }
+          ],
+          "D": [
+            {
+              "text": "Evidence matters, which makes D feel strict and right, but Category I does not require randomised evidence and Category III exists precisely for early technology."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Category III",
+            "bold": true
+          },
+          {
+            "text": " codes are temporary codes for emerging technology, used mainly to collect data; payers may choose to pay. A service moves to "
+          },
+          {
+            "text": "Category I",
+            "bold": true
+          },
+          {
+            "text": " once it is FDA cleared, distinct, widely used and supported by published efficacy, and is then valued by the RUC. Category II codes track quality measures."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "I established, II quality tracking, III emerging."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not yet widely used or proven."
+            }
+          ],
+          "B": [
+            {
+              "text": "For performance measurement only."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not required for any category."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "American Medical Association, CPT code categories"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coding"
+      ],
+      "teaches": [
+        "b-ev-cpt"
+      ]
+    },
+    {
+      "id": "q-ev-bundle",
+      "stem": [
+        {
+          "text": "A payer moves a radiation centre from per-fraction payment to one fixed, site-neutral price per breast cancer course. Which change in behaviour does the new model most directly encourage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Using longer schedules to raise revenue"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Using the shortest evidence-based schedule, with a risk of avoiding complex patients"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Adding daily imaging to every fraction"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Moving treatment to the setting that bills the higher facility fee"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That was the incentive under per-fraction payment, which is why it comes to mind first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Extra imaging raises cost without raising a fixed payment, so it is discouraged, not encouraged."
+            }
+          ],
+          "D": [
+            {
+              "text": "A site-neutral price removes the gain from billing a higher facility fee."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With "
+          },
+          {
+            "text": "one price per episode",
+            "bold": true
+          },
+          {
+            "text": ", each extra fraction is a cost to the centre, so it gains from "
+          },
+          {
+            "text": "efficient, short courses",
+            "bold": true
+          },
+          {
+            "text": ". The risk is selection: without risk adjustment the centre may avoid frail or complex patients, under-treat, or hold back costly new techniques."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pay per fraction, get fractions; pay per course, get short courses."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The fee-for-service incentive."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Extra cost, no extra income."
+            }
+          ],
+          "D": [
+            {
+              "text": "Site-neutral pricing removes this."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Falit BP, Chernew ME, Mantz CA. Bundled payment for cancer care and radiation therapy. IJROBP 2014"
+          },
+          {
+            "source": "CMS Radiation Oncology Model final rule (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "payment"
+      ],
+      "teaches": [
+        "b-ev-models"
+      ]
+    },
+    {
+      "id": "q-ev-cw",
+      "stem": [
+        {
+          "text": "A 64-year-old with painful but uncomplicated vertebral metastasis from prostate cancer is booked for 20 fractions of palliative radiation. Which recommendation from ASTRO's first Choosing Wisely list does this break?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Do not use IMRT for whole-breast radiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Do not routinely use more than 10 fractions to palliate bone metastases"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Do not offer protons for prostate cancer outside a trial or registry"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Do not treat low-risk prostate cancer without discussing surveillance"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is on the same list, but it concerns breast technique, not palliation."
+            }
+          ],
+          "C": [
+            {
+              "text": "The patient has prostate cancer, which draws attention to the proton item, but the issue here is fraction number."
+            }
+          ],
+          "D": [
+            {
+              "text": "Also a prostate item, but it applies to localised low-risk disease, not metastases."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ASTRO's 2013 list says "
+          },
+          {
+            "text": "not to use extended courses (more than 10 fractions) routinely for painful bone metastases",
+            "bold": true
+          },
+          {
+            "text": ": a single 8 Gy or a short course relieves pain equally, with somewhat more retreatment after single fractions. Uncomplicated spinal metastasis without cord compression fits the single or short course."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Bone pain: one fraction or a few, not twenty."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong item."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not about fraction number."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not about metastatic disease."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Hahn C et al. Choosing Wisely: the American Society for Radiation Oncology's top 5 list. Pract Radiat Oncol 2014"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "low-value care"
+      ],
+      "teaches": [
+        "b-ev-cw"
+      ]
+    },
+    {
+      "id": "q-ev-pmjay",
+      "stem": [
+        {
+          "text": "Under PM-JAY a centre is paid one fixed package rate for a course of 3D-CRT for cervical cancer. How does an economist classify this payment, and what does it reward?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Fee-for-service; it rewards giving more fractions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Capitation; it rewards enrolling healthy families"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Episode (bundled) payment; it rewards efficient courses and can push toward the better-paid technique"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Pay for performance; it rewards meeting quality targets"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Package lists look like price lists, which suggests fee-for-service, but one price covers the whole course."
+            }
+          ],
+          "B": [
+            {
+              "text": "PM-JAY insures families, which sounds like capitation, but hospitals are paid per package, not per enrolled person."
+            }
+          ],
+          "D": [
+            {
+              "text": "Accredited hospitals can get higher rates, which hints at pay for performance, but the core payment is per package."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A fixed price for a defined course is an "
+          },
+          {
+            "text": "episode or bundled payment",
+            "bold": true
+          },
+          {
+            "text": ". The centre gains from efficient, short evidence-based schedules and loses if it gives more than the package assumes. Because packages are priced by technique, there is a pull toward the "
+          },
+          {
+            "text": "better-paid technique",
+            "bold": true
+          },
+          {
+            "text": " unless indications are enforced."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "One price per course = a bundle."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Payment is per course, not per fraction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Hospitals are not paid per enrolled person."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the core mechanism."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "National Health Authority: PM-JAY Health Benefit Package 2022"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "payment"
+      ],
+      "teaches": [
+        "b-ev-package",
+        "b-ev-pmjay"
+      ],
+      "concepts": [
+        "ro-pm-jay"
+      ]
+    },
+    {
+      "id": "q-ev-oop",
+      "stem": [
+        {
+          "text": "According to India's National Health Accounts estimates for 2022-23, roughly what share of total health expenditure was paid out of pocket by households?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 10%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "About 25%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "About 43%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "About 64%"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "10% is the SDG cut-off for catastrophic spending by a household, a different number."
+            }
+          ],
+          "B": [
+            {
+              "text": "25% is the higher SDG catastrophic cut-off, again a household measure."
+            }
+          ],
+          "D": [
+            {
+              "text": "About 64% was the share in 2013-14; it fell to 39% in 2021-22 before rising again."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Out-of-pocket spending was about "
+          },
+          {
+            "text": "43% of total health expenditure in 2022-23",
+            "bold": true
+          },
+          {
+            "text": ", up from 39% in 2021-22 (when government spending peaked near 48%) but far below 64% in 2013-14. Even so, cancer remains among the commonest causes of catastrophic spending and distress financing."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "OOP share: 64% (2013-14), 39% (2021-22), 43% (2022-23)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "An SDG household threshold."
+            }
+          ],
+          "B": [
+            {
+              "text": "An SDG household threshold."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "The 2013-14 figure."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "National Health Accounts Estimates for India 2022-23 (NHSRC, MoHFW, 2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "financial toxicity"
+      ],
+      "teaches": [
+        "b-ev-india-oop"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ev-value",
+      "front": [
+        {
+          "text": "Porter's definition of value in health care?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Health outcomes that matter to the patient divided by the total cost over the full cycle of care."
+        }
+      ],
+      "sourceBlockId": "b-ev-porter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-donab",
+      "front": [
+        {
+          "text": "Donabedian's three dimensions of quality?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Structure, process and outcome (Teckie 2014 put all three in the value numerator)."
+        }
+      ],
+      "sourceBlockId": "b-ev-donab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-tiers",
+      "front": [
+        {
+          "text": "Porter's three outcome tiers?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1: health achieved (survival, recovery). 2: recovery process and its burden. 3: sustainability (recurrence, late effects)."
+        }
+      ],
+      "sourceBlockId": "b-ev-hier",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-arrow",
+      "front": [
+        {
+          "text": "Arrow's reasons health care is not an ordinary market?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Uncertainty, asymmetric information, the doctor as agent, externalities."
+        }
+      ],
+      "sourceBlockId": "b-ev-arrow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-boero",
+      "front": [
+        {
+          "text": "Provider volume and IMRT for head and neck cancer (Boero)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 21% lower mortality per 5 extra patients a year; no effect with conventional RT."
+        }
+      ],
+      "sourceBlockId": "b-ev-process",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-510k",
+      "front": [
+        {
+          "text": "How does most radiation equipment reach the US market?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Class II device, 510(k) clearance: substantially equivalent to a predicate, no trial needed."
+        }
+      ],
+      "sourceBlockId": "b-ev-fda",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-cpt3",
+      "front": [
+        {
+          "text": "CPT Category III?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Temporary codes for emerging technology, mainly for data collection; payment optional."
+        }
+      ],
+      "sourceBlockId": "b-ev-cpt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-aerb",
+      "front": [
+        {
+          "text": "Which Indian bodies must approve a new linac?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CDSCO (Medical Devices Rules 2017) and AERB (type and layout approval, licence, RSO)."
+        }
+      ],
+      "sourceBlockId": "b-ev-india-reg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-ffs",
+      "front": [
+        {
+          "text": "What does fee-for-service reward in radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Volume and complexity: more fractions, images and complex plans."
+        }
+      ],
+      "sourceBlockId": "b-ev-ffs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-prosp",
+      "front": [
+        {
+          "text": "Risks of pure prospective payment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cherry picking easier patients, stinting on care, avoiding expensive cases."
+        }
+      ],
+      "sourceBlockId": "b-ev-ffs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-roapm",
+      "front": [
+        {
+          "text": "RO-APM in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CMS 90-day site-neutral episode payment for 16 cancers, mandatory in random areas; delayed by Congress, then put off indefinitely in 2022."
+        }
+      ],
+      "sourceBlockId": "b-ev-roapm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-rocr",
+      "front": [
+        {
+          "text": "ASTRO's ROCR proposal?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Site-neutral, cancer-specific case rate; half paid at start, half at end or day 90; excludes protons and brachytherapy."
+        }
+      ],
+      "sourceBlockId": "b-ev-roapm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-cw",
+      "front": [
+        {
+          "text": "ASTRO Choosing Wisely (2013): bone metastases?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Do not routinely use more than 10 fractions."
+        }
+      ],
+      "sourceBlockId": "b-ev-cw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-oop",
+      "front": [
+        {
+          "text": "Out-of-pocket share of health spending in India, 2022-23?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 43% (39% in 2021-22, 64% in 2013-14)."
+        }
+      ],
+      "sourceBlockId": "b-ev-india-oop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-pmjay",
+      "front": [
+        {
+          "text": "PM-JAY cover?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Up to Rs 5 lakh per family per year, cashless, hospital care; all aged 70 or over since 2024."
+        }
+      ],
+      "sourceBlockId": "b-ev-pmjay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-pkg",
+      "front": [
+        {
+          "text": "A PM-JAY radiation package is which payment model?"
+        }
+      ],
+      "back": [
+        {
+          "text": "An episode (bundled) payment per course, priced by technique."
+        }
+      ],
+      "sourceBlockId": "b-ev-package",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-cghs",
+      "front": [
+        {
+          "text": "How does CGHS pay empanelled hospitals?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A rate list by item, set for NABH-accredited hospitals: 15% less if not accredited, about 20% less in Tier-II and Tier-III cities, 15% more for super-speciality hospitals over 200 beds (October 2025 revision)."
+        }
+      ],
+      "sourceBlockId": "b-ev-cghs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ev-cost",
+      "front": [
+        {
+          "text": "COST score?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Comprehensive Score for Financial Toxicity, 11 items; lower score = worse financial toxicity."
+        }
+      ],
+      "sourceBlockId": "b-ev-fintox",
+      "kind": "manual"
+    }
+  ]
+}

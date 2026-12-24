@@ -1,0 +1,2671 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "molrb-dna-damage-repair",
+    "title": "Radiation damage to DNA and how the cell repairs it: ATM, ATR, NHEJ and homologous recombination",
+    "book": "perez-brady-8e",
+    "chapter": 2,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "NHEJ",
+      "Homologous recombination",
+      "gamma-H2AX",
+      "DNA damage response",
+      "ATM ATR DNA-PK",
+      "PARP inhibitor radiosensitisation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 370,
+      "to": 430
+    },
+    "guidelines": [
+      "NCCN Guidelines: Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic and Prostate (current version)",
+      "NCCN Guidelines: Breast Cancer (current version)",
+      "National Cancer Grid (NCG) resource-stratified guidelines",
+      "ICMR Consensus Document for Management of Breast Cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-mol1-hr",
+    "q-mol1-parp"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-homologous-recombination",
+      "name": "Homologous recombination",
+      "definition": [
+        {
+          "text": "Slow, nearly error-free repair of DNA double-strand breaks. It copies the sister chromatid, so it works only in late S and G2, and it needs BRCA1, BRCA2 and RAD51."
+        }
+      ],
+      "block": "b-mol1-hr"
+    },
+    {
+      "slug": "ro-non-homologous-end-joining",
+      "name": "Non-homologous end joining",
+      "definition": [
+        {
+          "text": "Fast, template-free repair of DNA double-strand breaks (Ku, DNA-PKcs, Artemis, ligase IV). It repairs about 80% of breaks outside S phase, works in every phase and is error-prone."
+        }
+      ],
+      "block": "b-mol1-nhej"
+    },
+    {
+      "slug": "ro-double-strand-break",
+      "name": "DNA double-strand break",
+      "definition": [
+        {
+          "text": "The DNA lesion that kills irradiated cells: with no intact template, misrepair gives lethal chromosome aberrations. One gray makes about 40 per cell, against about 1,000 single-strand breaks."
+        }
+      ],
+      "block": "b-mol1-yield"
+    },
+    {
+      "slug": "ro-ataxia-telangiectasia",
+      "name": "Ataxia telangiectasia",
+      "definition": [
+        {
+          "text": "Loss of both ATM copies; the classic radiosensitivity syndrome. Conventional doses can cause severe, sometimes fatal, normal tissue reactions, and there is a risk of lymphoid malignancy."
+        }
+      ],
+      "block": "b-mol1-syndromes"
+    },
+    {
+      "slug": "ro-parp-inhibitors",
+      "name": "PARP inhibitors",
+      "definition": [
+        {
+          "text": "Drugs such as olaparib that kill cells lacking homologous recombination by synthetic lethality. Used as systemic therapy; do not combine with radical radiotherapy outside a trial."
+        }
+      ],
+      "block": "b-mol1-parp"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mol1-damage",
+      "level": 1,
+      "text": "From ionisation to the double-strand break",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-direct",
+      "content": [
+        {
+          "text": "Radiation does its damage in two ways. "
+        },
+        {
+          "text": "Direct action",
+          "bold": true
+        },
+        {
+          "text": " is an ionisation inside the DNA molecule itself. "
+        },
+        {
+          "text": "Indirect action",
+          "bold": true
+        },
+        {
+          "text": " starts in the water that makes up most of the cell: within about 10 to the power of minus 10 seconds the beam splits water into reactive species, including the "
+        },
+        {
+          "text": "hydroxyl radical (OH)",
+          "bold": true
+        },
+        {
+          "text": ", the hydrated electron and the hydrogen radical. For sparsely ionising radiation (photons, electrons) the indirect route dominates: roughly "
+        },
+        {
+          "text": "60 to 70% of the DNA damage comes from OH radicals",
+          "bold": true
+        },
+        {
+          "text": ". This is why free radical chemistry decides so much of what radiotherapy can do: oxygen, thiols and the cell's own antioxidant enzymes all change the outcome of the same physical dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-fixation",
+      "content": [
+        {
+          "text": "A radical in DNA has two fates. Oxygen reacts with it and turns it into a stable peroxide, so the damage becomes permanent: "
+        },
+        {
+          "text": "oxygen fixation",
+          "bold": true
+        },
+        {
+          "text": ". Reduced thiols such as glutathione can instead donate a hydrogen atom and restore the original molecule: "
+        },
+        {
+          "text": "chemical restitution",
+          "bold": true
+        },
+        {
+          "text": ". The competition between the two is one mechanistic explanation of the oxygen effect, that well-oxygenated cells need less dose than hypoxic cells for the same kill. The cell defences against reactive oxygen species are enzymes (superoxide dismutases, catalase, glutathione peroxidase), small molecules (ascorbate, alpha-tocopherol) and proteins that hide metal ions which would otherwise catalyse radical formation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-target",
+      "content": [
+        {
+          "text": "Nuclear DNA is the critical target.",
+          "bold": true
+        },
+        {
+          "text": " The classic experiments separated the nucleus from the rest of the cell. Alpha particles with a range of a few micrometres, aimed at the cytoplasm alone, sterilise cells only at enormous doses; aimed at the nucleus, roughly a thousandth of that dose is enough. Short-range emitters tell the same story: an isotope carried into DNA (for example iodine-125 on a thymidine analogue) is lethal, while the same isotope held in the membrane is not. Every way we modify radiation response in the clinic (hypoxia, high LET, "
+        },
+        {
+          "text": "hyperthermia",
+          "concept": "ro-hyperthermia"
+        },
+        {
+          "text": ", radiosensitising drugs) can be traced back to a change in how many double-strand breaks are made or how well they are repaired."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol1-yield",
+      "caption": "What one gray of low-LET radiation does to the DNA of one cell",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Roughly how many per cell per Gy",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-m1-base",
+          "cells": [
+            [
+              {
+                "text": "Damaged bases"
+              }
+            ],
+            [
+              {
+                "text": "1,500 to 2,500"
+              }
+            ],
+            [
+              {
+                "text": "Common, repaired quickly by base excision repair; rarely lethal on its own"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-ssb",
+          "cells": [
+            [
+              {
+                "text": "Single-strand breaks"
+              }
+            ],
+            [
+              {
+                "text": "About 1,000"
+              }
+            ],
+            [
+              {
+                "text": "The intact opposite strand is a template; repair is fast and usually error-free"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-dsb",
+          "cells": [
+            [
+              {
+                "text": "Double-strand breaks"
+              }
+            ],
+            [
+              {
+                "text": "About 40"
+              }
+            ],
+            [
+              {
+                "text": "The lesion that kills: no intact template, and misrepair gives lethal chromosome aberrations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-cluster",
+          "cells": [
+            [
+              {
+                "text": "Clustered (locally multiply damaged) sites"
+              }
+            ],
+            [
+              {
+                "text": "About 100 to 200"
+              }
+            ],
+            [
+              {
+                "text": "Two or more lesions within a few base pairs; hard to repair, the signature of ionising radiation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol1-dsb-pearl",
+      "content": [
+        {
+          "text": "Forty breaks decide the day. A cell survives a gray with its thousand single-strand breaks almost untroubled; it is the "
+        },
+        {
+          "text": "40 double-strand breaks",
+          "bold": true
+        },
+        {
+          "text": ", and especially the clustered ones, that decide whether it keeps the power to divide."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-let",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "spatial pattern",
+          "bold": true
+        },
+        {
+          "text": " of the same number of ionisations matters as much as their number. High-LET radiation (carbon ions, neutrons, alpha particles) deposits energy in dense tracks, so breaks arrive in clusters that the cell struggles to repair. That is the molecular root of a higher relative biological effectiveness, a smaller shoulder on the survival curve and a lower "
+        },
+        {
+          "text": "oxygen enhancement ratio",
+          "concept": "ro-oxygen-enhancement-ratio"
+        },
+        {
+          "text": ". For the physics of LET and RBE see the note \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-nondna",
+      "content": [
+        {
+          "text": "DNA is not the only target molecule. Membrane "
+        },
+        {
+          "text": "lipids",
+          "bold": true
+        },
+        {
+          "text": " are oxidised by radiation-driven peroxidation; the glutathione and GPX4 system is what holds that in check, and when it fails the cell can die by ferroptosis. "
+        },
+        {
+          "text": "Proteins",
+          "bold": true
+        },
+        {
+          "text": ", including transmembrane receptors, are modified and activated directly, which is how a dose of 1 to 2 Gy can switch on growth factor signalling without any ligand. One proposed explanation of the "
+        },
+        {
+          "text": "FLASH effect",
+          "concept": "ro-flash"
+        },
+        {
+          "text": " is that ultra-high dose rates reduce lipid peroxidation; this is a hypothesis from model systems, not settled biology (see \"FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice\")."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-yield",
+      "questionId": "q-mol1-yield"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol1-sensing",
+      "level": 1,
+      "text": "Sensing the break: ATM, ATR and the damage response",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-ddr",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "DNA damage response (DDR)",
+          "bold": true
+        },
+        {
+          "text": " is a signalling network, not a single repair enzyme. Three related kinases of the PIKK family sit at its head: "
+        },
+        {
+          "text": "ATM",
+          "bold": true
+        },
+        {
+          "text": " (ataxia telangiectasia mutated), "
+        },
+        {
+          "text": "ATR",
+          "bold": true
+        },
+        {
+          "text": " (ATM and Rad3-related) and "
+        },
+        {
+          "text": "DNA-PKcs",
+          "bold": true
+        },
+        {
+          "text": " (the catalytic subunit of DNA-dependent protein kinase). Between them they phosphorylate thousands of substrates within minutes, which stops the cell cycle, recruits repair machinery and, if the damage is beyond repair, commits the cell to death or permanent arrest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol1-kinases",
+      "caption": "The three apex kinases of the damage response",
+      "rowHeaders": true,
+      "columns": [
+        "Kinase",
+        "What activates it",
+        "What it mainly does"
+      ],
+      "rows": [
+        {
+          "id": "r-m1-atm",
+          "cells": [
+            [
+              {
+                "text": "ATM"
+              }
+            ],
+            [
+              {
+                "text": "A frank double-strand break, sensed through the MRE11-RAD50-NBS1 (MRN) complex; oxidative stress can activate it without MRN"
+              }
+            ],
+            [
+              {
+                "text": "Checkpoints at G1/S, intra-S and G2/M; phosphorylates p53, CHK2, BRCA1, NBS1, SMC1, H2AX"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-atr",
+          "cells": [
+            [
+              {
+                "text": "ATR"
+              }
+            ],
+            [
+              {
+                "text": "Stretches of single-stranded DNA coated with replication protein A: stalled replication forks, resected ends, bulky and ultraviolet lesions"
+              }
+            ],
+            [
+              {
+                "text": "Replication stress response, intra-S and the sustained part of the G2/M checkpoint, through CHK1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-dnapk",
+          "cells": [
+            [
+              {
+                "text": "DNA-PKcs"
+              }
+            ],
+            [
+              {
+                "text": "DNA ends bound by the Ku70/Ku80 heterodimer"
+              }
+            ],
+            [
+              {
+                "text": "Non-homologous end joining itself; also phosphorylates p53 and repair proteins"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-mrn",
+      "content": [
+        {
+          "text": "The order of events at a break is worth knowing, because every drug in development targets one step. The "
+        },
+        {
+          "text": "MRN complex",
+          "bold": true
+        },
+        {
+          "text": " finds the broken ends and holds them together. It recruits and activates "
+        },
+        {
+          "text": "ATM",
+          "bold": true
+        },
+        {
+          "text": ", which spreads a phosphorylation mark along the neighbouring chromatin: histone "
+        },
+        {
+          "text": "H2AX phosphorylated at serine 139",
+          "bold": true
+        },
+        {
+          "text": ", called "
+        },
+        {
+          "text": "gamma-H2AX",
+          "bold": true
+        },
+        {
+          "text": ". That mark is the docking platform for MDC1, 53BP1, BRCA1 and the rest of the repair crowd, and because one focus corresponds to roughly one break it is the laboratory standard for counting double-strand breaks and for measuring repair kinetics."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol1-h2ax-pearl",
+      "content": [
+        {
+          "text": "Gamma-H2AX foci count breaks, not deaths.",
+          "bold": true
+        },
+        {
+          "text": " Foci appear within minutes and mostly resolve within hours. Residual foci at 24 hours track unrepaired damage and correlate better with cell kill than the peak count."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-atm-p53",
+      "content": [
+        {
+          "text": "ATM hands the decision to "
+        },
+        {
+          "text": "p53",
+          "bold": true
+        },
+        {
+          "text": ". In an unstressed cell p53 is kept scarce by MDM2, which tags it for export and proteasomal degradation. After irradiation ATM phosphorylates p53 directly and also activates "
+        },
+        {
+          "text": "CHK2",
+          "bold": true
+        },
+        {
+          "text": ", which phosphorylates p53 as well; the modified protein escapes MDM2, accumulates, and switches on target genes including CDKN1A (p21), MDM2 and GADD45A. The same pathway explains why p53 status changes radiation response in so many tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-choice",
+      "content": [
+        {
+          "text": "Which repair pathway handles a given break is decided at the step of "
+        },
+        {
+          "text": "end resection",
+          "bold": true
+        },
+        {
+          "text": ". If the ends are kept blunt and protected (53BP1 and its partners), the cell uses non-homologous end joining. If nucleases chew back one strand to leave a 3-prime single-stranded tail (MRN with CtIP, then EXO1 and BLM-DNA2, promoted by BRCA1), the break is committed to homologous recombination. Cell cycle phase sets the balance: CDK activity in S and G2 favours resection, so recombination is available only when a sister chromatid exists."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-atm",
+      "questionId": "q-mol1-atm"
+    },
+    {
+      "type": "heading",
+      "id": "h-mol1-pathways",
+      "level": 1,
+      "text": "Repairing the break: base excision repair, NHEJ and HR",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-ber",
+      "content": [
+        {
+          "text": "Base damage and single-strand breaks, the commonest lesions (and the bulk of the roughly ten thousand lesions each cell suffers every day from its own metabolism), are handled by "
+        },
+        {
+          "text": "base excision repair",
+          "bold": true
+        },
+        {
+          "text": ". A glycosylase removes the damaged base, an endonuclease nicks the abasic site, a polymerase fills in (usually a single nucleotide, the short-patch route) and a ligase seals. Single-strand breaks are recognised by "
+        },
+        {
+          "text": "PARP1 and PARP2",
+          "bold": true
+        },
+        {
+          "text": ", which make poly(ADP-ribose) chains that recruit XRCC1 and the rest of the complex. This is the pathway that "
+        },
+        {
+          "text": "PARP inhibitors",
+          "bold": true
+        },
+        {
+          "text": " block, and the reason they turn single-strand breaks into double-strand breaks at the replication fork."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-nhej",
+      "content": [
+        {
+          "text": "Non-homologous end joining (NHEJ)",
+          "bold": true
+        },
+        {
+          "text": " is the fast, template-free pathway, and it repairs most radiation breaks: about 80% of double-strand breaks outside S phase, largely independently of ATM. The "
+        },
+        {
+          "text": "Ku70/Ku80",
+          "bold": true
+        },
+        {
+          "text": " heterodimer binds the ends within seconds and recruits "
+        },
+        {
+          "text": "DNA-PKcs",
+          "bold": true
+        },
+        {
+          "text": ", forming the DNA-PK holoenzyme, which synapses the two ends. DNA-PKcs phosphorylates Ku, XRCC4, Artemis, p53 and RPA, but only its "
+        },
+        {
+          "text": "autophosphorylation",
+          "bold": true
+        },
+        {
+          "text": " is essential: it unlocks the ends for processing and lets the kinase leave. "
+        },
+        {
+          "text": "Artemis",
+          "bold": true
+        },
+        {
+          "text": ", activated by DNA-PKcs, trims overhangs and hairpins. The "
+        },
+        {
+          "text": "ligase IV / XRCC4 / XLF",
+          "bold": true
+        },
+        {
+          "text": " complex then bridges and seals the ends. Because a few bases are usually lost in the trimming, NHEJ is described as error-prone, but it is fast and available in every phase of the cycle."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-hr",
+      "content": [
+        {
+          "text": "Homologous recombination (HR)",
+          "bold": true
+        },
+        {
+          "text": " is slow and nearly error-free, and it needs an identical template, in practice the "
+        },
+        {
+          "text": "sister chromatid",
+          "bold": true
+        },
+        {
+          "text": ", so it works only in late S and G2. After resection, "
+        },
+        {
+          "text": "RAD51",
+          "bold": true
+        },
+        {
+          "text": " loads onto the 3-prime single-stranded tail, displacing replication protein A with help from "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": " (BRCA1 acts earlier, promoting resection) and the RAD51 paralogues (XRCC2, XRCC3, RAD51B, C and D). The RAD51 filament searches the sister chromatid for homology and invades it, forming a displacement loop; a polymerase copies across the gap (typically on the order of tens of base pairs), the second end is captured, the resulting "
+        },
+        {
+          "text": "Holliday junctions",
+          "bold": true
+        },
+        {
+          "text": " are resolved and the nicks are ligated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mol1-nhej-hr",
+      "caption": "NHEJ against HR: the comparison to carry into the clinic",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Non-homologous end joining",
+        "Homologous recombination"
+      ],
+      "rows": [
+        {
+          "id": "r-m1-when",
+          "cells": [
+            [
+              {
+                "text": "Cell cycle phase"
+              }
+            ],
+            [
+              {
+                "text": "All phases; the default"
+              }
+            ],
+            [
+              {
+                "text": "Late S and G2 only (needs a sister chromatid)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-share",
+          "cells": [
+            [
+              {
+                "text": "Share of radiation double-strand breaks"
+              }
+            ],
+            [
+              {
+                "text": "About 80% outside S phase"
+              }
+            ],
+            [
+              {
+                "text": "The minority, but handles complex and replication-associated breaks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-speed",
+          "cells": [
+            [
+              {
+                "text": "Speed"
+              }
+            ],
+            [
+              {
+                "text": "Fast: most repair within a few hours"
+              }
+            ],
+            [
+              {
+                "text": "Slow: hours, with a late component"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-fidel",
+          "cells": [
+            [
+              {
+                "text": "Fidelity"
+              }
+            ],
+            [
+              {
+                "text": "Error-prone; small deletions at the junction"
+              }
+            ],
+            [
+              {
+                "text": "High fidelity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-core",
+          "cells": [
+            [
+              {
+                "text": "Core proteins"
+              }
+            ],
+            [
+              {
+                "text": "Ku70/Ku80, DNA-PKcs, Artemis, ligase IV, XRCC4, XLF"
+              }
+            ],
+            [
+              {
+                "text": "MRN with CtIP, BRCA1, BRCA2, RAD51 and its paralogues, RPA, resolvases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1-drug",
+          "cells": [
+            [
+              {
+                "text": "Drug handles"
+              }
+            ],
+            [
+              {
+                "text": "DNA-PK inhibitors (peposertib and others, in trials)"
+              }
+            ],
+            [
+              {
+                "text": "PARP inhibitors exploit its loss; ATR and RAD51 inhibitors target it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-mol1-mn",
+      "mnemonic": "Ku Dials, Artemis Cuts, Ligase 4 Closes",
+      "expansion": [
+        {
+          "text": "Ku",
+          "bold": true
+        },
+        {
+          "text": " binds the ends, "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "NA-PKcs is "
+        },
+        {
+          "text": "dial",
+          "bold": true
+        },
+        {
+          "text": "led in, "
+        },
+        {
+          "text": "Artemis",
+          "bold": true
+        },
+        {
+          "text": " trims, "
+        },
+        {
+          "text": "ligase IV",
+          "bold": true
+        },
+        {
+          "text": " with XRCC4 and XLF closes. Four steps, in order, for NHEJ."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-altej",
+      "content": [
+        {
+          "text": "When core NHEJ proteins are missing, breaks are still joined, more slowly and much less accurately, by a "
+        },
+        {
+          "text": "backup pathway",
+          "bold": true
+        },
+        {
+          "text": ": microhomology-mediated or alternative end joining, which needs PARP1 and DNA polymerase theta (POLQ), and single-strand annealing, which needs RAD52. These routes leave deletions and translocations, and they are drawing interest as drug targets because tumours deficient in HR lean on them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-chromatin",
+      "content": [
+        {
+          "text": "Where the break sits also matters. Breaks in open "
+        },
+        {
+          "text": "euchromatin",
+          "bold": true
+        },
+        {
+          "text": " are accessible and are repaired quickly; breaks in condensed "
+        },
+        {
+          "text": "heterochromatin",
+          "bold": true
+        },
+        {
+          "text": " are repaired slowly and have to be moved to the periphery of the heterochromatic domain, a step that needs ATM. p53 plays a supervisory part, suppressing both pathways when error-free repair is not possible, which limits the mutation load carried forward by survivors."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-hr",
+      "questionId": "q-mol1-hr"
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-nhej",
+      "questionId": "q-mol1-nhej"
+    },
+    {
+      "type": "trap",
+      "id": "b-mol1-trap-sublethal",
+      "title": "Where people go wrong: equating sublethal damage repair with one pathway",
+      "content": [
+        {
+          "text": "The repair that fractionation exploits (the shoulder that returns when a dose is split, Elkind repair) is the whole package of damage response, not NHEJ alone. Do not teach that \"repair between fractions equals NHEJ\": HR, base excision repair and chromatin remodelling all contribute, and the reason late-responding tissues are spared by small fractions is the shape of their dose response, not a named enzyme. See \"Fractionation radiobiology: the five Rs and the linear-quadratic model\"."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mol1-clinic",
+      "level": 1,
+      "text": "Repair defects and repair drugs at the bedside",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-syndromes",
+      "content": [
+        {
+          "text": "A few inherited repair defects change what you may prescribe. "
+        },
+        {
+          "text": "Ataxia telangiectasia",
+          "bold": true
+        },
+        {
+          "text": " (biallelic ATM loss) is the classic radiosensitivity syndrome: severe, sometimes fatal normal tissue reactions to conventional doses, with lymphoid malignancy risk. "
+        },
+        {
+          "text": "Nijmegen breakage syndrome",
+          "bold": true
+        },
+        {
+          "text": " (NBN), "
+        },
+        {
+          "text": "ligase IV syndrome",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Artemis (DCLRE1C) deficiency",
+          "bold": true
+        },
+        {
+          "text": " are rarer and also markedly radiosensitive. "
+        },
+        {
+          "text": "Fanconi anaemia",
+          "bold": true
+        },
+        {
+          "text": " patients tolerate crosslinking agents and radiation poorly. "
+        },
+        {
+          "text": "Heterozygous ATM carriers",
+          "bold": true
+        },
+        {
+          "text": " (about 0.3 to 0.7% of people in most ancestries in population sequencing data, and nearer 0.1% in South Asians; older pedigree estimates were near 1%) show at most a modest increase in late reactions in some series, which is not a reason to withhold radiotherapy; the decision rests on the clinical phenotype, not the carrier state alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-brca",
+      "content": [
+        {
+          "text": "BRCA1 and BRCA2 carriers",
+          "bold": true
+        },
+        {
+          "text": " are a common source of anxiety in the breast clinic. Their cells are deficient in homologous recombination, but clinical series do not show unacceptable normal tissue toxicity from breast radiotherapy, and breast conserving treatment with radiation is offered to carriers. The real concerns are the higher risk of a new primary in the conserved breast and in the opposite breast, which is why many carriers choose bilateral mastectomy rather than conservation. Ataxia telangiectasia, by contrast, is a true contraindication to conventional radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mol1-brca-pearl",
+      "content": [
+        {
+          "text": "Homologous recombination deficiency is not the same as clinical radiosensitivity.",
+          "bold": true
+        },
+        {
+          "text": " BRCA carriers tolerate breast radiotherapy; a child with ataxia telangiectasia does not. The difference is which pathway is lost and how completely."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-parp",
+      "content": [
+        {
+          "text": "PARP inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (olaparib, niraparib, talazoparib, rucaparib) kill HR-deficient cells by synthetic lethality: blocked single-strand break repair and trapped PARP at the fork generate double-strand breaks that only HR can mend. Their established indications are as systemic therapy in BRCA-mutated and HR-deficient ovarian, breast, pancreatic and prostate cancer; in the adjuvant breast trial (OlympiA) olaparib started only after radiotherapy was complete. "
+        },
+        {
+          "text": "Concurrently with radiotherapy they are still investigational.",
+          "bold": true
+        },
+        {
+          "text": " Early-phase studies have given mixed tolerance: acute mucosal, skin and oesophageal reactions limited the tolerable dose in some head and neck and lung schedules, one chest wall study of veliparib (TBCRC 024) reported a high rate of late grade 3 toxicity at 3 years although acute tolerance had been acceptable, while olaparib with breast radiotherapy (RADIOPARP) was well tolerated. In a randomised phase II trial in "
+        },
+        {
+          "text": "inflammatory breast cancer",
+          "concept": "ro-inflammatory-breast-cancer"
+        },
+        {
+          "text": " (IJROBP 2026), olaparib during chest wall and nodal radiotherapy raised grade 3 "
+        },
+        {
+          "text": "radiation dermatitis",
+          "concept": "ro-radiation-dermatitis"
+        },
+        {
+          "text": " to about a quarter of patients, against about 1 in 20 without it. No randomised trial has shown a benefit from adding a PARP inhibitor during radical radiotherapy. Outside a trial, do not combine them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-inhibitors",
+      "content": [
+        {
+          "text": "Other DDR drugs are moving through early trials with radiation: "
+        },
+        {
+          "text": "DNA-PK inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (peposertib/M3814) which block NHEJ and so radiosensitise almost any cell, "
+        },
+        {
+          "text": "ATR inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (ceralasertib, berzosertib) which hit the replication stress response and are most attractive in tumours with high replication stress or ATM loss, "
+        },
+        {
+          "text": "ATM inhibitors",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "WEE1 inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (adavosertib) which strip the G2 checkpoint from p53-deficient cells. The shared problem is the therapeutic window: these pathways protect normal tissue as well, so the gain must come from a tumour-specific defect or from spatial and temporal separation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mol1-predict",
+      "content": [
+        {
+          "text": "A practical point for the clinic: there is still "
+        },
+        {
+          "text": "no validated assay",
+          "bold": true
+        },
+        {
+          "text": " that sets an individual patient's dose. Residual gamma-H2AX foci in lymphocytes, the radiation-induced CD8 T-lymphocyte apoptosis assay (prospectively associated with late breast fibrosis) and gene expression signatures separate higher- and lower-risk groups, but none is accurate enough to change one patient's prescription. The study of germline variants behind this variation is "
+        },
+        {
+          "text": "radiogenomics",
+          "bold": true,
+          "concept": "ro-radiogenomics"
+        },
+        {
+          "text": "; genome-wide association work in prostate and breast cohorts has found single nucleotide polymorphisms linked with late urinary and breast toxicity, but none is used to set a dose. Treat the patient, not the genotype, and record the phenotype carefully when a reaction is unusual."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mol1-india",
+      "content": [
+        {
+          "text": "Two Indian realities sit behind this biology. First, "
+        },
+        {
+          "text": "consanguineous marriage",
+          "bold": true
+        },
+        {
+          "text": " is common in parts of south India and in some communities elsewhere, so autosomal recessive repair disorders, ataxia telangiectasia among them, present more often than Western textbook frequencies suggest. A child referred for radiotherapy with ataxia, oculocutaneous telangiectasia and recurrent sinopulmonary infection needs the diagnosis excluded before the first fraction, because a standard course can be lethal. Second, "
+        },
+        {
+          "text": "germline testing and PARP inhibitors",
+          "bold": true
+        },
+        {
+          "text": " are now reachable but not routine: NCCN and Indian consensus guidance (National Cancer Grid, ICMR) recommend germline BRCA testing for selected patients, and a PARP inhibitor remains beyond the means of most self-paying families. Counsel a young woman with triple-negative breast cancer or high-grade serous ovarian cancer about testing even when the drug is out of reach, because it changes screening and family advice."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid (NCG) resource-stratified guidelines",
+        "ICMR Consensus Document for Management of Breast Cancer",
+        "Tata Memorial Centre evidence-based management guidelines",
+        "NFHS-5 (2019-21) data on consanguinity"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-at",
+      "questionId": "q-mol1-at"
+    },
+    {
+      "type": "question",
+      "id": "b-mol1-q-parp",
+      "questionId": "q-mol1-parp"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mol1-alg",
+      "title": "A patient with a possible repair defect before radical radiotherapy",
+      "nodes": [
+        {
+          "id": "n-m1-1",
+          "text": "Is there a clinical syndrome (ataxia, telangiectasia, recurrent infection, microcephaly, growth failure, unexplained severe reaction to previous radiation or chemotherapy)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-m1-2"
+            },
+            {
+              "label": "No, but a germline BRCA1/2 or other HR gene variant is known",
+              "outcome": "Proceed with standard radiotherapy; discuss new-primary risk and surgical options, not acute toxicity."
+            },
+            {
+              "label": "No",
+              "outcome": "Proceed with standard radiotherapy; no predictive assay is needed or available."
+            }
+          ]
+        },
+        {
+          "id": "n-m1-2",
+          "text": "Does the picture fit ataxia telangiectasia, Nijmegen breakage, ligase IV or Artemis deficiency?",
+          "branches": [
+            {
+              "label": "Likely",
+              "outcome": "Hold radiotherapy. Confirm with genetics (and immunology where it fits); treat with surgery or systemic therapy if possible, and if radiation is unavoidable discuss much reduced dose in a tertiary centre."
+            },
+            {
+              "label": "Unlikely but a past severe reaction is documented",
+              "to": "n-m1-3"
+            }
+          ]
+        },
+        {
+          "id": "n-m1-3",
+          "text": "Was the past reaction explained by the plan (dose, volume, overlap, concurrent drug)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat with a corrected plan and close review."
+            },
+            {
+              "label": "No",
+              "outcome": "Treat cautiously: conservative constraints, consider smaller fraction size, weekly review, and record the phenotype for genetics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mol1-sum",
+      "points": [
+        {
+          "id": "p-m1-indirect",
+          "text": [
+            {
+              "text": "About 60 to 70% of photon DNA damage is indirect, through OH radicals; oxygen fixes the damage, thiols restore it."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-yield",
+          "text": [
+            {
+              "text": "One gray: roughly 1,000 single-strand breaks, 40 double-strand breaks and 100 to 200 clustered sites per cell."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-sense",
+          "text": [
+            {
+              "text": "MRN senses the break and activates ATM; gamma-H2AX marks the chromatin and is the laboratory count of breaks."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-kinases",
+          "text": [
+            {
+              "text": "ATM answers double-strand breaks, ATR answers replication stress and single-stranded DNA, DNA-PKcs drives NHEJ."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-nhej",
+          "text": [
+            {
+              "text": "NHEJ: Ku70/80, DNA-PKcs with autophosphorylation, Artemis, ligase IV/XRCC4/XLF. Fast, all phases, error-prone, about 80% of breaks."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-hr",
+          "text": [
+            {
+              "text": "HR: resection, RAD51 with BRCA2, strand invasion, Holliday junction resolution. Slow, high fidelity, late S and G2 only."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-choice",
+          "text": [
+            {
+              "text": "End resection decides the pathway; CDK activity and 53BP1 versus BRCA1 set the balance."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-ber",
+          "text": [
+            {
+              "text": "PARP1/2 recognise single-strand breaks in base excision repair; PARP inhibitors turn them into double-strand breaks at the fork."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-at",
+          "text": [
+            {
+              "text": "Ataxia telangiectasia contraindicates conventional radiotherapy; BRCA carriers tolerate breast radiotherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-drugs",
+          "text": [
+            {
+              "text": "DNA-PK, ATR, ATM and WEE1 inhibitors with radiation are investigational; PARP inhibitors are not given with radical radiotherapy outside a trial."
+            }
+          ]
+        },
+        {
+          "id": "p-m1-assay",
+          "text": [
+            {
+              "text": "No validated pre-treatment assay predicts an individual normal tissue reaction; radiogenomics has found associations only."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mol1-yield",
+      "stem": [
+        {
+          "text": "A resident is asked why a single gray kills so few cells although it causes thousands of DNA lesions. Which lesion is the main determinant of clonogenic cell death after a photon dose?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Damaged bases, of which there are 1,500 to 2,500 per gray"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Single-strand breaks, about 1,000 per gray"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Double-strand breaks, about 40 per gray"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Protein crosslinks in the nuclear matrix"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Base damage is by far the commonest lesion, which makes it feel important, but base excision repair clears it quickly and accurately."
+            }
+          ],
+          "B": [
+            {
+              "text": "A thousand single-strand breaks per gray sounds overwhelming, but the opposite strand is an intact template, so repair is fast and almost always correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Protein damage does occur and modifies signalling, but it is not the lesion that removes a cell's ability to form a colony."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "About "
+          },
+          {
+            "text": "40 double-strand breaks",
+            "bold": true
+          },
+          {
+            "text": " per gray, and the "
+          },
+          {
+            "text": "clustered damage sites",
+            "bold": true
+          },
+          {
+            "text": " among them, are what kill. They have no intact template, and misrepair produces the lethal chromosome aberrations that cause mitotic catastrophe. Every modifier of radiation response (oxygen, LET, hyperthermia, repair inhibitors) works by changing the number or the repairability of these breaks."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "1 Gy: 1,000 SSB, 40 DSB. The forty do the killing."
+            }
+          ],
+          [
+            {
+              "text": "No template, no safe repair."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Common but quickly repaired."
+            }
+          ],
+          "B": [
+            {
+              "text": "Repaired off the intact strand."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Modifies signalling, does not determine clonogenic death."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, Principles and Practice of Radiation Oncology, 8th edition, chapter 2"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "dna-damage"
+      ],
+      "teaches": [
+        "b-mol1-yield",
+        "b-mol1-dsb-pearl"
+      ],
+      "concepts": [
+        "ro-double-strand-break"
+      ]
+    },
+    {
+      "id": "q-mol1-atm",
+      "stem": [
+        {
+          "text": "Thirty minutes after 2 Gy, a laboratory stains irradiated fibroblasts and counts nuclear foci that mark the sites of double-strand breaks. Which molecule are they staining, and which kinase puts the mark there after irradiation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Gamma-H2AX, placed mainly by ATM"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "RAD51, loaded by BRCA1"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Phosphorylated CHK1, placed by ATR"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Poly(ADP-ribose), made by PARP1"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "RAD51 does form foci, but only on resected ends in late S and G2, so it marks the recombination subset rather than counting all breaks; BRCA2, not BRCA1, loads it."
+            }
+          ],
+          "C": [
+            {
+              "text": "CHK1 phosphorylation is a real ATR output but it is a diffuse signalling event, not a focus at the break."
+            }
+          ],
+          "D": [
+            {
+              "text": "PARP chains are made at single-strand breaks within seconds and are stripped almost as fast, so they do not serve as a break count."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Histone "
+          },
+          {
+            "text": "H2AX phosphorylated at serine 139 (gamma-H2AX)",
+            "bold": true
+          },
+          {
+            "text": " spreads over megabases of chromatin around each double-strand break, mainly through "
+          },
+          {
+            "text": "ATM",
+            "bold": true
+          },
+          {
+            "text": " activated by the MRN complex. One focus is about one break, which is why gamma-H2AX is the standard assay for induction and repair kinetics; residual foci at 24 hours track unrepaired damage."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MRN finds it, ATM marks it, gamma-H2AX shows it."
+            }
+          ],
+          [
+            {
+              "text": "One focus, one break."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Marks HR-committed breaks only."
+            }
+          ],
+          "C": [
+            {
+              "text": "Signalling, not a focus count."
+            }
+          ],
+          "D": [
+            {
+              "text": "Single-strand break signal, very short lived."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "ddr"
+      ],
+      "teaches": [
+        "b-mol1-mrn",
+        "b-mol1-kinases"
+      ]
+    },
+    {
+      "id": "q-mol1-hr",
+      "stem": [
+        {
+          "text": "A tumour cell line is irradiated in plateau phase, with almost all cells in G0/G1. Which statement about double-strand break repair in these cells is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Most breaks are repaired by homologous recombination using the homologous chromosome"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Most breaks are repaired by non-homologous end joining, which needs no template"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Repair is mainly by base excision repair, since PARP1 binds the broken ends"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Breaks cannot be repaired at all until the cells re-enter the cycle"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Recombination does use a homologous template, but in practice the sister chromatid, which exists only after replication; the homologous chromosome is rarely used for radiation breaks in somatic cells."
+            }
+          ],
+          "C": [
+            {
+              "text": "PARP1 does bind DNA breaks, but base excision repair handles base damage and single-strand breaks, not frank double-strand breaks."
+            }
+          ],
+          "D": [
+            {
+              "text": "Quiescent cells repair breaks efficiently; it is the pathway that is restricted, not repair itself."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Outside S and G2 there is no sister chromatid, so "
+          },
+          {
+            "text": "non-homologous end joining",
+            "bold": true
+          },
+          {
+            "text": " does the work, and it accounts for about "
+          },
+          {
+            "text": "80%",
+            "bold": true
+          },
+          {
+            "text": " of radiation double-strand breaks in those phases. It is template-free, fast and available in every phase, at the price of small deletions at the junction. Homologous recombination becomes available only in late S and G2."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No sister chromatid, no HR."
+            }
+          ],
+          [
+            {
+              "text": "G1 break equals NHEJ."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Sister chromatid, not homologue, and only after replication."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong lesion for that pathway."
+            }
+          ],
+          "D": [
+            {
+              "text": "Quiescent cells repair well."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology",
+        "repair"
+      ],
+      "teaches": [
+        "b-mol1-nhej",
+        "b-mol1-hr",
+        "b-mol1-nhej-hr"
+      ],
+      "concepts": [
+        "ro-homologous-recombination",
+        "ro-non-homologous-end-joining"
+      ]
+    },
+    {
+      "id": "q-mol1-nhej",
+      "stem": [
+        {
+          "text": "Which protein pair first recognises the ends of a radiation-induced double-strand break and recruits the kinase that synapses them?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "MRE11 and RAD50"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ku70 and Ku80"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "BRCA1 and 53BP1"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "XRCC4 and XLF"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The MRN complex does bind and tether ends and is essential for ATM activation and for resection, but the end-joining pathway itself starts with the Ku heterodimer loading DNA-PKcs."
+            }
+          ],
+          "C": [
+            {
+              "text": "These two act later and in opposition, deciding whether the ends are resected, not recognising the break first."
+            }
+          ],
+          "D": [
+            {
+              "text": "XRCC4 with XLF and ligase IV performs the final bridging and ligation, the last step of the pathway."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "Ku70/Ku80 heterodimer",
+            "bold": true
+          },
+          {
+            "text": " slides onto the DNA ends within seconds and recruits "
+          },
+          {
+            "text": "DNA-PKcs",
+            "bold": true
+          },
+          {
+            "text": ", forming DNA-PK, which holds the two ends together. Its "
+          },
+          {
+            "text": "autophosphorylation",
+            "bold": true
+          },
+          {
+            "text": " is the one essential modification: it opens the complex for Artemis-mediated trimming and lets the kinase leave, after which ligase IV, XRCC4 and XLF seal the break."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ku first, ligase IV last."
+            }
+          ],
+          [
+            {
+              "text": "Autophosphorylation is the switch that lets DNA-PKcs go."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Tethers ends and activates ATM; starts resection."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Decides resection, later."
+            }
+          ],
+          "D": [
+            {
+              "text": "Final ligation step."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "repair"
+      ],
+      "teaches": [
+        "b-mol1-nhej",
+        "b-mol1-mn"
+      ],
+      "concepts": [
+        "ro-non-homologous-end-joining"
+      ]
+    },
+    {
+      "id": "q-mol1-at",
+      "stem": [
+        {
+          "text": "A 9-year-old with cerebellar ataxia since toddlerhood, conjunctival telangiectasia and recurrent chest infections is diagnosed with a lymphoma and referred for radiotherapy. What is the correct action?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Proceed with standard dose; the syndrome affects immunity, not radiosensitivity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Proceed but add amifostine for normal tissue protection"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Avoid conventional radiotherapy and confirm the suspected diagnosis with genetics"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Proceed with a standard dose delivered in twice-daily 1.1 Gy fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The immunodeficiency is real and prominent, which makes it easy to stop there, but the same ATM loss removes the apex kinase of the double-strand break response."
+            }
+          ],
+          "B": [
+            {
+              "text": "Amifostine scavenges free radicals and has a narrow, specific evidence base; it cannot compensate for an absent damage response."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hyperfractionation spares late-responding tissue through fraction size, not through restoring a missing repair pathway, so the total dose would still be unsafe."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The picture is "
+          },
+          {
+            "text": "ataxia telangiectasia",
+            "bold": true
+          },
+          {
+            "text": ", biallelic loss of "
+          },
+          {
+            "text": "ATM",
+            "bold": true
+          },
+          {
+            "text": ". These children suffer severe and sometimes fatal normal tissue reactions at conventional doses, so radiotherapy is avoided or, if unavoidable, given at much reduced dose in a specialist centre after genetic confirmation. Nijmegen breakage syndrome, ligase IV and Artemis deficiency behave similarly."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ataxia plus telangiectasia plus infections: do not irradiate before you test."
+            }
+          ],
+          [
+            {
+              "text": "ATM lost means the whole break response is lost."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Both immunity and radiosensitivity are affected."
+            }
+          ],
+          "B": [
+            {
+              "text": "No substitute for a missing kinase."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Fraction size does not rescue an absent pathway."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "toxicity",
+        "paediatric"
+      ],
+      "teaches": [
+        "b-mol1-syndromes"
+      ],
+      "concepts": [
+        "ro-ataxia-telangiectasia"
+      ]
+    },
+    {
+      "id": "q-mol1-parp",
+      "stem": [
+        {
+          "text": "A woman with a germline BRCA1 mutation and a 1.5 cm node-negative breast cancer wants breast conservation. She asks whether radiotherapy is dangerous for her because her cells cannot repair DNA properly, and whether she should take olaparib during radiation. What do you tell her?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiotherapy is contraindicated; mastectomy is the only safe option"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiotherapy is safe in terms of normal tissue reaction; a PARP inhibitor during radiation is investigational and not given outside a trial"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radiotherapy is safe and olaparib should be added during radiation to exploit synthetic lethality"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radiotherapy is safe only if the dose is reduced by about 20%"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Homologous recombination deficiency sounds like radiosensitivity, but clinical series of carriers treated with breast radiotherapy do not show unacceptable toxicity; the argument for mastectomy is new-primary risk, not acute reaction."
+            }
+          ],
+          "C": [
+            {
+              "text": "The synthetic lethal logic is attractive, and PARP inhibitors do radiosensitise in the laboratory, but concurrent use with radiotherapy has produced dose-limiting acute reactions in some schedules and late grade 3 toxicity in one chest wall study, and no randomised benefit. Adjuvant olaparib (OlympiA) is given after radiotherapy, not during it, and her small node-negative tumour would not qualify."
+            }
+          ],
+          "D": [
+            {
+              "text": "No guideline supports a reduced dose for carriers, and under-dosing the breast would cost local control."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "BRCA carriers tolerate breast radiotherapy",
+            "bold": true
+          },
+          {
+            "text": ": the issue in the conservation discussion is the higher risk of a new primary in the treated and opposite breast, which is why many carriers choose bilateral mastectomy. "
+          },
+          {
+            "text": "PARP inhibitors with radical radiotherapy remain investigational",
+            "bold": true
+          },
+          {
+            "text": "; their established indications sit with systemic therapy, and in OlympiA adjuvant olaparib began after radiotherapy was complete."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HR deficiency is not clinical radiosensitivity."
+            }
+          ],
+          [
+            {
+              "text": "PARP plus radical radiotherapy: trial only."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not contraindicated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not concurrently; no randomised benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "No basis for dose reduction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "NCCN Guidelines: Breast Cancer (current version)"
+          },
+          {
+            "source": "NCCN Guidelines: Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic and Prostate (current version)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "treatment",
+        "genetics"
+      ],
+      "teaches": [
+        "b-mol1-brca",
+        "b-mol1-parp"
+      ],
+      "concepts": [
+        "ro-parp-inhibitors"
+      ]
+    },
+    {
+      "id": "q-mol1-ddr-drug",
+      "stem": [
+        {
+          "text": "A phase I trial combines an ATR inhibitor with thoracic radiotherapy. Which tumour feature gives the strongest biological rationale for selecting patients?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "High expression of Ku80"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Loss of ATM function or high replication stress"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Wild-type p53 with intact G1 arrest"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Low proliferative index"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Ku80 is the sensor for end joining, so high expression would argue for a DNA-PK inhibitor rather than an ATR inhibitor."
+            }
+          ],
+          "C": [
+            {
+              "text": "An intact G1 checkpoint makes the cell less dependent on the S and G2 checkpoints, which is the opposite of what makes ATR inhibition lethal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Replication stress responses are exploited in rapidly cycling cells; slowly dividing tumours have less to lose."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ATR answers "
+          },
+          {
+            "text": "replication stress and single-stranded DNA",
+            "bold": true
+          },
+          {
+            "text": ". A tumour that has already lost "
+          },
+          {
+            "text": "ATM",
+            "bold": true
+          },
+          {
+            "text": ", or that carries high replication stress from oncogene activation, leans heavily on ATR and CHK1 to survive, so blocking that arm during radiotherapy is selectively lethal. p53-deficient tumours that depend on the G2 checkpoint are the matching rationale for WEE1 inhibition."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ATM lost means ATR needed."
+            }
+          ],
+          [
+            {
+              "text": "No G1 checkpoint means the S and G2 checkpoints are the drug target."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Points to DNA-PK inhibition."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Less dependent on ATR."
+            }
+          ],
+          "D": [
+            {
+              "text": "Less replication stress to exploit."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radiobiology",
+        "targeted-therapy"
+      ],
+      "teaches": [
+        "b-mol1-inhibitors",
+        "b-mol1-kinases"
+      ]
+    },
+    {
+      "id": "q-mol1-oer-mech",
+      "stem": [
+        {
+          "text": "Which statement best describes the molecular basis of the oxygen effect?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Oxygen increases the number of ionisations produced by the beam"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Oxygen reacts with DNA radicals to form stable peroxides, fixing the damage, while thiols can restore the original molecule"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Oxygen inhibits non-homologous end joining"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oxygen increases direct action at the expense of indirect action"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The number of ionisations depends on the dose and the radiation quality, not on the oxygen tension of the tissue."
+            }
+          ],
+          "C": [
+            {
+              "text": "There is no evidence that oxygen blocks end joining; the oxygen effect is set in the chemical phase, microseconds before any repair protein arrives."
+            }
+          ],
+          "D": [
+            {
+              "text": "The direct and indirect shares are properties of the radiation quality, not of oxygenation."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the chemical phase a DNA radical can either react with "
+          },
+          {
+            "text": "oxygen",
+            "bold": true
+          },
+          {
+            "text": " to give a stable peroxide, which makes the lesion permanent ("
+          },
+          {
+            "text": "oxygen fixation",
+            "bold": true
+          },
+          {
+            "text": "), or be repaired chemically by a "
+          },
+          {
+            "text": "reduced thiol",
+            "bold": true
+          },
+          {
+            "text": " such as glutathione. The competition explains why hypoxic cells need about two and a half to three times the dose for the same kill with photons."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Oxygen fixes, thiols restore."
+            }
+          ],
+          [
+            {
+              "text": "The oxygen effect is chemistry, not enzymology."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Ionisation count is set by dose and quality."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a repair effect."
+            }
+          ],
+          "D": [
+            {
+              "text": "Depends on radiation quality."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez, Brady, Halperin and Wazer, 8th edition, chapter 2"
+          },
+          {
+            "source": "Hall EJ, Giaccia AJ. Radiobiology for the Radiologist, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "hypoxia"
+      ],
+      "teaches": [
+        "b-mol1-fixation"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mol1-indirect",
+      "front": [
+        {
+          "text": "What share of photon DNA damage is indirect, and which radical does most of it?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 60 to 70%, mostly by the hydroxyl (OH) radical."
+        }
+      ],
+      "sourceBlockId": "b-mol1-direct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-fixation",
+      "front": [
+        {
+          "text": "Oxygen fixation hypothesis in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oxygen reacts with a DNA radical to make the damage permanent; a thiol can instead restore the molecule."
+        }
+      ],
+      "sourceBlockId": "b-mol1-fixation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-target",
+      "front": [
+        {
+          "text": "Evidence that nuclear DNA is the critical target?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Alpha particles aimed at the cytoplasm sterilise only at enormous doses; about a thousandth of that dose to the nucleus is enough. Short-range isotopes kill when built into DNA, not when held in the membrane."
+        }
+      ],
+      "sourceBlockId": "b-mol1-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-yield",
+      "front": [
+        {
+          "text": "Lesions per cell per gray of low-LET radiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1,000 single-strand breaks, 40 double-strand breaks, 1,500 to 2,500 damaged bases, 100 to 200 clustered sites."
+        }
+      ],
+      "sourceBlockId": "b-mol1-yield",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-cluster",
+      "front": [
+        {
+          "text": "Why are clustered damage sites important?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Two or more lesions within a few base pairs, hard to repair; the signature of ionising radiation and the reason high LET is more effective."
+        }
+      ],
+      "sourceBlockId": "b-mol1-let",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-ddr3",
+      "front": [
+        {
+          "text": "The three apex kinases of the DNA damage response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ATM (double-strand breaks via MRN), ATR (single-stranded DNA and replication stress), DNA-PKcs (ends bound by Ku)."
+        }
+      ],
+      "sourceBlockId": "b-mol1-kinases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-mrn",
+      "front": [
+        {
+          "text": "Which complex senses the break and activates ATM?"
+        }
+      ],
+      "back": [
+        {
+          "text": "MRE11-RAD50-NBS1 (MRN)."
+        }
+      ],
+      "sourceBlockId": "b-mol1-mrn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-h2ax",
+      "front": [
+        {
+          "text": "What is gamma-H2AX and what is it used for?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Histone H2AX phosphorylated at serine 139 around a break; one focus is about one break, so it is the laboratory assay for induction and repair; residual foci at 24 hours track unrepaired damage."
+        }
+      ],
+      "sourceBlockId": "b-mol1-mrn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-p53",
+      "front": [
+        {
+          "text": "How does ATM stabilise p53 after irradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It phosphorylates p53 directly and activates CHK2, so p53 escapes MDM2-driven degradation and accumulates, switching on p21, MDM2 and GADD45A."
+        }
+      ],
+      "sourceBlockId": "b-mol1-atm-p53",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-choice",
+      "front": [
+        {
+          "text": "What decides whether a break goes to NHEJ or HR?"
+        }
+      ],
+      "back": [
+        {
+          "text": "End resection: 53BP1 protects blunt ends for NHEJ, BRCA1 with MRN-CtIP promotes resection for HR; CDK activity in S and G2 permits it."
+        }
+      ],
+      "sourceBlockId": "b-mol1-choice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-ber",
+      "front": [
+        {
+          "text": "Which enzymes recognise single-strand breaks in base excision repair?"
+        }
+      ],
+      "back": [
+        {
+          "text": "PARP1 and PARP2."
+        }
+      ],
+      "sourceBlockId": "b-mol1-ber",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-nhej-steps",
+      "front": [
+        {
+          "text": "The four steps of NHEJ?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ku70/Ku80 binds the ends, DNA-PKcs synapses and autophosphorylates, Artemis trims, ligase IV with XRCC4 and XLF ligates. It handles about 80% of breaks outside S phase."
+        }
+      ],
+      "sourceBlockId": "b-mol1-nhej",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-hr-steps",
+      "front": [
+        {
+          "text": "The key steps of homologous recombination?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Resection to a 3-prime single-stranded tail, RAD51 loading with BRCA2, invasion of the sister chromatid, polymerase extension, Holliday junction resolution and ligation."
+        }
+      ],
+      "sourceBlockId": "b-mol1-hr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-hr-when",
+      "front": [
+        {
+          "text": "When is homologous recombination available?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Late S and G2 only, because it needs a sister chromatid as template."
+        }
+      ],
+      "sourceBlockId": "b-mol1-hr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-altej",
+      "front": [
+        {
+          "text": "Which proteins drive alternative (microhomology-mediated) end joining?"
+        }
+      ],
+      "back": [
+        {
+          "text": "PARP1 and DNA polymerase theta (POLQ); single-strand annealing needs RAD52. Both leave deletions and translocations."
+        }
+      ],
+      "sourceBlockId": "b-mol1-altej",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-at",
+      "front": [
+        {
+          "text": "Which inherited syndromes make conventional radiotherapy unsafe?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ataxia telangiectasia (biallelic ATM), Nijmegen breakage syndrome, ligase IV and Artemis deficiency; Fanconi anaemia tolerates it poorly. ATM heterozygosity is not a contraindication."
+        }
+      ],
+      "sourceBlockId": "b-mol1-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-brca",
+      "front": [
+        {
+          "text": "Can a BRCA carrier have breast conserving radiotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Yes; normal tissue tolerance is acceptable. The concern is new primaries in the treated and opposite breast."
+        }
+      ],
+      "sourceBlockId": "b-mol1-brca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-parp-rt",
+      "front": [
+        {
+          "text": "Where do PARP inhibitors stand with radical radiotherapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Investigational: acute reactions limited dosing in some head and neck and lung schedules, late grade 3 toxicity in one chest wall study (veliparib, TBCRC 024), no randomised benefit. Not given concurrently outside a trial; adjuvant olaparib follows radiotherapy."
+        }
+      ],
+      "sourceBlockId": "b-mol1-parp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-ddr-drugs",
+      "front": [
+        {
+          "text": "Which DDR drugs are in trials with radiation, and what do they block?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DNA-PK inhibitors (NHEJ), ATR and ATM inhibitors (replication stress and break signalling), WEE1 inhibitors (the G2 checkpoint)."
+        }
+      ],
+      "sourceBlockId": "b-mol1-inhibitors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mol1-predict",
+      "front": [
+        {
+          "text": "Is there a validated assay to predict an individual normal tissue reaction?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Residual gamma-H2AX foci, the lymphocyte apoptosis assay and expression signatures separate risk groups but cannot set one patient's dose; radiogenomics has found associations only."
+        }
+      ],
+      "sourceBlockId": "b-mol1-predict",
+      "kind": "manual"
+    }
+  ]
+}

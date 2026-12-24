@@ -51,6 +51,48 @@
     "q-tbd-naat",
     "q-tbd-igra"
   ],
+  "concepts": [
+    {
+      "slug": "igra",
+      "name": "IGRA",
+      "definition": [
+        {
+          "text": "Blood test for TB infection: interferon-gamma from T cells stimulated with ESAT-6 and CFP-10. Not affected by BCG or most NTM; can be indeterminate in lymphopenia."
+        }
+      ],
+      "block": "b-tbd-tests-table"
+    },
+    {
+      "slug": "tuberculin-skin-test",
+      "name": "Tuberculin skin test (Mantoux)",
+      "definition": [
+        {
+          "text": "Skin test for TB infection. Falsely negative in advanced HIV, undernutrition, miliary TB, TB meningitis, immunosuppression and sarcoidosis: a negative test never excludes active TB."
+        }
+      ],
+      "block": "b-tbd-tst-trap"
+    },
+    {
+      "slug": "line-probe-assay",
+      "name": "Line probe assay",
+      "definition": [
+        {
+          "text": "TB drug-resistance test. First-line looks for isoniazid resistance if rifampicin works; first- and second-line are both run if it does not. The fluoroquinolone result decides the regimen."
+        }
+      ],
+      "block": "b-tbd-udst"
+    },
+    {
+      "slug": "urine-lf-lam",
+      "name": "Urine LF-LAM",
+      "definition": [
+        {
+          "text": "Bedside urine strip for TB antigen, giving a result in about 25 minutes; useful only in people with HIV, more so at low CD4 counts. A positive test is enough to start treatment; still send NAAT."
+        }
+      ],
+      "block": "b-tbd-lam"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -128,7 +170,14 @@
           "bold": true
         },
         {
-          "text": ", so it misses roughly half of culture-positive pulmonary TB, and more in HIV, children and extrapulmonary disease. LED fluorescence microscopy reads faster and is about 10% more sensitive than Ziehl-Neelsen. A smear cannot tell M. tuberculosis from non-tuberculous mycobacteria (NTM), live bacilli from dead ones, or susceptible from resistant. What it does show is infectiousness: smear-positive patients transmit most."
+          "text": ", so it misses roughly half of culture-positive pulmonary TB, and more in HIV, children and extrapulmonary disease. LED fluorescence microscopy reads faster and is about 10% more sensitive than Ziehl-Neelsen. A smear cannot tell M. tuberculosis from "
+        },
+        {
+          "text": "non-tuberculous mycobacteria",
+          "concept": "nontuberculous-mycobacteria"
+        },
+        {
+          "text": " (NTM), live bacilli from dead ones, or susceptible from resistant. What it does show is infectiousness: smear-positive patients transmit most."
         }
       ]
     },
@@ -293,7 +342,14 @@
           "bold": true
         },
         {
-          "text": " is faster, usually positive in 10 to 14 days, and is reported negative only after 42 days. A rapid MPT64 antigen test on the growth separates M. tuberculosis complex from NTM. Culture is needed when NAAT is negative but suspicion stays high, for phenotypic DST, and to monitor drug-resistant TB on treatment."
+          "text": " is faster, usually positive in 10 to 14 days, and is reported negative only after 42 days. A rapid MPT64 antigen test on the growth separates M. tuberculosis complex from NTM. Culture is needed when NAAT is negative but suspicion stays high, for phenotypic DST, and to monitor "
+        },
+        {
+          "text": "drug-resistant TB",
+          "concept": "drug-resistant-tb"
+        },
+        {
+          "text": " on treatment."
         }
       ]
     },
@@ -560,7 +616,12 @@
         {
           "id": "r-pleural",
           "cells": [
-            "TB pleurisy",
+            [
+              {
+                "text": "TB pleurisy",
+                "concept": "tuberculous-pleurisy"
+              }
+            ],
             "A unilateral effusion, often with a normal lung behind it",
             "Young adults"
           ]
@@ -652,7 +713,18 @@
           "cells": [
             "Abdominal",
             "Ascitic fluid; CT; laparoscopic peritoneal biopsy",
-            "Lymphocytic exudate with a serum-ascites albumin gradient below 1.1 g/dL and a high ADA; thickened ileocaecal region and necrotic nodes on CT"
+            [
+              {
+                "text": "Lymphocytic exudate with a "
+              },
+              {
+                "text": "serum-ascites albumin gradient",
+                "concept": "saag"
+              },
+              {
+                "text": " below 1.1 g/dL and a high ADA; thickened ileocaecal region and necrotic nodes on CT"
+              }
+            ]
           ]
         },
         {
@@ -668,7 +740,18 @@
           "cells": [
             "Spine and bone",
             "CT-guided biopsy",
-            "Paradiscal destruction with a paraspinal or psoas abscess on MRI; histology, NAAT and culture on the biopsy"
+            [
+              {
+                "text": "Paradiscal destruction with a paraspinal or "
+              },
+              {
+                "text": "psoas abscess",
+                "concept": "psoas-abscess"
+              },
+              {
+                "text": " on MRI; histology, NAAT and culture on the biopsy"
+              }
+            ]
           ]
         },
         {
@@ -790,7 +873,14 @@
           "bold": true
         },
         {
-          "text": ": in India a large share of adults would test positive. Test for infection where treatment of it is planned: household contacts, people living with HIV, before anti-TNF therapy, dialysis or a transplant, and in silicosis. "
+          "text": ": in India a large share of adults would test positive. Test for infection where treatment of it is planned: household contacts, people living with HIV, before anti-TNF therapy, dialysis or a transplant, and in "
+        },
+        {
+          "text": "silicosis",
+          "concept": "silicosis"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Active TB is excluded first",
@@ -834,7 +924,15 @@
         {
           "id": "r-bcg",
           "cells": [
-            "BCG and NTM",
+            [
+              {
+                "text": "BCG",
+                "concept": "bcg"
+              },
+              {
+                "text": " and NTM"
+              }
+            ],
             "**BCG and many NTM give false positives**",
             "Not affected by BCG or most NTM (M. kansasii, M. marinum and M. szulgai excepted)",
             "Not affected by BCG"
@@ -935,7 +1033,14 @@
           "bold": true
         },
         {
-          "text": ": advanced HIV, severe undernutrition, miliary TB and TB meningitis, steroids and other immunosuppression, recent live vaccines such as measles, sarcoidosis, the very young and the old, and the first 2 to 8 weeks after infection. Poor technique (a subcutaneous injection, redness read as induration) adds errors both ways. A negative TST never excludes active TB."
+          "text": ": advanced HIV, severe undernutrition, "
+        },
+        {
+          "text": "miliary TB",
+          "concept": "miliary-tb"
+        },
+        {
+          "text": " and TB meningitis, steroids and other immunosuppression, recent live vaccines such as measles, sarcoidosis, the very young and the old, and the first 2 to 8 weeks after infection. Poor technique (a subcutaneous injection, redness read as induration) adds errors both ways. A negative TST never excludes active TB."
         }
       ]
     },
@@ -1325,6 +1430,9 @@
       "teaches": [
         "b-tbd-udst",
         "b-tbd-algorithm"
+      ],
+      "concepts": [
+        "line-probe-assay"
       ]
     },
     {
@@ -1490,6 +1598,9 @@
       ],
       "teaches": [
         "b-tbd-lam"
+      ],
+      "concepts": [
+        "urine-lf-lam"
       ]
     },
     {
@@ -1604,6 +1715,9 @@
       ],
       "teaches": [
         "b-tbd-tests-table"
+      ],
+      "concepts": [
+        "igra"
       ]
     },
     {
@@ -1661,6 +1775,9 @@
       ],
       "teaches": [
         "b-tbd-tst-trap"
+      ],
+      "concepts": [
+        "tuberculin-skin-test"
       ]
     }
   ],

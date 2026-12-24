@@ -4,7 +4,7 @@ import { parseBody } from '../../../platform/contract';
 import { AdminGuard } from '../../identity';
 import { NoteReportsService } from '../service/note-reports.service';
 
-/** Errors doctors reported in notes (R1-270), for reviewers. Admin only; the ops connector's `list_note_reports`. No doctor is named. */
+/** Errors doctors reported in notes (R1-271), for reviewers. Admin only; the ops connector's `list_note_reports`. No doctor is named. */
 @Controller()
 @UseGuards(AdminGuard)
 export class AdminNoteReportsController {

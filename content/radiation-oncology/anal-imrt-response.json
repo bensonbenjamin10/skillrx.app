@@ -1,0 +1,2668 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "anal-imrt-response",
+    "title": "Anal cancer: dose, IMRT target volumes, response at 26 weeks and toxicity",
+    "book": "perez-brady-8e",
+    "chapter": 68,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "RTOG 0529",
+      "Dose-painted IMRT anal cancer",
+      "Anal cancer contouring",
+      "Anal cancer target volumes",
+      "PLATO trial",
+      "ACT4 reduced-dose chemoradiation",
+      "Anal cancer response assessment",
+      "Salvage abdominoperineal resection",
+      "Anal cancer radiation toxicity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4448,
+      "to": 4497
+    },
+    "guidelines": [
+      "NCCN Guidelines: Anal Carcinoma (current version)",
+      "ESMO anal cancer clinical practice guideline (Rao, Ann Oncol 2021)",
+      "RTOG anorectal contouring atlas (Myerson, IJROBP 2009)",
+      "AGITG contouring atlas for anal cancer IMRT (Ng, IJROBP 2012)",
+      "RTOG 0529 protocol normal-tissue limits",
+      "CTCAE version 5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-anal-26wk",
+    "q-anal-eni"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-rtog-0529",
+      "name": "RTOG 0529",
+      "definition": [
+        {
+          "text": "Phase II study of dose-painted IMRT with 5-FU and mitomycin for anal cancer. Grade 3 or worse skin toxicity fell from 49% to 23% and GI toxicity from 36% to 21%; 81% of plans were re-planned."
+        }
+      ],
+      "block": "b-anal-0529"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-anal-dose",
+      "level": 1,
+      "text": "Dose and fractionation: from split course to PLATO",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-anal-dose-history",
+      "content": [
+        {
+          "text": "The early trials gave about "
+        },
+        {
+          "text": "45 Gy, stopped for 6 weeks",
+          "bold": true
+        },
+        {
+          "text": " to see the response, and then boosted. That gap was a mistake for a tumour whose "
+        },
+        {
+          "text": "potential doubling time",
+          "concept": "ro-potential-doubling-time"
+        },
+        {
+          "text": " has been estimated at about "
+        },
+        {
+          "text": "4 days",
+          "bold": true
+        },
+        {
+          "text": ". In two RTOG trials a longer overall treatment time went with more local failure (ACT I did not show the link, but it was retrospective either way). Modern practice gives the whole course "
+        },
+        {
+          "text": "without a planned break",
+          "bold": true
+        },
+        {
+          "text": " and keeps unplanned breaks short, as "
+        },
+        {
+          "text": "ACT II",
+          "concept": "ro-act-ii-trial"
+        },
+        {
+          "text": " and RTOG 0529 did."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-dose-response",
+      "content": [
+        {
+          "text": "Dose matters most for big tumours. In RTOG 87-04, about 45 Gy with 5-FU and mitomycin controlled most tumours under 5 cm (4-year local control about 84%). Where most tumours were T3 to T4 (EORTC 22861, ACT I), about a third failed locally despite a boost. Yet escalation has not paid off: "
+        },
+        {
+          "text": "ACCORD 03",
+          "bold": true
+        },
+        {
+          "text": " raised the boost from 15 to about 20 Gy without a significant gain in colostomy-free survival (about 78% vs 74% at 5 years). So dose is now "
+        },
+        {
+          "text": "adapted to risk",
+          "bold": true
+        },
+        {
+          "text": ": less for small node-negative tumours, more only inside trials."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-dose-table",
+      "caption": "Dose-painted IMRT prescriptions (RTOG 0529, the basis of NCCN practice)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Primary tumour PTV",
+        "Involved nodes",
+        "Elective nodes"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-dose-table-1",
+          "cells": [
+            [
+              {
+                "text": "T2 N0"
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy in 28 fractions (1.8 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "42 Gy in 28 fractions (1.5 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-dose-table-2",
+          "cells": [
+            [
+              {
+                "text": "T3 to T4 N0, or any N+"
+              }
+            ],
+            [
+              {
+                "text": "54 Gy in 30 fractions (1.8 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy in 30 if 3 cm or less; 54 Gy in 30 if over 3 cm"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy in 30 fractions (1.5 Gy)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-dose-table-3",
+          "cells": [
+            [
+              {
+                "text": "T1 N0 (NCCN, outside 0529)"
+              }
+            ],
+            [
+              {
+                "text": "Usually treated like T2 N0 (50.4 Gy); 41.4 Gy in 23 was tested in PLATO ACT4 but is not yet in NCCN or RCR guidance"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "As for T2 N0"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-uk-dose",
+      "content": [
+        {
+          "text": "UK practice (Royal College of Radiologists dose-fractionation and IMRT guidance, 2024) prescribes everything in "
+        },
+        {
+          "text": "28 fractions",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "50.4 Gy",
+          "bold": true
+        },
+        {
+          "text": " to T1 to T2 N0 primaries, "
+        },
+        {
+          "text": "53.2 Gy",
+          "bold": true
+        },
+        {
+          "text": " to T3 to T4 or node-positive primaries, 50.4 Gy to involved nodes under 3 cm and 53.2 Gy to bigger ones, and "
+        },
+        {
+          "text": "40 Gy",
+          "bold": true
+        },
+        {
+          "text": " to elective nodes. Both systems give about 1.8 to 1.9 Gy a day to gross disease and keep elective nodes near 1.4 to 1.5 Gy, which spares bowel and marrow. The book quotes the US prescriptions; either is acceptable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-plato",
+      "content": [
+        {
+          "text": "The UK "
+        },
+        {
+          "text": "PLATO",
+          "bold": true
+        },
+        {
+          "text": " platform has three parts. "
+        },
+        {
+          "text": "ACT3",
+          "bold": true
+        },
+        {
+          "text": " looked at small anal margin tumours after local excision (observation if the margin was clear, lower-dose chemoradiation if it was 1 mm or less). "
+        },
+        {
+          "text": "ACT4",
+          "bold": true
+        },
+        {
+          "text": " (Gilbert, Lancet Oncol 2025) randomised "
+        },
+        {
+          "text": "160",
+          "bold": true
+        },
+        {
+          "text": " patients with "
+        },
+        {
+          "text": "T1 to T2 N0 tumours of 4 cm or less",
+          "bold": true
+        },
+        {
+          "text": ", 2:1, to "
+        },
+        {
+          "text": "41.4 Gy in 23 fractions",
+          "bold": true
+        },
+        {
+          "text": " or 50.4 Gy in 28, both with mitomycin and capecitabine. At 6 months the complete response rate was "
+        },
+        {
+          "text": "92% vs 87%",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "less grade 3 or worse acute toxicity (35% vs 46%)",
+          "bold": true
+        },
+        {
+          "text": " and better sexual function; 3-year locoregional failure, the primary end point, is still awaited. "
+        },
+        {
+          "text": "ACT5",
+          "bold": true
+        },
+        {
+          "text": " randomised "
+        },
+        {
+          "text": "459",
+          "bold": true
+        },
+        {
+          "text": " patients with T3 to T4 or node-positive tumours to 53.2, 58.8 or 61.6 Gy in 28 fractions: at 6 months higher dose gave "
+        },
+        {
+          "text": "no better response",
+          "bold": true
+        },
+        {
+          "text": " (about 73%, 70% and 64%) (Hawkins, ASCO GI 2026, abstract). The US "
+        },
+        {
+          "text": "DECREASE",
+          "bold": true
+        },
+        {
+          "text": " trial (ECOG-ACRIN EA2182) is testing a further cut for small tumours. The Perez 8e text calls ACT4 and ACT5 ongoing; these results are newer."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anal-dose-pearl",
+      "content": [
+        {
+          "text": "De-escalate the small, do not escalate the big.",
+          "bold": true
+        },
+        {
+          "text": " For T1 to T2 N0 tumours up to 4 cm, 41.4 Gy gave the same early response with less toxicity; for bulky tumours, more than about 54 Gy has not improved control in any trial so far."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anal-gap-trap",
+      "title": "Where people go wrong: planned breaks for skin reactions",
+      "content": [
+        {
+          "text": "A brisk perineal reaction in week 3 to 4 tempts a planned 2-week rest. Repopulation is fast in anal cancer and longer overall time has been linked to more local failure. "
+        },
+        {
+          "text": "Treat the skin, not the schedule",
+          "bold": true
+        },
+        {
+          "text": ": barrier creams, sitz baths, analgesia, nursing support; hold treatment only for grade 4 toxicity or neutropenic sepsis, and for as few days as possible."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-plato",
+      "questionId": "q-anal-plato"
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-gap",
+      "questionId": "q-anal-gap"
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-imrt",
+      "level": 1,
+      "text": "IMRT: RTOG 0529, simulation, target volumes and organs at risk",
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-anal-0529",
+      "content": [
+        {
+          "text": "RTOG 0529",
+          "bold": true
+        },
+        {
+          "text": " (Kachnic, IJROBP 2013) was a phase II study of "
+        },
+        {
+          "text": "dose-painted IMRT",
+          "bold": true
+        },
+        {
+          "text": " with 5-FU and mitomycin in "
+        },
+        {
+          "text": "52",
+          "bold": true
+        },
+        {
+          "text": " patients with T2 to T4 disease, compared against the 3D-conformal mitomycin arm of "
+        },
+        {
+          "text": "RTOG 98-11",
+          "concept": "ro-rtog-98-11"
+        },
+        {
+          "text": ". It missed its primary aim: acute grade 2 or worse GI/GU toxicity was 77%, the same as before. But "
+        },
+        {
+          "text": "grade 3 or worse dermatological toxicity fell from 49% to 23%",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "grade 3 or worse GI toxicity from 36% to 21%",
+          "bold": true
+        },
+        {
+          "text": " and grade 2 or worse haematological toxicity from 85% to 73%, with fewer treatment breaks. Long-term results matched RTOG 98-11 (5-year locoregional failure about 16%, overall survival 76%). At pre-treatment review, "
+        },
+        {
+          "text": "81% of plans had to be re-planned",
+          "bold": true
+        },
+        {
+          "text": ", which is why the trial produced a contouring atlas. "
+        },
+        {
+          "text": "IMRT is now the standard",
+          "bold": true
+        },
+        {
+          "text": " in NCCN and ESMO guidance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-0529-book-note",
+      "content": [
+        {
+          "text": "A note on numbers: the Perez 8e text gives some RTOG 0529 toxicity figures in a way that mixes end points. The figures above are from the primary publication (Kachnic 2013); check the trial paper rather than a summary when you quote them."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anal-sim",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Position",
+              "bold": true
+            },
+            {
+              "text": ": supine frog-leg (more reproducible) or prone on a "
+            },
+            {
+              "text": "belly board",
+              "concept": "ro-belly-board"
+            },
+            {
+              "text": " (pushes bowel away, helps with a large pannus); both were allowed in RTOG 0529."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Marker",
+              "bold": true
+            },
+            {
+              "text": " on the anal verge and any perianal extent; radio-opaque wire on palpable inguinal nodes."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "IV contrast",
+              "bold": true
+            },
+            {
+              "text": " to see the vessels that guide nodal contours, unless a recent contrast CT can be fused. Oral contrast adds little."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Fuse MRI and PET-CT",
+              "bold": true
+            },
+            {
+              "text": "; pelvic tilt differs between scans, so fuse separately for the primary and for the groins if needed."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Displace the male genitalia away from the field; some centres use a "
+            },
+            {
+              "text": "vaginal dilator or obturator",
+              "bold": true
+            },
+            {
+              "text": " in women to separate the vulva and vaginal wall."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Bolus",
+              "bold": true
+            },
+            {
+              "text": " only for gross perianal disease or a superficial or fungating inguinal node; the natal cleft gives some self-bolus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-volumes",
+      "caption": "Target volumes for anal canal cancer (RTOG anorectal atlas, Myerson 2009; AGITG atlas, Ng 2012; our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "What it contains"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-volumes-1",
+          "cells": [
+            [
+              {
+                "text": "GTV"
+              }
+            ],
+            [
+              {
+                "text": "Primary tumour and involved nodes on examination, MRI and PET"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-2",
+          "cells": [
+            [
+              {
+                "text": "CTV primary"
+              }
+            ],
+            [
+              {
+                "text": "GTV plus about 2 cm, the "
+              },
+              {
+                "text": "whole anal canal",
+                "bold": true
+              },
+              {
+                "text": ", and the perianal skin around a low tumour (RTOG 0529 used 2.5 cm of perianal skin; the atlas at least 2 cm); trim off bone and uninvolved muscle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-3",
+          "cells": [
+            [
+              {
+                "text": "CTV involved node"
+              }
+            ],
+            [
+              {
+                "text": "Node plus 1 to 2 cm, trimmed to anatomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-4",
+          "cells": [
+            [
+              {
+                "text": "Elective CTV: mesorectum"
+              }
+            ],
+            [
+              {
+                "text": "Perirectal fat from the anorectal junction to the rectosigmoid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-5",
+          "cells": [
+            [
+              {
+                "text": "Elective CTV: presacral"
+              }
+            ],
+            [
+              {
+                "text": "About 1 cm in front of the sacrum, from the promontory to the coccyx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-6",
+          "cells": [
+            [
+              {
+                "text": "Elective CTV: pelvic nodes"
+              }
+            ],
+            [
+              {
+                "text": "Internal and external iliac and obturator nodes with about 7 mm around the vessels, from the "
+              },
+              {
+                "text": "common iliac bifurcation",
+                "bold": true
+              },
+              {
+                "text": " down"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-7",
+          "cells": [
+            [
+              {
+                "text": "Elective CTV: inguinal"
+              }
+            ],
+            [
+              {
+                "text": "Inguinal-femoral nodes with at least 7 mm around the vessels, bounded by iliopsoas, pectineus and adductor longus behind and sartorius laterally; lower edge about 2 cm below the saphenofemoral junction (atlases differ)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-8",
+          "cells": [
+            [
+              {
+                "text": "Ischioanal fossa"
+              }
+            ],
+            [
+              {
+                "text": "Covered routinely in the AGITG atlas; RTOG covers it when it is invaded"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-volumes-9",
+          "cells": [
+            [
+              {
+                "text": "PTV"
+              }
+            ],
+            [
+              {
+                "text": "5 to 7 mm with daily image guidance; about 1 cm without it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-eni",
+      "content": [
+        {
+          "text": "Why treat "
+        },
+        {
+          "text": "inguinal nodes in a node-negative T1 to T2 tumour",
+          "bold": true
+        },
+        {
+          "text": "? In a French multicentre series of 181 node-negative patients (Ortholan 2012), inguinal recurrence was "
+        },
+        {
+          "text": "16% without groin irradiation vs 2% with it",
+          "bold": true
+        },
+        {
+          "text": " (12% for T1 to T2 without), and in TROG 99.02 untreated groins failed in about 12%, often as isolated relapse. So nearly every anal canal cancer gets elective inguinal and pelvic nodal radiation; the exception is a small anal margin cancer treated by excision."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-oar",
+      "caption": "Organ-at-risk limits used with anal IMRT (RTOG 0529 protocol, Kachnic 2013 table 1; small-bowel analysis Olsen 2017)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-oar-1",
+          "cells": [
+            [
+              {
+                "text": "Small bowel"
+              }
+            ],
+            [
+              {
+                "text": "V30 under 200 cm³, V35 under 150 cm³, V45 under 20 cm³ (protocol; large bowel the same); secondary analysis: V25 under 186, V30 under 155, V35 under 41, V40 under 30 cm³ cut grade 2+ acute GI toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-oar-2",
+          "cells": [
+            [
+              {
+                "text": "Bladder"
+              }
+            ],
+            [
+              {
+                "text": "V35 50% or less, V40 35% or less, V50 5% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-oar-3",
+          "cells": [
+            [
+              {
+                "text": "Femoral heads"
+              }
+            ],
+            [
+              {
+                "text": "V30 50% or less, V40 35% or less, V44 5% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-oar-6",
+          "cells": [
+            [
+              {
+                "text": "Iliac crests"
+              }
+            ],
+            [
+              {
+                "text": "V30 50% or less, V40 35% or less, V50 5% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-oar-4",
+          "cells": [
+            [
+              {
+                "text": "External genitalia"
+              }
+            ],
+            [
+              {
+                "text": "V20 50% or less, V30 35% or less, V40 5% or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-oar-5",
+          "cells": [
+            [
+              {
+                "text": "Pelvic bone marrow"
+              }
+            ],
+            [
+              {
+                "text": "No agreed number; keep low-dose bath (V10, V20) as low as the plan allows, since marrow dose tracks with neutropenia on mitomycin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-eni",
+      "questionId": "q-anal-eni"
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-0529",
+      "questionId": "q-anal-0529"
+    },
+    {
+      "type": "image",
+      "id": "b-anal-adaptive-plan",
+      "kind": "scan",
+      "asset": {
+        "sha256": "76eadf5f2935e215f9058401385d824c9ab4281e6e4dfb7b837522d8c967e6f0",
+        "width": 798,
+        "height": 328
+      },
+      "alt": "Four CT slices in two rows with colour dose wash. Top row: scheduled and adapted plans with the high-dose colour band and nearby bowel loops outlined; panels on the right list bowel dose goals in red on the scheduled plan and green on the adapted plan. Bottom row: the same comparison for an enlarged inguinal node outlined in red, with fuller colour coverage of the node on the adapted plan and coverage percentages listed beside it.",
+      "caption": "Anal cancer IMRT, scheduled plan versus a plan adapted to the anatomy of the day. Top row: on the scheduled plan bowel moved into high dose and broke its limits; the adapted plan meets them. Bottom row: an involved inguinal node prescribed 54 Gy is better covered after adaptation. Bowel and groin nodes are the two structures that most often decide an anal plan.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Scheduled versus adapted anal cancer IMRT plans: bowel dose and inguinal node coverage (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12346617/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Cancers (Basel) 2025;17(15):2478, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-anal-other-tech",
+      "content": [
+        {
+          "text": "Brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " boosts (interstitial LDR, PDR or HDR, 2 to 8 weeks after external beam) are still used in parts of Europe, but have little place now that IMRT can paint the dose, and implants of the perianal skin can cause necrosis. "
+        },
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " are being tested (Swedish randomised phase II) to reduce marrow dose; a 25-patient pencil-beam pilot did not show less GI toxicity than RTOG 0529. Small anal margin tumours treated by radiation alone can use a "
+        },
+        {
+          "text": "direct perineal electron or photon field",
+          "bold": true
+        },
+        {
+          "text": " to 60 to 66 Gy."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-response",
+      "level": 1,
+      "text": "Response assessment at 26 weeks, follow-up and salvage",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-anal-act2-timing",
+      "content": [
+        {
+          "text": "Anal cancer shrinks slowly. In a post hoc analysis of "
+        },
+        {
+          "text": "ACT II",
+          "bold": true
+        },
+        {
+          "text": " (Glynne-Jones, Lancet Oncol 2017), complete clinical response rose from "
+        },
+        {
+          "text": "52% at 11 weeks",
+          "bold": true
+        },
+        {
+          "text": " to "
+        },
+        {
+          "text": "71% at 18 weeks",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "78% at 26 weeks (of all 940 randomised)",
+          "bold": true
+        },
+        {
+          "text": " after starting treatment. Of patients without complete response at 11 weeks who were assessed again, "
+        },
+        {
+          "text": "72% (151 of 209) reached it by 26 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Response at 26 weeks, not earlier, separated outcomes: 5-year overall survival about "
+        },
+        {
+          "text": "87% with complete response vs 46% without",
+          "bold": true
+        },
+        {
+          "text": ". The authors concluded that "
+        },
+        {
+          "text": "26 weeks is the time to judge response",
+          "bold": true
+        },
+        {
+          "text": ", and that earlier judgment leads to needless "
+        },
+        {
+          "text": "APR",
+          "concept": "ro-abdominoperineal-resection"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anal-26-pearl",
+      "content": [
+        {
+          "text": "A residual mass at 8 to 12 weeks is not failure.",
+          "bold": true
+        },
+        {
+          "text": " If it is shrinking, keep examining every 4 to 6 weeks up to 26 weeks. Biopsy only when the tumour "
+        },
+        {
+          "text": "grows",
+          "bold": true
+        },
+        {
+          "text": ", stops shrinking, or a new lesion appears; a random negative biopsy does not exclude persistent cancer and a biopsy of irradiated tissue heals badly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-26wk",
+      "questionId": "q-anal-26wk"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-anal-response-alg",
+      "title": "After chemoradiation for anal canal cancer (NCCN, ACT II; simplified)",
+      "nodes": [
+        {
+          "id": "n-first",
+          "text": "First check 8 to 12 weeks after treatment: DRE, anoscopy, inguinal palpation. What do you find?",
+          "branches": [
+            {
+              "label": "Complete clinical response",
+              "outcome": "Surveillance (see list below)."
+            },
+            {
+              "label": "Persistent but shrinking",
+              "to": "n-shrink"
+            },
+            {
+              "label": "Progression (growing tumour or new nodes)",
+              "to": "n-prog"
+            }
+          ]
+        },
+        {
+          "id": "n-shrink",
+          "text": "Re-examine every 4 to 6 weeks until 26 weeks. Complete response by then?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Surveillance."
+            },
+            {
+              "label": "No, or regrowth",
+              "to": "n-prog"
+            }
+          ]
+        },
+        {
+          "id": "n-prog",
+          "text": "Biopsy-proven persistent or recurrent disease: restage with MRI pelvis and PET-CT. Disease confined to pelvis or groin?",
+          "branches": [
+            {
+              "label": "Primary site",
+              "outcome": "Salvage APR (often with a flap for the perineum)."
+            },
+            {
+              "label": "Inguinal node only",
+              "outcome": "Groin dissection; radiation if the groin was not treated before."
+            },
+            {
+              "label": "Distant",
+              "outcome": "Systemic therapy (carboplatin-paclitaxel, with retifanlimab where available)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-salvage",
+      "content": [
+        {
+          "text": "Persistent or recurrent disease at the primary site needs "
+        },
+        {
+          "text": "abdominoperineal resection",
+          "bold": true
+        },
+        {
+          "text": ", often extended (posterior vaginectomy, multivisceral resection) and with a "
+        },
+        {
+          "text": "myocutaneous flap",
+          "bold": true
+        },
+        {
+          "text": " to close an irradiated perineum. "
+        },
+        {
+          "text": "R0 resection",
+          "bold": true
+        },
+        {
+          "text": " is the main predictor; 5-year survival after salvage APR is about "
+        },
+        {
+          "text": "30 to 50%",
+          "bold": true
+        },
+        {
+          "text": ", and pelvic failure after salvage is common. Isolated "
+        },
+        {
+          "text": "inguinal",
+          "bold": true
+        },
+        {
+          "text": " recurrence is treated by groin dissection, with radiation if that groin was not irradiated before. Pelvic sidewall recurrences are often unresectable."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anal-followup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Clinical examination",
+              "bold": true
+            },
+            {
+              "text": " (DRE, inguinal palpation) every 3 to 6 months for 5 years; "
+            },
+            {
+              "text": "anoscopy",
+              "bold": true
+            },
+            {
+              "text": " every 6 to 12 months for 3 years (NCCN)."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Imaging",
+              "bold": true
+            },
+            {
+              "text": ": CT chest, abdomen and pelvis (or MRI pelvis) yearly for 3 years for T3 to T4 or node-positive disease (NCCN); some add a pelvic MRI at 3 to 6 months as a baseline."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Survivorship",
+              "bold": true
+            },
+            {
+              "text": ": bowel, urinary and sexual function; "
+            },
+            {
+              "text": "vaginal dilators",
+              "concept": "ro-vaginal-stenosis"
+            },
+            {
+              "text": "; bone health; HPV-related screening of the cervix, vulva and penis; smoking cessation; in HIV, antiretroviral adherence and CD4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-salvage",
+      "questionId": "q-anal-salvage"
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-tox",
+      "level": 1,
+      "text": "Toxicity and survivorship",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-anal-acute",
+      "content": [
+        {
+          "text": "Acute effects peak in weeks 3 to 5: "
+        },
+        {
+          "text": "perineal and inguinal moist desquamation",
+          "bold": true
+        },
+        {
+          "text": ", proctitis with tenesmus and diarrhoea, dysuria, fatigue, and "
+        },
+        {
+          "text": "neutropenia and thrombocytopenia from mitomycin",
+          "bold": true
+        },
+        {
+          "text": " (worst 2 to 4 weeks after each dose). Grade 3 to 4 toxicity is common even with IMRT, and the trials report "
+        },
+        {
+          "text": "under 2% treatment deaths",
+          "bold": true
+        },
+        {
+          "text": ", mostly neutropenic sepsis: check counts weekly, act on fever at once, and keep the patient hydrated. Grade dermatitis and proctitis with "
+        },
+        {
+          "text": "CTCAE version 5",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-ctcae",
+      "caption": "CTCAE v5 radiation dermatitis grades (our wording)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-ctcae-1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Faint redness or dry peeling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ctcae-2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "Moderate to brisk redness; patchy moist peeling, mostly in skin folds; moderate swelling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ctcae-3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Moist peeling beyond the skin folds; bleeding with minor trauma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ctcae-4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Life-threatening: full-thickness skin necrosis or ulceration, spontaneous bleeding, grafting needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ctcae-5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Death"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anal-late",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Bowel",
+              "bold": true
+            },
+            {
+              "text": ": urgency, frequency, incontinence and bleeding from "
+            },
+            {
+              "text": "radiation proctopathy (telangiectasia)",
+              "bold": true
+            },
+            {
+              "text": ". Toxicity scales usually score these low, yet they decide whether a patient can work and go out. Treatment-related colostomy is uncommon (about 3% in RTOG 98-11); most colostomies are for tumour."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Sexual and reproductive",
+              "bold": true
+            },
+            {
+              "text": ": vaginal stenosis and dryness (use "
+            },
+            {
+              "text": "dilators",
+              "bold": true
+            },
+            {
+              "text": "), dyspareunia, "
+            },
+            {
+              "text": "erectile dysfunction",
+              "concept": "ro-radiation-erectile-dysfunction"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "ovarian failure and infertility",
+              "bold": true
+            },
+            {
+              "text": " (pelvic radiation at these doses sterilises; discuss sperm and oocyte storage before treatment)."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Bone",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "pelvic ",
+              "bold": true
+            },
+            {
+              "text": "insufficiency fractures",
+              "bold": true,
+              "concept": "ro-pelvic-insufficiency-fracture"
+            },
+            {
+              "text": "; in older women, 5-year pelvic fracture risk was about "
+            },
+            {
+              "text": "14% with radiation vs 7.5% without",
+              "bold": true
+            },
+            {
+              "text": " (SEER-Medicare). Spare femoral heads and check bone health."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Other",
+              "bold": true
+            },
+            {
+              "text": ": skin fibrosis and lymphoedema of the legs after groin treatment; urinary frequency; second pelvic cancers; ACT I noted more non-cancer, mainly cardiovascular, deaths in the first decade after chemoradiation, an effect not confirmed elsewhere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-anal-india-2",
+      "content": [
+        {
+          "text": "Indian centres adapt the standard to what patients can manage. A "
+        },
+        {
+          "text": "Tata Memorial",
+          "bold": true
+        },
+        {
+          "text": " analysis of "
+        },
+        {
+          "text": "226",
+          "bold": true
+        },
+        {
+          "text": " patients with stage I to III anal canal cancer, "
+        },
+        {
+          "text": "72% stage III",
+          "bold": true
+        },
+        {
+          "text": ", treated with "
+        },
+        {
+          "text": "capecitabine and a single mitomycin dose (12 mg/m²)",
+          "bold": true
+        },
+        {
+          "text": " with a median 45 Gy in 25 fractions, reported "
+        },
+        {
+          "text": "2-year recurrence-free survival 82% and overall survival 85%",
+          "bold": true
+        },
+        {
+          "text": ", grade 3 to 4 skin reactions in about a fifth and few severe cytopenias (ESMO Asia 2020, abstract 106P). Oral capecitabine avoids a 5-day infusion pump and a central line, which matters when patients travel far. Where IMRT is not available, a 3D-conformal plan with careful field matching for the groins is still curative, at the cost of more skin and bowel toxicity: plan the extra nursing care and avoid a planned break."
+        }
+      ],
+      "sources": [
+        "Capecitabine and mitomycin C chemoradiation in anal canal cancer (TMH). ESMO Asia Congress 2020, abstract 106P"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-fracture",
+      "questionId": "q-anal-fracture"
+    },
+    {
+      "type": "summary",
+      "id": "b-anal-sum2",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Give chemoradiation without a planned gap; repopulation is fast."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "RTOG 0529 dose painting: T2N0 50.4/28 with nodes 42/28; T3-4 or N+ 54/30 with nodes 45/30 and involved nodes 50.4 or 54."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "PLATO ACT4: 41.4 Gy/23 for T1-2N0 up to 4 cm, same early response, less toxicity; ACT5: escalation beyond 53.2 Gy did not help."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "IMRT halved grade 3+ skin toxicity (49% to 23%) and cut grade 3+ GI toxicity, with the same control (RTOG 0529)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "CTV covers the whole canal, perianal skin, mesorectum, presacral, internal and external iliac and inguinal nodes; elective groins cut inguinal relapse from 16% to 2%."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Judge response at 26 weeks (ACT II): 72% of non-responders at 11 weeks respond by 26."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Salvage APR gives 30 to 50% 5-year survival; R0 is the key."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Late effects: bowel function, vaginal stenosis, infertility, pelvic fractures (14% vs 7.5% in older women)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-anal-plato",
+      "stem": [
+        {
+          "text": "A 60-year-old woman has a 3 cm anal canal squamous cancer, node negative on MRI and PET-CT. Which radiation dose did the PLATO ACT4 trial test as a reduced-dose option for her?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "36 Gy in 20 fractions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "41.4 Gy in 23 fractions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "45 Gy in 25 fractions followed by a 6-week gap"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "53.2 Gy in 28 fractions"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Lower doses are being tested in the US DECREASE trial, not ACT4."
+            }
+          ],
+          "C": [
+            {
+              "text": "Split courses with gaps are historical and probably harmful."
+            }
+          ],
+          "D": [
+            {
+              "text": "53.2 Gy in 28 is the UK dose for T3 to T4 or node-positive disease (the ACT5 control arm)."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ACT4 randomised T1 to T2 N0 tumours of 4 cm or less to "
+          },
+          {
+            "text": "41.4 Gy in 23 fractions",
+            "bold": true
+          },
+          {
+            "text": " or 50.4 Gy in 28 with mitomycin and capecitabine: complete response at 6 months "
+          },
+          {
+            "text": "92% vs 87%",
+            "bold": true
+          },
+          {
+            "text": " with less grade 3+ toxicity."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ACT4 = 41.4 for small node-negative; ACT5 = escalation for big ones, no gain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "DECREASE."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Historical."
+            }
+          ],
+          "D": [
+            {
+              "text": "High-risk dose."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gilbert A et al. Lancet Oncol 2025 (PLATO ACT4)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-anal-plato"
+      ]
+    },
+    {
+      "id": "q-anal-gap",
+      "stem": [
+        {
+          "text": "In week 4 of chemoradiation, a patient has moist desquamation confined to the natal cleft and groin folds, with no fever and a normal blood count. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Planned 2-week break to let the skin heal"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue treatment with skin care, analgesia and close review"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop mitomycin and switch to radiation alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Add a bolus to even out the skin dose"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Breaks lengthen overall time, which has been linked to more local failure in anal cancer."
+            }
+          ],
+          "C": [
+            {
+              "text": "Mitomycin is given on day 1 (and sometimes day 29); it is not the cause of this expected skin reaction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bolus would raise the skin dose and worsen the reaction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Moist peeling in skin folds is "
+          },
+          {
+            "text": "grade 2",
+            "bold": true
+          },
+          {
+            "text": " dermatitis, expected in anal chemoradiation. "
+          },
+          {
+            "text": "Treat through it",
+            "bold": true
+          },
+          {
+            "text": " with skin care; stop only for grade 4 toxicity or sepsis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Treat the skin, not the schedule."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Avoid gaps."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Makes it worse."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Anal Carcinoma (current version)"
+          },
+          {
+            "source": "CTCAE version 5.0"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity",
+        "overall time"
+      ],
+      "teaches": [
+        "b-anal-gap-trap",
+        "b-anal-ctcae"
+      ]
+    },
+    {
+      "id": "q-anal-eni",
+      "stem": [
+        {
+          "text": "A 2.5 cm anal canal squamous cancer is node negative on PET-CT. A colleague suggests leaving the groins out of the IMRT plan to reduce skin toxicity. What does the evidence say?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Agree: node-negative T2 tumours rarely fail in the groin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Disagree: groin recurrence was about 16% without elective inguinal radiation and about 2% with it"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Agree, but only if a sentinel node biopsy is negative"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Disagree, because inguinal nodes are M1 if they appear later"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Groin failure without elective treatment was about 12% even for T1 to T2 tumours, often isolated and hard to salvage."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sentinel node biopsy is not standard and its false-negative rate after this kind of selection is not established."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inguinal nodes are regional (N1a), not M1."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the French multicentre series, "
+          },
+          {
+            "text": "inguinal recurrence was 16% without and 2% with elective groin radiation",
+            "bold": true
+          },
+          {
+            "text": "; TROG 99.02 found similar failure in untreated groins. Elective inguinal nodes belong in the CTV for anal canal cancer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Canal cancer: always treat the groins."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not rare."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not standard."
+            }
+          ],
+          "D": [
+            {
+              "text": "N1a, not M1."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Ortholan C et al. Int J Radiat Oncol Biol Phys 2012;82:1988-1995"
+          },
+          {
+            "source": "Matthews JH et al. TROG 99.02. Radiother Oncol 2011;98:93-98"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "target volumes",
+        "nodes"
+      ],
+      "teaches": [
+        "b-anal-eni"
+      ]
+    },
+    {
+      "id": "q-anal-0529",
+      "stem": [
+        {
+          "text": "What did RTOG 0529 show for dose-painted IMRT compared with the 3D-conformal arm of RTOG 98-11?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It met its primary end point of fewer grade 2+ GI/GU toxicities"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It roughly halved grade 3+ skin toxicity and lowered grade 3+ GI toxicity, with similar tumour control"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It improved overall survival"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It allowed the elective nodes to be left out"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The primary end point (grade 2+ GI/GU) was 77%, not lower than before."
+            }
+          ],
+          "C": [
+            {
+              "text": "Control and survival were similar, not better."
+            }
+          ],
+          "D": [
+            {
+              "text": "The full elective volume was treated; the trial produced an atlas to define it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "RTOG 0529 cut "
+          },
+          {
+            "text": "grade 3+ dermatitis from 49% to 23%",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "grade 3+ GI toxicity from 36% to 21%",
+            "bold": true
+          },
+          {
+            "text": ", with fewer breaks and the same long-term control, though its primary end point was not met."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "0529: secondary end points won, primary missed."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Missed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Similar."
+            }
+          ],
+          "D": [
+            {
+              "text": "Full volume."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kachnic LA et al. Int J Radiat Oncol Biol Phys 2013;86:27-33"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IMRT",
+        "evidence"
+      ],
+      "teaches": [
+        "b-anal-0529"
+      ],
+      "concepts": [
+        "ro-rtog-0529"
+      ]
+    },
+    {
+      "id": "q-anal-26wk",
+      "stem": [
+        {
+          "text": "Ten weeks after finishing 54 Gy with 5-FU and mitomycin for a 6 cm anal cancer, a 1.5 cm firm area remains, smaller than at the 6-week check. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Biopsy now and plan APR if positive"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Re-examine every 4 to 6 weeks and judge response by about 26 weeks from the start of treatment"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give a 15 Gy boost"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start carboplatin and paclitaxel"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A shrinking residue is expected; biopsy of irradiated tissue can mislead and risks a non-healing wound."
+            }
+          ],
+          "C": [
+            {
+              "text": "Delayed boosts belong to the old split-course era and do not help."
+            }
+          ],
+          "D": [
+            {
+              "text": "There is no evidence of distant disease or progression."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In ACT II, "
+          },
+          {
+            "text": "72% of patients without complete response at 11 weeks reached it by 26 weeks",
+            "bold": true
+          },
+          {
+            "text": ". Keep examining while it shrinks; biopsy only for growth or a halt in regression."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Shrinking = wait; growing = biopsy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Outdated."
+            }
+          ],
+          "D": [
+            {
+              "text": "No indication."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Glynne-Jones R et al. Lancet Oncol 2017;18:347-356"
+          },
+          {
+            "source": "NCCN Guidelines: Anal Carcinoma (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "response",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-anal-act2-timing"
+      ]
+    },
+    {
+      "id": "q-anal-salvage",
+      "stem": [
+        {
+          "text": "Eight months after chemoradiation, biopsy confirms regrowth at the anal primary; PET-CT shows no other disease. What is the standard salvage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat chemoradiation to 50 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Abdominoperineal resection aiming for R0, with flap closure of the perineum"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Local excision of the regrowth"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Carboplatin and paclitaxel alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Full-dose re-irradiation of the pelvis is not standard and is rarely tolerated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Local excision does not give a reliable margin after chemoradiation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Systemic therapy is for disease that cannot be cut out."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Recurrent or persistent disease at the primary is salvaged by "
+          },
+          {
+            "text": "APR",
+            "bold": true
+          },
+          {
+            "text": ", extended as needed, with a "
+          },
+          {
+            "text": "flap",
+            "bold": true
+          },
+          {
+            "text": " for the irradiated perineum. "
+          },
+          {
+            "text": "R0 resection",
+            "bold": true
+          },
+          {
+            "text": " decides outcome; 5-year survival is about 30 to 50%."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Primary regrowth: APR, R0, flap."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not standard."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Margin unreliable."
+            }
+          ],
+          "D": [
+            {
+              "text": "For unresectable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Anal Carcinoma (current version)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 68"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "salvage"
+      ],
+      "teaches": [
+        "b-anal-salvage"
+      ]
+    },
+    {
+      "id": "q-anal-fracture",
+      "stem": [
+        {
+          "text": "Which late effect has been shown to be roughly doubled in older women after pelvic radiation for anal cancer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Bladder cancer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Pelvic insufficiency fracture"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Small-bowel obstruction requiring surgery"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lower-limb deep vein thrombosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Second pelvic cancers are a concern after pelvic radiation, but have not been quantified for anal cancer."
+            }
+          ],
+          "C": [
+            {
+              "text": "Serious bowel complications occur in a few percent, not doubled in this cohort."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a recognised late effect of anal radiation."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In a SEER-Medicare cohort of women aged 65 or more, the 5-year "
+          },
+          {
+            "text": "pelvic fracture",
+            "bold": true
+          },
+          {
+            "text": " rate was about "
+          },
+          {
+            "text": "14% with radiation vs 7.5% without",
+            "bold": true
+          },
+          {
+            "text": ". Spare the femoral heads and check bone health."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Older women after pelvic RT: think fracture."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not quantified."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Few percent."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not linked."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Baxter NN et al. JAMA 2005;294:2587-2593"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "late toxicity"
+      ],
+      "teaches": [
+        "b-anal-late"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-anal-doubling",
+      "front": [
+        {
+          "text": "Why avoid planned breaks in anal chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fast repopulation (potential doubling time about 4 days); longer overall time linked to more local failure in RTOG analyses."
+        }
+      ],
+      "sourceBlockId": "b-anal-dose-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-0529-t2",
+      "front": [
+        {
+          "text": "RTOG 0529 doses for T2 N0?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Primary 50.4 Gy in 28 fractions; elective nodes 42 Gy in 28."
+        }
+      ],
+      "sourceBlockId": "b-anal-dose-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-0529-t34",
+      "front": [
+        {
+          "text": "RTOG 0529 doses for T3 to T4 or node-positive?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Primary 54 Gy/30; involved nodes 50.4 Gy (3 cm or less) or 54 Gy (over 3 cm); elective nodes 45 Gy/30."
+        }
+      ],
+      "sourceBlockId": "b-anal-dose-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-act4",
+      "front": [
+        {
+          "text": "PLATO ACT4 design and early result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1-2 N0 up to 4 cm: 41.4 Gy/23 vs 50.4 Gy/28; 6-month cCR 92% vs 87%, grade 3+ toxicity 35% vs 46%."
+        }
+      ],
+      "sourceBlockId": "b-anal-plato",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-act5",
+      "front": [
+        {
+          "text": "PLATO ACT5: did dose escalation help?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: 53.2 vs 58.8 vs 61.6 Gy in 28 fractions gave no better 6-month response."
+        }
+      ],
+      "sourceBlockId": "b-anal-plato",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-0529-skin",
+      "front": [
+        {
+          "text": "RTOG 0529: grade 3+ dermatitis with IMRT vs 3D (RTOG 98-11)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "23% vs 49%."
+        }
+      ],
+      "sourceBlockId": "b-anal-0529",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-ctv-primary",
+      "front": [
+        {
+          "text": "CTV for the anal primary?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTV plus about 2 cm, the whole anal canal, and perianal skin (RTOG 0529: 2.5 cm)."
+        }
+      ],
+      "sourceBlockId": "b-anal-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-ctv-sup",
+      "front": [
+        {
+          "text": "Superior limit of the elective pelvic nodal CTV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Common iliac bifurcation (internal and external iliac nodes from there down)."
+        }
+      ],
+      "sourceBlockId": "b-anal-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-eni",
+      "front": [
+        {
+          "text": "Inguinal relapse with vs without elective groin RT (French series)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2% vs 16%."
+        }
+      ],
+      "sourceBlockId": "b-anal-eni",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-oar-fem",
+      "front": [
+        {
+          "text": "Femoral head limits in anal IMRT (RTOG 0529)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "V30 50% or less, V40 35% or less, V44 5% or less."
+        }
+      ],
+      "sourceBlockId": "b-anal-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-26wk",
+      "front": [
+        {
+          "text": "When should complete response be judged after anal chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At 26 weeks from the start of treatment (ACT II post hoc analysis)."
+        }
+      ],
+      "sourceBlockId": "b-anal-act2-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-72",
+      "front": [
+        {
+          "text": "ACT II: of those without cCR at 11 weeks, how many reached it by 26?"
+        }
+      ],
+      "back": [
+        {
+          "text": "72% (151 of 209)."
+        }
+      ],
+      "sourceBlockId": "b-anal-act2-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-biopsy",
+      "front": [
+        {
+          "text": "When to biopsy a residual mass after anal chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Only if it grows, stops shrinking, or a new lesion appears."
+        }
+      ],
+      "sourceBlockId": "b-anal-26-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-fu",
+      "front": [
+        {
+          "text": "NCCN surveillance after complete response?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DRE and inguinal exam every 3 to 6 months for 5 years; anoscopy every 6 to 12 months for 3 years; yearly CT for 3 years if T3-4 or N+."
+        }
+      ],
+      "sourceBlockId": "b-anal-followup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-salvage",
+      "front": [
+        {
+          "text": "5-year survival after salvage APR?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30 to 50%; R0 resection is the key factor."
+        }
+      ],
+      "sourceBlockId": "b-anal-salvage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-mmc-nadir",
+      "front": [
+        {
+          "text": "When is mitomycin myelosuppression worst?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2 to 4 weeks after each dose."
+        }
+      ],
+      "sourceBlockId": "b-anal-acute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-fracture",
+      "front": [
+        {
+          "text": "Pelvic fracture risk in older women after anal cancer RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 14% vs 7.5% at 5 years without RT."
+        }
+      ],
+      "sourceBlockId": "b-anal-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-tmh",
+      "front": [
+        {
+          "text": "TMH capecitabine-mitomycin series (226 patients): 2-year RFS and OS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "82% and 85%."
+        }
+      ],
+      "sourceBlockId": "b-anal-india-2",
+      "kind": "manual"
+    }
+  ]
+}

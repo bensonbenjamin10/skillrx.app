@@ -53,6 +53,38 @@
     "q-idh-mechanism",
     "q-idh-ckd-esa"
   ],
+  "concepts": [
+    {
+      "slug": "anaemia-of-inflammation",
+      "name": "Anaemia of inflammation",
+      "definition": [
+        {
+          "text": "Also called anaemia of chronic disease. Usually normocytic, haemoglobin about 8 to 11 g/dL: low iron, low or normal TIBC, normal or raised ferritin. Treat the underlying disease."
+        }
+      ],
+      "block": "b-idh-ai-picture"
+    },
+    {
+      "slug": "anaemia-of-ckd",
+      "name": "Anaemia of chronic kidney disease",
+      "definition": [
+        {
+          "text": "Normocytic anaemia from too little erythropoietin as eGFR falls. Correct iron first, then consider an ESA when haemoglobin is about 8.5 to 10 g/dL; do not aim for a normal haemoglobin."
+        }
+      ],
+      "block": "b-idh-ckd-treat"
+    },
+    {
+      "slug": "erythropoiesis-stimulating-agents",
+      "name": "Erythropoiesis-stimulating agents (ESAs)",
+      "definition": [
+        {
+          "text": "Epoetin and darbepoetin. In CKD, aiming for haemoglobin of 13 g/dL or more brought more stroke, hypertension and access thrombosis; KDIGO 2026 avoids keeping it at 11.5 g/dL or above."
+        }
+      ],
+      "block": "b-idh-ckd-target-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -92,7 +124,12 @@
           "text": "The "
         },
         {
-          "text": "reticulocyte production index (RPI)",
+          "text": "reticulocyte production index",
+          "bold": true,
+          "concept": "reticulocyte-production-index"
+        },
+        {
+          "text": " (RPI)",
           "bold": true
         },
         {
@@ -199,7 +236,16 @@
           "text": ". It comes from three effects of cytokines. First and most important, "
         },
         {
-          "text": "IL-6 drives hepcidin up",
+          "text": "IL-6 drives ",
+          "bold": true
+        },
+        {
+          "text": "hepcidin",
+          "bold": true,
+          "concept": "hepcidin"
+        },
+        {
+          "text": " up",
           "bold": true
         },
         {
@@ -247,7 +293,14 @@
           "bold": true
         },
         {
-          "text": ". Causes are infections (TB, endocarditis, osteomyelitis, HIV), autoimmune disease (rheumatoid arthritis, lupus, inflammatory bowel disease), cancer, chronic heart failure, and the slow inflammation of ageing and obesity. "
+          "text": ". Causes are infections (TB, endocarditis, osteomyelitis, HIV), autoimmune disease (rheumatoid arthritis, lupus, inflammatory bowel disease), cancer, "
+        },
+        {
+          "text": "chronic heart failure",
+          "concept": "heart-failure"
+        },
+        {
+          "text": ", and the slow inflammation of ageing and obesity. "
         },
         {
           "text": "Acute illness",
@@ -416,7 +469,21 @@
           "bold": true
         },
         {
-          "text": " (dialysis circuits, frequent sampling, uraemic platelet dysfunction, GI angiodysplasia), shortened red cell survival, and folate or B12 lack. Diabetic kidney disease tends to cause earlier anaemia; "
+          "text": " (dialysis circuits, frequent sampling, uraemic platelet dysfunction, GI "
+        },
+        {
+          "text": "angiodysplasia",
+          "concept": "angiodysplasia"
+        },
+        {
+          "text": "), shortened red cell survival, and folate or B12 lack. "
+        },
+        {
+          "text": "Diabetic kidney disease",
+          "concept": "diabetic-kidney-disease"
+        },
+        {
+          "text": " tends to cause earlier anaemia; "
         },
         {
           "text": "polycystic kidney disease",
@@ -524,8 +591,13 @@
           "text": " (absolute or functional), infection or inflammation, ongoing blood loss, severe hyperparathyroidism with marrow fibrosis, inadequate dialysis, B12 or folate lack, haemoglobinopathy, aluminium toxicity, and rarely "
         },
         {
-          "text": "anti-erythropoietin antibody pure red cell aplasia",
+          "text": "anti-erythropoietin antibody ",
           "bold": true
+        },
+        {
+          "text": "pure red cell aplasia",
+          "bold": true,
+          "concept": "pure-red-cell-aplasia"
         },
         {
           "text": " (very low reticulocytes, absent red cell precursors in the marrow)."
@@ -598,7 +670,15 @@
         {
           "id": "r-e-testo",
           "cells": [
-            "Hypogonadism and androgen deprivation",
+            [
+              {
+                "text": "Hypogonadism and "
+              },
+              {
+                "text": "androgen deprivation",
+                "concept": "androgen-deprivation-therapy"
+              }
+            ],
             "**Testosterone stimulates erythropoiesis**; men run about 1 to 1.5 g/dL higher than women",
             "Mild anaemia on androgen deprivation therapy for prostate cancer; corrects with testosterone in hypogonadism"
           ]
@@ -632,7 +712,18 @@
           "cells": [
             "Liver disease",
             "Inflammation, hypersplenism, alcohol's direct toxicity to the marrow, bleeding",
-            "Macrocytosis and target cells; alcohol alone raises MCV"
+            [
+              {
+                "text": "Macrocytosis and "
+              },
+              {
+                "text": "target cells",
+                "concept": "target-cells"
+              },
+              {
+                "text": "; alcohol alone raises MCV"
+              }
+            ]
           ]
         }
       ]
@@ -914,6 +1005,9 @@
       "teaches": [
         "b-idh-ai-picture",
         "b-idh-ai-vs-ida"
+      ],
+      "concepts": [
+        "anaemia-of-inflammation"
       ]
     },
     {
@@ -1086,6 +1180,9 @@
       "teaches": [
         "b-idh-ckd-target-pearl",
         "b-idh-ckd-pattern"
+      ],
+      "concepts": [
+        "erythropoiesis-stimulating-agents"
       ]
     },
     {

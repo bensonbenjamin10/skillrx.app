@@ -1,0 +1,2273 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "qa-errors-accidents",
+    "title": "Radiotherapy errors: the words, how they reach a patient, and the accidents that taught us",
+    "book": "perez-brady-8e",
+    "chapter": 13,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Radiotherapy accidents",
+      "Swiss cheese model",
+      "Near miss radiotherapy",
+      "Epinal accident",
+      "Therac-25",
+      "Cognitive bias in radiation oncology"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1148,
+      "to": 1199
+    },
+    "guidelines": [
+      "AAPM TG-100 (Huq, Med Phys 2016)",
+      "AAPM consensus recommendations for incident learning databases (Ford, Med Phys 2012)",
+      "London Protocol: systems analysis of clinical incidents (Taylor-Adams and Vincent 2004)",
+      "ICRP Publication 86: Prevention of accidents to patients undergoing radiation therapy (2000)",
+      "IAEA Safety Reports Series No. 17: Lessons learned from accidental exposures in radiotherapy (2000)",
+      "WHO Radiotherapy Risk Profile (2008)",
+      "ASTRO white paper: Standardizing dose prescriptions (Evans, PRO 2016)",
+      "AAPM TG-263: Standardizing nomenclatures in radiation oncology (Mayo 2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-qe-nearmiss",
+    "q-qe-epinal"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-near-miss",
+      "name": "Near miss",
+      "definition": [
+        {
+          "text": "An error caught before it reached the patient, such as a time-out that finds the wrong patient's plan open. An incident is a departure that did, or could have, caused harm."
+        }
+      ],
+      "block": "b-qe-terms-table"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-qe-terms",
+      "level": 1,
+      "text": "Error, incident, near miss: words that mean different things",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-qe-harm",
+      "content": [
+        {
+          "text": "Safety work starts with precise words, because each one points to a different response. "
+        },
+        {
+          "text": "Harm",
+          "bold": true
+        },
+        {
+          "text": " is damage to the body or mind that comes from care, not from the disease. When safety people speak of \"getting to zero\", they mean "
+        },
+        {
+          "text": "zero harm",
+          "bold": true
+        },
+        {
+          "text": ", not zero errors: people will always err, but a well-built system stops most errors before they reach a patient. So a harm-free month proves little. The error caught at the console and the one that slipped through without consequence are both evidence about the system, and both belong in the record."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qe-terms-table",
+      "caption": "Safety vocabulary with radiotherapy examples (our examples)",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "What it means",
+        "A radiotherapy example"
+      ],
+      "rows": [
+        {
+          "id": "r-qe-error",
+          "cells": [
+            [
+              {
+                "text": "Error",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A departure from the intended process of care that could lead to harm; it may or may not cause any"
+              }
+            ],
+            [
+              {
+                "text": "The planner picks last year's CT dataset for a re-planning"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-event",
+          "cells": [
+            [
+              {
+                "text": "Event",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The widest term: any departure from planned operations or treatment, error or not"
+              }
+            ],
+            [
+              {
+                "text": "Linac breakdown delays three fractions; a patient misses a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-incident",
+          "cells": [
+            [
+              {
+                "text": "Incident",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An unplanned departure that did, or could have, caused harm or a dose difference beyond accepted limits; can have non-human causes"
+              }
+            ],
+            [
+              {
+                "text": "A power cut halts a VMAT arc mid-delivery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-nearmiss",
+          "cells": [
+            [
+              {
+                "text": "Near miss",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An error caught before it reached the patient"
+              }
+            ],
+            [
+              {
+                "text": "The therapist's time-out finds the wrong patient's plan open; nothing is delivered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-complication",
+          "cells": [
+            [
+              {
+                "text": "Complication",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An expected risk of correct treatment, not an error"
+              }
+            ],
+            [
+              {
+                "text": "Grade 2 mucositis during correctly delivered head and neck chemoradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-active",
+          "cells": [
+            [
+              {
+                "text": "Active error",
+                "bold": true
+              },
+              {
+                "text": " (sharp end)"
+              }
+            ],
+            [
+              {
+                "text": "Made at the point of contact with the patient"
+              }
+            ],
+            [
+              {
+                "text": "Therapist sets up to the wrong tattoo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qe-latent",
+          "cells": [
+            [
+              {
+                "text": "Latent condition",
+                "bold": true
+              },
+              {
+                "text": " (blunt end)"
+              }
+            ],
+            [
+              {
+                "text": "A weakness in design, training, staffing or organisation that lies dormant until it combines with an active error"
+              }
+            ],
+            [
+              {
+                "text": "Two treatment rooms use different tattoo conventions; no interpreter booked for simulation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-slip",
+      "content": [
+        {
+          "text": "Reason splits unsafe acts by where the thinking failed. A "
+        },
+        {
+          "text": "mistake",
+          "bold": true
+        },
+        {
+          "text": " is a wrong plan: the person does exactly what they meant to, but what they meant was wrong (faulty knowledge or judgement, such as choosing a dose from a misremembered protocol). A "
+        },
+        {
+          "text": "slip",
+          "bold": true
+        },
+        {
+          "text": " is a right plan carried out wrongly through a lapse of attention, such as typing 3 Gy per fraction when 2 Gy was decided; a "
+        },
+        {
+          "text": "lapse",
+          "bold": true
+        },
+        {
+          "text": " is a forgotten step, such as not placing bolus. The cure differs: mistakes need knowledge, decision aids and review; slips and lapses need "
+        },
+        {
+          "text": "design",
+          "bold": true
+        },
+        {
+          "text": " (forcing functions, checklists, automation), because more training does not stop a tired person mistyping."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qe-potential",
+      "content": [
+        {
+          "text": "Judge an event by what it could have done, not only by what it did.",
+          "bold": true
+        },
+        {
+          "text": " A caught 40% overdose in a radiosurgery plan deserves a full "
+        },
+        {
+          "text": "root cause analysis",
+          "concept": "ro-root-cause-analysis"
+        },
+        {
+          "text": "; a 3% deviation that reached a palliative patient may not. Severity scales used in incident learning (the RO-ILS committee's 1 to 5 scale, and "
+        },
+        {
+          "text": "TG-100",
+          "concept": "ro-tg-100-fmea"
+        },
+        {
+          "text": "'s 1 to 10 scale) score potential as well as actual harm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-severity",
+      "content": [
+        {
+          "text": "AAPM "
+        },
+        {
+          "text": "TG-100",
+          "bold": true
+        },
+        {
+          "text": " gives severity a working scale. A dose or location failure expected to raise complication or failure rates across a population (for definitive treatment, roughly "
+        },
+        {
+          "text": "5% to 10%",
+          "bold": true
+        },
+        {
+          "text": " away from intended dose, or about "
+        },
+        {
+          "text": "3 to 5 mm",
+          "bold": true
+        },
+        {
+          "text": " off target) scores "
+        },
+        {
+          "text": "5 to 8",
+          "bold": true
+        },
+        {
+          "text": ". A failure likely to harm the individual patient (roughly "
+        },
+        {
+          "text": "10% to 20%",
+          "bold": true
+        },
+        {
+          "text": " or more, or a miss of "
+        },
+        {
+          "text": "over 5 mm",
+          "bold": true
+        },
+        {
+          "text": ", or a geographical miss) scores "
+        },
+        {
+          "text": "9 to 10",
+          "bold": true
+        },
+        {
+          "text": ". A plan that is merely suboptimal scores about 4, and inconvenience to patient or staff scores 1 to 3. The same slip can be trivial in a wide-margin palliative field and lethal in a stereotactic one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-nearmiss",
+      "questionId": "q-qe-nearmiss"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-slip",
+      "questionId": "q-qe-slip"
+    },
+    {
+      "type": "heading",
+      "id": "h-qe-swiss",
+      "level": 1,
+      "text": "How an error reaches a patient",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-qe-reason",
+      "content": [
+        {
+          "text": "James Reason's "
+        },
+        {
+          "text": "Swiss cheese model",
+          "bold": true
+        },
+        {
+          "text": " treats each defence (directive review, physics check, "
+        },
+        {
+          "text": "chart rounds",
+          "concept": "ro-chart-rounds"
+        },
+        {
+          "text": ", therapist time-out, imaging) as a slice with holes. Holes come from "
+        },
+        {
+          "text": "latent conditions",
+          "bold": true
+        },
+        {
+          "text": " and open and close from day to day. A single error is usually stopped by some slice; "
+        },
+        {
+          "text": "harm needs the holes in several slices to line up",
+          "bold": true
+        },
+        {
+          "text": ". Two consequences follow. First, the person at the sharp end is rarely the whole cause: one radiation oncology taxonomy study found a median of about "
+        },
+        {
+          "text": "seven causal factors per event",
+          "bold": true
+        },
+        {
+          "text": ". Second, adding another slice helps less than shrinking the holes in the slices you have."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qe-london",
+      "caption": "Contributory factors (the London Protocol's groups), with radiotherapy examples of our own",
+      "rowHeaders": true,
+      "columns": [
+        "Factor group",
+        "Radiotherapy examples"
+      ],
+      "rows": [
+        {
+          "id": "r-ql-patient",
+          "cells": [
+            [
+              {
+                "text": "Patient",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pain making the patient move; language barrier; complex re-irradiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-task",
+          "cells": [
+            [
+              {
+                "text": "Task and technology",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No written procedure for a new technique; ambiguous software message; non-standard structure names"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-individual",
+          "cells": [
+            [
+              {
+                "text": "Individual staff",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Inexperience with a rarely used technique; fatigue; illness"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-team",
+          "cells": [
+            [
+              {
+                "text": "Team",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Verbal dose change never written down; unclear who checks what; reluctance to question a senior"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-environment",
+          "cells": [
+            [
+              {
+                "text": "Work environment",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Short staffing; overbooked machine slots; interruptions at the planning desk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-organisation",
+          "cells": [
+            [
+              {
+                "text": "Organisation and management",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pressure on throughput; weak safety priorities; no time allotted for checks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ql-institution",
+          "cells": [
+            [
+              {
+                "text": "Institutional context",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Regulatory, financial and supply constraints from outside the department"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-leaky",
+      "content": [
+        {
+          "text": "The slices leak more than most departments assume. In blinded studies that planted errors in plans, the "
+        },
+        {
+          "text": "physics plan check caught roughly two thirds",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "chart rounds about half or fewer",
+          "bold": true
+        },
+        {
+          "text": ". Reporting also leaks: most errors are never reported (estimates in health care run to "
+        },
+        {
+          "text": "80% to 90%",
+          "bold": true
+        },
+        {
+          "text": "), because of time, fear of blame, the \"someone else will report it\" bystander effect, and lack of feedback. So the reported rate is a floor, not the truth. A department with a strong "
+        },
+        {
+          "text": "safety culture",
+          "concept": "ro-safety-culture"
+        },
+        {
+          "text": " reports "
+        },
+        {
+          "text": "more",
+          "bold": true
+        },
+        {
+          "text": " events, mostly minor ones; in one five-year experience, severity per report fell as the number of reports rose."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-qe-reports-trap",
+      "title": "Where people go wrong: few reports means a safe department",
+      "content": [
+        {
+          "text": "A low count of incident reports usually means "
+        },
+        {
+          "text": "under-reporting",
+          "bold": true
+        },
+        {
+          "text": ", not safety. Rising reports after an incident learning system starts, with falling average severity, is the sign of a healthy culture. Judge a reporting system by what it "
+        },
+        {
+          "text": "changes",
+          "bold": true
+        },
+        {
+          "text": ", not by how few entries it has."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-swiss",
+      "questionId": "q-qe-swiss"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-reports",
+      "questionId": "q-qe-reports"
+    },
+    {
+      "type": "heading",
+      "id": "h-qe-accidents",
+      "level": 1,
+      "text": "The accidents every resident should know",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-qe-acc-intro",
+      "content": [
+        {
+          "text": "Published accidents fall into two families. "
+        },
+        {
+          "text": "Systematic",
+          "bold": true
+        },
+        {
+          "text": " errors (a wrong calibration, a commissioning error, a software or procedure change) hit "
+        },
+        {
+          "text": "every patient",
+          "bold": true
+        },
+        {
+          "text": " treated until someone notices, so they produce the large series. "
+        },
+        {
+          "text": "Patient-specific",
+          "bold": true
+        },
+        {
+          "text": " errors (a wrong plan, wrong site, missing MLC file) hit one patient, often severely. The ICRP (Publication 86) and IAEA (Safety Reports Series 17) reviews of these accidents, and the WHO Radiotherapy Risk Profile (2008), reached the same conclusions; most of today's routine checks trace back to one of the events below. HDR source accidents are covered in \"HDR afterloading: quality assurance, radiation protection and emergencies\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qe-acc-table",
+      "caption": "Landmark radiotherapy accidents and the check each one created (details simplified; see Verify)",
+      "rowHeaders": true,
+      "columns": [
+        "Where and when",
+        "What went wrong",
+        "Harm",
+        "The lesson"
+      ],
+      "rows": [
+        {
+          "id": "r-qa-therac",
+          "cells": [
+            [
+              {
+                "text": "Therac-25",
+                "bold": true
+              },
+              {
+                "text": ", USA and Canada, 1985-87"
+              }
+            ],
+            [
+              {
+                "text": "Software race condition: a fast edit at the console let the machine fire a high-current beam without the target in place; the earlier models' hardware interlocks had been removed"
+              }
+            ],
+            [
+              {
+                "text": "Six massive overdoses; three patients died"
+              }
+            ],
+            [
+              {
+                "text": "Software must not be the only interlock; take unexplained error messages and patient complaints seriously"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-exeter",
+          "cells": [
+            [
+              {
+                "text": "Exeter",
+                "bold": true
+              },
+              {
+                "text": ", UK, 1988"
+              }
+            ],
+            [
+              {
+                "text": "Cobalt-60 output wrongly calibrated after a source change"
+              }
+            ],
+            [
+              {
+                "text": "About 200 patients (reports give 205 to 207) overdosed by about 25% over five months"
+              }
+            ],
+            [
+              {
+                "text": "Independent check of every new calibration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-zaragoza",
+          "cells": [
+            [
+              {
+                "text": "Zaragoza",
+                "bold": true
+              },
+              {
+                "text": ", Spain, 1990"
+              }
+            ],
+            [
+              {
+                "text": "A fault after a linac repair left the electron beam at maximum energy (the console read 36 MeV) whatever energy was selected; staff took the reading for a stuck display"
+              }
+            ],
+            [
+              {
+                "text": "27 patients overdosed over 10 days; 15 deaths attributed to the overdose, 2 more with it as a major factor"
+              }
+            ],
+            [
+              {
+                "text": "Physics checks of the beam after any repair, before patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-staffs",
+          "cells": [
+            [
+              {
+                "text": "North Staffordshire",
+                "bold": true
+              },
+              {
+                "text": ", UK, 1982-91"
+              }
+            ],
+            [
+              {
+                "text": "After a planning system was introduced, an extra inverse-square correction kept being applied by hand"
+              }
+            ],
+            [
+              {
+                "text": "1,045 patients underdosed by 5% to 35%; 492 of them later had a local recurrence"
+              }
+            ],
+            [
+              {
+                "text": "Underdose is harm too; commissioning must test the whole chain; external audit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-indiana",
+          "cells": [
+            [
+              {
+                "text": "Indiana, Pennsylvania",
+                "bold": true
+              },
+              {
+                "text": ", USA, 1992"
+              }
+            ],
+            [
+              {
+                "text": "HDR source wire broke and the source stayed in the patient; the room alarm was taken as faulty"
+              }
+            ],
+            [
+              {
+                "text": "Patient died; public exposure"
+              }
+            ],
+            [
+              {
+                "text": "Trust the independent area monitor; survey the patient after every HDR treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-costa",
+          "cells": [
+            [
+              {
+                "text": "San José",
+                "bold": true
+              },
+              {
+                "text": ", Costa Rica, 1996"
+              }
+            ],
+            [
+              {
+                "text": "Cobalt-60 recalibration after a source change: a timer reading of 0.3 minutes was taken as 30 seconds, so treatment times were about 66% too long; not independently checked"
+              }
+            ],
+            [
+              {
+                "text": "115 patients overdosed (about 60%); at least 17 deaths within two years"
+              }
+            ],
+            [
+              {
+                "text": "Independent check of calibration after source change"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-panama",
+          "cells": [
+            [
+              {
+                "text": "Panama",
+                "bold": true
+              },
+              {
+                "text": ", 2000"
+              }
+            ],
+            [
+              {
+                "text": "The planning system accepted shielding blocks entered all at once, beyond what it was validated for, without warning; treatment times nearly doubled"
+              }
+            ],
+            [
+              {
+                "text": "28 patients overdosed; at least 5 deaths; staff prosecuted"
+              }
+            ],
+            [
+              {
+                "text": "Validate any new way of using the planning system; independent MU check"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-epinal",
+          "cells": [
+            [
+              {
+                "text": "Epinal",
+                "bold": true
+              },
+              {
+                "text": ", France, 2004-05 (look-back to 1987)"
+              }
+            ],
+            [
+              {
+                "text": "Switch from physical to dynamic wedges in planning without training or written procedure; a look-back found further overdoses from uncounted imaging dose and a calculation fault"
+              }
+            ],
+            [
+              {
+                "text": "24 prostate patients overdosed by about 20%; hundreds more by smaller amounts; several deaths"
+              }
+            ],
+            [
+              {
+                "text": "Training and procedures for every new technique; in vivo dosimetry; prompt disclosure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-nyc",
+          "cells": [
+            [
+              {
+                "text": "New York",
+                "bold": true
+              },
+              {
+                "text": ", USA, 2005"
+              }
+            ],
+            [
+              {
+                "text": "After a computer crash the IMRT plan was saved without its MLC sequence; fields were treated wide open"
+              }
+            ],
+            [
+              {
+                "text": "Fatal overdose (about 13 Gy a fraction) to brainstem and neck over three fractions (the 8e text says four; the published accounts say three)"
+              }
+            ],
+            [
+              {
+                "text": "Check that the delivered field matches the plan (first-day imaging of the aperture, record-and-verify checks)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-glasgow",
+          "cells": [
+            [
+              {
+                "text": "Glasgow",
+                "bold": true
+              },
+              {
+                "text": ", UK, 2006"
+              }
+            ],
+            [
+              {
+                "text": "A change in how monitor units were derived from the planning system was not written into procedure; the dose was normalised to the wrong quantity in a craniospinal plan"
+              }
+            ],
+            [
+              {
+                "text": "A 15-year-old overdosed by about 58% (2.92 Gy instead of 1.75 Gy a fraction); she died months later"
+              }
+            ],
+            [
+              {
+                "text": "Written procedures for every process change; supervision; independent check"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qa-toulouse",
+          "cells": [
+            [
+              {
+                "text": "Toulouse",
+                "bold": true
+              },
+              {
+                "text": ", France, 2006-07"
+              }
+            ],
+            [
+              {
+                "text": "Stereotactic micro-MLC commissioned with a detector too large for the small fields"
+              }
+            ],
+            [
+              {
+                "text": "145 patients received more dose than planned, mostly by small amounts"
+              }
+            ],
+            [
+              {
+                "text": "Small-field dosimetry",
+                "concept": "ro-small-field-dosimetry"
+              },
+              {
+                "text": " needs suitable detectors (now IAEA TRS-483); independent audit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-acc-pattern",
+      "content": [
+        {
+          "text": "The same threads run through these events. Almost every one followed a "
+        },
+        {
+          "text": "change",
+          "bold": true
+        },
+        {
+          "text": ": new equipment, new software, a repair, a new technique or a changed procedure. Most had a "
+        },
+        {
+          "text": "single person",
+          "bold": true
+        },
+        {
+          "text": " doing a critical calculation or calibration with "
+        },
+        {
+          "text": "no independent check",
+          "bold": true
+        },
+        {
+          "text": ". Warning signs (an odd meter reading, an alarm, a patient's complaint of burning) were "
+        },
+        {
+          "text": "explained away",
+          "bold": true
+        },
+        {
+          "text": ". And systematic errors ran for months because no "
+        },
+        {
+          "text": "external audit",
+          "bold": true
+        },
+        {
+          "text": " compared the department's dose with anyone else's. The response built into modern practice is the list in reverse: commissioning by protocol, independent second checks, external dosimetry audits, in vivo dosimetry and imaging, written procedures with training, and a culture in which an alarm stops treatment."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qe-acc-pearl",
+      "content": [
+        {
+          "text": "Most radiotherapy accidents begin with a change.",
+          "bold": true
+        },
+        {
+          "text": " New machine, new software version, repair, source exchange, new technique, new form: each is a moment for an independent check before the next patient."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-epinal",
+      "questionId": "q-qe-epinal"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-therac",
+      "questionId": "q-qe-therac"
+    },
+    {
+      "type": "heading",
+      "id": "h-qe-human",
+      "level": 1,
+      "text": "Why skilled people err",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-qe-human",
+      "content": [
+        {
+          "text": "Most errors start with a person, but \"human error\" is the least useful label, because humans cannot be redesigned. Urging people to be more careful ("
+        },
+        {
+          "text": "exhortation",
+          "bold": true
+        },
+        {
+          "text": ") is among the weakest safety measures, and a culture that blames individuals makes people hide errors, leaving the weak points in the system untouched. The useful question is which conditions made the error easy to make and hard to catch."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qe-bias",
+      "caption": "Cognitive biases that reach the radiotherapy clinic (our examples)",
+      "rowHeaders": true,
+      "columns": [
+        "Bias",
+        "What it is",
+        "A radiotherapy example"
+      ],
+      "rows": [
+        {
+          "id": "r-qb-confirm",
+          "cells": [
+            [
+              {
+                "text": "Confirmation bias",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reading new facts to fit the story already told"
+              }
+            ],
+            [
+              {
+                "text": "Putting a rising PSA after prostate radiotherapy down to a "
+              },
+              {
+                "text": "benign bounce",
+                "concept": "ro-psa-bounce"
+              },
+              {
+                "text": " because the patient was \"low risk\", and not imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-anchor",
+          "cells": [
+            [
+              {
+                "text": "Anchoring",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sticking with the first impression"
+              }
+            ],
+            [
+              {
+                "text": "Holding to radiation pneumonitis as the diagnosis when the CT pattern later points to infection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-search",
+          "cells": [
+            [
+              {
+                "text": "Search satisficing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stopping the search once one error is found"
+              }
+            ],
+            [
+              {
+                "text": "Fixing a misplaced isocentre in plan review and missing that the ordered bolus is absent from the plan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-expect",
+          "cells": [
+            [
+              {
+                "text": "Expectation bias",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Perceiving the expected instead of what is actually there"
+              }
+            ],
+            [
+              {
+                "text": "Reading \"20 Gy in 5\" on a form that actually says \"20 Gy in 2\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-sunk",
+          "cells": [
+            [
+              {
+                "text": "Sunk cost",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Persisting with a course because of the effort already spent"
+              }
+            ],
+            [
+              {
+                "text": "Continuing a 3D plan after a VMAT plan proves clearly better, because two fractions have already been given"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-cutoff",
+          "cells": [
+            [
+              {
+                "text": "Cut-off (left-digit) bias",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Drawing a sharp decision line across a smooth scale"
+              }
+            ],
+            [
+              {
+                "text": "Calling a 9 mm node benign and an 11 mm node malignant on size alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qb-auto",
+          "cells": [
+            [
+              {
+                "text": "Automation bias",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Trusting a machine's output over one's own judgement"
+              }
+            ],
+            [
+              {
+                "text": "Accepting an auto-registration on a narrow cone-beam CT that matched the wrong vertebra"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-pressure",
+      "content": [
+        {
+          "text": "Biases grow under "
+        },
+        {
+          "text": "time pressure",
+          "bold": true
+        },
+        {
+          "text": ", because shortcuts are what a hurried brain uses. Other drivers are structural. "
+        },
+        {
+          "text": "Hierarchy",
+          "bold": true
+        },
+        {
+          "text": ": years of training teach deference, so stopping a senior's treatment feels risky, and fear of reprisal or legal action silences reports. "
+        },
+        {
+          "text": "Burnout",
+          "bold": true
+        },
+        {
+          "text": " (exhaustion, cynicism, lower effectiveness) is common in radiation oncology and is linked to lower vigilance and skipped checks. "
+        },
+        {
+          "text": "Complexity",
+          "bold": true
+        },
+        {
+          "text": ": a misplaced block shows on a simulator film at a glance, but a wrong arc or optimisation setting hides inside the plan; every new technique adds steps, and staff lose fluency with older techniques (after IMRT arrived in one department, errors in simpler treatments rose). "
+        },
+        {
+          "text": "Adaptive radiotherapy, AI contouring and cross-cover",
+          "bold": true
+        },
+        {
+          "text": " put several people into one decision under time pressure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-design",
+      "content": [
+        {
+          "text": "Some systems are "
+        },
+        {
+          "text": "mistake-prone by design",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Record-and-verify",
+          "concept": "ro-record-and-verify"
+        },
+        {
+          "text": " and planning systems differ in how they show dose per fraction and total dose, which invites "
+        },
+        {
+          "text": "dose-fractionation reversal",
+          "bold": true
+        },
+        {
+          "text": ", one of the most frequent error pathways in pooled incident data. "
+        },
+        {
+          "text": "Mistake-proofing",
+          "bold": true
+        },
+        {
+          "text": " makes the wrong action hard or obvious: the ASTRO standard prescription (site, technique, dose per fraction, number of fractions, total dose, schedule, written the same way everywhere), "
+        },
+        {
+          "text": "AAPM TG-263",
+          "bold": true
+        },
+        {
+          "text": " standard structure and plan names, fixed colours for targets and organs at risk, and software that refuses a plan whose prescription does not match the directive. Vendors share this duty: safety features slow users, so they need to be asked for."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-qe-dosefx-trap",
+      "title": "Where people go wrong: dose per fraction and number of fractions",
+      "content": [
+        {
+          "text": "\"8 Gy in 1\", \"1 fraction of 8 Gy\" and \"8 × 1\" read the same to a hurried eye, and \"20 Gy in 5\" can be keyed as 5 Gy × 20. Write every prescription in one fixed order with units, and "
+        },
+        {
+          "text": "check dose per fraction × fractions = total",
+          "bold": true
+        },
+        {
+          "text": " at each hand-off: directive, plan, record-and-verify, first treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-bias",
+      "questionId": "q-qe-bias"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-design",
+      "questionId": "q-qe-design"
+    },
+    {
+      "type": "heading",
+      "id": "h-qe-gap",
+      "level": 1,
+      "text": "The quality gap: when a plan is allowed but not good",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-qe-gap",
+      "content": [
+        {
+          "text": "Not every shortfall is an error. The "
+        },
+        {
+          "text": "quality gap",
+          "bold": true
+        },
+        {
+          "text": " is the distance between the benefit treatment could give and what it actually gives. Much of it comes from choices within accepted practice that are still not the best: 25 fractions for a small, low-risk breast cancer in an older woman when a 5-fraction schedule gives the same control with fewer visits; a plan that meets every constraint but spares the parotid less than a better plan would. Safety work removes harm; quality work closes this gap, and the two use the same tools."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qe-trials",
+      "content": [
+        {
+          "text": "Clinical trial quality assurance measures the gap directly. In "
+        },
+        {
+          "text": "TROG 02.02",
+          "bold": true
+        },
+        {
+          "text": " (head and neck chemoradiation with or without tirapazamine), about "
+        },
+        {
+          "text": "a quarter of plans were not protocol-compliant",
+          "bold": true
+        },
+        {
+          "text": "; patients whose plans had major deficiencies had "
+        },
+        {
+          "text": "2-year overall survival of about 50% against 70%",
+          "bold": true
+        },
+        {
+          "text": " for compliant plans, a bigger effect than the drug being tested. In "
+        },
+        {
+          "text": "RTOG 9704",
+          "bold": true,
+          "concept": "ro-rtog-9704"
+        },
+        {
+          "text": " (adjuvant pancreas), about "
+        },
+        {
+          "text": "half",
+          "bold": true
+        },
+        {
+          "text": " of reviewed plans deviated, and compliance predicted survival more strongly than the randomised arm. A "
+        },
+        {
+          "text": "meta-analysis of cooperative group trials (Ohri, JNCI 2013)",
+          "bold": true
+        },
+        {
+          "text": " linked radiotherapy deviations to worse overall survival and more treatment failure. "
+        },
+        {
+          "text": "EORTC dummy runs",
+          "bold": true
+        },
+        {
+          "text": ", where centres contour and plan a test case before joining a trial, often show major deviations at first submission, and planning studies given identical data show a wide spread of plan quality between planners."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qe-gap-pearl",
+      "content": [
+        {
+          "text": "Radiotherapy quality is itself a treatment variable.",
+          "bold": true
+        },
+        {
+          "text": " In TROG 02.02 a poor plan cost more survival than the trial drug could add."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-qe-india",
+      "content": [
+        {
+          "text": "Indian departments carry several of the risk factors above at once: "
+        },
+        {
+          "text": "high patient numbers per machine",
+          "bold": true
+        },
+        {
+          "text": ", cobalt and older 2D techniques running beside VMAT and SBRT (the setting in which errors in the older technique rise), frequent staff movement, and planning done under queue pressure. Detailed reports of Indian radiotherapy incidents are rarely published, so the international record is the main teacher. Indian centres can report to and learn from the IAEA's free international system "
+        },
+        {
+          "text": "SAFRON",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " requires licensees to investigate and report unusual occurrences involving radiation sources under the "
+        },
+        {
+          "text": "Atomic Energy (Radiation Protection) Rules, 2004",
+          "bold": true
+        },
+        {
+          "text": ". The AERB framework is set out in \"QA programmes in radiotherapy: TG-142 machine QA, TG-100 FMEA, chart checks, peer review and AERB rules\"."
+        }
+      ],
+      "sources": [
+        "Atomic Energy (Radiation Protection) Rules, 2004",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+        "IAEA SAFRON (Safety in Radiation Oncology)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qe-trog",
+      "questionId": "q-qe-trog"
+    },
+    {
+      "type": "summary",
+      "id": "b-qe-summary",
+      "points": [
+        {
+          "id": "p-qe-zero",
+          "text": [
+            {
+              "text": "Aim for zero harm, not zero errors; record errors that caused no harm too."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-terms",
+          "text": [
+            {
+              "text": "Error, event, incident, near miss and complication mean different things; a complication is not an error."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-latent",
+          "text": [
+            {
+              "text": "Active errors at the sharp end; latent conditions at the blunt end; about seven causes per event."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-slip",
+          "text": [
+            {
+              "text": "Mistakes are wrong plans; slips and lapses are right plans done wrongly, fixed by design, not exhortation."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-potential",
+          "text": [
+            {
+              "text": "Score severity by potential as well as actual harm (TG-100: 5-10% or 3-5 mm scores 5-8; more scores 9-10)."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-leaky",
+          "text": [
+            {
+              "text": "Physics check catches about two thirds and chart rounds about half of planted errors; most errors go unreported."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-acc",
+          "text": [
+            {
+              "text": "Accidents follow change, single-person calculations, ignored alarms and no external audit."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-systematic",
+          "text": [
+            {
+              "text": "Calibration and commissioning errors are systematic and hit every patient (Exeter, Costa Rica, Toulouse, North Staffordshire)."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-bias",
+          "text": [
+            {
+              "text": "Confirmation, anchoring, search satisficing, expectation, sunk cost, cut-off and automation biases all reach the clinic."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-design",
+          "text": [
+            {
+              "text": "Mistake-proof with the ASTRO standard prescription and TG-263 names; check dose per fraction × fractions."
+            }
+          ]
+        },
+        {
+          "id": "p-qe-gap",
+          "text": [
+            {
+              "text": "Plan quality predicts survival: TROG 02.02 major deviations, 2-year OS about 50% vs 70%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-qe-nearmiss",
+      "stem": "During the pre-treatment time-out, the therapist notices that the stereotactic lung plan open on the console belongs to another patient. Nothing is delivered. How should this be handled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No report needed, because no harm occurred"
+        },
+        {
+          "key": "B",
+          "text": "Report it as a near miss and score its potential severity as high"
+        },
+        {
+          "key": "C",
+          "text": "Report it as a complication of SBRT"
+        },
+        {
+          "key": "D",
+          "text": "Record it only in the therapist's personal file"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No harm feels like no problem, but a caught error shows a hole in the earlier slices; the next one may not be caught.",
+          "C": "Complications are expected effects of correct treatment; this was an error.",
+          "D": "Recording it against a person feels like accountability, but it teaches the system nothing and discourages reporting."
+        },
+        "whyRight": "This is a **near miss**: an error caught before it reached the patient. Incident learning scores events by **potential** as well as actual harm, and a wrong-patient stereotactic plan could have been catastrophic, so it deserves full analysis of how the wrong plan got opened.",
+        "memoryCues": [
+          "Near miss: caught before the patient.",
+          "Score potential, not only actual, harm."
+        ],
+        "allOptions": {
+          "A": "Ignores the warning.",
+          "B": "Correct.",
+          "C": "Wrong category.",
+          "D": "Blame, not learning."
+        },
+        "references": [
+          {
+            "source": "Ford EC et al. Med Phys 2012 (AAPM incident learning consensus)"
+          },
+          {
+            "source": "Huq MS et al. AAPM TG-100, Med Phys 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "definitions",
+        "incident learning"
+      ],
+      "teaches": [
+        "b-qe-terms-table",
+        "b-qe-potential"
+      ],
+      "concepts": [
+        "ro-near-miss"
+      ]
+    },
+    {
+      "id": "q-qe-slip",
+      "stem": "A resident decides on 20 Gy in 5 fractions for a painful spine metastasis, but types 4 Gy per fraction for 10 fractions into the directive. Which category of unsafe act is this, and which remedy fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A mistake; give the resident more teaching on palliative schedules"
+        },
+        {
+          "key": "B",
+          "text": "A slip; build in a design barrier such as an automatic total-dose check"
+        },
+        {
+          "key": "C",
+          "text": "A violation; discipline the resident"
+        },
+        {
+          "key": "D",
+          "text": "A latent condition; nothing can be done at the sharp end"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Teaching sounds right for a resident, but the plan in their head was correct; knowledge was not the problem.",
+          "C": "A violation is a deliberate departure from a rule; nothing here was deliberate.",
+          "D": "Latent conditions may have helped (a confusing form), but the act itself was an active slip."
+        },
+        "whyRight": "The intended plan was right; the **execution** failed, which makes it a **slip**. Slips come from attention, not knowledge, so the remedy is **design**: a form that shows dose per fraction × fractions = total, or software that flags a mismatch with the clinic note.",
+        "memoryCues": [
+          "Mistake = wrong plan; slip = right plan, wrong action.",
+          "Slips are fixed by design."
+        ],
+        "allOptions": {
+          "A": "That would fit a mistake.",
+          "B": "Correct.",
+          "C": "Not deliberate.",
+          "D": "The act was active."
+        },
+        "references": [
+          {
+            "source": "Reason JT. Human Error. Cambridge University Press 1990"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "definitions",
+        "human factors"
+      ],
+      "teaches": [
+        "b-qe-slip"
+      ]
+    },
+    {
+      "id": "q-qe-swiss",
+      "stem": "After a wrong-site palliative treatment, the review finds that the therapist set up to an old tattoo, the plan had no setup photo, imaging was not required for that fraction type, and the room was running 40 minutes late. What does the Swiss cheese model say about this event?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The therapist's error is the root cause, so retraining the therapist is enough"
+        },
+        {
+          "key": "B",
+          "text": "Several weak defences lined up; each needs attention"
+        },
+        {
+          "key": "C",
+          "text": "The event was unpredictable and nothing should change"
+        },
+        {
+          "key": "D",
+          "text": "Adding one more checklist item for therapists will prevent recurrence"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The therapist made the active error, so it feels like the cause; but missing photos, no imaging rule and time pressure were holes in other slices.",
+          "C": "Rare events feel random, but every factor listed can be changed.",
+          "D": "A checklist line feels decisive, but it adds a weak barrier and leaves the other holes open."
+        },
+        "whyRight": "In Reason's model, harm happens when **holes in several defences line up**. Here the latent conditions (no setup photos, no imaging rule, schedule pressure) let one active error through. Fixes should shrink those holes, starting with the strongest kind (for example, mandatory imaging for every first fraction at a new site).",
+        "memoryCues": [
+          "Harm needs holes to line up.",
+          "Median about seven causes per event."
+        ],
+        "allOptions": {
+          "A": "One slice only.",
+          "B": "Correct.",
+          "C": "The factors are modifiable.",
+          "D": "A weak, additive fix."
+        },
+        "references": [
+          {
+            "source": "Reason J. BMJ 2000;320:768-70"
+          },
+          {
+            "source": "Spraker MB et al. Pract Radiat Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "human factors"
+      ],
+      "teaches": [
+        "b-qe-reason"
+      ]
+    },
+    {
+      "id": "q-qe-reports",
+      "stem": "Department A logs 12 incident reports a year; Department B, of similar size, logs 400, nearly all minor. What is the most likely interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Department A is much safer"
+        },
+        {
+          "key": "B",
+          "text": "Department B probably has the stronger reporting culture"
+        },
+        {
+          "key": "C",
+          "text": "Department B has more serious errors"
+        },
+        {
+          "key": "D",
+          "text": "Report counts mean nothing either way"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fewer reports looks like fewer errors, but most errors go unreported, and a low count usually means silence.",
+          "C": "More reports sounds like more danger, but B's reports are mostly minor, the pattern seen when reporting becomes routine.",
+          "D": "Counts alone do not measure safety, but a high volume of minor reports is a recognised sign of a healthy culture."
+        },
+        "whyRight": "Between **80% and 90%** of errors may go unreported in health care. As reporting becomes routine, the **number of reports rises and their average severity falls**. Department B is more likely to be learning; Department A is more likely hiding its errors.",
+        "memoryCues": [
+          "More minor reports usually means better culture.",
+          "A low count is a floor, not the truth."
+        ],
+        "allOptions": {
+          "A": "Under-reporting is likelier.",
+          "B": "Correct.",
+          "C": "Mostly minor reports.",
+          "D": "Volume pattern does carry meaning."
+        },
+        "references": [
+          {
+            "source": "Hartvigson PE et al. Pract Radiat Oncol 2019"
+          },
+          {
+            "source": "Ford EC, Evans SB. Med Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "incident learning",
+        "culture"
+      ],
+      "teaches": [
+        "b-qe-leaky"
+      ]
+    },
+    {
+      "id": "q-qe-epinal",
+      "stem": "Which feature most distinguishes the Exeter, Costa Rica and Toulouse accidents from the New York 2005 IMRT accident?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They involved electrons rather than photons"
+        },
+        {
+          "key": "B",
+          "text": "They were systematic calibration or commissioning errors that affected many patients"
+        },
+        {
+          "key": "C",
+          "text": "They were caused by deliberate violations"
+        },
+        {
+          "key": "D",
+          "text": "They involved brachytherapy sources"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Zaragoza involved electrons, so the energy idea is tempting, but these three were cobalt and stereotactic photon events.",
+          "C": "Accidents feel like someone broke a rule, but none of these was deliberate; they were unchecked errors.",
+          "D": "Source changes sound like brachytherapy, but Exeter and Costa Rica were cobalt-60 teletherapy."
+        },
+        "whyRight": "A wrong **calibration** (Exeter, Costa Rica) or **commissioning** measurement (Toulouse) is a systematic error: every patient treated afterwards gets the wrong dose until it is found, so hundreds can be affected. New York 2005 was a **patient-specific** error (a missing MLC sequence). Independent checks of calibration and external dosimetry audits target the systematic kind.",
+        "memoryCues": [
+          "Systematic error: everyone until found.",
+          "Independent check after every source change."
+        ],
+        "allOptions": {
+          "A": "Photons.",
+          "B": "Correct.",
+          "C": "Not deliberate.",
+          "D": "Teletherapy."
+        },
+        "references": [
+          {
+            "source": "IAEA Safety Reports Series No. 17 (2000)"
+          },
+          {
+            "source": "ICRP Publication 86 (2000)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "accidents"
+      ],
+      "teaches": [
+        "b-qe-acc-intro",
+        "b-qe-acc-table"
+      ]
+    },
+    {
+      "id": "q-qe-therac",
+      "stem": "What is the main design lesson of the Therac-25 accidents?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electron beams are inherently unsafe"
+        },
+        {
+          "key": "B",
+          "text": "Software must not be the only safeguard; independent hardware interlocks are needed"
+        },
+        {
+          "key": "C",
+          "text": "Operators need longer training on the console"
+        },
+        {
+          "key": "D",
+          "text": "Manual MU calculations are more reliable than computers"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The overdoses came from electron mode, but electrons are used safely every day; the design was at fault.",
+          "C": "Operators did dismiss error messages, but the messages were cryptic and the software let the fault through; training cannot fix a race condition.",
+          "D": "Several accidents (Glasgow, North Staffordshire) were manual calculation errors, so this is not the lesson."
+        },
+        "whyRight": "The Therac-25 removed hardware interlocks used in earlier models and relied on **software alone**. A rare sequence of fast operator edits produced a beam with the target out of place. Safety-critical systems need **independent, layered interlocks** and clear error messages, and unexplained messages or patient complaints must stop treatment.",
+        "memoryCues": [
+          "Never one layer of defence.",
+          "Unexplained machine message: stop and investigate."
+        ],
+        "allOptions": {
+          "A": "Design fault, not modality.",
+          "B": "Correct.",
+          "C": "Not a training fault.",
+          "D": "Manual errors too."
+        },
+        "references": [
+          {
+            "source": "Leveson NG, Turner CS. IEEE Computer 1993"
+          },
+          {
+            "source": "ICRP Publication 86 (2000)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "accidents"
+      ],
+      "teaches": [
+        "b-qe-acc-table",
+        "b-qe-acc-pattern"
+      ]
+    },
+    {
+      "id": "q-qe-bias",
+      "stem": "In plan review, a physicist finds and corrects a wrong isocentre, signs the plan off, and misses that the fractionation was entered as 10 fractions instead of 5. Which bias best explains the miss?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anchoring"
+        },
+        {
+          "key": "B",
+          "text": "Search satisficing"
+        },
+        {
+          "key": "C",
+          "text": "Sunk cost"
+        },
+        {
+          "key": "D",
+          "text": "Cut-off bias"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Anchoring is sticking to a first impression; here the physicist did change their view about the plan.",
+          "C": "Sunk cost is reluctance to abandon invested work; the plan was not defended, just under-checked.",
+          "D": "Cut-off bias splits a continuous variable at a threshold; nothing here was dichotomised."
+        },
+        "whyRight": "**Search satisficing** is stopping once one error is found, as if each plan contained only one. The remedy is a **fixed review sequence** that runs to the end every time, whatever turned up earlier.",
+        "memoryCues": [
+          "Found one? Keep looking.",
+          "Fixed order beats free review."
+        ],
+        "allOptions": {
+          "A": "First impression.",
+          "B": "Correct.",
+          "C": "Invested work.",
+          "D": "Thresholds."
+        },
+        "references": [
+          {
+            "source": "Evans SB et al. Pract Radiat Oncol 2019 (cognitive bias in radiation oncology)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "human factors"
+      ],
+      "teaches": [
+        "b-qe-bias"
+      ]
+    },
+    {
+      "id": "q-qe-design",
+      "stem": "Which measure most directly mistake-proofs against dose-fractionation reversal?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An email reminding staff to read prescriptions carefully"
+        },
+        {
+          "key": "B",
+          "text": "A standard prescription format across all systems, with the plan unable to be approved if it does not match the directive"
+        },
+        {
+          "key": "C",
+          "text": "Annual teaching on fractionation"
+        },
+        {
+          "key": "D",
+          "text": "Asking therapists to read the prescription aloud"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Reminders feel active, but exhortation is the weakest intervention and fades within days.",
+          "C": "Teaching helps mistakes, but reversal is a slip of reading or typing, not lack of knowledge.",
+          "D": "Read-back adds a check, but it depends on the same attention that failed."
+        },
+        "whyRight": "Reversal is a design problem: systems show dose per fraction and total in different orders. A **standard prescription** (ASTRO white paper) plus a **forcing function** that blocks approval of a mismatched plan removes the opportunity rather than asking people to be careful.",
+        "memoryCues": [
+          "Design out the slip.",
+          "Forcing function beats reminder."
+        ],
+        "allOptions": {
+          "A": "Exhortation.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "Weak check."
+        },
+        "references": [
+          {
+            "source": "Evans SB et al. Pract Radiat Oncol 2016 (ASTRO standard prescriptions)"
+          },
+          {
+            "source": "Mayo CS et al. AAPM TG-263, IJROBP 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "human factors",
+        "design"
+      ],
+      "teaches": [
+        "b-qe-design",
+        "b-qe-dosefx-trap"
+      ]
+    },
+    {
+      "id": "q-qe-trog",
+      "stem": "In the TROG 02.02 head and neck trial, what was found for patients whose radiotherapy plans had major protocol deficiencies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No difference in survival"
+        },
+        {
+          "key": "B",
+          "text": "About 20 percentage points lower 2-year overall survival than compliant plans"
+        },
+        {
+          "key": "C",
+          "text": "Lower toxicity with similar survival"
+        },
+        {
+          "key": "D",
+          "text": "Better survival because doses were higher"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Plan deviations look like paperwork, but here they predicted outcome.",
+          "C": "Smaller volumes may lower toxicity, but they also miss tumour.",
+          "D": "Deviations were mostly under-coverage, not escalation."
+        },
+        "whyRight": "In TROG 02.02, about a quarter of plans were non-compliant, and major deficiencies went with **2-year overall survival of about 50% against 70%**. RTOG 9704 and a cooperative-group meta-analysis (Ohri 2013) show the same link: **radiotherapy quality is a treatment variable**.",
+        "memoryCues": [
+          "TROG 02.02: 50% vs 70%.",
+          "Quality can matter more than the trial drug."
+        ],
+        "allOptions": {
+          "A": "There was a large difference.",
+          "B": "Correct.",
+          "C": "Not the finding.",
+          "D": "Under-coverage."
+        },
+        "references": [
+          {
+            "source": "Peters LJ et al. J Clin Oncol 2010"
+          },
+          {
+            "source": "Ohri N et al. J Natl Cancer Inst 2013"
+          },
+          {
+            "source": "Abrams RA et al. IJROBP 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "quality",
+        "trials"
+      ],
+      "teaches": [
+        "b-qe-trials"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-qe-zero",
+      "front": "\"Getting to zero\" in safety means zero what?",
+      "back": "Zero harm, not zero errors.",
+      "sourceBlockId": "b-qe-harm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-nearmiss",
+      "front": "Near miss?",
+      "back": "An error caught before it reached the patient.",
+      "sourceBlockId": "b-qe-terms-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-latent",
+      "front": "Active error vs latent condition?",
+      "back": "Active: at the point of care (sharp end). Latent: dormant weakness in design, training or organisation (blunt end).",
+      "sourceBlockId": "b-qe-terms-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-slip",
+      "front": "Mistake vs slip?",
+      "back": "Mistake: wrong plan carried out as intended. Slip: right plan carried out wrongly.",
+      "sourceBlockId": "b-qe-slip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-tg100sev",
+      "front": "TG-100 severity 9-10 for dose or location?",
+      "back": "Very wrong: roughly 10-20% dose error or over 5 mm off, likely to harm the individual.",
+      "sourceBlockId": "b-qe-severity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-swiss",
+      "front": "Swiss cheese model in one line?",
+      "back": "Harm needs holes in several defences to line up.",
+      "sourceBlockId": "b-qe-reason",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-seven",
+      "front": "Median causal factors per radiotherapy event (Spraker 2017)?",
+      "back": "About seven.",
+      "sourceBlockId": "b-qe-reason",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-detect",
+      "front": "Detection of planted errors: physics check vs chart rounds?",
+      "back": "Physics check about two thirds; chart rounds about half or less.",
+      "sourceBlockId": "b-qe-leaky",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-unreported",
+      "front": "What share of errors go unreported in health care?",
+      "back": "Roughly 80-90%.",
+      "sourceBlockId": "b-qe-leaky",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-change",
+      "front": "The commonest trigger of radiotherapy accidents?",
+      "back": "A change: new equipment, software, repair, source exchange, technique or procedure.",
+      "sourceBlockId": "b-qe-acc-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-costa",
+      "front": "Costa Rica 1996?",
+      "back": "Cobalt-60 recalibration error after source change; 115 patients overdosed.",
+      "sourceBlockId": "b-qe-acc-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-epinal",
+      "front": "Epinal 2004-05 cause?",
+      "back": "Switch to dynamic wedges in planning without training or procedure; about 20% overdose in 24 prostate patients.",
+      "sourceBlockId": "b-qe-acc-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-toulouse",
+      "front": "Toulouse 2006-07 lesson?",
+      "back": "Small-field commissioning needs a suitable small detector (IAEA TRS-483).",
+      "sourceBlockId": "b-qe-acc-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-search",
+      "front": "Search satisficing?",
+      "back": "Stopping the review once one error is found.",
+      "sourceBlockId": "b-qe-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-autobias",
+      "front": "Automation bias example in IGRT?",
+      "back": "Accepting an auto-match on a narrow CBCT that registered to the wrong vertebra.",
+      "sourceBlockId": "b-qe-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-tg263",
+      "front": "AAPM TG-263 standardises what?",
+      "back": "Structure and plan names.",
+      "sourceBlockId": "b-qe-design",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-trog",
+      "front": "TROG 02.02: survival with major plan deficiencies?",
+      "back": "2-year OS about 50% vs 70% with compliant plans.",
+      "sourceBlockId": "b-qe-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qe-gap",
+      "front": "Quality gap?",
+      "back": "The difference between the benefit treatment could give and what it gives, including choices that are allowed but not best.",
+      "sourceBlockId": "b-qe-gap",
+      "kind": "manual"
+    }
+  ]
+}

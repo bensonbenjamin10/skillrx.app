@@ -53,6 +53,38 @@
     "q-avb-mobitz",
     "q-avb-pace"
   ],
+  "concepts": [
+    {
+      "slug": "complete-heart-block",
+      "name": "Complete heart block",
+      "definition": [
+        {
+          "text": "No P wave conducts: atria and ventricles beat independently, the atrial rate is always faster, and the PR varies at random. AV dissociation alone is not the same thing."
+        }
+      ],
+      "block": "b-avb-chb"
+    },
+    {
+      "slug": "second-degree-av-block",
+      "name": "AV block: first degree, Mobitz I and II",
+      "definition": [
+        {
+          "text": "First degree: PR over 200 ms. Mobitz I (Wenckebach): PR lengthens until a beat drops, usually nodal. Mobitz II: constant PR, then a sudden dropped beat, below the node."
+        }
+      ],
+      "block": "b-avb-degrees"
+    },
+    {
+      "slug": "transcutaneous-pacing",
+      "name": "Transcutaneous pacing",
+      "definition": [
+        {
+          "text": "Pad pacing as a bridge for minutes to hours. Set 60 to 70 a minute, raise the current until each spike gives a wide QRS, then confirm a pulse with each beat. Give analgesia and sedation."
+        }
+      ],
+      "block": "b-avb-tcp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -186,7 +218,18 @@
           "id": "r-inf",
           "cells": [
             "Infection and inflammation",
-            "**Aortic root abscess in endocarditis**, acute rheumatic fever (first-degree), diphtheria, Lyme disease, Chagas disease, viral myocarditis"
+            [
+              {
+                "text": "**Aortic root abscess in endocarditis**, acute rheumatic fever (first-degree), diphtheria, Lyme disease, "
+              },
+              {
+                "text": "Chagas disease",
+                "concept": "chagas-disease"
+              },
+              {
+                "text": ", viral myocarditis"
+              }
+            ]
           ]
         },
         {
@@ -239,7 +282,8 @@
         },
         {
           "text": "Yellow oleander",
-          "bold": true
+          "bold": true,
+          "concept": "yellow-oleander-poisoning"
         },
         {
           "text": " seeds, taken in self-poisoning in south India and Sri Lanka, act like digoxin and cause sinus and AV block; anti-digoxin Fab works but is costly and seldom available, so atropine and temporary pacing carry most patients. "
@@ -253,7 +297,8 @@
         },
         {
           "text": "Diphtheria myocarditis",
-          "bold": true
+          "bold": true,
+          "concept": "diphtheritic-myocarditis"
         },
         {
           "text": " in unvaccinated children can cause complete block with a high death rate. Permanent pacemaker implantation is covered under Ayushman Bharat PM-JAY, which has widened access beyond large private centres."
@@ -436,7 +481,8 @@
         },
         {
           "text": "digoxin toxicity",
-          "bold": true
+          "bold": true,
+          "concept": "digoxin-toxicity"
         },
         {
           "text": " or nodal drugs. The note on AF mechanisms, rate and rhythm covers the drugs that cause it."
@@ -590,7 +636,8 @@
         },
         {
           "text": "heart transplant",
-          "bold": true
+          "bold": true,
+          "concept": "heart-transplantation"
         },
         {
           "text": " recipient, the denervated heart does not respond. UK and European 2025 guidance advises against atropine in high-degree block with a wide QRS. Do not let a failed dose of atropine delay pacing."
@@ -897,7 +944,14 @@
       "id": "b-avb-pace",
       "content": [
         {
-          "text": "The rule is simpler than for sinus node disease: "
+          "text": "The rule is simpler than for "
+        },
+        {
+          "text": "sinus node disease",
+          "concept": "sick-sinus-syndrome"
+        },
+        {
+          "text": ": "
         },
         {
           "text": "block below the node is paced whether or not it causes symptoms",
@@ -918,7 +972,14 @@
           "bold": true
         },
         {
-          "text": " are paced only when symptoms clearly come from them, or when an EP study shows the block is infranodal. Before any device, rule out what will reverse: drugs, hyperkalaemia, Lyme carditis, acute inferior MI, hypothyroidism."
+          "text": " are paced only when symptoms clearly come from them, or when an EP study shows the block is infranodal. Before any device, rule out what will reverse: drugs, hyperkalaemia, "
+        },
+        {
+          "text": "Lyme carditis",
+          "concept": "lyme-carditis"
+        },
+        {
+          "text": ", acute inferior MI, hypothyroidism."
         }
       ]
     },
@@ -1056,7 +1117,8 @@
         },
         {
           "text": "cardiac resynchronisation therapy",
-          "bold": true
+          "bold": true,
+          "concept": "cardiac-resynchronisation-therapy"
         },
         {
           "text": " or "
@@ -1286,6 +1348,9 @@
       "teaches": [
         "b-avb-degrees",
         "b-avb-wenck"
+      ],
+      "concepts": [
+        "second-degree-av-block"
       ]
     },
     {
@@ -1635,6 +1700,9 @@
       "teaches": [
         "b-avb-tcp",
         "b-avb-tcp-trap"
+      ],
+      "concepts": [
+        "transcutaneous-pacing"
       ]
     }
   ],

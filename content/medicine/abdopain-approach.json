@@ -48,6 +48,28 @@
     "q-ap-pace",
     "q-ap-elderly"
   ],
+  "concepts": [
+    {
+      "slug": "referred-pain",
+      "name": "Referred pain",
+      "definition": [
+        {
+          "text": "Pain felt in skin that shares the cord segment of the sick organ: shoulder tip from the diaphragm, back from the pancreas or aorta, groin and testis from the ureter."
+        }
+      ],
+      "block": "b-ap-parietal"
+    },
+    {
+      "slug": "visceral-pain",
+      "name": "Visceral pain",
+      "definition": [
+        {
+          "text": "Dull, poorly localised midline pain from a stretched or inflamed hollow organ or capsule. Foregut pain is felt in the epigastrium, midgut around the umbilicus, hindgut above the pubis."
+        }
+      ],
+      "block": "b-ap-visceral"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -238,7 +260,12 @@
         {
           "id": "r-porphyria",
           "cells": [
-            "Acute porphyria",
+            [
+              {
+                "text": "Acute porphyria",
+                "concept": "acute-porphyria"
+              }
+            ],
             "Severe pain with a soft abdomen, neuropathy, confusion, low sodium, dark urine",
             "Urine porphobilinogen"
           ]
@@ -270,7 +297,19 @@
         {
           "id": "r-hae",
           "cells": [
-            "Hereditary angioedema; familial Mediterranean fever",
+            [
+              {
+                "text": "Hereditary angioedema",
+                "concept": "hereditary-angioedema"
+              },
+              {
+                "text": "; "
+              },
+              {
+                "text": "familial Mediterranean fever",
+                "concept": "familial-mediterranean-fever"
+              }
+            ],
             "Recurrent attacks with normal scans; swelling of lips or limbs, or fever with serositis",
             "C4 (angioedema); clinical and genetic (FMF)"
           ]
@@ -365,7 +404,18 @@
           "id": "r-rif",
           "cells": [
             "Right iliac fossa",
-            "Appendicitis, mesenteric adenitis, ileocaecal TB, Crohn's, ureteric colic, ovarian cyst",
+            [
+              {
+                "text": "Appendicitis, mesenteric adenitis, ileocaecal TB, Crohn's, "
+              },
+              {
+                "text": "ureteric colic",
+                "concept": "renal-colic"
+              },
+              {
+                "text": ", ovarian cyst"
+              }
+            ],
             "Ectopic pregnancy; ovarian torsion"
           ]
         },
@@ -491,7 +541,16 @@
           "text": " the appendix is pushed upward. In "
         },
         {
-          "text": "Asian patients, diverticulitis is often right-sided",
+          "text": "Asian patients, ",
+          "bold": true
+        },
+        {
+          "text": "diverticulitis",
+          "bold": true,
+          "concept": "diverticulitis"
+        },
+        {
+          "text": " is often right-sided",
           "bold": true
         },
         {
@@ -557,7 +616,8 @@
         },
         {
           "text": "Sigmoid volvulus",
-          "bold": true
+          "bold": true,
+          "concept": "sigmoid-volvulus"
         },
         {
           "text": " is common in parts of North India. Take a fever and travel history in every acute abdomen."
@@ -807,7 +867,14 @@
           "bold": true
         },
         {
-          "text": " until shown otherwise. Both give loin pain to the groin and microscopic haematuria can occur with either. Feel for a pulsatile mass, check the BP and do a "
+          "text": " until shown otherwise. Both give loin pain to the groin and "
+        },
+        {
+          "text": "microscopic haematuria",
+          "concept": "microscopic-haematuria"
+        },
+        {
+          "text": " can occur with either. Feel for a pulsatile mass, check the BP and do a "
         },
         {
           "text": "bedside ultrasound of the aorta",
@@ -831,7 +898,8 @@
         },
         {
           "text": "neutropenic enterocolitis",
-          "bold": true
+          "bold": true,
+          "concept": "neutropenic-enterocolitis"
         },
         {
           "text": " (typhlitis: right-sided pain, fever and a thickened caecum during neutropenia), "
@@ -1379,6 +1447,9 @@
       ],
       "teaches": [
         "b-ap-parietal"
+      ],
+      "concepts": [
+        "referred-pain"
       ]
     },
     {

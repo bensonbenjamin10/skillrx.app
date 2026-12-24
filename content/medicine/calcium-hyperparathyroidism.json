@@ -52,6 +52,38 @@
     "q-hpt-presentation",
     "q-hpt-criteria"
   ],
+  "concepts": [
+    {
+      "slug": "primary-hyperparathyroidism",
+      "name": "Primary hyperparathyroidism",
+      "definition": [
+        {
+          "text": "Autonomous PTH secretion that keeps calcium high; a single benign adenoma in about 80 to 85%. The commonest cause of hypercalcaemia in outpatients, mostly women after the menopause."
+        }
+      ],
+      "block": "b-hpt-path"
+    },
+    {
+      "slug": "secondary-hyperparathyroidism",
+      "name": "Secondary and tertiary hyperparathyroidism",
+      "definition": [
+        {
+          "text": "Secondary: a normal gland answering low calcium or calcitriol (vitamin D deficiency, CKD), so calcium is low or normal. Tertiary: nodular glands that secrete on their own, with high calcium."
+        }
+      ],
+      "block": "b-hpt-secondary"
+    },
+    {
+      "slug": "parathyroidectomy-criteria",
+      "name": "Parathyroidectomy: who needs it",
+      "definition": [
+        {
+          "text": "In primary disease: calcium more than 1 mg/dL above normal, T-score -2.5 or lower or a vertebral fracture, eGFR below 60, kidney stones, high urine calcium, or age under 50."
+        }
+      ],
+      "block": "b-hpt-criteria"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -323,8 +355,13 @@
           "text": ", on more than one occasion. Then four checks. "
         },
         {
-          "text": "Exclude FHH",
+          "text": "Exclude ",
           "bold": true
+        },
+        {
+          "text": "FHH",
+          "bold": true,
+          "concept": "familial-hypocalciuric-hypercalcaemia"
         },
         {
           "text": " with a 24-hour urine calcium and the calcium/creatinine clearance ratio (see calcium-hypercalcaemia). "
@@ -355,7 +392,14 @@
           "bold": true
         },
         {
-          "text": ": DXA at the lumbar spine, hip and distal one-third radius, and a vertebral fracture assessment or spine X-ray."
+          "text": ": "
+        },
+        {
+          "text": "DXA",
+          "concept": "dxa-t-score"
+        },
+        {
+          "text": " at the lumbar spine, hip and distal one-third radius, and a vertebral fracture assessment or spine X-ray."
         }
       ]
     },
@@ -392,7 +436,14 @@
           "bold": true
         },
         {
-          "text": " A negative sestamibi scan does not exclude PHPT, and a thyroid nodule or lymph node can look like an adenoma. Order localisation only once the biochemistry is settled and surgery is planned: "
+          "text": " A negative sestamibi scan does not exclude PHPT, and a "
+        },
+        {
+          "text": "thyroid nodule",
+          "concept": "thyroid-nodule"
+        },
+        {
+          "text": " or lymph node can look like an adenoma. Order localisation only once the biochemistry is settled and surgery is planned: "
         },
         {
           "text": "neck ultrasound with 99mTc-sestamibi",
@@ -613,7 +664,14 @@
           "bold": true
         },
         {
-          "text": " (subtotal or total parathyroidectomy with autotransplant in MEN1). After surgery, calcium usually dips for a few days; transient hypocalcaemia is common and permanent hypoparathyroidism uncommon in expert hands."
+          "text": " (subtotal or total parathyroidectomy with autotransplant in MEN1). After surgery, calcium usually dips for a few days; transient hypocalcaemia is common and permanent "
+        },
+        {
+          "text": "hypoparathyroidism",
+          "concept": "hypoparathyroidism"
+        },
+        {
+          "text": " uncommon in expert hands."
         }
       ]
     },
@@ -721,8 +779,13 @@
           "id": "i-bisph",
           "text": [
             {
-              "text": "Bisphosphonates or denosumab",
+              "text": "Bisphosphonates or ",
               "bold": true
+            },
+            {
+              "text": "denosumab",
+              "bold": true,
+              "concept": "denosumab"
             },
             {
               "text": " raise bone density but do not lower calcium much. For osteoporosis when surgery is not done."
@@ -854,7 +917,21 @@
             ],
             [
               {
-                "text": "Pituitary adenomas, pancreatic and duodenal neuroendocrine tumours (gastrinoma, insulinoma)"
+                "text": "Pituitary adenomas, pancreatic and duodenal neuroendocrine tumours ("
+              },
+              {
+                "text": "gastrinoma",
+                "concept": "gastrinoma"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "insulinoma",
+                "concept": "insulinoma"
+              },
+              {
+                "text": ")"
               }
             ]
           ]
@@ -1111,7 +1188,14 @@
           "bold": true
         },
         {
-          "text": ", where FGF-23 rises, calcitriol falls and phosphate is retained (see ckd-complications for CKD-MBD and its treatment). "
+          "text": ", where FGF-23 rises, calcitriol falls and phosphate is retained (see ckd-complications for "
+        },
+        {
+          "text": "CKD-MBD",
+          "concept": "ckd-mbd"
+        },
+        {
+          "text": " and its treatment). "
         },
         {
           "text": "Tertiary hyperparathyroidism",
@@ -1431,6 +1515,9 @@
       "teaches": [
         "b-hpt-radius-pearl",
         "b-hpt-criteria"
+      ],
+      "concepts": [
+        "parathyroidectomy-criteria"
       ]
     },
     {
@@ -1597,6 +1684,9 @@
       "teaches": [
         "b-hpt-types",
         "b-hpt-secondary"
+      ],
+      "concepts": [
+        "secondary-hyperparathyroidism"
       ]
     },
     {

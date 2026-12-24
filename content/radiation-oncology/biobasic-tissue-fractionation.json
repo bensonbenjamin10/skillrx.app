@@ -1,0 +1,1862 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "biobasic-tissue-fractionation",
+  "title": "Normal tissue response, dose rate and fractionation in practice: latency, consequential effects and worked isoeffect calculations",
+  "book": "perez-brady-8e",
+  "chapter": 3,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 36
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "Consequential late effects",
+   "Hierarchical and flexible tissues",
+   "Isoeffect calculation",
+   "Concomitant boost EQD2",
+   "Time-corrected BED",
+   "Dose-rate effect"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 431,
+   "to": 490
+  },
+  "guidelines": [
+   "Perez and Brady's Principles and Practice of Radiation Oncology, 8th ed., chapter 3",
+   "RCR. Unscheduled treatment interruptions, 4th ed. (2019)",
+   "ICRU Report 89 (2016)",
+   "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1): Radiation therapy sources, equipment and installations (2011)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-bb3-hier",
+  "q-bb3-solve"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-bed-eqd2",
+   "name": "BED and EQD2",
+   "definition": [
+    {
+     "text": "Ways to compare schedules (n fractions of d). BED = total dose x (1 + d/(alpha/beta)); EQD2 = total dose x (d + alpha/beta)/(2 + alpha/beta), the equivalent dose in 2 Gy fractions."
+    }
+   ],
+   "block": "b-bb3-boost"
+  },
+  {
+   "slug": "ro-hyperfractionation",
+   "name": "Hyperfractionation",
+   "definition": [
+    {
+     "text": "Two smaller fractions a day instead of one. Two of 1.19 Gy give about 11% more tumour effect than 2 Gy daily for the same late effect, at the price of heavier acute reactions."
+    }
+   ],
+   "block": "b-bb3-hyperfx"
+  },
+  {
+   "slug": "ro-accelerated-repopulation",
+   "name": "Accelerated repopulation",
+   "definition": [
+    {
+     "text": "Surviving clonogens regrowing during treatment. It can hide behind a shrinking tumour, so imaging during the course cannot show that it has not started."
+    }
+   ],
+   "block": "b-bb3-repop"
+  },
+  {
+   "slug": "ro-dose-rate-effect",
+   "name": "Dose-rate effect",
+   "definition": [
+    {
+     "text": "As dose rate falls, more sublethal damage is repaired during delivery and late tissues are spared. Continuous low-dose-rate treatment behaves like a great many tiny fractions."
+    }
+   ],
+   "block": "b-bb3-doserate"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bb3-normal",
+   "level": 1,
+   "text": "Normal tissue response: turnover, latency and consequential late effects",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-hier",
+   "content": [
+    {
+     "text": "Two kinds of tissue organisation explain most of the timing of radiation injury. "
+    },
+    {
+     "text": "Hierarchical (H-type) tissues",
+     "bold": true
+    },
+    {
+     "text": " have stem cells that feed a transit compartment and then mature, non-dividing functional cells: epidermis, oral and gut mucosa, bone marrow. Radiation sterilises the stem and transit cells, but the mature cells live out their normal span, so the "
+    },
+    {
+     "text": "time to the reaction is set by the lifespan of the mature cells and barely depends on dose",
+     "bold": true
+    },
+    {
+     "text": "; the dose decides how severe it is and how long it lasts. "
+    },
+    {
+     "text": "Flexible (F-type) tissues",
+     "bold": true
+    },
+    {
+     "text": " such as liver, lung, kidney and vessel lining are made of functional cells that divide only when asked; damage stays hidden until the cells are called on to divide, often months later, and here a higher dose brings injury on sooner."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-blood",
+   "content": [
+    {
+     "text": "Blood counts show turnover at work. "
+    },
+    {
+     "text": "Lymphocytes",
+     "bold": true
+    },
+    {
+     "text": " fall within hours to days, because they die in interphase; even circulating lymphocytes passing through a large field are killed, which is why lymphopenia develops during long or large-volume courses (and has been linked with poorer survival in glioblastoma and lung cancer series). "
+    },
+    {
+     "text": "Granulocytes and platelets",
+     "bold": true
+    },
+    {
+     "text": " fall over one to three weeks, as their short-lived mature cells are not replaced. "
+    },
+    {
+     "text": "Red cells",
+     "bold": true
+    },
+    {
+     "text": " fall slowly, because they live about 120 days. In the same way, sperm counts fall over weeks and can stay low for months to years, because recovery depends on how many stem cells survived."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bb3-latency",
+   "caption": "Acute, subacute and late radiation effects by organ (typical patterns; timing varies with dose and volume)",
+   "rowHeaders": true,
+   "columns": [
+    "Organ",
+    "Acute (during treatment to about 3 months)",
+    "Subacute (about 2 to 6 months)",
+    "Late (months to years)"
+   ],
+   "rows": [
+    {
+     "id": "r-l-skin",
+     "cells": [
+      [
+       {
+        "text": "Skin"
+       }
+      ],
+      [
+       {
+        "text": "Erythema, dry then moist desquamation, itch"
+       }
+      ],
+      [
+       {
+        "text": "Pigment change as it heals"
+       }
+      ],
+      [
+       {
+        "text": "Telangiectasia, atrophy, fibrosis, lymphoedema, ulceration or necrosis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-l-hn",
+     "cells": [
+      [
+       {
+        "text": "Head and neck"
+       }
+      ],
+      [
+       {
+        "text": "Mucositis, candidiasis, taste loss, dysphagia"
+       }
+      ],
+      [
+       {
+        "text": "Slow-healing mucosa"
+       }
+      ],
+      [
+       {
+        "text": "Xerostomia, caries, trismus, osteoradionecrosis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-l-cns",
+     "cells": [
+      [
+       {
+        "text": "Brain and cord"
+       }
+      ],
+      [
+       {
+        "text": "Oedema: headache, nausea, fatigue"
+       }
+      ],
+      [
+       {
+        "text": "Somnolence; "
+       },
+       {
+        "text": "Lhermitte sign",
+        "concept": "ro-lhermitte-sign"
+       },
+       {
+        "text": " from transient demyelination"
+       }
+      ],
+      [
+       {
+        "text": "Necrosis, cognitive decline, cavernomas; myelopathy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-l-lung",
+     "cells": [
+      [
+       {
+        "text": "Lung"
+       }
+      ],
+      [
+       {
+        "text": "Rarely symptomatic"
+       }
+      ],
+      [
+       {
+        "text": "Pneumonitis: cough, breathlessness, fever"
+       }
+      ],
+      [
+       {
+        "text": "Fibrosis and restriction; extent depends on volume"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-l-heart",
+     "cells": [
+      [
+       {
+        "text": "Heart and vessels"
+       }
+      ],
+      [
+       {
+        "text": "Pericarditis (uncommon now)"
+       }
+      ],
+      [
+       {
+        "text": "Pericardial effusion"
+       }
+      ],
+      [
+       {
+        "text": "Coronary disease, valve disease, cardiomyopathy, carotid stenosis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-l-gi",
+     "cells": [
+      [
+       {
+        "text": "Oesophagus, stomach, bowel"
+       }
+      ],
+      [
+       {
+        "text": "Oesophagitis, nausea, diarrhoea"
+       }
+      ],
+      [
+       {
+        "text": "Persistent proctitis"
+       }
+      ],
+      [
+       {
+        "text": "Stricture, ulcer, fistula, obstruction, chronic bleeding"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-late",
+   "content": [
+    {
+     "text": "Late effects are not simply delayed acute effects. They come from slow loss of parenchymal cells, "
+    },
+    {
+     "text": "damage to small vessels",
+     "bold": true
+    },
+    {
+     "text": " (endothelial loss, narrowing, telangiectasia) and a self-sustaining cycle of "
+    },
+    {
+     "text": "chronic inflammation and fibrosis",
+     "bold": true
+    },
+    {
+     "text": " in which cytokines such as TGF-β drive fibroblasts to lay down collagen. They depend strongly on "
+    },
+    {
+     "text": "fraction size",
+     "bold": true
+    },
+    {
+     "text": " (low α/β) and are progressive and largely irreversible. A "
+    },
+    {
+     "text": "consequential late effect",
+     "bold": true
+    },
+    {
+     "text": " is different: a late injury that grows out of a severe acute one, such as a mucosal ulcer that never heals and becomes a chronic ulcer, stricture or fistula. Its risk follows the acute reaction, so it rises with acceleration and with concurrent chemotherapy rather than with fraction size alone."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb3-latency-pearl",
+   "content": [
+    {
+     "text": "Acute timing is set by cell lifespan; late damage is set by fraction size.",
+     "bold": true
+    },
+    {
+     "text": " A consequential late effect is the exception: it follows the severity of the acute reaction."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-hier",
+   "questionId": "q-bb3-hier"
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-retreat",
+   "content": [
+    {
+     "text": "Retreatment tolerance",
+     "bold": true
+    },
+    {
+     "text": " follows the same split. Acute-responding tissues (mucosa, marrow, skin epithelium) recover almost completely within months, because surviving stem cells repopulate. Late-responding tissues recover partially or not at all: animal studies of spinal cord show substantial but incomplete recovery over one to two years, more when the first dose was well below tolerance and the interval long; kidney shows essentially none. The closer the first course came to tolerance, the higher the "
+    },
+    {
+     "text": "remembered dose",
+     "bold": true
+    },
+    {
+     "text": ". Previously irradiated tissue also tolerates other injuries poorly: a dental extraction can start osteoradionecrosis, and surgery in an irradiated field heals slowly. Numbers for summing courses are in 'Reirradiation: ESTRO-EORTC definitions, tissue recovery and cumulative EQD2' and 'BED, EQD2 and overall treatment time: calculations and treatment gaps'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-patient",
+   "content": [
+    {
+     "text": "Patients given the same dose react very differently, and most of that spread comes from "
+    },
+    {
+     "text": "the patient, not the plan",
+     "bold": true
+    },
+    {
+     "text": ": in a study of telangiectasia after breast radiotherapy, deterministic patient factors explained most of the variation (Safwat 2002). Known modifiers include smoking, diabetes, connective tissue disease (scleroderma, active lupus), inherited repair defects and, for the heart, baseline cardiac risk: major coronary events after breast radiotherapy rose by about "
+    },
+    {
+     "text": "7.4% per gray of mean heart dose",
+     "bold": true
+    },
+    {
+     "text": " (Darby 2013). Genome-wide studies (for example the REQUITE cohort) have found variants linked with particular late effects, but no test is yet used to choose doses, and inherited cancer risk scores do not predict toxicity."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-benign",
+   "content": [
+    {
+     "text": "The same tissue effects are used on purpose. Low doses stop fibroblast and osteoblast proliferation after surgery (keloid, "
+    },
+    {
+     "text": "heterotopic ossification",
+     "concept": "ro-heterotopic-ossification"
+    },
+    {
+     "text": "), damp inflammation (osteoarthritis, "
+    },
+    {
+     "text": "plantar fasciitis",
+     "concept": "ro-plantar-fasciitis"
+    },
+    {
+     "text": ") and, as stereotactic radioablation, alter cardiac conduction in refractory ventricular tachycardia (ENCORE-VT, Robinson 2019). See 'Radiation for benign disease: principles, cancer risk, low-dose RT for osteoarthritis and painful heel, and heterotopic ossification'."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb3-dental-trap",
+   "title": "Where people go wrong: extracting a tooth in a heavily irradiated mandible without planning",
+   "content": [
+    {
+     "text": "The mandible that received high dose remembers it for life. An extraction years later can start "
+    },
+    {
+     "text": "osteoradionecrosis",
+     "bold": true
+    },
+    {
+     "text": ". Extract doubtful teeth before radiotherapy, keep fluoride and hygiene up for life, and plan any later extraction in an irradiated jaw with the dental team."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-conseq",
+   "questionId": "q-bb3-conseq"
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-retreat",
+   "questionId": "q-bb3-retreat"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb3-rs",
+   "level": 1,
+   "text": "The Rs and dose rate at work in a course of treatment",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-rs-balance",
+   "content": [
+    {
+     "text": "The Rs are defined in 'Fractionation radiobiology: the five Rs and the linear-quadratic model'. In a real course they pull in different directions. "
+    },
+    {
+     "text": "Repair",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "normal-tissue repopulation",
+     "bold": true
+    },
+    {
+     "text": " favour small fractions and enough time. "
+    },
+    {
+     "text": "Tumour repopulation",
+     "bold": true
+    },
+    {
+     "text": " favours a short course. "
+    },
+    {
+     "text": "Reoxygenation",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "redistribution",
+     "bold": true
+    },
+    {
+     "text": " need gaps between fractions, but hours to a day are enough. The 2 Gy daily, five days a week pattern was a compromise from the era of large two-dimensional fields that irradiated much normal tissue. With conformal and image-guided treatment the volume of normal tissue at high dose is smaller, so larger fractions are often safe, and the best schedule depends on the tumour's α/β and repopulation rate. Surviving populations can also become more resistant during a course: "
+    },
+    {
+     "text": "stem-like cells",
+     "concept": "ro-cancer-stem-cells"
+    },
+    {
+     "text": " and cells parked in resistant phases are enriched."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-repop",
+   "content": [
+    {
+     "text": "Accelerated repopulation can hide behind a shrinking tumour. In a rat rhabdomyosarcoma given a single dose that left 1% of clonogens, the tumour kept shrinking for days while the "
+    },
+    {
+     "text": "surviving clonogens were already regrowing exponentially",
+     "bold": true
+    },
+    {
+     "text": " (Hermens and Barendsen 1969). Imaging during treatment therefore cannot tell you that repopulation has not started. Clinical consequences and the time factor are in 'BED, EQD2 and overall treatment time: calculations and treatment gaps'; the signalling behind it is in 'Tumour hypoxia, HIF signalling and angiogenesis: how the microenvironment resists radiation'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-hyperfx",
+   "content": [
+    {
+     "text": "Worked example: why hyperfractionation gains about 10%. Suppose late tissue (α/β 3) can take what 2 Gy a day gives it: BED3 = 2 × (1 + 2/3) = 3.33 Gy3 per day. With "
+    },
+    {
+     "text": "two fractions a day",
+     "bold": true
+    },
+    {
+     "text": " of size d, late-tissue BED per day = 2d(1 + d/3). Setting 2d(1 + d/3) = 3.33 gives d² + 3d - 5 = 0, so "
+    },
+    {
+     "text": "d = 1.19 Gy",
+     "bold": true
+    },
+    {
+     "text": ". Now the tumour (α/β 10): two fractions of 1.19 Gy give 2 × 1.19 × (1 + 0.119) = 2.66 Gy10 per day, against 2 × 1.2 = 2.40 Gy10 per day from one 2 Gy fraction: "
+    },
+    {
+     "text": "about 11% more tumour effect",
+     "bold": true
+    },
+    {
+     "text": " for the same late effect, at the price of heavier acute reactions. This is the logic behind RTOG 9003 and the "
+    },
+    {
+     "text": "MARCH meta-analysis",
+     "concept": "ro-march"
+    },
+    {
+     "text": " (see 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology')."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb3-6h-pearl",
+   "content": [
+    {
+     "text": "Hyperfractionation pays only if repair is complete.",
+     "bold": true
+    },
+    {
+     "text": " Two fractions a day need at least 6 hours between them; with shorter gaps the late-tissue saving disappears."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-doserate",
+   "content": [
+    {
+     "text": "Dose rate",
+     "bold": true
+    },
+    {
+     "text": " acts through repair during delivery. As the rate falls from about 1 Gy per minute towards a few centigray per minute, more sublethal damage is repaired while the dose is still being given, the shoulder disappears, and the survival curve flattens towards the pure α slope: continuous low-dose-rate (LDR) treatment behaves like a great many tiny fractions and spares late tissues as hyperfractionation does. In some cycling cells there is a narrow band of low dose rates where lowering the rate further "
+    },
+    {
+     "text": "kills more",
+     "bold": true
+    },
+    {
+     "text": " (the inverse dose-rate effect), because cells progress into G2 and are held there, in a sensitive phase. LDR brachytherapy adds a "
+    },
+    {
+     "text": "double advantage",
+     "bold": true
+    },
+    {
+     "text": ": low dose rate plus a steep dose fall-off around the sources; a misplaced seed, however, leaves a cold spot. The G factor and HDR against LDR are in 'Radiobiology of brachytherapy: dose rate, LDR, PDR and HDR, and radiation protection'."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bb3-india-co60",
+   "content": [
+    {
+     "text": "Many Indian departments still treat with "
+    },
+    {
+     "text": "cobalt-60 ",
+     "bold": true
+    },
+    {
+     "text": "teletherapy",
+     "bold": true,
+     "concept": "ro-teletherapy"
+    },
+    {
+     "text": ". The source decays with a half-life of "
+    },
+    {
+     "text": "5.27 years",
+     "bold": true
+    },
+    {
+     "text": ", so its output falls by about "
+    },
+    {
+     "text": "1.1% a month",
+     "bold": true
+    },
+    {
+     "text": " and beam-on times lengthen. Does that slower dose rate change the biology? Hardly: a 2 Gy fraction still takes only minutes, far shorter than the time cells need to repair sublethal damage, so each fraction still acts as an acute dose. What the decay does change is throughput and dose accuracy: recalculate treatment times to the current source activity (daily decay correction) and plan the source exchange. No fixed AERB rule sets when; departments usually replace a teletherapy source after about one half-life, when beam-on times grow long, and the exchange, transport and return of the old source each need AERB authorisation."
+    }
+   ],
+   "sources": [
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+    "IAEA DIRAC (Directory of Radiotherapy Centres)"
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb3-acc-trap",
+   "title": "Where people go wrong: accelerating without counting the acute cost",
+   "content": [
+    {
+     "text": "Shortening a course beats tumour repopulation, but it also gives mucosa less time to repopulate. Push too hard (three fractions a day, short gaps, or acceleration on top of chemotherapy) and severe acute reactions turn into "
+    },
+    {
+     "text": "consequential late damage",
+     "bold": true
+    },
+    {
+     "text": ": an EORTC trial of 72 Gy in 5 weeks (Horiot 1997) is the warning. Acceleration needs a check on the acute reaction as well as on the late-tissue EQD2."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-sixth",
+   "content": [
+    {
+     "text": "A sixth R, "
+    },
+    {
+     "text": "reactivation of the anti-tumour immune response",
+     "bold": true
+    },
+    {
+     "text": ", has been proposed: radiation can release antigens and danger signals and help T cells reach and recognise the tumour, and in laboratory models the effect depends on dose and fraction size (very large single doses can switch it off). Human thresholds are not known. Mechanisms and trials are covered in 'Radiation and the immune system: in situ vaccination, immunogenic cell death, cGAS-STING and the abscopal effect'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-hyperfx",
+   "questionId": "q-bb3-hyperfx"
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-co60",
+   "questionId": "q-bb3-co60"
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-repop",
+   "questionId": "q-bb3-repop"
+  },
+  {
+   "type": "heading",
+   "id": "h-bb3-worked",
+   "level": 1,
+   "text": "Worked problems: designing an isoeffective schedule, boosts and treatment time",
+   "minutes": 12
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-method",
+   "content": [
+    {
+     "text": "The formulas for BED and EQD2 are set out in 'BED, EQD2 and overall treatment time: calculations and treatment gaps'. To design or compare a schedule, work in four steps. "
+    },
+    {
+     "text": "1. Choose the tissue that limits you",
+     "bold": true
+    },
+    {
+     "text": " and its α/β (usually a late-responding organ, 3 Gy, or 2 Gy for cord and brain). "
+    },
+    {
+     "text": "2. Work out the reference BED",
+     "bold": true
+    },
+    {
+     "text": ", for example BED3 of the standard schedule. "
+    },
+    {
+     "text": "3. Solve for the unknown.",
+     "bold": true
+    },
+    {
+     "text": " For n fractions of unknown size d: n·d·(1 + d/(α/β)) = BED, so "
+    },
+    {
+     "text": "d = [-(α/β) + √((α/β)² + 4·(α/β)·BED/n)] / 2",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "4. Check the other tissue",
+     "bold": true
+    },
+    {
+     "text": " (tumour α/β) and, above all, whether a trial has tested a schedule close to yours."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bb3-solve-pearl",
+   "content": [
+    {
+     "text": "Design on the limiting tissue, then check the tumour, then find the trial.",
+     "bold": true
+    },
+    {
+     "text": " The arithmetic proposes; evidence decides."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-boost",
+   "content": [
+    {
+     "text": "Worked example: a concomitant boost. In the RTOG 9003 concomitant-boost arm, 54 Gy in 30 fractions of 1.8 Gy treats the large volume, and a second daily fraction of 1.5 Gy to the gross tumour adds 18 Gy in 12 fractions in the last weeks: 72 Gy over 6 weeks. For the "
+    },
+    {
+     "text": "gross tumour",
+     "bold": true
+    },
+    {
+     "text": " (α/β 10): 54 × (1.8 + 10)/12 = 53.1 plus 18 × (1.5 + 10)/12 = 17.3, so "
+    },
+    {
+     "text": "70.4 Gy EQD2",
+     "bold": true
+    },
+    {
+     "text": ", before any credit for the shorter time. For "
+    },
+    {
+     "text": "late tissue in the boost volume",
+     "bold": true
+    },
+    {
+     "text": " (α/β 3): 54 × 4.8/5 = 51.8 plus 18 × 4.5/5 = 16.2, so "
+    },
+    {
+     "text": "68.0 Gy EQD2",
+     "bold": true
+    },
+    {
+     "text": ". Small boost fractions give the tumour about the effect of 70 Gy in 35 while sparing late tissue, and the course is a week shorter."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bb3-time",
+   "content": [
+    {
+     "text": "Worked example: putting time into BED. Compare "
+    },
+    {
+     "text": "66 Gy in 33 fractions",
+     "bold": true
+    },
+    {
+     "text": " given five days a week (first to last fraction about 45 days) with the same dose six days a week (about 38 days), as in DAHANCA 6 and 7. Without time, BED10 = 66 × 1.2 = 79.2 Gy10 for both. Use the RCR working values for head and neck squamous cancer: repopulation starts at about day 28 and wastes about "
+    },
+    {
+     "text": "0.9 Gy10 per day",
+     "bold": true
+    },
+    {
+     "text": " after that. Five a week: 79.2 - 0.9 × (45 - 28) = "
+    },
+    {
+     "text": "63.9 Gy10",
+     "bold": true
+    },
+    {
+     "text": ". Six a week: 79.2 - 0.9 × (38 - 28) = "
+    },
+    {
+     "text": "70.2 Gy10",
+     "bold": true
+    },
+    {
+     "text": ". The difference, 6.3 Gy10, is about "
+    },
+    {
+     "text": "5 Gy of EQD2",
+     "bold": true
+    },
+    {
+     "text": " (divide by 1.2): in line with the 10% gain in 5-year locoregional control that DAHANCA 6 and 7 reported. The time factor is an estimate with wide uncertainty; use it to compare schedules, not to predict a patient's outcome."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bb3-ab-trap",
+   "title": "Where people go wrong: designing on the tumour's α/β",
+   "content": [
+    {
+     "text": "If you solve for a hypofractionated schedule using α/β 10 because 'it is the tumour we are treating', you will pick fractions that give late tissues far more than the reference. Always solve on the "
+    },
+    {
+     "text": "dose-limiting tissue",
+     "bold": true
+    },
+    {
+     "text": ", then see what the tumour gets. And never stretch the arithmetic beyond about 8 to 10 Gy per fraction without published fraction-specific constraints."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-solve",
+   "questionId": "q-bb3-solve"
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-boost",
+   "questionId": "q-bb3-boost"
+  },
+  {
+   "type": "question",
+   "id": "b-bb3-q-time",
+   "questionId": "q-bb3-time"
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-bb3-lesson",
+   "title": "Designing a five-fraction whole-breast schedule from first principles",
+   "minutes": 8,
+   "reason": "Solving for an isoeffective dose per fraction is a chain of choices (which tissue, which α/β, a quadratic, a check on the tumour, then the evidence). Doing it once by hand shows why five-fraction breast schedules look the way they do.",
+   "intro": "Find the once-weekly or daily five-fraction dose that matches 50 Gy in 25 for late breast tissue, then check it.",
+   "case": [
+    {
+     "text": "A centre wants a "
+    },
+    {
+     "text": "five-fraction whole-breast",
+     "bold": true
+    },
+    {
+     "text": " schedule that gives the same late normal-tissue effect as the old standard of "
+    },
+    {
+     "text": "50 Gy in 25 fractions",
+     "bold": true
+    },
+    {
+     "text": ". Use α/β = 3 Gy for late breast effects."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-bb3-tissue",
+     "prompt": "Which tissue should the calculation be built on?",
+     "hint": "Which effect limits how far you can push fraction size?",
+     "why": [
+      {
+       "text": "Large fractions threaten "
+      },
+      {
+       "text": "late",
+       "bold": true
+      },
+      {
+       "text": " normal tissue (fibrosis, shrinkage, telangiectasia) most. Design on the late tissue with its convention, α/β 3 Gy, and check the tumour afterwards."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-bb3-late",
+       "text": "Late-responding breast tissue, α/β about 3 Gy",
+       "right": true
+      },
+      {
+       "id": "op-bb3-acute",
+       "text": "Acute skin reaction, α/β about 10 Gy",
+       "why": "Acute skin effects depend more on overall time; they do not limit fraction size the way late effects do."
+      },
+      {
+       "id": "op-bb3-tumour",
+       "text": "The tumour, α/β about 10 Gy",
+       "why": "Designing on a high α/β would allow fractions that overdose late tissue."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-bb3-bed",
+     "prompt": "What is the BED3 of 50 Gy in 25 fractions?",
+     "hint": "BED = n·d·(1 + d/(α/β)).",
+     "why": [
+      {
+       "text": "50 × (1 + 2/3) = 50 × 1.667 = "
+      },
+      {
+       "text": "83.3 Gy3",
+       "bold": true
+      },
+      {
+       "text": ". At 2 Gy per fraction the EQD2 is 50 Gy, as expected."
+      }
+     ],
+     "answer": [
+      {
+       "text": "83.3 Gy3",
+       "bold": true
+      },
+      {
+       "text": " (EQD2 50 Gy)."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-bb3-solve",
+     "prompt": "Solve 5·d·(1 + d/3) = 83.3 for d. What is the five-fraction total?",
+     "adds": [
+      {
+       "text": "Rearranged: d² + 3d - 50 = 0."
+      }
+     ],
+     "hint": "d = [-3 + √(9 + 200)] / 2.",
+     "why": [
+      {
+       "text": "√209 = 14.46; d = (14.46 - 3)/2 = "
+      },
+      {
+       "text": "5.73 Gy",
+       "bold": true
+      },
+      {
+       "text": "; 5 × 5.73 = "
+      },
+      {
+       "text": "28.6 Gy in 5 fractions",
+       "bold": true
+      },
+      {
+       "text": ". Check: 28.6 × (5.73 + 3)/5 = 50.0 Gy EQD2 at α/β 3."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-bb3-286",
+       "text": "About 28.6 Gy (5.7 Gy × 5)",
+       "right": true
+      },
+      {
+       "id": "op-bb3-26",
+       "text": "26 Gy (5.2 Gy × 5)",
+       "why": "26 Gy in 5 gives about 42.6 Gy EQD2 at α/β 3, well below 50. It is the FAST-Forward dose, tested against 40 Gy in 15 (about 45.3 Gy EQD2 at α/β 3), not against 50 Gy in 25."
+      },
+      {
+       "id": "op-bb3-35",
+       "text": "About 35 Gy (7 Gy × 5)",
+       "why": "7 Gy × 5 gives 35 × 10/5 = 70 Gy EQD2 at α/β 3: far above 50."
+      },
+      {
+       "id": "op-bb3-10",
+       "text": "10 Gy (2 Gy × 5)",
+       "why": "This keeps 2 Gy fractions and simply gives a fifth of the dose."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-bb3-check",
+     "prompt": "Now check the tumour. What EQD2 does 28.6 Gy in 5 give if the tumour's α/β were 10, and if it were 3.5 (the START estimate for breast cancer)?",
+     "hint": "EQD2 = D × (d + α/β) / (2 + α/β).",
+     "why": [
+      {
+       "text": "At α/β 10: 28.6 × 15.73/12 = "
+      },
+      {
+       "text": "37.5 Gy",
+       "bold": true
+      },
+      {
+       "text": ", far short of 50. At α/β 3.5: 28.6 × 9.23/5.5 = "
+      },
+      {
+       "text": "48.1 Gy",
+       "bold": true
+      },
+      {
+       "text": ", close to 50. Hypofractionation is safe for tumour control only because breast cancer's α/β is low, near that of late tissue."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-bb3-both50",
+       "text": "About 50 Gy for both, since the schedule was matched",
+       "why": "It was matched only for α/β 3; a different α/β gives a different EQD2."
+      },
+      {
+       "id": "op-bb3-split",
+       "text": "About 37.5 Gy at α/β 10, but about 48 Gy at α/β 3.5",
+       "right": true
+      },
+      {
+       "id": "op-bb3-higher",
+       "text": "Higher than 50 Gy at both values",
+       "why": "Large fractions help low-α/β tissues most; a high-α/β tumour gains less, not more."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-bb3-evidence",
+     "prompt": "Which trial evidence supports a five-fraction whole-breast schedule near this result?",
+     "hint": "One UK trial gave five fractions once a week; a later one gave them daily.",
+     "why": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "FAST",
+       "bold": true
+      },
+      {
+       "text": " trial (Brunt 2020, 10-year results) gave 30 or 28.5 Gy in five "
+      },
+      {
+       "text": "once-weekly",
+       "bold": true
+      },
+      {
+       "text": " fractions against 50 Gy in 25; "
+      },
+      {
+       "text": "28.5 Gy",
+       "bold": true
+      },
+      {
+       "text": " gave late effects similar to 50 Gy. "
+      },
+      {
+       "text": "FAST-Forward",
+       "bold": true
+      },
+      {
+       "text": " then gave "
+      },
+      {
+       "text": "26 Gy in 5 daily",
+       "bold": true
+      },
+      {
+       "text": " fractions, which was non-inferior to 40 Gy in 15 for local relapse with similar late effects, and it is now a standard. The calculation lands on a tested schedule, which is what makes it usable."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-bb3-fast",
+       "text": "FAST: 28.5 Gy in 5 weekly fractions had late effects similar to 50 Gy in 25",
+       "right": true
+      },
+      {
+       "id": "op-bb3-none",
+       "text": "None: five-fraction breast treatment is untested",
+       "why": "FAST and FAST-Forward both tested it, with long follow-up."
+      },
+      {
+       "id": "op-bb3-chhip",
+       "text": "CHHiP: 60 Gy in 20 fractions",
+       "why": "CHHiP is a prostate trial of 20 fractions."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Build the schedule on the tissue that limits fraction size: late breast tissue, α/β 3 Gy. The reference, 50 Gy in 25, has BED3 = 50 × (1 + 2/3) = "
+    },
+    {
+     "text": "83.3 Gy3",
+     "bold": true
+    },
+    {
+     "text": ". For five fractions solve 5d(1 + d/3) = 83.3, i.e. d² + 3d - 50 = 0, giving "
+    },
+    {
+     "text": "d = 5.73 Gy and 28.6 Gy in total",
+     "bold": true
+    },
+    {
+     "text": ". Check the tumour: at α/β 10 that schedule is only 37.5 Gy EQD2, but at the START estimate for breast cancer (α/β 3.5) it is 48.1 Gy, close to 50, so the hypofractionated schedule is reasonable only because breast cancer has a low α/β. Evidence agrees: the "
+    },
+    {
+     "text": "FAST",
+     "bold": true
+    },
+    {
+     "text": " trial found 28.5 Gy in five weekly fractions gave late effects similar to 50 Gy in 25, and "
+    },
+    {
+     "text": "FAST-Forward",
+     "bold": true
+    },
+    {
+     "text": " made 26 Gy in five daily fractions (non-inferior to 40 Gy in 15) a standard."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-bb3-summary",
+   "points": [
+    {
+     "id": "p-bb3-hier",
+     "text": [
+      {
+       "text": "H-type tissues: reaction time set by mature cell lifespan, almost dose-independent. F-type tissues: injury appears when cells are asked to divide."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-blood",
+     "text": [
+      {
+       "text": "Lymphocytes fall in hours, granulocytes and platelets over 1 to 3 weeks, red cells slowly (about 120-day lifespan)."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-conseq",
+     "text": [
+      {
+       "text": "Late effects follow fraction size; consequential late effects follow the severity of the acute reaction."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-retreat",
+     "text": [
+      {
+       "text": "Acute tissues recover almost fully; late tissues partially (cord) or not at all (kidney)."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-heart",
+     "text": [
+      {
+       "text": "Patient factors drive most variation; coronary events rise about 7.4% per gray of mean heart dose (Darby 2013)."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-hyperfx",
+     "text": [
+      {
+       "text": "Two fractions of 1.19 Gy a day match 2 Gy daily for late tissue and give about 11% more tumour effect."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-solve",
+     "text": [
+      {
+       "text": "d = [-(α/β) + √((α/β)² + 4(α/β)BED/n)]/2: 50 Gy in 25 matches 28.6 Gy in 5 for α/β 3 (FAST: 28.5 Gy)."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-boost",
+     "text": [
+      {
+       "text": "RTOG 9003 concomitant boost: about 70.4 Gy EQD2 to tumour and 68.0 Gy to late tissue, a week shorter."
+      }
+     ]
+    },
+    {
+     "id": "p-bb3-time",
+     "text": [
+      {
+       "text": "Six fractions a week (66 Gy in 33) gains about 6.3 Gy10 of BED, about 5 Gy EQD2, over five a week."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bb3-hier",
+   "stem": "Two patients get oral mucosal irradiation, one 30 Gy and one 60 Gy, both in 2 Gy daily fractions. What best describes when mucositis appears?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At about the same time in both, but more severe and longer-lasting after 60 Gy"
+    },
+    {
+     "key": "B",
+     "text": "Twice as early after 60 Gy"
+    },
+    {
+     "key": "C",
+     "text": "Only after 60 Gy, because 30 Gy is below the threshold"
+    },
+    {
+     "key": "D",
+     "text": "Earlier after 30 Gy, because lower doses work faster"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "In a hierarchical tissue the onset reflects the lifespan of mature cells, not the dose.",
+     "C": "30 Gy in 2 Gy fractions usually produces some mucositis; the dose decides severity.",
+     "D": "There is no mechanism by which lower doses bring the reaction on sooner."
+    },
+    "whyRight": "Mucosa is a **hierarchical** tissue. Mature cells live out their span whatever the dose, so the **onset is similar**; the dose determines how many stem cells survive, and so the **severity and duration**.",
+    "memoryCues": [
+     "H-type: onset set by cell lifespan."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Onset is dose-independent.",
+     "C": "Severity, not presence, depends on dose.",
+     "D": "No such effect."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Michalowski A. Radiat Environ Biophys 1981;19:157-72"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "normal tissue",
+    "latency"
+   ],
+   "teaches": [
+    "b-bb3-hier"
+   ]
+  },
+  {
+   "id": "q-bb3-conseq",
+   "stem": "An accelerated head and neck schedule causes confluent mucositis that has not healed 4 months later and becomes a chronic ulcer. What kind of effect is this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A consequential late effect, driven by the severity of the acute reaction"
+    },
+    {
+     "key": "B",
+     "text": "A classic late effect driven by fraction size"
+    },
+    {
+     "key": "C",
+     "text": "A subacute effect that will always heal"
+    },
+    {
+     "key": "D",
+     "text": "Tumour recurrence until proven otherwise, because late effects never follow acute ones"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Classic late effects arise independently of acute ones and depend on fraction size; this one grew out of an acute reaction.",
+     "C": "A non-healing ulcer at 4 months may persist; it is not guaranteed to heal.",
+     "D": "Recurrence must be excluded by biopsy if suspected, but late damage can indeed grow out of acute damage."
+    },
+    "whyRight": "When acute damage is too severe for the stem cells to repair, the injury persists and becomes a **consequential late effect**. Its risk rises with **acceleration and chemotherapy**, not with fraction size alone.",
+    "memoryCues": [
+     "Severe acute damage can become late damage."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong mechanism.",
+     "C": "Not guaranteed.",
+     "D": "Wrong premise."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Dörr W, Hendry JH. Radiother Oncol 2001;61:223-31"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "consequential late effects"
+   ],
+   "teaches": [
+    "b-bb3-late"
+   ]
+  },
+  {
+   "id": "q-bb3-retreat",
+   "stem": "Which tissue is most likely to tolerate a second full course of radiotherapy two years after the first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Oral mucosa"
+    },
+    {
+     "key": "B",
+     "text": "Kidney"
+    },
+    {
+     "key": "C",
+     "text": "Spinal cord"
+    },
+    {
+     "key": "D",
+     "text": "Lens"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The kidney shows little or no recovery from radiation injury and damage tends to progress.",
+     "C": "The cord recovers only partially; retreatment must allow for the remembered dose.",
+     "D": "The lens has a low threshold and a low α/β, and cataract risk accumulates."
+    },
+    "whyRight": "**Acute-responding tissues** such as mucosa repopulate from surviving stem cells and recover almost fully. **Late-responding tissues** recover partially (cord) or hardly at all (kidney), so late effects limit re-irradiation.",
+    "memoryCues": [
+     "Early tissues forget; late tissues remember."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No recovery.",
+     "C": "Partial recovery.",
+     "D": "Accumulates."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "Stewart FA, van der Kogel AJ. Semin Radiat Oncol 1994;4:103-11"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "retreatment"
+   ],
+   "teaches": [
+    "b-bb3-retreat"
+   ]
+  },
+  {
+   "id": "q-bb3-hyperfx",
+   "stem": "If 2 Gy once daily is replaced by two fractions a day chosen to give late tissue (α/β 3) the same daily effect, how big is each fraction?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 1.0 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 1.2 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 1.5 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 1.8 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "1 Gy twice a day gives late tissue less than 2 Gy once a day; the matching fraction is a little larger.",
+     "C": "1.5 Gy twice daily gives late tissue more than 2 Gy daily (BED3 4.5 vs 3.3 per day).",
+     "D": "1.8 Gy twice daily nearly doubles the daily dose."
+    },
+    "whyRight": "Solve 2d(1 + d/3) = 2 × (1 + 2/3) = 3.33: d² + 3d - 5 = 0, **d = 1.19 Gy**. The tumour (α/β 10) then gets about 11% more effect per day for the same late effect.",
+    "memoryCues": [
+     "Twice 1.2 Gy matches once 2 Gy for late tissue."
+    ],
+    "allOptions": {
+     "A": "Too small.",
+     "B": "Correct.",
+     "C": "Too large.",
+     "D": "Much too large."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "hyperfractionation",
+    "calculation"
+   ],
+   "teaches": [
+    "b-bb3-hyperfx"
+   ],
+   "concepts": [
+    "ro-hyperfractionation"
+   ]
+  },
+  {
+   "id": "q-bb3-co60",
+   "stem": "A cobalt-60 source is now 4 years old and each 2 Gy fraction takes longer to deliver. What is the main radiobiological consequence for the patient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Essentially none: a fraction still takes minutes, too short for significant repair during delivery"
+    },
+    {
+     "key": "B",
+     "text": "The fractions behave like low-dose-rate brachytherapy, so the prescription must be raised"
+    },
+    {
+     "key": "C",
+     "text": "Late effects increase because the dose rate is lower"
+    },
+    {
+     "key": "D",
+     "text": "Tumour control falls by about 1% a month"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "LDR effects need dose rates of the order of a gray per hour, over hours; a few minutes per fraction is still an acute exposure.",
+     "C": "A lower dose rate, if anything, spares late tissue; here the change is too small to matter.",
+     "D": "1.1% a month is the fall in source output, not in tumour control; the treatment time is lengthened to deliver the same dose."
+    },
+    "whyRight": "The source loses about 1.1% of output a month (half-life 5.27 years), so beam-on time rises, but each fraction is still delivered in minutes, far shorter than repair half-times. The biology is unchanged; the practical issues are **decay-corrected timer settings and throughput**.",
+    "memoryCues": [
+     "Minutes per fraction is still an acute dose."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not LDR.",
+     "C": "Reversed and negligible.",
+     "D": "Output, not control."
+    },
+    "references": [
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     },
+     {
+      "source": "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dose rate",
+    "cobalt-60"
+   ],
+   "teaches": [
+    "b-bb3-india-co60"
+   ]
+  },
+  {
+   "id": "q-bb3-repop",
+   "stem": "During week 3 of a course, CT shows a head and neck tumour has shrunk by half. What can you conclude about repopulation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nothing reliable: surviving clonogens can be regrowing while the mass still shrinks"
+    },
+    {
+     "key": "B",
+     "text": "Repopulation has not started, because the tumour is shrinking"
+    },
+    {
+     "key": "C",
+     "text": "Repopulation is complete, so the course can be shortened"
+    },
+    {
+     "key": "D",
+     "text": "The tumour has a low α/β"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "In Hermens and Barendsen's experiment clonogens regrew exponentially while the tumour mass was still regressing.",
+     "C": "Shrinkage gives no measure of clonogen numbers; the course is not shortened on imaging.",
+     "D": "Shrinkage rate says nothing about α/β."
+    },
+    "whyRight": "Bulk shrinkage reflects clearance of dead cells. **Clonogen regrowth can be under way at the same time** (Hermens and Barendsen 1969), so imaging during treatment cannot rule out repopulation, and overall time must still be protected.",
+    "memoryCues": [
+     "Shrinking mass, growing clonogens."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "False reassurance.",
+     "C": "Unfounded.",
+     "D": "Unrelated."
+    },
+    "references": [
+     {
+      "source": "Hermens AF, Barendsen GW. Eur J Cancer 1969;5:173-89"
+     },
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "repopulation"
+   ],
+   "teaches": [
+    "b-bb3-repop"
+   ],
+   "concepts": [
+    "ro-accelerated-repopulation"
+   ]
+  },
+  {
+   "id": "q-bb3-solve",
+   "stem": "You want a 5-fraction schedule that matches 50 Gy in 25 fractions for a late-responding tissue with α/β 3 Gy. Which total dose fits?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 22 Gy"
+    },
+    {
+     "key": "B",
+     "text": "About 28.6 Gy"
+    },
+    {
+     "key": "C",
+     "text": "About 33 Gy"
+    },
+    {
+     "key": "D",
+     "text": "About 40 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "22 Gy in 5 (4.4 Gy per fraction) gives only about 33 Gy EQD2 at α/β 3.",
+     "C": "33 Gy in 5 (6.6 Gy per fraction) gives about 63 Gy EQD2 at α/β 3, well above 50.",
+     "D": "40 Gy in 5 (8 Gy per fraction) gives about 88 Gy EQD2 at α/β 3."
+    },
+    "whyRight": "BED3 of 50 Gy in 25 = 83.3. Solve 5d(1 + d/3) = 83.3: d² + 3d - 50 = 0, d = 5.73 Gy, **28.6 Gy in 5**. The FAST trial's 28.5 Gy in five weekly fractions matched 50 Gy in 25 for late breast effects.",
+    "memoryCues": [
+     "Solve the quadratic on the limiting tissue."
+    ],
+    "allOptions": {
+     "A": "Too low.",
+     "B": "Correct.",
+     "C": "Too high.",
+     "D": "Far too high."
+    },
+    "references": [
+     {
+      "source": "Brunt AM et al. J Clin Oncol 2020;38:3261-72 (FAST 10-year)"
+     },
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "isoeffect",
+    "calculation"
+   ],
+   "teaches": [
+    "b-bb3-method"
+   ]
+  },
+  {
+   "id": "q-bb3-boost",
+   "stem": "In the concomitant-boost schedule (54 Gy in 30 fractions of 1.8 Gy plus 18 Gy in 12 boost fractions of 1.5 Gy), what is the approximate EQD2 to the gross tumour with α/β 10, ignoring time?",
+   "options": [
+    {
+     "key": "A",
+     "text": "72 Gy"
+    },
+    {
+     "key": "B",
+     "text": "70 Gy"
+    },
+    {
+     "key": "C",
+     "text": "68 Gy"
+    },
+    {
+     "key": "D",
+     "text": "75 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "72 Gy is the physical total; fractions below 2 Gy give a high-α/β tissue slightly less than their physical dose in EQD2.",
+     "C": "68 Gy is the late-tissue EQD2 (α/β 3), not the tumour's.",
+     "D": "EQD2 cannot exceed the physical dose when every fraction is below 2 Gy."
+    },
+    "whyRight": "Tumour: 54 × 11.8/12 = 53.1, plus 18 × 11.5/12 = 17.3, total **about 70.4 Gy EQD2**. Late tissue (α/β 3) gets about 68.0 Gy. The schedule matches 70 Gy in 35 for the tumour and finishes a week sooner.",
+    "memoryCues": [
+     "Fractions under 2 Gy: EQD2 below physical dose."
+    ],
+    "allOptions": {
+     "A": "Physical dose.",
+     "B": "Correct.",
+     "C": "Late tissue value.",
+     "D": "Impossible here."
+    },
+    "references": [
+     {
+      "source": "Fu KK et al. Int J Radiat Oncol Biol Phys 2000;48:7-16 (RTOG 9003)"
+     },
+     {
+      "source": "Perez and Brady 8e, chapter 3"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "concomitant boost",
+    "calculation"
+   ],
+   "teaches": [
+    "b-bb3-boost"
+   ],
+   "concepts": [
+    "ro-bed-eqd2"
+   ]
+  },
+  {
+   "id": "q-bb3-time",
+   "stem": "Using a repopulation allowance of 0.9 Gy10 per day after day 28, how much BED10 does delivering 66 Gy in 33 fractions over 38 days rather than 45 days save?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 0.9 Gy10"
+    },
+    {
+     "key": "B",
+     "text": "About 6.3 Gy10"
+    },
+    {
+     "key": "C",
+     "text": "About 15.3 Gy10"
+    },
+    {
+     "key": "D",
+     "text": "None, because the physical dose is the same"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "That is one day's allowance; the course is 7 days shorter.",
+     "C": "15.3 Gy10 is the whole loss of the 45-day course (17 days × 0.9), not the difference.",
+     "D": "The physical dose is the same, but the longer course loses more to repopulation."
+    },
+    "whyRight": "Loss at 45 days: 0.9 × 17 = 15.3; at 38 days: 0.9 × 10 = 9.0. Difference **6.3 Gy10**, about 5 Gy EQD2: the arithmetic behind six fractions a week (DAHANCA 6 and 7).",
+    "memoryCues": [
+     "Each day after kick-off costs about 0.9 Gy10."
+    ],
+    "allOptions": {
+     "A": "One day.",
+     "B": "Correct.",
+     "C": "Total loss, not difference.",
+     "D": "Ignores time."
+    },
+    "references": [
+     {
+      "source": "RCR. Unscheduled treatment interruptions, 4th ed. (2019)"
+     },
+     {
+      "source": "Overgaard J et al. Lancet 2003;362:933-40 (DAHANCA 6 and 7)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "overall treatment time",
+    "calculation"
+   ],
+   "teaches": [
+    "b-bb3-time"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bb3-hier",
+   "front": "What sets the onset time of acute reactions in hierarchical tissues?",
+   "back": "The lifespan of the mature functional cells; onset barely depends on dose, severity does.",
+   "sourceBlockId": "b-bb3-hier",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-blood",
+   "front": "Order in which blood counts fall after marrow irradiation?",
+   "back": "Lymphocytes (hours), then granulocytes and platelets (1 to 3 weeks), red cells last (about 120-day lifespan).",
+   "sourceBlockId": "b-bb3-blood",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-conseq",
+   "front": "What is a consequential late effect?",
+   "back": "Late damage arising from a severe acute reaction that did not heal; risk follows acceleration and chemotherapy.",
+   "sourceBlockId": "b-bb3-late",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-retreat",
+   "front": "Which tissues recover between courses?",
+   "back": "Acute-responding tissues almost fully; cord partially over 1 to 2 years; kidney hardly at all.",
+   "sourceBlockId": "b-bb3-retreat",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-darby",
+   "front": "Coronary risk per gray of mean heart dose after breast RT?",
+   "back": "About 7.4% more major coronary events per gray (Darby 2013).",
+   "sourceBlockId": "b-bb3-patient",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-hermens",
+   "front": "What did Hermens and Barendsen (1969) show?",
+   "back": "Surviving clonogens regrew exponentially while the irradiated tumour was still shrinking.",
+   "sourceBlockId": "b-bb3-repop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-hyperfx",
+   "front": "Twice-daily dose matching 2 Gy daily for late tissue (α/β 3)?",
+   "back": "About 1.19 Gy per fraction; tumour gains about 11% per day.",
+   "sourceBlockId": "b-bb3-hyperfx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-inverse",
+   "front": "What is the inverse dose-rate effect?",
+   "back": "In a narrow band of low dose rates, lowering the rate kills more cells because cycling cells are held in sensitive G2.",
+   "sourceBlockId": "b-bb3-doserate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-co60",
+   "front": "Co-60 half-life and monthly output loss?",
+   "back": "5.27 years; about 1.1% a month.",
+   "sourceBlockId": "b-bb3-india-co60",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-solve",
+   "front": "Formula for an unknown dose per fraction d over n fractions to reach a BED?",
+   "back": "d = [-(α/β) + √((α/β)² + 4(α/β)BED/n)] / 2.",
+   "sourceBlockId": "b-bb3-method",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-fast",
+   "front": "Five-fraction schedule matching 50 Gy in 25 for late breast effects?",
+   "back": "About 28.5 to 28.6 Gy in 5 (FAST trial, once weekly).",
+   "sourceBlockId": "b-bb3-lesson",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-boost",
+   "front": "EQD2 of the RTOG 9003 concomitant boost (72 Gy in 42 fractions)?",
+   "back": "About 70.4 Gy to tumour (α/β 10) and 68.0 Gy to late tissue (α/β 3).",
+   "sourceBlockId": "b-bb3-boost",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-time",
+   "front": "RCR working values for head and neck repopulation?",
+   "back": "Kick-off about day 28; about 0.9 Gy10 of BED lost per day after that.",
+   "sourceBlockId": "b-bb3-time",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bb3-design",
+   "front": "Which tissue should an isoeffect design be built on?",
+   "back": "The dose-limiting late tissue; then check the tumour and find the trial.",
+   "sourceBlockId": "b-bb3-ab-trap",
+   "kind": "manual"
+  }
+ ]
+}

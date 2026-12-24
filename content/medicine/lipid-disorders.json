@@ -54,6 +54,68 @@
     "q-lipid-dutch",
     "q-lipid-pancreatitis"
   ],
+  "concepts": [
+    {
+      "slug": "familial-hypercholesterolaemia",
+      "name": "Familial hypercholesterolaemia",
+      "definition": [
+        {
+          "text": "Autosomal dominant failure to clear LDL; the heterozygous form affects about 1 in 300. Untreated adults have an LDL of about 190 to 400 mg/dL, and men often have a heart attack before 50."
+        }
+      ],
+      "block": "b-lipid-fh"
+    },
+    {
+      "slug": "lipoprotein-a",
+      "name": "Lipoprotein(a)",
+      "definition": [
+        {
+          "text": "LDL-like particle whose level is about 90% genetic. It causes atherosclerosis and aortic stenosis; above 50 mg/dL enhances risk. Measure once in every adult; lower LDL harder if it is high."
+        }
+      ],
+      "block": "b-lipid-lpa"
+    },
+    {
+      "slug": "hypertriglyceridaemia",
+      "name": "Hypertriglyceridaemia",
+      "definition": [
+        {
+          "text": "Raised triglyceride. At 150 to about 880 mg/dL it matters for the heart; above about 880 to 1000 mg/dL chylomicrons pile up and it matters for the pancreas."
+        }
+      ],
+      "block": "b-lipid-tg-types"
+    },
+    {
+      "slug": "eruptive-xanthomas",
+      "name": "Eruptive xanthomas",
+      "definition": [
+        {
+          "text": "Crops of small yellow papules on a red base over the buttocks, elbows and knees: a sign of severe hypertriglyceridaemia, often with creamy white retinal vessels and milky blood."
+        }
+      ],
+      "block": "b-lipid-tg-signs"
+    },
+    {
+      "slug": "tendon-xanthomas",
+      "name": "Tendon xanthomas",
+      "definition": [
+        {
+          "text": "Firm lumps in the Achilles and knuckle extensor tendons: the most specific sign of familial hypercholesterolaemia. Many people with the condition have no signs at all."
+        }
+      ],
+      "block": "b-lipid-fh-signs"
+    },
+    {
+      "slug": "abetalipoproteinaemia",
+      "name": "Abetalipoproteinaemia",
+      "definition": [
+        {
+          "text": "Suspect it in a child with acanthocytes, steatorrhoea, ataxia and almost no cholesterol. Large doses of vitamins E and A and a low fat diet prevent the nerve damage."
+        }
+      ],
+      "block": "b-lipid-abeta-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -430,7 +492,14 @@
           "bold": true
         },
         {
-          "text": " were far commoner than high LDL, often with abdominal obesity and insulin resistance (atherogenic dyslipidaemia). So the LDL may look \"normal\" while the particle count is high: the Lipid Association of India asks for "
+          "text": " were far commoner than high LDL, often with abdominal obesity and "
+        },
+        {
+          "text": "insulin resistance",
+          "concept": "insulin-resistance"
+        },
+        {
+          "text": " (atherogenic dyslipidaemia). So the LDL may look \"normal\" while the particle count is high: the Lipid Association of India asks for "
         },
         {
           "text": "non-HDL cholesterol",
@@ -774,7 +843,14 @@
           "bold": true
         },
         {
-          "text": " Rule out hypothyroidism, nephrotic syndrome and cholestasis, then treat at once with a high-intensity statin (no risk calculator needed) and "
+          "text": " Rule out hypothyroidism, nephrotic syndrome and cholestasis, then treat at once with a "
+        },
+        {
+          "text": "high-intensity statin",
+          "concept": "high-intensity-statin"
+        },
+        {
+          "text": " (no risk calculator needed) and "
         },
         {
           "text": "test the family",
@@ -808,7 +884,14 @@
           "bold": true
         },
         {
-          "text": " in the teens. Statins help less because few receptors work. Treatment adds ezetimibe and PCSK9 inhibitors, then "
+          "text": " in the teens. Statins help less because few receptors work. Treatment adds ezetimibe and "
+        },
+        {
+          "text": "PCSK9 inhibitors",
+          "concept": "pcsk9-inhibitors"
+        },
+        {
+          "text": ", then "
         },
         {
           "text": "evinacumab",
@@ -1051,7 +1134,8 @@
         },
         {
           "text": "statin myopathy",
-          "bold": true
+          "bold": true,
+          "concept": "statin-myopathy"
         },
         {
           "text": ". Check "
@@ -1280,11 +1364,23 @@
           "text": "Hypertriglyceridaemia causes about "
         },
         {
-          "text": "1 in 10 cases of acute pancreatitis",
+          "text": "1 in 10 cases of ",
           "bold": true
         },
         {
-          "text": ", the third commonest cause after gallstones and alcohol. The risk climbs steeply above "
+          "text": "acute pancreatitis",
+          "bold": true,
+          "concept": "acute-pancreatitis"
+        },
+        {
+          "text": ", the third commonest cause after "
+        },
+        {
+          "text": "gallstones",
+          "concept": "gallstones"
+        },
+        {
+          "text": " and alcohol. The risk climbs steeply above "
         },
         {
           "text": "1000 mg/dL",
@@ -1543,7 +1639,16 @@
       "id": "b-lipid-abeta-pearl",
       "content": [
         {
-          "text": "Acanthocytes, steatorrhoea and ataxia in a child",
+          "text": "Acanthocytes, ",
+          "bold": true
+        },
+        {
+          "text": "steatorrhoea",
+          "bold": true,
+          "concept": "steatorrhoea"
+        },
+        {
+          "text": " and ataxia in a child",
           "bold": true
         },
         {
@@ -1758,6 +1863,9 @@
       "teaches": [
         "b-lipid-dutch",
         "b-lipid-fh-signs"
+      ],
+      "concepts": [
+        "tendon-xanthomas"
       ]
     },
     {
@@ -1818,6 +1926,9 @@
       ],
       "teaches": [
         "b-lipid-lpa"
+      ],
+      "concepts": [
+        "lipoprotein-a"
       ]
     },
     {
@@ -1983,6 +2094,9 @@
       ],
       "teaches": [
         "b-lipid-tg-types"
+      ],
+      "concepts": [
+        "hypertriglyceridaemia"
       ]
     },
     {

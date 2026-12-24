@@ -1,0 +1,2534 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cx-treatment-chemoradiation",
+    "title": "Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation",
+    "book": "perez-brady-8e",
+    "chapter": 76,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "Chemoradiation cervix",
+      "Sedlis criteria",
+      "Peters criteria",
+      "INTERLACE trial",
+      "Cervix EBRT contouring"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4912,
+      "to": 5108
+    },
+    "guidelines": [
+      "NCCN Guidelines: Cervical Cancer (current version)",
+      "ESGO/ESTRO/ESP cervical cancer guidelines 2023",
+      "EMBRACE II protocol (2018)",
+      "Consensus guidelines for IMRT in the intact cervix (Lim, IJROBP 2011)",
+      "RTOG postoperative pelvic IMRT atlas (Small, IJROBP 2008)",
+      "TMC evidence-based management guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-19T12:00:00Z"
+  },
+  "warmup": [
+    "q-cx-peters",
+    "q-cx-interlace"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-sedlis-criteria",
+      "name": "Sedlis criteria",
+      "definition": [
+        {
+          "text": "Intermediate-risk factors after radical hysterectomy with clear nodes and margins: LVSI, depth of stromal invasion and tumour size combined. Pelvic radiation alone cut recurrence from 28% to 15%."
+        }
+      ],
+      "block": "b-cx-sedlis"
+    },
+    {
+      "slug": "ro-peters-criteria",
+      "name": "Peters criteria",
+      "definition": [
+        {
+          "text": "High-risk factors after radical hysterectomy: positive pelvic nodes, positive margins or parametrial invasion. Any one means pelvic chemoradiation, which raised 4-year survival from 71% to 81%."
+        }
+      ],
+      "block": "b-cx-peters"
+    },
+    {
+      "slug": "ro-radical-hysterectomy",
+      "name": "Radical hysterectomy",
+      "definition": [
+        {
+          "text": "Removal of the uterus with the paracervix out to the internal iliac vessels and part of the vagina (Piver III, Querleu-Morrow C). Used for stage IB1 to IIA1 cervical cancer when surgery is chosen."
+        }
+      ],
+      "block": "b-cx-hyst-types"
+    },
+    {
+      "slug": "ro-keynote-a18",
+      "name": "KEYNOTE-A18",
+      "definition": [
+        {
+          "text": "Pembrolizumab during and after chemoradiation for high-risk locally advanced cervical cancer. Three-year overall survival was about 83% vs 75%; approved for FIGO 2014 stage III to IVA."
+        }
+      ],
+      "block": "b-cx-interlace"
+    },
+    {
+      "slug": "ro-parcer-trial",
+      "name": "PARCER trial",
+      "definition": [
+        {
+          "text": "Tata Memorial trial of image-guided IMRT against 3D conformal postoperative pelvic radiation. IMRT halved late grade 2 or worse bowel toxicity (21% vs 42% at 3 years) with no loss of control."
+        }
+      ],
+      "block": "b-cx-india-parcer"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cx-early",
+      "level": 1,
+      "text": "Early stage: surgery or radiation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-ia",
+      "content": [
+        {
+          "text": "Microinvasive disease is treated by surgery. "
+        },
+        {
+          "text": "IA1 without ",
+          "bold": true
+        },
+        {
+          "text": "LVSI",
+          "bold": true,
+          "concept": "ro-lvsi-endometrial"
+        },
+        {
+          "text": " needs only a "
+        },
+        {
+          "text": "cone biopsy with clear margins",
+          "bold": true
+        },
+        {
+          "text": " if fertility matters, or a simple (extrafascial) hysterectomy if it does not. "
+        },
+        {
+          "text": "IA1 with LVSI and IA2",
+          "bold": true
+        },
+        {
+          "text": " carry a small risk of nodal spread, so treatment adds the nodes: a "
+        },
+        {
+          "text": "modified radical hysterectomy with pelvic lymph node assessment",
+          "bold": true
+        },
+        {
+          "text": " (sentinel node mapping is acceptable), or a "
+        },
+        {
+          "text": "radical trachelectomy",
+          "bold": true
+        },
+        {
+          "text": " to keep fertility. Fertility-sparing surgery suits tumours of 2 cm or less with no nodes on imaging, no spread up the endocervical canal on MRI, and usual-type histology (not small cell or gastric-type). Patients unfit for surgery can be treated with brachytherapy, with or without pelvic radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-ib-surgery",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "IB1, IB2 and IIA1",
+          "bold": true
+        },
+        {
+          "text": ", radical hysterectomy with pelvic lymphadenectomy and definitive radiation give the "
+        },
+        {
+          "text": "same survival",
+          "bold": true
+        },
+        {
+          "text": ". The landmark trial is "
+        },
+        {
+          "text": "Landoni (Lancet 1997)",
+          "bold": true
+        },
+        {
+          "text": ": 343 women with IB to IIA disease were randomised to radical surgery or radiation, with identical 5-year survival (83% in each arm). The catch was that "
+        },
+        {
+          "text": "most surgical patients with tumours over 4 cm needed adjuvant radiation",
+          "bold": true
+        },
+        {
+          "text": ", and the combination caused the most morbidity. The lesson that shaped practice: "
+        },
+        {
+          "text": "choose one modality",
+          "bold": true
+        },
+        {
+          "text": ". Surgery suits a young woman with a small tumour (ovaries kept, vagina more supple); chemoradiation suits a tumour likely to need adjuvant treatment anyway."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-lacc",
+      "content": [
+        {
+          "text": "Two newer trials changed how surgery is done. "
+        },
+        {
+          "text": "LACC (Ramirez, NEJM 2018)",
+          "bold": true
+        },
+        {
+          "text": " found that "
+        },
+        {
+          "text": "minimally invasive",
+          "bold": true
+        },
+        {
+          "text": " (laparoscopic or robotic) radical hysterectomy gave "
+        },
+        {
+          "text": "worse disease-free and overall survival",
+          "bold": true
+        },
+        {
+          "text": " than open surgery; open radical hysterectomy is now the standard. "
+        },
+        {
+          "text": "SHAPE (Plante, NEJM 2024)",
+          "bold": true
+        },
+        {
+          "text": " found that in "
+        },
+        {
+          "text": "low-risk",
+          "bold": true
+        },
+        {
+          "text": " tumours (2 cm or less, limited stromal invasion, no nodes), a "
+        },
+        {
+          "text": "simple hysterectomy",
+          "bold": true
+        },
+        {
+          "text": " with nodal assessment was "
+        },
+        {
+          "text": "non-inferior",
+          "bold": true,
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " to radical hysterectomy for pelvic recurrence, with less urinary dysfunction."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-hyst-types",
+      "caption": "Radical hysterectomy classes: the old Piver-Rutledge types beside the Querleu-Morrow (2008, updated 2017) types",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "How much is removed laterally",
+        "Vagina removed",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "id": "r-ht-a",
+          "cells": [
+            [
+              {
+                "text": "Piver I / Querleu-Morrow A (extrafascial)"
+              }
+            ],
+            [
+              {
+                "text": "Paracervix cut close to the cervix, medial to the ureter; ureter not dissected"
+              }
+            ],
+            [
+              {
+                "text": "Under 1 cm"
+              }
+            ],
+            [
+              {
+                "text": "IA1; simple hysterectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ht-b",
+          "cells": [
+            [
+              {
+                "text": "Piver II / Q-M B (modified radical)"
+              }
+            ],
+            [
+              {
+                "text": "Ureter unroofed and rolled aside; paracervix cut at the level of the ureter"
+              }
+            ],
+            [
+              {
+                "text": "About 1 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "IA1 with LVSI, IA2, small IB1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ht-c",
+          "cells": [
+            [
+              {
+                "text": "Piver III / Q-M C (radical, Wertheim-Meigs)"
+              }
+            ],
+            [
+              {
+                "text": "Paracervix out to the internal iliac vessels; uterosacral ligaments at the rectum; C1 spares the autonomic nerves, C2 does not"
+              }
+            ],
+            [
+              {
+                "text": "Upper third to half (Q-M: 1.5 to 2 cm with paracolpos)"
+              }
+            ],
+            [
+              {
+                "text": "IB1 to IIA1 when surgery is chosen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ht-d",
+          "cells": [
+            [
+              {
+                "text": "Piver IV-V / Q-M D (extended or laterally extended)"
+              }
+            ],
+            [
+              {
+                "text": "Up to the pelvic sidewall with the internal iliac vessels (D1) or sidewall muscle and fascia (D2); Piver V adds part of bladder or ureter"
+              }
+            ],
+            [
+              {
+                "text": "Up to three quarters"
+              }
+            ],
+            [
+              {
+                "text": "Rare: selected central or sidewall recurrences"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cx-one-modality-pearl",
+      "content": [
+        {
+          "text": "One modality, not two.",
+          "bold": true
+        },
+        {
+          "text": " Radical surgery followed by chemoradiation gives the worst toxicity of both. If a tumour is likely to need adjuvant treatment, treat it with definitive chemoradiation from the start."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-landoni",
+      "questionId": "q-cx-landoni"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-adjuvant",
+      "level": 1,
+      "text": "Adjuvant treatment after radical hysterectomy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-peters",
+      "content": [
+        {
+          "text": "After radical hysterectomy, the pathology report sorts the patient into a risk group. "
+        },
+        {
+          "text": "High risk (the Peters criteria)",
+          "bold": true
+        },
+        {
+          "text": ": any of "
+        },
+        {
+          "text": "positive pelvic nodes, positive margins or microscopic parametrial invasion",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "GOG 109 / SWOG 8797 / RTOG 91-12 trial (Peters, JCO 2000)",
+          "bold": true
+        },
+        {
+          "text": " randomised these patients to pelvic radiation (49.3 Gy) alone or with "
+        },
+        {
+          "text": "cisplatin and 5-FU",
+          "bold": true
+        },
+        {
+          "text": ". Chemoradiation raised "
+        },
+        {
+          "text": "4-year overall survival from 71% to 81%",
+          "bold": true
+        },
+        {
+          "text": " and progression-free survival from 63% to 80%. Adjuvant "
+        },
+        {
+          "text": "pelvic chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " is the standard for high-risk disease, with "
+        },
+        {
+          "text": "vaginal brachytherapy",
+          "concept": "ro-vaginal-cuff-brachytherapy"
+        },
+        {
+          "text": " added for a close or positive vaginal margin."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cx-peters-mn",
+      "mnemonic": "Peters: N, M, P",
+      "expansion": [
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "odes positive, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "argins positive, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "arametrium involved: any one means chemoradiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-sedlis",
+      "content": [
+        {
+          "text": "Intermediate risk (the Sedlis criteria)",
+          "bold": true
+        },
+        {
+          "text": " applies to node-negative, margin-negative patients with a combination of "
+        },
+        {
+          "text": "lymphovascular space invasion (LVSI), depth of stromal invasion and tumour size",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "GOG 92 (Sedlis, Gynecol Oncol 1999)",
+          "bold": true
+        },
+        {
+          "text": " randomised 277 such women to pelvic radiation or observation. Radiation cut recurrence from "
+        },
+        {
+          "text": "28% to 15%",
+          "bold": true
+        },
+        {
+          "text": "; the long-term update (Rotman, IJROBP 2006) confirmed the gain in recurrence, with a benefit that looked larger in "
+        },
+        {
+          "text": "adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": ", and a trend toward better survival that did not reach significance. Adjuvant "
+        },
+        {
+          "text": "pelvic radiation alone",
+          "bold": true
+        },
+        {
+          "text": " is the standard for this group."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-sedlis-table",
+      "caption": "Sedlis criteria (GOG 92): pelvic radiation after radical hysterectomy, node and margin negative",
+      "rowHeaders": false,
+      "columns": [
+        "LVSI",
+        "Stromal invasion",
+        "Tumour size"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "Present"
+              }
+            ],
+            [
+              {
+                "text": "Deep third"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "Present"
+              }
+            ],
+            [
+              {
+                "text": "Middle third"
+              }
+            ],
+            [
+              {
+                "text": "2 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "Present"
+              }
+            ],
+            [
+              {
+                "text": "Superficial third"
+              }
+            ],
+            [
+              {
+                "text": "5 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "Absent"
+              }
+            ],
+            [
+              {
+                "text": "Middle or deep third"
+              }
+            ],
+            [
+              {
+                "text": "4 cm or more"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-peters",
+      "questionId": "q-cx-peters"
+    },
+    {
+      "type": "trap",
+      "id": "b-cx-sedlis-trap",
+      "title": "Where people go wrong: giving chemotherapy for Sedlis factors",
+      "content": [
+        {
+          "text": "Sedlis factors call for "
+        },
+        {
+          "text": "pelvic radiation alone",
+          "bold": true
+        },
+        {
+          "text": ". Cisplatin was proven only for the "
+        },
+        {
+          "text": "Peters",
+          "bold": true
+        },
+        {
+          "text": " high-risk group. Adding chemotherapy to intermediate-risk patients adds toxicity without proven survival benefit, and a positive node in the same specimen moves the patient into the Peters group anyway."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-simple-hyst",
+      "content": [
+        {
+          "text": "Invasive cancer found after a simple hysterectomy.",
+          "bold": true
+        },
+        {
+          "text": " An extrafascial hysterectomy leaves the parametria, paracolpos and nodes behind, so it is rarely enough beyond IA1. Re-stage with pelvic MRI and PET-CT (or CT). "
+        },
+        {
+          "text": "IA1 without LVSI",
+          "bold": true
+        },
+        {
+          "text": ": observe. "
+        },
+        {
+          "text": "More than that, with positive margins, gross residual disease or positive imaging",
+          "bold": true
+        },
+        {
+          "text": ": pelvic chemoradiation (para-aortic fields if those nodes are involved) with individualised vaginal or interstitial brachytherapy. "
+        },
+        {
+          "text": "More than that, with clear margins and negative imaging",
+          "bold": true
+        },
+        {
+          "text": ": either pelvic radiation with vaginal brachytherapy (adding cisplatin when Peters-type findings are present), or completion radical parametrectomy with upper vaginectomy and pelvic lymphadenectomy (NCCN). Delay worsens the outlook, so start as soon as the wound allows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-sedlis",
+      "questionId": "q-cx-sedlis"
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-simplehyst",
+      "questionId": "q-cx-simplehyst"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-crt",
+      "level": 1,
+      "text": "Definitive chemoradiation for locally advanced disease",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cx-nci-1999",
+      "content": [
+        {
+          "text": "In February 1999 the US National Cancer Institute issued a "
+        },
+        {
+          "text": "clinical announcement",
+          "bold": true
+        },
+        {
+          "text": ": five randomised trials ("
+        },
+        {
+          "text": "GOG 85, GOG 120, GOG 123, SWOG 8797 and RTOG 90-01",
+          "bold": true
+        },
+        {
+          "text": ") had shown that adding "
+        },
+        {
+          "text": "cisplatin-based chemotherapy to radiation",
+          "bold": true
+        },
+        {
+          "text": " cut the risk of death by "
+        },
+        {
+          "text": "30 to 50%",
+          "bold": true
+        },
+        {
+          "text": ". Chemoradiation became the standard for locally advanced disease almost overnight. "
+        },
+        {
+          "text": "RTOG 90-01 (Morris, NEJM 1999)",
+          "bold": true
+        },
+        {
+          "text": " compared pelvic radiation with cisplatin and 5-FU against extended-field radiation alone; chemoradiation won even though its field was smaller, with an overall survival gain that held at 8 years. "
+        },
+        {
+          "text": "GOG 120 (Rose, NEJM 1999)",
+          "bold": true
+        },
+        {
+          "text": " showed "
+        },
+        {
+          "text": "weekly cisplatin",
+          "bold": true,
+          "concept": "ro-concurrent-cisplatin"
+        },
+        {
+          "text": " 40 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " was as effective as, and less toxic than, the three-drug regimen, and better than hydroxyurea."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-cccmac",
+      "content": [
+        {
+          "text": "The individual-patient meta-analysis by the "
+        },
+        {
+          "text": "Chemoradiotherapy for Cervical Cancer Meta-Analysis Collaboration (JCO 2008)",
+          "bold": true
+        },
+        {
+          "text": " put the absolute 5-year survival gain at about "
+        },
+        {
+          "text": "6%",
+          "bold": true
+        },
+        {
+          "text": ", from 60% to 66%. The gain "
+        },
+        {
+          "text": "shrinks with stage",
+          "bold": true
+        },
+        {
+          "text": ": about 10% in IA to IIA, 7% in IIB and 3% in III to IVA. That gradient is one reason trials kept testing ways to add more systemic therapy. The standard today: pelvic radiation with "
+        },
+        {
+          "text": "weekly cisplatin 40 mg/m² for five to six cycles",
+          "bold": true
+        },
+        {
+          "text": ", then brachytherapy, finished within "
+        },
+        {
+          "text": "about 8 weeks",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cx-india-tmc",
+      "content": [
+        {
+          "text": "Two Tata Memorial Centre trials settle questions Indian radiation oncologists face daily. "
+        },
+        {
+          "text": "Shrivastava et al. (JAMA Oncol 2018)",
+          "bold": true
+        },
+        {
+          "text": " randomised about 850 women with "
+        },
+        {
+          "text": "stage IIIB squamous cancer",
+          "bold": true
+        },
+        {
+          "text": " to radiation alone or radiation with weekly cisplatin; chemoradiation improved disease-free and overall survival, confirming the benefit in the stage that dominates Indian clinics. "
+        },
+        {
+          "text": "Gupta et al. (JCO 2018)",
+          "bold": true
+        },
+        {
+          "text": " randomised 635 women with "
+        },
+        {
+          "text": "FIGO 2009 IB2 to IIB",
+          "bold": true
+        },
+        {
+          "text": " squamous cancer to "
+        },
+        {
+          "text": "neoadjuvant paclitaxel-carboplatin then radical hysterectomy",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "cisplatin chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ": disease-free survival was "
+        },
+        {
+          "text": "better with chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " (about 77% vs 69% at 5 years) and overall survival was the same. The EORTC 55994 trial reached the same answer. Neoadjuvant chemotherapy followed by surgery is not a substitute for chemoradiation."
+        }
+      ],
+      "sources": [
+        "Shrivastava S et al. JAMA Oncol 2018",
+        "Gupta S et al. J Clin Oncol 2018",
+        "Kenter GG et al. (EORTC 55994) J Clin Oncol 2023",
+        "TMC evidence-based management guidelines: cervical cancer"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-interlace",
+      "content": [
+        {
+          "text": "Two 2024 trials added systemic therapy and won. "
+        },
+        {
+          "text": "INTERLACE (McCormack, Lancet 2024)",
+          "bold": true
+        },
+        {
+          "text": " gave "
+        },
+        {
+          "text": "six weeks of induction weekly carboplatin (AUC 2) and paclitaxel (80 mg/m²)",
+          "bold": true
+        },
+        {
+          "text": ", then standard chemoradiation within a week. Five-year overall survival rose from "
+        },
+        {
+          "text": "72% to 80%",
+          "bold": true
+        },
+        {
+          "text": " and progression-free survival from 64% to 73%. It is cheap, uses old drugs and suits most centres. "
+        },
+        {
+          "text": "KEYNOTE-A18 (Lorusso, Lancet 2024)",
+          "bold": true
+        },
+        {
+          "text": " added "
+        },
+        {
+          "text": "pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " during and after chemoradiation in high-risk disease (FIGO 2014 IB2 to IIB with positive nodes, or III to IVA). Overall survival improved (3-year about 83% vs 75%), and regulators approved it for "
+        },
+        {
+          "text": "FIGO 2014 stage III to IVA",
+          "bold": true
+        },
+        {
+          "text": ". By contrast, "
+        },
+        {
+          "text": "adjuvant",
+          "bold": true
+        },
+        {
+          "text": " carboplatin-paclitaxel after chemoradiation ("
+        },
+        {
+          "text": "OUTBACK, Lancet Oncol 2023",
+          "bold": true
+        },
+        {
+          "text": ") and durvalumab with chemoradiation ("
+        },
+        {
+          "text": "CALLA",
+          "bold": true
+        },
+        {
+          "text": ") did not improve survival."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-nact",
+      "questionId": "q-cx-nact"
+    },
+    {
+      "type": "table",
+      "id": "b-cx-trials-table",
+      "caption": "Trials that decide definitive treatment in locally advanced cervical cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Question",
+        "Result that changed practice"
+      ],
+      "rows": [
+        {
+          "id": "r-t-rtog9001",
+          "cells": [
+            [
+              {
+                "text": "RTOG 90-01 (NEJM 1999)"
+              }
+            ],
+            [
+              {
+                "text": "Pelvic RT plus cisplatin-5FU vs extended-field RT"
+              }
+            ],
+            [
+              {
+                "text": "Chemoradiation better despite the smaller field"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-gog120",
+          "cells": [
+            [
+              {
+                "text": "GOG 120 (NEJM 1999)"
+              }
+            ],
+            [
+              {
+                "text": "Which cisplatin regimen"
+              }
+            ],
+            [
+              {
+                "text": "Weekly cisplatin 40 mg/m² as good, less toxic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-cccmac",
+          "cells": [
+            [
+              {
+                "text": "CCCMAC meta-analysis (JCO 2008)"
+              }
+            ],
+            [
+              {
+                "text": "Size of the chemoradiation benefit"
+              }
+            ],
+            [
+              {
+                "text": "6% absolute at 5 years, falling with stage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-tmc-nact",
+          "cells": [
+            [
+              {
+                "text": "TMC NACT trial (JCO 2018)"
+              }
+            ],
+            [
+              {
+                "text": "NACT then surgery vs chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Chemoradiation better DFS, same OS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-interlace",
+          "cells": [
+            [
+              {
+                "text": "INTERLACE (Lancet 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Six weeks of induction carboplatin-paclitaxel"
+              }
+            ],
+            [
+              {
+                "text": "5-year OS 80% vs 72%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-a18",
+          "cells": [
+            [
+              {
+                "text": "KEYNOTE-A18 (Lancet 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Pembrolizumab with and after chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "Better OS in high-risk disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-outback",
+          "cells": [
+            [
+              {
+                "text": "OUTBACK (Lancet Oncol 2023)"
+              }
+            ],
+            [
+              {
+                "text": "Adjuvant carboplatin-paclitaxel after chemoradiation"
+              }
+            ],
+            [
+              {
+                "text": "No survival gain; more toxicity"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-adj-hyst",
+      "content": [
+        {
+          "text": "No routine hysterectomy after chemoradiation.",
+          "bold": true
+        },
+        {
+          "text": " In the radiation-alone era, GOG 71 (Keys, Gynecol Oncol 2003) added an extrafascial hysterectomy after radiation for bulky IB tumours: local relapse fell a little but survival did not change. A small French randomised trial (Morice, 2012) found no gain from hysterectomy after chemoradiation and brachytherapy. Keep surgery for salvage: biopsy-proven, resectable residual or recurrent central disease found at about 3 months or later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-interlace",
+      "questionId": "q-cx-interlace"
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-crt-delivery",
+      "level": 1,
+      "text": "Delivering chemoradiation well, and special situations",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cx-cis-delivery",
+      "content": [
+        {
+          "text": "Deliver the chemotherapy you prescribe.",
+          "bold": true
+        },
+        {
+          "text": " Weekly cisplatin 40 mg/m² (many centres cap a dose at 70 mg) is preferred over 3-weekly schedules because more women finish it on time. Retrospective series link "
+        },
+        {
+          "text": "five or six completed cycles",
+          "bold": true
+        },
+        {
+          "text": " (a cumulative dose around 200 mg/m²) with better survival than fewer, so manage nausea, hydration and counts actively rather than dropping doses. Check renal function before each dose; relieve obstruction from hydronephrosis with stents or nephrostomy first, because the kidney often recovers. If cisplatin is still unsafe, "
+        },
+        {
+          "text": "weekly carboplatin (AUC 2)",
+          "bold": true
+        },
+        {
+          "text": " is the usual substitute (NCCN), though no randomised trial shows it equal. If no drug is safe, radiation alone with full brachytherapy is still curative. Hydroxyurea and infusional 5-FU alone (worse than cisplatin in GOG 120 and GOG 165) are no longer used."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cx-ott-pearl",
+      "content": [
+        {
+          "text": "Time is local control.",
+          "bold": true
+        },
+        {
+          "text": " Every day the total treatment time runs past about 8 weeks costs roughly "
+        },
+        {
+          "text": "1% of pelvic control",
+          "bold": true
+        },
+        {
+          "text": ". Brachytherapy capacity, not EBRT, is the usual bottleneck: book it on day one. "
+        },
+        {
+          "text": "EMBRACE II",
+          "concept": "ro-embrace-ii"
+        },
+        {
+          "text": " aims to finish within "
+        },
+        {
+          "text": "50 days",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-cisplatin",
+      "questionId": "q-cx-cisplatin"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cx-stage-alg",
+      "title": "Choosing the primary treatment by FIGO 2018 stage",
+      "nodes": [
+        {
+          "id": "n-stage",
+          "text": "What is the stage after MRI and PET-CT?",
+          "branches": [
+            {
+              "label": "IA1, no LVSI",
+              "outcome": "Cone with clear margins (fertility) or simple hysterectomy."
+            },
+            {
+              "label": "IA1 with LVSI, IA2",
+              "outcome": "Modified radical hysterectomy with pelvic nodes (or sentinel), or radical trachelectomy for fertility."
+            },
+            {
+              "label": "IB1, IB2, IIA1",
+              "to": "n-surg-fit"
+            },
+            {
+              "label": "IB3, IIA2 to IVA, any IIIC",
+              "to": "n-pa"
+            },
+            {
+              "label": "IVB",
+              "outcome": "Systemic therapy (chemotherapy with pembrolizumab if PD-L1 positive, with or without bevacizumab); palliative pelvic RT for bleeding or pain."
+            }
+          ]
+        },
+        {
+          "id": "n-surg-fit",
+          "text": "Fit for surgery and tumour unlikely to need adjuvant treatment?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Open radical hysterectomy with pelvic nodes; adjuvant by Peters or Sedlis criteria."
+            },
+            {
+              "label": "No",
+              "outcome": "Definitive EBRT with brachytherapy, with or without concurrent cisplatin (NCCN)."
+            }
+          ]
+        },
+        {
+          "id": "n-pa",
+          "text": "Para-aortic nodes positive (IIIC2)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Extended-field chemoradiation with nodal boost, then brachytherapy."
+            },
+            {
+              "label": "No",
+              "outcome": "Pelvic chemoradiation (weekly cisplatin), consider induction chemotherapy (INTERLACE) or pembrolizumab (KEYNOTE-A18) in high-risk disease, then brachytherapy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-special",
+      "content": [
+        {
+          "text": "Special situations.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Pregnancy",
+          "italic": true
+        },
+        {
+          "text": ": plan with obstetrics and the woman's wishes. Pelvic radiation with the fetus in the uterus ends the pregnancy, so in early pregnancy standard treatment means losing it (evacuation, then brachytherapy as usual). From about 14 weeks, neoadjuvant platinum chemotherapy can bridge a woman who wishes to continue to fetal maturity, with "
+        },
+        {
+          "text": "caesarean delivery",
+          "bold": true
+        },
+        {
+          "text": " and then definitive treatment (ESGO consensus); recurrence in the episiotomy scar has followed vaginal delivery through a tumour. "
+        },
+        {
+          "text": "Cervical stump",
+          "italic": true
+        },
+        {
+          "text": " after subtotal hysterectomy: staging and EBRT are as usual, but bowel may be stuck to the top of the stump and the canal is short, so use a short tandem if about 2 cm or more of canal remains, interstitial needles if not, and plan on CT or MRI. "
+        },
+        {
+          "text": "Older women",
+          "italic": true
+        },
+        {
+          "text": ": age alone is no reason to drop cisplatin or brachytherapy; fit older women treated fully do nearly as well as younger ones, though blood, vaginal and bone toxicity are higher."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cx-ebrt",
+      "level": 1,
+      "text": "External beam radiation: volumes, dose and technique",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cx-ebrt-dose",
+      "content": [
+        {
+          "text": "The standard pelvic dose is "
+        },
+        {
+          "text": "45 Gy in 25 fractions",
+          "bold": true
+        },
+        {
+          "text": " (1.8 Gy per fraction, five a week), as in "
+        },
+        {
+          "text": "EMBRACE II",
+          "bold": true
+        },
+        {
+          "text": "; many centres use 45 to 50.4 Gy. Weekly cisplatin is given during EBRT. "
+        },
+        {
+          "text": "Involved nodes",
+          "bold": true
+        },
+        {
+          "text": " are boosted, preferably as a "
+        },
+        {
+          "text": "simultaneous integrated boost",
+          "bold": true
+        },
+        {
+          "text": " to about 55 to 57.5 Gy in the same 25 fractions, with the brachytherapy contribution to nodes in the true pelvis taken into account. A "
+        },
+        {
+          "text": "parametrial boost",
+          "bold": true
+        },
+        {
+          "text": " to residual sidewall disease is used when brachytherapy cannot reach it; a midline block for that purpose belongs to the 2D era."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-ctv",
+      "content": [
+        {
+          "text": "Target volumes for intact-cervix IMRT follow the "
+        },
+        {
+          "text": "consensus guideline (Lim et al., IJROBP 2011)",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "EMBRACE II",
+          "bold": true
+        },
+        {
+          "text": " protocol. The "
+        },
+        {
+          "text": "primary CTV",
+          "bold": true
+        },
+        {
+          "text": " covers the gross tumour, the whole cervix and uterus, both parametria and the vagina (the upper half when there is little or no vaginal extension, the upper two thirds when the upper vagina is involved, the whole vagina when involvement is extensive). Because the uterus moves with bladder and rectal filling, an "
+        },
+        {
+          "text": "internal target volume",
+          "bold": true
+        },
+        {
+          "text": " is built from planning scans with a full and an empty bladder. The "
+        },
+        {
+          "text": "nodal CTV",
+          "bold": true
+        },
+        {
+          "text": " covers the obturator, internal, external and common iliac and presacral nodes, drawn as the vessels with about a "
+        },
+        {
+          "text": "7 mm margin",
+          "bold": true
+        },
+        {
+          "text": ", cropped off bone and muscle. Add the inguinal nodes when the lower third of the vagina is involved. Add the "
+        },
+        {
+          "text": "para-aortic nodes",
+          "bold": true
+        },
+        {
+          "text": " to the renal vessels when they are involved, or by EMBRACE II rules when nodal risk is high (for example, common iliac nodes or three or more pelvic nodes)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cx-postop-ctv",
+      "content": [
+        {
+          "text": "After hysterectomy the target is the "
+        },
+        {
+          "text": "vaginal cuff, the upper 3 cm of the vagina, the paravaginal tissue and the pelvic nodes",
+          "bold": true
+        },
+        {
+          "text": " (RTOG postoperative consensus atlas, Small et al. 2008). Vaginal cuff position moves with bladder filling, so again a full and empty bladder scan is used. "
+        },
+        {
+          "text": "NRG/RTOG 1203 (TIME-C, Klopp JCO 2018)",
+          "bold": true
+        },
+        {
+          "text": " showed that "
+        },
+        {
+          "text": "IMRT reduced acute bowel and urinary toxicity",
+          "bold": true
+        },
+        {
+          "text": " reported by patients compared with 3D conformal radiation in this setting."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-ebrt-oar",
+      "caption": "External beam organ-at-risk limits a resident should know, with their source",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-o-sb",
+          "cells": [
+            [
+              {
+                "text": "Small bowel, individual loops"
+              }
+            ],
+            [
+              {
+                "text": "V15 under 120 cm³"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Kavanagh 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-bag",
+          "cells": [
+            [
+              {
+                "text": "Peritoneal cavity ("
+              },
+              {
+                "text": "bowel bag",
+                "concept": "ro-bowel-bag"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            [
+              {
+                "text": "V45 under 195 cm³"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Kavanagh 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-kid",
+          "cells": [
+            [
+              {
+                "text": "Both kidneys (extended field)"
+              }
+            ],
+            [
+              {
+                "text": "Mean dose under 15 to 18 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Dawson 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-cord",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord (extended field)"
+              }
+            ],
+            [
+              {
+                "text": "Maximum 50 Gy gives about "
+              },
+              {
+                "text": "0.2% myelopathy",
+                "concept": "ro-radiation-myelopathy"
+              },
+              {
+                "text": "; most keep it under 45 Gy"
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC (Kirkpatrick 2010)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-duo",
+          "cells": [
+            [
+              {
+                "text": "Duodenum (para-aortic node boost)"
+              }
+            ],
+            [
+              {
+                "text": "V55 under 15 cm³ (3-year toxicity about 7% below, 49% above)"
+              }
+            ],
+            [
+              {
+                "text": "Verma, IJROBP 2014 (MD Anderson, 105 women, para-aortic IMRT boost); no QUANTEC limit"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cx-india-parcer",
+      "content": [
+        {
+          "text": "Indian trials made the case for IMRT. The "
+        },
+        {
+          "text": "TMC PARCER trial (Chopra et al., JCO 2021)",
+          "bold": true
+        },
+        {
+          "text": " randomised women having postoperative pelvic radiation to "
+        },
+        {
+          "text": "image-guided IMRT or 3D conformal radiation",
+          "bold": true
+        },
+        {
+          "text": ". IMRT cut "
+        },
+        {
+          "text": "late grade 2 or worse bowel toxicity by about half",
+          "bold": true
+        },
+        {
+          "text": " (roughly 21% vs 42% at 3 years) with no loss of disease control. Many Indian centres still treat on "
+        },
+        {
+          "text": "cobalt-60 units",
+          "bold": true
+        },
+        {
+          "text": " with 2D or 3D fields; a well-placed "
+        },
+        {
+          "text": "four-field box",
+          "concept": "ro-four-field-box"
+        },
+        {
+          "text": " is safe and effective, but where a linear accelerator with IGRT is available, IMRT is preferred, especially for extended fields and postoperative cases."
+        }
+      ],
+      "sources": [
+        "Chopra S et al. (PARCER) J Clin Oncol 2021",
+        "TMC evidence-based management guidelines: cervical cancer",
+        "AROI practice guidance"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cx-box-table",
+      "caption": "The classic four-field box when treating with 2D fields on bony landmarks",
+      "rowHeaders": true,
+      "columns": [
+        "Field edge",
+        "Landmark",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-b-sup",
+          "cells": [
+            [
+              {
+                "text": "Superior"
+              }
+            ],
+            [
+              {
+                "text": "L4-L5 interspace"
+              }
+            ],
+            [
+              {
+                "text": "Covers the common iliac bifurcation and lower common iliac nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-inf",
+          "cells": [
+            [
+              {
+                "text": "Inferior"
+              }
+            ],
+            [
+              {
+                "text": "Bottom of the obturator foramen, or 3 cm below the lowest vaginal disease"
+              }
+            ],
+            [
+              {
+                "text": "Covers the upper vagina"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-lat",
+          "cells": [
+            [
+              {
+                "text": "Lateral (AP-PA fields)"
+              }
+            ],
+            [
+              {
+                "text": "1.5 to 2 cm beyond the pelvic brim"
+              }
+            ],
+            [
+              {
+                "text": "Covers the external iliac nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-ant",
+          "cells": [
+            [
+              {
+                "text": "Anterior (lateral fields)"
+              }
+            ],
+            [
+              {
+                "text": "Front of the pubic symphysis"
+              }
+            ],
+            [
+              {
+                "text": "Covers the external iliac nodes anteriorly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b-post",
+          "cells": [
+            [
+              {
+                "text": "Posterior (lateral fields)"
+              }
+            ],
+            [
+              {
+                "text": "The whole sacral hollow; an edge at S2-S3 under-covers the uterosacral ligaments in many patients on MRI and lymphangiogram studies"
+              }
+            ],
+            [
+              {
+                "text": "Covers the presacral nodes and the uterosacral ligaments"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-ctv",
+      "questionId": "q-cx-ctv"
+    },
+    {
+      "type": "trap",
+      "id": "b-cx-itv-trap",
+      "title": "Where people go wrong: a tight PTV on a moving uterus",
+      "content": [
+        {
+          "text": "The uterine fundus can move a centimetre or more with bladder filling, and tumour shrinks fast during chemoradiation. A tight PTV on a single planning CT can "
+        },
+        {
+          "text": "miss the uterus or tumour",
+          "bold": true
+        },
+        {
+          "text": ". Build an ITV from full and empty bladder scans, keep a "
+        },
+        {
+          "text": "drinking protocol",
+          "bold": true
+        },
+        {
+          "text": ", image daily with "
+        },
+        {
+          "text": "cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "replan",
+          "bold": true
+        },
+        {
+          "text": " if the anatomy changes. IMRT spares bowel only when you are sure where the target is."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cx-q-boost",
+      "questionId": "q-cx-boost"
+    },
+    {
+      "type": "summary",
+      "id": "b-cx-summary2",
+      "points": [
+        {
+          "id": "p-ia",
+          "text": [
+            {
+              "text": "IA1 no LVSI: cone or simple hysterectomy; IA1 with LVSI and IA2: modified radical with nodes."
+            }
+          ]
+        },
+        {
+          "id": "p-landoni",
+          "text": [
+            {
+              "text": "IB to IIA: surgery equals radiation (Landoni 1997); pick one modality; open surgery (LACC)."
+            }
+          ]
+        },
+        {
+          "id": "p-peters",
+          "text": [
+            {
+              "text": "Peters (nodes, margins, parametrium): pelvic chemoradiation; OS 71% to 81% at 4 years."
+            }
+          ]
+        },
+        {
+          "id": "p-sedlis",
+          "text": [
+            {
+              "text": "Sedlis (LVSI, depth, size): pelvic radiation alone; recurrence 28% to 15%."
+            }
+          ]
+        },
+        {
+          "id": "p-crt",
+          "text": [
+            {
+              "text": "IB3 to IVA: 45 Gy in 25 with weekly cisplatin 40 mg/m², brachytherapy, under 8 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-cccmac",
+          "text": [
+            {
+              "text": "CCCMAC: 6% absolute survival gain, smaller at higher stage."
+            }
+          ]
+        },
+        {
+          "id": "p-new",
+          "text": [
+            {
+              "text": "INTERLACE induction (OS 80% vs 72%) and KEYNOTE-A18 pembrolizumab add to chemoradiation; OUTBACK adjuvant and NACT-surgery do not."
+            }
+          ]
+        },
+        {
+          "id": "p-volumes",
+          "text": [
+            {
+              "text": "CTV: GTV, cervix, uterus, parametria, upper vagina, pelvic nodes (vessels plus 7 mm); ITV from bladder filling; para-aortic if high risk."
+            }
+          ]
+        },
+        {
+          "id": "p-cis",
+          "text": [
+            {
+              "text": "Aim for 5 to 6 cisplatin cycles; drain hydronephrosis; carboplatin AUC 2 if cisplatin unsafe; no routine hysterectomy after CRT."
+            }
+          ]
+        },
+        {
+          "id": "p-cut",
+          "text": [
+            {
+              "text": "Cancer after simple hysterectomy: re-stage; positive margin or residual means chemoradiation plus brachytherapy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cx-landoni",
+      "stem": "A 36-year-old has a 4.5 cm squamous tumour confined to the cervix (FIGO IB3), nodes negative on PET-CT. She asks whether surgery is better than radiation. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radical hysterectomy, then adjuvant radiation by the pathology"
+        },
+        {
+          "key": "B",
+          "text": "Definitive chemoradiation with brachytherapy"
+        },
+        {
+          "key": "C",
+          "text": "Neoadjuvant chemotherapy then radical hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "Laparoscopic radical hysterectomy, to keep recovery short"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Surgery first sounds decisive, but a 4.5 cm tumour very often needs adjuvant chemoradiation, and the two together give the worst toxicity with no survival gain (Landoni).",
+          "C": "Shrinking the tumour before surgery sounds logical, but the TMC trial found worse disease-free survival than chemoradiation and no survival gain.",
+          "D": "Short recovery appeals, but LACC showed minimally invasive radical hysterectomy had worse disease-free and overall survival."
+        },
+        "whyRight": "For **IB3**, definitive **chemoradiation with brachytherapy** is the standard (NCCN category 1). Landoni showed surgery and radiation give equal survival for IB to IIA, but large tumours operated on usually need adjuvant radiation, and combining the two adds morbidity without benefit. Choose one modality.",
+        "memoryCues": [
+          "Big tumour, one modality: chemoradiation.",
+          "NACT then surgery loses to CRT."
+        ],
+        "allOptions": {
+          "A": "Two modalities, more toxicity.",
+          "B": "Correct.",
+          "C": "Worse DFS than CRT (TMC 2018).",
+          "D": "Worse survival (LACC)."
+        },
+        "references": [
+          {
+            "source": "Landoni F et al. Lancet 1997"
+          },
+          {
+            "source": "Ramirez PT et al. (LACC) NEJM 2018"
+          },
+          {
+            "source": "Gupta S et al. J Clin Oncol 2018"
+          },
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "surgery"
+      ],
+      "teaches": [
+        "b-cx-ib-surgery",
+        "b-cx-lacc"
+      ]
+    },
+    {
+      "id": "q-cx-peters",
+      "stem": "After open radical hysterectomy for a 3 cm IB2 squamous tumour, pathology shows deep stromal invasion, LVSI and one positive obturator node; margins and parametria are clear. What adjuvant treatment is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation"
+        },
+        {
+          "key": "B",
+          "text": "Pelvic radiation alone"
+        },
+        {
+          "key": "C",
+          "text": "Pelvic radiation with concurrent cisplatin-based chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Vaginal brachytherapy alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Clear margins and parametria make the resection look complete, but a positive node puts her in the Peters high-risk group, where observation leaves too much risk.",
+          "B": "Deep invasion and LVSI are Sedlis factors, which call for radiation alone. But the positive node trumps them: she is high risk.",
+          "D": "Vaginal brachytherapy treats the cuff, not the pelvic nodes; it is added for a close vaginal margin, not used alone here."
+        },
+        "whyRight": "A **positive node** (or margin, or parametrium) is a **Peters high-risk** factor. GOG 109 showed **pelvic chemoradiation** raised 4-year overall survival from 71% to 81% over radiation alone. Sedlis factors only matter when no Peters factor is present.",
+        "memoryCues": [
+          "Peters: N, M, P. Any one: chemoradiation."
+        ],
+        "allOptions": {
+          "A": "Under-treats high risk.",
+          "B": "For Sedlis only.",
+          "C": "Correct (GOG 109).",
+          "D": "Cuff only."
+        },
+        "references": [
+          {
+            "source": "Peters WA et al. (GOG 109/SWOG 8797/RTOG 91-12) J Clin Oncol 2000"
+          },
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-cx-peters",
+        "b-cx-peters-mn"
+      ],
+      "concepts": [
+        "ro-peters-criteria"
+      ]
+    },
+    {
+      "id": "q-cx-sedlis",
+      "stem": "After radical hysterectomy, a node-negative, margin-negative tumour measures 3 cm, invades the middle third of the stroma and shows LVSI. What is the right adjuvant plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation"
+        },
+        {
+          "key": "B",
+          "text": "Pelvic radiation alone"
+        },
+        {
+          "key": "C",
+          "text": "Pelvic chemoradiation with weekly cisplatin"
+        },
+        {
+          "key": "D",
+          "text": "Six cycles of carboplatin and paclitaxel"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Node-negative, margin-negative disease can feel cured, but this combination meets the Sedlis criteria, where radiation nearly halved recurrence.",
+          "C": "Chemoradiation is proven for the Peters high-risk group. Here no Peters factor is present, and chemotherapy adds toxicity without proven benefit.",
+          "D": "Systemic chemotherapy alone has no proven role in intermediate-risk disease; the risk is pelvic."
+        },
+        "whyRight": "LVSI with **middle-third** invasion and a tumour **2 cm or more** meets the **Sedlis** criteria. GOG 92 showed **pelvic radiation alone** cut recurrence from 28% to 15%.",
+        "memoryCues": [
+          "Sedlis: radiation alone."
+        ],
+        "allOptions": {
+          "A": "Leaves intermediate risk untreated.",
+          "B": "Correct (GOG 92).",
+          "C": "For Peters factors.",
+          "D": "No role here."
+        },
+        "references": [
+          {
+            "source": "Sedlis A et al. (GOG 92) Gynecol Oncol 1999"
+          },
+          {
+            "source": "Rotman M et al. IJROBP 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-cx-sedlis",
+        "b-cx-sedlis-table"
+      ],
+      "concepts": [
+        "ro-sedlis-criteria"
+      ]
+    },
+    {
+      "id": "q-cx-nact",
+      "stem": "A colleague proposes three cycles of paclitaxel-carboplatin followed by radical hysterectomy for a 5 cm IIB squamous tumour, to avoid radiation. What did the randomised evidence show for this approach compared with cisplatin chemoradiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Better overall survival"
+        },
+        {
+          "key": "B",
+          "text": "Same overall survival but worse disease-free survival"
+        },
+        {
+          "key": "C",
+          "text": "Better disease-free survival and less toxicity"
+        },
+        {
+          "key": "D",
+          "text": "Equal in every outcome, so either is fine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Shrinking a tumour before surgery feels as if it should help, but neither the TMC trial nor EORTC 55994 found a survival gain.",
+          "C": "Avoiding radiation sounds kinder, but many operated patients still needed adjuvant radiation, and disease-free survival was worse.",
+          "D": "Overall survival was similar, but disease-free survival favoured chemoradiation, so the two are not equivalent."
+        },
+        "whyRight": "In the **TMC trial (Gupta, JCO 2018)**, 5-year disease-free survival was about **77% with chemoradiation vs 69%** with NACT and surgery; overall survival was the same. EORTC 55994 agreed. **Chemoradiation remains the standard** for IB3 to IVA.",
+        "memoryCues": [
+          "NACT then surgery: worse DFS, same OS."
+        ],
+        "allOptions": {
+          "A": "No OS gain.",
+          "B": "Correct.",
+          "C": "Worse DFS.",
+          "D": "DFS differs."
+        },
+        "references": [
+          {
+            "source": "Gupta S et al. J Clin Oncol 2018"
+          },
+          {
+            "source": "Kenter GG et al. (EORTC 55994) J Clin Oncol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "india"
+      ],
+      "teaches": [
+        "b-cx-india-tmc"
+      ]
+    },
+    {
+      "id": "q-cx-interlace",
+      "stem": "Which statement about INTERLACE is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It gave six cycles of carboplatin and paclitaxel after chemoradiation"
+        },
+        {
+          "key": "B",
+          "text": "It gave six weekly cycles of carboplatin and paclitaxel before standard chemoradiation and improved overall survival"
+        },
+        {
+          "key": "C",
+          "text": "It added pembrolizumab to chemoradiation"
+        },
+        {
+          "key": "D",
+          "text": "It replaced cisplatin with carboplatin during radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chemotherapy after chemoradiation was the OUTBACK trial, and it did not help. INTERLACE gave it before.",
+          "C": "Pembrolizumab with chemoradiation was KEYNOTE-A18, the other positive 2024 trial.",
+          "D": "Both arms of INTERLACE used standard weekly cisplatin during radiation."
+        },
+        "whyRight": "**INTERLACE** gave **induction weekly carboplatin AUC 2 and paclitaxel 80 mg/m² for six weeks**, then standard cisplatin chemoradiation within a week. Five-year overall survival rose from **72% to 80%**. Order matters: induction helped, adjuvant (OUTBACK) did not.",
+        "memoryCues": [
+          "INTERLACE: in before; OUTBACK: out after."
+        ],
+        "allOptions": {
+          "A": "That was OUTBACK.",
+          "B": "Correct.",
+          "C": "That was KEYNOTE-A18.",
+          "D": "Cisplatin kept."
+        },
+        "references": [
+          {
+            "source": "McCormack M et al. (INTERLACE) Lancet 2024"
+          },
+          {
+            "source": "Mileshkin LR et al. (OUTBACK) Lancet Oncol 2023"
+          },
+          {
+            "source": "Lorusso D et al. (KEYNOTE-A18) Lancet 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-cx-interlace",
+        "b-cx-trials-table"
+      ],
+      "concepts": [
+        "ro-keynote-a18"
+      ]
+    },
+    {
+      "id": "q-cx-ctv",
+      "stem": "You are contouring the nodal CTV for intact-cervix IMRT. Which approach matches the consensus guidelines?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The iliac vessels with about a 7 mm margin, cropped off bone and muscle, from the common iliacs down"
+        },
+        {
+          "key": "B",
+          "text": "A box from L4-L5 to the obturator foramen"
+        },
+        {
+          "key": "C",
+          "text": "Only nodes that are enlarged on CT"
+        },
+        {
+          "key": "D",
+          "text": "The vessels with a 2 cm margin to allow for motion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A box on bony landmarks is the 2D method; with IMRT you contour the nodes themselves, or you miss some and over-treat bowel.",
+          "C": "Involved nodes are boosted, but the elective nodal CTV covers the at-risk chain whether or not nodes are enlarged.",
+          "D": "Vessels do not move like the uterus; motion is handled in the uterine ITV, and a 2 cm margin would irradiate far more bowel."
+        },
+        "whyRight": "The **nodal CTV** is the vessels with about **7 mm** of margin, trimmed off bone, muscle and bowel, covering the **obturator, internal and external iliac, common iliac and presacral** nodes, and the para-aortic nodes when they are indicated. Uterine motion is handled separately in the **ITV**.",
+        "memoryCues": [
+          "Vessels plus 7 mm."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "2D box, not IMRT.",
+          "C": "Elective nodes must be covered.",
+          "D": "Margin too large."
+        },
+        "references": [
+          {
+            "source": "Lim K et al. Consensus guidelines for IMRT in the intact cervix. IJROBP 2011"
+          },
+          {
+            "source": "EMBRACE II protocol (Pötter R et al. Clin Transl Radiat Oncol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-cx-ctv"
+      ]
+    },
+    {
+      "id": "q-cx-boost",
+      "stem": "A patient with FIGO IIIC1r disease has a 2 cm PET-positive right external iliac node. How is the node best treated with IMRT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No extra dose: 45 Gy treats microscopic and gross nodes alike"
+        },
+        {
+          "key": "B",
+          "text": "A simultaneous integrated boost to about 55 to 57.5 Gy in 25 fractions"
+        },
+        {
+          "key": "C",
+          "text": "A sequential boost after brachytherapy to 70 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Surgical excision instead of radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "45 Gy controls microscopic disease, which is why it feels enough, but a 2 cm node needs a higher dose.",
+          "C": "More dose sounds safer, but 70 Gy to a node near small bowel and the iliac vessels is too much, and a sequential boost lengthens treatment time.",
+          "D": "Debulking enlarged nodes is done in some centres, but it is not standard and does not replace the nodal boost."
+        },
+        "whyRight": "Gross nodes get a **simultaneous integrated boost** during EBRT, to about **55 to 57.5 Gy in 25 fractions** (EMBRACE II), with the brachytherapy contribution counted for nodes in the true pelvis. It keeps the overall time short and spares nearby bowel.",
+        "memoryCues": [
+          "Gross node: SIB inside the 25 fractions."
+        ],
+        "allOptions": {
+          "A": "Under-doses gross disease.",
+          "B": "Correct.",
+          "C": "Too high, too long.",
+          "D": "Not standard."
+        },
+        "references": [
+          {
+            "source": "EMBRACE II protocol (Pötter R et al. Clin Transl Radiat Oncol 2018)"
+          },
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-cx-ebrt-dose"
+      ]
+    },
+    {
+      "id": "q-cx-simplehyst",
+      "stem": "A 48-year-old had a simple abdominal hysterectomy for fibroids. Pathology shows a 2.5 cm squamous carcinoma of the cervix, invading 9 mm, with LVSI and tumour at the vaginal margin. MRI and PET-CT show no gross residual disease and no nodes. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation with vault cytology every 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Vaginal vault brachytherapy alone"
+        },
+        {
+          "key": "C",
+          "text": "Pelvic chemoradiation with vaginal brachytherapy"
+        },
+        {
+          "key": "D",
+          "text": "Completion radical parametrectomy alone, without nodal surgery"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Observation is reserved for IA1 without LVSI. This is an invasive 2.5 cm tumour with LVSI and a positive margin.",
+          "B": "Vault brachytherapy treats the margin but leaves the parametria and pelvic nodes, which a simple hysterectomy did not remove, untreated.",
+          "D": "Completion surgery is an option only with clear margins and negative imaging, and it must include pelvic lymphadenectomy and upper vaginectomy; here the margin is involved."
+        },
+        "whyRight": "A simple hysterectomy does not remove the parametria, paracolpos or nodes. With a **positive margin**, NCCN recommends **pelvic radiation with concurrent cisplatin** and **individualised vaginal brachytherapy**; completion radical surgery is for clear margins and negative imaging.",
+        "memoryCues": [
+          "Cut-through cancer with a positive margin: chemoradiation plus brachytherapy."
+        ],
+        "allOptions": {
+          "A": "IA1 without LVSI only.",
+          "B": "Misses parametria and nodes.",
+          "C": "Correct.",
+          "D": "Only with clear margins, and needs nodes."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version): incidental invasive cancer after simple hysterectomy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant",
+        "surgery"
+      ],
+      "teaches": [
+        "b-cx-simple-hyst"
+      ]
+    },
+    {
+      "id": "q-cx-cisplatin",
+      "stem": "A 50-year-old with FIGO IIIB squamous cancer and bilateral hydronephrosis is due to start chemoradiation. Her creatinine clearance is 32 mL/min. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give full-dose weekly cisplatin and hydrate well"
+        },
+        {
+          "key": "B",
+          "text": "Relieve the obstruction (stents or nephrostomy), recheck renal function, and use weekly carboplatin AUC 2 if cisplatin remains unsafe"
+        },
+        {
+          "key": "C",
+          "text": "Give radiation alone and omit brachytherapy because of the renal failure"
+        },
+        {
+          "key": "D",
+          "text": "Delay all treatment until renal function returns to normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cisplatin is nephrotoxic. At this clearance it risks further, possibly permanent, kidney damage.",
+          "C": "Renal function does not change the need for brachytherapy, which is essential for cure; and a drug may still be given once the kidneys are drained.",
+          "D": "Waiting for normal renal function may never happen and lets the tumour grow; obstruction is relieved and treatment started promptly."
+        },
+        "whyRight": "Hydronephrosis from parametrial disease often causes the renal impairment, and **drainage** frequently restores enough function for cisplatin. If it does not, **weekly carboplatin (AUC 2)** is the accepted substitute (NCCN), and radiation with **full brachytherapy** proceeds without delay.",
+        "memoryCues": [
+          "Drain the kidneys first; carboplatin if cisplatin is still unsafe; never drop brachytherapy."
+        ],
+        "allOptions": {
+          "A": "Nephrotoxic at this clearance.",
+          "B": "Correct.",
+          "C": "Brachytherapy is essential.",
+          "D": "Delay costs control."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Cervical Cancer (current version)"
+          },
+          {
+            "source": "GOG 120 (Rose, NEJM 1999)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chemoradiation"
+      ],
+      "teaches": [
+        "b-cx-cis-delivery"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cx-ia-rx",
+      "front": "Treatment of IA1 without LVSI?",
+      "back": "Cone with clear margins (fertility) or simple hysterectomy.",
+      "sourceBlockId": "b-cx-ia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-landoni",
+      "front": "What did Landoni 1997 show?",
+      "back": "Radical surgery and radiation gave equal 5-year survival (83%) in IB to IIA; combined treatment gave most morbidity.",
+      "sourceBlockId": "b-cx-ib-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-lacc",
+      "front": "LACC trial result?",
+      "back": "Minimally invasive radical hysterectomy had worse DFS and OS than open surgery.",
+      "sourceBlockId": "b-cx-lacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-shape",
+      "front": "SHAPE trial result?",
+      "back": "Simple hysterectomy non-inferior to radical for low-risk tumours 2 cm or less.",
+      "sourceBlockId": "b-cx-lacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-peters",
+      "front": "Peters high-risk factors and treatment?",
+      "back": "Positive nodes, margins or parametrium: pelvic chemoradiation (GOG 109; 4-year OS 71% to 81%).",
+      "sourceBlockId": "b-cx-peters",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-sedlis",
+      "front": "Sedlis criteria and treatment?",
+      "back": "LVSI, stromal depth and size combinations in node-negative disease: pelvic RT alone (recurrence 28% to 15%).",
+      "sourceBlockId": "b-cx-sedlis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-nci",
+      "front": "Which five trials led to the 1999 NCI announcement?",
+      "back": "GOG 85, GOG 120, GOG 123, SWOG 8797 and RTOG 90-01; death risk cut 30 to 50%.",
+      "sourceBlockId": "b-cx-nci-1999",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-cccmac",
+      "front": "CCCMAC 2008 survival benefit of chemoradiation?",
+      "back": "6% absolute at 5 years (60% to 66%); about 10%, 7% and 3% for IA-IIA, IIB, III-IVA.",
+      "sourceBlockId": "b-cx-cccmac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-interlace",
+      "front": "INTERLACE regimen and result?",
+      "back": "Weekly carboplatin AUC 2 and paclitaxel 80 mg/m² for 6 weeks before CRT; 5-year OS 80% vs 72%.",
+      "sourceBlockId": "b-cx-interlace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-a18",
+      "front": "KEYNOTE-A18?",
+      "back": "Pembrolizumab with and after CRT improved OS in high-risk disease; approved for FIGO 2014 III to IVA.",
+      "sourceBlockId": "b-cx-interlace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-ott",
+      "front": "Overall treatment time target?",
+      "back": "Under about 8 weeks (EMBRACE II aims for 50 days); about 1% pelvic control lost per extra day.",
+      "sourceBlockId": "b-cx-ott-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cx-ctv-primary",
+      "front": "Primary CTV for intact-cervix IMRT?",
+      "back": "GTV, cervix, uterus, parametria, vagina (upper half; upper two thirds if upper vagina involved; all if extensive); ITV from full and empty bladder.",
+      "sourceBlockId": "b-cx-ctv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-box",
+      "front": "Four-field box superior and posterior borders?",
+      "back": "Superior L4-L5; posterior covering the whole sacral hollow (an S2-S3 edge under-covers the uterosacral ligaments in many patients).",
+      "sourceBlockId": "b-cx-box-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-parcer",
+      "front": "PARCER trial result?",
+      "back": "Postoperative IG-IMRT halved late grade 2 or worse bowel toxicity vs 3D-CRT (TMC, JCO 2021).",
+      "sourceBlockId": "b-cx-india-parcer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-sib",
+      "front": "Dose for gross pelvic nodes with IMRT?",
+      "back": "SIB to about 55 to 57.5 Gy in 25 fractions (EMBRACE II).",
+      "sourceBlockId": "b-cx-ebrt-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-trach",
+      "front": "Who suits radical trachelectomy?",
+      "back": "Wants fertility; tumour 2 cm or less; nodes negative; no upper endocervical spread on MRI; not small cell or gastric-type.",
+      "sourceBlockId": "b-cx-ia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-simplehyst",
+      "front": "Invasive cancer after simple hysterectomy with a positive margin?",
+      "back": "Re-stage (MRI, PET-CT), then pelvic chemoradiation with individualised vaginal brachytherapy.",
+      "sourceBlockId": "b-cx-simple-hyst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-cis-cycles",
+      "front": "How many weekly cisplatin cycles should you aim to complete?",
+      "back": "Five or six (about 200 mg/m² cumulative); fewer cycles are linked with worse survival.",
+      "sourceBlockId": "b-cx-cis-delivery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-carbo",
+      "front": "Concurrent drug if cisplatin is unsafe?",
+      "back": "Weekly carboplatin AUC 2 (NCCN); drain obstructed kidneys first.",
+      "sourceBlockId": "b-cx-cis-delivery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-adj-hyst",
+      "front": "Routine hysterectomy after chemoradiation?",
+      "back": "No. GOG 71 showed no survival gain; keep surgery for proven resectable residual disease.",
+      "sourceBlockId": "b-cx-adj-hyst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cx-bowelbag",
+      "front": "QUANTEC bowel limits for pelvic EBRT?",
+      "back": "Individual loops V15 under 120 cm³; peritoneal cavity V45 under 195 cm³.",
+      "sourceBlockId": "b-cx-ebrt-oar",
+      "kind": "manual"
+    }
+  ]
+}

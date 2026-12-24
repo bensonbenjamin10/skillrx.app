@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "particle-delivery-carbon-neutrons",
+    "title": "Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH",
+    "book": "perez-brady-8e",
+    "chapter": 20,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Pencil beam scanning",
+      "Intensity-modulated proton therapy",
+      "Passive scattering proton therapy",
+      "Carbon ion radiotherapy",
+      "Boron neutron capture therapy",
+      "FLASH radiotherapy",
+      "Interplay effect in proton therapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1475,
+      "to": 1527
+    },
+    "guidelines": [
+      "ICRU Report 78: Prescribing, recording and reporting proton-beam therapy (2007)",
+      "ICRU Report 93: Prescribing, recording and reporting light ion beam therapy (2016)",
+      "AAPM TG-224: Comprehensive proton therapy machine quality assurance (Med Phys 2019)",
+      "PTCOG thoracic subcommittee consensus on proton therapy for lung cancer (Chang et al., IJROBP 2017)",
+      "PTCOG facility statistics (end of 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-pd-proximal",
+    "q-pd-carbon"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-pencil-beam-scanning",
+      "name": "Pencil-beam scanning and IMPT",
+      "definition": [
+        {
+          "text": "A narrow proton beam steered magnetically lays down spots one energy layer at a time, deepest first. Varying each spot's weight makes intensity-modulated proton therapy (IMPT) possible."
+        }
+      ],
+      "block": "b-pd-pbs"
+    },
+    {
+      "slug": "ro-interplay-effect",
+      "name": "Interplay effect",
+      "definition": [
+        {
+          "text": "Hot and cold patches when a scanned beam paints a target that moves with breathing. Remedies: repainting, gating or breath-hold, compression, larger spots and 4D robust optimisation."
+        }
+      ],
+      "block": "b-pd-interplay"
+    },
+    {
+      "slug": "ro-carbon-ion-radiotherapy",
+      "name": "Carbon ion radiotherapy",
+      "definition": [
+        {
+          "text": "Heavier than protons: sharper lateral penumbra, with a small fragmentation tail beyond the peak. High LET in the peak means less repair and less dependence on oxygen. Needs a synchrotron."
+        }
+      ],
+      "block": "b-pd-carbon-phys"
+    },
+    {
+      "slug": "ro-fast-neutron-therapy",
+      "name": "Fast neutron therapy",
+      "definition": [
+        {
+          "text": "High-LET beam with no Bragg peak and an RBE of about 3. Severe late toxicity in many sites and better photon techniques ended wide use; now mainly for salivary gland cancers."
+        }
+      ],
+      "block": "b-pd-fnt"
+    },
+    {
+      "slug": "ro-bnct",
+      "name": "Boron neutron capture therapy (BNCT)",
+      "definition": [
+        {
+          "text": "A boron-10 drug, then slow neutrons: boron splits into an alpha particle and lithium-7 that travel about one cell diameter, so the kill is confined to cells that took up boron."
+        }
+      ],
+      "block": "b-pd-bnct"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pd-machines",
+      "level": 1,
+      "text": "Making and steering the beam: cyclotrons, synchrotrons and gantries",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pd-source",
+      "content": [
+        {
+          "text": "Protons are hydrogen nuclei: an ion source strips the electron from hydrogen gas, and an accelerator raises the protons to clinical energies of about "
+        },
+        {
+          "text": "70 to 230 MeV",
+          "bold": true
+        },
+        {
+          "text": " (gantries are built for up to about 250 MeV). Two accelerator families are used, and the choice shapes the whole facility."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-accel-table",
+      "caption": "Cyclotron or synchrotron: how they differ in practice",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Cyclotron (isochronous or synchrocyclotron)",
+        "Synchrotron"
+      ],
+      "rows": [
+        {
+          "id": "r-ac-energy",
+          "cells": [
+            [
+              {
+                "text": "Energy out"
+              }
+            ],
+            [
+              {
+                "text": "Fixed",
+                "bold": true
+              },
+              {
+                "text": "; lowered by a graphite "
+              },
+              {
+                "text": "degrader",
+                "bold": true
+              },
+              {
+                "text": " and an energy selection system (slits and bending magnets)"
+              }
+            ],
+            [
+              {
+                "text": "Variable",
+                "bold": true
+              },
+              {
+                "text": ": each spill is extracted at the energy wanted; no degrader"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-low",
+          "cells": [
+            [
+              {
+                "text": "Lowest energy"
+              }
+            ],
+            [
+              {
+                "text": "About 70 to 100 MeV from the selection system; shallower targets need a "
+              },
+              {
+                "text": "range shifter",
+                "bold": true,
+                "concept": "ro-range-shifter"
+              },
+              {
+                "text": " at the nozzle, which enlarges the spot"
+              }
+            ],
+            [
+              {
+                "text": "Low energies available directly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-rate",
+          "cells": [
+            [
+              {
+                "text": "Beam current and dose rate"
+              }
+            ],
+            [
+              {
+                "text": "High, near-continuous (isochronous) or pulsed (synchrocyclotron)"
+              }
+            ],
+            [
+              {
+                "text": "Lower; large fields deliver slowly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-n",
+          "cells": [
+            [
+              {
+                "text": "Neutrons and activation"
+              }
+            ],
+            [
+              {
+                "text": "More, from the degrader: heavier shielding, cool-down before maintenance"
+              }
+            ],
+            [
+              {
+                "text": "Fewer; vault accessible soon after beam-off"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-size",
+          "cells": [
+            [
+              {
+                "text": "Size"
+              }
+            ],
+            [
+              {
+                "text": "Compact, especially "
+              },
+              {
+                "text": "superconducting",
+                "bold": true
+              },
+              {
+                "text": " designs (about 2 m across)"
+              }
+            ],
+            [
+              {
+                "text": "Ring of several metres; needed for "
+              },
+              {
+                "text": "carbon",
+                "bold": true
+              },
+              {
+                "text": " ions"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-gantry",
+      "content": [
+        {
+          "text": "After the accelerator, a beam line of dipole (bending) and quadrupole (focusing) magnets carries the beam to each room, where it enters through a fixed horizontal or angled line or a rotating "
+        },
+        {
+          "text": "gantry",
+          "bold": true
+        },
+        {
+          "text": ". Proton gantries are huge (roughly 10 m tall, 100 to 200 tonnes) because a high-energy beam bends only on a wide radius. Multi-room centres share one accelerator, so rooms queue for the beam. Since the mid-2010s "
+        },
+        {
+          "text": "single-room",
+          "bold": true
+        },
+        {
+          "text": " systems with compact gantries (about 200 degrees of rotation, completed by a robotic couch) have spread because they cost roughly a third of a full centre, though they treat fewer patients. "
+        },
+        {
+          "text": "Upright treatment",
+          "bold": true
+        },
+        {
+          "text": " on a rotating chair in front of a fixed beam is returning as a way to avoid a gantry altogether."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-accel",
+      "questionId": "q-pd-accel"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-delivery",
+      "level": 1,
+      "text": "Passive scattering versus pencil-beam scanning",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pd-ds",
+      "content": [
+        {
+          "text": "Passive scattering",
+          "bold": true
+        },
+        {
+          "text": " spreads the narrow beam with one or two scattering foils (a single foil for small fields such as the eye or radiosurgery; a "
+        },
+        {
+          "text": "double-scattering",
+          "bold": true
+        },
+        {
+          "text": " system for a flat, broad field). A spinning "
+        },
+        {
+          "text": "range-modulator wheel",
+          "bold": true
+        },
+        {
+          "text": " or a fixed "
+        },
+        {
+          "text": "ridge filter",
+          "bold": true
+        },
+        {
+          "text": " builds the "
+        },
+        {
+          "text": "SOBP",
+          "concept": "ro-spread-out-bragg-peak"
+        },
+        {
+          "text": ". A machined "
+        },
+        {
+          "text": "brass aperture",
+          "bold": true
+        },
+        {
+          "text": " shapes the field edge, and a milled "
+        },
+        {
+          "text": "range compensator",
+          "bold": true
+        },
+        {
+          "text": " bends the distal surface of the dose to match the back of the target. Because one SOBP width is used across the whole field, the high dose cannot follow the "
+        },
+        {
+          "text": "front (proximal) surface",
+          "bold": true
+        },
+        {
+          "text": " of the target, so tissue in front of a thin part of the tumour gets full dose. Complex shapes often need "
+        },
+        {
+          "text": "patch and through fields",
+          "bold": true
+        },
+        {
+          "text": " whose junctions can create hot spots in critical organs. It is the proton equivalent of 3D conformal photon therapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-pbs",
+      "content": [
+        {
+          "text": "Pencil-beam scanning (PBS)",
+          "bold": true
+        },
+        {
+          "text": " steers the narrow beam magnetically across the target, laying down "
+        },
+        {
+          "text": "spots",
+          "bold": true
+        },
+        {
+          "text": " one energy layer at a time, deepest layer first. Each spot's weight can differ, which makes "
+        },
+        {
+          "text": "intensity-modulated proton therapy (IMPT)",
+          "bold": true
+        },
+        {
+          "text": " possible. The "
+        },
+        {
+          "text": "spot size",
+          "bold": true
+        },
+        {
+          "text": " (the σ of its Gaussian profile, a few millimetres) is a trade-off: small spots sculpt finely but take longer and demand tighter control; large spots deliver quickly but blur the edge. Vendors now sell only scanning systems and are converting older scattering machines."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-compare-table",
+      "caption": "Double scattering and pencil-beam scanning compared",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Double scattering",
+        "Pencil-beam scanning"
+      ],
+      "rows": [
+        {
+          "id": "r-dc-prox",
+          "cells": [
+            [
+              {
+                "text": "Dose in front of the target"
+              }
+            ],
+            [
+              {
+                "text": "High",
+                "bold": true
+              },
+              {
+                "text": " (fixed SOBP width)"
+              }
+            ],
+            [
+              {
+                "text": "Low",
+                "bold": true
+              },
+              {
+                "text": ": each layer is shaped to the target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-hw",
+          "cells": [
+            [
+              {
+                "text": "Patient-specific hardware"
+              }
+            ],
+            [
+              {
+                "text": "Aperture and compensator for every field"
+              }
+            ],
+            [
+              {
+                "text": "Usually none (aperture optional)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-n",
+          "cells": [
+            [
+              {
+                "text": "Secondary neutrons"
+              }
+            ],
+            [
+              {
+                "text": "More"
+              }
+            ],
+            [
+              {
+                "text": "Fewer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-mot",
+          "cells": [
+            [
+              {
+                "text": "Moving targets"
+              }
+            ],
+            [
+              {
+                "text": "Robust: whole field at once"
+              }
+            ],
+            [
+              {
+                "text": "Interplay effect",
+                "bold": true
+              },
+              {
+                "text": ": needs mitigation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-edge",
+          "cells": [
+            [
+              {
+                "text": "Lateral edge at shallow depth"
+              }
+            ],
+            [
+              {
+                "text": "Sharp, set by the aperture"
+              }
+            ],
+            [
+              {
+                "text": "Set by spot size; may be softer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-mod",
+          "cells": [
+            [
+              {
+                "text": "Intensity modulation"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Yes (IMPT, SFO or MFO)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dc-skin",
+          "cells": [
+            [
+              {
+                "text": "Skin dose (for example breast)"
+              }
+            ],
+            [
+              {
+                "text": "Higher; more skin reaction"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pd-aperture-pearl",
+      "content": [
+        {
+          "text": "At a shallow, critical edge an aperture can beat a spot.",
+          "bold": true
+        },
+        {
+          "text": " In a sinonasal plan the book discusses, a double-scattered plan with a brass aperture spared the remaining optic nerve better than IMPT with a 3 mm spot, because the aperture edge was sharper at that depth. Many scanning centres therefore add apertures or dynamic collimators for small, superficial or skull base targets."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-interplay",
+      "content": [
+        {
+          "text": "Because scanning paints the target spot by spot over seconds, a tumour that moves with breathing can be hit by spots meant for somewhere else, leaving "
+        },
+        {
+          "text": "hot and cold patches",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "interplay effect",
+          "bold": true
+        },
+        {
+          "text": ". Remedies: "
+        },
+        {
+          "text": "repainting",
+          "bold": true
+        },
+        {
+          "text": " (delivering each layer, or the whole volume, several times at a fraction of the dose so errors average out), "
+        },
+        {
+          "text": "gating",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "breath-hold",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "abdominal compression",
+          "bold": true
+        },
+        {
+          "text": ", larger spots, beams along the direction of motion, spreading dose evenly across beams, and "
+        },
+        {
+          "text": "4D ",
+          "bold": true
+        },
+        {
+          "text": "robust optimisation",
+          "bold": true,
+          "concept": "ro-robust-optimisation"
+        },
+        {
+          "text": " with 4D dose accumulation to check the result. Measure motion on 4D-CT first; small motions may need no special measure, large ones need breath-hold or gating."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-proximal",
+      "questionId": "q-pd-proximal"
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-interplay",
+      "questionId": "q-pd-interplay"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-planning",
+      "level": 1,
+      "text": "Planning IMPT: single-field and multi-field optimisation, and dose calculation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pd-sfo",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "single-field optimisation (SFO)",
+          "bold": true
+        },
+        {
+          "text": " each beam is optimised to cover the whole target uniformly on its own, so the plan stays acceptable if one beam is off: it is "
+        },
+        {
+          "text": "robust",
+          "bold": true
+        },
+        {
+          "text": " but less conformal around organs at risk. In "
+        },
+        {
+          "text": "multi-field optimisation (MFO)",
+          "bold": true
+        },
+        {
+          "text": " each beam paints only part of the target with steep internal gradients, and only the sum is uniform: it gives the "
+        },
+        {
+          "text": "best sparing",
+          "bold": true
+        },
+        {
+          "text": " but is "
+        },
+        {
+          "text": "sensitive",
+          "bold": true
+        },
+        {
+          "text": " to range and set-up error at the junctions. Plans may mix the two. Either way, the plan is "
+        },
+        {
+          "text": "robustly optimised",
+          "bold": true
+        },
+        {
+          "text": " against perturbed scenarios and evaluated as a band of DVHs (see \"Particle therapy physics and biology: the Bragg peak, LET and RBE, and range uncertainty\")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-mc",
+      "content": [
+        {
+          "text": "The analytic "
+        },
+        {
+          "text": "pencil-beam algorithms",
+          "bold": true,
+          "concept": "ro-dose-algorithms"
+        },
+        {
+          "text": " long used for proton dose calculation handle scatter poorly where very different densities meet: air and bone in the sinuses and skull base, lung and tumour in the chest. "
+        },
+        {
+          "text": "Monte Carlo",
+          "bold": true
+        },
+        {
+          "text": " calculation follows individual protons and their interactions and is now fast enough to run inside commercial planning systems; it should be used routinely for "
+        },
+        {
+          "text": "lung",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "head and neck",
+          "bold": true
+        },
+        {
+          "text": " plans."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-what-plans-show",
+      "content": [
+        {
+          "text": "What plan comparisons show, site after site: proton plans give "
+        },
+        {
+          "text": "much less low and intermediate dose",
+          "bold": true
+        },
+        {
+          "text": " to non-target tissue (brain, heart, lung, bowel, kidney, liver, mucosa). Scattered plans can have "
+        },
+        {
+          "text": "worse homogeneity or conformity",
+          "bold": true
+        },
+        {
+          "text": " than IMRT or VMAT; IMPT generally matches or beats VMAT for both while still cutting the low-dose bath. Planning methods differ widely between centres, so a published comparison shows what was possible there, not a universal answer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-mfo",
+      "questionId": "q-pd-mfo"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-ions",
+      "level": 1,
+      "text": "Carbon, helium and other ions",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pd-carbon-phys",
+      "content": [
+        {
+          "text": "Carbon ions need far more energy than protons to reach the same depth: about "
+        },
+        {
+          "text": "400 to 480 MeV per nucleon",
+          "bold": true
+        },
+        {
+          "text": " for roughly 30 cm, which means a "
+        },
+        {
+          "text": "synchrotron",
+          "bold": true
+        },
+        {
+          "text": " and very large gantries (the first, installed at Heidelberg in 2009, is 13 m across and weighs about 600 tonnes; superconducting designs are smaller). Being heavier, carbon ions "
+        },
+        {
+          "text": "scatter less",
+          "bold": true
+        },
+        {
+          "text": ", so their "
+        },
+        {
+          "text": "lateral penumbra is sharper",
+          "bold": true
+        },
+        {
+          "text": " and their peak narrower; but nuclear fragmentation leaves a "
+        },
+        {
+          "text": "tail of a few per cent of the dose",
+          "bold": true
+        },
+        {
+          "text": " beyond the peak. In real multi-beam, robustly optimised plans the physical difference from protons is modest. The case for carbon is "
+        },
+        {
+          "text": "biological",
+          "bold": true
+        },
+        {
+          "text": ": high LET in the peak gives "
+        },
+        {
+          "text": "more complex DNA damage, less repair, less dependence on oxygen and cell-cycle phase",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pd-carbon-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "0b2ff6e0e90de8b67262548be6a34744a05ce135e5b0060846af153ccbc4b29a",
+        "width": 840,
+        "height": 254
+      },
+      "alt": "Three graphs side by side comparing a proton beam (blue) with a carbon ion beam (red) of the same range in water. Left: depth-dose curves; both peak near 156 mm, the carbon peak is narrower and a small red tail continues beyond it. Middle: lateral profiles at the peak; the red carbon profile is much narrower than the blue proton profile. Right: LET against depth; both rise near the peak, the red carbon curve reaching about 300 keV per micrometre against about 15 for protons.",
+      "longDescription": "Panel a: integral depth dose in percent against depth in water from 0 to 180 mm. Both curves start at about 20% and rise to 100% at about 156 mm, marked by a dashed line. The blue proton curve rises earlier and its peak is broader; the red carbon curve stays lower until close to the peak, then falls steeply and continues as a flat tail of a few per cent to 180 mm, while the proton curve falls to zero. Panel b: lateral dose profiles at the Bragg peak from minus 30 to plus 30 mm; the proton profile is a wide bell with a full width at half maximum of about 7 mm and the carbon profile a narrow spike of about 2 mm. Panel c: linear energy transfer against depth; the proton curve, on a left axis up to 20 keV per micrometre, rises from about 1 to a peak near 15 at the Bragg peak; the carbon curve, on a right axis up to 300, rises from about 10 to nearly 300 at the peak and drops beyond it.",
+      "caption": "Protons and carbon ions with the same range: carbon has a sharper peak, a much narrower lateral profile and a far higher LET in the peak, but leaves a fragmentation tail beyond it. The LET panel is the physical basis for the reduced oxygen effect of carbon.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Proton and carbon ion depth dose, lateral profile and LET compared (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13717058/",
+        "licence": "cc-by-4.0",
+        "credit": "Graphs: J Appl Clin Med Phys 2026;27(11):e70876, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pd-carbon-sched",
+      "content": [
+        {
+          "text": "Carbon is given "
+        },
+        {
+          "text": "hypofractionated",
+          "bold": true
+        },
+        {
+          "text": ", and doses are always quoted in Gy(RBE) with the model named. Typical Japanese schedules (NIRS dose system, now MKM-based) include "
+        },
+        {
+          "text": "57.6 or 64 Gy(RBE) in 16 fractions",
+          "bold": true
+        },
+        {
+          "text": " for head and neck non-squamous tumours such as adenoid cystic carcinoma and mucosal melanoma (57.6 is the more common), about "
+        },
+        {
+          "text": "70.4 Gy(RBE) in 16 fractions",
+          "bold": true
+        },
+        {
+          "text": " for "
+        },
+        {
+          "text": "sacral chordoma",
+          "concept": "ro-sacral-chordoma"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "51.6 Gy(RBE) in 12 fractions",
+          "bold": true
+        },
+        {
+          "text": " for prostate and "
+        },
+        {
+          "text": "55.2 Gy(RBE) in 12 fractions",
+          "bold": true
+        },
+        {
+          "text": " with full-dose gemcitabine (1,000 mg/m²) for "
+        },
+        {
+          "text": "locally advanced pancreatic cancer",
+          "concept": "ro-locally-advanced-pancreatic-cancer"
+        },
+        {
+          "text": ". German (LEM) skull base schedules are about "
+        },
+        {
+          "text": "60 to 66 Gy(RBE) in 20 to 22 fractions",
+          "bold": true
+        },
+        {
+          "text": ". Japanese national health insurance covers carbon for bone and soft-tissue sarcomas, non-squamous head and neck cancers and prostate cancer, among others."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-carbon-evidence",
+      "content": [
+        {
+          "text": "Evidence for carbon remains mainly "
+        },
+        {
+          "text": "single-arm series",
+          "bold": true
+        },
+        {
+          "text": ". Where it has been compared head to head, it has not yet won: in skull base chordoma a Heidelberg comparison found 5-year local control of about "
+        },
+        {
+          "text": "65% with carbon and 61% with protons",
+          "bold": true
+        },
+        {
+          "text": " (not significantly different), and randomised proton-versus-carbon trials in skull base chordoma and chondrosarcoma have not reported; in prostate cancer the randomised "
+        },
+        {
+          "text": "IPI trial",
+          "bold": true
+        },
+        {
+          "text": " found "
+        },
+        {
+          "text": "worse biochemical control with carbon",
+          "bold": true
+        },
+        {
+          "text": ", blamed on the RBE model. The strongest hopes are hypoxic tumours: Japanese series in locally advanced "
+        },
+        {
+          "text": "pancreatic cancer",
+          "bold": true
+        },
+        {
+          "text": " with gemcitabine and in "
+        },
+        {
+          "text": "cervical adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": " report encouraging control, and randomised trials (the French "
+        },
+        {
+          "text": "ETOILE",
+          "bold": true
+        },
+        {
+          "text": " trial in radioresistant sarcomas and adenoid cystic carcinoma; "
+        },
+        {
+          "text": "CIPHER",
+          "bold": true
+        },
+        {
+          "text": " in pancreas) are under way. At the end of 2023 there were "
+        },
+        {
+          "text": "14 carbon centres",
+          "bold": true
+        },
+        {
+          "text": " worldwide, mostly in Japan, China and Europe, none in the USA and "
+        },
+        {
+          "text": "none in India",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pd-gy-trap",
+      "title": "Where people go wrong: treating Gy(RBE) as a universal currency for carbon",
+      "content": [
+        {
+          "text": "A carbon dose in Gy(RBE) means nothing without its "
+        },
+        {
+          "text": "RBE model and fractionation",
+          "bold": true
+        },
+        {
+          "text": ". The same number planned with LEM and with MKM gives different biological doses, and LEM-based doses have been rescaled after the IPI experience. Do not copy a Japanese schedule into a LEM-planned treatment, or compare outcomes across centres, without converting."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-helium",
+      "content": [
+        {
+          "text": "Helium ions",
+          "bold": true
+        },
+        {
+          "text": " sit between protons and carbon: sharper lateral and distal edges than protons, a much smaller fragmentation tail than carbon, and a moderately higher, less variable RBE. They have the same range per nucleon as protons, so a 230 MeV-per-nucleon machine is enough. Heidelberg treated the first patient with "
+        },
+        {
+          "text": "scanned helium in 2021",
+          "bold": true
+        },
+        {
+          "text": "; no vendor sells a helium system yet. "
+        },
+        {
+          "text": "Oxygen",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "neon",
+          "bold": true
+        },
+        {
+          "text": " ions have a higher RBE but larger fragmentation tails and need even bigger machines; none is used clinically now. \"Multi-ion\" plans, with protons or helium near normal tissue and carbon in hypoxic cores, are being explored."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-carbon",
+      "questionId": "q-pd-carbon"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-neutrons",
+      "level": 1,
+      "text": "Neutrons, boron neutron capture therapy and what comes next",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pd-fnt",
+      "content": [
+        {
+          "text": "Fast neutrons",
+          "bold": true
+        },
+        {
+          "text": " (1 to 70 MeV) carry no charge, so they have "
+        },
+        {
+          "text": "no Bragg peak",
+          "bold": true
+        },
+        {
+          "text": ": they are attenuated much like photons, giving most of their dose through "
+        },
+        {
+          "text": "recoil protons",
+          "bold": true
+        },
+        {
+          "text": " knocked from hydrogen. Their LET is high (about 20 to 100 keV/µm) all along the path, with an RBE of about "
+        },
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": " that varies with tissue and fraction size (higher for CNS late effects and for salivary tumours). High-LET dose throughout the beam path, early low-energy machines and crude planning gave "
+        },
+        {
+          "text": "severe late toxicity",
+          "bold": true
+        },
+        {
+          "text": " in many sites, and photon advances overtook them; about 41 centres treated more than 35,000 patients, but use fell after the early 1990s. Only the "
+        },
+        {
+          "text": "University of Washington",
+          "bold": true
+        },
+        {
+          "text": " in Seattle still treats, now with "
+        },
+        {
+          "text": "intensity-modulated neutron therapy",
+          "bold": true
+        },
+        {
+          "text": " (first patient October 2022), mainly for salivary gland cancers. The neutron evidence for unresectable salivary tumours is taught in \"Salivary gland cancer: neutrons and carbon ions for unresectable disease, systemic therapy, late effects and recurrent pleomorphic adenoma\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-bnct",
+      "content": [
+        {
+          "text": "Boron neutron capture therapy (BNCT)",
+          "bold": true
+        },
+        {
+          "text": " puts the high LET inside the tumour cell. A boron-10 drug is given first; then the area is exposed to "
+        },
+        {
+          "text": "thermal or epithermal neutrons",
+          "bold": true
+        },
+        {
+          "text": ". Boron-10 captures a slow neutron and splits into an "
+        },
+        {
+          "text": "alpha particle (1.47 MeV) and a lithium-7 nucleus (0.84 MeV)",
+          "bold": true
+        },
+        {
+          "text": ", with a 0.48 MeV gamma ray. Both particles travel only "
+        },
+        {
+          "text": "about one cell diameter (5 to 9 µm)",
+          "bold": true
+        },
+        {
+          "text": ", so the kill is confined to cells that took up boron. Two drugs are used: "
+        },
+        {
+          "text": "boronophenylalanine (BPA)",
+          "bold": true
+        },
+        {
+          "text": ", taken up by tumour amino-acid transport and imageable as "
+        },
+        {
+          "text": "18F-FBPA PET",
+          "bold": true
+        },
+        {
+          "text": " to select patients, and "
+        },
+        {
+          "text": "sodium borocaptate (BSH)",
+          "bold": true
+        },
+        {
+          "text": ". Treatment needs about 20 to 35 µg of boron-10 per gram of tumour and a tumour-to-normal ratio of about 2.5 to 3 or more. Epithermal beams reach a depth of only a few centimetres. Reactors have given way to "
+        },
+        {
+          "text": "accelerator-based",
+          "bold": true
+        },
+        {
+          "text": " neutron sources since 2011; in March 2020 Japan approved accelerator BNCT (a cyclotron-based neutron source with borofalan, a BPA drug) for "
+        },
+        {
+          "text": "unresectable, locally advanced or recurrent head and neck cancer",
+          "bold": true
+        },
+        {
+          "text": ". Other uses (recurrent glioma, melanoma) remain investigational."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-flash",
+      "content": [
+        {
+          "text": "FLASH",
+          "bold": true
+        },
+        {
+          "text": " radiotherapy delivers dose at ultra-high rates (above about "
+        },
+        {
+          "text": "40 Gy per second",
+          "bold": true
+        },
+        {
+          "text": ", against a few Gy per minute normally). In animals this spares normal tissue while killing tumour equally; the mechanism is unsettled (rapid oxygen depletion is the leading idea). Proton machines can reach FLASH rates with "
+        },
+        {
+          "text": "transmission (\"shoot-through\") beams",
+          "bold": true
+        },
+        {
+          "text": " at full energy, which give up the Bragg peak. The first-in-human trial, "
+        },
+        {
+          "text": "FAST-01",
+          "bold": true
+        },
+        {
+          "text": " (Cincinnati; Mascia, JAMA Oncol 2023), gave a single 8 Gy fraction to 12 painful extremity bone metastases in "
+        },
+        {
+          "text": "10 patients",
+          "bold": true
+        },
+        {
+          "text": " (the 8e text's \"eight\" is the number evaluable at 3 months): pain improved at 8 of the 12 sites and toxicity was mild. It had one arm, so it showed "
+        },
+        {
+          "text": "feasibility, not normal-tissue sparing",
+          "bold": true
+        },
+        {
+          "text": ". FAST-02 (Radiother Oncol 2026) did the same for rib and scapula metastases, closer to heart and lung, with no grade 2 or worse related toxicity. "
+        },
+        {
+          "text": "Conformal FLASH",
+          "bold": true
+        },
+        {
+          "text": " with patient-specific ridge filters is in development. Detail: \"FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-arc",
+      "content": [
+        {
+          "text": "Proton arc therapy",
+          "bold": true
+        },
+        {
+          "text": " delivers pencil beams from many angles while the gantry rotates, switching energy layers as it turns. It promises better conformity, robustness and LET placement, and faster delivery, and is now reaching first clinical use. Over the longer term the field needs "
+        },
+        {
+          "text": "online volumetric imaging, real-time range verification, rapid adaptation and faster delivery",
+          "bold": true
+        },
+        {
+          "text": " to realise what the dose distributions promise."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-future-table",
+      "caption": "Beyond standard protons: where each stands (2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "What is different",
+        "Status"
+      ],
+      "rows": [
+        {
+          "id": "r-f-c",
+          "cells": [
+            [
+              {
+                "text": "Carbon ions"
+              }
+            ],
+            [
+              {
+                "text": "High LET in the peak; low OER; sharp edges; fragmentation tail"
+              }
+            ],
+            [
+              {
+                "text": "14 centres (end 2023); single-arm evidence; randomised trials running"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-he",
+          "cells": [
+            [
+              {
+                "text": "Helium ions"
+              }
+            ],
+            [
+              {
+                "text": "Between protons and carbon physically and biologically"
+              }
+            ],
+            [
+              {
+                "text": "Heidelberg since 2021; no commercial system"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-n",
+          "cells": [
+            [
+              {
+                "text": "Fast neutrons"
+              }
+            ],
+            [
+              {
+                "text": "High LET everywhere; no Bragg peak"
+              }
+            ],
+            [
+              {
+                "text": "One centre (Seattle), intensity-modulated since 2022"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-b",
+          "cells": [
+            [
+              {
+                "text": "BNCT"
+              }
+            ],
+            [
+              {
+                "text": "Boron drug plus epithermal neutrons; cell-sized range"
+              }
+            ],
+            [
+              {
+                "text": "Accelerator systems in Japan and Finland; approved in Japan for head and neck cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-fl",
+          "cells": [
+            [
+              {
+                "text": "FLASH"
+              }
+            ],
+            [
+              {
+                "text": "Ultra-high dose rate; normal-tissue sparing in animals"
+              }
+            ],
+            [
+              {
+                "text": "First human trials (FAST-01, FAST-02) in bone metastases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-arc",
+          "cells": [
+            [
+              {
+                "text": "Proton arc"
+              }
+            ],
+            [
+              {
+                "text": "Rotational scanning"
+              }
+            ],
+            [
+              {
+                "text": "Early clinical use"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pd-india",
+      "content": [
+        {
+          "text": "India has "
+        },
+        {
+          "text": "no carbon-ion, helium, fast-neutron or BNCT facility",
+          "bold": true
+        },
+        {
+          "text": ". Both Indian particle centres (Apollo Proton Cancer Centre, Chennai, from 2019, and Tata Memorial Centre's ACTREC proton centre, Navi Mumbai, from 2023) treat with "
+        },
+        {
+          "text": "scanned protons only",
+          "bold": true
+        },
+        {
+          "text": ". For tumours where carbon is most often discussed (unresectable adenoid cystic carcinoma, mucosal melanoma, sacral chordoma, "
+        },
+        {
+          "text": "retroperitoneal sarcoma",
+          "concept": "ro-retroperitoneal-sarcoma"
+        },
+        {
+          "text": "), Indian practice is high-dose "
+        },
+        {
+          "text": "protons",
+          "bold": true
+        },
+        {
+          "text": " where available, or carefully planned "
+        },
+        {
+          "text": "photon IMRT or SBRT",
+          "bold": true
+        },
+        {
+          "text": "; treatment abroad is a personal choice with no comparative evidence that it improves survival."
+        }
+      ],
+      "sources": [
+        "ITN Online: Southern Asia's first proton therapy center begins treatments (January 2019)",
+        "ACTREC, Tata Memorial Centre: first patients treated with proton therapy (August 2023)",
+        "PTCOG facility statistics (end of 2023)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-bnct",
+      "questionId": "q-pd-bnct"
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-fnt",
+      "questionId": "q-pd-fnt"
+    },
+    {
+      "type": "summary",
+      "id": "b-pd-summary",
+      "points": [
+        {
+          "id": "p-pd1",
+          "text": [
+            {
+              "text": "Cyclotron: fixed energy, degrader, range shifter for shallow targets; synchrotron: variable energy, needed for carbon."
+            }
+          ]
+        },
+        {
+          "id": "p-pd2",
+          "text": [
+            {
+              "text": "Single-room compact gantries cost about a third of a multi-room centre."
+            }
+          ]
+        },
+        {
+          "id": "p-pd3",
+          "text": [
+            {
+              "text": "Double scattering: aperture + compensator, no proximal conformity, motion-robust. PBS: spots and layers, IMPT, interplay effect."
+            }
+          ]
+        },
+        {
+          "id": "p-pd4",
+          "text": [
+            {
+              "text": "Interplay: repainting, gating, breath-hold, compression, 4D robust optimisation."
+            }
+          ]
+        },
+        {
+          "id": "p-pd5",
+          "text": [
+            {
+              "text": "SFO is robust, MFO is conformal but fragile; Monte Carlo for lung and head and neck."
+            }
+          ]
+        },
+        {
+          "id": "p-pd6",
+          "text": [
+            {
+              "text": "Carbon: sharper edges, fragmentation tail, high LET, low OER; hypofractionated schedules in Gy(RBE) by model; no randomised win over protons yet."
+            }
+          ]
+        },
+        {
+          "id": "p-pd7",
+          "text": [
+            {
+              "text": "Neutrons: no Bragg peak, RBE about 3, high late toxicity; one centre left (IMNT). BNCT: B-10 capture, cell-sized range, approved in Japan for head and neck cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-pd8",
+          "text": [
+            {
+              "text": "FLASH: above 40 Gy/s; FAST-01 in 10 patients. India: protons only."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pd-accel",
+      "stem": "A cyclotron-based proton centre must treat a superficial orbital tumour needing a range of only 3 cm. What does the system add at the nozzle, and what is the cost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A ridge filter; it makes the beam sensitive to motion"
+        },
+        {
+          "key": "B",
+          "text": "A range shifter (plastic plate); the spot becomes larger and the lateral penumbra worse"
+        },
+        {
+          "key": "C",
+          "text": "A brass aperture; it creates secondary neutrons only"
+        },
+        {
+          "key": "D",
+          "text": "Nothing; the cyclotron simply runs at a lower energy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A ridge filter spreads the Bragg peak in depth for scattered or FLASH beams; it is not how a shallow range is reached.",
+          "C": "Apertures sharpen the lateral edge; they do not reduce range, although they do add neutrons.",
+          "D": "A cyclotron extracts a fixed energy; it cannot be tuned down. The degrader can go only so low, about 70 to 100 MeV."
+        },
+        "whyRight": "The energy selection system can only lower a cyclotron beam to about 70 to 100 MeV, which still travels several centimetres. Shallower targets need a **range shifter** placed at the nozzle. Protons scatter in it and the air gap after it, so the **spot grows and the lateral penumbra worsens**, which matters next to the optic apparatus or skin. An aperture or a smaller air gap reduces the loss.",
+        "memoryCues": [
+          "Cyclotron energy is fixed; degrade it, then shift it.",
+          "Range shifter = bigger spot."
+        ],
+        "allOptions": {
+          "A": "Ridge filters spread peaks, not shorten range.",
+          "B": "Correct.",
+          "C": "Apertures shape edges only.",
+          "D": "Cyclotron output is fixed."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "AAPM TG-224 (Med Phys 2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "technology"
+      ],
+      "teaches": [
+        "b-pd-accel-table"
+      ]
+    },
+    {
+      "id": "q-pd-proximal",
+      "stem": "A double-scattered proton plan for a kidney-shaped tumour covers the target well, but a rim of normal tissue just in front of the thin part of the target receives the full prescription dose. What explains this, and what fixes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The compensator is too thick; make a new compensator"
+        },
+        {
+          "key": "B",
+          "text": "The SOBP width is fixed across the field, so the high dose cannot follow the front surface; pencil-beam scanning can"
+        },
+        {
+          "key": "C",
+          "text": "The aperture is too large; shrink it"
+        },
+        {
+          "key": "D",
+          "text": "This is the exit dose of the beam; add an opposing field"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The compensator shapes the distal edge; it does not change how deep the high dose starts in front of the target.",
+          "C": "The aperture controls the lateral edge, not the depth at which the high dose begins.",
+          "D": "Protons have no exit dose; the unwanted dose is in front of the target, not behind it."
+        },
+        "whyRight": "With passive scattering, one SOBP of fixed width is shifted in depth by the compensator, so where the target is thin, the plateau of high dose extends **in front of** it. **Pencil-beam scanning** shapes each energy layer separately and so conforms to the **proximal** as well as the distal surface.",
+        "memoryCues": [
+          "Scattering conforms at the back; scanning conforms front and back."
+        ],
+        "allOptions": {
+          "A": "Compensators shape the back edge.",
+          "B": "Correct.",
+          "C": "Apertures shape the side edge.",
+          "D": "No exit dose with protons."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "ICRU Report 78 (2007)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "planning"
+      ],
+      "teaches": [
+        "b-pd-ds",
+        "b-pd-compare-table"
+      ]
+    },
+    {
+      "id": "q-pd-interplay",
+      "stem": "A lung tumour moving 12 mm with breathing is to be treated with pencil-beam scanning. Which measure most directly addresses the interplay effect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Using double scattering instead, if available, or repainting with gating or breath-hold if not"
+        },
+        {
+          "key": "B",
+          "text": "Increasing the range margin to 7% of the range"
+        },
+        {
+          "key": "C",
+          "text": "Adding a brass aperture to every field"
+        },
+        {
+          "key": "D",
+          "text": "Using a single beam to shorten delivery"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A larger range margin addresses density and range error, not the mismatch between spot timing and tumour position.",
+          "C": "An aperture sharpens the lateral edge but does nothing about spots arriving at the wrong moment.",
+          "D": "A single beam concentrates every interplay error into one field; spreading dose over several beams helps averaging."
+        },
+        "whyRight": "The interplay effect arises because spots are delivered sequentially while the target moves. Options that act on it: a delivery that covers the whole field at once (**scattering**), **repainting** to average the errors, and **reducing motion** with gating, breath-hold or compression; 4D robust optimisation and 4D dose accumulation then check the result.",
+        "memoryCues": [
+          "Interplay = time-sequential spots + motion.",
+          "Repaint, gate, hold the breath."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong uncertainty.",
+          "C": "Edge, not timing.",
+          "D": "Worse, not better."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "PTCOG thoracic consensus (Chang et al., IJROBP 2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "motion"
+      ],
+      "teaches": [
+        "b-pd-interplay",
+        "b-pd-compare-table"
+      ],
+      "concepts": [
+        "ro-interplay-effect"
+      ]
+    },
+    {
+      "id": "q-pd-mfo",
+      "stem": "A planner must spare a brainstem wrapped around a clival chordoma and chooses multi-field optimisation (MFO) over single-field optimisation (SFO). What is the main trade-off?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MFO gives worse conformity but better robustness"
+        },
+        {
+          "key": "B",
+          "text": "MFO gives steeper sparing but makes the plan more sensitive to range and set-up errors at beam junctions"
+        },
+        {
+          "key": "C",
+          "text": "MFO doubles the secondary neutron dose"
+        },
+        {
+          "key": "D",
+          "text": "MFO cannot be robustly optimised"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This reverses the trade-off: SFO is the robust, less conformal choice.",
+          "C": "Neutron production depends on delivery hardware and energy, not on the optimisation method.",
+          "D": "MFO plans are routinely robustly optimised; robustness methods were developed largely for them."
+        },
+        "whyRight": "In MFO each field covers only part of the target with steep internal gradients, so the sum is highly conformal and can bend dose around the brainstem. If one field shifts or overshoots, its partner no longer fills the gap, so **robustness falls**. Robust optimisation and scenario review are essential with MFO.",
+        "memoryCues": [
+          "SFO: robust. MFO: conformal but fragile."
+        ],
+        "allOptions": {
+          "A": "Reversed.",
+          "B": "Correct.",
+          "C": "Unrelated.",
+          "D": "MFO can be robustly optimised."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "planning"
+      ],
+      "teaches": [
+        "b-pd-sfo"
+      ]
+    },
+    {
+      "id": "q-pd-carbon",
+      "stem": "A department considers carbon ions rather than protons for a hypoxic, unresectable sacral chordoma. What is the strongest scientific argument for carbon here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carbon has no dose beyond the Bragg peak"
+        },
+        {
+          "key": "B",
+          "text": "Carbon's high LET in the peak gives a lower oxygen enhancement ratio and more complex, less repairable DNA damage"
+        },
+        {
+          "key": "C",
+          "text": "Randomised trials have shown better survival with carbon than with protons for chordoma"
+        },
+        {
+          "key": "D",
+          "text": "Carbon can be delivered with a compact cyclotron in a single room"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Carbon has a small fragmentation tail beyond the peak; it is protons that have essentially none.",
+          "C": "No randomised trial has shown carbon to beat protons for chordoma; a Heidelberg comparison found similar local control.",
+          "D": "Carbon needs a large synchrotron and very heavy gantries."
+        },
+        "whyRight": "The rationale for carbon is **biological**: LET above about 100 keV/µm in the Bragg peak produces clustered DNA damage, reduces the influence of hypoxia (**lower OER**) and of cell-cycle phase. Physical gains over protons (sharper penumbra) are modest in multi-beam plans and partly offset by the fragmentation tail. Comparative clinical evidence is still lacking.",
+        "memoryCues": [
+          "Carbon's case is biology, not geometry.",
+          "No randomised win over protons yet."
+        ],
+        "allOptions": {
+          "A": "Carbon has a tail.",
+          "B": "Correct.",
+          "C": "No such trial result.",
+          "D": "Needs a synchrotron."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          },
+          {
+            "source": "Mattke M et al. Strahlenther Onkol 2023"
+          },
+          {
+            "source": "Eichkorn T et al. Radiother Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "carbon"
+      ],
+      "teaches": [
+        "b-pd-carbon-phys",
+        "b-pd-carbon-evidence"
+      ],
+      "concepts": [
+        "ro-carbon-ion-radiotherapy"
+      ]
+    },
+    {
+      "id": "q-pd-bnct",
+      "stem": "Why is BNCT able to spare normal cells next to a tumour even though the whole region is exposed to neutrons?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epithermal neutrons do not interact with normal tissue"
+        },
+        {
+          "key": "B",
+          "text": "The alpha and lithium particles from boron capture travel only about one cell diameter, so damage is limited to cells containing boron-10"
+        },
+        {
+          "key": "C",
+          "text": "Boron-10 absorbs all the gamma rays in normal tissue"
+        },
+        {
+          "key": "D",
+          "text": "The neutrons have a Bragg peak inside the tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Neutrons do interact with hydrogen and nitrogen in normal tissue and give a background dose; selectivity comes from boron uptake.",
+          "C": "The capture reaction itself emits a gamma ray; boron does not shield normal tissue.",
+          "D": "Neutrons are uncharged and have no Bragg peak."
+        },
+        "whyRight": "The boron-10 capture reaction produces an **alpha particle and a lithium-7 nucleus** with ranges of about **5 to 9 µm**, roughly one cell. High-LET damage is therefore confined to cells that took up boron. Selectivity depends on **tumour boron uptake** (tumour-to-normal ratio about 2.5 to 3 or more), which BPA PET can estimate before treatment.",
+        "memoryCues": [
+          "BNCT: the drug chooses the target; the neutron pulls the trigger."
+        ],
+        "allOptions": {
+          "A": "Neutrons do interact with normal tissue.",
+          "B": "Correct.",
+          "C": "Not a shielding effect.",
+          "D": "No Bragg peak for neutrons."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "bnct"
+      ],
+      "teaches": [
+        "b-pd-bnct"
+      ],
+      "concepts": [
+        "ro-bnct"
+      ]
+    },
+    {
+      "id": "q-pd-fnt",
+      "stem": "Why did fast neutron therapy decline despite its high RBE and low oxygen effect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neutrons could not reach deep tumours"
+        },
+        {
+          "key": "B",
+          "text": "High-LET dose along the whole beam path, without a Bragg peak, caused severe late normal-tissue toxicity, while photon techniques improved"
+        },
+        {
+          "key": "C",
+          "text": "Neutrons were shown to cause more second cancers than protons in randomised trials"
+        },
+        {
+          "key": "D",
+          "text": "Neutron beams cannot be shaped with a multileaf collimator"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cyclotron neutrons of 20 to 70 MeV reach deep targets; their depth dose resembles photons.",
+          "C": "No randomised trial compared second cancers after neutrons and protons.",
+          "D": "The Seattle facility has used a multileaf collimator since the 1980s and now delivers intensity-modulated neutrons."
+        },
+        "whyRight": "Neutrons deliver high-LET dose to **everything along the path**, not only the tumour, so late-responding normal tissues suffered. Early machines and planning tools were primitive, and the gains seen in a few sites (salivary gland) were not seen broadly, while photon IMRT improved. One centre continues, now with IMNT.",
+        "memoryCues": [
+          "Neutrons: high LET everywhere, so late effects everywhere."
+        ],
+        "allOptions": {
+          "A": "They do reach depth.",
+          "B": "Correct.",
+          "C": "No such trials.",
+          "D": "MLC shaping exists."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 20"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "neutrons",
+        "history"
+      ],
+      "teaches": [
+        "b-pd-fnt"
+      ],
+      "concepts": [
+        "ro-fast-neutron-therapy"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pd-energy",
+      "front": "Clinical proton energy range?",
+      "back": "About 70 to 230 MeV (gantries up to about 250 MeV).",
+      "sourceBlockId": "b-pd-source",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-cyc",
+      "front": "How does a cyclotron reach different ranges?",
+      "back": "Graphite degrader and energy selection system; range shifter at the nozzle for shallow targets.",
+      "sourceBlockId": "b-pd-accel-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-sync",
+      "front": "Which accelerator is needed for carbon ions?",
+      "back": "Synchrotron.",
+      "sourceBlockId": "b-pd-accel-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-single",
+      "front": "Why have single-room proton systems spread?",
+      "back": "About a third of the cost of a multi-room centre (less capacity).",
+      "sourceBlockId": "b-pd-gantry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-ds",
+      "front": "Hardware made for each double-scattered field?",
+      "back": "Brass aperture (lateral) and range compensator (distal).",
+      "sourceBlockId": "b-pd-ds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-prox",
+      "front": "Which delivery mode conforms to the proximal edge of the target?",
+      "back": "Pencil-beam scanning.",
+      "sourceBlockId": "b-pd-compare-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-spot",
+      "front": "Trade-off of spot size in scanning?",
+      "back": "Small spots sculpt finely but are slower; large spots are faster but blur the edge.",
+      "sourceBlockId": "b-pd-pbs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-interplay",
+      "front": "Main defences against the interplay effect?",
+      "back": "Repainting, gating or breath-hold, compression, 4D robust optimisation.",
+      "sourceBlockId": "b-pd-interplay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-sfo-mfo",
+      "front": "SFO versus MFO in one line?",
+      "back": "SFO: each field covers the target, robust; MFO: fields share the target, more conformal, less robust.",
+      "sourceBlockId": "b-pd-sfo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-mc",
+      "front": "When is Monte Carlo dose calculation most needed in proton planning?",
+      "back": "Heterogeneous sites: lung, sinuses and skull base.",
+      "sourceBlockId": "b-pd-mc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-c-energy",
+      "front": "Energy needed for a 30 cm carbon range?",
+      "back": "About 400 to 480 MeV per nucleon (synchrotron).",
+      "sourceBlockId": "b-pd-carbon-phys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-c-sched",
+      "front": "Japanese carbon schedule for prostate cancer?",
+      "back": "51.6 Gy(RBE) in 12 fractions.",
+      "sourceBlockId": "b-pd-carbon-sched",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-c-chordoma",
+      "front": "Carbon vs protons for skull base chordoma (Heidelberg)?",
+      "back": "5-year local control about 65% vs 61%, not significantly different.",
+      "sourceBlockId": "b-pd-carbon-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-he",
+      "front": "First modern scanned helium treatment?",
+      "back": "Heidelberg, 2021.",
+      "sourceBlockId": "b-pd-helium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-fnt",
+      "front": "Where is fast neutron therapy still given, and how?",
+      "back": "University of Washington, Seattle; intensity-modulated neutrons since October 2022.",
+      "sourceBlockId": "b-pd-fnt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-bnct",
+      "front": "BNCT capture products and their range?",
+      "back": "Alpha (1.47 MeV) and lithium-7 (0.84 MeV); about one cell diameter.",
+      "sourceBlockId": "b-pd-bnct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-bnct-jp",
+      "front": "Approved indication for accelerator BNCT in Japan (March 2020)?",
+      "back": "Unresectable locally advanced or recurrent head and neck cancer (borofalan).",
+      "sourceBlockId": "b-pd-bnct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-flash",
+      "front": "FLASH dose rate, and the first human trial?",
+      "back": "Above about 40 Gy/s; FAST-01: 10 patients, 12 extremity bone metastases, 8 Gy single fraction; single arm, so feasibility only.",
+      "sourceBlockId": "b-pd-flash",
+      "kind": "manual"
+    }
+  ]
+}

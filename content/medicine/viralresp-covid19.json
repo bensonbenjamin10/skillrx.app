@@ -56,6 +56,28 @@
     "q-cov-severity",
     "q-cov-pax"
   ],
+  "concepts": [
+    {
+      "slug": "covid-19",
+      "name": "COVID-19: treatment by severity",
+      "definition": [
+        {
+          "text": "High-risk, no oxygen needed: nirmatrelvir-ritonavir within 5 days of symptoms, and no steroids. Needing oxygen: dexamethasone 6 mg daily for up to 10 days plus tocilizumab or baricitinib."
+        }
+      ],
+      "block": "b-cov-treat-table"
+    },
+    {
+      "slug": "long-covid",
+      "name": "Long COVID",
+      "definition": [
+        {
+          "text": "Symptoms that begin or persist about 3 months after COVID-19, last at least 2 months and have no other explanation: fatigue with post-exertional malaise, breathlessness, brain fog, palpitations."
+        }
+      ],
+      "block": "b-cov-long"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -90,7 +112,14 @@
           "bold": true
         },
         {
-          "text": " primes the spike for entry. ACE2 in so many tissues helps explain why COVID-19 is more than a lung illness: clots, myocarditis, kidney injury and loss of smell all follow from it."
+          "text": " primes the spike for entry. ACE2 in so many tissues helps explain why COVID-19 is more than a lung illness: clots, myocarditis, kidney injury and "
+        },
+        {
+          "text": "loss of smell",
+          "concept": "anosmia"
+        },
+        {
+          "text": " all follow from it."
         }
       ]
     },
@@ -344,7 +373,15 @@
           "cells": [
             "ARDS",
             "Rising oxygen need, bilateral infiltrates",
-            "Oxygen, awake proning, high-flow or non-invasive support, lung-protective ventilation"
+            [
+              {
+                "text": "Oxygen, awake proning, high-flow or non-invasive support, "
+              },
+              {
+                "text": "lung-protective ventilation",
+                "concept": "lung-protective-ventilation"
+              }
+            ]
           ]
         },
         {
@@ -406,7 +443,8 @@
         },
         {
           "text": "COVID-associated mucormycosis",
-          "bold": true
+          "bold": true,
+          "concept": "covid-associated-mucormycosis"
         },
         {
           "text": ": tens of thousands of cases, mostly rhino-orbito-cerebral, in people with "
@@ -500,7 +538,18 @@
           "id": "r-t-severe",
           "cells": [
             "Severe (needs oxygen)",
-            "Dexamethasone 6 mg daily up to 10 days; add tocilizumab (or sarilumab) or baricitinib; remdesivir may be added; prophylactic heparin; awake proning",
+            [
+              {
+                "text": "Dexamethasone 6 mg daily up to 10 days; add tocilizumab (or sarilumab) or "
+              },
+              {
+                "text": "baricitinib",
+                "concept": "jak-inhibitors"
+              },
+              {
+                "text": "; remdesivir may be added; prophylactic heparin; awake proning"
+              }
+            ],
             "Therapeutic-dose heparin without a proven clot"
           ]
         },
@@ -523,7 +572,12 @@
           "id": "i-nu-ivm",
           "text": [
             {
-              "text": "Ivermectin and hydroxychloroquine",
+              "text": "Ivermectin",
+              "bold": true,
+              "concept": "ivermectin"
+            },
+            {
+              "text": " and hydroxychloroquine",
               "bold": true
             },
             {
@@ -649,7 +703,14 @@
           "bold": true
         },
         {
-          "text": ", oxygen to an SpO2 of 92 to 96%, awake proning and prophylactic anticoagulation in moderate disease, and steroids from moderate disease onward. Remdesivir is reserved for moderate to severe disease within 10 days of symptoms, and tocilizumab for severe disease with rising oxygen need. Ivermectin and hydroxychloroquine were removed in 2021, and the task force "
+          "text": ", oxygen to an SpO2 of 92 to 96%, awake proning and prophylactic anticoagulation in moderate disease, and steroids from moderate disease onward. Remdesivir is reserved for moderate to severe disease within 10 days of symptoms, and "
+        },
+        {
+          "text": "tocilizumab",
+          "concept": "tocilizumab"
+        },
+        {
+          "text": " for severe disease with rising oxygen need. Ivermectin and hydroxychloroquine were removed in 2021, and the task force "
         },
         {
           "text": "chose not to add molnupiravir",
@@ -990,8 +1051,13 @@
           "text": ". The commonest are "
         },
         {
-          "text": "fatigue with post-exertional malaise",
+          "text": "fatigue with ",
           "bold": true
+        },
+        {
+          "text": "post-exertional malaise",
+          "bold": true,
+          "concept": "post-exertional-malaise"
         },
         {
           "text": " (a crash a day or two after effort), breathlessness, poor concentration (\"brain fog\"), palpitations with "
@@ -1490,6 +1556,9 @@
       "teaches": [
         "b-cov-treat-table",
         "b-cov-pax"
+      ],
+      "concepts": [
+        "covid-19"
       ]
     },
     {
@@ -1547,6 +1616,9 @@
       "teaches": [
         "b-cov-long",
         "b-cov-long-trap"
+      ],
+      "concepts": [
+        "long-covid"
       ]
     },
     {

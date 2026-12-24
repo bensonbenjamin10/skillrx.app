@@ -52,6 +52,48 @@
     "q-ssec-dapt",
     "q-ssec-carotid"
   ],
+  "concepts": [
+    {
+      "slug": "carotid-endarterectomy",
+      "name": "Symptomatic carotid stenosis",
+      "definition": [
+        {
+          "text": "After a TIA, amaurosis fugax or stroke in its territory: endarterectomy within 2 weeks. Benefit is largest for 70 to 99% stenosis, smaller for 50 to 69% and absent below 50%."
+        }
+      ],
+      "block": "b-ssec-carotid"
+    },
+    {
+      "slug": "cryptogenic-stroke",
+      "name": "Cryptogenic stroke (ESUS)",
+      "definition": [
+        {
+          "text": "Embolic-looking infarct with no cause found. Many hide paroxysmal AF, so monitor the rhythm for longer. Giving a DOAC without finding AF did not prevent strokes."
+        }
+      ],
+      "block": "b-ssec-esus"
+    },
+    {
+      "slug": "patent-foramen-ovale",
+      "name": "Patent foramen ovale",
+      "definition": [
+        {
+          "text": "Small opening between the atria left from fetal life, common in healthy people. After an embolic-looking stroke at 18 to 60 with no other cause, closing a high-risk PFO is reasonable."
+        }
+      ],
+      "block": "b-ssec-pfo"
+    },
+    {
+      "slug": "cervical-artery-dissection",
+      "name": "Cervical artery dissection",
+      "definition": [
+        {
+          "text": "Leading cause of stroke under 50: neck or head pain, partial Horner syndrome with carotid dissection, sometimes after minor neck trauma. Antiplatelet or anticoagulant for 3 to 6 months."
+        }
+      ],
+      "block": "b-ssec-dissection"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -276,7 +318,14 @@
           "cells": [
             [
               {
-                "text": "Echocardiogram (TTE; TOE when young or no cause found)"
+                "text": "Echocardiogram (TTE; "
+              },
+              {
+                "text": "TOE",
+                "concept": "transoesophageal-echo"
+              },
+              {
+                "text": " when young or no cause found)"
               }
             ],
             [
@@ -306,7 +355,14 @@
           "cells": [
             [
               {
-                "text": "In the young or unexplained: antiphospholipid antibodies, syphilis and HIV serology, homocysteine and B12, vasculitis screen, drug history"
+                "text": "In the young or unexplained: "
+              },
+              {
+                "text": "antiphospholipid antibodies",
+                "concept": "antiphospholipid-antibodies"
+              },
+              {
+                "text": ", syphilis and HIV serology, homocysteine and B12, vasculitis screen, drug history"
               }
             ],
             [
@@ -342,7 +398,14 @@
           "bold": true
         },
         {
-          "text": ". Prolonged monitoring, with a 30-day patch or an implantable loop recorder, finds AF in a good share of them, and AF changes treatment to an anticoagulant. Giving a DOAC to every ESUS patient "
+          "text": ". Prolonged monitoring, with a 30-day patch or an "
+        },
+        {
+          "text": "implantable loop recorder",
+          "concept": "implantable-loop-recorder"
+        },
+        {
+          "text": ", finds AF in a good share of them, and AF changes treatment to an anticoagulant. Giving a DOAC to every ESUS patient "
         },
         {
           "text": "without",
@@ -386,7 +449,16 @@
           "text": "After a "
         },
         {
-          "text": "minor stroke (NIHSS 3 or less) or high-risk TIA (ABCD² 4 or more)",
+          "text": "minor stroke (",
+          "bold": true
+        },
+        {
+          "text": "NIHSS",
+          "bold": true,
+          "concept": "nihss"
+        },
+        {
+          "text": " 3 or less) or high-risk TIA (ABCD² 4 or more)",
           "bold": true
         },
         {
@@ -672,7 +744,12 @@
           "text": ", because a DOAC did worse in INVICTUS, which enrolled many Indian patients. And "
         },
         {
-          "text": "CYP2C19 loss-of-function",
+          "text": "CYP2C19",
+          "bold": true,
+          "concept": "cyp2c19"
+        },
+        {
+          "text": " loss-of-function",
           "bold": true
         },
         {
@@ -714,7 +791,14 @@
           "bold": true
         },
         {
-          "text": " carotid stenosis (one that caused a TIA, amaurosis fugax or stroke in its territory) carries the highest early risk of any cause. "
+          "text": " carotid stenosis (one that caused a TIA, "
+        },
+        {
+          "text": "amaurosis fugax",
+          "concept": "amaurosis-fugax"
+        },
+        {
+          "text": " or stroke in its territory) carries the highest early risk of any cause. "
         },
         {
           "text": "Carotid endarterectomy",
@@ -996,7 +1080,14 @@
           "cells": [
             [
               {
-                "text": "Vasculitis (Takayasu, primary CNS)"
+                "text": "Vasculitis ("
+              },
+              {
+                "text": "Takayasu",
+                "concept": "takayasu-arteritis"
+              },
+              {
+                "text": ", primary CNS)"
               }
             ],
             [
@@ -1074,7 +1165,11 @@
             ],
             [
               {
-                "text": "High-intensity statin; "
+                "text": "High-intensity statin",
+                "concept": "high-intensity-statin"
+              },
+              {
+                "text": "; "
               },
               {
                 "text": "LDL below 70 mg/dL",
@@ -1565,6 +1660,9 @@
       ],
       "teaches": [
         "b-ssec-esus"
+      ],
+      "concepts": [
+        "cryptogenic-stroke"
       ]
     },
     {
@@ -2083,6 +2181,9 @@
       "teaches": [
         "b-ssec-carotid-table",
         "b-ssec-carotid"
+      ],
+      "concepts": [
+        "carotid-endarterectomy"
       ]
     },
     {
@@ -2351,6 +2452,9 @@
       ],
       "teaches": [
         "b-ssec-pfo"
+      ],
+      "concepts": [
+        "patent-foramen-ovale"
       ]
     },
     {

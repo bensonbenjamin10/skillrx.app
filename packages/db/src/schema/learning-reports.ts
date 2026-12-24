@@ -36,7 +36,7 @@ export const cardReports = learning.table(
 );
 
 /**
- * "Report an error" in a note (R1-270): something in a question, or in the note where the doctor was reading, looks
+ * "Report an error" in a note (R1-271): something in a question, or in the note where the doctor was reading, looks
  * wrong. `id` is the app's, so a retry is recorded once. `topic_version` is the version the doctor read; `target_id` the
  * question's id, or the block's (`kind` 'block'). A question is reported once per doctor and version; a block as often as
  * the daily limit allows. `what` is the line they picked, `words` their own, optional. Undo deletes the row. It is the
