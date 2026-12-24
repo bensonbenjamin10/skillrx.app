@@ -1,4 +1,4 @@
-import type { AttemptPhase, BlockMark, Confidence, OptionKey, TopicLearningState } from '@skillrx/contracts';
+import type { AttemptPhase, BlockMark, Confidence, OptionKey, OthersAnswered, TopicLearningState } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { answerSync, type Outcome } from './answerSync';
@@ -19,6 +19,8 @@ export interface Answer {
   /** The server's verdict; the app never decides it. */
   correct?: boolean;
   correctOption?: OptionKey;
+  /** How others answered it (R1-271): it came with the verdict; absent when too few have. */
+  others?: OthersAnswered;
 }
 
 export const answerKey = (phase: AttemptPhase, questionId: string): string => `${phase}:${questionId}`;
@@ -37,7 +39,7 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
   limited.current = onLimit;
   const [answers, setAnswers] = useState<Record<string, Answer>>(() =>
     Object.fromEntries(
-      initial.attempts.map((a) => [answerKey(a.phase, a.questionId), { attemptId: '', chosen: a.chosen, confidence: a.confidence, status: 'done' as const, correct: a.correct }]),
+      initial.attempts.map((a) => [answerKey(a.phase, a.questionId), { attemptId: '', chosen: a.chosen, confidence: a.confidence, status: 'done' as const, correct: a.correct, others: a.phase === 'note' ? initial.others?.[a.questionId] : undefined }]),
     ),
   );
   const [marks, setMarks] = useState<BlockMark[]>(initial.marks);
@@ -70,7 +72,7 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
         if (!here(w)) return;
         // A practice retry is shown as answered; the server's counted answer decides the marks.
         if (o === 'done' && r) {
-          put(w, { ...pick(w), status: 'done', correct: r.attempt.correct, correctOption: r.correctOption });
+          put(w, { ...pick(w), status: 'done', correct: r.attempt.correct, correctOption: r.correctOption, others: r.others });
           setMarks(r.marks);
           setMisses((m) => ({ ...m, [w.questionId]: r.misses }));
         } else if (o === 'limit') put(w, graded.current.get(answerKey(w.phase, w.questionId)) ?? null);

@@ -27,6 +27,8 @@ export * from './media-licence';
 export * from './media-video';
 export * from './learning';
 export * from './learning-listen';
+export * from './note-reports';
+export * from './others';
 export * from './lesson-run';
 export * from './recall';
 export * from './recall-rx';
@@ -63,6 +65,7 @@ import { contentRoutes } from './content';
 import { contentPackRoutes } from './content-pack';
 import { mediaRoutes } from './media';
 import { learningRoutes } from './learning';
+import { noteReportRoutes } from './note-reports';
 import { recallRoutes } from './recall';
 import { recallRxRoutes } from './recall-rx';
 import { messagingRoutes } from './messaging';
@@ -83,4 +86,4 @@ import { listenRoutes } from './listen';
 import { watchLaterRoutes } from './watch-later';
 
 /** Every /v1 route, by context. services/core's routes test asserts each is served; the client maps over this. */
-export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, contentPack: contentPackRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, engagement: engagementRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes, listen: listenRoutes, watchLater: watchLaterRoutes } as const;
+export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, contentPack: contentPackRoutes, media: mediaRoutes, learning: learningRoutes, noteReports: noteReportRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, engagement: engagementRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes, listen: listenRoutes, watchLater: watchLaterRoutes } as const;

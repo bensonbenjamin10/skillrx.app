@@ -90,6 +90,7 @@ const TABLES: Record<string, Entry> = {
   'learning.cards': erased('their recall cards', (d) => ({ id: d.card, doctor_id: d.id, ...topic, source_kind: 'question', source_id: 'q1', priority: 1, front: j({}), back: j({}), due_on: '2026-12-14' })),
   'learning.card_angles': erased('a card asked another way', (d) => ({ card_id: d.card, topic_version: 1, doctor_id: d.id, stem: 'Which finding points to prerenal AKI?', model: 'test' })),
   'learning.card_reports': erased('a card they reported, in their own words', (d) => ({ doctor_id: d.id, card_id: d.card, ...topic, source_kind: 'question', source_id: 'q1', reason: 'I think option B is right. Dr Asha' })),
+  'learning.note_reports': erased('an error they reported in a note, in their own words', (d) => ({ id: randomUUID(), doctor_id: d.id, ...topic, kind: 'block', target_id: 'b1', what: 'fact', words: 'The dose is wrong. Dr Asha' })),
   'learning.recall_sessions': erased('their recall sessions', (d) => ({ id: d.session, doctor_id: d.id, local_date: '2026-12-13', queue: j([d.card]) })),
   'learning.recall_answers': erased('how they rated each card', (d) => ({ id: randomUUID(), doctor_id: d.id, session_id: d.session, card_id: d.card, rating: 'hard', channel: 'app', due_on: '2026-12-15', again: false })),
   'learning.recall_checks': erased('what they typed for Rx to check', (d) => ({ id: randomUUID(), doctor_id: d.id, card_id: d.card, session_id: d.session, answer: 'Low urine sodium' })),

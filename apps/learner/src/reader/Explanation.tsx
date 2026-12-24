@@ -8,6 +8,9 @@ import { tabBody, tabsFor, type TabId } from './explanationTabs';
 import { plain } from './model';
 import { verdictLine } from './options';
 import { TabBar } from './TabBar';
+import { OptionList } from './OptionList';
+import { ReportLink } from './report/ReportLink';
+import type { QuestionReport } from './report/useReport';
 import { readerButtons, useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
 
@@ -16,15 +19,16 @@ interface Props {
   answer: Answer & { status: 'done' };
   /** "Show the pearl": back to the block that teaches it, after a wrong pick. */
   showBlock?: { noun: string; go: () => void };
+  report: QuestionReport;
 }
 
 /**
  * Medico's fuller explanation (canon 07 part 2), opened from the verdict in the note (`QuestionVerdict`) where there is
  * no margin for it (`QuestionMore`). Its sheet lies over the question, so it says the question and the verdict again, then the tabs (why your pick felt right, why the answer is right, the clue, all options, references) and a way
- * back to the teaching block. She has read why the answer is right in the note, so it opens on what is new to her. Peer
- * %, Rx's memory line and "Report an error" are not built yet.
+ * back to the teaching block. She has read why the answer is right in the note, so it opens on what is new to her. The options say how
+ * others answered (R1-271), and the last link reports an error. Rx's memory line is not built yet.
  */
-export function Explanation({ question: q, answer, showBlock }: Props) {
+export function Explanation({ question: q, answer, showBlock, report }: Props) {
   const t = useReaderTheme();
   const correct = !!answer.correct;
   const right: OptionKey = answer.correctOption ?? q.correct;
@@ -47,19 +51,20 @@ export function Explanation({ question: q, answer, showBlock }: Props) {
       <Text style={[styles.sub, { color: t.muted }]} numberOfLines={2}>
         {plain(q.stem)}
       </Text>
-      {!correct ? (
-        <Text style={[styles.pick, { color: t.secondary }]}>{`Your answer: ${answer.chosen}`}</Text>
-      ) : null}
       <TabBar tabs={tabs} value={tab} onChange={setTab} surface={t.sheet} accent={correct ? t.teal : t.amber} />
       <View style={styles.body}>
-        {tabBody(q, tab, answer.chosen).map((p, i) => (
-          <Rich key={i} serif spans={p} style={[styles.para, { color: t.body }]} />
-        ))}
+        {tab === 'pick' ? <Text style={[styles.pick, { color: t.secondary }]}>{`Your answer: ${answer.chosen}`}</Text> : null}
+        {tab === 'options' ? (
+          <OptionList question={q} answer={answer} />
+        ) : (
+          tabBody(q, tab, answer.chosen).map((p, i) => <Rich key={i} serif spans={p} style={[styles.para, { color: t.body }]} />)
+        )}
       </View>
       <View style={styles.links}>
         {!correct && showBlock ? (
           <Button variant="link" label={`Show ${showBlock.noun}`} onPress={showBlock.go} colors={readerButtons(t)} />
         ) : null}
+        <ReportLink report={report} />
       </View>
     </View>
   );
@@ -72,5 +77,5 @@ const styles = StyleSheet.create({
   pick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   body: { gap: 8 },
   para: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line },
-  links: { flexDirection: 'row', marginHorizontal: -8 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6, marginHorizontal: -8 },
 });

@@ -149,9 +149,10 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'publish_topics', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx', 'listen_script', 'listen_status', 'record_listen']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'list_note_reports', 'validate_topic', 'publish_topic', 'publish_topics', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx', 'listen_script', 'listen_status', 'record_listen']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
+    expect((await tool(conn.access, 'list_note_reports', { limit: 5 })).structuredContent.view.title).toBe('Errors reported in notes');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
     const ai = (await tool(conn.access, 'check_ai')).structuredContent.view;
     expect(ai.title).toBe('Rx’s AI is not answering');

@@ -4,6 +4,7 @@ import { OptionKey } from './content-document';
 import { ConceptStanding } from './concepts';
 import { ListeningResume, listenPlaceRoute } from './learning-listen';
 import { LessonRun, LessonRunParams, LessonRunResponse, PutLessonRunBody } from './lesson-run';
+import { OthersAnswered } from './others';
 import { route } from './route';
 
 /** Where an answer was given: the optional warm-up strip at the top of a topic, or the note (an in-note question or a case step). */
@@ -80,6 +81,10 @@ export const TopicLearningState = z.object({
   concepts: z.array(ConceptStanding).optional(),
   /** Where listening stopped, for "Resume listening from <section>" (R1-25 P5); null when none. */
   listening: ListeningResume.nullable().default(null),
+  /** How others answered each question she has answered in the note (R1-271), by question id; a question with too few answers is left out. */
+  others: z.record(z.string(), OthersAnswered).optional(),
+  /** The questions she has reported in the live version (R1-271). */
+  reported: z.array(ContentId).optional(),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
@@ -131,6 +136,8 @@ export const AttemptResponse = z.object({
   correctOption: OptionKey,
   marks: z.array(BlockMark),
   misses: z.number().int().nonnegative(),
+  /** How others answered it (R1-271), for an answer in the note; left out when too few have, or it could not be read. */
+  others: OthersAnswered.optional(),
 });
 export type AttemptResponse = z.infer<typeof AttemptResponse>;
 

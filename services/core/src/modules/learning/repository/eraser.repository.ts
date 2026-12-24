@@ -23,6 +23,7 @@ import {
   savedLabels,
   sectionNotes,
   listenPlaces,
+  noteReports,
   watchLater,
   watchLaterSpent,
 } from '@skillrx/db/schema/learning';
@@ -40,7 +41,7 @@ import { WATCH_LATER_LOCK } from './watch-later.repository';
 /**
  * Account deletion (platform/erasure.ts): everything the doctor did while learning. Places, lesson runs, answers and
  * finished topics; cards, recall sessions with their answers, checks, angles and notes; what they asked Rx, with
- * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
+ * Rx's answers and their reports of an answer; the cards and the errors in notes they reported (the words are their own); what they
  * saved and their labels (items first: an item points at its label); their highlights and the calls that kept them;
  * their handwriting (R1-24b): strokes, the changes that made and erased them, and the note counters; their typed notes
  * (R1-24c); where they stopped listening (R1-25 P5); their Watch later and the add ids it keeps (R1-25 P6).
@@ -58,6 +59,7 @@ const TABLES = [
   recallSessionNotes,
   cardAngles,
   cardReports,
+  noteReports,
   recallSessions,
   cards,
   attempts,

@@ -25,15 +25,17 @@ export interface SectionListProps {
   onMissed: () => void;
   /** The door to My marks, with how many there are. */
   door: { count: number; onOpen: () => void };
+  /** "Report an error" where she is reading (R1-271). */
+  onReport: () => void;
 }
 
 /**
  * The note's contents (boards ReaderPhoneContents, ReaderWeb; ADR-0035): a bottom sheet on a phone, a drawer on a tablet
  * held upright, beside the note where there is room. Every section with a tick once read or its minutes, then the checks
- * she missed, My marks and Sources, which holds the trust line (who reviewed the note, the book, the guidelines). The
- * rows scroll; the doors stay at the foot.
+ * she missed, My marks and Sources, which holds the trust line (who reviewed the note, the book, the guidelines), and
+ * Report an error. The rows scroll; the doors stay at the foot.
  */
-export function SectionList({ title, sections, minutes, current, misses, trust, onGo, onMissed, door }: SectionListProps) {
+export function SectionList({ title, sections, minutes, current, misses, trust, onGo, onMissed, door, onReport }: SectionListProps) {
   const t = useReaderTheme();
   const { contents, contentsDrawer: drawer, layoutClass } = useReaderLayout();
   const sheet = contents === 'sheet';
@@ -101,6 +103,7 @@ export function SectionList({ title, sections, minutes, current, misses, trust, 
             ))}
           </ScrollView>
         ) : null}
+        <ContentsDoor label="Report an error" count={0} small={beside} onPress={onReport} />
       </View>
     </View>
   );

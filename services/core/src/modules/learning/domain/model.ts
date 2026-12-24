@@ -19,7 +19,8 @@ export interface StoredAttempt {
   answeredAt: Date;
 }
 
-export type NewAttempt = Omit<StoredAttempt, 'counted'>;
+/** `residencyYear`: a resident's year as they answer (R1-271); null for everyone else. */
+export type NewAttempt = Omit<StoredAttempt, 'counted'> & { residencyYear: number | null };
 
 /** A counted answer to an in-note question, as a reading state needs it (domain/shelf.ts). */
 export type CountedCheck = Pick<StoredAttempt, 'topicSlug' | 'questionId' | 'correct' | 'correctOption'>;

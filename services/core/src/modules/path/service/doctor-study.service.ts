@@ -14,8 +14,8 @@ export class DoctorStudyService {
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
   ) {}
 
-  async studyOf(doctorId: string): Promise<{ specialtyId: string; segment: SegmentId | null }> {
+  async studyOf(doctorId: string): Promise<{ specialtyId: string; segment: SegmentId | null; residencyYear: number | null }> {
     const p = await this.profiles.find(doctorId);
-    return { specialtyId: this.catalogue.learningSpecialtyId(p?.specialtyId ?? null), segment: p?.segment ?? null };
+    return { specialtyId: this.catalogue.learningSpecialtyId(p?.specialtyId ?? null), segment: p?.segment ?? null, residencyYear: p?.segment === 'resident' ? p.residencyYear : null };
   }
 }

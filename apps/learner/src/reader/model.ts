@@ -35,6 +35,12 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
+/** What a report from Contents is about (R1-271): the section she is in, or the note before its first. */
+export const placeName = (sections: readonly Section[], at: number, title: string): string => {
+  const s = sections[sectionIndexAt(sections, at)];
+  return s ? `This section: ${s.title}` : `This note: ${title}`;
+};
+
 /** Where she missed a check, in the note's order: the block that asks it, once per check, so the contents and the note's end count the same checks. */
 export function missedAt(blocks: readonly Block[], answers: readonly { questionId: string; status: string; correct?: boolean }[]): string[] {
   const wrong = answers.flatMap((a) => (a.status === 'done' && a.correct === false ? (askingBlock(blocks, a.questionId) ?? []) : []));
