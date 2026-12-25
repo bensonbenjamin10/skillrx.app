@@ -17,7 +17,7 @@ const NOW = new Date('2026-12-13T10:00:00Z');
 
 function service(topics: () => Promise<MapTopic[]>) {
   const catalogue = new CatalogueService();
-  const sources = { topics } as unknown as PlanSources;
+  const sources = { topics, liveCounts: async () => new Map([['general-medicine', 2]]) } as unknown as PlanSources;
   // The profile service is asked only for its view of the catalogue.
   const profile = new ProfileService(null as never, null as never, catalogue, sources, null as never);
   return new PublicPreviewService(sources, catalogue, profile, new TasterService());
@@ -41,6 +41,19 @@ describe('one pass, at the depth of the stage chosen', () => {
     expect(student.preview).toEqual(previewFor('2026-12-13', student.chosen.targetDate, 30, 5100, true));
     expect(student.live.line).toBe('2 Medicine notes are live now. Your plan uses the full course.');
     expect(student.tonight).toEqual({ title: 'a', minutes: 10 });
+  });
+
+  it('says where each daily time finishes, later ones never later than earlier ones, and what each specialty has live', async () => {
+    const p = await service(async () => COURSE).preview(at('resident', '45'), NOW);
+    expect(p.finishes.map((f) => f.minutes)).toEqual([15, 30, 45, 60]);
+    expect(p.finishes.find((f) => f.minutes === 45)?.by).toBe(p.finish?.by);
+    const days = p.finishes.map((f) => f.by);
+    expect([...days].sort().reverse()).toEqual(days);
+    for (const f of p.finishes) expect(f.after).toBe(f.by > p.chosen.targetDate);
+    expect(Object.fromEntries(p.options.specialties.map((s) => [s.id, s.notes]))).toEqual({ 'general-medicine': 2, 'general-surgery': 0, obgyn: 0, 'radiation-oncology': 0 });
+    expect(p.options.specialties.find((s) => s.id === 'obgyn')).toMatchObject({ group: 'surgical', names: expect.arrayContaining(['OBG']) });
+    expect(p.options.exams.find((e) => e.id === 'plab1')?.country).toBe('United Kingdom');
+    expect((await service(async () => []).preview(at('resident'), NOW)).finishes).toEqual([]);
   });
 
   it('reads a subject\'s map once for every choice made in the minute it is held', async () => {

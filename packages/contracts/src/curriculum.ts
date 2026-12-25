@@ -23,6 +23,10 @@ export const Segment = z.object({
 });
 export type Segment = z.infer<typeof Segment>;
 
+/** The shelf a specialty stands on in the picker, so a list of 30 can be narrowed to one of three. */
+export const SpecialtyGroup = z.enum(['medical', 'surgical', 'diagnostic']);
+export type SpecialtyGroup = z.infer<typeof SpecialtyGroup>;
+
 export const Specialty = z.object({
   id: z.string(),
   name: z.string(),

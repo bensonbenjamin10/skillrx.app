@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DailyMinutes, ExamCalendar, SegmentId } from './curriculum';
+import { DailyMinutes, ExamCalendar, SegmentId, SpecialtyGroup } from './curriculum';
 import { PathPreview } from './path';
 import { route } from './route';
 import { WaitlistJoinBody, WaitlistLeaveBody, WaitlistResponse } from './public-waitlist';
@@ -27,10 +27,27 @@ export type PublicPreviewQuery = z.infer<typeof PublicPreviewQuery>;
 export const PublicPreviewOptions = z.object({
   /** `subtitle`: what the stage reads for ("Learn your specialty, exit exam, NEET SS"), as onboarding says it. */
   segments: z.array(z.object({ id: SegmentId, title: z.string(), subtitle: z.string(), hasSpecialty: z.boolean(), hasResidencyYear: z.boolean(), examIds: z.array(z.string()).min(1) })),
-  /** `short`: the name as a subject ("Medicine"), as the plan's own lines say it. `degree`: "MD", for "MD General Medicine". */
-  specialties: z.array(z.object({ id: z.string(), name: z.string(), short: z.string(), degree: z.enum(['MD', 'MS']) })),
-  /** `when`: the server's words for the exam's month ("usually held in May", "booked any time", "announced for Aug 2027"). */
-  exams: z.array(z.object({ id: z.string(), name: z.string(), calendar: ExamCalendar, announcedDate: z.iso.date().nullable(), when: z.string() })),
+  /**
+   * `short`: the name as a subject ("Medicine"), as the plan's own lines say it. `degree`: "MD", for "MD General Medicine".
+   * For the pickers (ADR-0042): `group`, the shelf it stands on; `names`, the other names a doctor may type ("OBG");
+   * `notes`, how many of its notes are live now (0: on the way; null: not known, from a server before the field).
+   */
+  specialties: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      short: z.string(),
+      degree: z.enum(['MD', 'MS']),
+      group: SpecialtyGroup.default('medical'),
+      names: z.array(z.string()).default([]),
+      notes: z.number().int().nonnegative().nullable().default(null),
+    }),
+  ),
+  /**
+   * `when`: the server's words for the exam's month ("usually held in May", "booked any time", "announced for Aug 2027").
+   * `country`: where it leads, for the exam list's groups ('': not known, from a server before the field).
+   */
+  exams: z.array(z.object({ id: z.string(), name: z.string(), calendar: ExamCalendar, announcedDate: z.iso.date().nullable(), when: z.string(), country: z.string().default('') })),
   dailyMinutes: z.array(DailyMinutes),
 });
 export type PublicPreviewOptions = z.infer<typeof PublicPreviewOptions>;
@@ -53,6 +70,10 @@ export const PublicFinish = z.object({
   fits: z.object({ minutes: DailyMinutes, line: z.string() }).nullable(),
 });
 export type PublicFinish = z.infer<typeof PublicFinish>;
+
+/** Where one daily time on offer finishes: the day the last live note ends, and whether that is after the exam. */
+export const PublicFinishAt = z.object({ minutes: DailyMinutes, by: z.iso.date(), after: z.boolean() });
+export type PublicFinishAt = z.infer<typeof PublicFinishAt>;
 
 export const PublicPathPreview = z.object({
   options: PublicPreviewOptions,
@@ -79,6 +100,8 @@ export const PublicPathPreview = z.object({
    * Null while nothing is published.
    */
   finish: PublicFinish.nullable(),
+  /** The same finish at every daily time on offer, in order (ADR-0042: the time step shows all four). Empty while nothing is published. */
+  finishes: z.array(PublicFinishAt).default([]),
   preview: PathPreview,
 });
 export type PublicPathPreview = z.infer<typeof PublicPathPreview>;

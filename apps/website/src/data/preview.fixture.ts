@@ -8,12 +8,12 @@ export const PREVIEW: PublicPathPreview = {
       { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty, exit exam, NEET SS', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-md'] },
     ],
     specialties: [
-      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD' },
-      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS' },
+      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD', group: 'medical', names: ['Internal medicine'], notes: 5 },
+      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS', group: 'surgical', names: [], notes: 0 },
     ],
     exams: [
-      { id: 'exit-md', name: 'exit exam', calendar: { kind: 'months', months: [5] }, announcedDate: null, when: 'usually held in May' },
-      { id: 'neet-pg', name: 'NEET PG', calendar: { kind: 'months', months: [8] }, announcedDate: null, when: 'usually held in August' },
+      { id: 'exit-md', name: 'exit exam', calendar: { kind: 'months', months: [5] }, announcedDate: null, when: 'usually held in May', country: 'India' },
+      { id: 'neet-pg', name: 'NEET PG', calendar: { kind: 'months', months: [8] }, announcedDate: null, when: 'usually held in August', country: 'India' },
     ],
     dailyMinutes: [15, 30, 45, 60],
   },
@@ -29,5 +29,6 @@ export const PREVIEW: PublicPathPreview = {
   ],
   live: { count: 5, line: '5 Medicine notes are live now. Your plan uses the full course.' },
   finish: null,
+  finishes: [],
   preview: { monthsLeft: 17, daysLeft: 519, rounds: 1, pathDoneBy: '2027-11-20', firstMock: '2027-01-03', roundsByMinutes: [{ minutes: 15, rounds: 1 }], provisional: true },
 };
