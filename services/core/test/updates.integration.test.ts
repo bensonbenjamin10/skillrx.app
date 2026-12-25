@@ -213,6 +213,14 @@ describe('the updates that came with the build', () => {
       expect(looks.length).toBeGreaterThan(0); // its originals cannot be opened in a test, so it is signed off by hand above
       expect(await review.loadShipped()).toBe(0);
       shipped.all = async () => mended.map((x) => ({ ...x, title: `${x.title}, twice` }));
+      // Withdrawn while the build's originals are being opened: nothing is put on it.
+      const originals = app.get<{ read: (u: string) => Promise<string | null> }>(ORIGINALS);
+      const read = originals.read;
+      originals.read = async (u) => (await sql`update updates.articles set withdrawn_at = now(), withdrawn_for = 'Wrong dose' where id = ${peitho.id}`, read(u));
+      expect(await review.loadShipped()).toBe(0);
+      originals.read = read;
+      expect(await review.loadShipped()).toBe(0);
+      await sql`update updates.articles set withdrawn_at = null, withdrawn_for = null where id = ${peitho.id}`;
       expect(await review.loadShipped()).toBe(1);
       await review.idle();
       const again = (await call('GET', `${A}/${peitho.id}`, undefined, admin)).json;

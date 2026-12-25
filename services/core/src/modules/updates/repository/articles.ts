@@ -19,6 +19,16 @@ export interface SignOff {
 }
 export type Outcome = { kind: 'done' | 'same'; update: StoredUpdate } | { kind: 'no'; refusal: Extract<Verdict, { kind: 'no' }>['refusal'] };
 
+/**
+ * The row as the writer left it: this draft (`hash` null: none waiting), sent back for this. `shipped`, for a build's own
+ * newer version: also still live as this or not at all, not withdrawn, and this version never a draft here before.
+ */
+export interface Over {
+  hash: string | null;
+  sentBackFor: string | null;
+  shipped?: { liveHash: string | null };
+}
+
 /** Port: updates, their drafts and what was signed off. Every change writes its event in the same transaction. */
 export interface Articles {
   /** Live for this specialty and first published since `since`, or saved by the doctor; newest first, at most `max`. */
@@ -30,11 +40,11 @@ export interface Articles {
   list(max: number): Promise<StoredUpdate[]>;
   /**
    * New by slug, or in place of the draft that waits (sent back or not). With `over`, only when the row is still as the
-   * writer left it: `null`, no update by this name yet; else this draft (`hash` null: a row with none waiting), sent back for this (or not at all). Null: it is not, and nothing changed.
+   * writer left it: `null`, no update by this name yet; else as `Over` says. Null: it is not, and nothing changed.
    */
-  saveDraft(d: NewDraft, now: Date, over?: { hash: string | null; sentBackFor: string | null } | null): Promise<StoredUpdate | null>;
-  /** Who kept this draft: an admin; null, the server itself. */
-  keptBy(id: string, hash: string): Promise<string | null>;
+  saveDraft(d: NewDraft, now: Date, over?: Over | null): Promise<StoredUpdate | null>;
+  /** Whether this version came with a build, and from no doctor and not the engine. */
+  cameShipped(id: string, hash: string): Promise<boolean>;
   /** Whether this very version was ever a draft here. */
   wasDraft(id: string, hash: string): Promise<boolean>;
   /** How the second reading ended, and the checks after it, only while the same draft waits. */
