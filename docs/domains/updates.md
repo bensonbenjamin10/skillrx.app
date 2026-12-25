@@ -50,6 +50,8 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
 - **The film.** The words' writer gives each scene its title, line, spoken words and an idea; one call a scene then draws it
   (`domain/film-drawing.ts`), asked once more with what was wrong. A scene that cannot be drawn keeps its words over a
   plain picture of ours (`stockScene`), and an update where only the film's words are refused goes without a film.
+- **Mending.** The second reader reads the words before anything is drawn, and the writer mends once what it would not sign
+  (`updates.mend`). The finished draft is then read again, and what is still doubted is for the doctor.
 - **The voice.** `content`'s `SpokenService` records the scenes' spoken lines in Listen's voice, as one file in the
   bucket (`spoken/<words>.json` names `spoken/<its own bytes>.mp3`), under Listen's daily budget. It is made when a draft is kept; an open waits 0.3 s at most to look it up,
   and a film without it is silent but for the music. The app fetches it at `/media/spoken/:key.mp3` with the doctor's media pass.

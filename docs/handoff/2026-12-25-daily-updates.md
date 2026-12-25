@@ -55,3 +55,5 @@ they show on Today only to doctors who study those, so not on the admin account,
 - Listen for on a real iPhone: the music's volume under Rx, and "Music off".
 - Benson published the three in their first form at 4:06 to 4:10 pm IST, before the films were merged. The film versions therefore come as
   corrections that wait in Updates to check; the live ones stand until they are signed off.
+- First runs for the new specialties, 25 Dec: Radiation Oncology 2 drafts, General Surgery 2, Obstetrics and Gynaecology 1. Their doubted lines
+  were fair but too many (3 to 10 each), so the engine now mends its own words once before it draws (R1-277). Drafts written before that keep theirs.

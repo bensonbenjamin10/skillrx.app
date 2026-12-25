@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CHART_TONES, type Film, FILM_LOOKS, type FilmScene, PAINTS, type Scene, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
+import { CHART_TONES, type Film, FILM_LOOKS, type FilmScene, PAINTS, type Scene, Step, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
 import { z } from 'zod';
+import { log } from '../../../platform/log';
 import { AiService, type Structured } from '../../ai';
 import { DRAW_EXAMPLE, DRAW_SYSTEM, type Drawn, drawingOf, type FlatDrawing } from '../domain/drawing';
 import { FILM_DRAW_EXAMPLE, FILM_DRAW_SYSTEM, filmSceneOf, type FlatFilmDrawing, type SceneWords, stockScene } from '../domain/film-drawing';
 import type { StoredFind } from '../domain/model';
-import { STOCK_HEROES } from '../domain/stock';
-import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
+import { NEUTRAL, STOCK_HEROES } from '../domain/stock';
+import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, mendPrompt, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
 
 const TIMEOUT_MS = 120_000;
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
@@ -59,6 +60,15 @@ const ChoiceSchema = z.object({ chosen: z.array(z.object({ number: z.number().in
 
 export type Written = { kind: 'written'; document: UpdateDocument } | { kind: 'notWorth'; why: string } | { kind: 'failed'; why: string };
 
+/** Who reads the words before they are drawn, with the original at hand. */
+export interface Reader {
+  /** The lines it would not sign, each with why. */
+  doubts(d: UpdateDocument): Promise<string[]>;
+  /** How many the check no model does cannot prove. */
+  unproven(d: UpdateDocument): number;
+}
+type Words = { u: FlatUpdate; film: Film | null; document: UpdateDocument };
+
 /** The engine's model calls (ADR-0038 §3): what is worth writing, the words, and the drawings. Nothing here is trusted: the contract and the claims check read it all. */
 @Injectable()
 export class UpdatesWriterService {
@@ -77,12 +87,16 @@ export class UpdatesWriterService {
     return reply.value.chosen.flatMap((c) => (finds[c.number - 1] && !seen.has(c.number) && seen.add(c.number) ? [{ find: finds[c.number - 1]!, why: c.why }] : [])).slice(0, 2);
   }
 
-  /** One update from its original, drawings and all; asked once more with what was wrong. */
-  async write(w: WriteFrom, slug: string | null): Promise<Written> {
+  /**
+   * One update from its original, drawings and all; asked once more with what was wrong. `reader` reads the words before
+   * anything is drawn, and the writer mends once what it would not sign, so that a doctor's check starts from fewer
+   * doubts and the drawings follow the mended words.
+   */
+  async write(w: WriteFrom, slug: string | null, reader: Reader): Promise<Written> {
     let issues: string[] = [];
     let last: FlatUpdate | null = null;
     /** An update is not lost for its film: right in all but that, it goes without one. */
-    let bare: { u: FlatUpdate; document: UpdateDocument } | null = null;
+    let bare: Words | null = null;
     for (let go = 0; go < 2; go++) {
       const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
       if (!reply.ok) {
@@ -97,15 +111,56 @@ export class UpdatesWriterService {
       const words = documentOf(u, w, undrawn, slug);
       if (!words.ok) {
         const without = documentOf(u, w, { ...undrawn, film: null }, slug);
-        if (without.ok) bare = { u, document: without.document };
+        if (without.ok) bare = { u, film: null, document: without.document };
         issues = words.issues;
         last = u;
         continue;
       }
-      return { kind: 'written', document: this.whole(u, w, await this.pictures(u, undrawn.film), slug, words.document) };
+      return this.finish({ u, film: undrawn.film, document: words.document }, w, slug, reader);
     }
-    if (bare) return { kind: 'written', document: this.whole(bare.u, w, await this.pictures(bare.u, null), slug, bare.document) };
+    if (bare) return this.finish(bare, w, slug, reader);
     return { kind: 'failed', why: issues.join('; ') };
+  }
+
+  /** Read, mended if there was something to mend, and drawn. `film` null: its film's words were refused. */
+  private async finish(first: Words, w: WriteFrom, slug: string | null, reader: Reader): Promise<Written> {
+    const { u, film, document } = (await this.mended(first, w, slug, reader)) ?? first;
+    return { kind: 'written', document: this.whole(u, w, await this.pictures(u, film), slug, document) };
+  }
+
+  /** The words again without what was doubted. Null: nothing to mend, or the mend cannot be used or is no better. */
+  private async mended(first: Words, w: WriteFrom, slug: string | null, reader: Reader): Promise<Words | null> {
+    const doubts = await reader.doubts(this.toRead(first, w, slug));
+    if (!doubts.length) return null;
+    const reply = await this.ai.structured({ purpose: 'updates.mend', system: WRITE_SYSTEM, prompt: mendPrompt(w, doubts, first.u), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
+    const next = reply.ok && (reply.value.worth || w.sentBack) ? this.wordsOf(reply.value, w, slug) : null;
+    // No better: more is unproven, sourced claims went that nobody doubted, or a good film is lost to one long line.
+    const worse = (n: Words) => n.document.claims.length < first.document.claims.length - doubts.length || (first.film && !n.film) || reader.unproven(this.toRead(n, w, slug)) > reader.unproven(this.toRead(first, w, slug));
+    const better = next && !worse(next) ? next : null;
+    log.info('UPDATE_MENDED', better ? 'the mended words are kept' : 'the first words are kept', { doubts: doubts.length, kept: !!better });
+    return better;
+  }
+
+  /** An answer as words to use, without its film if only the film's words are refused. */
+  private wordsOf(u: FlatUpdate, w: WriteFrom, slug: string | null): Words | null {
+    const undrawn = this.undrawn(u);
+    for (const film of [undrawn.film, null]) {
+      const words = documentOf(u, w, { ...undrawn, film }, slug);
+      if (words.ok) return { u, film, document: words.document };
+    }
+    return null;
+  }
+
+  /** For the reader: a moving picture's steps are words too, and pictures of ours that will be drawn over say nothing. */
+  private toRead({ u, film, document }: Words, w: WriteFrom, slug: string | null): UpdateDocument {
+    const scene: Scene = { ...NEUTRAL, ground: 'tealTint', alt: 'Drawing: pages of a document' };
+    const figures = new Map<number, { scene: Scene; steps: Extract<Drawn, { ok: true }>['steps'] }>();
+    u.parts.forEach((p, i) => {
+      const steps = Step.array().min(2).safeParse(stepsOf(p).map((s) => ({ ...s, at: [] })));
+      if (p.type === 'animation' && steps.success) figures.set(i, { scene, steps: steps.data });
+    });
+    const read = documentOf(u, w, { hero: scene, figures, film }, slug);
+    return read.ok ? read.document : document;
   }
 
   /** With its drawings; one that spoils it leaves the update as it was without them. */
