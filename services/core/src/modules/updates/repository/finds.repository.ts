@@ -1,12 +1,16 @@
+import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import type { EngineDay } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { engineDays, finds } from '@skillrx/db/schema/updates';
-import { and, desc, eq, gte, lt, ne, notExists, or, sql } from 'drizzle-orm';
+import { articles, engineDays, finds } from '@skillrx/db/schema/updates';
+import { and, desc, eq, gte, inArray, lt, ne, notExists, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { FoundItem, StoredFind } from '../domain/model';
 import type { Finds } from './finds';
+
+/** How often one document is chosen before it is left: an original that never opens, a model that never finishes. */
+const TRIES_MAX = 3;
 
 type Row = typeof finds.$inferSelect;
 const toFind = (r: Row): StoredFind => ({
@@ -40,10 +44,12 @@ export class DrizzleFinds implements Finds {
   async undecided(specialtyId: string, since: string, max: number): Promise<StoredFind[]> {
     const other = alias(finds, 'other');
     const taken = this.handle.db.select({ one: sql`1` }).from(other).where(and(eq(other.url, finds.url), ne(other.id, finds.id), eq(other.state, 'written')));
+    // Written already, though the run ended before it could say so.
+    const drafted = this.handle.db.select({ one: sql`1` }).from(articles).where(eq(articles.findId, finds.id));
     const rows = await this.handle.db
       .select()
       .from(finds)
-      .where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'new'), gte(finds.publishedOn, since), notExists(taken)))
+      .where(and(eq(finds.specialtyId, specialtyId), or(eq(finds.state, 'new'), and(inArray(finds.state, ['chosen', 'failed']), lt(finds.tries, TRIES_MAX))), gte(finds.publishedOn, since), notExists(taken), notExists(drafted)))
       .orderBy(desc(finds.publishedOn), desc(finds.foundAt))
       .limit(max);
     return rows.map(toFind);
@@ -57,26 +63,30 @@ export class DrizzleFinds implements Finds {
   async settle(id: string, to: { state: StoredFind['state']; why: string; text?: string }): Promise<void> {
     await this.handle.db
       .update(finds)
-      .set({ state: to.state, why: to.why.slice(0, 500), tries: sql`${finds.tries} + 1`, ...(to.text === undefined ? {} : { text: to.text }) })
+      .set({ state: to.state, why: to.why.slice(0, 500), ...(to.state === 'chosen' ? { tries: sql`${finds.tries} + 1` } : {}), ...(to.text === undefined ? {} : { text: to.text }) })
       .where(eq(finds.id, id));
   }
 
-  async claimDay(specialtyId: string, day: string, again: boolean, stale: Date, now: Date): Promise<boolean> {
-    const fresh = { state: 'running', claimedAt: now, found: 0, written: 0, note: '' };
+  async claimDay(specialtyId: string, day: string, again: boolean, stale: Date, now: Date): Promise<string | null> {
+    const fresh = { state: 'running', runId: randomUUID(), claimedAt: now, found: 0, written: 0, note: '' };
     const left = and(eq(engineDays.state, 'running'), lt(engineDays.claimedAt, stale));
     const rows = await this.handle.db
       .insert(engineDays)
       .values({ specialtyId, day, ...fresh })
       .onConflictDoUpdate({ target: [engineDays.specialtyId, engineDays.day], set: fresh, setWhere: again ? or(ne(engineDays.state, 'running'), left) : left })
-      .returning({ day: engineDays.day });
-    return rows.length > 0;
+      .returning({ runId: engineDays.runId });
+    return rows[0]?.runId ?? null;
   }
 
-  async endDay(specialtyId: string, day: string, end: { state: 'done' | 'failed'; found: number; written: number; note: string }): Promise<void> {
+  async renewDay(runId: string, now: Date): Promise<boolean> {
+    return (await this.handle.db.update(engineDays).set({ claimedAt: now }).where(and(eq(engineDays.runId, runId), eq(engineDays.state, 'running'))).returning({ day: engineDays.day })).length > 0;
+  }
+
+  async endDay(runId: string, end: { state: 'done' | 'failed'; found: number; written: number; note: string }): Promise<void> {
     await this.handle.db
       .update(engineDays)
       .set({ ...end, note: end.note.slice(0, 500) })
-      .where(and(eq(engineDays.specialtyId, specialtyId), eq(engineDays.day, day)));
+      .where(eq(engineDays.runId, runId));
   }
 
   async days(max: number): Promise<EngineDay[]> {

@@ -29,14 +29,16 @@ export class UpdatesAskingService {
     const { id, live } = await this.reading.readable(slug);
     if (!this.mayTry(doctorId, now.getTime())) throw new AppError('RATE_LIMITED', 'That is a lot of questions in a minute. Wait a moment and ask again.');
     const day = indiaToday(now);
-    if ((await this.doctors.reserveAsk({ id: b.id, doctorId, articleId: id, day }, UPDATE_ASKS_PER_DAY, now)) === 'limited') {
+    const counted = await this.doctors.reserveAsk({ id: b.id, doctorId, articleId: id, day }, UPDATE_ASKS_PER_DAY, now);
+    if (counted === 'used') throw new AppError('CONFLICT', 'That question was already answered. Ask it again.');
+    if (counted === 'limited') {
       log.warn('UPDATE_ASK_LIMIT', 'a doctor used the day’s answers about updates');
       throw new AppError('RX_DAILY_LIMIT', 'Rx has answered all it can about updates today. It is back tomorrow.');
     }
     const d = live.document;
     const reply = await this.rx.ask(b.question, [], passagesOf(d).map((p) => ({ ...p, note: d.title, selected: false, items: [] })));
     if (reply.kind === 'failed') {
-      await this.doctors.releaseAsk(b.id);
+      if (counted === 'counted') await this.doctors.releaseAsk(doctorId, b.id);
       throw new AppError('DEPENDENCY_UNAVAILABLE', 'Rx could not answer just now.');
     }
     const left = Math.max(0, UPDATE_ASKS_PER_DAY - (await this.doctors.asked(doctorId, day)));

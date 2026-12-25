@@ -8,6 +8,7 @@ CREATE TABLE "updates"."articles" (
 	"draft" jsonb,
 	"draft_hash" text,
 	"draft_claims" jsonb,
+	"draft_reading" text,
 	"draft_at" timestamp with time zone,
 	"sent_back_for" text,
 	"live" jsonb,
@@ -22,7 +23,8 @@ CREATE TABLE "updates"."articles" (
 	"withdrawn_for" text,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "articles_origin_ck" CHECK ("updates"."articles"."origin" in ('engine', 'hand')),
-	CONSTRAINT "articles_draft_ck" CHECK (("updates"."articles"."draft" is null) = ("updates"."articles"."draft_hash" is null) and ("updates"."articles"."draft" is null) = ("updates"."articles"."draft_claims" is null)),
+	CONSTRAINT "articles_draft_ck" CHECK (("updates"."articles"."draft" is null) = ("updates"."articles"."draft_hash" is null) and ("updates"."articles"."draft" is null) = ("updates"."articles"."draft_claims" is null) and ("updates"."articles"."draft" is null) = ("updates"."articles"."draft_reading" is null)),
+	CONSTRAINT "articles_reading_ck" CHECK ("updates"."articles"."draft_reading" is null or "updates"."articles"."draft_reading" in ('running', 'done', 'missing')),
 	CONSTRAINT "articles_live_ck" CHECK ("updates"."articles"."live" is null or ("updates"."articles"."live_hash" is not null and "updates"."articles"."live_version" > 0 and "updates"."articles"."published_at" is not null and "updates"."articles"."checked_at" is not null and "updates"."articles"."checked_by" is not null))
 );
 --> statement-breakpoint
@@ -38,6 +40,7 @@ CREATE TABLE "updates"."engine_days" (
 	"specialty_id" text NOT NULL,
 	"day" date NOT NULL,
 	"state" text DEFAULT 'running' NOT NULL,
+	"run_id" uuid NOT NULL,
 	"claimed_at" timestamp with time zone NOT NULL,
 	"found" integer DEFAULT 0 NOT NULL,
 	"written" integer DEFAULT 0 NOT NULL,

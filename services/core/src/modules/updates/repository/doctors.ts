@@ -1,6 +1,6 @@
 import type { StoredQuestion } from '../domain/model';
 
-export type AskReserved = 'counted' | 'again' | 'limited';
+export type AskReserved = 'counted' | 'again' | 'limited' | 'used';
 export type QuestionKept = { kind: 'kept'; question: StoredQuestion } | { kind: 'taken' } | { kind: 'limited' };
 
 /** Port: what doctors do with updates: saves, asks of Rx (counted, never kept), questions for a reviewing doctor. */
@@ -8,10 +8,10 @@ export interface UpdateDoctors {
   savedIds(doctorId: string): Promise<string[]>;
   setSaved(doctorId: string, articleId: string, saved: boolean, now: Date): Promise<void>;
   asked(doctorId: string, day: string): Promise<number>;
-  /** Counts an ask against the day, under the doctor's lock. `again`: this id was counted before. */
+  /** Counts an ask against the day, under the doctor's lock. `again`: this id was counted moments ago (a lost reply, sent again). `used`: it was, but long before, or by someone else. */
   reserveAsk(a: { id: string; doctorId: string; articleId: string; day: string }, max: number, now: Date): Promise<AskReserved>;
   /** Gives an ask back: Rx did not answer it. */
-  releaseAsk(id: string): Promise<void>;
+  releaseAsk(doctorId: string, id: string): Promise<void>;
   /** Answered ones, and this doctor's own; oldest first. */
   questions(articleId: string, doctorId: string, max: number): Promise<StoredQuestion[]>;
   /** The same id again is the same question; more than `max` waiting is `limited`. */

@@ -9,23 +9,30 @@ const none = new Set<string>();
 describe('what stops an update from going out', () => {
   it('a claim with no original stops it whatever was ticked', () => {
     const c = [claim('a', 'supported'), claim('b', 'unsourced')];
-    expect(checkHeading(c, none).title).toBe('1 claim needs the original text');
-    expect(readyToPublish(c, new Set(['b']))).toBe(false);
+    expect(checkHeading(c, none, 'done').title).toBe('1 claim needs the original text');
+    expect(readyToPublish(c, new Set(['b']), 'done')).toBe(false);
   });
   it('a claim the check was unsure of waits for the doctor’s tick', () => {
     const c = [claim('a', 'look'), claim('b', 'look')];
-    expect(checkHeading(c, new Set(['a'])).title).toBe('Read 1 claim in the original');
-    expect(readyToPublish(c, new Set(['a']))).toBe(false);
-    expect(readyToPublish(c, new Set(['a', 'b']))).toBe(true);
+    expect(checkHeading(c, new Set(['a']), 'done').title).toBe('Read 1 claim in the original');
+    expect(readyToPublish(c, new Set(['a']), 'done')).toBe(false);
+    expect(readyToPublish(c, new Set(['a', 'b']), 'done')).toBe(true);
   });
-  it('says when nothing does', () => expect(checkHeading([claim('a', 'supported')], none).title).toBe('Every claim is in the original'));
+  it('says when nothing does', () => expect(checkHeading([claim('a', 'supported')], none, 'done').title).toBe('Every claim is in the original'));
+  it('never says all is well while the second reading is out, or was not made', () => {
+    const c = [claim('a', 'supported')];
+    expect(checkHeading(c, none, 'running').title).toBe('The second reading is under way');
+    expect(readyToPublish(c, none, 'running')).toBe(false);
+    expect(checkHeading([...c, claim('second-reading', 'look')], none, 'missing').body).toContain('could not be made');
+  });
 });
 
 describe('where an update stands', () => {
   const base = { id: 'x', slug: 's', title: 't', specialties: [], sourceName: 'WHO', publishedOn: '2026-12-11', origin: 'engine' as const, draft: null, live: null, withdrawn: null };
-  const draft = { state: 'ready' as const, sentBackFor: null, look: 0, unsourced: 2, updatedAt: '2026-12-25T06:00:00.000Z' };
+  const draft = { state: 'ready' as const, sentBackFor: null, look: 0, unsourced: 2, secondReading: 'done' as const, updatedAt: '2026-12-25T06:00:00.000Z' };
   it('in one line', () => {
     expect(standingOf({ ...base, draft })).toBe('2 claims need the original');
+    expect(standingOf({ ...base, draft: { ...draft, secondReading: 'running' } })).toBe('The second reading is under way');
     expect(standingOf({ ...base, draft: { ...draft, state: 'sentBack', sentBackFor: 'Say who it is not for' } })).toBe('Sent back: Say who it is not for');
     expect(standingOf({ ...base, live: { version: 1, checkedBy: 'A. Rao, MD', checkedAt: '2026-12-25T06:00:00.000Z' } })).toBe('Checked by A. Rao, MD, 25 Dec 2026');
   });

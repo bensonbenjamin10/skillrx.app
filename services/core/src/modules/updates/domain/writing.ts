@@ -70,7 +70,7 @@ export const writePrompt = (w: WriteFrom, issues: readonly string[]): string =>
       ? [`A doctor read your last draft and sent it back. What they asked (JSON string): ${JSON.stringify(w.sentBack.reason)}. Do that; keep the rest. The draft's words (JSON): ${JSON.stringify(wordsOnly(w.sentBack.draft))}`]
       : []),
     ...(issues.length ? [`Your last answer could not be used. Fix these and write it again: ${issues.join('; ')}`] : []),
-    `<original>\n${w.original.slice(0, ORIGINAL_MAX_CHARS).replaceAll('</original>', '')}\n</original>`,
+    `<original>\n${w.original.slice(0, ORIGINAL_MAX_CHARS).replace(/<\/?original>/gi, ' ')}\n</original>`,
   ].join('\n\n');
 
 const wordsOnly = (d: UpdateDocument) => ({

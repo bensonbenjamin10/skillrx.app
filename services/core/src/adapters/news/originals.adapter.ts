@@ -4,7 +4,9 @@ import { log } from '../../platform/log';
 import { type ReadPublic, readPublic, textOf } from './fetch-text';
 import { htmlText, inside, oneLine, tidy } from './html-text';
 
+/** A guideline's PDF is a few MB, its figures included. A page of words is far smaller. */
 const MAX_BYTES = 30 * 1024 * 1024;
+const MAX_PAGE_BYTES = 8 * 1024 * 1024;
 const MAX_CHARS = 900_000;
 /** Fewer characters than this is a wall ("turn on JavaScript"), not a document. */
 const LEAST_CHARS = 200;
@@ -18,7 +20,7 @@ export class WebOriginals implements Originals {
   async read(url: string): Promise<string | null> {
     try {
       const pmid = PUBMED.exec(url)?.[1];
-      const text = pmid ? abstractsText(textOf(await this.get(pubmedRecords([pmid]), MAX_BYTES))) : await this.page(url);
+      const text = pmid ? abstractsText(textOf(await this.get(pubmedRecords([pmid]), MAX_PAGE_BYTES))) : await this.page(url);
       return text.length >= LEAST_CHARS ? text.slice(0, MAX_CHARS) : null;
     } catch (e) {
       log.warn('UPDATE_ORIGINAL_UNREAD', 'an original could not be opened', { host: URL.canParse(url) ? new URL(url).hostname : 'none', why: e instanceof Error ? e.message.slice(0, 120) : 'unknown' });
@@ -36,6 +38,7 @@ export class WebOriginals implements Originals {
         await pdf.cleanup();
       }
     }
+    if (bytes.length > MAX_PAGE_BYTES) throw new Error('a page longer than any we read');
     return htmlText(textOf(bytes));
   }
 }

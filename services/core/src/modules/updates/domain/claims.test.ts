@@ -29,6 +29,22 @@ describe('a claim against its original', () => {
     expect(doubted.map((c) => [c.id, c.state])).toEqual([['c1', 'supported'], ['c2', 'look'], ['line-1', 'look']]);
   });
 
+  it('lists every doubt and every loose number, and reads the words a screen reader says', () => {
+    const lines = Array.from({ length: 25 }, (_, i) => `Line ${i}`);
+    expect(checkClaims(updateDoc('a-b'), originals, lines.map((words) => ({ claimId: null, words, why: 'Not there' }))).filter((c) => c.id.startsWith('line-'))).toHaveLength(25);
+    const d = updateDoc('a-b', { notes: [{ slug: 'shock', line: 'It still says 400 mL' }] });
+    d.hero = { ...d.hero, alt: 'Drawing: a drip of 900 mL' };
+    expect(checkClaims(d, originals).filter((c) => c.state === 'look').map((c) => c.id)).toEqual(['number-900', 'number-400']);
+  });
+
+  it('knows a fall from a rise, and a number written as a word', () => {
+    expect(quoteFound('a mean change of −2.5 mmHg', 'a mean change of 2.5 mmHg')).toBe(false);
+    expect(quoteFound('a mean change of −2.5 mmHg', 'a mean change of -2.5 mmHg')).toBe(true);
+    expect(quoteFound('a target of 60–65 mmHg', 'a target of 60-65 mmHg')).toBe(true);
+    expect(first({ text: 'Up to three doses of 250 mL' })).toMatchObject({ state: 'look', why: '3 is not in the words quoted' });
+    expect(checkClaims(updateDoc('a-b', { change: 'Give it seven times, and look at the patient again after each.' }), originals).map((c) => c.id)).toContain('number-7');
+  });
+
   it('reads numbers as a doctor would', () => {
     expect(numbersOf('3,000 people, 0.60 (0.43 to 0.83), 1 000 mL, 1·5 mg')).toEqual(['3000', '0.6', '0.43', '0.83', '1000', '1.5']);
   });

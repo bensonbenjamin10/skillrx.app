@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { ClaimCheck, UpdateDocument } from '@skillrx/contracts';
+import type { ClaimCheck, SecondReading, UpdateDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { articles, events } from '@skillrx/db/schema/updates';
 import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
@@ -19,12 +19,12 @@ const toUpdate = (r: Row): StoredUpdate => ({
   slug: r.slug,
   origin: r.origin as StoredUpdate['origin'],
   findId: r.findId,
-  draft: r.draft ? { document: r.draft as UpdateDocument, hash: r.draftHash!, claims: r.draftClaims as ClaimCheck[], at: r.draftAt ?? r.createdAt, sentBackFor: r.sentBackFor } : null,
+  draft: r.draft ? { document: r.draft as UpdateDocument, hash: r.draftHash!, claims: r.draftClaims as ClaimCheck[], reading: r.draftReading as SecondReading, at: r.draftAt ?? r.createdAt, sentBackFor: r.sentBackFor } : null,
   live: liveOf(r),
   withdrawn: r.withdrawnAt ? { reason: r.withdrawnFor ?? '', at: r.withdrawnAt } : null,
 });
 const readable = and(isNotNull(articles.live), isNull(articles.withdrawnAt));
-const NO_DRAFT = { draft: null, draftHash: null, draftClaims: null, draftAt: null, sentBackFor: null } as const;
+const NO_DRAFT = { draft: null, draftHash: null, draftClaims: null, draftReading: null, draftAt: null, sentBackFor: null } as const;
 
 @Injectable()
 export class DrizzleArticles implements Articles {
@@ -66,23 +66,27 @@ export class DrizzleArticles implements Articles {
     return rows.map(toUpdate);
   }
 
-  saveDraft(d: NewDraft, now: Date): Promise<StoredUpdate> {
+  saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string } | null): Promise<StoredUpdate | null> {
     return this.handle.db.transaction(async (tx) => {
-      const set = { origin: d.origin, findId: d.findId, draft: d.document, draftHash: d.hash, draftClaims: d.claims, draftAt: now, sentBackFor: null };
+      const [was] = await tx.select({ hash: articles.draftHash, sentBackFor: articles.sentBackFor }).from(articles).where(eq(articles.slug, d.document.slug)).limit(1).for('update');
+      if (over !== undefined && (over ? was?.hash !== over.hash || was.sentBackFor !== over.sentBackFor : !!was)) return null;
+      const set = { origin: d.origin, findId: d.findId, draft: d.document, draftHash: d.hash, draftClaims: d.claims, draftReading: d.reading, draftAt: now, sentBackFor: null };
       const [r] = await tx
         .insert(articles)
         .values({ slug: d.document.slug, ...set, createdAt: now })
-        .onConflictDoUpdate({ target: articles.slug, set })
+        // Someone else's row by this name, kept since the look above, is never written over by one who asked for none.
+        .onConflictDoUpdate({ target: articles.slug, set, ...(over === null ? { setWhere: sql`false` } : {}) })
         .returning();
-      await this.note(tx, r!.id, 'drafted', d.actorId, { hash: d.hash, origin: d.origin }, now);
-      return toUpdate(r!);
+      if (!r) return null;
+      await this.note(tx, r.id, 'drafted', d.actorId, { hash: d.hash, origin: d.origin }, now);
+      return toUpdate(r);
     });
   }
 
-  async recheck(id: string, hash: string, claims: ClaimCheck[]): Promise<boolean> {
+  async recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean> {
     const rows = await this.handle.db
       .update(articles)
-      .set({ draftClaims: claims })
+      .set({ draftClaims: claims, draftReading: reading })
       .where(and(eq(articles.id, id), eq(articles.draftHash, hash)))
       .returning({ id: articles.id });
     return rows.length > 0;
@@ -128,7 +132,7 @@ export class DrizzleArticles implements Articles {
       if (verdict.kind === 'no') return verdict;
       if (verdict.kind === 'same') return { kind: 'same', update: was! };
       const [r] = await tx.update(articles).set(set(was!)).where(eq(articles.id, id)).returning();
-      await this.note(tx, id, what, actorId, { ...detail, hash: r!.draftHash ?? r!.liveHash }, now);
+      await this.note(tx, id, what, actorId, { ...detail, hash: what === 'sentBack' ? r!.draftHash : r!.liveHash }, now);
       return { kind: 'done', update: toUpdate(r!) };
     });
   }

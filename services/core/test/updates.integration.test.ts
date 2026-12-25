@@ -77,6 +77,7 @@ afterAll(async () => {
 beforeEach(() => {
   asked.length = 0;
   for (const k of Object.keys(replies)) delete replies[k];
+  replies['updates.check'] = () => ({ doubts: [] });
 });
 
 describe('an update from draft to reader', () => {
@@ -124,6 +125,9 @@ describe('an update from draft to reader', () => {
     expect((await publish(await draft(updateDoc(slug('fluids'))))).status).toBe(200);
     expect(await feedSlugs()).toEqual([slug('fluids')]);
     expect((await sql`select what from updates.events where article_id = ${d.id} order by at`).map((e) => e.what)).toEqual(['drafted', 'published', 'drafted', 'published', 'withdrawn', 'drafted', 'published']);
+    // The withdrawal names the version it took away.
+    const [gone] = await sql`select detail from updates.events where article_id = ${d.id} and what = 'withdrawn'`;
+    expect(gone!.detail).toMatchObject({ reason: 'The source was withdrawn', hash: expect.stringMatching(/^[0-9a-f]{64}$/) });
   });
 });
 
@@ -146,6 +150,21 @@ describe('what cannot be signed off', () => {
     expect(now.review.claims[1]).toMatchObject({ id: 'c2', state: 'look', why: 'Only newborns are left out' });
     expect((await publish(d)).status).toBe(400);
     expect((await call('DELETE', `${A}/${d.id}/draft`, undefined, admin)).status).toBe(200);
+  });
+
+  it('a draft whose second reading is still out; one that never got it goes out only when the doctor says they read it all', async () => {
+    const sent = (await call('POST', A, updateDoc(slug('reading')), admin)).json;
+    expect(sent.review.secondReading).toBe('running');
+    await app.get(UpdatesReviewService).idle();
+    await sql`update updates.articles set draft_reading = 'running' where id = ${sent.id}`;
+    expect((await publish(sent)).json.error).toMatchObject({ code: 'CONFLICT', message: expect.stringContaining('under way') });
+    delete replies['updates.check'];
+    const d = await draft(updateDoc(slug('reading')));
+    const now = (await call('GET', `${A}/${d.id}`, undefined, admin)).json;
+    expect(now).toMatchObject({ draft: { look: 1, secondReading: 'missing' }, review: { claims: [{ id: 'second-reading', state: 'look' }, { id: 'c1' }, { id: 'c2' }] } });
+    expect((await publish(d)).status).toBe(400);
+    expect((await publish(d, ['second-reading'])).status).toBe(200);
+    expect((await call('POST', `${A}/${d.id}/withdraw`, { reason: 'Only a test' }, admin)).status).toBe(200);
   });
 
   it('a specialty or a picture we do not have, or a malformed drawing', async () => {
@@ -183,6 +202,10 @@ describe('asking about an update', () => {
     const ask = (body: object) => call('POST', `${at}/ask`, body);
     expect((await ask({ id, question: 'How much fluid at a time?' })).json).toEqual({ state: 'answer', lead: 'About 250 mL.', points: ['Give 250 mL at a time.'], left: UPDATE_ASKS_PER_DAY - 1 });
     expect((await ask({ id, question: 'How much fluid at a time?' })).json.left).toBe(UPDATE_ASKS_PER_DAY - 1);
+    // The same id long after, or from someone else, is not a free ask.
+    await sql`update updates.asks set at = now() - interval '5 minutes' where id = ${id}`;
+    expect((await ask({ id, question: 'And how much in all?' })).status).toBe(409);
+    expect((await call('POST', `${at}/ask`, { id, question: 'How much fluid?' }, ravi)).status).toBe(409);
     delete replies['ask.rx'];
     expect((await ask({ id: randomUUID(), question: 'How much fluid at a time?' })).json.error?.code).toBe('DEPENDENCY_UNAVAILABLE');
     replies['ask.rx'] = () => ({ ...good, answerable: false, lead: '', points: [], missing: 'The update does not cover dengue.' });
@@ -269,10 +292,57 @@ describe('the content engine', () => {
     tomorrow.setUTCHours(6, 0, 0, 0);
     await Promise.all([engine.tick(tomorrow), engine.tick(tomorrow)]);
     expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
-    expect((await call('GET', A, undefined, admin)).json.engine.days[0]).toMatchObject({ state: 'failed' });
+    expect((await call('GET', A, undefined, admin)).json.engine.days[0]).toMatchObject({ state: 'failed', note: 'Rx’s model did not answer, so nothing was chosen.' });
     const early = new Date(tomorrow.getTime() + 86_400_000);
     early.setUTCHours(20, 0, 0, 0); // half past one at night in India, the day after
     await engine.tick(early);
     expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
+  });
+
+  it('one that failed is offered again, a few times at most; and a run whose day was taken over stops and writes nothing', async () => {
+    await sql`delete from updates.finds`;
+    await sql`delete from updates.engine_days`;
+    news = [found(4, 'A guideline that will not be written')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    for (let i = 0; i < 4; i++) await start();
+    expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(3);
+    expect((await sql`select state, tries from updates.finds`)[0]).toMatchObject({ state: 'failed', tries: 3 });
+
+    news = [found(5, 'A guideline found by two servers')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    replies['updates.write'] = () => written('Give fluid slowly, says another run');
+    const taken = randomUUID();
+    const feeds = app.get<{ latest: () => Promise<{ items: FoundItem[]; silent: string[] }> }>(NEWS_FEEDS);
+    const was = feeds.latest;
+    feeds.latest = async () => (await sql`update updates.engine_days set run_id = ${taken}`, { items: news, silent: [] });
+    try {
+      asked.length = 0;
+      await start();
+    } finally {
+      feeds.latest = was;
+    }
+    expect(asked).toEqual([]);
+    expect((await sql`select state from updates.engine_days where run_id = ${taken}`)[0]).toMatchObject({ state: 'running' });
+  });
+
+  it('never writes over what a doctor did while it was writing', async () => {
+    await sql`delete from updates.finds`;
+    await sql`delete from updates.engine_days`;
+    news = [found(6, 'A guideline a doctor wrote up first')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    replies['updates.write'] = () => written('Give fluid slowly, twice written');
+    const mine = 'give-fluid-slowly-twice-written-2026-12-20';
+    replies['updates.draw'] = () => undefined;
+    let theirs: Json | null = null;
+    const originals = app.get<{ read: (u: string) => Promise<string | null> }>(ORIGINALS);
+    const read = originals.read;
+    originals.read = async (u) => {
+      originals.read = read;
+      theirs = (await call('POST', A, updateDoc(mine), admin)).json;
+      return read(u);
+    };
+    await start();
+    expect((await call('GET', `${A}/${theirs!.id}`, undefined, admin)).json).toMatchObject({ origin: 'hand', title: updateDoc(mine).title });
+    expect((await sql`select state from updates.finds`)[0]).toMatchObject({ state: 'written' });
   });
 });

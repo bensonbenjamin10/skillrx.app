@@ -6,8 +6,11 @@ import { useTabLoad } from '../../states/useTabLoad';
 import type { WordsAsk } from './WordsSheet';
 import { readyToPublish, whyNot } from './words';
 
-/** One update in the admin's hands: its draft, what they ticked, and publish, send back or withdraw. */
-export function useReview(id: string) {
+/** How often the page looks again while the second reading of a draft is out. */
+const LOOK_AGAIN_MS = 10_000;
+
+/** One update in the admin's hands: its draft, what they ticked, and publish, send back, discard or withdraw. `onGone`: the draft was discarded, so there is nothing here to check. */
+export function useReview(id: string, onGone: () => void) {
   const { client } = useSession();
   const { load, retry, reload } = useTabLoad(`update-review:${id}`, (c) => c.updatesAdmin.detail({ id }));
   const detail: AdminUpdateDetail | null = load.state === 'ready' ? load.data : null;
@@ -18,6 +21,12 @@ export function useReview(id: string) {
   const hash = detail?.review?.hash ?? null;
   // Ticks are for the words that were on screen: a changed draft starts again.
   useEffect(() => setRead(new Set()), [hash]);
+  const running = detail?.review?.secondReading === 'running';
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(reload, LOOK_AGAIN_MS);
+    return () => clearInterval(t);
+  }, [running, reload]);
   const onRead = useCallback((claim: string) => setRead((s) => (s.has(claim) ? new Set([...s].filter((x) => x !== claim)) : new Set([...s, claim]))), []);
 
   const settle = (words: string) => {
@@ -67,7 +76,25 @@ export function useReview(id: string) {
       max: 500,
       send: sending((reason) => client.updatesAdmin.withdraw({ id }, { reason }), 'Withdrawn. Doctors no longer see it.'),
     });
+  const discard = () =>
+    setAsk({
+      title: 'Discard this draft',
+      body: detail?.live && !detail.withdrawn ? 'The draft is thrown away. The version doctors read now stays as it is.' : 'The draft is thrown away, and is not written again.',
+      label: '',
+      action: 'Discard',
+      max: null,
+      send: async () => {
+        try {
+          await client.updatesAdmin.discard({ id });
+          forgetLoads();
+          onGone();
+          return null;
+        } catch (e) {
+          return whyNot(e);
+        }
+      },
+    });
   const sentBackFor = detail?.draft?.sentBackFor ?? null;
-  const ready = !!detail?.review && !sentBackFor && readyToPublish(detail.review.claims, read);
-  return { load, retry, detail, read, onRead, ready, busy, publish, sendBack, withdraw, sentBackFor, ask, closeAsk: () => setAsk(null), toast, clearToast: () => setToast(null) };
+  const ready = !!detail?.review && !sentBackFor && readyToPublish(detail.review.claims, read, detail.review.secondReading);
+  return { load, retry, detail, read, onRead, ready, busy, publish, sendBack, withdraw, discard, sentBackFor, ask, closeAsk: () => setAsk(null), toast, clearToast: () => setToast(null) };
 }

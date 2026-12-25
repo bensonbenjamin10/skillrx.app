@@ -14,7 +14,9 @@ import { headingOf } from './words';
 export function UpdatesScreen({ slug, picked }: { slug: string | null; picked?: string | null }) {
   const { split } = useUpdatesLayout();
   if (split) return <Both slug={slug ?? picked ?? null} at={slug ? 'slug' : 'u'} />;
-  return slug ? <UpdatePage slug={slug} /> : <All />;
+  if (slug) return <UpdatePage slug={slug} />;
+  // A wide window turned upright keeps the update that was open; back is the list it was opened from.
+  return picked ? <UpdatePage slug={picked} onBack={() => router.setParams({ u: undefined })} /> : <All />;
 }
 
 function All() {

@@ -70,6 +70,9 @@ export type UpdateClaim = z.infer<typeof UpdateClaim>;
 export const UpdateNoteLink = z.object({ slug: Slug, line: words(3, 120) }).strict();
 export type UpdateNoteLink = z.infer<typeof UpdateNoteLink>;
 
+/** The ids the check gives what it adds beside the claims, so a tick on one is never taken for a tick on another. */
+const CHECK_ID = /^(number-|line-|second-reading$)/;
+
 export const UpdateDocument = z
   .object({
     schemaVersion: z.literal(1),
@@ -95,6 +98,9 @@ export const UpdateDocument = z
     };
     once(d.blocks.map((b) => b.id), 'blocks');
     once(d.claims.map((c) => c.id), 'claims');
+    d.claims.forEach((c, i) => {
+      if (CHECK_ID.test(c.id)) ctx.addIssue({ code: 'custom', path: ['claims', i, 'id'], message: 'the check keeps this id for its own lines' });
+    });
     once(d.specialties, 'specialties');
     once(d.notes.map((n) => n.slug), 'notes');
     d.blocks.forEach((b, i) => {
@@ -124,8 +130,24 @@ export function blockWords(b: UpdateBlock): string[] {
   }
 }
 
-/** Everything the update says, in reading order: its title and head, then each part. */
-export const updateWords = (d: Pick<UpdateDocument, 'title' | 'summary' | 'change' | 'hero' | 'blocks'>): string[] => [d.title, d.summary, d.change, ...sceneWords(d.hero), ...d.blocks.flatMap(blockWords)];
+/** What a drawing says to a doctor who cannot see it. */
+const altOf = (b: UpdateBlock): string[] => (b.type === 'drawing' || b.type === 'animation' || b.type === 'film' ? [b.scene.alt] : []);
+
+/**
+ * Everything the update says, in reading order, with where it stands ("title", "table"): its head, each part, the words
+ * a screen reader says for each drawing, and the line on each note. Nothing a doctor may read or hear is left out, so
+ * the check of an update reads this. A table's row is one line, read with its columns.
+ */
+export const updateLines = (d: Pick<UpdateDocument, 'title' | 'summary' | 'change' | 'hero' | 'blocks'> & { notes: ReadonlyArray<{ line: string }> }): Array<{ where: string; words: string }> => [
+  { where: 'title', words: d.title },
+  { where: 'summary', words: d.summary },
+  { where: 'what changes', words: d.change },
+  ...[d.hero.alt, ...sceneWords(d.hero)].map((words) => ({ where: 'top drawing', words })),
+  ...d.blocks.flatMap((b) =>
+    (b.type === 'table' ? b.rows.map((r) => `${r.label}. ${b.columns[0]}: ${r.cells[0]}. ${b.columns[1]}: ${r.cells[1]}.`) : [...altOf(b), ...blockWords(b)]).map((words) => ({ where: b.type, words })),
+  ),
+  ...d.notes.map((n) => ({ where: 'note', words: n.line })),
+];
 
 /** Seconds a film runs. */
 export const filmSeconds = (steps: readonly unknown[]): number => steps.length * FILM_STEP_SECONDS;

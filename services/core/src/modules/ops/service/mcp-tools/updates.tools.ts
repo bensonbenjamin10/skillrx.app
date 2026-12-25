@@ -1,5 +1,5 @@
-import type { AdminUpdateDetail, AdminUpdateList, AdminUpdateQuestions, ClaimCheck, Me } from '@skillrx/contracts';
-import { blockWords, UpdateDocument } from '@skillrx/contracts';
+import type { AdminUpdateDetail, AdminUpdateList, AdminUpdateQuestions, ClaimCheck, Me, SecondReading } from '@skillrx/contracts';
+import { UpdateDocument, updateLines } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -14,7 +14,11 @@ const Id = z.uuid().describe('The update’s id, from list_updates.');
 const Hash = z.string().regex(/^[0-9a-f]{64}$/).describe('The hash of the draft you read, from get_update.');
 const one = (api: ApiCaller, id: string) => callJson<AdminUpdateDetail>(api, { method: 'GET', path: `${A}/${seg(id)}` });
 const STATE: Record<ClaimCheck['state'], string> = { supported: 'In the original', look: 'Read the original', unsourced: 'No original' };
+const READING: Record<SecondReading, string> = { running: 'Under way: wait a minute and open it again before signing off', done: 'Done', missing: 'Could not be made: read every line beside the original' };
 const after = (id: string) => ({ tool: 'get_update', args: { id } });
+
+/** The whole update as doctors would read and hear it, line by line, so that what is signed off here was on the card. */
+const wordsOf = (r: NonNullable<AdminUpdateDetail['review']>) => [...updateLines(r.article), ...r.unseen.filter((x) => x.where.startsWith('Under the note'))];
 
 /** The draft the admin read, or a refusal in words. */
 async function reviewed(api: ApiCaller, id: string, hash: string): Promise<AdminUpdateDetail & { review: NonNullable<AdminUpdateDetail['review']> }> {
@@ -58,7 +62,7 @@ const list = readTool({
 const get = readTool({
   name: 'get_update',
   title: 'Show one daily update',
-  description: 'One daily update: the draft that waits, in full words, its claims each with the words quoted from the original and what the check says, and the hash a sign-off needs.',
+  description: 'One daily update: the draft that waits, every line of it as doctors would read it, its claims each with the words quoted from the original and what the check says, whether its second reading was made, and the hash a sign-off needs.',
   capability: 'content.read',
   tier: 'read',
   input: z.object({ id: Id }),
@@ -67,20 +71,20 @@ const get = readTool({
     const r = u.review;
     const need = r?.claims.filter((c) => c.state !== 'supported').length ?? 0;
     return {
-      summary: r ? `“${u.title}”: a draft waits, ${need ? `${need} claims need the original text` : 'every claim is in the original'}.` : `“${u.title}”: no draft waits.`,
+      summary: r ? `“${u.title}”: a draft waits, ${need ? `${need} claims need the original text` : 'every claim is in the original'}${r.secondReading === 'done' ? '' : `; second reading: ${READING[r.secondReading].toLowerCase()}`}.` : `“${u.title}”: no draft waits.`,
       view: {
         kind: 'card',
         title: u.title,
         subtitle: `${u.sourceName}, ${u.publishedOn}`,
-        tone: need ? 'warn' : 'neutral',
+        tone: need || (r && r.secondReading !== 'done') ? 'warn' : 'neutral',
         facts: [
-          ...(r ? [{ label: 'What changes', value: r.article.change }, { label: 'Hash', value: shortHash(r.hash) }] : []),
+          ...(r ? [{ label: 'Second reading', value: READING[r.secondReading] }, { label: 'Hash', value: shortHash(r.hash) }] : []),
           ...(u.live ? [{ label: 'Live', value: `v${u.live.version}, checked by ${u.live.checkedBy}, ${when(u.live.checkedAt)}` }] : []),
           ...(u.withdrawn ? [{ label: 'Withdrawn', value: u.withdrawn.reason }] : []),
         ],
-        ...(r ? { table: { columns: ['Claim', 'Check', 'Words of the original'], rows: r.claims.map((c) => [c.text, `${STATE[c.state]}${c.state === 'supported' ? '' : `: ${c.why}`}`, c.quote ?? '—']) } } : {}),
+        ...(r ? { table: { columns: ['Part', 'Words', 'Check', 'Words of the original'], rows: [...r.claims.map((c) => ['Claim', c.text, `${STATE[c.state]}${c.state === 'supported' ? '' : `: ${c.why}`}`, c.quote ?? '—']), ...wordsOf(r).map((l) => [`Update, ${l.where}`, l.words, '—', '—'])] } } : {}),
       },
-      data: r ? { ...u, review: { hash: r.hash, claims: r.claims, title: r.article.title, summary: r.article.summary, change: r.article.change, source: r.article.source, words: r.article.blocks.map((b) => ({ type: b.type, words: blockWords(b) })) } } : u,
+      data: r ? { ...u, review: { hash: r.hash, secondReading: r.secondReading, claims: r.claims, source: r.article.source, words: wordsOf(r) } } : u,
     };
   },
 });
@@ -124,13 +128,14 @@ const importDraft = writeTool({
 const publish = writeTool({
   name: 'publish_update',
   title: 'Sign off and publish a daily update',
-  description: 'The reviewing doctor’s sign-off on a daily update: doctors of its specialty see it at once, with the connected admin named as the checker. Pass the hash from get_update, and in `seen` the ids of the claims marked "Read the original" that the admin says they read in the original themselves. Never fill `seen` on your own.',
+  description: 'The reviewing doctor’s sign-off on a daily update: doctors of its specialty see it at once, with the connected admin named as the checker. Pass the hash from get_update, and in `seen` the ids of the claims marked "Read the original" that the admin says they read in the original themselves. Show the admin get_update first, every line of it, or have them open it in the SkillRx app (Me, Updates to check). Never fill `seen` on your own.',
   capability: 'content.write',
   tier: 'live',
   input: z.object({ id: Id, hash: Hash, seen: z.array(z.string()).max(80).default([]) }),
   async prepare({ api }, input): Promise<PreparedChange> {
     const [u, me] = await Promise.all([reviewed(api, input.id, input.hash), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The update names who checked it, and your account has no name yet. Set your name in the SkillRx app first.');
+    if (u.review.secondReading === 'running') throw new ToolRefusal('MCP_STILL_CHECKING', 'The second reading of this draft is under way. Wait a minute, then read it again with get_update.');
     const bare = u.review.claims.filter((c) => c.state === 'unsourced');
     if (bare.length) throw new ToolRefusal('MCP_NO_ORIGINAL', `Nothing goes out without an original. Still without one: ${bare.map((c) => c.text).join('; ')}.`);
     const left = u.review.claims.filter((c) => c.state === 'look' && !input.seen.includes(c.id));
@@ -140,12 +145,13 @@ const publish = writeTool({
       facts: [
         { label: 'Doctors will read', value: `Checked by ${me.publicName}` },
         { label: 'For', value: u.specialties.join(', ') },
+        { label: 'Second reading', value: READING[u.review.secondReading] },
         { label: 'Version', value: `v${(u.live?.version ?? 0) + 1}`, before: u.live ? `v${u.live.version}` : undefined },
         { label: 'Hash', value: u.review.hash },
         ...(input.seen.length ? [{ label: 'You read in the original', value: u.review.claims.filter((c) => input.seen.includes(c.id)).map((c) => c.text).join('; ') }] : []),
       ],
       impact: 'Doctors of this specialty see it on Today at once.',
-      warnings: [],
+      warnings: ['Sign off only if you read every line of it, here or in the app: its drawings and films can only be seen in the app.'],
       undo: 'Withdraw it (withdraw_update), or sign off a corrected draft.',
       steps: [{ method: 'POST', path: `${A}/${seg(u.id)}/publish`, body: { hash: input.hash, seen: input.seen }, label: 'Publish the update' }],
       after: after(u.id),

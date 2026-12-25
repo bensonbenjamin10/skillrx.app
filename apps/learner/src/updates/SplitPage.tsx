@@ -1,5 +1,5 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { BackButton, SideBySide, Skeleton, StatePanel, Toast, useUpdatesLayout } from '@skillrx/ui';
+import { BackButton, SideBySide, Skeleton, StatePanel, StatusStrip, Toast, useUpdatesLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ArticleView } from './article/ArticleView';
@@ -26,6 +26,7 @@ export function SplitPage({ feed, slug, onPick }: { feed: Feed; slug: string | n
         </Text>
       </View>
       {load.state === 'failed' ? <StateOf failure={load.failure} onRetry={feed.retry} thing="updates" /> : null}
+      {feed.stale ? <StatusStrip text="Can’t reach SkillRx. Showing the last list." action={{ label: 'Try again', onPress: feed.reload }} /> : null}
       {load.state === 'loading' ? <Skeleton label="Loading updates" gap={space.lg} bones={[{ h: 44, r: 22 }, { h: 96, r: 14 }, { h: 96, r: 14 }, { h: 96, r: 14 }]} /> : null}
       {data?.updates.length ? (
         <View style={styles.chips}>
@@ -40,7 +41,7 @@ export function SplitPage({ feed, slug, onPick }: { feed: Feed; slug: string | n
   );
   const empty = !slug && data && !data.updates.length;
   return slug ? (
-    <Open slug={slug} side={list} heading={heading} onPick={onPick} />
+    <Open slug={slug} side={list} heading={heading} onPick={onPick} onList={feed.reload} />
   ) : (
     <SideBySide side={list} sideWidth={l.listWidth} sideAt="left" sideLabel={heading} column={{ width: l.article.width, top: l.article.top, foot: l.article.foot, gap: 18 }}>
       {empty ? <StatePanel announce="status" title={`Nothing new in ${data.subject || 'your subject'} yet`} body="When a guideline, a trial or an approval changes your subject, it appears here once a doctor has checked it." fill /> : null}
@@ -48,9 +49,9 @@ export function SplitPage({ feed, slug, onPick }: { feed: Feed; slug: string | n
   );
 }
 
-function Open({ slug, side, heading, onPick }: { slug: string; side: ReactNode; heading: string; onPick: (slug: string) => void }) {
+function Open({ slug, side, heading, onPick, onList }: { slug: string; side: ReactNode; heading: string; onPick: (slug: string) => void; onList: () => void }) {
   const l = useUpdatesLayout();
-  const update = useOpenUpdate(slug);
+  const update = useOpenUpdate(slug, onList);
   return (
     <SideBySide
       side={side}

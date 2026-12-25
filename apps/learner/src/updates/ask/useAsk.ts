@@ -1,5 +1,5 @@
 import type { AskUpdateResponse } from '@skillrx/contracts';
-import { useCallback, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSession } from '../../session/context';
 import { newId } from '../newId';
 import { askFailed } from './failed';
@@ -40,13 +40,11 @@ export function useAsk(slug: string, onSent: () => void) {
   const send = () =>
     run('doctor', async () => {
       await client.updates.question({ slug }, { id: idOf('doctor'), words: question });
+      // The next question starts from an empty page.
+      setWords('');
+      setAnswer(null);
+      ids.current = {};
       onSent();
     });
-  const reset = useCallback(() => {
-    setWords('');
-    setAnswer(null);
-    setProblem(null);
-    ids.current = {};
-  }, []);
-  return { words, setWords, question, busy, answer, problem, ask, send, reset };
+  return { words, setWords, question, busy, answer, problem, ask, send };
 }

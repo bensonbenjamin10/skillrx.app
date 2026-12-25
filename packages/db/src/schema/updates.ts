@@ -9,7 +9,7 @@ export const updates = pgSchema('updates');
  * exactly what was signed off, which is all a learner is ever served. A correction is a new draft on the same row: the
  * live one stays until the new one is signed off, then `live_version` goes up. `published_at` is the first sign-off and
  * places it in the feed; `checked_at` the latest. Withdrawn: nobody is served it until it is signed off again.
- * `specialties`, `kind` and `india` are the live document's, for the feed's query. `reviewer_id` is an admin's own act
+ * `specialties` are the live document's, for the feed's query. `reviewer_id` is an admin's own act
  * and stays when an account goes (as content's sign-offs do).
  */
 export const articles = updates.table(
@@ -25,6 +25,8 @@ export const articles = updates.table(
     draftHash: text('draft_hash'),
     /** ClaimCheck[] of the draft. */
     draftClaims: jsonb('draft_claims'),
+    /** The second reading of the draft: 'running', 'done' or 'missing' (it could not be made). */
+    draftReading: text('draft_reading'),
     draftAt: timestamp('draft_at', { withTimezone: true }),
     sentBackFor: text('sent_back_for'),
     live: jsonb('live'),
@@ -43,7 +45,8 @@ export const articles = updates.table(
     uniqueIndex('articles_slug_uq').on(t.slug),
     index('articles_published_idx').on(t.publishedAt),
     check('articles_origin_ck', sql`${t.origin} in ('engine', 'hand')`),
-    check('articles_draft_ck', sql`(${t.draft} is null) = (${t.draftHash} is null) and (${t.draft} is null) = (${t.draftClaims} is null)`),
+    check('articles_draft_ck', sql`(${t.draft} is null) = (${t.draftHash} is null) and (${t.draft} is null) = (${t.draftClaims} is null) and (${t.draft} is null) = (${t.draftReading} is null)`),
+    check('articles_reading_ck', sql`${t.draftReading} is null or ${t.draftReading} in ('running', 'done', 'missing')`),
     check('articles_live_ck', sql`${t.live} is null or (${t.liveHash} is not null and ${t.liveVersion} > 0 and ${t.publishedAt} is not null and ${t.checkedAt} is not null and ${t.checkedBy} is not null)`),
   ],
 );
@@ -81,6 +84,7 @@ export const finds = updates.table(
     /** 'new', 'chosen', 'skipped', 'written' or 'failed'. */
     state: text('state').notNull().default('new'),
     why: text('why'),
+    /** Times it was chosen: one that failed is offered again, up to a few times. */
     tries: integer('tries').notNull().default(0),
     text: text('text'),
     foundAt: timestamp('found_at', { withTimezone: true }).notNull().defaultNow(),
@@ -99,6 +103,9 @@ export const engineDays = updates.table(
     specialtyId: text('specialty_id').notNull(),
     day: date('day', { mode: 'string' }).notNull(),
     state: text('state').notNull().default('running'),
+    /** The run that holds the day: only it may end it. */
+    runId: uuid('run_id').notNull(),
+    /** When it was claimed, or last said it is still at work. */
     claimedAt: timestamp('claimed_at', { withTimezone: true }).notNull(),
     found: integer('found').notNull().default(0),
     written: integer('written').notNull().default(0),

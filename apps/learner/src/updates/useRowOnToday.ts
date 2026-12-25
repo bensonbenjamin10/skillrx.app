@@ -26,5 +26,5 @@ export function useRowOnToday(planReady: boolean): { waiting: boolean; feed: Upd
   // Leaving Today lets a row that came late take its place while nobody looks.
   useFocusEffect(useCallback(() => () => setPlace((p) => (p === 'out' ? 'in' : p)), []));
   const feed = place === 'in' && load.state === 'ready' && load.data.updates.length > 0 ? load.data : null;
-  return { waiting: place === 'open' && !settled, feed, reload };
+  return { waiting: place === 'open', feed, reload };
 }

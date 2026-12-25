@@ -1,4 +1,4 @@
-import type { ClaimCheck, UpdateDocument } from '@skillrx/contracts';
+import type { ClaimCheck, SecondReading, UpdateDocument } from '@skillrx/contracts';
 import type { ReadableUpdate, StoredUpdate } from '../domain/model';
 import type { Verdict } from '../domain/lifecycle';
 
@@ -6,6 +6,7 @@ export interface NewDraft {
   document: UpdateDocument;
   hash: string;
   claims: ClaimCheck[];
+  reading: SecondReading;
   origin: 'engine' | 'hand';
   findId: string | null;
   /** The admin; null: the engine. */
@@ -27,10 +28,13 @@ export interface Articles {
   bySlug(slug: string): Promise<StoredUpdate | null>;
   /** Newest change first. */
   list(max: number): Promise<StoredUpdate[]>;
-  /** New by slug, or in place of the draft that waits (sent back or not). */
-  saveDraft(d: NewDraft, now: Date): Promise<StoredUpdate>;
-  /** The second reader's answer, only while the same draft waits. */
-  recheck(id: string, hash: string, claims: ClaimCheck[]): Promise<boolean>;
+  /**
+   * New by slug, or in place of the draft that waits (sent back or not). With `over`, only when the row is still as the
+   * writer left it: `null`, no update by this name yet; else this draft, sent back for this. Null: it is not, and nothing changed.
+   */
+  saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string } | null): Promise<StoredUpdate | null>;
+  /** How the second reading ended, and the checks after it, only while the same draft waits. */
+  recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean>;
   discard(id: string, actorId: string, now: Date): Promise<boolean>;
   /** Each decides on the row as it stands, under its lock. */
   publish(id: string, decide: (u: StoredUpdate | null) => Verdict, by: SignOff, now: Date): Promise<Outcome>;

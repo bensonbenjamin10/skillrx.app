@@ -1,5 +1,5 @@
 import { readerTheme } from '@skillrx/tokens';
-import { Skeleton, type UpdatesLayout } from '@skillrx/ui';
+import { Skeleton, StatusStrip, type UpdatesLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { AskSheet } from '../ask/AskSheet';
@@ -31,6 +31,7 @@ export function ArticleView({ slug, update, layout, onNext, onAll }: { slug: str
   const next = article.next;
   return (
     <>
+      {update.stale ? <StatusStrip text="Can’t reach SkillRx. This may not be the latest version." action={{ label: 'Try again', onPress: update.reload }} /> : null}
       <ArticleBody article={article} layout={layout} next={next ? <Box title="Next update"><GoRow title={next.title} line={cardMeta({ source: { name: next.sourceName, publishedOn: next.publishedOn }, minutes: next.minutes })} onPress={() => onNext(next.slug)} /></Box> : null}>
         {article.notes.length ? (
           <Box title="In your notes">

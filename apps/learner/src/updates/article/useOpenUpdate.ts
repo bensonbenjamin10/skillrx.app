@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../../session/context';
 import { useTabLoad } from '../../states/useTabLoad';
 import { articleKey } from '../keys';
 
-/** An open update: its words, the doctor's bookmark on it, and taking back their own question. */
-export function useOpenUpdate(slug: string) {
+/**
+ * An open update: its words, the doctor's bookmark on it, and taking back their own question. `onList`: the list beside
+ * it (a wide window) is out of date, because this one was saved, or is no longer there.
+ */
+export function useOpenUpdate(slug: string, onList?: () => void) {
   const { client } = useSession();
   const { load, retry, reload, stale } = useTabLoad(articleKey(slug), (c) => c.updates.open({ slug }));
   const article = load.state === 'ready' ? load.data : null;
@@ -12,6 +15,12 @@ export function useOpenUpdate(slug: string) {
   const [chosen, setChosen] = useState<{ slug: string; saved: boolean } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => setChosen(null), [article]);
+  const list = useRef(onList);
+  list.current = onList;
+  const gone = load.state === 'failed' && load.failure.kind === 'notFound';
+  useEffect(() => {
+    if (gone) list.current?.();
+  }, [gone, slug]);
   const saved = chosen?.slug === slug ? chosen.saved : (article?.saved ?? false);
   const save = () => {
     const next = !saved;
@@ -21,6 +30,7 @@ export function useOpenUpdate(slug: string) {
       .then(() => {
         setToast(next ? 'Saved. Find it under Saved in See all.' : 'Removed from Saved.');
         reload();
+        list.current?.();
       })
       .catch(() => {
         setChosen({ slug, saved: !next });

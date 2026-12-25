@@ -1,4 +1,4 @@
-import type { ClaimCheck, UpdateDocument } from '@skillrx/contracts';
+import type { ClaimCheck, SecondReading, UpdateDocument } from '@skillrx/contracts';
 
 /** An update as stored: the draft that waits for a sign-off, and what was signed off last. */
 export interface StoredUpdate {
@@ -6,7 +6,7 @@ export interface StoredUpdate {
   slug: string;
   origin: 'engine' | 'hand';
   findId: string | null;
-  draft: { document: UpdateDocument; hash: string; claims: ClaimCheck[]; at: Date; sentBackFor: string | null } | null;
+  draft: { document: UpdateDocument; hash: string; claims: ClaimCheck[]; reading: SecondReading; at: Date; sentBackFor: string | null } | null;
   live: LiveVersion | null;
   withdrawn: { reason: string; at: Date } | null;
 }

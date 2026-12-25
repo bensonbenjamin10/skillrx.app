@@ -24,6 +24,13 @@ export const ClaimCheck = z.object({
 });
 export type ClaimCheck = z.infer<typeof ClaimCheck>;
 
+/**
+ * The second reading of a draft, by a model that did not write it: under way, done, or `missing` when it could not be
+ * made. Nothing is signed off while it runs; when it is missing, the claims say so and the doctor reads every line.
+ */
+export const SecondReading = z.enum(['running', 'done', 'missing']);
+export type SecondReading = z.infer<typeof SecondReading>;
+
 export const DraftState = z.enum(['ready', 'sentBack']);
 export const AdminUpdateSummary = z.object({
   id: z.uuid(),
@@ -34,7 +41,7 @@ export const AdminUpdateSummary = z.object({
   publishedOn: z.iso.date(),
   /** `engine`: written by the content engine. `hand`: sent in by a person. */
   origin: z.enum(['engine', 'hand']),
-  draft: z.object({ state: DraftState, sentBackFor: z.string().nullable(), look: z.number().int(), unsourced: z.number().int(), updatedAt: z.iso.datetime() }).nullable(),
+  draft: z.object({ state: DraftState, sentBackFor: z.string().nullable(), look: z.number().int(), unsourced: z.number().int(), secondReading: SecondReading, updatedAt: z.iso.datetime() }).nullable(),
   live: z.object({ version: z.number().int(), checkedBy: z.string(), checkedAt: z.iso.datetime() }).nullable(),
   withdrawn: z.object({ reason: z.string(), at: z.iso.datetime() }).nullable(),
 });
@@ -60,13 +67,22 @@ export type AdminUpdateList = z.infer<typeof AdminUpdateList>;
 
 export const AdminUpdateDetail = AdminUpdateSummary.extend({
   /** The draft exactly as doctors would see it, with what the sign-off needs. Null: nothing waits. */
-  review: z.object({ hash: z.string(), article: UpdateArticle, claims: z.array(ClaimCheck) }).nullable(),
+  review: z
+    .object({
+      hash: z.string(),
+      article: UpdateArticle,
+      claims: z.array(ClaimCheck),
+      secondReading: SecondReading,
+      /** Words of the update the page itself does not show: what a screen reader says, and lines on notes not live yet. */
+      unseen: z.array(z.object({ where: z.string(), words: z.string() })),
+    })
+    .nullable(),
 });
 export type AdminUpdateDetail = z.infer<typeof AdminUpdateDetail>;
 
 export const AdminUpdateParams = z.object({ id: z.uuid() }).strict();
 export const PublishUpdateBody = z
-  .object({ hash: z.string().regex(/^[0-9a-f]{64}$/), /** The `look` claims the signing doctor read in the original themselves. */ seen: z.array(ContentId).max(80) })
+  .object({ hash: z.string().regex(/^[0-9a-f]{64}$/), /** The `look` claims the signing doctor read in the original themselves. */ seen: z.array(ContentId).max(500) })
   .strict();
 export type PublishUpdateBody = z.infer<typeof PublishUpdateBody>;
 const Reason = z.string().trim().min(5).max(500);

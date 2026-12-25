@@ -7,6 +7,9 @@ import { LOCKS } from '../../../platform/locks';
 import type { StoredQuestion } from '../domain/model';
 import type { AskReserved, QuestionKept, UpdateDoctors } from './doctors';
 
+/** How long an ask may be sent again under its id without counting twice. */
+const AGAIN_MS = 2 * 60_000;
+
 type Row = typeof questions.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 const toQuestion = (r: Row): StoredQuestion => ({
@@ -46,17 +49,17 @@ export class DrizzleUpdateDoctors implements UpdateDoctors {
   reserveAsk(a: { id: string; doctorId: string; articleId: string; day: string }, max: number, now: Date): Promise<AskReserved> {
     return this.handle.db.transaction(async (tx): Promise<AskReserved> => {
       await lockDoctor(tx, a.doctorId);
-      const [same] = await tx.select({ id: asks.id }).from(asks).where(and(eq(asks.id, a.id), eq(asks.doctorId, a.doctorId))).limit(1);
-      if (same) return 'again';
+      const [same] = await tx.select({ articleId: asks.articleId, at: asks.at }).from(asks).where(and(eq(asks.id, a.id), eq(asks.doctorId, a.doctorId))).limit(1);
+      if (same) return same.articleId === a.articleId && now.getTime() - same.at.getTime() < AGAIN_MS ? 'again' : 'used';
       const [n] = await tx.select({ n: count() }).from(asks).where(and(eq(asks.doctorId, a.doctorId), eq(asks.day, a.day)));
       if (Number(n?.n ?? 0) >= max) return 'limited';
-      await tx.insert(asks).values({ ...a, at: now }).onConflictDoNothing();
-      return 'counted';
+      const kept = await tx.insert(asks).values({ ...a, at: now }).onConflictDoNothing().returning({ id: asks.id });
+      return kept.length ? 'counted' : 'used';
     });
   }
 
-  async releaseAsk(id: string): Promise<void> {
-    await this.handle.db.delete(asks).where(eq(asks.id, id));
+  async releaseAsk(doctorId: string, id: string): Promise<void> {
+    await this.handle.db.delete(asks).where(and(eq(asks.id, id), eq(asks.doctorId, doctorId)));
   }
 
   async questions(articleId: string, doctorId: string, max: number): Promise<StoredQuestion[]> {

@@ -1,4 +1,5 @@
 import type { StoredUpdate } from './model';
+import { standingOf } from './reading';
 
 export type Refusal = { code: 'NOT_FOUND' | 'CONFLICT' | 'VALIDATION_FAILED'; message: string };
 /** `same`: already done exactly so (a retry): nothing changes. */
@@ -9,17 +10,20 @@ const CHANGED = 'The draft changed since you opened it. Open it again and read w
 
 /**
  * May this draft go to doctors? Only the exact words the doctor read (`hash`), only when no claim is without an
- * original, and only when they say they read, in the original, each claim the checker could not be sure of.
+ * original, only once its second reading has ended, and only when they say they read, in the original, each claim the
+ * checker could not be sure of.
  */
-export function mayPublish(u: StoredUpdate | null, hash: string, seen: readonly string[]): Verdict {
+export function mayPublish(u: StoredUpdate | null, hash: string, seen: readonly string[], now: Date): Verdict {
   if (!u) return no('NOT_FOUND', 'That update was not found.');
   if (!u.draft) return u.live?.hash === hash && !u.withdrawn ? { kind: 'same' } : no('CONFLICT', 'No draft is waiting.');
   if (u.draft.hash !== hash) return no('CONFLICT', CHANGED);
   if (u.draft.sentBackFor) return no('CONFLICT', 'This draft was sent back. It waits to be written again.');
-  const bare = u.draft.claims.filter((c) => c.state === 'unsourced');
+  const { reading, claims } = standingOf(u.draft, now);
+  if (reading === 'running') return no('CONFLICT', 'The second reading of this draft is under way. Wait a minute, then open it again.');
+  const bare = claims.filter((c) => c.state === 'unsourced');
   if (bare.length) return no('VALIDATION_FAILED', `${bare.length} ${bare.length === 1 ? 'claim has' : 'claims have'} no original yet. Nothing goes out without one.`);
   const read = new Set(seen);
-  const left = u.draft.claims.filter((c) => c.state === 'look' && !read.has(c.id));
+  const left = claims.filter((c) => c.state === 'look' && !read.has(c.id));
   if (left.length) return no('VALIDATION_FAILED', `Read ${left.length} more in the original first: ${left.slice(0, 3).map((c) => c.text).join('; ')}`);
   return { kind: 'go' };
 }

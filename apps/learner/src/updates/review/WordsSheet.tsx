@@ -8,7 +8,8 @@ export interface WordsAsk {
   body: string;
   label: string;
   action: string;
-  max: number;
+  /** The most letters; null: nothing to write, only to confirm. */
+  max: number | null;
   /** Resolves to null when it went through, else why not. */
   send: (words: string) => Promise<string | null>;
 }
@@ -41,13 +42,15 @@ export function WordsSheet({ ask, onClose }: { ask: WordsAsk | null; onClose: ()
           {shown?.title}
         </Text>
         <Text style={styles.body}>{shown?.body}</Text>
-        <TextInput accessibilityLabel={shown?.label} placeholder={shown?.label} placeholderTextColor={color.muted} value={words} onChangeText={setWords} maxLength={shown?.max} multiline editable={!busy} style={styles.input} />
+        {shown?.max === null ? null : (
+          <TextInput accessibilityLabel={shown?.label} placeholder={shown?.label} placeholderTextColor={color.muted} value={words} onChangeText={setWords} maxLength={shown?.max} multiline editable={!busy} style={styles.input} />
+        )}
         {problem ? (
           <Text accessibilityRole="alert" style={styles.problem}>
             {problem}
           </Text>
         ) : null}
-        <Button label={shown?.action ?? ''} busy={busy} disabled={words.trim().length < 5} onPress={() => void send()} />
+        <Button label={shown?.action ?? ''} busy={busy} disabled={shown?.max !== null && words.trim().length < 5} onPress={() => void send()} />
       </ScrollView>
     </Sheet>
   );

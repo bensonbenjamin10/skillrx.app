@@ -1,5 +1,6 @@
-import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
+import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateLines, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
 import { waiting } from './claims';
+import { standingOf } from './reading';
 import type { ReadableUpdate, StoredQuestion, StoredUpdate } from './model';
 
 /** Stored updates as the wire shows them. A learner's copy never carries the claims or who wrote it. */
@@ -52,8 +53,16 @@ export const toQuestion = (q: StoredQuestion, doctorId: string): UpdateQuestion 
   answer: q.answer ? { words: q.answer.words, by: q.answer.by, at: q.answer.at.toISOString() } : null,
 });
 
-export function toSummary(u: StoredUpdate): AdminUpdateSummary {
+/** What the review page must list beside the update, because the page does not show it. */
+export const unseenOf = (d: UpdateDocument, titles: ReadonlyMap<string, string>): Array<{ where: string; words: string }> => [
+  ...[d.hero, ...d.blocks.flatMap((b) => (b.type === 'drawing' || b.type === 'animation' || b.type === 'film' ? [b.scene] : []))].map((s) => ({ where: 'Said for a drawing', words: s.alt })),
+  ...d.blocks.flatMap((b) => (b.type === 'picture' ? [{ where: 'Said for a picture', words: b.alt }] : [])),
+  ...d.notes.flatMap((n) => (titles.has(n.slug) ? [] : [{ where: `Under the note ${n.slug}, once it is live`, words: n.line }])),
+];
+
+export function toSummary(u: StoredUpdate, now: Date): AdminUpdateSummary {
   const d = (u.draft ?? u.live)!.document;
+  const stands = u.draft ? standingOf(u.draft, now) : null;
   return {
     id: u.id,
     slug: u.slug,
@@ -62,7 +71,7 @@ export function toSummary(u: StoredUpdate): AdminUpdateSummary {
     sourceName: d.source.name,
     publishedOn: d.source.publishedOn,
     origin: u.origin,
-    draft: u.draft ? { state: u.draft.sentBackFor ? 'sentBack' : 'ready', sentBackFor: u.draft.sentBackFor, ...waiting(u.draft.claims), updatedAt: u.draft.at.toISOString() } : null,
+    draft: u.draft && stands ? { state: u.draft.sentBackFor ? 'sentBack' : 'ready', sentBackFor: u.draft.sentBackFor, ...waiting(stands.claims), secondReading: stands.reading, updatedAt: u.draft.at.toISOString() } : null,
     live: u.live ? { version: u.live.version, checkedBy: u.live.checkedBy, checkedAt: u.live.checkedAt.toISOString() } : null,
     withdrawn: u.withdrawn ? { reason: u.withdrawn.reason, at: u.withdrawn.at.toISOString() } : null,
   };

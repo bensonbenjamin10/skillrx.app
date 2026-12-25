@@ -8,7 +8,8 @@ import { CatalogueService } from '../../curriculum';
 import { DirectoryService } from '../../identity';
 import { mayPublish, maySendBack, mayWithdraw } from '../domain/lifecycle';
 import type { StoredUpdate } from '../domain/model';
-import { toArticle, toSummary } from '../domain/view';
+import { standingOf } from '../domain/reading';
+import { toArticle, toSummary, unseenOf } from '../domain/view';
 import { ARTICLES, type Articles, type Outcome } from '../repository/articles';
 import { UPDATE_DOCTORS, type UpdateDoctors } from '../repository/doctors';
 import { FINDS, type Finds } from '../repository/finds';
@@ -37,9 +38,9 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     @Inject(ENV) private readonly env: Env,
   ) {}
 
-  async list(): Promise<AdminUpdateList> {
+  async list(now = new Date()): Promise<AdminUpdateList> {
     const [updates, waiting, days] = await Promise.all([this.articles.list(LISTED), this.doctors.waiting(LISTED), this.finds.days(DAYS_LISTED)]);
-    return { updates: updates.map(toSummary), questionsWaiting: waiting.length, engine: { on: this.env.UPDATES_ENGINE_ENABLED, days } };
+    return { updates: updates.map((u) => toSummary(u, now)), questionsWaiting: waiting.length, engine: { on: this.env.UPDATES_ENGINE_ENABLED, days } };
   }
 
   async detail(id: string): Promise<AdminUpdateDetail> {
@@ -52,7 +53,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
   async draft(document: UpdateDocument, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
     await this.refuse(document);
     const originals = await this.checking.open(document);
-    const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims: this.checking.first(document, originals), origin: 'hand', findId: null, actorId }, now);
+    const u = (await this.articles.saveDraft({ document, hash: hashUpdate(document), claims: this.checking.first(document, originals), reading: 'running', origin: 'hand', findId: null, actorId }, now))!;
     log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', opened: originals.size });
     this.readAgain(u.id, u.draft!.hash, document, originals);
     return this.view(u);
@@ -69,7 +70,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const was = await this.articles.byId(id);
     // A picture or a specialty may have gone since the draft was kept.
     if (was?.draft) await this.refuse(was.draft.document);
-    const res = await this.articles.publish(id, (u) => mayPublish(u, body.hash, body.seen), { actorId, checkedBy, seen: body.seen }, now);
+    const res = await this.articles.publish(id, (u) => mayPublish(u, body.hash, body.seen, now), { actorId, checkedBy, seen: body.seen }, now);
     const u = this.settled(res);
     if (res.kind === 'done') log.info('UPDATE_PUBLISHED', `update ${u.slug}`, { version: u.live!.version, checkedBy, signerId: actorId, seen: body.seen.length });
     return this.view(u);
@@ -119,8 +120,10 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const run: Promise<void> = this.checking
       .second(document, originals)
       .then(async (claims) => {
-        if (claims) await this.articles.recheck(id, hash, claims);
+        await this.articles.recheck(id, hash, claims ? 'done' : 'missing', claims ?? this.checking.first(document, originals));
+        if (!claims) log.warn('UPDATE_SECOND_READING_MISSING', 'a draft waits without its second reading', { id });
       })
+      // Left as running: after a few minutes it counts as missing (domain/reading).
       .catch((e: unknown) => log.error('UPDATE_CHECK_FAILED', e instanceof Error ? e.name : 'unknown', { id }))
       .finally(() => this.reading2.delete(run));
     this.reading2.add(run);
@@ -146,11 +149,13 @@ export class UpdatesReviewService implements OnApplicationShutdown {
   }
 
   private async view(u: StoredUpdate): Promise<AdminUpdateDetail> {
-    if (!u.draft) return { ...toSummary(u), review: null };
+    const now = new Date();
+    if (!u.draft) return { ...toSummary(u, now), review: null };
     const d = u.draft.document;
     const titles = await this.reading.titles(d.notes.map((n) => n.slug));
     // As doctors will see it, but for the one line only a sign-off can fill.
     const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null });
-    return { ...toSummary(u), review: { hash: u.draft.hash, article, claims: u.draft.claims } };
+    const { reading, claims } = standingOf(u.draft, now);
+    return { ...toSummary(u, now), review: { hash: u.draft.hash, article, claims, secondReading: reading, unseen: unseenOf(d, titles) } };
   }
 }

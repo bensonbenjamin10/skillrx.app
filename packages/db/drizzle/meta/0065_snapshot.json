@@ -1,5 +1,5 @@
 {
-  "id": "13948fde-6481-4b47-acc7-2510a726455d",
+  "id": "11a82de8-c329-4533-b433-9b2039f02e0b",
   "prevId": "086cf378-908d-4efc-855f-a8fc1da5a0bb",
   "version": "7",
   "dialect": "postgresql",
@@ -8979,6 +8979,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "draft_reading": {
+          "name": "draft_reading",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "draft_at": {
           "name": "draft_at",
           "type": "timestamp with time zone",
@@ -9104,7 +9110,11 @@
         },
         "articles_draft_ck": {
           "name": "articles_draft_ck",
-          "value": "(\"updates\".\"articles\".\"draft\" is null) = (\"updates\".\"articles\".\"draft_hash\" is null) and (\"updates\".\"articles\".\"draft\" is null) = (\"updates\".\"articles\".\"draft_claims\" is null)"
+          "value": "(\"updates\".\"articles\".\"draft\" is null) = (\"updates\".\"articles\".\"draft_hash\" is null) and (\"updates\".\"articles\".\"draft\" is null) = (\"updates\".\"articles\".\"draft_claims\" is null) and (\"updates\".\"articles\".\"draft\" is null) = (\"updates\".\"articles\".\"draft_reading\" is null)"
+        },
+        "articles_reading_ck": {
+          "name": "articles_reading_ck",
+          "value": "\"updates\".\"articles\".\"draft_reading\" is null or \"updates\".\"articles\".\"draft_reading\" in ('running', 'done', 'missing')"
         },
         "articles_live_ck": {
           "name": "articles_live_ck",
@@ -9201,6 +9211,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'running'"
+        },
+        "run_id": {
+          "name": "run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
         },
         "claimed_at": {
           "name": "claimed_at",

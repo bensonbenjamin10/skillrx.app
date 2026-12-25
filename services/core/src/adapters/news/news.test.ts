@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PublicFeeds } from './feeds.adapter';
-import { htmlText } from './html-text';
+import { htmlText, inside } from './html-text';
 import { WebOriginals } from './originals.adapter';
 
 const PUBMED = `<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID Version="1">42</PMID><Article><Journal><Title>The New England journal of medicine</Title><ISOAbbreviation>N Engl J Med</ISOAbbreviation></Journal><ArticleTitle>Drug A in <i>severe</i> asthma.</ArticleTitle><Abstract><AbstractText Label="METHODS">We randomly assigned 300 adults to drug A or placebo for a year.</AbstractText><AbstractText Label="RESULTS">Exacerbations fell by 40% &#xb1; 3 with drug A as compared with placebo over the whole of the year of follow-up that was planned at the start.</AbstractText></Abstract></Article></MedlineCitation><PubmedData><History><PubMedPubDate PubStatus="entrez"><Year>2026</Year><Month>12</Month><Day>5</Day></PubMedPubDate></History></PubmedData></PubmedArticle></PubmedArticleSet>`;
@@ -39,11 +39,19 @@ describe('the public sources', () => {
 });
 
 describe('an original as words', () => {
+  it('takes no longer for a page of tags left open', () => {
+    const began = Date.now();
+    for (const tag of ['<script>', '<head><header>', '<!-', '<td ', '<svg ', '</header>']) htmlText(tag.repeat(300_000));
+    inside('<td '.repeat(300_000), 'td');
+    inside('<td>'.repeat(300_000), 'td');
+    expect(Date.now() - began).toBeLessThan(5_000);
+  });
   it('reads PubMed by its record, a page without its scripts, and nothing from a wall or a dead address', async () => {
     const o = new WebOriginals(get());
     expect(await o.read('https://pubmed.ncbi.nlm.nih.gov/42/')).toContain('RESULTS: Exacerbations fell by 40% ± 3 with drug A');
     expect(await o.read('https://nowhere.example/x')).toBeNull();
     expect(await new WebOriginals(async () => new TextEncoder().encode('<p>Turn on JavaScript</p>')).read('https://a.example/x')).toBeNull();
+    expect(htmlText('<p>MAP < 60 mmHg, p <0.05</p><header>Kept</header><!-- gone --><nav>Menu</nav>End')).toBe('MAP < 60 mmHg, p <0.05\nKept End');
     expect(htmlText('<style>p{}</style><h1>A &amp; B</h1><script>x()</script><p>One<br>two</p>')).toBe('A & B\nOne\ntwo');
   });
 });

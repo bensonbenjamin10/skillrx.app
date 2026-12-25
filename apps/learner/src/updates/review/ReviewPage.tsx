@@ -20,11 +20,11 @@ import { standingOf } from './words';
  */
 export function ReviewPage({ id }: { id: string }) {
   const { check, article: single } = useUpdatesLayout();
-  const r = useReview(id);
+  const back = () => backTo('/updates/review');
+  const r = useReview(id, back);
   usePageTitle('Check an update');
   const { detail } = r;
   const review = detail?.review ?? null;
-  const back = () => backTo('/updates/review');
   const a = check.split ? check.article : single;
   const column = { width: a.width, top: a.top, foot: a.foot, gap: 18 };
   const overlay = <Toast text={r.toast} onDone={r.clearToast} />;
@@ -55,7 +55,16 @@ export function ReviewPage({ id }: { id: string }) {
         ) : null}
       </>
     );
-  const claims = review ? <ClaimsPanel review={review} sentBackFor={r.sentBackFor} read={r.read} onRead={r.onRead} /> : null;
+  const claims = review ? (
+    <>
+      <ClaimsPanel review={review} sentBackFor={r.sentBackFor} read={r.read} onRead={r.onRead} />
+      <View style={styles.more}>
+        <Button label="Discard this draft" variant="link" onPress={r.discard} disabled={r.busy} />
+        {/* What doctors read now may be the wrong one: taking it away never waits for the new draft. */}
+        {live ? <Button label={`Withdraw version ${live.version}, which doctors read now`} variant="link" destructive onPress={r.withdraw} disabled={r.busy} /> : null}
+      </View>
+    </>
+  ) : null;
   const sheet = <WordsSheet ask={r.ask} onClose={r.closeAsk} />;
   if (check.split && claims)
     return (
@@ -81,5 +90,6 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   side: { paddingHorizontal: 36, paddingTop: 36, paddingBottom: 20 },
+  more: { marginTop: 18, alignItems: 'flex-start' },
   under: { marginTop: 12, paddingTop: 24, borderTopWidth: 1, borderTopColor: color.pageBorder },
 });
