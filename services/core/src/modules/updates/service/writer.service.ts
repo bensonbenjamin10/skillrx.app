@@ -74,7 +74,7 @@ export class UpdatesWriterService {
         issues = ['it was cut short or not in the asked form'];
         continue;
       }
-      const u = reply.value;
+      const u: FlatUpdate = reply.value;
       // A draft a doctor sent back is written again whatever the model thinks of the subject.
       if (!u.worth && !w.sentBack) return { kind: 'notWorth', why: u.why };
       // The words are checked before anything is drawn: a drawing is the slow part.
