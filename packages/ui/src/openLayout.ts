@@ -6,6 +6,8 @@
 export type OpenMode = 'sheet' | 'card' | 'side';
 
 export interface OpenLayout {
+  /** A phone on its side: little is seen at once, so what is held in place is kept to the main action. */
+  short: boolean;
   mode: OpenMode;
   /** Larger type and roomier panel: everywhere but the phone's sheet. */
   roomy: boolean;
@@ -16,7 +18,7 @@ export interface OpenLayout {
   sayWidth: number;
   panel: { width: number; maxHeight: number; padX: number; padTop: number; padBottom: number; radius: number; /** Room between the panel and the window's edge (0: it touches the edge). */ inset: number; bottom: number; /** A full list's panel starts this far under the safe area. */ overTop: number };
   /** The scene: where its middle is, how wide the page in front is, and how far down it starts under the safe area. */
-  stage: { centre: number; page: number; top: number; /** Down to here the sky's colours run. */ sky: number };
+  stage: { centre: number; page: number; top: number; /** Down to here the sky's colours run. */ sky: number; /** What is pinned beside the page ends here. */ edge: number };
 }
 
 /** The panel stands beside the scene from this wide, or in a window this short that has the room (a phone on its side). */
@@ -36,22 +38,22 @@ export function openLayoutFor(width: number, height: number): OpenLayout {
     const room = width - panel - inset * 3;
     const top = short ? 72 : 150;
     return {
-      mode: 'side', roomy: !short, headTop: short ? 12 : 34, headLeft: short ? 20 : 44, sayWidth: Math.min(400, room - 20),
+      mode: 'side', short, roomy: !short, headTop: short ? 12 : 34, headLeft: short ? 20 : 44, sayWidth: Math.min(400, room - 20),
       panel: { width: panel, maxHeight: height - inset * 2, padX: short ? 24 : 48, padTop: short ? 16 : 40, padBottom: short ? 16 : 32, radius: 26, inset, bottom: inset, overTop: 0 },
-      stage: { centre: inset + room / 2, page: Math.max(120, Math.min(room * 0.46, 430, ((height - top) * 0.82) / RATIO)), top, sky: height * 0.82 },
+      stage: { centre: inset + room / 2, page: Math.max(120, Math.min(room * 0.46, 430, ((height - top) * 0.82) / RATIO)), top, sky: height * 0.82, edge: width - panel - inset * 2 + 4 },
     };
   }
   if (width >= CARD_FROM) {
     const top = 132;
     return {
-      mode: 'card', roomy: true, headTop: 24, headLeft: 32, sayWidth: 380,
+      mode: 'card', short: false, roomy: true, headTop: 24, headLeft: 32, sayWidth: 380,
       panel: { width: Math.min(600, width - 48), maxHeight: Math.min(height - 170, Math.max(height * 0.68, 620)), padX: 32, padTop: 26, padBottom: 26, radius: 30, inset: 24, bottom: 48, overTop: 132 },
-      stage: { centre: width / 2, page: Math.min(width * 0.46, 430, ((height - top) * 0.46) / RATIO), top, sky: height * 0.62 },
+      stage: { centre: width / 2, page: Math.min(width * 0.46, 430, ((height - top) * 0.46) / RATIO), top, sky: height * 0.62, edge: width },
     };
   }
   return {
-    mode: 'sheet', roomy: false, headTop: 12, headLeft: 16, sayWidth: Math.min(302, width - 84),
+    mode: 'sheet', short: false, roomy: false, headTop: 12, headLeft: 16, sayWidth: Math.min(302, width - 84),
     panel: { width, maxHeight: Math.min(height - 140, Math.max(height * 0.73, 560)), padX: 20, padTop: 16, padBottom: 22, radius: 30, inset: 0, bottom: 0, overTop: 62 },
-    stage: { centre: width / 2, page: Math.min(250, width * 0.6), top: 68, sky: height * 0.5 },
+    stage: { centre: width / 2, page: Math.min(250, width * 0.6), top: 68, sky: height * 0.5, edge: width },
   };
 }

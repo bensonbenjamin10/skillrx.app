@@ -1,5 +1,4 @@
-import { OpenFrame } from '../../src/open/OpenFrame';
-import { MOOD } from '../../src/open/moods';
+import { Finding } from '../../src/open/Finding';
 import { useSession } from '../../src/session/context';
 import { Resume } from '../../src/onboarding/Resume';
 import { StageScreen } from '../../src/start/StageScreen';
@@ -15,5 +14,5 @@ export default function Start() {
   // No answer from SkillRx: whether this doctor is signed in is not known yet, so the offline state, never the opening.
   if (status === 'unreachable') return <Unreachable shell={{ kind: 'welcome' }} />;
   if (status === 'signedOut') return <StageScreen />;
-  return status === 'signedIn' ? <Resume /> : <OpenFrame mood={MOOD.signIn} />;
+  return status === 'signedIn' ? <Resume /> : <Finding />;
 }

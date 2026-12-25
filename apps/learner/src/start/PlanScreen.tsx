@@ -44,7 +44,7 @@ export function PlanScreen() {
     </>
   );
   return (
-    <StartFrame mood={MOOD.plan(!!p?.tonight)} flag={flagOf(p)} step={3} onBack={back} footer={footer}>
+    <StartFrame mood={MOOD.plan(!!p?.tonight)} flag={flagOf(p, stale)} step={3} onBack={back} footer={footer}>
       {plan.state === 'error' ? (
         <PlanProblem message={plan.message} onRetry={plan.retry} />
       ) : p ? (

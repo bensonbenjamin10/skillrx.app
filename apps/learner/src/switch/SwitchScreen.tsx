@@ -1,7 +1,9 @@
 import type { SwitchBody } from '@skillrx/contracts';
 import { openNotes } from '@skillrx/tokens';
-import { useEffect, useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
+import { useHistoryCloses } from '../nav/useHistoryCloses';
 import { setArrived, setLanded } from '../open/scene/moods';
 import { NotesScene } from '../open/scene/NotesScene';
 import { ChangeGoal, type GoalList } from './ChangeGoal';
@@ -15,25 +17,44 @@ interface Props {
   initial?: SwitchBody;
 }
 
+const NAME = 'Change my goal';
+
 /**
- * Spine step 14, "Change my goal" (ADR-0042 point 6): a screen of its own in the opening's look, over the page that
+ * Spine step 14, "Change my goal" (ADR-0042 point 8): a screen of its own in the opening's look, over the page that
  * asked for it, so ← returns to that page as she left it.
  */
 export function SwitchScreen({ open, onClose, onSwitched, initial }: Props) {
   const [list, setList] = useState<GoalList>(null);
+  // Each opening starts afresh; what it showed stays drawn while it fades away.
+  const [visit, setVisit] = useState(0);
+  const [was, setWas] = useState(open);
+  if (open !== was) {
+    setWas(open);
+    if (open) {
+      setVisit(visit + 1);
+      setList(null);
+    }
+  }
+  const saving = useRef(false);
   useEffect(() => {
     if (!open) return;
-    setList(null);
     // No splash plays here: the notes and what Rx says are up at once.
     setArrived();
     setLanded();
   }, [open]);
+  // Android's Back, Escape and the browser's Back leave an open list first; a save under way is waited for, or its
+  // failure would never be seen.
+  const leave = () => {
+    if (list) setList(null);
+    else if (!saving.current) onClose();
+  };
+  useHistoryCloses(open, () => (saving.current ? undefined : onClose()));
   return (
-    // Android's Back and Escape leave an open list first.
-    <Modal visible={open} animationType="fade" onRequestClose={() => (list ? setList(null) : onClose())} statusBarTranslucent navigationBarTranslucent>
-      <View style={styles.fill} accessibilityViewIsModal>
+    <Modal visible={open} animationType="fade" onRequestClose={leave} statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'landscape']} {...({ 'aria-label': NAME } as object)}>
+      <View style={styles.fill} accessibilityViewIsModal accessibilityLabel={NAME}>
+        {open ? <StatusBar style="light" /> : null}
         <NotesScene />
-        {open ? <ChangeGoal initial={initial} list={list} onList={setList} onClose={onClose} onSwitched={onSwitched} /> : null}
+        <ChangeGoal key={visit} initial={initial} list={list} onList={setList} onSaving={(on) => (saving.current = on)} onClose={onClose} onSwitched={onSwitched} />
       </View>
     </Modal>
   );

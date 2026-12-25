@@ -1,10 +1,12 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { BONES, Button, Skeleton, useOpenLayout } from '@skillrx/ui';
+import { Button, useOpenLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 import { AFTER_STAGE, FIRST_LINE, MOOD } from '../open/moods';
+import { OpenLoading } from '../open/OpenLoading';
 import { OpenTitle } from '../open/OpenTitle';
 import { StageCards } from '../open/StageCards';
+import { useSession } from '../session/context';
 import { setStartDraft, useStartDraft, type StartDraft } from './draft';
 import { LeaveStart } from './LeaveStart';
 import { PlanProblem } from './PlanProblem';
@@ -20,6 +22,7 @@ export function StageScreen() {
   const draft = useStartDraft();
   // The options come with the default plan; her own plan is asked for from step 2.
   const plan = usePublicPlan({ ...draft, segment: null });
+  const signedIn = useSession().status === 'signedIn';
   const { account, leaving, stay } = useStartWay();
   const sheet = useOpenLayout().mode === 'sheet';
   const options = plan.state === 'ready' ? plan.plan.options : (plan.last?.options ?? null);
@@ -45,14 +48,14 @@ export function StageScreen() {
         </>
       }
     >
-      <OpenTitle lede="See your plan before you sign up.">Where do you stand?</OpenTitle>
+      <OpenTitle lede={signedIn ? 'Three questions, then your plan.' : 'See your plan before you sign up.'}>Where do you stand?</OpenTitle>
       {leaving ? <LeaveStart onStay={stay} /> : null}
       {options ? (
         <StageCards segments={options.segments} value={draft.segment} onChange={pick} />
       ) : plan.state === 'error' ? (
         <PlanProblem message={plan.message} onRetry={plan.retry} />
       ) : (
-        <Skeleton bones={BONES.form} label="Loading" />
+        <OpenLoading />
       )}
     </StartFrame>
   );

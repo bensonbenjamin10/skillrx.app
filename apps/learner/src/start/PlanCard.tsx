@@ -29,12 +29,14 @@ export function PlanCard({ plan, onUseMinutes, instead, stale }: Props) {
   const days = plan.preview.daysLeft;
   const exam = flagOf(plan);
   return (
-    <View style={stale && styles.stale} accessibilityLiveRegion="polite">
+    <View style={stale && styles.stale}>
+      {/* What a new time changes is said; the days, counting up, are not. */}
       <View style={styles.big}>
         <CountUp to={days} label={`${days} days`} style={styles.days} />
         <Text style={styles.unit}>{days === 1 ? 'day' : 'days'}</Text>
       </View>
       <Text accessibilityRole="header" aria-level={1} style={styles.toExam}>{exam ? `to ${exam.exam}, ${formatMonthYear(plan.chosen.targetDate)}` : plan.toExam}</Text>
+      <View accessibilityLiveRegion="polite">
       {finish && !finish.after ? <Emphasised line={finish.line} style={styles.line} /> : null}
       {finish?.after ? (
         <View style={styles.late}>
@@ -47,13 +49,14 @@ export function PlanCard({ plan, onUseMinutes, instead, stale }: Props) {
           ) : null}
         </View>
       ) : null}
+      </View>
       {tonight ? <TonightCard note={tonight} /> : <Text style={styles.line}>{plan.live.line}</Text>}
       {instead ? <View style={styles.instead}><Button size="md" variant="secondary" label={`Use ${instead.name} for now`} onPress={instead.onUse} /></View> : null}
       {upNext.length ? (
         <View style={styles.next}>
           {upNext.slice(0, 2).map((n) => (
             <View key={`${n.date}-${n.title}`} style={styles.row}>
-              <Text style={styles.day} numberOfLines={1}>{n.day}</Text>
+              <Text style={styles.day} numberOfLines={1}>{n.day === 'Tonight' ? 'Later' : n.day}</Text>
               <Text style={styles.note} numberOfLines={2}>{n.title}</Text>
             </View>
           ))}

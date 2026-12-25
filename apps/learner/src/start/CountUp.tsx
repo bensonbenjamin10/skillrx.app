@@ -1,13 +1,13 @@
 import { useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef, useState } from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 const MS = 900;
 
 /** A number that counts up to itself once, as her plan arrives; still, it is simply there. A screen reader hears the end. */
 export function CountUp({ to, label, style }: { to: number; label: string; style: StyleProp<TextStyle> }) {
   const still = useReducedMotion();
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(still ? to : 0);
   const done = useRef(false);
   useEffect(() => {
     if (done.current || still) {
@@ -25,5 +25,9 @@ export function CountUp({ to, label, style }: { to: number; label: string; style
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [to, still]);
-  return <Text accessibilityLabel={label} style={style}>{shown}</Text>;
+  return (
+    <View accessible accessibilityRole="text" accessibilityLabel={label} aria-live="off">
+      <Text aria-hidden style={style}>{shown}</Text>
+    </View>
+  );
 }

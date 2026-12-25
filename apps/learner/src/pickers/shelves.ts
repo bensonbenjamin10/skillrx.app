@@ -36,11 +36,14 @@ export function specialtyGroups(all: readonly PickSpecialty[], query: string, sh
 /** "545 notes", "On the way", or nothing where the server did not say. */
 export const notesLabel = (s: Pick<PickSpecialty, 'notes'>): string => (s.notes === null ? '' : s.notes === 0 ? 'On the way' : `${s.notes} ${s.notes === 1 ? 'note' : 'notes'}`);
 
+/** How a doctor types a country in a search. Words to find by only: what is shown is the server's name. */
+const SHORT_COUNTRY: Record<string, string[]> = { 'United States': ['US', 'USA', 'America'], 'United Kingdom': ['UK', 'GB', 'Britain'] };
+
 /** The exams for a search, by the country they lead to, in the stage's own order. */
 export function examGroups(all: readonly PickExam[], query: string): Group<PickExam>[] {
   const groups: Group<PickExam>[] = [];
   for (const e of all) {
-    if (!matches(query, e.name, e.country)) continue;
+    if (!matches(query, e.name, e.country, ...(SHORT_COUNTRY[e.country] ?? []))) continue;
     const g = groups.find((x) => x.title === e.country);
     if (g) g.items.push(e);
     else groups.push({ title: e.country, items: [e] });

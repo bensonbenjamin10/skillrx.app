@@ -17,6 +17,7 @@ import { MOOD } from '../open/moods';
 import { OpenFrame } from '../open/OpenFrame';
 import { useSavedFlag } from '../start/useSavedFlag';
 import { hrefFor } from '../onboarding/resume';
+import { useLeaveTo } from '../nav/useLeaveTo';
 import { primeOnboarding } from '../onboarding/useOnboarding';
 import { clearStartDraft, isSavingStart, startDraft } from '../start/draft';
 import { finishStart } from '../start/finishStart';
@@ -30,14 +31,6 @@ type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
 const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
 
-/**
- * Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. A page
- * that sent the doctor here (the /connect-ai consent page) gets them back instead.
- */
-function leaveSignIn(to: Href) {
-  if (router.canDismiss()) router.dismissAll();
-  router.replace(to);
-}
 /** The doctor's step, loaded into the onboarding cache; Welcome works it out instead if this is slow or fails. */
 const PRIME_WAIT_MS = 3000;
 async function stepHref(prime: Promise<OnboardingStep | null>): Promise<Href> {
@@ -57,6 +50,7 @@ export function CodeScreen() {
   const flag = useSavedFlag(opening);
   const [name] = useState(() => (opening ? startDraft().name.trim() : ''));
   const { client, signedIn, status } = useSession();
+  const leaveSignIn = useLeaveTo();
   const { terms, reload } = useTerms();
   const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
   const [alternatives, setAlternatives] = useState<CodeChannel[]>(start?.alternatives ?? []);
@@ -70,7 +64,7 @@ export function CodeScreen() {
   const [focusKey, setFocusKey] = useState(0);
   const leaving = useRef(false);
   // The code was right: what is opening, until the next screen is here.
-  const [opened, setOpened] = useState<string | null>(null);
+  const [opened, setOpened] = useState<{ title: string; line: string } | null>(null);
   const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
   const [problem, setProblem] = useState<Problem>(start?.delayed ? { kind: 'other', message: SLOW } : null);
   // The code is not checked while the ad measurement notice is open (spec rule 9): a sixth digit that arrives then by
@@ -99,7 +93,12 @@ export function CodeScreen() {
       // A page that sent the doctor here (the /connect-ai consent page) gets them back. Otherwise go straight to their
       // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
       const back = takeAfterSignIn();
-      setOpened(back ? 'One moment.' : opening ? 'Opening your first note.' : 'Opening Today, where you stopped.');
+      const known = !opening && !session.doctor.isNew;
+      setOpened({
+        title: known ? 'Welcome back' : name ? `You’re in, ${name}` : 'You’re in',
+        // Said only where it is what comes next: a number met for the first time has no Today yet.
+        line: back || (!opening && !known) ? 'One moment.' : opening ? 'Opening your first note.' : 'Opening Today, where you stopped.',
+      });
       // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
       // A doctor who came through the opening (ADR-0034): her answers are saved now, and her first note opens.
       const [{ to: step, saved }] = await Promise.all([
@@ -183,7 +182,7 @@ export function CodeScreen() {
   if (opened)
     return (
       <OpenFrame mood={MOOD.in} flag={flag}>
-        <YoureIn title={name ? `You’re in, ${name}` : opening ? 'You’re in' : 'Welcome back'} line={opened} />
+        <YoureIn {...opened} />
       </OpenFrame>
     );
   return (
@@ -195,11 +194,10 @@ export function CodeScreen() {
       onBack={back}
       backDisabled={busy}
     >
-      <Text style={styles.lede}>
-        Sent {SENT_BY[channel]} to {shown}.{' '}
-        {/* Muted while a call is out. */}
-        <Text accessibilityRole="link" accessibilityState={{ disabled: busy }} onPress={busy ? undefined : changeNumber} style={[styles.inlineLink, busy && styles.linkOff]}>Change number</Text>
-      </Text>
+      <View style={styles.sent}>
+        <Text style={styles.lede}>Sent {SENT_BY[channel]} to {shown}.</Text>
+        <Button variant="link" label="Change number" onPress={changeNumber} disabled={busy} style={styles.change} />
+      </View>
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={wrong} focusKey={focusKey} />
       {shownProblem ? null : <Text style={styles.selfCheck}>{doing?.kind === 'verify' ? 'Checking…' : 'It checks itself after the last digit.'}</Text>}
       {shownProblem ? (
@@ -242,8 +240,8 @@ export function CodeScreen() {
 }
 
 const styles = StyleSheet.create({
-  inlineLink: { fontFamily: font.uiSemibold, color: color.tealText },
-  linkOff: { color: color.muted },
+  sent: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  change: { marginLeft: -2 },
   selfCheck: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   problem: { marginTop: space.md, gap: space.md },

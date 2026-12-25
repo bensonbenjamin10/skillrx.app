@@ -1,8 +1,9 @@
 import { indiaToday, latestExamDate } from '@skillrx/contracts';
-import { BONES, Button, Skeleton } from '@skillrx/ui';
+import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { MOOD } from '../open/moods';
+import { OpenLoading } from '../open/OpenLoading';
 import { OpenTitle } from '../open/OpenTitle';
 import { ExamChips } from '../pickers/ExamChips';
 import { ExamPicker } from '../pickers/ExamPicker';
@@ -18,7 +19,7 @@ import { daysLine, flagOf } from './flagOf';
 import { PlanProblem } from './PlanProblem';
 import { StartFrame } from './StartFrame';
 import { usePublicPlan } from './usePublicPlan';
-import { usualDate } from './usualDate';
+import { noteUsual, usualDate } from './usualDate';
 
 /**
  * Spine step 3 (ADR-0042): her exam, and for a resident or a practising doctor the specialty (never chosen for her) and
@@ -37,20 +38,26 @@ export function ExamScreen() {
   const needsSpecialty = !!segment?.hasSpecialty && !draft.specialtyId;
   const footer = <Button label="Continue" disabled={!ready || needsSpecialty || plan.state === 'error'} onPress={() => router.navigate('/start/time')} />;
   const problem = plan.state === 'error' ? <PlanProblem message={plan.message} onRetry={plan.retry} /> : null;
-  const say = plan.state === 'error' ? { line: failLine(plan.message) } : daysLine(ready);
+  const stale = plan.state !== 'ready' || plan.stale;
+  const say = plan.state === 'error' ? { line: failLine(plan.message) } : daysLine(ready, stale);
   const frame = { mood: MOOD.exam, say, step: 2, onBack: back, footer };
   if (!ready || !segment)
     return (
       <StartFrame {...frame}>
         <OpenTitle>Your exam</OpenTitle>
-        {problem ?? <Skeleton bones={BONES.form} label="Loading" />}
+        {problem ?? <OpenLoading />}
       </StartFrame>
     );
 
   const { options, chosen } = ready;
   const exams = segment.examIds.flatMap((id) => options.exams.find((e) => e.id === id) ?? []);
-  const exam = exams.find((e) => e.id === chosen.examId);
-  const usual = usualDate(ready, draft, plan.state !== 'ready' || plan.stale);
+  if (!stale) noteUsual(ready, draft.date !== null);
+  // What she has just answered, whichever plan is on screen: a date made for another exam or year is never shown as hers.
+  const examId = draft.examId ?? chosen.examId;
+  const year = segment.hasResidencyYear ? (draft.residencyYear ?? chosen.residencyYear) : null;
+  const exam = exams.find((e) => e.id === examId);
+  const usual = usualDate(draft.segment, examId, year);
+  const same = chosen.examId === examId && chosen.residencyYear === year;
   const today = indiaToday(new Date());
   const close = () => setList(null);
   const pickExam = (id: string) => {
@@ -61,13 +68,13 @@ export function ExamScreen() {
     list === 'specialty' ? (
       <SpecialtyPicker all={options.specialties} value={draft.specialtyId} onClose={close} onPick={(id) => { setStartDraft({ specialtyId: id }); close(); }} />
     ) : list === 'exam' ? (
-      <ExamPicker exams={exams} value={chosen.examId} onClose={close} onPick={pickExam} />
+      <ExamPicker exams={exams} value={examId} onClose={close} onPick={pickExam} />
     ) : undefined;
   return (
-    <StartFrame {...frame} flag={flagOf(ready)} over={over}>
+    <StartFrame {...frame} flag={plan.state === 'error' && !same ? null : flagOf(ready, stale)} over={over}>
       <OpenTitle>Your exam</OpenTitle>
       <PickLabel>Which exam</PickLabel>
-      <ExamChips exams={exams} value={draft.examId ?? chosen.examId} onPick={pickExam} onAll={() => setList('exam')} />
+      <ExamChips exams={exams} value={examId} onPick={pickExam} onAll={() => setList('exam')} />
       {segment.hasSpecialty ? (
         <>
           <PickLabel>Specialty</PickLabel>
@@ -77,11 +84,11 @@ export function ExamScreen() {
       {segment.hasResidencyYear ? (
         <>
           <PickLabel>Year of residency</PickLabel>
-          <YearStones value={draft.residencyYear ?? chosen.residencyYear} onChange={(y) => setStartDraft({ residencyYear: y, date: null })} />
+          <YearStones value={year} onChange={(y) => setStartDraft({ residencyYear: y, date: null })} />
         </>
       ) : null}
       <MonthRail
-        value={draft.date ?? chosen.targetDate}
+        value={draft.date ?? usual ?? (same ? chosen.targetDate : null)}
         min={today}
         max={latestExamDate(today)}
         usual={usual ? { date: usual, label: usualLabel(exam) } : null}

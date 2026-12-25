@@ -1167,6 +1167,9 @@ and when they finish.
   save, then the code. Every step reads the public preview; the answers stay on the device until the code is right, then
   one save sends them all and the first note opens. A signed-in doctor at `/` goes to `/today`, or to the opening while
   their plan is not saved. The old setup pages (`/onboarding/...`) only redirect there.
+  A full list and Change my goal have no address: on the web they add one history entry, so the browser's Back closes
+  them (`src/nav/useHistoryCloses`). Known limits: a reload loses the answers, which are kept in memory (ADR-0034); so a
+  phone browser that drops the page while she reads the code in WhatsApp starts her again (R1-282).
 - The pickers (`src/pickers`) are shared by the opening and Change my goal: the specialty line and its list (search and
   shelves only past eight), the exams as chips up to four and then a list by country, the year, and the month rail,
   which names the server's usual month and never works one out.

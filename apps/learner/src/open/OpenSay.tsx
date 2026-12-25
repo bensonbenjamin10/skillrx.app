@@ -10,10 +10,12 @@ export interface Say {
   strong?: string;
   /** The plan would finish after the exam, or the code was wrong: amber. */
   warn?: boolean;
+  /** Said of her last answer, while the new one's is on its way: quieter. */
+  quiet?: boolean;
 }
 
 /** What Rx says over the notes: one line for the step, said again (a small swell) whenever it changes. */
-export function OpenSay({ line, strong, warn }: Say) {
+export function OpenSay({ line, strong, warn, quiet }: Say) {
   const { sayWidth, roomy } = useOpenLayout();
   const still = useReducedMotion();
   const swell = useRef(new Animated.Value(1)).current;
@@ -27,7 +29,7 @@ export function OpenSay({ line, strong, warn }: Say) {
       swell.setValue(1);
     };
   }, [line, still, swell]);
-  const text = [styles.text, roomy && styles.textRoomy, warn && styles.warnText];
+  const text = [styles.text, roomy && styles.textRoomy, warn && styles.warnText, quiet && styles.quiet];
   return (
     <Animated.View accessibilityLiveRegion="polite" style={[styles.box, roomy && styles.roomy, warn && styles.warn, { maxWidth: sayWidth, transform: [{ scale: swell }] }]}>
       {strong ? (
@@ -48,6 +50,7 @@ const styles = StyleSheet.create({
   warn: { backgroundColor: openNotes.lateTint },
   text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   textRoomy: { fontSize: type.lead.size, lineHeight: type.lead.line },
+  quiet: { opacity: 0.4 },
   strong: { fontFamily: font.uiSemibold },
   warnText: { color: openNotes.late },
 });

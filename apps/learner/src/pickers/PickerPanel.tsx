@@ -3,6 +3,9 @@ import { BackButton } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useBackCloses } from '../library/book/useBackCloses';
+import { FOCUSABLE, NO_RING } from '../me/deletion/useFocusOnArrival';
+import { useHistoryCloses } from '../nav/useHistoryCloses';
+import { useListFocus } from './useListFocus';
 import { FindField } from './FindField';
 
 interface Props {
@@ -21,6 +24,8 @@ interface Props {
  */
 export function PickerPanel({ title, onClose, find, chips, children }: Props) {
   useBackCloses(true, onClose);
+  useHistoryCloses(true, onClose);
+  const heading = useListFocus(!!find);
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
@@ -48,7 +53,7 @@ export function PickerPanel({ title, onClose, find, chips, children }: Props) {
       <View style={styles.top}>
         <View style={styles.head}>
           <BackButton onPress={onClose} />
-          <Text accessibilityRole="header" aria-level={1} style={styles.title}>{title}</Text>
+          <Text ref={heading} {...FOCUSABLE} accessibilityRole="header" aria-level={1} style={[styles.title, NO_RING]}>{title}</Text>
         </View>
         {find ? <FindField {...find} /> : null}
         {chips}

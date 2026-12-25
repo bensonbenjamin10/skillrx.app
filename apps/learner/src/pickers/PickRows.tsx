@@ -1,5 +1,5 @@
 import { color, font, numerals, radius, space, type } from '@skillrx/tokens';
-import { spaceKey } from '@skillrx/ui';
+import { radioKeys } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PickBadge } from './PickBadge';
 
@@ -32,9 +32,11 @@ export function PickRows({ label, groups, value, onPick, none }: Props) {
         <Text style={styles.meta}>{none.body}</Text>
       </View>
     );
+  // One Tab stop: hers if it is in the list, else the first.
+  const stop = groups.some((g) => g.items.some((r) => r.id === value));
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label}>
-      {groups.map((g) => (
+      {groups.map((g, gi) => (
         <View key={g.title}>
           {g.title ? <Text accessibilityRole="header" aria-level={2} style={styles.group}>{g.title}  <Text style={styles.count}>{g.items.length}</Text></Text> : null}
           {g.items.map((r, i) => {
@@ -47,7 +49,7 @@ export function PickRows({ label, groups, value, onPick, none }: Props) {
                 aria-checked={on}
                 accessibilityLabel={[r.badge ? `${r.badge} ${r.name}` : r.name, r.meta].filter(Boolean).join(', ')}
                 onPress={() => onPick(r.id)}
-                {...spaceKey(() => onPick(r.id))}
+                {...radioKeys(() => onPick(r.id), stop ? on : gi === 0 && i === 0)}
                 style={({ pressed }) => [styles.row, i > 0 && styles.line, on && styles.on, pressed && styles.pressed]}
               >
                 {r.badge ? <PickBadge quiet={r.soon}>{r.badge}</PickBadge> : null}

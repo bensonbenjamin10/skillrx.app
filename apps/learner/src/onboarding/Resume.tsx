@@ -4,6 +4,7 @@ import { Redirect, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useHoldRead } from '../me/deletion/useHold';
 import { MOOD } from '../open/moods';
+import { Finding } from '../open/Finding';
 import { OpenFrame } from '../open/OpenFrame';
 import { useSession } from '../session/context';
 import { hrefFor } from './resume';
@@ -23,7 +24,7 @@ export function Resume() {
   const { hold, failed } = useHoldRead();
   if (hold) return <Redirect href="/keep-account" />;
   if (load.state === 'ready' && (hold === null || failed)) return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
-  if (load.state !== 'error') return <OpenFrame mood={MOOD.signIn} />;
+  if (load.state !== 'error') return <Finding />;
   return (
     <OpenFrame mood={MOOD.signIn}>
     <View style={styles.box} accessibilityRole="alert">

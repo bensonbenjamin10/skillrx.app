@@ -22,7 +22,7 @@ function Pages({ width }: { width: number }) {
  * read. It stands under every step from the splash to the code. A picture only: no touch reaches it and a screen reader
  * is not told of it.
  */
-export function NotesScene() {
+export function NotesScene({ running = true }: { /** False while another page covers it. */ running?: boolean }) {
   const { width, height, stage } = useOpenLayout();
   const insets = useSafeAreaInsets();
   const { dawn, pace, arrived } = useMood();
@@ -39,7 +39,7 @@ export function NotesScene() {
   return (
     <View style={styles.scene} pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Sky width={width} height={height} sky={stage.sky} dawn={dawn} glow={{ x: stage.centre, y: top + tall * 0.4, r: stage.page * 1.5 }} />
-      <SceneClockProvider pace={arrived ? pace : 0}>
+      <SceneClockProvider pace={arrived && running ? pace : 0}>
         <Animated.View style={[styles.pages, { left: stage.centre, top, opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [height * 0.45, 0] }) }] }]}>
           <Pages width={stage.page} />
         </Animated.View>

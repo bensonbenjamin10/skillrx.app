@@ -1,6 +1,6 @@
 import type { SegmentId } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { spaceKey } from '@skillrx/ui';
+import { radioKeys } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { StageIcon } from './StageIcon';
 
@@ -16,7 +16,7 @@ interface Props {
 export function StageCards({ segments, value, onChange, tiles }: Props) {
   return (
     <View style={tiles ? styles.tiles : styles.cards} accessibilityRole="radiogroup" accessibilityLabel="Where do you stand?">
-      {segments.map((s) => {
+      {segments.map((s, i) => {
         const on = value === s.id;
         return (
           <Pressable
@@ -26,7 +26,7 @@ export function StageCards({ segments, value, onChange, tiles }: Props) {
             aria-checked={on}
             accessibilityLabel={`${s.title}. ${s.subtitle}`}
             onPress={() => onChange(s.id)}
-            {...spaceKey(() => onChange(s.id))}
+            {...radioKeys(() => onChange(s.id), on || (value === null && i === 0))}
             style={({ pressed }) => [styles.card, tiles && styles.tile, on && styles.on, pressed && styles.pressed]}
           >
             <View style={styles.icon}><StageIcon stage={s.id} /></View>

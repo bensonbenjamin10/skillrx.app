@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { OpenSplash } from '../../src/open/OpenSplash';
+import { useInFront } from '../../src/open/useInFront';
 import { NotesScene } from '../../src/open/scene/NotesScene';
 
 /** Nothing here scrolls the window: a hidden overflow still can (a focus below the fold), a clipped one cannot. */
@@ -17,6 +18,8 @@ const SEE_THROUGH = { ...DefaultTheme, colors: { ...DefaultTheme.colors, backgro
  * first question is there.
  */
 export default function OpenLayout() {
+  // Under a page pushed over it (Delete my account) the notes wait.
+  const front = useInFront();
   // The page's own colour under the app (public/index.html) is the scene's while the scene is here, then the frame's.
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -26,7 +29,7 @@ export default function OpenLayout() {
   return (
     <View style={[styles.fill, CLIP]}>
       <StatusBar style="light" />
-      <NotesScene />
+      <NotesScene running={front} />
       <ThemeProvider value={SEE_THROUGH}>
         <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: styles.clear }} />
       </ThemeProvider>

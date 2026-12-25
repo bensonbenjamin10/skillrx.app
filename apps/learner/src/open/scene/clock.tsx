@@ -31,7 +31,7 @@ export function SceneClockProvider({ pace, children }: { pace: number; children:
   const still = useReducedMotion();
   const value = useRef(new Animated.Value(STILL_AT)).current;
   const [front, setFront] = useState(0);
-  const web = useRef({ at: 0, since: 0, pace: 1 }).current;
+  const web = useRef({ at: 0, since: performance.now(), pace: 1 }).current;
 
   useEffect(() => {
     if (!WEB) return;
@@ -72,7 +72,7 @@ export function SceneClockProvider({ pace, children }: { pace: number; children:
   }, [pace, still, value]);
 
   const clock = useMemo<Clock>(
-    () => ({ value, pace, still, front, now: () => web.at + (web.since ? (performance.now() - web.since) * web.pace : 0) }),
+    () => ({ value, pace, still, front, now: () => web.at + (performance.now() - web.since) * web.pace }),
     [value, pace, still, front, web],
   );
   return <SceneClock.Provider value={clock}>{children}</SceneClock.Provider>;

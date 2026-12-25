@@ -264,7 +264,6 @@ export const touchTarget = 44;
  */
 export const type = {
   /** The one big number of her plan before sign-up ("512 days", board OP4). */
-  hero: { size: 44, line: 50 },
   /** The days to her exam on the opening's plan (ADR-0042). */
   count: { size: 68, line: 70 },
   display: { size: 30, line: 36 },

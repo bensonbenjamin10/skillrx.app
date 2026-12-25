@@ -1,7 +1,7 @@
 import { formatMonthYear } from '@skillrx/contracts';
 import { color, font, numerals, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { hasFinePointer, spaceKey, useOpenLayout } from '@skillrx/ui';
-import { useEffect, useMemo, useRef, type ComponentRef } from 'react';
+import { hasFinePointer, radioKeys, useOpenLayout } from '@skillrx/ui';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { monthStops, stopOf } from './months';
@@ -13,8 +13,8 @@ const GAP = 6;
 const BLEED = space.xl;
 
 interface Props {
-  /** The exam date now. */
-  value: string;
+  /** The exam date now; null while the exam's own is on its way. */
+  value: string | null;
   min: string;
   max: string;
   /** The date the server suggests, and what it is ("Usual"). */
@@ -30,8 +30,15 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
   const rail = useRef<ComponentRef<typeof ScrollView>>(null);
   const at = useRef(0);
   const room = useRef(panel.width);
-  const on = stopOf(value);
+  const on = value ? stopOf(value) : null;
   const index = stops.findIndex((s) => s.key === on);
+  const [ends, setEnds] = useState({ first: false, last: false });
+  const place = (x: number) => {
+    at.current = x;
+    const first = x <= 1;
+    const last = x + room.current >= stops.length * (STOP + GAP) - GAP + BLEED * 2 - 1;
+    setEnds((e) => (e.first === first && e.last === last ? e : { first, last }));
+  };
   const show = (i: number, animated: boolean) => {
     at.current = Math.max(0, i * (STOP + GAP) + BLEED + STOP / 2 - room.current / 2);
     rail.current?.scrollTo({ x: at.current, animated });
@@ -46,7 +53,7 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
   };
   return (
     <View>
-      <PickLabel right={hasFinePointer() ? <View style={styles.steps}><Step d="M15 5l-7 7 7 7" label="Earlier months" onPress={() => step(-1)} /><Step d="M9 5l7 7-7 7" label="Later months" onPress={() => step(1)} /></View> : null}>
+      <PickLabel right={hasFinePointer() ? <View style={styles.steps}><Step d="M15 5l-7 7 7 7" label="Earlier months" off={ends.first} onPress={() => step(-1)} /><Step d="M9 5l7 7-7 7" label="Later months" off={ends.last} onPress={() => step(1)} /></View> : null}>
         Exam month
       </PickLabel>
       <ScrollView
@@ -56,7 +63,7 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
         keyboardShouldPersistTaps="handled"
         scrollEventThrottle={64}
         onScroll={(e) => {
-          at.current = e.nativeEvent.contentOffset.x;
+          place(e.nativeEvent.contentOffset.x);
         }}
         onLayout={(e) => {
           // Hidden behind a list it has no width; shown again, the month comes back into view.
@@ -73,7 +80,7 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
         accessibilityRole="radiogroup"
         accessibilityLabel="Exam month"
       >
-        {stops.map((s) => {
+        {stops.map((s, i) => {
           const picked = s.key === on;
           const suggested = usual !== null && stopOf(usual.date) === s.key;
           const [name, year] = formatMonthYear(s.date).split(' ') as [string, string];
@@ -86,7 +93,7 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
               aria-checked={picked}
               accessibilityLabel={`${name} ${year}${suggested ? `, ${usual.label.toLowerCase()}` : ''}`}
               onPress={pick}
-              {...spaceKey(pick)}
+              {...radioKeys(pick, picked || (index < 0 && i === 0))}
               style={({ pressed }) => [styles.stop, picked && styles.on, pressed && styles.pressed]}
             >
               <Text style={[styles.name, picked && styles.onText]}>{name}</Text>
@@ -99,9 +106,9 @@ export function MonthRail({ value, min, max, usual, onChange }: Props) {
   );
 }
 
-function Step({ d, label, onPress }: { d: string; label: string; onPress: () => void }) {
+function Step({ d, label, off, onPress }: { d: string; label: string; off: boolean; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.step, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: off }} disabled={off} onPress={onPress} style={({ pressed }) => [styles.step, off && styles.off, pressed && styles.pressed]}>
       <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" aria-hidden><Path d={d} stroke={color.tealText} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
     </Pressable>
   );
@@ -110,6 +117,7 @@ function Step({ d, label, onPress }: { d: string; label: string; onPress: () => 
 const styles = StyleSheet.create({
   steps: { flexDirection: 'row', marginVertical: -(touchTarget - type.label.line) / 2, marginRight: -space.md },
   step: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
+  off: { opacity: 0.35 },
   rail: { marginHorizontal: -BLEED, flexGrow: 0 },
   stops: { gap: GAP, paddingHorizontal: BLEED, paddingVertical: 3 },
   stop: { width: STOP, minHeight: 50, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: color.stateChip },

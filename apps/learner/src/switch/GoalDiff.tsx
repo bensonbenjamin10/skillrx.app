@@ -11,7 +11,7 @@ interface Props {
   stale: boolean;
 }
 
-/** What the change does, held over the button (ADR-0042 point 6): old struck through, new beside it, and what stays. */
+/** What the change does, held over the button (ADR-0042 point 8): old struck through, new beside it, and what stays. */
 export function GoalDiff({ saved, finishBy, change, stale }: Props) {
   return (
     <View style={[styles.box, stale && styles.stale]} accessibilityLiveRegion="polite">

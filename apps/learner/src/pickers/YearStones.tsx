@@ -1,5 +1,5 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { spaceKey } from '@skillrx/ui';
+import { radioKeys } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 const YEARS = ['First', 'Second', 'Third'] as const;
@@ -21,7 +21,7 @@ export function YearStones({ value, onChange }: { value: number | null; onChange
             aria-checked={on}
             accessibilityLabel={`${word} year`}
             onPress={() => onChange(year)}
-            {...spaceKey(() => onChange(year))}
+            {...radioKeys(() => onChange(year), on || (value === null && i === 0))}
             style={({ pressed }) => [styles.stop, pressed && styles.pressed]}
           >
             <View style={[styles.stone, value !== null && year < value && styles.past, on && styles.on]}>
