@@ -5,7 +5,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { AppNav, type AppTab } from './AppNav';
 import { MeMenu } from './MeMenu';
 import { forgetLoads } from '../states/lastLoad';
-import { SwitchSheet } from '../switch/SwitchSheet';
+import { SwitchScreen } from '../switch/SwitchScreen';
 import { clearStartDraft } from '../start/draft';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useSubscribe } from '../checkout/useSubscribe';
@@ -84,7 +84,7 @@ export function useAppChrome(
         } : undefined}
         subscribe={subscribe}
       />
-      <SwitchSheet
+      <SwitchScreen
         open={switching}
         initial={switchWith}
         onClose={() => setSwitching(false)}

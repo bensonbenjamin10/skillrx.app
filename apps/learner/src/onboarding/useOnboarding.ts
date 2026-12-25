@@ -1,5 +1,5 @@
-import type { Me, OnboardingOptions, OnboardingStep, PathProfile, UpdatePathProfileBody } from '@skillrx/contracts';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Me, OnboardingOptions, OnboardingStep, PathProfile } from '@skillrx/contracts';
+import { useCallback, useEffect, useState } from 'react';
 import { useSession, type SessionValue } from '../session/context';
 import { keepAdMeasurement } from '../me/ad/lastRead';
 import { noteHold } from '../me/deletion/hold';
@@ -41,16 +41,13 @@ export async function primeOnboarding(client: SessionValue['client'], doctorId: 
 
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: OnboardingData };
 
-/** Loads what onboarding needs (options, profile, name) and saves answers one at a time, in order. */
+/** Loads what says where a signed-in doctor belongs (options, profile, name). */
 export function useOnboarding() {
   const { client, doctor, signOut } = useSession();
   const doctorId = doctor?.id ?? '';
   const cached = cache?.doctorId === doctorId ? cache.data : null;
   const [load, setLoad] = useState<Load>(cached ? { state: 'ready', data: cached } : { state: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const chain = useRef<Promise<unknown>>(Promise.resolve());
 
   useEffect(() => {
     if (!doctorId || (cache?.doctorId === doctorId && attempt === 0)) return;
@@ -78,54 +75,10 @@ export function useOnboarding() {
     };
   }, [client, doctorId, attempt, signOut]);
 
-  const put = useCallback((data: Partial<OnboardingData>) => {
-    setLoad((l) => {
-      if (l.state !== 'ready') return l;
-      const next = { ...l.data, ...data };
-      cache = { doctorId, data: next };
-      return { state: 'ready', data: next };
-    });
-  }, [doctorId]);
-
-  /** Saves answers. Saves run one after another, so the last answer tapped is the one the server keeps. */
-  const save = useCallback(
-    (body: UpdatePathProfileBody): Promise<PathProfile | null> => {
-      setSaving(true);
-      setSaveError(null);
-      const run = chain.current.then(async () => {
-        try {
-          const { profile } = await client.path.updateProfile(body);
-          put({ profile });
-          return profile;
-        } catch (e) {
-          setSaveError(onboardingError(e));
-          return null;
-        }
-      });
-      chain.current = run;
-      void run.finally(() => chain.current === run && setSaving(false));
-      return run;
-    },
-    [client, put],
-  );
-
-  const rename = useCallback(
-    async (displayName: string): Promise<boolean> => {
-      try {
-        put({ me: await client.identity.updateMe({ displayName }) });
-        return true;
-      } catch (e) {
-        setSaveError(onboardingError(e));
-        return false;
-      }
-    },
-    [client, put],
-  );
-
   const retry = useCallback(() => {
     setLoad({ state: 'loading' });
     setAttempt((n) => n + 1);
   }, []);
 
-  return { load, save, rename, saving, saveError, retry };
+  return { load, retry };
 }

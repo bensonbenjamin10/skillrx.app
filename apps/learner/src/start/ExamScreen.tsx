@@ -1,95 +1,100 @@
-import { formatMonthYear, indiaToday, latestExamDate, type DailyMinutes } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
-import { BONES, Button, Skeleton } from '@skillrx/ui';
+import { indiaToday, latestExamDate } from '@skillrx/contracts';
+import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ChoiceCard } from '../onboarding/ChoiceCard';
-import { DateStepper } from '../onboarding/DateStepper';
-import { MinuteChips } from '../onboarding/MinuteChips';
-import { YearPicker } from '../onboarding/YearPicker';
-import { AnswerRows, type AnswerRow } from './AnswerRows';
+import { MOOD } from '../open/moods';
+import { OpenLoading } from '../open/OpenLoading';
+import { OpenTitle } from '../open/OpenTitle';
+import { ExamChips } from '../pickers/ExamChips';
+import { ExamPicker } from '../pickers/ExamPicker';
+import { MonthRail } from '../pickers/MonthRail';
+import { PickLabel } from '../pickers/PickLabel';
+import { usualLabel } from '../pickers/shelves';
+import { SpecialtyField } from '../pickers/SpecialtyField';
+import { SpecialtyPicker } from '../pickers/SpecialtyPicker';
+import { YearStones } from '../pickers/YearStones';
 import { setStartDraft, useStartDraft } from './draft';
-import { FinishStrip } from './FinishStrip';
-import { PlanAside } from './PlanAside';
+import { failLine } from './errors';
+import { daysLine, flagOf } from './flagOf';
 import { PlanProblem } from './PlanProblem';
 import { StartFrame } from './StartFrame';
 import { usePublicPlan } from './usePublicPlan';
-
-type Open = 'specialty' | 'year' | 'date' | null;
-const ORDINAL = ['', '1st', '2nd', '3rd'];
+import { noteUsual, usualDate } from './usualDate';
 
 /**
- * Spine steps 3 and 4 (boards OP2, OP3, OP9, OP13): her exam, specialty, year, the exam's usual month (changeable) and
- * minutes a day. Only the finish line shows here; the whole plan waits for step 3. Every answer re-asks the server.
+ * Spine step 3 (ADR-0042): her exam, and for a resident or a practising doctor the specialty (never chosen for her) and
+ * the year; then the exam's month, the usual one named. Long choices open their full list in the same panel.
  */
 export function ExamScreen() {
   const draft = useStartDraft();
   const plan = usePublicPlan(draft);
-  const [open, setOpen] = useState<Open>(null);
+  const [list, setList] = useState<'specialty' | 'exam' | null>(null);
   if (!draft.segment) return <Redirect href="/" />;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const p = plan.state === 'ready' ? plan.plan : plan.last;
+  const segment = p?.options.segments.find((s) => s.id === draft.segment);
+  // Another stage's plan can still be on screen for the moment its own takes to come: its exams are not hers.
+  const ready = p && segment && p.chosen.segment === draft.segment ? p : null;
+  const needsSpecialty = !!segment?.hasSpecialty && !draft.specialtyId;
+  const footer = <Button label="Continue" disabled={!ready || needsSpecialty || plan.state === 'error'} onPress={() => router.navigate('/start/time')} />;
+  const problem = plan.state === 'error' ? <PlanProblem message={plan.message} onRetry={plan.retry} /> : null;
   const stale = plan.state !== 'ready' || plan.stale;
-  const aside = <PlanAside step={2} plan={p} stale={stale} />;
-  const footer = <Button label="See my plan" disabled={!p || plan.state === 'error'} onPress={() => router.navigate('/start/plan')} />;
-  if (!p)
+  const say = plan.state === 'error' ? { line: failLine(plan.message) } : daysLine(ready, stale);
+  const frame = { mood: MOOD.exam, say, step: 2, onBack: back, footer };
+  if (!ready || !segment)
     return (
-      <StartFrame step={2} onBack={back} aside={aside} footer={footer}>
-        <Text accessibilityRole="header" style={styles.title}>Your exam</Text>
-        {plan.state === 'error' ? <PlanProblem message={plan.message} onRetry={plan.retry} /> : <Skeleton bones={BONES.form} label="Loading" />}
+      <StartFrame {...frame}>
+        <OpenTitle>Your exam</OpenTitle>
+        {problem ?? <OpenLoading />}
       </StartFrame>
     );
 
-  const { options, chosen } = p;
-  const segment = options.segments.find((s) => s.id === draft.segment)!;
-  const exam = options.exams.find((e) => e.id === chosen.examId);
-  const specialty = options.specialties.find((s) => s.id === chosen.specialtyId);
-  const toggle = (o: Exclude<Open, null>) => setOpen((now) => (now === o ? null : o));
-  const rows: AnswerRow[] = [];
-  if (segment.hasSpecialty && specialty)
-    rows.push({ key: 'specialty', label: 'Specialty', value: draft.segment === 'resident' ? `${specialty.degree} ${specialty.name}` : specialty.name, open: open === 'specialty', onChange: () => toggle('specialty') });
-  if (segment.hasResidencyYear && chosen.residencyYear)
-    rows.push({ key: 'year', label: 'Year', value: `${ORDINAL[chosen.residencyYear]} year`, open: open === 'year', onChange: () => toggle('year') });
-  rows.push({ key: 'date', label: 'Exam date', value: `${formatMonthYear(chosen.targetDate)} · ${draft.date ? 'you changed it' : (exam?.when ?? '')}`, open: open === 'date', onChange: () => toggle('date') });
+  const { options, chosen } = ready;
+  const exams = segment.examIds.flatMap((id) => options.exams.find((e) => e.id === id) ?? []);
+  if (!stale) noteUsual(ready, draft.date !== null);
+  // What she has just answered, whichever plan is on screen: a date made for another exam or year is never shown as hers.
+  const examId = draft.examId ?? chosen.examId;
+  const year = segment.hasResidencyYear ? (draft.residencyYear ?? chosen.residencyYear) : null;
+  const exam = exams.find((e) => e.id === examId);
+  const usual = usualDate(draft.segment, examId, year);
+  const same = chosen.examId === examId && chosen.residencyYear === year;
   const today = indiaToday(new Date());
-  const minutes = (m: number) => setStartDraft({ minutes: m as DailyMinutes });
-
+  const close = () => setList(null);
+  const pickExam = (id: string) => {
+    if (id !== draft.examId) setStartDraft({ examId: id, date: null });
+    close();
+  };
+  const over =
+    list === 'specialty' ? (
+      <SpecialtyPicker all={options.specialties} value={draft.specialtyId} onClose={close} onPick={(id) => { setStartDraft({ specialtyId: id }); close(); }} />
+    ) : list === 'exam' ? (
+      <ExamPicker exams={exams} value={examId} onClose={close} onPick={pickExam} />
+    ) : undefined;
   return (
-    <StartFrame step={2} onBack={back} aside={aside} footer={footer}>
-      <Text accessibilityRole="header" style={styles.title}>Your exam</Text>
-      <Text style={styles.label}>Which exam</Text>
-      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Which exam">
-        {segment.examIds.map((id) => (
-          <Button key={id} variant="chip" accessibilityRole="radio" selected={chosen.examId === id} label={options.exams.find((e) => e.id === id)?.name ?? id} onPress={() => setStartDraft({ examId: id, date: null })} />
-        ))}
-      </View>
-      <AnswerRows rows={rows} />
-      {open === 'specialty' ? (
-        <View style={styles.panel}>
-          {options.specialties.map((s) => (
-            <ChoiceCard key={s.id} title={draft.segment === 'resident' ? `${s.degree} ${s.name}` : s.name} selected={chosen.specialtyId === s.id} onPress={() => setStartDraft({ specialtyId: s.id })} />
-          ))}
-        </View>
+    <StartFrame {...frame} flag={plan.state === 'error' && !same ? null : flagOf(ready, stale)} over={over}>
+      <OpenTitle>Your exam</OpenTitle>
+      <PickLabel>Which exam</PickLabel>
+      <ExamChips exams={exams} value={examId} onPick={pickExam} onAll={() => setList('exam')} />
+      {segment.hasSpecialty ? (
+        <>
+          <PickLabel>Specialty</PickLabel>
+          <SpecialtyField value={options.specialties.find((s) => s.id === draft.specialtyId) ?? null} count={options.specialties.length} onOpen={() => setList('specialty')} />
+        </>
       ) : null}
-      {open === 'year' ? <View style={styles.panel}><YearPicker value={chosen.residencyYear} onChange={(y) => setStartDraft({ residencyYear: y, date: null })} /></View> : null}
-      {open === 'date' ? (
-        <View style={styles.panel}>
-          <DateStepper value={chosen.targetDate} min={today} max={latestExamDate(today)} onChange={(iso) => setStartDraft({ date: iso })} />
-        </View>
+      {segment.hasResidencyYear ? (
+        <>
+          <PickLabel>Year of residency</PickLabel>
+          <YearStones value={year} onChange={(y) => setStartDraft({ residencyYear: y, date: null })} />
+        </>
       ) : null}
-      <Text style={styles.label}>Time on a usual day</Text>
-      <MinuteChips options={options.dailyMinutes} value={draft.minutes} onChange={minutes} />
-      {p.finish ? <View style={styles.finish}><FinishStrip finish={p.finish} stale={stale} onUseMinutes={minutes} /></View> : null}
-      {plan.state === 'error' ? <View style={styles.finish}><PlanProblem message={plan.message} onRetry={plan.retry} /></View> : null}
+      <MonthRail
+        value={draft.date ?? usual ?? (same ? chosen.targetDate : null)}
+        min={today}
+        max={latestExamDate(today)}
+        usual={usual ? { date: usual, label: usualLabel(exam) } : null}
+        onChange={(date) => setStartDraft({ date })}
+      />
+      {problem}
     </StartFrame>
   );
 }
-
-const styles = StyleSheet.create({
-  title: { marginTop: space.xxl, marginBottom: space.lg, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
-  label: { marginTop: space.lg, marginBottom: space.sm, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.text },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.md },
-  panel: { marginTop: space.md, gap: space.sm },
-  finish: { marginTop: space.lg },
-});

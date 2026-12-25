@@ -1,14 +1,17 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { BONES, Button, Skeleton } from '@skillrx/ui';
+import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useHoldRead } from '../me/deletion/useHold';
+import { MOOD } from '../open/moods';
+import { Finding } from '../open/Finding';
+import { OpenFrame } from '../open/OpenFrame';
 import { useSession } from '../session/context';
 import { hrefFor } from './resume';
 import { useOnboarding } from './useOnboarding';
 
 /**
- * Welcome's footer for a signed-in doctor: finds where they left off (the server's profile) and goes there, so a
+ * A signed-in doctor at the front door: finds where they left off (the server's profile) and goes there, so a
  * new doctor starts onboarding, an unfinished one resumes it, and a finished one lands home.
  */
 export function Resume() {
@@ -21,14 +24,16 @@ export function Resume() {
   const { hold, failed } = useHoldRead();
   if (hold) return <Redirect href="/keep-account" />;
   if (load.state === 'ready' && (hold === null || failed)) return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
-  if (load.state !== 'error') return <Skeleton bones={BONES.actions} label="Loading your path" />;
+  if (load.state !== 'error') return <Finding />;
   return (
+    <OpenFrame mood={MOOD.signIn}>
     <View style={styles.box} accessibilityRole="alert">
       <Text style={styles.text}>{load.message}</Text>
       <Button label="Try again" onPress={retry} />
       <Button label="Sign out" variant="link" onPress={() => void signOut()} />
       <Button label="Delete my account" variant="link" onPress={() => router.push('/delete-account')} />
     </View>
+    </OpenFrame>
   );
 }
 

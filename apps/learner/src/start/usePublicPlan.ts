@@ -1,5 +1,5 @@
 import type { PublicPathPreview } from '@skillrx/contracts';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSession } from '../session/context';
 import { paramsOf, type StartDraft } from './draft';
 import { startError } from './errors';
@@ -9,10 +9,13 @@ export type PublicPlan =
   | { state: 'error'; message: string; last: PublicPathPreview | null }
   | { state: 'ready'; plan: PublicPathPreview; stale: boolean };
 
+/** A plan as held here: with the answers it was made for. */
+type Held = Exclude<PublicPlan, { state: 'ready' }> | { state: 'ready'; plan: PublicPathPreview; key: string };
+
 /** The options before a stage is chosen: the default plan's (the site's first plan), which carries them. */
 let options: PublicPathPreview | null = null;
 /** The last plan this device was shown, so going back and forth between steps never flashes a loader. */
-let shown: PublicPathPreview | null = null;
+let shown: { plan: PublicPathPreview; key: string } | null = null;
 
 /**
  * Her plan from the public preview (no account, nothing saved): the server's words for her answers. While a new
@@ -24,21 +27,20 @@ export function usePublicPlan(d: StartDraft): PublicPlan & { retry: () => void }
   const params = paramsOf(d);
   const key = params ? [params.segment, params.specialtyId, params.residencyYear, params.examId, params.minutes, d.date ?? ''].join('/') : '';
   const [attempt, setAttempt] = useState(0);
-  const first = params ? shown : options;
-  const [plan, setPlan] = useState<PublicPlan>(first ? { state: 'ready', plan: first, stale: !!params } : { state: 'loading', last: null });
-  const lastKey = useRef<string | null>(null);
+  const [plan, setPlan] = useState<Held>(() => {
+    if (params) return shown ? { state: 'ready', ...shown } : { state: 'loading', last: null };
+    return options ? { state: 'ready', plan: options, key: '' } : { state: 'loading', last: null };
+  });
 
   useEffect(() => {
     let live = true;
     const ask = params ? client.publicSite.pathPreviewFor(params, d.date ? { date: d.date } : undefined) : client.publicSite.pathPreview();
-    setPlan((p) => (p.state === 'ready' ? { ...p, stale: lastKey.current !== key } : p));
     ask
       .then((r) => {
         if (!live) return;
-        lastKey.current = key;
-        if (params) shown = r;
+        if (params) shown = { plan: r, key };
         else options = r;
-        setPlan({ state: 'ready', plan: r, stale: false });
+        setPlan({ state: 'ready', plan: r, key });
       })
       .catch((e: unknown) => {
         if (!live) return;
@@ -50,5 +52,7 @@ export function usePublicPlan(d: StartDraft): PublicPlan & { retry: () => void }
     // `params` is rebuilt every render; `key` is what it says.
   }, [client, key, attempt]);
 
-  return { ...plan, retry: () => setAttempt((n) => n + 1) };
+  const retry = () => setAttempt((n) => n + 1);
+  // Told from the answers in hand, not from an effect: the very render she answers in already calls the old plan stale.
+  return plan.state === 'ready' ? { state: 'ready', plan: plan.plan, stale: plan.key !== key, retry } : { ...plan, retry };
 }

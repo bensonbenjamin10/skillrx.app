@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
 import { useRef, useState } from 'react';
+import { useLeaveTo } from '../nav/useLeaveTo';
 import { useSession } from '../session/context';
 import { clearStartDraft } from './draft';
 import { finishStart, SAVE_AGAIN } from './finishStart';
@@ -12,6 +12,7 @@ export const NOT_SAVED = 'We couldn’t save your plan. Your answers are kept: c
  */
 export function useSaveAgain() {
   const { client, doctor } = useSession();
+  const leaveTo = useLeaveTo();
   const inflight = useRef(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -24,8 +25,7 @@ export function useSaveAgain() {
       const { to, saved } = await finishStart(client, doctor.id);
       if (to === SAVE_AGAIN) setFailed(true);
       else {
-        if (router.canDismiss()) router.dismissAll();
-        router.replace(to);
+        leaveTo(to);
         if (saved) clearStartDraft();
       }
     } finally {

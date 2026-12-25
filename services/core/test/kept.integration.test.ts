@@ -81,7 +81,7 @@ afterAll(async () => {
   await sql?.end();
 });
 
-describe('what a doctor has kept (R1-277): the counts on their page, and the notes behind them', () => {
+describe('what a doctor has kept (R1-281): the counts on their page, and the notes behind them', () => {
   it('1. needs a sign-in, and starts at nothing', async () => {
     expect((await call('GET', routes.kept.kept.path, undefined, '')).status).toBe(401);
     expect(await kept()).toEqual(NOTHING);
