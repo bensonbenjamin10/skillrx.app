@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CHART_TONES, type Film, FILM_LOOKS, type FilmScene, PAINTS, type Scene, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
+import { CHART_TONES, type Film, FILM_LOOKS, type FilmScene, PAINTS, type Scene, Step, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
 import { z } from 'zod';
 import { log } from '../../../platform/log';
 import { AiService, type Structured } from '../../ai';
@@ -134,7 +134,9 @@ export class UpdatesWriterService {
     if (!doubts.length) return null;
     const reply = await this.ai.structured({ purpose: 'updates.mend', system: WRITE_SYSTEM, prompt: mendPrompt(w, doubts, first.u), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
     const next = reply.ok && (reply.value.worth || w.sentBack) ? this.wordsOf(reply.value, w, slug) : null;
-    const better = next && reader.unproven(this.toRead(next, w, slug)) <= reader.unproven(this.toRead(first, w, slug)) ? next : null;
+    // No better: more is unproven, sourced claims went that nobody doubted, or a good film is lost to one long line.
+    const worse = (n: Words) => n.document.claims.length < first.document.claims.length - doubts.length || (first.film && !n.film) || reader.unproven(this.toRead(n, w, slug)) > reader.unproven(this.toRead(first, w, slug));
+    const better = next && !worse(next) ? next : null;
     log.info('UPDATE_MENDED', better ? 'the mended words are kept' : 'the first words are kept', { doubts: doubts.length, kept: !!better });
     return better;
   }
@@ -152,7 +154,11 @@ export class UpdatesWriterService {
   /** For the reader: a moving picture's steps are words too, and pictures of ours that will be drawn over say nothing. */
   private toRead({ u, film, document }: Words, w: WriteFrom, slug: string | null): UpdateDocument {
     const scene: Scene = { ...NEUTRAL, ground: 'tealTint', alt: 'Drawing: pages of a document' };
-    const figures: Pictures['figures'] = new Map(u.parts.flatMap((p, i) => (p.type === 'animation' && stepsOf(p).length > 1 ? [[i, { scene, steps: stepsOf(p).map((s) => ({ ...s, at: [] })) }] as const] : [])));
+    const figures = new Map<number, { scene: Scene; steps: Extract<Drawn, { ok: true }>['steps'] }>();
+    u.parts.forEach((p, i) => {
+      const steps = Step.array().min(2).safeParse(stepsOf(p).map((s) => ({ ...s, at: [] })));
+      if (p.type === 'animation' && steps.success) figures.set(i, { scene, steps: steps.data });
+    });
     const read = documentOf(u, w, { hero: scene, figures, film }, slug);
     return read.ok ? read.document : document;
   }

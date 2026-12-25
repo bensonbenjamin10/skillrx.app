@@ -63,6 +63,9 @@ describe('writing an update', () => {
     const good = words('Give a little, and look again.');
     const worse = await writer(good, { ...good, summary: 'It cut deaths by 40%.' }).service.write(from, null, { doubts: async () => ['x'], unproven: (d) => (d.summary.includes('40') ? 2 : 1) });
     expect(worse).toMatchObject({ document: { summary: was } });
+    const claimed = { ...good, claims: [1, 2, 3].map((i) => ({ text: `Fact ${'x'.repeat(i)}`, quote: 'a trial in adults' })) };
+    expect(await writer(claimed, { ...good, summary: 'Two of its sources are gone.' }).service.write(from, null, reader(['x']))).toMatchObject({ document: { summary: was } });
+    expect(await writer(good, { ...long, summary: 'Its film is gone.' }).service.write(from, null, reader(['x']))).toMatchObject({ document: { summary: was } });
     expect(await writer(good, { ...good, summary: 'x'.repeat(400) }).service.write(from, null, reader(['x']))).toMatchObject({ document: { summary: was } });
   });
 });
