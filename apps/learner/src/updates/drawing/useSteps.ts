@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/** How long the first step waits once Play is pressed: it was already read on the page, so the picture moves almost at once. */
+/** How long the step on the page waits once Play is pressed: it was already read, so the picture moves almost at once. */
 const START_MS = 350;
 
 /**
@@ -12,11 +12,14 @@ export function useSteps(count: number, every: number, quickStart = false) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const last = step >= count - 1;
+  // Set by Play, for its first step only; from the start again, the first step is given its time.
+  const quick = useRef(false);
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => (last ? setPlaying(false) : setStep((s) => s + 1)), step === 0 && quickStart ? Math.min(START_MS, every) : every);
+    const t = setTimeout(() => (last ? setPlaying(false) : setStep((s) => s + 1)), quick.current ? START_MS : every);
+    quick.current = false;
     return () => clearTimeout(t);
-  }, [playing, step, last, every, quickStart]);
+  }, [playing, step, last, every]);
   useFocusEffect(useCallback(() => () => setPlaying(false), []));
   const go = useCallback((n: number) => {
     setPlaying(false);
@@ -24,8 +27,9 @@ export function useSteps(count: number, every: number, quickStart = false) {
   }, []);
   const toggle = useCallback(() => {
     if (playing) return setPlaying(false);
+    quick.current = quickStart && !last;
     if (last) setStep(0);
     setPlaying(true);
-  }, [playing, last]);
+  }, [playing, last, quickStart]);
   return { step, playing, last, go, toggle };
 }
