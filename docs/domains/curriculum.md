@@ -22,7 +22,8 @@ When the console starts editing curricula (R1-02) it moves behind a repository; 
 
 Specialties (pilot): General Medicine (MD, Harrison's 21e), General Surgery (MS, Bailey & Love 28e), Obstetrics &
 Gynaecology (MS, Williams Obstetrics 26e), Radiation Oncology (MD, Perez & Brady 8e; ADR-0031, book `perez-brady-8e`,
-short label "PB8"). Textbook editions are defaults "set by Rx" until licensing confirms them.
+short label "PB8"), Anaesthesiology (MD, Morgan & Mikhail 7e), Paediatrics (MD, Nelson 22e) and Orthopaedics (MS,
+Apley & Solomon 10e; all three ADR-0046). Textbook editions are defaults "set by Rx" until licensing confirms them.
 Stages without a specialty learn on the pilot subject, Medicine.
 
 Exam calendars are usual months, never announced dates (D-21 open): MBBS university Jun/Dec; NEET PG Aug; INI-CET

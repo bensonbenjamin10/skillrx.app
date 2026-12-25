@@ -1,0 +1,1749 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "rickets-vitamin-d",
+    "title": "Rickets: feed the bone, then ask why it failed",
+    "chapter": 69,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Rickets",
+      "Nutritional rickets",
+      "Hypovitaminosis D",
+      "Hypophosphataemic rickets",
+      "XLH",
+      "VDDR",
+      "Refractory rickets",
+      "Bow legs",
+      "Stoss therapy",
+      "Hypocalcaemic seizure",
+      "Vitamin D toxicity",
+      "HPP"
+    ],
+    "alsoCovers": [
+      610,
+      747
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP: vitamin D deficiency and rickets, revised 2021 guideline (Indian Pediatr 2022, volume 59)",
+      "IAP Standard Treatment Guidelines 2022: rickets",
+      "Global consensus on nutritional rickets (2016)",
+      "ICMR-NIN: nutrient requirements for Indians (2020)",
+      "Comprehensive National Nutrition Survey 2016-18"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-rk-treat",
+    "q-rk-split"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rk-why",
+      "level": 1,
+      "text": "Why the growth plate stays soft",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rk-what",
+      "content": [
+        {
+          "text": "Rickets is failed mineral at an open growth plate.",
+          "bold": true
+        },
+        {
+          "text": " Cartilage grows but does not calcify, so the end of the bone widens, frays and bends. "
+        },
+        {
+          "text": "Osteomalacia",
+          "bold": true
+        },
+        {
+          "text": " is the same fault in formed bone, at any age. The final step in every type is "
+        },
+        {
+          "text": "too little phosphate",
+          "bold": true
+        },
+        {
+          "text": " at the growth plate. It is low because PTH wastes it (calcipenic), or because the kidney leaks it (phosphopenic)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-hormones",
+      "caption": "Who runs calcium and phosphate",
+      "rowHeaders": true,
+      "columns": [
+        "Hormone",
+        "From",
+        "Calcium",
+        "Phosphate",
+        "How"
+      ],
+      "rows": [
+        {
+          "id": "r-pth",
+          "cells": [
+            [
+              {
+                "text": "PTH",
+                "bold": true
+              }
+            ],
+            "Parathyroid, when calcium falls",
+            "Up",
+            [
+              {
+                "text": "Down",
+                "bold": true
+              }
+            ],
+            "Frees both from bone, holds calcium and wastes phosphate in the kidney, switches on 1-alpha-hydroxylase"
+          ]
+        },
+        {
+          "id": "r-cal",
+          "cells": [
+            [
+              {
+                "text": "Calcitriol",
+                "bold": true
+              },
+              {
+                "text": ", 1,25(OH)2D"
+              }
+            ],
+            "Kidney",
+            "Up",
+            "Up",
+            "Absorbs both from the gut, restrains PTH"
+          ]
+        },
+        {
+          "id": "r-fgf",
+          "cells": [
+            [
+              {
+                "text": "FGF23",
+                "bold": true
+              }
+            ],
+            "Bone cells",
+            "Little change",
+            [
+              {
+                "text": "Down",
+                "bold": true
+              }
+            ],
+            "Wastes phosphate, and lowers calcitriol"
+          ]
+        },
+        {
+          "id": "r-ct",
+          "cells": [
+            "Calcitonin",
+            "C cells of the thyroid",
+            "Down a little",
+            "Down a little",
+            "Slows bone loss. Small role in health"
+          ]
+        },
+        {
+          "id": "r-rp",
+          "cells": [
+            "PTHrP",
+            "Placenta, breast, some tumours",
+            "Up",
+            "Down",
+            "Acts like PTH. Matters in the fetus and in cancer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-path",
+      "content": [
+        {
+          "text": "Skin makes "
+        },
+        {
+          "text": "vitamin D3",
+          "bold": true
+        },
+        {
+          "text": " from UVB light. The "
+        },
+        {
+          "text": "liver",
+          "bold": true
+        },
+        {
+          "text": " turns it into 25(OH)D, which is the store and "
+        },
+        {
+          "text": "the one to measure",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "kidney",
+          "bold": true
+        },
+        {
+          "text": " turns that into calcitriol, the active form. Magnesium is needed to release PTH, so low calcium that will not rise needs a magnesium level. The calcium-sensing receptor sets the point at which PTH switches on."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rk-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Breastfed babies with no vitamin D drops",
+              "bold": true
+            },
+            {
+              "text": ", above all if the mother is deficient."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Little sun: indoors, covered, polluted cities, winter, darker skin."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Little calcium",
+              "bold": true
+            },
+            {
+              "text": ": no milk, a cereal diet rich in phytate. Vitamin D may be normal."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Born preterm."
+        },
+        {
+          "id": "i-e",
+          "text": "Coeliac, liver or kidney disease; phenytoin, phenobarbitone, steroids."
+        },
+        {
+          "id": "i-f",
+          "text": "Adolescent girls in a growth spurt."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-hormoneq",
+      "questionId": "q-rk-hormoneq"
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-see",
+      "level": 1,
+      "text": "See it, prove it, sort it",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-rk-signs",
+      "caption": "What to look for, by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Presents with",
+        "Signs"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Under 6 months",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hypocalcaemic fits",
+                "bold": true
+              },
+              {
+                "text": ", jitteriness, stridor, apnoea, heart failure"
+              }
+            ],
+            "Few bone signs. Craniotabes after 3 months"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            [
+              {
+                "text": "6 months to 3 years",
+                "bold": true
+              }
+            ],
+            "Late sitting and walking, bow legs, chest infections",
+            [
+              {
+                "text": "Wide wrists",
+                "bold": true
+              },
+              {
+                "text": ", rosary, frontal bossing, late fontanelle, Harrison groove, double malleolus, late teeth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ado",
+          "cells": [
+            [
+              {
+                "text": "Adolescent",
+                "bold": true
+              }
+            ],
+            "Leg pain, cramps, trouble with stairs",
+            "Knock knees, carpopedal spasm, weak hips. Few or no wrist signs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rk-wrist",
+      "content": [
+        {
+          "text": "The earliest signs are where bone grows fastest: "
+        },
+        {
+          "text": "skull in the first months, ribs and wrists by 6 to 12 months, legs once she stands.",
+          "bold": true
+        },
+        {
+          "text": " Bow legs without a wide wrist in a well child of 18 months are usually normal. Normal bowing goes by 2 years, then knock knees come at 3 to 4 years and settle by 7."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rk-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "X-ray of one wrist, or a knee",
+              "bold": true
+            },
+            {
+              "text": ": wide growth plate, then "
+            },
+            {
+              "text": "cupping, splaying and fraying",
+              "bold": true
+            },
+            {
+              "text": " of the metaphysis."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Calcium, phosphate, "
+            },
+            {
+              "text": "alkaline phosphatase",
+              "bold": true
+            },
+            {
+              "text": ", creatinine, albumin."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "25(OH)D, PTH and calcitriol are "
+            },
+            {
+              "text": "not needed",
+              "bold": true
+            },
+            {
+              "text": " in the usual nutritional case (IAP). Send them if the story, the tests or the response is odd."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-labs",
+      "caption": "Read the pattern",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Calcium",
+        "Phosphate",
+        "ALP",
+        "PTH",
+        "Extra clue"
+      ],
+      "rows": [
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "Vitamin D lack",
+                "bold": true
+              }
+            ],
+            "Low or normal",
+            "Low",
+            "High",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "25(OH)D under 12 ng/mL"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Calcium lack",
+            "Low or normal",
+            "Low",
+            "High",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "25(OH)D normal or a little low, calcitriol high"
+          ]
+        },
+        {
+          "id": "r-v1",
+          "cells": [
+            "VDDR type 1",
+            "Low",
+            "Low",
+            "High",
+            "High",
+            [
+              {
+                "text": "25(OH)D normal, "
+              },
+              {
+                "text": "calcitriol low",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v2",
+          "cells": [
+            "VDDR type 2",
+            "Low",
+            "Low",
+            "High",
+            "High",
+            [
+              {
+                "text": "Calcitriol very high, alopecia",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-x",
+          "cells": [
+            [
+              {
+                "text": "X-linked hypophosphataemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            "High",
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              },
+              {
+                "text": " or a little high"
+              }
+            ],
+            "Phosphate in urine, dental abscess, family"
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Kidney failure",
+            "Low or normal",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "High",
+            "High",
+            "Creatinine high"
+          ]
+        },
+        {
+          "id": "r-hpp",
+          "cells": [
+            [
+              {
+                "text": "Hypophosphatasia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal or "
+              },
+              {
+                "text": "high",
+                "bold": true
+              }
+            ],
+            "Normal or high",
+            [
+              {
+                "text": "LOW",
+                "bold": true
+              }
+            ],
+            "Normal or low",
+            "Early tooth loss"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-cut",
+      "caption": "25(OH)D cut-offs (IAP 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Meaning",
+        "Act?"
+      ],
+      "rows": [
+        {
+          "id": "r-def",
+          "cells": [
+            [
+              {
+                "text": "Under 12 ng/mL",
+                "bold": true
+              },
+              {
+                "text": " (30 nmol/L)"
+              }
+            ],
+            "Deficient",
+            "Treat, even without symptoms"
+          ]
+        },
+        {
+          "id": "r-ins",
+          "cells": [
+            "12 to 20 ng/mL",
+            "Insufficient",
+            "Treat if symptomatic (fits, tetany, cardiomyopathy) or at high risk"
+          ]
+        },
+        {
+          "id": "r-ok",
+          "cells": [
+            "Above 20 ng/mL",
+            "Enough",
+            "No treatment"
+          ]
+        },
+        {
+          "id": "r-tox",
+          "cells": [
+            [
+              {
+                "text": "Above 100 ng/mL with high calcium",
+                "bold": true
+              },
+              {
+                "text": " in blood or urine"
+              }
+            ],
+            "Toxic",
+            "Stop vitamin D. Between 50 and 100, give no more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-split",
+      "questionId": "q-rk-split"
+    },
+    {
+      "type": "trap",
+      "id": "b-rk-screen",
+      "title": "Where people go wrong: testing 25(OH)D in well children with \"growing pains\"",
+      "content": [
+        {
+          "text": "Many normal Indian children have a level of 12 to 20 ng/mL. A report printed \"low below 30\" uses an old adult cut-off. IAP advises "
+        },
+        {
+          "text": "no screening of well children",
+          "bold": true
+        },
+        {
+          "text": ". Leg pain with a normal ALP and X-ray is not rickets, and weekly sachets for it are how toxicity starts."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-treat",
+      "level": 1,
+      "text": "Treat: vitamin D and calcium together",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-rk-dose",
+      "caption": "Nutritional rickets: cholecalciferol by mouth (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Daily for **12 weeks**: first choice",
+        "If daily dosing will fail",
+        "Then every day"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Under 6 months",
+            [
+              {
+                "text": "2,000 IU",
+                "bold": true
+              }
+            ],
+            "None. No large doses",
+            "400 IU"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "6 to 12 months",
+            [
+              {
+                "text": "2,000 IU",
+                "bold": true
+              }
+            ],
+            "60,000 IU once a month, 3 doses",
+            "400 IU"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Over 1 year",
+            [
+              {
+                "text": "3,000 IU",
+                "bold": true
+              }
+            ],
+            "60,000 IU every 2 weeks, 5 doses",
+            "600 IU, from food, sun or drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rk-calcium",
+      "content": [
+        {
+          "text": "Never vitamin D alone.",
+          "bold": true
+        },
+        {
+          "text": " Give elemental calcium "
+        },
+        {
+          "text": "50 to 75 mg/kg/day, at most 500 mg a day",
+          "bold": true
+        },
+        {
+          "text": ", from food or a supplement, through the course. Calcium carbonate is 40% calcium and goes with food. Bone that starts to heal pulls calcium in fast (\"hungry bone\"), so vitamin D alone can bring on tetany."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rk-algo",
+      "title": "From wide wrists to healed bone",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Rickets on X-ray. Is the child fitting, in tetany or in heart failure with low calcium?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "10% calcium gluconate 2 mL/kg (at most 20 mL), diluted, over 10 to 20 minutes with ECG. Then a drip or oral calcium. Add calcitriol for a few days. Then treat as below"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Any clue to another cause? Kidney or liver disease, poor growth with polyuria, bald scalp, affected family, preterm birth, treated before without healing",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Test first: 25(OH)D, PTH, bicarbonate, creatinine, liver tests, urine calcium, phosphate and sugar, kidney scan"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Vitamin D daily for 12 weeks with calcium. X-ray at **4 weeks**. Is there a white line of healing?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Did he take it? If he did, look for malabsorption, then non-nutritional rickets"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "At **12 weeks**: X-ray, calcium, phosphate, ALP, 25(OH)D. All healed?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Maintenance dose, sun and diet"
+            },
+            {
+              "label": "Not fully",
+              "outcome": "Go on with treatment doses, and look again for a cause"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-treat",
+      "questionId": "q-rk-treat"
+    },
+    {
+      "type": "case",
+      "id": "b-rk-fit",
+      "title": "The third fit this week",
+      "presentation": "A 4-month-old, exclusively breastfed, no drops, has had three short fits without fever. He is alert between them. Glucose is 88 mg/dL. Calcium is 5.6 mg/dL, phosphate 3.4 mg/dL, ALP 1,250 IU/L.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What does the pattern say?",
+          "reveal": "Low calcium with high ALP and phosphate that is not high: vitamin D lack. In hypoparathyroidism phosphate is high and ALP is normal."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "He weighs 6 kg. Your first drug?",
+          "reveal": "10% calcium gluconate 2 mL/kg: 12 mL, diluted, over 10 to 20 minutes, ECG on. Stop if the pulse slows. Watch the vein, for a leak burns the skin."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "He fits again. What else?",
+          "reveal": "Check magnesium. Repeat calcium, then a drip. Antiseizure drugs do little until the calcium is up."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "And then?",
+          "reveal": "Vitamin D 2,000 IU a day for 12 weeks with oral calcium 50 to 75 mg/kg/day. Look at the heart by echo. Test and treat his mother."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-follow",
+      "content": [
+        {
+          "text": "What healing looks like.",
+          "bold": true
+        },
+        {
+          "text": " ALP may rise at first, then falls over months. The white line appears by 4 weeks. Growth picks up. Bowing in a toddler mostly corrects over 1 to 2 years once the bone is sound. Do not brace, and "
+        },
+        {
+          "text": "do not cut a bone that is still rachitic",
+          "bold": true
+        },
+        {
+          "text": ". Refer if a marked bend remains after healing, or if it is one-sided or getting worse."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-prevent",
+      "caption": "Prevention (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Who",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Every infant",
+                "bold": true
+              },
+              {
+                "text": ", breast or formula, preterm too"
+              }
+            ],
+            [
+              {
+                "text": "400 IU a day",
+                "bold": true
+              },
+              {
+                "text": " from birth to 1 year"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            "Well child over 1 year",
+            "No routine drops. Diet and sun give 400 to 600 IU a day"
+          ]
+        },
+        {
+          "id": "r-hr",
+          "cells": [
+            "High risk: cerebral palsy, kidney or liver disease, malabsorption, steroids, antiseizure drugs",
+            [
+              {
+                "text": "At least "
+              },
+              {
+                "text": "400 IU a day",
+                "bold": true
+              },
+              {
+                "text": ". Keep 25(OH)D above 20 ng/mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sun",
+          "cells": [
+            "Sun, 11 am to 3 pm, 5 days a week, face, arms and legs bare",
+            [
+              {
+                "text": "17 to 30 minutes",
+                "bold": true
+              },
+              {
+                "text": " (infant), "
+              },
+              {
+                "text": "30 to 45 minutes",
+                "bold": true
+              },
+              {
+                "text": " (older child)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Calcium, daily allowance",
+            "300 mg under 1 year, 500 mg at 1 to 3, 550 mg at 4 to 6, 650 mg at 7 to 9 years. Milk, curd, ragi, sesame, greens"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-notheal",
+      "questionId": "q-rk-notheal"
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-odd",
+      "level": 1,
+      "text": "When it is not ordinary rickets",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-rk-types",
+      "caption": "The rickets that vitamin D alone does not cure",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Fault",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-x",
+          "cells": [
+            [
+              {
+                "text": "X-linked hypophosphataemia (PHEX)",
+                "bold": true
+              },
+              {
+                "text": ", X-linked dominant"
+              }
+            ],
+            "High FGF23",
+            [
+              {
+                "text": "Elemental phosphorus 20 to 60 mg/kg/day in 4 to 6 doses (IAP: 35 to 75) with calcitriol 20 to 40 ng/kg/day; or "
+              },
+              {
+                "text": "burosumab",
+                "bold": true
+              },
+              {
+                "text": " 0.8 mg/kg under the skin every 2 weeks, at most 90 mg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tio",
+          "cells": [
+            "Tumour-induced osteomalacia (rare, acquired)",
+            "A small tumour makes FGF23. Older child, no family history",
+            "Find it and remove it"
+          ]
+        },
+        {
+          "id": "r-v1",
+          "cells": [
+            [
+              {
+                "text": "VDDR type 1",
+                "bold": true
+              },
+              {
+                "text": " (1-alpha-hydroxylase)"
+              }
+            ],
+            "Cannot make calcitriol",
+            "Calcitriol 10 to 100 ng/kg/day in 2 to 3 doses, set by calcium, PTH and ALP, for life. Calcium 30 to 75 mg/kg/day. The IAP table prints 150 to 200 ng/kg/day: leave doses above 100 to a specialist"
+          ]
+        },
+        {
+          "id": "r-v2",
+          "cells": [
+            [
+              {
+                "text": "VDDR type 2",
+                "bold": true
+              },
+              {
+                "text": " (receptor)"
+              }
+            ],
+            "Cannot respond to it",
+            "Calcitriol 1 to 6 mcg a day, with calcium 150 to 200 mg/kg/day or IV calcium"
+          ]
+        },
+        {
+          "id": "r-rta",
+          "cells": [
+            "Distal renal tubular acidosis",
+            "Acid dissolves bone. Polyuria, poor growth, low potassium, nephrocalcinosis",
+            "Alkali and potassium. Bones heal when the acid is corrected"
+          ]
+        },
+        {
+          "id": "r-fan",
+          "cells": [
+            "Fanconi syndrome (cystinosis, tyrosinaemia, Wilson disease)",
+            "Leaks phosphate, sugar, amino acids and bicarbonate",
+            "Treat the cause; replace the losses"
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Chronic kidney disease",
+            "Too little calcitriol, too much phosphate",
+            "Diet, phosphate binder, active vitamin D"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "Metabolic bone disease of prematurity",
+            "Too little phosphate and calcium",
+            "Fortified milk, phosphate and calcium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rk-phos",
+      "content": [
+        {
+          "text": "In X-linked hypophosphataemia, phosphate given without calcitriol drives PTH up, and too much of both gives "
+        },
+        {
+          "text": "nephrocalcinosis",
+          "bold": true
+        },
+        {
+          "text": ". Scan the kidneys every 1 to 2 years and follow ALP, PTH and urine calcium. Aim for straighter legs and a falling ALP, "
+        },
+        {
+          "text": "not a normal phosphate",
+          "bold": true
+        },
+        {
+          "text": ". Never give burosumab with phosphate or calcitriol."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-hpp",
+      "content": [
+        {
+          "text": "Hypophosphatasia is the look-alike with a LOW alkaline phosphatase.",
+          "bold": true
+        },
+        {
+          "text": " The gene ALPL fails, pyrophosphate builds up and blocks mineral. A newborn may have soft ribs and die of breathing failure. An infant has poor growth, "
+        },
+        {
+          "text": "high calcium, a tight skull",
+          "bold": true
+        },
+        {
+          "text": ", and fits that respond to "
+        },
+        {
+          "text": "pyridoxine",
+          "bold": true
+        },
+        {
+          "text": ". A child "
+        },
+        {
+          "text": "loses milk teeth before 5 years, root and all",
+          "bold": true
+        },
+        {
+          "text": ". Pyridoxal phosphate is high. "
+        },
+        {
+          "text": "Do not give rickets doses of vitamin D or calcium",
+          "bold": true
+        },
+        {
+          "text": ", for calcium is normal or high already. The enzyme "
+        },
+        {
+          "text": "asfotase alfa",
+          "bold": true
+        },
+        {
+          "text": " is 2 mg/kg under the skin 3 times a week, or 1 mg/kg 6 times a week."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-toxic",
+      "caption": "Vitamin D poisoning",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-why",
+          "cells": [
+            "Cause",
+            "Repeated 60,000 IU sachets or injections, drops given by the bottle cap, wrong strength (400 IU per drop read as per mL)"
+          ]
+        },
+        {
+          "id": "r-see",
+          "cells": [
+            "Signs",
+            [
+              {
+                "text": "Vomiting, constipation, poor feeding, floppy, "
+              },
+              {
+                "text": "thirst and polyuria",
+                "bold": true
+              },
+              {
+                "text": ", weight loss, high blood pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lab",
+          "cells": [
+            "Tests",
+            [
+              {
+                "text": "High calcium, "
+              },
+              {
+                "text": "PTH suppressed",
+                "bold": true
+              },
+              {
+                "text": ", 25(OH)D above 100 ng/mL, urine calcium high, nephrocalcinosis"
+              },
+              {
+                "text": ". Upper limit of calcium: 11.3 mg/dL under 1 year, 11.1 at 1 to 3 years, 10.7 from 4 years (IAP)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            "Stop vitamin D and calcium. IV normal saline, then furosemide only once well filled. Prednisolone 1 to 2 mg/kg/day. If calcium stays very high, with a specialist: pamidronate 0.5 to 1 mg/kg IV over 4 hours"
+          ]
+        },
+        {
+          "id": "r-wait",
+          "cells": [
+            "Follow up",
+            "Vitamin D sits in fat, so calcium can rise again for weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-hppq",
+      "questionId": "q-rk-hppq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-toxq",
+      "questionId": "q-rk-toxq"
+    },
+    {
+      "type": "india",
+      "id": "b-rk-india",
+      "content": [
+        {
+          "text": "In the national survey (CNNS 2016-18), 25(OH)D was under 12 ng/mL in "
+        },
+        {
+          "text": "14% of children of 1 to 4 years, 18% at 5 to 9 and 24% of adolescents",
+          "bold": true
+        },
+        {
+          "text": ", with girls (34%) far above boys (14%). Milk in India holds little vitamin D unless fortified; look for the "
+        },
+        {
+          "text": "+F mark",
+          "bold": true
+        },
+        {
+          "text": ". Sachets and injections are sold as 60,000 IU and more, and drops as 400 or 800 IU per mL, or 400 IU per drop. "
+        },
+        {
+          "text": "Write IU per day and mL per day",
+          "bold": true
+        },
+        {
+          "text": " on the prescription."
+        }
+      ],
+      "sources": [
+        "Comprehensive National Nutrition Survey 2016-18",
+        "IAP: vitamin D deficiency and rickets, revised 2021 guideline",
+        "FSSAI food fortification standards"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-rk-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Rickets is failed mineral at the growth plate. Wrist X-ray and ALP make the diagnosis."
+        },
+        {
+          "id": "p-b",
+          "text": "Vitamin D 2,000 IU under 1 year, 3,000 IU over 1 year, daily for 12 weeks, always with calcium."
+        },
+        {
+          "id": "p-c",
+          "text": "X-ray at 4 and 12 weeks. No white line means look for another cause."
+        },
+        {
+          "id": "p-d",
+          "text": "Normal PTH with low phosphate is the kidney. Low ALP is hypophosphatasia: no vitamin D."
+        },
+        {
+          "id": "p-e",
+          "text": "Fits: calcium gluconate 10%, 2 mL/kg, at most 20 mL, slowly with ECG."
+        },
+        {
+          "id": "p-f",
+          "text": "400 IU a day for every infant. No tests and no sachets for well children."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rk-hormoneq",
+      "stem": "A 4-year-old from a poor village eats maize and rice, no milk, and plays outdoors all day. She has wide wrists. 25(OH)D is 24 ng/mL, calcium 8.4 mg/dL, phosphate 2.6 mg/dL. Why is her phosphate low?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bone cells make too much FGF23"
+        },
+        {
+          "key": "B",
+          "text": "Low calcium has raised PTH, and PTH makes the kidney waste phosphate"
+        },
+        {
+          "key": "C",
+          "text": "Her diet has too little phosphate"
+        },
+        {
+          "key": "D",
+          "text": "Lack of sun has stopped absorption"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the classic phosphate waster",
+          "C": "A poor diet lacks many things",
+          "D": "Sun is the usual story in rickets"
+        },
+        "whyRight": "PTH defends blood calcium at the cost of phosphate and bone. The cure here is calcium, 50 to 75 mg/kg/day and at most 500 mg, with vitamin D.",
+        "memoryCues": [
+          "Sun without milk still bends legs."
+        ],
+        "allOptions": {
+          "A": "That gives a normal calcium. Hers is low, which points to diet and PTH",
+          "B": "This is rickets from lack of calcium, with enough vitamin D",
+          "C": "Cereals hold plenty of phosphate. Its phytate binds calcium instead",
+          "D": "Her 25(OH)D is above 20 ng/mL, so the store is enough"
+        },
+        "references": [
+          {
+            "source": "IAP: vitamin D deficiency and rickets, revised 2021 guideline (Indian Pediatr 2022, volume 59)"
+          },
+          {
+            "source": "Global consensus on nutritional rickets (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PTH",
+        "calcium deficiency"
+      ],
+      "teaches": [
+        "b-rk-hormones",
+        "b-rk-what"
+      ]
+    },
+    {
+      "id": "q-rk-split",
+      "stem": "A 3-year-old boy has bow legs, short stature and wide wrists, though he drinks milk and plays outside. He had a gum abscess with no caries. Calcium 9.4 mg/dL, phosphate 2.1 mg/dL, ALP 780 IU/L, PTH normal, creatinine normal. Which is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitamin D deficiency"
+        },
+        {
+          "key": "B",
+          "text": "Calcium deficiency"
+        },
+        {
+          "key": "C",
+          "text": "X-linked hypophosphataemia"
+        },
+        {
+          "key": "D",
+          "text": "Hypophosphatasia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is by far the commonest rickets",
+          "B": "Diet is a common cause in India",
+          "D": "The name sounds right for a low phosphate"
+        },
+        "whyRight": "High PTH means the problem began with calcium. Normal PTH with low phosphate means it began in the kidney. Weak dentine lets germs in, so teeth abscess without decay.",
+        "memoryCues": [
+          "PTH high, think gut and sun. PTH normal, think kidney."
+        ],
+        "allOptions": {
+          "A": "It raises PTH, and calcium is low or at the low end",
+          "B": "That also drives PTH up, and he drinks milk",
+          "C": "Low phosphate with normal calcium and PTH means the kidney is wasting phosphate",
+          "D": "Its alkaline phosphatase is low, not high"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: rickets"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rickets",
+        "biochemistry"
+      ],
+      "teaches": [
+        "b-rk-labs",
+        "b-rk-tests"
+      ]
+    },
+    {
+      "id": "q-rk-treat",
+      "stem": "An 18-month-old, 9 kg, has wide wrists, frayed metaphyses, ALP 1,100 IU/L and calcium 8.8 mg/dL. The parents are reliable. Best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitamin D 6 lakh IU IM once"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin D 3,000 IU a day by mouth for 12 weeks, with calcium 500 mg a day"
+        },
+        {
+          "key": "C",
+          "text": "Calcitriol 0.25 mcg a day"
+        },
+        {
+          "key": "D",
+          "text": "Vitamin D 400 IU a day"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One injection cannot be missed",
+          "C": "It is the active form",
+          "D": "It is the dose everyone knows"
+        },
+        "whyRight": "Over 1 year the dose is 3,000 IU. At 9 kg, 50 to 75 mg/kg of calcium is 450 to 675 mg, so the maximum of 500 mg applies.",
+        "memoryCues": [
+          "Two thousand under one, three thousand over one, twelve weeks for both."
+        ],
+        "allOptions": {
+          "A": "Mega doses risk high calcium and kidney stones. Injection also works more slowly than drops",
+          "B": "Daily treatment is first line, and 50 to 75 mg/kg meets the 500 mg ceiling",
+          "C": "It fills no store and can raise calcium sharply. It is for kidney disease, inherited types and acute low calcium",
+          "D": "That prevents rickets. It does not treat it"
+        },
+        "references": [
+          {
+            "source": "IAP: vitamin D deficiency and rickets, revised 2021 guideline (Indian Pediatr 2022, volume 59)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rickets",
+        "vitamin D"
+      ],
+      "teaches": [
+        "b-rk-dose",
+        "b-rk-calcium"
+      ]
+    },
+    {
+      "id": "q-rk-notheal",
+      "stem": "A 2-year-old finished 12 weeks of daily vitamin D and calcium, and the empty bottles were checked. The X-ray shows no healing line. ALP is still 1,300 IU/L. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give 6 lakh IU by injection"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the same course for 12 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Refer for bone surgery"
+        },
+        {
+          "key": "D",
+          "text": "Test for malabsorption, kidney tubular disease and inherited rickets"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A bigger dose seems the next step",
+          "B": "Some children heal slowly",
+          "C": "The legs are bent"
+        },
+        "whyRight": "Send PTH, 25(OH)D, bicarbonate, creatinine, urine phosphate, calcium and glucose, and coeliac serology. Take bloods before any more vitamin D.",
+        "memoryCues": [
+          "No white line, new diagnosis."
+        ],
+        "allOptions": {
+          "A": "If proven treatment failed, more of it delays the diagnosis and risks toxicity",
+          "B": "Slow healing shows some line by 4 weeks. None at all is a warning",
+          "C": "Surgery through active rickets fails and bends again",
+          "D": "No healing after good treatment means non-nutritional until shown otherwise"
+        },
+        "references": [
+          {
+            "source": "IAP: vitamin D deficiency and rickets, revised 2021 guideline (Indian Pediatr 2022, volume 59)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: rickets"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "refractory rickets"
+      ],
+      "teaches": [
+        "b-rk-algo",
+        "b-rk-follow"
+      ]
+    },
+    {
+      "id": "q-rk-hppq",
+      "stem": "A 3-year-old walks with a waddle and has frayed metaphyses. Two front teeth fell out last month with the whole root. Calcium 10.8 mg/dL, phosphate 6.2 mg/dL, ALP 28 IU/L (normal for age above 140). What is the safest first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give no vitamin D, repeat the ALP and send pyridoxal phosphate and an ALPL test"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin D 3,000 IU a day with calcium"
+        },
+        {
+          "key": "C",
+          "text": "Phosphate with calcitriol"
+        },
+        {
+          "key": "D",
+          "text": "Pamidronate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The X-ray looks like rickets",
+          "C": "Bones are soft and the name says phosphate",
+          "D": "It strengthens fragile bone"
+        },
+        "whyRight": "In true rickets ALP is high, since bone cells are working hard. A low ALP is a finding, not a laboratory slip, and must be read against the age range.",
+        "memoryCues": [
+          "Rickets shouts with ALP. Hypophosphatasia whispers."
+        ],
+        "allOptions": {
+          "A": "Low ALP with rickets-like bone is hypophosphatasia until disproved",
+          "B": "Calcium is already at the top. Both can cause harm here",
+          "C": "Phosphate is high here, not low",
+          "D": "It resembles pyrophosphate and can block mineral further. It is contraindicated"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: rickets"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hypophosphatasia"
+      ],
+      "teaches": [
+        "b-rk-hpp",
+        "b-rk-labs"
+      ]
+    },
+    {
+      "id": "q-rk-toxq",
+      "stem": "A 10-month-old had \"bone tonic\" for late teething: a 60,000 IU sachet every week for 4 months. She vomits, is constipated and passes much urine. Calcium 14.6 mg/dL. Which other result fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PTH high"
+        },
+        {
+          "key": "B",
+          "text": "Alkaline phosphatase very high"
+        },
+        {
+          "key": "C",
+          "text": "PTH very low and urine calcium high"
+        },
+        {
+          "key": "D",
+          "text": "Phosphate low"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High calcium brings primary hyperparathyroidism to mind",
+          "B": "Bone trouble raises it",
+          "D": "PTH disease does lower it"
+        },
+        "whyRight": "The dose was over 8,000 IU a day. High calcium makes the kidney deaf to ADH, hence the polyuria, and dehydration then lifts calcium further.",
+        "memoryCues": [
+          "Sachet weekly, trouble yearly. Always ask what tonic he takes."
+        ],
+        "allOptions": {
+          "A": "PTH is switched off by the calcium",
+          "B": "It is normal or low here, for no bone is unmineralised",
+          "C": "Calcium from the gut and bone shuts PTH off, and spills into urine",
+          "D": "Vitamin D absorbs phosphate as well, so it is normal or high"
+        },
+        "references": [
+          {
+            "source": "IAP: vitamin D deficiency and rickets, revised 2021 guideline (Indian Pediatr 2022, volume 59)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vitamin D toxicity"
+      ],
+      "teaches": [
+        "b-rk-toxic",
+        "b-rk-cut"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rk-1",
+      "front": "What is short at the growth plate in every rickets?",
+      "back": "Phosphate.",
+      "sourceBlockId": "b-rk-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-2",
+      "front": "Effect of FGF23?",
+      "back": "Wastes phosphate in urine and lowers calcitriol.",
+      "sourceBlockId": "b-rk-hormones",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-3",
+      "front": "Which form of vitamin D shows the store?",
+      "back": "25(OH)D, made in the liver.",
+      "sourceBlockId": "b-rk-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-4",
+      "front": "X-ray signs of rickets?",
+      "back": "Wide growth plate, with cupping, splaying and fraying of the metaphysis.",
+      "sourceBlockId": "b-rk-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-5",
+      "front": "Rickets with normal calcium, normal PTH and low phosphate?",
+      "back": "X-linked hypophosphataemia, or another phosphate leak.",
+      "sourceBlockId": "b-rk-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-6",
+      "front": "Rickets with alopecia?",
+      "back": "VDDR type 2: receptor fault, calcitriol very high.",
+      "sourceBlockId": "b-rk-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-7",
+      "front": "Vitamin D deficiency in a child, by level?",
+      "back": "25(OH)D under 12 ng/mL (30 nmol/L).",
+      "sourceBlockId": "b-rk-cut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-8",
+      "front": "Vitamin D for rickets under 1 year?",
+      "back": "2,000 IU a day for 12 weeks, then 400 IU.",
+      "sourceBlockId": "b-rk-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-9",
+      "front": "Vitamin D for rickets over 1 year?",
+      "back": "3,000 IU a day for 12 weeks, or 60,000 IU every 2 weeks, 5 doses.",
+      "sourceBlockId": "b-rk-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-10",
+      "front": "Calcium with vitamin D?",
+      "back": "50 to 75 mg/kg/day, at most 500 mg.",
+      "sourceBlockId": "b-rk-calcium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-11",
+      "front": "When to repeat the X-ray?",
+      "back": "At 4 weeks and at 12 weeks.",
+      "sourceBlockId": "b-rk-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-12",
+      "front": "Rickets-like bone, low ALP, teeth lost with the root?",
+      "back": "Hypophosphatasia.",
+      "sourceBlockId": "b-rk-hpp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-13",
+      "front": "Burosumab starting dose in a child?",
+      "back": "0.8 mg/kg under the skin every 2 weeks, at most 90 mg.",
+      "sourceBlockId": "b-rk-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-14",
+      "front": "PTH in vitamin D poisoning?",
+      "back": "Suppressed.",
+      "sourceBlockId": "b-rk-toxic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-15",
+      "front": "Sun advice for an older child (IAP)?",
+      "back": "30 to 45 minutes, 11 am to 3 pm, 5 days a week.",
+      "sourceBlockId": "b-rk-prevent",
+      "kind": "manual"
+    }
+  ]
+}

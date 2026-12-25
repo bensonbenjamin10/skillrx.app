@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nsepsis-meningitis",
+    "title": "Sepsis and meningitis in the newborn",
+    "chapter": 148,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Neonatal sepsis",
+      "Early onset sepsis",
+      "Late onset sepsis",
+      "EOS and LOS",
+      "Neonatal meningitis",
+      "Neonatal septicaemia",
+      "Chorioamnionitis baby",
+      "PSBI",
+      "Klebsiella sepsis in the nursery",
+      "Sclerema",
+      "Fungal sepsis in preterm"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR Standard Treatment Workflows: sepsis in neonates (2022)",
+      "WHO: serious bacterial infections in infants aged 0 to 59 days (2024)",
+      "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis",
+      "NICE NG195: neonatal infection (2021)",
+      "IDSA: management of candidiasis (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nsep-flagq",
+    "q-nsep-dose"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nsep-who",
+      "level": 1,
+      "text": "Who is at risk, and from what?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nsep-what",
+      "content": [
+        {
+          "text": "Neonatal sepsis is "
+        },
+        {
+          "text": "invasive infection in the first 28 days",
+          "bold": true
+        },
+        {
+          "text": ". The newborn has little antibody of his own, thin skin and slow white cells, so infection spreads fast and shows late. In a study of five Indian district hospitals, more than "
+        },
+        {
+          "text": "one in three",
+          "bold": true
+        },
+        {
+          "text": " babies with culture-proven sepsis died."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-types",
+      "caption": "Early or late?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Early onset",
+        "Late onset"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            "Starts",
+            [
+              {
+                "text": "Within "
+              },
+              {
+                "text": "72 hours",
+                "bold": true
+              },
+              {
+                "text": " of birth"
+              }
+            ],
+            "After 72 hours"
+          ]
+        },
+        {
+          "id": "r-from",
+          "cells": [
+            "Comes from",
+            "Mother's birth canal",
+            "Hands, lines, tubes, home"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Risk",
+            "Preterm labour, long rupture of membranes, fever or infected liquor",
+            "Low birth weight, long lines, ventilator, no breast milk, overcrowding"
+          ]
+        },
+        {
+          "id": "r-face",
+          "cells": [
+            "Typical face",
+            [
+              {
+                "text": "Breathing distress",
+                "bold": true
+              },
+              {
+                "text": " in the first day, shock"
+              }
+            ],
+            [
+              {
+                "text": "Poor feeding, apnoea, belly distension, "
+              },
+              {
+                "text": "meningitis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bug",
+          "cells": [
+            "Germs in India",
+            "Klebsiella, E. coli, Acinetobacter",
+            "Klebsiella, Staphylococcus aureus, coagulase-negative staphylococci, Candida"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nsep-indbug",
+      "content": [
+        {
+          "text": "Western books put "
+        },
+        {
+          "text": "group B streptococcus",
+          "bold": true
+        },
+        {
+          "text": " first. In the Indian district study it was found in under 1% of isolates, and "
+        },
+        {
+          "text": "7 in 10 were Gram-negative",
+          "bold": true
+        },
+        {
+          "text": ". The hospital flora arrives on day 1, so \"early\" and \"late\" germs look alike. Know your own unit's culture list: it outranks every table here, this one too."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-flags",
+      "caption": "Red and yellow flags (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "Red: one is enough",
+        "Yellow",
+        "Mother, if the baby is under 7 days"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Shock",
+            "Refuses feeds",
+            [
+              {
+                "text": "Membranes ruptured "
+              },
+              {
+                "text": "18 hours",
+                "bold": true
+              },
+              {
+                "text": " or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Bleeding from many sites",
+            "Floppy or lethargic",
+            "Preterm rupture of membranes"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Sclerema: hard skin that cannot be pinched",
+            "Fits; more or new apnoea",
+            "Fever"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Distress that starts more than 6 hours after birth",
+            "Heart rate above 160 for an hour with a normal temperature",
+            "Urine infection"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "Distress needing a tube, or Silverman score above 6",
+            "Fever or cold not due to the room; distress",
+            "Unclean vaginal examination"
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            "Baby under 7 days, and the mother has foul-smelling discharge or chorioamnionitis",
+            "Feeds not tolerated",
+            "Diarrhoea"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nsep-decide",
+      "level": 1,
+      "text": "Treat, or watch?",
+      "minutes": 7
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nsep-algo",
+      "title": "A newborn with a flag",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any red flag?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as sepsis now: culture, antibiotic, support"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Two or more yellow signs or maternal risks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as sepsis now: culture, antibiotic, support"
+            },
+            {
+              "label": "No, only one",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Born at 32 weeks or less?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as sepsis now: culture, antibiotic, support"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Watch closely for 48 to 72 hours, with no antibiotic. Does another flag appear?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Culture first, then treat. Do a lumbar puncture too"
+            },
+            {
+              "label": "No",
+              "outcome": "Room in with the mother and go home with danger signs taught"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-tests",
+      "caption": "Tests: what each one is for",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Use",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-bc",
+          "cells": [
+            [
+              {
+                "text": "Blood culture",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The reference test. "
+              },
+              {
+                "text": "1 mL",
+                "bold": true
+              },
+              {
+                "text": " from a clean vein, before the first dose"
+              }
+            ],
+            "A small sample is falsely negative"
+          ]
+        },
+        {
+          "id": "r-lp",
+          "cells": [
+            [
+              {
+                "text": "Lumbar puncture",
+                "bold": true
+              }
+            ],
+            "With every treated sepsis, once stable; and with any positive blood culture",
+            "Put off for shock, severe distress, low platelets. Never delay the antibiotic for it"
+          ]
+        },
+        {
+          "id": "r-crp",
+          "cells": [
+            "CRP or procalcitonin",
+            [
+              {
+                "text": "At "
+              },
+              {
+                "text": "24 to 48 hours",
+                "bold": true
+              },
+              {
+                "text": ": a normal value helps you "
+              },
+              {
+                "text": "stop",
+                "bold": true
+              }
+            ],
+            "A raised value has many causes, birth among them"
+          ]
+        },
+        {
+          "id": "r-cbc",
+          "cells": [
+            "Blood count",
+            "Low neutrophils and low platelets support sepsis",
+            "A high white count means little on day 1"
+          ]
+        },
+        {
+          "id": "r-ur",
+          "cells": [
+            "Urine culture",
+            "Late onset only, by catheter or bladder tap",
+            "Little use before 72 hours"
+          ]
+        },
+        {
+          "id": "r-xr",
+          "cells": [
+            "Chest film, glucose, gas, electrolytes",
+            "Guided by signs",
+            "Not a routine for all"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-screen",
+      "caption": "The sepsis screen (exam favourite): positive if 2 or more of 5",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Abnormal"
+      ],
+      "rows": [
+        {
+          "id": "r-tlc",
+          "cells": [
+            "Total white cells",
+            "Below 5,000/mm3"
+          ]
+        },
+        {
+          "id": "r-anc",
+          "cells": [
+            "Neutrophil count",
+            "Below 1,800/mm3, or low on the chart for age"
+          ]
+        },
+        {
+          "id": "r-it",
+          "cells": [
+            "Immature to total neutrophils (I:T ratio)",
+            "0.2 or more"
+          ]
+        },
+        {
+          "id": "r-crp",
+          "cells": [
+            "CRP",
+            "10 mg/L (1 mg/dL) or more"
+          ]
+        },
+        {
+          "id": "r-esr",
+          "cells": [
+            "Micro-ESR",
+            "Above 15 mm in the first hour"
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "How to use it",
+            "ICMR starts treatment on flags, not on this screen. A negative screen helps you stop"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-flagq",
+      "questionId": "q-nsep-flagq"
+    },
+    {
+      "type": "trap",
+      "id": "b-nsep-crp",
+      "title": "Where people go wrong: a raised CRP that will not go away",
+      "content": [
+        {
+          "text": "People treat the number. A baby who is well, feeding, with a "
+        },
+        {
+          "text": "sterile culture",
+          "bold": true
+        },
+        {
+          "text": " does not need more days for a CRP of 20. The strength of CRP is a normal result. Do not write \"culture-negative sepsis\" to explain a lung or a delivery that has its own cause."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nsep-mimic",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Heart",
+              "bold": true
+            },
+            {
+              "text": ": grey, weak leg pulses, large liver in week 1 to 2. Coarctation or a small left heart, as the duct shuts."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Inborn error",
+              "bold": true
+            },
+            {
+              "text": ": well for days, then drowsy with fast breathing. Send ammonia, gas, lactate and ketones."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Adrenal",
+              "bold": true
+            },
+            {
+              "text": ": low sodium, high potassium, low glucose, in week 2."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Gut",
+              "bold": true
+            },
+            {
+              "text": ": green vomit or a tense belly."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Virus",
+              "bold": true
+            },
+            {
+              "text": ": herpes simplex. Fits, blisters, high liver enzymes, a clotting fault. Start aciclovir 20 mg/kg every 8 hours while you test."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-stop",
+      "questionId": "q-nsep-stop"
+    },
+    {
+      "type": "heading",
+      "id": "h-nsep-treat",
+      "level": 1,
+      "text": "The first hour, the drugs and the days",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-nsep-hour",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Warm",
+              "bold": true
+            },
+            {
+              "text": " him, and clear the airway. Keep saturation at 91 to 95% in oxygen."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Vein, culture, glucose.",
+              "bold": true
+            },
+            {
+              "text": " Below 45 mg/dL with signs: 10% dextrose "
+            },
+            {
+              "text": "2 mL/kg",
+              "bold": true
+            },
+            {
+              "text": ", then an infusion at 6 mg/kg/min."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "First antibiotic dose within the hour.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Shock (cold skin, refill above 3 seconds, weak fast pulse): "
+            },
+            {
+              "text": "normal saline 10 mL/kg over 30 to 60 minutes",
+              "bold": true
+            },
+            {
+              "text": ". Repeat only if there is a clear loss and no large liver or wet lungs."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Still shocked: "
+            },
+            {
+              "text": "adrenaline or noradrenaline from 0.05 mcg/kg/min",
+              "bold": true
+            },
+            {
+              "text": " (dopamine or dobutamine 5 to 10 mcg/kg/min in many units), and call the NICU."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": "Fits: glucose, calcium, then phenobarbitone 20 mg/kg over 15 minutes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-drugs",
+      "caption": "First-line doses, IV",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "First week of life",
+        "After the first week"
+      ],
+      "rows": [
+        {
+          "id": "r-amp",
+          "cells": [
+            [
+              {
+                "text": "Ampicillin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50 mg/kg every "
+              },
+              {
+                "text": "12 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50 mg/kg every "
+              },
+              {
+                "text": "8 hours",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            [
+              {
+                "text": "Gentamicin",
+                "bold": true
+              },
+              {
+                "text": ", once a day"
+              }
+            ],
+            "5 mg/kg (3 to 4 mg/kg if low birth weight)",
+            "7.5 mg/kg"
+          ]
+        },
+        {
+          "id": "r-ami",
+          "cells": [
+            "Amikacin, once a day",
+            "15 mg/kg. In preterm babies every 36 to 48 hours",
+            "15 mg/kg. In very preterm babies every 36 hours"
+          ]
+        },
+        {
+          "id": "r-cef",
+          "cells": [
+            "Cefotaxime",
+            "50 mg/kg every 12 hours",
+            "50 mg/kg every 8 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nsep-choice",
+      "content": [
+        {
+          "text": "WHO 2024 keeps ampicillin with gentamicin",
+          "bold": true
+        },
+        {
+          "text": " as the first choice for suspected sepsis. Third-generation cephalosporins were no better, and they breed resistance and Candida. ICMR asks you to follow "
+        },
+        {
+          "text": "local or unit policy",
+          "bold": true
+        },
+        {
+          "text": ", because in many Indian nurseries over 7 in 10 Klebsiella are multidrug resistant. Such units may start with an amikacin-based plan. Keep meropenem and colistin for proven resistance, or for a baby who worsens on the first plan. Add cloxacillin or vancomycin when skin, bone or a line suggests staphylococci."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nsep-ceftri",
+      "title": "Where people go wrong: ceftriaxone in the newborn",
+      "content": [
+        {
+          "text": "Ceftriaxone",
+          "bold": true
+        },
+        {
+          "text": " pushes bilirubin off albumin and forms crystals with calcium. Do not give it to a jaundiced or preterm newborn, or to one who is on IV calcium. "
+        },
+        {
+          "text": "Use cefotaxime.",
+          "bold": true
+        },
+        {
+          "text": " Preterm babies, and those passing little urine, need longer gaps between gentamicin doses: use your unit chart and drug levels."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-days",
+      "caption": "How long?",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "ICMR",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-none",
+          "cells": [
+            "Well at 48 hours, CRP below 12, sterile culture",
+            [
+              {
+                "text": "Stop",
+                "bold": true
+              }
+            ],
+            "Keep in hospital until the culture is final"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Pneumonia",
+            "5 to 7 days",
+            "-"
+          ]
+        },
+        {
+          "id": "r-neg",
+          "cells": [
+            "CRP above 12, sterile culture, normal CSF",
+            "5 to 7 days",
+            "Review at day 5: well for 48 hours means stop"
+          ]
+        },
+        {
+          "id": "r-pos",
+          "cells": [
+            [
+              {
+                "text": "Positive blood culture",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10 to 14 days",
+                "bold": true
+              }
+            ],
+            "WHO: at least 10 days. Repeat the culture. Staphylococcus aureus: 14 days, and look at bones and joints"
+          ]
+        },
+        {
+          "id": "r-men",
+          "cells": [
+            [
+              {
+                "text": "Meningitis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "21 days",
+                "bold": true
+              }
+            ],
+            "Gram-negative: at least 21 days, or 14 after the CSF is sterile, whichever is longer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-dose",
+      "questionId": "q-nsep-dose"
+    },
+    {
+      "type": "text",
+      "id": "b-nsep-line",
+      "content": [
+        {
+          "text": "Lines and yeast.",
+          "bold": true
+        },
+        {
+          "text": " A long line with S. aureus, Gram-negative rods or Candida comes "
+        },
+        {
+          "text": "out",
+          "bold": true
+        },
+        {
+          "text": ". Suspect "
+        },
+        {
+          "text": "Candida",
+          "bold": true
+        },
+        {
+          "text": " in a baby under 1.5 kg with broad antibiotics, high glucose and falling platelets. Treat with amphotericin B 1 mg/kg/day (or fluconazole 12 mg/kg/day after a 25 mg/kg first dose, if there was no fluconazole before), for "
+        },
+        {
+          "text": "2 weeks after the blood clears",
+          "bold": true
+        },
+        {
+          "text": ". Check eyes, CSF, kidneys and heart. Units with more than 10% invasive Candida in babies under 1 kg use fluconazole prevention, 3 to 6 mg/kg twice a week for 6 weeks."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nsep-adj",
+      "content": [
+        {
+          "text": "What does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " save lives in neonatal sepsis: immunoglobulin (the INIS trial found no gain), routine plasma, and G-CSF. What does: an early right antibiotic, warmth, glucose, breast milk, and clean hands."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-staphq",
+      "questionId": "q-nsep-staphq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nsep-men",
+      "level": 1,
+      "text": "Meningitis, and keeping it out",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nsep-menwhat",
+      "content": [
+        {
+          "text": "A newborn with meningitis often has "
+        },
+        {
+          "text": "no stiff neck and no bulge",
+          "bold": true
+        },
+        {
+          "text": ". He is irritable or drowsy, feeds badly, stops breathing or fits. "
+        },
+        {
+          "text": "The blood culture can be sterile",
+          "bold": true
+        },
+        {
+          "text": ". That is why the lumbar puncture matters."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nsep-mengerm",
+      "content": [
+        {
+          "text": "Germs and harm.",
+          "bold": true
+        },
+        {
+          "text": " Most cases reach the brain from the blood. Think of E. coli and Klebsiella first in India, then group B streptococcus and Listeria, and Staphylococcus with a line or a shunt. "
+        },
+        {
+          "text": "Ventriculitis",
+          "bold": true
+        },
+        {
+          "text": " is common with Gram-negative germs. Citrobacter and Cronobacter are known for "
+        },
+        {
+          "text": "brain abscess",
+          "bold": true
+        },
+        {
+          "text": ". Later come hydrocephalus, fits, deafness and cerebral palsy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-csf",
+      "caption": "Reading the CSF at this age",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Normal in a term newborn",
+        "Suggests meningitis"
+      ],
+      "rows": [
+        {
+          "id": "r-wbc",
+          "cells": [
+            "White cells",
+            "Mean about 5; up to about 15/mm3",
+            [
+              {
+                "text": "More than 20/mm3",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pro",
+          "cells": [
+            "Protein",
+            "Up to about 100 mg/dL; higher in preterm",
+            "Above 150 mg/dL in term"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose",
+            "About 45 to 55 mg/dL",
+            "Below 30 mg/dL, or under half of blood glucose"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Bloody tap",
+            "-",
+            "Do not \"correct\" the count. Treat, and repeat in 24 to 48 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nsep-mentx",
+      "caption": "Treating meningitis",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs",
+            [
+              {
+                "text": "Ampicillin with cefotaxime or gentamicin",
+                "bold": true
+              },
+              {
+                "text": ", IV. WHO and IAP use ampicillin 50 mg/kg a dose; many units give up to 100 mg/kg a dose"
+              }
+            ],
+            "Cefotaxime enters the CSF well. Ampicillin alone covers Listeria"
+          ]
+        },
+        {
+          "id": "r-res",
+          "cells": [
+            "Resistant Gram-negative",
+            [
+              {
+                "text": "Meropenem 40 mg/kg every 8 hours",
+                "bold": true
+              },
+              {
+                "text": " (every 12 hours in the very preterm in their first 2 weeks)"
+              }
+            ],
+            "Double the sepsis dose, to reach the CSF"
+          ]
+        },
+        {
+          "id": "r-rep",
+          "cells": [
+            "Repeat puncture",
+            "At 48 to 72 hours for Gram-negative germs, or no improvement",
+            "CSF should be sterile by then"
+          ]
+        },
+        {
+          "id": "r-scan",
+          "cells": [
+            "Head ultrasound",
+            "All; MRI before the end if fits, focal signs or a fast growing head",
+            "Ventriculitis, abscess, hydrocephalus"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Dexamethasone",
+            [
+              {
+                "text": "Do not give",
+                "bold": true
+              }
+            ],
+            "No proven benefit in newborns"
+          ]
+        },
+        {
+          "id": "r-fu",
+          "cells": [
+            "After",
+            "Hearing test within 4 weeks of recovery; head size and development for 2 years or more",
+            "Up to half of survivors have some disability"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-nsep-baby",
+      "title": "Cold and quiet on day 9",
+      "presentation": "A 1.4 kg baby of 31 weeks, on tube feeds in the SNCU, was doing well. Today he has three apnoeas and a swollen belly. His temperature is 35.6 C and his skin is mottled.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "How many flags, and what do you do?",
+          "reveal": "Apnoea, feeds not tolerated and hypothermia. At 32 weeks or less, one would be enough. Culture, glucose, first dose now."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which illness must you look for in the belly?",
+          "reveal": "Necrotising enterocolitis. Stop feeds and get a film."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Culture grows Klebsiella resistant to gentamicin and cefotaxime, sensitive to amikacin and meropenem. CSF is normal and he is stable on amikacin. How long?",
+          "reveal": "10 to 14 days of the drug that works. Repeat the culture to prove it is clear."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Two more babies fall ill that week with the same germ. What now?",
+          "reveal": "An outbreak. Watch hand hygiene, check multi-dose vials, suction and saline bottles, keep infected babies together with their own nurse, and tell the infection control team."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-csfq",
+      "questionId": "q-nsep-csfq"
+    },
+    {
+      "type": "india",
+      "id": "b-nsep-india",
+      "content": [
+        {
+          "text": "When a sick young infant (0 to 59 days) "
+        },
+        {
+          "text": "cannot go to hospital",
+          "bold": true
+        },
+        {
+          "text": ", India lets the ANM or primary doctor treat clinical severe infection with "
+        },
+        {
+          "text": "gentamicin 5 mg/kg IM once a day and amoxicillin 50 mg/kg by mouth twice a day, for 7 days",
+          "bold": true
+        },
+        {
+          "text": ". Not able to feed at all, fitting, or not moving is critical illness: give the first doses and refer. Fast breathing alone at 7 to 59 days: amoxicillin for 7 days. SNCUs treat the rest free under Facility Based Newborn Care."
+        }
+      ],
+      "sources": [
+        "MoHFW: management of sepsis in young infants by the ANM, addendum (2017)",
+        "WHO: serious bacterial infections in infants aged 0 to 59 days (2024)",
+        "MoHFW: Facility Based Newborn Care"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nsep-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Clean hands",
+              "bold": true
+            },
+            {
+              "text": " before and after each baby. It works better than any drug."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Mother's own milk and kangaroo care from day 1."
+        },
+        {
+          "id": "i-c",
+          "text": "Lines in with full asepsis, and out the day they are not needed."
+        },
+        {
+          "id": "i-d",
+          "text": "One baby, one stethoscope, one vial. No shared saline."
+        },
+        {
+          "id": "i-e",
+          "text": "In labour: treat chorioamnionitis, give antibiotics for preterm rupture of membranes, and few vaginal examinations."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nsep-psbi",
+      "questionId": "q-nsep-psbi"
+    },
+    {
+      "type": "summary",
+      "id": "b-nsep-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "One red flag, two yellow, or one yellow at 32 weeks or less: treat."
+        },
+        {
+          "id": "p-b",
+          "text": "1 mL blood culture before, and the antibiotic within the hour."
+        },
+        {
+          "id": "p-c",
+          "text": "Ampicillin with gentamicin first, bent to your unit's culture list. No ceftriaxone in a yellow or preterm baby."
+        },
+        {
+          "id": "p-d",
+          "text": "At 48 hours: well, sterile, CRP below 12 means stop."
+        },
+        {
+          "id": "p-e",
+          "text": "10 to 14 days for a positive culture, 21 for meningitis."
+        },
+        {
+          "id": "p-f",
+          "text": "CSF above 20 white cells is meningitis until proved otherwise. Follow hearing and development."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nsep-flagq",
+      "stem": "A 37-week baby, 4 hours old, feeds well and has normal signs. The membranes had been ruptured for 26 hours. The mother had no fever and the liquor was clear. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ampicillin and gentamicin for 5 days"
+        },
+        {
+          "key": "B",
+          "text": "CRP now, and treat if it is raised"
+        },
+        {
+          "key": "C",
+          "text": "Discharge at once, since he is well"
+        },
+        {
+          "key": "D",
+          "text": "Close watch for 48 to 72 hours with the mother, and treat if another flag appears"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Long rupture is a classic risk",
+          "B": "A test feels safer than waiting",
+          "C": "He does look well"
+        },
+        "whyRight": "Most babies with one risk factor are never infected. Needless antibiotics lengthen the stay, harm the gut flora and breed resistance.",
+        "memoryCues": [
+          "One yellow: watch. Two yellow or one red: treat."
+        ],
+        "allOptions": {
+          "A": "One maternal risk alone, above 32 weeks, calls for watching",
+          "B": "CRP rises after birth itself. It should not start treatment in a well baby",
+          "C": "Most early sepsis shows in the first 48 hours, so he stays",
+          "D": "One risk, above 32 weeks, well baby"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflows: sepsis in neonates (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "early onset sepsis"
+      ],
+      "teaches": [
+        "b-nsep-flags",
+        "b-nsep-algo"
+      ]
+    },
+    {
+      "id": "q-nsep-stop",
+      "stem": "A term baby was treated for distress and lethargy. At 48 hours he is well and feeding. The blood culture is sterile and CRP is 6 mg/L. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Finish 7 days to be safe"
+        },
+        {
+          "key": "B",
+          "text": "Stop antibiotics and watch a little longer"
+        },
+        {
+          "key": "C",
+          "text": "Change to oral amoxicillin for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Repeat CRP daily until it is zero"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A started course feels like it must end",
+          "C": "It gets him home",
+          "D": "It seems thorough"
+        },
+        "whyRight": "A sterile culture of good volume at 48 hours, in a well baby, is strong evidence against sepsis. Stopping is part of the treatment plan.",
+        "memoryCues": [
+          "Well, sterile, CRP low: stop at 48."
+        ],
+        "allOptions": {
+          "A": "No infection was found, so extra days only do harm",
+          "B": "Signs gone, CRP under 12 and sterile culture: ICMR says stop",
+          "C": "There is nothing to treat",
+          "D": "It leads to more needles and more treatment"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflows: sepsis in neonates (2022)"
+          },
+          {
+            "source": "NICE NG195: neonatal infection (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "antibiotic stewardship"
+      ],
+      "teaches": [
+        "b-nsep-tests",
+        "b-nsep-crp"
+      ]
+    },
+    {
+      "id": "q-nsep-dose",
+      "stem": "A 3 kg term baby aged 3 days has suspected sepsis. He is yellow. Normal renal function. Which order follows WHO?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone 300 mg once a day"
+        },
+        {
+          "key": "B",
+          "text": "Ampicillin 150 mg every 6 hours with gentamicin 7.5 mg every 8 hours"
+        },
+        {
+          "key": "C",
+          "text": "Ampicillin 150 mg every 12 hours with gentamicin 15 mg once a day"
+        },
+        {
+          "key": "D",
+          "text": "Meropenem 60 mg every 8 hours"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One dose a day is easy",
+          "B": "These are older-child intervals",
+          "D": "Resistance is common"
+        },
+        "whyRight": "In the first week the filtration rate is low, so gaps are long. One daily dose of gentamicin gives a high peak and a safe trough.",
+        "memoryCues": [
+          "Week 1: ampicillin twice, gentamicin once, five."
+        ],
+        "allOptions": {
+          "A": "It displaces bilirubin in a jaundiced newborn",
+          "B": "The newborn kidney is slow in week 1. This stacks gentamicin",
+          "C": "50 mg/kg twice a day and 5 mg/kg once a day",
+          "D": "Keep it for proven or strongly suspected resistance, or failure"
+        },
+        "references": [
+          {
+            "source": "WHO: serious bacterial infections in infants aged 0 to 59 days (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "drug doses"
+      ],
+      "teaches": [
+        "b-nsep-drugs",
+        "b-nsep-ceftri"
+      ]
+    },
+    {
+      "id": "q-nsep-staphq",
+      "stem": "A 14-day-old has fever and does not move his right leg. Blood grows Staphylococcus aureus, sensitive to cloxacillin. After 3 days of cloxacillin he feeds well and has no fever. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scan the hip, drain any pus, and give a long course of cloxacillin"
+        },
+        {
+          "key": "B",
+          "text": "Stop at 5 days, as he is well"
+        },
+        {
+          "key": "C",
+          "text": "Change to vancomycin for safety"
+        },
+        {
+          "key": "D",
+          "text": "Finish 10 days with no further tests"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Short courses suit sterile cultures",
+          "C": "It covers all staphylococci",
+          "D": "10 days fits a simple blood infection"
+        },
+        "whyRight": "Pain stops a newborn from moving a limb: pseudoparalysis. Bone and joint infection needs drainage and usually 4 to 6 weeks of treatment.",
+        "memoryCues": [
+          "S. aureus in the blood: look for where it sits."
+        ],
+        "allOptions": {
+          "A": "A still leg with this germ is a joint or bone infection until proved otherwise",
+          "B": "This culture is positive, and he has a focus",
+          "C": "Cloxacillin kills a sensitive strain faster",
+          "D": "A missed septic hip destroys the joint"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflows: sepsis in neonates (2022)"
+          },
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Epidemiology of Infections (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staphylococcus",
+        "duration"
+      ],
+      "teaches": [
+        "b-nsep-days",
+        "b-nsep-choice"
+      ]
+    },
+    {
+      "id": "q-nsep-csfq",
+      "stem": "A 12-day-old with fits has CSF with 180 white cells/mm3, protein 210 mg/dL, glucose 18 mg/dL, and Gram-negative rods. After 3 days on ampicillin and cefotaxime he still has fever, and the CSF still grows Klebsiella. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add dexamethasone"
+        },
+        {
+          "key": "B",
+          "text": "Change to meropenem at the meningitis dose by sensitivity, and scan the head for ventriculitis or abscess"
+        },
+        {
+          "key": "C",
+          "text": "Continue for 21 days in all, since that is the course"
+        },
+        {
+          "key": "D",
+          "text": "Give gentamicin into the ventricles"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It helps some older children",
+          "C": "21 days is the usual length",
+          "D": "It takes the drug to the site"
+        },
+        "whyRight": "Klebsiella often makes ESBL, which breaks cefotaxime. Pus in a ventricle or abscess also shields the germ. Look for both.",
+        "memoryCues": [
+          "Gram-negative meningitis: tap again at 48 to 72 hours."
+        ],
+        "allOptions": {
+          "A": "It has no proven benefit at this age, and the germ is not controlled",
+          "B": "Growth at 72 hours means resistance or a closed collection",
+          "C": "The clock starts when the CSF is sterile, and this drug is failing",
+          "D": "A trial of routine use found more deaths. It is a last resort for specialists"
+        },
+        "references": [
+          {
+            "source": "WHO: serious bacterial infections in infants aged 0 to 59 days (2024)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "meningitis",
+        "CSF"
+      ],
+      "teaches": [
+        "b-nsep-csf",
+        "b-nsep-mentx"
+      ]
+    },
+    {
+      "id": "q-nsep-psbi",
+      "stem": "A 20-day-old, 3 kg, has fever of 38.2 C and chest indrawing, but still takes the breast. You are at a primary centre. The family cannot go to the district hospital after full counselling. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral amoxicillin alone for 7 days"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin syrup for 3 days"
+        },
+        {
+          "key": "C",
+          "text": "Nothing, and ask them to come back tomorrow"
+        },
+        {
+          "key": "D",
+          "text": "Gentamicin 15 mg IM once a day and amoxicillin 150 mg by mouth twice a day for 7 days, with a daily check"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is enough for fast breathing alone at this age",
+          "B": "Once a day, and easy",
+          "C": "Referral is the rule"
+        },
+        "whyRight": "Trials in primary care found this simple plan as good as a week of two injections. Refer again at once if he stops feeding, fits, or is no better.",
+        "memoryCues": [
+          "Cannot go? One jab a day, amoxicillin twice a day, seven days."
+        ],
+        "allOptions": {
+          "A": "Fever and indrawing are signs of clinical severe infection",
+          "B": "It does not treat the likely germs",
+          "C": "When it fails, treatment near home is safer than none",
+          "D": "5 mg/kg and 50 mg/kg, the Indian plan when referral is refused"
+        },
+        "references": [
+          {
+            "source": "WHO: serious bacterial infections in infants aged 0 to 59 days (2024)"
+          },
+          {
+            "source": "MoHFW: management of sepsis in young infants by the ANM, addendum (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PSBI",
+        "primary care"
+      ],
+      "teaches": [
+        "b-nsep-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nsep-1",
+      "front": "Cut-off between early and late onset sepsis?",
+      "back": "72 hours of life.",
+      "sourceBlockId": "b-nsep-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-2",
+      "front": "Leading group of germs in Indian neonatal sepsis?",
+      "back": "Gram-negative rods, Klebsiella first.",
+      "sourceBlockId": "b-nsep-indbug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-3",
+      "front": "Rupture of membranes for how long is a risk?",
+      "back": "18 hours or more.",
+      "sourceBlockId": "b-nsep-flags",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-4",
+      "front": "Name three red flags.",
+      "back": "Any of: shock, sclerema, bleeding from many sites, distress starting after 6 hours or needing a tube, mother with chorioamnionitis (baby under 7 days).",
+      "sourceBlockId": "b-nsep-flags",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-5",
+      "front": "One yellow flag in a baby above 32 weeks?",
+      "back": "Watch for 48 to 72 hours with no antibiotic.",
+      "sourceBlockId": "b-nsep-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-6",
+      "front": "Volume for a newborn blood culture?",
+      "back": "1 mL.",
+      "sourceBlockId": "b-nsep-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-7",
+      "front": "Best use of CRP?",
+      "back": "A normal value at 24 to 48 hours helps you stop.",
+      "sourceBlockId": "b-nsep-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-8",
+      "front": "Ampicillin and gentamicin in the first week?",
+      "back": "50 mg/kg every 12 hours, and 5 mg/kg once a day.",
+      "sourceBlockId": "b-nsep-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-9",
+      "front": "Same drugs after the first week?",
+      "back": "50 mg/kg every 8 hours, and 7.5 mg/kg once a day.",
+      "sourceBlockId": "b-nsep-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-10",
+      "front": "Why no ceftriaxone in a jaundiced newborn?",
+      "back": "It displaces bilirubin from albumin. It also binds calcium.",
+      "sourceBlockId": "b-nsep-ceftri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-11",
+      "front": "Antibiotic days: positive culture, and meningitis?",
+      "back": "10 to 14, and 21.",
+      "sourceBlockId": "b-nsep-days",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-12",
+      "front": "CSF white cells that suggest meningitis at this age?",
+      "back": "More than 20/mm3.",
+      "sourceBlockId": "b-nsep-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-13",
+      "front": "Steroids in neonatal meningitis?",
+      "back": "No. No proven benefit.",
+      "sourceBlockId": "b-nsep-mentx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-14",
+      "front": "Fluid for neonatal septic shock?",
+      "back": "Normal saline 10 mL/kg over 30 to 60 minutes, then a vasoactive drug.",
+      "sourceBlockId": "b-nsep-hour",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsep-15",
+      "front": "Referral refused in severe infection: what does the ANM give?",
+      "back": "Gentamicin 5 mg/kg IM once a day and oral amoxicillin 50 mg/kg twice a day, 7 days.",
+      "sourceBlockId": "b-nsep-india",
+      "kind": "manual"
+    }
+  ]
+}
