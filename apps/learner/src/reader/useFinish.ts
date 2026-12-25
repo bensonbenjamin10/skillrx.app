@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { rememberCompletion } from '../first-win/completion';
 import { skipSplash } from '../open/scene/moods';
+import { meetTitles } from '../open/useTitleFocus';
 import { useSession } from '../session/context';
 
 export type FinishState = { state: 'idle' } | { state: 'sending' } | { state: 'failed'; offline: boolean } | { state: 'done'; result: CompletionResponse };
@@ -18,6 +19,7 @@ export function leaveNote(slug: string, first: boolean): void {
   if (router.canDismiss()) router.dismissAll();
   if (first) {
     skipSplash();
+    meetTitles();
     router.replace({ pathname: '/first-win', params: { slug } });
   } else router.replace('/today');
 }

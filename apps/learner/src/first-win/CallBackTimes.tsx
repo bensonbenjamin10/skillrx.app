@@ -36,7 +36,7 @@ export function CallBackTimes({ time, onTime }: { time: string; onTime: (t: stri
           );
         })}
       </View>
-      {other ? <TimeStepper time={time} onTime={onTime} /> : <Button label="Pick another time" variant="link" onPress={() => setOther(true)} style={styles.other} />}
+      {other ? <TimeStepper time={time} onTime={onTime} met /> : <Button label="Pick another time" variant="link" onPress={() => setOther(true)} style={styles.other} />}
     </>
   );
 }

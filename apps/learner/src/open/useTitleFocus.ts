@@ -4,6 +4,10 @@ import { AccessibilityInfo, findNodeHandle, Platform, type Text } from 'react-na
 
 /** The page as it first loads is read from its top; from then on each step is met at its title. */
 let met = false;
+/** The next step is reached from inside the app (the first win), so its title is met too. */
+export const meetTitles = (): void => {
+  met = true;
+};
 
 /**
  * Moves the keyboard and a screen reader to a step's title each time the step comes to the front, so a new question is

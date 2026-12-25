@@ -8,11 +8,12 @@ export const NO_RING = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unkn
 
 /**
  * Puts focus (and a screen reader) on a screen's title once it opens: after the ask, the signed-out screen's title is
- * the first thing heard (spec, "For the build").
+ * the first thing heard (spec, "For the build"). `on` false: it stays where it is.
  */
-export function useFocusOnArrival() {
+export function useFocusOnArrival(on = true) {
   const ref = useRef<ComponentRef<typeof Text>>(null);
   useEffect(() => {
+    if (!on) return;
     const t = setTimeout(() => {
       const el = ref.current as unknown as { focus?: (o?: { preventScroll?: boolean }) => void } | null;
       if (Platform.OS === 'web') el?.focus?.({ preventScroll: true });
@@ -22,6 +23,6 @@ export function useFocusOnArrival() {
       }
     }, 0);
     return () => clearTimeout(t);
-  }, []);
+  }, [on]);
   return ref;
 }
