@@ -74,3 +74,10 @@ with every dose checked against a current guideline before review and again by a
 chapters) is from the publisher's page, not the print, so one note teaches several chapters (`alsoCovers`). Every page is the
 placeholder 1. Facts not confirmed against a source are marked UNCHECKED in each note's `.media.md`. Shared doses are kept in
 one sheet so that notes agree: `content/chapter-maps/paediatrics-run/DOSES.md` in the project's shared files.
+
+## Anaesthesiology (26 Dec 2026)
+
+`anaesthesiology/` (`morgan-mikhail-7e`) is written the same way: without the book, its 59 chapters from two public listings that
+agree, every page the placeholder 1. Doses are held in one sheet so that notes agree, and a second agent checks every note. The notes
+are compiled from short text files: change the `.note`, then the JSON (`content/chapter-maps/anaes-run/` in the project's shared
+files: `src/`, `compile.py`, `BRIEF.md`, `DOSES.md`, `PLAN.md`). Facts not confirmed are marked UNCHECKED in each `.media.md`.

@@ -1,0 +1,1138 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "mach-anaesthesia-workstation-check",
+    "title": "The anaesthesia machine: gas path, safety devices and the check",
+    "chapter": 4,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Anaesthesia machine",
+      "Boyle's machine",
+      "Workstation",
+      "Vaporiser",
+      "Oxygen failure alarm",
+      "Hypoxic guard",
+      "Flowmeter",
+      "Scavenging",
+      "Machine check",
+      "Oxygen flush",
+      "Oxygen cylinder",
+      "Anaesthesia ventilator"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: checking anaesthetic equipment",
+      "ASA: pre-anaesthesia checkout",
+      "Association of Anaesthetists: Quick Reference Handbook (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T03:20:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-mw-crossq",
+    "q-mw-cylq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mw-path",
+      "level": 1,
+      "text": "Follow the gas from wall to patient",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mw-pressure",
+      "content": [
+        {
+          "text": "Think of three zones. "
+        },
+        {
+          "text": "High pressure",
+          "bold": true
+        },
+        {
+          "text": ": the cylinder and its regulator. "
+        },
+        {
+          "text": "Intermediate",
+          "bold": true
+        },
+        {
+          "text": ": pipeline at about 4 bar (400 kPa, 55 psi), oxygen flush, failure devices. "
+        },
+        {
+          "text": "Low",
+          "bold": true
+        },
+        {
+          "text": ": flowmeters, vaporisers, common gas outlet. A machine can be perfect in one zone and deadly in another, so a check must visit all three."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mw-cyl",
+      "caption": "A full small (E) cylinder",
+      "rowHeaders": true,
+      "columns": [
+        "Gas",
+        "Pressure when full",
+        "Holds about",
+        "What the gauge tells you"
+      ],
+      "rows": [
+        {
+          "id": "r-oxygen",
+          "cells": [
+            "Oxygen",
+            "137 bar (2,000 psi)",
+            "660 L",
+            [
+              {
+                "text": "Content falls "
+              },
+              {
+                "text": "in step",
+                "bold": true
+              },
+              {
+                "text": " with pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nitrous-oxide",
+          "cells": [
+            "Nitrous oxide",
+            "51 bar (745 psi)",
+            "1,590 L",
+            [
+              {
+                "text": "Nothing",
+                "bold": true
+              },
+              {
+                "text": " until the liquid is gone, with about a quarter left. Weigh it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mw-cylsum",
+      "content": [
+        {
+          "text": "Oxygen left in litres = 660 × gauge pressure ÷ full pressure. At half pressure there are about 330 L: "
+        },
+        {
+          "text": "55 minutes at 6 L/min",
+          "bold": true
+        },
+        {
+          "text": ". A gas-driven ventilator uses oxygen to push its bellows as well, and can empty the cylinder far sooner. Ventilate by hand."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mw-pipe",
+      "content": [
+        {
+          "text": "Two ways the wall supply fails.",
+          "bold": true
+        },
+        {
+          "text": " If the "
+        },
+        {
+          "text": "pressure falls",
+          "bold": true
+        },
+        {
+          "text": ", the alarm sounds, nitrous oxide is cut off and the reserve cylinder takes over once you open it. If the "
+        },
+        {
+          "text": "wrong gas",
+          "bold": true
+        },
+        {
+          "text": " is in the pipe, the pressure is normal and no pressure alarm sounds: only the analyser drops, then the patient. For wrong gas you must open the cylinder "
+        },
+        {
+          "text": "and",
+          "bold": true
+        },
+        {
+          "text": " pull the hose off the wall. In both, ventilate by hand at low flow and ask how long the cylinder will last."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mw-safe",
+      "caption": "Devices that stop a hypoxic mixture",
+      "rowHeaders": true,
+      "columns": [
+        "Device",
+        "Stops",
+        "Does not stop"
+      ],
+      "rows": [
+        {
+          "id": "r-pin-index-and",
+          "cells": [
+            "Pin index and pipeline screw threads",
+            "A wrong cylinder or hose",
+            [
+              {
+                "text": "Wrong gas "
+              },
+              {
+                "text": "inside",
+                "bold": true
+              },
+              {
+                "text": " the right pipe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oxygen-failure-cut",
+          "cells": [
+            "Oxygen failure cut-off and alarm",
+            "Nitrous oxide running after oxygen pressure is lost",
+            "Wrong gas at a normal pressure"
+          ]
+        },
+        {
+          "id": "r-linked-flow-controls",
+          "cells": [
+            "Linked flow controls (hypoxic guard)",
+            "Under about 25% oxygen with nitrous oxide",
+            "A third gas; a leak above the link"
+          ]
+        },
+        {
+          "id": "r-oxygen-flowmeter-placed",
+          "cells": [
+            "Oxygen flowmeter placed last",
+            "Loss of oxygen through a cracked tube",
+            "A leak in the oxygen tube itself"
+          ]
+        },
+        {
+          "id": "r-oxygen-analyser-in",
+          "cells": [
+            [
+              {
+                "text": "Oxygen analyser in the circuit",
+                "bold": true
+              }
+            ],
+            "The only one that tests what the patient really gets",
+            "Needs calibration, and an alarm that is on"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mw-flush",
+      "content": [
+        {
+          "text": "The oxygen flush",
+          "bold": true
+        },
+        {
+          "text": " gives 35 to 75 L/min at pipeline pressure, past the vaporisers. It can burst a lung if pressed while the ventilator is pushing a breath in, and it dilutes the anaesthetic: repeated use is a cause of awareness."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mw-fgf",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-below-about-1",
+          "text": [
+            {
+              "text": "Below about 1 L/min the circle gas drifts away from the dial setting: watch "
+            },
+            {
+              "text": "inspired oxygen",
+              "bold": true
+            },
+            {
+              "text": " and end-tidal agent"
+            }
+          ]
+        },
+        {
+          "id": "i-oxygen-from-a",
+          "text": "Oxygen from a hospital concentrator plant is about 93%; the rest is mostly argon, which builds up at very low flow"
+        },
+        {
+          "id": "i-a-small-leak",
+          "text": "A small leak that hides at 6 L/min can empty the bellows at 0.5 L/min"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-crossq",
+      "questionId": "q-mw-crossq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-flushq",
+      "questionId": "q-mw-flushq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mw-vap",
+      "level": 1,
+      "text": "Vaporisers and ventilators",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mw-vapw",
+      "content": [
+        {
+          "text": "A variable-bypass vaporiser splits the gas. Part passes over liquid agent and is saturated, then joins the rest. A metal strip or bellows corrects for temperature. "
+        },
+        {
+          "text": "Desflurane",
+          "bold": true
+        },
+        {
+          "text": " boils at about 23 °C, near room temperature, so it needs a heated, pressurised vaporiser of its own."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mw-vapwrong",
+      "title": "Wrong agent in the vaporiser",
+      "content": [
+        {
+          "text": "Vapour pressure decides the output. Halothane or isoflurane (about 240 mmHg) in a sevoflurane vaporiser (160 mmHg) gives an "
+        },
+        {
+          "text": "overdose",
+          "bold": true
+        },
+        {
+          "text": ". Sevoflurane in an isoflurane vaporiser gives "
+        },
+        {
+          "text": "too little",
+          "bold": true
+        },
+        {
+          "text": ". Colour codes and keyed fillers prevent it. If it happens, drain it, label it and take it out of use."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mw-vaptip",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-never-tilt-one",
+          "text": "Never tilt one that is full: liquid in the bypass gives a massive overdose. Flush it at high flow, or send it for service"
+        },
+        {
+          "id": "i-only-one-can",
+          "text": "Only one can be on at a time: the interlock should stop the second"
+        },
+        {
+          "id": "i-an-empty-one",
+          "text": "An empty one looks normal from a distance: watch the end-tidal agent and its low alarm"
+        },
+        {
+          "id": "i-at-high-altitude",
+          "text": [
+            {
+              "text": "At high altitude a variable-bypass vaporiser gives a higher percentage but about the same partial pressure, so the dial setting stays. The heated desflurane vaporiser gives a fixed percentage: turn it "
+            },
+            {
+              "text": "up",
+              "bold": true
+            },
+            {
+              "text": " at altitude"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mw-vent",
+      "content": [
+        {
+          "text": "Bellows that rise",
+          "bold": true
+        },
+        {
+          "text": " in expiration drop when the circuit comes apart: you see the leak. "
+        },
+        {
+          "text": "Hanging bellows",
+          "bold": true
+        },
+        {
+          "text": " go on filling with room air. "
+        },
+        {
+          "text": "Piston and turbine",
+          "bold": true
+        },
+        {
+          "text": " ventilators use no driving gas, so a cylinder lasts longer. Modern machines add fresh gas compensation; on an older one, raising the fresh gas flow raises the tidal volume."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mw-ventset",
+      "content": [
+        {
+          "text": "On an older ventilator the breath the patient gets is the set volume, "
+        },
+        {
+          "text": "plus",
+          "bold": true
+        },
+        {
+          "text": " fresh gas that flows in during inspiration, "
+        },
+        {
+          "text": "less",
+          "bold": true
+        },
+        {
+          "text": " what stretches the tubing. At 6 L/min, 12 breaths a minute and a ratio of 1 to 2, about 170 mL is added to every breath. In a small child that can double it. Trust the expired volume and the chest, not the dial."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-cylq",
+      "questionId": "q-mw-cylq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-vapq",
+      "questionId": "q-mw-vapq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mw-check",
+      "level": 1,
+      "text": "The check that finds the fault",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-mw-daily",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a-self-inflating",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "self-inflating bag",
+              "bold": true
+            },
+            {
+              "text": " and a full separate oxygen cylinder are in the room and work"
+            }
+          ]
+        },
+        {
+          "id": "i-power-on-battery",
+          "text": "Power on, battery charged; pipelines at 4 bar; tug each hose; cylinders full, then closed"
+        },
+        {
+          "id": "i-vaporisers-full-seated",
+          "text": "Vaporisers full, seated, off; no leak. Turn each one on in turn during the leak test"
+        },
+        {
+          "id": "i-check-the-low",
+          "text": [
+            {
+              "text": "Check the low-pressure part as the maker says. Where a one-way valve sits at the outlet, only "
+            },
+            {
+              "text": "suction on the common gas outlet",
+              "bold": true
+            },
+            {
+              "text": " finds a leak behind it"
+            }
+          ]
+        },
+        {
+          "id": "i-oxygen-analyser-reads",
+          "text": "Oxygen analyser reads 21% in room air and about 100% in oxygen"
+        },
+        {
+          "id": "i-breathing-system-leak",
+          "text": [
+            {
+              "text": "Breathing system leak test: close the valve, fill to "
+            },
+            {
+              "text": "30 cmH2O",
+              "bold": true
+            },
+            {
+              "text": ", hold for 10 seconds, then open the valve and see the pressure fall"
+            }
+          ]
+        },
+        {
+          "id": "i-two-bag-test",
+          "text": "Two-bag test: ventilate a test lung by hand and by ventilator; both one-way valves move"
+        },
+        {
+          "id": "i-suction-strong-scavenging",
+          "text": "Suction strong; scavenging on; monitors on with alarm limits set"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mw-between",
+      "content": [
+        {
+          "text": "Between cases",
+          "bold": true
+        },
+        {
+          "text": " repeat the short check: breathing system whole and clear, vaporiser seated and full, suction, airway equipment. A bung or a piece of glove stuck in a mask angle or filter has killed patients. Blow through a new circuit before you use it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mw-handover",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bag-by-hand",
+          "text": "Bag by hand from a separate oxygen cylinder: the patient comes first, the fault later"
+        },
+        {
+          "id": "i-keep-him-asleep",
+          "text": [
+            {
+              "text": "Keep him asleep with an "
+            },
+            {
+              "text": "intravenous",
+              "bold": true
+            },
+            {
+              "text": " drug, since the vapour has gone with the machine"
+            }
+          ]
+        },
+        {
+          "id": "i-call-for-a",
+          "text": "Call for a second machine, and do not open the faulty one yourself"
+        },
+        {
+          "id": "i-keep-it-aside",
+          "text": "Keep it aside, labelled, with its settings unchanged, and report it"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mw-power",
+      "content": [
+        {
+          "text": "Power cut",
+          "bold": true
+        },
+        {
+          "text": ": a modern workstation runs on its battery for a limited time, so read the battery sign at the morning check. When the battery dies, the ventilator and the electronic flow display stop. Find out in advance what still works on your machine: usually the flush, a back-up oxygen flow and hand ventilation, but not a heated desflurane vaporiser."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mw-high",
+      "title": "Airway pressure suddenly high",
+      "nodes": [
+        {
+          "id": "n-h",
+          "text": "Take the patient off the ventilator, bag by hand with 100% oxygen: is the bag stiff?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Fault in ventilator, valve or tubing. Go on by hand; swap the machine"
+            },
+            {
+              "label": "Yes",
+              "to": "n-c"
+            }
+          ]
+        },
+        {
+          "id": "n-c",
+          "text": "Take off the circuit and use a self-inflating bag straight on the tube. Still stiff?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Blocked circuit or filter"
+            },
+            {
+              "label": "Yes",
+              "to": "n-t"
+            }
+          ]
+        },
+        {
+          "id": "n-t",
+          "text": "Does a suction catheter pass down the tube?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Kinked, blocked or bitten tube: free it, or change it"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Look at the patient: bronchospasm, one-lung position, pneumothorax, stiff chest, light or not relaxed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mw-scav",
+      "content": [
+        {
+          "text": "Scavenging",
+          "bold": true
+        },
+        {
+          "text": " carries waste gas out of the room. The US advisory limits are 2 parts per million for a volatile agent and 25 for nitrous oxide; other countries set their own, often higher for nitrous oxide. If the scavenging pipe blocks, pressure backs up into the lungs; if suction is too strong, the bag empties. The interface with its relief valves protects against both."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-stiffq",
+      "questionId": "q-mw-stiffq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mw-guardq",
+      "questionId": "q-mw-guardq"
+    },
+    {
+      "type": "india",
+      "id": "b-mw-india",
+      "content": [
+        {
+          "text": "If you are given a basic Boyle's machine, look for what is missing: "
+        },
+        {
+          "text": "a hypoxic guard, an oxygen analyser, a disconnection alarm",
+          "bold": true
+        },
+        {
+          "text": ". A stand-alone oxygen analyser and a capnograph close the most dangerous gaps. Lock the nitrous oxide away if there is no analyser. After any pipeline work, test every outlet with an analyser before a patient is connected; in Indore in 2016 a child died in a newly opened theatre whose oxygen pipe carried nitrous oxide. The Indian Society of Anaesthesiologists makes pulse oximetry and expired carbon dioxide monitoring mandatory."
+        }
+      ],
+      "sources": [
+        "Indian Society of Anaesthesiologists: monitoring standards (2007)",
+        "The News Minute: Indore hospital report (2016)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mw-sum",
+      "points": [
+        {
+          "id": "p-three-zones-cylinder",
+          "text": "Three zones: cylinder, pipeline pressure, low pressure. Check all three."
+        },
+        {
+          "id": "p-oxygen-content-follows",
+          "text": "Oxygen content follows pressure; nitrous oxide must be weighed."
+        },
+        {
+          "id": "p-only-the-analyser",
+          "text": "Only the analyser knows what gas the patient gets."
+        },
+        {
+          "id": "p-wrong-gas-in",
+          "text": "Wrong gas in the pipe: bag, open the cylinder, unplug the hose."
+        },
+        {
+          "id": "p-high-pressure-agent",
+          "text": "High-pressure agent in a low-pressure vaporiser gives an overdose."
+        },
+        {
+          "id": "p-high-airway-pressure",
+          "text": "High airway pressure: hand, then self-inflating bag, then catheter, then patient."
+        },
+        {
+          "id": "p-a-self-inflating",
+          "text": "A self-inflating bag in every room, every day."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mw-crossq",
+      "stem": "After repair work on the hospital pipeline, inspired oxygen falls to 5% although the oxygen flowmeter reads 8 L/min and the pipeline pressure is normal. The saturation is dropping. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turn the oxygen flowmeter to maximum"
+        },
+        {
+          "key": "B",
+          "text": "Press the oxygen flush"
+        },
+        {
+          "key": "C",
+          "text": "Ventilate with a self-inflating bag, then open the oxygen cylinder **and unplug the pipeline hose**"
+        },
+        {
+          "key": "D",
+          "text": "Call the engineer and wait"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More oxygen seems the obvious cure.",
+          "B": "It bypasses the flowmeter.",
+          "D": "It has to be repaired."
+        },
+        "whyRight": "The cylinder regulator is set a little below pipeline pressure, so the cylinder does not flow until the hose is off.",
+        "memoryCues": [
+          "Wrong gas: bag, cylinder, unplug."
+        ],
+        "allOptions": {
+          "A": "It delivers more of the wrong gas.",
+          "B": "It draws from the same faulty pipe.",
+          "C": "Correct: the pipe carries the wrong gas, and the machine goes on using it while its pressure is higher.",
+          "D": "The patient has minutes."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pipeline"
+      ],
+      "teaches": [
+        "b-mw-pipe",
+        "b-mw-safe"
+      ]
+    },
+    {
+      "id": "q-mw-flushq",
+      "stem": "A child of 12 kg is on an older ventilator with rising bellows. The bellows are sinking, so a junior holds down the oxygen flush during a mechanical breath. What is the main danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Too much anaesthetic reaches the child"
+        },
+        {
+          "key": "B",
+          "text": "Barotrauma, because the relief valve is shut in inspiration"
+        },
+        {
+          "key": "C",
+          "text": "Too little oxygen"
+        },
+        {
+          "key": "D",
+          "text": "Rebreathing of carbon dioxide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More gas flow might carry more vapour.",
+          "C": "Any trouble at the machine raises fear of hypoxia.",
+          "D": "It is a common circuit fault."
+        },
+        "whyRight": "Flush only in expiration, or switch to the bag first. Then look for the leak that emptied the bellows.",
+        "memoryCues": [
+          "Never flush during a breath."
+        ],
+        "allOptions": {
+          "A": "The flush goes past the vaporisers, so it dilutes the agent.",
+          "B": "Correct: up to 75 L/min, more than a litre a second, enters lungs that have no way to let it out.",
+          "C": "The flush gives pure oxygen, if the supply is right.",
+          "D": "High flow washes carbon dioxide out."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: checking anaesthetic equipment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "oxygen-flush"
+      ],
+      "teaches": [
+        "b-mw-flush"
+      ]
+    },
+    {
+      "id": "q-mw-cylq",
+      "stem": "You must take a ventilated patient to CT for 40 minutes. The small oxygen cylinder shows 500 psi. You need 10 L/min. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go: 500 psi is well above zero"
+        },
+        {
+          "key": "B",
+          "text": "Go, if the flow is cut to 6 L/min on the way"
+        },
+        {
+          "key": "C",
+          "text": "Do not go with this one: it will last about 16 minutes"
+        },
+        {
+          "key": "D",
+          "text": "Weigh the cylinder first"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The needle is out of the red.",
+          "B": "Saving gas is sensible.",
+          "D": "It works for nitrous oxide."
+        },
+        "whyRight": "Work out the need, then double it. Here you need 400 L and should carry at least 800.",
+        "memoryCues": [
+          "Pressure over 2,000, times 660, over flow."
+        ],
+        "allOptions": {
+          "A": "A quarter full is about 165 L.",
+          "B": "Even that lasts only about 27 minutes.",
+          "C": "Correct: 660 × 500 ÷ 2,000 is 165 L, divided by 10 L/min.",
+          "D": "Oxygen is a gas in the cylinder; pressure tells you everything."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: checking anaesthetic equipment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cylinder"
+      ],
+      "teaches": [
+        "b-mw-cyl",
+        "b-mw-cylsum"
+      ]
+    },
+    {
+      "id": "q-mw-vapq",
+      "stem": "A sevoflurane vaporiser has been filled with isoflurane by mistake. The dial is set at 2%. What will the patient get?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sevoflurane at 2%, as the dial says"
+        },
+        {
+          "key": "B",
+          "text": "Isoflurane at less than 2%"
+        },
+        {
+          "key": "C",
+          "text": "Nothing, since the filler key blocks it"
+        },
+        {
+          "key": "D",
+          "text": "Isoflurane at well over 2%, and a stronger agent as well"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The dial has always been right before.",
+          "B": "Isoflurane is used at lower settings.",
+          "C": "Keyed fillers do prevent this."
+        },
+        "whyRight": "Output rises by about half, and each per cent of isoflurane counts for more: 1 MAC is about 1.2%, against 2% for sevoflurane.",
+        "memoryCues": [
+          "High pressure in a low-pressure pot: overdose."
+        ],
+        "allOptions": {
+          "A": "The dial knows nothing about the liquid inside.",
+          "B": "That describes the dial in daily use, not the vapour pressure.",
+          "C": "Once it is filled, the vaporiser works.",
+          "D": "Correct: its vapour pressure is about 240 mmHg against 160, and its MAC is lower."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: checking anaesthetic equipment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vaporiser"
+      ],
+      "teaches": [
+        "b-mw-vapwrong",
+        "b-mw-vapw"
+      ]
+    },
+    {
+      "id": "q-mw-stiffq",
+      "stem": "Straight after intubation the bag will not empty and there is no carbon dioxide trace. You saw the tube pass between the cords. Which step tells you fastest whether the circuit is at fault?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Disconnect the circuit and ventilate through the tube with a self-inflating bag"
+        },
+        {
+          "key": "B",
+          "text": "Give salbutamol into the circuit"
+        },
+        {
+          "key": "C",
+          "text": "Take a chest film"
+        },
+        {
+          "key": "D",
+          "text": "Increase the ventilator pressure limit"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Severe bronchospasm can look like this.",
+          "C": "It would show a pneumothorax.",
+          "D": "It may force a breath in."
+        },
+        "whyRight": "Cut the problem in half: machine side or patient side. If the bag is still stiff, the tube or the patient is at fault.",
+        "memoryCues": [
+          "Stiff bag: off the circuit."
+        ],
+        "allOptions": {
+          "A": "Correct: if the chest now moves, the circuit or filter was blocked.",
+          "B": "It cannot arrive if nothing is flowing, and it delays the diagnosis.",
+          "C": "It takes minutes the patient does not have.",
+          "D": "It risks lung injury and hides the cause."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "airway-pressure"
+      ],
+      "teaches": [
+        "b-mw-high",
+        "b-mw-between"
+      ]
+    },
+    {
+      "id": "q-mw-guardq",
+      "stem": "Which single device would warn you that a cylinder painted as oxygen contains nitrogen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The pin index system"
+        },
+        {
+          "key": "B",
+          "text": "The oxygen failure alarm"
+        },
+        {
+          "key": "C",
+          "text": "The linked flow controls"
+        },
+        {
+          "key": "D",
+          "text": "The oxygen analyser on the inspiratory side"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It matches the cylinder to its yoke.",
+          "B": "It has the right name.",
+          "C": "They keep oxygen above a quarter."
+        },
+        "whyRight": "All other safety devices look at shape, pressure or flow.",
+        "memoryCues": [
+          "Trust the analyser."
+        ],
+        "allOptions": {
+          "A": "It cannot know what was filled into it.",
+          "B": "It senses pressure, and the pressure is normal.",
+          "C": "They count flow through the oxygen tube, whatever is in it.",
+          "D": "Correct: it is the only device that measures the gas itself."
+        },
+        "references": [
+          {
+            "source": "ASA: pre-anaesthesia checkout"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "monitoring"
+      ],
+      "teaches": [
+        "b-mw-safe",
+        "b-mw-daily"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-litres-in-a",
+      "front": "Litres in a full E cylinder of oxygen?",
+      "back": "About 660 L at 137 bar (2,000 psi).",
+      "sourceBlockId": "b-mw-cyl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-the",
+      "front": "Why does the nitrous oxide gauge mislead?",
+      "back": "Liquid keeps the pressure steady until about a quarter is left.",
+      "sourceBlockId": "b-mw-cyl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-device-alone",
+      "front": "Which device alone tests the gas the patient breathes?",
+      "back": "The oxygen analyser in the circuit.",
+      "sourceBlockId": "b-mw-safe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-wrong-gas-in",
+      "front": "Wrong gas in the pipeline: which two moves restore oxygen from the cylinder?",
+      "back": "Open the cylinder and unplug the pipeline hose.",
+      "sourceBlockId": "b-mw-pipe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flow-of-the",
+      "front": "Flow of the oxygen flush?",
+      "back": "35 to 75 L/min.",
+      "sourceBlockId": "b-mw-flush",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-desflurane",
+      "front": "Why does desflurane need its own vaporiser?",
+      "back": "It boils near room temperature, at about 23 °C.",
+      "sourceBlockId": "b-mw-vapw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-isoflurane-in-a",
+      "front": "Isoflurane in a sevoflurane vaporiser: too much or too little?",
+      "back": "Too much.",
+      "sourceBlockId": "b-mw-vapwrong",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-bellows-show",
+      "front": "Which bellows show a disconnection?",
+      "back": "Bellows that rise in expiration.",
+      "sourceBlockId": "b-mw-vent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pressure-for-the",
+      "front": "Pressure for the leak test?",
+      "back": "30 cmH2O held for 10 seconds.",
+      "sourceBlockId": "b-mw-daily",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-must-you",
+      "front": "What must you do with every new circuit?",
+      "back": "Look and blow through it for a blockage.",
+      "sourceBlockId": "b-mw-between",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-step-for",
+      "front": "First step for sudden high airway pressure?",
+      "back": "100% oxygen and ventilate by hand.",
+      "sourceBlockId": "b-mw-high",
+      "kind": "manual"
+    }
+  ]
+}

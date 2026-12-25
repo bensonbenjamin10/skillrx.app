@@ -17,4 +17,6 @@ export const REVIEWED_CONTENTS: Readonly<Record<string, string>> = {
   'williams-gynecology-4e': 'f0a0335bd89c7b5fe654a0f89c930ec4f46136f3d1431647e7f466e49f418f64',
   /** Paediatrics: the chapter list from the publisher's page, pages not verified. */
   'nelson-pediatrics-22e': 'c5a06a31c70c5e814a898b0a6e6c4e553678d825f8c4f25bbd52c9545cff64eb',
+  /** Anaesthesiology: the chapter list from two public listings that agree, pages not verified. */
+  'morgan-mikhail-7e': '0df630797d3508d323baa2c193588599411d9aaadecc274638bb73a0a8d2d1d6',
 };
