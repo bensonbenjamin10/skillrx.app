@@ -13,6 +13,7 @@ import { toArticle, toSummary, unseenOf } from '../domain/view';
 import { ARTICLES, type Articles, type Outcome } from '../repository/articles';
 import { UPDATE_DOCTORS, type UpdateDoctors } from '../repository/doctors';
 import { FINDS, type Finds } from '../repository/finds';
+import { SHIPPED, type ShippedUpdates } from '../repository/shipped';
 import { UpdatesCheckingService } from './checking.service';
 import { hashUpdate } from './hash';
 import { UpdatesReadingService } from './reading.service';
@@ -35,6 +36,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     @Inject(DirectoryService) private readonly directory: DirectoryService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(MediaService) private readonly media: MediaService,
+    @Inject(SHIPPED) private readonly shipped: ShippedUpdates,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -57,6 +59,32 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', opened: originals.size });
     this.readAgain(u.id, u.draft!.hash, document, originals);
     return this.view(u);
+  }
+
+  /**
+   * The updates that came with this build and were never here before wait as drafts for a doctor. One that was here,
+   * whatever became of it (discarded, sent back, live, withdrawn), is left alone. Returns how many came.
+   */
+  async loadShipped(now = new Date()): Promise<number> {
+    let came = 0;
+    for (const document of await this.shipped.all()) {
+      if (await this.articles.bySlug(document.slug)) continue;
+      try {
+        await this.refuse(document);
+      } catch (e) {
+        // One this server cannot hold (a picture it lacks) must not keep the others, or the engine, waiting.
+        log.error('UPDATE_SHIPPED_REFUSED', e instanceof Error ? e.message : 'unknown', { slug: document.slug });
+        continue;
+      }
+      const originals = await this.checking.open(document);
+      const draft = { document, hash: hashUpdate(document), claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
+      const u = await this.articles.saveDraft(draft, now, null);
+      if (!u) continue; // another server was first
+      came++;
+      log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
+      this.readAgain(u.id, draft.hash, document, originals);
+    }
+    return came;
   }
 
   async discard(id: string, hash: string, actorId: string, now = new Date()): Promise<{ id: string }> {

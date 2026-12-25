@@ -176,6 +176,22 @@ describe('what cannot be signed off', () => {
   });
 });
 
+describe('the updates that came with the build', () => {
+  it('wait as drafts for a doctor, once: one that was discarded does not come back, and none is live', async () => {
+    const review = app.get(UpdatesReviewService);
+    const came = await Promise.all([review.loadShipped(), review.loadShipped()]);
+    await review.idle();
+    expect(came[0]! + came[1]!).toBeGreaterThanOrEqual(3);
+    const who = ((await call('GET', A, undefined, admin)).json.updates as Json[]).find((u) => u.slug === 'who-sepsis-guideline-2026')!;
+    expect(who).toMatchObject({ live: null, draft: { state: 'ready' } });
+    expect((await call('GET', '/v1/updates/who-sepsis-guideline-2026')).status).toBe(404);
+    const full = (await call('GET', `${A}/${who.id}`, undefined, admin)).json;
+    expect((await call('POST', `${A}/${who.id}/discard`, { hash: full.review.hash }, admin)).status).toBe(200);
+    expect(await review.loadShipped()).toBe(0);
+    await sql`delete from updates.articles where slug in ('who-sepsis-guideline-2026', 'fda-teclistamab-myeloma-2026', 'peitho-3-reduced-dose-alteplase-2026')`;
+  });
+});
+
 describe('a doctor’s own list', () => {
   it('holds their specialty, and what they saved whatever its age', async () => {
     expect((await publish(await draft(updateDoc(slug('surgery'), { specialties: ['general-surgery'] })))).status).toBe(200);
