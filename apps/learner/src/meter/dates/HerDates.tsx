@@ -9,13 +9,15 @@ interface Props {
   dates: PlanFinishes | null;
   minutes: DailyMinutes | null;
   onChoose: (m: DailyMinutes) => void;
+  /** A payment is on its way: the time she sent with it stands. */
+  locked: boolean;
 }
 
 /**
  * The top of the Plans page (R1-301): what free reading comes to for this doctor, her road to the exam, and the
  * daily times a plan can hold. Every date and sentence is the server's.
  */
-export function HerDates({ dates, minutes, onChoose }: Props) {
+export function HerDates({ dates, minutes, onChoose, locked }: Props) {
   const d = useSheetLayout();
   const wide = d.kind === 'dialog';
   const pad = { paddingHorizontal: d.gutter };
@@ -48,12 +50,13 @@ export function HerDates({ dates, minutes, onChoose }: Props) {
             <Pressable
               key={m.minutes}
               accessibilityRole="radio"
-              accessibilityState={{ checked: on }}
+              disabled={locked}
+              accessibilityState={{ checked: on, disabled: locked }}
               aria-checked={on}
               accessibilityLabel={`${m.minutes} minutes a day`}
               onPress={() => onChoose(m.minutes)}
-              {...radioKeys(() => onChoose(m.minutes), on)}
-              style={({ pressed }) => [styles.time, on && styles.timeOn, pressed && styles.pressed]}
+              {...radioKeys(() => locked || onChoose(m.minutes), on)}
+              style={({ pressed }) => [styles.time, on && styles.timeOn, pressed && styles.pressed, locked && !on && styles.pressed]}
             >
               <Text style={[styles.timeText, on && styles.timeTextOn]}>{m.minutes} min</Text>
             </Pressable>

@@ -1,9 +1,10 @@
 import type { DailyMinutes, PlanFinishes, PlanFinishesResponse } from '@skillrx/contracts';
 import { useEffect, useState } from 'react';
 import { useSession } from '../../session/context';
-import { keepLoad, lastLoad } from '../../states/lastLoad';
+import { planChanged } from '../../checkout/planChanged';
+import { keepLoad, lastLoad, timesForgotten } from '../../states/lastLoad';
 
-const KEY = 'plan-finishes';
+export const FINISHES_KEY = 'plan-finishes';
 /** The plans never wait longer than this for her dates: they then open without them. */
 const HOLD_MS = 4_000;
 
@@ -14,13 +15,14 @@ const HOLD_MS = 4_000;
 export function useFinishes(open: boolean): { loading: boolean; dates: PlanFinishes | null; minutes: DailyMinutes | null; choose: (m: DailyMinutes) => void } {
   const { client, doctor } = useSession();
   const who = doctor?.id;
-  const [got, setGot] = useState<PlanFinishesResponse | null>(() => lastLoad<PlanFinishesResponse>(KEY, who));
+  const [got, setGot] = useState<PlanFinishesResponse | null>(() => lastLoad<PlanFinishesResponse>(FINISHES_KEY, who));
   const [picked, choose] = useState<DailyMinutes | null>(null);
   useEffect(() => {
     if (!open) return;
     let live = true;
+    const [goals, plans] = [timesForgotten(), planChanged.get()];
     choose(null);
-    setGot(lastLoad<PlanFinishesResponse>(KEY, who));
+    setGot(lastLoad<PlanFinishesResponse>(FINISHES_KEY, who));
     // Past the hold, or refused: the plain plans, unless her last dates are already there. A late answer is kept for
     // the next opening and never redraws the page under her finger.
     const plain = () => {
@@ -31,7 +33,8 @@ export function useFinishes(open: boolean): { loading: boolean; dates: PlanFinis
     client.path
       .planFinishes()
       .then((data) => {
-        keepLoad(KEY, who, data);
+        // Not over a goal switched, a sign-out or a plan opened since it was asked.
+        if (goals === timesForgotten() && plans === planChanged.get()) keepLoad(FINISHES_KEY, who, data);
         if (live) setGot(data);
       }, plain)
       .finally(() => clearTimeout(cap));

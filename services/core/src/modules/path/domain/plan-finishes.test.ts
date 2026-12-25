@@ -42,6 +42,9 @@ describe('her dates on the Plans page (R1-301)', () => {
     const f = of({ 15: '2027-02-23', 30: '2027-02-22', 45: '2027-02-01', 60: '2027-01-22' });
     expect(f).toMatchObject({ kind: 'slow', title: 'On 15 free minutes a day, you finish on the day of your exam', suggested: 30 });
     expect(lines(f)?.[0]).toBe('At 30 minutes you finish the day before it.');
+    const late = of({ 15: '2027-05-13', 30: '2027-02-23', 45: '2027-02-01', 60: '2027-01-22' });
+    expect(late?.suggested).toBe(45);
+    expect(lines(late)?.[0]).toBe('At 30 minutes you finish on the day of your exam.');
   });
 
   it('nothing to show: all read, no free reading, free reading as long as any day, or the exam has come', () => {

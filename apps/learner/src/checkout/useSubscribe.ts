@@ -4,7 +4,8 @@ import { useSession } from '../session/context';
 import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
 import { planChanged } from './planChanged';
-import { forgetLoads } from '../states/lastLoad';
+import { FINISHES_KEY } from '../meter/dates/useFinishes';
+import { forgetLoad, forgetLoads } from '../states/lastLoad';
 import { afterRestore } from './restore';
 import { store } from './store/store';
 
@@ -61,6 +62,8 @@ export interface Subscribe {
   phase: SubscribePhase;
   /** `dailyMinutes`: the daily time the plan sets once it opens (the Plans page, R1-301); null leaves hers as it is. */
   start: (plan: Pick<Plan, 'id' | 'period'>, dailyMinutes?: DailyMinutes | null) => void;
+  /** The daily time sent with the purchase now on its way, saved when it opens; null: none. */
+  dailyMinutes: DailyMinutes | null;
   /** Try again (or another method) with the last plan, and the daily time chosen now. */
   retry: (dailyMinutes: DailyMinutes | null) => void;
   /** Restore purchases is offered: a native build with the store keys set (R1-160, rule 4). */
@@ -102,6 +105,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
         await Promise.race([saved, new Promise((r) => setTimeout(r, SAVE_TIME_MS))]);
       }
       planChanged.bump();
+      forgetLoad(FINISHES_KEY); // free reading is behind her
       if (!live.current) return;
       setPhase({ kind: 'done', entitlement: e });
       done.current(e);
@@ -264,5 +268,5 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     if (lastPlan.current) start(lastPlan.current, dailyMinutes);
   }, [restore, start]);
 
-  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry, canRestore: store.supported, restore };
+  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, dailyMinutes: time.current, retry, canRestore: store.supported, restore };
 }

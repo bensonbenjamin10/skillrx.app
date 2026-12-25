@@ -348,8 +348,10 @@ paper, what free reading comes to for her, the road from today with her exam's f
 and the day more time a day would (30, 45 or 60 minutes; only that page moves). Under it the two plans as rows, one line
 of what a plan opens, and the button. Where free reading ends before the exam the page says it is enough, "Stay on free
 reading" leads and the plan button is outlined. A plan started here saves the time she chose as her daily time once the
-plan is open, never before, and the page says so by the button; a restore changes nothing. If the app is closed while a
-payment is still pending, the plan opens and her daily time stays as it was. When her dates cannot be read within 4 s, or
+plan is open, never before, and the page says so by the button; a restore changes nothing. While
+a payment is on its way the page holds the time sent with it. Her daily time stays as it was when the page she bought
+from is gone before a pending payment opens the plan (the app closed, or Your weeks or Plan with Rx left), when web
+checking stops after 15 minutes, or when the save fails; she can set it in Change my goal. When her dates cannot be read within 4 s, or
 there are none, the plans stand alone as before; the limit sheet never shows them. **Me, "Your plan"** (first of Me's settings, `/me`): "Free · 15 minutes a day · see plans"
 (opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),

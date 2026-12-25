@@ -13,7 +13,7 @@ export interface PlanFinishesInput {
 
 const before = (by: string, date: string): string => {
   const days = daysBetween(by, date);
-  return days === 0 ? 'the day of' : days === 1 ? 'the day before' : `${span(days)} before`;
+  return days === 1 ? 'the day before' : `${span(days)} before`;
 };
 const late = (days: number): string => (days === 1 ? 'a day' : span(days));
 
@@ -47,6 +47,7 @@ export function planFinishesOf(i: PlanFinishesInput): PlanFinishes | null {
   const it = kind === 'short' ? exam : 'it';
   const lineAt = (m: (typeof more)[number]): string => {
     if (kind === 'enough') return `You finish ${before(free.by, i.exam.date)} it. A plan only lets you read more in a day.`;
+    if (m.by === i.exam.date) return `At ${m.minutes} minutes you finish on the day of ${kind === 'short' ? exam : 'your exam'}.`;
     if (!m.after) return `At ${m.minutes} minutes you finish ${before(m.by, i.exam.date)} ${it}.`;
     const next = fits[0];
     const end = `Even ${m.minutes} minutes ends ${late(daysBetween(i.exam.date, m.by))} ${kind === 'short' ? `after ${exam}` : 'late'}.`;

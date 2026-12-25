@@ -12,11 +12,10 @@ export interface Road {
   exam: { x: number; left: boolean; day: string };
 }
 
-/** Room kept at the road's two ends, and what a page's words, and the exam's flag, need beside them. */
+/** Room kept at the road's two ends, and what a page's words need beside it. */
 const START = 8;
 const END = 18;
 const WORDS = 92;
-const FLAG = 150;
 /** The road runs this many days past the last thing on it. */
 const PAST = 6;
 
@@ -33,7 +32,7 @@ export function roadOf(f: Pick<PlanFinishes, 'today' | 'exam' | 'free' | 'withPl
   const year = Number(last.slice(0, 4)) - Number(f.today.slice(0, 4)) > 1;
   const stop = (date: string): RoadStop => ({ x: at(date), left: at(date) >= WORDS, day: formatDayMonth(date, year) });
   const exam = at(f.exam.date);
-  return { free: stop(f.free.by), plan: stop(chosen.by), exam: { x: exam, left: exam > width - FLAG - (year ? 30 : 0), day: formatDayMonth(f.exam.date, year) } };
+  return { free: stop(f.free.by), plan: stop(chosen.by), exam: { x: exam, left: exam > width / 2, day: formatDayMonth(f.exam.date, year) } };
 }
 
 /** The road, said to a screen reader. */

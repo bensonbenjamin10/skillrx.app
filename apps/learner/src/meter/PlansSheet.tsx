@@ -117,13 +117,16 @@ export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, 
     return () => clearTimeout(t);
   }, [resetsAt]);
 
-  const setsTime = paper && look.button !== null && canBuy ? dailyTimeSet(her.dates, her.minutes) : null;
+  // While a payment is on its way the page holds the time that was sent with it, whatever was picked since.
+  const sent = busy || (phase.kind === 'pending' && phase.via !== 'restore');
+  const daily = (sent ? subscribe.dailyMinutes : null) ?? her.minutes;
+  const setsTime = sent ? subscribe.dailyMinutes : paper && look.button !== null && canBuy ? dailyTimeSet(her.dates, her.minutes) : null;
 
   return (
     <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={her.dates && paper ? her.dates.title : title} bleed={paper} colors={paper ? PAPER_SHEET : undefined}>
       {/* The ✕ at every size (the Sheet's, round 2 A43), and the text actions at the foot. */}
       <ScrollView contentContainerStyle={paper ? null : styles.content} bounces={false}>
-        {paper ? <HerDates dates={her.dates} minutes={her.minutes} onChoose={her.choose} /> : null}
+        {paper ? <HerDates dates={her.dates} minutes={daily} onChoose={her.choose} locked={sent} /> : null}
         <View style={paper ? [styles.under, { paddingHorizontal: d.gutter, paddingBottom: wide ? space.xl : space.md + bottom }] : styles.content}>
           {paper ? null : (
             <>
