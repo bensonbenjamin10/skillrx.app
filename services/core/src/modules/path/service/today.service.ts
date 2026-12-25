@@ -7,6 +7,7 @@ import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { thisWeekOf } from '../domain/this-week';
 import { todayFrom } from '../domain/today';
+import { joinBooks } from '../domain/plan-map';
 import { type NudgeWin, winOf } from '../domain/wins';
 import type { ReminderSettings } from '../repository/profiles';
 import { firstToday, offDates } from '../domain/weeks';
@@ -42,13 +43,13 @@ export class TodayService {
 
   /**
    * Today and the win of the reading day before `day` (her nudge's day), for the doctor's nudge at her reminder time
-   * (R1-213): one read of her whole book, and one plan laid over it for both. Null Today (and no win) as `today`.
+   * (R1-213): one read of her subject's whole books, and one plan laid over it for both. Null Today (and no win) as `today`.
    */
   async forNudge(doctorId: string, day: string, now = new Date()): Promise<{ today: Today | null; win: NudgeWin | null }> {
     const mine = await this.plans.saved(doctorId, now);
     if (!mine) return { today: null, win: null };
-    const book = await this.sources.book(mine.goal.specialtyId);
-    return this.compose(doctorId, mine.goal, mine.when, mine.settings.reminder, now, null, { book, day: addDays(day, -1) });
+    const books = await this.sources.books(mine.goal.specialtyId);
+    return this.compose(doctorId, mine.goal, mine.when, mine.settings.reminder, now, null, { books, day: addDays(day, -1) });
   }
 
   /**
@@ -65,10 +66,10 @@ export class TodayService {
     return (await this.compose(doctorId, goal, when, reminder, now, preview, null)).today;
   }
 
-  /** Today, and with `win` the win of its day, read from `win.book` (the plan is laid over that same book). */
-  private async compose(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null, win: { book: BookMap | null; day: string } | null): Promise<{ today: Today; win: NudgeWin | null }> {
+  /** Today, and with `win` the win of its day, read from `win.books` (the plan is laid over those same books). */
+  private async compose(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null, win: { books: BookMap[]; day: string } | null): Promise<{ today: Today; win: NudgeWin | null }> {
     const [laid, active, recall] = await Promise.all([
-      this.plans.lay(doctorId, goal, when, goal.specialtyId, preview, win ? { map: win.book ? tocOfBook(win.book) : null } : undefined),
+      this.plans.lay(doctorId, goal, when, goal.specialtyId, preview, win ? { map: joinBooks(win.books.map(tocOfBook)) } : undefined),
       this.progress.activeDates(doctorId, when.tz, addDays(when.today, -STREAK_DAYS), when.today),
       // Recall leads Today's session while RECALL_IN_TODAY is on (the default; false takes it off Today). Read only:
       // Today never opens the day's recall session.
@@ -104,7 +105,7 @@ export class TodayService {
     // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
     // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
     const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
-    const won = win ? winOf({ book: win.book, finished: laid.finished, tz: when.tz, day: win.day, active: new Set(active), off }) : null;
+    const won = win ? winOf({ books: win.books, finished: laid.finished, tz: when.tz, day: win.day, active: new Set(active), off }) : null;
     return { today: { ...today, thisWeek, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win: won };
   }
 

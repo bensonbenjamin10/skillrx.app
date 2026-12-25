@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { PAINTS, type Scene, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
 import { z } from 'zod';
-import { AiService } from '../../ai';
+import { AiService, type Structured } from '../../ai';
 import { DRAW_EXAMPLE, DRAW_SYSTEM, type Drawn, drawingOf, type FlatDrawing } from '../domain/drawing';
 import type { StoredFind } from '../domain/model';
 import { STOCK_HEROES } from '../domain/stock';
@@ -67,19 +67,21 @@ export class UpdatesWriterService {
   /** One update from its original, drawings and all; asked once more with what was wrong. */
   async write(w: WriteFrom, slug: string | null): Promise<Written> {
     let issues: string[] = [];
+    let last: FlatUpdate | null = null;
     for (let go = 0; go < 2; go++) {
-      const reply = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
+      const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
       if (!reply.ok) {
         issues = ['it was cut short or not in the asked form'];
         continue;
       }
-      const u = reply.value;
+      const u: FlatUpdate = reply.value;
       // A draft a doctor sent back is written again whatever the model thinks of the subject.
       if (!u.worth && !w.sentBack) return { kind: 'notWorth', why: u.why };
       // The words are checked before anything is drawn: a drawing is the slow part.
       const words = documentOf(u, w, new Map(), STOCK_HEROES[u.kind], slug);
       if (!words.ok) {
         issues = words.issues;
+        last = u;
         continue;
       }
       const { hero, figures } = await this.figures(u);

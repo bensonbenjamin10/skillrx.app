@@ -47,6 +47,7 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
     subject,
     own: o.own ?? true,
     book: b,
+    books: [b],
     // The plan is laid over the same book, as the service lays it: 12-minute notes on a 30-minute day, two a day; the
     // taster (cap) first, then the high-yield notes in book order (hap, aki), then the rest (approach).
     plan: plan({
@@ -77,6 +78,22 @@ describe('time and place on the rows (ADR-0035)', () => {
     const long = book((b) => (b.chapters[3]!.topics[0]!.segments = [{ segment: 'resident', minutes: 28 }]));
     expect(homeFrom(input({ book: long }), HASH).counts).toMatchObject({ short: 3, shortRead: 0, shortHighYield: 2 });
     expect(homeFrom(input({ book: long, shelf: [part] }), HASH).counts).toMatchObject({ short: 4, shortHighYield: 3 });
+  });
+});
+
+describe('the books of a subject (ADR-0040)', () => {
+  it('each says what is left of the note last left open in it, whichever book is on the page', () => {
+    const gyn = book((b) => {
+      b.book = { ...b.book, slug: 'second', title: 'Second' };
+      b.chapters = [chapter(1, 'One', 1, 1, topic('g1', 'G1'), topic('g2', 'G2', { order: 2 }))];
+    });
+    const place = { ahead: 0.5, blocks: 10, stoppedAt: null, sections: [] };
+    const shelf = [entry('g1', { readFraction: 0.75, place: { ...place, ahead: 0.25 }, placedAt: new Date('2026-12-10T10:00:00Z') }), entry('g2', { readFraction: 0.5, place, placedAt: at })];
+    const both = book((b) => (b.chapters = [...b.chapters, ...gyn.chapters]));
+    const one = { ...input({ shelf }), plan: input({ book: both }).plan };
+    const h = homeFrom({ ...one, books: [one.book, gyn] }, HASH);
+    expect(h.books.map((b) => [b.slug, b.notes, b.today, b.left])).toEqual([['harrisons-21e', 4, true, null], ['second', 2, false, 6]]);
+    expect(homeFrom({ ...one, book: gyn, books: [one.book, gyn] }, HASH).books).toEqual(h.books);
   });
 });
 
@@ -164,7 +181,7 @@ describe('the Library at full-book scale: Home', () => {
   it('a chapter saved by hand that the contents file does not hold sits in part 0, listed last, and Find still has its contents', () => {
     // As content answers such a book: the file's open-ended last chapter is no longer the last, so it ends where the stray one begins.
     const mixed = book((b) => {
-      b.chapters[6]!.pages.to = 79;
+      b.chapters[6]!.pages!.to = 79;
       b.chapters.push({ ...chapter(8, 'An appendix of ours', null, null, topic('appendix', 'Our appendix')), part: null, pages: { from: 80, to: null } });
     });
     const c = LibraryContents.parse({ hash: HASH, ...contentsFrom(mixed) });

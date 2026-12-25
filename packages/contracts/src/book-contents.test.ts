@@ -104,3 +104,19 @@ describe('the contents file of a book', () => {
     expect(canonicalContents(a)).toContain('"slug":"small-book"');
   });
 });
+
+describe('a contents file whose pages are not verified', () => {
+  it('may start every chapter on page 1; its numbering rules hold, and the mark is part of its hash', () => {
+    const f = small();
+    for (const c of f.parts.flatMap((p) => p.sections?.flatMap((s) => s.chapters) ?? p.chapters!)) c.startPage = 1;
+    expect(messages(f).length).toBeGreaterThan(0);
+    const marked = BookContentsFile.parse({ ...f, pagesVerified: false });
+    expect(contentsIssues(marked)).toEqual([]);
+    expect(contentsChapters(marked).map((r) => [r.pageFrom, r.pageTo])).toEqual([[1, 1], [1, 1], [1, 1], [1, 1], [1, null]]);
+    expect(canonicalContents(marked)).not.toBe(canonicalContents(f));
+    marked.parts[1]!.chapters![0]!.number = 9;
+    expect(messages(marked).length).toBeGreaterThan(0);
+    // A file cannot say its pages are verified: that is what leaving the mark out means.
+    expect(BookContentsFile.safeParse({ ...f, pagesVerified: true }).success).toBe(false);
+  });
+});

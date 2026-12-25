@@ -102,7 +102,7 @@ export class UpdatesEngineService {
     const since = new Date(now.getTime() - LOOK_BACK_DAYS * DAY_MS);
     const { items, silent } = await this.feeds.latest(specialtyId, since);
     const found = await this.finds.keep(specialtyId, items, now);
-    const notes = ((await this.topics.liveMap(specialtyId))?.chapters ?? []).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title })));
+    const notes = (await this.topics.liveMaps(specialtyId)).flatMap((m) => m.chapters).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title })));
     const have = await this.articles.list(LISTED);
     const mine = have.filter((u) => (u.draft ?? u.live)!.document.specialties.includes(specialtyId));
     const quiet = silent.length ? ` ${silent.join(', ')} did not answer.` : '';
@@ -144,6 +144,7 @@ export class UpdatesEngineService {
     }
     const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null);
     if (res.kind !== 'written') {
+      log.warn('UPDATE_NOT_WRITTEN', res.why.slice(0, 300), { kind: res.kind, source: find.sourceName, findId: find.id });
       await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });
       return 'left';
     }
@@ -156,6 +157,7 @@ export class UpdatesEngineService {
     const over = again?.draft ? { hash: again.draft.hash, sentBackFor: again.draft.sentBackFor! } : null;
     const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims, reading: second ? 'done' : 'missing', origin: 'engine', findId: find.id, actorId: null }, now, over);
     if (!u) {
+      log.warn('UPDATE_NOT_WRITTEN', 'an update by this name was there already, or a doctor acted meanwhile', { kind: 'taken', slug: document.slug, findId: find.id });
       await this.finds.settle(find.id, { state: 'written', why: 'An update by this name was there already', text: original });
       return 'left';
     }

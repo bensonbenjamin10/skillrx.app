@@ -1,6 +1,7 @@
 import type { Library, LibraryNote } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { BACK_TO_OWN, comingCopy, meanwhileLine, reviewedLine, statusLine } from './view';
+import { BACK_TO_OWN, bookLine, comingCopy, meanwhileLine, reviewedLine, statusLine } from './view';
+import { chapterKicker } from './book/show';
 
 const note = (over: Partial<LibraryNote> = {}): LibraryNote => ({
   slug: 'infective-endocarditis',
@@ -68,5 +69,12 @@ describe('the Library’s words', () => {
       action: 'Open Medicine',
     });
     expect(comingCopy(none)).toMatchObject({ body: 'Notes for Pediatrics, Nelson 22e, are being written and reviewed.', action: null });
+  });
+
+  it('names the chapter’s pages, and leaves them out where the book’s pages are not verified', () => {
+    const n = note();
+    expect(bookLine(n)).toBe('From the book: Ch 128 · Infective endocarditis · pp 1027–1040');
+    expect(bookLine({ ...n, chapter: { ...n.chapter, pages: null } })).toBe('From the book: Ch 128 · Infective endocarditis');
+    expect(chapterKicker(5, { number: 139, section: 2, pages: null })).toBe('Part 5 · Section 2 · Ch 139');
   });
 });

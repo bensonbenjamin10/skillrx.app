@@ -41,12 +41,19 @@ export interface AuditRecord {
   traceId: string;
 }
 
+/** What an admin saves of a book. `pagesVerified` undefined: keep what the book has (true on a new one). */
+export type BookFields = { title: string; edition: string; shortLabel: string; specialtyId: string; pagesVerified?: boolean };
+
 /** Port: books, chapters, the table of contents and the audit trail. Implemented by catalogue.repository.ts. */
 export interface Catalogue {
   book(slug: string): Promise<BookRecord | null>;
   chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null>;
-  /** Creates or updates a book by slug, with an audit row when anything changed. */
-  upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
+  /**
+   * Creates or updates a book by slug, with an audit row when anything changed. Refused, with nothing written:
+   * `'placeholders'` (its pages are to count as verified while two chapters start on one page) and `'names-pages'` (they
+   * are to be hidden while a live note or a draft names one).
+   */
+  upsertBook(slug: string, b: BookFields, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean } | 'placeholders' | 'names-pages'>;
   /**
    * Creates or updates a chapter of an existing book; null when the book does not exist. `'imported'`: the book's
    * contents were imported from its contents file, so its chapters are changed there and nowhere else; nothing is written.
@@ -59,8 +66,8 @@ export interface Catalogue {
     actor: Actor,
     now: Date,
   ): Promise<{ chapter: ChapterRecord; changed: boolean } | 'imported' | null>;
-  /** Every book, with how many of its topics are live. */
-  books(): Promise<Array<BookRecord & { liveTopics: number }>>;
+  /** Every book, with how many of its topics are live and when it was added. */
+  books(): Promise<Array<BookRecord & { liveTopics: number; createdAt: Date }>>;
   /** A book's chapters, each with its live topics in order; null when there is no such book. */
   toc(bookSlug: string): Promise<{ book: BookRecord; chapters: TocChapter[] } | null>;
   /**

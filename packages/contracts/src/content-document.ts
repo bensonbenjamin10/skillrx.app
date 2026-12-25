@@ -293,3 +293,9 @@ export const TopicDocument = TopicDocumentShape.superRefine((d, ctx) => {
 });
 export type TopicDocument = z.infer<typeof TopicDocument>;
 export type TopicDocumentInput = z.input<typeof TopicDocument>;
+
+/** Every place in a note that names a page of a source (a block's page ref, a question's reference): none may while its book's pages are not verified. */
+export const pagesNamed = (d: Pick<TopicDocument, 'blocks' | 'questions'>): string[] => [
+  ...d.blocks.flatMap((b, i) => (b.page ? [`blocks.${i}.page`] : [])),
+  ...d.questions.flatMap((q, i) => q.explanation.references.flatMap((r, n) => (r.page !== undefined ? [`questions.${i}.explanation.references.${n}.page`] : []))),
+];

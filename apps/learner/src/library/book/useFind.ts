@@ -8,6 +8,9 @@ import { readStates } from './statesRead';
 
 /** The contents a doctor's app holds, per subject, kept for this run of the app and fetched again only when the hash moves. */
 const held = new Map<string, LibraryContents>();
+const heldSince = new Map<string, number>();
+/** With no hash to compare (a part's Find, another book's), contents this old are read again behind the ones on show. */
+const HELD_FOR = 60 * 60_000;
 
 /** How long Find waits after the last key before it searches inside the notes (the contents answer at once). */
 const NOTES_WAIT = 350;
@@ -15,14 +18,15 @@ const NOTES_WAIT = 350;
 export type NotesHits = { state: 'idle' } | { state: 'loading' } | { state: 'offline' } | { state: 'failed' } | { state: 'ready'; hits: SearchNoteHit[]; total: number; more: boolean };
 
 /**
- * Find in the Library (rules 5 and 11): the book's contents, kept on the device and read again only when Home's
+ * Find in the Library (rules 5 and 11): the book's contents, of the subject (or, with several, of the one book) `subject` names, kept on the device and read again only when Home's
  * `contentsHash` differs, searched on every keystroke by the server's one rule (`findInLibrary`); the doctor's states,
  * read again each time the screen comes back and each time Find opens (`active`), so a note just read says so, and
  * once for the page's mount and its first focus together (`readStates`, RCA build 4); and the first hits inside the
  * notes, from Search, a moment after the doctor stops typing.
+ * `inside` off: only the contents (the subject's other books, whose notes the chosen book's search already covers).
  * Offline, the contents still answer and the notes say they need a connection (board LibStates).
  */
-export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean, ready = true) {
+export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean, ready = true, inside = true) {
   const { client, doctor } = useSession();
   const online = useOnline();
   const key = `${doctor?.id ?? ''}:${subject ?? LIBRARY_OWN_SUBJECT}`;
@@ -56,13 +60,14 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     if (!ready) return;
     let live = true;
     const had = held.get(key);
-    if (had && (hash === null || had.hash === hash)) setContents(had);
+    if (had && (hash === null ? Date.now() - (heldSince.get(key) ?? 0) < HELD_FOR : had.hash === hash)) setContents(had);
     else
       client.path
         .libraryContents({ subject: s })
         .then(({ contents: c }) => {
           if (!live || !c) return;
           held.set(key, c);
+          heldSince.set(key, Date.now());
           findInLibrary(c, ''); // index the names once, before the first keystroke
           setContents(c);
           setContentsFailed(false);
@@ -94,7 +99,7 @@ export function useFind(subject: string | null, hash: string | null, query: stri
 
   useEffect(() => {
     const q = query.trim();
-    if (!words || q.length < 2) return setNotes({ state: 'idle' });
+    if (!inside || !words || q.length < 2) return setNotes({ state: 'idle' });
     if (!online) return setNotes({ state: 'offline' });
     setNotes({ state: 'loading' });
     let live = true;
@@ -112,7 +117,7 @@ export function useFind(subject: string | null, hash: string | null, query: stri
       live = false;
       clearTimeout(t);
     };
-  }, [client, query, words, online]);
+  }, [client, query, words, online, inside]);
 
   const stateOf = useMemo(() => statesOf(states), [states]);
   return { contents, contentsFailed, retry: () => setAttempt((n) => n + 1), found, notes, stateOf, online };

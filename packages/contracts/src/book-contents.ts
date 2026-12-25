@@ -48,6 +48,11 @@ export const BookContentsFile = z
     schema: z.literal(BOOK_CONTENTS_SCHEMA),
     /** The book's slug: the file is `<slug>.contents.json`. */
     slug: Slug,
+    /**
+     * False: the start pages are placeholders, not read from the print (every one may be 1). It must say what the book's
+     * own `pagesVerified` says. Left out: they are the print's.
+     */
+    pagesVerified: z.literal(false).optional(),
     counts: z.object({ parts: z.number().int().positive(), chapters: z.number().int().positive() }).strict(),
     /** Where the file was read from, for whoever checks it again. Free form; not imported. */
     source: z.record(z.string(), z.unknown()),
@@ -99,7 +104,7 @@ const tidy = (s: string): boolean => s === s.trim() && !/\s{2,}/.test(s);
  * What the schema cannot say, each as a place and a sentence. Empty: the file can be imported.
  *
  * - Parts are numbered 1, 2, 3… in order; so are the sections inside a part; so are the chapters across the whole book.
- * - Start pages rise from chapter to chapter (no two chapters start on one page).
+ * - Start pages rise from chapter to chapter (no two chapters start on one page), unless `pagesVerified` is false.
  * - An end page, where given, is not before the chapter's start nor after the next chapter's start.
  * - `counts` says what the file holds.
  * - Names have no stray spaces.
@@ -124,7 +129,7 @@ export function contentsIssues(file: BookContentsFile): ContentsIssue[] {
     if (c.number !== i + 1) say(at, `the chapter in place ${i + 1} is numbered ${c.number}: chapters are numbered in order with no gap or repeat`);
     if (!tidy(c.title)) say(at, 'stray spaces in the name');
     const next = flat[i + 1];
-    if (next && next.startPage <= c.startPage) say(at, `starts on page ${c.startPage}, and the next chapter starts on page ${next.startPage}: start pages must rise`);
+    if (file.pagesVerified !== false && next && next.startPage <= c.startPage) say(at, `starts on page ${c.startPage}, and the next chapter starts on page ${next.startPage}: start pages must rise`);
     if (c.endPage !== undefined) {
       if (c.endPage < c.startPage) say(at, `ends on page ${c.endPage}, before it starts (${c.startPage})`);
       if (next && c.endPage > next.startPage) say(at, `ends on page ${c.endPage}, after the next chapter starts (${next.startPage})`);
@@ -148,7 +153,7 @@ export function canonicalString(value: unknown): string {
 
 /**
  * The string whose SHA-256 names a contents file: what the import's preview shows and the admin confirms. It covers
- * what is imported (the slug, the parts, sections and chapters), not the notes about where the file came from, so
+ * what is imported (the slug, the parts, sections and chapters, and `pagesVerified` where it is said), not the notes about where the file came from, so
  * recording a later check of the print does not change it.
  */
-export const canonicalContents = (file: BookContentsFile): string => canonicalString({ schema: file.schema, slug: file.slug, parts: file.parts });
+export const canonicalContents = (file: BookContentsFile): string => canonicalString({ schema: file.schema, slug: file.slug, pagesVerified: file.pagesVerified, parts: file.parts });

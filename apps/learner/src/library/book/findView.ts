@@ -1,4 +1,4 @@
-import { findMarks, type FoundRow, type LibraryContents, type LibraryFound, type LibraryStates, type NoteState } from '@skillrx/contracts';
+import { type ChapterPages, findMarks, type FoundRow, type LibraryContents, type LibraryFound, type LibraryHome, type LibraryStates, type NoteState } from '@skillrx/contracts';
 
 /**
  * Find's results as the screen lists them (boards LibFindPhone, LibFindTablet, LibFindMore, LibStates; rules 5 and
@@ -24,7 +24,7 @@ export type StateOf = (slug: string) => { state: NoteState; minutes: number | nu
 export const FIND_EACH = 3;
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const pages = (p: { from: number; to: number | null }) => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
+const pages = (p: ChapterPages): string | null => (!p ? null : p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
 
 /** The doctor's state in each note, from the states read when Find opened; a note they do not hold reads as new. */
 export function statesOf(states: LibraryStates | null): StateOf {
@@ -170,4 +170,42 @@ export function chapterOf(c: LibraryContents, number: number, st: StateOf) {
   const nch = n ? c.chapters.find((x) => x.number === n.chapter) : undefined;
   const nearest = n && nch ? { slug: n.slug, title: n.title, chapter: n.chapter, part: nch.part, minutes: st(n.slug).minutes ?? 0 } : null;
   return { part: ch.part, chapter: { number: ch.number, title: ch.title, pages: ch.pages, section: ch.section, notes: [], nearest } };
+}
+
+/** A book's parts counted on the device from its contents and the doctor's states: for a book whose Home is not on the page. */
+export function partsIn(c: LibraryContents, st: StateOf): LibraryHome['parts'] {
+  const partOf = new Map(c.chapters.map((ch) => [ch.number, ch.part] as const));
+  return c.parts.map((p) => {
+    const notes = c.notes.filter((n) => partOf.get(n.chapter) === p.number);
+    const states = notes.map((n) => st(n.slug).state);
+    const highYield = notes.filter((n) => n.highYield);
+    const chapters = c.chapters.filter((ch) => ch.part === p.number);
+    return {
+      number: p.number,
+      title: p.title,
+      today: states.includes('today'),
+      counts: {
+        notes: notes.length,
+        read: states.filter((s) => s === 'read').length,
+        highYield: highYield.length,
+        highYieldRead: highYield.filter((n) => st(n.slug).state === 'read').length,
+        // Find lists parts under no filter, so the short ones are not counted.
+        short: 0,
+        shortRead: 0,
+        shortHighYield: 0,
+        shortHighYieldRead: 0,
+        chapters: chapters.length,
+        chaptersWithNotes: chapters.filter((ch) => ch.coveredBy !== null || notes.some((n) => n.chapter === ch.number)).length,
+      },
+    };
+  });
+}
+
+/** How many results a book holds, for the line by its name: "1 note", or "4 results" when some are not notes. */
+export function foundCount(found: LibraryFound): { n: number; text: string } | null {
+  if (found.kind === 'empty') return null;
+  if (found.kind === 'part') return { n: found.parts.length, text: plural(found.parts.length, 'result') };
+  const places = found.kind === 'page' ? 0 : found.parts.length + found.sections.length;
+  const n = places + found.rows.length;
+  return { n, text: plural(n, places === 0 && found.rows.every((r) => r.kind === 'note') ? 'note' : 'result') };
 }

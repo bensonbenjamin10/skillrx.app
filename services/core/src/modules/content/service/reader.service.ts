@@ -27,7 +27,7 @@ export class ReaderService {
       trust: {
         book: { slug: p.bookSlug, title: p.bookTitle, edition: p.edition, shortLabel: p.bookShortLabel },
         chapter: { number: p.chapterNumber, title: p.chapterTitle },
-        pages: { from: p.pageFrom, ...(p.pageTo !== null ? { to: p.pageTo } : {}) },
+        pages: live.pagesVerified ? { from: p.pageFrom, ...(p.pageTo !== null ? { to: p.pageTo } : {}) } : null,
         guidelines: d.source.guidelines,
         reviewedBy: v.signOff!.reviewer,
         reviewedAt: v.signOff!.at.toISOString(),
@@ -46,8 +46,14 @@ export class ReaderService {
     return {
       books: all
         .filter((b) => b.liveTopics > 0)
-        .map((b) => ({ slug: b.slug, title: b.title, edition: b.edition, shortLabel: b.shortLabel, specialtyId: b.specialtyId, liveTopics: b.liveTopics })),
+        .map((b) => ({ slug: b.slug, title: b.title, edition: b.edition, shortLabel: b.shortLabel, specialtyId: b.specialtyId, pagesVerified: b.pagesVerified, liveTopics: b.liveTopics })),
     };
+  }
+
+  /** The slugs of a specialty's books with live topics, in the order they were added: publishing notes never reorders them. */
+  async booksOf(specialtyId: string): Promise<string[]> {
+    const mine = (await this.catalogue.books()).filter((b) => b.liveTopics > 0 && b.specialtyId === specialtyId);
+    return mine.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.slug.localeCompare(b.slug)).map((b) => b.slug);
   }
 
   /** A book's live topics by chapter (empty chapters left out), for the path planner. */
@@ -62,7 +68,7 @@ export class ReaderService {
           number: c.number,
           title: c.title,
           part: c.part,
-          pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) },
+          pages: t.book.pagesVerified ? { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) } : null,
           topics: c.topics.map(({ aliases: _aliases, alsoCovers: _alsoCovers, ...t }) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
         })),
     };
@@ -74,7 +80,7 @@ export class ReaderService {
    *
    * A chapter saved without a last page (the admin's route allows it) ends where the next one begins, the rule a
    * contents file is read by; only the book's last chapter stays open-ended. So "null: the last chapter" holds for
-   * every book, imported or typed in by hand.
+   * every book, imported or typed in by hand. A book whose pages are not checked answers no pages at all.
    */
   async map(slug: string): Promise<BookMap> {
     const t = await this.catalogue.toc(slug);
@@ -88,7 +94,7 @@ export class ReaderService {
         part: c.part,
         partNumber: c.partNumber,
         sectionNumber: c.sectionNumber,
-        pages: { from: c.pageFrom, to: lastPage(c, t.chapters[at + 1]) },
+        pages: t.book.pagesVerified ? { from: c.pageFrom, to: lastPage(c, t.chapters[at + 1]) } : null,
         topics: c.topics.map((t) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
       })),
     };

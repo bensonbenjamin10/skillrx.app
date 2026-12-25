@@ -14,7 +14,10 @@
 
 - Merged as PR 265 and live. PR 269: drafts in `content/updates/` load by themselves after a deploy.
 - Benson, 3:16 pm IST: go live, and build automatic answers with escalation to an admin, a faculty role later. Built as
-  LEDGER R1-273, ADR-0039.
+  LEDGER R1-273, ADR-0039; merged as PR 270.
+- The engine is on since 3:46 pm IST. Its first real run read 47 documents and chose two. One held no recommendation to
+  write from; the other (Lancet, oseltamivir in critical illness) was written twice and refused because its address was longer than
+  64 characters. Fixed, and the engine is now told every length limit and given its refused answer to mend, and what comes to nothing is logged (`UPDATE_NOT_WRITTEN`). It is offered again on the next day's run.
 
 ## Needs Benson
 
@@ -28,3 +31,11 @@
 
 Camera video, sound, generated photographs, NICE and CDSCO (no feed a machine may read), a daily notification.
 Next, as Benson set out: live and recorded classes, then topic discussions.
+
+## 25 Dec, 16:10 IST: "the updates are not showing"
+
+Nothing was published yet, and the account signed in on the web was not an admin, so `/updates/review` sent it to Today
+without a word. That page now says it is for reviewing doctors, which number (last four digits) is signed in, and offers
+Sign out. The role is read again each time the page or the Me menu opens. Benson chose to review with the admin number,
+so `ADMIN_PHONES` is unchanged. The three drafts are for General Medicine (one also General Surgery): once published
+they show on Today only to doctors who study those, so not on the admin account, which is set to Radiation Oncology.

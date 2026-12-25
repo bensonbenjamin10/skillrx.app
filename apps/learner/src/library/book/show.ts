@@ -1,4 +1,4 @@
-import { isShortNote, type LibraryCounts, type LibraryNoteRow, type NoteState } from '@skillrx/contracts';
+import { type ChapterPages, isShortNote, type LibraryCounts, type LibraryNoteRow, type NoteState } from '@skillrx/contracts';
 
 /**
  * Show: All, To read or Read, and High yield and Up to 15 min, which combine with each other and with any of the three
@@ -95,10 +95,10 @@ export function noteLabel(n: LibraryNoteRow): string {
   return `${[n.title.replace(/[.?!]$/, ''), w.today ? 'Today' : null, stand, w.time].filter(Boolean).join('. ')}. Chapter ${n.chapter.number}.`;
 }
 
-const pagesOf = (p: { from: number; to: number | null }): string => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
+const pagesOf = (p: ChapterPages): string | null => (!p ? null : p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
 
 /** "Part 5 · Section 2 · Ch 139 · pp 1110–1116" over a chapter's card (part 0 and a part with no sections say less). */
-export function chapterKicker(part: number, c: { number: number; section: number | null; pages: { from: number; to: number | null } }): string {
+export function chapterKicker(part: number, c: { number: number; section: number | null; pages: ChapterPages }): string {
   return [part > 0 ? `Part ${part}` : null, c.section !== null ? `Section ${c.section}` : null, `Ch ${c.number}`, pagesOf(c.pages)].filter(Boolean).join(' · ');
 }
 
