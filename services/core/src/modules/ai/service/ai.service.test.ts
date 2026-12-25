@@ -44,6 +44,12 @@ describe('AiService.structured', () => {
     expect(await new AiService(port).structured({ ...ask, schema: bad })).toEqual({ ok: false, code: 'AI_REJECTED' });
     expect(port.generate).not.toHaveBeenCalled();
   });
+  it('hands on that a call is to be made with care', async () => {
+    const port = portOf(ok('{"answer":"yes","n":2}'));
+    await new AiService(port).structured({ ...ask, careful: true });
+    await new AiService(port).structured(ask);
+    expect(port.generate.mock.calls.map(([r]) => (r as { careful?: boolean }).careful)).toEqual([true, undefined]);
+  });
   it('passes the port failure through', async () => {
     expect(await new AiService(portOf({ ok: false, code: 'AI_RATE_LIMITED' })).structured(ask)).toEqual({ ok: false, code: 'AI_RATE_LIMITED' });
   });
