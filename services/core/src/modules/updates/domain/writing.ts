@@ -83,9 +83,12 @@ const wordsOnly = (d: UpdateDocument) => ({
 /** Long dashes are a habit of the model's, not a mistake worth another call; the exact quotes are left alone. */
 const plain = (s: string | null): string => (s ?? '').replace(/\s*[—–]\s+|\s+[—–]\s*/g, ', ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 
+/** A slug is 64 characters at most, and the day takes 11 of them. */
+const SLUG_WORDS_MAX = 53;
+
 export const slugOf = (find: Pick<StoredFind, 'publishedOn'>, title: string): string => {
   const words = title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  return `${words.slice(0, 60).replace(/-[^-]*$/, (tail) => (words.length > 60 ? '' : tail))}-${find.publishedOn}`;
+  return `${words.length > SLUG_WORDS_MAX ? words.slice(0, SLUG_WORDS_MAX + 1).replace(/-[^-]*$/, '').slice(0, SLUG_WORDS_MAX) : words}-${find.publishedOn}`;
 };
 
 /**

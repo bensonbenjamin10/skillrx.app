@@ -14,7 +14,10 @@
 
 - Merged as PR 265 and live. PR 269: drafts in `content/updates/` load by themselves after a deploy.
 - Benson, 3:16 pm IST: go live, and build automatic answers with escalation to an admin, a faculty role later. Built as
-  LEDGER R1-273, ADR-0039.
+  LEDGER R1-273, ADR-0039; merged as PR 270.
+- The engine is on since 3:46 pm IST. Its first real run read 47 documents and chose two. One held no recommendation to
+  write from; the other (Lancet, oseltamivir in critical illness) was written twice and refused because its address was longer than
+  64 characters. Fixed, and what comes to nothing is now logged (`UPDATE_NOT_WRITTEN`). It is offered again on the next day's run.
 
 ## Needs Benson
 
