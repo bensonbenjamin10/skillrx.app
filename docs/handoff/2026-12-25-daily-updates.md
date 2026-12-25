@@ -17,7 +17,7 @@
   LEDGER R1-273, ADR-0039; merged as PR 270.
 - The engine is on since 3:46 pm IST. Its first real run read 47 documents and chose two. One held no recommendation to
   write from; the other (Lancet, oseltamivir in critical illness) was written twice and refused because its address was longer than
-  64 characters. Fixed, and what comes to nothing is now logged (`UPDATE_NOT_WRITTEN`). It is offered again on the next day's run.
+  64 characters. Fixed, and the engine is now told every length limit and given its refused answer to mend, and what comes to nothing is logged (`UPDATE_NOT_WRITTEN`). It is offered again on the next day's run.
 
 ## Needs Benson
 
