@@ -56,9 +56,6 @@ export function switchLine(where: 'notice' | 'me', allowed: boolean, line: Switc
   return { shown, spoken: shown.replace(/^(On|Off)\. /, '') };
 }
 
-/** Me's row, second line. */
-export const meRowLine = (allowed: boolean): string => (allowed ? 'On. Meta and Google are told when you pay.' : OFF_LINE);
-
 /** Toasts after sign-in. */
 export const TOAST_SIGNED_UP_OFF = 'Ad measurement is off. Change it in Me.';
 export const TOAST_STAYS_OFF = 'Ad measurement stays off for your account.';

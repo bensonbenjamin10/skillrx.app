@@ -1,6 +1,6 @@
 import { openNotes as c } from '@skillrx/tokens';
 import { useReducedMotion } from '@skillrx/ui';
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useId, useRef } from 'react';
 import { Animated, Easing, Platform, StyleSheet } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 
@@ -14,7 +14,9 @@ interface Props {
   dawn: number;
 }
 
-const Wash = memo(function Wash({ name, colours, width, height, sky }: { name: string; colours: readonly string[]; width: number; height: number; sky: number }) {
+const Wash = memo(function Wash({ colours, width, height, sky }: { colours: readonly string[]; width: number; height: number; sky: number }) {
+  // Its own name: two scenes can be drawn at once (a list over Me), and the browser would paint both from the first.
+  const name = useId().replace(/\W/g, '');
   return (
     <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
       <Defs>
@@ -32,6 +34,7 @@ const Wash = memo(function Wash({ name, colours, width, height, sky }: { name: s
 /** The sky behind the pages: it lightens as her plan takes shape, never faster than she can follow. */
 export function Sky({ width, height, sky, glow, dawn }: Props) {
   const still = useReducedMotion();
+  const spot = useId().replace(/\W/g, '');
   const light = useRef(new Animated.Value(dawn)).current;
   useEffect(() => {
     const run = Animated.timing(light, { toValue: dawn, duration: still ? 0 : 900, easing: Easing.out(Easing.quad), useNativeDriver: Platform.OS !== 'web' });
@@ -40,18 +43,18 @@ export function Sky({ width, height, sky, glow, dawn }: Props) {
   }, [dawn, still, light]);
   return (
     <>
-      <Wash name="open-night" colours={c.night} width={width} height={height} sky={sky} />
+      <Wash colours={c.night} width={width} height={height} sky={sky} />
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: light }]}>
-        <Wash name="open-dawn" colours={c.dawn} width={width} height={height} sky={sky} />
+        <Wash colours={c.dawn} width={width} height={height} sky={sky} />
       </Animated.View>
       <Svg width={glow.r * 2} height={glow.r * 2} style={{ position: 'absolute', left: glow.x - glow.r, top: glow.y - glow.r }}>
         <Defs>
-          <RadialGradient id="open-glow" cx="50%" cy="50%" r="50%">
+          <RadialGradient id={spot} cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor={c.glow} stopOpacity={0.3} />
             <Stop offset="1" stopColor={c.glow} stopOpacity={0} />
           </RadialGradient>
         </Defs>
-        <Rect width={glow.r * 2} height={glow.r * 2} fill="url(#open-glow)" />
+        <Rect width={glow.r * 2} height={glow.r * 2} fill={`url(#${spot})`} />
       </Svg>
     </>
   );

@@ -132,7 +132,7 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shel
       read: topics.filter((t) => t.done).length,
       total: topics.length,
       // An unread note carries the day the plan lays it on (two can share today).
-      notes: topics.map((t): PathNote => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug), on: t.done ? null : addDays(i.start, t.day) })),
+      notes: topics.map((t): PathNote => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug), on: t.done ? null : addDays(i.start, t.day), readOn: t.done ? addDays(i.start, t.day) : null })),
       set: week < i.week ? null : (i.setIn?.(from, to) ?? null),
     });
   }

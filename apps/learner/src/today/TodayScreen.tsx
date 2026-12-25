@@ -80,7 +80,7 @@ export function TodayScreen() {
   // A number that already had a plan, met at "Save my plan" (OP17): her new answers wait for her choice.
   const draft = useStartDraft();
   const welcomeBack = draft.awaitingChoice && !!draft.segment;
-  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
+  const { nav, sheets, banner, openSwitch, openSwitchWith } = useAppChrome('today', ready ? refreshAll : retry, refreshAll);
   const loaded = ready && load.state === 'ready' ? load.data.today : null;
   const plan = usePlanOnToday({ week: loaded?.thisWeek ?? null, dailyMinutes: loaded?.dailyMinutes ?? 0, refresh: refreshAll, refreshing, openSwitch });
   const layout = useAppLayout(plan.panel ? APP_PANEL_WIDTH : 0);

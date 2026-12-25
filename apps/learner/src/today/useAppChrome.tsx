@@ -3,7 +3,6 @@ import type { AppNav as NavKind } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { AppNav, type AppTab } from './AppNav';
-import { MeMenu } from './MeMenu';
 import { forgetLoads } from '../states/lastLoad';
 import { SwitchScreen } from '../switch/SwitchScreen';
 import { clearStartDraft } from '../start/draft';
@@ -12,8 +11,8 @@ import { useSubscribe } from '../checkout/useSubscribe';
 import { PlansSheet } from '../meter/PlansSheet';
 
 /**
- * What every tab's page carries around its own content: the navigation with this tab marked, Me's menu, and the goal
- * switch Me opens (spine step 14). `onSwitched` runs once a switch is saved, so the page loads again for the new goal;
+ * What every tab's page carries around its own content: the navigation with this tab marked, and the goal switch
+ * (spine step 14). `onSwitched` runs once a switch is saved, so the page loads again for the new goal;
  * what the other tabs last showed is forgotten first, so none of them paints the old goal's plan or book. Me's "Your
  * plan" opens the plans (reason browse); a plan bought or restored there closes them into the built Subscribed banner
  * (`banner`, for the page's overlay) and runs `onSubscribed`, so the page reads its meter again (review M1). At the daily
@@ -21,7 +20,6 @@ import { PlansSheet } from '../meter/PlansSheet';
  */
 export function useAppChrome(
   current: AppTab,
-  name: string | null,
   onSwitched: () => void,
   onSubscribed?: () => void,
 ): {
@@ -29,11 +27,14 @@ export function useAppChrome(
   sheets: ReactNode;
   banner: ReactNode;
   openSwitch: () => void;
+  /** The plans, from Me's "Your plan". */
+  openPlans: () => void;
+  /** A sheet or a screen of these is open over the page. */
+  covered: boolean;
   /** Change my goal opened with a change already made (her answers from the opening, ADR-0034 §4). */
   openSwitchWith: (change: SwitchBody) => void;
   openLimit: (meter: Meter, due: number) => void;
 } {
-  const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [plans, setPlans] = useState(false);
   const [subscribed, setSubscribed] = useState<Entitlement | null>(null);
@@ -67,11 +68,10 @@ export function useAppChrome(
     }, []),
   );
   const seen = useCallback(() => setSubscribed(null), []);
-  const nav = (kind: NavKind) => <AppNav kind={kind} current={current} onMe={() => setMe(true)} meOpen={me} />;
+  const nav = (kind: NavKind) => <AppNav kind={kind} current={current} />;
   const banner = subscribed ? <SubscribedBanner entitlement={subscribed} onDone={seen} /> : null;
   const sheets = (
     <>
-      <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={openSwitch} onPlans={openPlans} />
       <PlansSheet
         open={plans}
         reason={limit ? 'limit' : 'browse'}
@@ -96,5 +96,5 @@ export function useAppChrome(
       />
     </>
   );
-  return { nav, sheets, banner, openSwitch, openSwitchWith, openLimit };
+  return { nav, sheets, banner, openSwitch, openSwitchWith, openPlans, openLimit, covered: switching || plans };
 }

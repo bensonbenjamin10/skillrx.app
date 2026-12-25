@@ -4,6 +4,8 @@ import { Redirect } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useHoldRead } from '../me/deletion/useHold';
+import { MOOD } from '../open/moods';
+import { OpenFrame } from '../open/OpenFrame';
 import { useSession } from '../session/context';
 import { Unreachable, type UnreachableShell } from '../states/Unreachable';
 
@@ -24,7 +26,9 @@ export function SignedInOnly({ children, shell, held }: { children: ReactNode; s
   // SkillRx did not answer: stay here with the offline state, never Welcome (a signed-in doctor is not sent away).
   if (status === 'unreachable') return <Unreachable shell={shell} />;
   if (hold && !held) return <Redirect href="/keep-account" />;
-  if (status === 'loading' || (hold === undefined && !failed))
+  if (status === 'loading' || (hold === undefined && !failed)) {
+    // Over the opening's notes there is only the scene and the mark until then.
+    if (shell?.kind === 'welcome') return <OpenFrame mood={MOOD.signIn} />;
     return (
       <View style={[styles.frame, { paddingHorizontal: gutter }]}>
         <View style={[styles.column, { width: contentWidth }]}>
@@ -32,6 +36,7 @@ export function SignedInOnly({ children, shell, held }: { children: ReactNode; s
         </View>
       </View>
     );
+  }
   return <>{children}</>;
 }
 

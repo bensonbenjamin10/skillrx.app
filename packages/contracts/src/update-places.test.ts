@@ -15,11 +15,11 @@ describe('the places of an update', () => {
       const places = updatePlaces(d);
       expect(new Set(places.map((p) => p.at)).size).toBe(places.length);
       for (const l of updateLines(d)) expect(places.some((p) => l.words.includes(p.words)), l.words).toBe(true);
-      for (const p of places.filter((x) => !/shown$|value$/.test(x.at))) {
-        const res = rewordUpdate(d, [{ at: p.at, words: 'x'.repeat(p.max) }]);
-        expect(res.ok || res.why, p.at).toBe(true);
-        expect(rewordUpdate(d, [{ at: p.at, words: 'x'.repeat(p.max + 1) }]).ok).toBe(false);
-      }
+      // All of them in one save, each with words of its own: the whole update is read once, however many places it has.
+      const long = places.filter((x) => !/shown$|value$/.test(x.at)).map((p, i) => ({ at: p.at, words: `${i}`.padEnd(p.max, 'x') }));
+      const res = rewordUpdate(d, long);
+      expect(res.ok || res.why).toBe(true);
+      for (const l of long) expect(rewordUpdate(d, [{ at: l.at, words: `${l.words}x` }]).ok, l.at).toBe(false);
     }
   });
   it('take new words, say what stands in the way, and leave the update as it was', () => {

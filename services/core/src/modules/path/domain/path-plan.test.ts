@@ -74,7 +74,7 @@ describe('the Path', () => {
       [3, 'ahead', '0/1', 'dka:new'],
     ]);
     expect(out.weeks.map((w) => [w.from, w.to])).toEqual([['2026-12-01', '2026-12-07'], ['2026-12-08', '2026-12-14'], ['2026-12-15', '2026-12-21']]);
-    expect(out.weeks[0]!.notes[0]).toEqual({ slug: 'fuo', title: 'Topic fuo', chapter: { number: 20, title: 'Chapter 20' }, state: 'today', minutes: 20, minutesLeft: null, checks: 6, checksAnswered: 0, checksRight: 0, on: '2026-12-01' });
+    expect(out.weeks[0]!.notes[0]).toEqual({ slug: 'fuo', title: 'Topic fuo', chapter: { number: 20, title: 'Chapter 20' }, state: 'today', minutes: 20, minutesLeft: null, checks: 6, checksAnswered: 0, checksRight: 0, on: '2026-12-01', readOn: null });
     // Every unread note carries the day the plan lays it on (the rail's move marks); no day is set, so no week says so.
     expect(out.weeks.flatMap((w) => w.notes.map((n) => n.on))).toEqual(['2026-12-01', '2026-12-05', '2026-12-09', '2026-12-13', '2026-12-17']);
     expect(out.weeks.map((w) => w.set)).toEqual([null, null, null]);
@@ -93,6 +93,8 @@ describe('the Path', () => {
     expect(here.notes[1]).toMatchObject({ slug: 'ie', minutesLeft: 10 });
     // A read note has no planned day; a week's set days come from the settings, and never for a week gone by.
     expect([out.weeks[0]!.notes[0]!.on, here.notes[0]!.on]).toEqual([null, '2026-12-09']);
+    // The day it was read is said, for Me's week; an unread one has none.
+    expect([out.weeks[0]!.notes[0]!.readOn, here.notes[0]!.readOn]).toEqual(['2026-12-03', null]);
     const said = weeksOf({ plan: path('2026-12-09', [read('fuo', '2026-12-03')]).p, start: START, week: 2, shelf: [], setIn: (from, to) => `${from}..${to}` });
     expect(said.weeks.map((w) => w.set)).toEqual([null, '2026-12-08..2026-12-14', '2026-12-15..2026-12-21']);
     // On pace: the plan's first day asked nothing, fuo was read two days early, and cap's four days end today.

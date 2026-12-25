@@ -2,7 +2,6 @@ import { AppScreen, Button, Screen, StatePanel } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useOnline } from '../network/useOnline';
-import { OnboardingFrame } from '../onboarding/OnboardingFrame';
 import { MOOD } from '../open/moods';
 import { OpenFrame } from '../open/OpenFrame';
 import { OpenTitle } from '../open/OpenTitle';
@@ -10,8 +9,8 @@ import { useSession } from '../session/context';
 import { AppNav, type AppTab } from '../today/AppNav';
 import { OFFLINE_COPY, UNREACHABLE_COPY } from './copy';
 
-/** The frame the panel keeps (round 2, A53): the app's nav, a setup step's progress, the opening's own, or a plain form. */
-export type UnreachableShell = { kind: 'app'; tab?: AppTab } | { kind: 'setup'; step: number } | { kind: 'welcome' } | { kind: 'plain' };
+/** The frame the panel keeps (round 2, A53): the app's nav, the opening's own, or a plain form. */
+export type UnreachableShell = { kind: 'app'; tab?: AppTab } | { kind: 'welcome' } | { kind: 'plain' };
 
 /**
  * The app could not learn who is signed in (the web's start is a cookie refresh, and SkillRx did not answer). The
@@ -36,8 +35,6 @@ export function Unreachable({ shell = { kind: 'plain' } }: { shell?: Unreachable
 }
 
 function framed(shell: Exclude<UnreachableShell, { kind: 'welcome' }>, panel: ReactNode) {
-  // Me needs the account, which is not known yet: the tab is there, and off.
   if (shell.kind === 'app') return <AppScreen nav={(kind) => <AppNav kind={kind} current={shell.tab ?? 'today'} />}>{panel}</AppScreen>;
-  if (shell.kind === 'setup') return <OnboardingFrame step={shell.step}>{panel}</OnboardingFrame>;
   return <Screen kind="form">{panel}</Screen>;
 }

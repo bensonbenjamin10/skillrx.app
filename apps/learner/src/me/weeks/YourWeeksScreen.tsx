@@ -19,7 +19,7 @@ const back = () => (router.canGoBack() ? router.back() : router.replace('/today'
 export const NO_WEEKS = 'Your weeks start once your goal is set. Rx plans them from your daily time.';
 
 /**
- * Me → Your weeks (D-53, D-67): the card the boards draw in Me, on a page of its own until Me is a page. Each row's
+ * Me → Your weeks (D-53, D-67): the card the boards draw, on a page of its own opened from Me. Each row's
  * Clear takes that row away with an Undo; "See plans ›" opens the plans over it and reads the weeks again after a
  * subscription. Change on a row opens Plan with Rx on that row's question (R1-143).
  */

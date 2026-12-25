@@ -23,6 +23,8 @@ export const PathNote = z.object({
    * here only until the app's own fixtures carry it.
    */
   on: z.iso.date().nullable().optional(),
+  /** The day the doctor read it, in their time zone; null while unread. Always sent; optional for an API a version behind the app (Me's week counts by it). */
+  readOn: z.iso.date().nullable().optional(),
 });
 export type PathNote = z.infer<typeof PathNote>;
 

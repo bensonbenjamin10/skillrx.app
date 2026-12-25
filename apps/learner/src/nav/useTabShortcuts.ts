@@ -8,7 +8,7 @@ import { type TabHref, useOpenTab } from './useTabLink';
 /** The second key of each tab's shortcut: "g" then this letter (Search's, the island's door: ADR-0032). */
 export const TAB_KEYS = { today: 't', library: 'l', me: 'm', search: 's' } as const;
 
-const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, l: { tab: 'library', href: '/library' }, s: { tab: 'search', href: '/search' } };
+const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, l: { tab: 'library', href: '/library' }, s: { tab: 'search', href: '/search' }, m: { tab: 'me', href: '/me' } };
 /** How long "g" waits for its letter. */
 export const CHORD_MS = 1500;
 
@@ -30,14 +30,14 @@ export function letterOf(key: string, code = ''): string {
 
 /**
  * One key of the two-key shortcut. `armedAt`: when "g" was pressed, 0 if it was not. Returns the new `armedAt` and what
- * the key opens, if it completed a shortcut: a page's letter, Me's, or nothing (any other key drops the "g"; Shift and
+ * the key opens, if it completed a shortcut: a page's letter, or nothing (any other key drops the "g"; Shift and
  * the other held keys change nothing).
  */
 export function chordStep(armedAt: number, key: string, now: number): { armedAt: number; open: string | null } {
   const k = key.toLowerCase();
   if (HELD.includes(k)) return { armedAt, open: null };
   if (!armedAt || now - armedAt >= CHORD_MS) return { armedAt: k === 'g' ? now : 0, open: null };
-  return { armedAt: 0, open: k in PAGES || k === TAB_KEYS.me ? k : null };
+  return { armedAt: 0, open: k in PAGES ? k : null };
 }
 
 /** A key press as the tabs read it (a `KeyboardEvent`'s own fields). */
@@ -67,17 +67,17 @@ function typing(target: EventTarget | null): boolean {
 
 /**
  * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "l", "m" or "s" opens
- * Today, the Library, Me's menu or Search (ADR-0032), so a keyboard is never far from the island at the window's foot. Off
+ * Today, the Library, Me or Search (ADR-0032), so a keyboard is never far from the island at the window's foot. Off
  * when the doctor switched them off in Me (`shortcutPref`), while the doctor is typing, while a key is held with
  * Ctrl, Alt or ⌘, and while a sheet is open over the page (its own keys come first). Only the page in front answers: the tabs behind it stay mounted, and each has this navigation.
  * In the apps there is nothing to listen to.
  */
-export function useTabShortcuts(onMe?: () => void): void {
+export function useTabShortcuts(): void {
   const openTab = useOpenTab();
   const navigation = useNavigation();
-  // The latest of both, so the listener is set once and never acts on a page that has gone.
-  const act = useRef({ openTab, onMe });
-  act.current = { openTab, onMe };
+  // The latest, so the listener is set once and never acts on a page that has gone.
+  const act = useRef(openTab);
+  act.current = openTab;
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     let armed = 0;
@@ -90,9 +90,8 @@ export function useTabShortcuts(onMe?: () => void): void {
       const step = chordStep(armed, letterOf(e.key, e.code), Date.now());
       armed = step.armedAt;
       if (!step.open) return;
-      const page = PAGES[step.open];
-      if (page) act.current.openTab(page.tab, page.href);
-      else act.current.onMe?.();
+      const page = PAGES[step.open]!;
+      act.current(page.tab, page.href);
       e.preventDefault();
     };
     document.addEventListener('keydown', onKey);

@@ -1,6 +1,6 @@
 import type { AccountPlan } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { askLede, askPlanNote, changeMindLine, daysLeftChip, meRowDetail, setPlanStrip, spellDay } from './words';
+import { askLede, askPlanNote, changeMindLine, daysLeftChip, setPlanStrip, spellDay } from './words';
 
 const plan = (p: Partial<AccountPlan>): AccountPlan => ({ name: 'Yearly', source: 'web', store: null, willRenew: false, paidUntil: '2027-11-04T06:00:00.000Z', ...p });
 
@@ -13,7 +13,6 @@ describe('delete my account words', () => {
   it('says the server window and date', () => {
     expect(askLede(30, '2027-01-12')).toBe('When you tap Delete, you are signed out on all your devices and your reminders stop. In 30 days, on 12 January 2027, your account is deleted for good.');
     expect(changeMindLine('2027-01-12')).toBe('Sign in before 12 January 2027 and choose “Keep my account”. Nothing is deleted until then.');
-    expect(meRowDetail(30)).toBe('Deleted 30 days after you ask');
   });
 
   it('the chip: N days left, then the last day, then the last chance; never "1 day left"', () => {

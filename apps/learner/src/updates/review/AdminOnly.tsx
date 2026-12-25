@@ -5,7 +5,7 @@ import { usePageTitle } from '../../nav/usePageTitle';
 import { SignedInOnly } from '../../onboarding/SignedInOnly';
 import { useSession } from '../../session/context';
 import { backTo } from '../open';
-import { useStanding } from './useIsAdmin';
+import { useStanding } from './useStanding';
 
 /**
  * The admin's pages. Anyone else is told why the page is not theirs, and which number they are signed in with: a
