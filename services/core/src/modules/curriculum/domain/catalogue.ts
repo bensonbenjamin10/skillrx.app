@@ -64,7 +64,7 @@ export const SPECIALTIES: readonly SpecialtyDef[] = [
   { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', group: 'surgical', names: ['OBG', 'OBGYN', 'Gynecology', 'Gynae'], textbook: 'Williams Obstetrics 26e', plannedPassMinutes: 5100 },
   { id: 'radiation-oncology', name: 'Radiation Oncology', degree: 'MD', group: 'medical', names: ['Radiotherapy', 'RT', 'Cancer'], textbook: 'Perez & Brady 8e', plannedPassMinutes: 5100 },
   { id: 'anaesthesiology', name: 'Anaesthesiology', degree: 'MD', group: 'medical', names: ['Anaesthesia', 'Anesthesiology', 'Anesthesia', 'Anaes'], textbook: 'Morgan & Mikhail 7e', plannedPassMinutes: 5100 },
-  { id: 'paediatrics', name: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Peds', 'Child health'], textbook: 'Nelson 22e', plannedPassMinutes: 5100 },
+  { id: 'paediatrics', name: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Paeds', 'Peds', 'Child health'], textbook: 'Nelson 22e', plannedPassMinutes: 5100 },
   { id: 'orthopaedics', name: 'Orthopaedics', degree: 'MS', group: 'surgical', names: ['Ortho', 'Orthopedics', 'Trauma and orthopaedics'], textbook: 'Apley & Solomon 10e', plannedPassMinutes: 5100 },
 ];
 

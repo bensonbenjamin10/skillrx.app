@@ -138,7 +138,7 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology', degree: 'MS', group: 'surgical', names: ['OBG', 'OBGYN', 'Gynecology', 'Gynae'], notes: 0 },
       { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology', degree: 'MD', group: 'medical', names: ['Radiotherapy', 'RT', 'Cancer'], notes: expect.any(Number) },
       { id: 'anaesthesiology', name: 'Anaesthesiology', short: 'Anaesthesiology', degree: 'MD', group: 'medical', names: ['Anaesthesia', 'Anesthesiology', 'Anesthesia', 'Anaes'], notes: expect.any(Number) },
-      { id: 'paediatrics', name: 'Paediatrics', short: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Peds', 'Child health'], notes: expect.any(Number) },
+      { id: 'paediatrics', name: 'Paediatrics', short: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Paeds', 'Peds', 'Child health'], notes: expect.any(Number) },
       { id: 'orthopaedics', name: 'Orthopaedics', short: 'Orthopaedics', degree: 'MS', group: 'surgical', names: ['Ortho', 'Orthopedics', 'Trauma and orthopaedics'], notes: expect.any(Number) },
     ]);
     expect(options.exams).toContainEqual(expect.objectContaining({ id: 'neet-pg', name: 'NEET PG', announcedDate: null }));

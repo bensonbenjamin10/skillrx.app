@@ -25,7 +25,7 @@ A book hangs off a specialty id, and a resident chooses the specialty at onboard
 
 - Onboarding, the public plan preview and the Library list seven specialties. Until its notes are signed off, a doctor
   in a new one sees the Library's empty state for their subject, as Radiation Oncology residents did before theirs.
-- The updates engine (ADR-0038) writes only for the specialties in `UPDATES_SPECIALTIES`; the new three read the general
+- The updates engine (ADR-0038), on its daily run, writes only for the specialties in `UPDATES_SPECIALTIES`; the new three read the general
   journals until they get a journal list of their own.
 - Stages without a specialty still learn on Medicine.
 
