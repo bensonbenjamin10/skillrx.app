@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { openLayoutFor, type OpenLayout } from './openLayout';
 import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
 import { updatesLayoutFor, type UpdatesLayout } from './updatesLayout';
@@ -132,6 +133,11 @@ export function usePanelPlace(): PanelPlace {
 export function useBesidePanel(): BesidePanel {
   const { width, height } = useWindowDimensions();
   return besidePanelFor(width, appLayoutFor(width, height, Platform.OS === 'web'));
+}
+/** The opening's frame for the current window ({@link openLayoutFor}): the panel, the scene behind it, what Rx says. */
+export function useOpenLayout(): OpenLayout & { width: number; height: number } {
+  const { width, height } = useWindowDimensions();
+  return { ...openLayoutFor(width, height), width, height };
 }
 /** The measures of daily updates in this window ({@link updatesLayoutFor}). */
 export function useUpdatesLayout(): UpdatesLayout {

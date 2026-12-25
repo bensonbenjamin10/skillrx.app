@@ -1162,9 +1162,14 @@ and when they finish.
 
 ## Clients
 
-- The learner app's Welcome reads `GET /v1/path/profile` for a signed-in doctor and goes to `/onboarding/stage`,
-  `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
-- "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
+- The opening (ADR-0034, ADR-0042; `apps/learner/app/(open)`, `src/open`, `src/start`, `src/sign-in`) is one stack of
+  see-through steps over one moving scene, drawn once in the layout: stage, exam (with specialty and year), time, plan,
+  save, then the code. Every step reads the public preview; the answers stay on the device until the code is right, then
+  one save sends them all and the first note opens. A signed-in doctor at `/` goes to `/today`, or to the opening while
+  their plan is not saved. The old setup pages (`/onboarding/...`) only redirect there.
+- The pickers (`src/pickers`) are shared by the opening and Change my goal: the specialty line and its list (search and
+  shelves only past eight), the exams as chips up to four and then a list by country, the year, and the month rail,
+  which names the server's usual month and never works one out.
 - Search is the island's fifth button (ADR-0032): after a divider, a magnifier labelled "Search", never current; it
   opens Search (which has no island) and "g" then "s" does the same on the web, at every width (a narrow browser window
   has no Search button but keeps the key, as it keeps the tabs'). On a phone Search is the
@@ -1238,17 +1243,16 @@ and when they finish.
   each try failing at once), and up to the read's 30 s deadline on a link where fetch hangs (captive Wi-Fi: the first
   try waits up to 15 s, the retry fills the rest). A try that fails fast with NETWORK is not reported early: those are
   exactly the drops on a weak line that the next try recovers, the offline flash this change removed.
-- The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
-  centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
-  residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time
-  chips), then the server's preview of the change (weeks left, daily time, Today's topic, whether the plan starts
-  again or keeps its start, finished topics on the new path and those kept in the history, the rounds strip) or "No
-  change yet…". While a preview loads or after it is refused, the goal rows show the last goal the server accepted
-  (else the saved one), so the doctor can fix the refused field. "Re-plan my path" ("Save my daily time" for a time
-  change alone) is enabled only for a change the server accepted; it saves the change and Today reloads. Cancel, ✕
-  or the scrim save nothing. Going back to the saved stage brings back the saved year of residency. The newest switch
-  shows as "Earlier: …" (with the earlier daily time when that changed too). From Me, the switch opens after Me's
-  dismissal on iOS.
+- Change my goal (ADR-0042 point 8; `src/switch`): Today's stage chip ("Resident ▾") and Me open a full screen over the
+  page they are on, in the opening's look: the four stages as tiles, the opening's pickers, the daily time as four chips.
+  The catalogue comes from the public preview's options. Each change asks the server's preview, and the yellow box over
+  the button shows "Weeks left" and "Notes done by", the old value struck through only where it differs (the old finish
+  is Today's `finishBy`), and that finished notes, cards and answers stay. While a preview loads, the last one stays,
+  quieter; after a refusal the choices keep the last goal the server accepted, so the doctor can fix the one it refused.
+  A new stage keeps the daily time and a specialty already named; a specialty or a year not yet given is asked for,
+  never chosen. "Re-plan my path" ("Save my daily time" for a time change alone) is enabled only for a change the server
+  accepted; it saves the change and the page behind reloads. ← saves nothing. The newest switch shows as "Earlier: …".
+  Escape and Android's Back close an open list first. From Me, it opens after Me's dismissal on iOS.
 - `/first-win` follows the finish the server marks `firstFinish`. It is read only: it shows the reader's answer, or
   after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). Blocks in the topic and
   checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;

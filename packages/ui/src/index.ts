@@ -37,5 +37,7 @@ export { APP_PANEL_WIDTH, besidePanelFor, panelFitsFor, panelPlaceFor, type Besi
 export { useBesidePanel, usePanelFits, usePanelPlace } from './useLayout';
 export * from './updatesLayout';
 export { useUpdatesLayout } from './useLayout';
+export * from './openLayout';
+export { useOpenLayout } from './useLayout';
 export { BarScreen, type BarScreenProps } from './BarScreen';
 export { SideBySide, type SideBySideProps } from './SideBySide';

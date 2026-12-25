@@ -1,5 +1,5 @@
-// UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from the opening (stage, exam, her
-// plan, save, the code; ADR-0034) to the taster, first win and Today, then the tabs (Today, Library, Search on a phone, a note of the week and back), and prints, for each
+// UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from the opening (stage, exam, time, her
+// plan, save, the code; ADR-0034, ADR-0042) to the taster, first win and Today, then the tabs (Today, Library, Search on a phone, a note of the week and back), and prints, for each
 // step, every frame where the page showed nothing
 // (BLANK), only a loading skeleton (SKELETON), or the opening (WELCOME) when it wasn't asked for, plus page reloads. On the Library it
 // also presses Page Down, once as the tab opens and once after a click on the page: the page must move (ADR-0017).
@@ -78,10 +78,11 @@ function probe() {
     console.log(name.padEnd(12), ev.join('  |  ') || '(no change)');
   };
   await step('welcome', () => p.goto(WEB + '/'), true);
-  // The opening (ADR-0034): stage, exam and time, her plan, then name and number; the code saves it and opens the note.
+  // The opening (ADR-0034): stage, exam, time, her plan, then name and number; the code saves it and opens the note.
   await p.getByRole('radio', { name: /^PG aspirant/ }).click();
   await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
-  await step('exam', () => p.getByRole('button', { name: 'See my plan' }).click());
+  await step('exam', () => p.getByRole('button', { name: 'Continue' }).click());
+  await step('time', () => p.getByRole('button', { name: 'See my plan' }).click());
   await step('plan', () => p.getByRole('button', { name: 'Save my plan' }).first().click());
   await p.getByLabel('What should Rx call you? Optional.').fill('Dr Asha');
   await p.getByLabel('Mobile number').fill(phone);
@@ -185,6 +186,10 @@ function probe() {
     await step('plan-close', () => p.getByRole('button', { name: /^Close/ }).filter({ visible: true }).first().click());
     at('/today', 'plan-close');
   } else console.log('plan-open'.padEnd(12), '(nothing left to plan: skipped)');
+  // Change my goal (ADR-0042) opens over Today and ← returns to it.
+  await step('goal-open', () => p.getByRole('button', { name: /^Switch stage or goal/ }).filter({ visible: true }).first().click());
+  await step('goal-close', () => p.getByRole('button', { name: 'Back', exact: true }).filter({ visible: true }).first().click());
+  at('/today', 'goal-close');
   // The Path tab's old address still opens, on Today.
   await p.goto(WEB + '/path');
   await p.waitForTimeout(1500);

@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { useLayout } from '@skillrx/ui';
+import { useOpenLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -19,16 +19,16 @@ const GAP = 8;
 
 /**
  * Six boxes over one real text field (board "SignUp"): typing, pasting and the OS one-time-code autofill all land
- * in the same input, so there is no per-box focus juggling. Filled boxes are teal, the next one ink.
+ * in the same input, so there is no per-box focus juggling. Filled boxes are tinted, the next one outlined in teal.
  */
 export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Props) {
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   useEffect(() => {
     if (focusKey) input.current?.focus();
   }, [focusKey]);
-  const wide = useLayout('form').layoutClass !== 'phone';
+  const wide = useOpenLayout().roomy;
   // The six boxes share the column's width (8 apart), so the row ends on the same edge as the title and the actions.
-  const cell = { height: wide ? 64 : 56 };
+  const cell = { height: wide ? 64 : 58 };
   return (
     <Pressable onPress={() => input.current?.focus()} accessible={false} style={[styles.row, disabled && styles.dim]}>
       {Array.from({ length: CODE_LENGTH }, (_, i) => {
@@ -64,20 +64,20 @@ export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Prop
 
 const styles = StyleSheet.create({
   dim: { opacity: 0.6 },
-  row: { flexDirection: 'row', gap: GAP, marginTop: space.xxl, alignSelf: 'stretch' },
+  row: { flexDirection: 'row', gap: GAP, marginTop: space.lg, alignSelf: 'stretch' },
   cell: {
     flex: 1,
-    borderWidth: 1,
-    borderColor: color.control,
-    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: color.chevron,
+    borderRadius: radius.lg,
     backgroundColor: color.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  filled: { borderWidth: 1.5, borderColor: color.teal },
-  next: { borderWidth: 1.5, borderColor: color.ink },
-  invalid: { borderWidth: 1.5, borderColor: color.danger },
-  digit: { fontFamily: font.heading, fontSize: type.title.size, color: color.ink },
+  filled: { borderColor: color.teal, backgroundColor: color.tealTint },
+  next: { borderColor: color.teal, boxShadow: `0px 0px 0px 3px ${color.tealTint}` },
+  invalid: { borderColor: color.dangerStrong, backgroundColor: color.dangerTint, boxShadow: 'none' },
+  digit: { fontFamily: font.headingBold, fontSize: type.paneTitle.size, color: color.ink },
   // Covers the boxes so a tap anywhere focuses it, but is invisible: the boxes show the digits.
   hidden: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.011, color: 'transparent' },
 });

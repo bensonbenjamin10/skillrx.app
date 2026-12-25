@@ -22,8 +22,8 @@ export interface StartDraft {
   awaitingChoice: boolean;
 }
 
-/** Onboarding suggests 30 minutes to a doctor who is setting up (the board's example). */
-export const START_MINUTES: DailyMinutes = 30;
+/** The opening starts at 45 minutes a day (ADR-0042 point 3); every other suggestion stays the server's. */
+export const START_MINUTES: DailyMinutes = 45;
 const EMPTY: StartDraft = { segment: null, specialtyId: null, residencyYear: null, examId: null, date: null, minutes: START_MINUTES, name: '', awaitingChoice: false };
 
 let draft: StartDraft = EMPTY;

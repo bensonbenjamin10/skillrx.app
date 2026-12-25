@@ -3,7 +3,7 @@ import { Slug } from './content-blocks';
 import { route } from './route';
 
 /**
- * What a doctor has kept, for their page (ADR-0042, R1-277): how many things are saved, and which notes hold their
+ * What a doctor has kept, for their page (ADR-0042, R1-281): how many things are saved, and which notes hold their
  * marks and the questions they got wrong. Counts and titles only: nothing here is reading, so the meter is not asked.
  * Only live notes are counted, so every row opens. Cards due come from recall's own count (`GET /v1/cards/count`).
  */
