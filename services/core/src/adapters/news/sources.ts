@@ -1,6 +1,5 @@
-import { setTimeout as sleep } from 'node:timers/promises';
 import type { FoundItem } from '../../modules/updates';
-import { type ReadPublic, textOf } from './fetch-text';
+import { patient, type ReadPublic, textOf } from './fetch-text';
 import { htmlText, inside, oneLine, unescapeHtml } from './html-text';
 import { pubmedRecords } from './originals.adapter';
 
@@ -96,17 +95,6 @@ const PUBMED: Record<string, { journals: string[]; about: string }> = {
   'radiation-oncology': { journals: [...GENERAL, 'Lancet Oncol', 'J Clin Oncol', 'JAMA Oncol', 'Ann Oncol', 'Int J Radiat Oncol Biol Phys', 'Radiother Oncol'], about: '(radiotherapy[tiab] OR radiation[tiab] OR chemoradi*[tiab] OR stereotactic[tiab] OR brachytherapy[tiab] OR proton[tiab])' },
 };
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=40&sort=pub_date&datetype=edat';
-
-/** PubMed answers three requests a second from one address and refuses the next: a pause before each, and one more try. */
-const patient = async (get: ReadPublic, url: string, max: number): Promise<Uint8Array> => {
-  await sleep(400);
-  try {
-    return await get(url, max);
-  } catch {
-    await sleep(2_000);
-    return get(url, max);
-  }
-};
 
 /** Guidelines and large or late trials in the journals doctors read, by the day PubMed added them. */
 export const pubmed: Source = {
