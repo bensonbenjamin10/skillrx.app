@@ -12,12 +12,21 @@ export class FileShippedUpdates implements ShippedUpdates {
   constructor(private readonly root: string = ROOT) {}
 
   async all(): Promise<UpdateDocument[]> {
-    const names = (await readdir(this.root)).filter((n) => n.endsWith('.json')).sort();
-    const read = await Promise.all(names.map(async (n) => UpdateDocument.safeParse(JSON.parse(await readFile(join(this.root, n), 'utf8')))));
-    return read.flatMap((r, i) => {
-      if (r.success) return [r.data];
-      log.error('UPDATE_SHIPPED_UNREADABLE', `content/updates/${names[i]}`);
+    const found = await readdir(this.root).catch((): string[] => {
+      log.error('UPDATE_SHIPPED_MISSING', 'content/updates is not in this build');
       return [];
     });
+    const names = found.filter((n) => n.endsWith('.json')).sort();
+    return (await Promise.all(names.map((n) => this.read(n)))).flatMap((d) => (d ? [d] : []));
+  }
+
+  /** One bad file never hides the others. */
+  private async read(name: string): Promise<UpdateDocument | null> {
+    try {
+      return UpdateDocument.parse(JSON.parse(await readFile(join(this.root, name), 'utf8')));
+    } catch (e) {
+      log.error('UPDATE_SHIPPED_UNREADABLE', `content/updates/${name}`, { error: e instanceof Error ? e.name : 'unknown' });
+      return null;
+    }
   }
 }

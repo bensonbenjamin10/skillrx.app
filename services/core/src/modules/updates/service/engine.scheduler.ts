@@ -29,6 +29,7 @@ export class UpdatesEngineScheduler implements OnApplicationBootstrap, OnApplica
   ) {}
 
   onApplicationBootstrap(): void {
+    if (!this.env.UPDATES_LOAD_SHIPPED && !this.env.UPDATES_ENGINE_ENABLED) return;
     this.first = setTimeout(() => this.fire(), FIRST_TICK_MS);
     this.first.unref();
     this.timer = setInterval(() => this.fire(), TICK_MS);
@@ -45,7 +46,8 @@ export class UpdatesEngineScheduler implements OnApplicationBootstrap, OnApplica
   }
 
   private async tick(): Promise<void> {
-    if (!this.loaded) {
+    // A failure here is tried again at the next tick, and the engine waits for it.
+    if (this.env.UPDATES_LOAD_SHIPPED && !this.loaded) {
       await this.review.loadShipped();
       this.loaded = true;
     }

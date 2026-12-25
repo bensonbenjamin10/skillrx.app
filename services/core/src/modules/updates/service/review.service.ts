@@ -72,8 +72,9 @@ export class UpdatesReviewService implements OnApplicationShutdown {
       try {
         await this.refuse(document);
       } catch (e) {
+        if (!(e instanceof AppError)) throw e;
         // One this server cannot hold (a picture it lacks) must not keep the others, or the engine, waiting.
-        log.error('UPDATE_SHIPPED_REFUSED', e instanceof Error ? e.message : 'unknown', { slug: document.slug });
+        log.error('UPDATE_SHIPPED_REFUSED', e.message, { slug: document.slug });
         continue;
       }
       const originals = await this.checking.open(document);

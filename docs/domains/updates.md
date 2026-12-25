@@ -17,7 +17,8 @@ https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 202
 
 The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
 (drawings and steps). Reviewed drafts from people are kept in `content/updates/<slug>.json`. A minute after a
-deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded or changed is left alone.
+deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded or changed is left alone. Off with
+`UPDATES_LOAD_SHIPPED=false`. A merge that touches only `content/` does not redeploy the server (ADR-0037), so its files come with the next deploy.
 
 ## Routes
 
