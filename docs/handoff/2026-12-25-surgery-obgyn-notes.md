@@ -25,3 +25,5 @@
 - **Fact check (25 Dec 2026, night):** Part 1 of the unverified list was checked against sources; 27 notes corrected, results in
   `2026-12-25-surgery-obgyn-fact-check.md`. The corrected notes go to staging as drafts over the live ones; doctors see them once Benson
   publishes. Benson settled plain lignocaine at 3 mg/kg everywhere, and indomethacin for preterm labour to 32 weeks, short courses only.
+- **Bailey & Love in hand (25 Dec 2026):** all 88 surgery notes checked against the print; corrections, open choices, missing topics and next steps in
+  `2026-12-26-bailey-love-book-check.md`.
