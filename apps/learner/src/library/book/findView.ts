@@ -1,4 +1,4 @@
-import { findMarks, type FoundRow, type LibraryContents, type LibraryFound, type LibraryStates, type NoteState } from '@skillrx/contracts';
+import { type ChapterPages, findMarks, type FoundRow, type LibraryContents, type LibraryFound, type LibraryStates, type NoteState } from '@skillrx/contracts';
 
 /**
  * Find's results as the screen lists them (boards LibFindPhone, LibFindTablet, LibFindMore, LibStates; rules 5 and
@@ -24,7 +24,7 @@ export type StateOf = (slug: string) => { state: NoteState; minutes: number | nu
 export const FIND_EACH = 3;
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const pages = (p: { from: number; to: number | null }) => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
+const pages = (p: ChapterPages): string | null => (!p ? null : p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
 
 /** The doctor's state in each note, from the states read when Find opened; a note they do not hold reads as new. */
 export function statesOf(states: LibraryStates | null): StateOf {

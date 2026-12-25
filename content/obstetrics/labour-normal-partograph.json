@@ -1,0 +1,2530 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "labour-normal-partograph",
+    "title": "Normal labour and the WHO Labour Care Guide",
+    "book": "williams-obstetrics-26e",
+    "chapter": 22,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Partograph",
+      "Partogram",
+      "LCG",
+      "Mechanism of labour",
+      "Stages of labour",
+      "Cardinal movements of labour",
+      "LaQshya",
+      "Respectful maternity care",
+      "AMTSL",
+      "Leopold manoeuvres"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO recommendations: intrapartum care for a positive childbirth experience (2018)",
+      "WHO Labour Care Guide user's manual (2020)",
+      "ACOG Clinical Practice Guideline No. 8: first and second stage labor management (2024)",
+      "NICE NG235: intrapartum care (2023)",
+      "MoHFW LaQshya (2017)",
+      "MoHFW Guidelines for skilled birth attendants (2010)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ln-slow",
+    "q-ln-third-first"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ln-lie",
+      "level": 1,
+      "text": "Lie, presentation and position",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ln-words",
+      "content": [
+        {
+          "text": "Four words describe how a baby sits in the uterus. "
+        },
+        {
+          "text": "Lie",
+          "bold": true
+        },
+        {
+          "text": " is the long axis of the baby against that of the mother: longitudinal in over 99% at term, otherwise transverse or oblique. "
+        },
+        {
+          "text": "Presentation",
+          "bold": true
+        },
+        {
+          "text": " is the part lying over the inlet: cephalic in about 96%, breech in 3 to 4%, a shoulder rarely. "
+        },
+        {
+          "text": "Attitude",
+          "bold": true
+        },
+        {
+          "text": " is how flexed the baby is. "
+        },
+        {
+          "text": "Position",
+          "bold": true
+        },
+        {
+          "text": " is where a chosen point on the presenting part (the denominator) points in the mother's pelvis, for example left occiput anterior."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ln-presentations",
+      "caption": "Presentation, denominator and the diameter that must pass",
+      "rowHeaders": true,
+      "columns": [
+        "Presentation",
+        "Head attitude",
+        "Denominator",
+        "Presenting diameter",
+        "Can it deliver vaginally at term?"
+      ],
+      "rows": [
+        {
+          "id": "r-vertex",
+          "cells": [
+            [
+              {
+                "text": "Vertex"
+              }
+            ],
+            [
+              {
+                "text": "Fully flexed"
+              }
+            ],
+            [
+              {
+                "text": "Occiput"
+              }
+            ],
+            [
+              {
+                "text": "Suboccipitobregmatic, 9.5 cm"
+              }
+            ],
+            [
+              {
+                "text": "Yes; the usual case"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-deflexed",
+          "cells": [
+            [
+              {
+                "text": "Deflexed vertex, often occiput posterior"
+              }
+            ],
+            [
+              {
+                "text": "Partly deflexed (military)"
+              }
+            ],
+            [
+              {
+                "text": "Occiput"
+              }
+            ],
+            [
+              {
+                "text": "Occipitofrontal, about 11.5 cm"
+              }
+            ],
+            [
+              {
+                "text": "Often, but slowly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brow",
+          "cells": [
+            [
+              {
+                "text": "Brow"
+              }
+            ],
+            [
+              {
+                "text": "Partly extended"
+              }
+            ],
+            [
+              {
+                "text": "Frontum"
+              }
+            ],
+            [
+              {
+                "text": "Mentovertical, about 13 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "No, unless it converts to vertex or face"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-face",
+          "cells": [
+            [
+              {
+                "text": "Face"
+              }
+            ],
+            [
+              {
+                "text": "Fully extended"
+              }
+            ],
+            [
+              {
+                "text": "Mentum (chin)"
+              }
+            ],
+            [
+              {
+                "text": "Submentobregmatic, 9.5 cm"
+              }
+            ],
+            [
+              {
+                "text": "Only if the chin turns anterior"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-breech",
+          "cells": [
+            [
+              {
+                "text": "Breech"
+              }
+            ],
+            [
+              {
+                "text": "Usually flexed"
+              }
+            ],
+            [
+              {
+                "text": "Sacrum"
+              }
+            ],
+            [
+              {
+                "text": "Bitrochanteric, about 10 cm"
+              }
+            ],
+            [
+              {
+                "text": "In selected women with a skilled attendant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shoulder",
+          "cells": [
+            [
+              {
+                "text": "Shoulder (transverse lie)"
+              }
+            ],
+            [
+              {
+                "text": "Not applicable"
+              }
+            ],
+            [
+              {
+                "text": "Acromion (or back)"
+              }
+            ],
+            [
+              {
+                "text": "None that fits"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ln-face-pearl",
+      "content": [
+        {
+          "text": "Full flexion and full extension both bring a "
+        },
+        {
+          "text": "9.5 cm",
+          "bold": true
+        },
+        {
+          "text": " diameter to the pelvis. The trouble lies in between: a brow offers the largest diameter of the head, which is why a persistent brow at term needs a caesarean."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ln-leopold",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-l1",
+          "text": [
+            {
+              "text": "First (fundal grip): which pole is in the fundus? A breech is broad and soft; a head is hard, round and moves freely."
+            }
+          ]
+        },
+        {
+          "id": "i-l2",
+          "text": [
+            {
+              "text": "Second (lateral grip): which side is the back? Smooth and firm on one side, small knobbly parts on the other. Listen for the fetal heart over the back."
+            }
+          ]
+        },
+        {
+          "id": "i-l3",
+          "text": [
+            {
+              "text": "Third (Pawlik grip): what lies over the inlet, and does it still move from side to side? If it moves, it is not engaged."
+            }
+          ]
+        },
+        {
+          "id": "i-l4",
+          "text": [
+            {
+              "text": "Fourth (pelvic grip, facing her feet): how far has the head gone down, and on which side is the cephalic prominence? Same side as the small parts: the head is flexed. Same side as the back: it is extended."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-diameter",
+      "questionId": "q-ln-diameter"
+    },
+    {
+      "type": "text",
+      "id": "b-ln-engage",
+      "content": [
+        {
+          "text": "The head is "
+        },
+        {
+          "text": "engaged",
+          "bold": true
+        },
+        {
+          "text": " when its biparietal diameter has passed the pelvic inlet. On the abdomen this is two fifths or less of the head palpable above the brim; on vaginal examination the lowest bone is at the ischial spines, "
+        },
+        {
+          "text": "station 0",
+          "bold": true
+        },
+        {
+          "text": ". Station is counted in centimetres above (minus) or below (plus) the spines. In a first pregnancy the head often engages before labour; in later pregnancies often not until labour is well under way."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ln-caput-trap",
+      "title": "Where people go wrong: caput read as descent",
+      "content": [
+        {
+          "text": "In a long labour the scalp swells (caput) and the skull lengthens (moulding). The finger meets swollen scalp at +1 and calls the head low, while the bony skull is still above the spines. "
+        },
+        {
+          "text": "Feel for bone, and always palpate the abdomen first.",
+          "bold": true
+        },
+        {
+          "text": " If more than one fifth of the head can still be felt above the brim, the baby is not ready for forceps or vacuum, whatever the finger says."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-fifths",
+      "questionId": "q-ln-fifths"
+    },
+    {
+      "type": "heading",
+      "id": "h-ln-mechanism",
+      "level": 1,
+      "text": "The mechanism of labour",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ln-why",
+      "content": [
+        {
+          "text": "The pelvis is a bent tube whose widest diameter changes. At the inlet the "
+        },
+        {
+          "text": "transverse",
+          "bold": true
+        },
+        {
+          "text": " is widest; at the outlet the "
+        },
+        {
+          "text": "anteroposterior",
+          "bold": true
+        },
+        {
+          "text": " is. So the head usually enters with the occiput facing the side, turns as it descends, and leaves with the occiput under the pubic arch. The turn happens mostly at the level of the ischial spines, where the pelvic floor guides the leading point forwards. Contractions supply the force, a flexed head the best shape, and the pelvic floor the direction."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ln-cardinal",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-eng",
+          "text": [
+            {
+              "text": "Engagement: the biparietal diameter passes the inlet, usually in the occiput transverse position."
+            }
+          ]
+        },
+        {
+          "id": "i-desc",
+          "text": [
+            {
+              "text": "Descent: goes on throughout, fastest late in the first stage and in the second stage."
+            }
+          ]
+        },
+        {
+          "id": "i-flex",
+          "text": [
+            {
+              "text": "Flexion: resistance presses the chin to the chest and brings the 9.5 cm diameter into play."
+            }
+          ]
+        },
+        {
+          "id": "i-irot",
+          "text": [
+            {
+              "text": "Internal rotation: the occiput turns forward to lie behind the pubic symphysis."
+            }
+          ]
+        },
+        {
+          "id": "i-ext",
+          "text": [
+            {
+              "text": "Extension: the nape of the neck pivots under the pubic arch, and vertex, forehead, face and chin sweep over the perineum. This is crowning and birth of the head."
+            }
+          ]
+        },
+        {
+          "id": "i-erot",
+          "text": [
+            {
+              "text": "Restitution and external rotation: the head first untwists on the neck, then turns further as the shoulders rotate into the anteroposterior diameter of the outlet."
+            }
+          ]
+        },
+        {
+          "id": "i-exp",
+          "text": [
+            {
+              "text": "Expulsion: anterior shoulder, posterior shoulder, then the body by lateral flexion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ln-mnemonic",
+      "mnemonic": "Every Decent Family In England Eats Eggs",
+      "expansion": [
+        {
+          "text": "Engagement, Descent, Flexion, Internal rotation, Extension, External rotation, Expulsion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-asynclitism",
+      "content": [
+        {
+          "text": "The sagittal suture normally lies midway between the symphysis and the sacral promontory. When the head tilts sideways this is "
+        },
+        {
+          "text": "asynclitism",
+          "bold": true
+        },
+        {
+          "text": ". Suture nearer the promontory: the anterior parietal bone leads (anterior asynclitism). Suture nearer the symphysis: the posterior parietal bone leads. A little is normal and helps the head through; a marked, fixed tilt is a cause of slow labour even when the pelvis is roomy."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-rotation",
+      "questionId": "q-ln-rotation"
+    },
+    {
+      "type": "heading",
+      "id": "h-ln-stages",
+      "level": 1,
+      "text": "Stages and normal progress",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ln-onset",
+      "content": [
+        {
+          "text": "Labour is regular, painful contractions "
+        },
+        {
+          "text": "with cervical change",
+          "bold": true
+        },
+        {
+          "text": ". Pain without change is not labour yet: false contractions are irregular, stay in the lower abdomen, and ease with rest or a walk. A show or ruptured membranes can come before or during labour and do not define it. The first stage has a "
+        },
+        {
+          "text": "latent phase",
+          "bold": true
+        },
+        {
+          "text": ", slow and very variable, and an "
+        },
+        {
+          "text": "active phase",
+          "bold": true
+        },
+        {
+          "text": ", when dilatation speeds up."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ln-stages",
+      "caption": "The stages and what is usual",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "From and to",
+        "What is usual"
+      ],
+      "rows": [
+        {
+          "id": "r-latent",
+          "cells": [
+            [
+              {
+                "text": "First, latent"
+              }
+            ],
+            [
+              {
+                "text": "Onset to the start of the active phase"
+              }
+            ],
+            [
+              {
+                "text": "Highly variable; WHO sets no standard duration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-active",
+          "cells": [
+            [
+              {
+                "text": "First, active"
+              }
+            ],
+            [
+              {
+                "text": "WHO: 5 cm to full dilatation. ACOG: 6 cm to full"
+              }
+            ],
+            [
+              {
+                "text": "WHO: usually no more than 12 hours in a first labour, 10 hours in later ones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-second",
+          "cells": [
+            [
+              {
+                "text": "Second"
+              }
+            ],
+            [
+              {
+                "text": "Full dilatation to birth of the baby"
+              }
+            ],
+            [
+              {
+                "text": "WHO: usually within 3 hours in a first labour, 2 hours in later ones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-third",
+          "cells": [
+            [
+              {
+                "text": "Third"
+              }
+            ],
+            [
+              {
+                "text": "Birth of the baby to delivery of the placenta"
+              }
+            ],
+            [
+              {
+                "text": "Usually within 5 to 10 minutes; prolonged after 30 minutes with active management"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fourth",
+          "cells": [
+            [
+              {
+                "text": "\"Fourth\""
+              }
+            ],
+            [
+              {
+                "text": "The first hours after the placenta"
+              }
+            ],
+            [
+              {
+                "text": "The time most atonic bleeding shows itself; watch closely"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-friedman",
+      "content": [
+        {
+          "text": "What counts as normal has changed. "
+        },
+        {
+          "text": "Friedman",
+          "bold": true
+        },
+        {
+          "text": " (1950s) put the start of the active phase at about 4 cm and expected at least 1.2 cm an hour in a first labour and 1.5 cm in later ones. "
+        },
+        {
+          "text": "Zhang",
+          "bold": true
+        },
+        {
+          "text": " (2010), with over 62,000 women who had normal births, found that many go from 4 to 6 cm far more slowly, that dilatation speeds up only near 6 cm, and that the slowest normal rate is nearer 0.5 cm an hour. ACOG therefore starts the active phase at "
+        },
+        {
+          "text": "6 cm",
+          "bold": true
+        },
+        {
+          "text": ", WHO at "
+        },
+        {
+          "text": "5 cm",
+          "bold": true
+        },
+        {
+          "text": ", and NICE speaks of established labour from 4 cm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-second",
+      "content": [
+        {
+          "text": "The second stage has a "
+        },
+        {
+          "text": "passive",
+          "bold": true
+        },
+        {
+          "text": " phase (fully dilated, no urge yet) and an "
+        },
+        {
+          "text": "active",
+          "bold": true
+        },
+        {
+          "text": " phase (pushing). Let her push with her own urge, in the position she finds comfortable; upright and lateral positions are fine without an epidural. With an epidural practice differs: ACOG advises pushing from full dilatation because waiting does not raise the chance of a vaginal birth, while WHO and NICE allow a delay of up to 1 to 2 hours if mother and baby are well. "
+        },
+        {
+          "text": "Do not press on the fundus",
+          "bold": true
+        },
+        {
+          "text": " to hurry the birth: WHO advises against it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-third",
+      "content": [
+        {
+          "text": "Active management of the third stage cuts the risk of heavy bleeding. Give "
+        },
+        {
+          "text": "oxytocin 10 IU IM or IV",
+          "bold": true
+        },
+        {
+          "text": " within a minute of birth, after checking there is no second baby. Clamp the cord after "
+        },
+        {
+          "text": "1 to 3 minutes",
+          "bold": true
+        },
+        {
+          "text": ", not sooner, unless the baby needs resuscitation away from the mother. Deliver the placenta by controlled cord traction with counter-pressure on the uterus, if you are trained in it. Check the placenta, the genital tract and the tone of the uterus. Signs of separation: a gush of blood, a lengthening cord, and a firm, round uterus that rises in the abdomen."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ln-third-pearl",
+      "content": [
+        {
+          "text": "The drug prevents the bleeding; traction only shortens the wait. If one step can be done, it is the "
+        },
+        {
+          "text": "uterotonic",
+          "bold": true
+        },
+        {
+          "text": ". Never pull on the cord of a soft uterus: that is how a uterus inverts."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-third-first",
+      "questionId": "q-ln-third-first"
+    },
+    {
+      "type": "heading",
+      "id": "h-ln-care",
+      "level": 1,
+      "text": "Watching labour: partograph to Labour Care Guide",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ln-partograph",
+      "content": [
+        {
+          "text": "The modified WHO partograph starts at 4 cm. It has an "
+        },
+        {
+          "text": "alert line",
+          "bold": true
+        },
+        {
+          "text": " rising at 1 cm an hour and an "
+        },
+        {
+          "text": "action line",
+          "bold": true
+        },
+        {
+          "text": " 4 hours to its right. Crossing the alert line means review, or transfer from a small unit; crossing the action line means decide: amniotomy, oxytocin or caesarean. It taught generations to look at labour as a picture. But the line was too strict for many normal women, and the chart recorded little of how the woman herself was being cared for."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ln-compare",
+      "caption": "Modified partograph (2000) and Labour Care Guide (2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Modified partograph",
+        "WHO Labour Care Guide"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            [
+              {
+                "text": "Starts at"
+              }
+            ],
+            [
+              {
+                "text": "4 cm"
+              }
+            ],
+            [
+              {
+                "text": "5 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-progress",
+          "cells": [
+            [
+              {
+                "text": "Judges progress by"
+              }
+            ],
+            [
+              {
+                "text": "Alert line (1 cm an hour) and action line 4 hours later"
+              }
+            ],
+            [
+              {
+                "text": "Time allowed at each centimetre; no diagonal line"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-second-stage",
+          "cells": [
+            [
+              {
+                "text": "Second stage"
+              }
+            ],
+            [
+              {
+                "text": "No separate section"
+              }
+            ],
+            [
+              {
+                "text": "Recorded, with the time pushing began"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-contractions",
+          "cells": [
+            [
+              {
+                "text": "Contractions"
+              }
+            ],
+            [
+              {
+                "text": "Strength by shading, number in 10 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Number in 10 minutes and duration in seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-support",
+          "cells": [
+            [
+              {
+                "text": "Supportive care"
+              }
+            ],
+            [
+              {
+                "text": "Not recorded"
+              }
+            ],
+            [
+              {
+                "text": "Companion, pain relief, oral fluids, posture"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-response",
+          "cells": [
+            [
+              {
+                "text": "What you do with it"
+              }
+            ],
+            [
+              {
+                "text": "Plot and look for a crossed line"
+              }
+            ],
+            [
+              {
+                "text": "Assess, record, check against the alert column, plan with the woman"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ln-lcg-times",
+      "caption": "Labour Care Guide: when no change becomes an alert",
+      "rowHeaders": true,
+      "columns": [
+        "Cervix stays at",
+        "Alert after",
+        "How to use it"
+      ],
+      "rows": [
+        {
+          "id": "r-5",
+          "cells": [
+            [
+              {
+                "text": "5 cm"
+              }
+            ],
+            [
+              {
+                "text": "6 hours or more"
+              }
+            ],
+            [
+              {
+                "text": "Examine every 4 hours unless there is a reason to look sooner"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            [
+              {
+                "text": "6 cm"
+              }
+            ],
+            [
+              {
+                "text": "5 hours or more"
+              }
+            ],
+            [
+              {
+                "text": "Still allowed to be slow"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-7",
+          "cells": [
+            [
+              {
+                "text": "7 cm"
+              }
+            ],
+            [
+              {
+                "text": "3 hours or more"
+              }
+            ],
+            [
+              {
+                "text": "From here the pace should pick up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-8",
+          "cells": [
+            [
+              {
+                "text": "8 cm"
+              }
+            ],
+            [
+              {
+                "text": "2.5 hours or more"
+              }
+            ],
+            [
+              {
+                "text": "Look for malposition and disproportion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-9",
+          "cells": [
+            [
+              {
+                "text": "9 cm"
+              }
+            ],
+            [
+              {
+                "text": "2 hours or more"
+              }
+            ],
+            [
+              {
+                "text": "Look again; plan the next step now"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            [
+              {
+                "text": "Second stage"
+              }
+            ],
+            [
+              {
+                "text": "3 hours or more (first birth), 2 hours or more (later births)"
+              }
+            ],
+            [
+              {
+                "text": "Counted from the start of pushing"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ln-lcg-alerts",
+      "caption": "Other alert values on the Labour Care Guide",
+      "rowHeaders": true,
+      "columns": [
+        "Section",
+        "Circle it and call if"
+      ],
+      "rows": [
+        {
+          "id": "r-supp",
+          "cells": [
+            [
+              {
+                "text": "Support"
+              }
+            ],
+            [
+              {
+                "text": "No companion, no pain relief, no oral fluid, or lying flat on her back"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-baby",
+          "cells": [
+            [
+              {
+                "text": "Baby"
+              }
+            ],
+            [
+              {
+                "text": "Heart rate below 110 or 160 and above; late decelerations; thick meconium or blood in the liquor; occiput posterior or transverse; caput or moulding +++"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-woman",
+          "cells": [
+            [
+              {
+                "text": "Woman"
+              }
+            ],
+            [
+              {
+                "text": "Pulse below 60 or 120 and above; systolic below 80 or 140 and above; diastolic 90 and above; temperature below 35.0 or 37.5 and above; urine protein or acetone ++"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-contr",
+          "cells": [
+            [
+              {
+                "text": "Contractions"
+              }
+            ],
+            [
+              {
+                "text": "2 or fewer, or more than 5, in 10 minutes; lasting under 20 or over 60 seconds"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-slow",
+      "questionId": "q-ln-slow"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ln-moulding",
+      "content": [
+        {
+          "text": "Moulding is graded by feel at the sutures: "
+        },
+        {
+          "text": "+",
+          "bold": true
+        },
+        {
+          "text": " bones touch, "
+        },
+        {
+          "text": "++",
+          "bold": true
+        },
+        {
+          "text": " bones overlap but push apart, "
+        },
+        {
+          "text": "+++",
+          "bold": true
+        },
+        {
+          "text": " bones overlap and will not. Moulding of +++ with a head still high in the abdomen means disproportion until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-lcg-alert",
+      "questionId": "q-ln-lcg-alert"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ln-alg",
+      "title": "She comes in with pains: what now?",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Regular painful contractions and cervical change?",
+          "branches": [
+            {
+              "label": "No change over a few hours, all well",
+              "outcome": "Not in labour or very early. Explain, offer pain relief and food, give clear signs for return, and check the fetal heart before she goes."
+            },
+            {
+              "label": "Yes",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Any danger sign? Bleeding, BP 140/90 or more, fever, thick meconium, abnormal fetal heart, abnormal lie, previous caesarean",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Senior review now, in a unit that can do a caesarean, with continuous fetal monitoring where available."
+            },
+            {
+              "label": "No",
+              "to": "n-dil"
+            }
+          ]
+        },
+        {
+          "id": "n-dil",
+          "text": "Cervix 5 cm or more?",
+          "branches": [
+            {
+              "label": "Under 5 cm",
+              "outcome": "Latent phase. Support, food and fluids, walking, pain relief. No oxytocin or caesarean for slowness alone while both are well."
+            },
+            {
+              "label": "5 cm or more",
+              "to": "n-active"
+            }
+          ]
+        },
+        {
+          "id": "n-active",
+          "text": "Active labour: open the Labour Care Guide. Is any observation in the alert column?",
+          "branches": [
+            {
+              "label": "None",
+              "outcome": "Continue. Fetal heart every 15 to 30 minutes, cervix every 4 hours; every 5 minutes for the fetal heart in the second stage."
+            },
+            {
+              "label": "One or more",
+              "outcome": "Circle it, call the senior, find the cause, and write the assessment and the plan agreed with the woman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-routine",
+      "content": [
+        {
+          "text": "Routine steps that have no benefit should go. For a healthy woman in spontaneous labour WHO advises "
+        },
+        {
+          "text": "against",
+          "bold": true
+        },
+        {
+          "text": " an admission cardiotocograph, enema, perineal shaving, routine antibiotics, routine IV fluids given to shorten labour, antispasmodics to prevent delay, and routine episiotomy. It advises "
+        },
+        {
+          "text": "for",
+          "bold": true
+        },
+        {
+          "text": " a companion of her choice, food and drink, movement, pain relief when she asks (epidural or an opioid, by availability), warm compresses or massage of the perineum, and an hour of skin-to-skin contact after birth."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ln-india",
+      "content": [
+        {
+          "text": "LaQshya",
+          "bold": true
+        },
+        {
+          "text": " (MoHFW, December 2017) sets the quality standard for public labour rooms and maternity theatres. Units are assessed on NQAS: 70% or more earns certification, with silver, gold and platinum badges above 70, 80 and 90%. "
+        },
+        {
+          "text": "Respectful maternity care",
+          "bold": true
+        },
+        {
+          "text": " is part of it: privacy, consent, no abuse, no detention for payment, and a birth companion. Government training for skilled birth attendants (2010) uses the simplified partograph from 4 cm. The Labour Care Guide is being brought in: a pilot trial in four Indian hospitals (2024) saw caesareans in low-risk first labours of 39.7% against 45.2%, a difference that could be chance, with less use of oxytocin. Know both charts, and use the one your unit has trained everyone to read."
+        }
+      ],
+      "sources": [
+        "MoHFW LaQshya, Labour Room Quality Improvement Initiative (2017)",
+        "MoHFW Guidelines for skilled birth attendants (2010)",
+        "Vogel et al, Nature Medicine 2024 (Labour Care Guide pilot trial, India)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ln-rmc",
+      "content": [
+        {
+          "text": "Respect is measured in small acts. Knock and introduce yourself. Ask before every vaginal examination, explain it, cover her, and tell her what you found. Never shout, slap, or leave her alone when she calls. Let her choose who stays. Write down what she asked for: the last line of the Labour Care Guide is the plan "
+        },
+        {
+          "text": "agreed with her",
+          "bold": true
+        },
+        {
+          "text": ", and it counts as part of the record."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ln-companion",
+      "questionId": "q-ln-companion"
+    },
+    {
+      "type": "summary",
+      "id": "b-ln-summary",
+      "points": [
+        {
+          "id": "p-lie",
+          "text": [
+            {
+              "text": "Lie, presentation, attitude, position. Flexed vertex and face both present 9.5 cm; a brow presents the largest diameter and does not deliver."
+            }
+          ]
+        },
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "The head enters transverse and leaves anteroposterior: engage, descend, flex, rotate, extend, rotate back, expel."
+            }
+          ]
+        },
+        {
+          "id": "p-active",
+          "text": [
+            {
+              "text": "Active phase: 5 cm (WHO) or 6 cm (ACOG). One centimetre an hour is no longer the test of normal."
+            }
+          ]
+        },
+        {
+          "id": "p-lcg",
+          "text": [
+            {
+              "text": "Labour Care Guide alerts: 6 hours at 5 cm, 5 at 6, 3 at 7, 2.5 at 8, 2 at 9. Second stage 3 hours or 2."
+            }
+          ]
+        },
+        {
+          "id": "p-third",
+          "text": [
+            {
+              "text": "Third stage: oxytocin 10 IU, cord clamped at 1 to 3 minutes, controlled traction only on a firm uterus."
+            }
+          ]
+        },
+        {
+          "id": "p-care",
+          "text": [
+            {
+              "text": "A companion, movement, food, pain relief and consent are treatment, and they are on the chart."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ln-diameter",
+      "stem": [
+        {
+          "text": "At 5 cm dilatation you feel the anterior fontanelle, the orbital ridges and the root of the nose. You cannot reach the mouth or chin. Which diameter is trying to enter the pelvis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Suboccipitobregmatic"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Submentobregmatic"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Mentovertical"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Occipitofrontal"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is the diameter we quote most, but it belongs to a well-flexed vertex, where you feel the posterior fontanelle."
+            }
+          ],
+          "B": [
+            {
+              "text": "A face is also an extended head. In a face you would feel the mouth, chin and malar bones."
+            }
+          ],
+          "D": [
+            {
+              "text": "The anterior fontanelle is easy to feel in a deflexed head, but the orbital ridges are out of reach."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The frontal bone with the orbital ridges and the root of the nose, but no mouth or chin, is a "
+          },
+          {
+            "text": "brow",
+            "bold": true
+          },
+          {
+            "text": " presentation. The head is half extended, so the mentovertical diameter (about 13 cm or more) presents. It exceeds the pelvic diameters, so a term baby cannot deliver unless the head flexes to a vertex or extends to a face."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nose but no mouth: brow. Mouth and chin: face."
+            }
+          ],
+          [
+            {
+              "text": "Fully flexed or fully extended: 9.5. Half way: trouble."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Flexed vertex, 9.5 cm."
+            }
+          ],
+          "B": [
+            {
+              "text": "Face, 9.5 cm."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: brow, the largest diameter."
+            }
+          ],
+          "D": [
+            {
+              "text": "Deflexed vertex, about 11.5 cm."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Normal Labor (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malpresentation",
+        "fetal skull"
+      ],
+      "teaches": [
+        "b-ln-presentations"
+      ]
+    },
+    {
+      "id": "q-ln-fifths",
+      "stem": [
+        {
+          "text": "A woman has been fully dilated for 2 hours and is tired. On vaginal examination you feel boggy scalp at +2 with marked moulding. On the abdomen, three fifths of the head are above the brim. How should you read this?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The head is low; prepare for a vacuum birth"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The head is still high; what is felt at +2 is caput"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The head is engaged and will come with one more hour of pushing"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "This is a face presentation, so the station cannot be judged"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The finger says +2, and she is tired. But the finger is touching swollen scalp, not bone."
+            }
+          ],
+          "C": [
+            {
+              "text": "Two fifths or less is engaged; three fifths is not."
+            }
+          ],
+          "D": [
+            {
+              "text": "Swelling can disguise a face, but nothing here describes a mouth, nose or chin."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Three fifths above the brim means the biparietal diameter has "
+          },
+          {
+            "text": "not",
+            "bold": true
+          },
+          {
+            "text": " passed the inlet. The low reading is scalp swelling and moulding. A high head with marked caput and moulding after 2 hours suggests disproportion, and an instrumental birth from here risks serious injury. Call the senior and plan for a caesarean."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Hand on the abdomen before fingers in the vagina."
+            }
+          ],
+          [
+            {
+              "text": "Fifths do not lie; caput does."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Dangerous: a high head behind a caput."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Three fifths palpable is not engaged."
+            }
+          ],
+          "D": [
+            {
+              "text": "No facial landmark was felt."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          },
+          {
+            "source": "RCOG Green-top Guideline No. 26: assisted vaginal birth (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "engagement",
+        "caput"
+      ],
+      "teaches": [
+        "b-ln-engage"
+      ]
+    },
+    {
+      "id": "q-ln-rotation",
+      "stem": [
+        {
+          "text": "The head has just been born, facing the mother's back. It then turns to face her right thigh. What is happening inside the pelvis as this external rotation completes?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The shoulders are turning into the anteroposterior diameter of the outlet"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The occiput is turning behind the symphysis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The neck is extending under the pubic arch"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The posterior shoulder is being born by lateral flexion"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "That is rotation too, but internal rotation is finished before the head is born."
+            }
+          ],
+          "C": [
+            {
+              "text": "Extension delivers the head, so it is the movement just before this one."
+            }
+          ],
+          "D": [
+            {
+              "text": "The posterior shoulder does come soon, but only after the shoulders have turned."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The head first untwists on the neck (restitution, about an eighth of a circle). It then turns further because the bisacromial diameter is rotating from the oblique into the "
+          },
+          {
+            "text": "anteroposterior diameter of the outlet",
+            "bold": true
+          },
+          {
+            "text": ". Outside, the head simply shows what the shoulders are doing inside. Wait for this turn before guiding the anterior shoulder out."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "External rotation of the head means internal rotation of the shoulders."
+            }
+          ],
+          [
+            {
+              "text": "Widest at the inlet: transverse. Widest at the outlet: anteroposterior."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: the head follows the shoulders."
+            }
+          ],
+          "B": [
+            {
+              "text": "Internal rotation, already over."
+            }
+          ],
+          "C": [
+            {
+              "text": "Extension, just completed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Expulsion, the next step."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Normal Labor (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism of labour"
+      ],
+      "teaches": [
+        "b-ln-cardinal"
+      ]
+    },
+    {
+      "id": "q-ln-slow",
+      "stem": [
+        {
+          "text": "A 24-year-old in her first labour was 5 cm at 10 am and is 6 cm at 1 pm. Contractions are 3 in 10 minutes, membranes are intact, and mother and baby are well. By the WHO Labour Care Guide, what should you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start oxytocin, since she dilated less than 1 cm an hour"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue supportive care and examine again in 4 hours"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Offer caesarean section for failure to progress"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Rupture the membranes now to speed labour"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "One centimetre an hour was the alert line for decades, and three hours for 1 cm looks slow beside it."
+            }
+          ],
+          "C": [
+            {
+              "text": "She is slower than the textbook curve, but arrest needs 6 cm, ruptured membranes and hours of adequate contractions."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is a mild step and it does shorten labour, but WHO advises against amniotomy only to prevent or treat a delay that is not there."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She moved from 5 to 6 cm in 3 hours. The Labour Care Guide alerts at 5 cm only after "
+          },
+          {
+            "text": "6 hours or more",
+            "bold": true
+          },
+          {
+            "text": " without progress, and at 6 cm after 5 hours or more. WHO no longer uses 1 cm an hour to judge progress, and a slower rate alone is not a reason to intervene. She needs a companion, fluids, movement, pain relief and the next examination in 4 hours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "5 cm: 6 hours. 6 cm: 5 hours. 7 cm: 3 hours."
+            }
+          ],
+          [
+            {
+              "text": "Slow is not stopped."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The 1 cm an hour rule is withdrawn; oxytocin here is unnecessary."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: no alert has been reached."
+            }
+          ],
+          "C": [
+            {
+              "text": "No arrest criterion is met."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not needed when progress is normal."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          },
+          {
+            "source": "WHO recommendations: intrapartum care for a positive childbirth experience (2018)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why 1 cm an hour was dropped",
+          "body": [
+            {
+              "text": "The old line was drawn from an average. Half of all normal women are slower than average, and many of them were given oxytocin or a caesarean they did not need."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Dilatation is not a straight line",
+          "body": [
+            {
+              "text": "Before 5 or 6 cm the cervix may take hours over each centimetre. After that it usually speeds up. So the time allowed must differ by centimetre."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Line against clock",
+          "body": [
+            {
+              "text": "Partograph: has she crossed a diagonal line? Labour Care Guide: how long has she stayed at this centimetre?"
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Remember",
+          "body": [
+            {
+              "text": "At 5 cm allow up to 6 hours. At 9 cm, 2 hours without change is already an alert."
+            }
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "labour care guide",
+        "first stage"
+      ],
+      "teaches": [
+        "b-ln-friedman",
+        "b-ln-lcg-times"
+      ]
+    },
+    {
+      "id": "q-ln-lcg-alert",
+      "stem": [
+        {
+          "text": "You chart a woman at 8 cm on the Labour Care Guide. Which finding should be circled as an alert?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Fetal heart rate 154 beats a minute"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4 contractions in 10 minutes, each lasting 50 seconds"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Moulding ++"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "She is lying flat on her back"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is near the top of the range, but the alert is 160 and above."
+            }
+          ],
+          "B": [
+            {
+              "text": "They are strong and frequent, but this is good active labour. The alert is more than 5, or over 60 seconds."
+            }
+          ],
+          "C": [
+            {
+              "text": "Overlapping sutures look alarming, but ++ is still reducible and common late in labour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Supportive care is part of the chart. "
+          },
+          {
+            "text": "SP (supine)",
+            "bold": true
+          },
+          {
+            "text": " is an alert value because the uterus presses on the vena cava and aorta, blood flow to the placenta falls, and labour is slower and more painful. The plan is simple: help her to sit, walk or lie on her side."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Four support questions: companion, pain relief, fluids, posture."
+            }
+          ],
+          [
+            {
+              "text": "Moulding ++ slides back. +++ does not."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Normal (110 to 159)."
+            }
+          ],
+          "B": [
+            {
+              "text": "Normal."
+            }
+          ],
+          "C": [
+            {
+              "text": "The alert is +++, sutures overlapped and not reducible."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct: supine posture is an alert."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "labour care guide"
+      ],
+      "teaches": [
+        "b-ln-lcg-alerts"
+      ]
+    },
+    {
+      "id": "q-ln-companion",
+      "stem": [
+        {
+          "text": "A labour room wants one change that lowers caesareans and instrumental births, shortens labour and costs almost nothing. Which has the best trial evidence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cardiotocography for every woman on admission"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Hyoscine or drotaverine for every woman"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Continuous support by a companion of her choice"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Early amniotomy with oxytocin for every woman"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It feels safer to have a trace, but in low-risk women it adds caesareans without better outcomes."
+            }
+          ],
+          "B": [
+            {
+              "text": "Antispasmodics are common in Indian labour rooms and may shorten the first stage, but WHO found no proven benefit for mother or baby."
+            }
+          ],
+          "D": [
+            {
+              "text": "This package does shorten labour, but as a routine it has not been shown to lower caesareans clearly and WHO advises against it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the Cochrane review of continuous support, women had more spontaneous vaginal births, fewer caesareans (about a quarter fewer), shorter labours, less need for pain relief, and fewer babies with a low 5-minute Apgar score. No harm was found. It is also a right under respectful maternity care."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "The best drug in the labour room is a person."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "WHO advises against it."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not recommended to prevent delay."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Kept for confirmed delay."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO recommendations: intrapartum care for a positive childbirth experience (2018)"
+          },
+          {
+            "source": "Cochrane review: continuous support for women during childbirth (2017)"
+          },
+          {
+            "source": "ACOG Clinical Practice Guideline No. 8 (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "respectful care",
+        "supportive care"
+      ],
+      "teaches": [
+        "b-ln-routine"
+      ]
+    },
+    {
+      "id": "q-ln-third-first",
+      "stem": [
+        {
+          "text": "A healthy woman has just given birth on the ward. The baby is crying on her chest and there is no second twin. What comes first in managing the third stage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Clamp and cut the cord at once, then give oxytocin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wait for signs of separation before giving any drug"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Massage the uterus and pull on the cord"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Give oxytocin 10 IU IM and leave the cord for 1 to 3 minutes"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Quick clamping was once part of active management, and the instruments are ready."
+            }
+          ],
+          "B": [
+            {
+              "text": "Separation must be seen before you pull hard, but the drug is preventive and does not wait for it."
+            }
+          ],
+          "C": [
+            {
+              "text": "Both are familiar steps, but traction without a contracted uterus risks inversion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The uterotonic is the step that prevents haemorrhage, so it comes "
+          },
+          {
+            "text": "within a minute of birth",
+            "bold": true
+          },
+          {
+            "text": ". The cord is left for 1 to 3 minutes so that placental blood reaches the baby, which raises iron stores. Controlled traction follows once the uterus is contracted."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Drug first, cord later, traction last."
+            }
+          ],
+          [
+            {
+              "text": "A soft uterus plus a pull equals inversion."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Early clamping costs the baby blood and iron stores."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is expectant management, with more bleeding."
+            }
+          ],
+          "C": [
+            {
+              "text": "Unsafe before the uterus is firm."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO recommendations: intrapartum care for a positive childbirth experience (2018)"
+          },
+          {
+            "source": "WHO recommendations: uterotonics for the prevention of postpartum haemorrhage (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "third stage",
+        "oxytocin"
+      ],
+      "teaches": [
+        "b-ln-third"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ln-diameters",
+      "front": [
+        {
+          "text": "Presenting diameter: vertex, brow, face?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Flexed vertex: suboccipitobregmatic 9.5 cm. Brow: mentovertical about 13 cm or more. Face: submentobregmatic 9.5 cm."
+        }
+      ],
+      "sourceBlockId": "b-ln-presentations",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-denominator",
+      "front": [
+        {
+          "text": "Denominators: vertex, face, breech, shoulder?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Occiput, mentum, sacrum, acromion."
+        }
+      ],
+      "sourceBlockId": "b-ln-presentations",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-engaged",
+      "front": [
+        {
+          "text": "What does engaged mean, by hand and by finger?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The biparietal diameter has passed the inlet: two fifths or less palpable per abdomen, and bone at the ischial spines (station 0)."
+        }
+      ],
+      "sourceBlockId": "b-ln-engage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-prominence",
+      "front": [
+        {
+          "text": "Fourth Leopold manoeuvre: cephalic prominence on the same side as the back. Meaning?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The head is extended: think of a face or brow presentation."
+        }
+      ],
+      "sourceBlockId": "b-ln-leopold",
+      "kind": "manual",
+      "sourcePart": "i-l4"
+    },
+    {
+      "id": "c-ln-cardinal",
+      "front": [
+        {
+          "text": "Cardinal movements, in order?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Engagement, descent, flexion, internal rotation, extension, external rotation, expulsion."
+        }
+      ],
+      "sourceBlockId": "b-ln-cardinal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-pelvis",
+      "front": [
+        {
+          "text": "Widest pelvic diameter at the inlet and at the outlet?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Inlet: transverse. Outlet: anteroposterior. That is why the head must rotate."
+        }
+      ],
+      "sourceBlockId": "b-ln-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-asyn",
+      "front": [
+        {
+          "text": "Sagittal suture lies close to the sacral promontory. Name it."
+        }
+      ],
+      "back": [
+        {
+          "text": "Anterior asynclitism: the anterior parietal bone leads."
+        }
+      ],
+      "sourceBlockId": "b-ln-asynclitism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-active",
+      "front": [
+        {
+          "text": "Active first stage starts at what dilatation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "WHO: 5 cm. ACOG: 6 cm. NICE (established labour): 4 cm. The old Friedman figure was about 4 cm."
+        }
+      ],
+      "sourceBlockId": "b-ln-friedman",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-duration",
+      "front": [
+        {
+          "text": "WHO: usual upper limits of the active first stage and second stage?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Active first stage 12 hours (first labour) or 10 hours (later). Second stage 3 hours or 2 hours."
+        }
+      ],
+      "sourceBlockId": "b-ln-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-third",
+      "front": [
+        {
+          "text": "Active management of the third stage: drug, dose, cord?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oxytocin 10 IU IM or IV within a minute of birth; clamp at 1 to 3 minutes; controlled cord traction by a trained attendant."
+        }
+      ],
+      "sourceBlockId": "b-ln-third",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-separation",
+      "front": [
+        {
+          "text": "Signs that the placenta has separated?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Gush of blood, cord lengthens, uterus becomes firm and round and rises in the abdomen."
+        }
+      ],
+      "sourceBlockId": "b-ln-third",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-lcg",
+      "front": [
+        {
+          "text": "Labour Care Guide alert times at 5, 6, 7, 8 and 9 cm?"
+        }
+      ],
+      "back": [
+        {
+          "text": "6, 5, 3, 2.5 and 2 hours without progress."
+        }
+      ],
+      "sourceBlockId": "b-ln-lcg-times",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-lines",
+      "front": [
+        {
+          "text": "Old partograph: alert and action lines?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Starts at 4 cm. Alert line 1 cm an hour; action line 4 hours to its right."
+        }
+      ],
+      "sourceBlockId": "b-ln-partograph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-moulding",
+      "front": [
+        {
+          "text": "Grades of moulding?"
+        }
+      ],
+      "back": [
+        {
+          "text": "+ sutures apposed, ++ overlapped but reducible, +++ overlapped and not reducible."
+        }
+      ],
+      "sourceBlockId": "b-ln-moulding",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-laqshya",
+      "front": [
+        {
+          "text": "LaQshya: aim and certification score?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Better care in labour rooms and maternity theatres, including respectful care. NQAS 70% or more is certified."
+        }
+      ],
+      "sourceBlockId": "b-ln-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ln-avoid",
+      "front": [
+        {
+          "text": "Name four routine labour practices WHO advises against."
+        }
+      ],
+      "back": [
+        {
+          "text": "Admission CTG, enema, perineal shaving, routine episiotomy (also antispasmodics and fundal pressure)."
+        }
+      ],
+      "sourceBlockId": "b-ln-routine",
+      "kind": "manual"
+    }
+  ]
+}

@@ -63,7 +63,7 @@ export class DrizzleSearchReads implements SearchReads {
       select b.title, b.edition, count(t.id) filter (where t.live_version_id is not null) as live
         from content.books b left join content.chapters c on c.book_id = b.id left join content.topics t on t.chapter_id = c.id
        where b.specialty_id = ${specialtyId}
-       group by b.id order by live desc, b.slug limit 1`)) as unknown as Array<{ title: string; edition: string; live: number }>;
+       group by b.id having count(t.id) filter (where t.live_version_id is not null) > 0 order by b.created_at, b.slug limit 1`)) as unknown as Array<{ title: string; edition: string; live: number }>;
     const b = rows[0];
     return b && Number(b.live) > 0 ? `${b.title} ${b.edition}` : null;
   }

@@ -52,10 +52,18 @@ export class ContentsImportService {
     };
   }
 
-  async preview(slug: string, file: BookContentsFile): Promise<ContentsPreview> {
-    const hash = this.check(slug, file);
+  /** The book as stored. Refuses a file of placeholder pages for a book that says its pages are the print's: learners would see them. */
+  private async bookFor(slug: string, file: BookContentsFile) {
     const found = await this.store.read(slug);
     if (!found) throw new AppError('NOT_FOUND', `No book "${slug}". PUT it first.`);
+    if (file.pagesVerified === false && found.pagesVerified)
+      throw new AppError('VALIDATION_FAILED', `The file says its pages are not verified, and the book "${slug}" says they are. Save the book with pagesVerified false first.`, [{ path: 'pagesVerified', message: 'the book says its pages are verified' }]);
+    return found;
+  }
+
+  async preview(slug: string, file: BookContentsFile): Promise<ContentsPreview> {
+    const hash = this.check(slug, file);
+    const found = await this.bookFor(slug, file);
     return this.previewOf(slug, hash, file, found.stored, found.notes);
   }
 
@@ -63,6 +71,7 @@ export class ContentsImportService {
     const { file } = body;
     const hash = this.check(slug, file);
     if (hash !== body.hash) throw new AppError('CONFLICT', 'This is not the file that was previewed. Preview it again.');
+    await this.bookFor(slug, file);
     const done = await this.store.import(
       slug,
       (stored, notes) => {

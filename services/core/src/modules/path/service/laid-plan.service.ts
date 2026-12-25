@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { indiaToday, type BookToc } from '@skillrx/contracts';
+import { indiaToday } from '@skillrx/contracts';
 import { log } from '../../../platform/log';
 import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
 import type { FirstChoice } from '../domain/first';
 import { planDates, plannable, type PlanDates, type PlannableGoal } from '../domain/laid';
+import type { PlanMap } from '../domain/plan-map';
 import { plan, type Finished, type MapTopic, type Plan } from '../domain/planner';
 import { current, type ProfileState } from '../domain/profile';
 import { planStart } from '../domain/switch';
@@ -25,8 +26,8 @@ export interface SavedGoal {
 
 /** A plan laid over a subject's live notes, with what it was laid from. */
 export interface LaidPlan {
-  /** The subject's live topic map; null when nothing is published for it. */
-  map: BookToc | null;
+  /** The live topic map of the subject's books; null when nothing is published for it. */
+  map: PlanMap | null;
   topics: MapTopic[];
   /** The doctor's finishes as learning keeps them (every subject's). */
   finished: Awaited<ReturnType<ProgressService['finished']>>;
@@ -52,7 +53,7 @@ export interface GoalPreview {
 }
 
 /** The map's topics with the part of the book each sits in, and whether the doctor has read it. */
-export function pathTopicsOf(map: BookToc | null, read: ReadonlySet<string>): PathTopic[] {
+export function pathTopicsOf(map: PlanMap | null, read: ReadonlySet<string>): PathTopic[] {
   return (map?.chapters ?? []).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title, part: c.part, unread: !read.has(t.slug) })));
 }
 
@@ -97,13 +98,13 @@ export class LaidPlanService {
   }
 
   /**
-   * The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another:
+   * The plan for `goal` on `when`, over the goal's own textbooks or over `subjectId`'s (the Library, browsing another:
    * the set days hold there too, what was asked first does not). The settings are read once, so Today, the Path and
    * the Library agree. A set day longer than a doctor on free reading may read is laid at their limit, and when that
    * is today the limit is kept for today (`minutesByDate`). `given`: the subject's map when the caller has read it
-   * already (the Library reads the whole book once and lays the plan over the same read).
+   * already (the Library reads the whole books once and lays the plan over the same read).
    */
-  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId, preview: GoalPreview | null = null, given?: { map: BookToc | null }): Promise<LaidPlan> {
+  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId, preview: GoalPreview | null = null, given?: { map: PlanMap | null }): Promise<LaidPlan> {
     const [map, finished, saved] = await Promise.all([given ? given.map : this.sources.map(subjectId), this.progress.finished(doctorId), this.settings.find(doctorId)]);
     const topics = topicsOf(map, when.tz);
     const done = finishesOf(finished, when.tz);

@@ -47,6 +47,7 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
     subject,
     own: o.own ?? true,
     book: b,
+    books: [b],
     // The plan is laid over the same book, as the service lays it: 12-minute notes on a 30-minute day, two a day; the
     // taster (cap) first, then the high-yield notes in book order (hap, aki), then the rest (approach).
     plan: plan({
@@ -164,7 +165,7 @@ describe('the Library at full-book scale: Home', () => {
   it('a chapter saved by hand that the contents file does not hold sits in part 0, listed last, and Find still has its contents', () => {
     // As content answers such a book: the file's open-ended last chapter is no longer the last, so it ends where the stray one begins.
     const mixed = book((b) => {
-      b.chapters[6]!.pages.to = 79;
+      b.chapters[6]!.pages!.to = 79;
       b.chapters.push({ ...chapter(8, 'An appendix of ours', null, null, topic('appendix', 'Our appendix')), part: null, pages: { from: 80, to: null } });
     });
     const c = LibraryContents.parse({ hash: HASH, ...contentsFrom(mixed) });

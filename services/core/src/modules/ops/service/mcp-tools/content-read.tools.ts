@@ -17,11 +17,11 @@ const listBooks = readTool({
     const rows = slugs.map((slug) => {
       const b = live.books.find((x) => x.slug === slug);
       const mine = topics.filter((t) => t.book === slug);
-      return { slug, title: b ? `${b.title} ${b.edition}` : '(no live topic yet)', topics: mine.length, live: mine.filter((t) => t.learnerState === 'live').length, drafts: mine.filter((t) => t.draft).length };
+      return { slug, title: b ? `${b.title} ${b.edition}` : '(no live topic yet)', pages: !b ? '—' : b.pagesVerified ? 'Verified' : 'Not verified', topics: mine.length, live: mine.filter((t) => t.learnerState === 'live').length, drafts: mine.filter((t) => t.draft).length };
     });
     return {
       summary: `${rows.length} book${rows.length === 1 ? '' : 's'}.`,
-      view: { kind: 'card', title: 'Books', table: { columns: ['Book', 'Title', 'Topics', 'Live', 'Drafts'], rows: rows.map((r) => [r.slug, r.title, String(r.topics), String(r.live), String(r.drafts)]) }, notes: ['A book appears here once it has a topic or a live note.'] },
+      view: { kind: 'card', title: 'Books', table: { columns: ['Book', 'Title', 'Pages', 'Topics', 'Live', 'Drafts'], rows: rows.map((r) => [r.slug, r.title, r.pages, String(r.topics), String(r.live), String(r.drafts)]) }, notes: ['A book appears here once it has a topic or a live note.'] },
       data: rows,
     };
   },
@@ -126,7 +126,7 @@ const getTopicLive = readTool({
         badges: ['Live'],
         facts: [
           { label: 'Trust line', value: `Reviewed by ${tr.reviewedBy} · ${when(tr.reviewedAt)}` },
-          { label: 'Source', value: `${tr.book.title} ${tr.book.edition}, ch. ${tr.chapter.number} ${tr.chapter.title}, pp. ${tr.pages.from}${tr.pages.to ? `–${tr.pages.to}` : ''}` },
+          { label: 'Source', value: `${tr.book.title} ${tr.book.edition}, ch. ${tr.chapter.number} ${tr.chapter.title}${tr.pages ? `, pp. ${tr.pages.from}${tr.pages.to ? `–${tr.pages.to}` : ''}` : ' (pages not verified, so not shown)'}` },
           { label: 'Guidelines', value: tr.guidelines.join('; ') || '—' },
           { label: 'Contents', value: `${t.blocks.length} blocks · ${t.questions.length} questions · ${t.cards.length} cards · ${t.warmup.length} warm-up` },
           ...liveConcepts(t),

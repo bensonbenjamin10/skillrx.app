@@ -3,7 +3,8 @@ import { standing, todaySlugOf, type ShelfEntry } from './library';
 import type { Plan } from './planner';
 
 /**
- * The Library at full-book scale (R1-95), pure: one whole book (content's `BookMap`), the plan laid over its notes
+ * The Library at full-book scale (R1-95), pure: one whole book (content's `BookMap`), the plan laid over its subject's
+ * notes
  * and the doctor's shelf, read a screen at a time. Every number on a row is `standing`'s, the one the Library, the
  * Path and Today already share. A chapter that sits in no part is in part 0.
  */
@@ -12,6 +13,8 @@ export interface BookInput {
   /** True when this is the subject the doctor's goal learns on: only then is a note `today` or in a plan week. */
   own: boolean;
   book: BookMap;
+  /** Every book of the subject with live notes, `book` among them, in the plan's order: the plan is laid over them all (ADR-0040). */
+  books: readonly BookMap[];
   plan: Plan;
   shelf: readonly ShelfEntry[];
   /** Billing's answer for this doctor now (READING_ALLOWANCE `metering`, read once per answer): is reading `slug` metered? */
@@ -44,7 +47,7 @@ function lay(i: BookInput): Laid {
       return {
         slug: t.slug,
         title: t.title,
-        chapter: { number: c.number, title: c.title, pages: { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) } },
+        chapter: { number: c.number, title: c.title, pages: c.pages && { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) } },
         ...where,
         planWeek: i.own && where.state !== 'read' && laid && laid.day >= 0 ? Math.floor(laid.day / 7) + 1 : null,
         sections: t.sections,
@@ -103,7 +106,17 @@ function partsOf(book: BookMap): Array<{ number: number; title: string | null; c
 /** Home for a subject with nothing published: no book, no counts, and (when there is one) a subject to read meanwhile. */
 export function emptyHome(subject: LibraryHome['subject'], own: boolean, elsewhere: LibraryHome['elsewhere']): LibraryHome {
   const counts: LibraryCounts = { notes: 0, read: 0, highYield: 0, highYieldRead: 0, short: 0, shortRead: 0, shortHighYield: 0, shortHighYieldRead: 0, chapters: 0, chaptersWithNotes: 0 };
-  return { subject, own, book: null, elsewhere, contentsHash: null, counts, continue: null, today: null, parts: [], stand: { slugs: [], first: [] } };
+  return { subject, own, book: null, books: [], elsewhere, contentsHash: null, counts, continue: null, today: null, parts: [], stand: { slugs: [], first: [] } };
+}
+
+/** The subject's books, each with how much of it is read and whether it holds today's topic. */
+function booksOf(i: BookInput): LibraryHome['books'] {
+  const read = new Set(i.shelf.filter((s) => s.finishedAt).map((s) => s.slug));
+  const todaySlug = todaySlugOf(i.plan, i.own);
+  return i.books.map((b) => {
+    const slugs = b.chapters.flatMap((c) => c.topics.map((t) => t.slug));
+    return { ...bookRef(b.book), notes: slugs.length, read: slugs.filter((s) => read.has(s)).length, today: todaySlug !== null && slugs.includes(todaySlug) };
+  });
 }
 
 /** The sections of the note to carry on with, their whole minutes adding up to the note's, and how much of each is read. */
@@ -134,6 +147,7 @@ export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
     subject: i.subject,
     own: i.own,
     book: bookRef(i.book.book),
+    books: booksOf(i),
     elsewhere: null,
     contentsHash,
     counts: countsOf(i.book.chapters, laid, covered),

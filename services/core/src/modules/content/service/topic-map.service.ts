@@ -3,30 +3,29 @@ import type { BookMap, BookToc } from '@skillrx/contracts';
 import { ReaderService } from './reader.service';
 
 /**
- * The live topic map of a specialty's textbook, for the path planner (R1-06): the book with that specialty that has
- * the most live topics, with its chapters and live topics in order. Only signed-off, live versions; null when nothing
- * is published for the specialty yet. Other contexts read the map here, never content's tables.
+ * The live topic maps of a specialty's textbooks, for the path planner (R1-06): every book with that specialty and a
+ * live topic (ADR-0040), in the order the books were added, each with its chapters and live topics in order. Only
+ * signed-off, live versions; empty when nothing is published for the specialty yet. Other contexts read the maps here,
+ * never content's tables.
  */
 @Injectable()
 export class TopicMapService {
   constructor(@Inject(ReaderService) private readonly reader: ReaderService) {}
 
-  async liveMap(specialtyId: string): Promise<BookToc | null> {
-    const slug = await this.liveBookSlug(specialtyId);
-    return slug ? this.reader.toc(slug) : null;
+  async liveMaps(specialtyId: string): Promise<BookToc[]> {
+    return Promise.all((await this.reader.booksOf(specialtyId)).map((slug) => this.reader.toc(slug)));
   }
 
   /**
-   * The same book, whole (R1-95): its parts and sections and every chapter, with or without a live note.
-   * `tocOfBook` of it is what {@link liveMap} answers. Null when nothing is published for the specialty yet.
+   * The same books, whole (R1-95): their parts and sections and every chapter, with or without a live note.
+   * `tocOfBook` of each is what {@link liveMaps} answers.
    */
-  async liveBook(specialtyId: string): Promise<BookMap | null> {
-    const slug = await this.liveBookSlug(specialtyId);
-    return slug ? this.reader.map(slug) : null;
+  async liveBooks(specialtyId: string): Promise<BookMap[]> {
+    return Promise.all((await this.reader.booksOf(specialtyId)).map((slug) => this.reader.map(slug)));
   }
 
-  private async liveBookSlug(specialtyId: string): Promise<string | null> {
-    const { books } = await this.reader.books();
-    return books.filter((b) => b.specialtyId === specialtyId).sort((a, b) => b.liveTopics - a.liveTopics || a.slug.localeCompare(b.slug))[0]?.slug ?? null;
+  /** The specialty of a book with live topics; null for any other slug. */
+  async specialtyOfBook(slug: string): Promise<string | null> {
+    return (await this.reader.books()).books.find((b) => b.slug === slug)?.specialtyId ?? null;
   }
 }

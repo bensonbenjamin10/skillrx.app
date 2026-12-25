@@ -63,8 +63,8 @@ export class DrizzleBookContents implements BookContentsStore {
   }
 
   async read(bookSlug: string) {
-    const [book] = await this.handle.db.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).limit(1);
-    return book ? this.contentsOf(this.handle.db, book.id) : null;
+    const [book] = await this.handle.db.select({ id: books.id, pagesVerified: books.pagesVerified }).from(books).where(eq(books.slug, bookSlug)).limit(1);
+    return book ? { ...(await this.contentsOf(this.handle.db, book.id)), pagesVerified: book.pagesVerified } : null;
   }
 
   async lastImport(bookSlug: string) {

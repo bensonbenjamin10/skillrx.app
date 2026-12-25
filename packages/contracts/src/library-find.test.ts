@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { contents21e as contents, contentsOf, file21e, NOTES } from './fixtures/library-21e';
+import { LibraryContents } from './library-book';
 import { findInLibrary, findMarks, LibraryFound, nearestChapters, nearestNotes, type FoundRow } from './library-find';
 import { foldForFind } from './library-fold';
 
@@ -11,7 +12,7 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
   it('the fixture is the whole book', () => {
     expect(contents.chapters).toHaveLength(492);
     expect(contents.parts).toHaveLength(20);
-    expect(contents.chapters[491]!.pages.to).toBeNull();
+    expect(contents.chapters[491]!.pages!.to).toBeNull();
     expect(file21e.counts.chapters).toBe(492);
   });
 
@@ -43,9 +44,9 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     expect(labels('p 1650')).toEqual(['ch210']);
     // Harrison's has chapters one page long (43, 101, 173…): each holds its own page and no other.
     const one = contents.chapters[42]!;
-    expect(one.pages.to).toBe(one.pages.from);
-    expect(labels(`p ${one.pages.from}`)).toEqual(['ch43']);
-    expect(labels(`p ${one.pages.from + 1}`)).toEqual(['ch44']);
+    expect(one.pages!.to).toBe(one.pages!.from);
+    expect(labels(`p ${one.pages!.from}`)).toEqual(['ch43']);
+    expect(labels(`p ${one.pages!.from + 1}`)).toEqual(['ch44']);
     // The last chapter's last page is not known: it holds every page from its first.
     expect(labels('p 3851')).toEqual(['ch492']);
     expect(labels('page 9000')).toEqual(['ch492']);
@@ -255,5 +256,15 @@ describe('the nearest note for a chapter with none', () => {
     // Chapter 127 follows chapter 126, which has two notes: the second is the one just before it.
     expect(contents.chapters[126]!.nearest).toBe('hospital-acquired-pneumonia');
     expect(contents.chapters[124]!.nearest).toBe('community-acquired-pneumonia');
+  });
+});
+
+describe('a book whose pages are not checked against the print', () => {
+  const bare = LibraryContents.parse({ ...contents, chapters: contents.chapters.map((c) => ({ ...c, pages: null })) });
+  it('no page finds a chapter, asked as "p 1" or as a bare number past the last chapter; names and numbers still do', () => {
+    expect(findInLibrary(bare, 'p 1')).toMatchObject({ kind: 'page', rows: [] });
+    expect(findInLibrary(bare, '2300')).toMatchObject({ kind: 'page', rows: [] });
+    expect(findInLibrary(bare, 'ch 310').rows).toEqual(findInLibrary(contents, 'ch 310').rows);
+    expect(findInLibrary(bare, 'kidney').rows).toEqual(findInLibrary(contents, 'kidney').rows);
   });
 });

@@ -140,7 +140,7 @@ describe('the contents the app keeps', () => {
     expect(broken((r) => r.notes.push({ ...r.notes[r.notes.length - 1]! }))).toEqual(['"diabetic-ketoacidosis" is listed twice']);
     expect(broken((r) => (r.notes[0]!.chapter = 999))).toEqual(['chapter 999 is not among the chapters']);
     expect(broken((r) => r.notes.reverse())).toContain('notes are in book order');
-    expect(broken((r) => (r.chapters[42]!.pages.to = null))).toEqual(['only the last chapter may have no last page']);
+    expect(broken((r) => (r.chapters[42]!.pages!.to = null))).toEqual(['only the last chapter may have no last page']);
   });
 
   it('are named by a hash of everything in them but the hash', () => {
