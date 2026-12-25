@@ -2,6 +2,8 @@ import { formatMonthYear, type PublicPathPreview } from '@skillrx/contracts';
 import { color, font, numerals, openNotes, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import { FOCUSABLE, NO_RING } from '../me/deletion/useFocusOnArrival';
+import { useTitleFocus } from '../open/useTitleFocus';
 import { CountUp } from './CountUp';
 import { Emphasised } from './Emphasised';
 import { flagOf } from './flagOf';
@@ -25,6 +27,7 @@ interface Props {
  * after the exam, with the time that fits), tonight's free note and the next two. Every word is the server's.
  */
 export function PlanCard({ plan, onUseMinutes, instead, stale }: Props) {
+  const title = useTitleFocus();
   const { finish, tonight, upNext } = plan;
   const days = plan.preview.daysLeft;
   const exam = flagOf(plan);
@@ -35,7 +38,7 @@ export function PlanCard({ plan, onUseMinutes, instead, stale }: Props) {
         <CountUp to={days} label={`${days} days`} style={styles.days} />
         <Text style={styles.unit}>{days === 1 ? 'day' : 'days'}</Text>
       </View>
-      <Text accessibilityRole="header" aria-level={1} style={styles.toExam}>{exam ? `to ${exam.exam}, ${formatMonthYear(plan.chosen.targetDate)}` : plan.toExam}</Text>
+      <Text ref={title} {...FOCUSABLE} accessibilityRole="header" aria-level={1} style={[styles.toExam, NO_RING]}>{exam ? `to ${exam.exam}, ${formatMonthYear(plan.chosen.targetDate)}` : plan.toExam}</Text>
       <View accessibilityLiveRegion="polite">
       {finish && !finish.after ? <Emphasised line={finish.line} style={styles.line} /> : null}
       {finish?.after ? (

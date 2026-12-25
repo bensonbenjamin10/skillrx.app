@@ -48,13 +48,13 @@ export function SwitchScreen({ open, onClose, onSwitched, initial }: Props) {
     if (list) setList(null);
     else if (!saving.current) onClose();
   };
-  useHistoryCloses(open, () => (saving.current ? undefined : onClose()));
+  const onceClosed = useHistoryCloses(open, () => (saving.current ? false : onClose()));
   return (
     <Modal visible={open} animationType="fade" onRequestClose={leave} statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'landscape']} {...({ 'aria-label': NAME } as object)}>
       <View style={styles.fill} accessibilityViewIsModal accessibilityLabel={NAME}>
         {open ? <StatusBar style="light" /> : null}
         <NotesScene />
-        <ChangeGoal key={visit} initial={initial} list={list} onList={setList} onSaving={(on) => (saving.current = on)} onClose={onClose} onSwitched={onSwitched} />
+        <ChangeGoal key={visit} initial={initial} list={list} onList={setList} onSaving={(on) => (saving.current = on)} onClose={onClose} onSwitched={() => onceClosed(onSwitched)} />
       </View>
     </Modal>
   );
