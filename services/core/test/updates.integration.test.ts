@@ -1,0 +1,350 @@
+import { randomUUID } from 'node:crypto';
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { TERMS_VERSION, UPDATE_ASKS_PER_DAY, UPDATE_QUESTIONS_OPEN_MAX } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { AI, type AiPort } from '../src/modules/ai';
+import { type FoundItem, NEWS_FEEDS, ORIGINALS, UpdatesEngineService, UpdatesReviewService } from '../src/modules/updates';
+import { buildTestApp } from '../src/test-app';
+import { ORIGINAL, ORIGINAL_URL, updateDoc } from './fixtures/update';
+
+// Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+const run = String(Date.now()).slice(-8);
+const slug = (s: string) => `${s}-${run}`;
+const A = '/v1/admin/updates';
+
+const replies: Record<string, (prompt: string) => unknown> = {};
+const asked: string[] = [];
+const ai: AiPort = {
+  embed: async () => ({ ok: false, code: 'AI_NOT_CONFIGURED' }),
+  generate: async (r) => {
+    asked.push(r.purpose);
+    const say = replies[r.purpose]?.(r.prompt);
+    return say === undefined ? { ok: false, code: 'AI_UNAVAILABLE' } : { ok: true, text: JSON.stringify(say), model: 'fake', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } };
+  },
+};
+let news: FoundItem[] = [];
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+let admin = '';
+let asha = '';
+let ravi = '';
+
+const call = async (method: Method, path: string, body?: unknown, token = asha) => {
+  const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: token ? { authorization: `Bearer ${token}` } : {} });
+  return { status: res.statusCode, json: res.json() as Json };
+};
+const signIn = async (phone: string): Promise<string> => {
+  await call('POST', '/v1/auth/start', { phone }, '');
+  return (await call('POST', '/v1/auth/verify', { phone, code: '000000', termsVersion: TERMS_VERSION }, '')).json.accessToken as string;
+};
+const draft = async (d: object) => {
+  const res = await call('POST', A, d, admin);
+  expect(res.status, JSON.stringify(res.json)).toBe(200);
+  await app.get(UpdatesReviewService).idle();
+  return res.json;
+};
+const publish = (d: Json, seen: string[] = [], token = admin) => call('POST', `${A}/${d.id}/publish`, { hash: d.review.hash, seen }, token);
+const feedSlugs = async (token = asha) => ((await call('GET', '/v1/updates', undefined, token)).json.updates as Json[]).map((u) => u.slug as string).filter((s) => s.endsWith(run) || s.endsWith('2026-12-20'));
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  await sql`delete from updates.articles`;
+  await sql`delete from updates.finds`;
+  await sql`delete from updates.engine_days`;
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9190${run}`], UPDATES_ENGINE_ENABLED: true }, [
+    { token: AI, value: ai },
+    { token: ORIGINALS, value: { read: async (u: string) => (u === ORIGINAL_URL ? ORIGINAL : null) } },
+    { token: NEWS_FEEDS, value: { latest: async () => ({ items: news, silent: ['ICMR'] }) } },
+  ]);
+  admin = await signIn(`+9190${run}`);
+  asha = await signIn(`+9191${run}`);
+  ravi = await signIn(`+9194${run}`);
+});
+afterAll(async () => {
+  await app?.close();
+  await sql?.end();
+});
+beforeEach(() => {
+  asked.length = 0;
+  for (const k of Object.keys(replies)) delete replies[k];
+  replies['updates.check'] = () => ({ doubts: [] });
+});
+
+describe('an update from draft to reader', () => {
+  let d: Json;
+  it('starts as a draft only an admin sees, its claims checked against the original', async () => {
+    expect((await call('POST', A, updateDoc(slug('fluids')))).status).toBe(403);
+    d = await draft(updateDoc(slug('fluids')));
+    expect(d.review.claims.map((c: Json) => c.state)).toEqual(['supported', 'supported']);
+    expect(d).toMatchObject({ origin: 'hand', live: null, draft: { state: 'ready', look: 0, unsourced: 0 } });
+    expect(await feedSlugs()).toEqual([]);
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).status).toBe(404);
+  });
+
+  it('names the doctor who signs it off, so they need a name', async () => {
+    expect((await publish(d)).json.error?.code).toBe('VALIDATION_FAILED');
+    await call('PATCH', '/v1/me', { displayName: 'Meera Nair' }, admin);
+    expect((await publish(d, [], asha)).status).toBe(403);
+    const res = await publish(d);
+    expect(res.status, JSON.stringify(res.json)).toBe(200);
+    expect(res.json).toMatchObject({ draft: null, review: null, live: { version: 1 } });
+    expect((await publish(d)).status).toBe(200); // the same tap again
+  });
+
+  it('is in the list and opens, free, with who checked it and no claims', async () => {
+    const { json } = await call('GET', '/v1/updates');
+    expect(json).toMatchObject({ subject: 'Medicine', updates: [{ slug: slug('fluids'), media: 'animation', saved: false, minutes: 1 }] });
+    const a = (await call('GET', `/v1/updates/${slug('fluids')}`)).json;
+    expect(a.checkedBy).toContain('Meera Nair');
+    expect(a).toMatchObject({ version: 1, corrected: false, questions: [], next: null });
+    expect(a.claims).toBeUndefined();
+  });
+
+  it('a correction waits as a draft while the old words stand, then says it was corrected', async () => {
+    const again = await draft(updateDoc(slug('fluids'), { summary: 'A new guideline asks for small, repeated amounts of fluid in adults, not in children.' }));
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json.summary).not.toContain('not in children');
+    expect((await publish({ ...again, review: { hash: d.review.hash } })).status).toBe(409); // the words read were older
+    expect((await publish(again)).status).toBe(200);
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json).toMatchObject({ version: 2, corrected: true, summary: expect.stringContaining('not in children') });
+  });
+
+  it('withdrawn, it is gone for everyone; signed off again, it is back', async () => {
+    expect((await call('POST', `${A}/${d.id}/withdraw`, { reason: 'The source was withdrawn' }, admin)).status).toBe(200);
+    expect(await feedSlugs()).toEqual([]);
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).status).toBe(404);
+    expect((await publish(await draft(updateDoc(slug('fluids'))))).status).toBe(200);
+    expect(await feedSlugs()).toEqual([slug('fluids')]);
+    expect((await sql`select what from updates.events where article_id = ${d.id} order by at`).map((e) => e.what)).toEqual(['drafted', 'published', 'drafted', 'published', 'withdrawn', 'drafted', 'published']);
+    // The withdrawal names the version it took away.
+    const [gone] = await sql`select detail from updates.events where article_id = ${d.id} and what = 'withdrawn'`;
+    expect(gone!.detail).toMatchObject({ reason: 'The source was withdrawn', hash: expect.stringMatching(/^[0-9a-f]{64}$/) });
+  });
+});
+
+describe('what cannot be signed off', () => {
+  it('a claim with no original, ever; one the checker was not sure of, until the doctor read it', async () => {
+    const doc = updateDoc(slug('claims'));
+    const bare = await draft({ ...doc, claims: [...doc.claims, { id: 'c3', text: 'Give it fast', quote: null, url: null, sourceName: 'WHO' }] });
+    expect((await publish(bare, ['c3'])).json.error).toMatchObject({ code: 'VALIDATION_FAILED' });
+    const unsure = await draft({ ...doc, claims: [...doc.claims, { id: 'c3', text: 'Aim for 65', quote: 'aim for a mean pressure of 65 mmHg', url: ORIGINAL_URL, sourceName: 'WHO' }] });
+    expect(unsure.draft).toMatchObject({ look: 1, unsourced: 0 });
+    expect((await publish(unsure)).json.error.message).toContain('Read 1 more in the original first');
+    expect((await publish(unsure, ['c3'])).status).toBe(200);
+  });
+
+  it('the second reader’s doubt lands on the draft after the answer', async () => {
+    replies['updates.check'] = () => ({ doubts: [{ line: 2, why: 'Only newborns are left out' }] });
+    const d = await draft(updateDoc(slug('doubt')));
+    expect(d.draft.look).toBe(0);
+    const now = (await call('GET', `${A}/${d.id}`, undefined, admin)).json;
+    expect(now.review.claims[1]).toMatchObject({ id: 'c2', state: 'look', why: 'Only newborns are left out' });
+    expect((await publish(d)).status).toBe(400);
+    expect((await call('POST', `${A}/${d.id}/discard`, { hash: 'a'.repeat(64) }, admin)).status).toBe(409); // another draft than the one read
+    for (let i = 0; i < 2; i++) expect((await call('POST', `${A}/${d.id}/discard`, { hash: d.review.hash }, admin)).status).toBe(200);
+    expect((await call('GET', `${A}/${d.id}`, undefined, admin)).status).toBe(404);
+  });
+
+  it('a draft whose second reading is still out; one that never got it goes out only when the doctor says they read it all', async () => {
+    const sent = (await call('POST', A, updateDoc(slug('reading')), admin)).json;
+    expect(sent.review.secondReading).toBe('running');
+    await app.get(UpdatesReviewService).idle();
+    await sql`update updates.articles set draft_reading = 'running' where id = ${sent.id}`;
+    expect((await publish(sent)).json.error).toMatchObject({ code: 'CONFLICT', message: expect.stringContaining('under way') });
+    delete replies['updates.check'];
+    const d = await draft(updateDoc(slug('reading')));
+    const now = (await call('GET', `${A}/${d.id}`, undefined, admin)).json;
+    expect(now).toMatchObject({ draft: { look: 1, secondReading: 'missing' }, review: { claims: [{ id: 'second-reading', state: 'look' }, { id: 'c1' }, { id: 'c2' }] } });
+    expect((await publish(d)).status).toBe(400);
+    expect((await publish(d, ['second-reading'])).status).toBe(200);
+    expect((await call('POST', `${A}/${d.id}/withdraw`, { reason: 'Only a test' }, admin)).status).toBe(200);
+  });
+
+  it('a specialty or a picture we do not have, or a malformed drawing', async () => {
+    expect((await call('POST', A, updateDoc(slug('bad'), { specialties: ['astrology'] }), admin)).status).toBe(400);
+    const picture = { type: 'picture', id: 'b9', asset: { sha256: 'a'.repeat(64), width: 10, height: 10 }, alt: 'A drip stand', caption: 'A drip stand', credit: 'SkillRx' } as const;
+    expect((await call('POST', A, updateDoc(slug('bad'), { blocks: [...updateDoc('x-y').blocks, picture] }), admin)).status).toBe(400);
+  });
+});
+
+describe('a doctor’s own list', () => {
+  it('holds their specialty, and what they saved whatever its age', async () => {
+    expect((await publish(await draft(updateDoc(slug('surgery'), { specialties: ['general-surgery'] })))).status).toBe(200);
+    expect(await feedSlugs()).not.toContain(slug('surgery'));
+    // From a link it still opens, and what comes next is from their own list.
+    const other = (await call('GET', `/v1/updates/${slug('surgery')}`)).json;
+    expect(other.next.slug).toBe((await feedSlugs())[0]);
+
+    expect((await call('PUT', `/v1/updates/${slug('fluids')}/saved`, { saved: true })).json).toEqual({ saved: true });
+    await sql`update updates.articles set published_at = now() - interval '200 days' where slug = ${slug('fluids')}`;
+    expect(await feedSlugs()).toContain(slug('fluids'));
+    expect(await feedSlugs(ravi)).not.toContain(slug('fluids'));
+    await call('PUT', `/v1/updates/${slug('fluids')}/saved`, { saved: false });
+    expect(await feedSlugs()).not.toContain(slug('fluids'));
+    await sql`update updates.articles set published_at = now() where slug = ${slug('fluids')}`;
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json.next.slug).toBe(slug('claims'));
+  });
+});
+
+describe('asking about an update', () => {
+  const at = `/v1/updates/${slug('fluids')}`;
+  const good = { answerable: true, lead: 'About 250 mL.', points: [{ text: 'Give 250 mL at a time.', passage: 'p3', quote: 'Give 250 mL at a time.', label: 'How much fluid' }], compare: null, show: null, askNext: [], missing: '', says: '', saysPassage: null };
+  it('Rx answers from the update alone, counted once, and a failure is given back', async () => {
+    replies['ask.rx'] = () => good;
+    const id = randomUUID();
+    const ask = (body: object) => call('POST', `${at}/ask`, body);
+    expect((await ask({ id, question: 'How much fluid at a time?' })).json).toEqual({ state: 'answer', lead: 'About 250 mL.', points: ['Give 250 mL at a time.'], left: UPDATE_ASKS_PER_DAY - 1 });
+    expect((await ask({ id, question: 'How much fluid at a time?' })).json.left).toBe(UPDATE_ASKS_PER_DAY - 1);
+    // The same id long after, or from someone else, is not a free ask.
+    await sql`update updates.asks set at = now() - interval '5 minutes' where id = ${id}`;
+    expect((await ask({ id, question: 'And how much in all?' })).status).toBe(409);
+    expect((await call('POST', `${at}/ask`, { id, question: 'How much fluid?' }, ravi)).status).toBe(409);
+    delete replies['ask.rx'];
+    expect((await ask({ id: randomUUID(), question: 'How much fluid at a time?' })).json.error?.code).toBe('DEPENDENCY_UNAVAILABLE');
+    replies['ask.rx'] = () => ({ ...good, answerable: false, lead: '', points: [], missing: 'The update does not cover dengue.' });
+    expect((await ask({ id: randomUUID(), question: 'And in dengue shock?' })).json).toEqual({ state: 'notInUpdate', lead: 'The update does not cover dengue.', points: [], left: UPDATE_ASKS_PER_DAY - 2 });
+  });
+
+  it('a question waits for a reviewing doctor, seen only by its asker until answered, and never names them', async () => {
+    const id = randomUUID();
+    const q = await call('POST', `${at}/questions`, { id, words: 'Does this hold in dengue shock?' });
+    expect(q.json).toMatchObject({ id, mine: true, answer: null });
+    expect((await call('POST', `${at}/questions`, { id, words: 'Does this hold in dengue shock?' })).status).toBe(200);
+    expect((await call('GET', at, undefined, ravi)).json.questions).toEqual([]);
+    expect((await call('GET', '/v1/admin/update-questions', undefined, admin)).json.questions).toEqual([expect.objectContaining({ id, slug: slug('fluids') })]);
+    expect((await call('POST', `/v1/admin/update-questions/${id}/answer`, { words: 'No. Follow the dengue guideline.' }, admin)).status).toBe(200);
+    const seen = (await call('GET', at, undefined, ravi)).json.questions;
+    expect(seen).toEqual([expect.objectContaining({ id, mine: false, answer: expect.objectContaining({ words: 'No. Follow the dengue guideline.', by: expect.stringContaining('Meera Nair') }) })]);
+    expect((await call('DELETE', `/v1/update-questions/${id}`, undefined, ravi)).status).toBe(200); // not hers: nothing goes
+    expect((await call('GET', at)).json.questions).toHaveLength(1);
+    await call('DELETE', `/v1/update-questions/${id}`);
+    expect((await call('GET', at)).json.questions).toEqual([]);
+  });
+
+  it('only so many wait at once', async () => {
+    for (let i = 0; i < UPDATE_QUESTIONS_OPEN_MAX; i++) expect((await call('POST', `${at}/questions`, { id: randomUUID(), words: `Question number ${i}` }, ravi)).status).toBe(200);
+    expect((await call('POST', `${at}/questions`, { id: randomUUID(), words: 'One more question' }, ravi)).json.error?.code).toBe('RATE_LIMITED');
+  });
+});
+
+describe('the content engine', () => {
+  const found = (n: number, title: string): FoundItem => ({ sourceName: 'WHO', url: `https://example.org/doc-${n}`, textUrl: ORIGINAL_URL, title, snippet: 'About fluids', publishedOn: '2026-12-20', india: false });
+  const part = (p: object) => ({ type: 'para', text: null, items: null, columns: null, fresh: null, rows: null, idea: null, caption: null, steps: null, ...p });
+  const written = (title: string) => ({
+    worth: true, why: '', kind: 'guideline', india: false, title, summary: 'Small, repeated amounts of fluid in adults with suspected sepsis — looked at after each.', change: 'Give about 250 mL, then look at the patient again.', heroIdea: 'A drip',
+    parts: [part({ text: 'This is for adults with suspected sepsis.' }), part({ type: 'heading', text: 'How much' }), part({ type: 'animation', idea: 'A drip', steps: [{ title: 'Give', line: 'About 250 mL.' }, { title: 'Look', line: 'At the patient.' }] })],
+    claims: [{ text: '250 mL at a time', quote: 'volumes of fluid (e.g. 250 mL) are\nappropriate' }],
+    notes: [{ slug: 'not-a-note', line: 'Nothing' }],
+  });
+  const s = (o: object) => ({ layer: 'bag', kind: 'rect', d: null, x: 60, y: 20, w: 40, h: 60, r: null, say: null, size: null, bold: null, fill: 'teal', stroke: null, width: null, ...o });
+  const drawing = { alt: 'Drawing: a drip', ground: 'tealWash', hidden: [], shapes: [s({}), s({ layer: 'fluid' }), s({ layer: 'arm', y: 120 })], moves: [{ step: 2, layer: 'fluid', dx: 0, dy: 20, show: 1 }] };
+  const start = async () => {
+    const res = (await call('POST', '/v1/admin/update-engine/run', { specialtyId: 'general-medicine' }, admin)).json;
+    await app.get(UpdatesEngineService).idle();
+    return res;
+  };
+  const engineDrafts = async () => ((await call('GET', A, undefined, admin)).json.updates as Json[]).filter((u) => u.origin === 'engine' && u.draft);
+
+  it('reads, chooses, writes with drawings, checks, and leaves a draft no learner sees', async () => {
+    news = [found(1, 'Guideline on fluids'), found(2, 'A podcast')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    replies['updates.write'] = () => written('Give fluid slowly in sepsis');
+    replies['updates.draw'] = () => drawing;
+    replies['updates.check'] = () => ({ doubts: [] });
+    expect((await start()).started).toBe(true);
+    const list = (await call('GET', A, undefined, admin)).json;
+    expect(list.engine.days[0]).toMatchObject({ specialtyId: 'general-medicine', state: 'done', found: 2, written: 1, note: 'Chose 1 of 2. ICMR did not answer.' });
+    const [d] = await engineDrafts();
+    expect(d).toMatchObject({ slug: 'give-fluid-slowly-in-sepsis-2026-12-20', draft: { look: 0, unsourced: 0 } });
+    const full = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
+    expect(full.review.article.blocks.map((b: Json) => b.type)).toEqual(['para', 'heading', 'animation']);
+    expect(full.review.article.summary).toBe('Small, repeated amounts of fluid in adults with suspected sepsis, looked at after each.');
+    expect(await feedSlugs()).not.toContain(d!.slug);
+  });
+
+  it('sent back with a reason, it is written again on the next run and nothing is offered twice', async () => {
+    const [d] = await engineDrafts();
+    const full = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
+    expect((await call('POST', `${A}/${d!.id}/send-back`, { hash: full.review.hash, reason: 'Say who it is not for' }, admin)).json.draft.state).toBe('sentBack');
+    expect((await publish(full)).status).toBe(409);
+    replies['updates.write'] = (p) => (p.includes('Say who it is not for') ? { ...written('Give fluid slowly, but not in children'), change: 'Give about 250 mL in adults. It does not cover children.' } : undefined);
+    replies['updates.draw'] = () => undefined; // drawings fail: ours stands on top, and the words still go
+    await start();
+    const again = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
+    expect(again).toMatchObject({ slug: d!.slug, draft: { state: 'ready' }, title: 'Give fluid slowly, but not in children' });
+    expect(again.review.article.hero.alt).toBe('Drawing: a guideline page with a tick');
+    expect(asked).not.toContain('updates.choose');
+    expect((await publish(again)).status).toBe(200);
+    expect(await feedSlugs()).toContain(d!.slug);
+  });
+
+  it('a day is one run for the clock, whoever ticks; and a model that is down is a failed day, not a crash', async () => {
+    const engine = app.get(UpdatesEngineService);
+    news = [found(3, 'Another guideline')];
+    const tomorrow = new Date(Date.now() + 86_400_000);
+    tomorrow.setUTCHours(6, 0, 0, 0);
+    await Promise.all([engine.tick(tomorrow), engine.tick(tomorrow)]);
+    expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
+    expect((await call('GET', A, undefined, admin)).json.engine.days[0]).toMatchObject({ state: 'failed', note: 'Rx’s model did not answer, so nothing was chosen.' });
+    const early = new Date(tomorrow.getTime() + 86_400_000);
+    early.setUTCHours(20, 0, 0, 0); // half past one at night in India, the day after
+    await engine.tick(early);
+    expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
+  });
+
+  it('one that failed is offered again, a few times at most; and a run whose day was taken over stops and writes nothing', async () => {
+    await sql`delete from updates.finds`;
+    await sql`delete from updates.engine_days`;
+    news = [found(4, 'A guideline that will not be written')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    for (let i = 0; i < 4; i++) await start();
+    expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(3);
+    expect((await sql`select state, tries from updates.finds`)[0]).toMatchObject({ state: 'failed', tries: 3 });
+
+    news = [found(5, 'A guideline found by two servers')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    replies['updates.write'] = () => written('Give fluid slowly, says another run');
+    const taken = randomUUID();
+    const feeds = app.get<{ latest: () => Promise<{ items: FoundItem[]; silent: string[] }> }>(NEWS_FEEDS);
+    const was = feeds.latest;
+    feeds.latest = async () => (await sql`update updates.engine_days set run_id = ${taken}`, { items: news, silent: [] });
+    try {
+      asked.length = 0;
+      await start();
+    } finally {
+      feeds.latest = was;
+    }
+    expect(asked).toEqual([]);
+    expect((await sql`select state from updates.engine_days where run_id = ${taken}`)[0]).toMatchObject({ state: 'running' });
+  });
+
+  it('never writes over what a doctor did while it was writing', async () => {
+    await sql`delete from updates.finds`;
+    await sql`delete from updates.engine_days`;
+    news = [found(6, 'A guideline a doctor wrote up first')];
+    replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
+    replies['updates.write'] = () => written('Give fluid slowly, twice written');
+    const mine = 'give-fluid-slowly-twice-written-2026-12-20';
+    replies['updates.draw'] = () => undefined;
+    let theirs: Json | null = null;
+    const originals = app.get<{ read: (u: string) => Promise<string | null> }>(ORIGINALS);
+    const read = originals.read;
+    originals.read = async (u) => {
+      originals.read = read;
+      theirs = (await call('POST', A, updateDoc(mine), admin)).json;
+      return read(u);
+    };
+    await start();
+    expect((await call('GET', `${A}/${theirs!.id}`, undefined, admin)).json).toMatchObject({ origin: 'hand', title: updateDoc(mine).title });
+    expect((await sql`select state from updates.finds`)[0]).toMatchObject({ state: 'written' });
+  });
+});

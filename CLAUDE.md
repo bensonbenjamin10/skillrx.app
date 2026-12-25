@@ -63,7 +63,7 @@ http (controller) → service (use case) → repository INTERFACE → domain
                           adapter (Drizzle, vendor SDKs) implements it
 ```
 
-Contexts: `identity` · `curriculum` · `content` · `path` · `learning` · `engagement` · `live` · `billing` · `ai` ·
+Contexts: `identity` · `curriculum` · `content` · `path` · `learning` · `engagement` · `updates` · `live` · `billing` · `ai` ·
 `messaging` · `ops`. Each owns its tables, endpoints and invariants. Never reach into another context's tables.
 
 ---

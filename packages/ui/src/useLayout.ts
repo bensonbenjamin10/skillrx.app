@@ -3,6 +3,7 @@ import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
 import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
+import { updatesLayoutFor, type UpdatesLayout } from './updatesLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
@@ -128,4 +129,8 @@ export function usePanelPlace(): PanelPlace {
 export function useBesidePanel(): BesidePanel {
   const { width, height } = useWindowDimensions();
   return besidePanelFor(width, appLayoutFor(width, height, Platform.OS === 'web'));
+}
+/** The measures of daily updates in this window ({@link updatesLayoutFor}). */
+export function useUpdatesLayout(): UpdatesLayout {
+  return updatesLayoutFor(useWindowDimensions().width);
 }

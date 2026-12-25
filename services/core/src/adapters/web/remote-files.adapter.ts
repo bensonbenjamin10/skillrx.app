@@ -47,15 +47,16 @@ export const guardedLookup = (allow: (address: string) => boolean, resolve: type
 /**
  * Asks over https from a connection of its own, to a public address only (`allow`, default `isPublicAddress`). A url
  * whose host is a literal address is refused before any connection: a picture's source has a name. `request` is
- * node's https request; tests pass plain http to reach a local server.
+ * node's https request; tests pass plain http to reach a local server. `headers`: another reader than the picture
+ * import (the updates' originals, ADR-0038).
  */
-export function askPublic(opts: { allow?: (address: string) => boolean; request?: typeof httpsRequest } = {}): AskUrl {
+export function askPublic(opts: { allow?: (address: string) => boolean; request?: typeof httpsRequest; headers?: Record<string, string> } = {}): AskUrl {
   const lookup = guardedLookup(opts.allow ?? isPublicAddress);
   const request = opts.request ?? httpsRequest;
   return (url, deadline) =>
     new Promise<RemoteAnswer>((resolve, reject) => {
       if (isIP(url.hostname.replace(/^\[|\]$/g, ''))) return reject(new RemoteFileFailure('REMOTE_REFUSED', 'a source is given by its name, not a network address'));
-      const req = request(url, { method: 'GET', headers: HEADERS, lookup: lookup as never, agent: false, signal: deadline }, (res: IncomingMessage) => {
+      const req = request(url, { method: 'GET', headers: opts.headers ?? HEADERS, lookup: lookup as never, agent: false, signal: deadline }, (res: IncomingMessage) => {
         const one = (v: string | string[] | undefined): string | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
         resolve({ status: res.statusCode ?? 0, location: one(res.headers.location), length: Number(one(res.headers['content-length']) ?? 0), body: res, drop: () => res.destroy() });
       });

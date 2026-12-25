@@ -211,6 +211,13 @@ const Env = z.object({
   WAITLIST_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(100_000).default(1000)),
   /** The list's clock: each hour, deletes counts of days gone by and rows past their keeping time. On by default; tests turn it off. */
   WAITLIST_PURGE_ENABLED: flagOn,
+  /**
+   * The updates' content engine (updates, ADR-0038): on, this process reads the public sources once an India day for
+   * each specialty listed and writes drafts for a doctor to sign off. Off by default; it can never publish.
+   */
+  UPDATES_ENGINE_ENABLED: flag,
+  /** The specialties the engine writes for, comma-separated ids from the catalogue. */
+  UPDATES_SPECIALTIES: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['general-medicine'])),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

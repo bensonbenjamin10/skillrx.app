@@ -7,3 +7,4 @@ export * from './ops';
 export * from './messaging';
 export * from './billing';
 export * from './engagement';
+export * from './updates';
