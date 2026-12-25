@@ -3,17 +3,19 @@
 - **What:** notes for Bailey & Love 28e (`content/surgery`), Williams Obstetrics 26e (`content/obstetrics`) and Williams
   Gynecology 4e (`content/gynaecology`), written without the books at Benson's request (25 Dec 2026).
 - **Done:** wave 1, 24 notes (PR 266). Wave 2, 22 notes (PR 273). Wave 3, 25 notes and the books' contents files (PR 280). Waves 4
-  and 5, 67 notes (PR 283). Wave 6, 43 lighter notes. 181 in all, over 202 of the 206 chapters. Each built, then reviewed and
+  and 5, 67 notes (PR 283). Wave 6, 43 lighter notes. Then obstetrics 7 and 8, two notes. 183 in all, over 204 of the 206 chapters. Each built, then reviewed and
   source-checked by a different agent.
-- **No note of its own:** gynaecology 7 (ectopic) and 37 (molar disease), taught in the obstetrics notes; obstetrics 7 and 8
-  (embryo development, teratology): the planned note was stopped by an automatic safety filter and is not written.
+- **No note of its own:** gynaecology 7 (ectopic) and 37 (molar disease), taught in the obstetrics notes. Obstetrics 7 and 8 were written later the same
+  day, on Benson's request, as `embryo-development-milestones` and `teratol-drugs-in-pregnancy` (safe prescribing).
 - **Brief, plan and tools:** project shared files, `content/chapter-maps/surg-obgyn-run/` (`BRIEF.md`, `PLAN.md`, `epmc.py`).
   `PLAN.md` lists all waves by chapter.
 - **Pages:** every page is the placeholder 1. Chapter lists are from public listings, not the print.
-- **On staging (25 Dec 2026):** the three books are added, `pagesVerified: false`, Obstetrics before Gynecology, and the 113 pictures of
-  the first 138 notes are imported. Next: import the three contents files (needs Benson's yes), import the wave 6 pictures, load the
-  drafts with `load_topic_drafts`.
-- **Before publishing:** Benson reads the notes; items marked UNCHECKED in each `.media.md` are still open.
+- **On staging (25 Dec 2026, 21:17 IST):** the three books (`pagesVerified: false`, Obstetrics before Gynecology), all 139 pictures, the
+  three contents (68, 46 and 92 chapters) and all 181 notes as drafts (obstetrics 57, gynaecology 36, surgery 88). None is live; Benson
+  signs off. The contents went in by SQL on Benson's instruction ("Use sql if needed"), not through the connector card: one transaction,
+  checked against the reviewed files, one audit row per book with `via` and trace id `sql-contents-import-20261225`. Production was not touched.
+- **Before publishing:** Benson reads the notes; items marked UNCHECKED in each `.media.md` are still open. All are listed in
+  `2026-12-25-surgery-obgyn-unverified-facts.md`, doses and safety facts first.
 - **Medicine notes our reviewers think are out of date (not edited):** `cestode-cysticercosis-hydatid` (WHO 2025: albendazole alone for
   CE2/CE3b cysts of 5 cm or less), `amoeba-amoebiasis` (cites an ICMR title not on ICMR's list), `net-gep-neuroendocrine` (carcinoid
   crisis: vasopressor first, 2026 consensus), `platelet-itp` (ASH 2026), `aorta-aneurysm-dissection` (0.5 cm growth in 6 months),
