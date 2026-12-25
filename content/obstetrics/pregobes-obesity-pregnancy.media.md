@@ -24,6 +24,7 @@ Confirmed by the builder:
 Reviewer (25 Dec 2026):
 - Corrected: NICE NG133 gives aspirin from 12 weeks until birth, 75 to 150 mg daily (read on nice.org.uk); the question had said "By NICE, to 36 weeks".
 - Confirmed: pre-eclampsia RR 2.8 at BMI above 30 and stillbirth RR 2.19 in the highest BMI group (PMC7871058); neural tube defects within an odds range of 1.3 to 2.1 (PMC6276680), 1.5 to 3.5 (PMC12865088). Stillbirth wording by class softened.
+- Corrected (25 Dec 2026): folic acid at BMI 25 or more is 400 micrograms (NICE NG247, 2025, rec 1.1.6, read on nice.org.uk); RCOG's 5 mg is shown as the older advice.
 - Confirmed: calcium 1,200 to 1,500 mg including diet in divided doses, protein at least 60 g, iron 45 to 60 mg, folic acid (PMC6852078).
 - Confirmed: levonorgestrel limits of 70 kg and BMI 26, 3 mg only if ulipristal is not available (PMC13268839). Doubt about the double dose added, to agree with the contraception methods note.
 - Added: Wernicke dose 500 mg IV three times a day (PMC13489584; agrees with the hyperemesis note); twin weight gain (Institute of Medicine 2009, from memory).

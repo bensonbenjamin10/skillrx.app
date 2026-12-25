@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "daycase-surgery-principles",
+    "title": "Day surgery: selection, anaesthesia and safe discharge",
+    "book": "bailey-love-28e",
+    "chapter": 22,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Ambulatory surgery",
+      "Day care surgery",
+      "Outpatient surgery",
+      "Same-day discharge",
+      "PADSS",
+      "Aldrete score",
+      "Unplanned admission",
+      "23-hour stay"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists and British Association of Day Surgery: day-case surgery (2019)",
+      "Royal College of Anaesthetists: services for day surgery",
+      "ASA: preoperative fasting (2017; update 2023)",
+      "Fifth Consensus Guidelines: postoperative nausea and vomiting (2025)",
+      "IRDAI: standard definitions in health insurance"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-dcs-obese",
+    "q-dcs-void"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dcs-select",
+      "level": 1,
+      "text": "Choosing the patient and the operation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dcs-why",
+      "content": "A true day case is planned as one, operated on, and sleeps at home the same night. A 23-hour stay is not a day case, because it still needs a night bed. For most planned operations day surgery is now the default, and you need a reason to admit, not a reason to discharge. British guidance aims for about 75% of planned surgery. Patients gain less infection, fewer clots, less confusion in the old and an earlier return to work. The hospital gains beds, and planned lists are less often cancelled for emergencies."
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-criteria",
+      "caption": "Three questions decide it",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Suitable",
+        "Think again"
+      ],
+      "rows": [
+        {
+          "id": "r-op",
+          "cells": [
+            "Operation",
+            "Low risk of serious bleeding; pain that tablets can control; eating soon after",
+            "Expected transfusion, long ileus, an airway at risk, heavy nursing needs"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            "Patient",
+            "Fit, or with stable long-term disease that is well treated",
+            "Unstable disease: recent angina, poorly controlled heart failure or asthma, infection"
+          ]
+        },
+        {
+          "id": "r-soc",
+          "cells": [
+            "Home",
+            "A responsible adult to take the patient home and, in most units, stay 24 hours; a phone; a toilet; a way back to hospital",
+            "Lives alone with no help; hours from any hospital"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dcs-numbers",
+      "title": "Where people go wrong: turning patients away by number",
+      "content": "No age, ASA class or body mass index is a bar by itself. Ask how the patient functions and whether the disease is stable. An obese patient gains more than most from getting up early. A stable ASA III patient often does better at home than on a ward. What excludes is an unstable disease, an unsuitable operation, or an unsafe home."
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-special",
+      "caption": "Patients who need a plan, not a refusal",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-osa",
+          "cells": [
+            "Sleep apnoea",
+            "Screen with STOP-BANG. Day surgery is reasonable if treated and stable, with a block and little or no opioid. Bring the CPAP machine. If strong opioids will be needed, keep in overnight"
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            "First on the list, one missed meal at most, usual drugs back the same day. HbA1c far above target: improve it first"
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            "Anticoagulant or antiplatelet",
+            "Written stop and start dates. No bridging for most. Same rules as for inpatients"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Older or frail",
+            "Good candidates: home prevents delirium. Check who is there at night"
+          ]
+        },
+        {
+          "id": "r-baby",
+          "cells": [
+            "Baby",
+            "Born before 37 weeks: usually admit and monitor for apnoea until 60 weeks after the mother's last period. Well term babies: many specialist units accept from 44 weeks"
+          ]
+        },
+        {
+          "id": "r-mh",
+          "cells": [
+            "Malignant hyperthermia risk",
+            "Trigger-free anaesthetic, planned ahead; not a bar in itself"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dcs-obese",
+      "questionId": "q-dcs-obese"
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-ops",
+      "caption": "Common day operations and what brings the patient back",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-hernia",
+          "cells": [
+            "Groin and small ventral hernia",
+            "Urinary retention, scrotal swelling"
+          ]
+        },
+        {
+          "id": "r-chole",
+          "cells": [
+            "Laparoscopic cholecystectomy",
+            "Nausea, shoulder-tip pain, later a bile leak"
+          ]
+        },
+        {
+          "id": "r-anal",
+          "cells": [
+            "Piles, fissure, simple fistula",
+            "Pain, retention; bleeding at about 7 to 10 days after excision of piles"
+          ]
+        },
+        {
+          "id": "r-breast",
+          "cells": [
+            "Breast lump, wide excision, sentinel node",
+            "Haematoma"
+          ]
+        },
+        {
+          "id": "r-vein",
+          "cells": [
+            "Varicose vein ablation",
+            "Deep vein thrombosis, nerve pain"
+          ]
+        },
+        {
+          "id": "r-uro",
+          "cells": [
+            "Cystoscopy, ureteroscopy, hydrocele, circumcision",
+            "Retention, infection, clots"
+          ]
+        },
+        {
+          "id": "r-ortho",
+          "cells": [
+            "Knee arthroscopy, carpal tunnel, removal of metalwork",
+            "Swelling, tight dressing or cast"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Cataract, hysteroscopy, dental, grommets",
+            "Pain or visual loss; heavy bleeding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-dcs-algo",
+      "title": "Can this patient go home today?",
+      "nodes": [
+        {
+          "id": "n-op",
+          "text": "Is the operation low risk for bleeding, with pain that tablets can control?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Plan admission, with enhanced recovery."
+            },
+            {
+              "label": "Yes",
+              "to": "n-med"
+            }
+          ]
+        },
+        {
+          "id": "n-med",
+          "text": "Is long-term disease stable?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat it and book again. If surgery cannot wait, admit."
+            },
+            {
+              "label": "Yes",
+              "to": "n-home"
+            }
+          ]
+        },
+        {
+          "id": "n-home",
+          "text": "Is there an escort, an adult at home, a phone, and a safe way back?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Try to fix it: a relative, or a room near the hospital. If you cannot, admit."
+            },
+            {
+              "label": "Yes",
+              "to": "n-urgent"
+            }
+          ]
+        },
+        {
+          "id": "n-urgent",
+          "text": "Is it an urgent case, such as an abscess?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Book as a day case, early on the list."
+            },
+            {
+              "label": "Yes, safe to wait up to a day, and pain is controlled",
+              "outcome": "Send home with a fixed slot on the next list."
+            },
+            {
+              "label": "Yes, but septic, diabetic with spreading infection, or in severe pain",
+              "outcome": "Admit and operate now."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-dcs-theatre",
+      "level": 1,
+      "text": "Anaesthesia, pain and the list",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dcs-prep",
+      "content": "See the patient days before, not that morning. A trained nurse with a checklist can clear most people. Give written instructions on fasting (light meal until 6 hours, water until 2 hours), on drugs, and on who must come along. Consent before the day. Put children, patients with diabetes and larger operations first, so that they have hours to recover. The surgeon and anaesthetist should be experienced: day surgery forgives slow or rough work poorly."
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-tech",
+      "caption": "Choosing the anaesthetic",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "For",
+        "Keep in mind"
+      ],
+      "rows": [
+        {
+          "id": "r-la",
+          "cells": [
+            "Local infiltration, with or without light sedation",
+            "Lumps, open groin hernia, hand surgery",
+            "Straight home. Lignocaine: 3 mg/kg plain (up to 200 mg), 7 mg/kg with adrenaline (up to 500 mg)"
+          ]
+        },
+        {
+          "id": "r-block",
+          "cells": [
+            "Nerve or plexus block",
+            "Arm, foot, shoulder",
+            "May go home numb: sling, padding, written advice, and tablets started before it wears off"
+          ]
+        },
+        {
+          "id": "r-spinal",
+          "cells": [
+            "Spinal with a short-acting drug or a low dose",
+            "Perineum, leg, groin",
+            "Chloroprocaine or prilocaine wears off sooner than full-dose bupivacaine, which holds back walking and passing urine. Use a fine pencil-point needle"
+          ]
+        },
+        {
+          "id": "r-ga",
+          "cells": [
+            "General: propofol, short-acting drugs, supraglottic airway if suitable",
+            "Laparoscopy, most others",
+            "Avoid long-acting opioids. Prevent vomiting"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dcs-pain",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-local",
+          "text": "Local anaesthetic in every wound, before the patient wakes. Add up every dose given by the whole team."
+        },
+        {
+          "id": "i-base",
+          "text": "Paracetamol 1 g every 6 hours (15 mg/kg if under 50 kg; maximum 4 g a day) and ibuprofen 400 mg every 8 hours, by the clock for the first days, if there is no reason against them. Give the first dose before or during surgery."
+        },
+        {
+          "id": "i-rescue",
+          "text": "A few tablets of a weak opioid for rescue only, with advice on drowsiness and constipation."
+        },
+        {
+          "id": "i-ponv",
+          "text": "For vomiting: count the risks (female, non-smoker, past sickness, opioids). Dexamethasone 4 to 8 mg at induction and ondansetron 4 mg at the end; add propofol infusion with three or more risks."
+        },
+        {
+          "id": "i-gas",
+          "text": "Laparoscopy: low pressure, let all the gas out."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dcs-spinal",
+      "questionId": "q-dcs-spinal"
+    },
+    {
+      "type": "heading",
+      "id": "h-dcs-home",
+      "level": 1,
+      "text": "Discharge: when, and with what",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dcs-stages",
+      "content": "Recovery has three stages. First, waking: in the recovery room until awake, breathing well and stable, usually a modified Aldrete score of 9 or 10. Second, getting ready: in the day ward until able to walk, with pain and nausea controlled. Third, at home, over days. After local or a good regional block many patients can skip the first stage. A trained nurse can discharge by agreed criteria; nobody should wait for a doctor's round."
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-padss",
+      "caption": "Discharge score (modified PADSS): 9 or 10 with an escort means home",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "2 points",
+        "1 point",
+        "0 points"
+      ],
+      "rows": [
+        {
+          "id": "r-vital",
+          "cells": [
+            "Pulse and blood pressure",
+            "Within 20% of baseline",
+            "20 to 40% off",
+            "Over 40% off"
+          ]
+        },
+        {
+          "id": "r-walk",
+          "cells": [
+            "Walking",
+            "Steady, not dizzy",
+            "Needs help",
+            "Cannot"
+          ]
+        },
+        {
+          "id": "r-sick",
+          "cells": [
+            "Nausea and vomiting",
+            "Little, settles with tablets",
+            "Moderate, needs an injection",
+            "Continues despite treatment"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Mild, tablets are enough",
+            "Moderate",
+            "Severe"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Bleeding",
+            "No dressing change",
+            "Up to 2 changes",
+            "3 or more changes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dcs-void",
+      "title": "Where people go wrong: everyone must drink and pass urine first",
+      "content": "Making low-risk patients eat, drink and pass urine only delays them, and forced drinking causes vomiting. But some patients do need to pass urine first: after spinal anaesthesia with long-acting drugs, groin hernia, anal or urological surgery, and anyone with past retention or an enlarged prostate. If they cannot, scan the bladder. Do not send a patient home with a full, painless bladder after a spinal: it cannot be felt, and it may be damaged by stretching."
+    },
+    {
+      "type": "list",
+      "id": "b-dcs-advice",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-24",
+          "text": "After general anaesthesia or sedation, for 24 hours: no driving, no alcohol, no machines or cooking alone, no legal papers, no sole care of a child."
+        },
+        {
+          "id": "i-drive",
+          "text": "After that, drive only when an emergency stop is possible without pain."
+        },
+        {
+          "id": "i-tabs",
+          "text": "Pain tablets with written times, starting before the block wears off."
+        },
+        {
+          "id": "i-red",
+          "text": "A short list of danger signs, in the patient's language: heavy bleeding, pain that gets worse, fever, vomiting, no urine for 8 hours, calf swelling or breathlessness."
+        },
+        {
+          "id": "i-phone",
+          "text": "A phone number that is answered at night, and a call from the unit next day."
+        },
+        {
+          "id": "i-clot",
+          "text": "A clot risk score, as for any patient, and a plan if it is high."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dcs-void",
+      "questionId": "q-dcs-void"
+    },
+    {
+      "type": "heading",
+      "id": "h-dcs-wrong",
+      "level": 1,
+      "text": "When it does not go to plan",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-admit",
+      "caption": "Why day patients end up staying",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Examples",
+        "Prevention"
+      ],
+      "rows": [
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgical",
+            "Bleeding, conversion to open, larger operation than planned",
+            "Right case, experienced surgeon, dry field"
+          ]
+        },
+        {
+          "id": "r-anaes",
+          "cells": [
+            "Anaesthetic",
+            "Pain, vomiting, drowsiness, retention",
+            "Local in every wound, anti-sickness drugs, short-acting drugs"
+          ]
+        },
+        {
+          "id": "r-medic",
+          "cells": [
+            "Medical",
+            "Arrhythmia, high glucose, low oxygen",
+            "Assessment days before"
+          ]
+        },
+        {
+          "id": "r-social",
+          "cells": [
+            "Social",
+            "Late finish, no escort",
+            "Check the escort the day before; bigger cases in the morning"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dcs-late",
+      "caption": "The call from home",
+      "rowHeaders": true,
+      "columns": [
+        "Complaint",
+        "Think of",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-belly",
+          "cells": [
+            "Worse belly pain, bloating or fever after laparoscopy",
+            "Bile leak, bowel injury",
+            "Back today: examine, bloods, CT"
+          ]
+        },
+        {
+          "id": "r-bleed7",
+          "cells": [
+            "Fresh bleeding a week after piles surgery",
+            "Secondary haemorrhage",
+            "Come in; resuscitate; examine under anaesthesia if it continues"
+          ]
+        },
+        {
+          "id": "r-neck",
+          "cells": [
+            "Neck swelling or noisy breathing after neck surgery",
+            "Haematoma pressing on the airway",
+            "Emergency: open the wound at once, wherever the patient is"
+          ]
+        },
+        {
+          "id": "r-calf",
+          "cells": [
+            "Calf swelling, breathlessness",
+            "Deep vein thrombosis, embolism",
+            "Same-day scan"
+          ]
+        },
+        {
+          "id": "r-head",
+          "cells": [
+            "Headache worse on sitting, after a spinal",
+            "Dural puncture headache",
+            "Fluids and simple analgesia; blood patch if severe or lasting"
+          ]
+        },
+        {
+          "id": "r-limb",
+          "cells": [
+            "Pain out of proportion in a limb",
+            "Compartment syndrome, tight cast",
+            "Split all dressings; surgical review now"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dcs-list",
+      "questionId": "q-dcs-list"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dcs-laprule",
+      "content": "After laparoscopic surgery a patient should be better each day. One who is worse on day 2 or 3 has a leak or a bowel injury until examination and a scan say otherwise. Do not settle this over the phone with stronger tablets."
+    },
+    {
+      "type": "india",
+      "id": "b-dcs-india",
+      "content": "Insurers in India pay for \"day care treatment\": an operation under general or local anaesthesia, done in under 24 hours because of modern techniques, that would once have needed more than 24 hours in hospital. Outpatient care does not count. So record the times of admission and discharge and the anaesthetic. The larger problem is distance. Many patients travel for hours, by bus, with one relative. A night in a guest house near the hospital turns an unsafe discharge into a safe one. Give advice in the family's language, show the relative as well, and call the next day.",
+      "sources": [
+        "IRDAI: standard definitions of terms in health insurance"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dcs-audit",
+      "content": "Measure your unit. Track cancellations on the day, unplanned overnight stays, return to theatre, readmission within 30 days, and pain and vomiting at 24 hours by phone. Compare like with like: the stay rate after cholecystectomy will be higher than after a cataract. A rate of zero may only mean that you refuse patients who would have done well."
+    },
+    {
+      "type": "question",
+      "id": "b-q-dcs-leak",
+      "questionId": "q-dcs-leak"
+    },
+    {
+      "type": "summary",
+      "id": "b-dcs-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Day surgery is the default for most planned operations. Look for a reason to admit."
+        },
+        {
+          "id": "p2",
+          "text": "Suitable operation, stable patient, safe home. No cut-off for age, ASA class or BMI."
+        },
+        {
+          "id": "p3",
+          "text": "Babies born before 37 weeks: usually admit until 60 weeks after the last menstrual period."
+        },
+        {
+          "id": "p4",
+          "text": "Short-acting drugs, local in every wound, prevention of vomiting."
+        },
+        {
+          "id": "p5",
+          "text": "Home when PADSS is 9 or more with an escort. Passing urine is a rule only for those at risk."
+        },
+        {
+          "id": "p6",
+          "text": "No driving for 24 hours after general anaesthesia, then only when an emergency stop is safe."
+        },
+        {
+          "id": "p7",
+          "text": "Worse on day 2 or 3 after laparoscopy: bring the patient back and scan."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dcs-obese",
+      "stem": "A 48-year-old teacher with a BMI of 41 needs a laparoscopic cholecystectomy for biliary colic. Her blood pressure is controlled, her STOP-BANG score is 2 and she walks 3 km a day. Her husband can stay with her. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admit for two nights because her BMI is over 40"
+        },
+        {
+          "key": "B",
+          "text": "Refuse surgery until her BMI is under 35"
+        },
+        {
+          "key": "C",
+          "text": "Book her as a day case, early on the list, with the anaesthetist told in advance"
+        },
+        {
+          "key": "D",
+          "text": "Open cholecystectomy under spinal anaesthesia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many units once used a BMI limit.",
+          "B": "Losing weight would lower the risk.",
+          "D": "It avoids a general anaesthetic."
+        },
+        "whyRight": "She is stable and active, the operation suits, and the home is safe. Early walking protects her from clots and chest problems. Tell the team so that the right table, staff and time are ready.",
+        "memoryCues": [
+          "Judge function, not figures.",
+          "Operation, patient, home."
+        ],
+        "allOptions": {
+          "A": "Weight alone is not a reason to admit.",
+          "B": "Her stones may cause pancreatitis or cholecystitis while she waits.",
+          "C": "Correct.",
+          "D": "An open wound means more pain and infection in an obese patient."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and British Association of Day Surgery: day-case surgery (2019)"
+          },
+          {
+            "source": "Bailey & Love 28e, Day case surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "selection"
+      ],
+      "teaches": [
+        "b-dcs-criteria",
+        "b-dcs-numbers"
+      ]
+    },
+    {
+      "id": "q-dcs-spinal",
+      "stem": "A 35-year-old man is having a short anal operation as an afternoon day case under spinal anaesthesia. Which choice best helps him go home that evening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chloroprocaine through a fine pencil-point needle, with local anaesthetic in the wound"
+        },
+        {
+          "key": "B",
+          "text": "Bupivacaine 15 mg, to be sure it lasts"
+        },
+        {
+          "key": "C",
+          "text": "Any drug, with 2 litres of IV fluid to protect his blood pressure"
+        },
+        {
+          "key": "D",
+          "text": "Morphine added to the spinal for long pain relief"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A dense, long block feels safe.",
+          "C": "Spinals lower the pressure.",
+          "D": "It gives a full day of relief."
+        },
+        "whyRight": "The block should end soon after the operation does. Chloroprocaine wears off early, so he walks and passes urine sooner. The local anaesthetic takes over in the wound.",
+        "memoryCues": [
+          "Match the block to the operation.",
+          "Short drug, thin needle, little fluid."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "He would be numb for hours, with a high chance of retention.",
+          "C": "A fast-filling numb bladder is how retention starts.",
+          "D": "It causes itching, retention and late slow breathing, which cannot be watched at home."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and British Association of Day Surgery: day-case surgery (2019)"
+          },
+          {
+            "source": "Bailey & Love 28e, Day case surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "spinal anaesthesia"
+      ],
+      "teaches": [
+        "b-dcs-tech"
+      ]
+    },
+    {
+      "id": "q-dcs-void",
+      "stem": "Two men are ready for discharge at 5 pm. Mr A, 30, had a skin lump removed under general anaesthesia. Mr B, 68, had an open hernia repair under spinal with bupivacaine, and has a slow stream. Neither has passed urine. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both stay until they pass urine"
+        },
+        {
+          "key": "B",
+          "text": "Both go home with a phone number"
+        },
+        {
+          "key": "C",
+          "text": "Catheterise both before they leave"
+        },
+        {
+          "key": "D",
+          "text": "Mr A goes home; Mr B stays for a bladder scan"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A single rule for all is simple and safe.",
+          "B": "They look well and want to leave.",
+          "C": "It settles the question."
+        },
+        "whyRight": "Mr A has no risk factor. Mr B has four: age, prostate symptoms, hernia repair and a long-acting spinal. A scan shows whether he needs a catheter.",
+        "memoryCues": [
+          "Passing urine is a rule for those at risk, not for all.",
+          "After a spinal, a full bladder is silent."
+        ],
+        "allOptions": {
+          "A": "It holds back a low-risk man for no gain.",
+          "B": "Mr B may have a full bladder that he cannot feel.",
+          "C": "It brings infection and injury that neither may need.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and British Association of Day Surgery: day-case surgery (2019)"
+          },
+          {
+            "source": "Bailey & Love 28e, Day case surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "urinary retention"
+      ],
+      "teaches": [
+        "b-dcs-void"
+      ]
+    },
+    {
+      "id": "q-dcs-list",
+      "stem": "Your unit keeps many day patients overnight. Most had laparoscopic operations that started after 3 pm. They stay for nausea and drowsiness, or because no escort came. Which change is likely to help most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop doing laparoscopic operations as day cases"
+        },
+        {
+          "key": "B",
+          "text": "Move them to the morning, prevent vomiting in all at risk, and confirm the escort the day before"
+        },
+        {
+          "key": "C",
+          "text": "Give all patients a longer-acting opioid"
+        },
+        {
+          "key": "D",
+          "text": "Set a rule that only ASA I patients are accepted"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It would remove the group with the problem.",
+          "C": "Pain is a common reason to stay.",
+          "D": "Fitter patients sound safer."
+        },
+        "whyRight": "The causes are anaesthetic and social, and all three can be prevented. Morning surgery gives hours for recovery. Then measure again to see whether the change worked.",
+        "memoryCues": [
+          "Most unplanned stays are planned by a late list.",
+          "Big cases first, escort checked."
+        ],
+        "allOptions": {
+          "A": "It turns most suitable patients into inpatients.",
+          "B": "Correct.",
+          "C": "Opioids would add to nausea and drowsiness.",
+          "D": "The causes here are timing, drugs and planning, not disease."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and British Association of Day Surgery: day-case surgery (2019)"
+          },
+          {
+            "source": "Bailey & Love 28e, Day case surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "unplanned admission"
+      ],
+      "teaches": [
+        "b-dcs-admit",
+        "b-dcs-prep"
+      ]
+    },
+    {
+      "id": "q-dcs-leak",
+      "stem": "A 40-year-old woman went home on the day of her laparoscopic cholecystectomy. On day 3 she phones: her belly pain is worse, she feels bloated and has vomited twice. Temperature is 37.9 °C. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Advise stronger pain tablets and call again tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "Tell her it is trapped gas and will settle"
+        },
+        {
+          "key": "C",
+          "text": "See her today, with liver tests and a CT"
+        },
+        {
+          "key": "D",
+          "text": "Prescribe an oral antibiotic for a wound infection"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Some pain is expected after surgery.",
+          "B": "Gas causes shoulder and belly pain.",
+          "D": "A mild fever suggests infection."
+        },
+        "whyRight": "Rising pain, bloating and fever on day 3 mean a bile leak or bowel injury until shown otherwise. CT shows a collection. An early drain and ERCP can prevent bile peritonitis.",
+        "memoryCues": [
+          "Better each day, or back to us.",
+          "Bile leaks often whisper: bloated, slow, a little fever."
+        ],
+        "allOptions": {
+          "A": "Pain should be fading by day 3, not rising.",
+          "B": "Gas pain fades within a day or two and does not cause fever.",
+          "C": "Correct.",
+          "D": "The wound does not explain bloating and vomiting; this delays the diagnosis."
+        },
+        "references": [
+          {
+            "source": "WSES: bile duct injury during cholecystectomy (2020)"
+          },
+          {
+            "source": "Bailey & Love 28e, Day case surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bile leak"
+      ],
+      "teaches": [
+        "b-dcs-late",
+        "b-dcs-laprule"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dcs-def",
+      "front": "Does a 23-hour stay count as day surgery?",
+      "back": "No. A true day case sleeps at home the same night.",
+      "sourceBlockId": "b-dcs-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-three",
+      "front": "Three questions that decide day surgery",
+      "back": "Is the operation suitable? Is the patient stable? Is the home safe?",
+      "sourceBlockId": "b-dcs-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-bmi",
+      "front": "BMI limit for day surgery",
+      "back": "None. Judge function and stability.",
+      "sourceBlockId": "b-dcs-numbers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-baby",
+      "front": "Baby born before 37 weeks: when is day surgery usually safe?",
+      "back": "From 60 weeks after the mother's last period. Before that, admit and monitor for apnoea.",
+      "sourceBlockId": "b-dcs-special",
+      "kind": "manual",
+      "sourcePart": "r-baby"
+    },
+    {
+      "id": "c-dcs-spin",
+      "front": "Spinal drug that suits a day case",
+      "back": "A short-acting one: chloroprocaine or prilocaine.",
+      "sourceBlockId": "b-dcs-tech",
+      "kind": "manual",
+      "sourcePart": "r-spinal"
+    },
+    {
+      "id": "c-dcs-fast",
+      "front": "Fasting before day surgery",
+      "back": "Light meal until 6 hours, water until 2 hours.",
+      "sourceBlockId": "b-dcs-prep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-pain",
+      "front": "Base of pain relief at home",
+      "back": "Paracetamol 1 g every 6 hours and ibuprofen 400 mg every 8 hours, by the clock.",
+      "sourceBlockId": "b-dcs-pain",
+      "kind": "manual",
+      "sourcePart": "i-base"
+    },
+    {
+      "id": "c-dcs-pads",
+      "front": "PADSS: five items and the score to go home",
+      "back": "Vital signs, walking, nausea, pain, bleeding. 9 or more, with an escort.",
+      "sourceBlockId": "b-dcs-padss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-pee",
+      "front": "Who must pass urine before going home?",
+      "back": "After a long-acting spinal; hernia, anal or urological surgery; past retention or a large prostate.",
+      "sourceBlockId": "b-dcs-void",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-drv",
+      "front": "Driving after a general anaesthetic",
+      "back": "Not for 24 hours, then only when an emergency stop is possible without pain.",
+      "sourceBlockId": "b-dcs-advice",
+      "kind": "manual",
+      "sourcePart": "i-24"
+    },
+    {
+      "id": "c-dcs-four",
+      "front": "Four groups of causes of an unplanned stay",
+      "back": "Surgical, anaesthetic, medical, social.",
+      "sourceBlockId": "b-dcs-admit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dcs-pile",
+      "front": "Fresh bleeding about a week after piles surgery",
+      "back": "Secondary haemorrhage: bring the patient in.",
+      "sourceBlockId": "b-dcs-late",
+      "kind": "manual",
+      "sourcePart": "r-bleed7"
+    },
+    {
+      "id": "c-dcs-worse",
+      "front": "Worse on day 2 or 3 after laparoscopy",
+      "back": "Bile leak or bowel injury until a scan says otherwise.",
+      "sourceBlockId": "b-dcs-laprule",
+      "kind": "manual"
+    }
+  ]
+}

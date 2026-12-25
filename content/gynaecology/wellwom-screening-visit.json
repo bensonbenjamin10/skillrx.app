@@ -1,0 +1,1609 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "wellwom-screening-visit",
+    "title": "The well-woman visit: what to ask, examine, screen and vaccinate",
+    "book": "williams-gynecology-4e",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Annual gynaecology check",
+      "Well-woman examination",
+      "Pelvic examination",
+      "Chaperone",
+      "Cancer screening in women",
+      "Osteoporosis screening",
+      "DXA",
+      "Adult vaccines",
+      "Periodic health examination"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "MoHFW: operational guidelines for screening of common NCDs",
+      "WHO guideline: cervical pre-cancer screening (2021)",
+      "USPSTF: breast (2024), colorectal (2021), osteoporosis (2025)",
+      "ACOG Committee Opinion 754: utility of the pelvic examination",
+      "ACOG: sexual misconduct and chaperones (Committee Opinion 796)",
+      "Indian Menopause Society guidelines (2026)",
+      "Indian Consensus Guidelines on Adult Immunization (2026)",
+      "ADA Standards of Care in Diabetes"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:20:00+05:30"
+  },
+  "warmup": [
+    "q-wellwom-pill",
+    "q-wellwom-dxa"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-wellwom-visit",
+      "level": 1,
+      "text": "The visit: what to ask, and when to examine",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-wellwom-idea",
+      "content": [
+        {
+          "text": "A well-woman visit is for a woman with "
+        },
+        {
+          "text": "no complaint",
+          "bold": true
+        },
+        {
+          "text": ". Its work is to find silent disease early, prevent the next one, and give her a place to say what she has told no one. Most of it is talk, a blood pressure cuff and a few tests chosen by age. A long \"health package\" is not better care: every test without a reason brings false alarms. If she has a symptom, this is no longer screening. "
+        },
+        {
+          "text": "Investigate the symptom.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-age",
+      "caption": "What each age needs",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Ask",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-teen",
+          "cells": [
+            "13 to 19",
+            [
+              {
+                "text": "Periods, HPV vaccine, mood, tobacco, safety, contraception. "
+              },
+              {
+                "text": "See her alone for part of the visit",
+                "bold": true
+              }
+            ],
+            "Blood pressure, BMI, haemoglobin. No routine pelvic examination"
+          ]
+        },
+        {
+          "id": "r-twenties",
+          "cells": [
+            "20 to 29",
+            "Pregnancy plans or contraception, partners and infection risk, mood, violence",
+            "Blood pressure, BMI, waist, haemoglobin. Chlamydia, gonorrhoea, syphilis and HIV tests by risk"
+          ]
+        },
+        {
+          "id": "r-thirties",
+          "cells": [
+            "30 to 39",
+            "As above, plus family history of cancer, diabetes and heart disease",
+            [
+              {
+                "text": "Start cervical screening",
+                "bold": true
+              },
+              {
+                "text": " and glucose testing. Clinical breast examination in the Indian programme"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-forties",
+          "cells": [
+            "40 to 64",
+            "Bleeding pattern, menopause symptoms, leaking, pain with sex, sleep",
+            "Cervical and breast screening, glucose, lipids, colorectal test from 45, bone risk"
+          ]
+        },
+        {
+          "id": "r-older",
+          "cells": [
+            "65 and over",
+            "Falls, memory, bleeding, continence, who is at home",
+            [
+              {
+                "text": "DXA",
+                "bold": true
+              },
+              {
+                "text": ", blood pressure, vaccines. Stop cervical screening only if past tests were enough and normal"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-wellwom-hx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-plan",
+          "text": [
+            {
+              "text": "\"Would you like to become pregnant in the next year?\"",
+              "bold": true
+            },
+            {
+              "text": " Yes: folic acid 400 micrograms a day, review drugs, rubella and glucose. No: offer contraception"
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "Past pregnancies predict the heart.",
+              "bold": true
+            },
+            {
+              "text": " Pre-eclampsia, gestational diabetes and preterm birth all raise later cardiovascular risk. So do PCOS and menopause before 45"
+            }
+          ]
+        },
+        {
+          "id": "i-fam",
+          "text": [
+            {
+              "text": "Family, both sides:",
+              "bold": true
+            },
+            {
+              "text": " breast, ovarian, bowel, endometrial and pancreatic cancer, with the age at each"
+            }
+          ]
+        },
+        {
+          "id": "i-mood",
+          "text": [
+            {
+              "text": "Mood:",
+              "bold": true
+            },
+            {
+              "text": " the two PHQ-2 questions. A score of 3 or more needs the full PHQ-9"
+            }
+          ]
+        },
+        {
+          "id": "i-home",
+          "text": [
+            {
+              "text": "Safety, asked alone:",
+              "bold": true
+            },
+            {
+              "text": " \"Has anyone at home hurt you, or made you afraid?\""
+            }
+          ]
+        },
+        {
+          "id": "i-habit",
+          "text": [
+            {
+              "text": "Tobacco in any form",
+              "bold": true
+            },
+            {
+              "text": ", including khaini, gutkha and mishri; alcohol; exercise; sleep"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-wellwom-exam-algo",
+      "title": "She has come for a check. Does she need a pelvic examination?",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Does she have a symptom (bleeding, discharge, pain, a lump, leaking)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Examine her today, with consent and a chaperone."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Is there a task that needs it: a clinician-taken cervical sample, VIA, or an IUD insertion?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Do the speculum examination, with a bimanual before an IUD."
+            },
+            {
+              "label": "No",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Does she want the pill, an injection, or a test for infection only?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "No pelvic examination. Blood pressure before the pill; a self-taken vaginal swab or urine for NAAT."
+            },
+            {
+              "label": "No",
+              "outcome": "Explain that the benefit of a routine examination is unproved. Decide together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-wellwom-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-s1",
+          "text": [
+            {
+              "text": "Ask first.",
+              "bold": true
+            },
+            {
+              "text": " Say what you will do and why, and that \"stop\" means stop. Consent is spoken, specific and hers. Record it"
+            }
+          ]
+        },
+        {
+          "id": "i-s2",
+          "text": [
+            {
+              "text": "Offer a chaperone",
+              "bold": true
+            },
+            {
+              "text": " for every breast, genital or rectal examination, whatever your own sex. A male doctor should not proceed without a female attendant. Write the name, or that she declined"
+            }
+          ]
+        },
+        {
+          "id": "i-s3",
+          "text": [
+            {
+              "text": "Privacy:",
+              "bold": true
+            },
+            {
+              "text": " she undresses alone, with a sheet. Bladder empty. No relative in the room unless she asks"
+            }
+          ]
+        },
+        {
+          "id": "i-s4",
+          "text": [
+            {
+              "text": "Look:",
+              "bold": true
+            },
+            {
+              "text": " vulva, urethra, perineum. Then a warm, wet speculum of the smallest size that works, put in downwards and backwards"
+            }
+          ]
+        },
+        {
+          "id": "i-s5",
+          "text": [
+            {
+              "text": "See the cervix, take samples,",
+              "bold": true
+            },
+            {
+              "text": " then look at the vaginal walls as you withdraw"
+            }
+          ]
+        },
+        {
+          "id": "i-s6",
+          "text": [
+            {
+              "text": "Two hands:",
+              "bold": true
+            },
+            {
+              "text": " uterus for size, position, movement and tenderness, then each side. Rectal examination only for a reason"
+            }
+          ]
+        },
+        {
+          "id": "i-s7",
+          "text": [
+            {
+              "text": "Tell her what you found",
+              "bold": true
+            },
+            {
+              "text": " after she is dressed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-wellwom-pill",
+      "questionId": "q-wellwom-pill"
+    },
+    {
+      "type": "trap",
+      "id": "b-wellwom-trap-exam",
+      "title": "Where people go wrong: the examination as a ticket to care",
+      "content": [
+        {
+          "text": "Refusing the pill until she has a pelvic examination, or doing one on a sleeping patient without her written agreement, is wrong. A bimanual examination in a woman without symptoms "
+        },
+        {
+          "text": "does not find ovarian cancer early",
+          "bold": true
+        },
+        {
+          "text": "; it leads to scans and operations for harmless cysts. The American College of Physicians advises against it. The US task force finds the evidence insufficient, and ACOG leaves it to a shared decision."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-wellwom-cancer",
+      "level": 1,
+      "text": "Screening for cancer: few tests, done well",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-cancer",
+      "caption": "Average risk, no symptoms",
+      "rowHeaders": true,
+      "columns": [
+        "Cancer",
+        "India (national programme)",
+        "International"
+      ],
+      "rows": [
+        {
+          "id": "r-cx",
+          "cells": [
+            [
+              {
+                "text": "Cervix",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "VIA every 5 years, 30 to 65",
+                "bold": true
+              }
+            ],
+            "WHO: HPV DNA test every 5 to 10 years from 30, or from 25 every 3 to 5 with HIV"
+          ]
+        },
+        {
+          "id": "r-br",
+          "cells": [
+            [
+              {
+                "text": "Breast",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Clinical breast examination every 5 years, 30 to 65",
+                "bold": true
+              }
+            ],
+            "US task force (2024): mammogram every 2 years, 40 to 74. NHS: every 3 years, 50 up to 71"
+          ]
+        },
+        {
+          "id": "r-oral",
+          "cells": [
+            [
+              {
+                "text": "Mouth",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Look and feel every 5 years from 30",
+                "bold": true
+              },
+              {
+                "text": ", above all in tobacco users"
+              }
+            ],
+            "Not a routine programme"
+          ]
+        },
+        {
+          "id": "r-crc",
+          "cells": [
+            [
+              {
+                "text": "Colon and rectum",
+                "bold": true
+              }
+            ],
+            "No national programme",
+            "US task force (2021): 45 to 75. Yearly FIT, or colonoscopy every 10 years"
+          ]
+        },
+        {
+          "id": "r-em",
+          "cells": [
+            [
+              {
+                "text": "Endometrium",
+                "bold": true
+              }
+            ],
+            "None",
+            [
+              {
+                "text": "None. "
+              },
+              {
+                "text": "Tell every woman at menopause: any bleeding means come back",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ov",
+          "cells": [
+            [
+              {
+                "text": "Ovary",
+                "bold": true
+              }
+            ],
+            "None",
+            [
+              {
+                "text": "None works.",
+                "bold": true
+              },
+              {
+                "text": " Ask about family history instead"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-wellwom-why",
+      "content": [
+        {
+          "text": "A test is worth offering when early treatment changes the outcome. Cervical screening passes that test best, because it finds a stage before cancer. "
+        },
+        {
+          "text": "Ovarian screening fails it:",
+          "bold": true
+        },
+        {
+          "text": " in over 200,000 women in the UK trial (UKCTOCS), yearly CA-125 or ultrasound did not lower deaths. A vaccinated woman is still screened. After a hysterectomy that removed the cervix for a benign reason, cervical screening stops. The methods are in \"Cervical precancer: HPV, screening, colposcopy and treatment of CIN\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-high",
+      "caption": "Who leaves the average-risk path",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-brca",
+          "cells": [
+            "Ovarian, tubal or peritoneal cancer in a close relative; breast cancer at 50 or under, or in a man; several cases on one side",
+            [
+              {
+                "text": "Genetic counselling and testing",
+                "bold": true
+              },
+              {
+                "text": ", starting with the affected relative when possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lynch",
+          "cells": [
+            "Bowel or endometrial cancer under 50, or several relatives",
+            "Test for Lynch syndrome"
+          ]
+        },
+        {
+          "id": "r-chest",
+          "cells": [
+            "Chest radiotherapy between 10 and 30 years of age",
+            "Yearly breast MRI, starting early, with mammograms"
+          ]
+        },
+        {
+          "id": "r-bowel",
+          "cells": [
+            "Parent, brother, sister or child with bowel cancer",
+            "Colonoscopy at 40, or 10 years before the youngest case"
+          ]
+        },
+        {
+          "id": "r-cin",
+          "cells": [
+            "Past CIN 2 or worse",
+            "Cervical tests for at least 25 years after treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-wellwom-self",
+      "content": [
+        {
+          "text": "Teach breast awareness, not a monthly drill.",
+          "bold": true
+        },
+        {
+          "text": " Taught self-examination did not lower deaths in large trials and led to more biopsies. She should know how her breasts normally look and feel, and come "
+        },
+        {
+          "text": "at once",
+          "bold": true
+        },
+        {
+          "text": " with a change, not at the next check."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-wellwom-ca125",
+      "questionId": "q-wellwom-ca125"
+    },
+    {
+      "type": "heading",
+      "id": "h-wellwom-metab",
+      "level": 1,
+      "text": "Pressure, sugar, bone and the thyroid",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-metab",
+      "caption": "Metabolic tests",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Who",
+        "Act when"
+      ],
+      "rows": [
+        {
+          "id": "r-bp",
+          "cells": [
+            "Blood pressure",
+            "Every adult, at least yearly",
+            "140/90 mmHg or more on repeated visits"
+          ]
+        },
+        {
+          "id": "r-bmi",
+          "cells": [
+            "BMI and waist",
+            "Everyone",
+            [
+              {
+                "text": "Indian limits: overweight "
+              },
+              {
+                "text": "from 23",
+                "bold": true
+              },
+              {
+                "text": ", obesity "
+              },
+              {
+                "text": "from 25",
+                "bold": true
+              },
+              {
+                "text": ", waist "
+              },
+              {
+                "text": "from 80 cm",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Fasting glucose, HbA1c or a 75 g glucose tolerance test",
+            "From 30 in the Indian programme; earlier with overweight, PCOS or family history",
+            [
+              {
+                "text": "Diabetes: fasting "
+              },
+              {
+                "text": "126 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (7.0 mmol/L), 2-hour "
+              },
+              {
+                "text": "200 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (11.1 mmol/L) or HbA1c "
+              },
+              {
+                "text": "6.5%",
+                "bold": true
+              },
+              {
+                "text": " or more. Repeat if she has no symptoms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gdm",
+          "cells": [
+            "Glucose after gestational diabetes",
+            [
+              {
+                "text": "75 g test at 4 to 12 weeks after birth, then every 1 to 3 years for life",
+                "bold": true
+              }
+            ],
+            "As above"
+          ]
+        },
+        {
+          "id": "r-lip",
+          "cells": [
+            "Lipids",
+            "By 40 at the latest; earlier with diabetes, PCOS, hypertension or family history",
+            "Treat the total risk, not one number"
+          ]
+        },
+        {
+          "id": "r-hb",
+          "cells": [
+            "Haemoglobin",
+            "Adolescents, heavy periods, before pregnancy",
+            [
+              {
+                "text": "Below "
+              },
+              {
+                "text": "12 g/dL",
+                "bold": true
+              },
+              {
+                "text": " outside pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tsh",
+          "cells": [
+            "TSH",
+            [
+              {
+                "text": "Not routine.",
+                "bold": true
+              },
+              {
+                "text": " Symptoms, goitre, infertility, irregular cycles, autoimmune disease"
+              }
+            ],
+            "By the result"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-dxa",
+      "caption": "Bone density: T-score after the menopause",
+      "rowHeaders": true,
+      "columns": [
+        "T-score",
+        "Name"
+      ],
+      "rows": [
+        {
+          "id": "r-n",
+          "cells": [
+            "-1.0 or higher",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-pen",
+          "cells": [
+            "Between -1.0 and -2.5",
+            "Osteopenia: use FRAX to decide"
+          ]
+        },
+        {
+          "id": "r-osteo",
+          "cells": [
+            [
+              {
+                "text": "-2.5 or lower",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Osteoporosis.",
+                "bold": true
+              },
+              {
+                "text": " A hip or spine fracture after a minor fall makes the diagnosis at any score"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-wellwom-bone",
+      "content": [
+        {
+          "text": "DXA for every woman at 65",
+          "bold": true
+        },
+        {
+          "text": ", and earlier after the menopause when a risk factor is present: early menopause, low weight, a past fragility fracture, a parent's hip fracture, steroids, smoking (US task force, 2025). The Indian Menopause Society scans earlier: every woman more than 5 years after menopause. Before the menopause use the "
+        },
+        {
+          "text": "Z-score",
+          "bold": true
+        },
+        {
+          "text": " and do not scan without a reason. For all: calcium 1,000 to 1,200 mg a day, mostly from food, vitamin D if low, and weight-bearing exercise. Drug treatment is in \"Menopause: symptoms, hormone therapy, non-hormonal drugs and midlife health\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-wellwom-gdm",
+      "questionId": "q-wellwom-gdm"
+    },
+    {
+      "type": "question",
+      "id": "b-q-wellwom-dxa",
+      "questionId": "q-wellwom-dxa"
+    },
+    {
+      "type": "heading",
+      "id": "h-wellwom-vax",
+      "level": 1,
+      "text": "Vaccines and the Indian clinic",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-wellwom-vax",
+      "caption": "Vaccines to check at a visit (not pregnant)",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "Who",
+        "Schedule"
+      ],
+      "rows": [
+        {
+          "id": "r-hpv",
+          "cells": [
+            "HPV",
+            "Best at 9 to 14; catch up to 26, and to 45 by choice",
+            "By age: see the cervical precancer note"
+          ]
+        },
+        {
+          "id": "r-mmr",
+          "cells": [
+            [
+              {
+                "text": "Measles, mumps, rubella",
+                "bold": true
+              },
+              {
+                "text": " (live)"
+              }
+            ],
+            "No proof of rubella immunity, above all before pregnancy",
+            [
+              {
+                "text": "1 or 2 doses, 4 weeks apart. "
+              },
+              {
+                "text": "Avoid pregnancy for 4 weeks",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-var",
+          "cells": [
+            "Varicella (live)",
+            "No past chickenpox or vaccine",
+            "2 doses, 4 to 8 weeks apart. Avoid pregnancy for 4 weeks"
+          ]
+        },
+        {
+          "id": "r-hepb",
+          "cells": [
+            "Hepatitis B",
+            "Every adult not yet vaccinated",
+            "0, 1 and 6 months"
+          ]
+        },
+        {
+          "id": "r-td",
+          "cells": [
+            "Td or Tdap",
+            "Everyone",
+            [
+              {
+                "text": "A booster every 10 years. Tdap at 27 to 36 weeks of "
+              },
+              {
+                "text": "each",
+                "bold": true
+              },
+              {
+                "text": " pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-flu",
+          "cells": [
+            "Influenza (inactivated)",
+            [
+              {
+                "text": "Yearly from 50, with chronic disease, and in "
+              },
+              {
+                "text": "any trimester",
+                "bold": true
+              },
+              {
+                "text": " of pregnancy"
+              }
+            ],
+            "1 dose before the season"
+          ]
+        },
+        {
+          "id": "r-pcv",
+          "cells": [
+            "Pneumococcal",
+            "From 50 (US advice) or with chronic disease",
+            "PCV20, one dose, is the simplest"
+          ]
+        },
+        {
+          "id": "r-zos",
+          "cells": [
+            "Zoster (recombinant)",
+            "From 50; from 18 if immunocompromised",
+            "2 doses, 2 to 6 months apart"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-wellwom-live",
+      "content": [
+        {
+          "text": "Live vaccines are not given in pregnancy; all inactivated ones that she needs can be.",
+          "bold": true
+        },
+        {
+          "text": " If MMR was given before she knew she was pregnant, reassure her: no fetal harm has been shown, and it is not a reason to end the pregnancy. Breastfeeding is no bar to either."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-wellwom-india",
+      "content": [
+        {
+          "text": "Under the national programme for non-communicable diseases, everyone "
+        },
+        {
+          "text": "from 30",
+          "bold": true
+        },
+        {
+          "text": " is listed by the ASHA with a risk form (CBAC) and checked at an Ayushman Arogya Mandir for hypertension, diabetes, and mouth, breast and cervical cancer. A positive test goes to the community health centre or district hospital. The gap is large: in NFHS-5 about 2 in 100 women had ever had a cervical test. In NFHS-6 (2023-24) "
+        },
+        {
+          "text": "about 31 in 100 women of 15 to 49 were overweight or obese",
+          "bold": true
+        },
+        {
+          "text": ", up from 24. So the visit you already have, for a tablet, a child or an IUD, is the screening visit. Anaemia testing and iron come under Anaemia Mukt Bharat. HPV vaccine is free for girls of 14."
+        }
+      ],
+      "sources": [
+        "MoHFW: operational guidelines for screening and control of common NCDs",
+        "NFHS-5 (2019-21) and NFHS-6 (2023-24)",
+        "Indian Consensus Guidelines on Adult Immunization, 2026 update"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-wellwom-mmr",
+      "questionId": "q-wellwom-mmr"
+    },
+    {
+      "type": "summary",
+      "id": "b-wellwom-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "No symptoms, no routine pelvic examination. The pill needs a blood pressure; an IUD needs an examination."
+        },
+        {
+          "id": "p2",
+          "text": "Consent, privacy and a chaperone for every breast, genital or rectal examination."
+        },
+        {
+          "id": "p3",
+          "text": "India: VIA, breast and mouth examination every 5 years from 30."
+        },
+        {
+          "id": "p4",
+          "text": "No screening for ovarian or endometrial cancer at average risk. Family history and bleeding matter instead."
+        },
+        {
+          "id": "p5",
+          "text": "After gestational diabetes: glucose at 4 to 12 weeks, then every 1 to 3 years for life."
+        },
+        {
+          "id": "p6",
+          "text": "DXA at 65, or earlier after the menopause with a risk factor. T-score -2.5 or lower is osteoporosis."
+        },
+        {
+          "id": "p7",
+          "text": "Live vaccines before pregnancy, with 4 weeks' gap. Ask about mood and safety, alone."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-wellwom-pill",
+      "stem": "A healthy 22-year-old asks for the combined pill. She has no symptoms, does not smoke and has no migraine. She has never had a pelvic examination. What must you do before you prescribe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bimanual examination"
+        },
+        {
+          "key": "B",
+          "text": "Measure her blood pressure"
+        },
+        {
+          "key": "C",
+          "text": "Cervical smear"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic ultrasound"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many clinics still make it a condition of the pill.",
+          "C": "A first gynaecology visit feels like the time for a smear.",
+          "D": "A scan seems a gentle way to be thorough."
+        },
+        "whyRight": [
+          {
+            "text": "The history screens for clots, migraine and smoking. "
+          },
+          {
+            "text": "Blood pressure",
+            "bold": true
+          },
+          {
+            "text": " is the one examination that changes whether she can take oestrogen. A pelvic examination adds nothing and puts women off contraception."
+          }
+        ],
+        "memoryCues": [
+          "Pill: cuff. IUD: speculum and bimanual."
+        ],
+        "allOptions": {
+          "A": "Needed before an IUD, not the pill.",
+          "B": "Correct: severe hypertension rules out oestrogen.",
+          "C": "Too early at 22 in the Indian and WHO plans, and unrelated to the pill.",
+          "D": "No symptom, no scan."
+        },
+        "references": [
+          {
+            "source": "US selected practice recommendations for contraceptive use (2024)"
+          },
+          {
+            "source": "ACOG Committee Opinion 754: utility of the pelvic examination"
+          },
+          {
+            "source": "Williams Gynecology 4e, Well Woman Care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "examination",
+        "contraception"
+      ],
+      "teaches": [
+        "b-wellwom-exam-algo"
+      ]
+    },
+    {
+      "id": "q-wellwom-ca125",
+      "stem": "A 44-year-old in Lucknow, well and with no family history of cancer, asks for \"all cancer tests\", including CA-125. She has never been screened. What do you offer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CA-125 and a yearly pelvic scan"
+        },
+        {
+          "key": "B",
+          "text": "Endometrial biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Whole-body CT"
+        },
+        {
+          "key": "D",
+          "text": "Cervical screening, a breast check with a talk about mammography, and a look in the mouth"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ovarian cancer is feared, and the test is on every package.",
+          "B": "She is over 40, the age for sampling in India, but only with abnormal bleeding.",
+          "C": "One scan for everything sounds efficient."
+        },
+        "whyRight": [
+          {
+            "text": "Cervical, breast and mouth checks are the Indian programme from 30, and she has missed them. "
+          },
+          {
+            "text": "CA-125 and scans do not lower deaths from ovarian cancer",
+            "bold": true
+          },
+          {
+            "text": " at average risk, and false alarms lead to surgery."
+          }
+        ],
+        "memoryCues": [
+          "Screen where a test saves lives: cervix first.",
+          "Ovary: ask the family, not the laboratory."
+        ],
+        "allOptions": {
+          "A": "UKCTOCS: no fall in deaths.",
+          "B": "For abnormal bleeding, not for a well woman.",
+          "C": "Radiation and chance findings, with no benefit.",
+          "D": "Correct: proven tests that she has never had."
+        },
+        "references": [
+          {
+            "source": "UKCTOCS trial (Lancet 2021)"
+          },
+          {
+            "source": "MoHFW: operational guidelines for screening of common NCDs"
+          },
+          {
+            "source": "Williams Gynecology 4e, Well Woman Care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening"
+      ],
+      "teaches": [
+        "b-wellwom-cancer",
+        "b-wellwom-why"
+      ]
+    },
+    {
+      "id": "q-wellwom-dxa",
+      "stem": "A 52-year-old had her last period at 41. She weighs 46 kg and smokes. She has no fracture and never took hormones. When should she have a DXA scan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now"
+        },
+        {
+          "key": "B",
+          "text": "At 60"
+        },
+        {
+          "key": "C",
+          "text": "At 65"
+        },
+        {
+          "key": "D",
+          "text": "Only after a fracture"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It looks like a fair middle point.",
+          "C": "65 is the age everyone learns.",
+          "D": "She has no bone symptom, so it feels unnecessary."
+        },
+        "whyRight": [
+          {
+            "text": "65 is for women "
+          },
+          {
+            "text": "without",
+            "bold": true
+          },
+          {
+            "text": " risk factors. She has three: early menopause, low weight and smoking. Eleven years without oestrogen have already cost her bone."
+          }
+        ],
+        "memoryCues": [
+          "65 for all; sooner with a risk.",
+          "Osteoporosis is silent until it breaks."
+        ],
+        "allOptions": {
+          "A": "Correct: after the menopause with risk factors, scan now.",
+          "B": "No guideline waits for 60.",
+          "C": "That is the age for average risk.",
+          "D": "A fracture is what the scan is meant to prevent."
+        },
+        "references": [
+          {
+            "source": "US Preventive Services Task Force: osteoporosis screening (2025)"
+          },
+          {
+            "source": "Indian Menopause Society: clinical practice guidelines (2026)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Well Woman Care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bone"
+      ],
+      "teaches": [
+        "b-wellwom-bone"
+      ]
+    },
+    {
+      "id": "q-wellwom-gdm",
+      "stem": "A 33-year-old had gestational diabetes 4 years ago. A glucose tolerance test 6 weeks after that birth was normal. She has no symptoms. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No more tests: the test after birth was normal"
+        },
+        {
+          "key": "B",
+          "text": "Test again only when she is pregnant"
+        },
+        {
+          "key": "C",
+          "text": "Glucose test now, and every 1 to 3 years for life"
+        },
+        {
+          "key": "D",
+          "text": "Metformin for life, without a test"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal result after birth feels like a cure.",
+          "B": "The diabetes appeared in pregnancy, so it seems to belong there.",
+          "D": "Her risk is high, so treating early sounds wise."
+        },
+        "whyRight": [
+          {
+            "text": "Gestational diabetes shows a pancreas with little reserve. Her risk of type 2 diabetes is several times higher for life, so she is tested "
+          },
+          {
+            "text": "every 1 to 3 years",
+            "bold": true
+          },
+          {
+            "text": ", and above all before the next pregnancy."
+          }
+        ],
+        "memoryCues": [
+          "Pregnancy is a stress test. She failed it once."
+        ],
+        "allOptions": {
+          "A": "One normal test covers only a year or so.",
+          "B": "She may enter pregnancy with high glucose, which harms the fetus in the first weeks.",
+          "C": "Correct: lifelong testing.",
+          "D": "Drug treatment follows a result, not a history."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes"
+          },
+          {
+            "source": "MoHFW guidelines on gestational diabetes mellitus (2018)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Well Woman Care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metabolic"
+      ],
+      "teaches": [
+        "b-wellwom-metab"
+      ]
+    },
+    {
+      "id": "q-wellwom-mmr",
+      "stem": "A 28-year-old wants to conceive soon. Her rubella IgG is negative. A urine pregnancy test today is negative. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vaccinate at 28 weeks of pregnancy"
+        },
+        {
+          "key": "B",
+          "text": "MMR now, and avoid pregnancy for 4 weeks"
+        },
+        {
+          "key": "C",
+          "text": "MMR now, and avoid pregnancy for a year"
+        },
+        {
+          "key": "D",
+          "text": "No vaccine: rubella is rare"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tdap is given then, so it seems a good slot for every vaccine.",
+          "C": "A live vaccine sounds as if it needs a long gap.",
+          "D": "Few of us see a case now."
+        },
+        "whyRight": [
+          {
+            "text": "MMR is live, so it goes in "
+          },
+          {
+            "text": "before",
+            "bold": true
+          },
+          {
+            "text": " pregnancy, with a gap of "
+          },
+          {
+            "text": "4 weeks",
+            "bold": true
+          },
+          {
+            "text": ". Rubella in the first trimester can cause deafness, cataract and heart disease in the child."
+          }
+        ],
+        "memoryCues": [
+          "Live vaccine: before pregnancy or after birth.",
+          "Four weeks, not a year."
+        ],
+        "allOptions": {
+          "A": "Live vaccines are not given in pregnancy.",
+          "B": "Correct.",
+          "C": "A needless delay.",
+          "D": "Outbreaks still occur, and the damage lasts for life."
+        },
+        "references": [
+          {
+            "source": "CDC adult immunisation schedule"
+          },
+          {
+            "source": "FOGSI: vaccination in women"
+          },
+          {
+            "source": "Williams Gynecology 4e, Well Woman Care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccines"
+      ],
+      "teaches": [
+        "b-wellwom-vax"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-wellwom-pill",
+      "front": "Which examination does the combined pill need?",
+      "back": [
+        {
+          "text": "Blood pressure",
+          "bold": true
+        },
+        {
+          "text": " only. A pelvic examination is for an IUD, a symptom or a clinician-taken cervical sample."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-exam-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-wellwom-chap",
+      "front": "When do you offer a chaperone?",
+      "back": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "every",
+          "bold": true
+        },
+        {
+          "text": " breast, genital or rectal examination, whatever the doctor's sex. Record the name or her refusal."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-steps",
+      "kind": "manual",
+      "sourcePart": "i-s2"
+    },
+    {
+      "id": "c-wellwom-oneq",
+      "front": "One question that sorts contraception from preconception care",
+      "back": "\"Would you like to become pregnant in the next year?\"",
+      "sourceBlockId": "b-wellwom-hx",
+      "kind": "manual",
+      "sourcePart": "i-plan"
+    },
+    {
+      "id": "c-wellwom-phq",
+      "front": "PHQ-2 score that needs the full PHQ-9",
+      "back": "3 or more.",
+      "sourceBlockId": "b-wellwom-hx",
+      "kind": "manual",
+      "sourcePart": "i-mood"
+    },
+    {
+      "id": "c-wellwom-india",
+      "front": "Cancer screening in the Indian programme: which and how often?",
+      "back": [
+        {
+          "text": "VIA (cervix), clinical breast examination and mouth examination, each "
+        },
+        {
+          "text": "every 5 years from 30",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-cancer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-wellwom-ovary",
+      "front": "Screening for ovarian cancer at average risk",
+      "back": [
+        {
+          "text": "None.",
+          "bold": true
+        },
+        {
+          "text": " CA-125 and ultrasound did not lower deaths (UKCTOCS). Take the family history."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-cancer",
+      "kind": "manual",
+      "sourcePart": "r-ov"
+    },
+    {
+      "id": "c-wellwom-self",
+      "front": "Breast self-examination or breast awareness?",
+      "back": [
+        {
+          "text": "Awareness.",
+          "bold": true
+        },
+        {
+          "text": " Taught monthly self-examination did not lower deaths and led to more biopsies."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-self",
+      "kind": "manual"
+    },
+    {
+      "id": "c-wellwom-crc",
+      "front": "First-degree relative with bowel cancer: when is her first colonoscopy?",
+      "back": "At 40, or 10 years before the youngest case, whichever comes first.",
+      "sourceBlockId": "b-wellwom-high",
+      "kind": "manual",
+      "sourcePart": "r-bowel"
+    },
+    {
+      "id": "c-wellwom-glu",
+      "front": "Glucose limits for diabetes",
+      "back": "Fasting 126 mg/dL, 2-hour 200 mg/dL, HbA1c 6.5%, or above. Repeat if no symptoms.",
+      "sourceBlockId": "b-wellwom-metab",
+      "kind": "manual",
+      "sourcePart": "r-glu"
+    },
+    {
+      "id": "c-wellwom-gdm",
+      "front": "Glucose testing after gestational diabetes",
+      "back": [
+        {
+          "text": "75 g test at 4 to 12 weeks after birth, then every 1 to 3 years "
+        },
+        {
+          "text": "for life",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-metab",
+      "kind": "manual",
+      "sourcePart": "r-gdm"
+    },
+    {
+      "id": "c-wellwom-dxa",
+      "front": "When is DXA done?",
+      "back": [
+        {
+          "text": "At "
+        },
+        {
+          "text": "65",
+          "bold": true
+        },
+        {
+          "text": ", or earlier after the menopause with a risk factor. Indian Menopause Society: over 5 years after menopause."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-bone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-wellwom-tscore",
+      "front": "T-score of osteoporosis",
+      "back": [
+        {
+          "text": "-2.5 or lower",
+          "bold": true
+        },
+        {
+          "text": ", or a hip or spine fragility fracture at any score."
+        }
+      ],
+      "sourceBlockId": "b-wellwom-dxa",
+      "kind": "manual",
+      "sourcePart": "r-osteo"
+    },
+    {
+      "id": "c-wellwom-mmr",
+      "front": "Gap between MMR and conception",
+      "back": "4 weeks. MMR is live: never in pregnancy.",
+      "sourceBlockId": "b-wellwom-vax",
+      "kind": "manual",
+      "sourcePart": "r-mmr"
+    },
+    {
+      "id": "c-wellwom-zos",
+      "front": "Zoster vaccine: who and how?",
+      "back": "Recombinant, from 50 (from 18 if immunocompromised): 2 doses, 2 to 6 months apart.",
+      "sourceBlockId": "b-wellwom-vax",
+      "kind": "manual",
+      "sourcePart": "r-zos"
+    }
+  ]
+}

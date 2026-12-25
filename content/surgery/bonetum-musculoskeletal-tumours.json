@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "bonetum-musculoskeletal-tumours",
+    "title": "Bone and soft tissue tumours: biopsy rules, sarcomas, giant cell tumour and impending fracture",
+    "book": "bailey-love-28e",
+    "chapter": 42,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Bone tumours",
+      "Osteosarcoma",
+      "Ewing sarcoma",
+      "Chondrosarcoma",
+      "Giant cell tumour of bone",
+      "GCT bone",
+      "Mirels score",
+      "Pathological fracture",
+      "Osteochondroma",
+      "Osteoid osteoma",
+      "Soft tissue sarcoma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "British Sarcoma Group: bone sarcoma guidelines (2025)",
+      "NICE NG12: suspected cancer",
+      "AJCC Cancer Staging Manual, 8th edition",
+      "WHO Classification of Soft Tissue and Bone Tumours (2020)",
+      "ESMO: bone sarcomas; soft tissue sarcomas",
+      "ASTRO: palliative radiation for bone metastases (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T21:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-btx-biopsy",
+    "q-btx-mirels"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-btx-approach",
+      "level": 1,
+      "text": "Approach to a bone lesion",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-btx-refer",
+      "content": [
+        {
+          "text": "Bone pain at night or at rest, a hard swelling, or a fracture after a trivial fall needs an "
+        },
+        {
+          "text": "X-ray first",
+          "bold": true
+        },
+        {
+          "text": ", not a strapping. In a child or young adult with unexplained bone pain or swelling, NICE advises considering an X-ray within 48 hours, and a specialist appointment within 48 hours if it suggests sarcoma. In an adult it is a suspected cancer referral. Look at the X-ray and ask four things: how old is the patient, which bone and which part of it, how does the edge look, and what is the matrix (bone, cartilage, fibrous tissue or nothing)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-btx-edge",
+      "caption": "Slow or aggressive? Read the edge",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Slow, usually benign",
+        "Aggressive: sarcoma, metastasis or infection"
+      ],
+      "rows": [
+        {
+          "id": "r-e-edge",
+          "cells": [
+            "Margin",
+            "Sharp, often with a sclerotic rim",
+            "Moth-eaten or permeative; you cannot draw round it"
+          ]
+        },
+        {
+          "id": "r-e-cortex",
+          "cells": [
+            "Cortex",
+            "Intact, or thinned and expanded",
+            "Broken through"
+          ]
+        },
+        {
+          "id": "r-e-peri",
+          "cells": [
+            "Periosteum",
+            "None, or solid and smooth",
+            "Codman triangle, sunburst or onion skin"
+          ]
+        },
+        {
+          "id": "r-e-soft",
+          "cells": [
+            "Soft tissue",
+            "No mass",
+            "Mass outside the bone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-btx-age",
+      "caption": "Age and site narrow the list",
+      "rowHeaders": true,
+      "columns": [
+        "Patient and site",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-a-epi",
+          "cells": [
+            "Child, epiphysis",
+            "Chondroblastoma; infection, including tuberculosis"
+          ]
+        },
+        {
+          "id": "r-a-meta",
+          "cells": [
+            "Age 10 to 25, metaphysis near the knee",
+            [
+              {
+                "text": "Osteosarcoma",
+                "bold": true
+              },
+              {
+                "text": "; benign: osteochondroma, non-ossifying fibroma, bone cysts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a-dia",
+          "cells": [
+            "Age 5 to 20, diaphysis or pelvis",
+            [
+              {
+                "text": "Ewing sarcoma",
+                "bold": true
+              },
+              {
+                "text": "; osteomyelitis, eosinophilic granuloma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a-gct",
+          "cells": [
+            "Age 20 to 40, end of the bone up to the joint",
+            [
+              {
+                "text": "Giant cell tumour",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a-old",
+          "cells": [
+            "Over 40, any red-marrow bone",
+            [
+              {
+                "text": "Metastasis or myeloma first",
+                "bold": true
+              },
+              {
+                "text": "; then chondrosarcoma, lymphoma"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-btx-alg",
+      "title": "A destructive bone lesion on X-ray",
+      "nodes": [
+        {
+          "id": "n-age",
+          "text": "Is the patient over 40?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-known"
+            },
+            {
+              "label": "No",
+              "outcome": "Treat as a primary bone tumour. MRI of the whole bone, then refer to a bone tumour centre before any biopsy."
+            }
+          ]
+        },
+        {
+          "id": "n-known",
+          "text": "What do CT of the chest, abdomen and pelvis, whole-skeleton imaging and a myeloma screen show?",
+          "branches": [
+            {
+              "label": "A primary and several bone lesions",
+              "outcome": "Metastases: biopsy the easiest site if tissue is needed. Then score the fracture risk."
+            },
+            {
+              "label": "Myeloma screen positive",
+              "outcome": "Refer to haematology; protect the bone."
+            },
+            {
+              "label": "One bone lesion only",
+              "to": "n-one"
+            }
+          ]
+        },
+        {
+          "id": "n-one",
+          "text": "A solitary lesion, even with a past cancer: has it been proved by biopsy?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Refer to a bone tumour centre for biopsy. Do not nail it."
+            },
+            {
+              "label": "Yes, metastasis",
+              "outcome": "Fix or replace by Mirels score, prognosis and site."
+            },
+            {
+              "label": "Yes, sarcoma",
+              "outcome": "Stage and treat at the centre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-btx-biopsy",
+      "level": 1,
+      "text": "Biopsy rules and staging",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-btx-rules",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-r-image",
+          "text": [
+            {
+              "text": "Image first.",
+              "bold": true
+            },
+            {
+              "text": " MRI of the whole bone shows marrow extent and skip lesions. After a biopsy, bleeding blurs the picture."
+            }
+          ]
+        },
+        {
+          "id": "i-r-who",
+          "text": [
+            {
+              "text": "The team that will resect plans or does the biopsy.",
+              "bold": true
+            },
+            {
+              "text": " Core needle, image guided, is enough for most."
+            }
+          ]
+        },
+        {
+          "id": "i-r-track",
+          "text": [
+            {
+              "text": "The track is contaminated.",
+              "bold": true
+            },
+            {
+              "text": " Put it in the line of the future incision, through one compartment, away from nerves, vessels and the joint. Mark it, so it can be cut out with the tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-r-open",
+          "text": [
+            {
+              "text": "If open: longitudinal, never transverse.",
+              "bold": true
+            },
+            {
+              "text": " Small, with perfect haemostasis. Any drain comes out in line with the wound, close to it."
+            }
+          ]
+        },
+        {
+          "id": "i-r-both",
+          "text": [
+            {
+              "text": "Culture what looks like tumour, and send histology on what looks like pus.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-btx-nail",
+      "title": "Where people go wrong: nailing the unknown fracture",
+      "content": "A 60-year-old breaks a femur through a lytic area. She had breast cancer years ago, so the team reams and nails it that night. The reamings show chondrosarcoma, and tumour now lines the whole canal. A single bone lesion needs tissue before metal. Splint or traction for a few days does less harm than the wrong nail."
+    },
+    {
+      "type": "text",
+      "id": "b-btx-stage",
+      "content": [
+        {
+          "text": "Then stage: "
+        },
+        {
+          "text": "CT of the chest",
+          "bold": true
+        },
+        {
+          "text": " for every sarcoma, and whole-skeleton imaging (PET-CT, whole-body MRI or bone scan) for osteosarcoma and Ewing sarcoma. The Enneking (MSTS) system is the surgeon's: "
+        },
+        {
+          "text": "I low grade, II high grade, III metastasis",
+          "bold": true
+        },
+        {
+          "text": "; A inside one compartment, B outside it. AJCC 8th edition, for limb and trunk bone, uses size: T1 up to 8 cm, T2 over 8 cm, T3 separate tumours in the same bone. Lung-only metastasis is IVA; nodes, bone or other organs are IVB."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-btx-biopsy",
+      "questionId": "q-btx-biopsy"
+    },
+    {
+      "type": "text",
+      "id": "b-btx-margins",
+      "content": [
+        {
+          "text": "Enneking also named the margins. "
+        },
+        {
+          "text": "Intralesional",
+          "bold": true
+        },
+        {
+          "text": ": through the tumour (curettage). "
+        },
+        {
+          "text": "Marginal",
+          "bold": true
+        },
+        {
+          "text": ": through the reactive zone around it, which still holds tumour cells. "
+        },
+        {
+          "text": "Wide",
+          "bold": true
+        },
+        {
+          "text": ": a cuff of normal tissue all round, the standard for a sarcoma. "
+        },
+        {
+          "text": "Radical",
+          "bold": true
+        },
+        {
+          "text": ": the whole compartment. Limb salvage is right when a wide margin leaves a useful limb. Amputation is still the better operation when the main nerves and vessels cannot be saved, or when infection or a badly placed biopsy has spread the disease."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-btx-sarcoma",
+      "level": 1,
+      "text": "Osteosarcoma, Ewing sarcoma and chondrosarcoma",
+      "minutes": 6
+    },
+    {
+      "type": "image",
+      "id": "b-btx-os-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "24bb13c41126c2751b06eb2a53559a626f238a28b13e80d329740c1c092e502f",
+        "width": 772,
+        "height": 317
+      },
+      "alt": "Two knee radiographs. Left: a mottled, mainly lytic lesion in the upper tibia with two arrows at the edges where the periosteum is lifted. Right: a dense, sclerotic mass around the lower femur with a dotted arrow at spiculated new bone radiating outwards.",
+      "caption": "Osteosarcoma around the knee. Left: the periosteum is lifted at the tumour edge, a Codman triangle. Right: spicules of tumour bone radiate out, the sunburst. Both mean fast growth, not one diagnosis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Osteosarcoma radiographs: Codman triangle and sunburst periosteal reaction (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11477067/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: J Clin Med 2024;13(19):5710, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-btx-three",
+      "caption": "The three primary bone sarcomas",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Osteosarcoma",
+        "Ewing sarcoma",
+        "Chondrosarcoma"
+      ],
+      "rows": [
+        {
+          "id": "r-t-who",
+          "cells": [
+            "Who",
+            "10 to 25; second peak in the old (Paget disease, past radiation)",
+            "5 to 20",
+            "40 to 70"
+          ]
+        },
+        {
+          "id": "r-t-where",
+          "cells": [
+            "Where",
+            "Metaphysis: distal femur, proximal tibia, proximal humerus",
+            "Diaphysis, pelvis, ribs",
+            "Pelvis, proximal femur, shoulder girdle"
+          ]
+        },
+        {
+          "id": "r-t-xray",
+          "cells": [
+            "X-ray",
+            "Mixed lytic and sclerotic, sunburst, Codman triangle",
+            "Permeative, onion skin, large soft tissue mass",
+            "Lytic with rings and arcs of calcification"
+          ]
+        },
+        {
+          "id": "r-t-path",
+          "cells": [
+            "Tissue",
+            [
+              {
+                "text": "Malignant cells making "
+              },
+              {
+                "text": "osteoid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Small round blue cells, CD99, "
+              },
+              {
+                "text": "EWSR1",
+                "bold": true
+              },
+              {
+                "text": " fusion, usually t(11;22)"
+              }
+            ],
+            "Malignant cartilage, no osteoid"
+          ]
+        },
+        {
+          "id": "r-t-treat",
+          "cells": [
+            "Treatment",
+            "Chemotherapy, wide excision, chemotherapy",
+            "Chemotherapy, then surgery, radiotherapy or both",
+            [
+              {
+                "text": "Surgery.",
+                "bold": true
+              },
+              {
+                "text": " Chemotherapy does little in the conventional type"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-btx-ostx",
+      "content": [
+        {
+          "text": "In high-grade "
+        },
+        {
+          "text": "osteosarcoma",
+          "bold": true
+        },
+        {
+          "text": ", micrometastases are already in the lungs, so surgery alone cures few. The standard is "
+        },
+        {
+          "text": "MAP",
+          "bold": true
+        },
+        {
+          "text": ": high-dose methotrexate, doxorubicin and cisplatin for about 10 weeks, then wide excision, then more MAP. At least "
+        },
+        {
+          "text": "90% necrosis",
+          "bold": true
+        },
+        {
+          "text": " in the specimen is a good response, but MAP continues either way: in EURAMOS-1, extra drugs for poor responders added toxicity and no benefit. Localised disease is cured in about 60 to 70%. Reconstruction is by endoprosthesis, allograft, or in a small child a growing prosthesis or rotationplasty. Lung metastases that can all be removed should be. Low-grade parosteal osteosarcoma, on the back of the distal femur, needs wide excision alone."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-btx-ewing-trap",
+      "title": "Where people go wrong: Ewing sarcoma treated as infection",
+      "content": [
+        {
+          "text": "Fever, a hot swollen thigh and a high ESR look like osteomyelitis, and even the material at surgery can look like pus. A large soft tissue mass and an onion-skin reaction should stop you. Send "
+        },
+        {
+          "text": "both",
+          "bold": true
+        },
+        {
+          "text": " histology and culture."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-btx-chondro",
+      "content": [
+        {
+          "text": "Ewing sarcoma",
+          "bold": true
+        },
+        {
+          "text": " gets VDC/IE (vincristine, doxorubicin, cyclophosphamide, alternating with ifosfamide and etoposide), every 2 weeks when fit, with local treatment partway through. "
+        },
+        {
+          "text": "Chondrosarcoma",
+          "bold": true
+        },
+        {
+          "text": " is judged by grade and site. A limb atypical cartilaginous tumour (the old grade 1) can be curetted with a local adjuvant. The same histology in the pelvis or spine, and every grade 2 or 3 tumour, needs wide en bloc excision. New pain in an old enchondroma or osteochondroma, or a cartilage cap over about 2 cm in an adult, raises suspicion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-btx-ewing",
+      "questionId": "q-btx-ewing"
+    },
+    {
+      "type": "india",
+      "id": "b-btx-india",
+      "content": [
+        {
+          "text": "Many patients in India come late, after massage or splinting by a bonesetter, with a large tumour or a fracture. High-dose methotrexate needs drug-level monitoring that many centres lack. Tata Memorial Centre's OGS-12 regimen, without high-dose methotrexate, reported results in the range of Western series. Locally made endoprostheses have lowered the cost of limb salvage. Refer early to a regional cancer centre, with the X-ray and "
+        },
+        {
+          "text": "without",
+          "bold": true
+        },
+        {
+          "text": " a biopsy."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre: OGS-12 osteosarcoma protocol"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-btx-benign",
+      "level": 1,
+      "text": "Giant cell tumour and benign lesions",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-btx-gct",
+      "content": [
+        {
+          "text": "Giant cell tumour",
+          "bold": true
+        },
+        {
+          "text": " is benign but destroys bone. It is eccentric and purely lytic, has no sclerotic rim, and runs right up to the joint in a skeleton that has finished growing. Campanacci grades it: I inside the bone, II cortex thinned and expanded, III broken into soft tissue. It favours the distal femur, proximal tibia, distal radius and sacrum. Treat with "
+        },
+        {
+          "text": "extended curettage",
+          "bold": true
+        },
+        {
+          "text": ": a wide window, a high-speed burr, a local adjuvant such as phenol, and cement or graft. About 15 to 25% recur, most within 2 to 3 years. Resect when the joint is destroyed. "
+        },
+        {
+          "text": "Denosumab",
+          "bold": true
+        },
+        {
+          "text": " 120 mg under the skin every 4 weeks, with extra doses on days 8 and 15, is for tumours that cannot be removed without great loss. See a dentist and correct calcium and vitamin D first: it can cause jaw necrosis and low calcium. Given before curettage it may raise recurrence. A few per cent have lung deposits, so image the chest. In a brown tumour the histology looks the same: "
+        },
+        {
+          "text": "check calcium and PTH",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-btx-benign",
+      "caption": "Benign lesions to recognise",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-b-ocd",
+          "cells": [
+            "Osteochondroma",
+            "Cartilage-capped spur continuous with the marrow, pointing away from the joint",
+            "Remove only if it hurts, presses or grows after maturity"
+          ]
+        },
+        {
+          "id": "r-b-enc",
+          "cells": [
+            "Enchondroma",
+            "Commonest tumour of the hand bones; often found after a fracture",
+            "Observe; curette if weak. Multiple (Ollier, Maffucci): high sarcoma risk"
+          ]
+        },
+        {
+          "id": "r-b-oo",
+          "cells": [
+            "Osteoid osteoma",
+            "Night pain relieved by an NSAID; small nidus on CT",
+            "NSAID, or CT-guided radiofrequency ablation"
+          ]
+        },
+        {
+          "id": "r-b-ubc",
+          "cells": [
+            "Simple bone cyst",
+            "Child, central in the proximal humerus; fallen fragment after fracture",
+            "Let the fracture heal; inject or curette if large or weak"
+          ]
+        },
+        {
+          "id": "r-b-abc",
+          "cells": [
+            "Aneurysmal bone cyst",
+            "Eccentric, blown out, fluid levels on MRI",
+            "Biopsy first (telangiectatic osteosarcoma mimics it), then curettage or sclerotherapy"
+          ]
+        },
+        {
+          "id": "r-b-nof",
+          "cells": [
+            "Non-ossifying fibroma",
+            "Scalloped, sclerotic edge, in the cortex; chance finding",
+            "Leave it alone"
+          ]
+        },
+        {
+          "id": "r-b-fd",
+          "cells": [
+            "Fibrous dysplasia",
+            "Ground glass; shepherd crook femur",
+            "Observe; fix a weak femur"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-btx-gct",
+      "questionId": "q-btx-gct"
+    },
+    {
+      "type": "heading",
+      "id": "h-btx-mets",
+      "level": 1,
+      "text": "Metastases, impending fracture and soft tissue sarcoma",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-btx-mets",
+      "content": [
+        {
+          "text": "Metastasis is the commonest malignant tumour in bone.",
+          "bold": true
+        },
+        {
+          "text": " Breast, prostate, lung, kidney and thyroid are the usual sources, and myeloma behaves the same way. Kidney and thyroid deposits are lytic and bleed heavily: "
+        },
+        {
+          "text": "embolise before surgery",
+          "bold": true
+        },
+        {
+          "text": ". Check calcium in every patient. Then ask whether the bone will break."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-btx-mirels",
+      "caption": "Mirels score: add the four items, total 4 to 12",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-m-site",
+          "cells": [
+            "Site",
+            "Upper limb",
+            "Lower limb",
+            "Peritrochanteric"
+          ]
+        },
+        {
+          "id": "r-m-pain",
+          "cells": [
+            "Pain",
+            "Mild",
+            "Moderate",
+            "On use or loading"
+          ]
+        },
+        {
+          "id": "r-m-type",
+          "cells": [
+            "Lesion",
+            "Blastic",
+            "Mixed",
+            "Lytic"
+          ]
+        },
+        {
+          "id": "r-m-size",
+          "cells": [
+            "Share of bone width",
+            "Under one third",
+            "One to two thirds",
+            "Over two thirds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-btx-mirels-read",
+      "content": [
+        {
+          "text": "9 or more: impending fracture, plan prophylactic fixation. 8: borderline, use judgement and CT. 7 or less: radiotherapy alone.",
+          "bold": true
+        },
+        {
+          "text": " The score catches most fractures but over-calls many. In the femur, cortical involvement over 30 mm along the shaft is a useful second check."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-btx-fix",
+      "content": [
+        {
+          "text": "Build something that takes full weight at once and outlasts the patient, because bone rarely heals through tumour. "
+        },
+        {
+          "text": "Femoral neck or head: replace",
+          "bold": true
+        },
+        {
+          "text": " (arthroplasty or endoprosthesis). "
+        },
+        {
+          "text": "Trochanteric region and shaft: long cephalomedullary nail",
+          "bold": true
+        },
+        {
+          "text": " to protect the whole femur. Fill defects with cement. Radiotherapy covers the whole implant once the wound has healed, about 2 to 4 weeks. For pain without fracture risk, a single 8 Gy fraction works as well as longer courses."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-btx-sts",
+      "title": "Soft tissue sarcoma: the lump that must not be shelled out",
+      "content": [
+        {
+          "text": "Soft tissue sarcoma",
+          "bold": true
+        },
+        {
+          "text": " is usually a painless lump in the thigh. Any lump that is "
+        },
+        {
+          "text": "over 5 cm, deep to fascia, growing or painful",
+          "bold": true
+        },
+        {
+          "text": " is a sarcoma until imaging says otherwise. NICE starts with an urgent ultrasound for a growing lump. If that is suspicious or unclear, or the lump is plainly large and deep: MRI, then planned core biopsy, then CT chest. It shells out easily because it squeezes tissue into a false capsule, and that capsule holds tumour. After such an excision the whole bed, scar and drain site must be excised again. AJCC 8th edition T groups in limb and trunk: up to 5, 10, 15 and over 15 cm; grade sets the stage. Treat with wide excision, plus radiotherapy for high-grade, deep or large tumours. "
+        },
+        {
+          "text": "50 Gy before surgery",
+          "bold": true
+        },
+        {
+          "text": " doubles wound complications but lowers later fibrosis, compared with a higher dose after. Doxorubicin is the first drug for metastases."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-btx-mirels",
+      "questionId": "q-btx-mirels"
+    },
+    {
+      "type": "question",
+      "id": "b-q-btx-lump",
+      "questionId": "q-btx-lump"
+    },
+    {
+      "type": "summary",
+      "id": "b-btx-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Age, site, edge and matrix on the X-ray give most of the answer."
+        },
+        {
+          "id": "p2",
+          "text": "Over 40: metastasis or myeloma first. A solitary lesion still needs a biopsy before metal."
+        },
+        {
+          "id": "p3",
+          "text": "MRI before biopsy; the resecting team places a longitudinal track that can be excised."
+        },
+        {
+          "id": "p4",
+          "text": "Osteosarcoma: MAP, wide excision, MAP. Ewing: chemotherapy, then surgery or radiation. Chondrosarcoma: surgery."
+        },
+        {
+          "id": "p5",
+          "text": "Giant cell tumour: ends of bones at 20 to 40; extended curettage; denosumab if unresectable."
+        },
+        {
+          "id": "p6",
+          "text": "Mirels 9 or more: fix before it breaks, then radiate the whole implant."
+        },
+        {
+          "id": "p7",
+          "text": "Soft tissue lump over 5 cm, deep, growing or painful: MRI and referral before any cut."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-btx-biopsy",
+      "stem": "A 16-year-old has a painful swelling above the knee. The X-ray shows a metaphyseal lesion with a sunburst reaction. You work in a district hospital with an operating theatre and CT, but no tumour unit. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Open biopsy through a transverse incision today, then refer with the result"
+        },
+        {
+          "key": "B",
+          "text": "Refer to a bone tumour centre, with MRI of the whole femur, before any biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Fine needle aspiration in the clinic"
+        },
+        {
+          "key": "D",
+          "text": "Start antibiotics and repeat the X-ray in 3 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Arriving with a diagnosis seems to save time. But the transverse track may cost him the limb.",
+          "C": "A thin needle feels harmless. It still seeds a track, and rarely types a bone sarcoma.",
+          "D": "Infection is on the list, but this X-ray cannot wait 3 weeks."
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "osteosarcoma until proved otherwise",
+            "bold": true
+          },
+          {
+            "text": ". MRI comes before biopsy, and the team that will resect the tumour places the track where it can be removed."
+          }
+        ],
+        "memoryCues": [
+          "Image, refer, then biopsy.",
+          "The person who will cut it out plans the needle."
+        ],
+        "allOptions": {
+          "A": "Contaminates compartments that must then be removed.",
+          "B": "Correct.",
+          "C": "Too little tissue, and an unplanned track.",
+          "D": "Weeks lost while the tumour grows."
+        },
+        "references": [
+          {
+            "source": "British Sarcoma Group: bone sarcoma guidelines (2025)"
+          },
+          {
+            "source": "NICE NG12: suspected cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biopsy",
+        "osteosarcoma"
+      ],
+      "teaches": [
+        "b-btx-rules"
+      ]
+    },
+    {
+      "id": "q-btx-ewing",
+      "stem": "A 12-year-old has 6 weeks of thigh pain and low fever. ESR is 70 mm/h. X-ray shows permeative change in the femoral shaft with layered periosteal new bone; MRI shows a large soft tissue mass. Biopsy yields soft grey material. What should be sent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Culture only, as this is osteomyelitis"
+        },
+        {
+          "key": "B",
+          "text": "Histology only, as this is a tumour"
+        },
+        {
+          "key": "C",
+          "text": "Culture and histology, with molecular tests for an EWSR1 fusion"
+        },
+        {
+          "key": "D",
+          "text": "Nothing until a week of cloxacillin has been tried"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever and ESR do point to infection. Ewing sarcoma causes both.",
+          "B": "The mass and onion skin do favour a tumour. But infection can look the same, and it is a cheap test to add.",
+          "D": "A trial of treatment seems practical. It delays chemotherapy and blunts the culture."
+        },
+        "whyRight": [
+          {
+            "text": "Diaphyseal, permeative, layered periosteum and a big mass: "
+          },
+          {
+            "text": "Ewing sarcoma",
+            "bold": true
+          },
+          {
+            "text": " is likely, and osteomyelitis is its mimic. One procedure should answer both."
+          }
+        ],
+        "memoryCues": [
+          "Culture the tumour, section the pus.",
+          "Ewing: EWSR1."
+        ],
+        "allOptions": {
+          "A": "Misses the sarcoma.",
+          "B": "Misses infection.",
+          "C": "Correct.",
+          "D": "Harmful delay."
+        },
+        "references": [
+          {
+            "source": "British Sarcoma Group: bone sarcoma guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ewing sarcoma",
+        "osteomyelitis"
+      ],
+      "teaches": [
+        "b-btx-ewing-trap",
+        "b-btx-three"
+      ]
+    },
+    {
+      "id": "q-btx-gct",
+      "stem": "A 28-year-old has knee pain. X-ray shows an eccentric lytic lesion in the distal femur reaching the joint surface, with no sclerotic rim and an intact joint. Biopsy shows many giant cells. Calcium and PTH are normal, and the chest is clear. What is the usual treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Extended curettage with a burr, local adjuvant and cement"
+        },
+        {
+          "key": "B",
+          "text": "MAP chemotherapy, then wide excision"
+        },
+        {
+          "key": "C",
+          "text": "Radiotherapy, 50 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Above-knee amputation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is destructive and near the knee, like osteosarcoma. But there is no malignant osteoid.",
+          "C": "Radiation can control it, but carries a sarcoma risk in a young patient. It is kept for tumours that cannot be operated on.",
+          "D": "A destroyed bone looks hopeless. The joint is intact and can be saved."
+        },
+        "whyRight": [
+          {
+            "text": "This is a "
+          },
+          {
+            "text": "giant cell tumour",
+            "bold": true
+          },
+          {
+            "text": " with a joint worth keeping. Curettage alone leaves cells behind, so the burr and adjuvant extend the margin, and cement gives support at once."
+          }
+        ],
+        "memoryCues": [
+          "Epiphysis, adult, up to the joint: giant cell tumour.",
+          "Curette, burr, adjuvant, cement."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For high-grade osteosarcoma.",
+          "C": "Last choice here.",
+          "D": "Overtreatment."
+        },
+        "references": [
+          {
+            "source": "British Sarcoma Group: bone sarcoma guidelines (2025)"
+          },
+          {
+            "source": "WHO Classification of Soft Tissue and Bone Tumours (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "giant cell tumour"
+      ],
+      "teaches": [
+        "b-btx-gct"
+      ]
+    },
+    {
+      "id": "q-btx-mirels",
+      "stem": "A 58-year-old woman with known metastatic breast cancer has groin pain on every step. X-ray shows a purely lytic peritrochanteric lesion filling half the width of the bone. She walks and is otherwise fit. What is her Mirels score, and what follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7: radiotherapy alone"
+        },
+        {
+          "key": "B",
+          "text": "8: review in 3 months"
+        },
+        {
+          "key": "C",
+          "text": "9: radiotherapy, then full weight bearing"
+        },
+        {
+          "key": "D",
+          "text": "11: prophylactic fixation, then radiotherapy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is still walking, which reassures. The score depends on the bone, not on whether she can manage.",
+          "B": "You may have scored the size and forgotten that pain on loading earns 3.",
+          "C": "Radiation does relieve pain. It does not strengthen the bone for months."
+        },
+        "whyRight": [
+          {
+            "text": "Peritrochanteric 3, pain on loading 3, lytic 3, half the width 2: "
+          },
+          {
+            "text": "11",
+            "bold": true
+          },
+          {
+            "text": ". She has an impending fracture and is fit, so a long nail comes first and radiotherapy covers the implant after healing."
+          }
+        ],
+        "memoryCues": [
+          "Site, pain, lesion, size.",
+          "Nine: nail before it breaks."
+        ],
+        "allOptions": {
+          "A": "Too low.",
+          "B": "Too low.",
+          "C": "Wrong total, and radiation alone is unsafe.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Mirels scoring system (Clin Orthop Relat Res 1989)"
+          },
+          {
+            "source": "ASTRO: palliative radiation for bone metastases (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mirels",
+        "metastases"
+      ],
+      "teaches": [
+        "b-btx-mirels",
+        "b-btx-mirels-read",
+        "b-btx-fix"
+      ]
+    },
+    {
+      "id": "q-btx-lump",
+      "stem": "A 50-year-old man has a painless thigh lump that has grown to 7 cm over 4 months. It becomes less mobile when he tenses the muscle. What comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excise it under local anaesthesia and send it for histology"
+        },
+        {
+          "key": "B",
+          "text": "Reassure him, as it is painless"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the thigh, then a planned core biopsy"
+        },
+        {
+          "key": "D",
+          "text": "CT-guided drainage"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most lumps are lipomas and an excision gives all the tissue. Here it spills tumour through the thigh.",
+          "B": "Pain feels like the warning sign. Most sarcomas do not hurt early.",
+          "D": "A growing swelling could be fluid. The MRI will tell you without a needle."
+        },
+        "whyRight": [
+          {
+            "text": "Over 5 cm, deep (it fixes when the muscle tenses) and growing: three warning signs. "
+          },
+          {
+            "text": "MRI first",
+            "bold": true
+          },
+          {
+            "text": ", then a core biopsy along the line of the future excision."
+          }
+        ],
+        "memoryCues": [
+          "Big, deep, growing: scan it.",
+          "No pain is no comfort."
+        ],
+        "allOptions": {
+          "A": "The unplanned excision.",
+          "B": "Unsafe reassurance.",
+          "C": "Correct.",
+          "D": "Blind to the diagnosis."
+        },
+        "references": [
+          {
+            "source": "NICE NG12: suspected cancer"
+          },
+          {
+            "source": "ESMO: soft tissue and visceral sarcomas"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "soft tissue sarcoma"
+      ],
+      "teaches": [
+        "b-btx-sts"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-btx-codman",
+      "front": "Codman triangle: what is it?",
+      "back": "Periosteum lifted at the edge of a fast-growing lesion. Aggressive, not specific for osteosarcoma.",
+      "sourceBlockId": "b-btx-edge",
+      "kind": "manual",
+      "sourcePart": "r-e-peri"
+    },
+    {
+      "id": "c-btx-over40",
+      "front": "Destructive bone lesion over 40: first two thoughts?",
+      "back": "Metastasis and myeloma.",
+      "sourceBlockId": "b-btx-age",
+      "kind": "manual",
+      "sourcePart": "r-a-old"
+    },
+    {
+      "id": "c-btx-epi",
+      "front": "Lytic epiphyseal lesion: child, and adult of 30?",
+      "back": "Child: chondroblastoma (or infection). Adult: giant cell tumour.",
+      "sourceBlockId": "b-btx-age",
+      "kind": "manual",
+      "sourcePart": "r-a-gct"
+    },
+    {
+      "id": "c-btx-track",
+      "front": "Where does a bone biopsy track go?",
+      "back": "In the line of the future incision, through one compartment, so it can be excised. Longitudinal if open.",
+      "sourceBlockId": "b-btx-rules",
+      "kind": "manual",
+      "sourcePart": "i-r-track"
+    },
+    {
+      "id": "c-btx-enneking",
+      "front": "Enneking stages I, II, III?",
+      "back": "Low grade, high grade, metastasis. A inside the compartment, B outside.",
+      "sourceBlockId": "b-btx-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-map",
+      "front": "MAP stands for?",
+      "back": "High-dose methotrexate, doxorubicin (Adriamycin), cisplatin (Platinum).",
+      "sourceBlockId": "b-btx-ostx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-necrosis",
+      "front": "Good response to chemotherapy in osteosarcoma?",
+      "back": "At least 90% necrosis in the resected tumour.",
+      "sourceBlockId": "b-btx-ostx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-chondro",
+      "front": "Chondrosarcoma: what cures it?",
+      "back": "Surgery. Conventional types respond little to chemotherapy.",
+      "sourceBlockId": "b-btx-three",
+      "kind": "manual",
+      "sourcePart": "r-t-treat"
+    },
+    {
+      "id": "c-btx-brown",
+      "front": "Giant cells on bone biopsy: which blood tests?",
+      "back": "Calcium and PTH, to exclude a brown tumour of hyperparathyroidism.",
+      "sourceBlockId": "b-btx-gct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-oo",
+      "front": "Night bone pain relieved by an NSAID?",
+      "back": "Osteoid osteoma. CT shows the nidus; radiofrequency ablation treats it.",
+      "sourceBlockId": "b-btx-benign",
+      "kind": "manual",
+      "sourcePart": "r-b-oo"
+    },
+    {
+      "id": "c-btx-mirels",
+      "front": "Mirels: the four items and the cut-off?",
+      "back": "Site, pain, lesion type, size. 9 or more: prophylactic fixation.",
+      "sourceBlockId": "b-btx-mirels-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-embol",
+      "front": "Which bone metastases are embolised before surgery?",
+      "back": "Kidney and thyroid: they bleed.",
+      "sourceBlockId": "b-btx-mets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-btx-lump",
+      "front": "Soft tissue lump: four warning signs?",
+      "back": "Over 5 cm, deep to fascia, growing, painful.",
+      "sourceBlockId": "b-btx-sts",
+      "kind": "manual"
+    }
+  ]
+}

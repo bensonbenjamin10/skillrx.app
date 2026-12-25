@@ -1,0 +1,44 @@
+# Media plan: children in surgery
+
+- `h-pgn-safe`: none. Doses and volumes are tables; a picture would not teach them.
+- `h-pgn-groin`: none. A photograph of a child's groin or navel is not needed: the signs are told by touch and torch.
+- `h-pgn-abdo`: none. The age tables teach best; the intussusception scan belongs to the bowel obstruction note.
+- `h-pgn-fb`: one X-ray, `b-pgn-bb-image`, button battery in the oesophagus (front and side views). No face, no name or maker's mark seen. Two small yellow marks near the top of the front view are in the source file and hide nothing.
+
+## Coverage map
+
+- Weight-based care, fluids, analgesia, antibiotic dose: `b-pgn-fluid`, `b-pgn-hypo`, `b-pgn-drug`, `b-pgn-pain`
+- Inguinal hernia, hydrocele, umbilical and epigastric hernia, irreducible hernia: `b-pgn-lump` to `b-pgn-irred`
+- Neck lumps: `b-pgn-neck` (detail in "neck-lumps-larynx-pharynx")
+- Acute abdomen, appendicitis in the young child: `b-pgn-age`, `b-pgn-exam` (treatment in "appx-appendicitis")
+- Intussusception: pointer `b-pgn-intus` (full plan in "intobst-volvulus-ileus")
+- Rectal bleeding, constipation: `b-pgn-bleed`, `b-pgn-constip`
+- Swallowed and inhaled objects, choking: `b-pgn-bbwhy` to `b-pgn-choke`
+- Left out: neonatal surgery (chapter 18), torsion and undescended testis in full (chapters 86 and 20), circumcision and phimosis (chapter 85 note), abuse (chapter 19 note)
+
+## Verify
+
+Confirmed while building, 25 Dec 2026:
+- NICE NG29 page read: bolus 10 mL/kg under 10 minutes; expert advice at 40 to 60 mL/kg; 100/50/20 mL/kg a day; sodium 131 to 154 mmol/L; 2.7% saline 2 mL/kg, maximum 100 mL.
+- NICE CG99 page read: red flags, macrogol first, enemas only after oral treatment fails, manual evacuation last.
+- HIP trial: 28% against 18%, 55 weeks (PMC10966421).
+- Paracetamol, ibuprofen, morphine, intranasal fentanyl: Royal Children's Hospital Melbourne page (it allows paracetamol 90 mg/kg a day for 48 hours by mouth; the note keeps 60, and morphine up to 0.2 mg/kg after 12 months; the note keeps 0.1).
+- Battery: removal ideally within 2 hours whatever the fasting state, honey or sucralfate over 1 year, multiple magnets (ESPGHAN 2026, PMC13539702); 10 mL every 10 minutes, up to 6 doses, within 12 hours (PMC10569471).
+- Normal chest film in inhaled object: 19% (PMC13598887) and 32% (PMC12890345).
+
+Reviewer (25 Dec 2026), note read whole; picture downloaded, looked at, sha256 and CC BY licence match:
+- Confirmed: 50 to 80% of maintenance and the 2.7% saline dose (NICE NG29, 1.4.9 and 1.7.3); cefazolin 30 mg/kg, maximum 2 g (PMC12566662, PMC13708336); hydrocele watched for 12 months (EAU paediatric urology).
+- HIP trial re-read (PMC10966421): 28% against 18%, incarceration 1.3% against 4%, hernia resolved unrepaired in 11% of the late group. Added; "never closes by itself" corrected. "hernia-groin-ventral" now agrees.
+- Added: fasting row (the heading promised it; PMC13568165), pyloric stenosis in the age table, `b-pgn-bbafter` on care after battery removal (National Capital Poison Center guideline: acetic acid wash, CT or MRI near the aorta, fistula seen up to 27 days later).
+
+UNCHECKED, standard teaching:
+- Codeine limits; lower bupivacaine dose under 6 months; clear-fluid limit of 1 hour (ESAIC) recalled, not read.
+- Hernia recurrence about 1 in 100. Burn within 15 minutes, full thickness within 2 hours. Coin removal within 24 hours.
+- Node watch of 4 to 6 weeks; sternomastoid surgery after about a year; no nuts before about 5 years.
+- RBSK ages and free surgery; NTEP molecular testing of nodes.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+|---|---|---|---|---|
+| paedgen-button-battery-oesophagus-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13499919.1/cureus-0018-00000113261-i01.webp | Chest X-rays, front and side views, of a button battery in the lower oesophagus of a child (Figure 1) | X-ray: Cureus 2026;18(7):e113261, CC BY 4.0, via PMC | b3deb8e9cd1993ae277045889b2c3d1cdda416a4158ca0fc4c3be078597c208d |

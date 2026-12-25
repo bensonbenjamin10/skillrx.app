@@ -1,0 +1,1404 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "paedgen-common-surgical-problems",
+    "title": "Children in surgery: fluids, doses, hernia, belly pain and swallowed objects",
+    "book": "bailey-love-28e",
+    "chapter": 17,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Paediatric surgery",
+      "Holliday-Segar",
+      "Paediatric doses",
+      "Inguinal hernia in children",
+      "Herniotomy",
+      "Congenital hydrocele",
+      "Button battery",
+      "Foreign body aspiration",
+      "Choking child",
+      "Rectal bleeding in children"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG29: IV fluid therapy in children",
+      "NICE CG99: Constipation in children",
+      "HIP trial (JAMA 2024)",
+      "ESPGHAN: foreign body ingestion in children (2026)",
+      "EAU/ESPU Paediatric Urology",
+      "ESAIC: pre-operative fasting in children (2022)",
+      "National Capital Poison Center: button battery guideline"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T15:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pgn-battery",
+    "q-pgn-hernia"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pgn-safe",
+      "level": 1,
+      "text": "Fluids, fasting and pain relief by weight",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-why",
+      "content": [
+        {
+          "text": "A child is dosed by the kilogram. "
+        },
+        {
+          "text": "Weigh the child, write the weight on the chart, and check every sum with a second person",
+          "bold": true
+        },
+        {
+          "text": ": a slipped decimal point gives ten times the dose. Two more facts change the plan. Small children lose heat fast, so keep the room and the fluids warm. They also have small glucose stores, so check the glucose in any sick infant."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-fluid",
+      "caption": "Intravenous fluids (NICE NG29) and fasting",
+      "rowHeaders": true,
+      "columns": [
+        "Purpose",
+        "How much",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-bolus",
+          "cells": [
+            "Resuscitation",
+            [
+              {
+                "text": "10 mL/kg over less than 10 minutes",
+                "bold": true
+              },
+              {
+                "text": ", then look again. Less in heart or kidney disease. Call intensive care once 40 to 60 mL/kg is needed"
+              }
+            ],
+            "Glucose-free isotonic crystalloid: 0.9% saline or a balanced fluid. Blood early if bleeding"
+          ]
+        },
+        {
+          "id": "r-maint",
+          "cells": [
+            "Maintenance (Holliday-Segar)",
+            [
+              {
+                "text": "100 mL/kg a day",
+                "bold": true
+              },
+              {
+                "text": " for the first 10 kg, "
+              },
+              {
+                "text": "50",
+                "bold": true
+              },
+              {
+                "text": " for the next 10 kg, "
+              },
+              {
+                "text": "20",
+                "bold": true
+              },
+              {
+                "text": " for every kg above 20. By the hour: 4, 2 and 1 mL/kg"
+              }
+            ],
+            "Isotonic fluid (sodium 131 to 154 mmol/L) with 5% glucose. Add potassium once urine flows"
+          ]
+        },
+        {
+          "id": "r-postop",
+          "cells": [
+            "After surgery, or a sick chest or brain",
+            "50 to 80% of maintenance: stress hormones (ADH) hold water back",
+            "Isotonic. Measure sodium and glucose at least once a day"
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Continuing losses",
+            "Replace mL for mL",
+            "Stomach tube losses: 0.9% saline with potassium"
+          ]
+        },
+        {
+          "id": "r-fast",
+          "cells": [
+            "Fasting before a planned operation",
+            "Solids 6 hours, formula 4 to 6, breast milk 3 to 4, clear fluid 1 to 2",
+            "Shorter times: European society (ESAIC 2022). Longer: American society (ASA). Offer clear fluid until the limit: long fasts drop the glucose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pgn-hypo",
+      "title": "Where people go wrong: weak saline after an operation",
+      "content": [
+        {
+          "text": "Quarter-strength or half-strength saline used to be the standard drip. After surgery ADH is high, the child keeps the free water, and the sodium falls. Headache, vomiting and drowsiness follow, then a fit. "
+        },
+        {
+          "text": "Use isotonic fluid for maintenance.",
+          "bold": true
+        },
+        {
+          "text": " If sodium has fallen and there are symptoms, stop the drip, call intensive care and give 2.7% saline 2 mL/kg (maximum 100 mL) over 10 to 15 minutes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-drug",
+      "caption": "Common surgical doses in a child over 3 months",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Limits and cautions"
+      ],
+      "rows": [
+        {
+          "id": "r-para",
+          "cells": [
+            "Paracetamol",
+            "15 mg/kg by mouth every 6 hours, or IV every 6 hours",
+            "Maximum 60 mg/kg a day and never above 4 g. Smaller IV doses under 10 kg: check the label"
+          ]
+        },
+        {
+          "id": "r-ibu",
+          "cells": [
+            "Ibuprofen",
+            "10 mg/kg by mouth every 6 to 8 hours",
+            "Maximum 400 mg a dose, 30 mg/kg a day. Not if dry, bleeding or in kidney injury"
+          ]
+        },
+        {
+          "id": "r-mor",
+          "cells": [
+            "Morphine IV",
+            "0.05 mg/kg from 1 to 12 months; 0.05 to 0.1 mg/kg after that. Repeat in small steps",
+            "Monitor breathing and oxygen. Naloxone at the bedside"
+          ]
+        },
+        {
+          "id": "r-fent",
+          "cells": [
+            "Fentanyl into the nose",
+            "1.5 micrograms/kg, from 1 year",
+            "Maximum 100 micrograms. Quick relief before a cannula"
+          ]
+        },
+        {
+          "id": "r-la",
+          "cells": [
+            "Local anaesthetic",
+            "Lignocaine 3 mg/kg plain, 7 mg/kg with adrenaline. Bupivacaine 2 mg/kg",
+            "Work out the volume first. Use less in infants under 6 months"
+          ]
+        },
+        {
+          "id": "r-cef",
+          "cells": [
+            "Cefazolin",
+            "30 mg/kg IV within 60 minutes before the cut",
+            "Maximum 2 g"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgn-pain",
+      "content": [
+        {
+          "text": "Analgesia does not hide an acute abdomen. Give it, then examine again. Paracetamol, ibuprofen and a local block together spare most opioid. "
+        },
+        {
+          "text": "No codeine under 12 years",
+          "bold": true
+        },
+        {
+          "text": ", and none after tonsil surgery under 18: some children turn it into morphine very fast and stop breathing."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pgn-groin",
+      "level": 1,
+      "text": "Lumps in the groin, navel and neck",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-lump",
+      "caption": "Groin and navel: which can wait?",
+      "rowHeaders": true,
+      "columns": [
+        "Lump",
+        "How to know it",
+        "When to operate"
+      ],
+      "rows": [
+        {
+          "id": "r-ing",
+          "cells": [
+            "Inguinal hernia",
+            "Comes and goes with crying; you cannot get above it; the cord feels thick. Nearly always indirect. Commoner in boys, on the right and after preterm birth",
+            [
+              {
+                "text": "Soon after diagnosis",
+                "bold": true
+              },
+              {
+                "text": ", within weeks in an infant; for a preterm baby see below. Do not count on it closing by itself"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyd",
+          "cells": [
+            "Hydrocele",
+            "You can get above it; it glows with a torch; smaller in the morning",
+            [
+              {
+                "text": "Wait",
+                "bold": true
+              },
+              {
+                "text": ": most go in the first year. Operate if still there after at least 12 months of watching, or if there is a hernia too"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-umb",
+          "cells": [
+            "Umbilical hernia",
+            "Through the navel; common in preterm babies; rarely strangulates",
+            [
+              {
+                "text": "Wait",
+                "bold": true
+              },
+              {
+                "text": ": most close by 2 to 3 years. Repair at about 4 to 5 years, or if very large or symptomatic. No coins, no strapping"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-epi",
+          "cells": [
+            "Epigastric hernia",
+            "A pea-sized tender lump in the midline above the navel; it is fat",
+            "Does not close. Repair if it hurts; mark it awake"
+          ]
+        },
+        {
+          "id": "r-udt",
+          "cells": [
+            "Undescended testis",
+            "Empty side of the scrotum",
+            "Refer at 6 months, orchidopexy by 12 months and 18 at the latest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-preterm",
+      "content": [
+        {
+          "text": "Timing in preterm babies is changing.",
+          "bold": true
+        },
+        {
+          "text": " The old rule was repair before the baby leaves the neonatal unit, because the bowel can become trapped. In the HIP trial (JAMA 2024), 28% of babies repaired before discharge had a serious adverse event, against 18% when repair waited until after discharge and beyond 55 weeks of postmenstrual age. The price of waiting was small: the bowel was trapped in 4%, against 1%, and about 1 in 10 hernias needed no operation. Waiting suits a hernia that reduces easily and a family that can come back fast. Babies operated on early need monitoring overnight for apnoea."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pgn-hernop",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-cut",
+          "text": "Short skin-crease cut above the groin. Open Scarpa fascia and the external oblique; in an infant the two rings almost overlie each other, so the canal need not be opened."
+        },
+        {
+          "id": "i-sac",
+          "text": [
+            {
+              "text": "Find the sac in front of and medial to the cord. "
+            },
+            {
+              "text": "Peel the vas and vessels off it; never grasp the vas.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-tie",
+          "text": [
+            {
+              "text": "Check that the sac is empty, twist it and tie it at the deep ring. Herniotomy alone: "
+            },
+            {
+              "text": "no mesh",
+              "bold": true
+            },
+            {
+              "text": ", no muscle repair."
+            }
+          ]
+        },
+        {
+          "id": "i-testis",
+          "text": "Pull the testis back into the scrotum before closing, or it will scar high."
+        },
+        {
+          "id": "i-girl",
+          "text": "In a girl, look for an ovary or tube sliding in the wall of the sac."
+        },
+        {
+          "id": "i-lap",
+          "text": "Laparoscopic closure of the ring is an equal choice in trained hands and shows the other side. Routine open exploration of the other side is not needed."
+        },
+        {
+          "id": "i-risk",
+          "text": "Tell the parents: recurrence about 1 in 100, damage to the vas or testis, a high testis, and a hernia later on the other side."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pgn-irred",
+      "title": "A tender groin lump that will not go back",
+      "nodes": [
+        {
+          "id": "n-sick",
+          "text": "Is there peritonitis, shock, or red dark skin over the lump?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Fluids, antibiotics, tube, and theatre now. Do not push it back."
+            },
+            {
+              "label": "No",
+              "to": "n-try"
+            }
+          ]
+        },
+        {
+          "id": "n-try",
+          "text": "Analgesia, warmth, legs raised. Gentle steady pressure along the canal. Does it reduce?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Admit. Herniotomy 24 to 48 hours later, when the swelling has settled."
+            },
+            {
+              "label": "No",
+              "to": "n-node"
+            }
+          ]
+        },
+        {
+          "id": "n-node",
+          "text": "Is it really a hernia? Is the testis in the scrotum and not tender?",
+          "branches": [
+            {
+              "label": "Hernia",
+              "outcome": "Emergency operation. Check the bowel and the testis."
+            },
+            {
+              "label": "Testis missing or tender",
+              "outcome": "Torsion until proved otherwise: explore at once."
+            },
+            {
+              "label": "Separate tender lump below the ligament, with a sore on the leg",
+              "outcome": "Lymph node abscess: ultrasound, antibiotics, drain pus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-neck",
+      "caption": "Neck lumps in a child",
+      "rowHeaders": true,
+      "columns": [
+        "Lump",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-node",
+          "cells": [
+            "Reactive node",
+            "Small, mobile, after a sore throat or scalp lice",
+            "Watch for 4 to 6 weeks"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            "Tuberculous node",
+            "Matted, painless for weeks, may soften without heat",
+            "Needle sample for Xpert and culture. Do not cut and drain"
+          ]
+        },
+        {
+          "id": "r-thy",
+          "cells": [
+            "Thyroglossal cyst",
+            "Midline, moves up with the tongue",
+            "Ultrasound for a normal thyroid, then Sistrunk operation"
+          ]
+        },
+        {
+          "id": "r-hyg",
+          "cells": [
+            "Cystic hygroma",
+            "Side of the neck from birth, glows with a torch",
+            "Watch the airway. Sclerotherapy or surgery"
+          ]
+        },
+        {
+          "id": "r-scm",
+          "cells": [
+            "Sternomastoid lump",
+            "Hard lump in the muscle at 2 to 4 weeks; head tilts to that side",
+            "Stretching exercises. Surgery if still tight after about a year"
+          ]
+        },
+        {
+          "id": "r-bad",
+          "cells": [
+            "Suspicious node",
+            "Over 2 cm, hard, growing, or above the collarbone; fever, weight loss",
+            [
+              {
+                "text": "Blood count, chest film, then excise a whole node. "
+              },
+              {
+                "text": "No steroids first",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pgn-hernia",
+      "questionId": "q-pgn-hernia"
+    },
+    {
+      "type": "heading",
+      "id": "h-pgn-abdo",
+      "level": 1,
+      "text": "Belly pain, blood and constipation",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-age",
+      "caption": "Acute abdomen: think by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Common surgical causes",
+        "Do not miss"
+      ],
+      "rows": [
+        {
+          "id": "r-neo",
+          "cells": [
+            "Newborn",
+            "Atresia, malrotation, Hirschsprung disease",
+            [
+              {
+                "text": "Green vomit is volvulus until proved otherwise",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pyl",
+          "cells": [
+            "2 to 12 weeks",
+            "Pyloric stenosis: forceful milky vomit, then hungry again",
+            "Trapped hernia, sepsis. Correct chloride, potassium and fluid before pyloromyotomy"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "2 months to 3 years",
+            "Intussusception, trapped hernia, gastroenteritis",
+            "Pneumonia, urinary infection, inflicted injury"
+          ]
+        },
+        {
+          "id": "r-chi",
+          "cells": [
+            "4 to 11 years",
+            "Appendicitis, constipation, mesenteric adenitis",
+            "Diabetic ketoacidosis, IgA vasculitis (Henoch-Schonlein purpura), torsion"
+          ]
+        },
+        {
+          "id": "r-teen",
+          "cells": [
+            "12 years and over",
+            "Appendicitis, torsion of testis or ovary",
+            "Ectopic pregnancy, inflammatory bowel disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-exam",
+      "content": [
+        {
+          "text": "Watch before you touch. A child who hops, climbs on the couch and laughs has little peritonitis. Take the pain story from the child too. Examine from the parent's lap, begin far from the sore place, and "
+        },
+        {
+          "text": "always look at the groins, the scrotum and the chest",
+          "bold": true
+        },
+        {
+          "text": ". Test urine for infection and glucose. Ultrasound is the first scan. Repeat the examination every few hours by the same person: this is the best test for appendicitis in the under-fives, most of whom have perforated by the time it is found."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgn-intus",
+      "content": [
+        {
+          "text": "Screaming fits with pale quiet spells between them, at 5 to 9 months, mean "
+        },
+        {
+          "text": "intussusception",
+          "bold": true
+        },
+        {
+          "text": ". Redcurrant jelly stool is late, so do not wait for it. Ultrasound shows a target. Give fluids, then an air enema. The steps are in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pgn-fluid",
+      "questionId": "q-pgn-fluid"
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-bleed",
+      "caption": "Blood from the back passage, by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Well child",
+        "Ill child"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            "Newborn",
+            "Swallowed maternal blood, anal fissure",
+            "Necrotising enterocolitis, volvulus; missed vitamin K"
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "Infant",
+            "Fissure, cow's milk protein allergy",
+            "Intussusception, infective colitis"
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            "1 to 5 years",
+            "Fissure with hard stool; juvenile polyp: painless, bright, on the stool",
+            "Meckel's diverticulum: painless, brick-red, large. Give blood; technetium scan"
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            "Over 5 years",
+            "Fissure, juvenile polyp",
+            "Ulcerative colitis, Crohn's disease, dysentery, portal hypertension"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-constip",
+      "content": [
+        {
+          "text": "Most constipation has no disease behind it: hard painful stools, holding on, and leaking that looks like diarrhoea. The "
+        },
+        {
+          "text": "red flags",
+          "bold": true
+        },
+        {
+          "text": " are no meconium in the first 48 hours, trouble from the first weeks of life, a swollen belly with vomiting, poor growth, weak legs, and an anus that looks wrong or lies too far forward. Those children need a surgeon, not another laxative. For the rest, NICE puts "
+        },
+        {
+          "text": "macrogol (polyethylene glycol)",
+          "bold": true
+        },
+        {
+          "text": " first: a rising daily dose until the bowel is clear, which often makes the leaking worse for some days, then a smaller daily dose for months. Add fluids, fibre, and sitting on the toilet after meals. Enemas come only after oral treatment has failed; manual evacuation is last."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pgn-bleed",
+      "questionId": "q-pgn-bleed"
+    },
+    {
+      "type": "heading",
+      "id": "h-pgn-fb",
+      "level": 1,
+      "text": "Swallowed and inhaled objects",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-bbwhy",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "button battery",
+          "bold": true
+        },
+        {
+          "text": " in the gullet is one of the few emergencies measured in minutes. Current flows through the wet lining and makes alkali at the negative pole. The burn starts within 15 minutes and can go through the wall within 2 hours. It may later open into the trachea or the aorta. The child may only drool, cough or refuse food, and the swallowing is often not seen. So "
+        },
+        {
+          "text": "X-ray every child with a possible swallowed coin",
+          "bold": true
+        },
+        {
+          "text": ", neck to pelvis, with a side view."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pgn-bb-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b3deb8e9cd1993ae277045889b2c3d1cdda416a4158ca0fc4c3be078597c208d",
+        "width": 1600,
+        "height": 2062
+      },
+      "alt": "Two chest X-rays of a child side by side. On the front view an arrow points to a round metal disc in the midline over the lower chest, with a second ring just inside its edge. On the side view the disc is seen edge-on behind the heart.",
+      "caption": "Button battery stuck in the lower oesophagus. Front view: the second ring inside the edge marks a battery, not a coin. Side view: the disc lies edge-on in the line of the oesophagus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-rays, front and side views, of a button battery in the lower oesophagus of a child (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499919/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e113261, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pgn-bbalgo",
+      "title": "A metal disc on the film",
+      "nodes": [
+        {
+          "id": "n-type",
+          "text": "Double ring on the front view, or a step at the edge on the side view?",
+          "branches": [
+            {
+              "label": "Yes, or you cannot tell",
+              "to": "n-where"
+            },
+            {
+              "label": "No: a coin",
+              "to": "n-coin"
+            }
+          ]
+        },
+        {
+          "id": "n-where",
+          "text": "Battery. Where is it?",
+          "branches": [
+            {
+              "label": "Oesophagus",
+              "outcome": "Remove by endoscopy under general anaesthesia at once, within 2 hours, fasted or not. If near the aorta or already bleeding, have the cardiothoracic team in the room. On the way, if over 1 year, able to swallow and within 12 hours: honey 10 mL every 10 minutes, up to 6 doses. It must not delay anything."
+            },
+            {
+              "label": "Stomach, with pain, vomiting or blood",
+              "outcome": "Urgent endoscopy."
+            },
+            {
+              "label": "Stomach, well child",
+              "outcome": "Call the endoscopy team: scope early if the child is young, the battery is large or the time is unknown. Otherwise repeat the film."
+            },
+            {
+              "label": "Beyond the stomach",
+              "outcome": "Watch the stool and repeat the film. Surgery for pain, bleeding or a battery that does not move."
+            }
+          ]
+        },
+        {
+          "id": "n-coin",
+          "text": "Coin in the oesophagus: drooling or distressed?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Remove urgently."
+            },
+            {
+              "label": "No",
+              "outcome": "Repeat the film; many pass. Remove within 24 hours if it is still there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pgn-bbafter",
+      "content": [
+        {
+          "text": "The danger outlasts the battery.",
+          "bold": true
+        },
+        {
+          "text": " Look at the burn at endoscopy and, if there is no hole, the American poison centre guideline washes it with 0.25% sterile acetic acid. Admit. If the burn faces the aorta, do a contrast CT or MRI. "
+        },
+        {
+          "text": "Any blood from the mouth or in the stool in the next 4 weeks may be the warning bleed of an aortic fistula",
+          "bold": true
+        },
+        {
+          "text": ". Stridor or a hoarse voice means a fistula or nerve palsy; a stricture comes later."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pgn-otherfb",
+      "caption": "Other objects",
+      "rowHeaders": true,
+      "columns": [
+        "Object",
+        "Risk",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-mag",
+          "cells": [
+            "Two or more magnets, or one with other metal",
+            "They grip each other through bowel walls and make holes",
+            "Remove early even if the child is well; surgery if they stop moving or it hurts. One magnet alone: treat as a blunt object"
+          ]
+        },
+        {
+          "id": "r-sharp",
+          "cells": [
+            "Open pin, bone, blade",
+            "Perforation",
+            "Remove at once from the oesophagus, soon from the stomach"
+          ]
+        },
+        {
+          "id": "r-nose",
+          "cells": [
+            "Battery in the nose or ear",
+            "Septal hole, burnt ear canal",
+            "Take it out now. No drops, no washing"
+          ]
+        },
+        {
+          "id": "r-pea",
+          "cells": [
+            "Seed or bead in the nose or ear",
+            "One-sided foul discharge",
+            "Remove under vision; do not syringe a seed, which swells"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pgn-battery",
+      "questionId": "q-pgn-battery"
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-airway",
+      "content": [
+        {
+          "text": "Inhaled objects.",
+          "bold": true
+        },
+        {
+          "text": " Peanuts and seeds are the classic cause, at 1 to 3 years. The story is sudden choking, then cough, a wheeze on one side and quieter breath sounds there. The film may show one lung over-filled and a shifted chest, but it is "
+        },
+        {
+          "text": "normal in about a fifth to a third",
+          "bold": true
+        },
+        {
+          "text": ". So the story alone justifies rigid bronchoscopy under general anaesthesia. Later signs are a pneumonia that keeps coming back in the same place."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pgn-choke",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-cough",
+          "text": "Coughing well: encourage it and do nothing else."
+        },
+        {
+          "id": "i-inf",
+          "text": [
+            {
+              "text": "Cannot cough, under 1 year: 5 back blows with the head down, then 5 "
+            },
+            {
+              "text": "chest",
+              "bold": true
+            },
+            {
+              "text": " thrusts. Repeat."
+            }
+          ]
+        },
+        {
+          "id": "i-old",
+          "text": "Cannot cough, over 1 year: 5 back blows, then 5 abdominal thrusts. Repeat."
+        },
+        {
+          "id": "i-cpr",
+          "text": [
+            {
+              "text": "Unconscious: start CPR and look in the mouth before each set of breaths. "
+            },
+            {
+              "text": "No blind finger sweep.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pgn-inhaled",
+      "questionId": "q-pgn-inhaled"
+    },
+    {
+      "type": "india",
+      "id": "b-pgn-india",
+      "content": "Three habits cost Indian children dearly. A coin or cloth is strapped over a navel hernia, which macerates the skin and does not speed closure. Groundnuts, chana and supari are given to toddlers, and these are the objects most often taken out of their airways: none before about 5 years. A child with weeks of neck nodes is given repeated antibiotics, when national guidance asks for a sample for molecular testing. For costs, Rashtriya Bal Swasthya Karyakram screens children from birth to 18 years free of charge and refers them to district centres, with surgery for listed birth defects.",
+      "sources": [
+        "Rashtriya Bal Swasthya Karyakram, MoHFW",
+        "National TB Elimination Programme: paediatric TB guidance"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pgn-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Weigh the child. Bolus 10 mL/kg; maintenance 100, 50 and 20 mL/kg a day; isotonic fluid only."
+        },
+        {
+          "id": "p2",
+          "text": "Paracetamol 15 mg/kg, ibuprofen 10 mg/kg, morphine 0.05 to 0.1 mg/kg. No codeine under 12."
+        },
+        {
+          "id": "p3",
+          "text": "Inguinal hernia: operate soon, herniotomy without mesh. Hydrocele: wait at least a year. Navel: wait to 4 or 5 years."
+        },
+        {
+          "id": "p4",
+          "text": "Green vomit in a baby is volvulus. Screaming fits at 5 to 9 months are intussusception."
+        },
+        {
+          "id": "p5",
+          "text": "Painless brick-red bleeding in a toddler: Meckel's diverticulum. Constipation from birth: Hirschsprung disease."
+        },
+        {
+          "id": "p6",
+          "text": "Button battery in the oesophagus: out within 2 hours. Honey on the way if over 1 year."
+        },
+        {
+          "id": "p7",
+          "text": "A clear choking story means bronchoscopy, even with a normal film."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pgn-hernia",
+      "stem": "A 4-month-old boy has had a hard, tender right groin lump for 5 hours. He cries but is pink, with a soft abdomen, normal skin over the lump and both testes in the scrotum. After analgesia the lump reduces with gentle pressure. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Home, with repair at 1 year"
+        },
+        {
+          "key": "B",
+          "text": "Admit, and do a herniotomy after 24 to 48 hours"
+        },
+        {
+          "key": "C",
+          "text": "Emergency operation tonight"
+        },
+        {
+          "key": "D",
+          "text": "Mesh repair at 2 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Once it is back, the emergency seems over, and hydroceles do wait a year.",
+          "C": "A trapped hernia sounds like an operation at any hour.",
+          "D": "Mesh is standard in adults."
+        },
+        "whyRight": "The hernia reduced and he has no sign of dead bowel. Waiting 24 to 48 hours lets the swelling go, which protects the vas and vessels. Sending him home risks another strangulation, which is common in infants.",
+        "memoryCues": [
+          "Reduced today, repaired this week.",
+          "Child: tie the sac, no mesh."
+        ],
+        "allOptions": {
+          "A": "Unsafe. It can trap again within days.",
+          "B": "Correct. The swollen tissues settle first, but he does not go home with the hernia.",
+          "C": "Needed when it will not reduce, or with peritonitis or shock. Swollen tissue tears easily, and the vas is at risk.",
+          "D": "No mesh in children: the fault is an open sac, not a weak wall."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, General paediatrics (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hernia",
+        "paediatric-surgery"
+      ],
+      "teaches": [
+        "b-pgn-irred",
+        "b-pgn-lump"
+      ]
+    },
+    {
+      "id": "q-pgn-fluid",
+      "stem": "A 24 kg girl is nil by mouth after an appendicectomy. What is her full maintenance volume by the Holliday-Segar formula, and in which fluid?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2,400 mL a day of 0.9% saline with 5% glucose"
+        },
+        {
+          "key": "B",
+          "text": "1,580 mL a day of 0.18% saline with 4.3% glucose"
+        },
+        {
+          "key": "C",
+          "text": "1,580 mL a day of 0.9% saline with 5% glucose"
+        },
+        {
+          "key": "D",
+          "text": "1,200 mL a day of plain 5% glucose"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 100 mL/kg rule is the best remembered part.",
+          "B": "The volume is right, and this fluid was the standard for years.",
+          "D": "It gives sugar to a fasting child, and 50 mL/kg sounds familiar."
+        },
+        "whyRight": "First 10 kg: 1,000 mL. Next 10 kg: 500 mL. Last 4 kg: 80 mL. Total 1,580 mL a day, about 65 mL an hour. NICE NG29 asks for isotonic fluid (sodium 131 to 154 mmol/L), because ADH after surgery holds on to free water.",
+        "memoryCues": [
+          "100, 50, 20 a day; 4, 2, 1 an hour.",
+          "Isotonic in, sodium safe."
+        ],
+        "allOptions": {
+          "A": "100 mL/kg is only for the first 10 kg. This would overload her.",
+          "B": "The hypotonic fluid risks a low sodium and fits after surgery.",
+          "C": "Correct: 1,000 + 500 + 80 mL, isotonic. Many units then give only 50 to 80% of it after surgery.",
+          "D": "No sodium at all. It acts as free water."
+        },
+        "references": [
+          {
+            "source": "NICE NG29: Intravenous fluid therapy in children and young people in hospital"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fluids",
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-pgn-fluid",
+        "b-pgn-hypo"
+      ]
+    },
+    {
+      "id": "q-pgn-bleed",
+      "stem": "A 2-year-old passes a large amount of brick-red blood without pain. He is pale, with a pulse of 160. The abdomen is soft and the anus is normal. Which diagnosis fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bleeding Meckel's diverticulum"
+        },
+        {
+          "key": "B",
+          "text": "Anal fissure"
+        },
+        {
+          "key": "C",
+          "text": "Intussusception"
+        },
+        {
+          "key": "D",
+          "text": "Juvenile polyp"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the commonest cause of blood in the stool at this age.",
+          "C": "It causes red stool in small children.",
+          "D": "It bleeds without pain in this age group."
+        },
+        "whyRight": "Painless, large, brick-red bleeding in a toddler is a Meckel's diverticulum until shown otherwise. Resuscitate with blood, then a technetium scan if stable, or go to laparoscopy.",
+        "memoryCues": [
+          "Painless and pale: Meckel. Painful and streaky: fissure.",
+          "A polyp drips, a Meckel pours."
+        ],
+        "allOptions": {
+          "A": "Correct. Acid from gastric lining in the diverticulum ulcerates the ileum beside it.",
+          "B": "A fissure gives streaks on a hard, painful stool. It does not cause shock.",
+          "C": "It brings screaming fits, vomiting and jelly-like stool, mostly before the first birthday.",
+          "D": "A polyp gives small bright bleeds in a well child."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, General paediatrics (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rectal-bleeding",
+        "meckel"
+      ],
+      "teaches": [
+        "b-pgn-bleed"
+      ]
+    },
+    {
+      "id": "q-pgn-battery",
+      "stem": "An 18-month-old has drooled for 2 hours. The film shows a round disc in the upper oesophagus with a double ring. She had milk an hour ago. The endoscopy team can be ready in 20 minutes. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait 6 hours for an empty stomach, then endoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Observe and repeat the film tomorrow, as many discs pass"
+        },
+        {
+          "key": "C",
+          "text": "Give an emetic to bring it up"
+        },
+        {
+          "key": "D",
+          "text": "Take her to theatre now, giving honey only while the team gets ready"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fasting protects the airway in most procedures.",
+          "B": "That is reasonable for a coin in a well child.",
+          "C": "It looks quick and avoids an anaesthetic."
+        },
+        "whyRight": "A battery in the oesophagus must come out at once, ideally within 2 hours of swallowing, whatever the fasting state. Honey 10 mL every 10 minutes is a bridge in a child over 1 year who can swallow, within 12 hours of the event.",
+        "memoryCues": [
+          "Double ring: double quick.",
+          "Honey is for the journey, not the cure."
+        ],
+        "allOptions": {
+          "A": "The battery burns through in that time. The airway is protected with a tube instead.",
+          "B": "The double ring marks a battery, not a coin.",
+          "C": "Vomiting risks aspiration and does not free an impacted battery.",
+          "D": "Correct. Honey coats and neutralises, but removal is the treatment."
+        },
+        "references": [
+          {
+            "source": "ESPGHAN position paper on foreign body ingestion in children, 2026"
+          },
+          {
+            "source": "National Capital Poison Center: button battery guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "button-battery",
+        "foreign-body"
+      ],
+      "teaches": [
+        "b-pgn-bbalgo",
+        "b-pgn-bbwhy"
+      ]
+    },
+    {
+      "id": "q-pgn-inhaled",
+      "stem": "A 2-year-old choked while eating peanuts yesterday. Today he has a cough and a soft wheeze on the right. The chest film is normal. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Salbutamol and review in a week"
+        },
+        {
+          "key": "B",
+          "text": "Rigid bronchoscopy under general anaesthesia"
+        },
+        {
+          "key": "C",
+          "text": "Reassure, because the film is normal"
+        },
+        {
+          "key": "D",
+          "text": "Antibiotics for early pneumonia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Wheeze at this age is usually viral or asthma.",
+          "C": "A clear film feels like proof.",
+          "D": "A cough after choking may be infection."
+        },
+        "whyRight": "A witnessed choking episode with a one-sided wheeze is an inhaled object until bronchoscopy says otherwise. The plain film misses vegetable matter.",
+        "memoryCues": [
+          "The story beats the film.",
+          "One-sided wheeze: look inside."
+        ],
+        "allOptions": {
+          "A": "A sudden start and a one-sided wheeze point to an object.",
+          "B": "Correct. The history and the one-sided sign are enough.",
+          "C": "Peanuts do not show, and up to a third of films are normal.",
+          "D": "Infection follows the object. Treating it alone lets it return."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, General paediatrics (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "foreign-body",
+        "airway"
+      ],
+      "teaches": [
+        "b-pgn-airway"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pgn-bolus",
+      "front": "Fluid bolus for a shocked child (NICE)?",
+      "back": "10 mL/kg of glucose-free isotonic crystalloid over less than 10 minutes, then reassess.",
+      "sourceBlockId": "b-pgn-fluid",
+      "kind": "manual",
+      "sourcePart": "r-bolus"
+    },
+    {
+      "id": "c-pgn-maint",
+      "front": "Holliday-Segar maintenance?",
+      "back": "100 mL/kg a day for the first 10 kg, 50 for the next 10, 20 for each kg above. By the hour 4, 2, 1.",
+      "sourceBlockId": "b-pgn-fluid",
+      "kind": "manual",
+      "sourcePart": "r-maint"
+    },
+    {
+      "id": "c-pgn-para",
+      "front": "Paracetamol dose and daily limit in a child?",
+      "back": "15 mg/kg every 6 hours; 60 mg/kg a day, never above 4 g.",
+      "sourceBlockId": "b-pgn-drug",
+      "kind": "manual",
+      "sourcePart": "r-para"
+    },
+    {
+      "id": "c-pgn-ibu",
+      "front": "Ibuprofen dose in a child?",
+      "back": "10 mg/kg every 6 to 8 hours, maximum 400 mg a dose, 30 mg/kg a day; from 3 months.",
+      "sourceBlockId": "b-pgn-drug",
+      "kind": "manual",
+      "sourcePart": "r-ibu"
+    },
+    {
+      "id": "c-pgn-hyd",
+      "front": "Congenital hydrocele: when to operate?",
+      "back": "If still there after at least 12 months of watching, or earlier if there is a hernia.",
+      "sourceBlockId": "b-pgn-lump",
+      "kind": "manual",
+      "sourcePart": "r-hyd"
+    },
+    {
+      "id": "c-pgn-umb",
+      "front": "Infant umbilical hernia: plan?",
+      "back": "Wait. Most close by 2 to 3 years; repair at about 4 to 5 years. No coins or strapping.",
+      "sourceBlockId": "b-pgn-lump",
+      "kind": "manual",
+      "sourcePart": "r-umb"
+    },
+    {
+      "id": "c-pgn-hip",
+      "front": "What did the HIP trial show?",
+      "back": "In preterm babies, hernia repair after discharge and beyond 55 weeks postmenstrual age had fewer serious adverse events (18% against 28%).",
+      "sourceBlockId": "b-pgn-preterm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgn-vas",
+      "front": "Structure most at risk in an infant herniotomy?",
+      "back": "The vas, with the testicular vessels: peel them off the sac, never grasp the vas.",
+      "sourceBlockId": "b-pgn-hernop",
+      "kind": "manual",
+      "sourcePart": "i-sac"
+    },
+    {
+      "id": "c-pgn-meck",
+      "front": "Large, painless, brick-red bleed in a toddler?",
+      "back": "Meckel's diverticulum. Blood first, technetium scan if stable.",
+      "sourceBlockId": "b-pgn-bleed",
+      "kind": "manual",
+      "sourcePart": "r-b3"
+    },
+    {
+      "id": "c-pgn-flags",
+      "front": "Red flags in childhood constipation?",
+      "back": "No meconium in 48 hours, onset in the first weeks, distension with vomiting, poor growth, weak legs, abnormal anus.",
+      "sourceBlockId": "b-pgn-constip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgn-ring",
+      "front": "Coin or battery on the film?",
+      "back": "Battery: double ring on the front view, a step at the edge on the side view.",
+      "sourceBlockId": "b-pgn-bb-image",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgn-honey",
+      "front": "Honey for a swallowed battery: rules?",
+      "back": "Over 1 year, can swallow, within 12 hours: 10 mL every 10 minutes, up to 6 doses. Never delay removal.",
+      "sourceBlockId": "b-pgn-bbalgo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pgn-mag",
+      "front": "Two magnets swallowed, child well?",
+      "back": "Remove early: they trap bowel wall between them and perforate it.",
+      "sourceBlockId": "b-pgn-otherfb",
+      "kind": "manual",
+      "sourcePart": "r-mag"
+    },
+    {
+      "id": "c-pgn-choke",
+      "front": "Choking infant under 1 year who cannot cough?",
+      "back": "5 back blows, then 5 chest thrusts. No abdominal thrusts, no blind sweep.",
+      "sourceBlockId": "b-pgn-choke",
+      "kind": "manual",
+      "sourcePart": "i-inf"
+    }
+  ]
+}

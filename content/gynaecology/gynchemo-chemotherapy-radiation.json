@@ -1,0 +1,1630 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gynchemo-chemotherapy-radiation",
+    "title": "Chemotherapy, targeted drugs and radiotherapy for gynaecological cancer",
+    "book": "williams-gynecology-4e",
+    "chapter": 27,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Carboplatin AUC",
+      "Calvert formula",
+      "Cisplatin",
+      "Paclitaxel",
+      "Extravasation",
+      "Febrile neutropenia",
+      "Neutropenic sepsis",
+      "PARP inhibitor",
+      "Checkpoint inhibitor",
+      "Brachytherapy",
+      "Point A and point B",
+      "Radiation proctitis"
+    ],
+    "alsoCovers": [
+      28
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASCO/IDSA: outpatient management of fever and neutropenia (2018)",
+      "ESMO-EONS: management of chemotherapy extravasation",
+      "MASCC/ESMO: prevention of nausea and vomiting",
+      "ASCO: management of immune-related adverse events (2021)",
+      "ICRU Report 89: brachytherapy for cancer of the cervix",
+      "EMBRACE II planning aims",
+      "PARCER trial (Tata Memorial Centre)",
+      "QUANTEC: normal tissue effects (2010)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T21:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-gc-fever",
+    "q-gc-pointa"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gc-drugs",
+      "level": 1,
+      "text": "The drugs and their limits",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-gc-principle",
+      "content": [
+        {
+          "text": "Chemotherapy kills a constant "
+        },
+        {
+          "text": "fraction",
+          "bold": true
+        },
+        {
+          "text": " of dividing cells with each dose, so it is repeated in cycles and works best when little tumour is left. Drugs are combined when they act differently and harm different organs. "
+        },
+        {
+          "text": "Neoadjuvant",
+          "bold": true
+        },
+        {
+          "text": " is before surgery, "
+        },
+        {
+          "text": "adjuvant",
+          "bold": true
+        },
+        {
+          "text": " after it, "
+        },
+        {
+          "text": "concurrent",
+          "bold": true
+        },
+        {
+          "text": " with radiotherapy (where it makes cells more sensitive), and "
+        },
+        {
+          "text": "maintenance",
+          "bold": true
+        },
+        {
+          "text": " keeps a response going. A relapse within 6 months of the last platinum dose means that resistance is likely."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gc-table",
+      "caption": "Main drugs and the toxicity that limits each",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Watch for",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-carbo",
+          "cells": [
+            [
+              {
+                "text": "Carboplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Platelets",
+                "bold": true
+              },
+              {
+                "text": "; allergy in later cycles"
+              }
+            ],
+            "Dose by AUC (Calvert), not by surface area"
+          ]
+        },
+        {
+          "id": "r-cis",
+          "cells": [
+            [
+              {
+                "text": "Cisplatin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Kidney",
+                "bold": true
+              },
+              {
+                "text": ", hearing, nerves, low magnesium, severe vomiting"
+              }
+            ],
+            "With pelvic radiotherapy: 40 mg/m2 weekly. Saline hydration with magnesium. Look again at creatinine clearance before each dose"
+          ]
+        },
+        {
+          "id": "r-pac",
+          "cells": [
+            [
+              {
+                "text": "Paclitaxel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Nerves",
+                "bold": true
+              },
+              {
+                "text": ", neutrophils, hair; allergy in the first two doses"
+              }
+            ],
+            "175 mg/m2 over 3 hours every 3 weeks, or 80 mg/m2 weekly. Steroid and antihistamines first"
+          ]
+        },
+        {
+          "id": "r-dox",
+          "cells": [
+            "Doxorubicin",
+            [
+              {
+                "text": "Heart",
+                "bold": true
+              },
+              {
+                "text": ": failure in about 5% at 400 mg/m2 and 26% at 550"
+              }
+            ],
+            "Echocardiogram first. Keep the lifetime total below 450 mg/m2, lower with heart disease or chest radiotherapy"
+          ]
+        },
+        {
+          "id": "r-pld",
+          "cells": [
+            "Liposomal doxorubicin",
+            [
+              {
+                "text": "Hand-foot syndrome",
+                "bold": true
+              },
+              {
+                "text": ", sore mouth"
+              }
+            ],
+            "40 mg/m2 every 4 weeks. Avoid heat and tight shoes"
+          ]
+        },
+        {
+          "id": "r-bleo",
+          "cells": [
+            "Bleomycin",
+            [
+              {
+                "text": "Lung",
+                "bold": true
+              },
+              {
+                "text": ", steeply above 400 units"
+              }
+            ],
+            "Stop for a dry cough or basal crackles. Avoid high oxygen for life"
+          ]
+        },
+        {
+          "id": "r-ifo",
+          "cells": [
+            "Ifosfamide",
+            "Bladder bleeding, confusion",
+            "Mesna and fluids"
+          ]
+        },
+        {
+          "id": "r-gem",
+          "cells": [
+            "Gemcitabine, topotecan",
+            "Marrow",
+            "Weekly counts"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gc-calvert",
+      "content": [
+        {
+          "text": "Calvert formula:",
+          "bold": true
+        },
+        {
+          "text": " carboplatin dose in mg = AUC x (GFR + 25). With a GFR of 75 mL/min, AUC 5 is 5 x 100 = "
+        },
+        {
+          "text": "500 mg",
+          "bold": true
+        },
+        {
+          "text": ". A low creatinine in a thin, wasted woman makes the estimated GFR falsely high, and the dose toxic. So cap the estimated GFR at "
+        },
+        {
+          "text": "125 mL/min",
+          "bold": true
+        },
+        {
+          "text": ": AUC 5 is then never more than 750 mg. Many gynaecology units also enter a very low creatinine as 0.7 mg/dL."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gc-before",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-id",
+          "text": "Right woman, drug, dose, day. Weight, performance status, consent, pregnancy test, and fertility and contraception talk before cycle 1."
+        },
+        {
+          "id": "i-count",
+          "text": [
+            {
+              "text": "Usual minimum: neutrophils "
+            },
+            {
+              "text": "1,500",
+              "bold": true
+            },
+            {
+              "text": " and platelets "
+            },
+            {
+              "text": "100,000",
+              "bold": true
+            },
+            {
+              "text": "/microlitre. Germ cell tumours are the exception: do not delay curative BEP for a low neutrophil count alone."
+            }
+          ]
+        },
+        {
+          "id": "i-organ",
+          "text": "Creatinine, liver tests, magnesium. Ask about numb fingers, hearing, breath, fever."
+        },
+        {
+          "id": "i-vomit",
+          "text": [
+            {
+              "text": "Cisplatin:",
+              "bold": true
+            },
+            {
+              "text": " NK1 blocker, 5-HT3 blocker, dexamethasone and olanzapine. "
+            },
+            {
+              "text": "Carboplatin AUC 4 or more:",
+              "bold": true
+            },
+            {
+              "text": " the first three."
+            }
+          ]
+        },
+        {
+          "id": "i-line",
+          "text": "A new, good vein away from the back of the hand and the elbow, or a central port. Check blood return."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gc-cap",
+      "questionId": "q-gc-cap"
+    },
+    {
+      "type": "heading",
+      "id": "h-gc-crises",
+      "level": 1,
+      "text": "Four emergencies on the day ward",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-gc-fn",
+      "content": [
+        {
+          "text": "Neutropenic sepsis.",
+          "bold": true
+        },
+        {
+          "text": " Fever is 38.3 °C once, or 38.0 °C for an hour, with neutrophils under "
+        },
+        {
+          "text": "500",
+          "bold": true
+        },
+        {
+          "text": "/microlitre or expected to fall there within 48 hours. The low point is 7 to 14 days after treatment. She may have no pus and no signs, and an older woman or one on steroids may have no fever. Prevent it with G-CSF from cycle 1 if the regimen’s risk is 20% or more, or 10 to 20% in a frail or older woman. "
+        },
+        {
+          "text": "First IV antibiotic within 60 minutes. Do not wait for the count.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gc-fnalgo",
+      "title": "Fever or feeling ill within 6 weeks of chemotherapy",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Take cultures (peripheral and port), count and lactate. Give the first dose now: piperacillin-tazobactam 4.5 g IV. Is she shocked, confused or short of breath?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Sepsis care: fluid, oxygen, intensive care. A carbapenem, with an aminoglycoside if resistance is likely."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Is the neutrophil count under 500, or falling towards it?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat the source found. Stop broad cover if there is none and she is well."
+            },
+            {
+              "label": "Yes",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "MASCC score 21 or more, well, eating, with a carer and transport?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Watch 4 hours, then oral ciprofloxacin with amoxicillin-clavulanate at home and daily contact."
+            },
+            {
+              "label": "No",
+              "outcome": "Admit. Piperacillin-tazobactam 4.5 g every 6 hours or cefepime 2 g every 8 hours. Think of fungus if fever lasts 4 to 7 days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gc-extrav",
+      "caption": "Extravasation: stop, leave the needle, draw back, never flush",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Then"
+      ],
+      "rows": [
+        {
+          "id": "r-anthra",
+          "cells": [
+            [
+              {
+                "text": "Anthracycline",
+                "bold": true
+              },
+              {
+                "text": " (doxorubicin): deep ulcers over weeks"
+              }
+            ],
+            [
+              {
+                "text": "Cold",
+                "bold": true
+              },
+              {
+                "text": " packs. "
+              },
+              {
+                "text": "Dexrazoxane",
+                "bold": true
+              },
+              {
+                "text": " IV in the other arm "
+              },
+              {
+                "text": "within 6 hours",
+                "bold": true
+              },
+              {
+                "text": ": 1,000 mg/m2, again on day 2, then 500 mg/m2 on day 3. No cooling for 15 minutes before and during it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vinca",
+          "cells": [
+            [
+              {
+                "text": "Vinca alkaloid",
+                "bold": true
+              },
+              {
+                "text": " (vincristine)"
+              }
+            ],
+            [
+              {
+                "text": "Warm",
+                "bold": true
+              },
+              {
+                "text": " packs and local hyaluronidase. Never cold"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tax",
+          "cells": [
+            "Paclitaxel, cisplatin",
+            "Usually irritate; large or strong leaks can ulcerate. Follow the unit’s protocol"
+          ]
+        },
+        {
+          "id": "r-allx",
+          "cells": [
+            "All",
+            "Mark and photograph the edge, raise the arm, call plastic surgery early for pain, blisters or a large leak"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gc-fever",
+      "questionId": "q-gc-fever"
+    },
+    {
+      "type": "image",
+      "id": "b-gc-extimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "0ae420cde832179c7a99a7e73ebd1da91f3a134fa68007090ff5e0c99f756af9",
+        "width": 755,
+        "height": 187
+      },
+      "alt": "Four photographs of the same forearm and elbow over time. A: faint redness and swelling with a small red mark. B: a yellow-brown blistered patch. C: a wide swollen purple-red area with peeling skin and a crusted ulcer. D: a healed scar with darker skin.",
+      "caption": "Anthracycline leak on day 0 (A), day 8 (B), week 6 (C) and month 7 (D). Day 0 looks harmless: that is when dexrazoxane works.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Anthracycline extravasation injury from day 0 to month 7 (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900700/",
+        "licence": "cc-by-4.0",
+        "credit": "Photograph: Front Oncol 2026;16:1733621, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-gc-hsr",
+      "caption": "Reaction during the infusion",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Paclitaxel",
+        "Carboplatin"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            [
+              {
+                "text": "First or second",
+                "bold": true
+              },
+              {
+                "text": " dose, within minutes"
+              }
+            ],
+            [
+              {
+                "text": "Late",
+                "bold": true
+              },
+              {
+                "text": ": under 1% in the first 5 cycles, up to 27% after 7 or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Why",
+            "The solvent (Cremophor)",
+            "True allergy, built up by repeated doses; more with BRCA mutations"
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Look",
+            "Flushing, tight chest, back pain",
+            "Itchy palms, flushing, cramps, then collapse"
+          ]
+        },
+        {
+          "id": "r-again",
+          "cells": [
+            "Again?",
+            "Usually yes: after recovery, more slowly, with steroid and antihistamines",
+            "Not by simply slowing it. Desensitise in a trained unit, or change drug"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gc-adren",
+      "content": [
+        {
+          "text": "Wheeze, low pressure or throat swelling is "
+        },
+        {
+          "text": "anaphylaxis",
+          "bold": true
+        },
+        {
+          "text": ", whatever the drug: stop the infusion and give "
+        },
+        {
+          "text": "adrenaline 0.5 mg IM",
+          "bold": true
+        },
+        {
+          "text": " into the outer thigh at once. Steroids and antihistamines come after it, never instead."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gc-target",
+      "level": 1,
+      "text": "PARP inhibitors, bevacizumab and immunotherapy",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-gc-targets",
+      "caption": "Newer drugs: the harm to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Harm",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-parp",
+          "cells": [
+            [
+              {
+                "text": "PARP inhibitors",
+                "bold": true
+              },
+              {
+                "text": " (olaparib 300 mg twice a day; niraparib 200 mg a day, 300 mg if 77 kg or more with platelets 150,000 or more)"
+              }
+            ],
+            "Anaemia, low platelets, nausea, high blood pressure (niraparib)",
+            [
+              {
+                "text": "Count weekly in the first month of niraparib, monthly for all. Counts that stay low after stopping: look for "
+              },
+              {
+                "text": "myelodysplasia or leukaemia",
+                "bold": true
+              },
+              {
+                "text": ", about 1 in 100, more after long use for relapse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bev",
+          "cells": [
+            [
+              {
+                "text": "Bevacizumab",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High pressure, protein in urine, clots, "
+              },
+              {
+                "text": "bowel perforation",
+                "bold": true
+              },
+              {
+                "text": ", fistula"
+              }
+            ],
+            "Stop 4 to 6 weeks before surgery; restart after 28 days"
+          ]
+        },
+        {
+          "id": "r-ici",
+          "cells": [
+            [
+              {
+                "text": "Checkpoint inhibitors",
+                "bold": true
+              },
+              {
+                "text": " (pembrolizumab, dostarlimab)"
+              }
+            ],
+            [
+              {
+                "text": "Any organ can inflame, weeks to "
+              },
+              {
+                "text": "months",
+                "bold": true
+              },
+              {
+                "text": " later, even after the last dose"
+              }
+            ],
+            "See below"
+          ]
+        },
+        {
+          "id": "r-adc",
+          "cells": [
+            "Mirvetuximab, tisotumab vedotin",
+            [
+              {
+                "text": "Eyes",
+                "bold": true
+              },
+              {
+                "text": ": cornea"
+              }
+            ],
+            "Eye examination and drops before and during"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gc-hsr",
+      "questionId": "q-gc-hsr"
+    },
+    {
+      "type": "text",
+      "id": "b-gc-irae",
+      "content": [
+        {
+          "text": "Immune side effects:",
+          "bold": true
+        },
+        {
+          "text": " rash, colitis, thyroid and pituitary failure, hepatitis, pneumonitis, and rarely "
+        },
+        {
+          "text": "myocarditis",
+          "bold": true
+        },
+        {
+          "text": ", which kills: do an ECG and troponin, and give methylprednisolone 500 mg to 1 g IV a day at once. For the rest, exclude infection, then treat by grade. "
+        },
+        {
+          "text": "Grade 2",
+          "bold": true
+        },
+        {
+          "text": " (moderate): hold the drug, prednisolone 0.5 to 1 mg/kg a day. "
+        },
+        {
+          "text": "Grade 3 to 4:",
+          "bold": true
+        },
+        {
+          "text": " admit, methylprednisolone 1 to 2 mg/kg IV a day, then taper over 4 to 6 weeks. No better in about 3 days: infliximab or vedolizumab for colitis, but "
+        },
+        {
+          "text": "never infliximab for hepatitis",
+          "bold": true
+        },
+        {
+          "text": ". For low hormones, replace them; give hydrocortisone "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " thyroxine."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gc-trap",
+      "title": "Where people go wrong: loperamide for diarrhoea on pembrolizumab",
+      "content": [
+        {
+          "text": "Diarrhoea on carboplatin is usually the drug. Diarrhoea on a checkpoint inhibitor is "
+        },
+        {
+          "text": "colitis until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ", and it can perforate. Four or more extra stools a day, blood or pain means stop the drug, send stool tests, and call the oncologist today."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gc-rt",
+      "level": 1,
+      "text": "Radiotherapy principles",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-gc-rtbio",
+      "content": [
+        {
+          "text": "Radiation breaks both strands of DNA; the cell dies when it tries to divide. Small daily "
+        },
+        {
+          "text": "fractions",
+          "bold": true
+        },
+        {
+          "text": " let normal tissue "
+        },
+        {
+          "text": "repair",
+          "bold": true
+        },
+        {
+          "text": " between doses while tumour cells move into sensitive phases and gain oxygen. Tumour cells also "
+        },
+        {
+          "text": "repopulate",
+          "bold": true
+        },
+        {
+          "text": ", so gaps cost cures: cervical cancer treatment should finish within "
+        },
+        {
+          "text": "8 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Doses from different schedules are compared as "
+        },
+        {
+          "text": "EQD2",
+          "bold": true
+        },
+        {
+          "text": ", the equal dose in 2 Gy fractions. Early effects (diarrhoea, burning urine, sore skin from about week 2 or 3) depend on total dose and pace: treat them and keep the schedule. Late effects (scar, vessels) depend on "
+        },
+        {
+          "text": "dose per fraction",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gc-colitis",
+      "questionId": "q-gc-colitis"
+    },
+    {
+      "type": "table",
+      "id": "b-gc-rttypes",
+      "caption": "External beam and brachytherapy",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "External beam",
+        "Brachytherapy"
+      ],
+      "rows": [
+        {
+          "id": "r-aim",
+          "cells": [
+            "Target",
+            "Pelvis and nodes, with margins",
+            "Tumour itself, from inside"
+          ]
+        },
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose",
+            "45 to 50.4 Gy in 25 to 28 fractions",
+            [
+              {
+                "text": "For cervix, brings the total to "
+              },
+              {
+                "text": "85 Gy EQD2",
+                "bold": true
+              },
+              {
+                "text": " or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fall",
+          "cells": [
+            "Why it works",
+            "Intensity-modulated beams bend round bowel",
+            [
+              {
+                "text": "Inverse square law",
+                "bold": true
+              },
+              {
+                "text": ": dose falls steeply, sparing bladder and rectum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "Used for",
+            "Nodes, positive margins, palliation of bleeding (often 8 Gy once)",
+            "Cervix (tandem with ovoids or ring), vaginal vault after hysterectomy (cylinder)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gc-points",
+      "content": [
+        {
+          "text": "Point A",
+          "bold": true
+        },
+        {
+          "text": " is 2 cm above the lateral vaginal fornix along the tandem and 2 cm to the side, where the "
+        },
+        {
+          "text": "uterine artery crosses the ureter",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Point B",
+          "bold": true
+        },
+        {
+          "text": " is 3 cm further out, 5 cm from the midline, and stands for the obturator nodes. Old vs new: dose was once prescribed to point A. Now MRI or CT shows the tumour, and the dose is planned to cover it (D90 of the high-risk target) while limiting the hottest 2 cm3 of each organ."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gc-tol",
+      "caption": "Tolerance to remember",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "Harm beyond it"
+      ],
+      "rows": [
+        {
+          "id": "r-ovary",
+          "cells": [
+            [
+              {
+                "text": "Ovary",
+                "bold": true
+              }
+            ],
+            "About 2 Gy kills half the eggs; about 14 Gy ends function at age 30, 6 Gy at 40",
+            "Menopause. Move the ovaries out of the field beforehand"
+          ]
+        },
+        {
+          "id": "r-kidney",
+          "cells": [
+            "Kidney",
+            "Mean dose to both under 15 to 18 Gy",
+            "Late kidney failure"
+          ]
+        },
+        {
+          "id": "r-bowel",
+          "cells": [
+            "Small bowel",
+            "Under 195 cm3 of the bowel space at 45 Gy",
+            "Obstruction, fistula"
+          ]
+        },
+        {
+          "id": "r-rectum",
+          "cells": [
+            "Rectum, sigmoid",
+            "Hottest 2 cm3: under 75 Gy EQD2 in total",
+            "Bleeding, ulcer, fistula"
+          ]
+        },
+        {
+          "id": "r-bladder",
+          "cells": [
+            "Bladder",
+            "Hottest 2 cm3: under 90 Gy EQD2 in total",
+            "Bleeding, small bladder"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gc-pointa",
+      "questionId": "q-gc-pointa"
+    },
+    {
+      "type": "table",
+      "id": "b-gc-late",
+      "caption": "Late effects: months to years",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-proct",
+          "cells": [
+            [
+              {
+                "text": "Proctitis",
+                "bold": true
+              },
+              {
+                "text": ": bleeding"
+              }
+            ],
+            [
+              {
+                "text": "Endoscopy to exclude cancer. Sucralfate enemas, argon plasma coagulation, hyperbaric oxygen. "
+              },
+              {
+                "text": "Do not biopsy the front rectal wall",
+                "bold": true
+              },
+              {
+                "text": " without need: it can become a fistula"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cyst",
+          "cells": [
+            "Haemorrhagic cystitis",
+            "Exclude cancer. Wash-out, coagulation, hyperbaric oxygen"
+          ]
+        },
+        {
+          "id": "r-vag",
+          "cells": [
+            [
+              {
+                "text": "Vaginal stenosis",
+                "bold": true
+              }
+            ],
+            "Dilator 2 to 3 times a week from 2 to 4 weeks after treatment, lubricant, vaginal oestrogen"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            [
+              {
+                "text": "Insufficiency fracture",
+                "bold": true
+              },
+              {
+                "text": " of the sacrum"
+              }
+            ],
+            "About 1 in 10, mostly within 2 years. MRI. Do not call it a metastasis"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Leg swelling, bowel obstruction, ureter stricture, second cancer",
+            "Ask, examine, scan the kidneys if creatinine rises"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gc-india",
+      "content": [
+        {
+          "text": "In the "
+        },
+        {
+          "text": "PARCER",
+          "bold": true
+        },
+        {
+          "text": " trial from Tata Memorial Centre, women treated after hysterectomy for cervical cancer had half the late bowel damage with image-guided intensity-modulated radiotherapy: "
+        },
+        {
+          "text": "21% against 42%",
+          "bold": true
+        },
+        {
+          "text": " at 3 years. Where only cobalt or conventional beams exist, brachytherapy on time matters more than a newer machine. Before starting, plan the travel, stay and Ayushman Bharat (PM-JAY) cover, because "
+        },
+        {
+          "text": "missed weeks",
+          "bold": true
+        },
+        {
+          "text": " are the commonest reason that good treatment fails."
+        }
+      ],
+      "sources": [
+        "PARCER trial, J Clin Oncol 2021",
+        "National Cancer Grid (India) guidelines: gynaecological cancers"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-gc-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Carboplatin mg = AUC x (GFR + 25), with GFR capped at 125."
+        },
+        {
+          "id": "p-2",
+          "text": "Cisplatin: kidney, ears, nerves. Paclitaxel: nerves. Doxorubicin: heart. Bleomycin: lung."
+        },
+        {
+          "id": "p-3",
+          "text": "Fever after chemotherapy: antibiotic within 60 minutes, before the count."
+        },
+        {
+          "id": "p-4",
+          "text": "Anthracycline leak: cold and dexrazoxane within 6 hours. Vinca leak: warm and hyaluronidase."
+        },
+        {
+          "id": "p-5",
+          "text": "Paclitaxel reacts early; carboplatin reacts late."
+        },
+        {
+          "id": "p-6",
+          "text": "Diarrhoea on immunotherapy is colitis until proved otherwise."
+        },
+        {
+          "id": "p-7",
+          "text": "Point A: 2 cm up, 2 cm out. Finish cervical cancer treatment within 8 weeks."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gc-cap",
+      "stem": "A woman of 50, wasted by ovarian cancer to 48 kg, has a creatinine of 0.3 mg/dL. Her estimated GFR comes out at 170 mL/min. She is due carboplatin AUC 5. What dose limit applies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "975 mg, using the GFR of 170"
+        },
+        {
+          "key": "B",
+          "text": "850 mg, using a GFR of 170 without adding 25"
+        },
+        {
+          "key": "C",
+          "text": "750 mg, using a GFR capped at 125"
+        },
+        {
+          "key": "D",
+          "text": "625 mg, using 125 without adding 25"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It follows the formula exactly.",
+          "B": "It looks like a safer version of the sum.",
+          "D": "The cap is right."
+        },
+        "whyRight": [
+          {
+            "text": "Low muscle mass gives a low creatinine and a "
+          },
+          {
+            "text": "falsely high GFR",
+            "bold": true
+          },
+          {
+            "text": ". Cap it at 125: 5 x 150 = "
+          },
+          {
+            "text": "750 mg at most",
+            "bold": true
+          },
+          {
+            "text": ". That is a ceiling, not her dose. With her creatinine entered as 0.7 the GFR is about 73 and the dose about 490 mg. Measure the GFR if you can."
+          }
+        ],
+        "memoryCues": [
+          "AUC x (GFR + 25). Cap 125."
+        ],
+        "allOptions": {
+          "A": "5 x 195. The GFR is falsely high in a wasted woman.",
+          "B": "The 25 stands for clearance outside the kidney and always stays.",
+          "C": "Correct: 5 x (125 + 25), and even this is a ceiling.",
+          "D": "The 25 was left out."
+        },
+        "references": [
+          {
+            "source": "Calvert et al., J Clin Oncol 1989"
+          },
+          {
+            "source": "US National Cancer Institute guidance: carboplatin dosing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dosing"
+      ],
+      "teaches": [
+        "b-gc-calvert"
+      ]
+    },
+    {
+      "id": "q-gc-fever",
+      "stem": "Ten days after carboplatin and paclitaxel a woman has a temperature of 38.4 °C and no other signs. The count will take 2 hours. What do you do now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cultures, then IV piperacillin-tazobactam at once"
+        },
+        {
+          "key": "B",
+          "text": "Wait for the count, then decide"
+        },
+        {
+          "key": "C",
+          "text": "Paracetamol and review tomorrow"
+        },
+        {
+          "key": "D",
+          "text": "Start G-CSF and hold antibiotics"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low-risk women may avoid admission.",
+          "C": "She looks well and has no source.",
+          "D": "It raises the neutrophil count."
+        },
+        "whyRight": [
+          {
+            "text": "Day 10 is when neutrophils are lowest. "
+          },
+          {
+            "text": "Assume neutropenic sepsis",
+            "bold": true
+          },
+          {
+            "text": " and give the first IV dose within the hour. Then use the count and the MASCC score to decide where to treat her."
+          }
+        ],
+        "memoryCues": [
+          "Fever plus chemo: treat first, count second.",
+          "No neutrophils, no pus."
+        ],
+        "allOptions": {
+          "A": "Correct: inside 60 minutes, before the count.",
+          "B": "Two hours is too long: risk is sorted after the first dose.",
+          "C": "Few neutrophils means few signs.",
+          "D": "It does not treat infection and is not routine for established fever."
+        },
+        "references": [
+          {
+            "source": "ASCO/IDSA: outpatient management of fever and neutropenia (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "emergency"
+      ],
+      "teaches": [
+        "b-gc-fn",
+        "b-gc-fnalgo"
+      ]
+    },
+    {
+      "id": "q-gc-hsr",
+      "stem": "In her eighth lifetime cycle of carboplatin a woman has itchy palms, flushing and a blood pressure of 75/40. What is the first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydrocortisone 200 mg IV"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline 0.5 mg IM"
+        },
+        {
+          "key": "C",
+          "text": "Pheniramine 45 mg IV"
+        },
+        {
+          "key": "D",
+          "text": "No drug: restart the infusion at half the rate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is in every reaction kit.",
+          "C": "She has itch and flushing.",
+          "D": "That works for many paclitaxel reactions."
+        },
+        "whyRight": [
+          {
+            "text": "Platinum allergy builds up: it is common "
+          },
+          {
+            "text": "after 7 or more cycles",
+            "bold": true
+          },
+          {
+            "text": ". Low pressure makes it anaphylaxis, and "
+          },
+          {
+            "text": "adrenaline IM",
+            "bold": true
+          },
+          {
+            "text": " is first. Later, desensitise or change the drug."
+          }
+        ],
+        "memoryCues": [
+          "Taxane: first two. Platinum: after many."
+        ],
+        "allOptions": {
+          "A": "Too slow for shock. Give it afterwards.",
+          "B": "Correct: this is anaphylaxis.",
+          "C": "It does not raise the pressure.",
+          "D": "Dangerous in true platinum allergy."
+        },
+        "references": [
+          {
+            "source": "Markman et al., J Clin Oncol 1999"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "emergency"
+      ],
+      "teaches": [
+        "b-gc-hsr",
+        "b-gc-adren"
+      ]
+    },
+    {
+      "id": "q-gc-colitis",
+      "stem": "Three months into pembrolizumab a woman has 8 watery stools a day with blood. Stool tests for infection are negative. What is the right treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loperamide, and give the next dose on time"
+        },
+        {
+          "key": "B",
+          "text": "Oral metronidazole for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Stop the drug and start mesalazine"
+        },
+        {
+          "key": "D",
+          "text": "Stop the drug, admit, methylprednisolone 1 to 2 mg/kg IV"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual answer for chemotherapy diarrhoea.",
+          "B": "Bloody diarrhoea suggests infection.",
+          "C": "It treats ulcerative colitis."
+        },
+        "whyRight": [
+          {
+            "text": "Seven or more extra stools a day is "
+          },
+          {
+            "text": "grade 3",
+            "bold": true
+          },
+          {
+            "text": ". Hold the drug and give high-dose steroid. If she is no better in about 3 days, add infliximab or vedolizumab."
+          }
+        ],
+        "memoryCues": [
+          "Checkpoint drug plus diarrhoea equals colitis."
+        ],
+        "allOptions": {
+          "A": "It hides colitis, and another dose worsens it.",
+          "B": "Tests are negative and the drug explains it.",
+          "C": "Too weak and slow for grade 3 immune colitis.",
+          "D": "Correct: the treatment of grade 3 immune colitis."
+        },
+        "references": [
+          {
+            "source": "ASCO: management of immune-related adverse events (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-gc-irae",
+        "b-gc-trap"
+      ]
+    },
+    {
+      "id": "q-gc-pointa",
+      "stem": "In cervical brachytherapy, which structures cross at point A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Obturator nerve and external iliac vein"
+        },
+        {
+          "key": "B",
+          "text": "Ureter and ovarian vessels"
+        },
+        {
+          "key": "C",
+          "text": "Uterine artery and ureter"
+        },
+        {
+          "key": "D",
+          "text": "Internal pudendal artery and pudendal nerve"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both lie on the pelvic side wall.",
+          "B": "They do run close together.",
+          "D": "They run together."
+        },
+        "whyRight": [
+          {
+            "text": "Point A lies in the paracervical tissue, "
+          },
+          {
+            "text": "2 cm above the lateral fornix and 2 cm lateral",
+            "bold": true
+          },
+          {
+            "text": ", where the uterine artery crosses over the ureter. This is why the dose there was thought to limit treatment."
+          }
+        ],
+        "memoryCues": [
+          "Two up, two out, water under the bridge."
+        ],
+        "allOptions": {
+          "A": "That is nearer point B, 5 cm from the midline.",
+          "B": "They meet at the pelvic brim.",
+          "C": "Correct: 2 cm up and 2 cm out from the fornix.",
+          "D": "They pass behind the ischial spine."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 89: brachytherapy for cancer of the cervix"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiotherapy"
+      ],
+      "teaches": [
+        "b-gc-points"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gc-calvert",
+      "front": "Calvert formula, and the GFR cap?",
+      "back": "Dose in mg = AUC x (GFR + 25). Cap GFR at 125 mL/min.",
+      "sourceBlockId": "b-gc-calvert",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gc-cis",
+      "front": "Cisplatin: three organs at risk and one electrolyte?",
+      "back": "Kidney, ears, nerves; low magnesium.",
+      "sourceBlockId": "b-gc-table",
+      "kind": "manual",
+      "sourcePart": "r-cis"
+    },
+    {
+      "id": "c-gc-dox",
+      "front": "Doxorubicin: heart failure at 400 and at 550 mg/m2?",
+      "back": "About 5% and 26%. Stay below 450 in a lifetime.",
+      "sourceBlockId": "b-gc-table",
+      "kind": "manual",
+      "sourcePart": "r-dox"
+    },
+    {
+      "id": "c-gc-bleo",
+      "front": "Bleomycin: organ, and lifelong warning?",
+      "back": "Lung. Avoid high oxygen unless she needs it.",
+      "sourceBlockId": "b-gc-table",
+      "kind": "manual",
+      "sourcePart": "r-bleo"
+    },
+    {
+      "id": "c-gc-fn",
+      "front": "Fever after chemotherapy: time to first antibiotic?",
+      "back": "Within 60 minutes. Do not wait for the count.",
+      "sourceBlockId": "b-gc-fn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gc-anthra",
+      "front": "Doxorubicin leak: pack and antidote?",
+      "back": "Cold. Dexrazoxane IV within 6 hours, for 3 days.",
+      "sourceBlockId": "b-gc-extrav",
+      "kind": "manual",
+      "sourcePart": "r-anthra"
+    },
+    {
+      "id": "c-gc-vinca",
+      "front": "Vincristine leak: pack and antidote?",
+      "back": "Warm. Hyaluronidase.",
+      "sourceBlockId": "b-gc-extrav",
+      "kind": "manual",
+      "sourcePart": "r-vinca"
+    },
+    {
+      "id": "c-gc-hsr",
+      "front": "Which reacts in cycle 1, which after cycle 7?",
+      "back": "Paclitaxel early (solvent). Carboplatin late (true allergy).",
+      "sourceBlockId": "b-gc-hsr",
+      "kind": "manual",
+      "sourcePart": "r-when"
+    },
+    {
+      "id": "c-gc-parp",
+      "front": "Blood counts stay low after stopping a PARP inhibitor?",
+      "back": "Look for myelodysplasia or acute leukaemia.",
+      "sourceBlockId": "b-gc-targets",
+      "kind": "manual",
+      "sourcePart": "r-parp"
+    },
+    {
+      "id": "c-gc-irae",
+      "front": "Grade 3 immune colitis: treatment?",
+      "back": "Stop the drug. Methylprednisolone 1 to 2 mg/kg IV a day; infliximab or vedolizumab if no better in 3 days.",
+      "sourceBlockId": "b-gc-irae",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gc-points",
+      "front": "Point A and point B: where?",
+      "back": "A: 2 cm above the fornix, 2 cm out. B: 5 cm from the midline.",
+      "sourceBlockId": "b-gc-points",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gc-ovary",
+      "front": "Radiation dose that kills half the eggs?",
+      "back": "About 2 Gy.",
+      "sourceBlockId": "b-gc-tol",
+      "kind": "manual",
+      "sourcePart": "r-ovary"
+    },
+    {
+      "id": "c-gc-sacrum",
+      "front": "New sacral pain 1 year after pelvic radiotherapy: what besides metastasis?",
+      "back": "Insufficiency fracture. MRI.",
+      "sourceBlockId": "b-gc-late",
+      "kind": "manual",
+      "sourcePart": "r-bone"
+    },
+    {
+      "id": "c-gc-parcer",
+      "front": "What did PARCER show?",
+      "back": "Image-guided IMRT halved late bowel toxicity: 21% against 42% at 3 years.",
+      "sourceBlockId": "b-gc-india",
+      "kind": "manual"
+    }
+  ]
+}
