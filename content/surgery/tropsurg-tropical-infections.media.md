@@ -26,6 +26,8 @@
 - Picture: sha256, figure, caption and CC BY 4.0 confirmed.
 - UNCHECKED: 1 cm sac rim; Buruli "very rare in India"; choice of diloxanide or paromomycin (standard teaching).
 
+- Fact check 25 Dec 2026: confirmed Diloxanide or paromomycin after metronidazole (PMC12969968, PMC13720626, PMC8548179).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

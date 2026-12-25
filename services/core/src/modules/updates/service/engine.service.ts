@@ -112,7 +112,7 @@ export class UpdatesEngineService {
     for (const u of mine.filter((x) => x.origin === 'engine' && x.draft?.sentBackFor && x.findId)) {
       const find = await this.finds.byId(u.findId!);
       await this.hold(runId, now);
-      if (find && (await this.writeOne(find, notes, u, now)) === 'written') written++;
+      if (find && (await this.writeOne(runId, find, notes, u, now)) === 'written') written++;
     }
     if (written) said.push(`Wrote ${written} again as asked.`);
 
@@ -127,7 +127,7 @@ export class UpdatesEngineService {
     for (const c of chosen) {
       await this.hold(runId, now);
       await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
-      if ((await this.writeOne(c.find, notes, null, now)) === 'written') written++;
+      if ((await this.writeOne(runId, c.find, notes, null, now)) === 'written') written++;
     }
     // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow.
     for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
@@ -135,7 +135,7 @@ export class UpdatesEngineService {
     return { found, written, note: `${said.join(' ')}${quiet}` };
   }
 
-  private async writeOne(find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left'> {
+  private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left'> {
     const at = find.textUrl ?? find.url;
     const original = find.text ?? (await this.originals.read(at));
     if (!original) {
@@ -145,7 +145,11 @@ export class UpdatesEngineService {
     const known = new Map([[at, original]]);
     const unsure = (claims: ClaimCheck[]) => claims.filter((c) => c.state !== 'supported');
     const reader: Reader = {
-      doubts: async (d) => unsure((await this.checking.second(d, known)) ?? this.checking.first(d, known)).map((c) => `"${c.text}": ${c.why}`),
+      doubts: async (d) => {
+        // Writing may have taken a careful model minutes: said again here, so that no other run thinks this one was cut off.
+        await this.hold(runId, now);
+        return unsure((await this.checking.second(d, known)) ?? this.checking.first(d, known)).map((c) => `"${c.text}": ${c.why}`);
+      },
       unproven: (d) => unsure(this.checking.first(d, known)).length,
     };
     const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null, reader);
@@ -155,6 +159,7 @@ export class UpdatesEngineService {
       return 'left';
     }
     const { document } = res;
+    await this.hold(runId, now);
     const second = await this.checking.second(document, known);
     const claims = second ?? this.checking.first(document, known);
     // A doctor may have acted while it was being written (discarded it, sent it back for something else, or saved one by

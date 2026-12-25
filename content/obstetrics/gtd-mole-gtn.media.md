@@ -28,6 +28,7 @@ Review, 25 Dec 2026 (second agent):
 - Size row: papers print "3 to 4" and "5 or more"; "3 to under 5" means the same.
 - Pictures: both files downloaded, sha256 match, CC BY 4.0, captions fit, no names or dates on them.
 - UNCHECKED: actinomycin D cap of 2 mg; about 3 consolidation cycles of EMA-CO; earlier menopause and late leukaemia; thyroid storm preparation; cysts shrinking in 2 to 4 months; pituitary hCG falling on the pill; donor eggs in NLRP7 disease; FOGSI anti-D wording for moles.
+- Fact check 25 Dec 2026: confirmed actinomycin D pulse at most 2 mg (GOG-0275 protocol); 2 to 3 more EMA-CO cycles once hCG is normal (NCCN, as quoted in PMC12998656), 4 for liver or brain spread (FIGO, PMC12411817); beta-blocker, antithyroid drug and iodine before evacuation (PMC10718378, PMC4697247); FOGSI 2022 wording: none needed for a complete mole, but give it if histology will be late, 150 micrograms before 20 weeks or 300 if that is not available.
 
 ## Pictures to import
 

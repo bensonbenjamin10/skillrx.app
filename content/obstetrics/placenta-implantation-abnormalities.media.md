@@ -24,6 +24,7 @@
 - Review, confirmed: hCG peak 50,000 to 100,000 at 8 to 10 weeks (PMC9174430); uteroplacental flow 500 to 700, up to 800 mL/min (PMC13600203, PMC12721902); cord short below 35 to 40 cm, long above 80 or 100 cm (PMC8541738, PMC8694399). Picture: S3 file matches sha256, licence and caption; no names in the margin.
 - Review, added: amnion nodosum and amniotic bands (from general knowledge, UNCHECKED).
 - UNCHECKED: progesterone until 10 weeks after loss of the corpus luteum (no open source found).
+- Fact check 25 Dec 2026: confirmed progesterone is needed if the corpus luteum is removed early (PMC10714016) and that it is the main source until about 10 weeks (O&G Magazine 22(1), RANZCOG); could not confirm 10 weeks as the stop date (one case report went on much longer). Left as written.
 
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |

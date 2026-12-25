@@ -46,3 +46,5 @@ Reviewer, 25 Dec 2026 (claude-opus-5-6). Replaces the UNCHECKED marks above wher
 - Corrected: catheter out within 24 hours (ERAS Society, PMC6038804).
 - Added: GLP-1 drugs before surgery (agrees with the surgical note on the high-risk patient).
 - UNCHECKED: 12 hours from spinal needle to first enoxaparin dose and 4 days for ertugliflozin (recalled standard advice); vault haematoma drainage at 48 hours (common practice).
+
+Fact check 25 Dec 2026: confirmed 12 hours from needle or catheter placement to prophylactic heparin and 4 hours after removal (PMC7927106; a UK hospital guideline allows 4 hours, so 12 is the cautious figure), ertugliflozin 4 days (FDA, PMC13719080), draining a vault haematoma that does not settle on antibiotics (PMC13199716); could not confirm 48 hours as the cut-off.

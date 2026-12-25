@@ -43,6 +43,7 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: oxytocin has no agreed ceiling: 20 mU a minute in some protocols (PMC6617790, PMC9032418), 32 standard and 40 in others (PMC9032418, PMC10689108). The note's wording stands. NICE NG235: raise no faster than every 30 minutes, to 3 to 4 contractions in 10.
 - Confirmed: rupture 0.5 to 0.9% (PMC13413987), classical or T-shaped scar 4 to 9% (PMC8290459); caesarean at 36 to 37 weeks after a rupture (PMC8704285; one model favours 34 to 36, PMC9564440); catheter 7 to 14 days or longer after obstructed labour (PMC11970140).
 - UNCHECKED: WHO 2014 advice against high-dose oxytocin; that 36 to 37 weeks is ACOG's own wording; pelvic cut-offs; amniotomy contraindications.
+- Fact check 25 Dec 2026: confirmed WHO 2014 advice against high-dose oxytocin plans for augmentation (recommendation 16, NBK258875); a unit stop of 20 mU a minute, and 40 as the top of published plans (PMC6617790, PMC9032418, PMC10689108); no amniotomy with a high head, vasa praevia or malpresentation (StatPearls NBK470167), or with placenta praevia, or HIV before full dilatation (MSF guideline 5.3). Avoided where possible with active genital herpes (Patient.info professional page).
 
 ## Pictures to import
 

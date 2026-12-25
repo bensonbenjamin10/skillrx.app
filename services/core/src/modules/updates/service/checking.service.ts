@@ -7,7 +7,7 @@ import { ORIGINALS, type Originals } from './ports';
 
 /** How much of the originals the second reader is given. */
 const ORIGINAL_MAX_CHARS = 400_000;
-const SECOND_READER_TIMEOUT_MS = 120_000;
+const SECOND_READER_TIMEOUT_MS = 290_000;
 
 const SYSTEM = [
   'You check a medical update for doctors against its original document. You did not write it. For every numbered line, decide if the',
@@ -65,7 +65,8 @@ export class UpdatesCheckingService {
       system: SYSTEM,
       prompt: `<original>\n${text}\n</original>\n\nLines (JSON):\n${JSON.stringify(lines.map((l, i) => ({ line: i + 1, where: l.where, words: l.words })))}`,
       schema: Reply,
-      maxOutputTokens: 16_000,
+      maxOutputTokens: 48_000,
+      careful: true,
       timeoutMs: SECOND_READER_TIMEOUT_MS,
     });
     if (!reply.ok) return null;

@@ -16,6 +16,8 @@ describe('aiFor', () => {
   it('takes a model code and refuses anything else', () => {
     expect(loadEnv({ ...base, GEMINI_MODEL: 'gemini-3.6-flash' }).GEMINI_MODEL).toBe('gemini-3.6-flash');
     expect(() => loadEnv({ ...base, GEMINI_MODEL: '../x?key=1' })).toThrow(/GEMINI_MODEL/);
+    expect(loadEnv({ ...base, GEMINI_CAREFUL_MODEL: '' }).GEMINI_CAREFUL_MODEL).toBeUndefined();
+    expect(loadEnv({ ...base, GEMINI_CAREFUL_MODEL: 'gemini-4-neon' }).GEMINI_CAREFUL_MODEL).toBe('gemini-4-neon');
   });
   it('embeds with gemini-embedding-001 unless the env names another embedding model', () => {
     expect(loadEnv(base).GEMINI_EMBED_MODEL).toBe('gemini-embedding-001');

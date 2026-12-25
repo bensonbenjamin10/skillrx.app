@@ -28,6 +28,8 @@ Review, 25 Dec 2026 (separate agent):
 5. Picture: sha256 matches, CC BY, matches its caption, no names in the margins.
 6. UNCHECKED: BMI 40 as the exact switch point for twice-daily enoxaparin (units also use weight); death rate of 1 in 1000; zinc to copper ratio; bougie, limb and pouch sizes; SGLT2 inhibitor stop of 3 days; six weeks without tobacco.
 
+- Fact check 25 Dec 2026: confirmed enoxaparin 40 mg twice a day from BMI 40 (ERAS, PMC8885505); SGLT2 stop of 3 and 4 days (PMC13719080); 36 to 40 Fr (PMC12334196), 4 to 6 cm (PMC12934094); pouch 15 to 30 mL (PMC12809238); limbs (PMC13249716, PMC13562318).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

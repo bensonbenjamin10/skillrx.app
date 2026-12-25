@@ -58,6 +58,8 @@ Not opened, from memory:
 
 - Hidden sarcoma changed from "about 1 in 350" to 1 in 225 to 1 in 580, the current FDA estimate (FDA page on laparoscopic power morcellators, read today), in the trap and its card. It now agrees with the uterine sarcoma note.
 
+Fact check 25 Dec 2026: confirmed progesterone if the corpus luteum goes before 10 weeks (PMC9409682, a case series, not a guideline); ulipristal withdrawn in Canada for liver injury (Health Canada 2020) and restricted by the EMA (EMA notice title only); in India relugolix combination approved for fibroids, elagolix for endometriosis pain (August 2024), linzagolix not approved (PMC13852945). Could not confirm the Indian status of ulipristal 5 mg.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

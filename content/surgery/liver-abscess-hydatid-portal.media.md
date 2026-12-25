@@ -33,6 +33,8 @@ Reviewed 25 Dec 2026 (a different agent):
 - CORRECTED: blood cultures positive in a quarter to a half (25 to 43%, PMC13205717), not "about half".
 - UNCHECKED: arterial variants 1 in 10; portal vein share of flow and oxygen; 4 to 6 weeks of antibiotics.
 
+- Fact check 25 Dec 2026: confirmed 4 to 6 weeks of antibiotics; 3 to 4 may do once drained (PMC13854464).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

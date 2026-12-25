@@ -11,8 +11,8 @@
   `PLAN.md` lists all waves by chapter.
 - **Pages:** every page is the placeholder 1. Chapter lists are from public listings, not the print.
 - **On staging (25 Dec 2026, 21:17 IST):** the three books (`pagesVerified: false`, Obstetrics before Gynecology), all 139 pictures, the
-  three contents (68, 46 and 92 chapters) and all 181 notes as drafts (obstetrics 57, gynaecology 36, surgery 88). None is live; Benson
-  signs off. The contents went in by SQL on Benson's instruction ("Use sql if needed"), not through the connector card: one transaction,
+  three contents (68, 46 and 92 chapters) and all 181 notes as drafts (obstetrics 57, gynaecology 36, surgery 88). All 181 were published on staging from the
+  admin account that evening; the two notes for obstetrics 7 and 8 were loaded as drafts later (23:10 IST). The contents went in by SQL on Benson's instruction ("Use sql if needed"), not through the connector card: one transaction,
   checked against the reviewed files, one audit row per book with `via` and trace id `sql-contents-import-20261225`. Production was not touched.
 - **Before publishing:** Benson reads the notes; items marked UNCHECKED in each `.media.md` are still open. All are listed in
   `2026-12-25-surgery-obgyn-unverified-facts.md`, doses and safety facts first.
@@ -22,5 +22,6 @@
   `ibd-treatment` (rotavirus vaccine after anti-TNF), `hiv-diagnosis-monitoring` (last infant test 3 months after breastfeeding, NACO 2024).
   Also `avh-prevention` (a hepatitis E vaccine was approved in India in August 2025, not for pregnancy) and lung cysts in
   `cestode-cysticercosis-hydatid` (WHO 2025: no albendazole before surgery).
-- **Plain lignocaine maximum:** surgical and birth notes use 3 mg/kg (UK); the miscarriage and abortion notes use 4.5 mg/kg (US). Both
-  are in use; pick one.
+- **Fact check (25 Dec 2026, night):** Part 1 of the unverified list was checked against sources; 27 notes corrected, results in
+  `2026-12-25-surgery-obgyn-fact-check.md`. The corrected notes go to staging as drafts over the live ones; doctors see them once Benson
+  publishes. Benson settled plain lignocaine at 3 mg/kg everywhere, and indomethacin for preterm labour to 32 weeks, short courses only.

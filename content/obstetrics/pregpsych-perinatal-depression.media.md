@@ -35,3 +35,5 @@ UNCHECKED (memory):
 - Zuranolone in India: two agents found no approval by web search; the CDSCO list was not opened.
 - Antidepressant and antipsychotic dose ranges; sertraline in milk under 2 to 3%; Thinking Healthy effect size.
 - Review within 1 week under 25 on an SSRI (general NICE depression advice, from memory).
+
+Fact check 25 Dec 2026: confirmed against US labels (openFDA): sertraline 50 to 200 mg, escitalopram 10 to 20 mg, citalopram 20 to 40 mg, fluoxetine 20 mg (label maximum 80 mg; the note stops at 60), paroxetine 20 mg, mirtazapine 15 to 45 mg, olanzapine at most 20 mg, haloperidol by mouth and by injection. Confirmed review 1 week after starting at age 18 to 25 or with suicide risk (NICE NG222).

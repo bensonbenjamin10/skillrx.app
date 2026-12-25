@@ -28,6 +28,8 @@
 - Added: hypersplenism, children's daily penicillin.
 - UNCHECKED: whether a serogroup B vaccine has been licensed in India since 2022; platelet target 50 and platelets after the artery is clamped; aspirin above 1,000; 6 months after rituximab; vancomycin with a fluoroquinolone in anaphylaxis; phenoxymethylpenicillin 500 mg.
 
+- Fact check 25 Dec 2026: confirmed vancomycin with a fluoroquinolone in anaphylaxis: moxifloxacin; the page states it for cephalosporin allergy, not for penicillin anaphylaxis by name (https://emergencycarebc.ca/clinical_resource/clinical-summary/fever-in-patients-with-impaired-spleen-function/), platelet target 50 before splenectomy (Japan ITP guide PMC7223085; NICE NG24 1.7.4 https://www.nice.org.uk/guidance/ng24/chapter/Platelet-transfusion), vaccinate 6 months after rituximab (Indian expert opinion PMC13709873; PMC8911119); corrected phenoxymethylpenicillin 500 mg: "250 mg twice a day (some policies 500 mg)" -> "250 mg twice a day (500 mg once a day if twice a day is hard to keep to)" (NHS Tayside https://www.nhstaysideadtc.scot.nhs.uk/Antibiotic%20site/pdf%20docs/Splenectomy%20guidance%20final.pdf; 500 mg a day also in PMC4407880).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

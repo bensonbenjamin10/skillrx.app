@@ -36,6 +36,8 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: the 2025 Cochrane review found little or no reduction in pre-eclampsia with calcium; its exclusion of trials is disputed (PMC13312738).
 - UNCHECKED: FMF detection rates by gestation; Bartsch figures for obesity, multiples and nulliparity; whether WHO or FOGSI has changed calcium advice since; WHO aspirin timing; Kryptor window 23 to 34+6; ACOG position on biochemical screening; MoHFW twice-daily schedule at source.
 
+- Fact check 25 Dec 2026: confirmed WHO aspirin 75 mg before 20 weeks (WHO recommendation on bigg-rec.bvsalud.org; start at 12 weeks PMC12309040), WHO calcium 1.5 to 2 g where intake is low, no newer WHO dose found (PMC12728327), MoHFW 500 mg with 250 IU vitamin D3 twice daily from 14 weeks to 6 months after birth (the 2014 guideline itself, iapsm.org).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

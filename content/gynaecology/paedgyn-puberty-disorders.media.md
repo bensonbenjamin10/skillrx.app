@@ -52,3 +52,5 @@ Builder's check, 25 Dec 2026. "Read" means an open-access text, abstract or a pa
 - Added from general teaching: hormone table (`b-paedgyn-hormones`) for chapter 15.
 - UNCHECKED: stopping the analogue at bone age 12 to 12.5; ovarian mass over 8 cm as a warning sign; progesterone 3 ng/mL.
 - No pictures of minors: confirmed, the note has no pictures.
+
+Fact check 25 Dec 2026: corrected HIV tests after assault, now 6 weeks, 3 months and 6 months (NACO 2021, naco.mohfw.gov.in); corrected stopping the analogue, now 10 to 11 years or bone age 11 to 12 (Endocrine Society 2026, in PMC13845347 and Healio, July 2026; the guideline itself was not opened); it was "near 11, bone age 12 to 12.5", which is the older Korean figure. Confirmed ovarian mass of 8 cm or more as a warning sign (PMC11341191).

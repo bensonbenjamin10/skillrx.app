@@ -16,6 +16,8 @@ No active lesson: the algorithm and case do the work.
 - Left out: embryo stages (embryo development note, chapter 7); cancer drugs (cancer in pregnancy note); genetics of drug response (little use in the clinic).
 
 ## Verify
+
+- Settled 25 Dec 2026 by Benson: indomethacin for preterm labour up to 32 weeks, 48 hours at most, as the exception to no NSAIDs after 28 weeks.
 Built 25 Dec 2026 from memory, neighbouring notes and open papers. Shared doses follow the epilepsy, hypertension, clot, heart, thyroid, mental health, lupus, chest, infection, HIV, kidney, vomiting, skin, diabetes, puerperium and preconception notes.
 
 Confirmed:
@@ -55,3 +57,4 @@ Open for Benson:
 - UNCHECKED: PvPI helpline number and app rest on one paper (PMC12270453); the IPC page confirms forms and centres only.
 - UNCHECKED: methimazole 20 mg and propylthiouracil 450 mg limits in milk follow the thyroid note.
 - UNCHECKED: preterm labour note allows indomethacin to 32 weeks, this note bars ordinary NSAID courses after 28; the exception is stated, Benson to confirm.
+- Fact check 25 Dec 2026: confirmed co-trimoxazole prevention in pregnancy with HIV (WHO 2014 and 2025, for stage 3 or 4 or CD4 350 or less); lower paracetamol dose under 50 kg (NHS); statins at very high risk (FDA, 2021); tafenoquine not recommended in pregnancy, no breastfeeding for 3 months if the baby is G6PD deficient or untested (FDA label, 2018); men stop cyclophosphamide 12 weeks before (ACR 2020, appendix 12); methimazole 20 mg and propylthiouracil 450 mg in breastfeeding (ATA 2017; LactMed); helpline 1800-180-3024 (ipc.gov.in, Sept 2025). Indomethacin to 32 weeks settled by Benson.

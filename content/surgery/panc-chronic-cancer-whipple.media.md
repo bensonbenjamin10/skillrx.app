@@ -51,6 +51,8 @@ Reviewed 25 Dec 2026 by a different agent (sources: Europe PMC, facs.org):
 - PREOPANC-3 and Alliance A021806: no results found on 25 Dec 2026.
 - Picture: sha256, licence and content checked, no names.
 
+- Fact check 25 Dec 2026: confirmed heparin for 4 weeks after cancer surgery (ITAC 2022 guideline, grade 1A, PMC9236567).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

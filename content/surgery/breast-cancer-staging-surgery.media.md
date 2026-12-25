@@ -49,6 +49,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 
 - Confirmed again from the primary source: AJCC Version 9 breast applies to diagnoses on or after 1 January 2027 (facs.org Version 9 page, current staging system table and breast summary PDF). The note already said this in `b-bs-prognostic` and the summary, so no second line was added. One wording fix: stages IVA to IVD are for disease that is metastatic at first diagnosis.
 
+- Fact check 25 Dec 2026: confirmed MRI from 25 and mammography from 30 (PMC13723018); tubes and ovaries out at 35 to 40 and 40 to 45 (PMC13838372).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

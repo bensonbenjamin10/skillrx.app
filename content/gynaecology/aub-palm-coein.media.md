@@ -64,6 +64,8 @@ This section gives the current state of every item marked "open at that review" 
 6. Confirmed: fluid deficit 1,000 and 2,500 mL (PMC12825701, PMC13707086); junctional zone 12 mm (PMC13817972).
 7. CORRECTED: FOGSI advises endometrial sampling from 40 years (PMC12431704), added to the India block. Its choice of first drug and the ACOG titles are UNCHECKED.
 
+Fact check 25 Dec 2026: confirmed tranexamic acid 1 g three times a day for up to 4 days, maximum 4 g (NHS Scotland formularies); relugolix combination limited to 24 months in the US (PMC10201285, PMC13281669).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

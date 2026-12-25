@@ -27,3 +27,5 @@ Reviewed by a second agent, 25 Dec 2026.
 - Corrected: calcium dose. 1 g calcium chloride (10 mL of 10%) equals about 3 g gluconate (30 mL of 10%) (JTS dose in PMC13451501); the note had 10 mL of gluconate. Question on calcium no longer calls a patient at 36.2 °C cold. Iron in the threshold question now depends on testing.
 - Added: primary, reactionary and secondary haemorrhage; cell salvage and thromboelastography.
 - UNCHECKED: CPDA-1 35 days; leg raise 10%; 30-minute and 4-hour rules for a unit; platelets 100,000 for brain or eye surgery; days for secondary haemorrhage (7 to 14).
+
+- Fact check 25 Dec 2026: confirmed Red cells: start within 30 minutes of issue, finish within 4 hours (National Institute of Biologicals (India) Good Blood Transfusion Practices, quoting WHO, https://www.nib.gov.in/media/Good%20Blood%20Transfusion%20Practices%20Guidance.pdf; AIIMS transfusion slides for the 4 hours from the fridge); Platelets 100,000 for brain or eye surgery (PMC10940419 (posterior segment of the eye), PMC6986537, PMC10321416).

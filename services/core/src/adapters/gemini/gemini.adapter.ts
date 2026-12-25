@@ -30,6 +30,8 @@ export const thinkingFor = (model: string): Record<string, unknown> => (/^gemini
 export interface GeminiConfig {
   apiKey: string;
   model: string;
+  /** For `careful` calls (env GEMINI_CAREFUL_MODEL). Unset: `model` does those too. */
+  carefulModel?: string | undefined;
   /** The embedding model for search (env GEMINI_EMBED_MODEL, which holds the default). */
   embedModel: string;
 }
@@ -44,7 +46,17 @@ export class GeminiAdapter implements AiPort {
     return geminiEmbed(this.fetchImpl, this.cfg.apiKey, this.cfg.embedModel, req);
   }
 
+  /** A careful call the stronger model gives no use of (its plan, its quota, too slow, cut off) is asked of the usual one, and that is logged. What was refused stays refused. */
   async generate(req: AiRequest): Promise<AiReply> {
+    const { model, carefulModel } = this.cfg;
+    if (!req.careful || !carefulModel || carefulModel === model) return this.ask(req, model);
+    const reply = await this.ask(req, carefulModel);
+    if (reply.ok || reply.code === 'AI_REFUSED') return reply;
+    log.warn('GEMINI_CAREFUL_UNAVAILABLE', 'no use of the careful model; the usual one is asked', { purpose: req.purpose, model: carefulModel, code: reply.code });
+    return this.ask(req, model);
+  }
+
+  private async ask(req: AiRequest, model: string): Promise<AiReply> {
     const body = {
       systemInstruction: { parts: [{ text: req.system }] },
       contents: [{ role: 'user', parts: [{ text: req.prompt }] }],
@@ -53,10 +65,10 @@ export class GeminiAdapter implements AiPort {
         responseJsonSchema: req.jsonSchema,
         maxOutputTokens: req.maxOutputTokens,
         ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
-        ...(req.effort ? { thinkingConfig: thinkingFor(this.cfg.model) } : {}),
+        ...(req.effort ? { thinkingConfig: thinkingFor(model) } : {}),
       },
     };
-    const res = await postGemini<GeminiResponse>(this.fetchImpl, this.cfg.apiKey, this.cfg.model, 'generateContent', body, req.purpose, req.timeoutMs);
+    const res = await postGemini<GeminiResponse>(this.fetchImpl, this.cfg.apiKey, model, 'generateContent', body, req.purpose, req.timeoutMs);
     if (!res.ok) return res;
     const data = res.data;
     if (data.promptFeedback?.blockReason) {
@@ -77,6 +89,6 @@ export class GeminiAdapter implements AiPort {
     }
     const u = data.usageMetadata;
     const usage = { inputTokens: u?.promptTokenCount ?? 0, outputTokens: u?.candidatesTokenCount ?? 0, thoughtTokens: u?.thoughtsTokenCount ?? 0 };
-    return { ok: true, text, model: data.modelVersion ?? this.cfg.model, usage };
+    return { ok: true, text, model: data.modelVersion ?? model, usage };
   }
 }

@@ -36,3 +36,5 @@ Builder's check, 25 Dec 2026.
 - Corrected: testing list now has triple-negative at any age, PARP inhibitor decisions, pancreatic cancer in a first-degree relative, and three or more breast or prostate cancers on one side.
 - Added: `b-gynbreast-core`, what a core biopsy report means (fibroadenoma, phyllodes, atypia, LCIS, DCIS).
 - UNCHECKED (read and judged right, no source opened): first-degree limit for pancreatic cancer; WHO categories; prolactin 100 ng/mL; 1 in 10 cancers missed on a mammogram; vessels tied 2 cm above the ovary.
+
+Fact check 25 Dec 2026: confirmed MRI considered above 100 ng/mL (PMC10942128); WHO categories 1, 2, 4 and 3 (WHO MEC 5th edition, 2015; the breast rows of the 2025 edition were not opened).

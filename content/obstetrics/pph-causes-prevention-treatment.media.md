@@ -37,6 +37,8 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: E-MOTIVE 4.3% to 1.6% (PMC13677613, PMC11333277).
 - UNCHECKED: 15 to 30 minutes before moving past two uterotonics; JSSK entitlements; whether RCOG 52 has a newer edition.
 
+- Fact check 25 Dec 2026: confirmed second uterotonic if bleeding persists at 15 minutes, balloon and further measures after the first 30 minutes (MSF Essential obstetric and newborn care, 8.2). It is a practice interval; NICE and FIGO text seen gives no fixed time.
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

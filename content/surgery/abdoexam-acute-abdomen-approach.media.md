@@ -31,6 +31,8 @@ From memory, please check:
 - Added: named signs.
 - UNCHECKED: morphine steps and the 2011 Cochrane review; dengue gallbladder wall.
 
+- Fact check 25 Dec 2026: confirmed morphine 0.1 mg/kg titrated (RCEM 2024) in 2 to 3 mg steps every 5 minutes (trials listed by BestBETs 2399). RCEM advises lower doses in the elderly.
+
 ## Pictures to import
 
 None.

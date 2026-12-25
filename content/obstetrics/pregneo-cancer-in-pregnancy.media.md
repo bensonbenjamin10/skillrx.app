@@ -38,6 +38,8 @@ Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder li
 - Picture: sha256 match, CC BY 4.0 in the article XML, caption fits the case report.
 - UNCHECKED: that egg freezing is outside PM-JAY; entry at Palmer point; progesterone up to 10 to 12 weeks.
 
+Fact check 25 Dec 2026: confirmed trastuzumab 7 months and tamoxifen 3 months (PMC12177258, PMC13006546), gas pressure 10 to 15 mmHg (SMFM, PMC13344446) with 12 mmHg supported by BSGE, open or Palmer point entry placed by the height of the uterus (BSGE guideline, discovery.ucl.ac.uk/10110882). Restart of chemotherapy: within 1 week of a vaginal birth, 1 to 2 weeks after a caesarean (SMFM, PMC13344446), up to 3 to 4 weeks after a caesarean (FIGO, PMC12447680).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

@@ -32,6 +32,8 @@ Reviewed 25 Dec 2026 (a different agent):
 - Picture: sha256 and CC BY confirmed, caption matches; only "Recons 3D" labels on it.
 - UNCHECKED: vitamin K 10 mg IV for up to 3 days; PSC figures (70% and 10 to 15%).
 
+- Fact check 25 Dec 2026: could not confirm vitamin K 10 mg IV for up to 3 days: no guideline or paper seen with the whole regimen; a teaching sheet gives 10 mg IM or IV, and 5 to 10 mg daily for 2 to 3 days under the skin; standard and safe, left (https://medicine.uodiyala.edu.iq/uploads/AMA%20Files/Lectures/Miscellaneous/Surgery/Preparation%20of%20jaundiced%20patien.pdf).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

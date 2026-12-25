@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, indiaToday, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -52,7 +52,8 @@ const draft = async (d: object) => {
   return res.json;
 };
 const publish = (d: Json, seen: string[] = [], token = admin, correction: string | null = null) => call('POST', `${A}/${d.id}/publish`, { hash: d.review.hash, seen, correction }, token);
-const feedSlugs = async (token = asha) => ((await call('GET', '/v1/updates', undefined, token)).json.updates as Json[]).map((u) => u.slug as string).filter((s) => s.endsWith(run) || s.endsWith('2026-12-20'));
+const FRESH = addDays(indiaToday(new Date()), -5); // the engine reads three weeks back
+const feedSlugs = async (token = asha) => ((await call('GET', '/v1/updates', undefined, token)).json.updates as Json[]).map((u) => u.slug as string).filter((s) => s.endsWith(run) || s.endsWith(FRESH));
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -271,7 +272,7 @@ describe('a doctor’s own list', () => {
 });
 
 describe('the content engine', () => {
-  const found = (n: number, title: string): FoundItem => ({ sourceName: 'WHO', url: `https://example.org/doc-${n}`, textUrl: ORIGINAL_URL, title, snippet: 'About fluids', publishedOn: '2026-12-20', india: false });
+  const found = (n: number, title: string): FoundItem => ({ sourceName: 'WHO', url: `https://example.org/doc-${n}`, textUrl: ORIGINAL_URL, title, snippet: 'About fluids', publishedOn: FRESH, india: false });
   const part = (p: object) => ({ type: 'para', text: null, items: null, columns: null, fresh: null, rows: null, idea: null, caption: null, steps: null, value: null, unit: null, bars: null, options: null, right: null, ...p });
   const written = (title: string) => ({
     worth: true, why: '', kind: 'guideline', india: false, title, summary: 'Small, repeated amounts of fluid in adults with suspected sepsis — looked at after each.', change: 'Give about 250 mL, then look at the patient again.', heroIdea: 'A drip',
@@ -302,7 +303,7 @@ describe('the content engine', () => {
     const list = (await call('GET', A, undefined, admin)).json;
     expect(list.engine.days[0]).toMatchObject({ specialtyId: 'general-medicine', state: 'done', found: 2, written: 1, note: 'Chose 1 of 2. ICMR did not answer.' });
     const [d] = await engineDrafts();
-    expect(d).toMatchObject({ slug: 'give-fluid-slowly-in-sepsis-2026-12-20', draft: { look: 0, unsourced: 0 } });
+    expect(d).toMatchObject({ slug: `give-fluid-slowly-in-sepsis-${FRESH}`, draft: { look: 0, unsourced: 0 } });
     const full = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
     expect(full.review.article.blocks.map((b: Json) => b.type)).toEqual(['para', 'heading', 'animation']);
     expect(full.review.article.summary).toBe('Small, repeated amounts of fluid in adults with suspected sepsis, looked at after each.');
@@ -340,8 +341,7 @@ describe('the content engine', () => {
   it('a day is one run for the clock, whoever ticks; and a model that is down is a failed day, not a crash', async () => {
     const engine = app.get(UpdatesEngineService);
     news = [found(3, 'Another guideline')];
-    const tomorrow = new Date(Date.now() + 86_400_000);
-    tomorrow.setUTCHours(6, 0, 0, 0);
+    const tomorrow = new Date(`${addDays(indiaToday(new Date()), 1)}T06:00:00Z`); // India's: until 5:30 am there, UTC's is its today, run above
     await Promise.all([engine.tick(tomorrow), engine.tick(tomorrow)]);
     expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
     expect((await call('GET', A, undefined, admin)).json.engine.days[0]).toMatchObject({ state: 'failed', note: 'Rx’s model did not answer, so nothing was chosen.' });
@@ -383,7 +383,7 @@ describe('the content engine', () => {
     news = [found(6, 'A guideline a doctor wrote up first')];
     replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
     replies['updates.write'] = () => written('Give fluid slowly, twice written');
-    const mine = 'give-fluid-slowly-twice-written-2026-12-20';
+    const mine = `give-fluid-slowly-twice-written-${FRESH}`;
     replies['updates.draw'] = () => undefined;
     let theirs: Json | null = null;
     const originals = app.get<{ read: (u: string) => Promise<string | null> }>(ORIGINALS);

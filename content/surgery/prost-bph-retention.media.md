@@ -29,6 +29,8 @@ Checked by the builder on 25 Dec 2026. "Confirmed" means the cited source states
 7. Reviewer (25 Dec 2026). Confirmed: second operation 1 to 2% a year, all retreatment 9.5% at 5 years; stress incontinence 1.5% (EAU page on uroweb.org, read 25 Dec 2026). Bag at 60 cm and resection within 1 hour (PMC5717978). Corrected: urine replacement is half to two-thirds (PMC12220532); stricture 2.2 to 9.8% and bladder neck 0.3 to 9.2% (Rassweiler, Eur Urol 2006, abstract).
 8. Added: acute prostatitis and abscess (no massage, abscess under 1 cm: EAU urological infections page). UNCHECKED: 2 to 4 weeks of treatment; review for abscess at about 2 days.
 
+- Fact check 25 Dec 2026: confirmed 2 to 4 weeks of antibiotics for acute prostatitis: the 2025 national guideline says 14 days, longer with an abscess (PMC11193146; https://ncdc.mohfw.gov.in/wp-content/uploads/2025/08/NTG-Version-31st-July-final.pdf), look for an abscess at about 2 days: most are free of fever by 36 to 48 hours; if not, look (PMC11193146).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

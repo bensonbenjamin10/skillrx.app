@@ -20,6 +20,7 @@ No picture was imported: none was placed. No picture of an identifiable newborn 
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed thyroxine no later than the first 2 weeks of life (Indian Academy of Pediatrics, chapter 12); one repeat oximetry after 1 hour (New Jersey protocol, July 2026, and Texas card, both on the new AAP algorithm); polio zero dose within the first 15 days and BCG 0.05 mL to 1 month, then 0.1 mL (National Immunization Schedule, nhm.gov.in).
 - Checked 25 Dec 2026 in the NSSK resource manual (nhm.gov.in PDF, text read): cord at 1 to 3 minutes or at once if not crying, suction mouth then nose, room air, 5 breaths, 40 to 60 a minute, 30-second checks, room 26 to 28 degrees, vitamin K 1 mg and 0.5 mg at 1000 g, vaccine doses and sites, no routine eye care, dry cord, 48-hour discharge, danger signs, 15 and 30 minute checks.
 - Checked: AHA and AAP 2025 against ERC and ANZCOR (PMC13100290, PMC13372278) and Singapore 2026 (PMC13516002): cord 60 seconds, 20 to 30 cm water, under 32 weeks 30% or more, adrenaline doses, every 3 to 5 minutes, 3 mL flush, 10 mL/kg, no milking under 28 weeks, no routine suction for meconium, saturation targets at 5 and 10 minutes, stop at 20 minutes.
 - Agrees with the preterm, normal labour, STI, epilepsy and lupus notes: cord times, hepatitis B immunoglobulin 100 IU, BCG after TNF blockers.

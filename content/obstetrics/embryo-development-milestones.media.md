@@ -28,3 +28,4 @@
 - UNCHECKED: about half of babies with an atrioventricular septal defect have trisomy 21. Sources found give heart defects within trisomy 21, not the reverse.
 - UNCHECKED: HbF "about 70 to 80%" as the usual figure at term; the range 50 to 95% is sourced.
 - UNCHECKED: behaviour milestones in the growth table (eye opening, sleep states, response to sound, suck and swallow at 34 weeks), from general teaching.
+- Fact check 25 Dec 2026: confirmed trisomy 21 in 46% (95% CI 36 to 56) of 98 fetuses with an atrioventricular septal defect (St George's, openaccess.sgul.ac.uk/108346); confirmed haemoglobin 15 g/dL at 32 weeks and 16.5 at term (MSD Manual table).
