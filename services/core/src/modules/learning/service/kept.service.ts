@@ -21,8 +21,7 @@ export class KeptService {
   ) {}
 
   async summary(doctorId: string): Promise<KeptResponse> {
-    const [saved, marks, checks] = await Promise.all([this.saved.list(doctorId), this.kept.marksByNote(doctorId), this.attempts.countedChecks(doctorId)]);
-    const missed = [...new Set(checks.filter((c) => !c.correct).map((c) => c.topicSlug))];
+    const [saved, marks, missed] = await Promise.all([this.saved.list(doctorId), this.kept.marksByNote(doctorId), this.attempts.missedTopics(doctorId)]);
     const slugs = [...new Set([...marks.map((m) => m.topicSlug), ...missed])];
     const [answers, facts, titled] = await Promise.all([
       this.attempts.countedIn(doctorId, missed),

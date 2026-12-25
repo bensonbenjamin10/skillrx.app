@@ -65,6 +65,14 @@ export class DrizzleAttempts implements Attempts {
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), eq(attempts.phase, 'note'))) as Promise<CountedCheck[]>;
   }
 
+  async missedTopics(doctorId: string): Promise<string[]> {
+    const rows = await this.handle.db
+      .selectDistinct({ topicSlug: attempts.topicSlug })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), eq(attempts.correct, false)));
+    return rows.map((r) => r.topicSlug);
+  }
+
   async countedIn(doctorId: string, topicSlugs: readonly string[]): Promise<CountedAnswer[]> {
     if (!topicSlugs.length) return [];
     const rows = await this.handle.db

@@ -23,7 +23,7 @@ export class DrizzleKept implements Kept {
         union all
         select t.topic_slug, count(*) from learning.section_notes t where t.doctor_id = ${doctorId} and t.deleted_at is null group by t.topic_slug
         union all
-        select s.topic_slug, count(distinct s.block) from learning.ink_strokes s
+        select s.topic_slug, count(distinct (s.block, s.side is not null)) from learning.ink_strokes s
           join learning.ink_changes c on c.doctor_id = s.doctor_id and c.id = s.change_id and c.applied
           where s.doctor_id = ${doctorId} and s.points is not null and not ${taken('s', 'erase')} group by s.topic_slug
       ) m group by m.topic_slug`)) as unknown as NoteCount[];

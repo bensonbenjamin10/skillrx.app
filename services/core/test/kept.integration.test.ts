@@ -19,7 +19,8 @@ const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', 
 const book = `kept-book-${run}`;
 const slug = `kept-topic-${run}`;
 const second = `kept-second-${run}`;
-const TITLES: Record<string, string> = { [slug]: 'Kept, the first note', [second]: 'Kept, the second note' };
+const third = `kept-third-${run}`;
+const TITLES: Record<string, string> = { [slug]: 'Kept, the first note', [second]: 'Kept, the second note', [third]: 'Kept, the third note' };
 const A = '/v1/admin/content';
 
 let app: NestFastifyApplication;
@@ -38,6 +39,7 @@ const signIn = async (phone: string) => {
 };
 const publish = async (s: string, order: number) => {
   const d = structuredClone(fixture);
+  if (s === third) d.warmup = ['q-definition'];
   Object.assign(d.topic, { slug: s, book, order, title: TITLES[s] });
   const imported = await call('POST', `${A}/import`, d, admin);
   expect(imported.status, JSON.stringify(imported.json)).toBe(200);
@@ -69,11 +71,12 @@ beforeAll(async () => {
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Keeping', pages: { from: 1, to: 50 } }, admin);
   await publish(slug, 1);
   await publish(second, 2);
+  await publish(third, 3);
   doctor = await signIn(`+91942${run.slice(1)}`);
   other = await signIn(`+91943${run.slice(1)}`);
 });
 afterAll(async () => {
-  if (sql) await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug in (${slug}, ${second})`;
+  if (sql) await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug in (${slug}, ${second}, ${third})`;
   await app?.close();
   await sql?.end();
 });
@@ -109,6 +112,14 @@ describe('what a doctor has kept (R1-277): the counts on their page, and the not
     ok(await answer(slug, { questionId: 'q-definition', phase: 'note', chosen: 'A' }));
     expect((await kept()).wrong).toEqual({ total: 1, notes: [{ slug, title: TITLES[slug], count: 1 }] });
     ok(await answer(second, { questionId: 'q-definition', phase: 'note', chosen: 'B' }));
+    expect((await kept()).wrong.total).toBe(1);
+  });
+
+  it('4b. a warm-up miss counts by itself, and the same question right in the note clears it', async () => {
+    // The fixture asks its warm-up question in no question block, so a third note's in-note check is its warm-up here.
+    ok(await answer(third, { questionId: 'q-definition', phase: 'warmup', chosen: 'A' }));
+    expect((await kept()).wrong.notes).toContainEqual({ slug: third, title: TITLES[third], count: 1 });
+    ok(await answer(third, { questionId: 'q-definition', phase: 'note', chosen: 'B' }));
     expect((await kept()).wrong.total).toBe(1);
   });
 

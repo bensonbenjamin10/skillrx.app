@@ -17,11 +17,12 @@ export type KeptIn = z.infer<typeof KeptIn>;
 export const KeptResponse = z.object({
   /** As the Saved list counts them (`GET /v1/saved`). */
   saved: z.number().int().nonnegative(),
-  /** My marks: highlights, typed notes, and paragraphs with ink, each as one. What an eraser hid is not counted. */
+  /** My marks: highlights, typed notes, and paragraphs with ink, each as one (ink in a paragraph's margin is one more, as in the reader). What an eraser hid is not counted. */
   marks: KeptIn,
   /**
-   * Questions in a note whose latest counted answer is wrong by the note's answer today. One answered right since, one
-   * the note no longer asks, and one whose answer was corrected since, are not counted.
+   * Questions a note asks (a question block) whose latest counted answer, warm-up or in the note, is wrong by the
+   * note's answer today: the margin's rule. A practice retry never counts, so it does not clear one. One the note no
+   * longer asks, and one whose answer was corrected since, are not counted; nor is one asked only in a case step.
    */
   wrong: KeptIn,
 });

@@ -55,7 +55,7 @@ What the doctor has kept, for their page (R1-277, ADR-0042):
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/learning/kept` | `{ saved, marks: { total, notes }, wrong: { total, notes } }`, each note `{ slug, title, count }`, the most first. Live notes only, so every row opens. `saved` is as the Saved list counts it. `marks`: highlights, typed notes and paragraphs with ink (one a paragraph), less what an eraser hid or took away. `wrong`: in-note questions whose latest counted answer is wrong by the note's answer today (the margin's rule); a question the note dropped, or whose answer was corrected since, is not counted. Read only, no meter, a fixed number of queries. Tests: `domain/kept.test.ts`, `test/kept.integration.test.ts`. |
+| `GET /v1/learning/kept` | `{ saved, marks: { total, notes }, wrong: { total, notes } }`, each note `{ slug, title, count }`, the most first. Live notes only, so every row opens. `saved` is as the Saved list counts it. `marks`: highlights, typed notes and paragraphs with ink (one a paragraph, and one for ink in its margin), less what an eraser hid or took away. `wrong`: questions a note asks in a question block whose latest counted answer, warm-up or in the note, is wrong by the note's answer today (the margin's rule); a question the note dropped, or whose answer was corrected since, is not counted, and a practice retry does not clear one. Read only, no meter, a fixed number of queries. Tests: `domain/kept.test.ts`, `test/kept.integration.test.ts`. |
 
 Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers 200 with a body.
 
