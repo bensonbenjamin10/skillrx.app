@@ -12,18 +12,26 @@
 
 ## Facts still not confirmed against a source (doses first)
 
-- Seizures: phenytoin limit of 1,500 mg (Canada uses 1,000); aciclovir 10 to 15 mg/kg as the other dose; ceftriaxone limit of 4 g a day.
-- Shock: hydrocortisone 50 to 100 mg/m2/day; ice for 15 seconds in SVT.
-- Diarrhoea: maximum doses of cefixime, ceftriaxone, azithromycin and metronidazole.
-- Fluids: KCl limit of 0.5 mmol/kg an hour (Melbourne uses 0.4 in intensive care, 0.2 on a ward); potassium in stomach-loss replacement;
+- Seizures: aciclovir 10 to 15 mg/kg as the other dose.
+- Shock: ice for 15 seconds in SVT.
+- Diarrhoea: maximum doses of cefixime, ceftriaxone and metronidazole.
+- Fluids: potassium in stomach-loss replacement;
   12% more fluid for each degree of fever; ceiling of 2,400 mL a day.
 - Malnutrition: halving the feed in refeeding syndrome; furosemide for feed-related heart failure; no undiluted F-100 under 6 months.
 - Newborn: mask, blade and tube sizes; suction pressure; pressure limit of 40 cmH2O; lower limit of tracheal adrenaline.
 - Jaundice: late anaemia plan; exchange in 5 mL/kg portions; repeat G6PD at 3 months.
-- Vaccines: hepatitis B immunoglobulin 0.5 mL; 4 weeks after high-dose steroid; 3 months after immunoglobulin; MR and varicella in HIV with
+- Vaccines: 3 months after immunoglobulin; MR and varicella in HIV with
   a CD4 share below 15%; 2 weeks before splenectomy.
 
+## Settled on 26 Dec 2026
+
+Phenytoin limit 1,500 mg, KCl at most 0.5 mmol/kg an hour, hydrocortisone in shock, ceftriaxone limit 4 g a day, hepatitis B immunoglobulin
+0.5 mL, and live vaccines 4 weeks after high-dose steroid. Sources are in each `.media.md`.
+
 ## Where good sources differ
+
+- Phenytoin limit: 1,500 mg in the note; Canada uses 1,000 mg and one review 2,000 mg.
+- Potassium drip: 0.5 mmol/kg an hour at most in the note; Melbourne uses 0.4 in intensive care and 0.2 on a ward.
 
 - Oral amoxicillin in malnutrition: the note gives 40 to 45 mg/kg twice a day; F-IMNCI and IAP give 15 mg/kg three times a day.
 - Zinc in diarrhoea: India 20 mg a day; WHO 2024 suggests 5 mg. The note teaches the Indian dose and explains the other.

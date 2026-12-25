@@ -25,3 +25,5 @@ Reviewer (25 Dec 2026):
 - Added: ciprofloxacin 15 mg/kg twice a day for 3 days, at most 500 mg (WHO; PMC6021764); when to consider an antibiotic in watery stools (IAP); "still severe" branch in the algorithm; maximum doses.
 - Removed: the claim that 14 days of zinc is what prevents the next illness, as a proven effect at 4 months.
 - UNCHECKED (standard teaching): maximum doses of cefixime 400 mg, ceftriaxone 2 g, azithromycin 500 then 250 mg, metronidazole for Giardia 250 mg. Lactose-free trial after 7 to 10 days.
+
+Settled after the review (26 Dec 2026), so no longer UNCHECKED: azithromycin limit of 500 mg a day at 10 mg/kg (PMC9686137).

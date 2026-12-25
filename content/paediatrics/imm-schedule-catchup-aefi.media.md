@@ -43,3 +43,5 @@ UNCHECKED (standard teaching, source not opened):
 - HBIG volume of 0.5 mL; 4-week wait after stopping high-dose steroid; immunoglobulin gap of at least 3 months.
 - MR and varicella withheld in HIV when CD4 is below 15%.
 - Td, Td and booster from 7 years; 2 weeks before splenectomy.
+
+Settled after the review (26 Dec 2026), so no longer UNCHECKED: HBIG 0.5 mL within 12 hours of birth (KASL guideline, PMC13430407); live vaccines 4 weeks after high-dose steroid stops (PMC13150914, PMC13407813).
