@@ -33,6 +33,8 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 39, pp 550-561): confirmed medial circumflex femoral supply, causes and MRI for osteonecrosis, preserve before collapse and replace after, internal rotation lost first, approaches, exclude infection before revision, raised toilet seat; corrected metal on metal to 'largely' abandoned, second hip affected in about half; added cam, pincer and dysplasia angles, Steinberg stages, bearings and fixation, planes of the approaches; book differs on clot prophylaxis (4 to 6 weeks) and hip precautions (first 6 weeks), both compatible, note kept. Hip fracture and dislocation are not in this chapter. Still open: HEALTH figures; dislocation mostly in the first 3 months. Review: hip precautions 6 weeks (book p 560); the 6 to 12 weeks had no source.
 
+- Fact check 25 Dec 2026: confirmed CT if no MRI within 24 hours (NICE CG124, 1.1.1); proceed with surgery on clopidogrel, no wait for an echo, haemoglobin kept above about 9 g/dL, or 10 g/dL with ischaemic heart disease (Association of Anaesthetists 2020, anaesthetists.org PDF); superior gluteal nerve at risk beyond 3 to 5 cm above the trochanter (PMC12291611, PMC13374122); tip-apex distance 25 mm (PMC13557062).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
