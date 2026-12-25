@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, indiaToday, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -340,8 +340,8 @@ describe('the content engine', () => {
   it('a day is one run for the clock, whoever ticks; and a model that is down is a failed day, not a crash', async () => {
     const engine = app.get(UpdatesEngineService);
     news = [found(3, 'Another guideline')];
-    const tomorrow = new Date(Date.now() + 86_400_000);
-    tomorrow.setUTCHours(6, 0, 0, 0);
+    // India's tomorrow, as the engine counts: until 5:30 am there, UTC's is India's today, which the tests above have run.
+    const tomorrow = new Date(`${addDays(indiaToday(new Date()), 1)}T06:00:00Z`);
     await Promise.all([engine.tick(tomorrow), engine.tick(tomorrow)]);
     expect(asked.filter((p) => p === 'updates.choose')).toHaveLength(1);
     expect((await call('GET', A, undefined, admin)).json.engine.days[0]).toMatchObject({ state: 'failed', note: 'Rx’s model did not answer, so nothing was chosen.' });
