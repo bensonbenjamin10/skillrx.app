@@ -50,7 +50,7 @@ describe('one pass, at the depth of the stage chosen', () => {
     const days = p.finishes.map((f) => f.by);
     expect([...days].sort().reverse()).toEqual(days);
     for (const f of p.finishes) expect(f.after).toBe(f.by > p.chosen.targetDate);
-    expect(Object.fromEntries(p.options.specialties.map((s) => [s.id, s.notes]))).toEqual({ 'general-medicine': 2, 'general-surgery': 0, obgyn: 0, 'radiation-oncology': 0 });
+    expect(Object.fromEntries(p.options.specialties.map((s) => [s.id, s.notes]))).toEqual({ 'general-medicine': 2, 'general-surgery': 0, obgyn: 0, 'radiation-oncology': 0, anaesthesiology: 0, paediatrics: 0, orthopaedics: 0 });
     expect(p.options.specialties.find((s) => s.id === 'obgyn')).toMatchObject({ group: 'surgical', names: expect.arrayContaining(['OBG']) });
     expect(p.options.exams.find((e) => e.id === 'plab1')?.country).toBe('United Kingdom');
     expect((await service(async () => []).preview(at('resident'), NOW)).finishes).toEqual([]);

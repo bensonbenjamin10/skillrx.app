@@ -4,7 +4,7 @@
 
 - Doctors in four segments: MBBS student, PG aspirant, Resident, Clinical practice (switchable).
 - Goal and exam driven paths over licensed textbook curricula. Pilot: Medicine (Harrison's), Surgery, OBGYN, Radiation Oncology
-  (ADR-0031) residency;
+  (ADR-0031), Anaesthesiology, Paediatrics and Orthopaedics (ADR-0046) residency;
   NEET SS, USMLE, AMC, PLAB paths.
 - Notes-driven learning: reader, cards (spaced recall), questions, mocks, live and recorded sessions.
 - Daily updates for the doctor's specialty, each checked by a doctor against its original (ADR-0038). Free, and second to
