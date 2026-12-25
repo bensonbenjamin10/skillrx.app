@@ -35,6 +35,7 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
 
 - Fact check 25 Dec 2026: confirmed 6 to 8 weeks after chemoradiotherapy as usual practice (PMC9628481; many trials used 4 to 6).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 66, pp 1135-1146): confirmed AJCC 8 T, N and M, the 2 cm junction rule, bronchoscopy, approaches, right gastroepiploic supply, chyle threshold of 1 L a day, atrial fibrillation as a leak sign, chemoradiotherapy for cervical cancer; corrected timing of conduit necrosis from "early" to the first 2 to 3 days; added second primaries, node fields, routes for a neck join, milk test, airway risk of a high stent, salvage surgery for cervical cancer; book gives no preferred neoadjuvant regimen (note keeps ESOPEC and CROSS). Surgery 6 to 8 weeks after chemoradiotherapy and CheckMate 577 (22 against 11 months) are not in the book.
 
 ## Pictures to import
 

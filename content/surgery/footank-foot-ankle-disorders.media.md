@@ -29,6 +29,8 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 - Corrected: Jones fracture is now placed by the joint between the fourth and fifth metatarsals, not by centimetres (PMC13502435).
 - UNCHECKED: Hawkins sign at 6 to 8 weeks; Böhler normal 20 to 40 degrees; double time off the foot in neuropathy.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 41, pp 568-578): confirmed hallux valgus operation by severity, Morton neuroma site, posterior tibial tendon signs and surgery, functional care of Achilles rupture, no steroid into the Achilles, spinal cause of a one-sided high arch, Charcot offloading at once, leprosy as a cause; corrected Achilles ruptures missed, a fifth to a quarter; added calf squeeze less reliable after a week, shoes for hallux rigidus, Morton treatment, spring ligament tear, Charcot pain and duration, ankle arthritis and nonunion; book differs on plantar fasciitis settling (most within 18 months), note kept. Ankle, talar, heel and midfoot fractures are not taught in this chapter. Still open: Hawkins sign at 6 to 8 weeks, Boehler 20 to 40 degrees, double time off the foot in neuropathy.
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |

@@ -44,6 +44,8 @@ From memory, please check:
 
 - Fact check 25 Dec 2026: confirmed Fluid 60 mL/kg on day 1 rising to about 150 (PMC7007668); Glucose above 47 mg/dL (2.6 mmol/L) (PMC13207171, PMC10285477, PMC12521713; thresholds vary, 40 to 47); Vitamin K 0.5 mg under 1 kg (Government of India guideline as reported at https://speciality.medicaldialogues.in/vitamin-k-deficiency-hemorrhagic-disease-government-of-india-guidelines).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 18, pp 263-272): confirmed diaphragmatic hernia 1 in 5,000, right-sided approach, clear film, silo, delayed repair and neck repair of the H-type fistula; corrected hernia sac (removed or folded in); added head-down tilt and diathermy, other defects in half, milrinone and prostaglandin E1, closing gastroschisis, size of a small exomphalos, type III biliary atresia and splenic malformation; book differs on silver for the exomphalos sac and on the test for biliary atresia (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

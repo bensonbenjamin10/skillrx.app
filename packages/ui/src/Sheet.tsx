@@ -41,6 +41,11 @@ export interface SheetProps {
    * what changes moves under her finger. Phones are unchanged.
    */
   steps?: boolean;
+  /**
+   * The content runs to the card's sides and foot and pads itself, the safe area under a phone's sheet too (the Plans
+   * page's paper over its white half, R1-301). The strip above it, with the handle and the ✕, is `colors.surface`.
+   */
+  bleed?: boolean;
   children: ReactNode;
 }
 
@@ -50,7 +55,7 @@ export interface SheetProps {
  * the safe area under a phone's sheet and the card's padding; the content lays itself out inside (a ScrollView may
  * fill it: the card never grows past 90% of the window). No sheet sizes itself.
  */
-export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, tall, steps, children }: SheetProps) {
+export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, tall, steps, bleed, children }: SheetProps) {
   const l = useSheetLayout();
   const { bottom } = useSafeAreaInsets();
   const phone = l.kind === 'sheet';
@@ -80,6 +85,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
             ownClose && !phone ? styles.ownClose : null,
             tall && phone ? styles.tall : null,
             top ? styles.topCard : null,
+            bleed ? styles.bleed : null,
           ]}
         >
           {phone ? (
@@ -88,7 +94,8 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
             </View>
           ) : null}
           {ownClose ? null : <CloseButton onPress={onClose} accessibilityLabel={closeLabel} inset={phone ? 4 : 16} color={colors.close} />}
-          {children}
+          {/* Clipped here, not on the card: a card that clips loses its shadow on iOS. */}
+          {bleed ? <View style={[styles.bleedIn, phone ? null : styles.bleedCard]}>{children}</View> : children}
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -115,6 +122,9 @@ const styles = StyleSheet.create({
   },
   ownClose: { paddingTop: space.xl },
   tall: { height: '90%' },
+  bleed: { paddingHorizontal: 0, paddingBottom: 0 },
+  bleedIn: { flexShrink: 1, overflow: 'hidden' },
+  bleedCard: { borderBottomLeftRadius: radius.sheet, borderBottomRightRadius: radius.sheet },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3 },
 });

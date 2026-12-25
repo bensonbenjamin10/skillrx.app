@@ -25,7 +25,7 @@ Checked while building (25 Dec 2026):
 - SOLARIO: 11.1% against 14.1%, 7 days or less against 4 weeks or more: PMC7619510. DATIPO 18.1% against 9.4%: PMC13799069, PMC13830961.
 - EBJIS over 3,000/µL or over 80%: PMC13857837.
 - ICMR workflows, March 2022 (read direct): 12 months; 2HRZE + 10HRE and pyridoxine 10 mg in children; intensive phase not over 4 months in adults; surgical indications in the spine; paradoxical worsening under 3 months, resistance after 4 months.
-- Agree with the medicine notes `osteomyelitis-bone-infection` (OVIVA, 6 weeks) and `septicarthritis-joint-infection` (counts, gonococcal dose, DAIR criteria, 2 to 4 weeks).
+- Agree with the medicine notes `osteomyelitis-bone-infection` (OVIVA, 6 weeks) and `septicarthritis-joint-infection` (counts, gonococcal dose, DAIR criteria; its 2 to 4 weeks for an adult joint now differs from this note).
 
 Review (different agent, 25 Dec 2026):
 - Confirmed: ceftazidime 2 g every 8 hours, ceftriaxone, cefazolin (PMC13715976); cloxacillin 2 g every 6 hours, and every 4 hours in severe infection (published STG and endocarditis tables via Europe PMC); vancomycin loading 25 to 30 mg/kg (PMC13589384; SPILF 2023 gives 30 mg/kg); limb position by stage of hip tuberculosis (PMC9470041); host classes (PMC11727840, PMC10891352); paprika sign (PMC13563916); SOLARIO (N Engl J Med 2026 abstract, PMID 42748421).
@@ -34,6 +34,8 @@ Review (different agent, 25 Dec 2026):
 - UNCHECKED: cloxacillin being weak for Kingella.
 
 - Fact check 25 Dec 2026: confirmed Kingella has reduced susceptibility to oxacillin, the same class as cloxacillin, and to clindamycin, and is resistant to vancomycin (PMC8778174).
+
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 43, pp 595-608): confirmed sequestrum and involucrum, MRI first, at least 5 deep samples, antibiotics stopped 2 weeks before, swabs unreliable, OVIVA, joint count over 50,000 with over 90% neutrophils, EBJIS 3,000 or 80%, DAIR only if fixed, spine in about half of tuberculosis; corrected commonest joint by age, Gram stain misses at least half; added infected fracture fixation, spine in adults, fixator if over a third of the cortex is removed, no antiseptic in a joint, months for delayed infection, tests before tuberculosis drugs; book differs on length of treatment (child bone 2 to 3 weeks, adult joint 3 to 6 weeks, DAIR 6 weeks IV then 6 months or more by mouth, tuberculosis 6 months), on how soon the X-ray changes (5 to 7 days) and on gentamicin under 1 year, note kept. Review: adult septic arthritis now 3 to 6 weeks, at least 4 for S. aureus or repeat washout, 2 for a small hand joint (book p 600; PMC13715976, PMC10649866). The medicine note still says 2 to 4 weeks; fixator wording corrected (book p 606).
 
 ## Pictures to import
 

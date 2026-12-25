@@ -43,6 +43,7 @@ Reviewed 25 Dec 2026 (second agent):
 UNCHECKED: Index-TB wording on hydrocephalus; timing of diabetes insipidus and low sodium after pituitary surgery; craniospinal radiation only over 3 years of age; Spetzler-Martin management by grade; disc surgery after about 6 weeks; ETV age limit of 1 year.
 
 - Fact check 25 Dec 2026: confirmed diabetes insipidus 1 to 3 days after pituitary surgery (PMC8407907); low sodium at about 1 week (PMC13078946); craniospinal radiation for patients over 3 years, avoided or delayed below that (PMC13024765, PMC13453439).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 48, pp 702-723): confirmed CSF volume and rate, EVD site, nimodipine dose, no fluid restriction, abscess drainage and 6 weeks or more of drugs, prolactinoma drugs first, steroid first in apoplexy, early diabetes insipidus; corrected nothing; added opening pressure in idiopathic intracranial hypertension, ETV floor site and fornix risk, aneurysm risk factors and perimesencephalic bleed, consent figures and CJD check, Chiari I; book differs on CT timing before lumbar puncture, WFNS grade V range, shunt revision rate, seizure prophylaxis in abscess (note kept). Not in this chapter: disc and cauda equina, cord compression, Spetzler-Martin, ETV age limit, craniospinal age limit.
 
 ## Pictures to import
 

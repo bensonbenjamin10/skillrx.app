@@ -36,6 +36,8 @@ Reviewed by a second agent on 25 Dec 2026 (EAU 2026 pages fetched again and read
 - Confirmed: NSAIDs avoided from 20 weeks, FDA 2020 (PMC13869979, PMC13706563).
 - Picture: downloaded, sha256 and CC BY match, no identifiers.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 82, pp 1466-1479): confirmed non-contrast CT, alpha-blocker for distal stones over 5 mm, PCNL over 2 cm and for staghorn, stent or nephrostomy for infected obstruction, renogram over 20 minutes and function under 40%, Anderson-Hynes repair, Weigert-Meyer rule, tuberculosis sequelae, repair by ureteric level; corrected the chapter title in references; added passage rates by size, PCNL contraindications, timing of scans after an antenatal finding, abscess size for drainage, timing of late ureteric repair, megaureter, multicystic dysplastic kidney; book differs on the normal renogram half-time and on fluid (2.5 litres drunk, not passed).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

@@ -36,6 +36,8 @@ Reviewed 25 Dec 2026 (different agent):
 - Picture: downloaded, sha256 matches, CC BY 4.0, caption matches Figure 2, no names or numbers in the image.
 - Still UNCHECKED: observation interval of 4 to 6 months in scoliosis; steps after loss of cord signal; NORDSTEN year.
 
+Book check 26 Dec 2026 (Bailey & Love 28e ch 37, pp 508-525): confirmed traversing and exiting root rule, crossed leg raise, microdiscectomy steps, stenosis, Meyerding grades, Cobb 10 degrees, watch under 25, cord monitoring, disc spared in tuberculosis; corrected L4 row (L4 also lifts the ankle); added femoral stretch, bladder control and urgency, neck root surgery, fusion in situ, C1 on C2 slip in rheumatoid, fracture in ankylosing spondylitis, early-onset, congenital and Duchenne curves, Scheuermann limits; book differs on brace range (20 to 29), curve for surgery (beyond 40), age for early onset (8), cauda equina timing (24 hours), cement at 6 weeks, pregabalin for sciatica. Still UNCHECKED: 4 to 6 month interval in scoliosis, steps after loss of cord signal, NORDSTEN year. Review: cauda equina surgery now best within 24 hours of losing bladder or bowel control (book p 514), worse after 48 hours (PMC13646788); L4 row reworded.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

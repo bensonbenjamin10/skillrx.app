@@ -1,9 +1,11 @@
-import type { CheckoutSession, Entitlement, Plan } from '@skillrx/contracts';
+import type { CheckoutSession, DailyMinutes, Entitlement, Plan } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
 import { planChanged } from './planChanged';
+import { FINISHES_KEY } from '../meter/dates/useFinishes';
+import { forgetLoad, forgetLoads } from '../states/lastLoad';
 import { afterRestore } from './restore';
 import { store } from './store/store';
 
@@ -20,6 +22,9 @@ const SLOW_POLL_MS = 30_000;
  * (review M2). A store purchase's confirm has no limit of its own (Ask to Buy), so this is the plain 30 s.
  */
 export const RESTORE_CONFIRM_MS = 30_000;
+
+/** The plan is open: her daily time is saved within this, or her pages open at the one she had. */
+const SAVE_TIME_MS = 5_000;
 
 export type SubscribePhase =
   | { kind: 'idle' }
@@ -55,9 +60,12 @@ export interface Subscribe {
   /** `store`: App Store / Google Play (native); `web`: web checkout. */
   via: 'web' | 'store';
   phase: SubscribePhase;
-  start: (plan: Pick<Plan, 'id' | 'period'>) => void;
-  /** Try again (or another method) with the last plan. */
-  retry: () => void;
+  /** `dailyMinutes`: the daily time the plan sets once it opens (the Plans page, R1-301); null leaves hers as it is. */
+  start: (plan: Pick<Plan, 'id' | 'period'>, dailyMinutes?: DailyMinutes | null) => void;
+  /** The daily time sent with the purchase now on its way, saved when it opens; null: none. */
+  dailyMinutes: DailyMinutes | null;
+  /** Try again (or another method) with the last plan, and the daily time chosen now. */
+  retry: (dailyMinutes: DailyMinutes | null) => void;
   /** Restore purchases is offered: a native build with the store keys set (R1-160, rule 4). */
   canRestore: boolean;
   /** Asks the store for this store account's plan; a found one opens once the server confirms it (rule 5). */
@@ -80,24 +88,37 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   /** A purchase or restore is talking to the store or the gateway: a second tap in the same frame does nothing (L3). */
   const inFlight = useRef(false);
   const order = useRef<string | null>(null);
+  /** The daily time she chose with the plan, saved when it opens and never before. */
+  const time = useRef<DailyMinutes | null>(null);
   const live = useRef(true);
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => () => void (live.current = false), []);
 
-  const finish = useCallback((e: Entitlement) => {
-    planChanged.bump();
-    if (!live.current) return;
-    setPhase({ kind: 'done', entitlement: e });
-    done.current(e);
-  }, []);
+  const finish = useCallback(
+    async (e: Entitlement) => {
+      const dailyMinutes = time.current;
+      time.current = null;
+      if (dailyMinutes) {
+        // Before the pages read again, so none of them paints the old time. Her plan is open whatever becomes of it.
+        const saved = client.path.updateProfile({ dailyMinutes }).then(forgetLoads, () => undefined);
+        await Promise.race([saved, new Promise((r) => setTimeout(r, SAVE_TIME_MS))]);
+      }
+      planChanged.bump();
+      forgetLoad(FINISHES_KEY); // free reading is behind her
+      if (!live.current) return;
+      setPhase({ kind: 'done', entitlement: e });
+      done.current(e);
+    },
+    [client],
+  );
 
   /** Where the server holds the order now; `paid` finishes. */
   const check = useCallback(
     async (orderId: string): Promise<'open' | 'pending' | 'paid' | 'failed' | 'unknown'> => {
       try {
         const r = await client.billing.checkoutStatus({ orderId });
-        if (r.status === 'paid' && r.entitlement.active) finish(r.entitlement);
+        if (r.status === 'paid' && r.entitlement.active) await finish(r.entitlement);
         return r.status;
       } catch {
         return 'unknown';
@@ -111,7 +132,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     try {
       const r = await client.billing.entitlement();
       if (r.entitlement.active) {
-        finish(r.entitlement);
+        await finish(r.entitlement);
         return 'paid';
       }
     } catch {
@@ -142,6 +163,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   const restore = useCallback(() => {
     if (inFlight.current) return;
     lastAction.current = 'restore';
+    time.current = null; // a plan she already had changes nothing of hers
     if (!doctor || !store.supported) return setPhase({ kind: 'restoreFailed' });
     inFlight.current = true;
     setPhase({ kind: 'restoring' });
@@ -156,8 +178,9 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   }, [checkStore, doctor]);
 
   const start = useCallback(
-    (plan: Pick<Plan, 'id' | 'period'>) => {
+    (plan: Pick<Plan, 'id' | 'period'>, dailyMinutes: DailyMinutes | null = null) => {
       if (inFlight.current) return;
+      time.current = dailyMinutes;
       lastPlan.current = plan;
       lastAction.current = 'buy';
       if (store.supported) return startStore(plan.period);
@@ -180,7 +203,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
         if (outcome.kind === 'paid') {
           try {
             const r = await client.billing.verifyPayment({ orderId: outcome.orderId, paymentId: outcome.paymentId, signature: outcome.signature });
-            if (r.entitlement.active) return finish(r.entitlement);
+            if (r.entitlement.active) return await finish(r.entitlement);
             // Paid but not yet captured by the server: it finishes on the gateway's word, so keep checking.
             if (r.pending) return setPhase({ kind: 'pending', since: Date.now(), via: 'web' });
           } catch (e) {
@@ -240,10 +263,10 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     return () => clearInterval(timer);
   }, [pendingSince, pendingVia, check, checkStore]);
 
-  const retry = useCallback(() => {
+  const retry = useCallback((dailyMinutes: DailyMinutes | null) => {
     if (lastAction.current === 'restore') return restore();
-    if (lastPlan.current) start(lastPlan.current);
+    if (lastPlan.current) start(lastPlan.current, dailyMinutes);
   }, [restore, start]);
 
-  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry, canRestore: store.supported, restore };
+  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, dailyMinutes: time.current, retry, canRestore: store.supported, restore };
 }

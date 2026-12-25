@@ -37,6 +37,7 @@ These lines replace the builder lines above where they differ. A PMCID is an ope
 - UNCHECKED: ESMO 2025 wording on surgery first for T3a and T3b, and on intervals.
 
 - Fact check 25 Dec 2026: confirmed C-reactive protein 150 mg/L after day 3 (PMC11543634; PMC11679563; PMC13800500), surgery 8 to 12 weeks after long course: as practice in current series; ESMO 2025 text not opened (PMC13707219; PMC12296789), lateral node under 4 mm safe to watch (PMC10762530; PMC10218116).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 79, pp 1393-1416): confirmed distal margin of 1 cm, short course over 5 days, covering stoma lowers harm but not leaks, transanal TME concerns, biofeedback for solitary ulcer, Altemeier's for dead prolapse, neuroendocrine tumour sizes; corrected nothing; added node risk in T1 and T2, obstructing cancer (loop colostomy or stent), urethra at risk, timing of recurrence and PET-CT, peritoneal pouch in a long prolapse, nerve harm in young men, laparoscopy or laparotomy for a stuck foreign body; book differs on mesorectal margin (3 cm), surgery 6 weeks after long course, regrowth 30%, biopsy in judging response, local excision of selected T2, recurrence after Delorme's and mesh figures (notes kept). Not in this chapter: ESMO 2025 wording.
 
 ## Pictures to import
 

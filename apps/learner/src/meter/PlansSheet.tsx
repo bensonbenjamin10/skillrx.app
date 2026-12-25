@@ -1,8 +1,9 @@
 import type { Meter, Plan } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, openNotes, radius, space, type } from '@skillrx/tokens';
 import { Button, Sheet, StatePanel, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { restoreLink } from '../checkout/restore';
 import { PlansNotice } from '../checkout/PlansNotice';
 import { defaultChoice, footLines, heldPlanLine, planOpen, plansOffer, renewalLine, storeOsOf, storeWords, waitingFoot, type PlanFigures } from '../checkout/storeWords';
@@ -11,6 +12,9 @@ import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { backLine, buySoonLine, sheetLook, untilReset } from './limitView';
+import { HerDates } from './dates/HerDates';
+import { dailyTimeSet } from './dates/roadView';
+import { useFinishes } from './dates/useFinishes';
 import { LimitRecall } from './LimitRecall';
 import { PlanOption } from './PlanOption';
 import { PlansAction } from './PlansAction';
@@ -46,6 +50,11 @@ interface Props {
  * In the apps a plan the store does not sell is left out (review M4), and a doctor whose open plan is a web plan or a
  * grant is shown that plan's line in place of the store's buy button (review H1: a store purchase would start a second
  * plan over it). Restore purchases is not offered to a doctor with an open plan of any kind (design pass F2).
+ *
+ * Opened to browse, the page starts with her own dates (R1-301, `HerDates`): where free reading ends her notes, where
+ * more time a day would, and her exam. Where free reading is enough it says so, and staying on it is what leads. A plan
+ * started here sets the daily time she chose. With no dates to show (a plan is open, setup unfinished, all read, or
+ * they could not be read) the plans stand alone as before.
  */
 export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
@@ -53,6 +62,10 @@ export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, 
   const [chosen, setChosen] = useState<string | null>(null);
   const data = load.state === 'ready' ? load.data : null;
   const wide = d.kind === 'dialog';
+  const { bottom } = useSafeAreaInsets();
+  const her = useFinishes(open && reason === 'browse');
+  const paper = reason === 'browse' && (her.loading || her.dates !== null);
+  const enough = paper && her.dates?.kind === 'enough';
   const os = storeOsOf(Platform.OS);
   const words = storeWords(os);
   const minutes = data?.freeMinutesPerDay ?? (meter ? Math.round(meter.allowanceSeconds / 60) : null);
@@ -104,49 +117,64 @@ export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, 
     return () => clearTimeout(t);
   }, [resetsAt]);
 
+  // While a payment is on its way the page holds the time that was sent with it, whatever was picked since.
+  const sent = busy || (phase.kind === 'pending' && phase.via !== 'restore');
+  const daily = (sent ? subscribe.dailyMinutes : null) ?? her.minutes;
+  const setsTime = sent ? subscribe.dailyMinutes : paper && look.button !== null && canBuy ? dailyTimeSet(her.dates, her.minutes) : null;
+
   return (
-    <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={title}>
+    <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={her.dates && paper ? her.dates.title : title} bleed={paper} colors={paper ? PAPER_SHEET : undefined}>
       {/* The ✕ at every size (the Sheet's, round 2 A43), and the text actions at the foot. */}
-      <ScrollView contentContainerStyle={styles.content} bounces={false}>
-        <Text accessibilityRole="header" style={[styles.title, limit && styles.titleLimit]}>{title}</Text>
-        <Text style={[styles.body, wide && styles.bodyWide, limit && styles.centred]}>{body}</Text>
-        {look.recall === 'show' && due ? <LimitRecall due={due} onLeave={onClose} /> : null}
-        {look.recall === 'wait' ? (
-          <Plans load={{ state: 'loading' }} plans={[]} figures={{}} chosen={null} wide={wide} onChoose={setChosen} onRetry={retry} />
-        ) : unreachable ? (
-          <PlansNotice announce="alert" title={words.unreachable.title} body={words.unreachable.body} action={{ label: 'Try again', onPress: prices.retry }} />
-        ) : (
-          <Plans load={load} plans={offered} figures={figures} chosen={choice} wide={wide} onChoose={setChosen} onRetry={retry} />
-        )}
-        {data && look.recall !== 'wait' ? (
-          <>
-            {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
-            {unreachable || limit ? null : (
-              <View style={styles.grid} accessibilityRole="list">
-                {data.benefits.map((b) => (
-                  <View key={b} style={[styles.cell, wide && styles.half]}>
-                    <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
-                    <Text style={styles.benefit}>{b}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
-            <PlansAction
-              subscribe={subscribe}
-              os={os}
-              label={label}
-              canPress={canBuy && !!plan && !!planFigures && !waiting}
-              onBuy={() => plan && subscribe.start(plan)}
-              showButton={look.button !== null}
-              outlined={look.button === 'outlined'}
-              held={look.held ? heldLine : null}
-              foot={foot}
-            />
-          </>
-        ) : null}
-        <View style={styles.links}>
-          {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : <Button variant="link" label="Not now" onPress={onClose} />}
-          {restore ? <Button variant="link" label={restore.label} disabled={restore.disabled} onPress={subscribe.restore} /> : null}
+      <ScrollView contentContainerStyle={paper ? null : styles.content} bounces={false}>
+        {paper ? <HerDates dates={her.dates} minutes={daily} onChoose={her.choose} locked={sent} /> : null}
+        <View style={paper ? [styles.under, { paddingHorizontal: d.gutter, paddingBottom: wide ? space.xl : space.md + bottom }] : styles.content}>
+          {paper ? null : (
+            <>
+              <Text accessibilityRole="header" style={[styles.title, limit && styles.titleLimit]}>{title}</Text>
+              <Text style={[styles.body, wide && styles.bodyWide, limit && styles.centred]}>{body}</Text>
+            </>
+          )}
+          {look.recall === 'show' && due ? <LimitRecall due={due} onLeave={onClose} /> : null}
+          {look.recall === 'wait' ? (
+            <Plans load={{ state: 'loading' }} plans={[]} figures={{}} chosen={null} wide={wide} low={paper} onChoose={setChosen} onRetry={retry} />
+          ) : unreachable ? (
+            <PlansNotice announce="alert" title={words.unreachable.title} body={words.unreachable.body} action={{ label: 'Try again', onPress: prices.retry }} />
+          ) : (
+            <Plans load={load} plans={offered} figures={figures} chosen={choice} wide={wide} low={paper} onChoose={setChosen} onRetry={retry} />
+          )}
+          {data && look.recall !== 'wait' ? (
+            <>
+              {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
+              {paper && !unreachable ? <Text style={styles.body}>{setsTime ? `${OPENS} Starting a plan sets your daily time to ${setsTime} min.` : OPENS}</Text> : null}
+              {unreachable || limit || paper ? null : (
+                <View style={styles.grid} accessibilityRole="list">
+                  {data.benefits.map((b) => (
+                    <View key={b} style={[styles.cell, wide && styles.half]}>
+                      <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
+                      <Text style={styles.benefit}>{b}</Text>
+                    </View>
+                  ))}
+                </View>
+              )}
+              {enough ? <Button label="Stay on free reading" onPress={onClose} /> : null}
+              <PlansAction
+                subscribe={subscribe}
+                os={os}
+                label={label}
+                canPress={canBuy && !!plan && !!planFigures && !waiting}
+                onBuy={() => plan && subscribe.start(plan, setsTime)}
+                onRetry={() => subscribe.retry(setsTime)}
+                showButton={look.button !== null}
+                outlined={look.button === 'outlined' || enough}
+                held={look.held ? heldLine : null}
+                foot={foot}
+              />
+            </>
+          ) : null}
+          <View style={styles.links}>
+            {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : enough && data ? null : <Button variant="link" label="Not now" onPress={onClose} />}
+            {restore ? <Button variant="link" label={restore.label} disabled={restore.disabled} onPress={subscribe.restore} /> : null}
+          </View>
         </View>
       </ScrollView>
     </Sheet>
@@ -154,11 +182,11 @@ export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, 
 }
 
 /** The plan choices, or their loading shapes, or why they did not load with Try again. */
-function Plans({ load, plans, figures, chosen, wide, onChoose, onRetry }: { load: ReturnType<typeof usePlans>['load']; plans: Plan[]; figures: Record<string, PlanFigures | null>; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
+function Plans({ load, plans, figures, chosen, wide, low, onChoose, onRetry }: { load: ReturnType<typeof usePlans>['load']; plans: Plan[]; figures: Record<string, PlanFigures | null>; chosen: string | null; wide: boolean; /** Under her dates the plans are rows on every size, side by side where there is room. */ low: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
   if (load.state === 'loading')
     return (
       <View style={wide ? styles.plansWide : styles.plans} accessibilityRole="progressbar" accessibilityLabel="Loading the plans">
-        {[0, 1].map((i) => <View key={i} style={[styles.bone, wide && styles.boneWide]} />)}
+        {[0, 1].map((i) => <View key={i} style={[styles.bone, wide && (low ? styles.beside : styles.boneWide)]} />)}
       </View>
     );
   if (load.state === 'failed')
@@ -173,12 +201,22 @@ function Plans({ load, plans, figures, chosen, wide, onChoose, onRetry }: { load
     );
   return (
     <View accessibilityRole="radiogroup" style={wide ? styles.plansWide : styles.plans}>
-      {plans.map((p) => <PlanOption key={p.id} plan={p} figures={figures[p.id] ?? null} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
+      {plans.map((p) => (
+        <View key={p.id} style={wide && styles.beside}>
+          <PlanOption plan={p} figures={figures[p.id] ?? null} chosen={p.id === chosen} wide={wide && !low} onChoose={() => onChoose(p.id)} />
+        </View>
+      ))}
     </View>
   );
 }
 
+/** The Plans page's strip above her dates is their paper; the rest of the sheet is the app's. */
+const PAPER_SHEET = { surface: openNotes.night[1], scrim: color.scrim, handle: openNotes.sand, close: color.textSecondary };
+/** What a plan opens, said once under the prices where her dates stand above them (Benson, 26 Dec 2026). */
+const OPENS = 'Every note, question and explanation, on phone, tablet and web.';
+
 const styles = StyleSheet.create({
+  under: { backgroundColor: color.surface, paddingTop: space.lg, gap: 12 },
   content: { gap: 12 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
@@ -190,6 +228,7 @@ const styles = StyleSheet.create({
   plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
+  beside: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   cell: { width: '100%', flexDirection: 'row', gap: space.sm, paddingRight: space.sm },
   half: { width: '50%' },

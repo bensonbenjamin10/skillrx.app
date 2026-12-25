@@ -10,6 +10,7 @@ export * from './library-book';
 export * from './library-find';
 export * from './note-progress';
 export * from './book-map';
+export * from './path-finishes';
 export * from './path-plan';
 export * from './path-this-week';
 export * from './path-weeks';

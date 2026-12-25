@@ -24,6 +24,7 @@ import { LaidPlanService } from './service/laid-plan.service';
 import { LibraryBookService } from './service/library-book.service';
 import { LibraryService } from './service/library.service';
 import { PathPlanService } from './service/path-plan.service';
+import { PlanFinishesService } from './service/plan-finishes.service';
 import { PlanSources } from './service/plan-sources.service';
 import { ReminderAudienceService } from './service/reminder-audience.service';
 import { DaysOffService } from './service/days-off.service';
@@ -60,7 +61,7 @@ export class PathCoreModule {}
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule, AiModule],
   controllers: [ProfileController, TodayController, SwitchController, LibraryController, LibraryBookController, PathPlanController, WeeksController, PublicPreviewController, PublicNotesController],
-  providers: [ProfileService, ReminderSettingsService, LaidPlanService, TodayService, TodayPageService, PlanSources, SwitchService, LibraryService, LibraryBookService, PathPlanService, WeeksService, WeeksPreviewService, WeeksSayService, PublicPreviewService, PublicNotesService, DaysOffService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }, { provide: PLAN_SAYS, useClass: DrizzlePlanSays }],
+  providers: [ProfileService, ReminderSettingsService, LaidPlanService, TodayService, TodayPageService, PlanSources, SwitchService, LibraryService, LibraryBookService, PathPlanService, PlanFinishesService, WeeksService, WeeksPreviewService, WeeksSayService, PublicPreviewService, PublicNotesService, DaysOffService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }, { provide: PLAN_SAYS, useClass: DrizzlePlanSays }],
   // Engagement's reminder reads Today and the reminder audience (R1-13), and the days set off (R1-211).
   exports: [PathCoreModule, TodayService, DaysOffService, ReminderSettingsService],
 })

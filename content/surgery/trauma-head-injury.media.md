@@ -48,6 +48,7 @@ This section gives the current state of every item marked "open at that review" 
 - UNCHECKED: NICE 2 g tranexamic acid within 2 hours; contusion thresholds (20 mL, 5 mm, 50 mL); Santarius 48-hour drain figure; GCS-P.
 
 - Fact check 25 Dec 2026: confirmed Tranexamic acid 2 g within 2 hours, GCS 12 or less (NICE) (NICE NG232 rationale, https://www.nice.org.uk/guidance/ng232/chapter/rationale-and-impact; https://gpnotebook.com/en-GB/pages/trauma-medicine/tranexamic-acid-use-in-head-injury); Contusion: GCS 6 to 8, over 20 mL, 5 mm shift; any over 50 mL (Brain Trauma Foundation abstract, https://cbic.weill.cornell.edu/publications/surgical-management-traumatic-parenchymal-lesions).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 28, pp 360-370): confirmed CT within 1 hour signs, extradural and subdural pattern, CPP of at least 60 mmHg, no routine steroids in severe injury, elevation of open depressed fractures; corrected nothing; added glucose check, normal brain blood flow, artery dissection, SIADH, salt wasting and diabetes insipidus, feeding within 72 hours, second impact syndrome (dissection treatment line is general teaching); book differs on ICP limit (20 mmHg), PaCO2 (4.5 to 5.0 kPa), sodium (above 140), moderate injury (GCS 9 to 13), aspirin as a CT trigger and steroids for some chronic subdurals. Still open: Santarius 48-hour drain, GCS-P (not in the chapter); brainstem death is not in this chapter.
 
 ## Pictures to import
 

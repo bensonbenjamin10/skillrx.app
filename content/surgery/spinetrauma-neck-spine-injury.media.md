@@ -34,6 +34,7 @@ Review, 25 Dec 2026 (second agent):
 - UNCHECKED: ASIA C and D cut-off, facet slip 25% and 50%, disability law and card (standard teaching, no page opened).
 
 - Fact check 25 Dec 2026: confirmed ASIA C and D cut-off, at least half of key muscles at grade 3 (PMC13779153, PMC12384871); facet slip about 25% one side, 50% both (orthobullets.com/spine/2064, a secondary source).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 30, pp 388-404): confirmed ASIA grades, second spinal fracture 10 to 15%, no steroid, neurogenic shock signs, Chance and stiff-spine advice; corrected spinal shock duration (days, sometimes 6 weeks or more); added C1 overhang 6.9 mm, 3.5 mm and 11 degree limits, odontoid treatment, pedicle spread, worsening deficit, syrinx; book differs on neurogenic shock level (T5), collar until MRI in the unconscious, and timing of surgery. Penetrating neck injury, facet slip percentages and disability law are not in this chapter. Review: instability limits tied to the adult lateral film; worsening deficit reworded so it does not clash with decompression within 24 hours.
 
 ## Pictures to import
 
