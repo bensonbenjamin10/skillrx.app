@@ -35,6 +35,8 @@ export function useOpenUpdate(slug: string, onList?: () => void) {
       .catch(() => {
         setChosen({ slug, saved: !next });
         setToast('That was not saved. Check your connection and try again.');
+        // It may be that this update was taken back: then the page says so.
+        reload();
       });
   };
   const takeBack = (id: string) => {
