@@ -24,6 +24,8 @@ describe('what stops an update from going out', () => {
     expect(checkHeading(c, none, 'running').title).toBe('The second reading is under way');
     expect(readyToPublish(c, none, 'running')).toBe(false);
     expect(checkHeading([...c, claim('second-reading', 'look')], none, 'missing').body).toContain('could not be made');
+    const ticked = checkHeading([...c, claim('second-reading', 'look')], new Set(['second-reading']), 'missing');
+    expect(`${ticked.title} ${ticked.body}`).not.toContain('found nothing');
   });
 });
 

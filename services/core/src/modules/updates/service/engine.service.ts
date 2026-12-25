@@ -48,11 +48,12 @@ export class UpdatesEngineService {
 
   /** The clock's tick: the day's run for each specialty it is switched on for, one after another. */
   async tick(at?: Date): Promise<void> {
-    if (!this.env.UPDATES_ENGINE_ENABLED || !this.writer.available || indiaHour(at ?? new Date()) < FROM_HOUR) return;
+    if (!this.env.UPDATES_ENGINE_ENABLED || !this.writer.available) return;
     for (const id of this.env.UPDATES_SPECIALTIES) {
       if (!this.catalogue.specialty(id)) continue;
       // The time of its own claim, not of the tick: the specialties before it may have taken an hour.
       const now = at ?? new Date();
+      if (indiaHour(now) < FROM_HOUR) return;
       const runId = await this.claim(id, false, now);
       if (runId) await this.work(runId, id, now);
     }

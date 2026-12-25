@@ -1,3 +1,4 @@
+import { ApiCallError } from '@skillrx/api-client';
 import type { AskUpdateResponse } from '@skillrx/contracts';
 import { useRef, useState } from 'react';
 import { useSession } from '../../session/context';
@@ -32,7 +33,13 @@ export function useAsk(slug: string, onSent: () => void) {
   };
   const ask = () =>
     run('rx', async () => {
-      const reply = await client.updates.ask({ slug }, { id: idOf('rx'), question });
+      const post = () => client.updates.ask({ slug }, { id: idOf('rx'), question });
+      const reply = await post().catch((e: unknown) => {
+        // Counted long ago, its answer lost on the way: the words are a new ask now.
+        if (!(e instanceof ApiCallError) || e.code !== 'CONFLICT') throw e;
+        delete ids.current[`rx:${question}`];
+        return post();
+      });
       // The same words asked again are a new ask.
       delete ids.current[`rx:${question}`];
       setAnswer({ ...reply, to: question });

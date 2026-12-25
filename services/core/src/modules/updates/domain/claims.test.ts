@@ -26,7 +26,7 @@ describe('a claim against its original', () => {
     const d = updateDoc('a-b', { change: 'Give about 750 mL, then look at the patient again.' });
     expect(checkClaims(d, originals).filter((c) => c.state !== 'supported')).toEqual([expect.objectContaining({ id: 'number-750', state: 'look', why: 'No claim gives a source for 750' })]);
     const doubted = checkClaims(updateDoc('a-b'), originals, [{ claimId: 'c2', words: '', why: 'It says so only for newborns' }, { claimId: null, words: 'Give 250 mL at a time.', why: 'It suggests, it does not order' }]);
-    expect(doubted.map((c) => [c.id, c.state])).toEqual([['c1', 'supported'], ['c2', 'look'], ['line-1', 'look']]);
+    expect(doubted.map((c) => [c.id, c.state])).toEqual([['c1', 'supported'], ['c2', 'look'], [expect.stringMatching(/^line-[a-z0-9]+$/), 'look']]);
   });
 
   it('lists every doubt and every loose number, and reads the words a screen reader says', () => {
@@ -40,6 +40,8 @@ describe('a claim against its original', () => {
   it('knows a fall from a rise, and a number written as a word', () => {
     expect(quoteFound('a mean change of −2.5 mmHg', 'a mean change of 2.5 mmHg')).toBe(false);
     expect(quoteFound('a mean change of −2.5 mmHg', 'a mean change of -2.5 mmHg')).toBe(true);
+    expect(quoteFound('2.5 mmHg lower than placebo', 'was −2.5 mmHg lower than placebo')).toBe(false);
+    expect(first({ text: 'Pressure changed by −250 mL' })).toMatchObject({ state: 'look', why: expect.stringContaining('sign') });
     expect(quoteFound('a target of 60–65 mmHg', 'a target of 60-65 mmHg')).toBe(true);
     expect(first({ text: 'Up to three doses of 250 mL' })).toMatchObject({ state: 'look', why: '3 is not in the words quoted' });
     expect(checkClaims(updateDoc('a-b', { change: 'Give it seven times, and look at the patient again after each.' }), originals).map((c) => c.id)).toContain('number-7');

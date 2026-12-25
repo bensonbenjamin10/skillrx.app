@@ -92,12 +92,8 @@ export class DrizzleArticles implements Articles {
     return rows.length > 0;
   }
 
-  discard(id: string, actorId: string, now: Date): Promise<boolean> {
-    return this.handle.db.transaction(async (tx) => {
-      const [r] = await tx.update(articles).set(NO_DRAFT).where(and(eq(articles.id, id), isNotNull(articles.draft))).returning({ id: articles.id });
-      if (r) await this.note(tx, id, 'discarded', actorId, {}, now);
-      return !!r;
-    });
+  discard(id: string, decide: (u: StoredUpdate | null) => Verdict, actorId: string, now: Date): Promise<Outcome> {
+    return this.change(id, decide, 'discarded', actorId, {}, now, () => NO_DRAFT);
   }
 
   publish(id: string, decide: (u: StoredUpdate | null) => Verdict, by: SignOff, now: Date): Promise<Outcome> {
@@ -132,7 +128,7 @@ export class DrizzleArticles implements Articles {
       if (verdict.kind === 'no') return verdict;
       if (verdict.kind === 'same') return { kind: 'same', update: was! };
       const [r] = await tx.update(articles).set(set(was!)).where(eq(articles.id, id)).returning();
-      await this.note(tx, id, what, actorId, { ...detail, hash: what === 'sentBack' ? r!.draftHash : r!.liveHash }, now);
+      await this.note(tx, id, what, actorId, { ...detail, hash: what === 'sentBack' || what === 'discarded' ? row!.draftHash : r!.liveHash }, now);
       return { kind: 'done', update: toUpdate(r!) };
     });
   }

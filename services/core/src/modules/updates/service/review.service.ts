@@ -6,7 +6,7 @@ import { log } from '../../../platform/log';
 import { MediaService } from '../../content';
 import { CatalogueService } from '../../curriculum';
 import { DirectoryService } from '../../identity';
-import { mayPublish, maySendBack, mayWithdraw } from '../domain/lifecycle';
+import { mayDiscard, mayPublish, maySendBack, mayWithdraw } from '../domain/lifecycle';
 import type { StoredUpdate } from '../domain/model';
 import { standingOf } from '../domain/reading';
 import { toArticle, toSummary, unseenOf } from '../domain/view';
@@ -59,8 +59,10 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     return this.view(u);
   }
 
-  async discard(id: string, actorId: string, now = new Date()): Promise<{ id: string }> {
-    if (await this.articles.discard(id, actorId, now)) log.info('UPDATE_DISCARDED', 'a draft was discarded', { id });
+  async discard(id: string, hash: string, actorId: string, now = new Date()): Promise<{ id: string }> {
+    const res = await this.articles.discard(id, (u) => mayDiscard(u, hash), actorId, now);
+    this.settled(res);
+    if (res.kind === 'done') log.info('UPDATE_DISCARDED', 'a draft was discarded', { id });
     return { id };
   }
 

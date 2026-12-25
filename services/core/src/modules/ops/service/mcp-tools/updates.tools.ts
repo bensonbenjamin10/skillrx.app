@@ -131,7 +131,7 @@ const publish = writeTool({
   description: 'The reviewing doctor’s sign-off on a daily update: doctors of its specialty see it at once, with the connected admin named as the checker. Pass the hash from get_update, and in `seen` the ids of the claims marked "Read the original" that the admin says they read in the original themselves. Show the admin get_update first, every line of it, or have them open it in the SkillRx app (Me, Updates to check). Never fill `seen` on your own.',
   capability: 'content.write',
   tier: 'live',
-  input: z.object({ id: Id, hash: Hash, seen: z.array(z.string()).max(80).default([]) }),
+  input: z.object({ id: Id, hash: Hash, seen: z.array(z.string()).max(500).default([]) }),
   async prepare({ api }, input): Promise<PreparedChange> {
     const [u, me] = await Promise.all([reviewed(api, input.id, input.hash), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The update names who checked it, and your account has no name yet. Set your name in the SkillRx app first.');

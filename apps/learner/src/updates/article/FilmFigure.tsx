@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SceneView } from '../drawing/SceneView';
 import { useSteps } from '../drawing/useSteps';
 import { Icon } from '../Icon';
+import { useSpoken } from '../useSpoken';
 import { lengthWords } from '../words';
 
 const t = readerTheme.paper;
@@ -18,6 +19,7 @@ export function FilmFigure({ block, width, height }: { block: Extract<UpdateBloc
   const total = filmSeconds(steps);
   const now = steps[play.step]!;
   const begun = play.playing || play.step > 0;
+  useSpoken(begun ? `${now.title}. ${now.line}` : null);
   const does = play.playing ? 'Pause video' : play.last ? 'Play video again' : 'Play video';
   return (
     <View>

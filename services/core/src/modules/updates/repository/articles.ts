@@ -35,9 +35,9 @@ export interface Articles {
   saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string } | null): Promise<StoredUpdate | null>;
   /** How the second reading ended, and the checks after it, only while the same draft waits. */
   recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean>;
-  discard(id: string, actorId: string, now: Date): Promise<boolean>;
   /** Each decides on the row as it stands, under its lock. */
   publish(id: string, decide: (u: StoredUpdate | null) => Verdict, by: SignOff, now: Date): Promise<Outcome>;
+  discard(id: string, decide: (u: StoredUpdate | null) => Verdict, actorId: string, now: Date): Promise<Outcome>;
   sendBack(id: string, decide: (u: StoredUpdate | null) => Verdict, reason: string, actorId: string, now: Date): Promise<Outcome>;
   withdraw(id: string, decide: (u: StoredUpdate | null) => Verdict, reason: string, actorId: string, now: Date): Promise<Outcome>;
 }

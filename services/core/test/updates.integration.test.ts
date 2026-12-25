@@ -149,7 +149,9 @@ describe('what cannot be signed off', () => {
     const now = (await call('GET', `${A}/${d.id}`, undefined, admin)).json;
     expect(now.review.claims[1]).toMatchObject({ id: 'c2', state: 'look', why: 'Only newborns are left out' });
     expect((await publish(d)).status).toBe(400);
-    expect((await call('DELETE', `${A}/${d.id}/draft`, undefined, admin)).status).toBe(200);
+    expect((await call('POST', `${A}/${d.id}/discard`, { hash: 'a'.repeat(64) }, admin)).status).toBe(409); // another draft than the one read
+    for (let i = 0; i < 2; i++) expect((await call('POST', `${A}/${d.id}/discard`, { hash: d.review.hash }, admin)).status).toBe(200);
+    expect((await call('GET', `${A}/${d.id}`, undefined, admin)).status).toBe(404);
   });
 
   it('a draft whose second reading is still out; one that never got it goes out only when the doctor says they read it all', async () => {

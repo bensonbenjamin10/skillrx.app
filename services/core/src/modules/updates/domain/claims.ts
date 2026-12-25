@@ -26,7 +26,11 @@ const QUOTE_LEAST = 12;
 
 export const quoteFound = (quote: string, original: string): boolean => {
   const q = squash(quote);
-  return q.length >= QUOTE_LEAST && squash(original).includes(q);
+  if (q.length < QUOTE_LEAST) return false;
+  const all = squash(original);
+  // A quote that begins at a number the original opens with a minus has left the minus out.
+  for (let at = all.indexOf(q); at !== -1; at = all.indexOf(q, at + 1)) if (!/^[\d.]/.test(q) || all[at - 1] !== '~') return true;
+  return false;
 };
 
 const WORDS: Record<string, string> = { zero: '0', none: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
@@ -63,6 +67,10 @@ function oneClaim(c: UpdateClaim, originals: ReadonlyMap<string, string>, doubt:
   if (!quoteFound(c.quote, original)) return checkOf(c, 'look', 'These words were not found in the original');
   const have = numbersIn([c.quote]);
   const stray = [...numbersOf(c.text), ...wordNumbers(c.text, 2)].find((n) => !have.has(n));
+  // "-2.5" in the claim needs a "-2.5" in the quote.
+  const said = squash(c.quote);
+  const fall = squash(c.text).match(/~\.?\d+(?:\.\d+)?/g)?.find((n) => !said.includes(n));
+  if (fall) return checkOf(c, 'look', `${fall.replace('~', '−')} is not in the words quoted: look at its sign`);
   if (stray) return checkOf(c, 'look', `${stray} is not in the words quoted`);
   if (doubt) return checkOf(c, 'look', doubt.why);
   return checkOf(c, 'supported', `In ${c.sourceName}’s own words`);
@@ -81,9 +89,15 @@ export function checkClaims(d: UpdateDocument, originals: ReadonlyMap<string, st
   return [
     ...claims,
     ...[...loose].map(([n, line]) => extra(`number-${n.replace('.', '-')}`, short(line), `No claim gives a source for ${n}`)),
-    ...doubts.filter((x) => x.claimId === null).map((x, i) => extra(`line-${i + 1}`, short(x.words), x.why)),
+    ...doubts.filter((x) => x.claimId === null).map((x) => extra(`line-${markOf(`${x.words}\n${x.why}`)}`, short(x.words), x.why)),
   ];
 }
+/** A short mark of some words: another doubt never takes the id, and so the tick, of one the doctor has read. */
+const markOf = (s: string): string => {
+  let h = 0xcbf29ce484222325n;
+  for (const c of s) h = BigInt.asUintN(64, (h ^ BigInt(c.codePointAt(0)!)) * 0x100000001b3n);
+  return h.toString(36);
+};
 const short = (s: string): string => (s.length > 200 ? `${s.slice(0, 199).trimEnd()}…` : s);
 
 export const waiting = (claims: readonly ClaimCheck[]) => ({ look: claims.filter((c) => c.state === 'look').length, unsourced: claims.filter((c) => c.state === 'unsourced').length });

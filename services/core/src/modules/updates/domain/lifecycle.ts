@@ -35,6 +35,13 @@ export function maySendBack(u: StoredUpdate | null, hash: string, reason: string
   return u.draft.sentBackFor === reason ? { kind: 'same' } : { kind: 'go' };
 }
 
+/** Discarded already is done; a draft that is not the one on screen stays. */
+export function mayDiscard(u: StoredUpdate | null, hash: string): Verdict {
+  if (!u) return no('NOT_FOUND', 'That update was not found.');
+  if (!u.draft) return { kind: 'same' };
+  return u.draft.hash === hash ? { kind: 'go' } : no('CONFLICT', CHANGED);
+}
+
 export function mayWithdraw(u: StoredUpdate | null): Verdict {
   if (!u) return no('NOT_FOUND', 'That update was not found.');
   if (!u.live) return no('CONFLICT', 'Doctors were never shown this update.');

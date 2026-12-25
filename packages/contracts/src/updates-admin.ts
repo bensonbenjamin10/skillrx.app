@@ -86,6 +86,8 @@ export const PublishUpdateBody = z
   .strict();
 export type PublishUpdateBody = z.infer<typeof PublishUpdateBody>;
 const Reason = z.string().trim().min(5).max(500);
+/** Only the draft that was on screen is thrown away. */
+export const DiscardUpdateBody = z.object({ hash: z.string().regex(/^[0-9a-f]{64}$/) }).strict();
 export const SendBackUpdateBody = z.object({ hash: z.string().regex(/^[0-9a-f]{64}$/), reason: Reason }).strict();
 export const WithdrawUpdateBody = z.object({ reason: Reason }).strict();
 
@@ -109,7 +111,7 @@ export const updateAdminRoutes = {
   detail: route({ method: 'GET', path: at, params: AdminUpdateParams, response: AdminUpdateDetail, admin: true }),
   /** Saves a draft (by slug), new or in place of the one waiting, and checks it. What doctors see does not change. */
   draft: route({ method: 'POST', path: admin, body: UpdateDocument, response: AdminUpdateDetail, admin: true, bodyLimit: UPDATE_BODY_LIMIT }),
-  discard: route({ method: 'DELETE', path: `${at}/draft`, params: AdminUpdateParams, response: z.object({ id: z.uuid() }), admin: true }),
+  discard: route({ method: 'POST', path: `${at}/discard`, params: AdminUpdateParams, body: DiscardUpdateBody, response: z.object({ id: z.uuid() }), admin: true }),
   publish: route({ method: 'POST', path: `${at}/publish`, params: AdminUpdateParams, body: PublishUpdateBody, response: AdminUpdateDetail, admin: true }),
   sendBack: route({ method: 'POST', path: `${at}/send-back`, params: AdminUpdateParams, body: SendBackUpdateBody, response: AdminUpdateDetail, admin: true }),
   withdraw: route({ method: 'POST', path: `${at}/withdraw`, params: AdminUpdateParams, body: WithdrawUpdateBody, response: AdminUpdateDetail, admin: true }),

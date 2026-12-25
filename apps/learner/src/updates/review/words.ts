@@ -12,6 +12,7 @@ export function checkHeading(claims: readonly ClaimCheck[], read: ReadonlySet<st
   if (bare) return { title: `${n(bare, 'claim needs', 'claims need')} the original text`, body: 'Nothing in the original was found for them. It cannot be published until they are written again: send it back and say what is missing.' };
   if (reading === 'running') return { title: 'The second reading is under way', body: 'Another reader is going through every line against the original. It takes a minute or two, and this page looks again by itself. You can publish when it is done.' };
   if (left) return { title: `Read ${n(left, 'claim', 'claims')} in the original`, body: 'The check could not be sure of these. Open the original, find each one, and tick it. The rest were found word for word.' + (reading === 'missing' ? ' The second reading could not be made, so every line needs your own eyes.' : '') };
+  if (reading === 'missing') return { title: 'You read every line in the original', body: 'The second reading could not be made, so this rests on your own reading. Publishing puts your name on it.' };
   return { title: 'Every claim is in the original', body: 'The second reading found nothing else to ask. Read the update as a doctor would. Publishing puts your name on it.' };
 }
 

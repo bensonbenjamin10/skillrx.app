@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
 import { routes } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AdminGuard, CurrentDoctor } from '../../identity';
@@ -32,9 +32,10 @@ export class AdminUpdatesController {
     return r.draft.response.parse(await this.review.draft(parseBody(r.draft.body, body), adminId));
   }
 
-  @Delete(r.discard.path)
-  async discard(@CurrentDoctor() adminId: string, @Param() params: unknown) {
-    return r.discard.response.parse(await this.review.discard(parseParams(r.discard.params, params).id, adminId));
+  @Post(r.discard.path)
+  @HttpCode(200)
+  async discard(@CurrentDoctor() adminId: string, @Param() params: unknown, @Body() body: unknown) {
+    return r.discard.response.parse(await this.review.discard(parseParams(r.discard.params, params).id, parseBody(r.discard.body, body).hash, adminId));
   }
 
   @Post(r.publish.path)

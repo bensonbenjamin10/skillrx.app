@@ -1,5 +1,6 @@
 import { useUpdatesLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
+import { useRef } from 'react';
 import { FeedPage } from './FeedPage';
 import { useFeed } from './feed/useFeed';
 import { SplitPage } from './SplitPage';
@@ -29,5 +30,8 @@ function Both({ slug, at }: { slug: string | null; at: 'slug' | 'u' }) {
   const feed = useFeed();
   usePageTitle(headingOf(feed.data?.subject ?? ''));
   // The address names the open update, on the same page: nothing is mounted again as the doctor goes down the list.
-  return <SplitPage feed={feed} slug={slug ?? feed.data?.updates[0]?.slug ?? null} onPick={(next) => router.setParams({ [at]: next })} />;
+  // With none picked, the newest as the page opened: one published meanwhile never takes the place of what is being read.
+  const first = useRef<string | null>(null);
+  first.current ??= feed.data?.updates[0]?.slug ?? null;
+  return <SplitPage feed={feed} slug={slug ?? first.current} onPick={(next) => router.setParams({ [at]: next })} />;
 }

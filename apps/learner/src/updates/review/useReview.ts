@@ -77,6 +77,7 @@ export function useReview(id: string, onGone: () => void) {
       send: sending((reason) => client.updatesAdmin.withdraw({ id }, { reason }), 'Withdrawn. Doctors no longer see it.'),
     });
   const discard = () =>
+    hash &&
     setAsk({
       title: 'Discard this draft',
       body: detail?.live && !detail.withdrawn ? 'The draft is thrown away. The version doctors read now stays as it is.' : 'The draft is thrown away, and is not written again.',
@@ -85,7 +86,7 @@ export function useReview(id: string, onGone: () => void) {
       max: null,
       send: async () => {
         try {
-          await client.updatesAdmin.discard({ id });
+          await client.updatesAdmin.discard({ id }, { hash });
           forgetLoads();
           onGone();
           return null;

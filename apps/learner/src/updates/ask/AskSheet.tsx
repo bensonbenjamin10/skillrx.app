@@ -1,8 +1,9 @@
 import { UPDATE_QUESTION_MAX } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, RxMark, Sheet, Skeleton } from '@skillrx/ui';
-import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
+import { useState } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
+import { useSpoken } from '../useSpoken';
 import { useAsk } from './useAsk';
 
 /** The least a question is (contracts). */
@@ -20,11 +21,7 @@ export function AskSheet({ open, slug, onClose, onSent }: { open: boolean; slug:
   const [focused, setFocused] = useState(false);
   const short = a.question.length < LEAST;
   const answered = a.answer !== null && a.answer.to === a.question;
-  // A live region speaks on Android and the web; iOS is told.
-  const lead = a.answer?.lead ?? null;
-  useEffect(() => {
-    if (Platform.OS === 'ios' && lead) AccessibilityInfo.announceForAccessibility(lead);
-  }, [lead]);
+  useSpoken(a.answer?.lead ?? null);
   return (
     <Sheet open={open} onClose={onClose} accessibilityLabel="Ask about this update">
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.root}>
