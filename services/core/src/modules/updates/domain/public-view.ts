@@ -10,5 +10,6 @@ export function toPublicCard(live: LiveVersion, subjects: PublicUpdateCard['subj
 
 export function toPublicUpdate(live: LiveVersion, subjects: PublicUpdateCard['subjects'], titles: ReadonlyMap<string, string>): PublicUpdate {
   const { saved: _saved, correctedSinceRead: _since, questions: _questions, checkedBy: _by, next: _next, ...article } = toArticle({ ...live, saved: false, titles, questions: [], next: null });
-  return { ...article, subjects };
+  // The line on what was wrong is the signing doctor's own and may name someone: the site shows the words that changed.
+  return { ...article, corrections: article.corrections.map(({ at, changes }) => ({ at, changes })), subjects };
 }

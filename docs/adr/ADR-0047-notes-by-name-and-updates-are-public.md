@@ -21,11 +21,15 @@ colleague.
    newest first. A draft, a withdrawn update and an unknown name are the same 404.
 3. **Nothing about a doctor leaves.** No saves, no questions, not what a doctor opened, and not the name of the doctor who
    checked an update: the site names no doctor (ADR-0020 §3). It says that a doctor checked it, and when.
-4. **Corrections stay visible**, with the words that changed, as in the app (ADR-0043).
-5. Both may sit in a shared cache for five minutes, so a withdrawn update can be read there that much longer.
+4. **Corrections stay visible**, with the date and the words that changed (ADR-0043). The signing doctor's own line on what
+   was wrong stays in the app: it is free text and may name someone.
+5. **An answer is held in the API's memory for a minute** (`platform/hold.ts`), so anonymous visitors cost one read, and
+   may sit in a shared cache for five.
 
 ## Consequences
 
 - Notes themselves stay behind sign-in and the daily meter.
 - The list shows a competitor what we cover. Accepted: a doctor deciding needs it more.
-- An update withdrawn as unsafe is off the site within ten minutes (the API's five and the site's own five).
+- **A withdrawn update must leave the site.** Next's cached reads keep a stale answer when the new one is a 404, so the
+  site reads updates without that cache and holds them itself for five minutes, dropping one the API no longer has, and
+  never serves its last good copy of an update (R1-307). It is then off the site within six minutes.

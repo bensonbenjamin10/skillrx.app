@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UpdateArticle, UpdateCard } from './updates';
+import { UpdateArticle, UpdateCard, UpdateCorrected } from './updates';
 
 /**
  * Daily updates as anyone may read them on the public website (ADR-0047): the same signed-off words a doctor reads in the
@@ -20,5 +20,9 @@ export const PublicUpdates = z.object({
 });
 export type PublicUpdates = z.infer<typeof PublicUpdates>;
 
-export const PublicUpdate = UpdateArticle.omit({ saved: true, correctedSinceRead: true, questions: true, checkedBy: true, next: true }).extend({ subjects: Subjects });
+export const PublicUpdate = UpdateArticle.omit({ saved: true, correctedSinceRead: true, questions: true, checkedBy: true, next: true }).extend({
+  subjects: Subjects,
+  /** The words that changed. The signing doctor's own line stays in the app: it may name someone. */
+  corrections: z.array(UpdateCorrected.omit({ note: true })),
+});
 export type PublicUpdate = z.infer<typeof PublicUpdate>;
