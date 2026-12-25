@@ -1,0 +1,2597 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "labour-abnormal-dystocia",
+    "title": "Abnormal labour: dystocia, malposition, obstruction and rupture",
+    "book": "williams-obstetrics-26e",
+    "chapter": 23,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Dystocia",
+      "Obstructed labour",
+      "Cephalopelvic disproportion",
+      "CPD",
+      "Occiput posterior",
+      "Arrest of labour",
+      "Failure to progress",
+      "Augmentation of labour",
+      "Uterine rupture",
+      "Bandl ring",
+      "Face presentation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Clinical Practice Guideline No. 8: first and second stage labor management (2024)",
+      "ACOG Practice Bulletin No. 205: vaginal birth after cesarean delivery (2019)",
+      "NICE NG235: intrapartum care (2023)",
+      "WHO Labour Care Guide user's manual (2020)",
+      "WHO recommendations for augmentation of labour (2014)",
+      "RCOG Green-top Guideline No. 26: assisted vaginal birth (2020)",
+      "RCOG Green-top Guideline No. 45: birth after previous caesarean birth (2015)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30"
+  },
+  "warmup": [
+    "q-la-arrest",
+    "q-la-rupture"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-la-define",
+      "level": 1,
+      "text": "When labour is abnormal",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-la-causes",
+      "content": [
+        {
+          "text": "Slow labour (dystocia) has three causes, alone or together: weak or uncoordinated contractions ("
+        },
+        {
+          "text": "powers",
+          "bold": true
+        },
+        {
+          "text": "), a baby that is too large or badly placed ("
+        },
+        {
+          "text": "passenger",
+          "bold": true
+        },
+        {
+          "text": "), and a pelvis or soft tissues that will not let it through ("
+        },
+        {
+          "text": "passage",
+          "bold": true
+        },
+        {
+          "text": "). Naming which one it is decides the treatment. Oxytocin helps the first, sometimes the second, and is dangerous in the third."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-la-defs",
+      "caption": "Current definitions (ACOG 2024) beside the old ones",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "ACOG Clinical Practice Guideline No. 8 (2024)",
+        "Older (Friedman) rule"
+      ],
+      "rows": [
+        {
+          "id": "r-latent",
+          "cells": [
+            [
+              {
+                "text": "Prolonged latent phase"
+              }
+            ],
+            [
+              {
+                "text": "Over 16 hours; no such thing as latent-phase arrest"
+              }
+            ],
+            [
+              {
+                "text": "Over 20 hours in a first labour, 14 hours in later ones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-start",
+          "cells": [
+            [
+              {
+                "text": "Active phase begins"
+              }
+            ],
+            [
+              {
+                "text": "6 cm"
+              }
+            ],
+            [
+              {
+                "text": "About 4 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-protract",
+          "cells": [
+            [
+              {
+                "text": "Active-phase protraction"
+              }
+            ],
+            [
+              {
+                "text": "Less than 1 cm in 2 hours, at 6 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "Under 1.2 cm an hour (first labour) or 1.5 cm (later)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-arrest",
+          "cells": [
+            [
+              {
+                "text": "Active-phase arrest"
+              }
+            ],
+            [
+              {
+                "text": "6 cm or more, membranes ruptured, and no change despite 4 hours of adequate contractions, or 6 hours of inadequate contractions with oxytocin"
+              }
+            ],
+            [
+              {
+                "text": "No change for 2 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-second",
+          "cells": [
+            [
+              {
+                "text": "Prolonged second stage"
+              }
+            ],
+            [
+              {
+                "text": "More than 3 hours of pushing (first birth) or 2 hours (later births)"
+              }
+            ],
+            [
+              {
+                "text": "2 hours or 1 hour, plus 1 hour with an epidural"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-other-rules",
+      "content": [
+        {
+          "text": "NICE (NG235) works differently. From 4 cm it suspects delay when dilatation is under "
+        },
+        {
+          "text": "2 cm in 4 hours",
+          "bold": true
+        },
+        {
+          "text": ", re-examines 2 hours later, and confirms delay if progress is under 1 cm. In the second stage it asks for senior review when birth is not close after 2 hours of pushing in a first birth, or 1 hour in later ones. The WHO Labour Care Guide uses time limits at each centimetre from 5 cm. The rules differ in detail and agree in spirit: be patient early, be strict late."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-la-six",
+      "content": [
+        {
+          "text": "Two questions before the word arrest: "
+        },
+        {
+          "text": "is she at least 6 cm, and are the membranes ruptured?",
+          "bold": true
+        },
+        {
+          "text": " If either answer is no, she does not have active-phase arrest, and a caesarean for \"failure to progress\" is too early."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-second",
+      "content": [
+        {
+          "text": "A second stage longer than 3 hours (or 2) is not by itself a reason to operate. Most women still give birth vaginally, but chorioamnionitis, postpartum haemorrhage and severe tears become more common, and risk to the baby rises a little. Continue only while the head is "
+        },
+        {
+          "text": "descending or rotating",
+          "bold": true
+        },
+        {
+          "text": ", the trace is good and she wishes to go on. The reverse also holds: if the head does not move at all in spite of good contractions and pushing, call arrest earlier."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-la-induction-trap",
+      "title": "Where people go wrong: failed induction called too soon",
+      "content": [
+        {
+          "text": "An induced latent phase is long. If mother and baby are well, ACOG advises giving oxytocin for "
+        },
+        {
+          "text": "at least 12 to 18 hours after the membranes rupture",
+          "bold": true
+        },
+        {
+          "text": " before calling the induction failed. A caesarean at 3 cm after 8 hours of oxytocin is not a failed induction; it is an unfinished one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-arrest",
+      "questionId": "q-la-arrest"
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-induction",
+      "questionId": "q-la-induction"
+    },
+    {
+      "type": "heading",
+      "id": "h-la-manage",
+      "level": 1,
+      "text": "Weak contractions, amniotomy and oxytocin",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-la-power",
+      "content": [
+        {
+          "text": "Good active labour brings 3 to 5 contractions in 10 minutes, each lasting 40 to 60 seconds. A hand on the fundus is enough for most women. Where an intrauterine catheter is used, add the rise of each contraction above resting tone over 10 minutes: "
+        },
+        {
+          "text": "200 Montevideo units or more",
+          "bold": true
+        },
+        {
+          "text": " is adequate. Before blaming the uterus, treat pain, fear, thirst, a full bladder and lying flat, and give her someone to stay with her."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-amniotomy",
+      "content": [
+        {
+          "text": "Amniotomy",
+          "bold": true
+        },
+        {
+          "text": " is the usual first step once delay is confirmed and the head is well applied; expect it to shorten labour by about an hour. Feel for a cord first, let the liquor drain slowly, note its colour, and listen to the fetal heart at once and after the next contraction. Avoid it if the head is high, the presentation is uncertain, or she has untreated HIV with a detectable viral load, active genital herpes or a low placenta."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-la-oxytocin",
+      "caption": "Oxytocin to strengthen labour: a safe working table",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            [
+              {
+                "text": "Who"
+              }
+            ],
+            [
+              {
+                "text": "Confirmed delay from weak contractions, vertex presentation, no sign of obstruction, normal trace"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mix",
+          "cells": [
+            [
+              {
+                "text": "Mix"
+              }
+            ],
+            [
+              {
+                "text": "5 IU in 500 mL saline or Ringer lactate gives 10 mU in each mL. By infusion pump if there is one; with a 20-drop set, 10 drops a minute is 5 mU a minute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low-dose plan"
+              }
+            ],
+            [
+              {
+                "text": "Start 0.5 to 2 mU a minute, raise by 1 to 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High-dose plan"
+              }
+            ],
+            [
+              {
+                "text": "Start 4 mU a minute or more, raise by 3 to 6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-step",
+          "cells": [
+            [
+              {
+                "text": "Step"
+              }
+            ],
+            [
+              {
+                "text": "Not more often than every 30 minutes (NICE); ACOG accepts 15 to 40 minutes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aim",
+          "cells": [
+            [
+              {
+                "text": "Aim"
+              }
+            ],
+            [
+              {
+                "text": "3 to 4 contractions in 10 minutes, then hold or lower the dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-max",
+          "cells": [
+            [
+              {
+                "text": "Upper limit"
+              }
+            ],
+            [
+              {
+                "text": "No proven maximum. Many units stop at 20 mU a minute and need a senior to go further, seldom beyond 40"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-watch",
+          "cells": [
+            [
+              {
+                "text": "Watch"
+              }
+            ],
+            [
+              {
+                "text": "Continuous monitoring if available, or the fetal heart every 15 minutes; pulse, BP, contractions every 30 minutes; fluid balance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            [
+              {
+                "text": "Stop at once"
+              }
+            ],
+            [
+              {
+                "text": "More than 5 contractions in 10 minutes with a heart rate change, a contraction over 2 minutes, a pathological trace, or signs of obstruction or rupture"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-la-water",
+      "content": [
+        {
+          "text": "Oxytocin acts like ADH. Large volumes of dextrose with high doses for many hours cause "
+        },
+        {
+          "text": "water intoxication",
+          "bold": true
+        },
+        {
+          "text": ": headache, confusion, then a fit with a low sodium. Use saline or Ringer lactate, a small volume, and a chart. Never give an IV bolus in labour, and never IM oxytocin before the baby is born."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-tachy",
+      "questionId": "q-la-tachy"
+    },
+    {
+      "type": "text",
+      "id": "b-la-multi",
+      "content": [
+        {
+          "text": "Take special care in two groups. A woman in a "
+        },
+        {
+          "text": "later labour",
+          "bold": true
+        },
+        {
+          "text": " who slows down has often met a mechanical problem: a brow, a big baby, a malposition. Examine her yourself before any oxytocin, because her uterus can rupture. A woman with a "
+        },
+        {
+          "text": "previous caesarean",
+          "bold": true
+        },
+        {
+          "text": " may have oxytocin in a unit ready for immediate caesarean, after a senior decision, but not misoprostol in the third trimester. Lack of progress in her is itself a warning."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-precip",
+      "content": [
+        {
+          "text": "Labour can also be too fast. "
+        },
+        {
+          "text": "Precipitous labour",
+          "bold": true
+        },
+        {
+          "text": " ends in birth within 3 hours of its start. The risks are tears, atonic bleeding, a birth with nobody ready, and a baby short of oxygen from contractions without gaps. If oxytocin is running, stop it. Otherwise lay her on her side, control the birth of the head with a flat hand, and prepare for postpartum haemorrhage."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-la-alg",
+      "title": "Slow in the active phase: what next?",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "6 cm or more with less than 1 cm in 2 hours (or a Labour Care Guide alert). Are mother and baby well?",
+          "branches": [
+            {
+              "label": "No: abnormal trace, bleeding, fever, scar pain",
+              "outcome": "Senior now. Treat the cause and deliver by the quickest safe route."
+            },
+            {
+              "label": "Yes",
+              "to": "n-obstruct"
+            }
+          ]
+        },
+        {
+          "id": "n-obstruct",
+          "text": "Signs of obstruction? Head over one fifth palpable with caput or moulding +++, brow, shoulder",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "No oxytocin. Caesarean section."
+            },
+            {
+              "label": "No",
+              "to": "n-power"
+            }
+          ]
+        },
+        {
+          "id": "n-power",
+          "text": "Contractions 3 to 5 in 10 minutes and strong?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-augment"
+            },
+            {
+              "label": "Yes",
+              "to": "n-position"
+            }
+          ]
+        },
+        {
+          "id": "n-augment",
+          "text": "Amniotomy, then oxytocin. No change after 4 hours of adequate, or 6 hours of inadequate, contractions?",
+          "branches": [
+            {
+              "label": "Still no change",
+              "outcome": "Active-phase arrest: caesarean section."
+            },
+            {
+              "label": "Cervix is changing",
+              "outcome": "Continue. Slow but steady progress is not a reason to operate."
+            }
+          ]
+        },
+        {
+          "id": "n-position",
+          "text": "Malposition such as occiput posterior?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Change of posture, pain relief, amniotomy if intact, time. Rotate later, at full dilatation, if needed."
+            },
+            {
+              "label": "No",
+              "outcome": "Rupture the membranes if intact, wait up to 4 hours with good contractions, then treat as arrest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-la-india",
+      "content": [
+        {
+          "text": "Three habits to drop. "
+        },
+        {
+          "text": "IM oxytocin or an unmeasured drip",
+          "bold": true
+        },
+        {
+          "text": " to speed labour, often given before referral, is a known cause of ruptured uterus and birth asphyxia. "
+        },
+        {
+          "text": "Routine antispasmodics",
+          "bold": true
+        },
+        {
+          "text": " (drotaverine, hyoscine) to prevent delay are not recommended by WHO. "
+        },
+        {
+          "text": "Fundal pressure",
+          "bold": true
+        },
+        {
+          "text": " in the second stage is not recommended either. In a unit without a theatre, a labour that crosses an alert is a reason to refer early, with a drip of plain fluid, a companion, a note and a phone call ahead."
+        }
+      ],
+      "sources": [
+        "WHO recommendations: intrapartum care for a positive childbirth experience (2018)",
+        "WHO recommendations for augmentation of labour (2014)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-multi",
+      "questionId": "q-la-multi"
+    },
+    {
+      "type": "heading",
+      "id": "h-la-position",
+      "level": 1,
+      "text": "Disproportion, malposition and malpresentation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-la-cpd",
+      "content": [
+        {
+          "text": "Cephalopelvic disproportion",
+          "bold": true
+        },
+        {
+          "text": " is a mismatch between this head, in this position, and this pelvis. Most women labelled with it have a normal pelvis and a deflexed or malrotated head, and many later give birth vaginally to a baby as big. So it is a diagnosis made "
+        },
+        {
+          "text": "by labour",
+          "bold": true
+        },
+        {
+          "text": ", not before it. WHO advises against pelvimetry on admission in healthy women, and X-ray pelvimetry does not predict who will deliver."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-la-pelvis",
+      "caption": "When the pelvis is small",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Normal",
+        "Contracted when"
+      ],
+      "rows": [
+        {
+          "id": "r-inlet",
+          "cells": [
+            [
+              {
+                "text": "Inlet"
+              }
+            ],
+            [
+              {
+                "text": "Obstetric conjugate 10 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "Diagonal conjugate under 11.5 cm (obstetric conjugate under 10 cm)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            [
+              {
+                "text": "Midpelvis"
+              }
+            ],
+            [
+              {
+                "text": "Distance between the ischial spines 10 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "Suspect under 10 cm; contracted under 8 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-outlet",
+          "cells": [
+            [
+              {
+                "text": "Outlet"
+              }
+            ],
+            [
+              {
+                "text": "Between the ischial tuberosities more than 8 cm"
+              }
+            ],
+            [
+              {
+                "text": "8 cm or less, with a narrow subpubic arch"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-op",
+      "content": [
+        {
+          "text": "Occiput posterior",
+          "bold": true
+        },
+        {
+          "text": " is found in about a fifth of women early in labour and in about 5% at birth, because most rotate forward by themselves. Expect backache, a flattened lower abdomen, limbs felt in front, an early urge to push and slow progress. The head is deflexed, so 11.5 cm presents. Give good pain relief and time. If it persists at full dilatation, choose between waiting while the head descends, "
+        },
+        {
+          "text": "manual rotation",
+          "bold": true
+        },
+        {
+          "text": ", rotational instrumental birth by someone trained, and caesarean. Severe tears are more common when a baby is born face to pubis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-la-itu",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9d3fba0e2fa8692ce173abe101d6052c3e99f59748f6e9c5ca5e9e0824a146be",
+        "width": 797,
+        "height": 383
+      },
+      "alt": "Four panels, each a line drawing beside a translabial ultrasound picture of the fetal head in labour. A: red lines form the angle between the pubic symphysis and the edge of the skull. B: a short red line from the symphysis to the skull. C: the angle between the midline of the brain and the vertical. D: the distance of the brain midline from the front of the skull.",
+      "caption": "Ultrasound in labour answers what a finger under a caput cannot: how low the skull is (A, angle of progression; B, head to symphysis distance), which way it faces (C, midline angle) and how far it is tilted (D, asynclitism).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Intrapartum ultrasound: angle of progression, head-symphysis distance, midline angle and asynclitism (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122467/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram and ultrasound: J Imaging 2024;10(5):107, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-la-malpres",
+      "caption": "Malpresentations in labour",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "What you feel",
+        "What to do at term"
+      ],
+      "rows": [
+        {
+          "id": "r-face-ant",
+          "cells": [
+            [
+              {
+                "text": "Face, chin anterior"
+              }
+            ],
+            [
+              {
+                "text": "Mouth, nose, malar bones, chin to the front"
+              }
+            ],
+            [
+              {
+                "text": "Vaginal birth is likely. No vacuum, no scalp electrode; oxytocin only with senior review"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-face-post",
+          "cells": [
+            [
+              {
+                "text": "Face, chin posterior"
+              }
+            ],
+            [
+              {
+                "text": "Chin towards the sacrum"
+              }
+            ],
+            [
+              {
+                "text": "Many rotate late. If it stays posterior: caesarean"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brow",
+          "cells": [
+            [
+              {
+                "text": "Brow"
+              }
+            ],
+            [
+              {
+                "text": "Orbital ridges, root of nose, anterior fontanelle"
+              }
+            ],
+            [
+              {
+                "text": "Watch early if labour moves well, since it may convert. Persistent: caesarean"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shoulder",
+          "cells": [
+            [
+              {
+                "text": "Transverse lie, shoulder"
+              }
+            ],
+            [
+              {
+                "text": "Empty pelvis; ribs, acromion or a hand"
+              }
+            ],
+            [
+              {
+                "text": "Early labour, membranes intact: external version may be tried in a unit ready for theatre. Otherwise caesarean, and often a vertical cut in the uterus if the back is down"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-compound",
+          "cells": [
+            [
+              {
+                "text": "Compound (hand beside the head)"
+              }
+            ],
+            [
+              {
+                "text": "Fingers next to the vertex"
+              }
+            ],
+            [
+              {
+                "text": "Leave it alone while labour progresses; the arm usually slips back"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            [
+              {
+                "text": "Cord prolapse"
+              }
+            ],
+            [
+              {
+                "text": "Pulsating loop"
+              }
+            ],
+            [
+              {
+                "text": "Lift the head off it, knees to chest or exaggerated Sims, fill the bladder if there is a wait, immediate caesarean unless birth is minutes away"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-la-face-trap",
+      "title": "Where people go wrong: chin posterior",
+      "content": [
+        {
+          "text": "The chin must come under the pubic arch so that the head can "
+        },
+        {
+          "text": "flex",
+          "bold": true
+        },
+        {
+          "text": " out. With the chin in the hollow of the sacrum, the neck is already fully extended and cannot stretch further, so a term baby cannot be born that way. Do not pull. And do not mistake a face for a breech: the mouth and the malar bones make a triangle, while the anus lies in a line with the ischial tuberosities."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-op",
+      "questionId": "q-la-op"
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-face",
+      "questionId": "q-la-face"
+    },
+    {
+      "type": "heading",
+      "id": "h-la-obstruct",
+      "level": 1,
+      "text": "Obstructed labour and rupture of the uterus",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-la-obstructed",
+      "content": [
+        {
+          "text": "Labour is "
+        },
+        {
+          "text": "obstructed",
+          "bold": true
+        },
+        {
+          "text": " when the baby cannot come down in spite of strong contractions. The upper segment thickens and shortens while the lower segment is stretched thin; the groove between them, "
+        },
+        {
+          "text": "Bandl's pathological ring",
+          "bold": true
+        },
+        {
+          "text": ", rises towards the navel and can be seen and felt. In a first labour the uterus tends to tire and stop. In later labours it goes on until it tears."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-la-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mother",
+          "text": [
+            {
+              "text": "Mother: exhausted, dehydrated, fast pulse, fever, ketones, little urine and that blood-stained."
+            }
+          ]
+        },
+        {
+          "id": "i-abdomen",
+          "text": [
+            {
+              "text": "Abdomen: tender, moulded round the baby, a visible oblique ring, a distended bladder, head still high."
+            }
+          ]
+        },
+        {
+          "id": "i-vagina",
+          "text": [
+            {
+              "text": "Vagina: hot and dry, swollen vulva, foul liquor, thick caput, moulding +++, a cervix hanging loose or swollen in front."
+            }
+          ]
+        },
+        {
+          "id": "i-baby",
+          "text": [
+            {
+              "text": "Baby: abnormal heart rate or already dead."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-obst-rx",
+      "content": [
+        {
+          "text": "Treat her and deliver her together. Two wide cannulae, warmed crystalloid, blood grouped and cross-matched, a urinary catheter, broad-spectrum IV antibiotics, oxygen if her saturation is low, and "
+        },
+        {
+          "text": "no oxytocin",
+          "bold": true
+        },
+        {
+          "text": ". Deliver by "
+        },
+        {
+          "text": "caesarean",
+          "bold": true
+        },
+        {
+          "text": ", even if the baby has died, unless a skilled operator can safely do a destructive procedure. Afterwards expect atonic haemorrhage and sepsis. Leave the catheter in for 10 to 14 days: pressure on the bladder kills tissue, and a "
+        },
+        {
+          "text": "vesicovaginal fistula",
+          "bold": true
+        },
+        {
+          "text": " opens about a week later."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-fulldil",
+      "content": [
+        {
+          "text": "A caesarean with the head deep in the pelvis is a harder operation. The lower segment is thin and drawn up, so cut the uterus "
+        },
+        {
+          "text": "higher than usual",
+          "bold": true
+        },
+        {
+          "text": ", or you enter the vagina or cervix. Free the head by flexing and lifting it with the hand before you pull; do not lever against the lower edge. If it will not come: an assistant's cupped hand from below, a head-elevating balloon device, or "
+        },
+        {
+          "text": "reverse breech extraction",
+          "bold": true
+        },
+        {
+          "text": " (deliver the feet first through the uterine cut). Tears extend towards the uterine arteries and downwards; find both angles before you sew, and know where the ureters are. A brief dose of a tocolytic (terbutaline 0.25 mg SC) helps when the uterus has clamped down."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-la-rupture",
+      "caption": "Uterine rupture",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Key facts"
+      ],
+      "rows": [
+        {
+          "id": "r-types",
+          "cells": [
+            [
+              {
+                "text": "Types"
+              }
+            ],
+            [
+              {
+                "text": "Complete: all layers, baby or placenta may lie in the abdomen. Dehiscence: scar opens, serosa intact, often silent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            [
+              {
+                "text": "Risk in labour"
+              }
+            ],
+            [
+              {
+                "text": "One low transverse scar 0.5 to 0.9%; classical or T-shaped scar about 4 to 9%; unscarred uterus very rare, mostly obstructed labour, oxytocin or prostaglandin misuse in women of high parity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-signs",
+          "cells": [
+            [
+              {
+                "text": "Signs"
+              }
+            ],
+            [
+              {
+                "text": "Abnormal fetal heart is the earliest and commonest",
+                "bold": true
+              },
+              {
+                "text": ", often a sudden bradycardia. Pain between contractions or at the scar, contractions that stop, bleeding, head that moves up, collapse out of proportion to visible loss, blood in the urine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-treat",
+          "cells": [
+            [
+              {
+                "text": "Treatment"
+              }
+            ],
+            [
+              {
+                "text": "Resuscitate while moving to theatre. Laparotomy at once, deliver, clamp the bleeding edges. Repair if the tear is clean and she is stable; hysterectomy, often subtotal, if not. Check the bladder and the broad ligaments"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            [
+              {
+                "text": "Next pregnancy"
+              }
+            ],
+            [
+              {
+                "text": "No labour. Planned caesarean, at 36 to 37 weeks in ACOG advice"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-la-two-ways",
+      "content": [
+        {
+          "text": "Prolonged obstruction ends in one of two injuries. In a first labour, think "
+        },
+        {
+          "text": "fistula",
+          "bold": true
+        },
+        {
+          "text": ". In a later labour, think "
+        },
+        {
+          "text": "rupture",
+          "bold": true
+        },
+        {
+          "text": ". Both are prevented by the same thing: a chart that someone reads, and a referral made in time."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-fistula",
+      "questionId": "q-la-fistula"
+    },
+    {
+      "type": "case",
+      "id": "b-la-case",
+      "title": "Referred after 20 hours of labour",
+      "presentation": [
+        {
+          "text": "A 28-year-old in her third labour arrives by ambulance from a village centre. She has been in pain for 20 hours and was given two IM injections \"to increase the pains\". Pulse 128, BP 94/60, temperature 38.2 °C. The abdomen is tender, with a groove running across it just below the navel. The head is four fifths palpable."
+        }
+      ],
+      "steps": [
+        {
+          "id": "s-name",
+          "prompt": [
+            {
+              "text": "What is the groove, and what does it tell you?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Bandl's ring.",
+              "bold": true
+            },
+            {
+              "text": " The lower segment below it is stretched thin and is close to tearing. With strong oxytocin-driven contractions and a high head, this is obstructed labour with threatened rupture."
+            }
+          ]
+        },
+        {
+          "id": "s-first",
+          "prompt": [
+            {
+              "text": "What do you do in the first 10 minutes?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Call the obstetrician, anaesthetist and theatre. Two wide cannulae, fluids, bloods and cross-match, catheter (the urine is blood-stained), IV antibiotics. Listen for the fetal heart: it is 96 and falling. No oxytocin, no vaginal attempt."
+            }
+          ]
+        },
+        {
+          "id": "s-turn",
+          "prompt": [
+            {
+              "text": "On the theatre table the contractions stop, the pain changes to a dull ache, and the head is no longer felt at the brim. What has happened?"
+            }
+          ],
+          "questionId": "q-la-rupture",
+          "reveal": [
+            {
+              "text": "The uterus has ruptured. At laparotomy the baby lies partly in the abdomen and there is a ragged tear in the left side of the lower segment. The bleeding edges are clamped, and a subtotal hysterectomy is done because the edges are bruised and she is unstable."
+            }
+          ]
+        },
+        {
+          "id": "s-after",
+          "prompt": [
+            {
+              "text": "What must be in the plan for the next two weeks?"
+            }
+          ],
+          "reveal": [
+            {
+              "text": "Blood and antibiotics, breathing and clot prevention, catheter for 10 to 14 days with a check for leaking urine, care for grief if the baby has died, a clear written record of the operation, and a call to the referring centre about injections in labour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-la-summary",
+      "points": [
+        {
+          "id": "p-three",
+          "text": [
+            {
+              "text": "Powers, passenger, passage: name the cause before treating."
+            }
+          ]
+        },
+        {
+          "id": "p-arrest",
+          "text": [
+            {
+              "text": "Arrest needs 6 cm, ruptured membranes, and 4 hours of adequate or 6 hours of inadequate contractions."
+            }
+          ]
+        },
+        {
+          "id": "p-second",
+          "text": [
+            {
+              "text": "Second stage over 3 hours (first) or 2 hours (later) is prolonged. Go on only with descent or rotation."
+            }
+          ]
+        },
+        {
+          "id": "p-oxy",
+          "text": [
+            {
+              "text": "Oxytocin for weak contractions only, by measured infusion, to 3 or 4 in 10 minutes. Stop for tachysystole with an abnormal trace."
+            }
+          ]
+        },
+        {
+          "id": "p-brow",
+          "text": [
+            {
+              "text": "Persistent brow, chin-posterior face and shoulder at term need a caesarean."
+            }
+          ]
+        },
+        {
+          "id": "p-multi",
+          "text": [
+            {
+              "text": "A multipara with strong contractions and no progress is obstructed. No oxytocin."
+            }
+          ]
+        },
+        {
+          "id": "p-rupture",
+          "text": [
+            {
+              "text": "Sudden bradycardia, scar pain and a head that goes back up: rupture. Theatre now."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-la-arrest",
+      "stem": [
+        {
+          "text": "A 26-year-old in her first labour has been 5 cm for 7 hours. Contractions are 2 in 10 minutes, membranes are intact, the head is two fifths palpable, and the trace is normal. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Caesarean section for arrest of labour"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Operative vaginal birth, as the head is engaged"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Send her home until contractions are stronger"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Support, fluids and pain relief; then amniotomy and oxytocin if she agrees"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Seven hours without change sounds like arrest, but arrest is not diagnosed under 6 cm or with intact membranes."
+            }
+          ],
+          "B": [
+            {
+              "text": "An engaged head is one requirement, but the cervix must be fully dilated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Very early labour is often best at home. At 5 cm and past the time alert she needs care and review."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She has weak contractions in late latent or early active labour, and mother and baby are well. The remedy is better "
+          },
+          {
+            "text": "power",
+            "bold": true
+          },
+          {
+            "text": ": comfort, food or fluids, movement, then amniotomy and oxytocin. She has passed the 6-hour alert at 5 cm on the Labour Care Guide, so the review is due now. Most women in this position reach full dilatation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Not 6 cm, not ruptured, not arrest."
+            }
+          ],
+          [
+            {
+              "text": "2 in 10 minutes: fix the power first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Two criteria are missing."
+            }
+          ],
+          "B": [
+            {
+              "text": "Never before full dilatation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not safe at 5 cm."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 8 (2024)"
+          },
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why wait for 6 cm?",
+          "body": [
+            {
+              "text": "Between 4 and 6 cm normal women may take many hours. If we call that arrest, we operate on women who would have given birth."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "The three gates",
+          "body": [
+            {
+              "text": "Six centimetres. Ruptured membranes. Enough contractions for long enough: 4 hours if adequate, 6 hours if oxytocin cannot make them adequate."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Protraction and arrest",
+          "body": [
+            {
+              "text": "Protraction: she is moving, but under 1 cm in 2 hours. Arrest: she is not moving at all in spite of treatment."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Remember",
+          "body": [
+            {
+              "text": "Protraction is treated. Arrest is delivered."
+            }
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "dystocia",
+        "arrest"
+      ],
+      "teaches": [
+        "b-la-defs",
+        "b-la-six"
+      ]
+    },
+    {
+      "id": "q-la-induction",
+      "stem": [
+        {
+          "text": "A 30-year-old in her first pregnancy is being induced at 41 weeks. She has had oxytocin for 9 hours since her membranes were ruptured and is 3 cm. She is comfortable with an epidural, afebrile, and the trace is normal. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Continue oxytocin; at least 12 to 18 hours after rupture is reasonable"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Caesarean section now for failed induction"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Caesarean section now for active-phase arrest"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop oxytocin and begin again tomorrow"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Nine hours at 3 cm feels like a verdict. But induced latent labour is long, and many women reach the active phase after this."
+            }
+          ],
+          "C": [
+            {
+              "text": "There has been little change, but arrest applies only from 6 cm."
+            }
+          ],
+          "D": [
+            {
+              "text": "A rest is sometimes used when membranes are intact. Hers are ruptured, and waiting adds infection risk."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Induced latent labour is much slower than spontaneous labour. If mother and baby are well, ACOG advises oxytocin for "
+          },
+          {
+            "text": "at least 12 to 18 hours after the membranes rupture",
+            "bold": true
+          },
+          {
+            "text": " before calling the induction failed. In the studies behind this, about 40% of women whose latent phase passed 18 hours still gave birth vaginally."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Failed induction has a clock: 12 to 18 hours after rupture."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too early while both are well."
+            }
+          ],
+          "C": [
+            {
+              "text": "She is still in the latent phase."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not with ruptured membranes."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 8 (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction",
+        "latent phase"
+      ],
+      "teaches": [
+        "b-la-induction-trap"
+      ]
+    },
+    {
+      "id": "q-la-tachy",
+      "stem": [
+        {
+          "text": "A woman in her first labour is on oxytocin at 12 mU a minute. She now has 7 contractions in 10 minutes and the fetal heart falls with each, late in timing. What do you do first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop the oxytocin and turn her on her side"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Give oxygen by face mask at 10 L a minute"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Go straight to caesarean under general anaesthesia"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Halve the rate and look again in 30 minutes"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It was routine for years and feels active, but trials show no benefit to the baby."
+            }
+          ],
+          "C": [
+            {
+              "text": "The trace is worrying, but the cause is in the drip and may reverse within minutes."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lowering the dose is right for frequent contractions with a normal trace. Here the baby is already short of oxygen."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "More than 5 contractions in 10 minutes is "
+          },
+          {
+            "text": "tachysystole",
+            "bold": true
+          },
+          {
+            "text": ". The placenta refills between contractions, and she has no gaps. Remove the cause: stop oxytocin and turn her to the side. If contractions stay too frequent, give terbutaline 0.25 mg subcutaneously. Restart oxytocin only when the trace and the contractions are normal, at a lower dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Baby breathes between contractions."
+            }
+          ],
+          [
+            {
+              "text": "Drip off, turn over, terbutaline."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "ACOG and NICE advise against it unless she is hypoxic."
+            }
+          ],
+          "C": [
+            {
+              "text": "Needed only if the trace does not recover."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too slow when the trace is abnormal."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10 (2025)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "oxytocin",
+        "tachysystole"
+      ],
+      "teaches": [
+        "b-la-oxytocin"
+      ]
+    },
+    {
+      "id": "q-la-multi",
+      "stem": [
+        {
+          "text": "A 32-year-old in her fourth labour has been 7 cm for 4 hours. Contractions are 4 in 10 minutes and strong. The head is four fifths palpable. Vaginally you feel the orbital ridges and the root of the nose. The baby is alive. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start oxytocin at a low dose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wait 4 more hours, since a multipara usually delivers"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Caesarean section"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Vacuum extraction with the next contractions"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Slow labour is so often weak labour. But her contractions are already strong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Later labours are usually quicker, which is exactly why a stop is ominous."
+            }
+          ],
+          "D": [
+            {
+              "text": "She is tired and the head must come down, but the cervix is 7 cm and the head is high."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Strong contractions, no progress and a high head in a multipara mean "
+          },
+          {
+            "text": "mechanical obstruction",
+            "bold": true
+          },
+          {
+            "text": ". The landmarks are those of a brow, whose mentovertical diameter cannot pass at term. An early brow may convert, but this one has had 4 hours. Oxytocin against a closed door is how a multiparous uterus ruptures."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "A multipara who stops has met a wall."
+            }
+          ],
+          [
+            {
+              "text": "Strong pains, high head: no oxytocin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "May rupture the uterus."
+            }
+          ],
+          "B": [
+            {
+              "text": "Obstructed labour is developing."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: persistent brow."
+            }
+          ],
+          "D": [
+            {
+              "text": "Contraindicated on three counts."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          },
+          {
+            "source": "ACOG Clinical Practice Guideline No. 8 (2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "malpresentation",
+        "obstructed labour"
+      ],
+      "teaches": [
+        "b-la-multi"
+      ]
+    },
+    {
+      "id": "q-la-op",
+      "stem": [
+        {
+          "text": "A woman in her first labour has pushed for 2 hours with an epidural. The head is at +2, no part of it is palpable in the abdomen, and the baby is occiput posterior. Trace normal, contractions good, pelvis roomy. No descent in the last hour. What is the most suitable next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start oxytocin and wait 3 more hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Manual rotation, then pushing or instrumental birth by a trained operator"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Emergency caesarean at once, because occiput posterior cannot deliver"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fundal pressure to bring the head down"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Time and power solve many posterior positions, but contractions are already good and the head has stopped."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is a real option if rotation fails. But posterior babies can deliver, and the head is low."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is still seen in busy labour rooms, but it risks severe tears and rupture and does not correct position."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She has arrest from a "
+          },
+          {
+            "text": "malposition",
+            "bold": true
+          },
+          {
+            "text": " with a low head. Turning the occiput forwards brings the smaller diameter into play, lowers the caesarean rate in observational studies, and can be done under the epidural already in place. ACOG suggests assessing for operative vaginal birth before caesarean in second-stage arrest. If rotation or a cautious trial fails, go to caesarean without delay."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Posterior and low: turn it. Posterior and high: caesarean."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No new power is needed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Assess for a vaginal birth first."
+            }
+          ],
+          "D": [
+            {
+              "text": "WHO advises against it."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 8 (2024)"
+          },
+          {
+            "source": "RCOG Green-top Guideline No. 26: assisted vaginal birth (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "occiput posterior",
+        "second stage"
+      ],
+      "teaches": [
+        "b-la-op"
+      ]
+    },
+    {
+      "id": "q-la-face",
+      "stem": [
+        {
+          "text": "At full dilatation you feel a mouth, malar bones and, next to the sacrum, the chin. The baby is at term and the trace is normal. After 2 hours of good contractions the chin has not moved. What do you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Vacuum extraction with the cup over the face"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Low forceps, because the presenting diameter is only 9.5 cm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Break the membranes further and push for 2 more hours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Caesarean section"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A cup is quick to apply, but on a face it injures the eyes and skin."
+            }
+          ],
+          "B": [
+            {
+              "text": "The diameter does fit. The mechanism does not: the extended neck has no room to move."
+            }
+          ],
+          "C": [
+            {
+              "text": "Many posterior chins do turn late, so patience was right at first. After 2 hours without rotation it is not."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "To be born, the chin must pass under the symphysis so that the head can flex. In persistent "
+          },
+          {
+            "text": "mentum posterior",
+            "bold": true
+          },
+          {
+            "text": " the neck is already fully extended against the sacrum and the shoulders would have to enter the pelvis with the head. A term baby cannot do this."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Chin in front, may come. Chin behind, cannot."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Never on a face."
+            }
+          ],
+          "B": [
+            {
+              "text": "Forceps are only for mentum anterior."
+            }
+          ],
+          "C": [
+            {
+              "text": "Obstruction follows."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct: persistent mentum posterior."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Abnormal Labor (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "face presentation"
+      ],
+      "teaches": [
+        "b-la-face-trap",
+        "b-la-malpres"
+      ]
+    },
+    {
+      "id": "q-la-rupture",
+      "stem": [
+        {
+          "text": "A woman with one previous caesarean is 8 cm. The fetal heart was normal and is now 70 beats a minute for 4 minutes. She has pain over the scar that does not go away between contractions. The head, felt at 0 an hour ago, is now at minus 3. What is the diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Placental abruption"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tachysystole"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Cord prolapse"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Rupture of the uterus"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Constant pain with fetal bradycardia fits abruption well. But the head does not climb back up in abruption."
+            }
+          ],
+          "B": [
+            {
+              "text": "It also gives bradycardia, but pain eases between contractions and the station does not change."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sudden bradycardia after the membranes rupture is typical. Scar pain and a rising head are not."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Sudden bradycardia, constant scar pain and "
+          },
+          {
+            "text": "loss of station",
+            "bold": true
+          },
+          {
+            "text": " in a woman with a uterine scar are rupture until proved otherwise. The baby is leaving the uterus through the tear. Call for help, stop oxytocin, go to theatre at once, and resuscitate on the way. Do not wait for an ultrasound."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "The head that goes back up has gone somewhere else."
+            }
+          ],
+          [
+            {
+              "text": "First sign of rupture: the trace."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The uterus is hard, and the station is unchanged."
+            }
+          ],
+          "B": [
+            {
+              "text": "Look at the contraction count."
+            }
+          ],
+          "C": [
+            {
+              "text": "You would feel or see the cord."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin No. 205: vaginal birth after cesarean delivery (2019)"
+          },
+          {
+            "source": "RCOG Green-top Guideline No. 45: birth after previous caesarean birth (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uterine rupture",
+        "VBAC"
+      ],
+      "teaches": [
+        "b-la-rupture"
+      ]
+    },
+    {
+      "id": "q-la-fistula",
+      "stem": [
+        {
+          "text": "Eight days after a stillbirth that followed 2 days of labour, a 19-year-old leaks urine all the time. She also has normal urges to pass urine sometimes. What would have been most likely to prevent this?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A wide episiotomy in the second stage"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Earlier caesarean for obstructed labour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Pelvic floor exercises after birth"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oxytocin during the first day of labour"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It gives room at the outlet, but the pressure injury was higher, at the level of the bladder base."
+            }
+          ],
+          "C": [
+            {
+              "text": "They help stress incontinence. This leak is continuous."
+            }
+          ],
+          "D": [
+            {
+              "text": "It would have pushed the head harder against the bladder."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Continuous leakage about a week after prolonged labour is a "
+          },
+          {
+            "text": "vesicovaginal fistula",
+            "bold": true
+          },
+          {
+            "text": ". The head pressed the bladder against the pubic bone, the tissue died, and the slough fell away. The cure is prevention: a watched labour and a timely caesarean, then catheter drainage. A small early fistula may still close with a catheter for several weeks; otherwise refer to a fistula surgeon."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Leaks on coughing: stress. Leaks all day: fistula."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Does not relieve obstruction in the pelvis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Do not close a hole."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dangerous in obstruction."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO Labour Care Guide user's manual (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "obstetric fistula"
+      ],
+      "teaches": [
+        "b-la-obst-rx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-la-arrest",
+      "front": [
+        {
+          "text": "ACOG definition of active-phase arrest?"
+        }
+      ],
+      "back": [
+        {
+          "text": "6 cm or more, ruptured membranes, no change despite 4 hours of adequate contractions or 6 hours of inadequate contractions with oxytocin."
+        }
+      ],
+      "sourceBlockId": "b-la-defs",
+      "kind": "manual",
+      "sourcePart": "r-arrest"
+    },
+    {
+      "id": "c-la-protract",
+      "front": [
+        {
+          "text": "Active-phase protraction, current definition?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Under 1 cm in 2 hours, once 6 cm or more."
+        }
+      ],
+      "sourceBlockId": "b-la-defs",
+      "kind": "manual",
+      "sourcePart": "r-protract"
+    },
+    {
+      "id": "c-la-nice",
+      "front": [
+        {
+          "text": "NICE: when is first-stage delay suspected and confirmed?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Suspected: under 2 cm in 4 hours. Confirmed: under 1 cm in the next 2 hours."
+        }
+      ],
+      "sourceBlockId": "b-la-other-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-induction",
+      "front": [
+        {
+          "text": "When may an induction be called failed?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After at least 12 to 18 hours of oxytocin with ruptured membranes, if mother and baby are well."
+        }
+      ],
+      "sourceBlockId": "b-la-induction-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-mvu",
+      "front": [
+        {
+          "text": "What are adequate contractions by pressure catheter?"
+        }
+      ],
+      "back": [
+        {
+          "text": "200 Montevideo units or more: the sum of the rises above resting tone in 10 minutes."
+        }
+      ],
+      "sourceBlockId": "b-la-power",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-oxy",
+      "front": [
+        {
+          "text": "5 IU oxytocin in 500 mL: strength, and mU a minute at 10 drops a minute?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 mU per mL. With a 20-drop set, 5 mU a minute."
+        }
+      ],
+      "sourceBlockId": "b-la-oxytocin",
+      "kind": "manual",
+      "sourcePart": "r-mix"
+    },
+    {
+      "id": "c-la-tachy",
+      "front": [
+        {
+          "text": "Tachysystole: definition and first steps?"
+        }
+      ],
+      "back": [
+        {
+          "text": "More than 5 contractions in 10 minutes, averaged over 30 minutes. Stop oxytocin, lie on the side, terbutaline 0.25 mg SC if it persists."
+        }
+      ],
+      "sourceBlockId": "b-la-oxytocin",
+      "kind": "manual",
+      "sourcePart": "r-stop"
+    },
+    {
+      "id": "c-la-water",
+      "front": [
+        {
+          "text": "Fit after many hours of oxytocin in dextrose, BP normal. Cause?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Water intoxication: low sodium from the ADH-like effect."
+        }
+      ],
+      "sourceBlockId": "b-la-water",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-cpd",
+      "front": [
+        {
+          "text": "How is cephalopelvic disproportion diagnosed?"
+        }
+      ],
+      "back": [
+        {
+          "text": "By a trial of labour with good contractions, not by pelvimetry. Clues: high head, caput and moulding +++, no progress."
+        }
+      ],
+      "sourceBlockId": "b-la-cpd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-pelvis",
+      "front": [
+        {
+          "text": "Contracted pelvis: inlet, midpelvis and outlet cut-offs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Diagonal conjugate under 11.5 cm; interspinous under 8 cm; intertuberous 8 cm or less."
+        }
+      ],
+      "sourceBlockId": "b-la-pelvis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-face",
+      "front": [
+        {
+          "text": "Face presentation: which can deliver?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mentum anterior can. Persistent mentum posterior cannot: caesarean."
+        }
+      ],
+      "sourceBlockId": "b-la-malpres",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-op",
+      "front": [
+        {
+          "text": "Occiput posterior: how common early in labour and at birth?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About a fifth early, about 5% at birth. Most rotate by themselves."
+        }
+      ],
+      "sourceBlockId": "b-la-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-bandl",
+      "front": [
+        {
+          "text": "What is Bandl's ring?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The visible groove between a thick, shortened upper segment and a thin, stretched lower one. It means obstructed labour and a uterus close to rupture."
+        }
+      ],
+      "sourceBlockId": "b-la-obstructed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-rupture",
+      "front": [
+        {
+          "text": "Earliest sign of uterine rupture in labour?"
+        }
+      ],
+      "back": [
+        {
+          "text": "An abnormal fetal heart rate, often a sudden bradycardia. Then scar pain, bleeding and loss of station."
+        }
+      ],
+      "sourceBlockId": "b-la-rupture",
+      "kind": "manual",
+      "sourcePart": "r-signs"
+    },
+    {
+      "id": "c-la-scar",
+      "front": [
+        {
+          "text": "Rupture risk: one low transverse scar, and a classical scar?"
+        }
+      ],
+      "back": [
+        {
+          "text": "0.5 to 0.9%, and about 4 to 9%."
+        }
+      ],
+      "sourceBlockId": "b-la-rupture",
+      "kind": "manual",
+      "sourcePart": "r-risk"
+    },
+    {
+      "id": "c-la-fistula",
+      "front": [
+        {
+          "text": "Why leave a catheter for 10 to 14 days after obstructed labour?"
+        }
+      ],
+      "back": [
+        {
+          "text": "To rest a bladder wall damaged by pressure and prevent a vesicovaginal fistula."
+        }
+      ],
+      "sourceBlockId": "b-la-obst-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-la-fullcs",
+      "front": [
+        {
+          "text": "Caesarean at full dilatation: where to cut, and how to free a deep head?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Higher than usual. Flex and lift by hand, push from below, or reverse breech extraction."
+        }
+      ],
+      "sourceBlockId": "b-la-fulldil",
+      "kind": "manual"
+    }
+  ]
+}

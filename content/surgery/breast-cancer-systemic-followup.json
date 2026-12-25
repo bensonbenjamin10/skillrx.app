@@ -1,0 +1,1652 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "breast-cancer-systemic-followup",
+    "title": "Breast cancer: drugs, radiotherapy, special types and follow-up",
+    "book": "bailey-love-28e",
+    "chapter": 58,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Triple-negative breast cancer",
+      "HER2-positive breast cancer",
+      "Tamoxifen",
+      "Trastuzumab",
+      "Neoadjuvant chemotherapy breast",
+      "Inflammatory breast cancer",
+      "Male breast cancer",
+      "Pregnancy-associated breast cancer",
+      "Lymphoedema of the arm",
+      "Oncotype DX"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASCO guideline: risk-adapted treatment of early HR-positive, HER2-negative breast cancer (2026)",
+      "ESMO early breast cancer guideline (2024)",
+      "NCCN Guidelines: Breast Cancer",
+      "ASCO/CAP HER2 testing update (2023)",
+      "FDA: trastuzumab deruxtecan in early breast cancer (May 2026)",
+      "ASTRO-ASCO-SSO postmastectomy radiotherapy guideline (2025)",
+      "ASCO/ACS breast cancer survivorship care guideline",
+      "National Cancer Grid breast cancer guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30"
+  },
+  "warmup": [
+    "q-bc-her2eq",
+    "q-bc-ibcop"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bc-subtype",
+      "level": 1,
+      "text": "Reading the receptors",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bc-why",
+      "content": [
+        {
+          "text": "Surgery and radiotherapy control the breast. "
+        },
+        {
+          "text": "Drugs prevent death from spread that is already there and too small to see.",
+          "bold": true
+        },
+        {
+          "text": " The choice rests on receptors first and stage second. Every invasive cancer needs ER, PR and HER2 on the core biopsy. Repeat them on residual cancer after neoadjuvant treatment and on the first metastasis, since they can change."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bc-receptors",
+      "caption": "What counts as positive (ASCO/CAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Positive",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-er",
+          "cells": [
+            "ER and PR",
+            "1% or more of nuclei stain",
+            "ER 1 to 10% is ER-low: behaves nearer to triple-negative"
+          ]
+        },
+        {
+          "id": "r-her2",
+          "cells": [
+            "HER2",
+            "IHC 3+, or IHC 2+ with gene amplification on ISH",
+            [
+              {
+                "text": "IHC 2+ alone is "
+              },
+              {
+                "text": "equivocal",
+                "bold": true
+              },
+              {
+                "text": ": do ISH"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "HER2-low",
+            "IHC 1+, or 2+ and ISH not amplified",
+            "Matters in metastatic disease only, for trastuzumab deruxtecan"
+          ]
+        },
+        {
+          "id": "r-ki",
+          "cells": [
+            "Ki-67",
+            "No single cut-off; 5% or less is low, 30% or more is high",
+            "Shows proliferation; results differ between laboratories"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bc-subtypes",
+      "caption": "The working subtypes",
+      "rowHeaders": true,
+      "columns": [
+        "Subtype",
+        "Receptors",
+        "Behaviour",
+        "Backbone"
+      ],
+      "rows": [
+        {
+          "id": "r-luma",
+          "cells": [
+            "Luminal A-like",
+            "ER and PR strong, HER2 negative, low grade",
+            "Best outlook; relapses can come after 10 years or more; bone",
+            "Endocrine"
+          ]
+        },
+        {
+          "id": "r-lumb",
+          "cells": [
+            "Luminal B-like",
+            "ER positive, high grade or Ki-67, or HER2 positive",
+            "Middle",
+            "Endocrine, often chemotherapy, a CDK4/6 inhibitor if high risk"
+          ]
+        },
+        {
+          "id": "r-her2",
+          "cells": [
+            "HER2-positive",
+            "HER2 positive, ER negative",
+            "Aggressive, but very drug-sensitive; brain and liver",
+            "Anti-HER2 with chemotherapy"
+          ]
+        },
+        {
+          "id": "r-tn",
+          "cells": [
+            "Triple-negative",
+            "All three negative",
+            "Relapse peaks in the first 3 years; lung and brain",
+            "Chemotherapy with immunotherapy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-assays",
+      "content": [
+        {
+          "text": "Genomic tests",
+          "bold": true
+        },
+        {
+          "text": " are for ER-positive, HER2-negative disease with 0 to 3 nodes, when chemotherapy is in doubt. With "
+        },
+        {
+          "text": "Oncotype DX",
+          "bold": true
+        },
+        {
+          "text": ", a recurrence score of 26 or more earns chemotherapy. At 25 or less: after the menopause, chemotherapy adds nothing with 0 to 3 nodes (TAILORx, RxPONDER). Before the menopause, there is some gain with a score of 16 to 25, or with any positive node, and part of it may come from stopping the ovaries. MammaPrint is the other well-tested assay. No test is needed when the answer is already clear."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-her2eq",
+      "questionId": "q-bc-her2eq"
+    },
+    {
+      "type": "heading",
+      "id": "h-bc-hr",
+      "level": 1,
+      "text": "Hormone receptor-positive disease",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-bc-endo",
+      "caption": "Endocrine treatment by menopausal status",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "Treatment",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-prelow",
+          "cells": [
+            "Before the menopause, low risk",
+            "Tamoxifen 20 mg daily for 5 years, longer if higher risk",
+            "Clots, endometrial cancer, hot flushes; contraception is essential"
+          ]
+        },
+        {
+          "id": "r-prehigh",
+          "cells": [
+            "Before the menopause, higher risk (young, nodes, chemotherapy needed)",
+            [
+              {
+                "text": "Ovarian suppression",
+                "bold": true
+              },
+              {
+                "text": " (goserelin 3.6 mg SC every 28 days) with an aromatase inhibitor or tamoxifen for 5 years"
+              }
+            ],
+            "Check that oestradiol is truly suppressed on an aromatase inhibitor"
+          ]
+        },
+        {
+          "id": "r-post",
+          "cells": [
+            "After the menopause",
+            "Aromatase inhibitor for 5 years, alone or after 2 to 3 years of tamoxifen: letrozole 2.5 mg, anastrozole 1 mg or exemestane 25 mg daily",
+            [
+              {
+                "text": "Bone loss",
+                "bold": true
+              },
+              {
+                "text": ", joint pain, lipids. DEXA at the start"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-extend",
+          "cells": [
+            "Node-positive, tolerating it well",
+            "Extend to 7 to 10 years",
+            "Weigh fracture and clot risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bc-ai",
+      "title": "Where people go wrong: an aromatase inhibitor in a woman whose ovaries still work",
+      "content": [
+        {
+          "text": "Aromatase inhibitors block oestrogen made in fat and muscle. A working ovary answers by making more. In a premenopausal woman they fail and may even "
+        },
+        {
+          "text": "trigger ovulation",
+          "bold": true
+        },
+        {
+          "text": ". Periods that stop on chemotherapy are not proof of menopause. Use tamoxifen, or suppress the ovaries first. The same goes for men, who need a GnRH analogue with an aromatase inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-cdk",
+      "content": [
+        {
+          "text": "CDK4/6 inhibitors",
+          "bold": true
+        },
+        {
+          "text": " are added to endocrine treatment when risk is high. Abemaciclib 150 mg twice daily for "
+        },
+        {
+          "text": "2 years",
+          "bold": true
+        },
+        {
+          "text": " (monarchE): 4 or more positive nodes, or 1 to 3 with grade 3 or a tumour of 5 cm or more. Its main trouble is diarrhoea, then clots. Ribociclib 400 mg daily, 3 weeks on and 1 off, for "
+        },
+        {
+          "text": "3 years",
+          "bold": true
+        },
+        {
+          "text": " with an aromatase inhibitor (NATALEE): stage II and III, including any N1, and T2 N0 if grade 3, or grade 2 with high Ki-67 or genomic risk. Check QTc, blood count and liver tests. ASCO (2026) prefers abemaciclib when a woman qualifies for both."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-serd",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "New in 2026:",
+          "bold": true
+        },
+        {
+          "text": " giredestrant, an oral oestrogen receptor degrader, 30 mg daily for 5 years. In November 2026 the FDA approved it for stage I to III ER-positive, HER2-negative cancer at intermediate or high risk. In the lidERA trial, 3-year invasive disease-free survival was 92.4% against 89.6% with standard endocrine treatment. Survival results are still awaited."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-chemo",
+      "content": [
+        {
+          "text": "Chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " in this group is for higher stage, high grade or a high genomic score. Usual regimens are docetaxel with cyclophosphamide for 4 cycles, or an anthracycline (AC) followed by a taxane. Keep endocrine drugs until chemotherapy ends. Side effects a surgeon will meet are neutropenic sepsis, clots, line infection, neuropathy from taxanes, and heart failure from doxorubicin, which is why its lifetime dose is capped (usually 450 to 550 mg/m2). Offer "
+        },
+        {
+          "text": "fertility preservation before it starts",
+          "bold": true
+        },
+        {
+          "text": ". After the menopause, zoledronic acid 4 mg IV every 6 months for 3 to 5 years lowers bone relapse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-aipre",
+      "questionId": "q-bc-aipre"
+    },
+    {
+      "type": "heading",
+      "id": "h-bc-her2tn",
+      "level": 1,
+      "text": "HER2-positive and triple-negative disease",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-bc-neo",
+      "content": [
+        {
+          "text": "Neoadjuvant treatment",
+          "bold": true
+        },
+        {
+          "text": " is the default for HER2-positive and triple-negative cancers that are "
+        },
+        {
+          "text": "over 2 cm or node-positive",
+          "bold": true
+        },
+        {
+          "text": ", and for all inoperable or inflammatory cancers. It gives the same survival as the same drugs after surgery. Its gains are that it shrinks the tumour, gives time for gene results, and above all "
+        },
+        {
+          "text": "tests the drugs in the patient",
+          "bold": true
+        },
+        {
+          "text": ". No invasive cancer left in breast and nodes (ypT0/is ypN0) is a pathological complete response, with an excellent outlook. Residual cancer means a change of drug afterwards."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-bc-algo",
+      "title": "HER2-positive or triple-negative: the sequence",
+      "nodes": [
+        {
+          "id": "n-size",
+          "text": "Over 2 cm, or node-positive?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-small"
+            },
+            {
+              "label": "Yes",
+              "to": "n-type"
+            }
+          ]
+        },
+        {
+          "id": "n-small",
+          "text": "Small and node-negative: surgery first. Then?",
+          "branches": [
+            {
+              "label": "HER2-positive",
+              "outcome": "Weekly paclitaxel for 12 weeks with trastuzumab for 1 year (APT)."
+            },
+            {
+              "label": "Triple-negative",
+              "outcome": "Chemotherapy if over 1 cm; discuss from 6 mm. None for 5 mm or less, as a rule."
+            }
+          ]
+        },
+        {
+          "id": "n-type",
+          "text": "Neoadjuvant treatment. Which subtype?",
+          "branches": [
+            {
+              "label": "HER2-positive",
+              "to": "n-her2"
+            },
+            {
+              "label": "Triple-negative",
+              "to": "n-tn"
+            }
+          ]
+        },
+        {
+          "id": "n-her2",
+          "text": "Trastuzumab with pertuzumab and a taxane, with carboplatin (TCHP), or trastuzumab deruxtecan then THP. At surgery?",
+          "branches": [
+            {
+              "label": "Complete response",
+              "outcome": "Finish 1 year of trastuzumab, with pertuzumab if node-positive at the start."
+            },
+            {
+              "label": "Residual invasive cancer",
+              "outcome": "Switch: trastuzumab deruxtecan, or T-DM1 where it is not available, for 14 cycles."
+            }
+          ]
+        },
+        {
+          "id": "n-tn",
+          "text": "Pembrolizumab with carboplatin and paclitaxel, then with an anthracycline and cyclophosphamide. At surgery?",
+          "branches": [
+            {
+              "label": "Complete response",
+              "outcome": "Finish pembrolizumab, 9 cycles."
+            },
+            {
+              "label": "Residual cancer, BRCA1/2 variant",
+              "outcome": "Olaparib for 1 year; continue or omit pembrolizumab by local decision."
+            },
+            {
+              "label": "Residual cancer, no variant",
+              "outcome": "Pembrolizumab to 9 cycles; add or use capecitabine by local decision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-her2",
+      "content": [
+        {
+          "text": "HER2 blockade.",
+          "bold": true
+        },
+        {
+          "text": " Trastuzumab: 8 mg/kg IV, then 6 mg/kg every 3 weeks, for 1 year in all. It can weaken the heart, usually reversibly. Do an "
+        },
+        {
+          "text": "echocardiogram before starting and every 3 months",
+          "bold": true
+        },
+        {
+          "text": ". Hold it if the ejection fraction falls 16 points or more, or 10 points to below 50%. Do not give it at the same time as doxorubicin. Pertuzumab adds benefit in node-positive disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-tdxd",
+      "content": [
+        {
+          "text": "Changed in 2026.",
+          "bold": true
+        },
+        {
+          "text": " The FDA approved trastuzumab deruxtecan (5.4 mg/kg every 3 weeks) in early HER2-positive cancer. Before surgery, in stage II or III, 4 cycles followed by THP gave a complete response in 67.3%, against 56.3% with an anthracycline regimen (DESTINY-Breast11). For residual cancer, 3-year invasive disease-free survival was 92.4%, against 83.7% with T-DM1 (DESTINY-Breast05). The danger is "
+        },
+        {
+          "text": "interstitial lung disease",
+          "bold": true
+        },
+        {
+          "text": ": new cough or breathlessness means stop, CT and steroids."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-tnbc",
+      "content": [
+        {
+          "text": "Triple-negative.",
+          "bold": true
+        },
+        {
+          "text": " KEYNOTE-522 set the standard for T1c with nodes, or T2 and above: pembrolizumab 200 mg every 3 weeks with chemotherapy for 8 cycles, then 9 more after surgery. Five-year survival was 86.6% against 81.7% with chemotherapy alone. Immune side effects can appear months later: thyroiditis, "
+        },
+        {
+          "text": "adrenal failure and hypophysitis",
+          "bold": true
+        },
+        {
+          "text": ", colitis, hepatitis, pneumonitis. A collapsed, hyponatraemic patient before or after breast surgery needs cortisol sent and hydrocortisone given. "
+        },
+        {
+          "text": "Olaparib",
+          "bold": true
+        },
+        {
+          "text": " 300 mg twice daily for 1 year lowers deaths in high-risk germline BRCA1/2 disease (OlympiA)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-residual",
+      "questionId": "q-bc-residual"
+    },
+    {
+      "type": "india",
+      "id": "b-bc-cost-india",
+      "content": [
+        {
+          "text": "Cost decides much of this in India. "
+        },
+        {
+          "text": "Trastuzumab biosimilars",
+          "bold": true
+        },
+        {
+          "text": " made here have brought the price down greatly, and treatment is supported by PM-JAY and state schemes, though cover varies by package. Where 1 year cannot be paid for, 6 months is better than none: PERSEPHONE found it non-inferior, while PHARE did not, so 12 months remains the standard. The CDSCO approved trastuzumab deruxtecan for residual HER2-positive disease in August 2026. Pembrolizumab and CDK4/6 inhibitors stay out of reach for many. Dose-dense chemotherapy with carboplatin is the usual fallback for triple-negative disease."
+        }
+      ],
+      "sources": [
+        "CDSCO approval, August 2026 (company announcement)",
+        "PERSEPHONE and PHARE trials",
+        "National Cancer Grid: breast cancer guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-ici",
+      "questionId": "q-bc-ici"
+    },
+    {
+      "type": "heading",
+      "id": "h-bc-rt",
+      "level": 1,
+      "text": "Radiotherapy and special situations",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-bc-rt",
+      "caption": "Radiotherapy in outline",
+      "rowHeaders": true,
+      "columns": [
+        "After",
+        "Who",
+        "Usual plan"
+      ],
+      "rows": [
+        {
+          "id": "r-bcs",
+          "cells": [
+            "Breast conservation",
+            "Nearly everyone",
+            [
+              {
+                "text": "Whole breast "
+              },
+              {
+                "text": "40 Gy in 15",
+                "bold": true
+              },
+              {
+                "text": " fractions over 3 weeks, or 26 Gy in 5 over 1 week (FAST-Forward). Tumour bed boost if under 50, high grade or close margin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-skip",
+          "cells": [
+            "May be omitted",
+            "65 to 70 or over, small (T1, or up to 3 cm), node-negative, ER-positive, clear margins, and will take endocrine drugs",
+            "Local recurrence rises to about 10% at 10 years, survival unchanged (PRIME II, CALGB 9343)"
+          ]
+        },
+        {
+          "id": "r-pmrt",
+          "cells": [
+            "Mastectomy",
+            "4 or more nodes, T4, most T3 with nodes, positive margin; nodes still positive after neoadjuvant drugs",
+            "Chest wall and regional nodes"
+          ]
+        },
+        {
+          "id": "r-one",
+          "cells": [
+            "Mastectomy, 1 to 3 nodes",
+            "Judge by age, grade, vascular invasion and node burden",
+            "See SUPREMO below"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-supremo",
+      "content": [
+        {
+          "text": "Two trials that cut nodal and chest wall radiotherapy back.",
+          "bold": true
+        },
+        {
+          "text": " SUPREMO (2025) took intermediate-risk women after mastectomy, mostly with 1 to 3 nodes. Ten-year survival was 81.4% with chest wall radiotherapy and 81.9% without, though all node-positive women had full axillary dissection. NSABP B-51: women with cN1 disease that cleared on neoadjuvant drugs gained nothing from regional nodal radiotherapy at 5 years. Neither applies to T4, N2 or inflammatory cancer. Late harms of radiotherapy are heart disease (left side), pneumonitis, rib fracture, fibrosis and, rarely, "
+        },
+        {
+          "text": "angiosarcoma",
+          "bold": true
+        },
+        {
+          "text": ": a purple patch in the skin years later needs biopsy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-ibc",
+      "content": [
+        {
+          "text": "Inflammatory breast cancer",
+          "bold": true
+        },
+        {
+          "text": " is a clinical diagnosis (T4d). Redness, oedema and peau d'orange come on "
+        },
+        {
+          "text": "within 6 months and cover at least a third of the breast",
+          "bold": true
+        },
+        {
+          "text": ", often with no lump. Tumour plugs in dermal lymphatics support it but are not required. Take a core biopsy of the breast and a skin punch, and scan for spread. Treat in a fixed order: neoadjuvant drugs, "
+        },
+        {
+          "text": "modified radical mastectomy with axillary dissection",
+          "bold": true
+        },
+        {
+          "text": ", then chest wall and nodal radiotherapy. No breast conservation, no skin-sparing, no sentinel biopsy, and delay reconstruction."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bc-ibc-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "2dd462dfae49b0483d016248575c257d49bba41f03b6872ece58275df9d4881d",
+        "width": 709,
+        "height": 216
+      },
+      "alt": "Two photographs of the bare chest, faces not shown. In panel A there are patchy red blotches over the upper left breast and the chest wall above it. In panel B the right breast is visibly larger than the left, with a diffuse pink-red change in skin colour and a flattened nipple.",
+      "caption": "Inflammatory breast cancer. B is the classic picture: one breast swollen, the skin changed all over, the nipple flat. A is less typical, with patchy redness and little swelling, and is easily called an infection or a rash.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Clinical photographs of inflammatory breast cancer with non-classic and classic presentations (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446552/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cancer Med 2021;10(18):6261-72, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-ibcop",
+      "questionId": "q-bc-ibcop"
+    },
+    {
+      "type": "text",
+      "id": "b-bc-pabc",
+      "content": [
+        {
+          "text": "Cancer in pregnancy.",
+          "bold": true
+        },
+        {
+          "text": " Do not put a lump down to pregnancy: scan it, and biopsy any mass that lasts over 2 weeks. Mammography with shielding is safe. "
+        },
+        {
+          "text": "Surgery is safe in any trimester",
+          "bold": true
+        },
+        {
+          "text": ". Anthracycline-based chemotherapy can be given from about 14 weeks, stopping about 3 weeks before delivery (not after 35 weeks), aiming for a birth at term. "
+        },
+        {
+          "text": "Not in pregnancy:",
+          "bold": true
+        },
+        {
+          "text": " radiotherapy, trastuzumab (oligohydramnios), tamoxifen, immunotherapy. Ending the pregnancy does not improve survival. After treatment, POSITIVE showed that pausing endocrine drugs for up to 2 years, after 18 to 30 months of use, to try for a baby did not raise recurrence in the short term."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-male",
+      "content": [
+        {
+          "text": "Male breast cancer",
+          "bold": true
+        },
+        {
+          "text": " is under 1% of all cases. Risks are BRCA2, Klinefelter syndrome, liver disease and age. It is a hard, "
+        },
+        {
+          "text": "off-centre",
+          "bold": true
+        },
+        {
+          "text": " lump near the nipple, often with skin or nipple change, and is found late. Over 90% are ER-positive. Most men have mastectomy with sentinel biopsy; conservation is possible. The endocrine drug is "
+        },
+        {
+          "text": "tamoxifen",
+          "bold": true
+        },
+        {
+          "text": " for 5 years or more. An aromatase inhibitor is used only with a GnRH analogue. Offer every man germline testing."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bc-male-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3876b2d6eb2f5a70a25ef4677a3020c47d946d59f57c039312f9e2241b99cf46",
+        "width": 750,
+        "height": 281
+      },
+      "alt": "Male breast imaging in three panels. A and B are mammograms of both sides placed back to back, with white arrows on irregular white masses in one breast while the other side is nearly empty of tissue. C is an ultrasound with an arrow on a dark irregular area.",
+      "caption": "Cancer in a man of 60 with 3 years of swelling: irregular spiculate masses on one side only, away from the nipple. Gynaecomastia would sit as a fan of tissue directly behind it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mammogram and ultrasound of male breast cancer with multicentric spiculate masses (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851653/",
+        "licence": "cc-by-4.0",
+        "credit": "Mammogram and ultrasound: Cureus 2022;14(12):e32752, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-preg",
+      "questionId": "q-bc-preg"
+    },
+    {
+      "type": "heading",
+      "id": "h-bc-after",
+      "level": 1,
+      "text": "Follow-up, lymphoedema and spread",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-bc-fu",
+      "caption": "Follow-up after curative treatment (ASCO/ACS)",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "How often"
+      ],
+      "rows": [
+        {
+          "id": "r-visit",
+          "cells": [
+            "History and examination",
+            "Every 3 to 6 months for 3 years, every 6 to 12 months in years 4 and 5, then yearly"
+          ]
+        },
+        {
+          "id": "r-mammo",
+          "cells": [
+            "Mammogram of remaining breast tissue",
+            "Yearly; the first at 6 to 12 months after treatment"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "DEXA",
+            "At the start of an aromatase inhibitor or ovarian suppression, then every 2 years"
+          ]
+        },
+        {
+          "id": "r-womb",
+          "cells": [
+            "On tamoxifen",
+            "Report any vaginal bleeding after the menopause; no routine scan"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "On trastuzumab",
+            "Echocardiogram every 3 months"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "CT, bone scan, PET, CA 15-3",
+            [
+              {
+                "text": "Not",
+                "bold": true
+              },
+              {
+                "text": " in a woman without symptoms: no survival gain"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-survivor",
+      "content": [
+        {
+          "text": "Living after treatment.",
+          "bold": true
+        },
+        {
+          "text": " Regular exercise and a healthy weight help. For hot flushes, avoid systemic HRT; use venlafaxine, gabapentin or oxybutynin. "
+        },
+        {
+          "text": "Fluoxetine and paroxetine block CYP2D6",
+          "bold": true
+        },
+        {
+          "text": " and may blunt tamoxifen. For vaginal dryness start with moisturisers. Nearly a third or more of women stop endocrine tablets early, so ask at each visit. Local recurrence after conservation is treated by mastectomy as a rule, once spread is excluded."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bc-lymph",
+      "content": [
+        {
+          "text": "Lymphoedema",
+          "bold": true
+        },
+        {
+          "text": " is arm swelling from damaged lymph flow: a rise of 2 cm or more in girth, or 10% or more in volume, against the other arm. Risks are axillary dissection, nodal radiotherapy, obesity and infection. It may start years later. Before you accept the label, exclude "
+        },
+        {
+          "text": "axillary recurrence and venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": ", above all if swelling is sudden, painful or late."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bc-lymph-rx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-base",
+          "text": "Measure both arms before surgery and at each visit. A sleeve started when swelling is still too small to see slows progress."
+        },
+        {
+          "id": "i-move",
+          "text": "Encourage exercise, including weights built up slowly. It does not cause lymphoedema."
+        },
+        {
+          "id": "i-skin",
+          "text": "Skin care, and weight loss if needed. Treat cellulitis at once, with cover for streptococci. Prophylactic penicillin helps if attacks keep coming back."
+        },
+        {
+          "id": "i-cdt",
+          "text": "Complex decongestive therapy: bandaging, massage by a trained therapist and exercise, then a fitted compression sleeve for life."
+        },
+        {
+          "id": "i-surg",
+          "text": "Surgery in selected patients: lymphovenous anastomosis or node transfer early; liposuction for a fatty, non-pitting arm."
+        },
+        {
+          "id": "i-arm",
+          "text": "Diuretics do not help. Evidence against taking blood or pressure on that arm is weak; use the other arm if it is easy."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bc-stewart",
+      "title": "Where people go wrong: a bruise on a swollen arm",
+      "content": [
+        {
+          "text": "A purple patch or nodule on an arm swollen for years is "
+        },
+        {
+          "text": "angiosarcoma (Stewart-Treves syndrome)",
+          "bold": true
+        },
+        {
+          "text": " until biopsy says otherwise. Do not watch it as a bruise. The same tumour appears in irradiated breast skin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bc-q-late",
+      "questionId": "q-bc-late"
+    },
+    {
+      "type": "text",
+      "id": "b-bc-mets",
+      "content": [
+        {
+          "text": "Metastatic disease",
+          "bold": true
+        },
+        {
+          "text": " is treatable but rarely curable. "
+        },
+        {
+          "text": "Biopsy the first metastasis",
+          "bold": true
+        },
+        {
+          "text": " and repeat receptors. ER-positive: endocrine drug with a CDK4/6 inhibitor first, unless organs are failing. HER2-positive: trastuzumab deruxtecan, or trastuzumab, pertuzumab and a taxane. Triple-negative: chemotherapy or an antibody-drug conjugate, with pembrolizumab if PD-L1 is positive. Bone disease: zoledronic acid or denosumab after a dental check, a single 8 Gy for pain, and fixation of a bone about to break. Back pain with weak legs: dexamethasone and "
+        },
+        {
+          "text": "MRI of the whole spine the same day",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bc-primary",
+      "content": [
+        {
+          "text": "Removing the breast tumour in a woman who already has distant spread does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " lengthen life. Trials from Tata Memorial (India) and ECOG-ACRIN E2108 agree. Operate for bleeding, ulceration or pain."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-bc-summary",
+      "points": [
+        {
+          "id": "p-receptors",
+          "text": "ER, PR and HER2 on every core. HER2 2+ needs ISH."
+        },
+        {
+          "id": "p-hr",
+          "text": "ER-positive: tamoxifen or ovarian suppression before the menopause, an aromatase inhibitor after it. Add abemaciclib or ribociclib for high risk."
+        },
+        {
+          "id": "p-neo",
+          "text": "HER2-positive or triple-negative, over 2 cm or node-positive: drugs first."
+        },
+        {
+          "id": "p-residual",
+          "text": "Residual cancer means a change: trastuzumab deruxtecan or T-DM1 for HER2; olaparib for BRCA; capecitabine or pembrolizumab for triple-negative."
+        },
+        {
+          "id": "p-rt",
+          "text": "Radiotherapy after conservation for nearly all; after mastectomy for 4 or more nodes, T4 or positive margins."
+        },
+        {
+          "id": "p-ibc",
+          "text": "Inflammatory cancer: drugs, modified radical mastectomy, radiotherapy, whatever the response."
+        },
+        {
+          "id": "p-preg",
+          "text": "Pregnancy: surgery any time, anthracycline from about 14 weeks; no radiotherapy, trastuzumab or tamoxifen."
+        },
+        {
+          "id": "p-follow",
+          "text": "Yearly mammogram, and tests only for symptoms. Sudden, painful or weak arm: exclude recurrence and clot."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bc-her2eq",
+      "stem": "A 52-year-old woman has a 2.4 cm invasive cancer. ER is negative, PR negative, HER2 IHC 2+. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as triple-negative"
+        },
+        {
+          "key": "B",
+          "text": "Start trastuzumab"
+        },
+        {
+          "key": "C",
+          "text": "Send in situ hybridisation (ISH) for HER2"
+        },
+        {
+          "key": "D",
+          "text": "Send Oncotype DX"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two negatives and a middling result feel close to triple-negative.",
+          "B": "2+ reads like a positive result.",
+          "D": "A test for treatment doubt, but only in ER-positive, HER2-negative disease."
+        },
+        "whyRight": [
+          {
+            "text": "IHC "
+          },
+          {
+            "text": "2+ is equivocal",
+            "bold": true
+          },
+          {
+            "text": " and needs ISH. Amplified: HER2-positive, so neoadjuvant chemotherapy with HER2 blockade. Not amplified: triple-negative, with a different plan."
+          }
+        ],
+        "memoryCues": [
+          "3 yes, 2 test, 1 and 0 no."
+        ],
+        "allOptions": {
+          "A": "Would miss HER2-positive disease.",
+          "B": "Positive means 3+, or 2+ with amplification.",
+          "C": "Correct: 2+ is equivocal.",
+          "D": "Not valid here."
+        },
+        "references": [
+          {
+            "source": "ASCO/CAP HER2 testing guideline update (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "HER2",
+        "IHC"
+      ],
+      "teaches": [
+        "b-bc-receptors"
+      ]
+    },
+    {
+      "id": "q-bc-aipre",
+      "stem": "A 41-year-old woman with a 3 cm, grade 3, ER-positive, HER2-negative cancer and 5 positive nodes has finished chemotherapy. Her periods stopped during it. Which systemic treatment now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Letrozole alone for 5 years"
+        },
+        {
+          "key": "B",
+          "text": "Tamoxifen alone for 5 years"
+        },
+        {
+          "key": "C",
+          "text": "Ovarian suppression, an aromatase inhibitor and 2 years of abemaciclib"
+        },
+        {
+          "key": "D",
+          "text": "Olaparib for 1 year"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No periods seems to mean menopause. Ovaries often recover, and letrozole will push them.",
+          "B": "The classic premenopausal choice, and right for low risk.",
+          "D": "For a germline BRCA1/2 variant, which has not been shown here."
+        },
+        "whyRight": [
+          {
+            "text": "At 41, chemotherapy amenorrhoea is not menopause. High risk earns "
+          },
+          {
+            "text": "ovarian suppression with an aromatase inhibitor",
+            "bold": true
+          },
+          {
+            "text": ", and 4 or more nodes meets monarchE for abemaciclib. She also needs germline testing."
+          }
+        ],
+        "memoryCues": [
+          "No periods is not no ovaries.",
+          "Four nodes: abemaciclib."
+        ],
+        "allOptions": {
+          "A": "Unsafe without ovarian suppression.",
+          "B": "Undertreats 5 positive nodes in a woman of 41.",
+          "C": "Correct: high risk by age, grade and nodes.",
+          "D": "Test her, but do not assume."
+        },
+        "references": [
+          {
+            "source": "ASCO guideline: risk-adapted treatment of early HR-positive, HER2-negative breast cancer (2026)"
+          },
+          {
+            "source": "SOFT and TEXT trials"
+          },
+          {
+            "source": "monarchE trial"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "endocrine therapy",
+        "CDK4/6"
+      ],
+      "teaches": [
+        "b-bc-cdk",
+        "b-bc-endo",
+        "b-bc-ai"
+      ]
+    },
+    {
+      "id": "q-bc-residual",
+      "stem": "A 50-year-old woman had neoadjuvant TCHP for a 4 cm, node-positive, HER2-positive cancer. The specimen shows 1.5 cm of residual invasive cancer, still HER2-positive. Which plan improves outcome most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Complete 1 year of trastuzumab and pertuzumab"
+        },
+        {
+          "key": "B",
+          "text": "Four cycles of doxorubicin and cyclophosphamide"
+        },
+        {
+          "key": "C",
+          "text": "Capecitabine"
+        },
+        {
+          "key": "D",
+          "text": "Trastuzumab deruxtecan for 14 cycles, watching for lung toxicity"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is right after a complete response, and it was the old plan for all.",
+          "B": "More chemotherapy seems the answer to residual cancer.",
+          "C": "It helps residual triple-negative disease (CREATE-X)."
+        },
+        "whyRight": [
+          {
+            "text": "Residual disease calls for a "
+          },
+          {
+            "text": "switch to an antibody-drug conjugate",
+            "bold": true
+          },
+          {
+            "text": ". T-DM1 beat trastuzumab in KATHERINE. Trastuzumab deruxtecan then beat T-DM1 in DESTINY-Breast05. Where it cannot be had, T-DM1 for 14 cycles is the choice."
+          }
+        ],
+        "memoryCues": [
+          "Cleared: continue. Residual: change."
+        ],
+        "allOptions": {
+          "A": "Repeats drugs that the tumour survived.",
+          "B": "The gain here comes from changing the HER2 drug.",
+          "C": "HER2-negative setting.",
+          "D": "Correct: better than T-DM1 in DESTINY-Breast05."
+        },
+        "references": [
+          {
+            "source": "FDA approval summary: trastuzumab deruxtecan in early breast cancer (May 2026)"
+          },
+          {
+            "source": "KATHERINE trial (NEJM 2019)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "HER2",
+        "residual disease"
+      ],
+      "teaches": [
+        "b-bc-algo",
+        "b-bc-tdxd"
+      ]
+    },
+    {
+      "id": "q-bc-ici",
+      "stem": "A 36-year-old woman on pembrolizumab with chemotherapy is due for surgery. She has a week of tiredness and vomiting. BP 84/50, sodium 122, potassium 5.6 mmol/L, glucose 58 mg/dL. No fever; neutrophils normal. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send cortisol and ACTH, and give hydrocortisone 100 mg IV with saline at once"
+        },
+        {
+          "key": "B",
+          "text": "Give 3% saline and wait for the morning cortisol"
+        },
+        {
+          "key": "C",
+          "text": "Go ahead with surgery and correct sodium in theatre"
+        },
+        {
+          "key": "D",
+          "text": "Treat as chemotherapy vomiting with ondansetron and fluids"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The sodium is the loudest number. It will not rise until cortisol is replaced.",
+          "C": "The cancer slot feels precious.",
+          "D": "It is the commonest cause of vomiting here. It does not explain low sodium, high potassium and low glucose together."
+        },
+        "whyRight": [
+          {
+            "text": "Low sodium, high potassium, low glucose and shock on a checkpoint inhibitor point to "
+          },
+          {
+            "text": "primary adrenal failure",
+            "bold": true
+          },
+          {
+            "text": ". Take blood, then give hydrocortisone without waiting. Surgery is deferred until she is stable on replacement, with stress cover."
+          }
+        ],
+        "memoryCues": [
+          "Checkpoint drug and collapse: cortisol, then steroid."
+        ],
+        "allOptions": {
+          "A": "Correct: treat adrenal crisis on suspicion.",
+          "B": "Delay in a shocked patient can kill.",
+          "C": "Anaesthesia in untreated adrenal failure risks collapse.",
+          "D": "Misses the endocrine cause."
+        },
+        "references": [
+          {
+            "source": "ASCO guideline: immune-related adverse events (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pembrolizumab",
+        "adrenal crisis"
+      ],
+      "teaches": [
+        "b-bc-tnbc"
+      ]
+    },
+    {
+      "id": "q-bc-ibcop",
+      "stem": "A 47-year-old woman with inflammatory breast cancer has an excellent response to neoadjuvant drugs. Skin and nodes now look normal. She asks for a small operation. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wide local excision with sentinel biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Skin-sparing mastectomy with immediate implant"
+        },
+        {
+          "key": "C",
+          "text": "Modified radical mastectomy with axillary dissection, then radiotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Radiotherapy alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Right for most cancers that respond this well.",
+          "B": "It offers the best shape. It leaves the very skin that was diseased.",
+          "D": "If nothing is visible, surgery feels unnecessary."
+        },
+        "whyRight": [
+          {
+            "text": "In inflammatory cancer the operation follows the "
+          },
+          {
+            "text": "original extent",
+            "bold": true
+          },
+          {
+            "text": ", not the response. All three treatments are needed. Reconstruction is delayed."
+          }
+        ],
+        "memoryCues": [
+          "T4d: drugs, all of it out, beam."
+        ],
+        "allOptions": {
+          "A": "Skin lymphatics may still hold tumour, and sentinel mapping fails.",
+          "B": "Unsafe, and delays radiotherapy.",
+          "C": "Correct, however good the response.",
+          "D": "Local control is worse without surgery."
+        },
+        "references": [
+          {
+            "source": "International expert panel on inflammatory breast cancer (2011)"
+          },
+          {
+            "source": "NCCN Guidelines: Breast Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "inflammatory breast cancer"
+      ],
+      "teaches": [
+        "b-bc-ibc"
+      ]
+    },
+    {
+      "id": "q-bc-preg",
+      "stem": "A 32-year-old woman at 22 weeks of pregnancy has a 3.5 cm triple-negative cancer with one positive node. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "End the pregnancy, then treat"
+        },
+        {
+          "key": "B",
+          "text": "Anthracycline-based chemotherapy now, stop 3 weeks before a term birth, then surgery and radiotherapy"
+        },
+        {
+          "key": "C",
+          "text": "Wait and start treatment after delivery"
+        },
+        {
+          "key": "D",
+          "text": "Lumpectomy now with radiotherapy straight after"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It seems to clear the way for full treatment.",
+          "C": "Fear for the baby makes waiting tempting. That is over 3 months of delay.",
+          "D": "The standard sequence outside pregnancy."
+        },
+        "whyRight": [
+          {
+            "text": "At 22 weeks organ formation is over. "
+          },
+          {
+            "text": "Doxorubicin and cyclophosphamide",
+            "bold": true
+          },
+          {
+            "text": " can start, in standard doses for actual weight. Stop about 3 weeks before delivery so that mother and baby are not neutropenic. Immunotherapy and radiotherapy wait until after birth."
+          }
+        ],
+        "memoryCues": [
+          "Second and third trimester: knife and anthracycline yes; beam, trastuzumab and tamoxifen no."
+        ],
+        "allOptions": {
+          "A": "Does not improve survival. It is her choice, not a treatment.",
+          "B": "Correct: chemotherapy is acceptable after the first trimester.",
+          "C": "Delay harms the mother.",
+          "D": "Radiotherapy harms the fetus; delay it until after birth."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Breast Cancer"
+          },
+          {
+            "source": "ESMO consensus: cancer during pregnancy (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pregnancy",
+        "breast cancer"
+      ],
+      "teaches": [
+        "b-bc-pabc"
+      ]
+    },
+    {
+      "id": "q-bc-late",
+      "stem": "Seven years after axillary dissection and radiotherapy, a woman has had 3 weeks of rapidly growing, painful arm swelling with weak finger grip. The arm was normal before. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refer for a compression sleeve"
+        },
+        {
+          "key": "B",
+          "text": "Doppler ultrasound and MRI or CT of the axilla and brachial plexus"
+        },
+        {
+          "key": "C",
+          "text": "Penicillin for cellulitis"
+        },
+        {
+          "key": "D",
+          "text": "Reassure and review in 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Swelling after axillary treatment is usually lymphoedema, but that is seldom fast, painful and weak.",
+          "C": "Cellulitis is common in such arms. There is no redness or fever here.",
+          "D": "Late lymphoedema does occur."
+        },
+        "whyRight": [
+          {
+            "text": "Fast, painful swelling with "
+          },
+          {
+            "text": "weakness",
+            "bold": true
+          },
+          {
+            "text": " suggests recurrence invading the brachial plexus, or venous thrombosis. Radiation plexopathy is slower and often painless. Image first."
+          }
+        ],
+        "memoryCues": [
+          "Slow and painless: sleeve. Fast, sore or weak: scan."
+        ],
+        "allOptions": {
+          "A": "Right only after other causes are excluded.",
+          "B": "Correct: look for thrombosis and recurrence.",
+          "C": "No sign of infection.",
+          "D": "Dangerous with pain and weakness."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The breast"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lymphoedema",
+        "recurrence"
+      ],
+      "teaches": [
+        "b-bc-lymph"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bc-her2",
+      "front": "HER2 IHC 3+, 2+, 1+: what do they mean?",
+      "back": "3+: positive. 2+: do ISH. 1+: negative (HER2-low).",
+      "sourceBlockId": "b-bc-receptors",
+      "kind": "manual",
+      "sourcePart": "r-her2"
+    },
+    {
+      "id": "c-bc-tnrelapse",
+      "front": "When and where does triple-negative cancer relapse?",
+      "back": "Mostly in the first 3 years; lung and brain. ER-positive disease can relapse after 10 years, often in bone.",
+      "sourceBlockId": "b-bc-subtypes",
+      "kind": "manual",
+      "sourcePart": "r-tn"
+    },
+    {
+      "id": "c-bc-oncotype",
+      "front": "Oncotype DX score above which chemotherapy is given?",
+      "back": "26 or more. After the menopause, no gain at 25 or less with 0 to 3 nodes.",
+      "sourceBlockId": "b-bc-assays",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-ai",
+      "front": "Why no aromatase inhibitor alone before the menopause?",
+      "back": "Working ovaries respond by making more oestrogen. Suppress them first.",
+      "sourceBlockId": "b-bc-ai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-tam",
+      "front": "Tamoxifen: two dangerous side effects?",
+      "back": "Venous thrombosis and endometrial cancer.",
+      "sourceBlockId": "b-bc-endo",
+      "kind": "manual",
+      "sourcePart": "r-prelow"
+    },
+    {
+      "id": "c-bc-abema",
+      "front": "Who gets adjuvant abemaciclib, and for how long?",
+      "back": "4 or more nodes, or 1 to 3 with grade 3 or a tumour of 5 cm or more. 2 years.",
+      "sourceBlockId": "b-bc-cdk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-ribo",
+      "front": "Adjuvant ribociclib: dose and duration?",
+      "back": "400 mg daily, 3 weeks on and 1 off, for 3 years, with an aromatase inhibitor.",
+      "sourceBlockId": "b-bc-cdk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-neo",
+      "front": "Which cancers get drugs before surgery by default?",
+      "back": "HER2-positive or triple-negative if over 2 cm or node-positive; all inoperable and inflammatory cancers.",
+      "sourceBlockId": "b-bc-neo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-pcr",
+      "front": "Pathological complete response: definition?",
+      "back": "No invasive cancer in breast or nodes: ypT0/is ypN0.",
+      "sourceBlockId": "b-bc-neo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-tras",
+      "front": "Trastuzumab: how is the heart watched?",
+      "back": "Echocardiogram before starting and every 3 months.",
+      "sourceBlockId": "b-bc-her2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-ild",
+      "front": "Cough on trastuzumab deruxtecan: what do you fear?",
+      "back": "Interstitial lung disease. Stop the drug, CT chest, steroids.",
+      "sourceBlockId": "b-bc-tdxd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-olap",
+      "front": "Who gets adjuvant olaparib?",
+      "back": "High-risk, HER2-negative disease with a germline BRCA1/2 variant: 300 mg twice daily for 1 year.",
+      "sourceBlockId": "b-bc-tnbc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-pmrt",
+      "front": "Clear indications for radiotherapy after mastectomy?",
+      "back": "4 or more nodes, T4, most T3 with nodes, positive margin, nodes positive after neoadjuvant drugs.",
+      "sourceBlockId": "b-bc-rt",
+      "kind": "manual",
+      "sourcePart": "r-pmrt"
+    },
+    {
+      "id": "c-bc-ibc",
+      "front": "Inflammatory breast cancer: clinical definition?",
+      "back": "Redness, oedema and peau d'orange within 6 months over at least a third of the breast.",
+      "sourceBlockId": "b-bc-ibc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-preg",
+      "front": "Breast cancer in pregnancy: what must wait until after birth?",
+      "back": "Radiotherapy, trastuzumab, tamoxifen and immunotherapy.",
+      "sourceBlockId": "b-bc-pabc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-male",
+      "front": "Male breast cancer: gene and endocrine drug?",
+      "back": "BRCA2. Tamoxifen.",
+      "sourceBlockId": "b-bc-male",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-fu",
+      "front": "Which routine follow-up test is worth doing?",
+      "back": "A yearly mammogram. No scans or markers without symptoms.",
+      "sourceBlockId": "b-bc-fu",
+      "kind": "manual",
+      "sourcePart": "r-mammo"
+    },
+    {
+      "id": "c-bc-stew",
+      "front": "Purple nodule on a long-swollen arm?",
+      "back": "Angiosarcoma (Stewart-Treves). Biopsy it.",
+      "sourceBlockId": "b-bc-stewart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bc-primary",
+      "front": "Mastectomy for de novo metastatic breast cancer: does it lengthen life?",
+      "back": "No. Use it for symptoms only.",
+      "sourceBlockId": "b-bc-primary",
+      "kind": "manual"
+    }
+  ]
+}

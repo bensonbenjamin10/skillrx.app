@@ -1,0 +1,1589 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "preec-diagnosis-severe-features",
+    "title": "Pre-eclampsia: diagnosis, severe features and delivery",
+    "book": "williams-obstetrics-26e",
+    "chapter": 41,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Preeclampsia with severe features",
+      "HELLP syndrome",
+      "Gestational hypertension",
+      "PIH",
+      "Severe hypertension in pregnancy",
+      "Superimposed pre-eclampsia",
+      "Pregnancy-induced hypertension"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020)",
+      "ACOG Committee Opinion 767: acute-onset severe hypertension (2019)",
+      "ISSHP recommendations (2021)",
+      "NICE NG133: Hypertension in pregnancy",
+      "FOGSI-Gestosis-ICOG GCPR, 3rd edition (2026)",
+      "WHO recommendations: antenatal corticosteroids (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30"
+  },
+  "warmup": [
+    "q-pd-define",
+    "q-pd-timing"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pd-define",
+      "level": 1,
+      "text": "Naming the disorder",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pd-bp",
+      "content": [
+        {
+          "text": "Hypertension in pregnancy is "
+        },
+        {
+          "text": "140 mmHg systolic or 90 diastolic, or more, on two readings at least 4 hours apart",
+          "bold": true
+        },
+        {
+          "text": ". Severe hypertension is "
+        },
+        {
+          "text": "160 or 110, or more",
+          "bold": true
+        },
+        {
+          "text": "; repeat it within 15 minutes and treat if it persists. Do not wait 4 hours to confirm a severe reading. The old rule of a rise of 30/15 mmHg above booking no longer defines hypertension, but such a woman deserves closer watch."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-types",
+      "caption": "The hypertensive disorders of pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Disorder",
+        "What defines it"
+      ],
+      "rows": [
+        {
+          "id": "r-gh",
+          "cells": [
+            "Gestational hypertension",
+            "New hypertension at or after 20 weeks, no proteinuria, no organ dysfunction. BP returns to normal after birth (by 12 weeks by the usual rule; FOGSI says 6)"
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Pre-eclampsia",
+            [
+              {
+                "text": "New hypertension at or after 20 weeks "
+              },
+              {
+                "text": "with proteinuria or maternal organ dysfunction",
+                "bold": true
+              },
+              {
+                "text": "; ISSHP also accepts uteroplacental dysfunction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            "Chronic hypertension",
+            "Before pregnancy or before 20 weeks, or still present 12 weeks after birth"
+          ]
+        },
+        {
+          "id": "r-super",
+          "cells": [
+            "Superimposed pre-eclampsia",
+            "Chronic hypertension with new or suddenly worse BP and proteinuria, or new organ dysfunction"
+          ]
+        },
+        {
+          "id": "r-wc",
+          "cells": [
+            "White-coat hypertension",
+            "Clinic 140/90 or more, home below 135/85. About half the women with it later develop true hypertension of pregnancy, so keep measuring at home"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-compare",
+      "caption": "Pre-eclampsia: ACOG and ISSHP side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Criterion (new, at 20 weeks or later)",
+        "ACOG 2020",
+        "ISSHP 2021"
+      ],
+      "rows": [
+        {
+          "id": "r-prot",
+          "cells": [
+            "Proteinuria",
+            "300 mg in 24 h, or protein:creatinine 0.3 mg/mg, or dipstick 2+ only if nothing else is available",
+            "300 mg in 24 h, or protein:creatinine 30 mg/mmol, or albumin:creatinine 8 mg/mmol, or dipstick 2+ if nothing else"
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "Below 100,000/microL",
+            "Below 150,000/microL, or haemolysis or DIC"
+          ]
+        },
+        {
+          "id": "r-creat",
+          "cells": [
+            "Kidney",
+            "Creatinine above 1.1 mg/dL (97 micromol/L) or doubled",
+            "Creatinine 1.0 mg/dL (90 micromol/L) or more"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Liver",
+            "Transaminases above twice the upper limit",
+            "ALT or AST above 40 IU/L"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Lungs",
+            "Pulmonary oedema",
+            "Pulmonary oedema"
+          ]
+        },
+        {
+          "id": "r-neuro",
+          "cells": [
+            "Brain and eyes",
+            "New headache not relieved by medication and without another cause, or visual symptoms",
+            "Eclampsia, altered mental state, stroke, clonus, severe headache, persistent scotomata, blindness"
+          ]
+        },
+        {
+          "id": "r-placenta",
+          "cells": [
+            "Placenta",
+            "Not a criterion",
+            "Growth restriction, abnormal umbilical Doppler, abruption, stillbirth or angiogenic imbalance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pd-noprot",
+      "content": [
+        {
+          "text": "Proteinuria is not needed for the diagnosis.",
+          "bold": true
+        },
+        {
+          "text": " New hypertension with platelets of 82,000 is pre-eclampsia even with a clean dipstick. The amount of protein does not matter once it is present: massive proteinuria no longer makes the disease severe, and there is no reason to repeat a 24-hour collection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-gh",
+      "content": [
+        {
+          "text": "Gestational hypertension is a working label, not a safe one. "
+        },
+        {
+          "text": "Up to half progress to pre-eclampsia",
+          "bold": true
+        },
+        {
+          "text": ", most often when hypertension starts before 32 weeks. Check BP once or twice a week, and check protein, platelets, creatinine and liver enzymes at least weekly by ACOG advice. Treat gestational hypertension at 160/110 or above as pre-eclampsia with severe features: same drugs, same magnesium, same timing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-define",
+      "questionId": "q-pd-define"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-severe",
+      "level": 1,
+      "text": "Severe features and first assessment",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pd-features",
+      "caption": "Severe features (ACOG): any one is enough",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Cut-off"
+      ],
+      "rows": [
+        {
+          "id": "r-bp",
+          "cells": [
+            "Blood pressure",
+            "160 systolic or 110 diastolic or more, twice at least 4 hours apart, or once treatment has had to be given"
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "Below 100,000/microL"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Liver",
+            "Enzymes above twice normal, or severe persistent right upper quadrant or epigastric pain not relieved by medication and not explained otherwise"
+          ]
+        },
+        {
+          "id": "r-renal",
+          "cells": [
+            "Kidney",
+            "Creatinine above 1.1 mg/dL, or doubled, without other kidney disease"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Lungs",
+            "Pulmonary oedema"
+          ]
+        },
+        {
+          "id": "r-head",
+          "cells": [
+            "Headache",
+            "New, not relieved by medication, no other cause"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Vision",
+            "Blurring, scotomata, blindness"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-old",
+      "content": [
+        {
+          "text": "Older lists also counted proteinuria above 5 g a day, oliguria and fetal growth restriction. ACOG dropped the first and third in 2013. "
+        },
+        {
+          "text": "ISSHP goes further and advises against calling an ongoing case mild or severe",
+          "bold": true
+        },
+        {
+          "text": ", because a woman labelled mild can fit within hours. Use the severe features to decide magnesium and timing, not to reassure anyone."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pd-assess",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ask",
+          "text": [
+            {
+              "text": "Ask:",
+              "bold": true
+            },
+            {
+              "text": " headache, vision, epigastric pain, breathlessness, vaginal bleeding, fetal movements."
+            }
+          ]
+        },
+        {
+          "id": "i-exam",
+          "text": [
+            {
+              "text": "Examine:",
+              "bold": true
+            },
+            {
+              "text": " BP, oxygen saturation, chest, liver tenderness, reflexes and clonus, uterine tone and tenderness (abruption), fundal height."
+            }
+          ]
+        },
+        {
+          "id": "i-lab",
+          "text": [
+            {
+              "text": "Send:",
+              "bold": true
+            },
+            {
+              "text": " haemoglobin and platelets, creatinine, AST or ALT, urine protein:creatinine. Add LDH, bilirubin and a smear if platelets are low or enzymes high, and coagulation if there is bleeding, abruption or platelets below 100,000."
+            }
+          ]
+        },
+        {
+          "id": "i-fetus",
+          "text": [
+            {
+              "text": "Fetus:",
+              "bold": true
+            },
+            {
+              "text": " CTG, growth, liquor and umbilical artery Doppler. Fetal testing does not stand in for maternal care."
+            }
+          ]
+        },
+        {
+          "id": "i-where",
+          "text": [
+            {
+              "text": "Place:",
+              "bold": true
+            },
+            {
+              "text": " admit every woman with a severe feature. Without one, day care or home with BP checks is reasonable if she can return quickly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pd-trap-epi",
+      "title": "Where people go wrong: treating epigastric pain with an antacid",
+      "content": [
+        {
+          "text": "Epigastric pain and vomiting after 20 weeks are "
+        },
+        {
+          "text": "pre-eclampsia or HELLP until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ". The pain is a stretched liver capsule. The BP may be only slightly raised, and some women with HELLP are normotensive. Check BP, urine, platelets and transaminases before giving an antacid."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-severe",
+      "questionId": "q-pd-ua"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-hellp",
+      "level": 2,
+      "text": "HELLP syndrome"
+    },
+    {
+      "type": "text",
+      "id": "b-pd-hellp",
+      "content": [
+        {
+          "text": "HELLP is haemolysis, elevated liver enzymes and low platelets: a severe form of pre-eclampsia, not a separate disease. It can arise at normal BP and without proteinuria, and about a third of cases appear after delivery. The usual criteria are "
+        },
+        {
+          "text": "LDH 600 IU/L or more, AST or ALT above twice normal, platelets below 100,000/microL",
+          "bold": true
+        },
+        {
+          "text": ". Haemolysis also shows as schistocytes, bilirubin 1.2 mg/dL or more and low haptoglobin. The risks are abruption, DIC, kidney injury, pulmonary oedema, stroke and liver rupture."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-ddx",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "HELLP and its mimics",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "HELLP",
+        "Acute fatty liver of pregnancy",
+        "TTP or atypical HUS"
+      ],
+      "rows": [
+        {
+          "id": "r-key",
+          "cells": [
+            "The clue",
+            "Hypertension, epigastric pain",
+            [
+              {
+                "text": "Vomiting, jaundice, "
+              },
+              {
+                "text": "low glucose",
+                "bold": true
+              },
+              {
+                "text": ", encephalopathy"
+              }
+            ],
+            "Fever or neurological signs (TTP); renal failure out of proportion (HUS)"
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "Low",
+            "Normal or low",
+            "Very low in TTP"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Transaminases",
+            "Raised",
+            "Raised, with high bilirubin",
+            "Normal or slightly raised"
+          ]
+        },
+        {
+          "id": "r-coag",
+          "cells": [
+            "Coagulation",
+            "Normal unless DIC",
+            [
+              {
+                "text": "Prolonged PT early, low fibrinogen",
+                "bold": true
+              }
+            ],
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Helpful test",
+            "LDH, smear",
+            "Swansea criteria, ammonia, glucose",
+            "ADAMTS13 below 10% in TTP"
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            "After delivery",
+            "Improves from 48 to 72 hours",
+            "Recovers over days with support",
+            "Does not improve: plasma exchange (TTP), eculizumab (atypical HUS)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-hellp-rx",
+      "content": [
+        {
+          "text": "Stabilise, give magnesium, control BP and "
+        },
+        {
+          "text": "deliver, whatever the gestation",
+          "bold": true
+        },
+        {
+          "text": ". A delay of 24 to 48 hours for steroids is only for a stable woman before 34 weeks in a tertiary unit. Give platelets before caesarean if below 50,000, and before vaginal birth if below 20,000 or if she is bleeding. Neuraxial block is generally safe at 70,000 or more if the count is stable and clotting is normal. "
+        },
+        {
+          "text": "High-dose dexamethasone does not speed recovery",
+          "bold": true
+        },
+        {
+          "text": " and should not be given for HELLP itself; give steroids only for the fetal lungs. Expect platelets to fall further for 24 to 48 hours after birth, then rise."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pd-liver-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1d52cc0b415114e9dc671c2e75fd22847cca550f04bfe8105a07aec7454b8119",
+        "width": 750,
+        "height": 609
+      },
+      "alt": "Contrast-enhanced abdominal CT, axial and coronal views. Low-density crescents lie under the liver capsule: a dotted arrow marks the one over the right lobe and a solid arrow a second one on the left. The enlarged postpartum uterus is seen on the coronal view.",
+      "caption": "Subcapsular liver haematoma in HELLP: dark, unenhancing blood trapped between capsule and liver on both sides (arrows). Shoulder-tip pain, a falling haemoglobin or collapse in HELLP needs this scan, or an urgent ultrasound.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Subcapsular liver haematoma in HELLP syndrome, CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12674092/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2025;17(11):e96005, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pd-liver",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "An intact subcapsular haematoma in a stable woman is watched in a unit with surgery and interventional radiology: serial imaging, blood ready, no palpation of the liver, no vigorous transport. Rupture means shock and a high mortality. Resuscitate with a massive transfusion protocol, "
+        },
+        {
+          "text": "pack the liver",
+          "bold": true
+        },
+        {
+          "text": " and stop, or embolise the hepatic artery. Do not attempt to resect."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-hellp",
+      "questionId": "q-pd-hellp"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-urgent",
+      "level": 1,
+      "text": "Treating the blood pressure",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pd-emergency",
+      "content": [
+        {
+          "text": "BP of 160/110 or more that lasts 15 minutes is an emergency.",
+          "bold": true
+        },
+        {
+          "text": " The danger is haemorrhagic stroke, and systolic pressure drives it. Give the first dose as soon as possible, and within 30 to 60 minutes at most. Aim for "
+        },
+        {
+          "text": "140 to 150 over 90 to 100",
+          "bold": true
+        },
+        {
+          "text": ", not normal: a fast fall starves the placenta and brain. Recheck every 10 minutes until controlled, then every 15 minutes for an hour. Magnesium prevents fits; it is not an antihypertensive."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-drugs",
+      "caption": "First-line drugs for acute severe hypertension (ACOG schedule)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Maximum",
+        "Avoid or watch"
+      ],
+      "rows": [
+        {
+          "id": "r-lab",
+          "cells": [
+            "Labetalol IV",
+            "20 mg over 2 minutes; then 40 mg, then 80 mg, at 10-minute intervals",
+            "300 mg in total",
+            "Asthma, heart failure, heart block, maternal bradycardia"
+          ]
+        },
+        {
+          "id": "r-nif",
+          "cells": [
+            "Nifedipine, oral immediate release",
+            "10 mg; then 20 mg, then 20 mg, at 20-minute intervals",
+            "50 mg in this first hour",
+            [
+              {
+                "text": "Swallowed, "
+              },
+              {
+                "text": "never sublingual",
+                "bold": true
+              },
+              {
+                "text": "; reflex tachycardia, headache"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyd",
+          "cells": [
+            "Hydralazine IV",
+            "5 or 10 mg over 2 minutes; then 10 mg after 20 minutes",
+            "20 mg, then change drug",
+            "Late hypotension, tachycardia, headache that mimics worsening disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-choice",
+      "content": [
+        {
+          "text": "All three work about equally well. "
+        },
+        {
+          "text": "Oral nifedipine needs no IV line",
+          "bold": true
+        },
+        {
+          "text": ", so it is the quickest in a ward or a health centre. Labetalol suits a woman with tachycardia; nifedipine or hydralazine suits one with asthma. If the maximum of one drug fails, change to another class and call the anaesthetist or intensivist. Second-line choices are infusions of labetalol, nicardipine or, in ICU, others. Nifedipine and magnesium can be given together; watch BP and reflexes. FOGSI (2026) uses the same drugs with longer gaps in its main text: labetalol doubled every 20 to 30 minutes, nifedipine repeated at 30 to 45. Follow one written protocol in your unit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-oral",
+      "caption": "Maintenance: oral drugs in pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Start",
+        "Usual maximum in a day",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-lab",
+          "cells": [
+            "Labetalol",
+            "100 to 200 mg twice daily",
+            "2,400 mg",
+            "First choice for most; not in asthma"
+          ]
+        },
+        {
+          "id": "r-nif",
+          "cells": [
+            "Nifedipine, extended release",
+            "30 mg once daily, or 10 to 20 mg slow release twice daily",
+            "120 mg",
+            "Headache, ankle swelling"
+          ]
+        },
+        {
+          "id": "r-mdopa",
+          "cells": [
+            "Methyldopa",
+            "250 mg two or three times daily",
+            "2,000 to 3,000 mg (FOGSI 2,250)",
+            "Weaker; sedation; avoid after birth because of depression"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Do not use",
+            "ACE inhibitors, ARBs, direct renin inhibitors, mineralocorticoid blockers",
+            "None is safe",
+            "Fetal renal failure, oligohydramnios, growth restriction, death"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-asthma",
+      "questionId": "q-pd-asthma"
+    },
+    {
+      "type": "text",
+      "id": "b-pd-target",
+      "content": [
+        {
+          "text": "When should non-severe BP be treated? ACOG once waited until 160/110. After the "
+        },
+        {
+          "text": "CHAP trial (2022)",
+          "bold": true
+        },
+        {
+          "text": ", ACOG treats "
+        },
+        {
+          "text": "chronic hypertension at 140/90",
+          "bold": true
+        },
+        {
+          "text": ". ISSHP, NICE and FOGSI treat any hypertension in pregnancy at 140/90 or more, whatever its cause, aiming for "
+        },
+        {
+          "text": "135/85 or a diastolic of 85",
+          "bold": true
+        },
+        {
+          "text": " (CHIPS trial). Reduce the drug if diastolic is 80 or lower. Treatment prevents severe hypertension. It does not treat pre-eclampsia and must not delay delivery."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pd-fluid-trap",
+      "title": "Where people go wrong: chasing urine output with fluid",
+      "content": [
+        {
+          "text": "Oliguria is common in pre-eclampsia, above all in the first day after birth, and usually corrects itself. Repeated boluses lead to "
+        },
+        {
+          "text": "pulmonary oedema, which kills; short oliguria rarely does",
+          "bold": true
+        },
+        {
+          "text": ". Keep total fluid to about 80 mL an hour (or 1 mL/kg) unless she is bleeding. Before any challenge look for haemorrhage and check creatinine and oxygen saturation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-timing",
+      "level": 1,
+      "text": "When to deliver",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pd-principle",
+      "content": [
+        {
+          "text": "Birth is the only cure, and it is always good for the mother. Waiting is only ever for the baby. So at each review ask: "
+        },
+        {
+          "text": "is the mother stable, and does the baby gain by staying?",
+          "bold": true
+        },
+        {
+          "text": " If either answer is no, deliver. Stabilise first: control BP and start magnesium, then deliver. Do not take a woman with a BP of 180/120 to theatre."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pd-algo",
+      "title": "Pre-eclampsia confirmed: when to deliver",
+      "nodes": [
+        {
+          "id": "n-now",
+          "text": "Any of: eclampsia, pulmonary oedema, HELLP, uncontrolled severe BP, abruption, DIC, rising creatinine, persistent symptoms, abnormal fetal status or fetal death?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stabilise, magnesium, deliver at any gestation. Give the first steroid dose if preterm but do not wait for the course."
+            },
+            {
+              "label": "No",
+              "to": "n-37"
+            }
+          ]
+        },
+        {
+          "id": "n-37",
+          "text": "37 weeks or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Deliver now: induce labour within 24 to 48 hours."
+            },
+            {
+              "label": "No",
+              "to": "n-sev"
+            }
+          ]
+        },
+        {
+          "id": "n-sev",
+          "text": "Any severe feature?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-34"
+            },
+            {
+              "label": "No",
+              "outcome": "Expectant care to 37 weeks: BP twice weekly or more, bloods weekly, growth every 3 to 4 weeks."
+            }
+          ]
+        },
+        {
+          "id": "n-34",
+          "text": "34 weeks or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stabilise and deliver. Late preterm steroids must not delay it."
+            },
+            {
+              "label": "No",
+              "to": "n-viable"
+            }
+          ]
+        },
+        {
+          "id": "n-viable",
+          "text": "Has the fetus reached viability for your unit?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Expectant care only in a tertiary unit, in hospital: steroids, magnesium at first, daily review. Deliver at 34 weeks or when she or the fetus worsens."
+            },
+            {
+              "label": "No",
+              "outcome": "Explain the high maternal risk and poor fetal outlook; offer termination of pregnancy after stabilisation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-when",
+      "caption": "Timing by disorder",
+      "rowHeaders": true,
+      "columns": [
+        "Disorder",
+        "ACOG",
+        "NICE, ISSHP or FOGSI where different"
+      ],
+      "rows": [
+        {
+          "id": "r-gh",
+          "cells": [
+            "Gestational hypertension, not severe",
+            "37 weeks",
+            "FOGSI 2026: 38 weeks if untreated and uncomplicated, 37 with other risks. ISSHP: may offer from 37"
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Pre-eclampsia, no severe features",
+            "37 weeks",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Pre-eclampsia with severe features",
+            "34 weeks if stable until then",
+            "NICE: continue to 37 with surveillance unless a threshold for early birth is met. ISSHP: discuss birth from 34"
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            "Chronic hypertension, controlled",
+            "38 to 39 weeks and 6 days without drugs; 37 to 39 weeks on drugs",
+            "ISSHP: 38 to 39 weeks and 6 days. FOGSI: 37 to 38 on drugs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-mode",
+      "content": [
+        {
+          "text": "Mode:",
+          "bold": true
+        },
+        {
+          "text": " vaginal birth is preferred. In the HYPITAT trial, induction from 36 weeks lowered poor maternal outcomes without raising caesarean births. Caesarean is for obstetric reasons, though an unripe cervix before 30 to 32 weeks with severe disease makes it more likely. "
+        },
+        {
+          "text": "In labour:",
+          "bold": true
+        },
+        {
+          "text": " hourly BP (every 15 to 30 minutes if severe), continue the drugs, continuous CTG, early epidural if platelets allow, and fluid limits. Shorten the second stage only if BP is uncontrolled. "
+        },
+        {
+          "text": "Third stage:",
+          "bold": true
+        },
+        {
+          "text": " oxytocin 10 IU IM. "
+        },
+        {
+          "text": "Never give ergometrine",
+          "bold": true
+        },
+        {
+          "text": ", alone or in a fixed combination: it can cause a hypertensive stroke. She tolerates blood loss badly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-timing",
+      "questionId": "q-pd-timing"
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-expect",
+      "questionId": "q-pd-expect"
+    },
+    {
+      "type": "list",
+      "id": "b-pd-steroid",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-lung",
+          "text": [
+            {
+              "text": "Lungs:",
+              "bold": true
+            },
+            {
+              "text": " a steroid course if birth is likely within 7 days before 34 weeks: dexamethasone 6 mg IM every 12 hours for 4 doses, or betamethasone 12 mg IM, 2 doses 24 hours apart."
+            }
+          ]
+        },
+        {
+          "id": "i-brain",
+          "text": [
+            {
+              "text": "Brain:",
+              "bold": true
+            },
+            {
+              "text": " magnesium for the mother also gives fetal neuroprotection before 32 to 34 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-place",
+          "text": [
+            {
+              "text": "Place:",
+              "bold": true
+            },
+            {
+              "text": " move her before birth to a unit with newborn intensive care, once BP is controlled and magnesium has been given."
+            }
+          ]
+        },
+        {
+          "id": "i-nicu",
+          "text": [
+            {
+              "text": "Expectant care:",
+              "bold": true
+            },
+            {
+              "text": " in-hospital, daily symptoms and CTG, BP every 4 to 6 hours, bloods at least twice weekly. On average it gains 1 to 2 weeks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pd-india",
+      "content": [
+        {
+          "text": "Pre-eclampsia is a common reason for referral in India, and delay kills more women than the choice of drug. FOGSI (2026) puts the pooled Indian prevalence of hypertensive disorders at about 9%. Four points differ from the ACOG scheme. FOGSI accepts a "
+        },
+        {
+          "text": "dipstick of 1+",
+          "bold": true
+        },
+        {
+          "text": " as proteinuria. It allows an untreated, uncomplicated gestational hypertension to go to "
+        },
+        {
+          "text": "38 weeks",
+          "bold": true
+        },
+        {
+          "text": ". It treats all persistent readings of 140/90 or more, aiming for 135/85. It uses "
+        },
+        {
+          "text": "dexamethasone",
+          "bold": true
+        },
+        {
+          "text": " for the fetal lungs, which is cheap and in every labour room. Every antenatal visit, at a sub-centre or a PMSMA clinic, must include a BP and a urine protein test."
+        }
+      ],
+      "sources": [
+        "FOGSI, Gestosis India and ICOG: GCPR on Hypertensive Disorders in Pregnancy, 3rd edition (2026)",
+        "Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pd-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": "140/90 twice, 4 hours apart, from 20 weeks. Add proteinuria or organ dysfunction and it is pre-eclampsia. Protein is not essential."
+        },
+        {
+          "id": "p-differ",
+          "text": "ISSHP is wider than ACOG: platelets below 150,000, AST above 40, and placental signs all count."
+        },
+        {
+          "id": "p-severe",
+          "text": "Severe features: 160/110, platelets below 100,000, enzymes twice normal, creatinine above 1.1, pulmonary oedema, headache, vision, epigastric pain."
+        },
+        {
+          "id": "p-hellp",
+          "text": "HELLP: LDH 600, enzymes twice normal, platelets below 100,000. Deliver. No steroids for the mother’s sake."
+        },
+        {
+          "id": "p-bp",
+          "text": "160/110 for 15 minutes: treat within 30 to 60 minutes. Labetalol 20-40-80 IV, nifedipine 10-20-20 oral, or hydralazine 5 to 10 IV."
+        },
+        {
+          "id": "p-target",
+          "text": "Aim for 140 to 150 over 90 to 100 in the emergency, 135/85 for maintenance."
+        },
+        {
+          "id": "p-time",
+          "text": "37 weeks without severe features; 34 with; at once if she or the fetus is failing."
+        },
+        {
+          "id": "p-avoid",
+          "text": "No ergometrine, no sublingual nifedipine, no ACE inhibitor, no fluid boluses for oliguria."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pd-define",
+      "stem": "A 24-year-old at 33 weeks has BP 146/94 and 148/92 six hours apart. Urine protein:creatinine 0.12 mg/mg, platelets 88,000/microL, creatinine 0.7 mg/dL, AST 30 IU/L. No symptoms. Platelets were 230,000 at booking. What is the diagnosis by ACOG criteria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gestational hypertension"
+        },
+        {
+          "key": "B",
+          "text": "Gestational thrombocytopenia with gestational hypertension"
+        },
+        {
+          "key": "C",
+          "text": "Pre-eclampsia with severe features"
+        },
+        {
+          "key": "D",
+          "text": "Pre-eclampsia without severe features"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "There is no proteinuria, and that was once essential. Since 2013 organ dysfunction can take its place.",
+          "B": "Gestational thrombocytopenia is common. But it rarely falls below 100,000 and does not come with new hypertension.",
+          "D": "The BP is not severe. But the platelet count both makes the diagnosis and is itself a severe feature."
+        },
+        "whyRight": "New hypertension after 20 weeks with platelets below 100,000 is pre-eclampsia without needing proteinuria. A count below 100,000 is also one of the ACOG severe features, whatever the BP.",
+        "memoryCues": [
+          "No protein? Look at platelets, creatinine, liver, lungs, brain.",
+          "Any severe feature makes it severe, even at 146/94."
+        ],
+        "allOptions": {
+          "A": "Organ dysfunction excludes this label.",
+          "B": "Two diagnoses where one explains it all.",
+          "C": "Correct.",
+          "D": "A platelet count below 100,000 is a severe feature."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pre-eclampsia",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-pd-compare",
+        "b-pd-noprot"
+      ]
+    },
+    {
+      "id": "q-pd-ua",
+      "stem": "Which finding is a severe feature of pre-eclampsia by current ACOG criteria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum creatinine 1.3 mg/dL, 0.6 at booking"
+        },
+        {
+          "key": "B",
+          "text": "Proteinuria of 6 g in 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "Fetal growth below the 3rd centile"
+        },
+        {
+          "key": "D",
+          "text": "Serum uric acid 8 mg/dL"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Heavy proteinuria was on the older list and still looks alarming. It was removed in 2013 because it does not predict outcome well.",
+          "C": "Growth restriction matters and changes surveillance. But ACOG removed it from the severe features. ISSHP uses it to make the diagnosis.",
+          "D": "Uric acid does rise with severity, but it has never been a criterion and is no reason by itself to deliver."
+        },
+        "whyRight": "New renal insufficiency, creatinine above 1.1 mg/dL or doubled, is a severe feature. Remember that normal creatinine in pregnancy is about 0.4 to 0.8 mg/dL, so 1.1 is already abnormal.",
+        "memoryCues": [
+          "Creatinine 1.1, platelets 100,000, enzymes twice normal, BP 160/110.",
+          "Protein, uric acid and fetal size are not on the list."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Removed in 2013.",
+          "C": "Not on the ACOG list.",
+          "D": "Never a criterion."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "severe features"
+      ],
+      "teaches": [
+        "b-pd-features",
+        "b-pd-old"
+      ]
+    },
+    {
+      "id": "q-pd-hellp",
+      "stem": "A 28-year-old at 35 weeks has epigastric pain and vomiting. BP 138/88, platelets 62,000/microL, AST 240 IU/L, LDH 900 IU/L, bilirubin 1.8 mg/dL, glucose 92 mg/dL, INR 1.0. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observe, because her BP is below 140/90"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone 10 mg every 12 hours until platelets exceed 100,000"
+        },
+        {
+          "key": "C",
+          "text": "Plasma exchange"
+        },
+        {
+          "key": "D",
+          "text": "Magnesium sulphate and delivery after stabilisation"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pre-eclampsia without hypertension feels like a contradiction. But a minority of women with HELLP are normotensive.",
+          "B": "Steroids were used for years to raise the count. Randomised trials did not show better maternal outcome.",
+          "C": "Haemolysis with low platelets fits TTP too. But the high AST and the setting favour HELLP, and delivery comes first."
+        },
+        "whyRight": "LDH above 600, AST above twice normal and platelets below 100,000 make HELLP. A normal INR and glucose argue against acute fatty liver. At 35 weeks there is nothing to gain by waiting.",
+        "memoryCues": [
+          "HELLP at any gestation: stabilise, magnesium, deliver.",
+          "Low glucose and long PT: acute fatty liver."
+        ],
+        "allOptions": {
+          "A": "Unsafe: BP can be normal in HELLP.",
+          "B": "No maternal benefit.",
+          "C": "For TTP, if she does not recover after birth.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020)"
+          },
+          {
+            "source": "ISSHP classification, diagnosis and management recommendations (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HELLP"
+      ],
+      "teaches": [
+        "b-pd-hellp",
+        "b-pd-hellp-rx"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Pre-eclampsia, seen in the blood film",
+          "body": "HELLP is severe pre-eclampsia that shows itself in the liver and platelets more than on the cuff."
+        },
+        {
+          "kind": "concept",
+          "title": "Three tests, three cut-offs",
+          "body": "LDH 600 IU/L or more. AST or ALT above twice normal. Platelets below 100,000/microL."
+        },
+        {
+          "kind": "compare",
+          "title": "HELLP or acute fatty liver?",
+          "body": "Both raise AST. Low glucose, a prolonged PT, low fibrinogen and high ammonia point to fatty liver. Delivery treats both."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Upper abdominal pain after 20 weeks: BP, urine, platelets, AST. If HELLP, magnesium and delivery."
+        }
+      ]
+    },
+    {
+      "id": "q-pd-asthma",
+      "stem": "A woman at 36 weeks with asthma on daily inhalers has BP 174/116, still 172/114 after 15 minutes. There is no IV line yet. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Labetalol 20 mg IV once a line is in"
+        },
+        {
+          "key": "B",
+          "text": "Nifedipine 10 mg orally"
+        },
+        {
+          "key": "C",
+          "text": "Nifedipine 10 mg under the tongue"
+        },
+        {
+          "key": "D",
+          "text": "Methyldopa 500 mg orally and recheck in 4 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Labetalol is a first-line drug and very familiar. But it blocks beta-2 receptors, so asthma rules it out, and the line costs time.",
+          "C": "It looks faster by the sublingual route. Absorption is erratic and the BP can crash.",
+          "D": "Methyldopa is safe in pregnancy, but it takes hours to act. It is for maintenance."
+        },
+        "whyRight": "Oral immediate-release nifedipine acts within about 20 minutes, needs no line and is safe in asthma. Repeat with 20 mg at 20 minutes and again at 40 if BP is still 160/110 or more.",
+        "memoryCues": [
+          "Asthma: no labetalol.",
+          "Nifedipine 10, 20, 20 at 20-minute gaps, swallowed."
+        ],
+        "allOptions": {
+          "A": "Contraindicated in asthma.",
+          "B": "Correct.",
+          "C": "Unsafe route.",
+          "D": "Too slow for an emergency."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 767: emergent therapy for acute-onset severe hypertension (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "severe hypertension",
+        "nifedipine",
+        "labetalol"
+      ],
+      "teaches": [
+        "b-pd-drugs",
+        "b-pd-choice"
+      ]
+    },
+    {
+      "id": "q-pd-timing",
+      "stem": "A primigravida at 37 weeks and 1 day has BP 146/96 on two readings and protein:creatinine 0.6 mg/mg. She has no symptoms, platelets 190,000 and normal creatinine and AST. Cervix is closed. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Antihypertensive and review at 39 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Caesarean section today"
+        },
+        {
+          "key": "C",
+          "text": "Induction of labour with cervical ripening"
+        },
+        {
+          "key": "D",
+          "text": "Weekly CTG and wait for spontaneous labour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her BP is easy to control and all tests are normal. But drugs do not stop the disease, and the baby gains nothing after 37 weeks.",
+          "B": "A closed cervix makes surgery tempting. But pre-eclampsia is not an indication for caesarean, and ripening works.",
+          "D": "A normal CTG reassures about today only. Maternal risk rises with each week."
+        },
+        "whyRight": "Pre-eclampsia at 37 weeks or more is delivered. The HYPITAT trial showed fewer poor maternal outcomes with induction from 36 weeks than with waiting, and no rise in caesarean births.",
+        "memoryCues": [
+          "37 weeks and pre-eclampsia: time to deliver.",
+          "Induce; the cervix can be ripened."
+        ],
+        "allOptions": {
+          "A": "Exposes her to risk for no fetal gain.",
+          "B": "Not indicated for pre-eclampsia alone.",
+          "C": "Correct.",
+          "D": "The mother is the one at risk."
+        },
+        "references": [
+          {
+            "source": "HYPITAT trial (Koopmans et al), Lancet 2009"
+          },
+          {
+            "source": "ACOG Practice Bulletin 222 (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "timing of delivery"
+      ],
+      "teaches": [
+        "b-pd-principle",
+        "b-pd-when"
+      ]
+    },
+    {
+      "id": "q-pd-expect",
+      "stem": "At 30 weeks a woman with pre-eclampsia had BP 170/112. On labetalol she is now 142/90. She has no symptoms, platelets are 168,000, creatinine and AST are normal, and the CTG is normal. Where and how should she be managed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In a tertiary hospital, with steroids, magnesium at first and daily review, aiming for 34 weeks"
+        },
+        {
+          "key": "B",
+          "text": "At home with twice-weekly BP checks until 37 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Immediate caesarean, because she has a severe feature"
+        },
+        {
+          "key": "D",
+          "text": "Immediate induction after one dose of dexamethasone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Her BP now looks controlled. But one severe-range spell makes this severe disease, and it can turn within hours.",
+          "C": "A severe feature does sound final. Before 34 weeks, a stable mother with normal tests can gain time for the baby.",
+          "D": "Delivery is the cure, but none of the reasons for birth at any gestation is present."
+        },
+        "whyRight": "She has a severe feature by BP but is stable, controlled and has a well fetus before 34 weeks. Expectant care in hospital lowers neonatal illness. She is delivered at 34 weeks, or at once if she or the fetus worsens.",
+        "memoryCues": [
+          "Severe and stable before 34: hospital, tertiary, daily review.",
+          "Severe and unstable: stabilise and deliver."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unsafe outside hospital.",
+          "C": "No indication for immediate birth or for caesarean.",
+          "D": "She is stable; there is time for a full course."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 222 (2020)"
+          },
+          {
+            "source": "ISSHP classification, diagnosis and management recommendations (2021)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "expectant management"
+      ],
+      "teaches": [
+        "b-pd-algo",
+        "b-pd-principle"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pd-define",
+      "front": "Pre-eclampsia without proteinuria: what makes the diagnosis (ACOG)?",
+      "back": "New hypertension with platelets below 100,000, creatinine above 1.1 mg/dL, enzymes above twice normal, pulmonary oedema, or cerebral or visual symptoms.",
+      "sourceBlockId": "b-pd-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-plt",
+      "front": "Platelet cut-off for pre-eclampsia: ACOG and ISSHP?",
+      "back": "ACOG below 100,000; ISSHP below 150,000/microL.",
+      "sourceBlockId": "b-pd-compare",
+      "sourcePart": "r-plt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-gh",
+      "front": "How often does gestational hypertension become pre-eclampsia?",
+      "back": "Up to half, most often when it starts before 32 weeks.",
+      "sourceBlockId": "b-pd-gh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-severe",
+      "front": "Creatinine and liver cut-offs for severe features?",
+      "back": "Creatinine above 1.1 mg/dL or doubled. Transaminases above twice the upper limit.",
+      "sourceBlockId": "b-pd-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-removed",
+      "front": "Which two old severe features did ACOG drop?",
+      "back": "Proteinuria above 5 g a day and fetal growth restriction.",
+      "sourceBlockId": "b-pd-old",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-hellp",
+      "front": "HELLP: laboratory criteria?",
+      "back": "LDH 600 IU/L or more, AST or ALT above twice normal, platelets below 100,000/microL.",
+      "sourceBlockId": "b-pd-hellp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-aflp",
+      "front": "What separates acute fatty liver from HELLP?",
+      "back": "Low glucose, prolonged PT, low fibrinogen and encephalopathy.",
+      "sourceBlockId": "b-pd-ddx",
+      "sourcePart": "r-key",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-lab",
+      "front": "IV labetalol in severe hypertension?",
+      "back": "20, then 40, then 80 mg at 10-minute intervals; total at most 300 mg. Not in asthma.",
+      "sourceBlockId": "b-pd-drugs",
+      "sourcePart": "r-lab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-nif",
+      "front": "Oral nifedipine in severe hypertension?",
+      "back": "10, then 20, then 20 mg at 20-minute intervals, swallowed.",
+      "sourceBlockId": "b-pd-drugs",
+      "sourcePart": "r-nif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-hyd",
+      "front": "IV hydralazine in severe hypertension?",
+      "back": "5 or 10 mg, then 10 mg after 20 minutes; at most 20 mg.",
+      "sourceBlockId": "b-pd-drugs",
+      "sourcePart": "r-hyd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-aim",
+      "front": "Target BP after acute treatment?",
+      "back": "140 to 150 systolic, 90 to 100 diastolic. Not normal.",
+      "sourceBlockId": "b-pd-emergency",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-fluid",
+      "front": "Maintenance fluid in severe pre-eclampsia?",
+      "back": "About 80 mL an hour in total. Do not chase oliguria.",
+      "sourceBlockId": "b-pd-fluid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-37",
+      "front": "When to deliver pre-eclampsia, without and with severe features (ACOG)?",
+      "back": "37 weeks without; 34 weeks with, if stable until then.",
+      "sourceBlockId": "b-pd-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-ergo",
+      "front": "Which oxytocic is forbidden in pre-eclampsia?",
+      "back": "Ergometrine. Use oxytocin.",
+      "sourceBlockId": "b-pd-mode",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-hypitat",
+      "front": "What did HYPITAT show?",
+      "back": "Induction from 36 weeks lowered poor maternal outcomes without raising caesarean births.",
+      "sourceBlockId": "b-pd-mode",
+      "kind": "manual"
+    }
+  ]
+}
