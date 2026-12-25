@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { route } from './route';
 import { UpdateDocument } from './update-doc';
+import { UpdatePlace } from './update-places';
 import { UpdateArticle } from './updates';
 
 /**
@@ -75,16 +76,24 @@ export const AdminUpdateDetail = AdminUpdateSummary.extend({
       secondReading: SecondReading,
       /** Words of the update the page itself does not show: what a screen reader says, and lines on notes not live yet. */
       unseen: z.array(z.object({ where: z.string(), words: z.string() })),
+      /** For a claim to look at, by its id: the places whose words speak of it, for the doctor to change (ADR-0043). */
+      places: z.record(z.string(), z.array(UpdatePlace)).default({}),
     })
     .nullable(),
 });
 export type AdminUpdateDetail = z.infer<typeof AdminUpdateDetail>;
 
 export const AdminUpdateParams = z.object({ id: z.uuid() }).strict();
+export const CORRECTION_MAX = 240;
 export const PublishUpdateBody = z
-  .object({ hash: z.string().regex(/^[0-9a-f]{64}$/), /** The `look` claims the signing doctor read in the original themselves. */ seen: z.array(ContentId).max(500) })
+  .object({ hash: z.string().regex(/^[0-9a-f]{64}$/), /** The `look` claims the signing doctor read in the original themselves. */ seen: z.array(ContentId).max(500), /** Over a live version, always given: what that one said wrong, in one line doctors will see, or null when only wording or pictures changed. */ correction: z.string().trim().min(10).max(CORRECTION_MAX).nullable().optional() })
   .strict();
 export type PublishUpdateBody = z.infer<typeof PublishUpdateBody>;
+/** The reviewing doctor's own words in the draft that was on screen (`hash`), each at its place. */
+export const RewordUpdateBody = z
+  .object({ hash: z.string().regex(/^[0-9a-f]{64}$/), changes: z.array(z.object({ at: z.string().min(1).max(120), words: z.string().trim().min(1).max(700) }).strict()).min(1).max(20) })
+  .strict();
+export type RewordUpdateBody = z.infer<typeof RewordUpdateBody>;
 const Reason = z.string().trim().min(5).max(500);
 /** Only the draft that was on screen is thrown away. */
 export const DiscardUpdateBody = z.object({ hash: z.string().regex(/^[0-9a-f]{64}$/) }).strict();
@@ -114,6 +123,8 @@ export const updateAdminRoutes = {
   draft: route({ method: 'POST', path: admin, body: UpdateDocument, response: AdminUpdateDetail, admin: true, bodyLimit: UPDATE_BODY_LIMIT }),
   discard: route({ method: 'POST', path: `${at}/discard`, params: AdminUpdateParams, body: DiscardUpdateBody, response: z.object({ id: z.uuid() }), admin: true }),
   publish: route({ method: 'POST', path: `${at}/publish`, params: AdminUpdateParams, body: PublishUpdateBody, response: AdminUpdateDetail, admin: true }),
+  /** Changes a few words of the draft and checks the whole of it again. */
+  reword: route({ method: 'POST', path: `${at}/words`, params: AdminUpdateParams, body: RewordUpdateBody, response: AdminUpdateDetail, admin: true }),
   sendBack: route({ method: 'POST', path: `${at}/send-back`, params: AdminUpdateParams, body: SendBackUpdateBody, response: AdminUpdateDetail, admin: true }),
   withdraw: route({ method: 'POST', path: `${at}/withdraw`, params: AdminUpdateParams, body: WithdrawUpdateBody, response: AdminUpdateDetail, admin: true }),
   questions: route({ method: 'GET', path: '/v1/admin/update-questions', response: AdminUpdateQuestions, admin: true }),

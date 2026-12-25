@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "surgdx-biopsy-pathology-molecular",
+    "title": "Biopsy, pathology and molecular tests for the surgeon",
+    "book": "bailey-love-28e",
+    "chapter": 11,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "FNAC",
+      "Core needle biopsy",
+      "Frozen section",
+      "Immunohistochemistry",
+      "Formalin fixation",
+      "Microsatellite instability",
+      "IHC markers",
+      "Histopathology report",
+      "Excision biopsy",
+      "Specimen handling"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASCO/CAP: breast biomarker testing (pre-analytical handling)",
+      "ESMO: lymphoma, colon and GIST guidelines",
+      "NCCN: genetic and familial high-risk assessment, colorectal",
+      "WHO Classification of Tumours",
+      "INDEX-TB guidelines; NTEP (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sdx-formalin",
+    "q-sdx-frozen"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sdx-sample",
+      "level": 1,
+      "text": "Getting the right tissue",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sdx-need",
+      "content": "A biopsy is a question put to a pathologist. Before you take one, ask three things. What do I need to know: cancer or not, the type, or the receptors and genes? Will the answer change what I do? Could the needle do harm, by bleeding, by spilling tumour, or by leaving a track in the wrong place? Then choose the smallest sample that can answer the question. Too small a sample costs the patient a second procedure and weeks of delay."
+    },
+    {
+      "type": "table",
+      "id": "b-sdx-methods",
+      "caption": "What each method can and cannot tell you",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What it gives",
+        "Good for",
+        "Cannot do"
+      ],
+      "rows": [
+        {
+          "id": "r-fnac",
+          "cells": [
+            "Fine-needle aspiration (FNAC), 22 to 25 gauge",
+            "Loose cells",
+            "Thyroid nodule, salivary lump, node in a patient with known cancer",
+            "Show invasion; type a lymphoma"
+          ]
+        },
+        {
+          "id": "r-core",
+          "cells": [
+            "Core needle, about 14 to 18 gauge",
+            "A strip of tissue with its architecture",
+            "Breast, liver, soft tissue, most deep masses",
+            "Rule out cancer if it missed the target"
+          ]
+        },
+        {
+          "id": "r-punch",
+          "cells": [
+            "Punch or incisional",
+            "Full-thickness piece from the edge",
+            "Skin ulcer, large mouth or skin lesion",
+            "Give the depth of a pigmented lesion reliably"
+          ]
+        },
+        {
+          "id": "r-exc",
+          "cells": [
+            "Excisional",
+            "The whole lesion",
+            "Suspected melanoma (2 mm margin), whole node for lymphoma",
+            "Suit a deep or large soft tissue mass"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endoscopic forceps",
+            "Mucosa",
+            "Ulcers and growths of the gut",
+            "Reach a tumour under intact mucosa"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sdx-fna",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-prep",
+          "text": "Explain, clean the skin and fix the lump between two fingers. Use ultrasound if you cannot feel it well. A superficial needle rarely needs blood thinners stopped; a deep core biopsy needs a platelet count, an INR and a plan for them."
+        },
+        {
+          "id": "i-pass",
+          "text": "Pass a 23 to 25 gauge needle to and fro in short strokes, changing direction. Suction is optional. Release it before you withdraw, or the cells vanish into the syringe."
+        },
+        {
+          "id": "i-smear",
+          "text": "Spread the drop at once. Air-dry some slides for Giemsa. Drop others wet into 95% alcohol for Papanicolaou stain. A wet slide left to dry is wasted."
+        },
+        {
+          "id": "i-rinse",
+          "text": "Rinse the needle for a cell block, which allows special stains. If tuberculosis is possible, keep part of the sample free of fixative."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sdx-algo",
+      "title": "A lump needs tissue: which test?",
+      "nodes": [
+        {
+          "id": "n-never",
+          "text": "Is this a lump you should not needle through the skin yet? (testis; adrenal before metanephrines; possible aneurysm; suspicious pigmented lesion)",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Testis: orchidectomy through the groin. Adrenal: exclude phaeochromocytoma. Pulsatile: scan. Pigmented: excise with a 2 mm margin."
+            },
+            {
+              "label": "No",
+              "to": "n-node"
+            }
+          ]
+        },
+        {
+          "id": "n-node",
+          "text": "Is it a lymph node?",
+          "branches": [
+            {
+              "label": "Yes, and lymphoma is likely",
+              "outcome": "Excise a whole node and send it fresh. Image-guided core if no node is easy to reach."
+            },
+            {
+              "label": "Yes, and carcinoma or tuberculosis is likely",
+              "outcome": "FNAC or core first, with part kept for tuberculosis tests."
+            },
+            {
+              "label": "No",
+              "to": "n-soft"
+            }
+          ]
+        },
+        {
+          "id": "n-soft",
+          "text": "Is it a soft tissue mass that is deep, growing or over 5 cm?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "MRI first. Then core biopsy planned with the sarcoma team, along a track they can remove."
+            },
+            {
+              "label": "No",
+              "to": "n-thy"
+            }
+          ]
+        },
+        {
+          "id": "n-thy",
+          "text": "Is it in the thyroid or a salivary gland?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ultrasound, then FNAC if it meets the criteria."
+            },
+            {
+              "label": "No",
+              "outcome": "Core biopsy under image guidance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sdx-negative",
+      "title": "Where people go wrong: a benign needle ends the search",
+      "content": "The needle samples a few cubic millimetres. \"Benign\" or \"no malignant cells\" may mean the lump is benign, or that you missed it. Set the result beside the examination and the scan. All three must agree. If the lump is hard and the scan is suspicious, repeat with a core, or excise. \"Inadequate\" is not a negative result: it is no result."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sdx-lymphoma",
+      "questionId": "q-sdx-lymphoma"
+    },
+    {
+      "type": "india",
+      "id": "b-sdx-india",
+      "content": "An enlarged neck node in India may be tuberculosis, lymphoma or cancer, and one sample must serve all three. Split it. Put one part in formalin for histology. Send the other in a sterile container, without formalin, for a rapid molecular test such as Xpert MTB/RIF Ultra or Truenat, and for culture. The rapid test also looks for rifampicin resistance. Granulomas on histology support tuberculosis but do not prove it and say nothing about resistance. Notify every case on Ni-kshay.",
+      "sources": [
+        "INDEX-TB guidelines (extrapulmonary tuberculosis)",
+        "National TB Elimination Programme (NTEP)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sdx-specimen",
+      "level": 1,
+      "text": "From theatre to the laboratory",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sdx-fix",
+      "content": "Tissue starts to digest itself when its blood supply is cut. Fixing stops this. The standard is 10% neutral buffered formalin, at least 10 times the volume of the tissue, in a wide container. It soaks in slowly, only about 1 mm an hour, so a large specimen must reach the laboratory quickly to be sliced. For breast cancer, ASCO and CAP ask for formalin within 1 hour of removal and fixation for 6 to 72 hours. Write both times on the form. Delay or too little formalin can turn a true receptor-positive cancer into a false negative."
+    },
+    {
+      "type": "table",
+      "id": "b-sdx-fluids",
+      "caption": "What to send it in",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Send in",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-routine",
+          "cells": [
+            "Routine histology and special stains",
+            "10% neutral buffered formalin",
+            "Preserves structure and most proteins"
+          ]
+        },
+        {
+          "id": "r-lymph",
+          "cells": [
+            "Suspected lymphoma",
+            "Fresh, on gauze damp with saline, straight to the laboratory",
+            "Flow cytometry needs living cells"
+          ]
+        },
+        {
+          "id": "r-culture",
+          "cells": [
+            "Culture or rapid tuberculosis test",
+            "Sterile container, a little saline",
+            "Formalin kills the organisms and spoils the test"
+          ]
+        },
+        {
+          "id": "r-frozen",
+          "cells": [
+            "Frozen section",
+            "Fresh and not wet, by hand",
+            "Water forms ice crystals that ruin the picture"
+          ]
+        },
+        {
+          "id": "r-pap",
+          "cells": [
+            "Smears for Papanicolaou stain",
+            "95% alcohol, at once",
+            "Drying distorts the nuclei"
+          ]
+        },
+        {
+          "id": "r-if",
+          "cells": [
+            "Immunofluorescence (blistering skin, kidney)",
+            "Michel medium, or fresh",
+            "Formalin destroys the signal"
+          ]
+        },
+        {
+          "id": "r-em",
+          "cells": [
+            "Electron microscopy",
+            "Glutaraldehyde",
+            "Keeps fine structure"
+          ]
+        },
+        {
+          "id": "r-testis",
+          "cells": [
+            "Testis biopsy for infertility",
+            "Bouin solution",
+            "The traditional choice, because formalin can shrink and distort the tubules. Many laboratories now use formalin: ask first"
+          ]
+        },
+        {
+          "id": "r-gout",
+          "cells": [
+            "Suspected gout crystals",
+            "Pure alcohol",
+            "Water-based fixatives dissolve urate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sdx-label",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pot",
+          "text": "Label the container, not the lid, before the patient leaves theatre: two identifiers, site, side, date. One specimen, one pot."
+        },
+        {
+          "id": "i-form",
+          "text": "Write the story on the form: symptoms, scan findings, earlier biopsies, and any chemotherapy, radiotherapy or steroids. These change how cells look."
+        },
+        {
+          "id": "i-orient",
+          "text": "Orient a cancer excision with sutures or clips and state the code on the form, for example short for superior, long for lateral."
+        },
+        {
+          "id": "i-cut",
+          "text": "Do not cut into a tumour or its margin to have a look. Ask the laboratory first."
+        },
+        {
+          "id": "i-read",
+          "text": "Read the specimen name aloud at sign-out, enter it in the register, and get a signature on delivery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sdx-formalin",
+      "questionId": "q-sdx-formalin"
+    },
+    {
+      "type": "text",
+      "id": "b-sdx-frozen",
+      "content": "Frozen section means the pathologist freezes a small piece, slices it and reads it while you wait, usually in about 20 minutes. Ask only if the answer will change what you do next. Good questions: is this margin clear; is this liver or peritoneal nodule cancer; is there enough viable tumour in this biopsy; are there ganglion cells here (Hirschsprung disease); is this parathyroid tissue? It is poor at typing lymphoma, at separating follicular adenoma from carcinoma, and with fat, bone and pigmented lesions. The pathologist may wait for the paraffin slides, which always have the last word."
+    },
+    {
+      "type": "trap",
+      "id": "b-sdx-frozen-trap",
+      "title": "Where people go wrong: frozen section to save a biopsy",
+      "content": "Do not plan a mastectomy or a limb amputation on a frozen section alone. Get the diagnosis first, with time for stains and for the patient to decide. Do not freeze the only small piece you have: ice damages it, and nothing may be left for the final report. Warn the laboratory the day before, and say so if tuberculosis is possible, because the machine becomes contaminated."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sdx-frozen",
+      "questionId": "q-sdx-frozen"
+    },
+    {
+      "type": "heading",
+      "id": "h-sdx-stain",
+      "level": 1,
+      "text": "What stains and genes tell you",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sdx-ihc",
+      "content": "Every report starts from the plain haematoxylin and eosin slide. Special stains add detail: Ziehl-Neelsen for acid-fast bacilli, PAS for fungi and mucin, Congo red for amyloid. Immunohistochemistry uses an antibody that turns brown where its target protein is present. It answers four questions: what kind of cell is this, where did it start, how fast is it growing, and will a drug work? No single stain is specific, so pathologists read a panel, always against a control. The pattern matters as well as the colour: some proteins count only when they stain the nucleus, others only the membrane."
+    },
+    {
+      "type": "table",
+      "id": "b-sdx-panel",
+      "caption": "Stains a surgeon meets in reports",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Stains that point to it"
+      ],
+      "rows": [
+        {
+          "id": "r-class",
+          "cells": [
+            "Carcinoma, lymphoma or melanoma?",
+            "Cytokeratin; CD45; SOX10 and S100 with HMB-45 or Melan-A"
+          ]
+        },
+        {
+          "id": "r-ck",
+          "cells": [
+            "Adenocarcinoma, unknown primary",
+            "CK20 and CDX2 without CK7: colon. CK7 with TTF-1: lung. CK7 with GATA3: breast (or bladder). PAX8: ovary, kidney, thyroid"
+          ]
+        },
+        {
+          "id": "r-sq",
+          "cells": [
+            "Squamous cancer",
+            "p40, p63"
+          ]
+        },
+        {
+          "id": "r-prost",
+          "cells": [
+            "Prostate cancer",
+            "NKX3.1 and PSA; basal cells are lost"
+          ]
+        },
+        {
+          "id": "r-gist",
+          "cells": [
+            "Gastrointestinal stromal tumour",
+            "KIT (CD117) and DOG1"
+          ]
+        },
+        {
+          "id": "r-net",
+          "cells": [
+            "Neuroendocrine tumour",
+            "Synaptophysin and chromogranin. Ki-67, with the mitotic count, sets the grade if well differentiated: G1 under 3%, G2 3 to 20%, G3 over 20%"
+          ]
+        },
+        {
+          "id": "r-inv",
+          "cells": [
+            "Breast: in situ or invasive?",
+            "Loss of the myoepithelial layer (p63) supports invasion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sdx-mmr-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "81fa057934eb2400bd97442d50c3047ddc38a9bdb919d12f232cff678a268179",
+        "width": 1064,
+        "height": 480
+      },
+      "alt": "Six microscope panels of one cancer. Panels a and b are pink and purple routine stains. Panels c and d show many brown tumour nuclei. Panels e and f show blue, unstained tumour nuclei with only a few scattered brown cells between them.",
+      "caption": "Mismatch repair stains in a cancer of the renal pelvis from a patient with Lynch syndrome. MLH1 (c) and PMS2 (d) are kept. MSH2 (e) and MSH6 (f) are lost: tumour nuclei are blue. The few brown normal cells prove that the stain worked.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mismatch repair immunohistochemistry showing loss of MSH2 and MSH6 in Lynch syndrome (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13727505/",
+        "licence": "cc-by-4.0",
+        "credit": "Slide: IJU Case Rep 2026;9(6):e70293, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-sdx-genes",
+      "caption": "Molecular tests that change the operation or its timing",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Cancer",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-mmr",
+          "cells": [
+            "Mismatch repair (MMR) or microsatellite instability",
+            "Colorectal, endometrial, stomach",
+            "Deficient: consider immunotherapy before surgery, and test for Lynch syndrome. Stage II colon cancer gains little from fluoropyrimidine alone"
+          ]
+        },
+        {
+          "id": "r-her2",
+          "cells": [
+            "ER, PR, HER2",
+            "Breast",
+            "ER positive from 1% of nuclei. HER2 3+ is positive; 2+ needs in situ hybridisation. HER2-positive or triple-negative stage II to III: drugs before surgery"
+          ]
+        },
+        {
+          "id": "r-kit",
+          "cells": [
+            "KIT and PDGFRA",
+            "Gastrointestinal stromal tumour",
+            "KIT exon 11 shrinks with imatinib, so a smaller operation may be possible. PDGFRA D842V does not respond"
+          ]
+        },
+        {
+          "id": "r-ret",
+          "cells": [
+            "RET (blood)",
+            "Medullary thyroid cancer",
+            "Every patient needs it. A carrier needs a check for phaeochromocytoma first, and the family needs testing"
+          ]
+        },
+        {
+          "id": "r-braf",
+          "cells": [
+            "BRAF V600E",
+            "Anaplastic thyroid cancer, melanoma",
+            "Targeted drugs may make an unresectable anaplastic cancer resectable: test at once"
+          ]
+        },
+        {
+          "id": "r-brca",
+          "cells": [
+            "BRCA1 and BRCA2 (blood)",
+            "Breast, ovary, pancreas, prostate",
+            "Choice of breast operation, removal of tubes and ovaries, PARP inhibitors"
+          ]
+        },
+        {
+          "id": "r-ras",
+          "cells": [
+            "KRAS, NRAS, BRAF",
+            "Metastatic colorectal",
+            "RAS mutation: no cetuximab or panitumumab"
+          ]
+        },
+        {
+          "id": "r-egfr",
+          "cells": [
+            "EGFR and ALK",
+            "Lung adenocarcinoma",
+            "Test before giving immunotherapy ahead of surgery; targeted drugs after resection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sdx-germline",
+      "content": "Tumour tests and blood tests answer different questions. A change found only in the tumour affects this patient's drugs. A change in the blood (germline) was inherited and affects the whole family, so counsel before testing. Laboratories look for one known change with PCR, for extra copies or a rearranged gene with in situ hybridisation (FISH), and for many genes at once with next-generation sequencing. All need enough tumour cells in the block, so do not send a scrap. In colorectal cancer that has lost MLH1 and PMS2, look for BRAF V600E or MLH1 promoter methylation: either one makes an ordinary, non-inherited cancer likely. Loss of MSH2 or MSH6 goes straight to genetic counselling and a blood test."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sdx-mmr",
+      "questionId": "q-sdx-mmr"
+    },
+    {
+      "type": "heading",
+      "id": "h-sdx-report",
+      "level": 1,
+      "text": "Reading the report",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-sdx-read",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-id",
+          "text": "Right patient, right site, right side, right operation?"
+        },
+        {
+          "id": "i-type",
+          "text": "Tumour type and grade, size or depth."
+        },
+        {
+          "id": "i-margin",
+          "text": "Margins: which one is closest, and how close in mm? The deep and circumferential margins fail most often."
+        },
+        {
+          "id": "i-node",
+          "text": "Nodes: positive over total examined, and spread outside the capsule. At least 12 are expected in a colon specimen and 16 in a gastrectomy."
+        },
+        {
+          "id": "i-vessel",
+          "text": "Lymphatic, vein and nerve invasion."
+        },
+        {
+          "id": "i-stage",
+          "text": "Pathological stage (pT pN). A y in front, as in ypT0 N0, means drugs or radiotherapy came first."
+        },
+        {
+          "id": "i-marker",
+          "text": "Receptors and molecular results, or a line saying they are awaited. Chase them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sdx-words",
+      "caption": "What the words mean and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "The report says",
+        "It means",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-inad",
+          "cells": [
+            "Inadequate, non-diagnostic (thyroid: Bethesda I)",
+            "No answer",
+            "Repeat with image guidance, or a core"
+          ]
+        },
+        {
+          "id": "r-atyp",
+          "cells": [
+            "Atypical cells (thyroid: Bethesda III)",
+            "Abnormal, could be reactive",
+            "Review the scan and repeat; no major operation on this alone"
+          ]
+        },
+        {
+          "id": "r-susp",
+          "cells": [
+            "Suspicious for malignancy",
+            "Probably cancer, not proven (thyroid: Bethesda V)",
+            "Discuss in the multidisciplinary meeting; usually get more tissue"
+          ]
+        },
+        {
+          "id": "r-situ",
+          "cells": [
+            "High-grade dysplasia or in situ carcinoma from a large mass",
+            "No invasion in this small piece",
+            "Do not assume there is none deeper; repeat or excise"
+          ]
+        },
+        {
+          "id": "r-necr",
+          "cells": [
+            "Necrosis only",
+            "The dead centre was sampled",
+            "Repeat from the living edge"
+          ]
+        },
+        {
+          "id": "r-gran",
+          "cells": [
+            "Granulomatous inflammation",
+            "Tuberculosis, fungus, sarcoidosis, Crohn disease and others",
+            "Molecular test and culture on fresh tissue"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sdx-mismatch",
+      "title": "Where people go wrong: the printed word beats the patient",
+      "content": "If the report does not fit the patient, phone the pathologist before you act. The needle may have missed, the pots may have been swapped, or the form may have left out key facts. Ask for the slides to be reviewed before any major operation based on a report from elsewhere. The opposite error also harms: a report that shows cancer and that nobody reads. Keep a list of every specimen you send and tick off each result."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sdx-words",
+      "questionId": "q-sdx-words"
+    },
+    {
+      "type": "summary",
+      "id": "b-sdx-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "FNAC gives cells; a core gives architecture; suspected lymphoma needs a whole node, sent fresh."
+        },
+        {
+          "id": "p2",
+          "text": "Examination, scan and biopsy must agree. Inadequate is not negative."
+        },
+        {
+          "id": "p3",
+          "text": "10% neutral buffered formalin, 10 times the volume, within 1 hour. Never formalin for culture, rapid tuberculosis tests or flow cytometry."
+        },
+        {
+          "id": "p4",
+          "text": "Frozen section only when the answer changes the next step."
+        },
+        {
+          "id": "p5",
+          "text": "Read stains as a panel. Ki-67 grades neuroendocrine tumours: under 3, 3 to 20, over 20%."
+        },
+        {
+          "id": "p6",
+          "text": "Test every colorectal cancer for mismatch repair. MLH1 loss: check BRAF or methylation. MSH2 or MSH6 loss: genetic counselling."
+        },
+        {
+          "id": "p7",
+          "text": "If the report does not fit the patient, call the pathologist."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sdx-lymphoma",
+      "stem": "A 24-year-old man has a rubbery 3 cm node in the left neck, night sweats and weight loss. A rapid tuberculosis test on an aspirate is negative. FNAC says \"atypical lymphoid cells, lymphoma not excluded\". What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the FNAC"
+        },
+        {
+          "key": "B",
+          "text": "Excise a whole node and send it fresh to the laboratory"
+        },
+        {
+          "key": "C",
+          "text": "Start prednisolone and review in 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Excise the node and put it all in formalin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A second needle is quick and needs no theatre.",
+          "C": "Steroids shrink many large nodes.",
+          "D": "Formalin is the fluid in every theatre."
+        },
+        "whyRight": "Typing a lymphoma needs the architecture of the node, special stains and flow cytometry. A whole node sent fresh allows all three. The laboratory then fixes the part it needs.",
+        "memoryCues": [
+          "Lymphoma: whole and fresh.",
+          "Cells tell you something is wrong; architecture tells you what."
+        ],
+        "allOptions": {
+          "A": "It will give loose cells again, which cannot type a lymphoma.",
+          "B": "Correct.",
+          "C": "Steroids can melt a lymphoma and hide the diagnosis.",
+          "D": "Histology would work, but flow cytometry would be lost."
+        },
+        "references": [
+          {
+            "source": "ESMO: lymphoma guidelines"
+          },
+          {
+            "source": "Bailey & Love 28e, Tissue and molecular diagnosis (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lymphoma",
+        "biopsy"
+      ],
+      "teaches": [
+        "b-sdx-methods",
+        "b-sdx-algo"
+      ]
+    },
+    {
+      "id": "q-sdx-formalin",
+      "stem": "You remove a neck node that could be tuberculosis. The nurse offers one pot of formalin. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Put the whole node in formalin; stains will show the bacilli"
+        },
+        {
+          "key": "B",
+          "text": "Put the whole node in saline for the night"
+        },
+        {
+          "key": "C",
+          "text": "Send it all in 95% alcohol"
+        },
+        {
+          "key": "D",
+          "text": "Divide it: part in formalin, part in a sterile container without formalin"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Histology can show granulomas and sometimes bacilli.",
+          "B": "It avoids formalin.",
+          "C": "Alcohol is a fixative used for cytology."
+        },
+        "whyRight": "One sample has two jobs. Formalin keeps the structure for histology. The fresh part goes for the rapid molecular test, which also checks rifampicin resistance, and for culture.",
+        "memoryCues": [
+          "Two questions, two pots.",
+          "Formalin kills: good for histology, fatal for culture."
+        ],
+        "allOptions": {
+          "A": "Formalin kills the organisms, so culture is impossible, and few bacilli are ever seen.",
+          "B": "Tissue for histology breaks down overnight without fixation.",
+          "C": "Alcohol also kills the organisms and is not the fixative for a solid node.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "INDEX-TB guidelines: extrapulmonary tuberculosis"
+          },
+          {
+            "source": "National TB Elimination Programme (NTEP)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fixative",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-sdx-fluids",
+        "b-sdx-india"
+      ]
+    },
+    {
+      "id": "q-sdx-frozen",
+      "stem": "Which of these is the best reason to ask for a frozen section?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 1 cm liver nodule found at the start of a planned gastrectomy for cancer"
+        },
+        {
+          "key": "B",
+          "text": "A 3 cm thyroid nodule reported as follicular neoplasm"
+        },
+        {
+          "key": "C",
+          "text": "A pigmented lesion that may be melanoma"
+        },
+        {
+          "key": "D",
+          "text": "A breast lump, to decide on mastectomy the same day"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "You would like to finish the thyroid operation in one sitting.",
+          "C": "The margin depends on the answer.",
+          "D": "One anaesthetic instead of two sounds kind."
+        },
+        "whyRight": "If the nodule is a metastasis, the plan changes at once: the gastrectomy may be abandoned and drugs started. That is the test for frozen section: will the next step change?",
+        "memoryCues": [
+          "Ask only if the next move depends on it.",
+          "Follicular, lymphoid, pigmented, fatty: wait for paraffin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only study of the whole capsule separates adenoma from carcinoma.",
+          "C": "Depth must be measured on well-fixed paraffin sections.",
+          "D": "A core biopsy gives the diagnosis and receptors, and gives her time to choose."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Tissue and molecular diagnosis (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "frozen section"
+      ],
+      "teaches": [
+        "b-sdx-frozen"
+      ]
+    },
+    {
+      "id": "q-sdx-mmr",
+      "stem": "A 44-year-old woman has cancer of the caecum. The biopsy shows loss of MSH2 and MSH6, with MLH1 and PMS2 kept. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Test for BRAF V600E; if present, this is a sporadic cancer"
+        },
+        {
+          "key": "B",
+          "text": "The stain has failed, because two proteins are missing"
+        },
+        {
+          "key": "C",
+          "text": "Refer for genetic counselling and a germline test; this suggests Lynch syndrome"
+        },
+        {
+          "key": "D",
+          "text": "It has no effect on treatment"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the next step for the commonest pattern of loss.",
+          "B": "Two missing at once looks like an error.",
+          "D": "The operation for caecal cancer seems the same."
+        },
+        "whyRight": "Loss of MSH2 and MSH6 usually comes from an inherited fault in MSH2. She is young, and her relatives may need colonoscopy.",
+        "memoryCues": [
+          "MSH loss: think family. MLH1 loss: check BRAF first.",
+          "MLH1 usually goes with PMS2, and MSH2 with MSH6."
+        ],
+        "allOptions": {
+          "A": "That step is for loss of MLH1 and PMS2, not this pattern.",
+          "B": "The proteins work in pairs: MSH2 with MSH6, MLH1 with PMS2.",
+          "C": "Correct.",
+          "D": "Mismatch repair deficiency opens the way to immunotherapy, and Lynch syndrome may change the extent of surgery and follow-up."
+        },
+        "references": [
+          {
+            "source": "NCCN: genetic and familial high-risk assessment, colorectal"
+          },
+          {
+            "source": "ESMO: localised colon cancer"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "Lynch syndrome"
+      ],
+      "teaches": [
+        "b-sdx-genes"
+      ]
+    },
+    {
+      "id": "q-sdx-words",
+      "stem": "A 60-year-old man has a 5 cm ulcerated rectal mass on MRI. The endoscopic biopsy says \"adenoma with high-grade dysplasia\". What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure him and repeat the colonoscopy in 3 years"
+        },
+        {
+          "key": "B",
+          "text": "Low anterior resection at once"
+        },
+        {
+          "key": "C",
+          "text": "Snare the visible part and stop there"
+        },
+        {
+          "key": "D",
+          "text": "Discuss it with the pathologist and repeat the biopsy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The word cancer does not appear in the report.",
+          "B": "The mass looks like cancer.",
+          "C": "Dysplasia is often treated by snare."
+        },
+        "whyRight": "The report describes only the small piece sampled. A 5 cm ulcerated mass very often holds invasive cancer that shallow forceps missed. More tissue gives the diagnosis and the mismatch repair result, which may change the order of treatment.",
+        "memoryCues": [
+          "The report describes the piece, not the patient.",
+          "Scan, finger and slide must agree."
+        ],
+        "allOptions": {
+          "A": "This leaves a probable cancer untreated.",
+          "B": "A major operation and its stoma need proof and a plan first.",
+          "C": "Piecemeal removal of a likely cancer spoils staging.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Tissue and molecular diagnosis (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pathology report"
+      ],
+      "teaches": [
+        "b-sdx-words"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sdx-fna",
+      "front": "What can FNAC not show?",
+      "back": "Architecture: so not invasion, and not the type of a lymphoma.",
+      "sourceBlockId": "b-sdx-methods",
+      "kind": "manual",
+      "sourcePart": "r-fnac"
+    },
+    {
+      "id": "c-sdx-inad",
+      "front": "FNAC report: inadequate",
+      "back": "No result. Repeat it with image guidance, or take a core.",
+      "sourceBlockId": "b-sdx-words",
+      "kind": "manual",
+      "sourcePart": "r-inad"
+    },
+    {
+      "id": "c-sdx-neg",
+      "front": "Benign needle, but hard lump and suspicious scan",
+      "back": "Do not accept it. Core biopsy or excision.",
+      "sourceBlockId": "b-sdx-negative",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-tb",
+      "front": "Node that may be tuberculosis: how do you send it?",
+      "back": "Divide it: part in formalin, part in a sterile container without formalin.",
+      "sourceBlockId": "b-sdx-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-form",
+      "front": "Formalin: strength, volume, timing for breast cancer",
+      "back": "10% neutral buffered, at least 10 times the volume, within 1 hour, for 6 to 72 hours.",
+      "sourceBlockId": "b-sdx-fix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-lym",
+      "front": "Suspected lymphoma: transport",
+      "back": "Fresh, on saline-damp gauze, straight to the laboratory.",
+      "sourceBlockId": "b-sdx-fluids",
+      "kind": "manual",
+      "sourcePart": "r-lymph"
+    },
+    {
+      "id": "c-sdx-if",
+      "front": "Skin biopsy for immunofluorescence: transport",
+      "back": "Michel medium or fresh. Not formalin.",
+      "sourceBlockId": "b-sdx-fluids",
+      "kind": "manual",
+      "sourcePart": "r-if"
+    },
+    {
+      "id": "c-sdx-fs",
+      "front": "When is frozen section justified?",
+      "back": "When the answer changes the next step of this operation.",
+      "sourceBlockId": "b-sdx-frozen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-fsno",
+      "front": "Tissue that frozen section reads badly",
+      "back": "Lymphoma, follicular thyroid lesions, pigmented lesions, fat and bone.",
+      "sourceBlockId": "b-sdx-frozen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-gist",
+      "front": "Stains for a gastrointestinal stromal tumour",
+      "back": "KIT (CD117) and DOG1.",
+      "sourceBlockId": "b-sdx-panel",
+      "kind": "manual",
+      "sourcePart": "r-gist"
+    },
+    {
+      "id": "c-sdx-ki",
+      "front": "Ki-67 grades of a well-differentiated neuroendocrine tumour",
+      "back": "G1 under 3%, G2 3 to 20%, G3 over 20%.",
+      "sourceBlockId": "b-sdx-panel",
+      "kind": "manual",
+      "sourcePart": "r-net"
+    },
+    {
+      "id": "c-sdx-mlh",
+      "front": "Colorectal cancer with loss of MLH1 and PMS2: next test",
+      "back": "BRAF V600E or MLH1 promoter methylation. If absent, germline testing.",
+      "sourceBlockId": "b-sdx-germline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sdx-d842",
+      "front": "GIST mutation that does not respond to imatinib",
+      "back": "PDGFRA D842V.",
+      "sourceBlockId": "b-sdx-genes",
+      "kind": "manual",
+      "sourcePart": "r-kit"
+    },
+    {
+      "id": "c-sdx-y",
+      "front": "What does the y mean in ypT0 N0?",
+      "back": "Staged after neoadjuvant treatment: here no cancer was left.",
+      "sourceBlockId": "b-sdx-read",
+      "kind": "manual",
+      "sourcePart": "i-stage"
+    }
+  ]
+}

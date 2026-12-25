@@ -51,7 +51,7 @@ const draft = async (d: object) => {
   await app.get(UpdatesReviewService).idle();
   return res.json;
 };
-const publish = (d: Json, seen: string[] = [], token = admin) => call('POST', `${A}/${d.id}/publish`, { hash: d.review.hash, seen }, token);
+const publish = (d: Json, seen: string[] = [], token = admin, correction: string | null = null) => call('POST', `${A}/${d.id}/publish`, { hash: d.review.hash, seen, correction }, token);
 const feedSlugs = async (token = asha) => ((await call('GET', '/v1/updates', undefined, token)).json.updates as Json[]).map((u) => u.slug as string).filter((s) => s.endsWith(run) || s.endsWith('2026-12-20'));
 
 beforeAll(async () => {
@@ -115,8 +115,8 @@ describe('an update from draft to reader', () => {
     const again = await draft(updateDoc(slug('fluids'), { summary: 'A new guideline asks for small, repeated amounts of fluid in adults, not in children.' }));
     expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json.summary).not.toContain('not in children');
     expect((await publish({ ...again, review: { hash: d.review.hash } })).status).toBe(409); // the words read were older
-    expect((await publish(again)).status).toBe(200);
-    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json).toMatchObject({ version: 2, corrected: true, summary: expect.stringContaining('not in children') });
+    expect((await publish(again, [], admin, 'It left out that children are not covered.')).status).toBe(200);
+    expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json).toMatchObject({ version: 2, corrected: true, corrections: [{ note: 'It left out that children are not covered.', changes: [{ where: 'Summary on the card', now: again.review.article.summary }] }], summary: expect.stringContaining('not in children') });
   });
 
   it('withdrawn, it is gone for everyone; signed off again, it is back', async () => {

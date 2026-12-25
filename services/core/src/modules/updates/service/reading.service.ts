@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UPDATES_LIST_MAX, UPDATES_WINDOW_DAYS, type UpdateArticle, type UpdateFeed } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
 import { DOCTOR_STUDY, type DoctorStudy } from '../../../platform/study';
 import { SavedReadService } from '../../content';
 import { CatalogueService } from '../../curriculum';
 import type { ReadableUpdate } from '../domain/model';
-import { toArticle, toCard, toQuestion } from '../domain/view';
+import { correctedSince, toArticle, toCard, toQuestion } from '../domain/view';
 import { ARTICLES, type Articles } from '../repository/articles';
 import { UPDATE_DOCTORS, type UpdateDoctors } from '../repository/doctors';
 import { UpdatesOriginalService } from './original.service';
@@ -27,14 +28,15 @@ export class UpdatesReadingService {
 
   async feed(doctorId: string, now = new Date()): Promise<UpdateFeed> {
     const { specialtyId, rows, saved } = await this.list(doctorId, now);
-    return { subject: this.catalogue.subject(specialtyId), updates: rows.map((u) => toCard(u.live.document, u.live.publishedAt, saved.has(u.id))) };
+    const opened = await this.doctors.opened(doctorId, rows.filter((u) => u.live.corrections.length).map((u) => u.id));
+    return { subject: this.catalogue.subject(specialtyId), updates: rows.map((u) => toCard(u.live.document, u.live.publishedAt, saved.has(u.id), correctedSince(u, opened.get(u.id)))) };
   }
 
   async open(doctorId: string, slug: string, now = new Date()): Promise<UpdateArticle> {
     const update = await this.readable(slug);
     const { live } = update;
     this.originals.warm(live);
-    const [list, questions, titles] = await Promise.all([this.list(doctorId, now), this.doctors.questions(update.id, doctorId, QUESTIONS_SHOWN), this.titles(live.document.notes.map((n) => n.slug))]);
+    const [list, questions, titles] = await Promise.all([this.list(doctorId, now), this.doctors.questions(update.id, doctorId, QUESTIONS_SHOWN), this.titles(live.document.notes.map((n) => n.slug)), this.noteOpened(doctorId, update, now)]);
     const at = list.rows.findIndex((u) => u.id === update.id);
     // The one after it in her list; from an update outside it (another specialty's link), the newest of her own.
     const next = list.rows[at + 1] ?? null;
@@ -44,11 +46,21 @@ export class UpdatesReadingService {
       publishedAt: live.publishedAt,
       checkedAt: live.checkedAt,
       checkedBy: live.checkedBy,
+      corrections: live.corrections,
       saved: list.saved.has(update.id),
       titles,
       questions: questions.map((q) => toQuestion(q, doctorId)),
       next,
     });
+  }
+
+  /** Kept so that a later correction can be marked for this doctor. The page never waits on it to be right. */
+  private async noteOpened(doctorId: string, u: ReadableUpdate, now: Date): Promise<void> {
+    try {
+      await this.doctors.setOpened(doctorId, u.id, u.live.version, now);
+    } catch (e) {
+      log.warn('UPDATE_OPEN_UNKEPT', e instanceof Error ? e.name : 'unknown', { slug: u.live.document.slug });
+    }
   }
 
   async save(doctorId: string, slug: string, saved: boolean, now = new Date()): Promise<{ saved: boolean }> {

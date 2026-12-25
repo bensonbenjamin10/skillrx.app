@@ -1,13 +1,15 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
-import { type AdminUpdateDetail, type AdminUpdateList, correctUpdate, type PublishUpdateBody, type UpdateDocument } from '@skillrx/contracts';
+import { type AdminUpdateDetail, type AdminUpdateList, correctUpdate, type PublishUpdateBody, type RewordUpdateBody, rewordUpdate, type UpdateDocument } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { MediaService } from '../../content';
 import { CatalogueService } from '../../curriculum';
 import { DirectoryService } from '../../identity';
-import { mayDiscard, mayPublish, maySendBack, mayWithdraw } from '../domain/lifecycle';
+import { DRAFT_CHANGED, mayDiscard, mayPublish, mayReword, maySendBack, mayWithdraw } from '../domain/lifecycle';
 import type { StoredUpdate } from '../domain/model';
+import { placesOf } from '../domain/places';
 import { standingOf } from '../domain/reading';
 import { toArticle, toSummary, unseenOf } from '../domain/view';
 import { ARTICLES, type Articles, type Outcome } from '../repository/articles';
@@ -18,6 +20,7 @@ import { UpdatesCheckingService } from './checking.service';
 import { hashUpdate } from './hash';
 import { UpdatesReadingService } from './reading.service';
 
+const ORIGINALS_WAIT_MS = 6_000;
 const LISTED = 100;
 const DAYS_LISTED = 12;
 const NAME_FIRST = 'An update names the doctor who checked it: set your name first (Me, or PATCH /v1/me).';
@@ -133,9 +136,33 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const was = await this.articles.byId(id);
     // A picture or a specialty may have gone since the draft was kept.
     if (was?.draft) await this.refuse(was.draft.document);
-    const res = await this.articles.publish(id, (u) => mayPublish(u, body.hash, body.seen, now), { actorId, checkedBy, seen: body.seen }, now);
+    // An app from before this was asked would leave doctors untold.
+    if (was?.draft && was.live && body.correction === undefined) throw new AppError('VALIDATION_FAILED', 'Doctors have read an older version. Close SkillRx and open it again: it then asks whether that one was wrong.');
+    const res = await this.articles.publish(id, (u) => mayPublish(u, body.hash, body.seen, now), { actorId, checkedBy, seen: body.seen, correction: was?.live ? (body.correction ?? null) : null }, now);
     const u = this.settled(res);
-    if (res.kind === 'done') log.info('UPDATE_PUBLISHED', `update ${u.slug}`, { version: u.live!.version, checkedBy, signerId: actorId, seen: body.seen.length });
+    if (res.kind === 'done') log.info('UPDATE_PUBLISHED', `update ${u.slug}`, { version: u.live!.version, checkedBy, signerId: actorId, seen: body.seen.length, corrects: !!body.correction });
+    return this.view(u);
+  }
+
+  /** The reviewing doctor's own words in the draft (ADR-0043): it is a new draft, checked from the start, still the engine's to write again if it is sent back. */
+  async reword(id: string, body: RewordUpdateBody, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
+    const was = await this.articles.byId(id);
+    const verdict = mayReword(was, body.hash);
+    if (verdict.kind === 'no') throw new AppError(verdict.refusal.code, verdict.refusal.message);
+    const res = rewordUpdate(was!.draft!.document, body.changes);
+    if (!res.ok) throw new AppError('VALIDATION_FAILED', res.why);
+    const { document } = res;
+    const hash = hashUpdate(document);
+    if (hash === body.hash) return this.view(was!);
+    const find = was!.findId ? await this.finds.byId(was!.findId) : null;
+    const known = new Map(find?.text ? [[find.textUrl ?? find.url, find.text]] : []);
+    // The doctor waits a little for the first check; an original slower than that is read by the second reading, before which nothing is signed off.
+    const opening = this.checking.open(document, known);
+    const originals = await Promise.race([opening, sleep(ORIGINALS_WAIT_MS, known, { ref: false })]);
+    const u = await this.articles.saveDraft({ document, hash, claims: this.checking.first(document, originals), reading: 'running', origin: was!.origin, findId: was!.findId, actorId }, now, { hash: body.hash, sentBackFor: null });
+    if (!u) throw new AppError('CONFLICT', DRAFT_CHANGED);
+    log.info('UPDATE_REWORDED', `update ${u.slug}`, { places: body.changes.length });
+    this.readAgain(u.id, hash, document, opening);
     return this.view(u);
   }
 
@@ -160,10 +187,10 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     await this.idle();
   }
 
-  private readAgain(id: string, hash: string, document: UpdateDocument, originals: ReadonlyMap<string, string>): void {
-    const run: Promise<void> = this.checking
-      .second(document, originals)
-      .then(async (claims) => {
+  private readAgain(id: string, hash: string, document: UpdateDocument, opened: ReadonlyMap<string, string> | Promise<ReadonlyMap<string, string>>): void {
+    const run: Promise<void> = Promise.resolve(opened)
+      .then(async (originals) => {
+        const claims = await this.checking.second(document, originals);
         await this.articles.recheck(id, hash, claims ? 'done' : 'missing', claims ?? this.checking.first(document, originals));
         if (!claims) log.warn('UPDATE_SECOND_READING_MISSING', 'a draft waits without its second reading', { id });
       })
@@ -198,8 +225,8 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const d = u.draft.document;
     const titles = await this.reading.titles(d.notes.map((n) => n.slug));
     // As doctors will see it, but for the one line only a sign-off can fill.
-    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null });
+    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', corrections: u.live?.corrections ?? [], saved: false, titles, questions: [], next: null });
     const { reading, claims } = standingOf(u.draft, now);
-    return { ...toSummary(u, now), review: { hash: u.draft.hash, article, claims, secondReading: reading, unseen: unseenOf(d, titles) } };
+    return { ...toSummary(u, now), review: { hash: u.draft.hash, article, claims, secondReading: reading, unseen: unseenOf(d, titles), places: placesOf(d, claims) } };
   }
 }

@@ -3,6 +3,7 @@ import { Slug } from './content-blocks';
 import { route } from './route';
 import { UpdateBlock, UpdateKind, UpdateSource } from './update-doc';
 import { Film } from './update-film';
+import { UpdateChange } from './update-places';
 import { Scene } from './update-scene';
 
 /**
@@ -34,6 +35,8 @@ export const UpdateCard = z.object({
   /** When SkillRx published it. */
   publishedAt: z.iso.datetime(),
   saved: z.boolean(),
+  /** The doctor opened a version that was corrected after that (ADR-0043). */
+  correctedSinceRead: z.boolean().default(false),
 });
 export type UpdateCard = z.infer<typeof UpdateCard>;
 
@@ -56,6 +59,9 @@ export const UpdateQuestion = z.object({
 });
 export type UpdateQuestion = z.infer<typeof UpdateQuestion>;
 
+export const UpdateCorrected = z.object({ at: z.iso.datetime(), note: z.string(), changes: z.array(UpdateChange) });
+export type UpdateCorrected = z.infer<typeof UpdateCorrected>;
+
 export const UpdateArticle = UpdateCard.extend({
   version: z.number().int().min(1),
   change: z.string(),
@@ -63,8 +69,10 @@ export const UpdateArticle = UpdateCard.extend({
   /** The doctor who signed it off, as Rx names them, and when. */
   checkedBy: z.string(),
   checkedAt: z.iso.datetime(),
-  /** It was corrected after it was first published. */
+  /** It said something wrong once, and was corrected. */
   corrected: z.boolean(),
+  /** Each time it was, newest first: the signing doctor's line on what was wrong, and the words that changed (ADR-0043). */
+  corrections: z.array(UpdateCorrected).default([]),
   /**
    * The film it opens with (ADR-0041). `voice` is always null: a page still open from when films had
    * one asks for the field, and a server from then may still send one.

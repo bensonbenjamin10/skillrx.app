@@ -2,7 +2,8 @@ import type { UpdateCard } from '@skillrx/contracts';
 import { color, font, radius, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SceneView } from '../drawing/SceneView';
-import { dayWords, kickerOf } from '../words';
+import { dayWords, correctedSaid, kickerOf } from '../words';
+import { CorrectedPill } from './CorrectedPill';
 
 /** One update in the list beside the open one (board UpdatesWeb). */
 export function ListRow({ update: u, open, onOpen }: { update: UpdateCard; open: boolean; onOpen: () => void }) {
@@ -10,7 +11,7 @@ export function ListRow({ update: u, open, onOpen }: { update: UpdateCard; open:
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={`${kickerOf(u)}. ${u.title}. ${from}`}
+      accessibilityLabel={`${open ? '' : correctedSaid(u)}${kickerOf(u)}. ${u.title}. ${from}`}
       accessibilityState={{ selected: open }}
       aria-current={open ? 'true' : undefined}
       onPress={onOpen}
@@ -18,6 +19,7 @@ export function ListRow({ update: u, open, onOpen }: { update: UpdateCard; open:
     >
       <SceneView scene={u.hero} width={96} height={72} radius={10} quiet />
       <View style={styles.words}>
+        {u.correctedSinceRead && !open ? <CorrectedPill /> : null}
         <Text style={[styles.small, styles.kicker, u.india && styles.india]}>{kickerOf(u)}</Text>
         <Text style={styles.title}>{u.title}</Text>
         <Text style={styles.small}>{from}</Text>

@@ -1,5 +1,5 @@
 import type { AdminUpdateDetail, AdminUpdateList, AdminUpdateQuestions, ClaimCheck, Me, SecondReading } from '@skillrx/contracts';
-import { UpdateDocument, updateLines } from '@skillrx/contracts';
+import { CORRECTION_MAX, UpdateDocument, updateLines } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -128,10 +128,10 @@ const importDraft = writeTool({
 const publish = writeTool({
   name: 'publish_update',
   title: 'Sign off and publish a daily update',
-  description: 'The reviewing doctor’s sign-off on a daily update: doctors of its specialty see it at once, with the connected admin named as the checker. Pass the hash from get_update, and in `seen` the ids of the claims marked "Read the original" that the admin says they read in the original themselves. Show the admin get_update first, every line of it, or have them open it in the SkillRx app (Me, Updates to check). Never fill `seen` on your own.',
+  description: 'The reviewing doctor’s sign-off on a daily update: doctors of its specialty see it at once, with the connected admin named as the checker. Pass the hash from get_update, and in `seen` the ids of the claims marked "Read the original" that the admin says they read in the original themselves. Show the admin get_update first, every line of it, or have them open it in the SkillRx app (Me, Updates to check). Never fill `seen` on your own. When a version is live already, ask the admin if it said something wrong; if so, pass their one line on what was wrong in `correction` (doctors see it on the update), else null.',
   capability: 'content.write',
   tier: 'live',
-  input: z.object({ id: Id, hash: Hash, seen: z.array(z.string()).max(500).default([]) }),
+  input: z.object({ id: Id, hash: Hash, seen: z.array(z.string()).max(500).default([]), correction: z.string().trim().min(10).max(CORRECTION_MAX).nullable().optional() }),
   async prepare({ api }, input): Promise<PreparedChange> {
     const [u, me] = await Promise.all([reviewed(api, input.id, input.hash), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The update names who checked it, and your account has no name yet. Set your name in the SkillRx app first.');
@@ -140,6 +140,7 @@ const publish = writeTool({
     if (bare.length) throw new ToolRefusal('MCP_NO_ORIGINAL', `Nothing goes out without an original. Still without one: ${bare.map((c) => c.text).join('; ')}.`);
     const left = u.review.claims.filter((c) => c.state === 'look' && !input.seen.includes(c.id));
     if (left.length) throw new ToolRefusal('MCP_READ_FIRST', `Read these in the original first, then pass their ids in seen: ${left.map((c) => `${c.id} (${c.text}: ${c.why})`).join('; ')}.`);
+    if (u.live && input.correction === undefined) throw new ToolRefusal('MCP_SAY_IF_WRONG', `Doctors read version ${u.live.version} now. Ask the admin whether it said something wrong: pass their one line on it in correction, or null when only wording or pictures changed.`);
     return {
       headline: `Publish “${u.title}”`,
       facts: [
@@ -148,12 +149,13 @@ const publish = writeTool({
         { label: 'Second reading', value: READING[u.review.secondReading] },
         { label: 'Version', value: `v${(u.live?.version ?? 0) + 1}`, before: u.live ? `v${u.live.version}` : undefined },
         { label: 'Hash', value: u.review.hash },
+        ...(u.live ? [{ label: 'Doctors are told it is corrected', value: input.correction ?? 'No: only wording or pictures changed' }] : []),
         ...(input.seen.length ? [{ label: 'You read in the original', value: u.review.claims.filter((c) => input.seen.includes(c.id)).map((c) => c.text).join('; ') }] : []),
       ],
       impact: 'Doctors of this specialty see it on Today at once.',
       warnings: ['Sign off only if you read every line of it, here or in the app: its drawings and films can only be seen in the app.'],
       undo: 'Withdraw it (withdraw_update), or sign off a corrected draft.',
-      steps: [{ method: 'POST', path: `${A}/${seg(u.id)}/publish`, body: { hash: input.hash, seen: input.seen }, label: 'Publish the update' }],
+      steps: [{ method: 'POST', path: `${A}/${seg(u.id)}/publish`, body: { hash: input.hash, seen: input.seen, ...(input.correction === undefined ? {} : { correction: input.correction }) }, label: 'Publish the update' }],
       after: after(u.id),
     };
   },

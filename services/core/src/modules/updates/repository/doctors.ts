@@ -7,6 +7,9 @@ export type QuestionKept = { kind: 'kept'; question: StoredQuestion } | { kind: 
 export interface UpdateDoctors {
   savedIds(doctorId: string): Promise<string[]>;
   setSaved(doctorId: string, articleId: string, saved: boolean, now: Date): Promise<void>;
+  /** The newest version of each of these the doctor opened, by the update's id. */
+  opened(doctorId: string, articleIds: readonly string[]): Promise<Map<string, number>>;
+  setOpened(doctorId: string, articleId: string, version: number, now: Date): Promise<void>;
   asked(doctorId: string, day: string): Promise<number>;
   /** Counts an ask against the day, under the doctor's lock. `again`: this id was counted moments ago (a lost reply, sent again). `used`: it was, but long before, or by someone else. */
   reserveAsk(a: { id: string; doctorId: string; articleId: string; day: string }, max: number, now: Date): Promise<AskReserved>;

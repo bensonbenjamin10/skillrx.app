@@ -38,7 +38,7 @@ describe('a doctor’s sign-off', () => {
     }
   });
   it('sent twice, is done once', () => {
-    const live = { document: updateDoc('a-b'), hash: 'h', version: 1, publishedAt: at, checkedAt: at, checkedBy: 'Dr A' };
+    const live = { document: updateDoc('a-b'), hash: 'h', version: 1, publishedAt: at, checkedAt: at, checkedBy: 'Dr A', corrections: [] };
     expect(mayPublish(stored([], { draft: null, live }), 'h', [], at).kind).toBe('same');
     expect(mayPublish(stored([], { draft: null, live, withdrawn: { reason: 'wrong', at } }), 'h', [], at).kind).toBe('no');
     expect(mayWithdraw(stored([], { live, withdrawn: { reason: 'wrong', at } })).kind).toBe('same');

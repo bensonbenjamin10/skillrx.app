@@ -21,6 +21,11 @@ export function useOpenUpdate(slug: string, onList?: () => void) {
   useEffect(() => {
     if (gone) list.current?.();
   }, [gone, slug]);
+  // Opening it told the server that this doctor has read the corrected one: the list beside it drops its mark.
+  const corrected = article?.corrections[0]?.at;
+  useEffect(() => {
+    if (corrected) list.current?.();
+  }, [corrected, slug]);
   const saved = chosen?.slug === slug ? chosen.saved : (article?.saved ?? false);
   const save = () => {
     const next = !saved;

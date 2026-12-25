@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "williams-obstetrics-26e",
+    "slug": "newborn-resuscitation-care",
+    "title": "The newborn at birth: resuscitation, Apgar score and routine care",
+    "chapter": 32,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 19
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Neonatal resuscitation",
+      "NRP",
+      "NSSK",
+      "Golden minute",
+      "Birth asphyxia resuscitation",
+      "Delayed cord clamping",
+      "Essential newborn care",
+      "Vitamin K at birth"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AHA and AAP: neonatal resuscitation (2025)",
+      "NSSK resource manual, MoHFW",
+      "WHO recommendations: maternal and newborn postnatal care (2022)",
+      "Universal Immunization Programme, MoHFW",
+      "RBSK, MoHFW",
+      "AAP: vitamin K and the newborn (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:30:00+05:30"
+  },
+  "warmup": [
+    "q-nr-ppv",
+    "q-nr-bleed"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nr-ready",
+      "level": 1,
+      "text": "Before the birth: who, what and why",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-nr-change",
+      "content": [
+        {
+          "text": "At birth three things must happen in minutes. The lungs swap fluid for air, the lung vessels open, and the shunts of the fetus close. All three follow from the first breaths. So when a baby is blue, limp and slow, the fault is nearly always "
+        },
+        {
+          "text": "no air in the lungs",
+          "bold": true
+        },
+        {
+          "text": ", and the answer is nearly always ventilation. About 1 baby in 10 needs some help to breathe; only a few in 1000 need chest compressions or drugs."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr-kit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ask",
+          "text": "Ask four questions: how many weeks, clear liquor, any other risk, and what is the plan for the cord?"
+        },
+        {
+          "id": "i-person",
+          "text": "At every birth, one person whose only job is the baby and who can use a bag and mask. Two or more at a high-risk birth."
+        },
+        {
+          "id": "i-warm",
+          "text": "Room without draughts at 26 to 28 °C, warmer on, two dry warm towels, a cap. Under 32 weeks: a plastic bag or wrap."
+        },
+        {
+          "id": "i-bag",
+          "text": "Self-inflating bag, masks size 0 and 1, tested on your palm. Mucus extractor, stethoscope, oxygen."
+        },
+        {
+          "id": "i-adv",
+          "text": "For advanced care: pulse oximeter, laryngoscope, tubes 2.5, 3.0 and 3.5, laryngeal mask, umbilical catheter, adrenaline, saline."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nr-golden",
+      "level": 1,
+      "text": "The golden minute and what follows",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nr-first",
+      "content": [
+        {
+          "text": "Dry the baby on the mother's abdomen, throw away the wet towel, cover, and look: "
+        },
+        {
+          "text": "is the baby breathing or crying?",
+          "bold": true
+        },
+        {
+          "text": " If yes, the baby stays skin to skin. If not: warmth, head in a neutral position, clear the mouth and then the nose only if something blocks them, and rub the back. If there is still no breathing, start ventilation "
+        },
+        {
+          "text": "before the end of the first minute",
+          "bold": true
+        },
+        {
+          "text": ". Do not slap, shake, hang upside down or suck deep in the throat."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nr-alg",
+      "title": "The baby who does not breathe (AHA and AAP 2025)",
+      "nodes": [
+        {
+          "id": "n-breath",
+          "text": "After drying and stimulating: breathing well, and heart rate above 100?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Skin to skin, cover, watch. If blue or grunting: oximeter, and oxygen or CPAP as needed."
+            },
+            {
+              "label": "No",
+              "to": "n-ppv"
+            }
+          ]
+        },
+        {
+          "id": "n-ppv",
+          "text": "Bag and mask within 60 seconds, 30 to 60 breaths a minute, pressure 20 to 30 cm water. Air from 35 weeks. Is the chest moving and the heart rate rising?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue until breathing well with a heart rate above 100, then wean."
+            },
+            {
+              "label": "No",
+              "to": "n-fix"
+            }
+          ]
+        },
+        {
+          "id": "n-fix",
+          "text": "Correct the ventilation: mask, head position, suction, mouth open, pressure up, then laryngeal mask or tube. After 30 seconds of breaths that move the chest, heart rate?",
+          "branches": [
+            {
+              "label": "100 or more",
+              "outcome": "Wean as breathing starts."
+            },
+            {
+              "label": "60 to 99",
+              "outcome": "Go on ventilating, check the technique again, adjust oxygen by the oximeter."
+            },
+            {
+              "label": "Below 60",
+              "to": "n-comp"
+            }
+          ]
+        },
+        {
+          "id": "n-comp",
+          "text": "Tube or laryngeal mask, 100% oxygen, ECG leads. Compressions: 3 to 1 breath. After 60 seconds, heart rate still below 60?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Stop compressions at 60 or more; go on ventilating."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Adrenaline through the umbilical vein, every 3 to 5 minutes. Think of blood loss (saline 10 mL/kg) and pneumothorax."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nr-chest",
+      "content": [
+        {
+          "text": "The best sign of good ventilation is a "
+        },
+        {
+          "text": "rising heart rate",
+          "bold": true
+        },
+        {
+          "text": "; the next best is a moving chest. If neither happens, do not go on to compressions. Fix the mask and the head first. Most babies who are given compressions needed better breaths."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nr-drugs",
+      "caption": "Numbers to know by heart",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Value"
+      ],
+      "rows": [
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Starting oxygen",
+            "35 weeks or more: 21%. 32 to 34 weeks: 21 to 30%. Under 32 weeks: 30% or more"
+          ]
+        },
+        {
+          "id": "r-sat",
+          "cells": [
+            "Target saturation, right hand",
+            "2 minutes 65 to 70%; 5 minutes 80 to 85%; 10 minutes 85 to 95%"
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Compressions",
+            "Two thumbs, lower third of the breastbone, one third of the depth of the chest; 90 with 30 breaths a minute"
+          ]
+        },
+        {
+          "id": "r-adr",
+          "cells": [
+            "Adrenaline into a vein",
+            [
+              {
+                "text": "0.01 to 0.03 mg/kg = 0.1 to 0.3 mL/kg of 1 in 10,000",
+                "bold": true
+              },
+              {
+                "text": ", then 3 mL saline. For 3 kg at 0.02 mg/kg: 0.6 mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ett",
+          "cells": [
+            "Adrenaline down the tube, only while the vein is found",
+            "0.05 to 0.1 mg/kg = 0.5 to 1 mL/kg of 1 in 10,000"
+          ]
+        },
+        {
+          "id": "r-vol",
+          "cells": [
+            "Volume, if blood loss is likely",
+            "Saline or O-negative blood 10 mL/kg over 5 to 10 minutes"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Not used",
+            "Sodium bicarbonate and naloxone at birth"
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "No heartbeat",
+            "After about 20 minutes of full resuscitation, discuss stopping with the family and team"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr-ppv",
+      "questionId": "q-nr-ppv"
+    },
+    {
+      "type": "trap",
+      "id": "b-nr-mec",
+      "title": "Where people go wrong: meconium and the suction tube",
+      "content": [
+        {
+          "text": "Old teaching was to suck the mouth on the perineum and then intubate and suck the windpipe of a limp baby. "
+        },
+        {
+          "text": "Both are gone.",
+          "bold": true
+        },
+        {
+          "text": " They delay breathing and did not prevent meconium aspiration. A limp baby through thick meconium gets the same first steps and is ventilated within the minute. Suck below the cords only if something is blocking the airway."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr-pre",
+      "content": [
+        {
+          "text": "The preterm baby needs gentler hands. Put a baby under 32 weeks "
+        },
+        {
+          "text": "straight into a plastic bag to the neck without drying",
+          "bold": true
+        },
+        {
+          "text": ", with a cap, and aim for 36.5 to 37.5 °C on arrival in the nursery. If the baby breathes but works hard, give CPAP of 5 to 6 cm water rather than a tube. Do not milk the cord under 28 weeks: a large trial was stopped because of more bleeding in the brain."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nr-nssk",
+      "content": [
+        {
+          "text": "India's Navjaat Shishu Suraksha Karyakram (NSSK) teaches basic resuscitation to every birth attendant. Baby crying: skin to skin, cut the cord at 1 to 3 minutes. "
+        },
+        {
+          "text": "Not crying: clamp and cut the cord at once",
+          "bold": true
+        },
+        {
+          "text": ", then warmth, position, suction mouth and nose if needed, rub the back. Not breathing: bag and mask with room air, 5 breaths, look for chest rise, correct if none; then 40 to 60 breaths a minute and recheck every 30 seconds. If still not breathing, add oxygen, check the heart rate and call for advanced care. NRP differs in three points: rate 30 to 60, correction steps by heart rate and chest movement, and a cord plan that may include milking the intact cord from 35 weeks in a limp baby."
+        }
+      ],
+      "sources": [
+        "NSSK resource manual, MoHFW",
+        "AHA and AAP neonatal resuscitation guidelines (2025)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr-adr",
+      "questionId": "q-nr-adr"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr-apgar",
+      "level": 1,
+      "text": "Apgar score and cord gases",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-nr-apgar",
+      "caption": "Apgar: five signs, 0 to 2 each, at 1 and 5 minutes",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "0",
+        "1",
+        "2"
+      ],
+      "rows": [
+        {
+          "id": "r-hr",
+          "cells": [
+            "Heart rate",
+            "None",
+            "Below 100",
+            "100 or more"
+          ]
+        },
+        {
+          "id": "r-resp",
+          "cells": [
+            "Breathing",
+            "None",
+            "Slow, weak cry",
+            "Good, strong cry"
+          ]
+        },
+        {
+          "id": "r-tone",
+          "cells": [
+            "Tone",
+            "Limp",
+            "Some bending",
+            "Active"
+          ]
+        },
+        {
+          "id": "r-reflex",
+          "cells": [
+            "Response to stimulation",
+            "None",
+            "Grimace",
+            "Cry, cough or sneeze"
+          ]
+        },
+        {
+          "id": "r-colour",
+          "cells": [
+            "Colour",
+            "Blue or pale",
+            "Pink body, blue hands and feet",
+            "Pink all over"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nr-apgaruse",
+      "content": "At 5 minutes 7 to 10 is reassuring, 4 to 6 is moderately abnormal, and 0 to 3 is low. If it is below 7, repeat every 5 minutes up to 20. Preterm babies, sedated babies and babies with malformations score low without lack of oxygen, so a low score alone is not \"birth asphyxia\". Send paired cord gases from any baby in trouble: an artery pH below 7.0 or a base deficit of 12 or more supports a harmful lack of oxygen."
+    },
+    {
+      "type": "pearl",
+      "id": "b-nr-describe",
+      "content": [
+        {
+          "text": "The score "
+        },
+        {
+          "text": "describes; it does not decide.",
+          "bold": true
+        },
+        {
+          "text": " Ventilation starts before the 1-minute score is due. Someone who is not resuscitating should call it out, and the score should be written with what was being done at that moment: 5 with a bag and mask is not the same as 5 without."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr-apgar",
+      "questionId": "q-nr-apgar"
+    },
+    {
+      "type": "heading",
+      "id": "h-nr-hour",
+      "level": 1,
+      "text": "The first hour and routine care",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nr-cord",
+      "content": [
+        {
+          "text": "Cord.",
+          "bold": true
+        },
+        {
+          "text": " A baby who breathes: wait at least 60 seconds, and 1 to 3 minutes in India. It gives iron stores for months in term babies and lowers deaths in preterm ones; watch for jaundice. It does not raise haemorrhage in the mother. Clamp early for a torn cord vessel, an abruption, or a mother who is collapsing. HIV or hepatitis B is no reason to clamp early. Keep the stump clean, dry and uncovered; put nothing on it. WHO keeps daily chlorhexidine for places where harmful things are put on the cord."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nr-golden",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-skin",
+          "text": "Skin to skin for the whole first hour, after caesarean too, with the nose free and someone watching."
+        },
+        {
+          "id": "i-feed",
+          "text": "First breastfeed within the hour. No water, honey, ghee or formula."
+        },
+        {
+          "id": "i-watch",
+          "text": "Breathing, colour, temperature and pulse every 15 minutes in the first hour, every 30 minutes in the next."
+        },
+        {
+          "id": "i-later",
+          "text": "After the hour: weigh, vitamin K, identity band, full examination. Bath after 24 hours, not before."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr-cord",
+      "questionId": "q-nr-cord"
+    },
+    {
+      "type": "table",
+      "id": "b-nr-give",
+      "caption": "What every newborn gets in India",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-vitk",
+          "cells": [
+            "Vitamin K1",
+            [
+              {
+                "text": "1 mg IM",
+                "bold": true
+              },
+              {
+                "text": " in the thigh; 0.5 mg if under 1000 g"
+              }
+            ],
+            "One dose prevents bleeding, early and late. Oral doses work less well"
+          ]
+        },
+        {
+          "id": "r-hepb",
+          "cells": [
+            "Hepatitis B vaccine",
+            [
+              {
+                "text": "0.5 mL IM, front outer thigh, "
+              },
+              {
+                "text": "within 24 hours",
+                "bold": true
+              }
+            ],
+            "If the mother is HBsAg positive add immunoglobulin 100 IU in the other thigh, within 12 hours if you can"
+          ]
+        },
+        {
+          "id": "r-bcg",
+          "cells": [
+            "BCG",
+            "0.05 mL into the skin, left upper arm",
+            "At birth, or up to 1 year (0.1 mL after the first month). Delay if the mother took a TNF blocker late in pregnancy"
+          ]
+        },
+        {
+          "id": "r-opv",
+          "cells": [
+            "Oral polio, zero dose",
+            "2 drops",
+            "At birth, or within 15 days"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Eyes",
+            "Nothing routine; no kajal",
+            "The US still gives erythromycin ointment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nr-screen",
+      "caption": "Screening before and after she goes home",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "When",
+        "Act if"
+      ],
+      "rows": [
+        {
+          "id": "r-exam",
+          "cells": [
+            "Head to toe: heart, femoral pulses, hips, palate, spine, anus, genitals, red reflex",
+            "In 24 hours and before discharge",
+            "Any defect: RBSK referral to the early intervention centre"
+          ]
+        },
+        {
+          "id": "r-spo2",
+          "cells": [
+            "Pulse oximetry, right hand and a foot",
+            "24 to 48 hours",
+            "Pass: 95% or more in both, gap 3 or less. Below 90% in either: act at once. Anything else: repeat once after an hour; a second failure needs an echocardiogram (AAP 2025)"
+          ]
+        },
+        {
+          "id": "r-tsh",
+          "cells": [
+            "Heel-prick TSH",
+            "After 48 hours, or cord blood",
+            "High: repeat with free T4 now. Treat by 2 weeks to save the brain"
+          ]
+        },
+        {
+          "id": "r-hear",
+          "cells": [
+            "Hearing (OAE or brainstem response)",
+            "By 1 month",
+            "Confirm by 3 months, treat by 6"
+          ]
+        },
+        {
+          "id": "r-bili",
+          "cells": [
+            "Jaundice",
+            "Every day, and before discharge",
+            "Any in the first 24 hours: same-day bilirubin"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "G6PD, 17-OHP and others",
+            "Where the state offers them",
+            "Follow the state programme"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nr-bleed",
+      "questionId": "q-nr-bleed"
+    },
+    {
+      "type": "trap",
+      "id": "b-nr-home",
+      "title": "Where people go wrong: sent home on a good first day",
+      "content": [
+        {
+          "text": "A duct that closes on day 2 or 3 turns a pink baby grey. Jaundice peaks on days 3 to 5. So keep mother and baby "
+        },
+        {
+          "text": "48 hours",
+          "bold": true
+        },
+        {
+          "text": " after a normal birth. Bring them back at once for: poor feeding, fast breathing (60 or more) or indrawing, fever or cold, sleepiness, fits, yellow palms or soles, no urine by 48 hours or no stool by 24, green vomit, or bleeding."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nr-sum",
+      "points": [
+        {
+          "id": "p-air",
+          "text": "A limp, slow baby needs air in the lungs. Bag and mask within 60 seconds."
+        },
+        {
+          "id": "p-rate",
+          "text": "Heart rate decides: 100 to wean, below 60 to compress, after 30 seconds of breaths that move the chest."
+        },
+        {
+          "id": "p-adr",
+          "text": "Adrenaline 0.1 to 0.3 mL/kg of 1 in 10,000 into the umbilical vein."
+        },
+        {
+          "id": "p-cord",
+          "text": "Breathing baby: cord at 1 to 3 minutes. NSSK cuts at once if not breathing."
+        },
+        {
+          "id": "p-apgar",
+          "text": "Apgar describes. Asphyxia needs gas and brain signs too."
+        },
+        {
+          "id": "p-give",
+          "text": "Vitamin K 1 mg IM, hepatitis B within 24 hours, BCG and polio drops."
+        },
+        {
+          "id": "p-hour",
+          "text": "Skin to skin and breast milk in the first hour; discharge after 48 hours."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nr-ppv",
+      "stem": "A term baby is limp and not breathing after drying and rubbing the back. You have given bag and mask breaths for 15 seconds. The chest does not move; heart rate is 70. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start chest compressions"
+        },
+        {
+          "key": "B",
+          "text": "Give adrenaline"
+        },
+        {
+          "key": "C",
+          "text": "Switch to 100% oxygen and carry on in the same way"
+        },
+        {
+          "key": "D",
+          "text": "Refit the mask, reposition the head, clear the mouth, then raise the pressure"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The heart is slow, and this is what we do in adults.",
+          "B": "It raises the heart rate.",
+          "C": "More oxygen seems kind."
+        },
+        "whyRight": "The chest is not moving, so there has been no ventilation yet. Work through mask, position, suction, open mouth, pressure and then another airway.",
+        "memoryCues": [
+          "No chest rise, no resuscitation."
+        ],
+        "allOptions": {
+          "A": "Only below 60, after 30 seconds of breaths that move the chest.",
+          "B": "A heart with no oxygen will not answer. Air first.",
+          "C": "Oxygen that never reaches the lung does not help.",
+          "D": "Correct: the breaths are not going in."
+        },
+        "references": [
+          {
+            "source": "AHA and AAP neonatal resuscitation guidelines (2025)"
+          },
+          {
+            "source": "NSSK resource manual, MoHFW"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ventilation",
+        "resuscitation"
+      ],
+      "teaches": [
+        "b-nr-alg",
+        "b-nr-chest"
+      ]
+    },
+    {
+      "id": "q-nr-adr",
+      "stem": "A 3 kg baby has a heart rate of 40 after good ventilation by tube and 60 seconds of compressions. An umbilical vein catheter is in. Your ampoule is adrenaline 1 mg in 1 mL. How do you give 0.02 mg/kg?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.6 mL straight from the ampoule"
+        },
+        {
+          "key": "B",
+          "text": "Dilute 1 mL to 10 mL with saline and give 0.6 mL"
+        },
+        {
+          "key": "C",
+          "text": "Dilute 1 mL to 10 mL with saline and give 6 mL"
+        },
+        {
+          "key": "D",
+          "text": "0.06 mL straight from the ampoule"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The volume is right.",
+          "C": "The dilution is right.",
+          "D": "The amount of drug is right."
+        },
+        "whyRight": "Indian ampoules are 1 in 1000. One mL made up to 10 mL gives 0.1 mg/mL (1 in 10,000). The dose is 0.06 mg, so 0.6 mL, then a 3 mL saline flush.",
+        "memoryCues": [
+          "1 in 10,000: 0.2 mL per kg."
+        ],
+        "allOptions": {
+          "A": "That is 0.6 mg, ten times too much.",
+          "B": "Correct: 0.06 mg of 1 in 10,000.",
+          "C": "That is 0.6 mg, ten times too much.",
+          "D": "Too small to measure or to flush safely."
+        },
+        "references": [
+          {
+            "source": "AHA and AAP neonatal resuscitation guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "adrenaline",
+        "dose"
+      ],
+      "teaches": [
+        "b-nr-drugs"
+      ]
+    },
+    {
+      "id": "q-nr-apgar",
+      "stem": "Who should be told that the baby had birth asphyxia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parents of a baby with a 1-minute score of 4 and a 5-minute score of 9"
+        },
+        {
+          "key": "B",
+          "text": "Parents of a 29-week baby with a 5-minute score of 6 and cord pH 7.28"
+        },
+        {
+          "key": "C",
+          "text": "Parents of a term baby with a score of 3 at 5 and 10 minutes, cord pH 6.92, and fits at 6 hours"
+        },
+        {
+          "key": "D",
+          "text": "Parents of every baby who needed a bag and mask"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A score of 4 sounds bad.",
+          "B": "Six is below normal.",
+          "D": "They needed help to breathe."
+        },
+        "whyRight": "The diagnosis needs several findings together: a low score that stays low, acidosis in the cord artery and an ill brain, with other causes looked for.",
+        "memoryCues": [
+          "Score + gas + brain."
+        ],
+        "allOptions": {
+          "A": "A brief delay in breathing that recovered.",
+          "B": "Immature tone and breathing explain it; the gas is normal.",
+          "C": "Correct: score, gas and brain signs agree.",
+          "D": "Most have no lasting lack of oxygen."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 644: the Apgar score (2015, reaffirmed)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Apgar",
+        "asphyxia"
+      ],
+      "teaches": [
+        "b-nr-apgaruse"
+      ]
+    },
+    {
+      "id": "q-nr-cord",
+      "stem": "A term baby cries at once. The mother is HBsAg positive and has bled 200 mL. When do you clamp the cord?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At once, to keep the mother's blood out of the baby"
+        },
+        {
+          "key": "B",
+          "text": "At 1 to 3 minutes, baby on the mother's skin"
+        },
+        {
+          "key": "C",
+          "text": "At once, to prevent postpartum haemorrhage"
+        },
+        {
+          "key": "D",
+          "text": "After milking it four times"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds like a way to lower exposure.",
+          "C": "It was once part of active management.",
+          "D": "Milking moves blood fast."
+        },
+        "whyRight": "A crying baby gains iron stores from the wait. Hepatitis B and HIV are no reason to hurry. The mother gets oxytocin as usual within a minute.",
+        "memoryCues": [
+          "Crying baby, waiting cord."
+        ],
+        "allOptions": {
+          "A": "The baby has shared this circulation for months; early clamping does not lower the risk.",
+          "B": "Correct: then vaccine and immunoglobulin.",
+          "C": "Waiting does not raise bleeding; oxytocin is what prevents it.",
+          "D": "It is a second choice for some limp babies, not for one who cries."
+        },
+        "references": [
+          {
+            "source": "WHO recommendations: maternal and newborn postnatal care (2022)"
+          },
+          {
+            "source": "NSSK resource manual, MoHFW"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cord clamping",
+        "hepatitis B"
+      ],
+      "teaches": [
+        "b-nr-cord"
+      ]
+    },
+    {
+      "id": "q-nr-bleed",
+      "stem": "A 5-week-old breastfed baby born at home has a bulging fontanelle and bleeding from the gums. Nothing was injected at birth. What would most probably have prevented this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitamin K 1 mg IM at birth"
+        },
+        {
+          "key": "B",
+          "text": "Early cord clamping"
+        },
+        {
+          "key": "C",
+          "text": "Formula instead of breast milk"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis B vaccine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cord care is a birth matter.",
+          "C": "Breast milk is low in vitamin K, which is true.",
+          "D": "Liver disease can cause bleeding."
+        },
+        "whyRight": "Late vitamin K deficiency bleeding comes mostly at 2 to 12 weeks, and up to 6 months, chiefly in breastfed babies who had no injection. Half or more bleed in the brain. Treat now with vitamin K IV and plasma.",
+        "memoryCues": [
+          "One milligram, one minute, one brain."
+        ],
+        "allOptions": {
+          "A": "Correct: this is late vitamin K deficiency bleeding.",
+          "B": "It has no link with bleeding of this kind.",
+          "C": "The answer is the injection, not formula.",
+          "D": "It does not act this early."
+        },
+        "references": [
+          {
+            "source": "NSSK resource manual, MoHFW"
+          },
+          {
+            "source": "AAP policy: vitamin K and the newborn (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vitamin K",
+        "bleeding"
+      ],
+      "teaches": [
+        "b-nr-give"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nr-ten",
+      "front": "What share of babies need some help to breathe at birth?",
+      "back": "About 1 in 10. A few in 1000 need compressions or drugs.",
+      "sourceBlockId": "b-nr-change",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-min",
+      "front": "By when should ventilation start in a baby who is not breathing?",
+      "back": "Within 60 seconds of birth: the golden minute.",
+      "sourceBlockId": "b-nr-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-comp",
+      "front": "When to start compressions, and at what ratio?",
+      "back": "Heart rate below 60 after 30 seconds of breaths that move the chest. 3 compressions to 1 breath.",
+      "sourceBlockId": "b-nr-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-adr",
+      "front": "Adrenaline into the umbilical vein: volume of 1 in 10,000?",
+      "back": "0.1 to 0.3 mL/kg.",
+      "sourceBlockId": "b-nr-drugs",
+      "kind": "manual",
+      "sourcePart": "r-adr"
+    },
+    {
+      "id": "c-nr-oxy",
+      "front": "Starting oxygen for a term baby?",
+      "back": "21%: room air.",
+      "sourceBlockId": "b-nr-drugs",
+      "kind": "manual",
+      "sourcePart": "r-oxy"
+    },
+    {
+      "id": "c-nr-sat",
+      "front": "Target saturation at 5 minutes?",
+      "back": "80 to 85%, right hand.",
+      "sourceBlockId": "b-nr-drugs",
+      "kind": "manual",
+      "sourcePart": "r-sat"
+    },
+    {
+      "id": "c-nr-apg",
+      "front": "When do you repeat the Apgar after 5 minutes?",
+      "back": "Every 5 minutes up to 20 if it is below 7.",
+      "sourceBlockId": "b-nr-apgaruse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-gas",
+      "front": "Cord artery gas that supports a harmful lack of oxygen?",
+      "back": "pH below 7.0 or base deficit 12 or more.",
+      "sourceBlockId": "b-nr-apgaruse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-cord",
+      "front": "How long to wait before clamping the cord of a breathing baby?",
+      "back": "At least 60 seconds; 1 to 3 minutes in India.",
+      "sourceBlockId": "b-nr-cord",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nr-vitk",
+      "front": "Vitamin K at birth: dose?",
+      "back": "1 mg IM; 0.5 mg if under 1000 g.",
+      "sourceBlockId": "b-nr-give",
+      "kind": "manual",
+      "sourcePart": "r-vitk"
+    },
+    {
+      "id": "c-nr-bcg",
+      "front": "BCG at birth: dose and site?",
+      "back": "0.05 mL into the skin of the left upper arm.",
+      "sourceBlockId": "b-nr-give",
+      "kind": "manual",
+      "sourcePart": "r-bcg"
+    },
+    {
+      "id": "c-nr-ox",
+      "front": "Which limbs for pulse oximetry screening?",
+      "back": "Right hand and either foot, at 24 to 48 hours.",
+      "sourceBlockId": "b-nr-screen",
+      "kind": "manual",
+      "sourcePart": "r-spo2"
+    }
+  ]
+}

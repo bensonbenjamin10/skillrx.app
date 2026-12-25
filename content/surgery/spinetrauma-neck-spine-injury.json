@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "spinetrauma-neck-spine-injury",
+    "title": "Neck and spinal injury: penetrating neck wounds, clearing the cervical spine and cord injury",
+    "book": "bailey-love-28e",
+    "chapter": 30,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Penetrating neck trauma",
+      "Zones of the neck",
+      "NEXUS",
+      "Canadian C-spine rule",
+      "C-spine clearance",
+      "Spinal cord injury",
+      "ASIA score",
+      "Central cord syndrome",
+      "Brown-Sequard",
+      "Neurogenic shock",
+      "Hangman fracture",
+      "Chance fracture"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ATLS, 11th edition (American College of Surgeons, 2025)",
+      "AO Spine and Praxis: acute spinal cord injury (2024)",
+      "NICE NG41: Spinal injury",
+      "EAST: cervical collar clearance in the obtunded adult (2015)",
+      "AAST-WSES: neck vascular injury (2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:15:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sp-ccr",
+    "q-sp-neuro"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sp-neck",
+      "level": 1,
+      "text": "The injured neck: cut, stabbed or struck",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sp-platysma",
+      "content": [
+        {
+          "text": "The neck packs an airway, a gullet, four great arteries and the cord into a few centimetres. The question that matters in a stab is whether it has passed through the "
+        },
+        {
+          "text": "platysma",
+          "bold": true
+        },
+        {
+          "text": ". If it has, assume a deep injury until you have excluded one. Do not probe the wound: you may lift the clot off the carotid. The old rule explored every zone II wound and scanned the others. Many of those operations found nothing. Today signs and CT angiography lead (the \"no-zone\" approach), and the zone tells the surgeon which incision to plan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-zones",
+      "rowHeaders": true,
+      "columns": [
+        "Zone",
+        "Limits",
+        "What lies there",
+        "Why it is hard"
+      ],
+      "rows": [
+        {
+          "id": "r-z1",
+          "cells": [
+            "I",
+            "Sternal notch and clavicles to the cricoid",
+            "Great vessels, trachea, oesophagus, lung apex, thoracic duct",
+            "Control may need the chest opened"
+          ]
+        },
+        {
+          "id": "r-z2",
+          "cells": [
+            "II",
+            "Cricoid to the angle of the mandible",
+            "Carotid, jugular, larynx, pharynx, vagus",
+            "Easy to reach; the commonest zone hit"
+          ]
+        },
+        {
+          "id": "r-z3",
+          "cells": [
+            "III",
+            "Angle of the mandible to the skull base",
+            "Distal internal carotid, vertebral artery, last cranial nerves",
+            "Hard to reach; often treated by angiography"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sp-alg",
+      "title": "Wound through the platysma",
+      "nodes": [
+        {
+          "id": "n-hard",
+          "text": "Press on the bleeding and secure a threatened airway early. Is there shock, pulsatile bleeding, an expanding haematoma, a bruit or thrill, air bubbling from the wound, or a stroke?",
+          "branches": [
+            {
+              "label": "Yes, a hard sign",
+              "outcome": "Theatre now. If it lies in zone I or III and pressure holds the bleeding, a rapid CT angiogram can plan the approach."
+            },
+            {
+              "label": "No",
+              "to": "n-soft"
+            }
+          ]
+        },
+        {
+          "id": "n-soft",
+          "text": "Is there a soft sign: a stable haematoma, hoarseness, painful swallowing, blood in the saliva, surgical emphysema, or a track near a vessel?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-cta"
+            },
+            {
+              "label": "No, and the patient is well",
+              "outcome": "Observe with repeated examination. Most centres still do a CT angiogram."
+            }
+          ]
+        },
+        {
+          "id": "n-cta",
+          "text": "CT angiogram of the neck, whatever the zone. Is the airway or gullet possibly injured?",
+          "branches": [
+            {
+              "label": "Yes, or the track is close",
+              "outcome": "Laryngoscopy and bronchoscopy. Contrast swallow plus oesophagoscopy: neither alone is enough."
+            },
+            {
+              "label": "No, and the vessels are intact",
+              "outcome": "Clean and close the wound. Observe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sp-explore",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ctrl",
+          "text": "Direct pressure all the way to theatre. If a finger cannot hold it, pass a Foley catheter into the track and fill the balloon."
+        },
+        {
+          "id": "i-incise",
+          "text": "Prepare from the ear to the knees: you may need the chest, and a vein from the thigh. Cut along the anterior border of sternocleidomastoid."
+        },
+        {
+          "id": "i-open",
+          "text": "Divide the common facial vein to reach the carotid. Get control below and above before opening the haematoma."
+        },
+        {
+          "id": "i-art",
+          "text": "Repair the common or internal carotid, even with a deficit in most patients. One jugular vein can be tied. Head down against air embolism."
+        },
+        {
+          "id": "i-oes",
+          "text": "Close the oesophagus over healthy edges, lay a muscle flap between it and any arterial or tracheal repair, and drain it."
+        },
+        {
+          "id": "i-risk",
+          "text": "At risk: vagus in the carotid sheath, hypoglossal nerve high up, recurrent laryngeal nerve in the groove, marginal mandibular nerve under the jaw, thoracic duct low on the left."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-blunt",
+      "content": [
+        {
+          "text": "Blunt injury",
+          "bold": true
+        },
+        {
+          "text": " can crush the larynx: hoarse voice, surgical emphysema, a flattened Adam's apple. Intubate only under vision, or do a tracheostomy below the injury; a blind tube can finish the tear. Blunt force can also split the lining of the carotid or vertebral artery. The patient looks well, then has a stroke hours to days later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sp-hard",
+      "questionId": "q-sp-hard"
+    },
+    {
+      "type": "text",
+      "id": "b-sp-bcvi",
+      "content": [
+        {
+          "text": "Scan the neck vessels",
+          "bold": true
+        },
+        {
+          "text": " (Denver criteria) after a cervical fracture of C1 to C3, any subluxation or a fracture into the foramen transversarium; a displaced midface or mandible fracture; a skull base fracture; near-hanging; or a deficit the head CT does not explain. Start aspirin or heparin as soon as bleeding elsewhere allows, and repeat the CT angiogram at about 7 to 10 days."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-clear",
+      "level": 1,
+      "text": "Clearing the cervical spine",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sp-protect",
+      "content": "Protect first, then clear quickly. After blunt injury, hold the head in line, restrict movement, and remove the long board as soon as the patient is on a trolley. Collars cause pressure sores, raise intracranial pressure and make intubation harder, so every hour in one needs a reason. A penetrating wound without a deficit needs no collar."
+    },
+    {
+      "type": "table",
+      "id": "b-sp-rules",
+      "rowHeaders": true,
+      "columns": [
+        "Rule",
+        "Who it is for",
+        "No imaging needed when"
+      ],
+      "rows": [
+        {
+          "id": "r-nexus",
+          "cells": [
+            "NEXUS",
+            "Alert, stable blunt injury",
+            "All five are absent: midline tenderness, focal deficit, reduced alertness, intoxication, painful distracting injury"
+          ]
+        },
+        {
+          "id": "r-ccr",
+          "cells": [
+            "Canadian C-spine rule",
+            "GCS 15, stable, aged 16 or over",
+            "(1) No high-risk factor: age 65 or over, dangerous mechanism, tingling in the limbs. (2) At least one low-risk factor: simple rear-end crash, sitting up, has walked, pain came on later, no midline tenderness. (3) Turns the head 45 degrees each way"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sp-mech",
+      "content": [
+        {
+          "text": "Dangerous mechanism",
+          "bold": true
+        },
+        {
+          "text": " in the Canadian rule: a fall from 1 metre or 5 stairs, a load on top of the head (diving), a crash at high speed or with rollover or ejection, a motorised recreational vehicle, or a bicycle collision. NICE adds horse-riding accidents."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-c7",
+      "title": "Where people go wrong: the film that stops at C6",
+      "content": "A lateral film that does not show the top of T1 has not cleared the neck. The cervicothoracic junction is where fractures are missed. In adults who need imaging, thin-slice CT is the first test. About 1 in 10 patients with one spinal fracture has another at a different level, so then image the whole spine. MRI is for a deficit, or for ligament injury when CT is normal but the pain or the examination does not fit. In an unconscious adult, EAST (2015) conditionally supports removing the collar after a normal high-quality CT alone; get an MRI if a limb does not move normally."
+    },
+    {
+      "type": "image",
+      "id": "b-sp-facet",
+      "kind": "scan",
+      "asset": {
+        "sha256": "40344c02b84b844687a6ad89033eefa49ad5b2ad3548ae500fe353d1f6759cc6",
+        "width": 750,
+        "height": 1407
+      },
+      "alt": "Lateral X-ray of the skull and neck. A red arrow points to a step in the front line of the cervical vertebrae, where C4 has slipped forward on C5. The shoulders hide the lowest cervical vertebrae.",
+      "caption": "C4 has slipped forward on C5 after a dive into shallow water: both facets were dislocated. The shoulders hide C7 and T1, so this film alone cannot clear the neck.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bilateral C4/C5 facet dislocation on lateral cervical X-ray (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10722344/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2023;15(11):e48846, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-sp-ccr",
+      "questionId": "q-sp-ccr"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-cord",
+      "level": 1,
+      "text": "Reading the injured cord",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sp-level",
+      "content": [
+        {
+          "text": "Examine power, pinprick and light touch on both sides, then the perineum. The "
+        },
+        {
+          "text": "neurological level",
+          "bold": true
+        },
+        {
+          "text": " is the lowest segment with normal feeling and at least grade 3 power on both sides, with everything above it normal. The bony level is often different. In cervical injury, breathing decides survival: the diaphragm is C3 to C5. Injury above C5 usually needs early intubation, and a lower cervical one can tire over days. Follow the vital capacity."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-ais",
+      "rowHeaders": true,
+      "columns": [
+        "ASIA grade",
+        "What is left below the level"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "A, complete",
+            "Nothing in S4 and S5: no perianal feeling, no deep anal pressure, no voluntary squeeze"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B, sensory incomplete",
+            "Feeling is present, including S4 and S5; no movement"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C, motor incomplete",
+            "Movement, but fewer than half of the key muscles below the level reach grade 3"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D, motor incomplete",
+            "At least half of those muscles reach grade 3 or more"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "E, normal",
+            "Recovered after an earlier deficit"
+          ]
+        }
+      ],
+      "caption": "ASIA Impairment Scale. Grade 3 power means movement against gravity."
+    },
+    {
+      "type": "table",
+      "id": "b-sp-synd",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Usual cause",
+        "Signs"
+      ],
+      "rows": [
+        {
+          "id": "r-central",
+          "cells": [
+            "Central cord",
+            "Older person with a narrow canal, hyperextension fall",
+            "Arms weaker than legs, hands worst; bladder often affected"
+          ]
+        },
+        {
+          "id": "r-ant",
+          "cells": [
+            "Anterior cord",
+            "Flexion injury, or loss of anterior spinal artery flow",
+            "Power, pain and temperature lost; position and vibration kept. Poor outlook"
+          ]
+        },
+        {
+          "id": "r-bs",
+          "cells": [
+            "Brown-Sequard",
+            "Stab, one half of the cord cut",
+            "Same side: weakness, position and vibration lost. Opposite side: pain and temperature lost. Best outlook"
+          ]
+        },
+        {
+          "id": "r-conus",
+          "cells": [
+            "Conus and cauda equina",
+            "Thoracolumbar burst fracture",
+            "Saddle numbness, retention, lax sphincter; flaccid legs in cauda equina injury"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sp-sacral",
+      "content": [
+        {
+          "text": "Sacral sparing",
+          "bold": true
+        },
+        {
+          "text": " is the most useful minute of the examination. Perianal feeling or a voluntary squeeze makes the injury incomplete, and incomplete injuries can recover well. Record it before surgery, with the time."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-shock",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Spinal shock",
+        "Neurogenic shock",
+        "Bleeding"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What it is",
+            "Reflexes and tone lost below the injury",
+            "Loss of sympathetic tone, injury at T6 or above",
+            "Loss of volume"
+          ]
+        },
+        {
+          "id": "r-pulse",
+          "cells": [
+            "Pulse and skin",
+            "Not a circulatory state",
+            "Slow or normal pulse; warm, dry skin",
+            "Fast pulse; cold skin"
+          ]
+        },
+        {
+          "id": "r-do",
+          "cells": [
+            "What it means",
+            "You cannot call the injury complete until it passes, usually within days. The bulbocavernosus reflex is among the first to return",
+            "Fluid in small amounts, then noradrenaline; atropine for a slow pulse",
+            "Find it and stop it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-neuro",
+      "title": "Where people go wrong: calling low pressure neurogenic too soon",
+      "content": "A cord injury does not protect anyone from a ruptured spleen, and it hides the pain and the guarding. Treat hypotension as bleeding until chest film, pelvic film and FAST have been done. A slow pulse does not exclude haemorrhage. Injury below T6 rarely explains shock."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sp-central",
+      "questionId": "q-sp-central"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-treat",
+      "level": 1,
+      "text": "Fracture patterns and treatment",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-sp-frac",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "How it happens",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-jeff",
+          "cells": [
+            "Jefferson: burst ring of C1",
+            "Load on top of the head",
+            "Cord often spared, as the ring opens outward. Stable only if the transverse ligament holds"
+          ]
+        },
+        {
+          "id": "r-odont",
+          "cells": [
+            "Odontoid (C2)",
+            "Falls in the old, crashes in the young",
+            "Type II, across the base, is the one that fails to unite. Collar, screw or C1 to C2 fusion"
+          ]
+        },
+        {
+          "id": "r-hang",
+          "cells": [
+            "Hangman: both pars of C2",
+            "Hyperextension",
+            "Most heal in a collar or halo; fix if displaced or the disc is torn"
+          ]
+        },
+        {
+          "id": "r-facet",
+          "cells": [
+            "Facet dislocation",
+            "Flexion with rotation or distraction",
+            "About 25% slip if one side, 50% if both. Reduce early, then fix"
+          ]
+        },
+        {
+          "id": "r-burst",
+          "cells": [
+            "Burst fracture, often T12 to L2",
+            "Fall on the feet",
+            "Bone may be pushed into the canal. Look for a broken heel"
+          ]
+        },
+        {
+          "id": "r-chance",
+          "cells": [
+            "Chance: split through the vertebra from behind",
+            "Lap belt",
+            "Unstable. Look for a bowel or pancreatic injury"
+          ]
+        },
+        {
+          "id": "r-ank",
+          "cells": [
+            "Stiff spine: ankylosing spondylitis or hyperostosis",
+            "Trivial fall",
+            "Breaks through all columns, with epidural haematoma. CT the whole spine; splint the neck in its usual bent position"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sp-early",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-time",
+          "text": [
+            {
+              "text": "Decompress within 24 hours",
+              "bold": true
+            },
+            {
+              "text": " of injury when medically feasible, at any level. AO Spine and Praxis (2024) recommend it: patients operated early were about twice as likely to gain two or more ASIA grades."
+            }
+          ]
+        },
+        {
+          "id": "i-map",
+          "text": [
+            {
+              "text": "Mean arterial pressure",
+              "bold": true
+            },
+            {
+              "text": " at least 75 to 80 and not above 90 to 95 mmHg for 3 to 7 days (same guideline; weak evidence). The older advice was 85 to 90 for 7 days."
+            }
+          ]
+        },
+        {
+          "id": "i-reduce",
+          "text": "A dislocated neck in an awake, cooperative patient can be reduced by traction with repeated examination. MRI first if the patient cannot be examined: a disc may be pushed into the cord."
+        },
+        {
+          "id": "i-stable",
+          "text": "No deficit: morphology, nerves and the posterior ligaments decide. On the AO thoracolumbar score, under 4 is treated without surgery, over 5 with it, and 4 to 5 is a choice."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-steroid",
+      "title": "Where people go wrong: high-dose methylprednisolone by reflex",
+      "content": "NICE says do not use it for acute cord injury, and North American neurosurgeons (2013) also advise against it. The benefit in the old trials was small and came from a subgroup, while infection and bleeding rose. AO Spine (2017) left a 24-hour course started within 8 hours as an option only. Dexamethasone for a tumour pressing on the cord is a different matter."
+    },
+    {
+      "type": "list",
+      "id": "b-sp-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-skin",
+          "text": "Skin: turn every 2 hours from the first hour. A sacral sore can cost months."
+        },
+        {
+          "id": "i-bladder",
+          "text": "Bladder: indwelling catheter first, then clean intermittent catheterisation. Start a bowel routine."
+        },
+        {
+          "id": "i-clot",
+          "text": "Clots: mechanical devices at once; low molecular weight heparin within 72 hours if bleeding is controlled."
+        },
+        {
+          "id": "i-gut",
+          "text": "Gut: nasogastric tube for ileus, stress ulcer prophylaxis, early feeding."
+        },
+        {
+          "id": "i-sux",
+          "text": "Anaesthesia: avoid suxamethonium from 48 hours after the injury; it can release a lethal amount of potassium."
+        },
+        {
+          "id": "i-ad",
+          "text": [
+            {
+              "text": "Later, with injury at T6 or above: sudden high pressure, pounding headache, sweating and a slow pulse are "
+            },
+            {
+              "text": "autonomic dysreflexia",
+              "bold": true
+            },
+            {
+              "text": ". Sit the patient up, loosen clothes, then empty the bladder and rectum. If the systolic pressure stays at 150 mmHg or more, give a short-acting drug: a nitrate, or nifedipine 10 mg to bite and swallow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sp-time",
+      "questionId": "q-sp-time"
+    },
+    {
+      "type": "india",
+      "id": "b-sp-india",
+      "content": "Many people with a broken spine in India have fallen from a roof, a tree or into a well, and are lifted by the arms and legs into a car. Teach attendants to keep the head, trunk and legs in line. Do not delay transfer for a steroid infusion. Ask about months of back pain, fever or a gibbus: a fall can uncover spinal tuberculosis. Lasting cord injury counts as a locomotor disability under the Rights of Persons with Disabilities Act, 2016, so arrange the disability certificate and Unique Disability ID before discharge.",
+      "sources": [
+        "Rights of Persons with Disabilities Act, 2016"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sp-neuro",
+      "questionId": "q-sp-neuro"
+    },
+    {
+      "type": "summary",
+      "id": "b-sp-summary",
+      "points": [
+        {
+          "id": "p-neck",
+          "text": "Through the platysma: hard sign to theatre, everyone else to CT angiography. Zones plan the incision."
+        },
+        {
+          "id": "p-clear",
+          "text": "NEXUS or the Canadian rule clears the alert patient. Otherwise CT. A film without T1 clears nothing."
+        },
+        {
+          "id": "p-ais",
+          "text": "S4 and S5 decide complete or incomplete. Test them and write the time."
+        },
+        {
+          "id": "p-synd",
+          "text": "Central: hands worst. Anterior: position sense kept. Brown-Sequard: weak one side, no pain the other."
+        },
+        {
+          "id": "p-shock",
+          "text": "Shock is bleeding until proved otherwise. Neurogenic shock needs a level at T6 or above."
+        },
+        {
+          "id": "p-treat",
+          "text": "Decompress within 24 hours, mean pressure 75 to 80 up to 90 to 95 mmHg for 3 to 7 days, no routine steroid."
+        },
+        {
+          "id": "p-care",
+          "text": "Skin, bladder, clots and breathing decide who lives well."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sp-hard",
+      "stem": "A man is stabbed on the left side of the neck, just above the cricoid. Pulse 124, BP 88/54. The swelling is growing and his voice is thickening. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT angiogram, then decide"
+        },
+        {
+          "key": "B",
+          "text": "Probe the wound to see if the platysma is breached"
+        },
+        {
+          "key": "C",
+          "text": "Rigid collar and observation in intensive care"
+        },
+        {
+          "key": "D",
+          "text": "Secure the airway now and go straight to theatre"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CT angiography is the first test in most neck wounds.",
+          "B": "Breach of the platysma is the first question.",
+          "C": "A neck wound makes everyone think of the spine."
+        },
+        "whyRight": "Shock and an expanding haematoma are hard signs. The airway is distorting by the minute, so the most experienced person secures it now, with a surgical airway ready. Then explore through an incision along sternocleidomastoid.",
+        "memoryCues": [
+          "Hard sign: theatre. Soft sign: scanner."
+        ],
+        "allOptions": {
+          "A": "Right for a stable patient. He has hard signs and an airway about to close.",
+          "B": "Probing can dislodge a clot. The expanding haematoma has already answered it.",
+          "C": "A collar hides the haematoma and does not help a stab without a deficit.",
+          "D": "Correct: hard signs mean airway and exploration."
+        },
+        "references": [
+          {
+            "source": "ATLS Student Course Manual, 11th edition, American College of Surgeons, 2025"
+          },
+          {
+            "source": "Bailey & Love 28e, The neck and spine (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neck trauma",
+        "airway"
+      ],
+      "teaches": [
+        "b-sp-alg",
+        "b-sp-platysma"
+      ]
+    },
+    {
+      "id": "q-sp-ccr",
+      "stem": "A woman of 70 slipped on a wet floor. She is alert and sober, with GCS 15. Her neck aches, there is no midline tenderness, and she walked into casualty. Do you image the neck by the Canadian rule?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: she has no midline tenderness"
+        },
+        {
+          "key": "B",
+          "text": "No: she walked in"
+        },
+        {
+          "key": "C",
+          "text": "Yes: age 65 or over is a high-risk factor"
+        },
+        {
+          "key": "D",
+          "text": "Only if she cannot turn her head 45 degrees"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Absence of midline tenderness clears a patient in NEXUS if the other four are absent.",
+          "B": "Walking is a low-risk factor in the rule.",
+          "D": "Rotation is the last step of the rule."
+        },
+        "whyRight": "The Canadian rule goes in order, and high-risk factors come first. Age 65 or over is one of them, so she is imaged whatever else you find. Old, stiff, thin bones break in falls from standing height, most often at the odontoid.",
+        "memoryCues": [
+          "65, danger, tingling: scan."
+        ],
+        "allOptions": {
+          "A": "A low-risk factor. It counts only after high-risk factors are excluded.",
+          "B": "It allows testing of movement only if step one is passed.",
+          "C": "Correct: age alone ends the rule at step one. CT.",
+          "D": "Never test movement in a patient with a high-risk factor."
+        },
+        "references": [
+          {
+            "source": "Stiell IG et al, Canadian C-spine rule, JAMA 2001"
+          },
+          {
+            "source": "NICE NG41: Spinal injury, assessment and initial management"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "c-spine clearance"
+      ],
+      "teaches": [
+        "b-sp-rules"
+      ]
+    },
+    {
+      "id": "q-sp-central",
+      "stem": "A man of 68 falls forward and strikes his chin. He can walk with help, but his hands are almost useless and burn. Pinprick is felt around the anus. CT shows spondylosis and no fracture. Which injury is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Central cord syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Anterior cord syndrome"
+        },
+        {
+          "key": "C",
+          "text": "Brown-Sequard syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Bilateral brachial plexus injury"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Both are incomplete injuries of the front and middle of the cord.",
+          "C": "It is the best-known incomplete syndrome.",
+          "D": "Both arms are weak and the legs are nearly normal."
+        },
+        "whyRight": "The neck bent back and the stiff, narrow canal squeezed the centre of the cord. Arm and hand function suffers most. A normal CT does not exclude it: ask for an MRI.",
+        "memoryCues": [
+          "MUD: Motor more than sensory, Upper more than lower, Distal more than proximal."
+        ],
+        "allOptions": {
+          "A": "Correct: hyperextension in a narrow canal, hands worst, sacral sparing.",
+          "B": "That takes the legs too, with loss of pain and temperature.",
+          "C": "That is one-sided weakness with opposite-sided loss of pain, usually after a stab.",
+          "D": "Rare on both sides, and it would not follow a simple hyperextension fall."
+        },
+        "references": [
+          {
+            "source": "AO Spine and Praxis Spinal Cord Institute: acute spinal cord injury guidelines, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cord syndromes"
+      ],
+      "teaches": [
+        "b-sp-synd",
+        "b-sp-sacral"
+      ]
+    },
+    {
+      "id": "q-sp-time",
+      "stem": "A 24-year-old has a C5/C6 fracture dislocation, ASIA B, 5 hours after a crash. He is stable and has no other injury. MRI shows cord compression. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methylprednisolone for 48 hours, then operate"
+        },
+        {
+          "key": "B",
+          "text": "Reduce, decompress and stabilise within 24 hours of injury"
+        },
+        {
+          "key": "C",
+          "text": "Wait 5 to 7 days for cord swelling to settle"
+        },
+        {
+          "key": "D",
+          "text": "Halo vest for 12 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High-dose steroid was routine for years.",
+          "C": "Operating on a swollen cord feels dangerous.",
+          "D": "A halo holds many upper cervical fractures."
+        },
+        "whyRight": "He has an incomplete injury with ongoing compression, which is the patient with most to gain. Surgery within 24 hours is recommended when feasible. Keep the mean pressure at 75 to 80 mmHg or more meanwhile.",
+        "memoryCues": [
+          "Time is spine: 24 hours."
+        ],
+        "allOptions": {
+          "A": "48 hours brings more infection and no clear gain. NICE advises against the drug.",
+          "B": "Correct: early decompression, with blood pressure support.",
+          "C": "Delay prolongs the compression and loses recovery.",
+          "D": "It does not decompress the cord and holds a facet dislocation poorly."
+        },
+        "references": [
+          {
+            "source": "AO Spine and Praxis Spinal Cord Institute: acute spinal cord injury guidelines, 2024"
+          },
+          {
+            "source": "NICE NG41: Spinal injury, assessment and initial management"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cord injury",
+        "timing of surgery"
+      ],
+      "teaches": [
+        "b-sp-early",
+        "b-sp-steroid"
+      ]
+    },
+    {
+      "id": "q-sp-neuro",
+      "stem": "After a fall from a tree a man cannot move his legs and feels nothing below the umbilicus (T10). Pulse 118, BP 78/50, hands cold. What explains the pressure until proved otherwise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neurogenic shock"
+        },
+        {
+          "key": "B",
+          "text": "Spinal shock"
+        },
+        {
+          "key": "C",
+          "text": "Bleeding"
+        },
+        {
+          "key": "D",
+          "text": "Pain and fear"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has a cord injury and he is hypotensive.",
+          "B": "The name sounds like a cause of low pressure.",
+          "D": "Pain gives a fast pulse."
+        },
+        "whyRight": "A level of T10 spares most sympathetic outflow, so the cord does not explain this. Fast and cold means blood loss. He will not guard a ruptured spleen because he cannot feel it: do eFAST and give blood.",
+        "memoryCues": [
+          "Slow and warm: nerve. Fast and cold: blood."
+        ],
+        "allOptions": {
+          "A": "That needs a lesion at T6 or above, and gives warm skin and a slow pulse.",
+          "B": "It means lost reflexes and tone, not low blood pressure.",
+          "C": "Correct: fast pulse, cold hands and a T10 level.",
+          "D": "Pain raises blood pressure. It does not drop it to 78."
+        },
+        "references": [
+          {
+            "source": "ATLS Student Course Manual, 11th edition, American College of Surgeons, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neurogenic shock"
+      ],
+      "teaches": [
+        "b-sp-neuro",
+        "b-sp-shock"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sp-hard",
+      "front": "Name the hard signs in a penetrating neck wound.",
+      "back": "Shock, pulsatile bleeding, expanding haematoma, bruit or thrill, air bubbling from the wound, stroke.",
+      "sourceBlockId": "b-sp-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-zones",
+      "front": "What are the limits of zone II of the neck?",
+      "back": "Cricoid cartilage to the angle of the mandible.",
+      "sourceBlockId": "b-sp-zones",
+      "kind": "manual",
+      "sourcePart": "r-z2"
+    },
+    {
+      "id": "c-sp-bcvi",
+      "front": "Which cervical fractures call for a CT angiogram of the neck?",
+      "back": "C1 to C3, any subluxation, and fractures into the foramen transversarium.",
+      "sourceBlockId": "b-sp-bcvi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-nexus",
+      "front": "The five NEXUS criteria?",
+      "back": "Midline tenderness, focal deficit, reduced alertness, intoxication, painful distracting injury. All absent: no imaging.",
+      "sourceBlockId": "b-sp-rules",
+      "kind": "manual",
+      "sourcePart": "r-nexus"
+    },
+    {
+      "id": "c-sp-ccr",
+      "front": "High-risk factors in the Canadian C-spine rule?",
+      "back": "Age 65 or over, dangerous mechanism, tingling in the limbs.",
+      "sourceBlockId": "b-sp-rules",
+      "kind": "manual",
+      "sourcePart": "r-ccr"
+    },
+    {
+      "id": "c-sp-aisa",
+      "front": "What makes a cord injury complete (ASIA A)?",
+      "back": "No feeling and no voluntary movement at S4 and S5.",
+      "sourceBlockId": "b-sp-ais",
+      "kind": "manual",
+      "sourcePart": "r-a"
+    },
+    {
+      "id": "c-sp-bs",
+      "front": "Brown-Sequard: what is lost on each side?",
+      "back": "Same side: power, position, vibration. Opposite side: pain and temperature.",
+      "sourceBlockId": "b-sp-synd",
+      "kind": "manual",
+      "sourcePart": "r-bs"
+    },
+    {
+      "id": "c-sp-neuro",
+      "front": "How does neurogenic shock differ from bleeding at the bedside?",
+      "back": "Slow or normal pulse and warm dry skin, with a lesion at T6 or above. Bleeding is fast and cold.",
+      "sourceBlockId": "b-sp-shock",
+      "kind": "manual",
+      "sourcePart": "r-pulse"
+    },
+    {
+      "id": "c-sp-t24",
+      "front": "When should an injured, compressed cord be decompressed?",
+      "back": "Within 24 hours of injury when medically feasible (AO Spine and Praxis, 2024).",
+      "sourceBlockId": "b-sp-early",
+      "kind": "manual",
+      "sourcePart": "i-time"
+    },
+    {
+      "id": "c-sp-map",
+      "front": "Mean pressure target after acute cord injury?",
+      "back": "At least 75 to 80 and not above 90 to 95 mmHg, for 3 to 7 days.",
+      "sourceBlockId": "b-sp-early",
+      "kind": "manual",
+      "sourcePart": "i-map"
+    },
+    {
+      "id": "c-sp-chance",
+      "front": "A Chance fracture from a lap belt: what else do you look for?",
+      "back": "Bowel and pancreatic injury.",
+      "sourceBlockId": "b-sp-frac",
+      "kind": "manual",
+      "sourcePart": "r-chance"
+    },
+    {
+      "id": "c-sp-odont",
+      "front": "Which odontoid fracture most often fails to unite?",
+      "back": "Type II, across the base of the dens.",
+      "sourceBlockId": "b-sp-frac",
+      "kind": "manual",
+      "sourcePart": "r-odont"
+    },
+    {
+      "id": "c-sp-ad",
+      "front": "First steps in autonomic dysreflexia?",
+      "back": "Sit up, loosen clothes, empty the bladder, then the rectum.",
+      "sourceBlockId": "b-sp-care",
+      "kind": "manual",
+      "sourcePart": "i-ad"
+    }
+  ]
+}

@@ -1,0 +1,1476 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "obintro-maternal-mortality-statistics",
+    "title": "Maternal and perinatal mortality: definitions, Indian figures, near miss and MDSR",
+    "book": "williams-obstetrics-26e",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "MMR",
+      "Maternal mortality ratio",
+      "Perinatal mortality rate",
+      "Neonatal mortality rate",
+      "Near miss",
+      "MDSR",
+      "Three delays",
+      "JSY and JSSK",
+      "SUMAN",
+      "LaQshya"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "SRS Special Bulletin on Maternal Mortality in India 2022-24 (2026)",
+      "SRS Statistical Report 2024",
+      "NFHS-6 (2023-24) India fact sheet",
+      "WHO: Trends in maternal mortality 2000 to 2023 (2025)",
+      "WHO: Global and regional causes of maternal deaths 2009-20 (2025)",
+      "WHO near-miss approach for maternal health (2011)",
+      "MoHFW: Maternal Near Miss Review operational guidelines (2014)",
+      "MoHFW: Guidelines for Maternal Death Surveillance and Response (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T20:15:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ob-calc",
+    "q-ob-class"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ob-def",
+      "level": 1,
+      "text": "What each rate counts",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ob-matdef",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "maternal death",
+          "bold": true
+        },
+        {
+          "text": " is the death of a woman while pregnant or "
+        },
+        {
+          "text": "within 42 days of the end of pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", whatever its length or site, from a cause related to or made worse by the pregnancy or its care. Accidental and incidental causes are left out. A "
+        },
+        {
+          "text": "late maternal death",
+          "bold": true
+        },
+        {
+          "text": " has the same kinds of cause, but falls after 42 days and within one year."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-types",
+      "caption": "Three words to sort any death",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Meaning",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-direct",
+          "cells": [
+            "Direct obstetric",
+            "A complication of pregnancy, birth or the weeks after, or of the treatment given",
+            [
+              {
+                "text": "Haemorrhage, eclampsia, sepsis, unsafe abortion, ruptured ectopic, anaesthetic death. WHO also puts "
+              },
+              {
+                "text": "suicide",
+                "bold": true
+              },
+              {
+                "text": " here"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-indirect",
+          "cells": [
+            "Indirect obstetric",
+            "A disease she already had, or that began in pregnancy, made worse by it",
+            "Rheumatic heart disease, severe anaemia, tuberculosis, viral hepatitis"
+          ]
+        },
+        {
+          "id": "r-incid",
+          "cells": [
+            "Incidental",
+            "Pregnancy played no part. Not counted as a maternal death",
+            "Road accident, snake bite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-rates",
+      "caption": "Top line, bottom line",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Counts",
+        "Out of"
+      ],
+      "rows": [
+        {
+          "id": "r-mmr",
+          "cells": [
+            [
+              {
+                "text": "Maternal mortality "
+              },
+              {
+                "text": "ratio",
+                "bold": true
+              }
+            ],
+            "Maternal deaths",
+            [
+              {
+                "text": "100,000 live births",
+                "bold": true
+              },
+              {
+                "text": ": the risk of each pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mrate",
+          "cells": [
+            [
+              {
+                "text": "Maternal mortality "
+              },
+              {
+                "text": "rate",
+                "bold": true
+              }
+            ],
+            "Maternal deaths",
+            "100,000 women aged 15 to 49 a year: the risk of each pregnancy and how often women are pregnant"
+          ]
+        },
+        {
+          "id": "r-life",
+          "cells": [
+            "Lifetime risk",
+            "Chance that a girl of 15 will one day die of a maternal cause",
+            "Given as 1 in so many"
+          ]
+        },
+        {
+          "id": "r-sbr",
+          "cells": [
+            "Stillbirth rate",
+            "Babies born dead at 28 weeks or more (WHO, for comparing countries)",
+            [
+              {
+                "text": "1,000 "
+              },
+              {
+                "text": "total",
+                "bold": true
+              },
+              {
+                "text": " births, live and still"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pmr",
+          "cells": [
+            "Perinatal mortality rate",
+            [
+              {
+                "text": "Stillbirths "
+              },
+              {
+                "text": "plus deaths in the first 7 days",
+                "bold": true
+              },
+              {
+                "text": " (days 0 to 6)"
+              }
+            ],
+            [
+              {
+                "text": "1,000 "
+              },
+              {
+                "text": "total",
+                "bold": true
+              },
+              {
+                "text": " births"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nmr",
+          "cells": [
+            "Neonatal mortality rate",
+            "Deaths in the first 28 days: early is days 0 to 6, late is days 7 to 27",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-imr",
+          "cells": [
+            "Infant mortality rate",
+            "Deaths before the first birthday",
+            "1,000 live births"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ob-trap-denom",
+      "title": "Where people go wrong: the wrong bottom line",
+      "content": [
+        {
+          "text": "A baby who was stillborn cannot sit in a count of live births. So "
+        },
+        {
+          "text": "any rate that includes stillbirths is divided by total births",
+          "bold": true
+        },
+        {
+          "text": ": stillbirth and perinatal. Neonatal, infant and maternal figures use live births. The MMR is a ratio, because the women who miscarried or had a stillbirth are in the top line but not in the bottom one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ob-perinatal",
+      "content": "The perinatal rate tells you about care in late pregnancy, in labour and on the first day. The neonatal rate adds newborn care: most of these deaths come from preterm birth, birth asphyxia, infection and malformations. Later infant deaths speak more of infection, food and housing. As a country improves, the later deaths fall first and the share in the first week grows. Definitions of stillbirth differ between countries; the limits are set out in \"Stillbirth: diagnosis, birth, finding the cause and caring for the family\"."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-calc",
+      "questionId": "q-ob-calc"
+    },
+    {
+      "type": "heading",
+      "id": "h-ob-india",
+      "level": 1,
+      "text": "The latest figures",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-ob-mmr-trend",
+      "caption": "Maternal mortality ratio in India (Sample Registration System)",
+      "rowHeaders": true,
+      "columns": [
+        "Period",
+        "Deaths per 100,000 live births"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "2014 to 2016",
+            "130"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "2016 to 2018",
+            "113"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "2018 to 2020",
+            "97"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "2019 to 2021",
+            "93"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "2020 to 2022",
+            "88"
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            "2021 to 2023",
+            "88"
+          ]
+        },
+        {
+          "id": "r-g",
+          "cells": [
+            [
+              {
+                "text": "2022 to 2024",
+                "bold": true
+              },
+              {
+                "text": " (released May 2026)"
+              }
+            ],
+            [
+              {
+                "text": "87",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ob-mmr-text",
+      "content": [
+        {
+          "text": "The target of Sustainable Development Goal 3.1 is a world ratio "
+        },
+        {
+          "text": "below 70 by 2030",
+          "bold": true
+        },
+        {
+          "text": ". For 2023 the UN put the world at 197, with about 260,000 deaths, and India at 80; its method differs from the SRS, so do not mix the two series. The national figure hides the map. In SRS 2021 to 2023, Kerala and Andhra Pradesh stood at 30 and Tamil Nadu at 35, but Odisha at 153, Chhattisgarh at 146, Madhya Pradesh at 142 and Uttar Pradesh at 141."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-child",
+      "caption": "Babies and births: the newest Indian numbers",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Figure",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-nmr",
+          "cells": [
+            "Neonatal mortality rate",
+            [
+              {
+                "text": "18",
+                "bold": true
+              },
+              {
+                "text": " per 1,000 live births, nearly three quarters of infant deaths"
+              }
+            ],
+            "SRS 2024"
+          ]
+        },
+        {
+          "id": "r-imr",
+          "cells": [
+            "Infant mortality rate",
+            [
+              {
+                "text": "24",
+                "bold": true
+              },
+              {
+                "text": " per 1,000 live births"
+              }
+            ],
+            "SRS 2024"
+          ]
+        },
+        {
+          "id": "r-u5",
+          "cells": [
+            "Under-five mortality rate",
+            "28 per 1,000 live births",
+            "SRS 2024"
+          ]
+        },
+        {
+          "id": "r-tfr",
+          "cells": [
+            "Total fertility rate",
+            "1.9 (SRS 2024); 2.0 (NFHS-6)",
+            "Replacement level is 2.1"
+          ]
+        },
+        {
+          "id": "r-sbr",
+          "cells": [
+            "Stillbirth rate",
+            "About 12 per 1,000 total births in 2023",
+            "UN estimate"
+          ]
+        },
+        {
+          "id": "r-goal",
+          "cells": [
+            "Goals for 2030",
+            "Neonatal: 12 or fewer in every country. India's own goal: below 10 for newborn deaths and for stillbirths",
+            "SDG 3.2; India Newborn Action Plan (2014)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-nfhs",
+      "caption": "What women received: NFHS-5 and NFHS-6",
+      "rowHeaders": true,
+      "columns": [
+        "Indicator",
+        "NFHS-5 (2019-21)",
+        "NFHS-6 (2023-24)"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "Antenatal visit in the first trimester",
+            "70.0%",
+            [
+              {
+                "text": "76.2%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-four",
+          "cells": [
+            "Four or more antenatal visits",
+            "58.5%",
+            [
+              {
+                "text": "65.2%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ifa",
+          "cells": [
+            "Iron and folic acid for 180 days or more",
+            "26.0%",
+            "37.8%"
+          ]
+        },
+        {
+          "id": "r-inst",
+          "cells": [
+            "Birth in an institution",
+            "88.6%",
+            [
+              {
+                "text": "90.6%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cs",
+          "cells": [
+            "Birth by caesarean section",
+            "21.5%",
+            "27.2%"
+          ]
+        },
+        {
+          "id": "r-pnc",
+          "cells": [
+            "Mother checked within 2 days of birth",
+            "78.0%",
+            "82.8%"
+          ]
+        },
+        {
+          "id": "r-marr",
+          "cells": [
+            "Women of 20 to 24 married before 18",
+            "23.3%",
+            "20.1%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ob-gap",
+      "content": [
+        {
+          "text": "Nine in ten births are now in an institution, yet one woman in three still misses a fourth antenatal visit and most do not finish their iron. "
+        },
+        {
+          "text": "Access has moved faster than quality.",
+          "bold": true
+        },
+        {
+          "text": " The next lives will be saved inside the hospital: by a labour room that sees the bleeding early and has blood."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-ratio",
+      "questionId": "q-ob-ratio"
+    },
+    {
+      "type": "heading",
+      "id": "h-ob-why",
+      "level": 1,
+      "text": "Why mothers die, and learning from it",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-ob-causes",
+      "caption": "Causes of maternal death (% of maternal deaths)",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "World (WHO analysis, 2009 to 2020)",
+        "India (national survey data, published 2022)"
+      ],
+      "rows": [
+        {
+          "id": "r-haem",
+          "cells": [
+            "Haemorrhage",
+            "27%",
+            [
+              {
+                "text": "47%",
+                "bold": true
+              },
+              {
+                "text": ", higher in poorer states"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-indir",
+          "cells": [
+            "Indirect disease",
+            "23%",
+            "About 10%, probably under-recorded"
+          ]
+        },
+        {
+          "id": "r-htn",
+          "cells": [
+            "Hypertensive disorders",
+            "16%",
+            "7%"
+          ]
+        },
+        {
+          "id": "r-sep",
+          "cells": [
+            "Pregnancy-related infection",
+            "7%",
+            "12%"
+          ]
+        },
+        {
+          "id": "r-abo",
+          "cells": [
+            "Abortion",
+            "8%",
+            "5%"
+          ]
+        },
+        {
+          "id": "r-emb",
+          "cells": [
+            "Embolism",
+            "7%",
+            "Under-recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ob-delay",
+      "content": [
+        {
+          "text": "Behind the medical cause there is usually a "
+        },
+        {
+          "text": "delay",
+          "bold": true
+        },
+        {
+          "text": ". First: the family does not see the danger or decide late. Second: no vehicle, no money, the wrong hospital first. Third: she arrives, and there is no blood, no anaesthetist or no one senior. Ask about all three for every death. The third is ours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-emonc",
+      "caption": "Emergency obstetric care: what a facility must be able to do",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Functions"
+      ],
+      "rows": [
+        {
+          "id": "r-basic",
+          "cells": [
+            "Basic",
+            "Injectable antibiotics, uterotonics and anticonvulsants; manual removal of the placenta; removal of retained products; assisted vaginal birth; bag and mask for the newborn"
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Comprehensive (in India, a First Referral Unit)",
+            [
+              {
+                "text": "All of the above, "
+              },
+              {
+                "text": "plus caesarean section and blood transfusion",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-class",
+      "questionId": "q-ob-class"
+    },
+    {
+      "type": "text",
+      "id": "b-ob-nearmiss",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "maternal near miss",
+          "bold": true
+        },
+        {
+          "text": " is a woman who nearly died but survived a complication of pregnancy, birth or the 42 days after. There are many more of them than deaths, they can tell their own story, and staff speak about them with less fear. WHO finds them by "
+        },
+        {
+          "text": "organ failure",
+          "bold": true
+        },
+        {
+          "text": ": heart and circulation, lungs, kidney, clotting, liver, brain, or loss of the uterus."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ob-mnm",
+      "caption": "Working with near misses",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO signs, some examples",
+            "Shock or cardiac arrest; intubation not for an anaesthetic; dialysis; platelets below 50,000 or 5 or more units of red cells; coma over 12 hours; hysterectomy for bleeding or infection"
+          ]
+        },
+        {
+          "id": "r-goi",
+          "cells": [
+            "Government of India (2014)",
+            [
+              {
+                "text": "At least three criteria, "
+              },
+              {
+                "text": "one each from clinical findings, investigations and interventions",
+                "bold": true
+              },
+              {
+                "text": "; or any single sign of cardiorespiratory collapse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ratio",
+          "cells": [
+            "Near-miss ratio",
+            "Near misses per 1,000 live births"
+          ]
+        },
+        {
+          "id": "r-mi",
+          "cells": [
+            [
+              {
+                "text": "Mortality index",
+                "bold": true
+              }
+            ],
+            "Deaths divided by (deaths + near misses). High means that very ill women are not being saved"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ob-mdsr",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-who",
+          "text": [
+            {
+              "text": "Who is reported.",
+              "bold": true
+            },
+            {
+              "text": " Every death of a woman aged 15 to 49 in the community, so that no maternal death is missed. The ASHA informs the block medical officer within "
+            },
+            {
+              "text": "24 hours",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-comm",
+          "text": [
+            {
+              "text": "In the community.",
+              "bold": true
+            },
+            {
+              "text": " A team visits the family and does a verbal autopsy within 3 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-fac",
+          "text": [
+            {
+              "text": "In a hospital.",
+              "bold": true
+            },
+            {
+              "text": " The treating doctor tells the facility nodal officer at once. The nodal officer tells the district by telephone within "
+            },
+            {
+              "text": "24 hours",
+              "bold": true
+            },
+            {
+              "text": ". The review form is filled within 24 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-rev",
+          "text": [
+            {
+              "text": "Review.",
+              "bold": true
+            },
+            {
+              "text": " The hospital committee meets every month and the District Collector reviews a sample every 3 months. A confidential review looks at anonymised records."
+            }
+          ]
+        },
+        {
+          "id": "i-resp",
+          "text": [
+            {
+              "text": "Response.",
+              "bold": true
+            },
+            {
+              "text": " Each review ends with an action, a name and a date. The next meeting starts by checking them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ob-trap-blame",
+      "title": "Where people go wrong: using the review to punish",
+      "content": [
+        {
+          "text": "MDSR stands for Maternal Death Surveillance and "
+        },
+        {
+          "text": "Response",
+          "bold": true
+        },
+        {
+          "text": ". Once a review looks for someone to suspend, notes get rewritten, deaths become \"cardiac arrest\", and women are referred out to die on the road. Ask what failed in the system. And write a cause: "
+        },
+        {
+          "text": "cardiorespiratory arrest is how everyone dies, not why.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-mi",
+      "questionId": "q-ob-mi"
+    },
+    {
+      "type": "heading",
+      "id": "h-ob-schemes",
+      "level": 1,
+      "text": "National schemes a doctor must know",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-ob-scheme",
+      "caption": "What each one gives",
+      "rowHeaders": true,
+      "columns": [
+        "Scheme",
+        "Year",
+        "In one line"
+      ],
+      "rows": [
+        {
+          "id": "r-jsy",
+          "cells": [
+            [
+              {
+                "text": "JSY",
+                "bold": true
+              },
+              {
+                "text": " (Janani Suraksha Yojana)"
+              }
+            ],
+            "2005",
+            "Cash for birth in an institution. Low-performing states: 1,400 rupees rural, 1,000 urban. High-performing states: 700 and 600, for poor, SC and ST women"
+          ]
+        },
+        {
+          "id": "r-jssk",
+          "cells": [
+            [
+              {
+                "text": "JSSK",
+                "bold": true
+              },
+              {
+                "text": " (Janani Shishu Suraksha Karyakram)"
+              }
+            ],
+            "2011",
+            "No bill in a public hospital: birth or caesarean, drugs, tests, food, blood and transport free, and care for the sick infant"
+          ]
+        },
+        {
+          "id": "r-pmsma",
+          "cells": [
+            [
+              {
+                "text": "PMSMA",
+                "bold": true
+              }
+            ],
+            "2016",
+            "A check by a doctor on the 9th of every month; the extended scheme follows high-risk women by name"
+          ]
+        },
+        {
+          "id": "r-laq",
+          "cells": [
+            [
+              {
+                "text": "LaQshya",
+                "bold": true
+              }
+            ],
+            "2017",
+            "Quality standard for labour rooms and maternity theatres"
+          ]
+        },
+        {
+          "id": "r-pmmvy",
+          "cells": [
+            [
+              {
+                "text": "PMMVY",
+                "bold": true
+              }
+            ],
+            "2017",
+            "Maternity benefit: 5,000 rupees for the first child, 6,000 for a second child if a girl"
+          ]
+        },
+        {
+          "id": "r-suman",
+          "cells": [
+            [
+              {
+                "text": "SUMAN",
+                "bold": true
+              }
+            ],
+            "2019",
+            "Assured, respectful care at no cost, and no denial of service"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ob-india-use",
+      "content": [
+        {
+          "text": "Using them at the bedside. Register before 12 weeks and give her the MCP card: most entitlements depend on it. Tell her that "
+        },
+        {
+          "text": "JSSK covers a caesarean and blood",
+          "bold": true
+        },
+        {
+          "text": ", and that no one may ask her family to pay in a public hospital. Book the high-risk woman at a First Referral Unit and give her a PMSMA date. When you refer, telephone first, write what has been given and at what time, and send her in an ambulance. Amounts and conditions change by state and year, so check the current order with the ASHA or the block office."
+        }
+      ],
+      "sources": [
+        "MoHFW: Janani Suraksha Yojana and Janani Shishu Suraksha Karyakram guidelines",
+        "MoHFW: Guidelines for Maternal Death Surveillance and Response (2017)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-jssk",
+      "questionId": "q-ob-jssk"
+    },
+    {
+      "type": "summary",
+      "id": "b-ob-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": "Maternal death: in pregnancy or within 42 days, related to it. Late: up to one year."
+        },
+        {
+          "id": "p-ratio",
+          "text": "MMR per 100,000 live births. Maternal mortality rate per 100,000 women of 15 to 49."
+        },
+        {
+          "id": "p-peri",
+          "text": "Perinatal: stillbirths and first-week deaths, per 1,000 total births. Neonatal: 28 days, per 1,000 live births."
+        },
+        {
+          "id": "p-fig",
+          "text": "India: MMR 87 (SRS 2022 to 2024), NMR 18, IMR 24 (SRS 2024). NFHS-6: 90.6% born in institutions. Goal: MMR below 70 by 2030."
+        },
+        {
+          "id": "p-cause",
+          "text": "Haemorrhage leads: 27% in the world, about 47% in India. Look for the three delays."
+        },
+        {
+          "id": "p-near",
+          "text": "Near miss: nearly died, survived. A high mortality index means poor rescue."
+        },
+        {
+          "id": "p-mdsr",
+          "text": "MDSR: report within 24 hours, review without blame, end with an action."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ob-calc",
+      "stem": "In one year a district records 40,000 live births and 400 stillbirths. In the same year 480 babies die in their first week and 240 more die between day 7 and day 27. What is the perinatal mortality rate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 per 1,000 total births"
+        },
+        {
+          "key": "B",
+          "text": "18 per 1,000 live births"
+        },
+        {
+          "key": "C",
+          "text": "22 per 1,000 total births"
+        },
+        {
+          "key": "D",
+          "text": "28 per 1,000 total births"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "480 over 40,000 is 12, the early neonatal rate. It leaves out the stillbirths.",
+          "B": "480 and 240 over 40,000 is 18. That is the neonatal rate.",
+          "D": "This adds every neonatal death. Perinatal stops at the end of the first week."
+        },
+        "whyRight": [
+          {
+            "text": "Add the stillbirths and the first-week deaths: 400 + 480 = 880. Divide by total births: 40,000 + 400 = 40,400. The answer is 21.8, about "
+          },
+          {
+            "text": "22 per 1,000 total births",
+            "bold": true
+          },
+          {
+            "text": ". Deaths from day 7 belong to the late neonatal period."
+          }
+        ],
+        "memoryCues": [
+          "Peri means around birth: one week after, no more.",
+          "Stillbirths on top, total births below."
+        ],
+        "allOptions": {
+          "A": "Early neonatal mortality rate.",
+          "B": "Neonatal mortality rate.",
+          "C": "Correct.",
+          "D": "Wrongly includes days 7 to 27."
+        },
+        "references": [
+          {
+            "source": "WHO: International Classification of Diseases, perinatal definitions"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "perinatal mortality",
+        "rates"
+      ],
+      "teaches": [
+        "b-ob-rates",
+        "b-ob-trap-denom"
+      ],
+      "stillConfused": [
+        {
+          "kind": "concept",
+          "title": "Two questions",
+          "body": "Ask first: are stillbirths in the count? If yes, divide by total births. Then ask: when does the count stop? Perinatal, day 6. Neonatal, day 27."
+        },
+        {
+          "kind": "recap",
+          "title": "Say it once",
+          "body": "Perinatal: stillbirths and first-week deaths, per 1,000 total births."
+        }
+      ]
+    },
+    {
+      "id": "q-ob-ratio",
+      "stem": "Two states each have a maternal mortality ratio of 90. In state X women have three children on average, in state Y one or two. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The maternal mortality rate per 100,000 women is higher in state X"
+        },
+        {
+          "key": "B",
+          "text": "Each birth is more dangerous in state X"
+        },
+        {
+          "key": "C",
+          "text": "The lifetime risk of maternal death is the same in both"
+        },
+        {
+          "key": "D",
+          "text": "The ratio must have been measured wrongly in one state"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "More births feel like more danger. But the ratio already says that each birth carries the same risk.",
+          "C": "The same ratio suggests the same risk for a woman. She meets that risk more often in state X.",
+          "D": "Equal ratios with different fertility are quite possible."
+        },
+        "whyRight": "The ratio gives the risk per live birth, equal here. The rate counts deaths among all women of 15 to 49, so it rises with fertility. So does lifetime risk. This is why contraception lowers maternal deaths even where obstetric care has not changed.",
+        "memoryCues": [
+          "Ratio: per birth. Rate: per woman.",
+          "Fewer pregnancies, fewer deaths."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risk per birth is equal.",
+          "C": "Higher in state X.",
+          "D": "No reason to think so."
+        },
+        "references": [
+          {
+            "source": "WHO, UNICEF, UNFPA, World Bank and UNDESA: Trends in maternal mortality 2000 to 2023 (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "MMR",
+        "fertility"
+      ],
+      "teaches": [
+        "b-ob-rates"
+      ]
+    },
+    {
+      "id": "q-ob-class",
+      "stem": "A woman with known rheumatic mitral stenosis delivers normally. Thirty days later she dies of pulmonary oedema at home. How is this death classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direct maternal death"
+        },
+        {
+          "key": "B",
+          "text": "Late maternal death"
+        },
+        {
+          "key": "C",
+          "text": "Incidental death, not counted"
+        },
+        {
+          "key": "D",
+          "text": "Indirect maternal death"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The strain of pregnancy brought on the oedema. But the disease itself was there before.",
+          "B": "A month after birth feels late. The word is kept for deaths after 42 days.",
+          "C": "She died at home and after a normal birth. Neither matters: the heart disease was made worse by pregnancy."
+        },
+        "whyRight": [
+          {
+            "text": "She died within 42 days, from a disease that existed before and that pregnancy made worse. That is an "
+          },
+          {
+            "text": "indirect",
+            "bold": true
+          },
+          {
+            "text": " maternal death. Place of death and type of birth do not change it."
+          }
+        ],
+        "memoryCues": [
+          "Direct: pregnancy did it. Indirect: pregnancy made it worse.",
+          "42 days, then late, up to a year."
+        ],
+        "allOptions": {
+          "A": "Would need an obstetric complication.",
+          "B": "Only after 42 days.",
+          "C": "Not a chance event.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "WHO: Application of ICD-10 to deaths during pregnancy, childbirth and the puerperium (ICD-MM)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "maternal death",
+        "classification"
+      ],
+      "teaches": [
+        "b-ob-matdef",
+        "b-ob-types"
+      ]
+    },
+    {
+      "id": "q-ob-mi",
+      "stem": "Hospital P had 40 near misses and 2 maternal deaths in a year. Hospital Q had 20 near misses and 10 deaths. Both have the same number of births. What do the figures suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hospital P gives worse care, because it has more near misses"
+        },
+        {
+          "key": "B",
+          "text": "Hospital Q loses far more of its very ill women, so its emergency care needs review"
+        },
+        {
+          "key": "C",
+          "text": "The two are alike, because the severe cases are of similar number"
+        },
+        {
+          "key": "D",
+          "text": "Nothing can be said without the caesarean rate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Near misses sound like failures. A near miss is a woman who was saved.",
+          "C": "The totals are 42 and 30, so the burden is not far apart. The outcomes are.",
+          "D": "The caesarean rate says little about rescue."
+        },
+        "whyRight": "Mortality index is deaths over deaths plus near misses. P: 2 of 42, about 5%. Q: 10 of 30, about 33%. Q may receive women later, or treat them more slowly. Either way it is the place to look first.",
+        "memoryCues": [
+          "Near miss: she lived. Count it as a rescue.",
+          "Mortality index: how many of the sickest we lose."
+        ],
+        "allOptions": {
+          "A": "More rescues, fewer deaths.",
+          "B": "Correct.",
+          "C": "Index 5% against 33%.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "WHO: Evaluating the quality of care for severe pregnancy complications: the near-miss approach (2011)"
+          },
+          {
+            "source": "MoHFW: Maternal Near Miss Review operational guidelines (2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "near miss",
+        "audit"
+      ],
+      "teaches": [
+        "b-ob-nearmiss",
+        "b-ob-mnm"
+      ]
+    },
+    {
+      "id": "q-ob-jssk",
+      "stem": "A woman needs an emergency caesarean in a government district hospital. The family is told to buy the sutures, pay for one unit of blood and hire a car home. Which scheme says that all of this should be free?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Janani Shishu Suraksha Karyakram (JSSK)"
+        },
+        {
+          "key": "B",
+          "text": "Janani Suraksha Yojana (JSY)"
+        },
+        {
+          "key": "C",
+          "text": "Pradhan Mantri Matru Vandana Yojana (PMMVY)"
+        },
+        {
+          "key": "D",
+          "text": "LaQshya"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "JSY is the best-known name. It pays her a sum for coming to an institution; it does not list free services.",
+          "C": "PMMVY also pays money, as a maternity benefit for lost wages and food.",
+          "D": "LaQshya improves and certifies the labour room. It gives no entitlement to one woman."
+        },
+        "whyRight": "JSSK removes the bill: caesarean, drugs and supplies, tests, food, blood, and transport from home, between hospitals and back home. The same holds for the sick infant.",
+        "memoryCues": [
+          "JSY gives cash; JSSK takes away the bill."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cash for birth in an institution.",
+          "C": "Maternity benefit.",
+          "D": "Quality standard."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Guidelines for Janani Shishu Suraksha Karyakram (2011)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "schemes",
+        "JSSK"
+      ],
+      "teaches": [
+        "b-ob-scheme"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ob-42",
+      "front": "Time limits of a maternal death and a late maternal death?",
+      "back": "Within 42 days of the end of pregnancy. Late: after 42 days, up to one year.",
+      "sourceBlockId": "b-ob-matdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ob-indirect",
+      "front": "Direct or indirect: death from rheumatic heart disease in pregnancy?",
+      "back": "Indirect: an existing disease made worse by pregnancy.",
+      "sourceBlockId": "b-ob-types",
+      "kind": "manual",
+      "sourcePart": "r-indirect"
+    },
+    {
+      "id": "c-ob-mmr",
+      "front": "Bottom line of the maternal mortality ratio?",
+      "back": "100,000 live births.",
+      "sourceBlockId": "b-ob-rates",
+      "kind": "manual",
+      "sourcePart": "r-mmr"
+    },
+    {
+      "id": "c-ob-pmr",
+      "front": "What does the perinatal mortality rate count, and out of what?",
+      "back": "Stillbirths plus deaths on days 0 to 6, per 1,000 total births.",
+      "sourceBlockId": "b-ob-rates",
+      "kind": "manual",
+      "sourcePart": "r-pmr"
+    },
+    {
+      "id": "c-ob-nmr",
+      "front": "Early and late neonatal death: which days?",
+      "back": "Early: days 0 to 6. Late: days 7 to 27.",
+      "sourceBlockId": "b-ob-rates",
+      "kind": "manual",
+      "sourcePart": "r-nmr"
+    },
+    {
+      "id": "c-ob-india",
+      "front": "Latest SRS maternal mortality ratio for India, and the 2030 goal?",
+      "back": "87 (2022 to 2024). The goal is below 70.",
+      "sourceBlockId": "b-ob-mmr-trend",
+      "kind": "manual",
+      "sourcePart": "r-g"
+    },
+    {
+      "id": "c-ob-nmrind",
+      "front": "Neonatal and infant mortality rates in India, SRS 2024?",
+      "back": "18 and 24 per 1,000 live births.",
+      "sourceBlockId": "b-ob-child",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ob-inst",
+      "front": "NFHS-6: births in institutions, and women with 4 or more antenatal visits?",
+      "back": "90.6% and 65.2%.",
+      "sourceBlockId": "b-ob-nfhs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ob-cause",
+      "front": "Leading cause of maternal death in the world and in India?",
+      "back": "Haemorrhage: about 27% and 47%.",
+      "sourceBlockId": "b-ob-causes",
+      "kind": "manual",
+      "sourcePart": "r-haem"
+    },
+    {
+      "id": "c-ob-delays",
+      "front": "The three delays?",
+      "back": "Deciding to seek care, reaching the hospital, getting treatment once there.",
+      "sourceBlockId": "b-ob-delay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ob-cemonc",
+      "front": "What does comprehensive emergency obstetric care add to basic?",
+      "back": "Caesarean section and blood transfusion.",
+      "sourceBlockId": "b-ob-emonc",
+      "kind": "manual",
+      "sourcePart": "r-comp"
+    },
+    {
+      "id": "c-ob-mi",
+      "front": "Mortality index?",
+      "back": "Maternal deaths divided by maternal deaths plus near misses.",
+      "sourceBlockId": "b-ob-mnm",
+      "kind": "manual",
+      "sourcePart": "r-mi"
+    },
+    {
+      "id": "c-ob-jssk",
+      "front": "JSY and JSSK: which pays cash and which makes care free?",
+      "back": "JSY pays cash for birth in an institution. JSSK makes care, drugs, blood, food and transport free.",
+      "sourceBlockId": "b-ob-scheme",
+      "kind": "manual"
+    }
+  ]
+}

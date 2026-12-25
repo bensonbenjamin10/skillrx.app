@@ -7,6 +7,7 @@ import { FilmHero } from '../film/FilmHero';
 import { SceneView } from '../drawing/SceneView';
 import { articleMeta, kickerOf } from '../words';
 import { Blocks } from './Blocks';
+import { CorrectionBox } from './CorrectionBox';
 import { Prose } from './Prose';
 import { SourceLine } from './SourceLine';
 
@@ -35,6 +36,7 @@ export function ArticleBody({ article, layout, meta, children, next }: { article
         </Text>
         <Text style={styles.meta}>{meta ?? articleMeta(article)}</Text>
       </View>
+      <CorrectionBox key={`corrections ${article.slug}`} corrections={article.corrections} />
       {article.film ? (
         <FilmHero key={`${article.slug} ${article.version}`} film={article.film} layout={layout}>
           {change}

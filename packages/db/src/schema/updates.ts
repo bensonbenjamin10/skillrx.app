@@ -32,6 +32,8 @@ export const articles = updates.table(
     live: jsonb('live'),
     liveHash: text('live_hash'),
     liveVersion: integer('live_version').notNull().default(0),
+    /** Each correction of what was live, newest first: { version, at, note, changes }, the doctor's line and the words that changed (ADR-0043). */
+    corrections: jsonb('corrections').notNull().default(sql`'[]'::jsonb`),
     specialties: text('specialties').array().notNull().default(sql`'{}'::text[]`),
     publishedAt: timestamp('published_at', { withTimezone: true }),
     checkedAt: timestamp('checked_at', { withTimezone: true }),
@@ -118,6 +120,13 @@ export const engineDays = updates.table(
 export const saves = updates.table(
   'saves',
   { doctorId: uuid('doctor_id').notNull(), articleId: uuid('article_id').notNull(), savedAt: timestamp('saved_at', { withTimezone: true }).notNull().defaultNow() },
+  (t) => [primaryKey({ columns: [t.doctorId, t.articleId] })],
+);
+
+/** The newest version of an update a doctor opened, so that a correction since then can be marked for them (ADR-0043). */
+export const opens = updates.table(
+  'opens',
+  { doctorId: uuid('doctor_id').notNull(), articleId: uuid('article_id').notNull(), version: integer('version').notNull(), at: timestamp('at', { withTimezone: true }).notNull().defaultNow() },
   (t) => [primaryKey({ columns: [t.doctorId, t.articleId] })],
 );
 
