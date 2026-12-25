@@ -6,6 +6,7 @@ Part 2 items that are not also in Part 1 were not checked. This is a source chec
 
 - Confirmed: 331. Corrected: 15. Made less specific: 3. Could not be confirmed: 29.
 - Benson settled two: plain lignocaine 3 mg/kg (at most 200 mg); indomethacin for preterm labour to 32 weeks, 48 hours at most.
+- Also corrected, raised by the Anaesthesiology notes: 20% lipid bolus over 2 to 3 minutes, not 1 (Association of Anaesthetists handbook, June 2023), in three notes.
 - Some confirmations are weaker (a secondary source, or a figure close to but not the same as the one in the note); the source column says so.
 - The reviewer agreed with every change. Weaker support: heparin "often 6 to 12 hours after birth" and the empyema stage times (sources vary).
 - Three notes outside the checked facts were made to agree: `csection-technique-hysterectomy` (heparin timing after bleeding), `surgskill-sutures-staplers-energy` (trunk stitches 10 to 14 days) and `pregrenal-uti-aki-ckd` (magnesium load 4 g IV).

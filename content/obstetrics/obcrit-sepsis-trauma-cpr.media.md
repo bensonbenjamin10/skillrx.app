@@ -13,6 +13,7 @@
 - Left out: invasive haemodynamic values (rarely used now); envenomation and poisoning (medicine).
 
 ## Verify
+- Corrected 25 Dec 2026: 20% lipid bolus over 2 to 3 minutes, was 1 minute (Association of Anaesthetists Quick Reference Handbook 3-10, v2, June 2023, read direct).
 Confirmed by the builder:
 - SMFM 67 read in full text: 1 to 2 L in 3 hours, noradrenaline first, antibiotics within 1 hour, insulin above 180, steroid 200 mg a day, delivery if uterine source, creatinine 1.2.
 - NICE NG255 (Nov 2025) read on nice.org.uk: 500 mL in under 15 minutes, 1 hour, oxygen 94 to 98%. Surviving Sepsis 2026: mean 65, 1 hour or 3 hours (University of Maryland summary; secondary).

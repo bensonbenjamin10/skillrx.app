@@ -22,6 +22,6 @@
   `ibd-treatment` (rotavirus vaccine after anti-TNF), `hiv-diagnosis-monitoring` (last infant test 3 months after breastfeeding, NACO 2024).
   Also `avh-prevention` (a hepatitis E vaccine was approved in India in August 2025, not for pregnancy) and lung cysts in
   `cestode-cysticercosis-hydatid` (WHO 2025: no albendazole before surgery).
-- **Fact check (25 Dec 2026, night):** Part 1 of the unverified list was checked against sources; 25 notes corrected, results in
+- **Fact check (25 Dec 2026, night):** Part 1 of the unverified list was checked against sources; 27 notes corrected, results in
   `2026-12-25-surgery-obgyn-fact-check.md`. The corrected notes go to staging as drafts over the live ones; doctors see them once Benson
   publishes. Benson settled plain lignocaine at 3 mg/kg everywhere, and indomethacin for preterm labour to 32 weeks, short courses only.

@@ -25,6 +25,7 @@ The chapter's one active lesson is `b-anp-lesson` (day 4 after a bowel resection
 
 ## Verify
 
+- Corrected 25 Dec 2026: 20% lipid bolus over 2 to 3 minutes, was 1 minute (Association of Anaesthetists Quick Reference Handbook 3-10, v2, June 2023, read direct).
 - Settled 25 Dec 2026 by Benson: plain lignocaine 3 mg/kg, at most 200 mg.
 - Confirmed at building: lignocaine 3 and 7 mg/kg, bupivacaine 2, ropivacaine 3 (Austin Health 2023 and NHS Highland pages; US 4.5 in PMC9094416); lipid 1.5 mL/kg over 1 minute, 15 mL/kg/h, maximum 12 mL/kg (PMC13409353); dantrolene 2 to 2.5 mg/kg every 10 minutes, sometimes over 10 mg/kg (PMC10990017, PMC12860801); aspirin alone no bar to a block (PMC13771850); ESAIC delirium 2024 (PMC10763721); anticoagulation in new atrial fibrillation is weighed, not automatic (PMC12525464); naloxone 0.1 mg steps (PMC13846617); picture licence CC BY, looked at, no names on it.
 - Agreed with existing notes: 12 and 24 hours for LMWH and blocks, 4AT, haloperidol cautions, burns and suxamethonium, dexamethasone, CRP pattern, rocuronium 1.2 mg/kg.
