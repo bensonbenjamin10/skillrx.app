@@ -12,12 +12,14 @@ export interface WordsAsk {
   max: number | null;
   /** Resolves to null when it went through, else why not. */
   send: (words: string) => Promise<string | null>;
+  /** Another way out that needs no words. */
+  instead?: { action: string; send: () => Promise<string | null> };
 }
 
 /** An admin's few words before an action: why a draft goes back, why an update is withdrawn, an answer to a doctor. */
 export function WordsSheet({ ask, onClose }: { ask: WordsAsk | null; onClose: () => void }) {
   const [words, setWords] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<'send' | 'instead' | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   // The last ask is kept while the sheet closes, so it never empties on its way out.
   const [shown, setShown] = useState(ask);
@@ -27,11 +29,11 @@ export function WordsSheet({ ask, onClose }: { ask: WordsAsk | null; onClose: ()
     setWords('');
     setProblem(null);
   }, [ask]);
-  const send = async () => {
-    if (!ask) return;
-    setBusy(true);
-    const why = await ask.send(words.trim());
-    setBusy(false);
+  const run = async (which: 'send' | 'instead') => {
+    if (!ask || busy) return;
+    setBusy(which);
+    const why = await (which === 'instead' ? ask.instead!.send() : ask.send(words.trim()));
+    setBusy(null);
     if (why) setProblem(why);
     else onClose();
   };
@@ -50,7 +52,8 @@ export function WordsSheet({ ask, onClose }: { ask: WordsAsk | null; onClose: ()
             {problem}
           </Text>
         ) : null}
-        <Button label={shown?.action ?? ''} busy={busy} disabled={shown?.max !== null && words.trim().length < 5} onPress={() => void send()} />
+        <Button label={shown?.action ?? ''} busy={busy === 'send'} disabled={busy === 'instead' || (shown?.max !== null && words.trim().length < 5)} onPress={() => void run('send')} />
+        {shown?.instead ? <Button label={shown.instead.action} variant="link" busy={busy === 'instead'} disabled={busy === 'send'} onPress={() => void run('instead')} /> : null}
       </ScrollView>
     </Sheet>
   );

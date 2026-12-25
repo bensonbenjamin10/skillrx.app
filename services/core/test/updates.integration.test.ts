@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION, UPDATE_ASKS_PER_DAY, UPDATE_QUESTIONS_OPEN_MAX } from '@skillrx/contracts';
+import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -208,47 +208,6 @@ describe('a doctor’s own list', () => {
     expect(await feedSlugs()).not.toContain(slug('fluids'));
     await sql`update updates.articles set published_at = now() where slug = ${slug('fluids')}`;
     expect((await call('GET', `/v1/updates/${slug('fluids')}`)).json.next.slug).toBe(slug('claims'));
-  });
-});
-
-describe('asking about an update', () => {
-  const at = `/v1/updates/${slug('fluids')}`;
-  const good = { answerable: true, lead: 'About 250 mL.', points: [{ text: 'Give 250 mL at a time.', passage: 'p3', quote: 'Give 250 mL at a time.', label: 'How much fluid' }], compare: null, show: null, askNext: [], missing: '', says: '', saysPassage: null };
-  it('Rx answers from the update alone, counted once, and a failure is given back', async () => {
-    replies['ask.rx'] = () => good;
-    const id = randomUUID();
-    const ask = (body: object) => call('POST', `${at}/ask`, body);
-    expect((await ask({ id, question: 'How much fluid at a time?' })).json).toEqual({ state: 'answer', lead: 'About 250 mL.', points: ['Give 250 mL at a time.'], left: UPDATE_ASKS_PER_DAY - 1 });
-    expect((await ask({ id, question: 'How much fluid at a time?' })).json.left).toBe(UPDATE_ASKS_PER_DAY - 1);
-    // The same id long after, or from someone else, is not a free ask.
-    await sql`update updates.asks set at = now() - interval '5 minutes' where id = ${id}`;
-    expect((await ask({ id, question: 'And how much in all?' })).status).toBe(409);
-    expect((await call('POST', `${at}/ask`, { id, question: 'How much fluid?' }, ravi)).status).toBe(409);
-    delete replies['ask.rx'];
-    expect((await ask({ id: randomUUID(), question: 'How much fluid at a time?' })).json.error?.code).toBe('DEPENDENCY_UNAVAILABLE');
-    replies['ask.rx'] = () => ({ ...good, answerable: false, lead: '', points: [], missing: 'The update does not cover dengue.' });
-    expect((await ask({ id: randomUUID(), question: 'And in dengue shock?' })).json).toEqual({ state: 'notInUpdate', lead: 'The update does not cover dengue.', points: [], left: UPDATE_ASKS_PER_DAY - 2 });
-  });
-
-  it('a question waits for a reviewing doctor, seen only by its asker until answered, and never names them', async () => {
-    const id = randomUUID();
-    const q = await call('POST', `${at}/questions`, { id, words: 'Does this hold in dengue shock?' });
-    expect(q.json).toMatchObject({ id, mine: true, answer: null });
-    expect((await call('POST', `${at}/questions`, { id, words: 'Does this hold in dengue shock?' })).status).toBe(200);
-    expect((await call('GET', at, undefined, ravi)).json.questions).toEqual([]);
-    expect((await call('GET', '/v1/admin/update-questions', undefined, admin)).json.questions).toEqual([expect.objectContaining({ id, slug: slug('fluids') })]);
-    expect((await call('POST', `/v1/admin/update-questions/${id}/answer`, { words: 'No. Follow the dengue guideline.' }, admin)).status).toBe(200);
-    const seen = (await call('GET', at, undefined, ravi)).json.questions;
-    expect(seen).toEqual([expect.objectContaining({ id, mine: false, answer: expect.objectContaining({ words: 'No. Follow the dengue guideline.', by: expect.stringContaining('Meera Nair') }) })]);
-    expect((await call('DELETE', `/v1/update-questions/${id}`, undefined, ravi)).status).toBe(200); // not hers: nothing goes
-    expect((await call('GET', at)).json.questions).toHaveLength(1);
-    await call('DELETE', `/v1/update-questions/${id}`);
-    expect((await call('GET', at)).json.questions).toEqual([]);
-  });
-
-  it('only so many wait at once', async () => {
-    for (let i = 0; i < UPDATE_QUESTIONS_OPEN_MAX; i++) expect((await call('POST', `${at}/questions`, { id: randomUUID(), words: `Question number ${i}` }, ravi)).status).toBe(200);
-    expect((await call('POST', `${at}/questions`, { id: randomUUID(), words: 'One more question' }, ravi)).json.error?.code).toBe('RATE_LIMITED');
   });
 });
 

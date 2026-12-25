@@ -36,7 +36,7 @@ start from new medical sources, where a wrong number harms a patient.
    the doctor asks for less motion. No markup or script is stored. A film is the same drawing playing by itself with its
    words on the picture. This version makes no camera video, no sound and no generated photographs; a picture from the
    media library, with its credit, can be used.
-6. **Questions are bounded.** Rx answers from the update alone, 15 a day. What it does not cover, a doctor sends to a
+6. **Questions are bounded.** (Changed by ADR-0039: Rx also reads the original, and passes on what it cannot answer.) Rx answers from the update alone, 15 a day. What it does not cover, a doctor sends to a
    reviewing doctor, at most five waiting; the answer stands under the update for everyone and the asker is never named.
    Doctors do not write to each other here: topic discussions are their own step (canon 02).
 

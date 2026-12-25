@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { asks, questions, saves } from '@skillrx/db/schema/updates';
-import { and, asc, count, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import { articles, asks, questions, saves } from '@skillrx/db/schema/updates';
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { LOCKS } from '../../../platform/locks';
 import type { StoredQuestion } from '../domain/model';
@@ -19,7 +19,16 @@ const toQuestion = (r: Row): StoredQuestion => ({
   words: r.words,
   askedAt: r.askedAt,
   answer: r.answer ? { words: r.answer, by: r.answeredBy!, at: r.answeredAt! } : null,
+  byRx: r.byRx,
+  closed: r.closedAt !== null,
 });
+
+/** No answer yet, not left without one, and about an update doctors can still read: nobody could answer the others, so they hold up nothing. */
+const isWaiting = and(
+  isNull(questions.answer),
+  isNull(questions.closedAt),
+  sql`exists (select 1 from ${articles} where ${articles.id} = ${questions.articleId} and ${articles.live} is not null and ${articles.withdrawnAt} is null)`,
+);
 
 /** One doctor's writes, one at a time; account deletion takes the same lock (eraser.repository). */
 export const lockDoctor = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${LOCKS.updatesDoctor}, hashtext(${doctorId}))`);
@@ -73,13 +82,15 @@ export class DrizzleUpdateDoctors implements UpdateDoctors {
     return rows.map(toQuestion).sort((a, b) => a.askedAt.getTime() - b.askedAt.getTime());
   }
 
-  ask(q: { id: string; doctorId: string; articleId: string; words: string }, max: number, now: Date): Promise<QuestionKept> {
+  ask(q: { id: string; doctorId: string; articleId: string; words: string; byRx: boolean }, max: number, now: Date): Promise<QuestionKept> {
     return this.handle.db.transaction(async (tx): Promise<QuestionKept> => {
       await lockDoctor(tx, q.doctorId);
       const [same] = await tx.select().from(questions).where(eq(questions.id, q.id)).limit(1);
       if (same) return same.doctorId === q.doctorId && same.articleId === q.articleId ? { kind: 'kept', question: toQuestion(same) } : { kind: 'taken' };
-      const [n] = await tx.select({ n: count() }).from(questions).where(and(eq(questions.doctorId, q.doctorId), isNull(questions.answer)));
-      if (Number(n?.n ?? 0) >= max) return { kind: 'limited' };
+      const mine = await tx.select().from(questions).where(and(eq(questions.doctorId, q.doctorId), isWaiting));
+      const twin = mine.find((m) => m.articleId === q.articleId && m.words.toLowerCase() === q.words.toLowerCase());
+      if (twin) return { kind: 'kept', question: toQuestion(twin) };
+      if (mine.length >= max) return { kind: 'limited' };
       const [r] = await tx.insert(questions).values({ ...q, askedAt: now }).onConflictDoNothing().returning();
       return r ? { kind: 'kept', question: toQuestion(r) } : { kind: 'taken' };
     });
@@ -90,12 +101,28 @@ export class DrizzleUpdateDoctors implements UpdateDoctors {
   }
 
   async waiting(max: number): Promise<StoredQuestion[]> {
-    return (await this.handle.db.select().from(questions).where(isNull(questions.answer)).orderBy(asc(questions.askedAt)).limit(max)).map(toQuestion);
+    return (await this.handle.db.select().from(questions).where(isWaiting).orderBy(asc(questions.askedAt)).limit(max)).map(toQuestion);
   }
 
-  async answer(id: string, a: { words: string; by: string; adminId: string }, now: Date): Promise<StoredQuestion | null> {
-    // Answered again is a corrected answer: the last one stands.
-    const [r] = await this.handle.db.update(questions).set({ answer: a.words, answeredBy: a.by, answererId: a.adminId, answeredAt: now }).where(eq(questions.id, id)).returning();
-    return r ? toQuestion(r) : null;
+  answer(id: string, a: { words: string; by: string; adminId: string }, now: Date): Promise<{ question: StoredQuestion; first: boolean } | null> {
+    return this.handle.db.transaction(async (tx) => {
+      const [was] = await tx.select({ answer: questions.answer }).from(questions).where(eq(questions.id, id)).for('update').limit(1);
+      if (!was) return null;
+      // Answered again is a corrected answer: the last one stands.
+      const [r] = await tx.update(questions).set({ answer: a.words, answeredBy: a.by, answererId: a.adminId, answeredAt: now, closedAt: null, closerId: null }).where(eq(questions.id, id)).returning();
+      return { question: toQuestion(r!), first: was.answer === null };
+    });
+  }
+
+  async close(id: string, adminId: string, now: Date): Promise<boolean> {
+    return (await this.handle.db.update(questions).set({ closedAt: now, closerId: adminId }).where(and(eq(questions.id, id), isNull(questions.answer))).returning({ id: questions.id })).length > 0;
+  }
+
+  async takeUntold(now: Date): Promise<StoredQuestion[]> {
+    return (await this.handle.db.update(questions).set({ toldAt: now }).where(and(isWaiting, isNull(questions.toldAt))).returning()).map(toQuestion);
+  }
+
+  async untell(ids: readonly string[]): Promise<void> {
+    if (ids.length) await this.handle.db.update(questions).set({ toldAt: null }).where(inArray(questions.id, [...ids]));
   }
 }

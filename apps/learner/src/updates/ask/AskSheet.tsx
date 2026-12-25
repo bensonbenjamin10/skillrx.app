@@ -1,7 +1,7 @@
-import { UPDATE_QUESTION_MAX } from '@skillrx/contracts';
+import { type AskUpdateResponse, UPDATE_QUESTION_MAX, UPDATE_QUESTIONS_OPEN_MAX } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, RxMark, Sheet, Skeleton } from '@skillrx/ui';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 import { useSpoken } from '../useSpoken';
 import { useAsk } from './useAsk';
@@ -13,15 +13,24 @@ const THINKING = [{ h: 14 }, { h: 14, w: '85%' }, { h: 14, w: '55%' }] as const;
 const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
 
 /**
- * "Ask about this update" (board ArticlePhone): Rx answers from the update alone; whatever it says, the doctor may
- * still send the question to a reviewing doctor, whose answer stands under the update for everyone.
+ * "Ask about this update" (board ArticlePhone): Rx answers at once, from the update or its original; what it cannot
+ * answer it has passed to a reviewing doctor (ADR-0039). A doctor whom its answer did not help sends the question on.
  */
-export function AskSheet({ open, slug, onClose, onSent }: { open: boolean; slug: string; onClose: () => void; onSent: () => void }) {
-  const a = useAsk(slug, onSent);
+export function AskSheet({ open, slug, onClose, onSent, onPassedOn }: { open: boolean; slug: string; onClose: () => void; onSent: () => void; onPassedOn: () => void }) {
+  const a = useAsk(slug, onSent, onPassedOn);
+  const { startAgain } = a;
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (open && !wasOpen.current) startAgain();
+    wasOpen.current = open;
+  }, [open, startAgain]);
   const [focused, setFocused] = useState(false);
   const short = a.question.length < LEAST;
   const answered = a.answer !== null && a.answer.to === a.question;
-  useSpoken(a.answer?.lead ?? null);
+  const reply = answered ? a.answer : null;
+  // Rx found an answer, or could not be asked: the doctor may send the question on. What Rx passed on waits already.
+  const maySend = reply ? reply.state === 'answer' : !!a.problem;
+  useSpoken(a.answer ? `${a.answer.lead} ${standsOn(a.answer)}` : null);
   return (
     <Sheet open={open} onClose={onClose} accessibilityLabel="Ask about this update">
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.root}>
@@ -42,17 +51,17 @@ export function AskSheet({ open, slug, onClose, onSent }: { open: boolean; slug:
           style={[styles.input, focused && styles.focused, NO_WEB_OUTLINE]}
         />
         {a.busy === 'rx' ? <Skeleton bones={THINKING} label="Rx is reading the update" /> : null}
-        {answered && a.busy !== 'rx' ? (
+        {reply && a.busy !== 'rx' ? (
           <View accessibilityLiveRegion="polite" style={styles.answer}>
             <RxMark size={24} />
             <View style={styles.said}>
-              <Text style={styles.lead}>{a.answer!.lead}</Text>
-              {a.answer!.points.map((p, i) => (
+              <Text style={styles.lead}>{reply.lead}</Text>
+              {reply.points.map((p, i) => (
                 <Text key={i} style={styles.point}>
                   {p}
                 </Text>
               ))}
-              <Text style={styles.from}>{a.answer!.state === 'answer' ? 'From this update only.' : 'Rx answers from this update only, and it does not cover that.'}</Text>
+              <Text style={styles.from}>{standsOn(reply)}</Text>
             </View>
           </View>
         ) : null}
@@ -61,14 +70,21 @@ export function AskSheet({ open, slug, onClose, onSent }: { open: boolean; slug:
             {a.problem}
           </Text>
         ) : null}
-        {answered || a.problem ? (
-          <Button label="Send to a reviewing doctor" variant={answered ? 'secondary' : 'link'} busy={a.busy === 'doctor'} disabled={short || a.busy === 'rx'} onPress={a.send} />
+        {maySend ? (
+          <Button label="Send to a reviewing doctor" variant={reply ? 'secondary' : 'link'} busy={a.busy === 'doctor'} disabled={short || a.busy === 'rx'} onPress={a.send} />
         ) : null}
-        {answered ? null : <Button label="Ask Rx" busy={a.busy === 'rx'} disabled={short || a.busy === 'doctor'} onPress={a.ask} />}
-        <Text style={styles.note}>A reviewing doctor’s answer is shown here for everyone. Your name is never shown. Leave out anything that could identify a patient.</Text>
+        {reply?.state === 'notInUpdate' ? <Button label="Done" onPress={onClose} /> : null}
+        {reply ? null : <Button label="Ask Rx" busy={a.busy === 'rx'} disabled={short || a.busy === 'doctor'} onPress={a.ask} />}
+        <Text style={styles.note}>What Rx cannot answer, it passes to a reviewing doctor. Their answer is shown under this update for everyone, never with your name. Leave out anything that could identify a patient.</Text>
       </ScrollView>
     </Sheet>
   );
+}
+
+/** Where an answer comes from, or what became of a question that has none. */
+function standsOn(r: AskUpdateResponse): string {
+  if (r.state === 'answer') return r.from === 'update' ? 'From this update.' : 'From the original document behind this update. No doctor has checked this answer.';
+  return r.passedOn ? 'Passed to a reviewing doctor. The answer will be under this update.' : `Not passed on: you have ${UPDATE_QUESTIONS_OPEN_MAX} questions waiting for a reviewing doctor. Once one is answered, ask this again.`;
 }
 
 const styles = StyleSheet.create({

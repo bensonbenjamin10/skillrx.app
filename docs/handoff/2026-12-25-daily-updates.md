@@ -10,13 +10,18 @@
   the PEITHO-3 trial. Each quote was found word for word in the original on 25 Dec 2026. None is published.
 - **Review:** done by a different agent on 25 Dec 2026; what it found is fixed and listed in the LEDGER row.
 
+## Since then (25 Dec 2026)
+
+- Merged as PR 265 and live. PR 269: drafts in `content/updates/` load by themselves after a deploy.
+- Benson, 3:16 pm IST: go live, and build automatic answers with escalation to an admin, a faculty role later. Built as
+  LEDGER R1-273, ADR-0039.
+
 ## Needs Benson
 
-1. Import the three drafts (connector `import_update_draft`, one per file), read each beside its original, and publish or
-   send back: Me → Updates to check, or `publish_update`. The checking doctor's name is shown to every reader.
-2. Turn the engine on when drafts are wanted each morning: `UPDATES_ENGINE_ENABLED=true` on the server, and
-   `UPDATES_SPECIALTIES` (default general-medicine). It has not yet run with the real model: read its first drafts closely.
-3. Say who answers doctors' questions day to day.
+1. Read each of the three drafts beside its original, and publish or send back: Me → Updates to check
+   (https://app.skillrx.app/updates/review). The checking doctor's name is shown to every reader.
+2. Read the engine's first drafts closely: it is new with the real model. `UPDATES_SPECIALTIES` (default general-medicine) says for whom it writes.
+3. Questions come to the admins until there is a faculty role. The push needs the phone app with notifications on.
 4. The next store build must include `react-native-svg`. The web has it already.
 
 ## Not in this version

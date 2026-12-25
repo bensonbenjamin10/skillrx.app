@@ -19,6 +19,9 @@ const SYSTEM = [
 ].join(' ');
 const Reply = z.object({ doubts: z.array(z.object({ line: z.number().int(), why: z.string() })) });
 
+/** The addresses of the originals its claims quote. */
+export const quotedFrom = (d: UpdateDocument): string[] => [...new Set(d.claims.flatMap((c) => (c.url && c.quote ? [c.url] : [])))].slice(0, 6);
+
 /**
  * Checks an update before a doctor is asked to sign it off (ADR-0038 §4): the originals are opened, each quote is looked
  * for in them (`checkClaims`, no model), then a second reader (ai) reads every line, the words inside its drawings too.
@@ -33,7 +36,7 @@ export class UpdatesCheckingService {
   /** The originals its claims name, by address. `known`: already read (the engine's own). */
   async open(d: UpdateDocument, known: ReadonlyMap<string, string> = new Map()): Promise<Map<string, string>> {
     const out = new Map(known);
-    const urls = [...new Set(d.claims.flatMap((c) => (c.url && c.quote ? [c.url] : [])))].filter((u) => !out.has(u)).slice(0, 6);
+    const urls = quotedFrom(d).filter((u) => !out.has(u));
     await Promise.all(
       urls.map(async (u) => {
         const text = await this.originals.read(u);

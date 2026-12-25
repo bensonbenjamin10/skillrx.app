@@ -1,7 +1,8 @@
 # updates
 
-Owns the `updates` Postgres schema (migration 0065): daily updates for a specialty, from a new original document to a
-doctor's phone (R1-272). Decision: [ADR-0038](../adr/ADR-0038-daily-updates-and-their-content-engine.md). Boards:
+Owns the `updates` Postgres schema (migrations 0065 and 0066): daily updates for a specialty, from a new original document to a
+doctor's phone (R1-272). Decisions: [ADR-0038](../adr/ADR-0038-daily-updates-and-their-content-engine.md), and for
+questions [ADR-0039](../adr/ADR-0039-rx-answers-questions-on-updates-and-passes-on-the-rest.md) (R1-273). Boards:
 https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 2026 (private until Benson sets its sharing).
 
 ## Tables
@@ -12,7 +13,7 @@ https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 202
 | `updates.events` | What was done to each update and by whom: drafted, sent back, published (with the claims the doctor read themselves), withdrawn. Append only |
 | `updates.saves` | A doctor's bookmarks |
 | `updates.asks` | Rx's answers used, by India day: the ask's id and the doctor, never the words |
-| `updates.questions` | Questions for a reviewing doctor and their answers |
+| `updates.questions` | Questions for a reviewing doctor and their answers: whether Rx passed it on (`by_rx`), when the reviewing doctors were told, and one left without an answer (`closed_at`) |
 | `updates.finds`, `updates.engine_days` | What the engine found and chose, and each specialty's day |
 
 The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
@@ -24,7 +25,7 @@ deploy the server puts each one it has never had before a doctor as a draft (`lo
 
 Learner (`updates.*`): `GET /v1/updates` · `GET /v1/updates/:slug` · `PUT …/:slug/saved` · `POST …/:slug/ask` ·
 `POST …/:slug/questions` · `DELETE /v1/update-questions/:id`. Admin (`updatesAdmin.*`): list, detail, save a draft,
-discard, publish, send back, withdraw, questions, answer, run the engine.
+discard, publish, send back, withdraw, run the engine; questions, answer one, leave one without an answer.
 
 ## Rules
 
@@ -46,9 +47,17 @@ discard, publish, send back, withdraw, questions, answer, run the engine.
 - **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A new
   source is code. An original a person cites may be at any public https address: private addresses are refused, a page is
   at most 8 MB and a PDF 30 MB. A PDF is parsed in the server's own process, which can hold other requests for a second or two; that is
-  why only admins and the named sources can start one.
-- **Asking.** Rx (`ai`'s grounded ask) answers from the update's words alone; 15 an India day, six a minute; a failure is
-  given back. A question to a reviewing doctor: five waiting at most; only its asker sees it until it is answered.
+  why only admins, the named sources, and the first doctor to open or ask about a signed-off update (its quoted addresses only, once a version) can start one.
+- **Asking.** Rx (`ai`'s grounded ask) answers from the update's words and up to eight parts of its original
+  (`domain/original.ts`, found by the question's words; read when an update is opened, once a version,
+  `service/original.service.ts`). The two are asked at once and apart; the update's answer wins. One from the
+  original is labelled as unchecked, and each of its lines must quote it, four words at least. 15 an India
+  day, six a minute; a failure is given back. The answer goes to the asker only and is not kept.
+- **Passing on.** No answer, or one that could not be kept as grounded: the question waits for a reviewing doctor under
+  the ask's id (`service/questions.service.ts`). The asker can also send one. Five waiting at most, not counting those about an update that was withdrawn; the same words still
+  waiting are one question. Only its asker sees it until it is answered; then everyone does, with no asker named.
+- **Telling.** Every five minutes, 8 am to 10 pm India time, the admins with a phone are pushed one message for the
+  questions not yet told of; if no push is taken they are tried again. The asker is pushed once, at the first answer.
 - **Deleting an account** removes its saves, asks and questions (`UpdatesEraser`).
 
 ## In the app

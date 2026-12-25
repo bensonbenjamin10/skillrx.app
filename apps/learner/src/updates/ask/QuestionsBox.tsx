@@ -11,7 +11,7 @@ const t = readerTheme.paper;
 export function QuestionsBox({ questions, onAsk, onTakeBack }: { questions: readonly UpdateQuestion[]; onAsk: () => void; onTakeBack: (id: string) => void }) {
   return (
     <Box title="Questions from doctors">
-      <Text style={styles.intro}>Ask Rx first. If you are still stuck, a reviewing doctor answers here for everyone.</Text>
+      <Text style={styles.intro}>Rx answers at once. What it cannot answer goes to a reviewing doctor, whose answer stands here for everyone.</Text>
       {questions.map((q) => (
         <View key={q.id} style={styles.question}>
           <Text style={styles.words}>{q.words}</Text>
@@ -21,7 +21,7 @@ export function QuestionsBox({ questions, onAsk, onTakeBack }: { questions: read
               <Text style={styles.small}>{`Answered by ${q.answer.by}, ${momentWords(q.answer.at)}`}</Text>
             </>
           ) : (
-            <Text style={styles.small}>Waiting for a reviewing doctor. Only you can see this until then.</Text>
+            <Text style={styles.small}>{q.closed ? 'A reviewing doctor read this and could not answer it here. Only you can see it.' : 'Waiting for a reviewing doctor. Only you can see this until then.'}</Text>
           )}
           {q.mine ? (
             <Pressable accessibilityRole="button" accessibilityLabel={`Take back your question: ${q.words}`} onPress={() => onTakeBack(q.id)} style={({ pressed }) => [styles.back, pressed && styles.pressed]}>

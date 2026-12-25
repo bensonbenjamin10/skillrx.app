@@ -8,6 +8,7 @@ import type { ReadableUpdate } from '../domain/model';
 import { toArticle, toCard, toQuestion } from '../domain/view';
 import { ARTICLES, type Articles } from '../repository/articles';
 import { UPDATE_DOCTORS, type UpdateDoctors } from '../repository/doctors';
+import { UpdatesOriginalService } from './original.service';
 
 const DAY_MS = 86_400_000;
 const QUESTIONS_SHOWN = 20;
@@ -21,6 +22,7 @@ export class UpdatesReadingService {
     @Inject(DOCTOR_STUDY) private readonly study: DoctorStudy,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(SavedReadService) private readonly notes: SavedReadService,
+    @Inject(UpdatesOriginalService) private readonly originals: UpdatesOriginalService,
   ) {}
 
   async feed(doctorId: string, now = new Date()): Promise<UpdateFeed> {
@@ -31,6 +33,7 @@ export class UpdatesReadingService {
   async open(doctorId: string, slug: string, now = new Date()): Promise<UpdateArticle> {
     const update = await this.readable(slug);
     const { live } = update;
+    this.originals.warm(live);
     const [list, questions, titles] = await Promise.all([this.list(doctorId, now), this.doctors.questions(update.id, doctorId, QUESTIONS_SHOWN), this.titles(live.document.notes.map((n) => n.slug))]);
     const at = list.rows.findIndex((u) => u.id === update.id);
     // The one after it in her list; from an update outside it (another specialty's link), the newest of her own.
