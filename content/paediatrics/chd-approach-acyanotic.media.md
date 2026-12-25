@@ -1,0 +1,33 @@
+# Media plan: The child with a murmur: approach to heart defects and the acyanotic lesions
+
+- `h-chda-app`: none. No pictures in this set.
+- `h-chda-shunt`: none. A chest film of plethora would help later.
+- `h-chda-obst`: none. A film of rib notching would help later.
+- `h-chda-long`: none. Tables only.
+
+## Coverage map
+
+- Cardiac development (469), epidemiology and genetics (473): `b-chda-what`, `b-chda-synd`. Embryology is one line
+- History and examination (471): `b-chda-ask`, `b-chda-murmur`, `b-chda-nadas`, `b-chda-hum`
+- Tests (472): `b-chda-tests`. Screening (474): `b-chda-pox`
+- Left-to-right shunts (475): `b-chda-pvr` to `b-chda-preterm`; Eisenmenger: `b-chda-eisen`
+- Obstructive lesions (476): `b-chda-ob`, `b-chda-critical`, `b-chda-cardio`
+- Regurgitant lesions (477): `b-chda-leak`. General treatment (483): `b-chda-failure`, `b-chda-ie`, `b-chda-iedose`
+- Left out: aortopulmonary window and partial anomalous veins (rare); catheter and MRI technique; rheumatic valve disease and endocarditis treatment (their own note)
+
+## Verify
+
+Confirmed while building:
+- Closure ages, device limits, gradients, coarctation, regurgitation thresholds, PDA drugs, 6 months of endocarditis cover, Down syndrome lung disease from 6 months: Indian guidelines 2019 full text read (PMC6716301); IAP STG 2022 chapter 138 agrees.
+- Pulse oximetry steps, 10 mL/kg fluid, prostaglandin on weak femoral pulses: ICMR STW July 2024 read; one repeat only: AAP 2025 report read.
+- Furosemide 1 to 2 mg/kg every 6 to 12 hours, spironolactone, enalapril 0.1 to 0.5 mg/kg/day, digoxin 10 mcg/kg/day, 120 to 150 kcal/kg/day: IAP STG 2022 heart failure.
+- Endocarditis list and doses: AHA wallet card read. Prostaglandin 0.05 to 0.1 mcg/kg/min: PMC6518252.
+
+Reviewer (26 Dec 2026):
+- Confirmed: ICMR 2024 oximetry steps, closure ages, device weights and gradients read again in PMC6716301 and IAP STG 2022; heart failure doses in IAP STG 2022.
+- Confirmed: furosemide 40 mg a dose (PMC13025135); spironolactone 100 mg a day (GMHA paediatric heart failure order set); ibuprofen 10, 5, 5 mg/kg (PMC12939701); RBSK 2.0 offers free treatment for listed conditions, heart defects included (guideline text read).
+- Corrected: enalapril maximum "40 mg a day" to "20 mg a day", to match `rhd-arf-endocarditis`; paediatric sources print 0.5 mg/kg/day and 10 to 40 mg a day, so the lower figure is kept.
+- Corrected: enalapril "not under 2 weeks" to "in a newborn, only on a cardiologist's advice", with a kidney warning (renal failure in young infants with left-to-right shunts: study summary in the Royal Hospital for Women newborn sheet).
+- Corrected: digoxin 10 mcg/kg/day now says preterm babies and older children need less (order set: 5 mcg/kg/day in both).
+- Added: Nadas criteria (`b-chda-nadas`; components in Paediatr Indones 2023;63:267, threshold from a teaching page); natural history of VSD (`b-chda-vsdfate`; PMC6716301).
+- UNCHECKED: enalapril 20 mg a day and digoxin 250 mcg a day as maxima in heart failure; oxygen target 92 to 95% in a large shunt; recurrence 2 to 5%; one quarter need help in year one; ages for ECG and heart size on X-ray. Amoxicillin 2 g and azithromycin 500 mg match the AHA adult dose.

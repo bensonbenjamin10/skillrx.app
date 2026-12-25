@@ -1,0 +1,1617 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "malaria-kalaazar",
+    "title": "Malaria and kala-azar in children: test, dose by weight, and catch the severe child",
+    "chapter": 334,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Vivax malaria in children",
+      "Falciparum malaria in children",
+      "Cerebral malaria",
+      "Severe malaria",
+      "Artesunate dose",
+      "Coartem dose by weight",
+      "Primaquine dose",
+      "G6PD and primaquine",
+      "Congenital malaria",
+      "Visceral leishmaniasis",
+      "Black fever",
+      "PKDL"
+    ],
+    "alsoCovers": [
+      331,
+      335,
+      332,
+      333
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NVBDCP: National Drug Policy on Malaria (2013)",
+      "NCVBDC: malaria training module for health workers (2025)",
+      "IAP Standard Treatment Guidelines 2022: malaria",
+      "WHO guidelines for malaria (2025)",
+      "NVBDCP: guidelines on diagnosis and management of PKDL (2012)",
+      "NVBDCP: operational guidelines on kala-azar elimination (2015)",
+      "IDSA guideline on babesiosis (2020)",
+      "WHO guidelines for the treatment of human African trypanosomiasis (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-mal-vivax",
+    "q-mal-first"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mal-test",
+      "level": 1,
+      "text": "Test every fever, then name the species",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mal-think",
+      "content": [
+        {
+          "text": "A child with malaria may have fever and nothing else. Infants feed poorly, vomit, have loose stools or a fit. The neat every-other-day fever is uncommon in young children. So "
+        },
+        {
+          "text": "test every fever in a child who lives in, or has visited, a malarious area",
+          "bold": true
+        },
+        {
+          "text": ", on the same day and before any antimalarial."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-tests",
+      "caption": "Two tests that work together",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Good for",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-thick",
+          "cells": [
+            [
+              {
+                "text": "Thick film",
+                "bold": true
+              }
+            ],
+            "Finding parasites",
+            "Needs a trained eye. If negative and you still suspect malaria, repeat on 3 days in a row"
+          ]
+        },
+        {
+          "id": "r-thin",
+          "cells": [
+            [
+              {
+                "text": "Thin film",
+                "bold": true
+              }
+            ],
+            "Species, and the percentage of red cells infected",
+            "Misses light infections"
+          ]
+        },
+        {
+          "id": "r-rdt",
+          "cells": [
+            [
+              {
+                "text": "Rapid test",
+                "bold": true
+              }
+            ],
+            "An answer in 20 minutes, anywhere",
+            "HRP2 stays positive for about 4 weeks after cure, so it cannot show cure or relapse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-rdt",
+      "content": [
+        {
+          "text": "A negative rapid test in a sick child is not the end.",
+          "bold": true
+        },
+        {
+          "text": " Parasite counts can be low, and some falciparum strains have lost the HRP2 gene. Ask for a smear."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-species",
+      "caption": "Why the species changes the plan",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "What it does",
+        "What it means for treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-pf",
+          "cells": [
+            [
+              {
+                "text": "P. falciparum",
+                "bold": true
+              }
+            ],
+            "Sticks in small vessels of the brain, gut and lung",
+            "Can kill within a day. No liver sleepers"
+          ]
+        },
+        {
+          "id": "r-pv",
+          "cells": [
+            [
+              {
+                "text": "P. vivax",
+                "bold": true
+              }
+            ],
+            "Sleeps in the liver as hypnozoites",
+            "Comes back weeks to months later unless primaquine is given. Can also be severe"
+          ]
+        },
+        {
+          "id": "r-pm",
+          "cells": [
+            [
+              {
+                "text": "P. malariae",
+                "bold": true
+              }
+            ],
+            "Low counts for years",
+            "Rare cause of nephrotic syndrome"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-smear",
+      "questionId": "q-mal-smear"
+    },
+    {
+      "type": "table",
+      "id": "b-mal-severe",
+      "caption": "Any one of these with malaria parasites means severe malaria",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Sign"
+      ],
+      "rows": [
+        {
+          "id": "r-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain",
+                "bold": true
+              }
+            ],
+            "Coma (Blantyre score below 3), more than 2 fits in 24 hours, too weak to sit or stand when the child normally could"
+          ]
+        },
+        {
+          "id": "r-breath",
+          "cells": [
+            [
+              {
+                "text": "Breathing",
+                "bold": true
+              }
+            ],
+            "Deep, laboured breathing from acidosis, or lung oedema"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            [
+              {
+                "text": "Blood",
+                "bold": true
+              }
+            ],
+            "Hb 5 g/dL or less (under 12 years), marked bleeding, more than 10% of red cells infected"
+          ]
+        },
+        {
+          "id": "r-chem",
+          "cells": [
+            [
+              {
+                "text": "Chemistry",
+                "bold": true
+              }
+            ],
+            "Glucose below 40 mg/dL, bicarbonate below 15 or lactate 5 mmol/L or more, creatinine above 3 mg/dL, bilirubin above 3 mg/dL with a high count"
+          ]
+        },
+        {
+          "id": "r-circ",
+          "cells": [
+            [
+              {
+                "text": "Circulation",
+                "bold": true
+              }
+            ],
+            "Cold limbs with capillary refill 3 seconds or more, or low blood pressure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-coma",
+      "content": [
+        {
+          "text": "Blantyre score, for a child too young to talk: eyes follow a face 1. Pain: localises 2, withdraws 1. Cry: normal 2, moan 1. The best is 5. "
+        },
+        {
+          "text": "Before you call it cerebral malaria, correct the glucose, wait 30 minutes after a fit, and think of meningitis.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-oral",
+      "level": 1,
+      "text": "Uncomplicated malaria: doses by weight",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-mal-cq",
+      "caption": "P. vivax: two drugs for two jobs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-cq",
+          "cells": [
+            [
+              {
+                "text": "Chloroquine",
+                "bold": true
+              },
+              {
+                "text": " clears the blood"
+              }
+            ],
+            [
+              {
+                "text": "10, 10 and 5 mg/kg of base",
+                "bold": true
+              },
+              {
+                "text": " on days 1, 2 and 3 (at most 600, 600 and 300 mg)"
+              }
+            ],
+            "After food, and once high fever is down. Repeat the dose if vomited within 30 minutes"
+          ]
+        },
+        {
+          "id": "r-pq",
+          "cells": [
+            [
+              {
+                "text": "Primaquine",
+                "bold": true
+              },
+              {
+                "text": " clears the liver"
+              }
+            ],
+            [
+              {
+                "text": "0.25 mg/kg once a day for 14 days",
+                "bold": true
+              },
+              {
+                "text": " (at most 15 mg)"
+              }
+            ],
+            [
+              {
+                "text": "Not under 1 year.",
+                "bold": true
+              },
+              {
+                "text": " Give with food. Stop for dark urine, pallor or blue lips"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-g6pd",
+      "content": [
+        {
+          "text": "Test "
+        },
+        {
+          "text": "G6PD",
+          "bold": true
+        },
+        {
+          "text": " before 14 days of primaquine wherever you can. If the child is deficient, daily primaquine can cause dangerous haemolysis. Specialists use "
+        },
+        {
+          "text": "0.75 mg/kg once a week for 8 weeks",
+          "bold": true
+        },
+        {
+          "text": ", with Hb checks (WHO). For an infant with vivax, give chloroquine alone. Tell the family it may return, and plan primaquine after the first birthday."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-al",
+      "caption": "Artemether-lumefantrine: tablets of 20 mg + 120 mg, 6 doses over 3 days",
+      "rowHeaders": true,
+      "columns": [
+        "Weight",
+        "Each dose",
+        "Total tablets"
+      ],
+      "rows": [
+        {
+          "id": "r-w1",
+          "cells": [
+            "5 to 14 kg",
+            [
+              {
+                "text": "1 tablet",
+                "bold": true
+              }
+            ],
+            "6"
+          ]
+        },
+        {
+          "id": "r-w2",
+          "cells": [
+            "15 to 24 kg",
+            [
+              {
+                "text": "2 tablets",
+                "bold": true
+              }
+            ],
+            "12"
+          ]
+        },
+        {
+          "id": "r-w3",
+          "cells": [
+            "25 to 34 kg",
+            [
+              {
+                "text": "3 tablets",
+                "bold": true
+              }
+            ],
+            "18"
+          ]
+        },
+        {
+          "id": "r-w4",
+          "cells": [
+            "35 kg and over",
+            [
+              {
+                "text": "4 tablets",
+                "bold": true
+              }
+            ],
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-vivax",
+      "questionId": "q-mal-vivax"
+    },
+    {
+      "type": "text",
+      "id": "b-mal-alhow",
+      "content": [
+        {
+          "text": "Give the second dose 8 hours after the first, then twice a day on days 2 and 3. "
+        },
+        {
+          "text": "Give it with milk or fatty food",
+          "bold": true
+        },
+        {
+          "text": ", as lumefantrine is poorly absorbed without fat."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-pf",
+      "caption": "P. falciparum in India: which ACT?",
+      "rowHeaders": true,
+      "columns": [
+        "Where",
+        "Blood treatment",
+        "Then"
+      ],
+      "rows": [
+        {
+          "id": "r-most",
+          "cells": [
+            [
+              {
+                "text": "Most states",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Artesunate 4 mg/kg once a day for 3 days, plus sulfadoxine 25 mg/kg with pyrimethamine 1.25 mg/kg once on day 1",
+                "bold": true
+              }
+            ],
+            "Primaquine 0.75 mg/kg once on day 2, at most 45 mg. Not under 1 year"
+          ]
+        },
+        {
+          "id": "r-ne",
+          "cells": [
+            [
+              {
+                "text": "North-eastern states",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Artemether-lumefantrine",
+                "bold": true
+              },
+              {
+                "text": " by weight, as SP fails there"
+              }
+            ],
+            "The same single primaquine dose"
+          ]
+        },
+        {
+          "id": "r-young",
+          "cells": [
+            "Under 5 months",
+            "No SP. Use artemether-lumefantrine if 5 kg or more",
+            "No primaquine"
+          ]
+        },
+        {
+          "id": "r-small",
+          "cells": [
+            "Under 5 kg",
+            "Admit and ask a specialist. WHO supports an ACT at the same mg/kg",
+            "No primaquine"
+          ]
+        },
+        {
+          "id": "r-mixed",
+          "cells": [
+            "Falciparum with vivax",
+            "The ACT for the area",
+            "Primaquine 0.25 mg/kg a day for 14 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-slpq",
+      "content": "The single 0.75 mg/kg dose of primaquine can also cause haemolysis if G6PD is low, so tell the family to watch for dark urine. WHO now uses 0.25 mg/kg once, which needs no G6PD test. India's policy still prints 0.75 mg/kg."
+    },
+    {
+      "type": "trap",
+      "id": "b-mal-sp",
+      "title": "Where people go wrong: the \"one tablet\" ACT",
+      "content": "The ACT is chosen by where the child caught malaria. A child back from Assam or Mizoram should not get artesunate with SP. And the ACT is 3 days even if the fever goes on day 1. Never use artesunate tablets alone."
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-aldose",
+      "questionId": "q-mal-aldose"
+    },
+    {
+      "type": "text",
+      "id": "b-mal-again",
+      "content": [
+        {
+          "text": "Malaria comes back? Count the days, and look at a film.",
+          "bold": true
+        },
+        {
+          "text": " Within 28 days, the first treatment probably failed: a missed or vomited dose, or resistance. Change the drug. For falciparum, use a different ACT, or quinine for 7 days with clindamycin (or doxycycline from 8 years). For vivax, use an ACT. After 28 days, it is a new infection, or a relapse if it is vivax. Treat as before, and ask if all 14 days of primaquine were taken."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-sev",
+      "level": 1,
+      "text": "Severe malaria: the first hour",
+      "minutes": 9
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mal-steps",
+      "title": "A sick child with a positive malaria test",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any severe sign, or vomiting every dose?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Oral treatment. Watch the first dose for 30 minutes. See again on day 3, or at once if worse"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Airway, oxygen, IV line. Check glucose now. Can you give IV or IM artesunate here?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "outcome": "Child under 6 years: one rectal dose of artesunate 10 mg/kg if you have it. Correct low glucose. Send at once with a note"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Give artesunate now. Can this hospital manage coma, transfusion and ventilation?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Refer after the first dose, with glucose and oxygen running. Write the drug, dose and time"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Repeat at 12 and 24 hours, then once a day. After at least 3 doses, can the child swallow?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Give a full 3-day ACT for the area. Add primaquine from 1 year of age, by species"
+            },
+            {
+              "label": "No",
+              "outcome": "Go on once a day, up to 7 days. Look for meningitis, fits and low glucose"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-art",
+      "caption": "Artesunate injection",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-dose",
+          "cells": [
+            [
+              {
+                "text": "Dose under 20 kg",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " at 0, 12 and 24 hours, then once a day (WHO)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-big",
+          "cells": [
+            [
+              {
+                "text": "Dose from 20 kg",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "2.4 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " at the same times"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mix",
+          "cells": [
+            "Mixing a 60 mg vial",
+            [
+              {
+                "text": "Dissolve in the 1 mL bicarbonate supplied. Add 5 mL saline or 5% dextrose for IV use: "
+              },
+              {
+                "text": "10 mg/mL",
+                "bold": true
+              },
+              {
+                "text": ". Add 2 mL for IM use: 20 mg/mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ex",
+          "cells": [
+            "Example, 10 kg",
+            "30 mg = 3 mL IV slowly, over 1 to 2 minutes. Use within an hour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-noart",
+      "content": [
+        {
+          "text": "No artesunate in the hospital?",
+          "bold": true
+        },
+        {
+          "text": " Artemether IM 3.2 mg/kg, then 1.6 mg/kg once a day. Or quinine 20 mg/kg of salt (at most 1.4 g) in 5% dextrose over 4 hours, then 10 mg/kg (at most 700 mg) every 8 hours. Never push quinine, and watch the glucose. Leave out the 20 mg/kg dose if quinine was already given."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-dosediff",
+      "content": "The Indian policy and IAP print 2.4 mg/kg at every weight. Small children reach lower blood levels at that dose, so WHO raised it to 3 mg/kg under 20 kg. No child should miss a dose while you debate this."
+    },
+    {
+      "type": "table",
+      "id": "b-mal-care",
+      "caption": "Supportive care, by problem",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Do",
+        "Do not"
+      ],
+      "rows": [
+        {
+          "id": "r-sugar",
+          "cells": [
+            [
+              {
+                "text": "Low glucose",
+                "bold": true
+              }
+            ],
+            "10% dextrose 2 mL/kg, then a glucose drip. Check every 4 hours, and with every fit or fall in alertness",
+            "Wait for sweating or a tremor"
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            [
+              {
+                "text": "Fit",
+                "bold": true
+              }
+            ],
+            "Glucose first. Then lorazepam 0.1 mg/kg IV, at most 4 mg",
+            "Preventive phenobarbitone"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            [
+              {
+                "text": "Severe anaemia",
+                "bold": true
+              }
+            ],
+            "Transfuse if Hb is below 4 g/dL, or below 7 with acidosis, coma, distress or fast haemolysis. Packed cells 10 mL/kg over 3 to 4 hours",
+            "Routine furosemide"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            [
+              {
+                "text": "Fluids",
+                "bold": true
+              }
+            ],
+            "Maintenance if not in shock. In shock, small volumes with a check after each",
+            "Fast boluses for poor perfusion alone where there is no ICU"
+          ]
+        },
+        {
+          "id": "r-sepsis",
+          "cells": [
+            [
+              {
+                "text": "Coma, shock or doubt",
+                "bold": true
+              }
+            ],
+            "Blood culture, then ceftriaxone. Lumbar puncture when safe",
+            "Assume malaria explains everything"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            [
+              {
+                "text": "Coma care",
+                "bold": true
+              }
+            ],
+            "Airway, head up, turn, tube feed after the airway is safe",
+            "Steroids or routine mannitol"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-first",
+      "questionId": "q-mal-first"
+    },
+    {
+      "type": "case",
+      "id": "b-mal-late",
+      "title": "Pale two weeks later",
+      "presentation": "A 5-year-old had severe falciparum malaria with 12% parasitaemia. Artesunate cleared it, and she went home well. On day 14 she is pale, with dark urine and no fever.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Is this treatment failure?",
+          "reveal": [
+            {
+              "text": "Look at a film. If it is negative, the likely cause is "
+            },
+            {
+              "text": "delayed haemolysis after artesunate",
+              "bold": true
+            },
+            {
+              "text": ", 1 to 3 weeks after a high count."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you check?",
+          "reveal": "Hb, reticulocytes, bilirubin, LDH, creatinine and a direct Coombs test. Ask about primaquine, and check G6PD."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What next?",
+          "reveal": "Most children need only repeat Hb checks. Transfuse for symptoms or a very low Hb. Check Hb weekly for 4 weeks after any severe malaria given artesunate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-care",
+      "questionId": "q-mal-care"
+    },
+    {
+      "type": "text",
+      "id": "b-mal-cong",
+      "content": [
+        {
+          "text": "Congenital malaria",
+          "bold": true
+        },
+        {
+          "text": " shows as fever, poor feeding, pallor, jaundice and a large spleen, often after the first week. It looks like sepsis. Do a film on the baby and the mother. Treat vivax with chloroquine. Give no primaquine: malaria through the placenta leaves no liver sleepers, and it is unsafe at this age."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-kala",
+      "level": 1,
+      "text": "Kala-azar, and the rare blood parasites",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mal-kalathink",
+      "content": [
+        {
+          "text": "Fever for more than 2 weeks with a big spleen, in a child from Bihar, Jharkhand, West Bengal or eastern Uttar Pradesh, is kala-azar until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Expect weight loss, pallor, low counts and low albumin with high globulin. Death comes from infection and bleeding. Malaria, typhoid, TB and leukaemia look alike. Leishmania can also set off haemophagocytic syndrome, so look for it before giving steroids."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-kaladx",
+      "caption": "Kala-azar: test and treat",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What",
+        "Caution"
+      ],
+      "rows": [
+        {
+          "id": "r-rk",
+          "cells": [
+            [
+              {
+                "text": "rK39 rapid test",
+                "bold": true
+              }
+            ],
+            "With the fever and spleen, a positive test is enough to treat",
+            "Stays positive for years. It cannot prove relapse"
+          ]
+        },
+        {
+          "id": "r-marrow",
+          "cells": [
+            [
+              {
+                "text": "Marrow, or spleen aspirate",
+                "bold": true
+              }
+            ],
+            "Finds LD bodies. For relapse, HIV or a negative rK39",
+            "No spleen puncture if platelets are under 40,000 or clotting is poor"
+          ]
+        },
+        {
+          "id": "r-amb",
+          "cells": [
+            [
+              {
+                "text": "Liposomal amphotericin B",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10 mg/kg IV once, over 2 hours, at any age",
+                "bold": true
+              }
+            ],
+            "Watch for chills and low potassium. Do not confuse it with plain amphotericin, which is given at 1 mg/kg"
+          ]
+        },
+        {
+          "id": "r-milt",
+          "cells": [
+            [
+              {
+                "text": "Miltefosine",
+                "bold": true
+              },
+              {
+                "text": ", by mouth"
+              }
+            ],
+            "Second choice, best in a combination. From 2 to 11 years, 2.5 mg/kg a day",
+            "Not under 2 years. Causes birth defects: contraception for girls who could conceive"
+          ]
+        },
+        {
+          "id": "r-follow",
+          "cells": [
+            [
+              {
+                "text": "Follow-up",
+                "bold": true
+              }
+            ],
+            "Fever goes in 1 to 2 weeks. See at 6 months",
+            "Test every child for HIV. Look for TB"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-pkdl",
+      "content": [
+        {
+          "text": "PKDL",
+          "bold": true
+        },
+        {
+          "text": " comes months to years after kala-azar. There are pale patches or nodules, first around the mouth, and "
+        },
+        {
+          "text": "sensation is normal",
+          "bold": true
+        },
+        {
+          "text": ", unlike leprosy. The child is well but infects sandflies. India gives miltefosine for 12 weeks: 2.5 mg/kg a day at 2 to 11 years, and from 12 years 50 mg a day if under 25 kg or 100 mg a day above."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mal-ka",
+      "questionId": "q-mal-ka"
+    },
+    {
+      "type": "table",
+      "id": "b-mal-rare",
+      "caption": "Rare here, but worth a thought",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "When to think of it",
+        "First step"
+      ],
+      "rows": [
+        {
+          "id": "r-bab",
+          "cells": [
+            [
+              {
+                "text": "Babesiosis",
+                "bold": true
+              },
+              {
+                "text": " (tick, transfusion)"
+              }
+            ],
+            "Rings with no pigment, a cross of four parasites, negative malaria test. Bad with no spleen",
+            "Atovaquone with azithromycin for 7 to 10 days"
+          ]
+        },
+        {
+          "id": "r-hat",
+          "cells": [
+            [
+              {
+                "text": "African sleeping sickness",
+                "bold": true
+              },
+              {
+                "text": " (tsetse fly)"
+              }
+            ],
+            "Back from Africa. Fever, a chancre, neck nodes, then sleep and behaviour change",
+            "Blood film and CSF. Fexinidazole from 6 years and 20 kg"
+          ]
+        },
+        {
+          "id": "r-cha",
+          "cells": [
+            [
+              {
+                "text": "Chagas disease",
+                "bold": true
+              },
+              {
+                "text": " (kissing bug, or mother to baby)"
+              }
+            ],
+            "Family from Latin America. Swollen eyelid, myocarditis, or a well newborn of an infected mother",
+            "Benznidazole 5 to 8 mg/kg a day in 2 doses for 60 days (2 to 12 years)"
+          ]
+        },
+        {
+          "id": "r-evan",
+          "cells": [
+            [
+              {
+                "text": "Animal trypanosome",
+                "bold": true
+              },
+              {
+                "text": " (T. evansi)"
+              }
+            ],
+            "Reported in an Indian cattle farmer in Maharashtra",
+            "Suramin, with expert help"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-prevent",
+      "content": [
+        {
+          "text": "Before a trip to a high-risk area",
+          "bold": true
+        },
+        {
+          "text": " (IAP): net, repellent and long sleeves first. For a stay up to 6 weeks, doxycycline 1.5 mg/kg a day, at most 100 mg, "
+        },
+        {
+          "text": "over 8 years only",
+          "bold": true
+        },
+        {
+          "text": ", from 2 days before to 4 weeks after. For longer, mefloquine 5 mg/kg once a week, at most 250 mg, from 2 weeks before to 4 weeks after. Not with epilepsy. Test any fever after the trip. The malaria vaccines RTS,S and R21 are used in Africa, not in India's programme."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india",
+      "content": "India aims to be free of malaria by 2030. Tests and drugs are free, ASHAs carry rapid tests and colour-coded packs, and every case is reported. The kala-azar goal is less than 1 case per 10,000 people a year in each block, so report every case and every PKDL patch. Bed nets, indoor spraying and covered water tanks protect the whole family.",
+      "sources": [
+        "NVBDCP: National Drug Policy on Malaria (2013)",
+        "NCVBDC: malaria training module for health workers (2025)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mal-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Test the same day. A rapid test cannot show cure."
+        },
+        {
+          "id": "p-b",
+          "text": "Vivax: chloroquine 25 mg/kg over 3 days, and primaquine 0.25 mg/kg for 14 days from 1 year of age."
+        },
+        {
+          "id": "p-c",
+          "text": "Falciparum: artesunate with SP in most states, artemether-lumefantrine in the north-east."
+        },
+        {
+          "id": "p-d",
+          "text": "Any severe sign: artesunate 3 mg/kg under 20 kg, 2.4 mg/kg above. Check glucose. First dose before referral."
+        },
+        {
+          "id": "p-e",
+          "text": "Long fever with a big spleen from the kala-azar belt: rK39, then one infusion of liposomal amphotericin B."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mal-smear",
+      "stem": "A 6-year-old finished falciparum treatment 12 days ago and was well. She now has a runny nose and mild fever. An HRP2 rapid test is positive. What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give a second course of the same ACT"
+        },
+        {
+          "key": "B",
+          "text": "Start IV artesunate for treatment failure"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the rapid test in 2 days"
+        },
+        {
+          "key": "D",
+          "text": "Look at a blood film for live parasites"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The test is positive and she has fever",
+          "B": "Failure of an ACT is feared",
+          "C": "A second test feels safer"
+        },
+        "whyRight": "Rapid tests that detect HRP2 cannot tell a new infection from one just cured. Microscopy follows the response to treatment.",
+        "memoryCues": [
+          "Rapid test to find it. Film to follow it."
+        ],
+        "allOptions": {
+          "A": "HRP2 stays in blood for weeks after the parasites are dead",
+          "B": "She is well and has no severe sign, and failure is not proved",
+          "C": "It will still be positive for the same reason",
+          "D": "Only microscopy shows whether parasites are present now"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: malaria"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-mal-tests",
+        "b-mal-rdt"
+      ]
+    },
+    {
+      "id": "q-mal-vivax",
+      "stem": "A 4-year-old weighing 16 kg has uncomplicated vivax malaria. His G6PD is normal. Which prescription is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chloroquine for 3 days only"
+        },
+        {
+          "key": "B",
+          "text": "Chloroquine for 3 days and one dose of primaquine 0.75 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Chloroquine for 3 days and primaquine 4 mg a day for 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Artesunate tablets alone for 3 days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The fever will settle on it",
+          "B": "One primaquine dose is easy to remember",
+          "D": "Artesunate clears parasites fastest"
+        },
+        "whyRight": "Vivax needs one drug for the blood and one for the liver. The 14 days is what families miss, so see him again at 7 days and count tablets.",
+        "memoryCues": [
+          "One dose of primaquine for falciparum. Fourteen for vivax."
+        ],
+        "allOptions": {
+          "A": "Liver forms stay alive, and he may relapse in the coming months",
+          "B": "That dose stops falciparum spreading. It does not clear liver forms of vivax",
+          "C": "0.25 mg/kg x 16 kg is 4 mg. This is the full cure",
+          "D": "Never give it alone. It has a short life, breeds resistance and leaves the liver forms"
+        },
+        "references": [
+          {
+            "source": "NVBDCP: National Drug Policy on Malaria (2013)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: malaria"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vivax",
+        "primaquine"
+      ],
+      "teaches": [
+        "b-mal-cq",
+        "b-mal-g6pd"
+      ]
+    },
+    {
+      "id": "q-mal-aldose",
+      "stem": "A 7-year-old from Tripura weighs 22 kg and has uncomplicated falciparum malaria. She drinks well. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Artesunate with sulfadoxine-pyrimethamine"
+        },
+        {
+          "key": "B",
+          "text": "Artemether-lumefantrine, 2 tablets twice a day for 3 days with milk, and one dose of primaquine on day 2"
+        },
+        {
+          "key": "C",
+          "text": "Artemether-lumefantrine, 1 tablet twice a day for 3 days"
+        },
+        {
+          "key": "D",
+          "text": "Chloroquine 25 mg/kg over 3 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the national ACT in most states",
+          "C": "One tablet suits a small child",
+          "D": "It is cheap and familiar"
+        },
+        "whyRight": "At 15 to 24 kg each dose is 2 tablets, 12 in all. The single primaquine dose kills gametocytes and protects her village. It adds nothing to her own cure.",
+        "memoryCues": [
+          "Bands of ten: from 5, 15, 25 and 35 kg."
+        ],
+        "allOptions": {
+          "A": "SP fails too often in the north-east",
+          "B": "Right drug for the region, right weight band, taken with fat",
+          "C": "That is for 5 to 14 kg. She would be underdosed",
+          "D": "Falciparum is resistant to it across India"
+        },
+        "references": [
+          {
+            "source": "NVBDCP: National Drug Policy on Malaria (2013)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "falciparum",
+        "ACT"
+      ],
+      "teaches": [
+        "b-mal-al",
+        "b-mal-alhow",
+        "b-mal-pf"
+      ]
+    },
+    {
+      "id": "q-mal-first",
+      "stem": "A 3-year-old, 12 kg, is unconscious after a fit. The falciparum rapid test is positive. Glucose is 32 mg/dL. You are in a CHC, 2 hours from the district hospital. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10% dextrose 24 mL IV and artesunate 36 mg IV now, then refer"
+        },
+        {
+          "key": "B",
+          "text": "Refer at once, as he needs intensive care"
+        },
+        {
+          "key": "C",
+          "text": "Artemether-lumefantrine by stomach tube, then refer"
+        },
+        {
+          "key": "D",
+          "text": "Dextrose, then artesunate 2.4 mg/kg only after a smear confirms the count"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Coma belongs in an ICU",
+          "C": "It is an effective drug",
+          "D": "A count seems needed"
+        },
+        "whyRight": "2 mL/kg x 12 kg is 24 mL of 10% dextrose. 3 mg/kg x 12 kg is 36 mg of artesunate, or 3.6 mL of the IV mixture.",
+        "memoryCues": [
+          "Sugar, artesunate, then the ambulance."
+        ],
+        "allOptions": {
+          "A": "Both threats to life are treated before the journey",
+          "B": "Two hours with low sugar and no antimalarial can kill or damage him",
+          "C": "Absorption is unreliable in severe malaria, and he may aspirate",
+          "D": "A positive test with coma is enough. Under 20 kg, use 3 mg/kg"
+        },
+        "references": [
+          {
+            "source": "WHO guidelines for malaria (2025)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: malaria"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "severe malaria",
+        "artesunate"
+      ],
+      "teaches": [
+        "b-mal-art",
+        "b-mal-steps"
+      ]
+    },
+    {
+      "id": "q-mal-care",
+      "stem": "A 4-year-old with falciparum malaria is on artesunate. She is drowsy and has deep breathing. Hb is 3.6 g/dL, glucose 88 mg/dL, and blood pressure is normal. What helps most now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal saline 20 mL/kg fast, twice"
+        },
+        {
+          "key": "B",
+          "text": "Mannitol and dexamethasone"
+        },
+        {
+          "key": "C",
+          "text": "Packed red cells 10 mL/kg over 3 to 4 hours, with oxygen"
+        },
+        {
+          "key": "D",
+          "text": "A change to quinine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Deep breathing suggests dehydration",
+          "B": "She is drowsy, so the brain may be swollen",
+          "D": "She is not better yet"
+        },
+        "whyRight": "Deep breathing in severe malaria is most often lactic acidosis from anaemia and blocked small vessels. Blood treats the cause.",
+        "memoryCues": [
+          "Deep breathing and white palms need blood."
+        ],
+        "allOptions": {
+          "A": "Boluses raised deaths in African children with severe febrile illness. Her problem is too few red cells",
+          "B": "Neither helps in cerebral malaria, and both can harm",
+          "C": "Below 4 g/dL with acidosis: blood carries the oxygen her tissues lack",
+          "D": "Artesunate saves more lives than quinine. Give it time"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: malaria"
+          },
+          {
+            "source": "WHO guidelines for malaria (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "severe malaria",
+        "supportive care"
+      ],
+      "teaches": [
+        "b-mal-care",
+        "b-mal-severe"
+      ]
+    },
+    {
+      "id": "q-mal-ka",
+      "stem": "A 7-year-old from Muzaffarpur has had fever for 5 weeks. The spleen is 8 cm, Hb 6.8 g/dL, white cells 2,400 and platelets 70,000. Malaria tests are negative and rK39 is positive. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sodium stibogluconate for 30 days"
+        },
+        {
+          "key": "B",
+          "text": "Liposomal amphotericin B 10 mg/kg as one infusion"
+        },
+        {
+          "key": "C",
+          "text": "Marrow first, and no treatment until LD bodies are seen"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone for low counts"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was the standard for decades",
+          "C": "A tissue diagnosis feels safer",
+          "D": "Low counts can be immune"
+        },
+        "whyRight": "The case definition is long fever, big spleen, no malaria and a positive rK39. One dose cures most children, so none is lost halfway.",
+        "memoryCues": [
+          "Long fever, big spleen, rK39, one infusion."
+        ],
+        "allOptions": {
+          "A": "It fails in more than half of patients in Bihar, and harms the heart",
+          "B": "It cures about 95% in India and is over in a day",
+          "C": "With this picture, a positive rK39 is enough. Do a marrow if leukaemia is likely on the smear",
+          "D": "Steroids would let the parasite spread"
+        },
+        "references": [
+          {
+            "source": "NVBDCP: operational guidelines on kala-azar elimination (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "kala-azar"
+      ],
+      "teaches": [
+        "b-mal-kalathink",
+        "b-mal-kaladx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mal-1",
+      "front": "How long can an HRP2 rapid test stay positive after cure?",
+      "back": "About 4 weeks.",
+      "sourceBlockId": "b-mal-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-2",
+      "front": "Hb that makes malaria severe in a child under 12?",
+      "back": "5 g/dL or less.",
+      "sourceBlockId": "b-mal-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-3",
+      "front": "Chloroquine base for vivax?",
+      "back": "10, 10 and 5 mg/kg on days 1, 2 and 3.",
+      "sourceBlockId": "b-mal-cq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-4",
+      "front": "Primaquine to cure vivax in a child?",
+      "back": "0.25 mg/kg a day for 14 days, at most 15 mg. Not under 1 year.",
+      "sourceBlockId": "b-mal-cq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-5",
+      "front": "Primaquine in G6PD deficiency?",
+      "back": "0.75 mg/kg once a week for 8 weeks, with specialist checks.",
+      "sourceBlockId": "b-mal-g6pd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-6",
+      "front": "Artemether-lumefantrine for 18 kg?",
+      "back": "2 tablets twice a day for 3 days, with milk or fat.",
+      "sourceBlockId": "b-mal-al",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-7",
+      "front": "ACT in the north-eastern states?",
+      "back": "Artemether-lumefantrine, as SP fails there.",
+      "sourceBlockId": "b-mal-pf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-8",
+      "front": "Artesunate dose for a 10 kg child with severe malaria?",
+      "back": "30 mg (3 mg/kg) at 0, 12 and 24 hours, then once a day.",
+      "sourceBlockId": "b-mal-art",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-9",
+      "front": "Two drugs with no routine place in cerebral malaria?",
+      "back": "Steroids and mannitol.",
+      "sourceBlockId": "b-mal-care",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-10",
+      "front": "No injection and a child under 6 with severe malaria?",
+      "back": "One rectal dose of artesunate 10 mg/kg, then refer.",
+      "sourceBlockId": "b-mal-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-11",
+      "front": "Falling Hb with a clear film 2 weeks after artesunate?",
+      "back": "Delayed haemolysis.",
+      "sourceBlockId": "b-mal-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-12",
+      "front": "Why no primaquine in congenital vivax malaria?",
+      "back": "There are no liver forms.",
+      "sourceBlockId": "b-mal-cong",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-13",
+      "front": "First-line treatment of kala-azar in India?",
+      "back": "Liposomal amphotericin B 10 mg/kg IV once.",
+      "sourceBlockId": "b-mal-kaladx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-14",
+      "front": "Why can rK39 not prove relapse?",
+      "back": "It stays positive for years.",
+      "sourceBlockId": "b-mal-kaladx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-15",
+      "front": "PKDL or leprosy?",
+      "back": "Sensation is normal in PKDL.",
+      "sourceBlockId": "b-mal-pkdl",
+      "kind": "manual"
+    }
+  ]
+}
