@@ -165,11 +165,21 @@ private store keys, and review sign-in values server-side or in the relevant pro
   versions before promotion. [Apple agreements](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/) ·
   [Google payments profile](https://support.google.com/googleplay/android-developer/answer/7161426)
 - Choose the authorized native build and submit process. The repo tracks the Expo app config under
-  `apps/learner`. If using EAS, set up or verify the approved project, build profile, and submission configuration
-  before the first release. Run EAS from that directory and verify
-  its environment, release signing, Android application bundle output, and iOS distribution build. Set
-  the version and unique Android version code and iOS build number before building, and keep the artifact
-  tied to the reviewed commit. Keep signing credentials in the approved signing system.
+  `apps/learner`, with the EAS project in `app.json` and the build and submit profiles in `eas.json` (LEDGER R0-013).
+  Before an EAS `production` build:
+  - In the EAS `production` environment, set `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` and `GOOGLE_SERVICES_JSON` (a file
+    variable) for Android, and `EXPO_PUBLIC_REVENUECAT_IOS_KEY` for iOS. The build stops and names any that is
+    missing. Push also needs the Firebase FCM V1 key uploaded to Expo.
+  - EAS holds the Android version code and raises it on each production build. Compare it with the highest code in
+    Play Console, and if it is behind, set it with `eas build:version:set`.
+  - The `production` profile still points at `https://core.skillrx.app`, which is staging. Keep those builds on the
+    internal track. Staging's RevenueCat webhook is routed **Sandbox only**, so a real purchase there would not open
+    access. Before a public release, point the profile at the production API and web origins.
+
+  Run EAS from `apps/learner` and verify its environment, release signing, Android application bundle output,
+  and iOS distribution build. Set
+  the version in `app.json` before building (EAS sets the Android version code and iOS build number), and keep
+  the artifact tied to the reviewed commit. Keep signing credentials in the approved signing system.
   [Expo monorepo builds](https://docs.expo.dev/build-reference/build-with-monorepos/) ·
   [Expo store submission](https://docs.expo.dev/deploy/submit-to-app-stores/)
 - **iOS.** Upload the signed build to App Store Connect for `app.skillrx`, test it through TestFlight,
