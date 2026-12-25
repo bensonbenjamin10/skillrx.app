@@ -1,0 +1,110 @@
+{
+  "slug": "amniocentesis-in-preterm-labour-halved-full-steroid-2026-12-22",
+  "corrects": "36b2d42ae6ed4c10112ec8bac7b0b7b0733c20df8791a758ec0a087cde67883b",
+  "why": "The chart called antibiotic use a primary outcome. The text and film said the strategy was tested for being safe, which it was not powered to show; 38 weeks and 1.6 days are not in the abstract.",
+  "summary": "In women admitted with preterm labour and intact membranes, amniocentesis-guided management cut full corticosteroid courses from 96.3% to 44.9% and the mean hospital stay from 5.1 to 3.5 days.",
+  "blocks": [
+    {
+      "type": "para",
+      "id": "b1",
+      "text": "This randomised controlled trial from 15 tertiary centres in Spain evaluated whether an amniocentesis-informed management strategy reduces antenatal corticosteroid exposure and hospital stay in singleton pregnancies with preterm labour and intact membranes between 23+0 and 34+6 weeks."
+    },
+    {
+      "type": "chart",
+      "id": "b7",
+      "title": "Steroid courses and antibiotic use by treatment arm",
+      "unit": "%",
+      "bars": [
+        {
+          "group": "Full steroid course",
+          "label": "Standard care",
+          "shown": "96.3%",
+          "value": 96.3,
+          "tone": "old"
+        },
+        {
+          "group": "Full steroid course",
+          "label": "Amniocentesis-guided",
+          "shown": "44.9%",
+          "value": 44.9,
+          "tone": "new"
+        },
+        {
+          "group": "Antibiotic use",
+          "label": "Standard care",
+          "shown": "34.3%",
+          "value": 34.3,
+          "tone": "old"
+        },
+        {
+          "group": "Antibiotic use",
+          "label": "Amniocentesis-guided",
+          "shown": "55.6%",
+          "value": 55.6,
+          "tone": "harm"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "say": "Most women admitted with preterm labour do not deliver early, yet standard care includes hospital stay and corticosteroids.",
+      "replace": [
+        {
+          "id": "weeknum",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 260,
+              "y": 186,
+              "say": "MOST",
+              "size": 50,
+              "bold": true,
+              "fill": "ink",
+              "anchor": "middle"
+            }
+          ],
+          "after": 0.9,
+          "enter": "pop"
+        },
+        {
+          "id": "termtag",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 190,
+              "y": 214,
+              "w": 140,
+              "h": 36,
+              "r": 18,
+              "fill": "mint"
+            },
+            {
+              "kind": "text",
+              "x": 260,
+              "y": 239,
+              "say": "NOT EARLY",
+              "size": 19,
+              "bold": true,
+              "fill": "night",
+              "anchor": "middle"
+            }
+          ],
+          "after": 1.4,
+          "enter": "pop",
+          "loop": "beat",
+          "every": 1.5
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "say": "Fifteen Spanish centres tested whether decisions guided by amniocentesis reduce steroid exposure and time in hospital."
+    },
+    {
+      "scene": 4,
+      "say": "Low-risk women stopped other medicines and went home within 24 hours. Mean stay fell from 5.1 to 3.5 days."
+    }
+  ]
+}

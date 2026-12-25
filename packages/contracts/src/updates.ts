@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Slug } from './content-blocks';
 import { route } from './route';
 import { UpdateBlock, UpdateKind, UpdateSource } from './update-doc';
-import { Film, FilmVoice } from './update-film';
+import { Film } from './update-film';
 import { Scene } from './update-scene';
 
 /**
@@ -65,8 +65,8 @@ export const UpdateArticle = UpdateCard.extend({
   checkedAt: z.iso.datetime(),
   /** It was corrected after it was first published. */
   corrected: z.boolean(),
-  /** The film it opens with, and Rx's recording of it once there is one (ADR-0041). */
-  film: Film.extend({ voice: FilmVoice.nullable() }).nullable().default(null),
+  /** The film it opens with (ADR-0041). `voice` is always null: a page still open from when films had one asks for the field. */
+  film: Film.extend({ voice: z.null().default(null) }).nullable().default(null),
   blocks: z.array(UpdateBlock),
   /** Live notes only. */
   notes: z.array(z.object({ slug: Slug, title: z.string(), line: z.string() })),

@@ -1,0 +1,264 @@
+{
+  "slug": "sbrt-is-non-inferior-to-radiofrequency-ablation-for-2026-12-17",
+  "corrects": "615aff50633db70cb29518f5a1f80a13a2223d6f44bece9c76e1fa6166507876",
+  "why": "92% was two-year local progression-free survival, not local control; “first-line”, “near major vessels or the dome” and “one in five” are not in the abstract; the interval was not drawn to its numbers; and the last scene drew survival curves the abstract does not give.",
+  "summary": "In unresectable hepatocellular carcinoma of 1 to 3 cm, SBRT was non-inferior to radiofrequency ablation for two-year local progression-free survival. It is an alternative when ablation is not technically feasible.",
+  "change": "Consider stereotactic body radiotherapy as an alternative to radiofrequency ablation for unresectable hepatocellular carcinoma of 1 to 3 cm, particularly when ablation is not technically feasible.",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "b4",
+      "text": "Local progression-free survival"
+    },
+    {
+      "type": "check",
+      "id": "b12",
+      "question": "An adult has an unresectable hepatocellular carcinoma smaller than 3 cm, and radiofrequency ablation is not technically feasible. What does the STEREO trial support?",
+      "options": [
+        "SBRT is non-inferior to ablation and provides a viable option when ablation is infeasible",
+        "RFA must still be attempted first because SBRT has inferior local control",
+        "SBRT is contraindicated for tumours measuring under 3 cm"
+      ],
+      "right": 0,
+      "why": "In the STEREO trial, SBRT was non-inferior to RFA for 2-year local progression-free survival (92.0% vs 89.7%), and was technically infeasible far less often (2.2% vs 20.2%)."
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "line": "Location and poor visibility can limit ablation.",
+      "say": "Radiofrequency ablation is a curative treatment, but some tumour locations, or a tumour that is hard to see, make it technically challenging.",
+      "replace": [
+        {
+          "id": "alert",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 24,
+              "y": 284,
+              "w": 184,
+              "h": 42,
+              "r": 12,
+              "fill": "coral"
+            },
+            {
+              "kind": "text",
+              "x": 116,
+              "y": 312,
+              "say": "HARD TO REACH",
+              "size": 20,
+              "bold": true,
+              "fill": "paper",
+              "anchor": "middle"
+            }
+          ],
+          "after": 2.1,
+          "enter": "pop"
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "line": "Local progression-free survival was 92% at two years.",
+      "replace": [
+        {
+          "id": "bar",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 188,
+              "y": 137,
+              "w": 98,
+              "h": 14,
+              "r": 7,
+              "fill": "mint",
+              "fade": "teal"
+            },
+            {
+              "kind": "rect",
+              "x": 185,
+              "y": 126,
+              "w": 6,
+              "h": 36,
+              "r": 3,
+              "fill": "mint"
+            },
+            {
+              "kind": "rect",
+              "x": 283,
+              "y": 126,
+              "w": 6,
+              "h": 36,
+              "r": 3,
+              "fill": "mint"
+            }
+          ],
+          "after": 0.7,
+          "enter": "stretch"
+        },
+        {
+          "id": "point",
+          "shapes": [
+            {
+              "kind": "ellipse",
+              "cx": 232,
+              "cy": 144,
+              "rx": 18,
+              "ry": 18,
+              "fill": "paper"
+            },
+            {
+              "kind": "ellipse",
+              "cx": 232,
+              "cy": 144,
+              "rx": 8,
+              "ry": 8,
+              "fill": "navy"
+            }
+          ],
+          "after": 1.1,
+          "enter": "pop",
+          "loop": "beat",
+          "every": 1.6
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "title": "High survival in both groups",
+      "say": "Two-year overall survival exceeded 94% in both groups, with no treatment-related deaths.",
+      "layers": [
+        {
+          "id": "board",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 42,
+              "y": 24,
+              "w": 316,
+              "h": 300,
+              "r": 24,
+              "fill": "navy"
+            }
+          ],
+          "enter": "fade"
+        },
+        {
+          "id": "floor",
+          "shapes": [
+            {
+              "kind": "path",
+              "d": "M74 270H326",
+              "stroke": "blueTint",
+              "width": 4
+            }
+          ],
+          "after": 0.2,
+          "enter": "stretch"
+        },
+        {
+          "id": "bar1",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 94,
+              "y": 82,
+              "w": 90,
+              "h": 188,
+              "r": 8,
+              "fill": "mint"
+            }
+          ],
+          "after": 0.4,
+          "enter": "raise"
+        },
+        {
+          "id": "name1",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 139,
+              "y": 300,
+              "say": "RFA",
+              "size": 18,
+              "bold": true,
+              "fill": "paper",
+              "anchor": "middle"
+            }
+          ],
+          "after": 0.4,
+          "enter": "fade"
+        },
+        {
+          "id": "value1",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 139,
+              "y": 68,
+              "say": ">94%",
+              "size": 28,
+              "bold": true,
+              "fill": "mint",
+              "anchor": "middle"
+            }
+          ],
+          "after": 0.9,
+          "enter": "pop"
+        },
+        {
+          "id": "bar2",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 216,
+              "y": 82,
+              "w": 90,
+              "h": 188,
+              "r": 8,
+              "fill": "sun"
+            }
+          ],
+          "after": 1.0,
+          "enter": "raise"
+        },
+        {
+          "id": "name2",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 261,
+              "y": 300,
+              "say": "SBRT",
+              "size": 18,
+              "bold": true,
+              "fill": "paper",
+              "anchor": "middle"
+            }
+          ],
+          "after": 1.0,
+          "enter": "fade"
+        },
+        {
+          "id": "value2",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 261,
+              "y": 68,
+              "say": ">94%",
+              "size": 28,
+              "bold": true,
+              "fill": "sun",
+              "anchor": "middle"
+            }
+          ],
+          "after": 1.5,
+          "enter": "pop",
+          "loop": "beat",
+          "every": 1.8
+        }
+      ]
+    }
+  ]
+}

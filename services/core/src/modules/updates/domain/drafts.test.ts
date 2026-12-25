@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { checkClaims } from './claims';
 
 const dir = new URL('../../../../../../content/updates/', import.meta.url);
-const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+const files = readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.correction.json'));
 
 /** The updates kept in the repo (`content/updates`) are sound before anyone is asked to sign them off. */
 describe('the updates in the repo', () => {

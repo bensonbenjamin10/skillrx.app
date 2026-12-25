@@ -3,8 +3,8 @@ import { Layer, sceneWords, SCENE_SHAPES_MAX } from './update-scene';
 
 /**
  * The film an update opens with (ADR-0041): three to six upright scenes, each one point, always moving, with a line on
- * the picture and a line Rx says. It is data like every drawing (ADR-0038 §5): shapes on layers, moved by the names
- * below. The app plays it with music and Rx's recorded voice; nothing here is a script, and no sound is stored in it.
+ * the picture and a sentence that flows onto it. It is data like every drawing (ADR-0038 §5): shapes on layers, moved by
+ * the names below. The app plays it with music and no voice; nothing here is a script, and no sound is stored in it.
  */
 export const FILM_W = 400;
 export const FILM_H = 500;
@@ -52,7 +52,7 @@ export const FilmScene = z
     /** The two lines on the picture. */
     title: plain(3, 34),
     line: plain(3, 64),
-    /** What Rx says over it. */
+    /** The sentence that takes the line's place and explains it, coming in a few words at a time. */
     say: plain(10, 180),
     layers: z.array(FilmLayer).min(1).max(16),
   })
@@ -74,27 +74,23 @@ export const Film = z
   .strict();
 export type Film = z.infer<typeof Film>;
 
-/** Rx's recording of a film: its file, when each scene's words start, and how long it is, in milliseconds. */
-export const FilmVoice = z.object({ key: z.string().regex(/^[0-9a-f]{64}$/), startsMs: z.array(z.number().min(0)).min(1).max(6), totalMs: z.number().positive() });
-export type FilmVoice = z.infer<typeof FilmVoice>;
+/** Seconds a scene's title and line stand before its sentence comes, and how long the whole sentence stands at the end. */
+export const FILM_LEAD_SECONDS = 2.2;
+export const FILM_TAIL_SECONDS = 1.8;
+/** An easy pace to read at while something moves. */
+const WORDS_PER_SECOND = 3.6;
+/** Seconds in which a scene's sentence comes in. */
+export const flowSeconds = (s: Pick<FilmScene, 'say'>): number => s.say.split(/\s+/).length / WORDS_PER_SECOND;
 
-/** How long the last words stand after Rx stops. */
-export const FILM_TAIL_SECONDS = 1.6;
-/** A scene with no recording: long enough to read it, at about the pace Rx speaks. */
-const readSeconds = (s: Pick<FilmScene, 'say'>): number => Math.max(4, s.say.split(/\s+/).length / 2.3 + 0.8);
-
-/** Seconds each scene runs: with the voice, until its next words start. */
-export function sceneSeconds(film: Pick<Film, 'scenes'>, voice: FilmVoice | null): number[] {
-  if (!voice || voice.startsMs.length !== film.scenes.length) return film.scenes.map(readSeconds);
-  return film.scenes.map((_, i) => (i + 1 < film.scenes.length ? (voice.startsMs[i + 1]! - (i ? voice.startsMs[i]! : 0)) / 1000 : (voice.totalMs - voice.startsMs[i]!) / 1000 + FILM_TAIL_SECONDS));
-}
+/** Seconds each scene runs: long enough to read all of it. */
+export const sceneSeconds = (film: Pick<Film, 'scenes'>): number[] => film.scenes.map((s) => FILM_LEAD_SECONDS + flowSeconds(s) + FILM_TAIL_SECONDS);
 
 /** Everything a film says, for the checks that read it. */
 export const filmLines = (film: Film): Array<{ where: string; words: string }> => [
   { where: 'film', words: film.alt },
   ...film.scenes.flatMap((s, i) => [
     { where: `film, scene ${i + 1}`, words: `${s.title}. ${s.line}` },
-    { where: `film, spoken over scene ${i + 1}`, words: s.say },
+    { where: `film, the sentence on scene ${i + 1}`, words: s.say },
     ...sceneWords(s).map((words) => ({ where: `film, on the picture in scene ${i + 1}`, words })),
   ]),
 ];

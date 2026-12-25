@@ -170,7 +170,7 @@ export const filmSeconds = (steps: readonly unknown[]): number => steps.length *
 /** Whole minutes to read it, its films included: at least 1. */
 export function updateMinutes(d: Pick<UpdateDocument, 'change' | 'film' | 'blocks'>): number {
   const count = [d.change, ...d.blocks.flatMap(blockWords)].join(' ').split(/\s+/).filter(Boolean).length;
-  const films = d.blocks.reduce((n, b) => n + (b.type === 'film' ? filmSeconds(b.steps) : 0), d.film ? sceneSeconds(d.film, null).reduce((a, b) => a + b, 0) : 0);
+  const films = d.blocks.reduce((n, b) => n + (b.type === 'film' ? filmSeconds(b.steps) : 0), d.film ? sceneSeconds(d.film).reduce((a, b) => a + b, 0) : 0);
   return Math.max(1, Math.round(count / WORDS_PER_MINUTE + films / 60));
 }
 

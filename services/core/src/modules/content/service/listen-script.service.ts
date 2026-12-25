@@ -9,7 +9,7 @@ import { buildListenScript, LISTEN_RECORDING_VERSION, LISTEN_RULES_VERSION, type
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { TOPICS, type Topics } from '../repository/topics';
 
-export const sha256 = (s: string | Uint8Array): string => createHash('sha256').update(s).digest('hex');
+export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 /** The lexicon's own hash: part of a script's version, never of a recording's key (v2 H3). */
 export const LISTEN_LEXICON_HASH = sha256(canonicalJson(LISTEN_LEXICON_DATA));
 /**
