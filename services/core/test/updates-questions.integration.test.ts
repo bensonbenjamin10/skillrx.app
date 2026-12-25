@@ -17,6 +17,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 const run = String(Date.now()).slice(-8);
+// Phones are 96…, a mobile range: `+918x` and eight digits of the clock is a landline or nobody’s number for hours at a time.
 const slug = (s: string) => `${s}-${run}`;
 
 const replies: Record<string, (prompt: string) => unknown> = { 'updates.check': () => ({ doubts: [] }) };
@@ -54,19 +55,19 @@ beforeAll(async () => {
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   await sql`delete from updates.articles`;
   await sql`delete from updates.questions`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9180${run}`] }, [
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+91960${run.slice(1)}`] }, [
     { token: AI, value: ai },
     { token: ORIGINALS, value: { read: async (u: string) => (u === ORIGINAL_URL ? ORIGINAL : null) } },
     { token: PUSH, value: { send: async (m: PushMessage[]) => (pushed.push(...m), m.map((_, i) => (pushOk ? { ok: true, id: `t-${run}-${pushed.length}-${i}` } : { ok: false, code: 'PUSH_UNAVAILABLE' }))), receipts: async () => new Map() } },
     { token: NEWS_FEEDS, value: { latest: async () => ({ items: [], silent: [] }) } },
   ]);
-  admin = await signIn(`+9180${run}`);
-  asha = await signIn(`+9181${run}`);
-  ravi = await signIn(`+9184${run}`);
-  nila = await signIn(`+9185${run}`);
+  admin = await signIn(`+91960${run.slice(1)}`);
+  asha = await signIn(`+91961${run.slice(1)}`);
+  ravi = await signIn(`+91964${run.slice(1)}`);
+  nila = await signIn(`+91965${run.slice(1)}`);
   const idOf = async (phone: string) => (await sql`select id from identity.doctors where phone_e164 = ${phone}`)[0]!.id as string;
-  adminId = await idOf(`+9180${run}`);
-  ashaId = await idOf(`+9181${run}`);
+  adminId = await idOf(`+91960${run.slice(1)}`);
+  ashaId = await idOf(`+91961${run.slice(1)}`);
   await call('PATCH', '/v1/me', { displayName: 'Meera Nair' }, admin);
   const { id } = (await call('POST', '/v1/admin/updates', updateDoc(slug('fluids')), admin)).json;
   await app.get(UpdatesReviewService).idle();

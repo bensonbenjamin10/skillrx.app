@@ -57,11 +57,19 @@ export function thisWeekOf(i: ThisWeekInput): ThisWeek | null {
     if (last?.on === on) last.notes.push(note(t));
     else days.push({ on, notes: [note(t)] });
   }
+  const done: WeekDay[] = [];
+  for (const t of inWeek.filter((q) => q.done).sort((a, b) => a.day - b.day)) {
+    const on = addDays(i.start, t.day);
+    const last = done.at(-1);
+    if (last?.on === on) last.notes.push(note(t));
+    else done.push({ on, notes: [note(t)] });
+  }
   const [next = null, ...after] = days;
   const end = addDays(i.start, sunday);
   return {
     read: inWeek.filter((t) => t.done).length,
     total: inWeek.length,
+    done,
     today: left.filter((t) => t.day <= today).map(note),
     next,
     rest: after.filter((d) => d.on <= end),

@@ -46,7 +46,7 @@ export function dayOffWords(today: Today, headStart: boolean): DayOffWords {
 /** The session card's kicker on a day set shorter or longer than the daily time (rule 2); equal says nothing. */
 export function sessionKicker(today: Pick<Today, 'day' | 'dailyMinutes'>): { text: string; spoken: string } {
   const d = today.day;
-  if (!d?.set || d.minutes === 0 || d.minutes === today.dailyMinutes) return { text: 'Today’s session', spoken: 'Today’s session' };
+  if (!d?.set || d.minutes === 0 || d.minutes === today.dailyMinutes) return { text: 'Today’s note', spoken: 'Today’s note' };
   const kind = d.minutes < today.dailyMinutes ? 'a short day' : 'a long day';
-  return { text: `Today’s session · ${kind}`, spoken: `Today’s session, ${kind}: you set ${d.minutes} minutes.` };
+  return { text: `Today’s note · ${kind}`, spoken: `Today’s note, ${kind}: you set ${d.minutes} minutes.` };
 }

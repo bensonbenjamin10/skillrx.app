@@ -1932,9 +1932,8 @@ control, since the tap-outside target is a plain click area there and not a butt
 `check.run` dispatched with Ask Rx closed is recorded as done and opens nothing (only Ask Rx dispatches it today).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
-Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place
-("Starting…") and opens `/recall` with the first card already there (under Start a quiet link, "Skip to the note",
-opens today's note instead: see "Skipping recall" below) → one card at a time: why it is here (amber chip
+Today's card has "Recall N cards, M min" under the note's button while cards are due → it reads `GET /v1/recall/today` in place
+("Starting…") and opens `/recall` with the first card already there → one card at a time: why it is here (amber chip
 for a miss or a trap), the prompt, a tap (or Space on the web) shows the answer (a question card: the right answer over
 why, and what the doctor picked) → Forgot (again today; "tomorrow" once the card came back twice; "next recall" in a
 session whose reading day has turned, from the same rule the queue uses, `forgotNext`) / Hard (tomorrow) / Got it (in
@@ -1967,23 +1966,15 @@ card offers "Do your N due cards"; the limit sheet, the Library's limit panel an
 metered; R1-179, `docs/domains/billing.md`). The
 first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.
 
-**Skipping recall** (R1-46, D-52; boards TodaySkip*; `src/today/SkipToNoteLink.tsx`, `SessionCard.tsx`, `skipOffer` in
-`src/meter/model.ts`). Recall is what Today asks for first, and it is not a gate: while cards are due, "Skip to the
-note" under "Start with recall" opens today's note exactly as "Start the topic" does. Nothing is sent and nothing is
-asked; no route, table or contract knows a skip. The cards stay due: back on Today the card is unchanged, and once the
-note is finished Today offers them again ("Recall 4 cards · 3 min" when nothing else is due, or the session card with
-the next note). The link shows only when there is something to skip and the note would open: cards due, and the meter
-read with free reading left, a plan, or a note that is never metered (the taster). At the limit there is no link (the
-note would only open on its stop; recall stays, because recall is free), and none when the meter could not be read.
-While the meter's first read is out, the card keeps the link's room, so the link arrives without moving the cards
-below it. Back on Today the last answer is kept while the new read is out, unless free time may have run out since
-(`meterHolds`: free time falls no faster than the clock, so a meter with less left than the time gone by is not
-trusted): then the link gives way to its room until the new read answers, so a doctor who read to the limit in the
-note is not offered the link again. Two movements remain, each once: the room closes when the new read says the limit
-is reached or cannot be read, and the card grows when a meter that could not be read is read on a later visit. While
-"Starting…" shows the link is disabled. The steps are never tappable. On the web the link is the next
-keyboard stop after Start and shows the card's 2-point teal ring. Not there: the link's hint ("Opens today's note. Your
-recall cards stay due.") reaches screen readers on phones and tablets only; the web has the visible words alone.
+**The note and the cards on Today** (R1-46 and D-52, then ADR-0045; `SessionCard.tsx`, `noteShut` in
+`src/meter/model.ts`). Recall is not a gate. The note's button leads ("Read today's note", "Carry on reading" once
+begun) and the cards due are the outlined button under it (beside it on an upright tablet). Reading first leaves the
+cards due: once the note is finished Today offers them again. With no free reading left and cards due, the note would
+only open on its stop: the cards lead alone (recall is free). The taster is never metered, so its button stays. A meter
+that could not be read takes nothing away. Today waits for the meter's first answer in the moment it already waits for
+the updates row (at most 1.5 s, `useRowOnToday`), so the note's button is not shown and then taken away on opening; back
+from a note read to the limit it goes once, when the new read answers. While "Starting…" shows, the note's button is
+disabled.
 
 **Revision 2** (boards RecallDone2, RecallTablet, RecallWeb2, approved 11 Dec 2026; their Rx parts are a later item).
 The question side comes first; a tap on the card or "Show answer" shows the answer. The bar is the share of turns
