@@ -1,0 +1,1936 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "urol-bladder-haematuria-cancer",
+    "title": "Haematuria, bladder cancer and bladder emergencies",
+    "book": "bailey-love-28e",
+    "chapter": 83,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Blood in urine",
+      "TURBT",
+      "Non-muscle-invasive bladder cancer",
+      "Carcinoma in situ of the bladder",
+      "Intravesical BCG",
+      "Radical cystectomy",
+      "Ileal conduit",
+      "Neobladder",
+      "Acute urinary retention",
+      "Bladder rupture",
+      "Vesical calculus",
+      "Neurogenic bladder"
+    ],
+    "alsoCovers": [
+      81
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "EAU Guidelines on Non-muscle-invasive Bladder Cancer (2026 edition)",
+      "EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer (2026 edition)",
+      "AUA/SUFU guideline: microhematuria (2020, amended 2025)",
+      "EAU Guidelines on Urological Trauma (2026 edition)",
+      "EAU Guidelines on Urolithiasis (2026 edition)",
+      "EAU Guidelines on Neuro-urology (2026 edition)",
+      "AJCC Cancer Staging Manual, 8th edition: bladder (2017)",
+      "ICMR Standard Treatment Workflow: Gross haematuria (2025)",
+      "ICMR Standard Treatment Workflow: Acute urinary retention in men (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:40:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ubl-haem",
+    "q-ubl-rupture"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ubl-sym",
+      "level": 1,
+      "text": "Urinary symptoms and the tests that answer them",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-sym",
+      "content": [
+        {
+          "text": "Sort urinary symptoms first. "
+        },
+        {
+          "text": "Storage:",
+          "bold": true
+        },
+        {
+          "text": " frequency, urgency, urge leakage, getting up at night. "
+        },
+        {
+          "text": "Voiding:",
+          "bold": true
+        },
+        {
+          "text": " hesitancy, poor stream, straining, dribbling. Voiding symptoms point to the outlet. Storage symptoms point to the bladder: infection, stone, overactivity, tuberculosis or "
+        },
+        {
+          "text": "carcinoma in situ",
+          "bold": true
+        },
+        {
+          "text": ". Continuous leakage in a woman suggests a fistula or an ectopic ureter. Leakage at night in an older man suggests chronic retention. "
+        },
+        {
+          "text": "Pneumaturia",
+          "bold": true
+        },
+        {
+          "text": ", air in the urine, means a bowel to bladder fistula, usually from diverticular disease, cancer or Crohn's disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-tests",
+      "caption": "Which test, for which question",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it answers",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-dip",
+          "cells": [
+            "Dipstick, microscopy, culture",
+            "Infection, blood, protein, casts",
+            "A positive dipstick needs microscopy; treat infection, then repeat"
+          ]
+        },
+        {
+          "id": "r-flow",
+          "cells": [
+            "Flow rate and residual",
+            "A peak flow under 10 mL/s suggests obstruction (or a weak bladder); over 15 makes it unlikely",
+            "Valid only if about 150 mL or more is passed"
+          ]
+        },
+        {
+          "id": "r-us",
+          "cells": [
+            "Ultrasound",
+            "Size, dilatation, residual, stones, larger tumours",
+            "Misses small tumours, flat disease and many ureteric stones"
+          ]
+        },
+        {
+          "id": "r-ncct",
+          "cells": [
+            "CT without contrast",
+            "Stones",
+            "Tells little about urothelium"
+          ]
+        },
+        {
+          "id": "r-ctu",
+          "cells": [
+            "CT urography",
+            "Kidney mass, filling defect in the collecting system",
+            "Contrast allergy, kidney function, pregnancy"
+          ]
+        },
+        {
+          "id": "r-cysto",
+          "cells": [
+            "Cystoscopy",
+            [
+              {
+                "text": "The only sure look at the bladder lining",
+                "bold": true
+              }
+            ],
+            "Exclude active infection first"
+          ]
+        },
+        {
+          "id": "r-cyt",
+          "cells": [
+            "Urine cytology",
+            "High-grade cancer and carcinoma in situ",
+            "Misses low-grade tumours; normal cytology excludes nothing"
+          ]
+        },
+        {
+          "id": "r-nuc",
+          "cells": [
+            "MAG3 / DMSA",
+            "Drainage and split function / scars",
+            "MAG3 needs a working kidney"
+          ]
+        },
+        {
+          "id": "r-uds",
+          "cells": [
+            "Urodynamics",
+            "Is the bladder weak, overactive or obstructed?",
+            "Needed in most neurogenic bladders"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ubl-haem",
+      "level": 1,
+      "text": "Working up haematuria",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-haem",
+      "content": [
+        {
+          "text": "Painless visible haematuria in an adult is urothelial cancer until proved otherwise, even after a single episode.",
+          "bold": true
+        },
+        {
+          "text": " Timing helps a little. Blood at the start of the stream comes from the urethra, at the end from the bladder neck or prostate, and all through from the bladder or above. Long thin clots come from the ureter. Red urine without red cells is haemoglobin, myoglobin, rifampicin or beetroot. "
+        },
+        {
+          "text": "Protein, casts, misshapen red cells, high blood pressure or a rising creatinine",
+          "bold": true
+        },
+        {
+          "text": " point to the glomerulus and a nephrologist."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ubl-algo",
+      "title": "Haematuria in an adult",
+      "nodes": [
+        {
+          "id": "n-conf",
+          "text": "Red cells confirmed on microscopy (3 or more per high-power field), or visible blood?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Not haematuria. Look for pigment, food or drugs."
+            },
+            {
+              "label": "Yes",
+              "to": "n-inf"
+            }
+          ]
+        },
+        {
+          "id": "n-inf",
+          "text": "Infection, or signs of kidney disease?",
+          "branches": [
+            {
+              "label": "Infection",
+              "outcome": "Treat, then repeat the urine test. Blood that persists or was visible is investigated."
+            },
+            {
+              "label": "Casts, protein, high creatinine",
+              "outcome": "Refer to nephrology. Still examine the bladder if cancer risk is high."
+            },
+            {
+              "label": "Neither",
+              "to": "n-vis"
+            }
+          ]
+        },
+        {
+          "id": "n-vis",
+          "text": "Visible, or microscopic?",
+          "branches": [
+            {
+              "label": "Visible",
+              "outcome": "Cystoscopy and CT urography."
+            },
+            {
+              "label": "Microscopic",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Risk of urothelial cancer (AUA/SUFU 2025)?",
+          "branches": [
+            {
+              "label": "Low: woman under 60 or man under 40, under 10 pack-years, 3 to 10 cells, no other risk",
+              "outcome": "Repeat microscopy within 6 months."
+            },
+            {
+              "label": "Intermediate: woman 60 or over, man 40 to 59, 10 to 30 pack-years, or 11 to 25 cells",
+              "outcome": "Cystoscopy and kidney ultrasound."
+            },
+            {
+              "label": "High: man 60 or over, over 30 pack-years, over 25 cells, or past visible blood",
+              "outcome": "Cystoscopy and CT urography."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ubl-haemtrap",
+      "title": "Where people go wrong: explaining the blood away",
+      "content": [
+        {
+          "text": "The man is on warfarin, the woman has \"another infection\", the bleeding stopped. Each delays a cancer. "
+        },
+        {
+          "text": "Anticoagulants uncover a lesion; they rarely make a normal bladder bleed.",
+          "bold": true
+        },
+        {
+          "text": " So investigate as usual. In a woman with repeated \"cystitis\" and blood, insist on a culture. If the culture is negative, look into the bladder."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-haem",
+      "questionId": "q-ubl-haem"
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-clot",
+      "content": [
+        {
+          "text": "Clot retention:",
+          "bold": true
+        },
+        {
+          "text": " resuscitate and cross-match. Pass a wide "
+        },
+        {
+          "text": "three-way catheter (20 to 22 Fr)",
+          "bold": true
+        },
+        {
+          "text": " and wash the clots out by hand with a bladder syringe. "
+        },
+        {
+          "text": "Only then",
+          "bold": true
+        },
+        {
+          "text": " start irrigation with saline: running fluid into a bladder blocked by clot can rupture it. If it blocks again, evacuate the clot and seal the bleeding point through a cystoscope. For uncontrolled bleeding from advanced cancer or radiation, options are embolisation, radiotherapy (if not already used) or diversion."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ubl-india",
+      "content": [
+        {
+          "text": "ICMR (November 2025) says "
+        },
+        {
+          "text": "even one episode of visible haematuria needs full evaluation",
+          "bold": true
+        },
+        {
+          "text": ". It advises ultrasound, kidney function and blood count for all, CT or MRI, and cystoscopy and cytology over age 40 or in smokers. It adds "
+        },
+        {
+          "text": "three urine samples for acid-fast bacilli when tuberculosis is suspected",
+          "bold": true
+        },
+        {
+          "text": ". Tuberculosis and carcinoma in situ look alike: frequency, haematuria and sterile pyuria. In a smoker, do cystoscopy before starting tuberculosis drugs on suspicion alone."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflow: Gross haematuria (2025)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-clot",
+      "questionId": "q-ubl-clot"
+    },
+    {
+      "type": "heading",
+      "id": "h-ubl-nmibc",
+      "level": 1,
+      "text": "Bladder cancer that has not reached muscle",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-path",
+      "content": [
+        {
+          "text": "Over 90% is "
+        },
+        {
+          "text": "urothelial",
+          "bold": true
+        },
+        {
+          "text": ". Smoking causes about half. Others are aromatic amines (dye, rubber, leather, paint), cyclophosphamide, pelvic radiation and arsenic. "
+        },
+        {
+          "text": "Squamous",
+          "bold": true
+        },
+        {
+          "text": " cancer follows long irritation: Schistosoma haematobium, stones, long-term catheters. "
+        },
+        {
+          "text": "Adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": " arises at the dome from the urachus, or in an exstrophic bladder. About three quarters are non-muscle-invasive when found. "
+        },
+        {
+          "text": "Carcinoma in situ is flat, high grade and dangerous",
+          "bold": true
+        },
+        {
+          "text": ", though the bladder may look only red."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-cyto",
+      "questionId": "q-ubl-cyto"
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-tnm",
+      "caption": "T stage of bladder cancer, and what it decides",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Depth",
+        "Decides"
+      ],
+      "rows": [
+        {
+          "id": "r-ta",
+          "cells": [
+            "Ta / Tis",
+            "Papillary, not invading / flat carcinoma in situ",
+            "Resect; bladder treatment. Tis needs BCG"
+          ]
+        },
+        {
+          "id": "r-t1",
+          "cells": [
+            "T1",
+            "Lamina propria, not muscle",
+            "Second resection, BCG; early cystectomy if very high risk"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "T2a / T2b",
+            "Inner half / outer half of detrusor",
+            [
+              {
+                "text": "The dividing line:",
+                "bold": true
+              },
+              {
+                "text": " cystectomy or trimodality treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "T3a / T3b",
+            "Fat, microscopic / visible mass",
+            "As T2"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "T4a / T4b",
+            "Prostate stroma, seminal vesicles, uterus or vagina / pelvic or abdominal wall",
+            "T4a as T2; T4b usually drugs first"
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            "N1 / N2 / N3",
+            "One true-pelvis node / several / common iliac nodes",
+            "Drug treatment first in most"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ubl-turbt",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-eua",
+          "text": [
+            {
+              "text": "Transurethral resection (TURBT)",
+              "bold": true
+            },
+            {
+              "text": " diagnoses, stages and treats. Image first if you can. Feel the bladder with both hands before and after: a mass still felt after resection suggests T3; a fixed one, T4b."
+            }
+          ]
+        },
+        {
+          "id": "i-inspect",
+          "text": [
+            {
+              "text": "Inspect the whole bladder. Note number, size and site. Resect the tumour, then take the base in a "
+            },
+            {
+              "text": "separate pot with detrusor muscle in it",
+              "bold": true
+            },
+            {
+              "text": ". Biopsy red areas."
+            }
+          ]
+        },
+        {
+          "id": "i-single",
+          "text": [
+            {
+              "text": "Give "
+            },
+            {
+              "text": "one dose of intravesical chemotherapy",
+              "bold": true
+            },
+            {
+              "text": " (mitomycin or gemcitabine) within 24 hours for a tumour that looks low risk. "
+            },
+            {
+              "text": "Never if perforation is suspected",
+              "bold": true
+            },
+            {
+              "text": " or there is heavy bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-second",
+          "text": [
+            {
+              "text": "Resect again in 2 to 6 weeks",
+              "bold": true
+            },
+            {
+              "text": " for T1, an incomplete first resection, or no muscle in the specimen (except low-grade Ta and primary carcinoma in situ)."
+            }
+          ]
+        },
+        {
+          "id": "i-harm",
+          "text": [
+            {
+              "text": "Hazards: bleeding, perforation, and the "
+            },
+            {
+              "text": "obturator jerk",
+              "bold": true
+            },
+            {
+              "text": " on a lateral wall tumour (prevented by a nerve block or full muscle relaxation). Most perforations are outside the peritoneum and need only a catheter; one into the peritoneum may need repair."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-risk",
+      "caption": "Non-muscle-invasive cancer: risk group and treatment (EAU)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Typical tumour",
+        "After TURBT",
+        "Cystoscopy"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low",
+            "Single, small, low-grade Ta, first time",
+            "One dose of chemotherapy only",
+            "3 months, 12 months, then yearly to 5 years"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "Between low and high; many recurrent low-grade Ta",
+            [
+              {
+                "text": "Chemotherapy into the bladder for up to 1 year, or "
+              },
+              {
+                "text": "BCG for 1 year",
+                "bold": true
+              }
+            ],
+            "3 months, 6-monthly for 2 years, then yearly to 10 years"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            "High-grade T1; any carcinoma in situ",
+            [
+              {
+                "text": "BCG for 1 to 3 years",
+                "bold": true
+              }
+            ],
+            "With cytology: 3-monthly for 2 years, 6-monthly to 5 years, then yearly for life"
+          ]
+        },
+        {
+          "id": "r-vhigh",
+          "cells": [
+            "Very high",
+            "High-grade T1 with carcinoma in situ and other risk factors; lymphovascular invasion; aggressive subtypes",
+            [
+              {
+                "text": "Discuss radical cystectomy now",
+                "bold": true
+              },
+              {
+                "text": "; BCG if refused or unfit"
+              }
+            ],
+            "As high risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-muscle",
+      "questionId": "q-ubl-muscle"
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-bcg",
+      "content": [
+        {
+          "text": "BCG",
+          "bold": true
+        },
+        {
+          "text": " works by rousing the immune system in the bladder wall. Induction is once a week for 6 weeks. Maintenance is 3 weekly doses at 3, 6 and 12 months, and for high risk also at 18, 24, 30 and 36 months. "
+        },
+        {
+          "text": "Do not give it within 2 weeks of a resection, with visible haematuria, after a traumatic catheterisation, or with a symptomatic infection.",
+          "bold": true
+        },
+        {
+          "text": " Mild cystitis is expected. High or lasting fever may be "
+        },
+        {
+          "text": "BCG sepsis",
+          "bold": true
+        },
+        {
+          "text": ": stop, admit, and treat with isoniazid, rifampicin and ethambutol. M. bovis resists pyrazinamide. In 2026 the EAU also discusses adding durvalumab or sasanlimab to BCG in selected patients."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ubl-unresp",
+      "content": [
+        {
+          "text": "BCG-unresponsive",
+          "bold": true
+        },
+        {
+          "text": " means high-grade Ta or T1 disease within 6 months, or carcinoma in situ within 12 months, of adequate BCG, or T1 high grade at the first 3-month check. More BCG is unlikely to work. "
+        },
+        {
+          "text": "The standard is radical cystectomy.",
+          "bold": true
+        },
+        {
+          "text": " Other bladder treatments or immunotherapy are for those who are unfit or refuse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-bcg",
+      "questionId": "q-ubl-bcg"
+    },
+    {
+      "type": "heading",
+      "id": "h-ubl-mibc",
+      "level": 1,
+      "text": "Muscle-invasive cancer, cystectomy and diversion",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-mibc",
+      "content": [
+        {
+          "text": "Stage with CT of chest, abdomen and pelvis with a urographic phase. Then choose, in a tumour board, between "
+        },
+        {
+          "text": "radical cystectomy with drugs before it",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "trimodality treatment",
+          "bold": true
+        },
+        {
+          "text": ". Fit patients have cisplatin-based treatment first: gemcitabine and cisplatin, now with "
+        },
+        {
+          "text": "durvalumab",
+          "bold": true
+        },
+        {
+          "text": " before and after surgery (NIAGARA). If cisplatin is unsuitable, the EAU advises "
+        },
+        {
+          "text": "enfortumab vedotin with pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": " around surgery. Carboplatin is not a substitute before cystectomy. After surgery alone, adjuvant nivolumab is an option when risk is high (pT3, pT4a or node-positive). For metastatic disease, enfortumab vedotin with pembrolizumab is the first choice in patients fit for it. Do not let surgery slip "
+        },
+        {
+          "text": "beyond 3 months",
+          "bold": true
+        },
+        {
+          "text": " from diagnosis unless drugs are being given."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ubl-cyst",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-male",
+          "text": [
+            {
+              "text": "Man:",
+              "bold": true
+            },
+            {
+              "text": " bladder, prostate, seminal vesicles and lower ureters. "
+            },
+            {
+              "text": "Woman:",
+              "bold": true
+            },
+            {
+              "text": " bladder, usually with uterus, tubes, ovaries and front wall of vagina; organs are spared when tumour allows."
+            }
+          ]
+        },
+        {
+          "id": "i-nodes",
+          "text": "Remove pelvic nodes on both sides: obturator, external and internal iliac. A wider dissection adds harm without better survival (SWOG S1011)."
+        },
+        {
+          "id": "i-risk",
+          "text": "At risk: rectum, obturator nerve, iliac vessels, and the nerves for erection."
+        },
+        {
+          "id": "i-vte",
+          "text": "Give heparin for at least 4 weeks after surgery. Expect ileus, infection, and a readmission in many. Ninety-day mortality is about 2% under age 80 and 11% from 80 (EAU)."
+        },
+        {
+          "id": "i-tmt",
+          "text": [
+            {
+              "text": "Trimodality treatment",
+              "bold": true
+            },
+            {
+              "text": " is maximal TURBT, then radiotherapy with a sensitising drug, then lifelong cystoscopy, with cystectomy in reserve. Best for one small T2 tumour, no hydronephrosis, little carcinoma in situ, and a good bladder."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-mibc",
+      "questionId": "q-ubl-mibc"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ubl-divmet",
+      "content": [
+        {
+          "text": "Bowel in contact with urine absorbs it.",
+          "bold": true
+        },
+        {
+          "text": " Ileum and colon take up chloride and ammonium, which gives a "
+        },
+        {
+          "text": "hyperchloraemic (normal anion gap) metabolic acidosis",
+          "bold": true
+        },
+        {
+          "text": "; treat with bicarbonate. Over years, look for low "
+        },
+        {
+          "text": "vitamin B12",
+          "bold": true
+        },
+        {
+          "text": ", bone loss, stones, infection and falling kidney function. Check electrolytes, creatinine, B12 and an ultrasound at least yearly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-div",
+      "caption": "Urinary diversion after cystectomy",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "How",
+        "Suits",
+        "Problems"
+      ],
+      "rows": [
+        {
+          "id": "r-conduit",
+          "cells": [
+            [
+              {
+                "text": "Ileal conduit",
+                "bold": true
+              },
+              {
+                "text": " (the usual choice)"
+              }
+            ],
+            "Ureters into 15 to 20 cm of ileum, brought out as a spouted stoma; keep off the last 15 to 20 cm of ileum",
+            "Most patients, older or less fit",
+            [
+              {
+                "text": "Stoma problems, parastomal hernia, infection, "
+              },
+              {
+                "text": "ureteric join stricture",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Orthotopic neobladder",
+            "Ileal pouch joined to the urethra",
+            [
+              {
+                "text": "Motivated, good kidneys and liver, "
+              },
+              {
+                "text": "clear urethral margin",
+                "bold": true
+              },
+              {
+                "text": ", able to self-catheterise"
+              }
+            ],
+            "Leakage at night, retention, acidosis"
+          ]
+        },
+        {
+          "id": "r-cont",
+          "cells": [
+            "Continent pouch",
+            "Bowel pouch emptied by catheter through the skin",
+            "Urethra cannot be used",
+            "Reoperation, stones"
+          ]
+        },
+        {
+          "id": "r-cut",
+          "cells": [
+            "Ureters to the skin",
+            "No bowel used",
+            "Frail; single kidney",
+            "Stenosis, stents"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-div",
+      "questionId": "q-ubl-div"
+    },
+    {
+      "type": "heading",
+      "id": "h-ubl-emerg",
+      "level": 1,
+      "text": "Stones, retention, injury and the neurogenic bladder",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-stone",
+      "content": [
+        {
+          "text": "Bladder stones",
+          "bold": true
+        },
+        {
+          "text": " in adults mean urine is not leaving: prostate, stricture, neurogenic bladder, catheter or other foreign body. In poor areas children form them from low-protein diets and dehydration, with no obstruction. Look for pain at the end of voiding, pain at the tip of the penis, and a stream that stops suddenly. Crush the stone through the urethra ("
+        },
+        {
+          "text": "cystolithotripsy",
+          "bold": true
+        },
+        {
+          "text": "), or through the skin in children and for large stones; open cystolithotomy is for very large ones. "
+        },
+        {
+          "text": "Treat the cause, or it returns.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-ret",
+      "caption": "Acute or chronic retention",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Acute",
+        "Chronic"
+      ],
+      "rows": [
+        {
+          "id": "r-feel",
+          "cells": [
+            "Patient",
+            [
+              {
+                "text": "Severe pain",
+                "bold": true
+              },
+              {
+                "text": ", cannot pass urine"
+              }
+            ],
+            "Little or no pain, dribbling, wet at night"
+          ]
+        },
+        {
+          "id": "r-bladder",
+          "cells": [
+            "Bladder",
+            "Tender; usually under 1 litre",
+            "Large, not tender; may hold litres"
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidneys",
+            "Usually normal",
+            [
+              {
+                "text": "High-pressure type:",
+                "bold": true
+              },
+              {
+                "text": " hydronephrosis and high creatinine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-now",
+          "cells": [
+            "Now",
+            "Catheter at once, 12 to 14 Fr; record the volume. Suprapubic if it fails",
+            "Catheter if kidney function, infection or pain demands it; watch for diuresis over 200 mL an hour"
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            "Next",
+            "Alpha-blocker, treat the trigger, trial without catheter after 1 to 3 days (ICMR)",
+            [
+              {
+                "text": "No trial without a catheter in high-pressure retention",
+                "bold": true
+              },
+              {
+                "text": " until the outlet is treated"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ubl-spc",
+      "title": "Where people go wrong: the suprapubic catheter",
+      "content": [
+        {
+          "text": "Do not put a suprapubic catheter into a bladder you cannot feel or see on ultrasound. Avoid it with known or suspected bladder cancer (it can seed the track), uncorrected clotting, or bowel stuck down by earlier surgery. In retention, always test perianal sensation, anal tone and leg power: "
+        },
+        {
+          "text": "retention with saddle numbness is cauda equina compression until MRI says otherwise.",
+          "bold": true
+        },
+        {
+          "text": " You do not need to clamp the catheter in stages. Blood after emptying is usually slight and stops."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-ret",
+      "questionId": "q-ubl-ret"
+    },
+    {
+      "type": "image",
+      "id": "b-ubl-rupture-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d48fc71d673c5328d0a89ed9b34420474547677c5cf26a92500fddd56e0b2072",
+        "width": 750,
+        "height": 530
+      },
+      "alt": "Coronal CT cystogram. The bladder, marked B, is full of white contrast. A thin arrow points to a narrow white track leaving its dome. A thick arrow points to white contrast lying between loops of bowel above and to one side.",
+      "caption": "Intraperitoneal bladder rupture on CT cystography. Contrast leaves through the dome (thin arrow) and outlines bowel loops (thick arrow). This needs an operation.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT cystogram of intraperitoneal bladder rupture (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8760024/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2021;13(12):e20479, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-injury",
+      "caption": "Bladder injury: two ruptures",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Intraperitoneal",
+        "Extraperitoneal"
+      ],
+      "rows": [
+        {
+          "id": "r-how",
+          "cells": [
+            "How",
+            [
+              {
+                "text": "Blow to a "
+              },
+              {
+                "text": "full bladder",
+                "bold": true
+              },
+              {
+                "text": " (road crash, drunk patient); dome tears"
+              }
+            ],
+            [
+              {
+                "text": "Pelvic fracture",
+                "bold": true
+              },
+              {
+                "text": "; front or side wall near the base"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sign",
+          "cells": [
+            "Signs",
+            "Little urine, distension, ileus; creatinine rises as urine is reabsorbed",
+            "Haematuria, suprapubic pain and bruising"
+          ]
+        },
+        {
+          "id": "r-cystog",
+          "cells": [
+            "Cystogram (fill with 300 to 350 mL by gravity)",
+            "Contrast round bowel loops",
+            "Flame-shaped streaks beside the bladder"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Operate:",
+                "bold": true
+              },
+              {
+                "text": " watertight closure with absorbable suture, in one or two layers; catheter"
+              }
+            ],
+            [
+              {
+                "text": "Catheter for 10 to 14 days",
+                "bold": true
+              },
+              {
+                "text": ", then cystogram. Repair if the bladder neck, a bone spike, or rectum or vagina is involved, or if operating anyway"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ubl-neuro",
+      "content": [
+        {
+          "text": "Neurogenic bladder.",
+          "bold": true
+        },
+        {
+          "text": " A lesion above the sacral cord gives an overactive bladder that squeezes against a closed sphincter ("
+        },
+        {
+          "text": "dyssynergia",
+          "bold": true
+        },
+        {
+          "text": "): high pressure, reflux, kidney damage. A sacral or cauda equina lesion gives a floppy bladder that overflows. "
+        },
+        {
+          "text": "The aim is low pressure, then dryness.",
+          "bold": true
+        },
+        {
+          "text": " Storage pressure above about 40 cm of water endangers the kidneys. Use clean intermittent catheterisation with an antimuscarinic. Next come botulinum toxin and then bladder enlargement with bowel. With a cord lesion at T6 or above, a full bladder can cause "
+        },
+        {
+          "text": "autonomic dysreflexia",
+          "bold": true
+        },
+        {
+          "text": ": pounding headache, very high pressure and slow pulse. Sit the patient up and empty the bladder."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ubl-rupture",
+      "questionId": "q-ubl-rupture"
+    },
+    {
+      "type": "table",
+      "id": "b-ubl-other",
+      "caption": "Other bladder conditions a surgeon meets",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-divert",
+          "cells": [
+            "Diverticulum",
+            "Usually acquired, behind an obstructed outlet: infection, stone, passing urine twice",
+            [
+              {
+                "text": "Treat the outlet first. "
+              },
+              {
+                "text": "An acquired one has no muscle wall",
+                "bold": true
+              },
+              {
+                "text": ", so a cancer inside it reaches fat early, and resection perforates easily"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-exstr",
+          "cells": [
+            "Exstrophy",
+            "Newborn with an open bladder on the lower abdominal wall, epispadias and a wide pubic symphysis",
+            "Cover with clear film, not gauze. Closure in a specialist centre. Lifelong follow-up: continence, kidneys, adenocarcinoma"
+          ]
+        },
+        {
+          "id": "r-ic",
+          "cells": [
+            "Bladder pain syndrome (interstitial cystitis)",
+            "Pain as the bladder fills, eased by voiding; sterile urine; sometimes Hunner lesions",
+            "A diagnosis of exclusion: rule out carcinoma in situ, tuberculosis and stone. Diet, bladder training, drugs; treat Hunner lesions through the cystoscope"
+          ]
+        },
+        {
+          "id": "r-hcyst",
+          "cells": [
+            "Haemorrhagic cystitis",
+            "After pelvic radiation or cyclophosphamide",
+            [
+              {
+                "text": "Clear clots and exclude new cancer. "
+              },
+              {
+                "text": "Mesna and fluids",
+                "bold": true
+              },
+              {
+                "text": " prevent the cyclophosphamide type; hyperbaric oxygen helps some radiation cases"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ubl-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Visible haematuria once is enough: cystoscopy and CT urography, on anticoagulants or not."
+        },
+        {
+          "id": "p2",
+          "text": "TURBT must contain muscle. T1: resect again in 2 to 6 weeks."
+        },
+        {
+          "id": "p3",
+          "text": "Low risk: one dose of chemotherapy. High risk and carcinoma in situ: BCG for 1 to 3 years. Unresponsive: cystectomy."
+        },
+        {
+          "id": "p4",
+          "text": "Muscle-invasive: cisplatin-based drugs and cystectomy with nodes, or trimodality treatment in selected patients."
+        },
+        {
+          "id": "p5",
+          "text": "Ileal conduit is the usual diversion. Watch for hyperchloraemic acidosis and low B12."
+        },
+        {
+          "id": "p6",
+          "text": "Bladder stone: remove it and treat the outlet."
+        },
+        {
+          "id": "p7",
+          "text": "Acute retention: catheter now. High-pressure chronic retention: no trial without catheter until the outlet is treated."
+        },
+        {
+          "id": "p8",
+          "text": "Intraperitoneal rupture: operate. Extraperitoneal: catheter, unless complicated."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ubl-cyto",
+      "stem": "Which finding can urine cytology detect best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low-grade papillary Ta tumour"
+        },
+        {
+          "key": "B",
+          "text": "Renal cell carcinoma"
+        },
+        {
+          "key": "C",
+          "text": "Carcinoma in situ of the bladder"
+        },
+        {
+          "key": "D",
+          "text": "Benign prostatic enlargement"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the commonest bladder tumour, so it seems the natural target. Its cells look almost normal.",
+          "B": "It is a urinary tract cancer, but it seldom sheds cells into the urine until late.",
+          "D": "It is a common cause of haematuria, but it has no diagnostic cytology."
+        },
+        "whyRight": "Carcinoma in situ is high grade, and its cells are loosely attached and clearly abnormal, so cytology is most useful here. A normal result still does not exclude it (sensitivity in studies runs from 28 to 100%). Cystoscopy can miss it because it is flat.",
+        "memoryCues": [
+          "Cytology sees what the scope misses: flat and high grade."
+        ],
+        "allOptions": {
+          "A": "Poorly detected.",
+          "B": "Rarely sheds.",
+          "C": "Correct.",
+          "D": "Not a cytology diagnosis."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Non-muscle-invasive Bladder Cancer (2026 edition)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cytology"
+      ],
+      "teaches": [
+        "b-ubl-tests"
+      ]
+    },
+    {
+      "id": "q-ubl-haem",
+      "stem": "A 67-year-old man on apixaban for atrial fibrillation passes red urine once, without pain. Culture is negative. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cystoscopy and CT urography"
+        },
+        {
+          "key": "B",
+          "text": "Stop apixaban for good"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the urine test in 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Kidney biopsy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The drug seems the obvious cause. It uncovers a lesion, and stopping it for good risks a stroke.",
+          "C": "That is the plan for low-risk microscopic haematuria. His was visible.",
+          "D": "Biopsy is for glomerular bleeding, with protein, casts or rising creatinine."
+        },
+        "whyRight": "Any visible haematuria puts an adult in the high-risk group. Being on an anticoagulant does not change the work-up (AUA/SUFU).",
+        "memoryCues": [
+          "Blood thinners reveal, they do not explain."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks stroke and misses the cause.",
+          "C": "Only for low risk.",
+          "D": "No glomerular signs."
+        },
+        "references": [
+          {
+            "source": "AUA/SUFU guideline: microhematuria (2020, amended 2025)"
+          },
+          {
+            "source": "ICMR Standard Treatment Workflow: Gross haematuria (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haematuria",
+        "anticoagulants"
+      ],
+      "teaches": [
+        "b-ubl-haem",
+        "b-ubl-algo"
+      ]
+    },
+    {
+      "id": "q-ubl-clot",
+      "stem": "A man with bladder cancer has clot retention. A 22 Fr three-way catheter is in place, but only a few mL drain. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start fast irrigation with saline"
+        },
+        {
+          "key": "B",
+          "text": "Wash the clots out by hand until it drains freely, then irrigate"
+        },
+        {
+          "key": "C",
+          "text": "Remove the catheter and wait"
+        },
+        {
+          "key": "D",
+          "text": "Give a loop diuretic"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Irrigation is the treatment everyone remembers. With the outflow blocked, the fluid only stretches the bladder and may rupture it.",
+          "C": "The catheter is not working, so removing it is tempting. He cannot void past the clot.",
+          "D": "More urine might seem to flush the bladder. It fills a bladder that is already blocked."
+        },
+        "whyRight": "Clots must be sucked out by hand first. Irrigation then keeps new clots from forming. If clots cannot be cleared, he needs cystoscopic evacuation.",
+        "memoryCues": [
+          "Suck out, then run in."
+        ],
+        "allOptions": {
+          "A": "Risk of rupture.",
+          "B": "Correct.",
+          "C": "Leaves him in retention.",
+          "D": "Makes it worse."
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflow: Gross haematuria (2025)"
+          },
+          {
+            "source": "Bailey & Love 28e, The urinary bladder"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "clot retention"
+      ],
+      "teaches": [
+        "b-ubl-clot"
+      ]
+    },
+    {
+      "id": "q-ubl-muscle",
+      "stem": "TURBT of a 3 cm papillary tumour is reported as high-grade urothelial carcinoma invading the lamina propria. No muscle is seen in the specimen. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start BCG now"
+        },
+        {
+          "key": "B",
+          "text": "Radical cystectomy now"
+        },
+        {
+          "key": "C",
+          "text": "Resect again within 2 to 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Cystoscopy in 3 months"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "BCG is right for high-grade T1. But this tumour is not yet staged, and BCG does not treat muscle invasion.",
+          "B": "Some T1 cancers need cystectomy. That decision needs accurate staging first.",
+          "D": "Three-monthly cystoscopy comes later. Now it risks leaving invasive cancer behind."
+        },
+        "whyRight": "High-grade T1 without muscle in the specimen is understaged. A second resection finds residual cancer often and muscle invasion in some.",
+        "memoryCues": [
+          "No muscle, no stage."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Not yet staged.",
+          "C": "Correct.",
+          "D": "Unsafe delay."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Non-muscle-invasive Bladder Cancer (2026 edition)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "turbt",
+        "staging"
+      ],
+      "teaches": [
+        "b-ubl-turbt"
+      ]
+    },
+    {
+      "id": "q-ubl-bcg",
+      "stem": "A woman has high-grade T1 cancer with carcinoma in situ, completely resected 3 weeks ago. She comes for her first BCG. The catheter goes in with difficulty and drains blood. What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give BCG as planned"
+        },
+        {
+          "key": "B",
+          "text": "Give half the dose of BCG"
+        },
+        {
+          "key": "C",
+          "text": "Give BCG with isoniazid cover"
+        },
+        {
+          "key": "D",
+          "text": "Postpone BCG until the injury has healed"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She needs BCG and it is on schedule. But a torn mucosa lets live bacteria into the blood.",
+          "B": "A lower dose sounds safer. The route into the blood is still open.",
+          "C": "Isoniazid treats the organism, but prophylaxis does not make a traumatic instillation safe."
+        },
+        "whyRight": "Traumatic catheterisation and visible haematuria are absolute contraindications to that instillation, because of the risk of disseminated BCG infection.",
+        "memoryCues": [
+          "Blood at the catheter: no BCG today."
+        ],
+        "allOptions": {
+          "A": "Risk of BCG sepsis.",
+          "B": "Still unsafe.",
+          "C": "Not protective enough.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Non-muscle-invasive Bladder Cancer (2026 edition)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bcg"
+      ],
+      "teaches": [
+        "b-ubl-bcg"
+      ]
+    },
+    {
+      "id": "q-ubl-mibc",
+      "stem": "A fit 61-year-old man has a cT2 N0 M0 urothelial cancer with diffuse carcinoma in situ and left hydronephrosis. Creatinine clearance is 78 mL/min. Which plan fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cisplatin-based treatment with durvalumab, then radical cystectomy with nodes"
+        },
+        {
+          "key": "B",
+          "text": "TURBT alone with 3-monthly cystoscopy"
+        },
+        {
+          "key": "C",
+          "text": "BCG for 3 years"
+        },
+        {
+          "key": "D",
+          "text": "Radiotherapy alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Complete resection may look like cure. TURBT alone leaves most patients with invasive cancer.",
+          "C": "BCG treats carcinoma in situ, but not disease in the muscle.",
+          "D": "Radiotherapy can keep the bladder, but it is given with a sensitising drug after maximal TURBT. Diffuse carcinoma in situ and hydronephrosis make him a poor candidate."
+        },
+        "whyRight": "He is fit for cisplatin and for surgery. Perioperative gemcitabine and cisplatin with durvalumab improved survival in NIAGARA. His hydronephrosis and diffuse carcinoma in situ argue against bladder preservation.",
+        "memoryCues": [
+          "Muscle invaded and fit: drugs, then the bladder out."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Undertreatment.",
+          "C": "For non-muscle-invasive disease.",
+          "D": "Inferior; not advised alone."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer (2026 edition)"
+          },
+          {
+            "source": "NIAGARA (NEJM 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mibc",
+        "cystectomy"
+      ],
+      "teaches": [
+        "b-ubl-mibc"
+      ]
+    },
+    {
+      "id": "q-ubl-div",
+      "stem": "Two years after cystectomy with a neobladder, a man is tired. Sodium 138, chloride 116, bicarbonate 14 mmol/L, creatinine 1.4 mg/dL. What explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lactic acidosis from sepsis"
+        },
+        {
+          "key": "B",
+          "text": "Absorption of chloride and ammonium by the bowel pouch"
+        },
+        {
+          "key": "C",
+          "text": "Diabetic ketoacidosis"
+        },
+        {
+          "key": "D",
+          "text": "Prolonged vomiting"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A patient with a pouch is prone to infection. But lactic acidosis widens the anion gap, and his is 8.",
+          "C": "Tiredness and acidosis fit, but ketones also widen the gap.",
+          "D": "Vomiting causes alkalosis, with low chloride."
+        },
+        "whyRight": "The anion gap is 138 - (116 + 14) = 8, so this is a normal-gap, hyperchloraemic acidosis. Ileum and colon in contact with urine absorb ammonium and chloride. Treat with oral bicarbonate and make sure the pouch empties.",
+        "memoryCues": [
+          "Urine in bowel: chloride up, bicarbonate down."
+        ],
+        "allOptions": {
+          "A": "Would widen the gap.",
+          "B": "Correct.",
+          "C": "Would widen the gap.",
+          "D": "Causes alkalosis."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer (2026 edition)"
+          },
+          {
+            "source": "Bailey & Love 28e, The urinary bladder"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diversion",
+        "acidosis"
+      ],
+      "teaches": [
+        "b-ubl-divmet"
+      ]
+    },
+    {
+      "id": "q-ubl-ret",
+      "stem": "A 74-year-old man wets the bed at night. He has a large, painless bladder up to the umbilicus, creatinine 4.8 mg/dL and bilateral hydronephrosis. A catheter drains 2.4 litres. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove the catheter after 2 days on tamsulosin"
+        },
+        {
+          "key": "B",
+          "text": "Clamp the catheter and release 200 mL an hour"
+        },
+        {
+          "key": "C",
+          "text": "Watch hourly urine and electrolytes, keep the catheter, and plan outlet surgery"
+        },
+        {
+          "key": "D",
+          "text": "Start an anticholinergic for the leakage"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the standard plan for acute retention. Here the high pressure would return and damage the kidneys again.",
+          "B": "Slow release was taught to prevent bleeding. It does not, and it prolongs the obstruction.",
+          "D": "Leakage suggests an overactive bladder. This is overflow, and the drug would worsen retention."
+        },
+        "whyRight": "This is high-pressure chronic retention. Relief can bring a heavy diuresis, so measure output and electrolytes. Keep the catheter until the outlet has been treated.",
+        "memoryCues": [
+          "Painless, wet at night, high creatinine: keep the catheter."
+        ],
+        "allOptions": {
+          "A": "Unsafe in the high-pressure type.",
+          "B": "No benefit.",
+          "C": "Correct.",
+          "D": "Dangerous."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The urinary bladder"
+          },
+          {
+            "source": "NICE CG97: lower urinary tract symptoms in men"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "retention"
+      ],
+      "teaches": [
+        "b-ubl-ret"
+      ]
+    },
+    {
+      "id": "q-ubl-rupture",
+      "stem": "A drunk man is kicked in the abdomen. He passes no urine. CT cystography shows contrast around loops of bowel. What treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laparotomy or laparoscopy and repair of the bladder"
+        },
+        {
+          "key": "B",
+          "text": "Urethral catheter for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Suprapubic catheter alone"
+        },
+        {
+          "key": "D",
+          "text": "Observation and repeat scan"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is right for a simple extraperitoneal rupture. Inside the peritoneum the tear is large and stays open.",
+          "C": "It drains the bladder, but urine still leaks into the peritoneum.",
+          "D": "He may look well at first, because sterile urine irritates little. Peritonitis and a rising creatinine follow."
+        },
+        "whyRight": "Contrast outlining bowel means intraperitoneal rupture at the dome. It needs watertight surgical closure and catheter drainage.",
+        "memoryCues": [
+          "Contrast round bowel: operate. Flames beside the bladder: catheter."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For the extraperitoneal type.",
+          "C": "Not enough.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Urological Trauma (2026 edition)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bladder injury"
+      ],
+      "teaches": [
+        "b-ubl-injury"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ubl-flow",
+      "front": "Peak urine flow: what suggests obstruction?",
+      "back": "Under 10 mL/s with at least 150 mL passed. A weak bladder can look the same.",
+      "sourceBlockId": "b-ubl-tests",
+      "kind": "manual",
+      "sourcePart": "r-flow"
+    },
+    {
+      "id": "c-ubl-pneu",
+      "front": "Air in the urine means?",
+      "back": "A fistula between bowel and bladder: diverticular disease, cancer or Crohn's disease.",
+      "sourceBlockId": "b-ubl-sym",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-haem",
+      "front": "Tests for visible haematuria in an adult?",
+      "back": "Cystoscopy and CT urography, after one episode, on anticoagulants or not.",
+      "sourceBlockId": "b-ubl-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-micro",
+      "front": "Microscopic haematuria: definition?",
+      "back": "3 or more red cells per high-power field on microscopy, not a dipstick alone.",
+      "sourceBlockId": "b-ubl-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-clot",
+      "front": "Clot retention: order of action?",
+      "back": "Three-way 20 to 22 Fr catheter, hand washout of clots, then irrigation.",
+      "sourceBlockId": "b-ubl-clot",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-t2",
+      "front": "What does T2 mean, and why does it matter?",
+      "back": "Into detrusor muscle. From here the choice is cystectomy or trimodality treatment.",
+      "sourceBlockId": "b-ubl-tnm",
+      "kind": "manual",
+      "sourcePart": "r-t2"
+    },
+    {
+      "id": "c-ubl-single",
+      "front": "When is single-dose chemotherapy after TURBT forbidden?",
+      "back": "Known or suspected perforation, or bleeding that needs irrigation.",
+      "sourceBlockId": "b-ubl-turbt",
+      "kind": "manual",
+      "sourcePart": "i-single"
+    },
+    {
+      "id": "c-ubl-retur",
+      "front": "Who needs a second TURBT at 2 to 6 weeks?",
+      "back": "T1, incomplete resection, or no muscle in the specimen (except low-grade Ta and primary CIS).",
+      "sourceBlockId": "b-ubl-turbt",
+      "kind": "manual",
+      "sourcePart": "i-second"
+    },
+    {
+      "id": "c-ubl-bcg",
+      "front": "BCG schedule?",
+      "back": "Weekly for 6 weeks, then 3 weekly doses at 3, 6, 12 months; high risk also 18, 24, 30 and 36.",
+      "sourceBlockId": "b-ubl-bcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-unresp",
+      "front": "BCG-unresponsive disease: standard treatment?",
+      "back": "Radical cystectomy.",
+      "sourceBlockId": "b-ubl-unresp",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ubl-neo",
+      "front": "Who can have a neobladder?",
+      "back": "Clear urethral margin, good kidneys and liver, motivated, able to self-catheterise.",
+      "sourceBlockId": "b-ubl-div",
+      "kind": "manual",
+      "sourcePart": "r-neo"
+    },
+    {
+      "id": "c-ubl-acid",
+      "front": "Acid-base problem after an ileal conduit or neobladder?",
+      "back": "Hyperchloraemic, normal anion gap metabolic acidosis. Also watch vitamin B12.",
+      "sourceBlockId": "b-ubl-divmet",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ubl-tmt",
+      "front": "Trimodality treatment?",
+      "back": "Maximal TURBT, radiotherapy with a sensitiser, and lifelong cystoscopy. Cystectomy in reserve.",
+      "sourceBlockId": "b-ubl-cyst",
+      "kind": "manual",
+      "sourcePart": "i-tmt"
+    },
+    {
+      "id": "c-ubl-stone",
+      "front": "Adult with a bladder stone: what else must you find?",
+      "back": "The reason urine does not empty: prostate, stricture, neurogenic bladder or a foreign body.",
+      "sourceBlockId": "b-ubl-stone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ubl-hpcr",
+      "front": "High-pressure chronic retention: the rule about the catheter?",
+      "back": "No trial without a catheter until the outlet is treated.",
+      "sourceBlockId": "b-ubl-ret",
+      "kind": "manual",
+      "sourcePart": "r-next"
+    },
+    {
+      "id": "c-ubl-ip",
+      "front": "Intraperitoneal or extraperitoneal bladder rupture: treatment?",
+      "back": "Intraperitoneal: repair. Extraperitoneal: catheter 10 to 14 days, unless bladder neck, bone, rectum or vagina is involved.",
+      "sourceBlockId": "b-ubl-injury",
+      "kind": "manual",
+      "sourcePart": "r-rx"
+    },
+    {
+      "id": "c-ubl-ad",
+      "front": "Autonomic dysreflexia: first action?",
+      "back": "Sit the patient up and empty the bladder. It occurs with cord lesions at T6 or above.",
+      "sourceBlockId": "b-ubl-neuro",
+      "kind": "manual"
+    }
+  ]
+}

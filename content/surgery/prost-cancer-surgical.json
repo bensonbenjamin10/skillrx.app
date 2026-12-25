@@ -1,0 +1,1571 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "prost-cancer-surgical",
+    "title": "Prostate cancer: diagnosis, prostatectomy and castration",
+    "book": "bailey-love-28e",
+    "chapter": 84,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Carcinoma prostate",
+      "PSA",
+      "PI-RADS",
+      "Prostate biopsy",
+      "Gleason grade group",
+      "Radical prostatectomy",
+      "Robotic prostatectomy",
+      "Active surveillance",
+      "Bilateral orchidectomy",
+      "Androgen deprivation",
+      "Biochemical recurrence",
+      "Cord compression prostate"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "EAU-EANM-ESTRO-ESUR-ISUP-SIOG guidelines: prostate cancer (2025)",
+      "NCCN guidelines: prostate cancer",
+      "AJCC Cancer Staging Manual, 8th edition: prostate",
+      "NICE NG234: metastatic spinal cord compression (2023)",
+      "AUA/ASTRO/SUO guideline: salvage therapy for prostate cancer (2024)",
+      "PRECISION (N Engl J Med 2018); proPSMA (Lancet 2020)",
+      "ProtecT (N Engl J Med 2023); SPCG-4 (N Engl J Med 2018)",
+      "Urological Society of India guidelines: prostate cancer (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T21:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pcs-as",
+    "q-pcs-cord"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pcs-find",
+      "level": 1,
+      "text": "Finding it: PSA, MRI and biopsy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-anat",
+      "content": [
+        {
+          "text": "About 70% of the gland is peripheral zone, and most cancers start there, at the back. "
+        },
+        {
+          "text": "Denonvilliers fascia",
+          "bold": true
+        },
+        {
+          "text": " separates the prostate from the rectum and slows spread that way. Spread goes through the capsule, up into the seminal vesicles and bladder neck, and to the obturator and iliac nodes. Blood-borne spread goes to bone, above all the spine and pelvis, partly through the valveless veins that link the pelvis to the spine (Batson's plexus). The deposits are usually "
+        },
+        {
+          "text": "sclerotic",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-present",
+      "content": [
+        {
+          "text": "Early cancer has no symptoms. It is found by PSA, by a hard nodule on rectal examination, or by chance in TURP chips. Later it shows as poor stream, retention, blood in urine or semen, ureteric obstruction with kidney failure, bone pain, a fracture, or weak legs. "
+        },
+        {
+          "text": "In an older man with new back pain, examine the prostate and the legs.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-psa",
+      "caption": "Reading a PSA before you act",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What it does to PSA",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Urinary infection, prostatitis, retention, catheter, recent biopsy or TURP",
+            "Raises it, sometimes tenfold",
+            "Treat, then repeat after 6 to 8 weeks"
+          ]
+        },
+        {
+          "id": "r-size",
+          "cells": [
+            "Large benign gland",
+            "Raises it",
+            "Work out PSA density: PSA divided by gland volume. Above about 0.15 favours cancer"
+          ]
+        },
+        {
+          "id": "r-5ari",
+          "cells": [
+            "Finasteride or dutasteride for 6 to 12 months",
+            "Halves it",
+            "Double the result"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "Very high, for example above 100 ng/mL",
+            "Usually spread",
+            "Stage and treat without delay; biopsy if safe"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-mri",
+      "content": [
+        {
+          "text": "PSA is specific to the prostate, not to cancer. Repeat a raised PSA once before acting. Then do an "
+        },
+        {
+          "text": "MRI before the biopsy",
+          "bold": true
+        },
+        {
+          "text": ". It is scored by PI-RADS from 1 to 5. In the PRECISION trial, MRI with targeted biopsy found more significant cancers, and fewer harmless ones, than standard biopsy. With PI-RADS 1 or 2 and a low PSA density, biopsy can usually be avoided. With 4 or 5, biopsy the lesion and the tissue around it. PI-RADS 3 depends on PSA density and family history."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pcs-pirads",
+      "kind": "scan",
+      "asset": {
+        "sha256": "52746ce07999122b8f9806da451c47869d43f10cb74b390fe07c339516fbef75",
+        "width": 1600,
+        "height": 536
+      },
+      "alt": "Three axial prostate MRI panels. A: T2-weighted image with an arrow on a dark, ill-defined area in the left anterior gland. B: ADC map with an arrow on the same area, which is dark (restricted diffusion). C: the T2 image with the prostate outlined in green and the lesion in red.",
+      "caption": "A PI-RADS 5 lesion, dark on T2 (A) and on the diffusion map (B), then outlined as a target for biopsy (C). It lies at the front, where a finger cannot reach and standard cores often miss.",
+      "source": {
+        "origin": "open-licence",
+        "title": "PI-RADS 5 prostate lesion on T2-weighted MRI and ADC map, contoured for fusion biopsy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801398/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Diagnostics (Basel) 2026;16(22):3736, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-biopsy",
+      "caption": "Two routes for prostate biopsy",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "How",
+        "For and against"
+      ],
+      "rows": [
+        {
+          "id": "r-tp",
+          "cells": [
+            [
+              {
+                "text": "Transperineal",
+                "bold": true
+              }
+            ],
+            "Through cleaned perineal skin, under local or general anaesthetic",
+            [
+              {
+                "text": "Preferred by the EAU.",
+                "bold": true
+              },
+              {
+                "text": " Very little infection. Reaches the front of the gland. A little more retention in some series"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr",
+          "cells": [
+            "Transrectal",
+            "Through the rectal wall with an ultrasound probe",
+            "Quick and widely available, but carries bowel bacteria into the prostate. Use povidone-iodine rectal cleansing and targeted or combined antibiotics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcs-sepsis",
+      "title": "Where people go wrong: fever after a prostate biopsy",
+      "content": [
+        {
+          "text": "Fever or rigors after a transrectal biopsy is "
+        },
+        {
+          "text": "bloodstream infection until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ", often with E. coli resistant to ciprofloxacin. Do not send him home with more of the same tablet. Admit, take blood and urine cultures, give an IV drug that covers resistant Gram-negative bacteria by local policy, and check that he is passing urine. Blood in the semen for some weeks, by contrast, is expected."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-chips",
+      "content": [
+        {
+          "text": "Cancer found by chance in TURP chips",
+          "bold": true
+        },
+        {
+          "text": " needs a second look, not a reflex operation. Check the PSA about 2 months later and do an MRI. A trace of grade group 1 (T1a) is usually watched. More tissue or a higher grade (T1b) is staged and treated like any other cancer, though a prostatectomy after TURP is harder and leakage is commoner."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-sepsis",
+      "questionId": "q-pcs-sepsis"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-stage",
+      "level": 1,
+      "text": "Grade, stage and risk group",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-gg",
+      "caption": "Grade groups",
+      "rowHeaders": true,
+      "columns": [
+        "Grade group",
+        "Gleason score",
+        "Meaning for the surgeon"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "1",
+            "3+3 = 6",
+            "Almost never spreads. Watch"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "2",
+            "3+4 = 7",
+            "Mostly pattern 3. Treat, or watch if small in amount"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "3",
+            "4+3 = 7",
+            "Mostly pattern 4. Treat"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "4",
+            "8",
+            "High risk"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            "5",
+            "9 or 10",
+            "High risk, often spread already"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-ggtext",
+      "content": [
+        {
+          "text": "The Gleason score adds the commonest pattern to the next one, so "
+        },
+        {
+          "text": "the order matters",
+          "bold": true
+        },
+        {
+          "text": ": 3+4 and 4+3 are both 7 but do not behave the same. Grade group 2 and above is called clinically significant. A biopsy samples only a small part of the gland, and a good share of grade group 1 biopsies prove to be higher when the whole gland is examined."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-tnm",
+      "caption": "Clinical T, N and M (AJCC 8th edition)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            "T1: cannot be felt",
+            "T1a: in 5% or less of TURP chips. T1b: in more than 5%. T1c: found by needle biopsy, usually for a raised PSA"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "T2: can be felt, inside the prostate",
+            "T2a: half of one side or less. T2b: more than half of one side. T2c: both sides"
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "T3: outside the prostate",
+            "T3a: through the capsule or into the bladder neck under the microscope. T3b: into the seminal vesicle"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "T4: fixed, or into neighbours",
+            "External sphincter, rectum, bladder, levator muscles or pelvic wall"
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            "N1",
+            "Regional (true pelvic) nodes"
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "M1",
+            "M1a: other nodes. M1b: bone. M1c: other organs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-risk",
+      "caption": "Risk groups for localised disease (simplified from NCCN and EAU)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Any of these",
+        "Staging for spread"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low (needs all three)",
+            "T1 to T2a, grade group 1, PSA below 10",
+            "None"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "T2b to T2c, grade group 2 or 3, PSA 10 to 20",
+            "PSMA PET-CT, or CT with bone scan, if grade group 3 or several factors"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            "Grade group 4 or 5, PSA above 20, or T3a",
+            "Yes, always"
+          ]
+        },
+        {
+          "id": "r-vhigh",
+          "cells": [
+            "Locally advanced",
+            "The EAU puts all T3 to T4 or N1 disease here, whatever the PSA or grade",
+            "Yes, always"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcs-scan",
+      "content": [
+        {
+          "text": "Do not scan low-risk men for spread: a hot spot will be arthritis. In high-risk men "
+        },
+        {
+          "text": "PSMA PET-CT",
+          "bold": true
+        },
+        {
+          "text": " beat CT plus bone scan in the proPSMA trial. Where it is not available, CT with a bone scan is still acceptable. Offer germline testing, BRCA2 above all, in high-risk or metastatic disease or a strong family history."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-risk",
+      "questionId": "q-pcs-risk"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-local",
+      "level": 1,
+      "text": "Localised disease: watch or operate",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-as",
+      "content": [
+        {
+          "text": "Active surveillance",
+          "bold": true
+        },
+        {
+          "text": " is the first choice for low-risk disease and for some men with a small amount of grade group 2. It aims at cure, kept in reserve: PSA every 6 months, rectal examination and MRI when things change, and repeat biopsy within the first year or two, unless the first biopsy was already guided by MRI and took the tissue around the lesion. Cribriform or intraductal cancer on the biopsy rules surveillance out. Treat when the biopsy shows higher grade or clearly more cancer. A rising PSA alone is a reason to scan and biopsy, not to operate. "
+        },
+        {
+          "text": "Watchful waiting",
+          "bold": true
+        },
+        {
+          "text": " is different. It is for men who are too old or ill to gain from cure (under about 10 years to live) and it treats symptoms only."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-trials",
+      "content": [
+        {
+          "text": "Two trials explain the advice. "
+        },
+        {
+          "text": "ProtecT",
+          "bold": true
+        },
+        {
+          "text": " followed men with PSA-found cancer for 15 years. About 3% died of it in each group, whether monitored, operated on or irradiated, though spread was about twice as common with monitoring. "
+        },
+        {
+          "text": "SPCG-4",
+          "bold": true
+        },
+        {
+          "text": " studied an older group whose tumours could mostly be felt. There, surgery did save lives, and the gain went on growing for more than 20 years. So surgery matters most for significant cancer in a man with many years ahead."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pcs-algo",
+      "title": "Newly diagnosed prostate cancer without spread",
+      "nodes": [
+        {
+          "id": "n-life",
+          "text": "Likely to live about 10 years or more, and fit?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Watchful waiting. Castration when he has symptoms or is about to."
+            },
+            {
+              "label": "Yes",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Risk group?",
+          "branches": [
+            {
+              "label": "Low",
+              "outcome": "Active surveillance."
+            },
+            {
+              "label": "Intermediate",
+              "to": "n-choice"
+            },
+            {
+              "label": "High or very high",
+              "to": "n-high"
+            }
+          ]
+        },
+        {
+          "id": "n-choice",
+          "text": "What matters most to him, after seeing both a surgeon and a radiation oncologist?",
+          "branches": [
+            {
+              "label": "Avoiding bowel trouble; poor urinary flow already; wants the gland out",
+              "outcome": "Radical prostatectomy, with node dissection if the risk of node spread is raised."
+            },
+            {
+              "label": "Avoiding an operation and early leakage",
+              "outcome": "Radiotherapy, with 4 to 6 months of castration if unfavourable."
+            },
+            {
+              "label": "Low volume grade group 2 and wants to wait",
+              "outcome": "Surveillance, with close follow-up."
+            }
+          ]
+        },
+        {
+          "id": "n-high",
+          "text": "Is the tumour removable and is he willing to have more than one treatment?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Prostatectomy with extended node dissection. Radiotherapy may follow."
+            },
+            {
+              "label": "No, or he prefers it",
+              "outcome": "Radiotherapy with 18 to 36 months of castration; 2 years of abiraterone added if nodes are positive or two of these are present: T3 to T4, Gleason 8 or more, PSA 40 or more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-as",
+      "questionId": "q-pcs-as"
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-anatop",
+      "caption": "Radical prostatectomy: what is at risk",
+      "rowHeaders": true,
+      "columns": [
+        "Structure",
+        "Where",
+        "If it is damaged"
+      ],
+      "rows": [
+        {
+          "id": "r-nvb",
+          "cells": [
+            [
+              {
+                "text": "Neurovascular bundles",
+                "bold": true
+              }
+            ],
+            "Behind and to each side of the prostate, at 5 and 7 o'clock",
+            "Erectile dysfunction. Spare them unless the tumour reaches the capsule there"
+          ]
+        },
+        {
+          "id": "r-sph",
+          "cells": [
+            [
+              {
+                "text": "External sphincter",
+                "bold": true
+              },
+              {
+                "text": " and urethral length"
+              }
+            ],
+            "Just beyond the apex",
+            "Stress incontinence"
+          ]
+        },
+        {
+          "id": "r-dvc",
+          "cells": [
+            "Dorsal venous complex",
+            "In front of the apex, under the pubis",
+            "Heavy bleeding"
+          ]
+        },
+        {
+          "id": "r-rect",
+          "cells": [
+            "Rectum",
+            "Behind, across Denonvilliers fascia",
+            "Rare. Repair in two layers and test it; otherwise a fistula to the urethra"
+          ]
+        },
+        {
+          "id": "r-obt",
+          "cells": [
+            "Obturator nerve",
+            "Side wall of the pelvis, during node dissection",
+            "Weak thigh adduction"
+          ]
+        },
+        {
+          "id": "r-ur",
+          "cells": [
+            "Ureters",
+            "At the bladder neck and where they cross the iliac vessels",
+            "Leak or obstruction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pcs-steps",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-what",
+          "text": [
+            {
+              "text": "The operation removes "
+            },
+            {
+              "text": "the whole prostate and both seminal vesicles",
+              "bold": true
+            },
+            {
+              "text": ", then joins the bladder neck to the urethra. It can be open (retropubic), laparoscopic or robotic. Robotic surgery bleeds less and shortens the stay. In a randomised trial against open surgery, continence and erections were similar at 2 years. The trial could not settle cancer control."
+            }
+          ]
+        },
+        {
+          "id": "i-nodes",
+          "text": "Node dissection, when done, is extended: obturator, external iliac and internal iliac nodes on both sides. It stages well. It has not been shown to improve survival. Lymphocele is its main cost."
+        },
+        {
+          "id": "i-order",
+          "text": "Usual robotic order: drop the bladder, open the endopelvic fascia, divide the bladder neck, free the seminal vesicles, open the plane in front of the rectum, take the pedicles, peel off the nerve bundles, divide the venous complex and the apex with a long urethral stump, and join over a catheter."
+        },
+        {
+          "id": "i-cath",
+          "text": [
+            {
+              "text": "Leave the catheter for 1 to 2 weeks. If it falls out early, "
+            },
+            {
+              "text": "do not push one in blindly",
+              "bold": true
+            },
+            {
+              "text": ": a senior urologist replaces it over a wire under vision."
+            }
+          ]
+        },
+        {
+          "id": "i-clot",
+          "text": "Give blood clot prevention, with extended low molecular weight heparin for up to 4 weeks when nodes are dissected or other risks are present."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pcs-psaafter",
+      "content": [
+        {
+          "text": "After the prostate is removed "
+        },
+        {
+          "text": "PSA should be undetectable",
+          "bold": true
+        },
+        {
+          "text": " by 6 to 8 weeks. A PSA that stays at 0.1 ng/mL or more is persistent disease. A confirmed rise to 0.2 ng/mL or more is recurrence by the AUA rule. The EAU does not wait for a number: two rises in a row are enough. Send him for salvage radiotherapy while the PSA is low, and do not wait for a scan to turn positive. Three trials found that early salvage did as well as routine radiotherapy straight after surgery, with fewer side effects. Few men in them had the worst pathology, so with T3 and grade group 4 or 5 the EAU still offers radiotherapy at once."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-after",
+      "content": [
+        {
+          "text": "Leakage",
+          "bold": true
+        },
+        {
+          "text": " is worst when the catheter comes out and improves for a year. Pelvic floor training helps. After 6 to 12 months of bothersome leakage, offer a sling for mild loss or an artificial sphincter for severe loss. "
+        },
+        {
+          "text": "Erections",
+          "bold": true
+        },
+        {
+          "text": " may take 2 years to return. Tadalafil or sildenafil, injections, vacuum devices and implants are the ladder. A late poor stream suggests stenosis of the join."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-psa",
+      "questionId": "q-pcs-psa"
+    },
+    {
+      "type": "heading",
+      "id": "h-pcs-adv",
+      "level": 1,
+      "text": "Advanced disease: castration and its emergencies",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pcs-castr",
+      "caption": "Ways to lower testosterone below 50 ng/dL",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How fast",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-orch",
+          "cells": [
+            [
+              {
+                "text": "Bilateral orchidectomy",
+                "bold": true
+              }
+            ],
+            "Within a day",
+            "Cheap, once, no missed doses. Permanent, and some men refuse it"
+          ]
+        },
+        {
+          "id": "r-ago",
+          "cells": [
+            "GnRH agonist: goserelin 3.6 mg SC monthly, or leuprolide depot",
+            [
+              {
+                "text": "3 to 4 weeks, "
+              },
+              {
+                "text": "after a surge",
+                "bold": true
+              }
+            ],
+            "Give bicalutamide 50 mg daily from a few days before, for 3 to 4 weeks. Do not use alone when the cord or ureters are at risk"
+          ]
+        },
+        {
+          "id": "r-anta",
+          "cells": [
+            "GnRH antagonist: degarelix 240 mg SC, then 80 mg monthly; or relugolix by mouth, 360 mg once, then 120 mg daily",
+            [
+              {
+                "text": "Days, "
+              },
+              {
+                "text": "no surge",
+                "bold": true
+              }
+            ],
+            "Best drug choice when speed matters. Costs more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-orchop",
+      "content": [
+        {
+          "text": "Bilateral orchidectomy",
+          "bold": true
+        },
+        {
+          "text": " for prostate cancer goes through the scrotum, unlike surgery for a testicular tumour. Use a midline scrotal incision under local or spinal anaesthesia. Deliver each testis, transfix and divide the cord, and stop all bleeding, because a scrotal haematoma is the usual complication. The subcapsular method shells out the tubules and leaves the capsule, so the scrotum does not feel empty. It works as well if no tissue is left behind."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-mhspc",
+      "content": [
+        {
+          "text": "Castration alone is no longer enough for metastatic disease. Add an androgen receptor pathway inhibitor ("
+        },
+        {
+          "text": "abiraterone 1,000 mg on an empty stomach with prednisolone 5 mg, both once daily",
+          "bold": true
+        },
+        {
+          "text": ", or enzalutamide, apalutamide or darolutamide) from the start. In fit men with many metastases, add docetaxel to castration plus abiraterone or darolutamide, never to castration alone. Radiotherapy to the prostate helps when metastases are few. Disease that grows with testosterone below 50 ng/dL is castration-resistant and belongs with the oncologist. Protect the bones: vitamin D, calcium, exercise and a bone density scan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-local",
+      "content": [
+        {
+          "text": "Surgeons also treat the effects of a growing primary. A "
+        },
+        {
+          "text": "channel TURP",
+          "bold": true
+        },
+        {
+          "text": " opens the outlet in retention. Do it with care: the sphincter may be involved and leakage is commoner than after TURP for BPH. For "
+        },
+        {
+          "text": "ureteric obstruction",
+          "bold": true
+        },
+        {
+          "text": " with kidney failure, use nephrostomy, since the ureteric openings are often buried by tumour, then castrate. First ask whether draining the kidneys fits his wishes and his remaining options. A long bone at risk of breaking is best fixed before it breaks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-flare",
+      "questionId": "q-pcs-flare"
+    },
+    {
+      "type": "text",
+      "id": "b-pcs-cord",
+      "content": [
+        {
+          "text": "Metastatic spinal cord compression",
+          "bold": true
+        },
+        {
+          "text": " is the emergency not to miss. Pain comes first, often for weeks: at night, in a band, or worse on coughing or lying flat. Weak legs, a sensory level and retention come later. Walking before treatment is the best predictor of walking after it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pcs-cordrx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-dex",
+          "text": [
+            {
+              "text": "With weakness, numbness or bladder signs: "
+            },
+            {
+              "text": "dexamethasone 16 mg",
+              "bold": true
+            },
+            {
+              "text": " at once, then 16 mg a day with a proton pump inhibitor, tapered after treatment. Back pain alone does not need it."
+            }
+          ]
+        },
+        {
+          "id": "i-mri",
+          "text": [
+            {
+              "text": "MRI of the whole spine",
+              "bold": true
+            },
+            {
+              "text": " within 24 hours, because a second level is common. For suspicious pain without signs, within a week."
+            }
+          ]
+        },
+        {
+          "id": "i-flat",
+          "text": "Nurse flat with careful turning if the spine may be unstable. Catheter if he is retaining urine. Clot prevention."
+        },
+        {
+          "id": "i-horm",
+          "text": "Not yet castrated: orchidectomy or degarelix the same day."
+        },
+        {
+          "id": "i-surg",
+          "text": "Spinal surgeon and oncologist together, the same day. Decompression with fixation, then radiotherapy, suits one level, an unstable spine, weakness of short duration, and an expected life of 3 months or more. Others have urgent radiotherapy."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pcs-cordtrap",
+      "title": "Where people go wrong: calling it BPH and arthritis",
+      "content": [
+        {
+          "text": "An older man with back pain goes into retention. He gets a catheter, tamsulosin and painkillers. Two days later he cannot stand. "
+        },
+        {
+          "text": "Retention plus back pain is a cord or cauda equina problem until the legs, perineal sensation and anal tone have been checked.",
+          "bold": true
+        },
+        {
+          "text": " Every man with retention needs that two-minute examination."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pcs-q-cord",
+      "questionId": "q-pcs-cord"
+    },
+    {
+      "type": "india",
+      "id": "b-pcs-india",
+      "content": [
+        {
+          "text": "There is no national prostate screening programme in India, so many men come late with retention, bone pain or weak legs. Cost shapes treatment. "
+        },
+        {
+          "text": "Bilateral orchidectomy",
+          "bold": true
+        },
+        {
+          "text": " is still a sound first choice: it is one small operation, it works within a day, and it needs no monthly injection. Generic abiraterone has made combined treatment affordable for many. Where cost still blocks it, the Urological Society of India accepts 250 mg with a fatty meal in place of 1,000 mg fasting, as a weak recommendation. Fix one way of taking it, because 1,000 mg with food overdoses him. Tuberculosis of the spine can also cause back pain and weak legs, so when there is no tissue diagnosis, biopsy the lesion."
+        }
+      ],
+      "sources": [
+        "Urological Society of India guidelines: prostate cancer (2022)",
+        "ICMR-NCDIR National Cancer Registry Programme"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pcs-summary",
+      "points": [
+        {
+          "id": "p-mri",
+          "text": "Raised PSA: exclude infection, repeat, then MRI before biopsy. Transperineal route preferred."
+        },
+        {
+          "id": "p-gg",
+          "text": "3+3 is group 1, 3+4 group 2, 4+3 group 3, 8 group 4, 9 to 10 group 5."
+        },
+        {
+          "id": "p-low",
+          "text": "Low risk: active surveillance, no scans for spread."
+        },
+        {
+          "id": "p-op",
+          "text": "Prostatectomy risks the nerve bundles, the sphincter, the rectum and the obturator nerve."
+        },
+        {
+          "id": "p-psa",
+          "text": "After surgery, a confirmed PSA of 0.2 ng/mL is recurrence: early salvage radiotherapy."
+        },
+        {
+          "id": "p-cast",
+          "text": "Orchidectomy and antagonists act fast. Agonists surge first."
+        },
+        {
+          "id": "p-mets",
+          "text": "Metastatic: castration plus a second hormone drug from the start."
+        },
+        {
+          "id": "p-cord",
+          "text": "Back pain with leg or bladder signs: dexamethasone 16 mg, whole-spine MRI, same-day decision."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pcs-sepsis",
+      "stem": "A 64-year-old man has shivering and a temperature of 39.2 °C one day after a transrectal prostate biopsy. He took ciprofloxacin as told. Pulse is 118 and blood pressure 96/58. What is the best action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the ciprofloxacin and review tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "Reassure: fever is expected for a day or two"
+        },
+        {
+          "key": "C",
+          "text": "Admit, take cultures, and give an IV carbapenem or a drug that suits local resistance, with fluids"
+        },
+        {
+          "key": "D",
+          "text": "Urgent transurethral drainage"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More of the same drug seems logical. Infection while taking it suggests resistance.",
+          "B": "Blood in urine and semen is expected, so it is easy to include fever in the same advice.",
+          "D": "An abscess can follow. Imaging comes after the sepsis treatment has started, if he is not improving."
+        },
+        "whyRight": [
+          {
+            "text": "He has sepsis from bowel bacteria that broke through ciprofloxacin. Antibiotics that cover "
+          },
+          {
+            "text": "resistant Gram-negative bacteria",
+            "bold": true
+          },
+          {
+            "text": " are needed within the hour."
+          }
+        ],
+        "memoryCues": [
+          "Fever after biopsy: bed, blood cultures, broad IV cover."
+        ],
+        "allOptions": {
+          "A": "Likely resistant.",
+          "B": "Fever is never expected.",
+          "C": "Correct.",
+          "D": "Only for a proven abscess."
+        },
+        "references": [
+          {
+            "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG guidelines: prostate cancer (2025)"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: adult guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "biopsy sepsis"
+      ],
+      "teaches": [
+        "b-pcs-biopsy",
+        "b-pcs-sepsis"
+      ]
+    },
+    {
+      "id": "q-pcs-risk",
+      "stem": "MRI-targeted biopsy in a 63-year-old man shows Gleason 4+3 in 3 cores. PSA is 9 ng/mL. A nodule fills less than half of the right side. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade group 2, low risk: offer surveillance only"
+        },
+        {
+          "key": "B",
+          "text": "Grade group 3, intermediate risk: stage him, then offer surgery or radiotherapy"
+        },
+        {
+          "key": "C",
+          "text": "Grade group 4, high risk: start lifelong castration"
+        },
+        {
+          "key": "D",
+          "text": "T3a: surgery is not possible"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The sum is 7 and PSA and stage look low. The first number is the commoner pattern, and here it is 4.",
+          "C": "Pattern 4 dominates, which sounds like grade group 4.",
+          "D": "A nodule that can be felt sounds advanced. Half of one side or less is T2a."
+        },
+        "whyRight": [
+          {
+            "text": "4+3 is "
+          },
+          {
+            "text": "grade group 3",
+            "bold": true
+          },
+          {
+            "text": ". That alone makes him intermediate risk, on the unfavourable side, so he needs imaging for spread and then curative treatment."
+          }
+        ],
+        "memoryCues": [
+          "First number is what there is most of."
+        ],
+        "allOptions": {
+          "A": "4+3 is not 3+4.",
+          "B": "Correct.",
+          "C": "Grade group 4 is a score of 8.",
+          "D": "The nodule is inside the gland."
+        },
+        "references": [
+          {
+            "source": "NCCN guidelines: prostate cancer"
+          },
+          {
+            "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG guidelines: prostate cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "grade group"
+      ],
+      "teaches": [
+        "b-pcs-gg",
+        "b-pcs-risk"
+      ]
+    },
+    {
+      "id": "q-pcs-as",
+      "stem": "A 60-year-old man has one core of Gleason 3+3 cancer, a PSA of 5.4 ng/mL and an MRI scored PI-RADS 2. He is frightened and asks for robotic surgery next week. What do you advise first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Active surveillance, and explain why"
+        },
+        {
+          "key": "B",
+          "text": "Robotic prostatectomy, since he asked"
+        },
+        {
+          "key": "C",
+          "text": "Bone scan and castration"
+        },
+        {
+          "key": "D",
+          "text": "Watchful waiting with no further tests"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Patient choice matters. It should follow the facts, and he risks leakage and impotence for no survival gain.",
+          "C": "The word cancer pushes doctors to stage and treat.",
+          "D": "It sounds the same as surveillance. He is 60 and must keep the chance of cure."
+        },
+        "whyRight": [
+          {
+            "text": "Low-risk cancer: about 3 men in 100 die of it by 15 years, whatever is done first (ProtecT). "
+          },
+          {
+            "text": "Surveillance",
+            "bold": true
+          },
+          {
+            "text": " keeps cure in reserve. If he still wants treatment after a proper discussion, that is a reasonable choice."
+          }
+        ],
+        "memoryCues": [
+          "Surveillance plans for cure. Waiting plans for comfort."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Allowed, but not the first advice.",
+          "C": "Neither fits low risk.",
+          "D": "For men not fit for cure."
+        },
+        "references": [
+          {
+            "source": "ProtecT trial (N Engl J Med 2023)"
+          },
+          {
+            "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG guidelines: prostate cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "active surveillance"
+      ],
+      "teaches": [
+        "b-pcs-as"
+      ]
+    },
+    {
+      "id": "q-pcs-psa",
+      "stem": "Eighteen months after radical prostatectomy (pT3a, clear margins), a 65-year-old man's PSA has gone from below 0.05 to 0.13 and now 0.24 ng/mL. He is well. PSMA PET shows nothing. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait until PSA reaches 2, as the rule for failure says"
+        },
+        {
+          "key": "B",
+          "text": "Wait for a positive scan"
+        },
+        {
+          "key": "C",
+          "text": "Lifelong castration alone"
+        },
+        {
+          "key": "D",
+          "text": "Refer now for salvage radiotherapy to the prostate bed"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rise of 2 above the lowest value defines failure after radiotherapy, when a prostate is still there.",
+          "B": "Treating something you cannot see feels wrong. At this PSA most scans are negative even with disease in the bed.",
+          "C": "It lowers PSA quickly, but gives up a chance of cure."
+        },
+        "whyRight": [
+          {
+            "text": "With no prostate, a confirmed PSA of "
+          },
+          {
+            "text": "0.2 ng/mL or more",
+            "bold": true
+          },
+          {
+            "text": " is recurrence. Salvage radiotherapy cures best while the PSA is low."
+          }
+        ],
+        "memoryCues": [
+          "Prostate gone: 0.2. Prostate irradiated: lowest plus 2."
+        ],
+        "allOptions": {
+          "A": "That rule is for radiotherapy.",
+          "B": "Loses the best window.",
+          "C": "Not curative.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "AUA/ASTRO/SUO guideline: salvage therapy for prostate cancer (2024)"
+          },
+          {
+            "source": "RADICALS-RT (Lancet 2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biochemical recurrence"
+      ],
+      "teaches": [
+        "b-pcs-psaafter"
+      ]
+    },
+    {
+      "id": "q-pcs-flare",
+      "stem": "A 72-year-old man who has never been treated has a PSA of 640 ng/mL, bone metastases throughout the spine, and hydronephrosis on both sides. Which first hormone treatment is wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilateral orchidectomy"
+        },
+        {
+          "key": "B",
+          "text": "Degarelix"
+        },
+        {
+          "key": "C",
+          "text": "Goserelin on its own today"
+        },
+        {
+          "key": "D",
+          "text": "Relugolix by mouth"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It feels old-fashioned, but it is fast, cheap and safe here.",
+          "B": "Its high price makes people doubt it. It is well suited to this man.",
+          "D": "A tablet looks too weak for heavy disease, yet it lowers testosterone in days."
+        },
+        "whyRight": [
+          {
+            "text": "An agonist first makes the pituitary release more LH. "
+          },
+          {
+            "text": "Testosterone surges",
+            "bold": true
+          },
+          {
+            "text": " for a week or two, and tumour in the spine or around the ureters can swell. Use orchidectomy or an antagonist, or give bicalutamide cover first when the risk is low."
+          }
+        ],
+        "memoryCues": [
+          "Agonist: up before down."
+        ],
+        "allOptions": {
+          "A": "Works within a day.",
+          "B": "No surge.",
+          "C": "Correct: this is the wrong choice.",
+          "D": "No surge."
+        },
+        "references": [
+          {
+            "source": "EAU-EANM-ESTRO-ESUR-ISUP-SIOG guidelines: prostate cancer (2025)"
+          },
+          {
+            "source": "NCCN guidelines: prostate cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "testosterone flare"
+      ],
+      "teaches": [
+        "b-pcs-castr"
+      ]
+    },
+    {
+      "id": "q-pcs-cord",
+      "stem": "A 69-year-old man with untreated metastatic prostate cancer has had thoracic back pain for 3 weeks and heavy legs since yesterday. Power is 4/5, and there is a sensory level at T8. What should be started first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Outpatient bone scan this week"
+        },
+        {
+          "key": "B",
+          "text": "Goserelin injection and review in clinic"
+        },
+        {
+          "key": "C",
+          "text": "X-ray of the thoracic spine and a brace"
+        },
+        {
+          "key": "D",
+          "text": "Laminectomy tonight without imaging"
+        },
+        {
+          "key": "E",
+          "text": "Dexamethasone 16 mg and an MRI of the whole spine today"
+        }
+      ],
+      "correct": "E",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It shows metastases well, which are already known. It does not show the cord.",
+          "B": "Hormones do work well in new disease. This one surges first.",
+          "C": "It is quick, and it may even show a sclerotic vertebra.",
+          "D": "Speed matters, but the surgeon needs the level, the number of levels and the stability."
+        },
+        "whyRight": [
+          {
+            "text": "He has signs, so he needs "
+          },
+          {
+            "text": "steroid now and whole-spine MRI at once",
+            "bold": true
+          },
+          {
+            "text": ". Then castration without a surge, and surgery or radiotherapy the same day. He can still walk, and the aim is to keep it so."
+          }
+        ],
+        "memoryCues": [
+          "Steroid, scan, surgeon, and stop testosterone."
+        ],
+        "allOptions": {
+          "A": "Far too slow.",
+          "B": "Surge and delay.",
+          "C": "A normal film excludes nothing.",
+          "D": "Level and stability unknown.",
+          "E": "Correct."
+        },
+        "references": [
+          {
+            "source": "NICE NG234: metastatic spinal cord compression (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cord compression"
+      ],
+      "teaches": [
+        "b-pcs-cordrx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pcs-bone",
+      "front": "Bone metastases from prostate cancer look how on X-ray?",
+      "back": "Usually sclerotic, in the spine and pelvis.",
+      "sourceBlockId": "b-pcs-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-dens",
+      "front": "PSA density that favours cancer?",
+      "back": "Above about 0.15 (PSA divided by gland volume).",
+      "sourceBlockId": "b-pcs-psa",
+      "kind": "manual",
+      "sourcePart": "r-size"
+    },
+    {
+      "id": "c-pcs-order",
+      "front": "MRI or biopsy first?",
+      "back": "MRI first, scored by PI-RADS.",
+      "sourceBlockId": "b-pcs-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-route",
+      "front": "Biopsy route preferred by the EAU, and why?",
+      "back": "Transperineal: far less infection.",
+      "sourceBlockId": "b-pcs-biopsy",
+      "kind": "manual",
+      "sourcePart": "r-tp"
+    },
+    {
+      "id": "c-pcs-gg3",
+      "front": "Gleason 4+3 is which grade group?",
+      "back": "Group 3.",
+      "sourceBlockId": "b-pcs-gg",
+      "kind": "manual",
+      "sourcePart": "r-3"
+    },
+    {
+      "id": "c-pcs-t1c",
+      "front": "T1c prostate cancer?",
+      "back": "Cannot be felt; found by needle biopsy, usually for a raised PSA.",
+      "sourceBlockId": "b-pcs-tnm",
+      "kind": "manual",
+      "sourcePart": "r-t1"
+    },
+    {
+      "id": "c-pcs-t3b",
+      "front": "T3b?",
+      "back": "Into the seminal vesicle.",
+      "sourceBlockId": "b-pcs-tnm",
+      "kind": "manual",
+      "sourcePart": "r-t3"
+    },
+    {
+      "id": "c-pcs-high",
+      "front": "Any one of which three makes prostate cancer high risk?",
+      "back": "T3a, grade group 4 or 5, or PSA above 20.",
+      "sourceBlockId": "b-pcs-risk",
+      "kind": "manual",
+      "sourcePart": "r-high"
+    },
+    {
+      "id": "c-pcs-asww",
+      "front": "Surveillance or watchful waiting: which keeps cure in reserve?",
+      "back": "Active surveillance. Watchful waiting treats symptoms only.",
+      "sourceBlockId": "b-pcs-as",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-nvb",
+      "front": "Injury to the neurovascular bundles causes?",
+      "back": "Erectile dysfunction.",
+      "sourceBlockId": "b-pcs-anatop",
+      "kind": "manual",
+      "sourcePart": "r-nvb"
+    },
+    {
+      "id": "c-pcs-obt",
+      "front": "Weak thigh adduction after pelvic node dissection?",
+      "back": "Obturator nerve injury.",
+      "sourceBlockId": "b-pcs-anatop",
+      "kind": "manual",
+      "sourcePart": "r-obt"
+    },
+    {
+      "id": "c-pcs-bcr",
+      "front": "Recurrence after prostatectomy: PSA level?",
+      "back": "Confirmed 0.2 ng/mL or more.",
+      "sourceBlockId": "b-pcs-psaafter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-surge",
+      "front": "Which castration drugs surge first?",
+      "back": "GnRH agonists. Cover with bicalutamide.",
+      "sourceBlockId": "b-pcs-castr",
+      "kind": "manual",
+      "sourcePart": "r-ago"
+    },
+    {
+      "id": "c-pcs-fast",
+      "front": "Fastest ways to castrate?",
+      "back": "Bilateral orchidectomy, or a GnRH antagonist such as degarelix.",
+      "sourceBlockId": "b-pcs-castr",
+      "kind": "manual",
+      "sourcePart": "r-orch"
+    },
+    {
+      "id": "c-pcs-abi",
+      "front": "Dose of abiraterone in new metastatic disease?",
+      "back": "1,000 mg with prednisolone 5 mg daily, plus castration.",
+      "sourceBlockId": "b-pcs-mhspc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pcs-dex",
+      "front": "Steroid dose in cord compression with signs?",
+      "back": "Dexamethasone 16 mg at once, then 16 mg a day.",
+      "sourceBlockId": "b-pcs-cordrx",
+      "kind": "manual",
+      "sourcePart": "i-dex"
+    },
+    {
+      "id": "c-pcs-whole",
+      "front": "Which part of the spine to scan?",
+      "back": "All of it: a second level is common.",
+      "sourceBlockId": "b-pcs-cordrx",
+      "kind": "manual",
+      "sourcePart": "i-mri"
+    }
+  ]
+}

@@ -1,0 +1,2457 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "abort-mtp-medical-surgical",
+    "title": "Induced abortion and the MTP Act: law, tablets, suction and aftercare",
+    "book": "williams-gynecology-4e",
+    "chapter": 6,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 33
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 25
+      }
+    ],
+    "aliases": [
+      "Medical termination of pregnancy",
+      "MTP Act 2021",
+      "MTP Amendment Act",
+      "Medical abortion",
+      "Mifepristone and misoprostol",
+      "MMA",
+      "Manual vacuum aspiration",
+      "Dilatation and evacuation",
+      "Second-trimester abortion",
+      "Unsafe abortion",
+      "Post-abortion contraception"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "MTP Act 1971 as amended in 2021",
+      "MTP (Amendment) Rules 2021",
+      "Supreme Court of India: X v Principal Secretary (29 September 2022)",
+      "Supreme Court of India: S v Union of India (24 April 2026)",
+      "WHO: Abortion care guideline (2022)",
+      "NICE NG140: Abortion care (updated 2025)",
+      "FIGO: misoprostol-only regimens (2017)",
+      "WHO medical eligibility criteria for contraceptive use (2025)",
+      "FOGSI guidance: anti-D immunoglobulin (2022)",
+      "MoHFW: Comprehensive Abortion Care guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ab-unmarried",
+    "q-ab-lining"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ab-law",
+      "level": 1,
+      "text": "The law: how many weeks, whose opinion, whose consent",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-ab-frame",
+      "content": [
+        {
+          "text": "India's law does not give abortion on request. It protects a doctor who ends a pregnancy "
+        },
+        {
+          "text": "for a stated ground, within a stated limit, at an approved place, with her consent",
+          "bold": true
+        },
+        {
+          "text": ". Outside that, causing a miscarriage is still a crime (section 88 of the Bharatiya Nyaya Sanhita, earlier section 312 of the Penal Code). The MTP Act dates from 1971. The 2021 amendment has applied since 24 September 2021 and its Rules since 12 October 2021. In practice the grounds are wide, and almost every woman who asks before 20 weeks qualifies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-limits",
+      "caption": "MTP Act and Rules since 2021",
+      "rowHeaders": true,
+      "columns": [
+        "Gestation",
+        "Opinion",
+        "Grounds"
+      ],
+      "rows": [
+        {
+          "id": "r-20",
+          "cells": [
+            "Up to 20 weeks",
+            [
+              {
+                "text": "One",
+                "bold": true
+              },
+              {
+                "text": " registered medical practitioner (RMP)"
+              }
+            ],
+            [
+              {
+                "text": "Risk to her life; grave injury to her physical or mental health; substantial risk of serious fetal abnormality. Injury to mental health is presumed after "
+              },
+              {
+                "text": "rape",
+                "bold": true
+              },
+              {
+                "text": ", and after "
+              },
+              {
+                "text": "contraceptive failure in any woman or her partner",
+                "bold": true
+              },
+              {
+                "text": ", married or not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-24",
+          "cells": [
+            "Beyond 20, up to 24 weeks",
+            [
+              {
+                "text": "Two",
+                "bold": true
+              },
+              {
+                "text": " RMPs, on Form E"
+              }
+            ],
+            [
+              {
+                "text": "The same risks, and she must be in a "
+              },
+              {
+                "text": "Rule 3B",
+                "bold": true
+              },
+              {
+                "text": " group"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-board",
+          "cells": [
+            "Beyond 24 weeks",
+            [
+              {
+                "text": "State Medical Board",
+                "bold": true
+              },
+              {
+                "text": ", on Form D; then two RMPs carry it out"
+              }
+            ],
+            [
+              {
+                "text": "Substantial fetal abnormality only.",
+                "bold": true
+              },
+              {
+                "text": " No upper limit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-life",
+          "cells": [
+            "Any gestation",
+            "One RMP, acting in good faith",
+            [
+              {
+                "text": "Immediately necessary to "
+              },
+              {
+                "text": "save her life",
+                "bold": true
+              },
+              {
+                "text": ". The limits, the second opinion and the approved place do not apply"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-3b",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Survivors of sexual assault, rape or incest. This includes rape by a husband, for this Act only (Supreme Court, 2022)."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Minors (under 18)."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Change of marital status during the pregnancy: widowhood, divorce. The Court reads this as any "
+            },
+            {
+              "text": "change in her material circumstances",
+              "bold": true
+            },
+            {
+              "text": ", such as a partner who leaves, so unmarried women are included."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Major physical disability."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Mental illness or intellectual disability."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Serious fetal malformation."
+            }
+          ]
+        },
+        {
+          "id": "i-g",
+          "text": [
+            {
+              "text": "Disaster, emergency or humanitarian settings declared by the Government."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-board",
+      "content": [
+        {
+          "text": "The Board has a gynaecologist, a paediatrician, a radiologist or sonologist, and others the State names. It must give its opinion "
+        },
+        {
+          "text": "within 3 days",
+          "bold": true
+        },
+        {
+          "text": " of the request, and see that the termination is done "
+        },
+        {
+          "text": "within 5 days",
+          "bold": true
+        },
+        {
+          "text": " of the request. It judges two things: is the abnormality substantial, and is the procedure safe for her now?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-who",
+      "caption": "Who may perform, and where",
+      "rowHeaders": true,
+      "columns": [
+        "Work",
+        "Doctor's training (Rule 4)",
+        "Place"
+      ],
+      "rows": [
+        {
+          "id": "r-mma",
+          "cells": [
+            [
+              {
+                "text": "Tablets, up to "
+              },
+              {
+                "text": "9 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3 months in obstetrics and gynaecology in a hospital, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " 10 supervised medical abortions in a government or approved training centre. Everyone below also qualifies"
+              }
+            ],
+            "May be prescribed from a clinic that has access to an approved place, with that place's certificate on display"
+          ]
+        },
+        {
+          "id": "r-12",
+          "cells": [
+            [
+              {
+                "text": "Surgical, up to "
+              },
+              {
+                "text": "12 weeks",
+                "bold": true
+              }
+            ],
+            "Assisted in 25 terminations, at least 5 done independently, in a government or approved centre",
+            "Government hospital, or a place approved by the District Level Committee"
+          ]
+        },
+        {
+          "id": "r-24",
+          "cells": [
+            [
+              {
+                "text": "Any method, up to "
+              },
+              {
+                "text": "24 weeks",
+                "bold": true
+              }
+            ],
+            "Degree or diploma in obstetrics and gynaecology; or 6 months of house surgency in it; or 1 year in a hospital department",
+            "Approved for up to 24 weeks: theatre, anaesthesia, resuscitation, drugs and fluids"
+          ]
+        },
+        {
+          "id": "r-over",
+          "cells": [
+            "Beyond 24 weeks",
+            "As for 24 weeks; two such doctors",
+            "As above, with blood and ultrasound guidance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-unmarried",
+      "questionId": "q-ab-unmarried"
+    },
+    {
+      "type": "list",
+      "id": "b-ab-consent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-own",
+          "text": [
+            {
+              "text": "Her written consent alone (Form C)",
+              "bold": true
+            },
+            {
+              "text": " if she is 18 or over and of sound mind. No husband, partner or parent signs."
+            }
+          ]
+        },
+        {
+          "id": "i-guard",
+          "text": [
+            {
+              "text": "A guardian's written consent",
+              "bold": true
+            },
+            {
+              "text": " if she is under 18 or mentally ill. Ask the girl herself too. Intellectual disability alone is not \"mentally ill\" in this Act: such an adult consents for herself."
+            }
+          ]
+        },
+        {
+          "id": "i-proof",
+          "text": [
+            {
+              "text": "Do not ask for a marriage certificate, a police report, a court order or proof of failed contraception. The Supreme Court (2022) called such demands extra-legal."
+            }
+          ]
+        },
+        {
+          "id": "i-paper",
+          "text": [
+            {
+              "text": "Paper: Form I (one opinion) or Form E (two), Form C (consent), Form III (admission register) and Form II (the monthly return, numbers only)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-privacy",
+      "content": [
+        {
+          "text": "Confidentiality is a legal duty.",
+          "bold": true
+        },
+        {
+          "text": " Under section 5A, showing her name or details to anyone not authorised by law can bring up to "
+        },
+        {
+          "text": "1 year in prison, a fine, or both",
+          "bold": true
+        },
+        {
+          "text": ". The admission register is a secret document: use her serial number on other papers, lock it, and keep it for 5 years after the last entry. Termination by an unqualified person or at an unapproved place carries 2 to 7 years of rigorous imprisonment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-pocso",
+      "content": [
+        {
+          "text": "A pregnant girl under 18 brings two laws together.",
+          "bold": true
+        },
+        {
+          "text": " The MTP Act lets you treat her with her guardian's consent, up to 24 weeks. The POCSO Act (section 19) makes you report to the police, even if she says that she consented. The Supreme Court settled the conflict in 2022: "
+        },
+        {
+          "text": "at the request of the girl and her guardian, leave her name and personal details out of the report.",
+          "bold": true
+        },
+        {
+          "text": " Treatment does not wait for a police case. If there is one, rinse the tissue with saline for DNA but do not leave it soaking, and never use formalin. Put it in a clean lidded container, keep it at 4 °C, and hand it to the police against a signature."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ab-courts",
+      "content": [
+        {
+          "text": "The Act gives no route after 24 weeks when the fetus is normal, even after rape. Those women go to a "
+        },
+        {
+          "text": "High Court or the Supreme Court",
+          "bold": true
+        },
+        {
+          "text": ", and the answers have varied. In October 2023 three judges of the Supreme Court refused a married woman at 26 weeks: the fetus was normal and her life was not in immediate danger. In February and April 2026 two judges allowed termination at about 30 and 28 weeks for two who had become pregnant as minors, and said that no court should compel a woman to carry a pregnancy. It later asked the Government to consider removing the limit for minors who have been raped. Until Parliament acts, your part is a dated ultrasound, an honest report and "
+        },
+        {
+          "text": "referral the same day",
+          "bold": true
+        },
+        {
+          "text": ". Never let a woman of 23 weeks drift past the limit in your queue."
+        }
+      ],
+      "sources": [
+        "Supreme Court of India: X v Principal Secretary (29 September 2022)",
+        "Supreme Court of India: X v Union of India, 2023 INSC 919 (16 October 2023)",
+        "Supreme Court of India: A (mother of X) v State of Maharashtra (6 February 2026)",
+        "Supreme Court of India: S v Union of India (24 April 2026)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ab-trap-husband",
+      "title": "Where people go wrong: turning her away for a signature",
+      "content": [
+        {
+          "text": "A woman of 30 at 10 weeks is sent home to bring her husband. She buys tablets from a shop, or returns at 21 weeks. "
+        },
+        {
+          "text": "The law asked for one opinion and her own signature.",
+          "bold": true
+        },
+        {
+          "text": " Refusing is not the careful choice; delay is what makes abortion dangerous. A doctor who objects on conscience should refer her the same day, and must treat an emergency."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ab-lesson",
+      "title": "Six women ask for an abortion: what does the law need?",
+      "minutes": 4,
+      "reason": "The law is a rule of weeks, grounds and signatures. Applying it to real women, who do not come labelled by section, is what stops a doctor from refusing a lawful request or missing a deadline.",
+      "intro": "Sort the requests, choose the signature, then handle the one with a deadline.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Whose opinion does each woman need?",
+          "hint": "Weeks first, then the ground.",
+          "why": [
+            {
+              "text": "Up to 20 weeks, one doctor for every ground. From 20 to 24, two doctors and a Rule 3B group. Beyond 24, the Board, for fetal abnormality only."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-one",
+              "label": "One doctor"
+            },
+            {
+              "id": "bn-two",
+              "label": "Two doctors"
+            },
+            {
+              "id": "bn-board",
+              "label": "Medical Board"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-condom",
+              "text": "24 years, unmarried, 8 weeks, condom failed",
+              "bin": "bn-one",
+              "why": "Contraceptive failure counts for any woman or her partner."
+            },
+            {
+              "id": "it-19",
+              "text": "31 years, 19 weeks, two children, the copper T failed",
+              "bin": "bn-one",
+              "why": "Since 2021 one opinion is enough up to 20 weeks. The old rule asked for two after 12."
+            },
+            {
+              "id": "it-rape",
+              "text": "27 years, 22 weeks after rape, no police case",
+              "bin": "bn-two",
+              "why": "Rule 3B(a). No police report is needed."
+            },
+            {
+              "id": "it-widow",
+              "text": "29 years, 21 weeks, husband died last month",
+              "bin": "bn-two",
+              "why": "Rule 3B(c), change of marital status."
+            },
+            {
+              "id": "it-anen",
+              "text": "33 years, 26 weeks, anencephaly",
+              "bin": "bn-board",
+              "why": "Substantial abnormality after 24 weeks goes to the State Medical Board."
+            },
+            {
+              "id": "it-t18",
+              "text": "36 years, 23 weeks, trisomy 18 with a heart defect",
+              "bin": "bn-two",
+              "why": "Fetal malformation is Rule 3B(f), so two doctors until 24 weeks. Act before the week turns."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sign",
+          "prompt": "The 24-year-old lives with her parents and came alone. Who signs Form C?",
+          "hint": "Age and mental capacity decide.",
+          "why": [
+            {
+              "text": "She is an adult, so only she signs. Nobody is telephoned."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-she",
+              "text": "She does",
+              "right": true
+            },
+            {
+              "id": "op-father",
+              "text": "She and a parent, as she is unmarried",
+              "why": "Marriage has no place in the consent rule."
+            },
+            {
+              "id": "op-partner",
+              "text": "She and the partner whose condom failed",
+              "why": "His evidence is not needed. Her word is enough."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-late",
+          "prompt": "A 15-year-old comes with her mother at 23 weeks and 2 days, pregnant by a neighbour. What today?",
+          "hint": "Two clocks are running.",
+          "why": [
+            {
+              "text": "She is a minor and a survivor, so two opinions are enough until 24 weeks. The POCSO report goes in parallel. After 24 weeks with a normal fetus only a court can help her."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-today",
+              "text": "Two opinions, the mother's consent and mifepristone today; POCSO report in parallel",
+              "right": true
+            },
+            {
+              "id": "op-police",
+              "text": "Ask for a police case first, then admit",
+              "why": "The Act needs no police report. She would lose her right within days."
+            },
+            {
+              "id": "op-board",
+              "text": "Send the papers to the Medical Board",
+              "why": "The Board is for abnormality after 24 weeks."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Up to 20 weeks one doctor's opinion is enough for any ground, married or not. From 20 to 24 weeks two doctors must agree and she must be in a Rule 3B group. Beyond 24 weeks only a substantial fetal abnormality qualifies, through the State Medical Board. An adult signs for herself; a guardian signs for a minor. A girl near 24 weeks is treated the same day, with the POCSO report in parallel."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-minor",
+      "questionId": "q-ab-minor"
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-tablets",
+      "level": 1,
+      "text": "Before you start, and tablets up to 12 weeks",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-ab-assess",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-sure",
+          "text": [
+            {
+              "text": "Is she sure, and is anyone forcing her?",
+              "bold": true
+            },
+            {
+              "text": " See her alone. Ask about violence. Counselling is offered, not imposed."
+            }
+          ]
+        },
+        {
+          "id": "i-dates",
+          "text": [
+            {
+              "text": "How many weeks?",
+              "bold": true
+            },
+            {
+              "text": " Last period and bimanual examination. Scan if dates are unsure, size does not match, or there is pain, bleeding or an ectopic risk. WHO does not require a scan for everyone."
+            }
+          ]
+        },
+        {
+          "id": "i-where",
+          "text": [
+            {
+              "text": "Is it in the uterus?",
+              "bold": true
+            },
+            {
+              "text": " Past ectopic, tubal surgery, an IUD in place, one-sided pain."
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Haemoglobin, blood group, urine. Offer HIV and syphilis tests; look for vaginal or cervical infection."
+            }
+          ]
+        },
+        {
+          "id": "i-scar",
+          "text": [
+            {
+              "text": "Past caesareans. From the second trimester, scan the placenta over the scar."
+            }
+          ]
+        },
+        {
+          "id": "i-after",
+          "text": [
+            {
+              "text": "What contraception does she want, if any? Plan it now."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-sexsel",
+      "content": [
+        {
+          "text": "An abortion is legal; choosing it by sex is not. The PCPNDT Act bans finding out or telling the sex of the fetus. It does not limit MTP. "
+        },
+        {
+          "text": "Never refuse a lawful second-trimester abortion only because you fear a sex-selection charge.",
+          "bold": true
+        },
+        {
+          "text": " Record the ground and do not discuss sex."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-early",
+      "caption": "Tablets, by weeks",
+      "rowHeaders": true,
+      "columns": [
+        "Weeks",
+        "Regimen",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-9",
+          "cells": [
+            "Up to 9 (India's limit outside a specialist unit)",
+            [
+              {
+                "text": "Mifepristone 200 mg oral",
+                "bold": true
+              },
+              {
+                "text": ", then after 24 to 48 hours "
+              },
+              {
+                "text": "misoprostol 800 micrograms",
+                "bold": true
+              },
+              {
+                "text": " vaginal, sublingual or buccal"
+              }
+            ],
+            "The Indian programme (2023) also uses 800. Its manual allows the oral route only below 7 weeks"
+          ]
+        },
+        {
+          "id": "r-12",
+          "cells": [
+            "9 to under 12",
+            "The same; repeat misoprostol 400 micrograms every 3 hours until the pregnancy is passed",
+            "In a facility, by a doctor qualified for this gestation. WHO allows repeat doses and sets no maximum"
+          ]
+        },
+        {
+          "id": "r-alone",
+          "cells": [
+            "No mifepristone, under 12",
+            "Misoprostol 800 micrograms vaginal, sublingual or buccal; repeat every 3 hours as needed",
+            "Works less well"
+          ]
+        },
+        {
+          "id": "r-letro",
+          "cells": [
+            "No mifepristone: another WHO option",
+            "Letrozole 10 mg oral a day for 3 days, then misoprostol 800 micrograms sublingual on day 4",
+            "New in the 2022 guideline"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-how",
+      "content": [
+        {
+          "text": "Mifepristone blocks progesterone: the decidua breaks down, the cervix softens, and the uterus answers prostaglandin. Misoprostol then expels the pregnancy. Swallowed whole it works least well; vaginal, sublingual and buccal routes do better, with more fever, shivering and loose stools under the tongue. "
+        },
+        {
+          "text": "About 97 to 98 in 100",
+          "bold": true
+        },
+        {
+          "text": " early abortions are complete with the pair, and about 1 in 100 pregnancies continue. Give ibuprofen with the misoprostol, before the pain. No routine antibiotics are needed for tablets."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ect",
+          "text": [
+            {
+              "text": "Ectopic pregnancy, proved or suspected. "
+            },
+            {
+              "text": "Mifepristone and misoprostol do not treat it.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-iud",
+          "text": [
+            {
+              "text": "An IUD in place: remove it first."
+            }
+          ]
+        },
+        {
+          "id": "i-ster",
+          "text": [
+            {
+              "text": "Long-term steroid tablets or adrenal failure: mifepristone also blocks cortisol."
+            }
+          ]
+        },
+        {
+          "id": "i-bleed",
+          "text": [
+            {
+              "text": "Bleeding disorder or anticoagulants; severe anaemia (the Indian programme says haemoglobin below 8 g/dL). Choose suction, in a hospital."
+            }
+          ]
+        },
+        {
+          "id": "i-por",
+          "text": [
+            {
+              "text": "Inherited porphyria; allergy to either drug."
+            }
+          ]
+        },
+        {
+          "id": "i-far",
+          "text": [
+            {
+              "text": "No way to reach emergency care. Not an allergy to the drug, but as dangerous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-done",
+      "content": [
+        {
+          "text": "Prove that it worked.",
+          "bold": true
+        },
+        {
+          "text": " In uncomplicated cases WHO asks for no visit: her history, and a "
+        },
+        {
+          "text": "low-sensitivity urine test at 2 to 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ", are enough. India's programme usually plans three visits, on day 1, day 3 and about day 15, and lets the doctor agree to misoprostol at home. An ordinary high-sensitivity test can stay positive for 4 weeks or more, so a faint line alone is not failure. If you scan, look for one thing: a sac. A thick, mixed lining in a well woman is normal and needs nothing."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ab-trap-thick",
+      "title": "Where people go wrong: suction for a thick lining",
+      "content": [
+        {
+          "text": "She is well on day 14 with light spotting. The scan says \"retained products, 14 mm\" and she is listed for curettage. "
+        },
+        {
+          "text": "Treat the woman, not the lining.",
+          "bold": true
+        },
+        {
+          "text": " No sac, little bleeding, no fever: wait. Act for a continuing sac, heavy or lasting bleeding, or infection. A continuing pregnancy after these drugs needs suction or repeat misoprostol: misoprostol exposure is linked to limb defects and Möbius sequence."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-warn",
+      "caption": "What to tell her before she leaves",
+      "rowHeaders": true,
+      "columns": [
+        "Normal",
+        "Come at once"
+      ],
+      "rows": [
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Bleeding heavier than a period for a day or two, with clots, then lighter for about 2 weeks",
+            [
+              {
+                "text": "Soaks two large pads an hour for two hours in a row",
+                "bold": true
+              },
+              {
+                "text": ", faints"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Strong cramps for some hours after misoprostol",
+            "Pain that goes on or is on one side: ectopic, or infection"
+          ]
+        },
+        {
+          "id": "r-fever",
+          "cells": [
+            "Shivering, fever for a few hours after misoprostol",
+            "Fever of 38 or more that starts, or lasts, beyond 24 hours; feeling very ill even without fever"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Symptoms of pregnancy fade within days",
+            [
+              {
+                "text": "Little or no bleeding",
+                "bold": true
+              },
+              {
+                "text": ": the pregnancy may be continuing, or is not in the uterus"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-steroid",
+      "questionId": "q-ab-steroid"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-lining",
+      "questionId": "q-ab-lining"
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-suction",
+      "level": 1,
+      "text": "Suction, and abortion after 12 weeks",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ab-choice",
+      "content": [
+        {
+          "text": "Up to 14 weeks, suction (vacuum aspiration), by hand or by machine, is the surgical method.",
+          "bold": true
+        },
+        {
+          "text": " WHO and FIGO reject sharp curettage: it hurts more, bleeds more and scars more. If an old unit still lists \"D and C\" for MTP, change the list. Suction takes minutes, succeeds in over 98 in 100, and lets an IUD go in at once. Tablets need no instruments and feel more private, but take longer and bleed more. Offer both whenever both are safe."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-prime",
+      "caption": "Softening the cervix before surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Weeks",
+        "What to give"
+      ],
+      "rows": [
+        {
+          "id": "r-14",
+          "cells": [
+            "Under 14",
+            [
+              {
+                "text": "Misoprostol 400 micrograms sublingual 1 hour before, or vaginal 3 hours before. If it cannot be used, mifepristone 200 mg oral 24 to 48 hours before. "
+              },
+              {
+                "text": "No osmotic dilators under 12 weeks",
+                "bold": true
+              },
+              {
+                "text": " (WHO)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-19",
+          "cells": [
+            "14 to 19",
+            "Mifepristone with misoprostol, or osmotic dilators with one of them. Dilators stay in for no more than 2 days"
+          ]
+        },
+        {
+          "id": "r-over",
+          "cells": [
+            "19 and beyond",
+            [
+              {
+                "text": "Osmotic dilators, usually placed the day before, plus medicine",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pre",
+          "text": [
+            {
+              "text": "Confirm weeks, consent and group. "
+            },
+            {
+              "text": "Antibiotic before",
+              "bold": true
+            },
+            {
+              "text": ": doxycycline 200 mg once is widely used; NICE gives 100 mg twice a day for 3 days."
+            }
+          ]
+        },
+        {
+          "id": "i-pain",
+          "text": [
+            {
+              "text": "Ibuprofen, plus a paracervical block: lidocaine 1%, up to 20 mL and never above 4.5 mg/kg, aspirating before each injection. Add sedation if she wants. General anaesthesia is not routine."
+            }
+          ]
+        },
+        {
+          "id": "i-bim",
+          "text": [
+            {
+              "text": "Empty bladder. Feel the uterus: "
+            },
+            {
+              "text": "size and tilt",
+              "bold": true
+            },
+            {
+              "text": ". A bent-back uterus nobody noticed is the classic perforation."
+            }
+          ]
+        },
+        {
+          "id": "i-dil",
+          "text": [
+            {
+              "text": "No-touch technique. Hold the cervix, pull steadily, dilate without force to a cannula about as many mm as the weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-suck",
+          "text": [
+            {
+              "text": "Suction until red froth, a gritty feel and a uterus that grips. A hand syringe gives about 60 cmHg (600 mmHg). Do not \"check\" with a sharp curette."
+            }
+          ]
+        },
+        {
+          "id": "i-tissue",
+          "text": [
+            {
+              "text": "Float the tissue in water.",
+              "bold": true
+            },
+            {
+              "text": " Villi and sac must match the weeks. None seen: ectopic, missed pregnancy, or a very early sac. Grape-like: mole."
+            }
+          ]
+        },
+        {
+          "id": "i-out",
+          "text": [
+            {
+              "text": "IUD now if she chose one. Watch her, then home the same day."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-second",
+      "caption": "After 12 weeks: medical abortion",
+      "rowHeaders": true,
+      "columns": [
+        "Weeks",
+        "After mifepristone 200 mg oral",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-12",
+          "cells": [
+            "12 to 24",
+            [
+              {
+                "text": "1 to 2 days later, misoprostol "
+              },
+              {
+                "text": "400 micrograms every 3 hours",
+                "bold": true
+              },
+              {
+                "text": " vaginal, sublingual or buccal until it is over"
+              }
+            ],
+            "WHO. NICE starts with one dose of 800 vaginal, or 600 sublingual"
+          ]
+        },
+        {
+          "id": "r-25",
+          "cells": [
+            "24 to 25",
+            "400 micrograms every 3 hours",
+            "NICE"
+          ]
+        },
+        {
+          "id": "r-28",
+          "cells": [
+            "Over 25, up to 28",
+            [
+              {
+                "text": "200 micrograms every 4 hours",
+                "bold": true
+              }
+            ],
+            "NICE; FIGO gives the same dose"
+          ]
+        },
+        {
+          "id": "r-later",
+          "cells": [
+            "Over 28",
+            "100 micrograms every 6 hours",
+            "NICE"
+          ]
+        },
+        {
+          "id": "r-scar",
+          "cells": [
+            "Any, with a caesarean scar",
+            "Same drugs to 24 weeks, with a senior, in a hospital with theatre and blood. Two or more scars: plan with a senior. From 28 weeks FIGO advises no misoprostol with a scar",
+            "WHO asks for caution. Rupture: about 0.5% with one scar, 2% with two or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-de",
+      "content": [
+        {
+          "text": "Dilatation and evacuation (D and E)",
+          "bold": true
+        },
+        {
+          "text": " is the surgical method from 14 weeks: a well-prepared cervix, suction for the fluid, then forceps under ultrasound, and a count of the parts to prove that it is complete. In trained hands it is quicker than labour with tablets and leaves less placenta behind. In untrained hands it is the most dangerous choice here. Most Indian units use medicines. Do not learn it alone."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-second",
+      "questionId": "q-ab-second"
+    },
+    {
+      "type": "list",
+      "id": "b-ab-late",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ward",
+          "text": [
+            {
+              "text": "Admit her away from the labour ward if you can. Give strong pain relief early; an epidural is reasonable."
+            }
+          ]
+        },
+        {
+          "id": "i-placenta",
+          "text": [
+            {
+              "text": "After the fetus, give oxytocin and allow time. Remove the placenta at once if she bleeds, or if it stays."
+            }
+          ]
+        },
+        {
+          "id": "i-fetic",
+          "text": [
+            {
+              "text": "From about 22 weeks discuss stopping the fetal heart first, with potassium chloride into the heart or digoxin. A fetal medicine specialist does it. Signs of life after birth distress everyone, and bring a legal duty of care."
+            }
+          ]
+        },
+        {
+          "id": "i-anomaly",
+          "text": [
+            {
+              "text": "For an abnormality: offer to see and hold the baby, examination and genetic tests, and a plan for the next pregnancy."
+            }
+          ]
+        },
+        {
+          "id": "i-milk",
+          "text": [
+            {
+              "text": "Warn about milk. One dose of cabergoline 1 mg on day 1 prevents it if there is no hypertension."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-after",
+      "level": 1,
+      "text": "Complications, anti-D and contraception",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ab-safe",
+      "content": [
+        {
+          "text": "Legal abortion is safer than childbirth, though the risk grows with each week of delay. Death and harm come from "
+        },
+        {
+          "text": "unsafe abortion",
+          "bold": true
+        },
+        {
+          "text": ": the wrong person, place or method. Tell her the truth: a safe abortion does not cause infertility, breast cancer or mental illness."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-comp",
+      "caption": "Complications: recognise and act",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-bleed",
+          "cells": [
+            [
+              {
+                "text": "Heavy bleeding",
+                "bold": true
+              }
+            ],
+            "Soft uterus, retained tissue, torn cervix, clotting failure",
+            [
+              {
+                "text": "Massage, uterotonic, "
+              },
+              {
+                "text": "suction again",
+                "bold": true
+              },
+              {
+                "text": ", look at the cervix, group and crossmatch"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-perf",
+          "cells": [
+            [
+              {
+                "text": "Perforation",
+                "bold": true
+              },
+              {
+                "text": ": about 1 in 1,000 first-trimester procedures"
+              }
+            ],
+            "The instrument runs in too far; fat or bowel; pain or shock",
+            [
+              {
+                "text": "Stop, suction off. Small, midline and stable: antibiotics, watch for 24 hours. Suction was on, fat or bowel seen, or unstable: "
+              },
+              {
+                "text": "operate and inspect all the bowel",
+                "bold": true
+              },
+              {
+                "text": ". Never put the cannula back in"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hema",
+          "cells": [
+            [
+              {
+                "text": "Haematometra",
+                "bold": true
+              },
+              {
+                "text": ": blood trapped inside"
+              }
+            ],
+            "Severe cramps within hours, little bleeding, large tense uterus",
+            "Suction, which brings relief at once; then a uterotonic"
+          ]
+        },
+        {
+          "id": "r-inc",
+          "cells": [
+            [
+              {
+                "text": "Incomplete",
+                "bold": true
+              }
+            ],
+            "Bleeding goes on, os open",
+            "Misoprostol 600 micrograms oral or 400 sublingual once, or suction"
+          ]
+        },
+        {
+          "id": "r-cont",
+          "cells": [
+            [
+              {
+                "text": "Continuing pregnancy",
+                "bold": true
+              }
+            ],
+            "No tissue seen, still sick, uterus growing",
+            "Suction. Think of a double uterus, or an ectopic"
+          ]
+        },
+        {
+          "id": "r-sep",
+          "cells": [
+            [
+              {
+                "text": "Infection",
+                "bold": true
+              }
+            ],
+            "Fever, foul discharge, tender uterus",
+            "IV antibiotics within the hour, then empty the uterus. Clostridia can kill without fever: fast pulse, very high white count"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ab-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1215347daca9f23c76aa3dcd593c2b58d3195fd00f6b4e283874b144321b9197",
+        "width": 1600,
+        "height": 1049
+      },
+      "alt": "Two contrast CT images. On the left, a front view of the pelvis: four red arrowheads ring a rounded grey mass inside the bright wall of the uterus, and loops of small bowel above are swollen with fluid. On the right, a side view: one red arrowhead points to a dark track of fat passing through a gap in the back wall of the uterus into the cavity.",
+      "caption": "Perforation after hand suction for a missed miscarriage at 6 weeks. Small bowel has passed through a gap in the back wall and fills the cavity (A, arrowheads; B, the gap). On ultrasound it was taken for a clot, and suction had been repeated. She was stable, with only mild tenderness, yet the bowel was dead.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Contrast CT of small bowel herniating through a uterine perforation (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13731193/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: J Surg Case Rep 2026;2026(11):rjag1018, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-hema",
+      "questionId": "q-ab-hema"
+    },
+    {
+      "type": "table",
+      "id": "b-ab-antid",
+      "caption": "Anti-D for an RhD-negative woman having an abortion",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Under 12 weeks",
+        "From 12 weeks"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO 2022, and NICE since 2025",
+            "None, whether by tablets or suction",
+            "Give it"
+          ]
+        },
+        {
+          "id": "r-mohfw",
+          "cells": [
+            "MoHFW programme (2023)",
+            "50 micrograms on the day of mifepristone, if available",
+            "Follow the FOGSI row"
+          ]
+        },
+        {
+          "id": "r-fogsi",
+          "cells": [
+            "FOGSI 2022",
+            "150 micrograms IM within 72 hours (300 if 150 is not available)",
+            "300 micrograms from 20 weeks; 150 before that"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-contra2",
+      "caption": "Contraception: when to start",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Suction",
+        "Tablets"
+      ],
+      "rows": [
+        {
+          "id": "r-iud",
+          "cells": [
+            "Copper or hormone IUD",
+            "At once. After 12 weeks also allowed (category 2; more fall out)",
+            "As soon as she has passed the pregnancy, often at the follow-up visit"
+          ]
+        },
+        {
+          "id": "r-imp",
+          "cells": [
+            "Implant",
+            "Same day",
+            "The day she takes mifepristone"
+          ]
+        },
+        {
+          "id": "r-dmpa",
+          "cells": [
+            "DMPA injection",
+            "Same day",
+            "Same day as mifepristone, but slightly more pregnancies continue"
+          ]
+        },
+        {
+          "id": "r-pill",
+          "cells": [
+            "Pill, patch, ring",
+            "Same day",
+            "The day of misoprostol or after"
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Sterilisation",
+            "Possible with a first-trimester suction if she had decided before; more regret",
+            "As a later procedure"
+          ]
+        },
+        {
+          "id": "r-septic",
+          "cells": [
+            "After a septic abortion",
+            [
+              {
+                "text": "No IUD (category 4)",
+                "bold": true
+              },
+              {
+                "text": "; every hormonal method is allowed"
+              }
+            ],
+            "The same"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-soon",
+      "content": [
+        {
+          "text": "Ovulation can return within 2 to 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ", before any period, so contraception starts now and not \"after the next period\". Ask which method failed and how. Never make the abortion depend on accepting an IUD or sterilisation: that is coercion, and it is common. She can have sex when she feels ready, and try for a pregnancy as soon as she wishes."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ab-india",
+      "content": [
+        {
+          "text": "India had about "
+        },
+        {
+          "text": "15.6 million abortions in 2015; nearly three in four were with tablets taken outside a health facility",
+          "bold": true
+        },
+        {
+          "text": ". So the woman in casualty with bleeding after \"shop tablets\" is an everyday patient. Do not scold, and do not threaten her with the police. Ask what she took and when, exclude an ectopic, treat what you find, and offer contraception. The tablets are legal only on the prescription of an RMP under the Act. Treating a complication needs no MTP form and no approval."
+        }
+      ],
+      "sources": [
+        "Singh S et al. The incidence of abortion and unintended pregnancy in India, 2015. Lancet Global Health 2018",
+        "MTP Act 1971 as amended in 2021",
+        "MoHFW: Comprehensive Abortion Care guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-iud",
+      "questionId": "q-ab-iud"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ab-algo",
+      "title": "A woman asks for an abortion",
+      "nodes": [
+        {
+          "id": "n-ill",
+          "text": "Is she bleeding heavily, in shock or septic?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate and treat now. No forms needed to save her life."
+            },
+            {
+              "label": "No",
+              "to": "n-loc"
+            }
+          ]
+        },
+        {
+          "id": "n-loc",
+          "text": "Is the pregnancy in the uterus?",
+          "branches": [
+            {
+              "label": "Not seen, or doubtful",
+              "outcome": "Scan and hCG for an ectopic before any tablets."
+            },
+            {
+              "label": "Yes",
+              "to": "n-weeks"
+            }
+          ]
+        },
+        {
+          "id": "n-weeks",
+          "text": "How many weeks?",
+          "branches": [
+            {
+              "label": "Up to 9",
+              "to": "n-tab"
+            },
+            {
+              "label": "9 to under 14",
+              "outcome": "Suction, or tablets in a facility. One opinion."
+            },
+            {
+              "label": "14 to 20",
+              "outcome": "Medicines, or D and E by a trained operator. One opinion."
+            },
+            {
+              "label": "Over 20, up to 24",
+              "outcome": "Rule 3B group? Two opinions on Form E, then medicines or D and E."
+            },
+            {
+              "label": "Over 24",
+              "outcome": "Fetal abnormality: State Medical Board. Otherwise refer the same day for legal help to reach a court."
+            }
+          ]
+        },
+        {
+          "id": "n-tab",
+          "text": "Any bar to mifepristone, or a wish for surgery?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Mifepristone 200 mg, then misoprostol 800 micrograms after 24 to 48 hours."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Suction with cervical softening and one course of antibiotic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ab-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": [
+            {
+              "text": "One doctor to 20 weeks; two to 24 with a Rule 3B ground; State Medical Board beyond 24 for fetal abnormality; no limit to save her life."
+            }
+          ]
+        },
+        {
+          "id": "p-2",
+          "text": [
+            {
+              "text": "Her own consent only. A guardian signs if she is under 18 or mentally ill."
+            }
+          ]
+        },
+        {
+          "id": "p-3",
+          "text": [
+            {
+              "text": "Board: opinion in 3 days, procedure within 5 days of the request."
+            }
+          ]
+        },
+        {
+          "id": "p-4",
+          "text": [
+            {
+              "text": "Under 18: POCSO report, without her name if she and her guardian ask."
+            }
+          ]
+        },
+        {
+          "id": "p-5",
+          "text": [
+            {
+              "text": "Early: mifepristone 200 mg, then misoprostol 800 micrograms. From 12 weeks: 400 every 3 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-6",
+          "text": [
+            {
+              "text": "Suction, never sharp curettage. D and E only by a trained operator."
+            }
+          ]
+        },
+        {
+          "id": "p-7",
+          "text": [
+            {
+              "text": "No anti-D before 12 weeks (WHO, NICE); FOGSI still gives 150 micrograms, the Indian programme 50."
+            }
+          ]
+        },
+        {
+          "id": "p-8",
+          "text": [
+            {
+              "text": "A thick lining is not a complication. Pain after suction may be a perforation."
+            }
+          ]
+        },
+        {
+          "id": "p-9",
+          "text": [
+            {
+              "text": "Contraception the same day; no IUD after sepsis."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ab-unmarried",
+      "stem": [
+        {
+          "text": "A 25-year-old unmarried woman is 21 weeks pregnant. Her partner has left her. She wants a termination. Two qualified gynaecologists agree that continuing would gravely injure her mental health. What does the law say?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Not allowed: contraceptive failure ends at 20 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Allowed only by the State Medical Board"
+        },
+        {
+          "key": "C",
+          "text": "Allowed: her changed circumstances bring her under Rule 3B(c)"
+        },
+        {
+          "key": "D",
+          "text": "Allowed only with a court order"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That ground does stop at 20 weeks.",
+          "B": "Something past 20 weeks sounds like a Board matter.",
+          "D": "Newspapers report women going to court."
+        },
+        "whyRight": [
+          {
+            "text": "From 20 to 24 weeks she needs "
+          },
+          {
+            "text": "two opinions and a Rule 3B group",
+            "bold": true
+          },
+          {
+            "text": ". In 2022 the Supreme Court held that rule 3B(c) covers any change in material circumstances, and that unmarried women have the same right as married women."
+          }
+        ],
+        "memoryCues": [
+          "20 to 24: two doctors, seven groups.",
+          "Widowhood and divorce are examples, not the whole list."
+        ],
+        "allOptions": {
+          "A": "The 20-week limit applies to that ground, but Rule 3B gives her another.",
+          "B": "The Board acts after 24 weeks, for fetal abnormality.",
+          "C": "Correct: two opinions on Form E and her own consent.",
+          "D": "Courts are needed after 24 weeks without a fetal abnormality."
+        },
+        "references": [
+          {
+            "source": "MTP Rules 2003 as amended in 2021"
+          },
+          {
+            "source": "Supreme Court of India: X v Principal Secretary (29 September 2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MTP Act",
+        "law"
+      ],
+      "teaches": [
+        "b-ab-limits",
+        "b-ab-3b"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Three gates",
+          "body": [
+            {
+              "text": "Weeks, ground, opinion. Check them in that order."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "The first gate",
+          "body": [
+            {
+              "text": "Up to 20 weeks any listed ground works, with one doctor."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "20 weeks and 24 weeks",
+          "body": [
+            {
+              "text": "From 20 to 24 the woman must be in a Rule 3B group. After 24 the fetus must have a substantial abnormality."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "This patient",
+          "body": [
+            {
+              "text": "21 weeks, abandoned by her partner: Rule 3B(c), two doctors, her signature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-ab-minor",
+      "stem": [
+        {
+          "text": "A 16-year-old is 9 weeks pregnant by her 17-year-old boyfriend. She and her mother ask for a termination and beg you not to name her to anyone. What is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat her, and send a POCSO report that leaves out her name and details"
+        },
+        {
+          "key": "B",
+          "text": "Treat her and make no report, as she consented"
+        },
+        {
+          "key": "C",
+          "text": "Report with her full details, and treat after the police case is registered"
+        },
+        {
+          "key": "D",
+          "text": "Refuse: a minor needs a court order"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She says that nobody forced her, and secrecy feels kind.",
+          "C": "It looks like the safest course for you.",
+          "D": "Minors and courts often go together in the news."
+        },
+        "whyRight": [
+          {
+            "text": "A girl under 18 needs her "
+          },
+          {
+            "text": "guardian's consent",
+            "bold": true
+          },
+          {
+            "text": " for MTP and a "
+          },
+          {
+            "text": "report under section 19 of POCSO",
+            "bold": true
+          },
+          {
+            "text": ". The Supreme Court (2022) lets the doctor leave out her identity when she and her guardian ask."
+          }
+        ],
+        "memoryCues": [
+          "Guardian signs, doctor reports, name stays out on request."
+        ],
+        "allOptions": {
+          "A": "Correct: both laws are met.",
+          "B": "Consent under 18 has no legal force. Not reporting is an offence.",
+          "C": "Treatment needs no police case, and she has asked for her name to be left out.",
+          "D": "A guardian's written consent is enough."
+        },
+        "references": [
+          {
+            "source": "Supreme Court of India: X v Principal Secretary (29 September 2022)"
+          },
+          {
+            "source": "POCSO Act 2012, section 19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "POCSO",
+        "consent"
+      ],
+      "teaches": [
+        "b-ab-pocso",
+        "b-ab-consent"
+      ]
+    },
+    {
+      "id": "q-ab-steroid",
+      "stem": [
+        {
+          "text": "A 28-year-old with lupus has taken prednisolone 10 mg a day for two years. She is 8 weeks pregnant with a sac in the uterus and wants an abortion. Which is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Mifepristone 200 mg, then misoprostol 800 micrograms"
+        },
+        {
+          "key": "B",
+          "text": "Methotrexate 50 mg/m2 IM"
+        },
+        {
+          "key": "C",
+          "text": "Tell her that abortion is unsafe in lupus"
+        },
+        {
+          "key": "D",
+          "text": "Vacuum aspiration, with steroid cover"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the standard regimen at 8 weeks.",
+          "B": "It is used for ectopic pregnancy.",
+          "C": "Lupus makes any procedure sound risky."
+        },
+        "whyRight": [
+          {
+            "text": "Long-term steroids are a bar to mifepristone",
+            "bold": true
+          },
+          {
+            "text": ", which blocks cortisol receptors as well as progesterone receptors. Suction is quick and effective at 8 weeks."
+          }
+        ],
+        "memoryCues": [
+          "Mifepristone blocks two hormones: progesterone and cortisol."
+        ],
+        "allOptions": {
+          "A": "Mifepristone blocks the glucocorticoid receptor, and she depends on her steroid.",
+          "B": "It is not a recommended abortion method and is slow.",
+          "C": "Suction is safe; an unwanted pregnancy with active lupus is not.",
+          "D": "Correct: it avoids mifepristone altogether."
+        },
+        "references": [
+          {
+            "source": "Mifepristone prescribing information"
+          },
+          {
+            "source": "WHO: Abortion care guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mifepristone",
+        "contraindications"
+      ],
+      "teaches": [
+        "b-ab-contra"
+      ]
+    },
+    {
+      "id": "q-ab-lining",
+      "stem": [
+        {
+          "text": "Two weeks after mifepristone and misoprostol at 7 weeks, a woman feels well and has light spotting. Ultrasound shows no sac and a mixed lining of 13 mm. What do you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Suction today for retained products"
+        },
+        {
+          "key": "B",
+          "text": "Reassure her; a low-sensitivity urine test, and return if bleeding or fever starts"
+        },
+        {
+          "key": "C",
+          "text": "Repeat misoprostol 800 micrograms"
+        },
+        {
+          "key": "D",
+          "text": "Antibiotics for 7 days, then rescan"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The report says retained products.",
+          "C": "A second dose seems a gentle middle way.",
+          "D": "Tissue in the uterus might become infected."
+        },
+        "whyRight": [
+          {
+            "text": "After medical abortion the scan answers one question: "
+          },
+          {
+            "text": "is there still a sac?",
+            "bold": true
+          },
+          {
+            "text": " The thickness of the lining does not predict who needs suction. Symptoms do."
+          }
+        ],
+        "memoryCues": [
+          "Treat the woman, not the lining."
+        ],
+        "allOptions": {
+          "A": "The scan is a normal finding after a complete abortion.",
+          "B": "Correct: she is well and there is no sac.",
+          "C": "It treats a sac or heavy bleeding. She has neither.",
+          "D": "She has no sign of infection."
+        },
+        "references": [
+          {
+            "source": "WHO: Abortion care guideline (2022)"
+          },
+          {
+            "source": "NICE NG140: Abortion care (updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "follow-up",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-ab-done",
+        "b-ab-trap-thick"
+      ]
+    },
+    {
+      "id": "q-ab-second",
+      "stem": [
+        {
+          "text": "A woman at 17 weeks with one earlier caesarean has a fetus with anencephaly and chooses medical abortion. The placenta lies well away from the scar. Which plan fits?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Refuse medicines: a scar bars misoprostol"
+        },
+        {
+          "key": "B",
+          "text": "Mifepristone 200 mg; 1 to 2 days later misoprostol 400 micrograms every 3 hours, in hospital"
+        },
+        {
+          "key": "C",
+          "text": "Misoprostol 25 micrograms every 6 hours, as at term"
+        },
+        {
+          "key": "D",
+          "text": "Hysterotomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rupture is the fear with any scar.",
+          "C": "Term doses are the ones you use most.",
+          "D": "It avoids labour on the scar."
+        },
+        "whyRight": [
+          {
+            "text": "From 12 to 24 weeks WHO gives "
+          },
+          {
+            "text": "mifepristone, then misoprostol 400 micrograms every 3 hours",
+            "bold": true
+          },
+          {
+            "text": ". One scar calls for hospital care, a scan of the placenta and a senior, not a different method."
+          }
+        ],
+        "memoryCues": [
+          "More weeks, more sensitive: 400 to 24 weeks, 200 to 28, 100 beyond."
+        ],
+        "allOptions": {
+          "A": "With one scar, rupture in the second trimester is about 0.5%.",
+          "B": "Correct: the WHO regimen, with caution over the number of doses.",
+          "C": "The uterus at 17 weeks is far less sensitive; this would fail.",
+          "D": "It adds a second and worse scar. It is a last resort."
+        },
+        "references": [
+          {
+            "source": "WHO: Abortion care guideline (2022)"
+          },
+          {
+            "source": "NICE NG140: Abortion care (updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "second trimester",
+        "scarred uterus"
+      ],
+      "teaches": [
+        "b-ab-second"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why do doses fall with weeks?",
+          "body": [
+            {
+              "text": "The uterus gains prostaglandin receptors as pregnancy grows, so the same dose acts harder."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "The ladder",
+          "body": [
+            {
+              "text": "800 once in early pregnancy; 400 every 3 hours from 12 weeks; 200 every 4 hours after 25; 100 every 6 hours after 28; 25 at term."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Scar or no scar",
+          "body": [
+            {
+              "text": "Up to 24 weeks the drugs are the same with one scar. What changes is the place, the watching and the readiness to operate."
+            }
+          ]
+        },
+        {
+          "kind": "pearl",
+          "title": "Look first",
+          "body": [
+            {
+              "text": "An anterior placenta low over a scar may be accreta. Scan before the first tablet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-ab-hema",
+      "stem": [
+        {
+          "text": "Two hours after suction at 9 weeks a woman has severe cramps and is sweating. Bleeding is slight. BP is 104/70. The uterus is tense, tender and the size of 14 weeks. The tissue removed was complete. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Laparotomy for perforation"
+        },
+        {
+          "key": "B",
+          "text": "Oxytocin infusion alone"
+        },
+        {
+          "key": "C",
+          "text": "Antibiotics for endometritis"
+        },
+        {
+          "key": "D",
+          "text": "Repeat suction now"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Severe pain after suction suggests a perforation.",
+          "B": "The uterus is large, as in atony.",
+          "C": "The uterus is tender."
+        },
+        "whyRight": [
+          {
+            "text": "Pain within hours, "
+          },
+          {
+            "text": "little bleeding and a big tense uterus",
+            "bold": true
+          },
+          {
+            "text": " mean haematometra: blood trapped behind a closed cervix. Suction it, then give a uterotonic."
+          }
+        ],
+        "memoryCues": [
+          "Big uterus, little blood: it is all inside."
+        ],
+        "allOptions": {
+          "A": "Perforation does not make the uterus large and tense.",
+          "B": "It cannot push out clots behind a closed cervix.",
+          "C": "Infection takes days, not two hours.",
+          "D": "Correct: it empties the clot and relieves the pain at once."
+        },
+        "references": [
+          {
+            "source": "WHO: Abortion care guideline (2022)"
+          },
+          {
+            "source": "Williams Gynecology 4e, First-Trimester Abortion"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "complications"
+      ],
+      "teaches": [
+        "b-ab-comp"
+      ]
+    },
+    {
+      "id": "q-ab-iud",
+      "stem": [
+        {
+          "text": "A 30-year-old has suction for a septic incomplete abortion at 10 weeks. She is improving on antibiotics and wants no pregnancy for years. She asks for a copper T now. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Give an implant or an injection now; IUD only after the infection has cleared"
+        },
+        {
+          "key": "B",
+          "text": "Insert the copper T at the end of the suction"
+        },
+        {
+          "key": "C",
+          "text": "No contraception until her next period"
+        },
+        {
+          "key": "D",
+          "text": "Hormonal IUD instead, as progestogen thickens mucus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Same-day IUD is right after most suctions.",
+          "C": "It sounds like time to recover.",
+          "D": "The hormone sounds protective."
+        },
+        "whyRight": [
+          {
+            "text": "An IUD goes in straight after a clean suction, but "
+          },
+          {
+            "text": "never into an infected uterus (WHO category 4)",
+            "bold": true
+          },
+          {
+            "text": ". Implant, injection and pills can all start the same day."
+          }
+        ],
+        "memoryCues": [
+          "Septic: arm, not uterus."
+        ],
+        "allOptions": {
+          "A": "Correct: hormonal methods are category 1 after a septic abortion.",
+          "B": "It is category 4 after a septic abortion.",
+          "C": "She can ovulate within 2 to 3 weeks.",
+          "D": "Every IUD is category 4 here."
+        },
+        "references": [
+          {
+            "source": "WHO medical eligibility criteria for contraceptive use, 6th edition (2025)"
+          },
+          {
+            "source": "WHO: Abortion care guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "contraception"
+      ],
+      "teaches": [
+        "b-ab-contra2"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ab-20",
+      "front": "MTP opinions: up to 20 weeks, 20 to 24, beyond 24?",
+      "back": "One doctor; two doctors with a Rule 3B ground; State Medical Board for substantial fetal abnormality.",
+      "sourceBlockId": "b-ab-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-3b",
+      "front": "Rule 3B: the seven groups for 20 to 24 weeks?",
+      "back": "Rape or incest, minors, change of marital status, major disability, mental illness, fetal malformation, declared emergency.",
+      "sourceBlockId": "b-ab-3b",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-board",
+      "front": "MTP Medical Board: its two deadlines?",
+      "back": "Opinion within 3 days and procedure within 5 days, both from the request.",
+      "sourceBlockId": "b-ab-board",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-9",
+      "front": "Who may give abortion tablets up to 9 weeks, by the 2021 Rules?",
+      "back": "An RMP with 3 months in obstetrics and gynaecology, or 10 supervised medical abortions; and every RMP qualified for more.",
+      "sourceBlockId": "b-ab-who",
+      "kind": "manual",
+      "sourcePart": "r-mma"
+    },
+    {
+      "id": "c-ab-pocso",
+      "front": "Pregnant minor asks for MTP: what about POCSO?",
+      "back": "Report under section 19. Leave out her identity if she and her guardian ask (Supreme Court 2022).",
+      "sourceBlockId": "b-ab-pocso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-reg",
+      "front": "Medical abortion under 12 weeks: regimen?",
+      "back": "Mifepristone 200 mg oral, then misoprostol 800 micrograms vaginal, sublingual or buccal after 24 to 48 hours.",
+      "sourceBlockId": "b-ab-early",
+      "kind": "manual",
+      "sourcePart": "r-9"
+    },
+    {
+      "id": "c-ab-bar",
+      "front": "Bars to mifepristone?",
+      "back": "Ectopic, IUD in place, long-term steroids or adrenal failure, bleeding disorder or anticoagulants, porphyria, allergy.",
+      "sourceBlockId": "b-ab-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-call",
+      "front": "After abortion tablets, when must she come at once for bleeding?",
+      "back": "Two large pads an hour for two hours in a row, or fainting. Also if there is little or no bleeding.",
+      "sourceBlockId": "b-ab-warn",
+      "kind": "manual",
+      "sourcePart": "r-bleed"
+    },
+    {
+      "id": "c-ab-sac",
+      "front": "Scan after medical abortion: what matters?",
+      "back": "Whether a sac is still there. A thick mixed lining in a well woman is normal.",
+      "sourceBlockId": "b-ab-done",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-prime",
+      "front": "Softening the cervix before suction under 14 weeks?",
+      "back": "Misoprostol 400 micrograms sublingual 1 hour before, or vaginal 3 hours before.",
+      "sourceBlockId": "b-ab-prime",
+      "kind": "manual",
+      "sourcePart": "r-14"
+    },
+    {
+      "id": "c-ab-abx",
+      "front": "Antibiotics: tablets or suction?",
+      "back": "Suction: always one course before. Tablets: none routinely.",
+      "sourceBlockId": "b-ab-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-2nd",
+      "front": "Medical abortion at 12 to 24 weeks?",
+      "back": "Mifepristone 200 mg, then misoprostol 400 micrograms every 3 hours.",
+      "sourceBlockId": "b-ab-second",
+      "kind": "manual",
+      "sourcePart": "r-12"
+    },
+    {
+      "id": "c-ab-de",
+      "front": "Surgical method under 14 weeks, and from 14?",
+      "back": "Vacuum aspiration; then dilatation and evacuation. Never sharp curettage.",
+      "sourceBlockId": "b-ab-choice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-hema",
+      "front": "Cramps, tense large uterus and little bleeding hours after suction?",
+      "back": "Haematometra. Repeat suction, then a uterotonic.",
+      "sourceBlockId": "b-ab-comp",
+      "kind": "manual",
+      "sourcePart": "r-hema"
+    },
+    {
+      "id": "c-ab-perf",
+      "front": "Cannula goes in too far with suction on: what next?",
+      "back": "Stop. Operate and inspect all the bowel, even if she is stable.",
+      "sourceBlockId": "b-ab-comp",
+      "kind": "manual",
+      "sourcePart": "r-perf"
+    },
+    {
+      "id": "c-ab-antid",
+      "front": "Anti-D for abortion under 12 weeks?",
+      "back": "WHO and NICE: none. FOGSI: 150 micrograms IM within 72 hours.",
+      "sourceBlockId": "b-ab-antid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-septic",
+      "front": "Contraception after a septic abortion: which is barred?",
+      "back": "Any IUD (category 4). Hormonal methods are category 1.",
+      "sourceBlockId": "b-ab-contra2",
+      "kind": "manual",
+      "sourcePart": "r-septic"
+    }
+  ]
+}

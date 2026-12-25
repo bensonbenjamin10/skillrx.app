@@ -37,12 +37,16 @@ Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder li
 These lines replace the UNCHECKED lines above where they differ. A PMCID is the paper whose text was read; most are reviews or later papers that restate the guideline, not the guideline itself.
 
 - Confirmed: monarchE criteria, cohort 1 (PMC13863785, PMC12465954); KEYNOTE-522 86.6% and 81.7% at 5 years (PMC13597290) and entry T1c N1-2 or T2-4 (PMC11475936).
-- Confirmed: pregnancy, chemotherapy after the first trimester, generally none after 35 weeks, about 3 weeks between the last cycle and delivery (PMC13805380). "About 14 weeks" as the start is standard teaching.
+- Confirmed: pregnancy, chemotherapy after the first trimester, generally none after 35 weeks, about 3 weeks between the last cycle and delivery (PMC13805380). "About 14 weeks" as the start is standard teaching. Replaced below.
 - Corrected: trastuzumab is held for a fall of 16 points, or 10 points to below the lower limit of normal, not strictly 50% (Canadian working group rule in PMC10485282; trial definitions in PMC13814143). The drug label itself was not opened.
 - Confirmed: doxorubicin cap, most units 550, others 450 to 550 mg/m2 (PMC13176006); PRIME II 9.5% and 0.9% at 10 years (PMC12605746); 40 Gy in 15 and 26 Gy in 5 (PMC13875195); POSITIVE (PMC13510966).
 - Corrected: 6 months of trastuzumab. A 2025 meta-analysis of PERSEPHONE, PHARE and HORG confirmed non-inferiority to 12 months (PMC12184350); 12 months stays as the standard.
 - Confirmed: PM-JAY pays for trastuzumab (PMC12926028); package details UNCHECKED. HER2-ultralow (PMC13783907).
 - UNCHECKED: giredestrant and early trastuzumab deruxtecan in current NCCN or ESMO text; the postmastectomy list against the full 2025 guideline (release only).
+
+Second correction, 25 Dec 2026 (reviewer of the obstetric cancer note).
+- Corrected: mammography no longer "with shielding"; SMFM Consult 76 (PMC13344446) and FIGO 2025 (PMC12447680) advise against a shield.
+- Corrected: chemotherapy in pregnancy from 12 to 14 weeks and stopped by about 34, not 35; weekly paclitaxel may run to 35 or 36 weeks (SMFM 2026). FIGO 2025 says 34 to 35. Text, question `q-bc-preg` and summary changed.
 
 ## Pictures to import
 

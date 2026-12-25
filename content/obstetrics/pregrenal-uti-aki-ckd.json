@@ -1,0 +1,1756 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pregrenal-uti-aki-ckd",
+    "title": "Kidney and urinary disease in pregnancy: infection, stones, kidney injury, CKD and transplant",
+    "book": "williams-obstetrics-26e",
+    "chapter": 56,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "UTI in pregnancy",
+      "Asymptomatic bacteriuria",
+      "Pyelonephritis in pregnancy",
+      "AKI in pregnancy",
+      "PRAKI",
+      "CKD in pregnancy",
+      "Kidney stones in pregnancy",
+      "Pregnancy after renal transplant",
+      "Nephrotic syndrome in pregnancy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Clinical Consensus No. 4: Urinary Tract Infections in Pregnant Individuals (2023)",
+      "IDSA: asymptomatic bacteriuria (2019)",
+      "NICE NG109 and NG111: UTI and pyelonephritis",
+      "UK Kidney Association: Pregnancy and Renal Disease (2019)",
+      "KDIGO: AKI (2012), glomerular diseases (2021)",
+      "EAU guidelines on urolithiasis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ur-term",
+    "q-ur-aki"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ur-uti",
+      "level": 1,
+      "text": "Infection: bacteriuria to pyelonephritis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ur-why",
+      "content": [
+        {
+          "text": "Progesterone slackens the ureters and the growing uterus presses on them at the pelvic brim, the right more than the left. Urine stands still, so bacteria climb. Bacteria without symptoms are found in 2 to 10% of pregnancies. "
+        },
+        {
+          "text": "Untreated, about 20 to 35% of these women get pyelonephritis",
+          "bold": true
+        },
+        {
+          "text": "; treated, 1 to 4% do. (Two recent trials found only 2 to 3% without treatment, so the benefit today may be smaller; screening is still advised.) That is why pregnancy is one of the only times we look for bacteriuria and treat it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-types",
+      "caption": "Three infections, told apart",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "What defines it",
+        "What to do first"
+      ],
+      "rows": [
+        {
+          "id": "r-asb",
+          "cells": [
+            "Asymptomatic bacteriuria",
+            [
+              {
+                "text": "No symptoms, one organism at "
+              },
+              {
+                "text": "100,000 CFU/mL or more",
+                "bold": true
+              },
+              {
+                "text": " in a clean midstream sample"
+              }
+            ],
+            "Culture once, ideally at the first visit or 12 to 16 weeks. Treat by the sensitivity report"
+          ]
+        },
+        {
+          "id": "r-cys",
+          "cells": [
+            "Cystitis",
+            "Burning, frequency, urgency, suprapubic pain; no fever, no loin pain",
+            "Culture, then start treatment the same day"
+          ]
+        },
+        {
+          "id": "r-pye",
+          "cells": [
+            "Pyelonephritis",
+            "Fever, loin pain, rigors, vomiting, tender renal angle",
+            [
+              {
+                "text": "Admit.",
+                "bold": true
+              },
+              {
+                "text": " Culture, blood tests, IV antibiotic, fluids"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-drugs",
+      "caption": "Oral antibiotics for bacteriuria and cystitis",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "When to avoid it"
+      ],
+      "rows": [
+        {
+          "id": "r-nit",
+          "cells": [
+            "Nitrofurantoin",
+            "100 mg modified release twice daily, or 50 mg four times daily, for 5 to 7 days",
+            [
+              {
+                "text": "From 36 weeks and in labour",
+                "bold": true
+              },
+              {
+                "text": " (haemolysis in the baby); G6PD deficiency; eGFR before pregnancy below 45; pyelonephritis. In the first trimester use it if nothing else suits"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cef",
+          "cells": [
+            "Cefalexin",
+            "500 mg twice daily (US: 250 to 500 mg four times daily) for 5 to 7 days",
+            "Severe penicillin allergy. Resistance is common in Indian E. coli, so go by culture"
+          ]
+        },
+        {
+          "id": "r-amx",
+          "cells": [
+            "Amoxicillin",
+            "500 mg three times daily for 7 days",
+            "Never blind: only if the report says sensitive"
+          ]
+        },
+        {
+          "id": "r-fos",
+          "cells": [
+            "Fosfomycin trometamol",
+            "3 g once, by mouth",
+            "Pyelonephritis. Works against many ESBL strains"
+          ]
+        },
+        {
+          "id": "r-tmp",
+          "cells": [
+            "Trimethoprim with sulfamethoxazole",
+            "160/800 mg twice daily for 5 to 7 days",
+            [
+              {
+                "text": "First trimester",
+                "bold": true
+              },
+              {
+                "text": " (blocks folate) and "
+              },
+              {
+                "text": "the last weeks",
+                "bold": true
+              },
+              {
+                "text": " (jaundice and kernicterus); G6PD deficiency"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-dur",
+      "content": [
+        {
+          "text": "A short course of 5 to 7 days is enough (ACOG 2023). IDSA accepts 4 to 7 days and NICE asks for 7. Three-day courses are not proven in pregnancy; single-dose fosfomycin is. Many units repeat the culture 1 to 2 weeks after the course. ACOG finds too little evidence to insist on it, but do repeat it if symptoms return. "
+        },
+        {
+          "text": "Do not use",
+          "bold": true
+        },
+        {
+          "text": " fluoroquinolones, tetracyclines or, near term, sulfonamides. Avoid co-amoxiclav when membranes have ruptured before term: in the ORACLE trial it went with necrotising enterocolitis in the newborn."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ur-gbs",
+      "content": [
+        {
+          "text": "Group B streptococcus in the urine at any count, at any time in the pregnancy, earns penicillin in labour.",
+          "bold": true
+        },
+        {
+          "text": " It marks heavy colonisation. Treat it now only if she has symptoms or the count reaches 100,000 CFU/mL."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-term",
+      "questionId": "q-ur-term"
+    },
+    {
+      "type": "text",
+      "id": "b-ur-pyelo",
+      "content": [
+        {
+          "text": "Pyelonephritis is mostly right-sided and mostly in the second half of pregnancy. It is a leading cause of septic shock in pregnancy. Endotoxin can also cause anaemia, a passing rise in creatinine, contractions and "
+        },
+        {
+          "text": "lung injury: breathlessness or falling saturation a day or two after treatment starts is ARDS until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": ". Beta-agonist tocolytics and too much fluid make it worse."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-iv",
+      "caption": "Pyelonephritis: first IV choices",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Regimen",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "Usual first choice",
+            [
+              {
+                "text": "Ceftriaxone 1 to 2 g IV once daily",
+                "bold": true
+              }
+            ],
+            "Simple and safe. Near birth some units prefer cefotaxime, because ceftriaxone displaces bilirubin in the newborn"
+          ]
+        },
+        {
+          "id": "r-amp",
+          "cells": [
+            "Alternative",
+            "Ampicillin 2 g IV 6-hourly with gentamicin 5 mg/kg IV once daily",
+            "Check creatinine before gentamicin and avoid it in kidney injury"
+          ]
+        },
+        {
+          "id": "r-esbl",
+          "cells": [
+            "Sepsis, past ESBL, recent hospital stay",
+            "Meropenem 1 g IV 8-hourly",
+            "Narrow it when the culture returns"
+          ]
+        },
+        {
+          "id": "r-pen",
+          "cells": [
+            "Severe penicillin allergy",
+            "Aztreonam 1 g IV 8-hourly, on advice",
+            "No use against ESBL producers"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ur-trap",
+      "title": "Where people go wrong: changing antibiotics and waiting",
+      "content": [
+        {
+          "text": "Fever should fall within 48 to 72 hours. If it does not, "
+        },
+        {
+          "text": "read the sensitivity report and scan the kidneys before you swap drugs again",
+          "bold": true
+        },
+        {
+          "text": ". An infected, blocked kidney will not clear with any antibiotic. It needs a stent or nephrostomy the same day. Resistance and a perinephric abscess are the other two reasons."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ur-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-now",
+          "text": [
+            {
+              "text": "First hour:",
+              "bold": true
+            },
+            {
+              "text": " urine and blood cultures, blood count, creatinine, electrolytes, lactate if she looks ill. Antibiotic within an hour if septic."
+            }
+          ]
+        },
+        {
+          "id": "i-fluid",
+          "text": [
+            {
+              "text": "Fluids:",
+              "bold": true
+            },
+            {
+              "text": " crystalloid to a urine output above 0.5 mL/kg an hour, then stop chasing. Watch respiratory rate and saturation."
+            }
+          ]
+        },
+        {
+          "id": "i-fever",
+          "text": [
+            {
+              "text": "Fever:",
+              "bold": true
+            },
+            {
+              "text": " paracetamol 1 g 6-hourly, at most 4 g a day (less if she weighs under 50 kg). High fever drives fetal tachycardia and contractions."
+            }
+          ]
+        },
+        {
+          "id": "i-fetus",
+          "text": [
+            {
+              "text": "Fetus:",
+              "bold": true
+            },
+            {
+              "text": " heart rate, and CTG from viability. Contractions often settle as the fever falls."
+            }
+          ]
+        },
+        {
+          "id": "i-switch",
+          "text": [
+            {
+              "text": "Switch:",
+              "bold": true
+            },
+            {
+              "text": " to oral drugs by sensitivity once she has had no fever for 24 to 48 hours. ACOG completes 14 days in all; NICE allows 7 to 10. Never nitrofurantoin or fosfomycin here: they do not reach the kidney tissue."
+            }
+          ]
+        },
+        {
+          "id": "i-after",
+          "text": [
+            {
+              "text": "After:",
+              "bold": true
+            },
+            {
+              "text": " repeat culture, then suppression to 4 to 6 weeks after birth: nitrofurantoin 100 mg or cefalexin 250 to 500 mg at night (cefalexin near term). Consider a monthly culture: up to 1 in 4 have another attack."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-fever",
+      "questionId": "q-ur-fever"
+    },
+    {
+      "type": "heading",
+      "id": "h-ur-stone",
+      "level": 1,
+      "text": "Stones and the dilated kidney",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ur-hydro",
+      "content": [
+        {
+          "text": "A wide right renal pelvis and ureter are normal after mid-pregnancy. The normal ureter narrows at the pelvic brim and drains. "
+        },
+        {
+          "text": "Suspect a stone when the ureter is wide below the brim, there is a stone or blood in the urine, or pain and fever come with the dilatation.",
+          "bold": true
+        },
+        {
+          "text": " Left-sided loin pain with a wide left kidney deserves more suspicion than the right."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ur-scan",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6f7d1abce9594bc44ae974bf9166b4f0800930c00fa95d43de0ad130ce6b9f9a",
+        "width": 1489,
+        "height": 1808
+      },
+      "alt": "Two pairs of ultrasound images of the right kidney and ureter in pregnant women. In A the renal pelvis is a dark, branching, fluid-filled space, and beside it a bright stone marked ST sits at the end of a dark, wide segment marked RU. In B a wide ureter runs down from the kidney as a dark tube, with a round, dark, fluid-filled renal pelvis on the right-hand image.",
+      "caption": "Ultrasound finds most of what matters without radiation. A: a stone (ST) blocks the outlet of the right kidney and the pelvis above it is wide. B: a wide upper ureter from a small stone in it. Dilatation alone is common in pregnancy; dilatation with a stone, pain or fever is not.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Right renal and ureteric stones in pregnancy, B-mode ultrasound (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063533/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: BMC Pregnancy Childbirth 2026;26:386, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ur-stonealg",
+      "title": "Loin pain in pregnancy: is it a stone?",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Culture, creatinine, ultrasound of both kidneys. Fever, a single kidney, or rising creatinine?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Infected or critical obstruction: IV antibiotics and drain the kidney today, by ureteric stent or percutaneous nephrostomy. Leave the stone for later."
+            },
+            {
+              "label": "No",
+              "to": "n-us"
+            }
+          ]
+        },
+        {
+          "id": "n-us",
+          "text": "Stone seen on ultrasound?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-pain"
+            },
+            {
+              "label": "No, but the story fits",
+              "to": "n-mri"
+            }
+          ]
+        },
+        {
+          "id": "n-mri",
+          "text": "MR urography without contrast. If it is not available or not clear, low-dose CT (second or third trimester). Stone?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-pain"
+            },
+            {
+              "label": "No",
+              "outcome": "Think again: appendicitis, torsion, abruption, pyelonephritis, degenerating fibroid."
+            }
+          ]
+        },
+        {
+          "id": "n-pain",
+          "text": "Pain controlled with paracetamol and, briefly, an opioid?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Wait: fluids, sieve the urine, weekly review. Most stones pass."
+            },
+            {
+              "label": "No, or it does not pass",
+              "outcome": "Ureteroscopy by an experienced urologist, or a stent. Stents and nephrostomies encrust fast in pregnancy: change every 4 to 6 weeks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-stonerx",
+      "content": [
+        {
+          "text": "No NSAIDs from 20 weeks",
+          "bold": true
+        },
+        {
+          "text": ": they can cut fetal urine and liquor, and later close the ductus. Even earlier, use them only for good reason. "
+        },
+        {
+          "text": "Shock-wave lithotripsy is contraindicated in pregnancy.",
+          "bold": true
+        },
+        {
+          "text": " Percutaneous stone surgery waits until after birth. A low-dose CT gives the fetus a few milligray, far below the 50 mGy at which harm has been a concern, so do not refuse one that will change her care."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-stone",
+      "questionId": "q-ur-stone"
+    },
+    {
+      "type": "heading",
+      "id": "h-ur-aki",
+      "level": 1,
+      "text": "Acute kidney injury",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ur-creat",
+      "content": [
+        {
+          "text": "Filtration rises by about half, so creatinine normally falls to "
+        },
+        {
+          "text": "0.4 to 0.8 mg/dL",
+          "bold": true
+        },
+        {
+          "text": ". A value above about 0.9 mg/dL (77 to 80 micromol/L) is abnormal in pregnancy, although the printed range says it is fine. eGFR formulas are not valid. Follow the creatinine itself: a rise of 0.3 mg/dL in 48 hours, or to 1.5 times baseline in 7 days, is acute kidney injury (KDIGO), as is urine below 0.5 mL/kg an hour for 6 hours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-causes",
+      "caption": "Kidney injury by timing",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Think of",
+        "The clue"
+      ],
+      "rows": [
+        {
+          "id": "r-early",
+          "cells": [
+            "Before 20 weeks",
+            [
+              {
+                "text": "Hyperemesis; "
+              },
+              {
+                "text": "septic abortion",
+                "bold": true
+              },
+              {
+                "text": "; ectopic or miscarriage bleed"
+              }
+            ],
+            "Weeks of vomiting; fever and a foul discharge after an unsafe procedure"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "After 20 weeks",
+            [
+              {
+                "text": "Pre-eclampsia and HELLP; "
+              },
+              {
+                "text": "abruption",
+                "bold": true
+              },
+              {
+                "text": "; acute fatty liver; pyelonephritis; TTP"
+              }
+            ],
+            "High BP; hard painful uterus; low glucose and long PT; loin pain; very low platelets"
+          ]
+        },
+        {
+          "id": "r-post",
+          "cells": [
+            "After birth",
+            [
+              {
+                "text": "Puerperal sepsis",
+                "bold": true
+              },
+              {
+                "text": "; postpartum haemorrhage; atypical HUS; NSAIDs; a tied or cut ureter; retention"
+              }
+            ],
+            "Fever; hours of low BP; creatinine still rising at 72 hours; anuria or loin pain after a difficult caesarean"
+          ]
+        },
+        {
+          "id": "r-any",
+          "cells": [
+            "Any time in India",
+            "Malaria, dengue, leptospirosis, scrub typhus, diarrhoea, snakebite, hepatitis E, herbal drugs",
+            "Season, travel, eschar, bite mark, jaundice"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ur-india",
+      "content": [
+        {
+          "text": "A 2025 review of 25 Indian studies with 2,306 women found kidney injury in 1 to 12% of the pregnancies or admissions studied. "
+        },
+        {
+          "text": "Sepsis was the leading cause, in up to 78% of cases in some series",
+          "bold": true
+        },
+        {
+          "text": ", ahead of pre-eclampsia, haemorrhage and tropical fevers. Between 13 and 35% were left with chronic kidney disease. Biopsies, done in the worst cases, showed cortical necrosis in about half. Septic abortion has become less common over the decades as safe abortion care has spread. So the Indian answer is mostly preventive: clean birth, early antibiotics, fast control of bleeding, and legal abortion."
+        }
+      ],
+      "sources": [
+        "Pregnancy-associated acute kidney injury in India: systematic review, Matern Health Neonatol Perinatol (2025)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-akirx",
+      "content": [
+        {
+          "text": "Treat the cause and the volume together. Restore blood and pressure quickly in bleeding or sepsis. Then stop: in pre-eclampsia extra fluid ends in the lungs. Catheterise to exclude retention and scan for obstruction. Stop NSAIDs, aminoglycosides and ACE inhibitors. "
+        },
+        {
+          "text": "Magnesium: give the full loading dose, then reduce or omit maintenance",
+          "bold": true
+        },
+        {
+          "text": " and check levels. Delivery treats pre-eclampsia, HELLP and acute fatty liver; it does not treat TTP or atypical HUS."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-aki",
+      "questionId": "q-ur-aki"
+    },
+    {
+      "type": "table",
+      "id": "b-ur-tma",
+      "caption": "Low platelets, haemolysis and kidney injury around birth",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "HELLP",
+        "TTP",
+        "Atypical (complement) HUS"
+      ],
+      "rows": [
+        {
+          "id": "r-time",
+          "cells": [
+            "Usual timing",
+            "Third trimester; settles 48 to 72 hours after birth",
+            "Second or third trimester",
+            [
+              {
+                "text": "After birth, most often",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "Below 100,000",
+            [
+              {
+                "text": "Often below 30,000",
+                "bold": true
+              }
+            ],
+            "Moderately low"
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidney",
+            "Mild, recovers",
+            "Mild",
+            [
+              {
+                "text": "Severe, getting worse",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "AST, ALT",
+            "Raised",
+            "Near normal",
+            "Near normal"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Test",
+            "LDH, smear, liver enzymes",
+            "ADAMTS13 activity below 10%",
+            "ADAMTS13 above 10%; complement tests, genetics later"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            "Delivery, magnesium",
+            "Plasma exchange, steroids",
+            "Eculizumab, with meningococcal vaccine and antibiotic cover"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-acn",
+      "content": [
+        {
+          "text": "Cortical necrosis.",
+          "bold": true
+        },
+        {
+          "text": " After abruption, massive bleeding or septic shock, anuria that lasts beyond a week or so suggests that the renal cortex has died, not just the tubules. CT or MRI with contrast shows a cortex that does not enhance; biopsy confirms the patchy form. Tubular necrosis recovers over days to weeks. Diffuse cortical necrosis often does not, and she needs a dialysis and transplant plan."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-dial",
+      "content": [
+        {
+          "text": "Dialyse for the usual reasons: potassium that will not come down, severe acidosis, pulmonary oedema, uraemic symptoms. "
+        },
+        {
+          "text": "With a living fetus start earlier, when urea reaches about 100 to 120 mg/dL (17 to 20 mmol/L)",
+          "bold": true
+        },
+        {
+          "text": ", if she is too preterm to deliver (UK Kidney Association 2019). Urea crosses the placenta and causes fetal polyuria, hydramnios and preterm labour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-ahus",
+      "questionId": "q-ur-ahus"
+    },
+    {
+      "type": "heading",
+      "id": "h-ur-ckd",
+      "level": 1,
+      "text": "Chronic kidney disease, dialysis and transplant",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ur-ckdrisk",
+      "content": [
+        {
+          "text": "Three things decide the outcome: "
+        },
+        {
+          "text": "kidney function, blood pressure and proteinuria at conception",
+          "bold": true
+        },
+        {
+          "text": ". The name of the kidney disease matters less, with active lupus the exception. Every stage raises the risk of pre-eclampsia, preterm birth, a small baby and caesarean."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-stage",
+      "caption": "What to tell her before pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Kidney function before pregnancy",
+        "The baby",
+        "Her kidneys"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "Stage 1 to 2, creatinine below about 1.4 mg/dL",
+            "Live birth very likely. More pre-eclampsia and preterm birth than usual",
+            "Lasting loss is uncommon if BP is normal and protein is low"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Stage 3, creatinine about 1.4 to 2.5 mg/dL",
+            "Preterm birth and growth restriction common",
+            "A real minority lose function for good, most of all with high BP or heavy protein"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Stage 4 to 5, creatinine above about 2.5 mg/dL",
+            "Most are born preterm",
+            [
+              {
+                "text": "About 1 in 3 need dialysis within a year of birth.",
+                "bold": true
+              },
+              {
+                "text": " Discuss waiting for a transplant"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ur-ckdcare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pre",
+          "text": [
+            {
+              "text": "Before:",
+              "bold": true
+            },
+            {
+              "text": " BP below 140/90, glucose controlled, lupus quiet for 6 months, folic acid. Stop ARBs, SGLT2 inhibitors, statins and mycophenolate before conception. An ACE inhibitor kept for heavy protein may go on until the test is positive, then stop at once."
+            }
+          ]
+        },
+        {
+          "id": "i-asp",
+          "text": [
+            {
+              "text": "Aspirin",
+              "bold": true
+            },
+            {
+              "text": " 75 to 150 mg at night from 12 weeks (150 mg in most Indian and combined-screen protocols), with calcium if her diet is poor."
+            }
+          ]
+        },
+        {
+          "id": "i-base",
+          "text": [
+            {
+              "text": "Baseline:",
+              "bold": true
+            },
+            {
+              "text": " creatinine, urine protein:creatinine ratio, albumin, blood count, urine culture, renal scan. Repeat creatinine and protein every 4 weeks or so, more often late."
+            }
+          ]
+        },
+        {
+          "id": "i-bp",
+          "text": [
+            {
+              "text": "BP target 135/85 or below",
+              "bold": true
+            },
+            {
+              "text": " with labetalol, nifedipine or methyldopa. Ease off if it stays under 110/70."
+            }
+          ]
+        },
+        {
+          "id": "i-hb",
+          "text": [
+            {
+              "text": "Anaemia:",
+              "bold": true
+            },
+            {
+              "text": " IV iron if needed; erythropoietin is safe. Watch BP."
+            }
+          ]
+        },
+        {
+          "id": "i-fet",
+          "text": [
+            {
+              "text": "Fetus:",
+              "bold": true
+            },
+            {
+              "text": " growth scans from 24 to 28 weeks every 4 weeks. Deliver for obstetric reasons, or for falling function, pulmonary oedema or uncontrolled BP; many units plan 38 to 39 weeks if all is stable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ur-super",
+      "title": "Where people go wrong: calling every rise in BP pre-eclampsia, or none",
+      "content": [
+        {
+          "text": "In kidney disease protein was there already. Suspect superimposed pre-eclampsia when "
+        },
+        {
+          "text": "BP jumps to 160/110 or drugs have to be doubled, protein doubles, or platelets fall and liver enzymes rise",
+          "bold": true
+        },
+        {
+          "text": ". A normal PlGF or sFlt-1:PlGF ratio helps to rule it out. A slow rise in protein and creatinine with stable BP and platelets is more likely the kidney disease itself."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-ckd",
+      "questionId": "q-ur-ckd"
+    },
+    {
+      "type": "text",
+      "id": "b-ur-neph",
+      "content": [
+        {
+          "text": "Nephrotic syndrome:",
+          "bold": true
+        },
+        {
+          "text": " protein above about 3.5 g a day, or protein:creatinine above 3 mg/mg (300 mg/mmol), low albumin, oedema. After 20 weeks the commonest cause is pre-eclampsia. Before 20 weeks it is glomerular disease: minimal change, FSGS, membranous, lupus, diabetes. A biopsy is reasonable up to about 22 weeks if it will change treatment, and bleeds more often after that."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ur-nephrx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-clot",
+          "text": [
+            {
+              "text": "Clots:",
+              "bold": true
+            },
+            {
+              "text": " enoxaparin, 40 mg SC once daily for 50 to 90 kg, through pregnancy and for 6 weeks after birth, unless bleeding or in labour."
+            }
+          ]
+        },
+        {
+          "id": "i-ster",
+          "text": [
+            {
+              "text": "Drugs that are allowed:",
+              "bold": true
+            },
+            {
+              "text": " prednisolone (1 mg/kg a day, at most 80 mg, for minimal change), tacrolimus, ciclosporin, azathioprine, hydroxychloroquine."
+            }
+          ]
+        },
+        {
+          "id": "i-no",
+          "text": [
+            {
+              "text": "Not allowed:",
+              "bold": true
+            },
+            {
+              "text": " mycophenolate, cyclophosphamide in the first trimester (later only to save life or organ), ACE inhibitors, ARBs."
+            }
+          ]
+        },
+        {
+          "id": "i-wat",
+          "text": [
+            {
+              "text": "Oedema:",
+              "bold": true
+            },
+            {
+              "text": " salt limits, rest, and small doses of furosemide only for distress. Over-drying harms placental flow."
+            }
+          ]
+        },
+        {
+          "id": "i-gdm",
+          "text": [
+            {
+              "text": "Side effects to look for:",
+              "bold": true
+            },
+            {
+              "text": " glucose testing, BP and infection on steroids or tacrolimus."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ur-hd",
+      "content": [
+        {
+          "text": "Dialysis:",
+          "bold": true
+        },
+        {
+          "text": " pregnancy is possible but hard. Advise waiting for a transplant if she can. If she conceives, more dialysis means a better baby: aim for "
+        },
+        {
+          "text": "36 hours a week or more",
+          "bold": true
+        },
+        {
+          "text": " if she passes no urine, and a pre-dialysis urea below 75 mg/dL (12.5 mmol/L; urea nitrogen 35). Raise erythropoietin and folic acid, keep fluid removal gentle, and change peritoneal dialysis to haemodialysis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ur-tx",
+      "caption": "Pregnancy after a kidney transplant",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            "When?",
+            [
+              {
+                "text": "At least 1 year after",
+                "bold": true
+              },
+              {
+                "text": ", with stable function (creatinine below about 1.5 mg/dL), no recent rejection, BP controlled, little protein"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Which drugs?",
+            [
+              {
+                "text": "Tacrolimus or ciclosporin, azathioprine, prednisolone. "
+              },
+              {
+                "text": "Stop mycophenolate at least 6 weeks before (UK guidance: 3 months)",
+                "bold": true
+              },
+              {
+                "text": "; stop sirolimus and everolimus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-level",
+          "cells": [
+            "Levels?",
+            "Tacrolimus falls as blood volume and clearance change. Check every 2 to 4 weeks and straight after birth. Avoid clarithromycin and erythromycin, which raise it"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "What to expect?",
+            "Live birth in about 3 in 4; pre-eclampsia in 20 to 30%; preterm birth in about half; rejection is uncommon"
+          ]
+        },
+        {
+          "id": "r-birth",
+          "cells": [
+            "How to deliver?",
+            [
+              {
+                "text": "Vaginally.",
+                "bold": true
+              },
+              {
+                "text": " The graft in the iliac fossa does not block the birth canal. Caesarean for obstetric reasons, by a senior who knows where the graft and its ureter lie. Give stress hydrocortisone if on steroids"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ur-fever",
+      "content": [
+        {
+          "text": "Fever in a transplant patient is not a simple UTI. "
+        },
+        {
+          "text": "Culture early, check tacrolimus and creatinine, and think of rejection, CMV and TB.",
+          "bold": true
+        },
+        {
+          "text": " Graft tenderness with a rising creatinine needs a scan and often a biopsy, pregnant or not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ur-tx",
+      "questionId": "q-ur-tx"
+    },
+    {
+      "type": "summary",
+      "id": "b-ur-summary",
+      "points": [
+        {
+          "id": "p-asb",
+          "text": "One culture early in every pregnancy. 100,000 CFU/mL without symptoms: treat 5 to 7 days."
+        },
+        {
+          "id": "p-nit",
+          "text": "Nitrofurantoin: not at term. Co-trimoxazole: not in the first trimester or at term."
+        },
+        {
+          "id": "p-pye",
+          "text": "Pyelonephritis: admit, ceftriaxone, watch the lungs, suppress to 4 to 6 weeks after birth. No better at 48 to 72 hours: scan."
+        },
+        {
+          "id": "p-stone",
+          "text": "Stones: ultrasound, then MRI. Infected obstruction is drained today. No NSAIDs after 20 weeks, no shock waves."
+        },
+        {
+          "id": "p-aki",
+          "text": "Creatinine above 0.9 mg/dL is not normal in pregnancy. In India think sepsis, bleeding, pre-eclampsia, tropical fever."
+        },
+        {
+          "id": "p-tma",
+          "text": "Still getting worse 72 hours after birth: send ADAMTS13; TTP needs plasma exchange, atypical HUS needs eculizumab."
+        },
+        {
+          "id": "p-ckd",
+          "text": "Kidney disease: aspirin, BP 135/85, no ACE inhibitor. Creatinine above 2.5 mg/dL: 1 in 3 on dialysis within a year."
+        },
+        {
+          "id": "p-tx",
+          "text": "Transplant: wait 1 year, swap mycophenolate for azathioprine, deliver vaginally."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ur-term",
+      "stem": "A 24-year-old at 38 weeks has no symptoms. Midstream culture grows E. coli, more than 100,000 CFU/mL, sensitive to nitrofurantoin, cefalexin and trimethoprim-sulfamethoxazole. Which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No treatment, as she has no symptoms"
+        },
+        {
+          "key": "B",
+          "text": "Cefalexin for 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Nitrofurantoin for 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Trimethoprim-sulfamethoxazole for 3 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "In most adults silent bacteriuria is left alone, and that rule is drilled in. Pregnancy is the exception, because a fifth or more go on to pyelonephritis.",
+          "C": "Nitrofurantoin is the usual first pick for most of pregnancy. At 38 weeks labour may start any day, and the baby’s red cells cannot handle it.",
+          "D": "It is on the sensitive list and the course is short. Near term the sulfonamide raises the risk of severe jaundice in the baby."
+        },
+        "whyRight": "Bacteriuria in pregnancy is always treated. At term a cephalosporin to which the organism is sensitive is safe for both.",
+        "memoryCues": [
+          "Term: no Nitro, no sulfa.",
+          "Silent bugs in pregnancy still climb."
+        ],
+        "allOptions": {
+          "A": "Wrong in pregnancy.",
+          "B": "Correct.",
+          "C": "Haemolysis risk in the baby at term.",
+          "D": "Displaces bilirubin in the newborn near term."
+        },
+        "references": [
+          {
+            "source": "IDSA guideline on asymptomatic bacteriuria (2019)"
+          },
+          {
+            "source": "NICE NG109: lower UTI, antimicrobial prescribing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "UTI",
+        "drug safety"
+      ],
+      "teaches": [
+        "b-ur-types",
+        "b-ur-drugs"
+      ]
+    },
+    {
+      "id": "q-ur-fever",
+      "stem": "A 22-year-old at 27 weeks is on her third day of IV ceftriaxone for right pyelonephritis. The organism is sensitive, but she still has a temperature of 39°C and rigors. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change to meropenem and review in 48 hours"
+        },
+        {
+          "key": "B",
+          "text": "Add gentamicin"
+        },
+        {
+          "key": "C",
+          "text": "Renal ultrasound today"
+        },
+        {
+          "key": "D",
+          "text": "Deliver her"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Escalation feels like action. But the report says the drug should work, so the problem is not the drug.",
+          "B": "Adding a second drug is standard for severe sepsis. Here it adds kidney risk without solving the failure.",
+          "D": "She is ill and pregnant, so delivery comes to mind. It is reserved for obstetric reasons."
+        },
+        "whyRight": "Fever beyond 48 to 72 hours on a drug that matches the culture means obstruction or abscess until a scan says otherwise. An infected blocked kidney needs a stent or nephrostomy.",
+        "memoryCues": [
+          "Right bug, right drug, still hot: look for a block."
+        ],
+        "allOptions": {
+          "A": "Delays drainage.",
+          "B": "The culture already shows a sensitive organism.",
+          "C": "Correct.",
+          "D": "Birth does not drain a blocked kidney."
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Consensus No. 4: Urinary Tract Infections in Pregnant Individuals (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pyelonephritis"
+      ],
+      "teaches": [
+        "b-ur-trap"
+      ]
+    },
+    {
+      "id": "q-ur-stone",
+      "stem": "At 30 weeks a woman has severe left loin pain without fever. Ultrasound shows a wide left ureter, followed below the pelvic brim, but no stone. Creatinine is 0.6 mg/dL. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intravenous urogram"
+        },
+        {
+          "key": "B",
+          "text": "Standard-dose CT with contrast"
+        },
+        {
+          "key": "C",
+          "text": "No test: dilatation is normal in pregnancy"
+        },
+        {
+          "key": "D",
+          "text": "MR urography without contrast"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was once the pregnancy test, with limited films. MRI and low-dose CT have replaced it.",
+          "B": "CT is the best test for stones outside pregnancy. In pregnancy MRI comes first, then a low-dose protocol.",
+          "C": "Right-sided dilatation above the brim is normal. This is the left side and runs below the brim."
+        },
+        "whyRight": "A ureter that is wide below the pelvic brim suggests a true block. MRI without contrast shows the level with no radiation; low-dose CT is acceptable if MRI cannot answer.",
+        "memoryCues": [
+          "Normal stops at the brim.",
+          "Scan, MRI, then low-dose CT."
+        ],
+        "allOptions": {
+          "A": "More radiation for less information.",
+          "B": "Not first; low-dose CT is the fallback.",
+          "C": "Normal dilatation stops at the brim.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "EAU guidelines on urolithiasis"
+          },
+          {
+            "source": "ACOG Committee Opinion 723: Diagnostic imaging in pregnancy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stones",
+        "imaging"
+      ],
+      "teaches": [
+        "b-ur-hydro",
+        "b-ur-stonealg"
+      ]
+    },
+    {
+      "id": "q-ur-aki",
+      "stem": "A 26-year-old at 32 weeks has vomiting and creatinine 1.1 mg/dL. The laboratory prints a normal range of 0.6 to 1.2 mg/dL. BP is 128/80. What does the result mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Significant kidney impairment that needs a cause today"
+        },
+        {
+          "key": "B",
+          "text": "Normal kidney function"
+        },
+        {
+          "key": "C",
+          "text": "Normal for the third trimester, as filtration falls"
+        },
+        {
+          "key": "D",
+          "text": "Uninterpretable; calculate the eGFR"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It sits inside the printed range with no flag. The flag is missing because the laboratory does not know she is pregnant.",
+          "C": "Creatinine does drift up a little near term. It should still be well below 0.9.",
+          "D": "eGFR is the usual tool in clinic. No equation has been validated in pregnancy."
+        },
+        "whyRight": "Normal creatinine in pregnancy is 0.4 to 0.8 mg/dL. A value of 1.1 means she has lost perhaps half her expected function. Look for pre-eclampsia, sepsis, dehydration and liver disease.",
+        "memoryCues": [
+          "Pregnant: 0.9 and above is a problem."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The range is for women who are not pregnant.",
+          "C": "Filtration stays high.",
+          "D": "eGFR formulas are not valid in pregnancy."
+        },
+        "references": [
+          {
+            "source": "UK Kidney Association: Pregnancy and renal disease (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "AKI"
+      ],
+      "teaches": [
+        "b-ur-creat"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why is the number lower?",
+          "body": "Filtration rises by about half in the first trimester, so creatinine is washed out faster."
+        },
+        {
+          "kind": "compare",
+          "title": "Same number, two people",
+          "body": [
+            {
+              "text": "1.1 mg/dL",
+              "bold": true
+            },
+            {
+              "text": " in a non-pregnant woman is ordinary. In pregnancy, where 0.5 to 0.6 is usual, it is about double."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": "Compare with her booking value. If there is none, treat 0.9 mg/dL or more as abnormal."
+        }
+      ]
+    },
+    {
+      "id": "q-ur-ahus",
+      "stem": "Four days after a caesarean for pre-eclampsia a woman has creatinine 5.8 mg/dL and rising, platelets 62,000/microL, LDH 1,400 IU/L, schistocytes, AST 34 IU/L and a normal INR. BP is 150/95. ADAMTS13 activity is 48%. What treatment fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait: HELLP can take a week"
+        },
+        {
+          "key": "B",
+          "text": "Eculizumab"
+        },
+        {
+          "key": "C",
+          "text": "Fresh frozen plasma and heparin for DIC"
+        },
+        {
+          "key": "D",
+          "text": "Dexamethasone for HELLP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She had pre-eclampsia, so HELLP seems natural. But a normal AST and worsening on day 4 do not fit.",
+          "C": "Bleeding and sepsis after a caesarean often bring DIC. Clotting is normal here, which rules it out.",
+          "D": "Steroids once were given for low platelets after birth. Trials showed no benefit."
+        },
+        "whyRight": "Haemolysis, low platelets and severe kidney failure that worsens beyond 72 hours after birth, with ADAMTS13 above 10%, is atypical HUS. Complement blockade saves the kidney if started early.",
+        "memoryCues": [
+          "Kidney worst, liver fine, after birth: complement.",
+          "ADAMTS13 below 10% is TTP: plasma."
+        ],
+        "allOptions": {
+          "A": "It should turn by 72 hours.",
+          "B": "Correct.",
+          "C": "Her INR is normal.",
+          "D": "No maternal benefit, and this is not HELLP."
+        },
+        "references": [
+          {
+            "source": "KDIGO glomerular diseases guideline (2021)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "TMA",
+        "atypical HUS"
+      ],
+      "teaches": [
+        "b-ur-tma"
+      ]
+    },
+    {
+      "id": "q-ur-ckd",
+      "stem": "A 30-year-old with IgA nephropathy, creatinine 2.7 mg/dL, BP 138/88 on ramipril and protein 2 g a day wants to conceive. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ramipril is safe throughout pregnancy because it protects her kidney"
+        },
+        {
+          "key": "B",
+          "text": "IgA nephropathy itself rules out pregnancy"
+        },
+        {
+          "key": "C",
+          "text": "She has about a 1 in 3 chance of needing dialysis within a year of birth"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin is contraindicated at this creatinine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "ACE inhibitors are the best kidney drugs outside pregnancy. Later in pregnancy they cause fetal renal failure and loss of liquor.",
+          "B": "It is the commonest glomerular disease, so it is easy to blame. Outcome follows creatinine, BP and protein.",
+          "D": "We avoid NSAIDs in kidney disease, and aspirin sounds like one. The low dose is safe and prevents pre-eclampsia."
+        },
+        "whyRight": "At stage 4 or 5 about one woman in three reaches dialysis within a year of birth. She should hear this before she conceives, with the option of a transplant first.",
+        "memoryCues": [
+          "Creatinine above 2.5: 1 in 3."
+        ],
+        "allOptions": {
+          "A": "Harms the fetal kidney after the first trimester.",
+          "B": "Function decides, not the name.",
+          "C": "Correct.",
+          "D": "Low-dose aspirin is advised."
+        },
+        "references": [
+          {
+            "source": "UK Kidney Association: Pregnancy and renal disease (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CKD",
+        "counselling"
+      ],
+      "teaches": [
+        "b-ur-stage",
+        "b-ur-ckdrisk"
+      ]
+    },
+    {
+      "id": "q-ur-tx",
+      "stem": "A woman with a kidney transplant 2 years ago, creatinine 1.1 mg/dL and normal BP takes tacrolimus, mycophenolate and prednisolone. She wants a baby. What must change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tacrolimus must be stopped"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone must be stopped"
+        },
+        {
+          "key": "C",
+          "text": "Nothing; stopping any drug risks the graft"
+        },
+        {
+          "key": "D",
+          "text": "Mycophenolate must be replaced by azathioprine before she conceives"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tacrolimus can harm kidneys and raise glucose. But it is not teratogenic and it holds the graft.",
+          "B": "Steroids are often blamed for cleft lip. The risk at low dose is small if it exists at all.",
+          "C": "Fear of rejection is right. The answer is to swap, and check stability, not to leave a teratogen."
+        },
+        "whyRight": "Mycophenolate causes miscarriage and ear, face and heart defects. Change to azathioprine at least 6 weeks before conception (UK guidance: 3 months) and confirm that function stays stable.",
+        "memoryCues": [
+          "Myco out, aza in."
+        ],
+        "allOptions": {
+          "A": "Safe, with level checks.",
+          "B": "Safe at low dose; stopping risks rejection.",
+          "C": "Mycophenolate must go.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "UK Kidney Association: Pregnancy and renal disease (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transplant"
+      ],
+      "teaches": [
+        "b-ur-tx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ur-asb",
+      "front": "Asymptomatic bacteriuria in pregnancy: cut-off, and why treat?",
+      "back": "100,000 CFU/mL of one organism, no symptoms. Untreated, 20 to 35% get pyelonephritis.",
+      "sourceBlockId": "b-ur-types",
+      "kind": "manual",
+      "sourcePart": "r-asb"
+    },
+    {
+      "id": "c-ur-nit",
+      "front": "When is nitrofurantoin avoided in pregnancy?",
+      "back": "From about 36 weeks and in labour, in G6PD deficiency, and in pyelonephritis. First trimester only if nothing else suits.",
+      "sourceBlockId": "b-ur-drugs",
+      "kind": "manual",
+      "sourcePart": "r-nit"
+    },
+    {
+      "id": "c-ur-gbs",
+      "front": "Group B streptococcus grown in urine at 14 weeks: what follows in labour?",
+      "back": "IV penicillin in labour, whatever the count was. No need for a later swab.",
+      "sourceBlockId": "b-ur-gbs",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ur-ards",
+      "front": "Pyelonephritis on treatment, now breathless with low saturation?",
+      "back": "Lung injury (ARDS) from endotoxin. Oxygen, stop excess fluid, ICU.",
+      "sourceBlockId": "b-ur-pyelo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-suppress",
+      "front": "After pyelonephritis in pregnancy, what continues?",
+      "back": "Repeat culture and night-time suppression (nitrofurantoin or cefalexin) to 4 to 6 weeks after birth.",
+      "sourceBlockId": "b-ur-steps",
+      "kind": "manual",
+      "sourcePart": "i-after"
+    },
+    {
+      "id": "c-ur-brim",
+      "front": "Normal dilatation or a stone: where does the wide ureter end?",
+      "back": "Normal dilatation ends at the pelvic brim. Wide below the brim means a block.",
+      "sourceBlockId": "b-ur-hydro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-stent",
+      "front": "How often are ureteric stents changed in pregnancy?",
+      "back": "Every 4 to 6 weeks, because they encrust quickly.",
+      "sourceBlockId": "b-ur-stonealg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-creat",
+      "front": "Normal creatinine in pregnancy?",
+      "back": "0.4 to 0.8 mg/dL. Above about 0.9 is abnormal.",
+      "sourceBlockId": "b-ur-creat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-india",
+      "front": "Leading cause of pregnancy-related kidney injury in India?",
+      "back": "Sepsis, mostly puerperal, then pre-eclampsia and haemorrhage.",
+      "sourceBlockId": "b-ur-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-tma",
+      "front": "TTP or atypical HUS around birth: the two clues?",
+      "back": "TTP: platelets often below 30,000, ADAMTS13 below 10%. Atypical HUS: after birth, severe kidney failure, ADAMTS13 above 10%.",
+      "sourceBlockId": "b-ur-tma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-acn",
+      "front": "Anuria more than a week after abruption: diagnosis and test?",
+      "back": "Renal cortical necrosis. Contrast CT or MRI: the cortex does not enhance.",
+      "sourceBlockId": "b-ur-acn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-dial",
+      "front": "Urea level at which dialysis is considered in pregnancy with a preterm fetus?",
+      "back": "About 100 to 120 mg/dL (17 to 20 mmol/L).",
+      "sourceBlockId": "b-ur-dial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-three",
+      "front": "Three things that predict pregnancy outcome in kidney disease?",
+      "back": "Kidney function, blood pressure and proteinuria at conception.",
+      "sourceBlockId": "b-ur-ckdrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-bp",
+      "front": "BP target in pregnancy with chronic kidney disease?",
+      "back": "135/85 or below.",
+      "sourceBlockId": "b-ur-ckdcare",
+      "kind": "manual",
+      "sourcePart": "i-bp"
+    },
+    {
+      "id": "c-ur-neph",
+      "front": "Nephrotic-range protein in pregnancy: what must be added?",
+      "back": "LMWH through pregnancy and 6 weeks after birth.",
+      "sourceBlockId": "b-ur-nephrx",
+      "kind": "manual",
+      "sourcePart": "i-clot"
+    },
+    {
+      "id": "c-ur-hd",
+      "front": "Pregnant on haemodialysis with no urine: weekly hours and urea target?",
+      "back": "36 hours or more a week; pre-dialysis urea below 75 mg/dL (12.5 mmol/L).",
+      "sourceBlockId": "b-ur-hd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ur-tx",
+      "front": "After a kidney transplant: how long to wait, and mode of birth?",
+      "back": "At least 1 year with a stable graft. Vaginal birth; the graft does not obstruct.",
+      "sourceBlockId": "b-ur-tx",
+      "kind": "manual"
+    }
+  ]
+}

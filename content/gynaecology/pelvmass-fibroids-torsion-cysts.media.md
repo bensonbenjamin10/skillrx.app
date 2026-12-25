@@ -54,6 +54,10 @@ Not opened, from memory:
 - UNCHECKED: ulipristal status by country; licensing of the antagonists in India; centchroman in the ICMR workflow; progesterone limit of 10 weeks.
 - Pictures: sha256 and margins checked. The torsion CT licence changed to CC BY 3.0, the version in the PMC record.
 
+### Correction, 25 Dec 2026 (third agent)
+
+- Hidden sarcoma changed from "about 1 in 350" to 1 in 225 to 1 in 580, the current FDA estimate (FDA page on laparoscopic power morcellators, read today), in the trap and its card. It now agrees with the uterine sarcoma note.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

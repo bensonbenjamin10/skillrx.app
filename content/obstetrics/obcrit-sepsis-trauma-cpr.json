@@ -1,0 +1,2485 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "obcrit-sepsis-trauma-cpr",
+    "title": "The critically ill pregnant woman: warning signs, sepsis, ARDS, trauma and cardiac arrest",
+    "book": "williams-obstetrics-26e",
+    "chapter": 50,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 41
+      },
+      {
+        "segment": "practice",
+        "minutes": 33
+      },
+      {
+        "segment": "pg",
+        "minutes": 37
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "Maternal sepsis",
+      "MEOWS",
+      "Obstetric HDU",
+      "Maternal collapse",
+      "Perimortem caesarean",
+      "Resuscitative hysterotomy",
+      "AFE",
+      "Amniotic fluid embolism",
+      "ARDS in pregnancy",
+      "Trauma in pregnancy",
+      "CT in pregnancy",
+      "Surgery in pregnancy"
+    ],
+    "alsoCovers": [
+      49
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "SMFM Consult Series 67: maternal sepsis (2023)",
+      "NICE NG255: suspected sepsis in pregnant or recently pregnant people (2025)",
+      "Surviving Sepsis Campaign adult guidelines (2026)",
+      "WHO statement on maternal sepsis (2017)",
+      "American Heart Association: cardiac arrest in pregnancy (2015 statement, 2025 guidelines)",
+      "SMFM: amniotic fluid embolism (2016, checklist 2021)",
+      "ACOG Committee Opinion 723: diagnostic imaging during pregnancy (2017)",
+      "ACOG Committee Opinion 775: nonobstetric surgery during pregnancy (2019)",
+      "SAGES guideline: laparoscopy during pregnancy (2024)",
+      "MoHFW Guidelines for Obstetric HDU and ICU (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T21:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-oc-meows",
+    "q-oc-arrest"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oc-see",
+      "level": 1,
+      "text": "See her getting ill, and move her in time",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-oc-why",
+      "content": [
+        {
+          "text": "Women who die in pregnancy have usually been ill, with abnormal numbers on the chart, for hours. India’s maternal mortality ratio was 88 per 100,000 live births in 2021 to 2023. Haemorrhage, hypertension and sepsis fill most obstetric intensive care beds, and late referral is a repeated finding. The skill is less in the ventilator than in "
+        },
+        {
+          "text": "noticing, calling and moving early",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-normal",
+      "caption": "Pregnancy hides illness: what is normal for her",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Normal late pregnancy",
+        "So be alarmed by"
+      ],
+      "rows": [
+        {
+          "id": "r-hr",
+          "cells": [
+            "Heart rate",
+            "10 to 20 beats faster",
+            "Above 110 at rest"
+          ]
+        },
+        {
+          "id": "r-rr",
+          "cells": [
+            [
+              {
+                "text": "Respiratory rate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Unchanged",
+                "bold": true
+              },
+              {
+                "text": ", about 12 to 20"
+              }
+            ],
+            [
+              {
+                "text": "Above 24",
+                "bold": true
+              },
+              {
+                "text": ": the best early sign"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            "Blood gas",
+            "PaCO2 28 to 32 mmHg, bicarbonate 18 to 21",
+            "A \"normal\" PaCO2 of 40: she is tiring"
+          ]
+        },
+        {
+          "id": "r-spo",
+          "cells": [
+            "Saturation",
+            "96% or more",
+            "Below 95%"
+          ]
+        },
+        {
+          "id": "r-cr",
+          "cells": [
+            "Creatinine",
+            "0.4 to 0.8 mg/dL",
+            "1.0 or more; 1.2 counts as organ failure in sepsis"
+          ]
+        },
+        {
+          "id": "r-wbc",
+          "cells": [
+            "White cells",
+            "Up to about 15,000; higher in labour",
+            "A low count, or many young forms"
+          ]
+        },
+        {
+          "id": "r-lac",
+          "cells": [
+            "Lactate",
+            "Below 2 mmol/L, but higher in labour",
+            "2 or more when not in labour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-meows",
+      "caption": "Modified early obstetric warning score (MEOWS)",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Yellow",
+        "Red"
+      ],
+      "rows": [
+        {
+          "id": "r-t",
+          "cells": [
+            "Temperature",
+            "35 to 36 degrees C",
+            "Below 35 or above 38"
+          ]
+        },
+        {
+          "id": "r-s",
+          "cells": [
+            "Systolic BP",
+            "90 to 100, or 150 to 160",
+            "Below 90 or above 160"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Diastolic BP",
+            "90 to 100",
+            "Above 100"
+          ]
+        },
+        {
+          "id": "r-h",
+          "cells": [
+            "Heart rate",
+            "40 to 50, or 100 to 120",
+            "Below 40 or above 120"
+          ]
+        },
+        {
+          "id": "r-r",
+          "cells": [
+            "Respiratory rate",
+            "21 to 30",
+            "Below 10 or above 30"
+          ]
+        },
+        {
+          "id": "r-o",
+          "cells": [
+            "Saturation",
+            "None",
+            "Below 95%"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Consciousness",
+            "Responds to voice",
+            "Responds to pain, or not at all"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oc-trigger",
+      "content": [
+        {
+          "text": "One red or two yellows: a doctor sees her now",
+          "bold": true
+        },
+        {
+          "text": ", within 30 minutes at most, and writes a plan with a time for the next look. In the first UK validation the chart found 89% of women who became seriously ill, but only 39% of women who triggered were seriously ill. So a trigger starts an examination, not a diagnosis. Charts miss the woman whose relatives say \"she is not herself\". Believe them."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oc-hdu",
+      "content": [
+        {
+          "text": "The Health Ministry’s guideline (2016) asks for an "
+        },
+        {
+          "text": "obstetric high dependency unit (HDU) in every district hospital",
+          "bold": true
+        },
+        {
+          "text": ", and an HDU with an obstetric ICU in every medical college. It should be next to the labour room and theatre: "
+        },
+        {
+          "text": "4 beds for up to 250 deliveries a month, 8 beds for 250 to 500",
+          "bold": true
+        },
+        {
+          "text": ", one nurse for two beds in each shift. "
+        },
+        {
+          "text": "HDU:",
+          "bold": true
+        },
+        {
+          "text": " systolic below 90 or above 160, heart rate above 110, breathing above 25, or one failing organ. "
+        },
+        {
+          "text": "ICU:",
+          "bold": true
+        },
+        {
+          "text": " systolic below 80, heart rate above 140, breathing above 35 or below 8, saturation below 90% on oxygen, GCS below 8, inotropes, ARDS, DIC, or several failing organs. Phone first: move her only when a bed is confirmed, with a trained escort, oxygen, and her uterus tilted off the great vessels."
+        }
+      ],
+      "sources": [
+        "Guidelines for Obstetric HDU and ICU, MoHFW (2016)",
+        "Sample Registration System, maternal mortality 2021-23"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-meows",
+      "questionId": "q-oc-meows"
+    },
+    {
+      "type": "heading",
+      "id": "h-oc-sepsis",
+      "level": 1,
+      "text": "Maternal sepsis",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oc-sepdef",
+      "content": [
+        {
+          "text": "Maternal sepsis is infection with organ dysfunction",
+          "bold": true
+        },
+        {
+          "text": " in pregnancy, birth, after abortion, or in the 42 days after birth (WHO, 2017). Fever is not needed: a cold, breathless, confused woman is worse than a hot one. No single score is good enough. SOMANZ gave up its pregnancy version of qSOFA in 2023. The Californian two-step method asks for "
+        },
+        {
+          "text": "two of four",
+          "bold": true
+        },
+        {
+          "text": " (temperature 38 or more or below 36, heart rate above 110, breathing above 24, white cells above 15,000 or below 4,000), then looks for a failing organ."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-source",
+      "caption": "Where is it coming from?",
+      "rowHeaders": true,
+      "columns": [
+        "Time",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-before",
+          "cells": [
+            "Before birth",
+            [
+              {
+                "text": "Pyelonephritis",
+                "bold": true
+              },
+              {
+                "text": ", chorioamnionitis, pneumonia, septic abortion, appendicitis; in India also malaria, dengue, scrub typhus, typhoid, TB, hepatitis E"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "After birth",
+            [
+              {
+                "text": "Endometritis",
+                "bold": true
+              },
+              {
+                "text": ", retained tissue, wound or perineum, urine, breast abscess, pneumonia, injection site, clot in a pelvic vein"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            [
+              {
+                "text": "Group A streptococcus",
+                "bold": true
+              }
+            ],
+            "Hours from sore throat or a normal birth to shock. Severe pain with few signs, diarrhoea, a flat red rash. Pain far worse than the wound looks: necrotising fasciitis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oc-hour",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call",
+          "text": [
+            {
+              "text": "Call:",
+              "bold": true
+            },
+            {
+              "text": " senior obstetrician, anaesthetist, physician. Oxygen to keep saturation at 94 to 98%, and at 95% or more before birth."
+            }
+          ]
+        },
+        {
+          "id": "i-cult",
+          "text": [
+            {
+              "text": "Take:",
+              "bold": true
+            },
+            {
+              "text": " blood cultures, lactate, blood count, creatinine, bilirubin, clotting, glucose; urine, high vaginal, wound or throat swabs; malaria and dengue tests. Do not let cultures delay the drug."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Antibiotics within 1 hour",
+              "bold": true
+            },
+            {
+              "text": " in shock or likely sepsis. If sepsis is only possible and she is not shocked, a quick work-up and a decision within 3 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-fluid",
+          "text": [
+            {
+              "text": "Fluid:",
+              "bold": true
+            },
+            {
+              "text": " balanced crystalloid 500 mL over 15 minutes, look again, repeat. SMFM advises "
+            },
+            {
+              "text": "1 to 2 L",
+              "bold": true
+            },
+            {
+              "text": " in the first 3 hours. The general adult rule of 30 mL/kg can flood a pregnant lung."
+            }
+          ]
+        },
+        {
+          "id": "i-pressor",
+          "text": [
+            {
+              "text": "Mean pressure still under 65 mmHg: noradrenaline",
+              "bold": true
+            },
+            {
+              "text": ", started through a good arm vein if there is no central line yet."
+            }
+          ]
+        },
+        {
+          "id": "i-source",
+          "text": [
+            {
+              "text": "Find and remove the source",
+              "bold": true
+            },
+            {
+              "text": " within hours: empty the uterus, drain the pus, cut out dead tissue."
+            }
+          ]
+        },
+        {
+          "id": "i-urine",
+          "text": "Catheter. Aim for 0.5 mL/kg an hour. Repeat the lactate."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-abx",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "First antibiotics, before cultures (adjust to your unit’s antibiogram)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Start IV"
+      ],
+      "rows": [
+        {
+          "id": "r-unk",
+          "cells": [
+            "Severe, source unknown",
+            [
+              {
+                "text": "Piperacillin-tazobactam 4.5 g every 6 hours, or "
+              },
+              {
+                "text": "meropenem 1 g every 8 hours",
+                "bold": true
+              },
+              {
+                "text": " where ESBL organisms are common or she is in shock"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox",
+          "cells": [
+            "Rash, fasciitis or suspected group A streptococcus",
+            [
+              {
+                "text": "Add clindamycin 900 mg every 8 hours",
+                "bold": true
+              },
+              {
+                "text": " to stop toxin; change to benzylpenicillin with clindamycin when proved. Immunoglobulin is a specialist decision"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mrsa",
+          "cells": [
+            "Wound, line or known MRSA",
+            "Add vancomycin, 25 to 30 mg/kg first dose, then by level"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endometritis, not shocked",
+            "Clindamycin 900 mg every 8 hours with gentamicin 5 mg/kg once daily"
+          ]
+        },
+        {
+          "id": "r-trop",
+          "cells": [
+            "Fever with no source, monsoon or rural",
+            [
+              {
+                "text": "Test for malaria: "
+              },
+              {
+                "text": "artesunate 2.4 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " at 0, 12 and 24 hours, then daily, in any trimester. Scrub typhus: azithromycin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oc-trap-sepsis",
+      "title": "Where people go wrong: tachycardia blamed on labour, breathlessness blamed on the baby",
+      "content": "\"She is anxious.\" \"It is the epidural.\" \"All mothers breathe fast.\" The respiratory rate does not rise in a normal pregnancy. A rate of 28 with a pulse of 125 is sepsis, haemorrhage, embolism or heart failure until you have ruled each one out. Count it yourself for a full minute; the chart often says 18 for everybody."
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-sepsis",
+      "questionId": "q-oc-sepsis"
+    },
+    {
+      "type": "text",
+      "id": "b-oc-deliver",
+      "content": [
+        {
+          "text": "Should you deliver?",
+          "bold": true
+        },
+        {
+          "text": " Sepsis from the lungs or kidney is not itself a reason: resuscitate, and the CTG usually improves with her. "
+        },
+        {
+          "text": "Deliver or empty the uterus promptly, whatever the gestation, when the uterus is the source.",
+          "bold": true
+        },
+        {
+          "text": " After that, decide by gestation, the fetal condition and how she responds. Steroids for the baby’s lungs may be given. Avoid tocolysis. A spinal in uncorrected shock or clotting failure is dangerous."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oc-more",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "If shock persists:",
+          "bold": true
+        },
+        {
+          "text": " add vasopressin at a fixed 0.03 units a minute (a sound second drug in pregnancy; it may act on oxytocin receptors, so watch for contractions), look at the heart with echo (sepsis can weaken it), and give "
+        },
+        {
+          "text": "hydrocortisone 200 mg a day IV",
+          "bold": true
+        },
+        {
+          "text": " (50 mg every 6 hours) when the vasopressor need goes on. Start insulin above 180 mg/dL. Give low molecular weight heparin once bleeding and clotting allow. Narrow the antibiotics when cultures come back. Tell the baby’s doctor: her baby may be infected too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-source",
+      "questionId": "q-oc-source"
+    },
+    {
+      "type": "heading",
+      "id": "h-oc-lungs",
+      "level": 1,
+      "text": "Lungs and ventilation, with drugs that are safe",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-oc-ards",
+      "content": [
+        {
+          "text": "ARDS",
+          "bold": true
+        },
+        {
+          "text": " is hypoxia (PaO2/FiO2 of 300 or less) with shadows in both lungs within a week of a trigger, not explained by heart failure or fluid. In pregnancy the triggers are pneumonia (influenza above all), sepsis, aspiration, severe pre-eclampsia, transfusion, embolism, and fluid given with tocolytics. Do an echo first: peripartum cardiomyopathy and mitral stenosis look the same and are treated differently. She falls fast, because her lungs hold less oxygen and she uses about 20% more."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-vent",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "Ventilating a pregnant woman",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-sat",
+          "cells": [
+            "Saturation",
+            [
+              {
+                "text": "95% or more before birth",
+                "bold": true
+              },
+              {
+                "text": " (PaO2 above about 70 mmHg). After birth, the usual 90 to 96%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tv",
+          "cells": [
+            "Tidal volume",
+            [
+              {
+                "text": "6 mL/kg of "
+              },
+              {
+                "text": "predicted",
+                "bold": true
+              },
+              {
+                "text": " weight, from her height, not her pregnant weight"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-plat",
+          "cells": [
+            "Plateau pressure",
+            "30 cmH2O or less. A heavy uterus stiffens the chest wall, so read it with care"
+          ]
+        },
+        {
+          "id": "r-co2",
+          "cells": [
+            "PaCO2",
+            "Aim for 30 to 40 mmHg. Up to about 50 is widely accepted to protect the lung. Evidence for 50 to 60 is thin: go there only if the lungs need it and the CTG stays normal. Do not drive it below 28: the uterine vessels narrow"
+          ]
+        },
+        {
+          "id": "r-prone",
+          "cells": [
+            "Prone",
+            "PaO2/FiO2 below 150: at least 12 to 16 hours a day. Possible in the third trimester with the belly hanging free"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Fluid",
+            "Keep her dry once shock is over. Pulmonary oedema: sit her up, CPAP, furosemide 20 to 40 mg IV, stop any tocolytic, and lower the pressure if it is high"
+          ]
+        },
+        {
+          "id": "r-ecmo",
+          "cells": [
+            "ECMO",
+            "Refer early if these fail. Pregnancy is not a bar"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oc-tube",
+      "content": [
+        {
+          "text": "Intubate early, with the best person first.",
+          "bold": true
+        },
+        {
+          "text": " The airway is swollen, the stomach is full and the oxygen store is small. Head up, uterus to the left, 3 minutes of tight-mask oxygen, nasal oxygen running, a video laryngoscope, and a tube of "
+        },
+        {
+          "text": "6.0 to 7.0 mm",
+          "bold": true
+        },
+        {
+          "text": ". Two failed tries: supraglottic airway, then the neck. "
+        },
+        {
+          "text": "Delivery to improve her lungs",
+          "bold": true
+        },
+        {
+          "text": " helps less than hoped. Do it for obstetric reasons, or when a baby likely to live is stuck in a mother whose oxygen cannot be held."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-drugs",
+      "caption": "Drugs in the pregnant patient in intensive care",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Use",
+        "Avoid or take care"
+      ],
+      "rows": [
+        {
+          "id": "r-sed",
+          "cells": [
+            "Sedation and pain",
+            "Fentanyl, morphine, propofol, midazolam. Tell the newborn team",
+            "NSAIDs from 20 weeks (fetal kidney, low liquor) and above all from 28 weeks (closing duct)"
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Paralysis",
+            "Suxamethonium, rocuronium, atracurium",
+            [
+              {
+                "text": "Magnesium makes them last longer",
+                "bold": true
+              },
+              {
+                "text": ": use a nerve stimulator"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Blood pressure",
+            "Labetalol, hydralazine, nifedipine; noradrenaline for shock",
+            "ACE inhibitors and ARBs. Long nitroprusside"
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            "Clots",
+            "Heparin and LMWH do not cross the placenta",
+            "Warfarin, direct oral anticoagulants"
+          ]
+        },
+        {
+          "id": "r-abx",
+          "cells": [
+            "Infection",
+            "Penicillins, cephalosporins, meropenem, clindamycin, azithromycin",
+            "Tetracyclines after the first trimester; aminoglycosides need levels"
+          ]
+        },
+        {
+          "id": "r-seiz",
+          "cells": [
+            "Fits",
+            "Magnesium for eclampsia; levetiracetam for others",
+            "Valproate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oc-pearl-life",
+      "content": "No drug or scan that will save the mother is forbidden. The most dangerous thing for a fetus is a mother who is hypoxic, shocked or dead."
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-ards",
+      "questionId": "q-oc-ards"
+    },
+    {
+      "type": "heading",
+      "id": "h-oc-trauma",
+      "level": 1,
+      "text": "Trauma, scans and surgery",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-oc-injury",
+      "content": [
+        {
+          "text": "Treat the mother first, by the usual order: bleeding, airway, breathing, circulation. Then add what pregnancy changes. She can lose more than a litre before her pressure falls, and "
+        },
+        {
+          "text": "the uterus is the first organ she shuts down",
+          "bold": true
+        },
+        {
+          "text": ", so an abnormal CTG may be the first sign of her shock. From 20 weeks push or tilt the uterus to the left. Put a chest drain one or two spaces higher than usual, as the diaphragm has risen. Pass a gastric tube. A fibrinogen under 2 g/L is abnormal and suggests abruption. Give tranexamic acid 1 g within 3 hours if she is bleeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-injuries",
+      "caption": "What the injury does in pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "Look for"
+      ],
+      "rows": [
+        {
+          "id": "r-blunt",
+          "cells": [
+            "Blunt: road crash, fall, assault",
+            [
+              {
+                "text": "Abruption",
+                "bold": true
+              },
+              {
+                "text": ", often with little or no bleeding seen, even after a minor blow. Scan misses at least half. Then uterine rupture, preterm labour, pelvic fracture with fetal head injury"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pen",
+          "cells": [
+            "Penetrating",
+            "The uterus and fetus shield the bowel below; stabs above the uterus hit crowded bowel"
+          ]
+        },
+        {
+          "id": "r-burn",
+          "cells": [
+            "Burns",
+            "Fetal loss climbs with the burnt area. Early intubation, generous fluid, carbon monoxide binds fetal blood harder"
+          ]
+        },
+        {
+          "id": "r-viol",
+          "cells": [
+            "Any injury with a story that does not fit",
+            [
+              {
+                "text": "Violence at home. See her alone and ask",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oc-fetalmon",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-when",
+          "text": [
+            {
+              "text": "From the age your nursery can save (24 to 28 weeks), start CTG "
+            },
+            {
+              "text": "as soon as the mother is stable",
+              "bold": true
+            },
+            {
+              "text": ". Before that, only listen for the heart."
+            }
+          ]
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "At least 4 hours",
+              "bold": true
+            },
+            {
+              "text": ", even after a minor blow to the belly. Some units use 6."
+            }
+          ]
+        },
+        {
+          "id": "i-24",
+          "text": [
+            {
+              "text": "Go on to 24 hours",
+              "bold": true
+            },
+            {
+              "text": " with contractions (6 or more an hour), pain or tenderness, bleeding, an abnormal trace, a low fibrinogen, or a violent mechanism."
+            }
+          ]
+        },
+        {
+          "id": "i-antid",
+          "text": [
+            {
+              "text": "RhD-negative: anti-D 300 micrograms within 72 hours",
+              "bold": true
+            },
+            {
+              "text": ", with a Kleihauer test for a larger bleed. A negative test does not exclude abruption."
+            }
+          ]
+        },
+        {
+          "id": "i-tet",
+          "text": "Tetanus toxoid is safe and should be given when needed."
+        },
+        {
+          "id": "i-home",
+          "text": [
+            {
+              "text": "Before home: come back for pain, bleeding, leaking or fewer movements. Seat belt: lap strap "
+            },
+            {
+              "text": "under",
+              "bold": true
+            },
+            {
+              "text": " the bump across the hips, shoulder strap between the breasts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-scan",
+      "caption": "Dose to the fetus. Harm has not been shown below 50 mGy",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Fetal dose (mGy)"
+      ],
+      "rows": [
+        {
+          "id": "r-cxr",
+          "cells": [
+            "Chest X-ray, two views",
+            "0.0005 to 0.01"
+          ]
+        },
+        {
+          "id": "r-head",
+          "cells": [
+            "CT head or neck",
+            "0.001 to 0.01"
+          ]
+        },
+        {
+          "id": "r-chest",
+          "cells": [
+            "CT chest or CT pulmonary angiogram",
+            "0.01 to 0.66"
+          ]
+        },
+        {
+          "id": "r-axr",
+          "cells": [
+            "Abdominal X-ray",
+            "0.1 to 3"
+          ]
+        },
+        {
+          "id": "r-act",
+          "cells": [
+            "CT abdomen",
+            "1.3 to 35"
+          ]
+        },
+        {
+          "id": "r-pct",
+          "cells": [
+            "CT pelvis",
+            "10 to 50"
+          ]
+        },
+        {
+          "id": "r-mri",
+          "cells": [
+            "Ultrasound, MRI",
+            "None. Avoid gadolinium unless nothing else will answer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-trauma",
+      "questionId": "q-oc-trauma"
+    },
+    {
+      "type": "trap",
+      "id": "b-oc-trap-ct",
+      "title": "Where people go wrong: refusing the CT",
+      "content": [
+        {
+          "text": "A pregnant woman with a seat belt bruise across the belly waits 5 hours for \"a radiation opinion\" and dies of a bleeding spleen. One CT of the abdomen is below the level of proven harm, and iodinated contrast may be used. The honest counselling line is a very small rise in the lifetime cancer risk of the child. Ultrasound first if it will answer quickly; if not, "
+        },
+        {
+          "text": "scan her as you would any patient",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oc-surgery",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-need",
+          "text": [
+            {
+              "text": "Needed surgery is never refused",
+              "bold": true
+            },
+            {
+              "text": " because of pregnancy. Appendicitis, a twisted ovary and cholecystitis go to theatre now: perforation harms the fetus more than the operation. Truly elective surgery waits until after birth; the second trimester suits what cannot wait."
+            }
+          ]
+        },
+        {
+          "id": "i-pos",
+          "text": "From about 20 weeks, tilt 15 degrees to the left. Full-stomach precautions. Keep her pressure, oxygen and PaCO2 at pregnancy values."
+        },
+        {
+          "id": "i-lap",
+          "text": "Laparoscopy is possible in every trimester. Enter by the open method or high and away from the uterus, with gas at 10 to 15 mmHg."
+        },
+        {
+          "id": "i-fhr",
+          "text": "Before viability, check the fetal heart before and after. After viability, CTG before and after at least, with an obstetrician ready."
+        },
+        {
+          "id": "i-toc",
+          "text": "No routine tocolysis. Steroids if birth before 34 weeks looks likely. Compression, and heparin by risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-ct",
+      "questionId": "q-oc-ct"
+    },
+    {
+      "type": "heading",
+      "id": "h-oc-arrest",
+      "level": 1,
+      "text": "Cardiac arrest and amniotic fluid embolism",
+      "minutes": 9
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-oc-mnem",
+      "mnemonic": "A to H",
+      "expansion": [
+        {
+          "text": "Causes of arrest in pregnancy. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "naesthesia (high block, failed airway, local anaesthetic). "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "leeding. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "ardiovascular (cardiomyopathy, infarction, aortic tear). "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "rugs (magnesium, opioid). "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "mbolism (lung, amniotic fluid, air). "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "ever (sepsis). "
+        },
+        {
+          "text": "G",
+          "bold": true
+        },
+        {
+          "text": "eneral: the usual H’s and T’s. "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ypertension (eclampsia, brain bleed)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oc-cpr",
+      "caption": "What is the same, and what changes",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "In pregnancy"
+      ],
+      "rows": [
+        {
+          "id": "r-comp",
+          "cells": [
+            "Compressions",
+            [
+              {
+                "text": "The same:",
+                "bold": true
+              },
+              {
+                "text": " centre of the chest, 100 to 120 a minute, 5 to 6 cm deep, "
+              },
+              {
+                "text": "flat on her back",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shock",
+          "cells": [
+            "Defibrillation",
+            [
+              {
+                "text": "The same energy and pads.",
+                "bold": true
+              },
+              {
+                "text": " Take off fetal monitors, but never delay a shock for it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adr",
+          "cells": [
+            "Drugs",
+            [
+              {
+                "text": "The same doses:",
+                "bold": true
+              },
+              {
+                "text": " adrenaline 1 mg every 3 to 5 minutes, amiodarone 300 mg. The one exception is local anaesthetic poisoning (last row)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lud",
+          "cells": [
+            "Uterus at or above the umbilicus",
+            [
+              {
+                "text": "Push it to the left by hand",
+                "bold": true
+              },
+              {
+                "text": " the whole time. Do not tilt her: compressions fail on a slope"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            "IV line",
+            [
+              {
+                "text": "Above the diaphragm:",
+                "bold": true
+              },
+              {
+                "text": " arm or neck, or bone in the upper arm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            "Airway",
+            "Early, by the most skilled person, with a smaller tube"
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            "On magnesium",
+            [
+              {
+                "text": "Stop it. "
+              },
+              {
+                "text": "Calcium chloride 10% 10 mL, or calcium gluconate 10% 30 mL, IV",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-la",
+          "cells": [
+            "After local anaesthetic",
+            [
+              {
+                "text": "Lipid emulsion 20%, 1.5 mL/kg over 1 minute, then 15 mL/kg an hour.",
+                "bold": true
+              },
+              {
+                "text": " No pulse at 5 minutes: double the rate and repeat the bolus, up to twice, 5 minutes apart. Maximum 12 mL/kg in all. "
+              },
+              {
+                "text": "Small adrenaline doses, 1 microgram/kg or less, not 1 mg",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oc-rh",
+      "content": [
+        {
+          "text": "Resuscitative hysterotomy",
+          "bold": true
+        },
+        {
+          "text": " (the old \"perimortem caesarean\") is part of the mother’s resuscitation. An empty uterus lets blood return and the lungs move. Do it if the fundus is at or above the umbilicus, about 20 weeks, "
+        },
+        {
+          "text": "whether or not the baby is alive",
+          "bold": true
+        },
+        {
+          "text": ". Prepare at the moment of arrest. "
+        },
+        {
+          "text": "No pulse at 4 minutes: cut. Baby out by 5 minutes",
+          "bold": true
+        },
+        {
+          "text": " (the AHA goal in 2025). European and UK guidance of 2025 agrees: early, and where she lies. If the arrest plainly cannot be survived, cut at once. Past 5 minutes, still do it: later births have saved mothers and babies."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oc-rhhow",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-where",
+          "text": [
+            {
+              "text": "Where she lies.",
+              "bold": true
+            },
+            {
+              "text": " Do not move her to theatre. Compressions go on throughout. A scalpel and two clamps are enough; no time for scrubbing or a catheter."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": "Vertical skin cut from the umbilicus to the pubis, or the transverse cut you do fastest. Vertical cut in the uterus."
+        },
+        {
+          "id": "i-out",
+          "text": "Deliver the baby to the newborn team, then the placenta. Wipe the cavity and pack it."
+        },
+        {
+          "id": "i-close",
+          "text": [
+            {
+              "text": "When her pulse comes back, she will bleed.",
+              "bold": true
+            },
+            {
+              "text": " Close the uterus in one running layer, give oxytocin slowly, tranexamic acid and blood, then move her to theatre."
+            }
+          ]
+        },
+        {
+          "id": "i-post",
+          "text": "Afterwards: ICU, avoid fever, treat the cause, antibiotics, and a debrief for family and staff."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oc-trap-theatre",
+      "title": "Where people go wrong: taking her to theatre first",
+      "content": "Moving an arrested woman costs the only 5 minutes she has, and nobody gives good compressions in a lift. The second error is looking for the fetal heart. Its presence changes nothing: the operation is for her. The third is waiting for the obstetrician when a surgeon is standing there."
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-arrest",
+      "questionId": "q-oc-arrest"
+    },
+    {
+      "type": "text",
+      "id": "b-oc-afe",
+      "content": [
+        {
+          "text": "Amniotic fluid embolism:",
+          "bold": true
+        },
+        {
+          "text": " sudden collapse, breathlessness or a fit in labour or soon after birth, then bleeding that will not clot. No test proves it. Research criteria want all four: "
+        },
+        {
+          "text": "sudden arrest or systolic below 90 with breathing failure; DIC; onset in labour or within 30 minutes of the placenta; no fever.",
+          "bold": true
+        },
+        {
+          "text": " At the bedside, treat before the DIC appears. It is a reaction to fetal material rather than a plug: first the lung vessels tighten and the right heart fails, then the left heart weakens and clotting collapses."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-oc-aferx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cpr",
+          "text": "Arrest: as above, hysterotomy included."
+        },
+        {
+          "id": "i-rv",
+          "text": [
+            {
+              "text": "Right heart phase: "
+            },
+            {
+              "text": "noradrenaline, little fluid",
+              "bold": true
+            },
+            {
+              "text": ", dobutamine or milrinone, avoid hypoxia and a high PaCO2; inhaled nitric oxide if you have it."
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Start the massive transfusion protocol "
+            },
+            {
+              "text": "before the results",
+              "bold": true
+            },
+            {
+              "text": ". Fibrinogen first: cryoprecipitate 10 units. Tranexamic acid 1 g."
+            }
+          ]
+        },
+        {
+          "id": "i-uterus",
+          "text": "Expect an atonic uterus. Oxytocics early, then balloon, sutures, hysterectomy."
+        },
+        {
+          "id": "i-ecmo",
+          "text": "ECMO where there is a team. Mixtures of atropine, ondansetron and ketorolac rest on case reports only."
+        },
+        {
+          "id": "i-else",
+          "text": "Keep looking for pulmonary embolism, eclampsia, haemorrhage, anaphylaxis, a high spinal and infarction."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-oc-lesson",
+      "title": "The first five minutes",
+      "minutes": 5,
+      "reason": "The order and the clock are what fail in a real maternal arrest. Setting the steps in sequence and choosing at each minute trains that better than a list.",
+      "intro": "Run one arrest from collapse to birth.",
+      "case": "Farida, 31, is 33 weeks pregnant with severe pre-eclampsia, on a magnesium infusion in the HDU. The nurse finds her grey and not breathing. There is no pulse. The fundus is well above the umbilicus.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you do first?",
+          "hint": "What keeps blood going to the brain?",
+          "why": "Compressions start at once, flat on a firm surface, while a colleague calls the arrest, obstetric and newborn teams together.",
+          "options": [
+            {
+              "id": "op-comp",
+              "text": "Compressions flat on her back, and call all three teams",
+              "right": true
+            },
+            {
+              "id": "op-tilt",
+              "text": "Turn her on her left side, then start compressions",
+              "why": "Compressions on a slope lose force. Move the uterus, not the woman."
+            },
+            {
+              "id": "op-fhr",
+              "text": "Check the fetal heart",
+              "why": "It changes nothing and costs time."
+            },
+            {
+              "id": "op-lift",
+              "text": "Move her to theatre",
+              "why": "She has about 5 minutes. Everything happens here."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the next events in order.",
+          "hint": "Two helpers arrive in the first minute. The knife comes out at 4.",
+          "why": "The uterus is moved as soon as a second pair of hands is there. The rhythm is checked at 2 minutes, and the decision to cut falls at 4.",
+          "items": [
+            {
+              "id": "it-lud",
+              "text": "Second helper pushes the uterus to the left by hand and keeps it there"
+            },
+            {
+              "id": "it-pads",
+              "text": "Pads on, first rhythm check, shock if the rhythm allows"
+            },
+            {
+              "id": "it-drugs",
+              "text": "Arm vein: adrenaline 1 mg"
+            },
+            {
+              "id": "it-cut",
+              "text": "4 minutes, no pulse: start the hysterotomy on the bed"
+            },
+            {
+              "id": "it-out",
+              "text": "5 minutes: baby and placenta out, compressions still going"
+            },
+            {
+              "id": "it-close",
+              "text": "Pulse back: close the uterus and treat bleeding"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ca",
+          "prompt": "Which drug is needed because of her treatment?",
+          "adds": "The rhythm is asystole. The magnesium pump was set to ten times the ordered rate.",
+          "hint": "What reverses magnesium?",
+          "why": "Stop the pump. Calcium chloride 10% 10 mL, or calcium gluconate 10% 30 mL, opposes magnesium at the heart and the nerve endings.",
+          "options": [
+            {
+              "id": "op-lipid",
+              "text": "Lipid emulsion 20%",
+              "why": "That is for local anaesthetic toxicity."
+            },
+            {
+              "id": "op-nal",
+              "text": "Naloxone",
+              "why": "She has had no opioid."
+            },
+            {
+              "id": "op-calc",
+              "text": "Calcium IV",
+              "right": true
+            },
+            {
+              "id": "op-more",
+              "text": "Magnesium 4 g for a possible fit",
+              "why": "She already has too much."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-late",
+          "prompt": "The scalpel arrives at 7 minutes. She still has no pulse. Do you cut?",
+          "hint": "Who is the operation for?",
+          "why": "Four and five minutes are goals, not limits. The chance falls with time but does not reach zero at 5.",
+          "answer": [
+            {
+              "text": "Yes, at once.",
+              "bold": true
+            },
+            {
+              "text": " Emptying the uterus is still her best chance."
+            }
+          ]
+        }
+      ],
+      "fallback": "Start compressions flat on her back and call the arrest, obstetric and newborn teams together. A second person pushes the uterus to the left by hand. Pads on, shock if needed, adrenaline 1 mg through an arm vein. Stop magnesium and give calcium. At 4 minutes with no pulse, start the hysterotomy where she lies and have the baby out by 5. If you are late, still do it. When the pulse returns she will bleed: close, give blood and find the cause."
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-afe",
+      "questionId": "q-oc-afe"
+    },
+    {
+      "type": "question",
+      "id": "b-q-oc-mg",
+      "questionId": "q-oc-mg"
+    },
+    {
+      "type": "summary",
+      "id": "b-oc-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "One red or two yellow signs: see her now. Respiratory rate is the best early sign."
+        },
+        {
+          "id": "p2",
+          "text": "Sepsis: cultures, antibiotics within 1 hour, 1 to 2 L in 500 mL steps, noradrenaline for a mean of 65, source out."
+        },
+        {
+          "id": "p3",
+          "text": "Deliver for sepsis only if the uterus is the source, or for an obstetric reason."
+        },
+        {
+          "id": "p4",
+          "text": "ARDS: saturation 95% or more before birth, 6 mL/kg of predicted weight, prone is possible."
+        },
+        {
+          "id": "p5",
+          "text": "Trauma: CTG for at least 4 hours, 24 if anything is abnormal. Anti-D within 72 hours."
+        },
+        {
+          "id": "p6",
+          "text": "No proven fetal harm below 50 mGy. Do the CT she needs."
+        },
+        {
+          "id": "p7",
+          "text": "Arrest: flat, uterus pushed left by hand, line above the diaphragm, same shocks and drugs."
+        },
+        {
+          "id": "p8",
+          "text": "No pulse at 4 minutes: cut where she lies, baby out by 5."
+        },
+        {
+          "id": "p9",
+          "text": "On magnesium: stop it and give calcium. AFE: blood and fibrinogen before the results."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oc-meows",
+      "stem": "Six hours after a caesarean: temperature 37.4, pulse 112, BP 98/60, respiratory rate 24, saturation 96%, alert. On the MEOWS chart, what does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No trigger: nothing is red"
+        },
+        {
+          "key": "B",
+          "text": "A trigger: she needs a doctor at the bedside now"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the chart in 4 hours"
+        },
+        {
+          "key": "D",
+          "text": "Transfer straight to ICU"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Each value alone looks tolerable, which is why the chart counts yellows.",
+          "C": "That is ward routine. She may be bleeding inside.",
+          "D": "Her numbers are worrying. She needs an examination and a diagnosis before a place."
+        },
+        "whyRight": [
+          {
+            "text": "Three yellows. After a caesarean this is "
+          },
+          {
+            "text": "concealed bleeding until proved otherwise",
+            "bold": true
+          },
+          {
+            "text": ": examine, scan, haemoglobin, lactate. A trigger starts an examination."
+          }
+        ],
+        "memoryCues": [
+          "One red or two yellows."
+        ],
+        "allOptions": {
+          "A": "Two yellows also trigger.",
+          "B": "Correct. Pulse, systolic and respiratory rate are all yellow.",
+          "C": "Too late for a hidden bleed.",
+          "D": "Assess and resuscitate first."
+        },
+        "references": [
+          {
+            "source": "MEOWS validation study (Anaesthesia 2012)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "early warning score"
+      ],
+      "teaches": [
+        "b-oc-meows",
+        "b-oc-trigger"
+      ]
+    },
+    {
+      "id": "q-oc-sepsis",
+      "stem": "A woman 3 days after birth has a temperature of 35.8, pulse 126, respiratory rate 30, BP 84/46 and lactate 4.6 mmol/L. What is the best first hour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paracetamol, oral antibiotics, review in the morning"
+        },
+        {
+          "key": "B",
+          "text": "Fluid 30 mL/kg as fast as possible, then think about antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "Cultures, IV antibiotics now, 500 mL boluses with review, noradrenaline if the mean stays under 65, and a search for the source"
+        },
+        {
+          "key": "D",
+          "text": "CT scan first to find the source"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She has no fever, so it looks mild. Low temperature in sepsis is a bad sign.",
+          "B": "30 mL/kg is the general adult figure. It risks pulmonary oedema here, and antibiotics cannot wait.",
+          "D": "Source control matters. It follows the first antibiotics and fluid."
+        },
+        "whyRight": [
+          {
+            "text": "She is in "
+          },
+          {
+            "text": "septic shock",
+            "bold": true
+          },
+          {
+            "text": ". Antibiotics go in within the hour. Fluid is given in 500 mL steps to about "
+          },
+          {
+            "text": "1 to 2 L",
+            "bold": true
+          },
+          {
+            "text": ", then noradrenaline. Look in the uterus, wound, perineum, breast and urine."
+          }
+        ],
+        "memoryCues": [
+          "Culture, cover, fill, squeeze, source."
+        ],
+        "allOptions": {
+          "A": "She is in shock.",
+          "B": "Order and volume are wrong.",
+          "C": "Correct. All parts run together.",
+          "D": "Resuscitate before the scanner."
+        },
+        "references": [
+          {
+            "source": "SMFM Consult Series 67: maternal sepsis (2023)"
+          },
+          {
+            "source": "NICE NG255: suspected sepsis in pregnant or recently pregnant people (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "septic shock"
+      ],
+      "teaches": [
+        "b-oc-hour"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Is this sepsis?",
+          "body": "Infection plus a failing organ. Pressure, lactate and breathing say yes."
+        },
+        {
+          "kind": "concept",
+          "title": "Why cold?",
+          "body": "A low temperature in infection carries a worse outlook than a high one."
+        },
+        {
+          "kind": "compare",
+          "title": "How much fluid?",
+          "body": "General rule 30 mL/kg. In pregnancy 1 to 2 L in steps: low protein pressure makes lungs leak."
+        },
+        {
+          "kind": "case",
+          "title": "After 1.5 L",
+          "body": "Mean pressure 58: start noradrenaline, do not hang more fluid."
+        },
+        {
+          "kind": "recap",
+          "title": "One hour",
+          "body": "Cultures, antibiotics, 500 mL steps, noradrenaline, source."
+        }
+      ]
+    },
+    {
+      "id": "q-oc-source",
+      "stem": [
+        {
+          "text": "At 26 weeks a woman in septic shock from "
+        },
+        {
+          "text": "proven chorioamnionitis",
+          "bold": true
+        },
+        {
+          "text": " is improving slightly on antibiotics and noradrenaline. The baby is alive. What about delivery?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for 48 hours of steroids first"
+        },
+        {
+          "key": "B",
+          "text": "Give a tocolytic to reach 28 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Continue antibiotics alone because she is improving"
+        },
+        {
+          "key": "D",
+          "text": "Deliver promptly: the uterus is the source"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids help a baby of 26 weeks. Start them if there is time, but the infected uterus cannot wait two days.",
+          "B": "More weeks help babies. Not in an infected uterus.",
+          "C": "Improvement is tempting. The drugs reach an infected uterus poorly."
+        },
+        "whyRight": [
+          {
+            "text": "When the "
+          },
+          {
+            "text": "uterus is the source, empty it",
+            "bold": true
+          },
+          {
+            "text": ", whatever the gestation, by the safest route, usually vaginal if quick. Had this been pneumonia, you would treat her and leave the pregnancy."
+          }
+        ],
+        "memoryCues": [
+          "Uterus infected: out. Lung infected: leave."
+        ],
+        "allOptions": {
+          "A": "Do not wait to complete the course.",
+          "B": "Contraindicated.",
+          "C": "The source remains.",
+          "D": "Correct. Source control, whatever the gestation."
+        },
+        "references": [
+          {
+            "source": "SMFM Consult Series 67: maternal sepsis (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "source control"
+      ],
+      "teaches": [
+        "b-oc-deliver"
+      ]
+    },
+    {
+      "id": "q-oc-ards",
+      "stem": "A 160 cm woman at 30 weeks, now 78 kg, is ventilated for influenza ARDS. Predicted body weight is 52 kg. Which setting is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidal volume about 310 mL, saturation 95% or more"
+        },
+        {
+          "key": "B",
+          "text": "Tidal volume about 470 mL, saturation 95% or more"
+        },
+        {
+          "key": "C",
+          "text": "Tidal volume about 310 mL, saturation 88% is enough"
+        },
+        {
+          "key": "D",
+          "text": "Tidal volume about 520 mL to reach a PaCO2 of 25"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It uses 6 mL/kg of the weight on the scale. Lungs do not grow with pregnancy weight.",
+          "C": "88 to 92% is accepted in other adults with ARDS. The fetus needs more.",
+          "D": "Pregnancy lowers PaCO2 to about 30. Forcing it lower narrows uterine vessels."
+        },
+        "whyRight": [
+          {
+            "text": "6 x 52 = "
+          },
+          {
+            "text": "312 mL",
+            "bold": true
+          },
+          {
+            "text": ". Before birth keep saturation at "
+          },
+          {
+            "text": "95% or more",
+            "bold": true
+          },
+          {
+            "text": ". A PaCO2 up to about 50 mmHg is accepted."
+          }
+        ],
+        "memoryCues": [
+          "Height sets the breath; the baby sets the saturation."
+        ],
+        "allOptions": {
+          "A": "Correct. 6 mL/kg of predicted weight, with a fetal oxygen target.",
+          "B": "Overstretches the lung.",
+          "C": "Too low before birth.",
+          "D": "Harms lung and placenta."
+        },
+        "references": [
+          {
+            "source": "ARDS Network lung-protective ventilation trial (N Engl J Med 2000)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ARDS",
+        "ventilation"
+      ],
+      "teaches": [
+        "b-oc-vent"
+      ]
+    },
+    {
+      "id": "q-oc-trauma",
+      "stem": "A woman at 32 weeks fell from a scooter. She is well, with mild lower abdominal ache. The CTG is normal but shows 8 contractions in the first hour. Blood group O negative. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Home after a normal ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "Observe 4 hours, then home; no anti-D as there is no bleeding"
+        },
+        {
+          "key": "C",
+          "text": "Give nifedipine to stop the contractions"
+        },
+        {
+          "key": "D",
+          "text": "Continue CTG to 24 hours, clotting with fibrinogen, Kleihauer, and anti-D 300 micrograms"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal scan reassures everyone. It misses at least half of abruptions.",
+          "B": "Four hours is the minimum for a woman with nothing abnormal. Fetal blood can cross without visible bleeding.",
+          "C": "They look like preterm labour. After trauma they may be abruption, and the drug hides it."
+        },
+        "whyRight": [
+          {
+            "text": "Six or more contractions an hour",
+            "bold": true
+          },
+          {
+            "text": " after trauma means watch for "
+          },
+          {
+            "text": "24 hours",
+            "bold": true
+          },
+          {
+            "text": " for abruption. Anti-D goes in within 72 hours, with a Kleihauer to find a larger bleed."
+          }
+        ],
+        "memoryCues": [
+          "4 hours if clean, 24 if not."
+        ],
+        "allOptions": {
+          "A": "Contractions are the warning.",
+          "B": "Wrong on both counts.",
+          "C": "Masks the diagnosis.",
+          "D": "Correct. Six or more contractions an hour extends the watch."
+        },
+        "references": [
+          {
+            "source": "ATLS, 11th edition: trauma in pregnancy"
+          },
+          {
+            "source": "ACOG Practice Bulletin 181: prevention of Rh D alloimmunization (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trauma",
+        "abruption"
+      ],
+      "teaches": [
+        "b-oc-fetalmon"
+      ]
+    },
+    {
+      "id": "q-oc-ct",
+      "stem": "At 14 weeks a stable woman has left upper abdominal pain after a road crash. The bedside scan is unclear and she is a little tachycardic. The team hesitates over CT. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Avoid CT; no dose is safe in the first half of pregnancy"
+        },
+        {
+          "key": "B",
+          "text": "Do the contrast CT now after a short explanation"
+        },
+        {
+          "key": "C",
+          "text": "MRI is always preferred"
+        },
+        {
+          "key": "D",
+          "text": "Offer termination after the CT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radiation does harm at high doses, and at 8 to 15 weeks the brain is most sensitive. That needs more than one CT gives.",
+          "C": "MRI has no radiation. It is slow and far from the resuscitation team.",
+          "D": "This advice is still given and is wrong. The dose does not justify it."
+        },
+        "whyRight": [
+          {
+            "text": "CT of the abdomen gives the fetus about "
+          },
+          {
+            "text": "1.3 to 35 mGy",
+            "bold": true
+          },
+          {
+            "text": ". Malformation, loss and brain harm have not been shown below "
+          },
+          {
+            "text": "50 mGy",
+            "bold": true
+          },
+          {
+            "text": ". A missed splenic injury kills both. Iodinated contrast may be used."
+          }
+        ],
+        "memoryCues": [
+          "Under 50: scan."
+        ],
+        "allOptions": {
+          "A": "One CT is under the threshold.",
+          "B": "Correct. 1.3 to 35 mGy, below 50.",
+          "C": "Wrong place for a possible bleed.",
+          "D": "No basis at this dose."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 723: diagnostic imaging during pregnancy (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiation",
+        "CT"
+      ],
+      "teaches": [
+        "b-oc-scan",
+        "b-oc-trap-ct"
+      ]
+    },
+    {
+      "id": "q-oc-arrest",
+      "stem": "A woman at 30 weeks collapses in the ward without a pulse. CPR began at once. The clock reads 4 minutes and there is still no pulse. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move her to theatre for a caesarean"
+        },
+        {
+          "key": "B",
+          "text": "Scan for the fetal heart and operate only if it is beating"
+        },
+        {
+          "key": "C",
+          "text": "Open the abdomen now, on the bed, with CPR continuing"
+        },
+        {
+          "key": "D",
+          "text": "Tilt her 30 degrees and continue CPR for 10 minutes"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A caesarean belongs in theatre. This one does not: the journey uses up her chance.",
+          "B": "It feels right to check who will benefit. The mother will, either way.",
+          "D": "Tilt relieves the great vessels in a living patient. In arrest it weakens compressions."
+        },
+        "whyRight": [
+          {
+            "text": "The hysterotomy is part of "
+          },
+          {
+            "text": "her",
+            "bold": true
+          },
+          {
+            "text": " resuscitation. Start at "
+          },
+          {
+            "text": "4 minutes",
+            "bold": true
+          },
+          {
+            "text": " and deliver by "
+          },
+          {
+            "text": "5",
+            "bold": true
+          },
+          {
+            "text": ", on the bed, with the uterus held to the left until you cut."
+          }
+        ],
+        "memoryCues": [
+          "4 to cut, 5 to be out."
+        ],
+        "allOptions": {
+          "A": "Operate where she lies.",
+          "B": "The fetal heart is irrelevant.",
+          "C": "Correct. Baby out by 5 minutes.",
+          "D": "Keep her flat and use a hand."
+        },
+        "references": [
+          {
+            "source": "American Heart Association guidelines for CPR: cardiac arrest in pregnancy (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cardiac arrest",
+        "resuscitative hysterotomy"
+      ],
+      "teaches": [
+        "b-oc-rh",
+        "b-oc-cpr"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two patients, one priority",
+          "body": "Saving her is what saves the baby."
+        },
+        {
+          "kind": "concept",
+          "title": "What the uterus does",
+          "body": "From about 20 weeks it presses on the great veins, so compressions move little blood."
+        },
+        {
+          "kind": "compare",
+          "title": "Hand or tilt?",
+          "body": "Hand: chest stays flat. Tilt: compressions slide off."
+        },
+        {
+          "kind": "case",
+          "title": "No obstetrician",
+          "body": "The surgeon or emergency doctor cuts. Any quick way in is the right one."
+        },
+        {
+          "kind": "recap",
+          "title": "Clock",
+          "body": "0 compress, 4 cut, 5 out."
+        }
+      ]
+    },
+    {
+      "id": "q-oc-afe",
+      "stem": "Minutes after a normal birth a woman gasps, turns blue and has a pressure of 60/30. Ten minutes later she bleeds from the vagina and drip sites. There is no fever. What is the best treatment now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Large clear fluid boluses until the pressure is normal"
+        },
+        {
+          "key": "B",
+          "text": "Noradrenaline, early intubation, massive transfusion with fibrinogen now"
+        },
+        {
+          "key": "C",
+          "text": "Thrombolysis for pulmonary embolism"
+        },
+        {
+          "key": "D",
+          "text": "Wait for the clotting report"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low pressure suggests an empty heart. Here the right heart is failing and overfull.",
+          "C": "Sudden collapse with hypoxia fits a clot. Bleeding from drip sites does not.",
+          "D": "Treating by results is good habit. In amniotic fluid embolism they come too late."
+        },
+        "whyRight": [
+          {
+            "text": "Collapse, hypoxia and then DIC within 30 minutes of birth is "
+          },
+          {
+            "text": "amniotic fluid embolism",
+            "bold": true
+          },
+          {
+            "text": ". Support the right heart with "
+          },
+          {
+            "text": "noradrenaline and little fluid",
+            "bold": true
+          },
+          {
+            "text": ". Start blood and cryoprecipitate before the report."
+          }
+        ],
+        "memoryCues": [
+          "Blue, then low, then bleeding."
+        ],
+        "allOptions": {
+          "A": "Worsens the right heart and dilutes clotting.",
+          "B": "Correct. Supports the heart and the clotting together.",
+          "C": "Would be fatal in DIC.",
+          "D": "Start products now."
+        },
+        "references": [
+          {
+            "source": "SMFM: amniotic fluid embolism, diagnosis and management (2016)"
+          },
+          {
+            "source": "SMFM: checklist for amniotic fluid embolism (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "amniotic fluid embolism"
+      ],
+      "teaches": [
+        "b-oc-afe",
+        "b-oc-aferx"
+      ]
+    },
+    {
+      "id": "q-oc-mg",
+      "stem": "A woman on magnesium sulphate for eclampsia arrests. Which addition to standard CPR is specific to her treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Calcium chloride 10% 10 mL IV after stopping the infusion"
+        },
+        {
+          "key": "B",
+          "text": "Sodium bicarbonate 50 mL"
+        },
+        {
+          "key": "C",
+          "text": "A lower shock energy to protect the fetus"
+        },
+        {
+          "key": "D",
+          "text": "Half-dose adrenaline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is given in some arrests. It does not oppose magnesium.",
+          "C": "Worry about current through the uterus is common. Very little reaches it.",
+          "D": "Adrenaline can narrow uterine vessels. In this arrest she needs the full dose; only local anaesthetic poisoning calls for less."
+        },
+        "whyRight": [
+          {
+            "text": "Stop the magnesium and give "
+          },
+          {
+            "text": "calcium chloride 10% 10 mL",
+            "bold": true
+          },
+          {
+            "text": " or "
+          },
+          {
+            "text": "calcium gluconate 10% 30 mL",
+            "bold": true
+          },
+          {
+            "text": ". Everything else is standard: same shocks, same drugs, uterus pushed left, hysterotomy at 4 minutes."
+          }
+        ],
+        "memoryCues": [
+          "Magnesium stops, calcium starts."
+        ],
+        "allOptions": {
+          "A": "Correct. Calcium opposes magnesium.",
+          "B": "Not the antidote.",
+          "C": "The energy is the same.",
+          "D": "Doses do not change."
+        },
+        "references": [
+          {
+            "source": "American Heart Association scientific statement: cardiac arrest in pregnancy (2015)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "magnesium toxicity"
+      ],
+      "teaches": [
+        "b-oc-cpr"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oc-rr",
+      "front": "Which vital sign does not change in normal pregnancy, and is the best early warning?",
+      "back": "Respiratory rate. Above 24 is abnormal.",
+      "sourceBlockId": "b-oc-normal",
+      "kind": "manual",
+      "sourcePart": "r-rr"
+    },
+    {
+      "id": "c-oc-trig",
+      "front": "MEOWS: what is a trigger?",
+      "back": "One red or two yellow signs.",
+      "sourceBlockId": "b-oc-trigger",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-co2",
+      "front": "A PaCO2 of 40 mmHg in a breathless pregnant woman?",
+      "back": "She is tiring. Her normal is 28 to 32.",
+      "sourceBlockId": "b-oc-normal",
+      "kind": "manual",
+      "sourcePart": "r-gas"
+    },
+    {
+      "id": "c-oc-hdu",
+      "front": "MoHFW: obstetric HDU beds by deliveries a month?",
+      "back": "Up to 250: 4 beds. 250 to 500: 8 beds.",
+      "sourceBlockId": "b-oc-hdu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-def",
+      "front": "Maternal sepsis (WHO 2017)?",
+      "back": "Infection with organ dysfunction in pregnancy, birth, after abortion or in the 42 days after birth.",
+      "sourceBlockId": "b-oc-sepdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-fluid",
+      "front": "Fluid in maternal septic shock (SMFM)?",
+      "back": "1 to 2 L of balanced crystalloid in the first 3 hours, in steps, then noradrenaline for a mean of 65.",
+      "sourceBlockId": "b-oc-hour",
+      "kind": "manual",
+      "sourcePart": "i-fluid"
+    },
+    {
+      "id": "c-oc-gas",
+      "front": "Drug added when group A streptococcus is suspected, and why?",
+      "back": "Clindamycin 900 mg IV every 8 hours. It stops toxin production.",
+      "sourceBlockId": "b-oc-abx",
+      "kind": "manual",
+      "sourcePart": "r-tox"
+    },
+    {
+      "id": "c-oc-del",
+      "front": "When does maternal sepsis call for delivery?",
+      "back": "When the uterus is the source, or for an obstetric reason.",
+      "sourceBlockId": "b-oc-deliver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-sat",
+      "front": "Saturation target in ARDS before birth?",
+      "back": "95% or more.",
+      "sourceBlockId": "b-oc-vent",
+      "kind": "manual",
+      "sourcePart": "r-sat"
+    },
+    {
+      "id": "c-oc-tube",
+      "front": "Tracheal tube size in late pregnancy?",
+      "back": "6.0 to 7.0 mm: the airway is swollen.",
+      "sourceBlockId": "b-oc-tube",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-ctg",
+      "front": "CTG after abdominal trauma: how long?",
+      "back": "At least 4 hours; 24 with contractions, pain, bleeding, abnormal trace or low fibrinogen.",
+      "sourceBlockId": "b-oc-fetalmon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-mgy",
+      "front": "Radiation dose below which no fetal harm is shown?",
+      "back": "50 mGy. CT abdomen gives 1.3 to 35.",
+      "sourceBlockId": "b-oc-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-lud",
+      "front": "Arrest after 20 weeks: tilt or push?",
+      "back": "Push the uterus left by hand and keep her flat.",
+      "sourceBlockId": "b-oc-cpr",
+      "kind": "manual",
+      "sourcePart": "r-lud"
+    },
+    {
+      "id": "c-oc-45",
+      "front": "Resuscitative hysterotomy: the clock?",
+      "back": "Start at 4 minutes without a pulse, baby out by 5. Later is still worth doing.",
+      "sourceBlockId": "b-oc-rh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-ca",
+      "front": "Arrest on magnesium: antidote and dose?",
+      "back": "Calcium chloride 10% 10 mL or calcium gluconate 10% 30 mL IV.",
+      "sourceBlockId": "b-oc-cpr",
+      "kind": "manual",
+      "sourcePart": "r-mg"
+    },
+    {
+      "id": "c-oc-afe4",
+      "front": "Four research criteria for amniotic fluid embolism?",
+      "back": "Sudden collapse with breathing failure; DIC; onset in labour or within 30 minutes of the placenta; no fever.",
+      "sourceBlockId": "b-oc-afe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oc-aferv",
+      "front": "First pressor and fluid plan in amniotic fluid embolism?",
+      "back": "Noradrenaline and little fluid: the right heart is failing.",
+      "sourceBlockId": "b-oc-aferx",
+      "kind": "manual",
+      "sourcePart": "i-rv"
+    }
+  ]
+}

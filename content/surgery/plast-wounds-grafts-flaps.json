@@ -1,0 +1,2217 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "plast-wounds-grafts-flaps",
+    "title": "Wounds, grafts and flaps: healing, chronic wounds, pressure sores and reconstruction",
+    "book": "bailey-love-28e",
+    "chapter": 47,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Wound healing",
+      "Primary and secondary intention",
+      "Delayed primary closure",
+      "Bedsore",
+      "Pressure ulcer",
+      "VAC therapy",
+      "NPWT",
+      "Split skin graft",
+      "Free flap",
+      "Z-plasty",
+      "Tissue expansion",
+      "Reconstructive ladder"
+    ],
+    "alsoCovers": [
+      3
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "EPUAP, NPIAP and PPPIA: pressure ulcers and injuries guideline",
+      "EVRA: early endovenous ablation (N Engl J Med 2018)",
+      "ERAS Society: head and neck free flap and breast reconstruction",
+      "Mathes and Nahai classification of muscle flaps"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pwf-close",
+    "q-pwf-flap"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pwf-heal",
+      "level": 1,
+      "text": "How a wound heals, and when to close it",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-phases",
+      "caption": "The phases of healing",
+      "rowHeaders": true,
+      "columns": [
+        "Phase",
+        "When",
+        "Main cells",
+        "What happens"
+      ],
+      "rows": [
+        {
+          "id": "r-haem",
+          "cells": [
+            "Haemostasis",
+            "Minutes",
+            "Platelets",
+            "Clot; platelets release PDGF and TGF-beta"
+          ]
+        },
+        {
+          "id": "r-infl",
+          "cells": [
+            "Inflammation",
+            "Days 0 to 3",
+            [
+              {
+                "text": "Neutrophils first, then "
+              },
+              {
+                "text": "macrophages",
+                "bold": true
+              }
+            ],
+            "Kills bacteria, clears dead tissue. The macrophage runs the repair"
+          ]
+        },
+        {
+          "id": "r-prol",
+          "cells": [
+            "Proliferation",
+            "Day 3 to about week 3",
+            [
+              {
+                "text": "Fibroblasts",
+                "bold": true
+              },
+              {
+                "text": ", endothelial cells, keratinocytes"
+              }
+            ],
+            "Granulation, type III collagen, new skin from the edges, contraction by myofibroblasts"
+          ]
+        },
+        {
+          "id": "r-remo",
+          "cells": [
+            "Remodelling",
+            "Week 3 to a year or more",
+            "Fibroblasts",
+            [
+              {
+                "text": "Type III collagen replaced by "
+              },
+              {
+                "text": "type I",
+                "bold": true
+              },
+              {
+                "text": "; vessels fade"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pwf-strength",
+      "content": [
+        {
+          "text": "A wound is weakest in the first week, when only the sutures hold it. It has roughly half its strength by 6 weeks and never more than "
+        },
+        {
+          "text": "about 80%",
+          "bold": true
+        },
+        {
+          "text": " of normal skin. That is why heavy lifting waits after a laparotomy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-close",
+      "caption": "Three ways to close",
+      "rowHeaders": true,
+      "columns": [
+        "Way",
+        "What you do",
+        "Use it for"
+      ],
+      "rows": [
+        {
+          "id": "r-prim",
+          "cells": [
+            "Primary intention",
+            "Edges brought together now",
+            "Clean, fresh, tidy wound with no tension"
+          ]
+        },
+        {
+          "id": "r-sec",
+          "cells": [
+            "Secondary intention",
+            "Left open; fills with granulation, contracts and is covered from the edges",
+            "Abscess cavity, pilonidal wound, small tissue loss. Broad scar"
+          ]
+        },
+        {
+          "id": "r-ter",
+          "cells": [
+            [
+              {
+                "text": "Tertiary intention ("
+              },
+              {
+                "text": "delayed primary closure",
+                "bold": true
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "Clean and leave open, look again at 48 to 72 hours, close at about day 3 to 5",
+            "Contaminated, crushed, bitten or late wound; war and blast wounds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pwf-tidy",
+      "title": "Where people go wrong: stitching an untidy wound to make it look better",
+      "content": [
+        {
+          "text": "Closing dead muscle, soil or a bite under skin makes an abscess or gas gangrene. Turn an "
+        },
+        {
+          "text": "untidy",
+          "bold": true
+        },
+        {
+          "text": " wound (crushed, torn, dirty) into a "
+        },
+        {
+          "text": "tidy",
+          "bold": true
+        },
+        {
+          "text": " one first: extend it, cut away what does not bleed, contract or look pink, wash with plenty of saline, and look again in 48 hours. Test nerves, tendons and pulses "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the local anaesthetic goes in. Face wounds are the exception: good blood supply lets you clean and close later than elsewhere."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-factors",
+      "caption": "What slows healing",
+      "rowHeaders": true,
+      "columns": [
+        "Where",
+        "Cause",
+        "Fix"
+      ],
+      "rows": [
+        {
+          "id": "r-f-inf",
+          "cells": [
+            "Local",
+            "Infection, dead tissue, foreign body",
+            "Debride, remove"
+          ]
+        },
+        {
+          "id": "r-f-isch",
+          "cells": [
+            "Local",
+            "Poor blood flow, radiation, tension, oedema",
+            "Revascularise, bring in a flap, relieve pressure"
+          ]
+        },
+        {
+          "id": "r-f-dm",
+          "cells": [
+            "General",
+            "Diabetes, smoking, age",
+            "Glucose control; stop smoking 4 weeks before surgery"
+          ]
+        },
+        {
+          "id": "r-f-nut",
+          "cells": [
+            "General",
+            "Low protein, vitamin C (collagen cross-links), zinc",
+            "Feed first if the operation can wait"
+          ]
+        },
+        {
+          "id": "r-f-drug",
+          "cells": [
+            "General",
+            "Steroids, chemotherapy, anti-VEGF drugs",
+            "Plan the gap. Bevacizumab: about 6 weeks before major surgery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pwf-tech",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-la",
+          "text": [
+            {
+              "text": "Lignocaine:",
+              "bold": true
+            },
+            {
+              "text": " no more than 3 mg/kg plain (200 mg), 7 mg/kg with adrenaline (500 mg). 1% holds 10 mg in each mL."
+            }
+          ]
+        },
+        {
+          "id": "i-deep",
+          "text": [
+            {
+              "text": "Deep layer takes the tension",
+              "bold": true
+            },
+            {
+              "text": ", the skin suture only lines up the edge. Edges slightly turned out."
+            }
+          ]
+        },
+        {
+          "id": "i-out",
+          "text": [
+            {
+              "text": "Stitches out:",
+              "bold": true
+            },
+            {
+              "text": " face 5 days, scalp 7 to 10, trunk 10 to 14, limb and over joints 14. Leaving them longer gives ladder marks."
+            }
+          ]
+        },
+        {
+          "id": "i-line",
+          "text": [
+            {
+              "text": "Scar lines:",
+              "bold": true
+            },
+            {
+              "text": " cut along relaxed skin tension lines, and never straight across a flexor crease."
+            }
+          ]
+        },
+        {
+          "id": "i-tet",
+          "text": [
+            {
+              "text": "Tetanus:",
+              "bold": true
+            },
+            {
+              "text": " vaccine if fewer than 3 doses or history unknown, or if the last dose was 10 years ago (5 years for a dirty or deep wound). Add immunoglobulin 250 units IM, at another site, for a dirty wound with fewer than 3 doses or unknown history."
+            }
+          ]
+        },
+        {
+          "id": "i-deglove",
+          "text": [
+            {
+              "text": "Degloved skin",
+              "bold": true
+            },
+            {
+              "text": " looks alive for a day and then dies. Cut back to bleeding dermis; the removed skin can be defatted and put back as a graft."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-close",
+      "questionId": "q-pwf-close"
+    },
+    {
+      "type": "heading",
+      "id": "h-pwf-chronic",
+      "level": 1,
+      "text": "Chronic wounds, pressure sores and negative pressure",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-chron",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "chronic wound",
+          "bold": true
+        },
+        {
+          "text": " is stuck in inflammation: it has not healed in the expected time, about 4 to 6 weeks. The bed is full of proteases and biofilm. Do not collect dressings. Find what holds it back: pressure, poor blood flow in or out, numbness, infection in bone, or cancer. Think of "
+        },
+        {
+          "text": "TIME",
+          "bold": true
+        },
+        {
+          "text": ": tissue (debride), infection, moisture, edge."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-leg",
+      "caption": "Which leg ulcer is it?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Venous",
+        "Arterial",
+        "Neuropathic"
+      ],
+      "rows": [
+        {
+          "id": "r-l-site",
+          "cells": [
+            "Site",
+            [
+              {
+                "text": "Above the "
+              },
+              {
+                "text": "medial malleolus",
+                "bold": true
+              }
+            ],
+            "Toes, heel, shin",
+            [
+              {
+                "text": "Under the metatarsal heads",
+                "bold": true
+              },
+              {
+                "text": ", pressure points"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-look",
+          "cells": [
+            "Look",
+            "Shallow, sloping, wet; brown skin, eczema",
+            "Punched out, pale dry floor, tendon showing",
+            "Deep, thick callus round it, bleeds"
+          ]
+        },
+        {
+          "id": "r-l-pain",
+          "cells": [
+            "Pain",
+            "Ache, better raised",
+            [
+              {
+                "text": "Severe, "
+              },
+              {
+                "text": "worse raised and at night",
+                "bold": true
+              }
+            ],
+            "None"
+          ]
+        },
+        {
+          "id": "r-l-pulse",
+          "cells": [
+            "Pulses",
+            "Present",
+            "Absent; ABPI low",
+            "Present, foot warm; calcified vessels falsely raise ABPI"
+          ]
+        },
+        {
+          "id": "r-l-rx",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Compression, about 40 mmHg at the ankle",
+                "bold": true
+              },
+              {
+                "text": ", and early vein ablation"
+              }
+            ],
+            "Revascularise, then debride",
+            "Offload (total contact cast), debride, treat bone infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pwf-comp",
+      "title": "Where people go wrong: compression before the pulses are checked",
+      "content": [
+        {
+          "text": "Tight bandaging on an ischaemic leg causes gangrene. Measure the "
+        },
+        {
+          "text": "ankle-brachial pressure index",
+          "bold": true
+        },
+        {
+          "text": " first. From 0.8 to 1.3, full compression is safe. Between 0.6 and 0.8 use reduced compression under supervision. Below 0.6, or with an ankle pressure under 60 mmHg or a toe pressure under 30 mmHg, none: refer for revascularisation. Older charts put this limit at 0.5. Above 1.3, common in diabetes, the index is falsely high: use the toe pressure or waveform. In EVRA, treating the leaking vein early healed ulcers sooner than compression with later treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-press",
+      "caption": "Pressure sores: stage by what you can see (NPIAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What you see",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-p1",
+          "cells": [
+            "1",
+            [
+              {
+                "text": "Whole skin, redness that "
+              },
+              {
+                "text": "does not blanch",
+                "bold": true
+              },
+              {
+                "text": ". In dark skin look for warmth, firmness, a change of colour"
+              }
+            ],
+            "Take the pressure off"
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            "2",
+            "Loss of part of the skin: pink ulcer or clear blister",
+            "Moist dressing"
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "3",
+            [
+              {
+                "text": "Full skin loss, "
+              },
+              {
+                "text": "fat",
+                "bold": true
+              },
+              {
+                "text": " showing"
+              }
+            ],
+            "Debride; negative pressure or flap"
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "4",
+            [
+              {
+                "text": "Bone, tendon or muscle",
+                "bold": true
+              },
+              {
+                "text": " showing"
+              }
+            ],
+            "Debride, treat osteomyelitis, flap in chosen patients"
+          ]
+        },
+        {
+          "id": "r-pu",
+          "cells": [
+            "Unstageable",
+            "Floor hidden by slough or black eschar",
+            "Debride to stage it. Leave a dry, stable heel eschar alone"
+          ]
+        },
+        {
+          "id": "r-pd",
+          "cells": [
+            "Deep tissue injury",
+            "Whole skin, purple or maroon",
+            "Offload and watch: it can open into a stage 4"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pwf-presscare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-why",
+          "text": [
+            {
+              "text": "Cause:",
+              "bold": true
+            },
+            {
+              "text": " pressure above capillary pressure for hours, plus shear, wet skin and poor feeding. Muscle dies before skin, so the hole is wider below. Sacrum, heel, trochanter; "
+            },
+            {
+              "text": "ischium in people who sit",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-prev",
+          "text": [
+            {
+              "text": "Prevent:",
+              "bold": true
+            },
+            {
+              "text": " score the risk (Braden), pressure-spreading foam mattress, turn by risk (every 2 to 4 hours on most wards; NICE: at least every 4 hours at high risk, every 6 hours at lower risk), tilt 30 degrees, heels off the bed, head up no more than 30 degrees."
+            }
+          ]
+        },
+        {
+          "id": "i-feed",
+          "text": [
+            {
+              "text": "Feed:",
+              "bold": true
+            },
+            {
+              "text": " 30 to 35 kcal/kg and protein 1.25 to 1.5 g/kg a day if malnourished."
+            }
+          ]
+        },
+        {
+          "id": "i-ready",
+          "text": [
+            {
+              "text": "Before a flap:",
+              "bold": true
+            },
+            {
+              "text": " clean wound, bone sampled, spasm controlled, bowel and bladder managed, not smoking, a home and seat that take the pressure off."
+            }
+          ]
+        },
+        {
+          "id": "i-op",
+          "text": [
+            {
+              "text": "At the flap:",
+              "bold": true
+            },
+            {
+              "text": " excise the ulcer with its bursa, smooth the bony point, fill with muscle or thick skin and fat, put the scar away from pressure, drain, and keep off it for weeks. About one in five comes back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-npwt",
+      "caption": "Negative pressure wound therapy",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-n-how",
+          "cells": [
+            "How",
+            [
+              {
+                "text": "Foam or gauze under a sealed film, usually "
+              },
+              {
+                "text": "minus 125 mmHg",
+                "bold": true
+              },
+              {
+                "text": ". Change about every 48 to 72 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-why",
+          "cells": [
+            "What it does",
+            [
+              {
+                "text": "Pulls edges together, removes fluid and oedema, helps granulation. It does "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " replace debridement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-use",
+          "cells": [
+            "Good for",
+            "Open abdomen (over a protective layer that covers the bowel), fasciotomy, diabetic foot after debridement, holding a skin graft down, high-risk closed incisions"
+          ]
+        },
+        {
+          "id": "r-n-no",
+          "cells": [
+            "Never on",
+            "Bare vessels, bowel or anastomosis; dead tissue with eschar; cancer in the wound; untreated osteomyelitis; an unexplored fistula; active bleeding"
+          ]
+        },
+        {
+          "id": "r-n-watch",
+          "cells": [
+            "Watch",
+            "Blood in the tube means stop and look. Lower the pressure for pain and in poor flow"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-sore",
+      "questionId": "q-pwf-sore"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pwf-biopsy",
+      "content": [
+        {
+          "text": "A wound that has not shrunk after 4 to 6 weeks of the right treatment needs three things: "
+        },
+        {
+          "text": "a pulse check, an X-ray or MRI for bone, and a biopsy of the edge",
+          "bold": true
+        },
+        {
+          "text": " for cancer, tuberculosis and vasculitis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-leg",
+      "questionId": "q-pwf-leg"
+    },
+    {
+      "type": "heading",
+      "id": "h-pwf-graft",
+      "level": 1,
+      "text": "Skin grafts: borrowed skin that needs a bed",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-ladder",
+      "content": [
+        {
+          "text": "The reconstructive ladder",
+          "bold": true
+        },
+        {
+          "text": " runs from simple to complex: leave to heal, close directly, skin graft, tissue expansion, local flap, distant flap, free flap. Use the lowest rung that gives a good result. Today surgeons take the lift: a free flap goes first when it is clearly the best answer, as for a jaw removed for cancer. A "
+        },
+        {
+          "text": "graft",
+          "bold": true
+        },
+        {
+          "text": " carries no blood supply and lives on its bed. A "
+        },
+        {
+          "text": "flap",
+          "bold": true
+        },
+        {
+          "text": " brings its own."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-ssgfsg",
+      "caption": "Split or full thickness?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Split skin graft",
+        "Full thickness graft"
+      ],
+      "rows": [
+        {
+          "id": "r-g-layer",
+          "cells": [
+            "Contains",
+            "Epidermis and part of dermis",
+            "Epidermis and all of the dermis"
+          ]
+        },
+        {
+          "id": "r-g-donor",
+          "cells": [
+            "Donor",
+            "Thigh, buttock; heals by itself in about 2 weeks from hair follicles",
+            [
+              {
+                "text": "Behind the ear, above the collar bone, groin; "
+              },
+              {
+                "text": "donor must be closed",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-take",
+          "cells": [
+            "Take",
+            [
+              {
+                "text": "Easier",
+                "bold": true
+              },
+              {
+                "text": ": thin"
+              }
+            ],
+            "Needs a very good bed"
+          ]
+        },
+        {
+          "id": "r-g-prim",
+          "cells": [
+            "Shrinks at once (elastin)",
+            "Little",
+            [
+              {
+                "text": "More",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g-second",
+          "cells": [
+            "Contracts later",
+            [
+              {
+                "text": "More",
+                "bold": true
+              }
+            ],
+            "Little"
+          ]
+        },
+        {
+          "id": "r-g-use",
+          "cells": [
+            "Use",
+            "Large areas, burns; can be meshed to cover more and let fluid out",
+            "Face, eyelid, fingertip, palm: better colour, may grow hair"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-take",
+      "content": [
+        {
+          "text": "How a graft takes.",
+          "bold": true
+        },
+        {
+          "text": " First 48 hours: it drinks from the bed (plasmatic imbibition). From day 2 to 3: cut vessels line up and join (inosculation). By day 4 to 5: new vessels grow in. So the bed must be alive. Grafts take on granulation, muscle, fascia, fat, and on bone or tendon only if "
+        },
+        {
+          "text": "periosteum or paratenon",
+          "bold": true
+        },
+        {
+          "text": " is still there. They fail on bare cortical bone, bare tendon, cartilage without perichondrium and heavily irradiated tissue."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pwf-graftfail",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-gf1",
+          "text": [
+            {
+              "text": "Haematoma or seroma",
+              "bold": true
+            },
+            {
+              "text": " is the commonest cause: it lifts the graft off its food. Stop bleeding, mesh or prick the graft, tie a dressing over it."
+            }
+          ]
+        },
+        {
+          "id": "i-gf2",
+          "text": [
+            {
+              "text": "Shear:",
+              "bold": true
+            },
+            {
+              "text": " splint the joint; negative pressure helps on an uneven bed."
+            }
+          ]
+        },
+        {
+          "id": "i-gf3",
+          "text": [
+            {
+              "text": "Infection:",
+              "bold": true
+            },
+            {
+              "text": " beta-haemolytic streptococcus dissolves grafts. Its presence, or more than 100,000 organisms per gram, means wait."
+            }
+          ]
+        },
+        {
+          "id": "i-gf4",
+          "text": [
+            {
+              "text": "Wrong bed",
+              "bold": true
+            },
+            {
+              "text": " or wrong way up: the shiny dermis goes down."
+            }
+          ]
+        },
+        {
+          "id": "i-gf5",
+          "text": "Look at about day 5; at once if there is smell, fever or bleeding."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-harvest",
+      "content": [
+        {
+          "text": "Taking a split skin graft.",
+          "bold": true
+        },
+        {
+          "text": " Dermatome at about 0.2 to 0.3 mm (thinner in a child or an old person, whose skin is thin), skin oiled and held flat, blade at a low angle, steady pressure. Even pinpoint bleeding means the right depth; yellow fat means too deep, so stitch that part. Mesh at 1.5 to 1 for most wounds. Dress the donor site with an alginate or film and do not disturb it: it hurts more than the graft. Unused graft keeps in saline gauze at 4 °C for up to about 2 weeks."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-graft",
+      "questionId": "q-pwf-graft"
+    },
+    {
+      "type": "heading",
+      "id": "h-pwf-flap",
+      "level": 1,
+      "text": "Flaps, expansion and microsurgery",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-local",
+      "caption": "Local flaps by how they move",
+      "rowHeaders": true,
+      "columns": [
+        "Flap",
+        "Movement",
+        "Classic use"
+      ],
+      "rows": [
+        {
+          "id": "r-lo-adv",
+          "cells": [
+            "Advancement, V to Y",
+            "Slides straight forward",
+            "Fingertip, small cheek defects"
+          ]
+        },
+        {
+          "id": "r-lo-rot",
+          "cells": [
+            "Rotation",
+            "Turns in an arc; large semicircle",
+            "Scalp, sacral sore"
+          ]
+        },
+        {
+          "id": "r-lo-tr",
+          "cells": [
+            [
+              {
+                "text": "Transposition (rhomboid or "
+              },
+              {
+                "text": "Limberg",
+                "bold": true
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "Lifted across normal skin",
+            "Cheek; pilonidal sinus"
+          ]
+        },
+        {
+          "id": "r-lo-z",
+          "cells": [
+            [
+              {
+                "text": "Z-plasty",
+                "bold": true
+              }
+            ],
+            "Two triangles swap places",
+            [
+              {
+                "text": "Lengthens and turns a scar band. With 60 degree angles the gain is "
+              },
+              {
+                "text": "about 75%",
+                "bold": true
+              },
+              {
+                "text": " on paper"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lo-int",
+          "cells": [
+            "Interpolation",
+            "Crosses normal skin on a stalk that is cut at about 3 weeks",
+            "Paramedian forehead flap to the nose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-named",
+      "caption": "Flaps to know by name",
+      "rowHeaders": true,
+      "columns": [
+        "Flap",
+        "Blood supply",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-pmmc",
+          "cells": [
+            "Pectoralis major myocutaneous (PMMC)",
+            "Pectoral branch of the thoracoacromial artery",
+            "Mouth and neck cover; the workhorse where microsurgery is not available"
+          ]
+        },
+        {
+          "id": "r-dp",
+          "cells": [
+            "Deltopectoral",
+            "Perforators of the internal thoracic artery, 2nd to 4th spaces",
+            "Neck skin"
+          ]
+        },
+        {
+          "id": "r-ld",
+          "cells": [
+            "Latissimus dorsi",
+            [
+              {
+                "text": "Thoracodorsal",
+                "bold": true
+              }
+            ],
+            "Breast, chest wall, large free flap"
+          ]
+        },
+        {
+          "id": "r-tram",
+          "cells": [
+            "TRAM (pedicled)",
+            "Superior epigastric",
+            "Breast; weakens the abdominal wall"
+          ]
+        },
+        {
+          "id": "r-diep",
+          "cells": [
+            [
+              {
+                "text": "DIEP",
+                "bold": true
+              },
+              {
+                "text": " (free)"
+              }
+            ],
+            "Perforators of the deep inferior epigastric",
+            [
+              {
+                "text": "Breast; "
+              },
+              {
+                "text": "spares rectus muscle",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rfff",
+          "cells": [
+            "Radial forearm (free)",
+            "Radial artery",
+            [
+              {
+                "text": "Tongue, floor of mouth, penis. "
+              },
+              {
+                "text": "Allen test first",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-alt",
+          "cells": [
+            "Anterolateral thigh (free)",
+            "Descending branch of the lateral circumflex femoral",
+            "Head and neck, limb; hides its scar"
+          ]
+        },
+        {
+          "id": "r-fib",
+          "cells": [
+            "Fibula (free)",
+            "Peroneal artery",
+            [
+              {
+                "text": "Jaw",
+                "bold": true
+              },
+              {
+                "text": " and long bones. Leave 6 to 8 cm at the ankle; check leg vessels"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            "Gastrocnemius; soleus; free flap",
+            "Sural; posterior tibial and peroneal; as chosen",
+            [
+              {
+                "text": "Bare tibia: "
+              },
+              {
+                "text": "upper, middle and lower third",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glut",
+          "cells": [
+            "Gluteal rotation or perforator",
+            "Superior and inferior gluteal",
+            "Sacral and ischial sores"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pwf-sgap-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "89fb3c8dbff3e15d0ff8b50edf3b1dc87ccb2159b733d1fe5e0c7c1148921bd8",
+        "width": 750,
+        "height": 563
+      },
+      "alt": "Operation on the lower back and buttock, draped. A leaf-shaped island of skin and fat has been cut all round and lifted, with raw yellow and red fat showing along both sides. One end points at an oval red sacral wound beside it, ready to be moved in.",
+      "caption": "A perforator flap for a stage 4 sacral sore. The island of skin and fat lives on one vessel from the superior gluteal artery, so the muscle stays behind. The wound was debrided and the bone smoothed first. In this paraplegic patient the sore still came back in 4 months.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Superior gluteal artery perforator flap being moved into a sacral pressure sore (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13180459/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(4):e107245, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-blood",
+      "content": [
+        {
+          "text": "What keeps a flap alive.",
+          "bold": true
+        },
+        {
+          "text": " A random flap depends on tiny vessels in its base, so keep it no longer than about its width (longer on the face). An axial flap has a named artery along it. A perforator flap keeps only the small vessel that pierces the muscle. An "
+        },
+        {
+          "text": "angiosome",
+          "bold": true
+        },
+        {
+          "text": " is the block of tissue one artery feeds; the next one is usually safe, the one beyond is not. Dividing part of the supply 2 to 3 weeks before ("
+        },
+        {
+          "text": "delay",
+          "bold": true
+        },
+        {
+          "text": ") opens links and makes a longer flap safe."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-mathes",
+      "caption": "Mathes and Nahai: how muscles are supplied",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Pattern",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-mn1",
+          "cells": [
+            "I",
+            "One pedicle",
+            "Gastrocnemius, tensor fasciae latae"
+          ]
+        },
+        {
+          "id": "r-mn2",
+          "cells": [
+            "II",
+            "One dominant and some minor",
+            [
+              {
+                "text": "Gracilis",
+                "bold": true
+              },
+              {
+                "text": ", soleus, trapezius"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mn3",
+          "cells": [
+            "III",
+            "Two dominant",
+            "Gluteus maximus, rectus abdominis, temporalis"
+          ]
+        },
+        {
+          "id": "r-mn4",
+          "cells": [
+            "IV",
+            "Segmental: poor flap",
+            "Sartorius, tibialis anterior"
+          ]
+        },
+        {
+          "id": "r-mn5",
+          "cells": [
+            "V",
+            "One dominant and secondary segmental",
+            [
+              {
+                "text": "Latissimus dorsi",
+                "bold": true
+              },
+              {
+                "text": ", pectoralis major"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-expand",
+      "content": [
+        {
+          "text": "Tissue expansion",
+          "bold": true
+        },
+        {
+          "text": " grows matching skin. Put a silicone balloon under good skin beside the defect, wait about 2 weeks, then inject saline each week until the skin is tight but still pink. After 6 to 12 weeks, remove it and advance the skin. Best for scalp (hair-bearing), breast, and burn scars of the trunk. Avoid it in infected or irradiated skin, and be wary in the lower limb. Watch for infection, exposure and a leaking port."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-tibia",
+      "questionId": "q-pwf-tibia"
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-free",
+      "content": [
+        {
+          "text": "A free flap",
+          "bold": true
+        },
+        {
+          "text": " is cut off, moved and joined to a new artery and vein under the microscope with 8-0 to 10-0 nylon. Success is over 95% in good units. Keep the patient warm, full and pain-free, with a systolic above about 100 mmHg, no kink in the neck and no tight tape. Muscle is safe for only about 2 hours warm; skin lasts 4 to 6. Check hourly on the first day. Most clots form in the "
+        },
+        {
+          "text": "first 48 hours",
+          "bold": true
+        },
+        {
+          "text": ", and the vein goes more often than the artery."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pwf-fail",
+      "caption": "The flap looks wrong: artery or vein?",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Arterial block",
+        "Venous block"
+      ],
+      "rows": [
+        {
+          "id": "r-v-col",
+          "cells": [
+            "Colour",
+            "Pale, mottled",
+            [
+              {
+                "text": "Blue, purple",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-cap",
+          "cells": [
+            "Capillary refill",
+            "Slow, over 3 seconds, or none",
+            [
+              {
+                "text": "Quick, under 1 second",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-tone",
+          "cells": [
+            "Feel",
+            "Flat, cool",
+            "Swollen, tense, cool later"
+          ]
+        },
+        {
+          "id": "r-v-prick",
+          "cells": [
+            "Pinprick",
+            "Little or no blood",
+            [
+              {
+                "text": "Fast, dark blood",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v-dop",
+          "cells": [
+            "Doppler",
+            "Artery signal lost",
+            "Vein signal lost first; artery later"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pwf-leech",
+      "content": [
+        {
+          "text": "If the vein cannot be repaired, "
+        },
+        {
+          "text": "medicinal leeches",
+          "bold": true
+        },
+        {
+          "text": " drain the flap until new veins grow, in about 5 days. They carry "
+        },
+        {
+          "text": "Aeromonas",
+          "bold": true
+        },
+        {
+          "text": ": cover with ciprofloxacin or co-trimoxazole by local sensitivity, and check haemoglobin daily, since blood loss is large. The same signs apply to a replanted finger. Keep an amputated part in saline gauze, in a sealed bag, in ice water: never directly on ice. Warm time matters most. Usual limits: a part with muscle, 6 hours warm or 12 cooled; a finger, 12 hours warm or 24 cooled. These are guides: later replants have worked."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pwf-india",
+      "content": [
+        {
+          "text": "Two Indian facts shape reconstruction. "
+        },
+        {
+          "text": "Mouth cancer",
+          "bold": true
+        },
+        {
+          "text": " is so common that the jaw and cheek are the usual free flap sites, and the PMMC flap still does much of the work where there is no microscope or bed. And nose repair is India's own: Sushruta described rebuilding it with cheek skin, and the forehead flap, long practised here, reached Europe through a report printed in 1794. For pressure sores, a family that can turn the patient on time prevents more than any mattress. Clean gauze under film on wall suction is a common low-cost form of negative pressure: control the pressure and never put it on bare vessels or bowel."
+        }
+      ],
+      "sources": [
+        "Gentleman's Magazine, London, October 1794 (the 'Indian method' of nose repair)",
+        "ICMR-NCDIR National Cancer Registry Programme Report 2020"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pwf-lesson",
+      "title": "The flap at 2 in the morning",
+      "minutes": 4,
+      "reason": "Telling venous from arterial failure and acting in the right order within minutes is a bedside skill; doing it once fixes the order better than a table does.",
+      "intro": "A free flap changes colour on your night shift. Read it, act, and call.",
+      "case": "A 54-year-old man had half his tongue rebuilt with a radial forearm free flap 14 hours ago. The nurse says the flap 'looks darker'. Pulse 92, blood pressure 118/74, temperature 36.8 °C.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-read",
+          "prompt": "Sort each finding by the vessel that is blocked.",
+          "hint": "Blood cannot get in, or cannot get out?",
+          "why": "In venous block blood keeps arriving and cannot leave: blue, tense, quick refill, dark bleeding. In arterial block nothing arrives: pale, flat, no refill.",
+          "bins": [
+            {
+              "id": "bn-a",
+              "label": "Artery"
+            },
+            {
+              "id": "bn-v",
+              "label": "Vein"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-blue",
+              "text": "Purple and swollen",
+              "bin": "bn-v",
+              "why": "Blood is trapped, so the flap fills and darkens."
+            },
+            {
+              "id": "it-pale",
+              "text": "White and flat",
+              "bin": "bn-a",
+              "why": "No inflow leaves the flap empty."
+            },
+            {
+              "id": "it-fast",
+              "text": "Refill in less than 1 second",
+              "bin": "bn-v",
+              "why": "A congested flap refills too fast."
+            },
+            {
+              "id": "it-none",
+              "text": "Pinprick gives no blood",
+              "bin": "bn-a",
+              "why": "With no inflow there is nothing to bleed."
+            },
+            {
+              "id": "it-dark",
+              "text": "Pinprick gives dark blood at once",
+              "bin": "bn-v",
+              "why": "Trapped blood has lost its oxygen and is under pressure."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-act",
+          "prompt": "The flap is purple, tense, refills at once and bleeds dark. What now?",
+          "adds": "There is a firm swelling in the neck, over the vessels.",
+          "hint": "How long will it live like this?",
+          "why": "This is venous block, probably from a haematoma pressing on the vein. The rescue rate falls by the hour. Release tight dressings and stitches while theatre gets ready.",
+          "options": [
+            {
+              "id": "op-theatre",
+              "text": "Call the surgeon and theatre: explore now",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Recheck in 2 hours",
+              "why": "The clot grows and the flap's small vessels fill with it. Waiting is what loses flaps."
+            },
+            {
+              "id": "op-leech",
+              "text": "Start leeches tonight and explore in the morning",
+              "why": "Leeches are for a flap whose vein cannot be repaired, not in place of exploring."
+            },
+            {
+              "id": "op-press",
+              "text": "Start noradrenaline to push blood in",
+              "why": "His pressure is normal, and the block is on the way out, not in."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the actions in order.",
+          "hint": "Bedside things take seconds.",
+          "why": "Free the pressure first, because it takes seconds and sometimes cures. Then open, evacuate, look at both joins and redo the vein.",
+          "items": [
+            {
+              "id": "or-1",
+              "text": "Straighten the neck, loosen tapes and tight stitches"
+            },
+            {
+              "id": "or-2",
+              "text": "Tell the surgeon, anaesthetist and theatre"
+            },
+            {
+              "id": "or-3",
+              "text": "Open the neck and remove the haematoma"
+            },
+            {
+              "id": "or-4",
+              "text": "Inspect the vein and artery; clear clot and join again"
+            }
+          ]
+        }
+      ],
+      "fallback": "A purple, tense flap that refills in under a second and bleeds dark blood has a blocked vein. A pale, flat flap that does not refill or bleed has a blocked artery. Straighten the neck, loosen tapes and stitches, and call the surgeon and theatre at once. Open the wound, remove any haematoma, inspect both vessels and redo the join. Leeches are for venous congestion that surgery cannot fix."
+    },
+    {
+      "type": "question",
+      "id": "b-q-pwf-flap",
+      "questionId": "q-pwf-flap"
+    },
+    {
+      "type": "summary",
+      "id": "b-pwf-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Haemostasis, inflammation (macrophage), proliferation (type III collagen), remodelling (type I). Final strength about 80%."
+        },
+        {
+          "id": "p-2",
+          "text": "Untidy wound: debride, leave open, look at 48 hours, close at day 3 to 5."
+        },
+        {
+          "id": "p-3",
+          "text": "Venous ulcer: compress if ABPI is 0.8 to 1.3. Arterial: revascularise. Neuropathic: offload."
+        },
+        {
+          "id": "p-4",
+          "text": "Pressure sore: stage 3 shows fat, stage 4 shows bone. Offload, feed, debride; flap only when the cause is fixed."
+        },
+        {
+          "id": "p-5",
+          "text": "Negative pressure at minus 125 mmHg, never on bare vessels, bowel, eschar or cancer."
+        },
+        {
+          "id": "p-6",
+          "text": "Graft: imbibition, inosculation, new vessels. Haematoma is the usual killer. No take on bare bone or tendon."
+        },
+        {
+          "id": "p-7",
+          "text": "Tibia: gastrocnemius, soleus, free flap from top to bottom. Jaw: fibula. Breast: DIEP spares the muscle."
+        },
+        {
+          "id": "p-8",
+          "text": "Blue, tense, quick refill: vein. Pale, flat, no refill: artery. Either one goes back to theatre now."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pwf-close",
+      "stem": "A farmer's forearm was caught in a thresher 9 hours ago. The wound is ragged, with soil and dark muscle that does not contract. Pulses and nerves are intact. After thorough debridement and washing, what is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Close the skin over a drain"
+        },
+        {
+          "key": "B",
+          "text": "Leave it open, look again at 48 hours, close at about day 3 to 5"
+        },
+        {
+          "key": "C",
+          "text": "Split skin graft at the same sitting"
+        },
+        {
+          "key": "D",
+          "text": "Leave it to heal by secondary intention over 6 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A drain seems to guard against infection, but it does not remove dead muscle you could not yet recognise.",
+          "C": "Cover is the aim, but a graft on a bed that may still be dying is lost.",
+          "D": "Leaving it open is right today. Leaving it for weeks over tendons gives a stiff, scarred forearm."
+        },
+        "whyRight": [
+          {
+            "text": "A crushed, soiled wound is "
+          },
+          {
+            "text": "untidy",
+            "bold": true
+          },
+          {
+            "text": ", and muscle declares itself over 1 to 2 days. Debride, leave open, look again, then close or cover: "
+          },
+          {
+            "text": "delayed primary closure",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          "Dirty today, look in two days, close by day five."
+        ],
+        "allOptions": {
+          "A": "Traps dead tissue and soil.",
+          "B": "Correct.",
+          "C": "Too early for a graft.",
+          "D": "Too slow, poor function."
+        },
+        "references": [
+          {
+            "source": "ICRC: War Surgery (delayed primary closure)"
+          },
+          {
+            "source": "WHO: Prevention and management of wound infection"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "wound",
+        "debridement",
+        "closure"
+      ],
+      "teaches": [
+        "b-pwf-close",
+        "b-pwf-tidy"
+      ]
+    },
+    {
+      "id": "q-pwf-sore",
+      "stem": "A paraplegic man of 30 has a sacral sore covered by black, dry, firmly fixed tissue. The skin round it is red and boggy, and pus comes from under the edge. He has a fever. How do you stage it, and what comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage 4; muscle flap this week"
+        },
+        {
+          "key": "B",
+          "text": "Stage 2; hydrocolloid dressing"
+        },
+        {
+          "key": "C",
+          "text": "Unstageable; negative pressure over the eschar"
+        },
+        {
+          "key": "D",
+          "text": "Unstageable; surgical debridement"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It will probably prove to be stage 4, but you cannot see the floor yet, and a flap over pus fails.",
+          "B": "A dressing looks gentle for closed-looking skin, but black tissue is full-thickness death.",
+          "C": "The stage is right. Suction on eschar does nothing and seals in the infection."
+        },
+        "whyRight": [
+          {
+            "text": "The floor is hidden, so it is "
+          },
+          {
+            "text": "unstageable",
+            "bold": true
+          },
+          {
+            "text": ". Pus and fever mean the dead tissue must be cut away now. Then stage it, sample the bone, and think of a flap when he is fed and off the pressure."
+          }
+        ],
+        "memoryCues": [
+          "Cannot see the floor: cannot stage. Pus under black: cut."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Wrong depth.",
+          "C": "NPWT is not debridement.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "EPUAP, NPIAP and PPPIA: pressure ulcers and injuries guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pressure sore",
+        "staging",
+        "debridement"
+      ],
+      "teaches": [
+        "b-pwf-press",
+        "b-pwf-presscare"
+      ]
+    },
+    {
+      "id": "q-pwf-leg",
+      "stem": "A 70-year-old smoker has a shallow ulcer above the medial malleolus with brown skin around it. He asks for the tight bandage his neighbour had. His ankle-brachial index is 0.45. What is the right advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No compression; refer for revascularisation"
+        },
+        {
+          "key": "B",
+          "text": "Four-layer compression at 40 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "Compression for the day only"
+        },
+        {
+          "key": "D",
+          "text": "Split skin graft, then compression"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The site and brown skin are venous, and compression is the treatment for that. But an index of 0.45 means the artery cannot feed the foot through a tight bandage.",
+          "C": "Taking it off at night feels like a safe compromise. The harm is done in hours.",
+          "D": "A graft needs blood flow to take, and he has too little."
+        },
+        "whyRight": [
+          {
+            "text": "This is a mixed ulcer with "
+          },
+          {
+            "text": "severe arterial disease",
+            "bold": true
+          },
+          {
+            "text": ". Below 0.6, compression can cause gangrene. Restore the flow first, then compress."
+          }
+        ],
+        "memoryCues": [
+          "0.8 and up: wrap. Under 0.6: vessels first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Safe only from 0.8.",
+          "C": "Still ischaemic.",
+          "D": "Will fail without inflow."
+        },
+        "references": [
+          {
+            "source": "ESVS: chronic venous disease of the lower limbs (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "leg ulcer",
+        "abpi",
+        "compression"
+      ],
+      "teaches": [
+        "b-pwf-leg",
+        "b-pwf-comp"
+      ]
+    },
+    {
+      "id": "q-pwf-graft",
+      "stem": "On day 5 a split skin graft on the calf has lifted over a dark, boggy patch the size of a coin. The rest is pink and stuck. There is no smell or fever. What went wrong under that patch?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rejection of the graft"
+        },
+        {
+          "key": "B",
+          "text": "Streptococcal infection"
+        },
+        {
+          "key": "C",
+          "text": "Haematoma"
+        },
+        {
+          "key": "D",
+          "text": "Graft laid upside down"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Losing a graft sounds like rejection, but this is the patient's own skin.",
+          "B": "Streptococcus does destroy grafts, but it melts the whole sheet, with smell and discharge.",
+          "D": "An upside-down graft fails everywhere, not in one coin."
+        },
+        "whyRight": [
+          {
+            "text": "Blood under the graft holds it off the bed, so it cannot drink or join vessels. "
+          },
+          {
+            "text": "Haematoma or seroma is the commonest cause",
+            "bold": true
+          },
+          {
+            "text": " of loss, and it is local. Evacuate it, and let a small patch heal by itself."
+          }
+        ],
+        "memoryCues": [
+          "Graft fails where fluid sits."
+        ],
+        "allOptions": {
+          "A": "Own skin is not rejected.",
+          "B": "Would be spreading, wet and smelly.",
+          "C": "Correct.",
+          "D": "Would be total."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Plastic and reconstructive surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "skin graft",
+        "haematoma"
+      ],
+      "teaches": [
+        "b-pwf-take",
+        "b-pwf-graftfail"
+      ]
+    },
+    {
+      "id": "q-pwf-tibia",
+      "stem": "A 28-year-old man has an open fracture of the lower third of the tibia. After debridement and fixation, 6 cm of tibia without periosteum is bare. What is the best cover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Split skin graft"
+        },
+        {
+          "key": "B",
+          "text": "Free muscle or anterolateral thigh flap"
+        },
+        {
+          "key": "C",
+          "text": "Gastrocnemius flap"
+        },
+        {
+          "key": "D",
+          "text": "Healing by secondary intention under dressings"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Simple and quick, but a graft needs a living bed, and bone without periosteum is not one.",
+          "C": "This is the right flap for the upper third and the knee. It does not reach the lower leg.",
+          "D": "Granulation can creep over a small gap, but 6 cm of bare bone dries, dies and becomes infected."
+        },
+        "whyRight": [
+          {
+            "text": "Bare bone needs a "
+          },
+          {
+            "text": "flap",
+            "bold": true
+          },
+          {
+            "text": ". In the leg: upper third gastrocnemius, middle third soleus, "
+          },
+          {
+            "text": "lower third free flap",
+            "bold": true
+          },
+          {
+            "text": " (or a local perforator flap in skilled hands). Aim to cover it within 72 hours of injury."
+          }
+        ],
+        "memoryCues": [
+          "Down the leg: gastroc, soleus, free."
+        ],
+        "allOptions": {
+          "A": "No periosteum, no take.",
+          "B": "Correct.",
+          "C": "Does not reach.",
+          "D": "Leads to osteomyelitis."
+        },
+        "references": [
+          {
+            "source": "BOAST: Open fractures (BOA and BAPRAS)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "flap",
+        "tibia",
+        "open fracture"
+      ],
+      "teaches": [
+        "b-pwf-named",
+        "b-pwf-ladder"
+      ]
+    },
+    {
+      "id": "q-pwf-flap",
+      "stem": "Twenty hours after a DIEP breast reconstruction, the flap is dusky purple and tense. Capillary refill is under 1 second. A pinprick gives brisk dark blood. Blood pressure is 124/78. What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the blood pressure with a vasopressor"
+        },
+        {
+          "key": "B",
+          "text": "Warm the flap and review in the morning"
+        },
+        {
+          "key": "C",
+          "text": "Apply leeches and start ciprofloxacin"
+        },
+        {
+          "key": "D",
+          "text": "Take her back to theatre at once"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Poor perfusion makes you think of pressure, but hers is normal and blood is getting in. It cannot get out.",
+          "B": "A cold flap can look poor, but a cold flap is pale and slow to refill.",
+          "C": "Leeches do treat venous congestion, but only once a blocked vein has been explored and cannot be mended."
+        },
+        "whyRight": [
+          {
+            "text": "Purple, tense, rapid refill and dark bleeding: "
+          },
+          {
+            "text": "venous thrombosis or a kinked vein",
+            "bold": true
+          },
+          {
+            "text": ". Early exploration saves most such flaps, and every hour lowers the chance."
+          }
+        ],
+        "memoryCues": [
+          "Blue and quick is venous. Pale and slow is arterial. Both go to theatre."
+        ],
+        "allOptions": {
+          "A": "Inflow is not the problem.",
+          "B": "Delay loses the flap.",
+          "C": "Second line.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ERAS Society: breast reconstruction (2017)"
+          },
+          {
+            "source": "Salvage of free flap failure: review (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "free flap",
+        "venous congestion",
+        "microsurgery"
+      ],
+      "teaches": [
+        "b-pwf-fail",
+        "b-pwf-free"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "In or out?",
+          "body": "A flap has one pipe in and one pipe out. Decide which is blocked before you do anything."
+        },
+        {
+          "kind": "compare",
+          "title": "Read three things",
+          "body": "Colour: pale or purple. Refill: slow or too fast. Prick: nothing, or dark and brisk."
+        },
+        {
+          "kind": "case",
+          "title": "The trap",
+          "body": "A congested flap bleeds well and refills fast, so it can look healthy to a tired eye. Colour and tension give it away."
+        },
+        {
+          "kind": "recap",
+          "title": "One answer",
+          "body": "Artery or vein, the next step is the same: release pressure, call, explore."
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pwf-phases",
+      "front": "Phases of healing, with the key cell of each?",
+      "back": "Haemostasis: platelet. Inflammation (day 0 to 3): macrophage. Proliferation (to week 3): fibroblast. Remodelling: type III to type I collagen.",
+      "sourceBlockId": "b-pwf-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-strength",
+      "front": "How strong does a scar get?",
+      "back": "About 80% of normal skin at most, after months.",
+      "sourceBlockId": "b-pwf-strength",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-dpc",
+      "front": "Delayed primary closure: which wounds, and when?",
+      "back": "Contaminated, crushed, bitten or late wounds. Look at 48 to 72 hours, close at about day 3 to 5.",
+      "sourceBlockId": "b-pwf-close",
+      "sourcePart": "r-ter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-la",
+      "front": "Lignocaine: maximum dose?",
+      "back": "3 mg/kg plain, 7 mg/kg with adrenaline. 1% is 10 mg/mL.",
+      "sourceBlockId": "b-pwf-tech",
+      "sourcePart": "i-la",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-abpi",
+      "front": "Compression: what must the ABPI be?",
+      "back": "0.8 to 1.3 for full compression. Below 0.6, or ankle pressure under 60 mmHg, none: revascularise.",
+      "sourceBlockId": "b-pwf-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-stage",
+      "front": "Pressure sore stages 1 to 4?",
+      "back": "1 redness that does not blanch. 2 part of the skin. 3 fat. 4 bone, tendon or muscle. Hidden floor: unstageable.",
+      "sourceBlockId": "b-pwf-press",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-npwt",
+      "front": "Where must negative pressure never go?",
+      "back": "Bare vessels, bowel, eschar, cancer, untreated osteomyelitis, unexplored fistula.",
+      "sourceBlockId": "b-pwf-npwt",
+      "sourcePart": "r-n-no",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-take",
+      "front": "Three steps of graft take?",
+      "back": "Imbibition to 48 hours. Inosculation day 2 to 3. New vessels by day 4 to 5.",
+      "sourceBlockId": "b-pwf-take",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-contract",
+      "front": "Which graft contracts more later?",
+      "back": "Split skin. Full thickness shrinks more at once, but little later.",
+      "sourceBlockId": "b-pwf-ssgfsg",
+      "sourcePart": "r-g-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-bed",
+      "front": "Where will a skin graft not take?",
+      "back": "Bone without periosteum, tendon without paratenon, cartilage without perichondrium, irradiated tissue.",
+      "sourceBlockId": "b-pwf-take",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-z",
+      "front": "Z-plasty with 60 degree angles: gain in length?",
+      "back": "About 75% in theory. It also turns the line of the scar.",
+      "sourceBlockId": "b-pwf-local",
+      "sourcePart": "r-lo-z",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-tibia",
+      "front": "Flap cover for the bare tibia, top to bottom?",
+      "back": "Upper third gastrocnemius, middle third soleus, lower third free flap.",
+      "sourceBlockId": "b-pwf-named",
+      "sourcePart": "r-gas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-diep",
+      "front": "TRAM or DIEP?",
+      "back": "TRAM takes rectus muscle on the superior epigastric. DIEP is free, on deep inferior epigastric perforators, and spares the muscle.",
+      "sourceBlockId": "b-pwf-named",
+      "sourcePart": "r-diep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-pmmc",
+      "front": "Blood supply of the PMMC and latissimus dorsi flaps?",
+      "back": "PMMC: thoracoacromial. Latissimus dorsi: thoracodorsal.",
+      "sourceBlockId": "b-pwf-named",
+      "sourcePart": "r-pmmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pwf-venous",
+      "front": "Free flap purple, tense, refill under 1 second?",
+      "back": "Venous block. Explore now.",
+      "sourceBlockId": "b-pwf-fail",
+      "sourcePart": "r-v-cap",
+      "kind": "manual"
+    }
+  ]
+}

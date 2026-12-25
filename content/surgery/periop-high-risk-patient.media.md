@@ -1,0 +1,28 @@
+# Media plan: preoperative assessment and the high-risk patient
+
+- `h-hrp-see`: none. ASA classes and test choices are tables.
+- `h-hrp-organs`: none. The cardiac path is an algorithm.
+- `h-hrp-drugs`: none. Stop and restart times are tables. A gastric ultrasound of retained food on a GLP-1 agonist (PMC11998948) was looked at and rejected: maker's logo and probe name burned in.
+- `h-hrp-better`: none. Prescriptions are lists.
+- `h-hrp-day`: none. The checklist is a table.
+
+## Coverage map
+
+- Risk scoring, functional capacity, frailty, tests: `h-hrp-see`
+- Cardiac index and pathway, stents, stroke, lungs, sleep apnoea, kidney, liver, jaundice: `h-hrp-organs`
+- Anticoagulants, antiplatelets, reversal, diabetes drugs, steroids, other drugs: `h-hrp-drugs`
+- Anaemia, tranexamic acid, glucose, nutrition, prehabilitation, Indian practice: `h-hrp-better`
+- Consent, fasting, thromboprophylaxis, WHO checklist: `h-hrp-day`
+- Left out: day case selection (chapter 22, a later wave); feeding regimens (`surgnut-fluids-feeding`); antibiotic prophylaxis detail (`surginf-ssi-necrotising-sepsis`)
+- No active lesson: the chapter's decisions are carried by the algorithm and the questions.
+
+## Verify
+
+- Confirmed at building: stent waits 12, 6 and at least 3 months, not within 30 days, balloon 14 days; DASI 34; beta-blocker start more than a week ahead; ACE inhibitor 24 hours; P2Y12 intervals (Cleveland Clinic J Med summary of ACC/AHA 2024; PMC13307110); stroke 6 to 9 months and the 3-month fall in risk (PMC13803744); SGLT2 3 to 4 days and the shorter UK rule (PMC13719080, PMC12932149); GLP-1 statements to 2026 still differ (PMC13817378); PREHAB 29.7% to 17.1% (PMC13422099); 28 days of LMWH (PMC9236567); checklist 1.5% to 0.8%, 11% to 7% (PMC13354385).
+- Agreed with existing notes: RCRI, ESC 2022 troponin, DOAC, warfarin and bridging schedule, steroid cover, NFHS-5 and INDIAB figures, 10 to 14 days of feeding, fasting times.
+- At building, not checked (see the review lines below): RCRI pooled risks 4, 6, 10 and 15% (Canadian guideline 2017); POISE-3 9.1% against 11.7% (page down); Stop-or-Not result (design confirmed in PMC13875751, outcome from memory); anaerobic threshold 11; HbA1c 8 to 8.5%; basal insulin 75 to 80%; ferritin cut-offs; prothrombin complex dose; Caprini bands (PMC12842806 groups them differently); European fasting of 1 hour for children; New Delhi as a checklist study site; Samira Kohli wording.
+- Review (different agent), confirmed: RCRI 3.9, 6.0, 10.1 and 15% (PMC11765857, PMC9568714); POISE-3 9.1 against 11.7%, vascular events 14.2 against 13.9% (abstract, McMaster 2180984); Stop-or-Not 22% each, hypotension 54 against 41% (PubMed 39212270); basal insulin 75 to 80% (PMC11353093); anaerobic threshold 11 (PMC13740760); children's clear fluids 1 hour (PMC13568165); Samira Kohli (PMC2779963); pacemaker and diathermy (PMC13266869); thyromental and mouth-opening limits (PMC13652951, PMC13884168: cut-offs of 6 to 6.5 cm and 3 to 4 cm).
+- Corrected: stroke wait is now at least 3 months (ACC/AHA 2024, PMC13803744); 6 to 9 months is the 2021 statement.
+- Added: airway examination; pacemaker and ICD row.
+- Ferritin: a consensus used in surgery takes below 100 as deficient even without inflammation (PMC12771078); the note keeps 30, and 100 with inflammation.
+- UNCHECKED: Caprini bands (0 to 2, 3 to 4, 5 or more are the ACCP 2012 bands from memory; PMC12842806 cites an older grouping); HbA1c 8 to 8.5%; prothrombin complex dose; New Delhi as a checklist site.
