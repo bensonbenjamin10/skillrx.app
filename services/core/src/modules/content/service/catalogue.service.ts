@@ -16,7 +16,10 @@ export class BooksService {
   async upsertBook(slug: string, body: UpsertBookBody, actor: Actor, now = new Date()) {
     if (!this.curriculum.specialty(body.specialtyId))
       throw new AppError('VALIDATION_FAILED', `specialtyId: unknown specialty "${body.specialtyId}"`, [{ path: 'specialtyId', message: 'not a specialty in the curriculum catalogue' }]);
-    const { book } = await this.catalogue.upsertBook(slug, body, actor, now);
+    const r = await this.catalogue.upsertBook(slug, body, actor, now);
+    if (r === 'placeholders') throw new AppError('CONFLICT', `The pages of "${slug}" are still placeholders: two of its chapters start on one page. Save its chapters with the print's pages first.`);
+    if (r === 'names-pages') throw new AppError('CONFLICT', `A live note or a draft of "${slug}" names a page. Replace those notes without pages first.`);
+    const { book } = r;
     return { slug: book.slug, title: book.title, edition: book.edition, shortLabel: book.shortLabel, specialtyId: book.specialtyId, pagesVerified: book.pagesVerified, updatedAt: book.updatedAt.toISOString() };
   }
 

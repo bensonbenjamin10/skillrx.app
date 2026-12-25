@@ -64,7 +64,7 @@ export const TopicRead = z.object({
 });
 export type TopicRead = z.infer<typeof TopicRead>;
 
-export const BookSummary = BookRef.extend({ specialtyId: z.string(), liveTopics: z.number().int().nonnegative() });
+export const BookSummary = BookRef.extend({ specialtyId: z.string(), pagesVerified: z.boolean().default(true), liveTopics: z.number().int().nonnegative() });
 export const BookList = z.object({ books: z.array(BookSummary) });
 export type BookList = z.infer<typeof BookList>;
 

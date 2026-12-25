@@ -317,10 +317,10 @@ export type LibraryStatesResponse = z.infer<typeof LibraryStatesResponse>;
 
 /** `own`: the subject the doctor's goal learns on. Otherwise a specialty id, or the slug of a book with live notes. */
 export const LIBRARY_OWN_SUBJECT = 'own';
-export const LibraryBookParams = z.object({ subject: z.string().trim().min(1).max(60) }).strict();
+export const LibraryBookParams = z.object({ subject: z.string().trim().min(1).max(64) }).strict();
 /** A part number in a path: digits only, no sign, exponent, spaces or leading zero ("0", "5", "20"). */
 export const LibraryPartParams = z
-  .object({ subject: z.string().trim().min(1).max(60), number: z.string().regex(/^(0|[1-9]\d{0,2})$/).transform(Number) })
+  .object({ subject: z.string().trim().min(1).max(64), number: z.string().regex(/^(0|[1-9]\d{0,2})$/).transform(Number) })
   .strict();
 
 /**

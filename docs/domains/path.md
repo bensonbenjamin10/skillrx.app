@@ -912,7 +912,7 @@ to open a part, see every chapter in it, and find one chapter fast by name, abbr
 
 Four reads, in `routes.path` (`libraryHome`, `libraryPart`, `libraryContents`, `libraryStates`), served by
 `LibraryBookController` and `LibraryBookService`; the rules are pure, in `domain/library-book.ts`. The old
-`/v1/library` pair is unchanged and stays until the new screens replace the old ones.
+`/v1/library` pair stays until the new screens replace the old ones; for a subject with several books it lists all their notes in one, under the first book's name.
 
 | Route | Answer | What it is |
 | --- | --- | --- |

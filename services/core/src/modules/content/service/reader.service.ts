@@ -46,7 +46,7 @@ export class ReaderService {
     return {
       books: all
         .filter((b) => b.liveTopics > 0)
-        .map((b) => ({ slug: b.slug, title: b.title, edition: b.edition, shortLabel: b.shortLabel, specialtyId: b.specialtyId, liveTopics: b.liveTopics })),
+        .map((b) => ({ slug: b.slug, title: b.title, edition: b.edition, shortLabel: b.shortLabel, specialtyId: b.specialtyId, pagesVerified: b.pagesVerified, liveTopics: b.liveTopics })),
     };
   }
 

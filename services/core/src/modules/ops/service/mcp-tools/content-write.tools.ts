@@ -40,7 +40,7 @@ const upsertBook = writeTool({
         { label: 'Edition', value: body.edition, before: was?.edition },
         { label: 'Short label', value: body.shortLabel, before: was?.shortLabel },
         { label: 'Specialty', value: body.specialtyId, before: was?.specialtyId },
-        ...(body.pagesVerified === undefined ? [] : [{ label: 'Pages', value: body.pagesVerified ? 'Checked against the print: learners see them' : 'Not checked: learners see none' }]),
+        ...(body.pagesVerified === undefined ? [] : [{ label: 'Pages', value: body.pagesVerified ? 'Verified: learners see them' : 'Not verified: learners see none', ...(was ? { before: was.pagesVerified ? 'Verified' : 'Not verified' } : {}) }]),
       ],
       impact: 'The catalogue changes. Notes already live keep the book details they were signed off with.',
       warnings: [],

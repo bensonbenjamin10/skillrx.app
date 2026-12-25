@@ -29,7 +29,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, pagesNamed, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -119,7 +119,7 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
       const p = d.source.pages;
       if (p.from < ch.pages.from || (p.to ?? p.from) > to) fail(`${subject}/${f}`, `source.pages ${p.from}-${p.to ?? p.from} outside chapter pages ${ch.pages.from}-${to}`);
     }
-    if (!pagesVerified(bookFile)) for (const b of d.blocks) if (b.page) fail(`${subject}/${f}`, `block ${b.id} names a page, and the book's pages are not verified`);
+    if (!pagesVerified(bookFile)) for (const at of pagesNamed(d)) fail(`${subject}/${f}`, `${at} names a page, and the book's pages are not verified`);
     const words = JSON.stringify(d.blocks).split(/\s+/).length;
     const media = d.blocks.filter((b) => (MEDIA_BLOCK_TYPES as readonly string[]).includes(b.type)).length;
     const slots = mediaSlots(d);

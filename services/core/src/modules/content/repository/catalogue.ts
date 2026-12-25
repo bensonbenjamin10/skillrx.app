@@ -48,8 +48,12 @@ export type BookFields = { title: string; edition: string; shortLabel: string; s
 export interface Catalogue {
   book(slug: string): Promise<BookRecord | null>;
   chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null>;
-  /** Creates or updates a book by slug, with an audit row when anything changed. */
-  upsertBook(slug: string, b: BookFields, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
+  /**
+   * Creates or updates a book by slug, with an audit row when anything changed. Refused, with nothing written:
+   * `'placeholders'` (its pages are to count as verified while two chapters start on one page) and `'names-pages'` (they
+   * are to be hidden while a live note or a draft names one).
+   */
+  upsertBook(slug: string, b: BookFields, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean } | 'placeholders' | 'names-pages'>;
   /**
    * Creates or updates a chapter of an existing book; null when the book does not exist. `'imported'`: the book's
    * contents were imported from its contents file, so its chapters are changed there and nowhere else; nothing is written.

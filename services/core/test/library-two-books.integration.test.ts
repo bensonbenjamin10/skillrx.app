@@ -43,6 +43,7 @@ const publish = async (book: string, slug: string, chapter: number, title: strin
   Object.assign(d.topic, { slug, title, book, chapter });
   d.source.pages = { from: 1 };
   for (const b of d.blocks) delete b.page;
+  for (const q of d.questions) for (const r of q.explanation.references) delete r.page;
   d.drafting.draftedAt = new Date().toISOString();
   const imported = await call('POST', `${A}/import`, d, admin);
   expect(imported.status, JSON.stringify(imported.json)).toBe(200);
@@ -116,13 +117,25 @@ describe('a subject with two books, their pages not verified (ADR-0039)', () => 
     d.source.pages = { from: 1 };
     d.blocks[0].page = { from: 1 };
     const checked = (await call('POST', `${A}/validate`, d, admin)).json;
-    expect(checked.issues).toContainEqual({ path: 'blocks.0.page', message: `the pages of "${OBS}" are not verified, so a block names none` });
+    expect(checked.issues).toContainEqual({ path: 'blocks.0.page', message: `the pages of "${OBS}" are not verified, so a note names none` });
+    delete d.blocks[0].page;
+    d.questions[0].explanation.references = [{ source: 'Williams', page: 1 }];
+    expect((await call('POST', `${A}/validate`, d, admin)).json.issues).toMatchObject([{ path: 'questions.0.explanation.references.0.page' }]);
     expect((await putBook(OBS, 'Obstetrics')).json).toMatchObject({ pagesVerified: false });
   });
 
   it('once the pages are verified they show', async () => {
+    const early = await putBook(GYN, 'Gynecology', { pagesVerified: true });
+    expect([early.status, early.json.error.code]).toEqual([409, 'CONFLICT']);
+    await call('PUT', `${A}/books/${GYN}/chapters/2`, { title: 'Gynecology chapter 2', pages: { from: 30 } }, admin);
     expect((await putBook(GYN, 'Gynecology', { pagesVerified: true })).json).toMatchObject({ pagesVerified: true });
     const part = LibraryPart.parse((await call('GET', `${L}/${GYN}/parts/0`)).json.part);
-    expect(part.chapters.map((c) => c.pages)).toEqual([{ from: 1, to: 1 }, { from: 1, to: null }]);
+    expect(part.chapters.map((c) => c.pages)).toEqual([{ from: 1, to: 29 }, { from: 30, to: null }]);
+  });
+
+  it('the pages cannot be hidden again while a note names one', async () => {
+    await sql`update content.topic_versions set document = jsonb_set(document, '{blocks,0,page}', '{"from": 31}') where topic_id = (select id from content.topics where slug = ${slugs.gy2})`;
+    const late = await putBook(GYN, 'Gynecology', { pagesVerified: false });
+    expect([late.status, late.json.error.code]).toEqual([409, 'CONFLICT']);
   });
 });

@@ -27,7 +27,9 @@ And the three books written without their print carry page 1 on every chapter, w
 4. **`pagesVerified` on a book** (true unless said) says whether its pages were read from the print. While it is false the
    server sends `pages: null` everywhere a learner could read one, Find by page finds nothing, and a note may not name a
    page. The stored numbers stay as placeholders. The book's contents file says the same, and may then start every
-   chapter on page 1.
+   chapter on page 1. Neither change of the mark can mislead a doctor: true is refused while two chapters start on one
+   page, and false while a live note or a draft names a page. To verify a book: import its corrected contents, mark it
+   verified, then reissue its notes, whose own record of their pages is still the placeholder.
 
 ## Consequences
 
@@ -36,6 +38,9 @@ And the three books written without their print carry page 1 on every chapter, w
 - A subject's order is set by which book is added first: Williams Obstetrics goes in before Williams Gynecology.
 - When a radiation physics or radiobiology note is published, it joins the radiation oncology plan by the same rule.
 - An app older than this change cannot read `pages: null`. It matters only to a doctor whose subject has such a book.
+
+- Two books of one subject must not share a part's name: Plan with Rx names a part by its title. The two Williams
+  books share none.
 
 ## Alternatives considered
 
