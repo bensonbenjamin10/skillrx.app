@@ -13,11 +13,12 @@ import { holdsForLimit } from '../limit/limitState';
 import { useLimitChrome } from '../limit/useLimitChrome';
 import { useFinding } from '../useFinding';
 import { useHeldHead } from '../useHeldHead';
-import { useMeanwhileSubject } from '../useMeanwhileSubject';
-import { FindArea, submitFind, type InPart } from './FindArea';
+import { useLibraryPlace } from '../useLibraryPlace';
+import { FindArea } from './FindArea';
+import { type InPart, partOpener, submitFind } from './findOpen';
 import { HeldTwin } from './HeldTwin';
 import { useFocusBack } from './useFocusBack';
-import { partFrom, showChange, showFrom, showParams } from './params';
+import { bookFrom, bookParam, partFrom, showChange, showFrom, showParams } from './params';
 import { PART_BAR, PartBar } from './PartBar';
 import { PartBody } from './PartBody';
 import { SectionsDrawer } from './SectionsDrawer';
@@ -34,11 +35,12 @@ import { usePartPlace } from './usePartPlace';
  * section, `sections=1` with Sections open.
  */
 export function PartPhone() {
-  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; short?: string; at?: string; sections?: string }>();
+  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; short?: string; at?: string; sections?: string; book?: string }>();
   const number = partFrom(params.number);
   const show = showFrom(params);
-  const [subject] = useMeanwhileSubject();
-  const { load, retry, refresh, reload, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
+  // The book its address names, else the one chosen in this run of the app (a subject with several).
+  const { at, slug: asked, books } = useLibraryPlace(bookFrom(params.book));
+  const { load, retry, refresh, reload, refreshing, stale } = useLibraryPart(at, number ?? -1);
   const online = useOnline();
   const [drawer, setDrawer] = useState(false);
   const findButton = useRef<ComponentRef<typeof View>>(null);
@@ -54,11 +56,13 @@ export function PartPhone() {
   const { nav, sheets, banner, limit } = useLimitChrome(null, () => router.replace('/library'), reload);
   const shown = holdsForLimit(load.state === 'ready', limit.known) ? ({ state: 'loading' } as const) : load;
   const part = shown.state === 'ready' ? shown.data : null;
-  const place = `${subject?.id ?? 'own'}:${number}`;
+  // An address with no book opens the server's choice; its links name the book it turned out to be.
+  const slug = asked ?? (part && books.some((b) => b.slug === part.book.slug) ? part.book.slug : null);
+  const place = `${at ?? 'own'}:${number}`;
   const finding = useFinding();
   const jumper = usePartPlace({ under: PART_BAR + SHOW_TABS_HEIGHT, place, at: partFrom(params.at), ready: !!part, away: finding.finding, shape: 'phone' });
   const head = useHeldHead(PART_BAR);
-  const find = useFind(subject?.id ?? null, null, finding.finding ? finding.query : '', number, finding.finding, !!part);
+  const find = useFind(at, null, finding.finding ? finding.query : '', number, finding.finding, !!part);
   useFocusBack(finding.finding, heldFind, findButton);
   usePageTitle(part ? partTitle(part) : 'Library');
   const openSections = async (from: typeof tools) => {
@@ -77,10 +81,10 @@ export function PartPhone() {
   if (load.state === 'ready' && !load.data) return <Redirect href="/today" />;
 
   const setShow = (s: Show) => router.setParams(showChange(s));
-  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/library', params: showParams(show) }));
+  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/library', params: { ...bookParam(slug), ...showParams(show) } }));
   const toPart = (n: number) => {
     setDrawer(false);
-    router.replace({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
+    router.replace({ pathname: '/library/part/[number]', params: { number: String(n), ...bookParam(slug), ...showParams(show) } });
   };
   const toSection = (n: number) => {
     setDrawer(false);
@@ -102,6 +106,8 @@ export function PartPhone() {
         },
       }
     : undefined;
+  // With several books the part is named by its own; the subject's textbook is the first one's.
+  const book = part ? (slug ? part.book.title : part.subject.textbook) : '';
   const strip = !part ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
   const sections = !!part && part.sections.length > 0;
   const held = head.held && !!part && !finding.finding;
@@ -147,12 +153,12 @@ export function PartPhone() {
         {finding.finding && part ? (
           <View>
             <View style={styles.find}>
-              <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, inPart, undefined, gate)} placeholder={`Find in ${partTitle(part)}`} />
+              <FindBox find={finding} onSubmit={() => submitFind(finding, find, { here: inPart, gate, onPart: partOpener(slug) })} placeholder={`Find in ${partTitle(part)}`} />
             </View>
             {finding.searching ? (
               <>
-                <FindArea query={finding.query} book={part.subject.textbook} parts={[]} find={find} chapter={finding.chapter} onChapter={finding.setChapter} here={inPart} />
-                <Button variant="link" label={`Search all of ${part.subject.textbook}`} onPress={() => router.push({ pathname: '/library', params: { q: finding.query } })} style={styles.all} />
+                <FindArea finding={finding} book={book} slug={slug} parts={[]} find={find} here={inPart} />
+                <Button variant="link" label={`Search all of ${book}`} onPress={() => router.push({ pathname: '/library', params: { q: finding.query, ...bookParam(slug) } })} style={styles.all} />
               </>
             ) : null}
           </View>
@@ -166,7 +172,7 @@ export function PartPhone() {
               key={place}
               load={shown}
               retry={retry}
-              onLibrary={() => router.replace('/library')}
+              onLibrary={() => router.replace({ pathname: '/library', params: bookParam(slug) })}
               show={show}
               setShow={setShow}
               onNote={onNote}

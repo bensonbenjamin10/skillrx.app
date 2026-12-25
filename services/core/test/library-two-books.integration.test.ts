@@ -101,6 +101,23 @@ describe('a subject with two books, their pages not verified (ADR-0040)', () => 
     expect(today!.progress.chapters.map((c) => c.title)).toEqual(['Obstetrics chapter 1', 'Gynecology chapter 1', 'Gynecology chapter 2']);
   });
 
+  it('with the first book read, every route opens on the one that holds today’s note', async () => {
+    const own = (await call('GET', '/v1/me')).json.id as string;
+    const yesterday = new Date(Date.now() - 86_400_000);
+    await sql`insert into learning.completions ${sql({ doctor_id: own, topic_slug: slugs.ob, topic_version: 1, reading_seconds: 600, completed_at: yesterday })}`;
+    const now = await home('own');
+    expect(now).toMatchObject({ book: { slug: GYN }, today: { slug: slugs.gy1 } });
+    expect(now.books.map((b) => [b.slug, b.read, b.today, b.left])).toEqual([[OBS, 1, false, null], [GYN, 0, true, null]]);
+    expect((await call('GET', `${L}/own/parts/0`)).json.part.book.slug).toBe(GYN);
+    expect((await call('GET', `${L}/own/contents`)).json.contents).toMatchObject({ hash: now.contentsHash, book: { slug: GYN } });
+    expect((await call('GET', `${L}/own/states`)).json.states.notes).toHaveLength(2);
+    expect(await home(OBS)).toMatchObject({ book: { slug: OBS }, today: null });
+    // Read today, the day's reading is done and there is no today's note: the book of the next one stays open.
+    await sql`update learning.completions set completed_at = now() where doctor_id = ${own}`;
+    expect(await home('own')).toMatchObject({ book: { slug: GYN } });
+    await sql`delete from learning.completions where doctor_id = ${own}`;
+  });
+
   it('no answer names a page, and Find looks in the book asked for', async () => {
     const part = LibraryPart.parse((await call('GET', `${L}/${GYN}/parts/0`)).json.part);
     expect(part.chapters.map((c) => [c.pages, c.notes[0]!.chapter.pages])).toEqual([[null, null], [null, null]]);

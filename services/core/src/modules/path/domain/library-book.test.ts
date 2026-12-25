@@ -81,6 +81,22 @@ describe('time and place on the rows (ADR-0035)', () => {
   });
 });
 
+describe('the books of a subject (ADR-0040)', () => {
+  it('each says what is left of the note last left open in it, whichever book is on the page', () => {
+    const gyn = book((b) => {
+      b.book = { ...b.book, slug: 'second', title: 'Second' };
+      b.chapters = [chapter(1, 'One', 1, 1, topic('g1', 'G1'), topic('g2', 'G2', { order: 2 }))];
+    });
+    const place = { ahead: 0.5, blocks: 10, stoppedAt: null, sections: [] };
+    const shelf = [entry('g1', { readFraction: 0.75, place: { ...place, ahead: 0.25 }, placedAt: new Date('2026-12-10T10:00:00Z') }), entry('g2', { readFraction: 0.5, place, placedAt: at })];
+    const both = book((b) => (b.chapters = [...b.chapters, ...gyn.chapters]));
+    const one = { ...input({ shelf }), plan: input({ book: both }).plan };
+    const h = homeFrom({ ...one, books: [one.book, gyn] }, HASH);
+    expect(h.books.map((b) => [b.slug, b.notes, b.today, b.left])).toEqual([['harrisons-21e', 4, true, null], ['second', 2, false, 6]]);
+    expect(homeFrom({ ...one, book: gyn, books: [one.book, gyn] }, HASH).books).toEqual(h.books);
+  });
+});
+
 describe('the Library at full-book scale: Home', () => {
   it('lists every part in book order with its counts, a part with no notes included, and the whole book’s counts', () => {
     const h = homeFrom(input(), HASH);

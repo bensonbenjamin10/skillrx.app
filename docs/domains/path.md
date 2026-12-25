@@ -931,9 +931,10 @@ NOT_FOUND (404) is the answer for: a subject that is no specialty and no book wi
 chapter sits in a part, a number past the last); a part number that is not plain digits (`05`, `five`, `1.5`); and,
 on the three routes other than Home, a subject with nothing published.
 
-**A subject with several books** (ADR-0040): Home's `books` lists them with their notes, how many are read and which
-holds today's topic; `:subject` as a book's slug answers that book (its subject is the book's, `own` as usual), and
-`own` or a specialty id the first. The plan is laid over all of them; each answer lists one. `pages` is null in every
+**A subject with several books** (ADR-0040): Home's `books` lists them with their notes, how many are read, which
+holds today's topic and `left`, the minutes left of the note last left open in each; `:subject` as a book's slug answers
+that book (its subject is the book's, `own` as usual). `own` answers the book with today's topic (on a day off, or once
+today's is read, the next one's), else the first; another subject's id answers its first. All four routes agree. The plan is laid over all of them; each answer lists one. `pages` is null in every
 answer for a book whose pages are not verified.
 
 **One read of the books for each request.** The service asks content once for the subject's whole books (`TopicMapService.liveBooks`,
@@ -941,7 +942,7 @@ with their parts, sections and every chapter; six queries for one book), derives
 map from that same read (`tocOfBook`, the chapters that have notes) and hands it to `LaidPlanService.lay`, so "today",
 every minute and every plan week are the ones Today and the Path answer; then asks learning for the doctor's shelf in
 this book. The number of queries does not grow with the book (a whole Home is about a dozen, none made twice).
-`contents` reads nothing of the doctor's once the subject is known. A chapter with no last page stored is answered
+`contents` reads nothing of the doctor's once the book is known (`own`, in a subject with several, lays the plan to know it). A chapter with no last page stored is answered
 as ending where the next begins, so `pages.to` is null only for the book's last chapter in every book, imported or
 typed in by hand.
 
@@ -1099,6 +1100,24 @@ the app fetches them once for each `contentsHash`.
   magnifier finds in that part, with "Search all of Harrison's" handing the words to Home (`?q=`). "See all" and
   "Ask Rx about …" hand the words to the Search results screen once it is built (src/search, next).
 - Every number is the server's; the app only filters and groups what it was sent.
+
+**The names of a subject's books (R1-274, ADR-0040; boards approved 25 Dec 2026).** Only in a subject with several.
+`BookNames` (one row: two share a phone's width, three or more slide; upright on a tablet across the page) and `BookRail`
+(top of the parts pane, beside the open note; three or more are rows). Under the open book's name, how much of it is read;
+under another's, the minutes left of a note begun there, else "Today", else its count (`shelf.ts`).
+
+- **Which book is open** (`place.ts`, `useLibraryPlace`): the address's `?book=<slug>`, else the one last chosen in this run
+  of the app, else the one this page was already on (so it never changes by itself when today's note moves), else the
+  server's. A goal switch, another subject and sign-out forget all of it, and a page left open behind the switch drops its
+  address's book. A slug that answers NOT_FOUND (withdrawn, an old link) is dropped and the page opens as if none was named.
+- **Addresses:** a part's links carry its book (`/library/part/5?book=williams-gynecology-4e`), as do Back, Sections,
+  "Search all of …" and every way out of Find. A subject with one book has no `book` in any address.
+- **The names stay** while another book loads and when it does not load ("Couldn't load Williams Gynecology"). On tablets
+  and the web the panes stay too, and the notes' pane says it.
+- **Find** answers from the open book, then each other book under its name with how many it holds (`FindOther`), then
+  "Inside the notes", which already covers the subject. Enter opens the open book's first result, else the next book's. In
+  another book a note opens in the reader (never beside the results, which belong to the open book); a part or section
+  opens there, in place on tablets and the web. Another book's contents are read again after an hour.
 
 ## The Path (R1-37, `domain/path-plan.ts`, pure)
 
