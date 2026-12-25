@@ -26,6 +26,11 @@ export class CatalogueService {
     };
   }
 
+  /** What the pickers need beyond onboarding's options (ADR-0042): each specialty's shelf and other names, each exam's country. */
+  pickers(): { specialties: Map<string, Pick<SpecialtyDef, 'group' | 'names'>>; countries: Map<string, string> } {
+    return { specialties: new Map(SPECIALTIES.map((s) => [s.id, s])), countries: new Map(EXAMS.map((e) => [e.id, e.country])) };
+  }
+
   /** null: a stage the catalogue does not have (a stored answer from an older catalogue). */
   segment(id: string): SegmentDef | null {
     return SEGMENTS.find((s) => s.id === id) ?? null;

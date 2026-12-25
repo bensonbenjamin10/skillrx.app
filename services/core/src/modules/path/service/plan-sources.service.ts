@@ -60,6 +60,11 @@ export class PlanSources {
     return this.maps.liveBooks(this.catalogue.learningSpecialtyId(specialtyId));
   }
 
+  /** How many live notes each specialty has; a specialty with none is left out. */
+  liveCounts(): Promise<Map<string, number>> {
+    return this.maps.liveCounts();
+  }
+
   /** The specialty of a book with live notes, by the book's slug; null for any other slug. */
   specialtyOfBook(slug: string): Promise<string | null> {
     return this.maps.specialtyOfBook(slug);

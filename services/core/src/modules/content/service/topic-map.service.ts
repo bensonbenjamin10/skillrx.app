@@ -24,6 +24,13 @@ export class TopicMapService {
     return Promise.all((await this.reader.booksOf(specialtyId)).map((slug) => this.reader.map(slug)));
   }
 
+  /** How many live notes each specialty has, over all its books, in one query. A specialty with none is left out. */
+  async liveCounts(): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    for (const b of (await this.reader.books()).books) counts.set(b.specialtyId, (counts.get(b.specialtyId) ?? 0) + b.liveTopics);
+    return counts;
+  }
+
   /** The specialty of a book with live topics; null for any other slug. */
   async specialtyOfBook(slug: string): Promise<string | null> {
     return (await this.reader.books()).books.find((b) => b.slug === slug)?.specialtyId ?? null;

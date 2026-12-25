@@ -2,10 +2,11 @@
 
 Actor: a first-year MD Medicine resident in India. Full spec: Drive, 03 Product Specs, *SPEC Spine*.
 
-1. Welcome: "See your plan before you sign up" (ADR-0034), with "I have an account" for doctors who have one
+1. The app opens on moving pages of notes (ADR-0042) and, about a second later, on the first question, with "I have an
+   account" for doctors who have one. The plan comes before sign-up (ADR-0034)
 2. Segment
-3. Goal (specialty, exam) and target date (pre-filled from the exam calendar)
-4. Daily time
+3. Goal (specialty, chosen by the doctor; exam) and target date (pre-filled from the exam calendar)
+4. Daily time, with where each time on offer finishes
 5. Her plan, from the public preview: days to the exam, the finish date with its year, tonight's free note
 6. Save it: name and WhatsApp number, terms consent
 7. The code (Twilio Verify, SMS fallback); her answers and name are saved when it is right
