@@ -37,7 +37,7 @@ Review, 25 Dec 2026:
 
 - Fact check 25 Dec 2026: confirmed about 6 hours (PMC1117769), second look at 48 to 72 hours (PMC13317954), Fogarty 4 to 5 Fr proximal and 2 to 3 Fr distal (PMC6857913, PMC13212160).
 
-- Book check 26 Dec 2026 (Bailey & Love 28e ch 61, pp 997-1015 and 1024): confirmed about 6 hours of ischaemia, vein of 3 mm, stump at least 8 cm, Rutherford acute classes, ABI above 1.4 unreliable, transverse arteriotomy; corrected nothing; added postural colour change, outlook in claudication, 5-year patency, popliteal entrapment and cystic disease, two lysis cautions, absent femoral pulse and level; book differs on toe-brachial index (0.6), toe pressure for severe ischaemia (50 mmHg), ideal stump length (10 to 12 cm) and lumbar sympathectomy (obsolete). Not in the book: Fogarty sizes, graft failure times, fibula cut, second look after fasciotomy, delta pressure.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 61, pp 997-1015 and 1024): confirmed about 6 hours of ischaemia, vein of 3 mm, stump at least 8 cm, Rutherford acute classes, ABI above 1.4 unreliable, transverse arteriotomy; corrected nothing; added postural colour change, outlook in claudication, 5-year patency, popliteal entrapment and cystic disease, two lysis cautions, absent femoral pulse and level; book differs on toe-brachial index (0.6), toe pressure for severe ischaemia (50 mmHg), ideal stump length (10 to 12 cm) and lumbar sympathectomy (obsolete). Not in the book: Fogarty sizes, graft failure times, fibula cut, second look after fasciotomy, delta pressure. Review: sympathectomy in Buerger disease narrowed to patients who cannot be revascularised, iloprost works better (PMC9719581).
 
 ## Pictures to import
 
