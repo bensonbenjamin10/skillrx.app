@@ -1,0 +1,2480 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "intrapartum-ctg",
+    "title": "Fetal monitoring in labour: auscultation and CTG",
+    "book": "williams-obstetrics-26e",
+    "chapter": 24,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "CTG",
+      "Cardiotocography",
+      "Electronic fetal monitoring",
+      "EFM",
+      "Fetal distress",
+      "Fetal heart rate patterns",
+      "Late decelerations",
+      "Intermittent auscultation",
+      "Sinusoidal pattern",
+      "Scalp stimulation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)",
+      "FIGO consensus guidelines on intrapartum fetal monitoring (2015)",
+      "NICE NG229: fetal monitoring in labour (2022, amended since)",
+      "WHO recommendations: intrapartum care for a positive childbirth experience (2018)",
+      "WHO Labour Care Guide user's manual (2020)",
+      "NICE NG192: caesarean birth (2021)",
+      "MoHFW Guidelines for skilled birth attendants (2010)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ct-type",
+    "q-ct-class"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ct-why",
+      "level": 1,
+      "text": "Who to monitor, and how",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ct-why",
+      "content": [
+        {
+          "text": "Each contraction briefly cuts the flow of blood to the placenta. A healthy baby copes, because blood refills between contractions. If the gaps are too short, the cord is squeezed or the placenta is poor, oxygen falls, then lactic acid builds up. The heart rate is our window on this. It is a "
+        },
+        {
+          "text": "screening",
+          "bold": true
+        },
+        {
+          "text": " window: a normal trace is very good news, while most abnormal traces belong to babies who are well."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ct-evidence",
+      "caption": "Continuous cardiotocography (CTG) against intermittent auscultation: pooled trials (Cochrane)",
+      "rowHeaders": true,
+      "columns": [
+        "Outcome",
+        "Effect of continuous CTG"
+      ],
+      "rows": [
+        {
+          "id": "r-seiz",
+          "cells": [
+            [
+              {
+                "text": "Neonatal seizures"
+              }
+            ],
+            [
+              {
+                "text": "Halved (risk ratio 0.50)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-death",
+          "cells": [
+            [
+              {
+                "text": "Perinatal death"
+              }
+            ],
+            [
+              {
+                "text": "No clear difference"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cp",
+          "cells": [
+            [
+              {
+                "text": "Cerebral palsy"
+              }
+            ],
+            [
+              {
+                "text": "No reduction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cs",
+          "cells": [
+            [
+              {
+                "text": "Caesarean section"
+              }
+            ],
+            [
+              {
+                "text": "Increased by about 60% (risk ratio 1.63)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-instr",
+          "cells": [
+            [
+              {
+                "text": "Instrumental birth"
+              }
+            ],
+            [
+              {
+                "text": "Increased by about 15%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ct-ia",
+      "content": [
+        {
+          "text": "So a healthy woman in normal labour needs "
+        },
+        {
+          "text": "intermittent auscultation",
+          "bold": true
+        },
+        {
+          "text": ", not a machine. Use a Pinard or a hand-held Doppler. Feel a contraction, then listen straight after it for a "
+        },
+        {
+          "text": "full minute",
+          "bold": true
+        },
+        {
+          "text": ", with a finger on the mother's pulse so that you do not count her heart by mistake. Record one number, and any fall you heard. NICE and FIGO say every 15 minutes in the active first stage; WHO accepts 15 to 30. Everyone says "
+        },
+        {
+          "text": "every 5 minutes",
+          "bold": true
+        },
+        {
+          "text": " in the second stage. An admission CTG is not advised for low-risk women."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ct-switch",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-heard",
+          "text": [
+            {
+              "text": "Heard a problem: a deceleration, a baseline under 110 or over 160, or a rise of 20 beats or more since labour began. Listen after 3 more contractions; if it is still there, start CTG."
+            }
+          ]
+        },
+        {
+          "id": "i-mother",
+          "text": [
+            {
+              "text": "Mother: hypertension or pre-eclampsia, diabetes on drugs, fever or suspected chorioamnionitis, fresh bleeding, pulse over 120, previous caesarean."
+            }
+          ]
+        },
+        {
+          "id": "i-baby",
+          "text": [
+            {
+              "text": "Baby: growth restriction, preterm, twins, breech, much too little or too much liquor, reduced movements, meconium, over 42 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-labour",
+          "text": [
+            {
+              "text": "Labour: oxytocin, epidural, confirmed delay, more than 5 contractions in 10 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ct-back",
+      "content": [
+        {
+          "text": "CTG is not a one-way street. If it was started only for something heard on auscultation and the trace is "
+        },
+        {
+          "text": "normal for 20 minutes",
+          "bold": true
+        },
+        {
+          "text": ", take it off and let her walk (NICE)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-admission",
+      "questionId": "q-ct-admission"
+    },
+    {
+      "type": "heading",
+      "id": "h-ct-read",
+      "level": 1,
+      "text": "Reading the trace",
+      "minutes": 7
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ct-bravado",
+      "mnemonic": "DR C BRaVADO",
+      "expansion": [
+        {
+          "text": "DR: define risk. C: contractions. BRa: baseline rate. V: variability. A: accelerations. D: decelerations. O: overall impression and plan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ct-terms",
+      "caption": "The five features (NICHD terms, used by ACOG)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Normal",
+        "Abnormal"
+      ],
+      "rows": [
+        {
+          "id": "r-contr",
+          "cells": [
+            [
+              {
+                "text": "Contractions"
+              }
+            ],
+            [
+              {
+                "text": "5 or fewer in 10 minutes, averaged over 30 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Tachysystole: more than 5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-base",
+          "cells": [
+            [
+              {
+                "text": "Baseline"
+              }
+            ],
+            [
+              {
+                "text": "110 to 160, read over 10 minutes without accelerations and decelerations"
+              }
+            ],
+            [
+              {
+                "text": "Tachycardia over 160; bradycardia under 110 for 10 minutes or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-var",
+          "cells": [
+            [
+              {
+                "text": "Variability"
+              }
+            ],
+            [
+              {
+                "text": "Moderate: 6 to 25 beats"
+              }
+            ],
+            [
+              {
+                "text": "Absent: none seen. Minimal: 5 or less. Marked: over 25"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acc",
+          "cells": [
+            [
+              {
+                "text": "Accelerations"
+              }
+            ],
+            [
+              {
+                "text": "Up by 15 beats for 15 seconds (before 32 weeks, 10 for 10)"
+              }
+            ],
+            [
+              {
+                "text": "Absence alone, on a good trace, does not mean acidosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dec",
+          "cells": [
+            [
+              {
+                "text": "Decelerations"
+              }
+            ],
+            [
+              {
+                "text": "None, or early"
+              }
+            ],
+            [
+              {
+                "text": "Late, variable, prolonged (2 minutes or more, under 10)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ct-var",
+      "content": [
+        {
+          "text": "Variability is the most useful single feature.",
+          "bold": true
+        },
+        {
+          "text": " It is the brain constantly adjusting the heart, so moderate variability says the brain has oxygen now. It falls during fetal sleep (up to about 50 minutes), after opioids, magnesium sulphate or sedatives, in the very preterm baby, and in acidosis. The trace cannot tell you which; the story and the clock can."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ct-decels",
+      "caption": "Four kinds of deceleration",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Shape and timing",
+        "Mechanism",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-early",
+          "cells": [
+            [
+              {
+                "text": "Early"
+              }
+            ],
+            [
+              {
+                "text": "Gradual (30 seconds or more to the lowest point); mirrors the contraction"
+              }
+            ],
+            [
+              {
+                "text": "Head compression, vagal"
+              }
+            ],
+            [
+              {
+                "text": "Harmless; uncommon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-variable",
+          "cells": [
+            [
+              {
+                "text": "Variable"
+              }
+            ],
+            [
+              {
+                "text": "Abrupt (under 30 seconds); varies in shape and timing"
+              }
+            ],
+            [
+              {
+                "text": "Cord compression"
+              }
+            ],
+            [
+              {
+                "text": "Very common. Worry if it lasts over 60 seconds, recovers slowly, loses variability inside it, or the baseline rises"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            [
+              {
+                "text": "Late"
+              }
+            ],
+            [
+              {
+                "text": "Gradual; the lowest point comes after the peak of the contraction and recovery after it ends"
+              }
+            ],
+            [
+              {
+                "text": "Placenta not delivering enough oxygen"
+              }
+            ],
+            [
+              {
+                "text": "Always significant; grave with poor variability"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prolonged",
+          "cells": [
+            [
+              {
+                "text": "Prolonged"
+              }
+            ],
+            [
+              {
+                "text": "Down by 15 or more for 2 to 10 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Hypotension, tachysystole, cord, abruption, rupture"
+              }
+            ],
+            [
+              {
+                "text": "Act now, look for the cause"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ct-veal",
+      "mnemonic": "VEAL CHOP",
+      "expansion": [
+        {
+          "text": "Variable: Cord. Early: Head. Acceleration: Oxygenated (OK). Late: Placenta."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ct-img-late",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f73b60f1cfdfc1f3da1e2c3d4af6dd9f355616d50debbca5649eb705b8a91916",
+        "width": 709,
+        "height": 397
+      },
+      "alt": "Two strips from one labour, each with fetal heart rate above and contractions below. Upper strip: baseline about 130, three bursts of very wide, jagged variability while contractions come close together, then a flat line at about 145 with a shallow fall after a contraction. Lower strip: repeated deep falls to between 60 and 100 beats with wide swings between them and no steady baseline.",
+      "caption": "One baby losing ground. Three bursts of marked variability when contractions crowd together, then a higher, flat baseline with late decelerations, then no steady baseline at all. The cord artery pH at birth was 6.95.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Intrapartum CTG with increased variability, late decelerations and unstable baseline (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796294/",
+        "licence": "cc-by-4.0",
+        "credit": "CTG: BJOG 2022;129(12):2070-2081, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-ct-maternal",
+      "title": "Where people go wrong: recording the mother",
+      "content": [
+        {
+          "text": "In the second stage the probe easily picks up the "
+        },
+        {
+          "text": "mother's pulse",
+          "bold": true
+        },
+        {
+          "text": ". The clue is a beautiful trace that "
+        },
+        {
+          "text": "accelerates with every push",
+          "bold": true
+        },
+        {
+          "text": ": babies slow down when squeezed, mothers speed up. The rate may also jump suddenly to a new level. Feel her pulse or clip an oximeter on her finger, check with ultrasound, or use a scalp electrode. A baby can be dying under a normal-looking trace."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-type",
+      "questionId": "q-ct-type"
+    },
+    {
+      "type": "text",
+      "id": "b-ct-sinus",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "sinusoidal",
+          "bold": true
+        },
+        {
+          "text": " pattern is a smooth, regular wave, 3 to 5 cycles a minute and 5 to 15 beats high, with no normal variability and no accelerations, lasting 20 minutes or more. Think of severe "
+        },
+        {
+          "text": "fetal anaemia",
+          "bold": true
+        },
+        {
+          "text": ": Rh disease, fetomaternal haemorrhage, bleeding vasa praevia. Opioids given to the mother, or a baby sucking its thumb, can cause a brief look-alike with normal trace before and after it. A true one is not cured by turning her on her side: the baby needs to be born, with blood ready."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-maternal",
+      "questionId": "q-ct-maternal"
+    },
+    {
+      "type": "heading",
+      "id": "h-ct-class",
+      "level": 1,
+      "text": "Putting it in a class",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-ct-nichd",
+      "caption": "NICHD and ACOG: three tiers",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "What it needs",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            [
+              {
+                "text": "I, normal"
+              }
+            ],
+            [
+              {
+                "text": "All of: baseline 110 to 160, moderate variability, no late or variable decelerations"
+              }
+            ],
+            [
+              {
+                "text": "Acid-base normal now. Routine care"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            [
+              {
+                "text": "II, indeterminate"
+              }
+            ],
+            [
+              {
+                "text": "Everything that is not I or III"
+              }
+            ],
+            [
+              {
+                "text": "Most labours pass through it. Evaluate, treat the cause, reassess"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            [
+              {
+                "text": "III, abnormal"
+              }
+            ],
+            [
+              {
+                "text": "Absent variability",
+                "bold": true
+              },
+              {
+                "text": " with recurrent late decelerations, recurrent variable decelerations or bradycardia; or a sinusoidal pattern"
+              }
+            ],
+            [
+              {
+                "text": "Linked to acidaemia now. Resuscitate and prepare to deliver"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ct-compare",
+      "caption": "FIGO 2015 beside NICE NG229",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "FIGO 2015",
+        "NICE NG229"
+      ],
+      "rows": [
+        {
+          "id": "r-classes",
+          "cells": [
+            [
+              {
+                "text": "Classes"
+              }
+            ],
+            [
+              {
+                "text": "Normal, suspicious, pathological"
+              }
+            ],
+            [
+              {
+                "text": "Each of 4 features is white, amber or red, then normal, suspicious or pathological"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-normal",
+          "cells": [
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Baseline 110 to 160, variability 5 to 25, no repetitive decelerations"
+              }
+            ],
+            [
+              {
+                "text": "All 4 features white"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-susp",
+          "cells": [
+            [
+              {
+                "text": "Suspicious"
+              }
+            ],
+            [
+              {
+                "text": "At least one normal feature missing, none pathological"
+              }
+            ],
+            [
+              {
+                "text": "1 amber"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-path",
+          "cells": [
+            [
+              {
+                "text": "Pathological"
+              }
+            ],
+            [
+              {
+                "text": "Baseline under 100; variability under 5 for over 50 minutes, or over 25 for over 30 minutes; sinusoidal over 30 minutes; repetitive late or prolonged decelerations over 30 minutes (20 if variability is low); one deceleration over 5 minutes"
+              }
+            ],
+            [
+              {
+                "text": "1 red, or 2 amber"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-red",
+          "cells": [
+            [
+              {
+                "text": "NICE red features"
+              }
+            ],
+            [
+              {
+                "text": "Not used"
+              }
+            ],
+            [
+              {
+                "text": "Baseline under 100 or over 160; variability under 5 for over 50 minutes, or over 25 for over 10 minutes; sinusoidal; late decelerations; variable decelerations with concerning features, repetitive, over 30 minutes; one fall lasting 3 minutes or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-amber",
+          "cells": [
+            [
+              {
+                "text": "NICE amber features"
+              }
+            ],
+            [
+              {
+                "text": "Not used"
+              }
+            ],
+            [
+              {
+                "text": "5 or more contractions in 10 minutes; baseline 100 to 109 or up by 20; variability under 5 for 30 to 50 minutes, or over 25 for up to 10; variable decelerations with concerning features, repetitive for under 30 minutes or non-repetitive for over 30"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ct-three-pearl",
+      "content": [
+        {
+          "text": "The systems disagree at the edges and agree at the centre. Good variability with a stable baseline: the baby is coping. "
+        },
+        {
+          "text": "Lost variability plus repeated decelerations: the baby is not.",
+          "bold": true
+        },
+        {
+          "text": " Choose one system for your unit and make everyone use its words."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ct-cat2",
+      "content": [
+        {
+          "text": "Category II is where the judgement lies. ACOG (2025) names what raises the risk of acidaemia in it: absent variability, long unexplained minimal variability, a baseline that climbs to tachycardia without a reason, and repeated late, variable or prolonged decelerations. "
+        },
+        {
+          "text": "Moderate variability or accelerations protect.",
+          "bold": true
+        },
+        {
+          "text": " Then ask two more questions: which way is the trace going, and how far is she from birth?"
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ct-label-trap",
+      "title": "Where people go wrong: treating the label",
+      "content": [
+        {
+          "text": "A flat trace for 40 minutes in a woman who had pethidine an hour ago is probably drug and sleep. The same trace with fever, thick meconium and a baseline that has crept from 140 to 165 is an infected or hypoxic baby. "
+        },
+        {
+          "text": "The class is the same; the plan is not.",
+          "bold": true
+        },
+        {
+          "text": " Read the previous hour of paper and the whole woman before you decide."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-class",
+      "questionId": "q-ct-class"
+    },
+    {
+      "type": "heading",
+      "id": "h-ct-act",
+      "level": 1,
+      "text": "Acting on an abnormal trace",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-ct-resus",
+      "caption": "Intrauterine resuscitation: treat the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Likely cause",
+        "Do this"
+      ],
+      "rows": [
+        {
+          "id": "r-any",
+          "cells": [
+            [
+              {
+                "text": "Any abnormal trace"
+              }
+            ],
+            [
+              {
+                "text": "Aortocaval compression"
+              }
+            ],
+            [
+              {
+                "text": "Turn her to the side; feel for cord; check pulse, BP, temperature and contractions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tachy",
+          "cells": [
+            [
+              {
+                "text": "More than 5 contractions in 10 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Oxytocin or prostaglandin"
+              }
+            ],
+            [
+              {
+                "text": "Stop oxytocin, remove a vaginal prostaglandin insert, then terbutaline 0.25 mg SC if it persists"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Late decelerations after an epidural"
+              }
+            ],
+            [
+              {
+                "text": "Maternal hypotension"
+              }
+            ],
+            [
+              {
+                "text": "IV fluid bolus, phenylephrine or ephedrine, call the anaesthetist"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            [
+              {
+                "text": "Recurrent variable decelerations"
+              }
+            ],
+            [
+              {
+                "text": "Cord compression"
+              }
+            ],
+            [
+              {
+                "text": "Change position. Amnioinfusion: ACOG supports it, NICE does not offer it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fever",
+          "cells": [
+            [
+              {
+                "text": "Tachycardia"
+              }
+            ],
+            [
+              {
+                "text": "Fever, chorioamnionitis, dehydration, drugs"
+              }
+            ],
+            [
+              {
+                "text": "Cultures and IV antibiotics, paracetamol, fluids if dry"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-push",
+          "cells": [
+            [
+              {
+                "text": "Falls with pushing"
+              }
+            ],
+            [
+              {
+                "text": "Head and cord compression, short gaps"
+              }
+            ],
+            [
+              {
+                "text": "Rest from pushing, or push with every second contraction; assess for instrumental birth"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ct-oxygen",
+      "content": [
+        {
+          "text": "Do not give the mother oxygen to help the baby.",
+          "bold": true
+        },
+        {
+          "text": " In trials it did not improve cord pH, Apgar score or admissions, and ACOG (2025) and NICE both advise against it. Give it if she is hypoxic. In the same way, IV fluid is for a woman who is hypotensive, dry or septic, not for a line on paper."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ct-scalp",
+      "content": [
+        {
+          "text": "Scalp stimulation",
+          "bold": true
+        },
+        {
+          "text": " is a quick test when variability is low. Between contractions, and not during a deceleration, rub the scalp firmly with a finger during the examination. A rise of 15 beats for 15 seconds makes acidosis at that moment unlikely, so you may watch and reassess. No rise is a worrying sign, not proof. The evidence is thin (Cochrane 2023), so it adds to the picture and never overrides it. NICE no longer makes a recommendation for or against fetal blood sampling. Where it is still done, scalp pH 7.25 or more is normal, 7.21 to 7.24 is borderline (repeat within 30 minutes if the trace stays abnormal), and 7.20 or less means deliver. For lactate the matching figures are 4.1 mmol/L or less, 4.2 to 4.8, and 4.9 or more, but they depend on the meter, so use your unit's own. Do not sample in an acute bradycardia, before 34 weeks, on a face, or with maternal HIV, viral hepatitis, active genital herpes or a possible fetal bleeding disorder."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-oxygen",
+      "questionId": "q-ct-oxygen"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ct-alg",
+      "title": "The trace is not normal: what now?",
+      "nodes": [
+        {
+          "id": "n-acute",
+          "text": "Sudden prolonged fall? Look for cord prolapse, bleeding, scar pain, tense uterus, hypotension",
+          "branches": [
+            {
+              "label": "Cord prolapse, abruption or rupture",
+              "outcome": "Call the team and deliver at once by the quickest safe route."
+            },
+            {
+              "label": "Fall with no such cause",
+              "to": "n-brady"
+            },
+            {
+              "label": "No sudden fall",
+              "to": "n-class"
+            }
+          ]
+        },
+        {
+          "id": "n-brady",
+          "text": "Turn her, stop oxytocin, treat BP, tocolysis if tachysystole. Has it recovered?",
+          "branches": [
+            {
+              "label": "Recovering",
+              "outcome": "Keep monitoring, find the cause, and review whether oxytocin can restart later at a lower dose."
+            },
+            {
+              "label": "Still low as you near 9 minutes",
+              "outcome": "Deliver now. Be in theatre before this point, or do an instrumental birth if the head is low and the cervix is full."
+            }
+          ]
+        },
+        {
+          "id": "n-class",
+          "text": "Variability absent with repeated decelerations, or a sinusoidal pattern?",
+          "branches": [
+            {
+              "label": "Yes (category III)",
+              "outcome": "Resuscitate and prepare for birth at the same time. If it does not clear quickly, deliver. Sinusoidal: do not wait for resuscitation to work."
+            },
+            {
+              "label": "No (category II, suspicious)",
+              "to": "n-treat"
+            }
+          ]
+        },
+        {
+          "id": "n-treat",
+          "text": "Treat the likely cause. Moderate variability or accelerations present, on their own or after scalp stimulation?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue labour with close review, and set the time of the next look."
+            },
+            {
+              "label": "No, or it is getting worse",
+              "to": "n-near"
+            }
+          ]
+        },
+        {
+          "id": "n-near",
+          "text": "Is birth close?",
+          "branches": [
+            {
+              "label": "Fully dilated, head low",
+              "outcome": "Instrumental vaginal birth by a trained operator."
+            },
+            {
+              "label": "Not close",
+              "outcome": "Caesarean section."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ct-deliver",
+      "content": [
+        {
+          "text": "When you decide to deliver, say how fast. "
+        },
+        {
+          "text": "Category 1",
+          "bold": true
+        },
+        {
+          "text": " (immediate threat to life): as soon as possible, and within 30 minutes of the decision in most cases. "
+        },
+        {
+          "text": "Category 2",
+          "bold": true
+        },
+        {
+          "text": " (compromise, not immediately threatening): within 75 minutes (NICE NG192). Use the quickest safe route: instrumental if she is fully dilated with a low head, caesarean if not. Listen again in theatre before you cut, since some hearts recover. Tell her what is happening in one clear sentence, and write down the times of the review, the decision and the birth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ct-brady",
+      "questionId": "q-ct-brady"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ct-lesson",
+      "title": "One trace, three decisions",
+      "minutes": 5,
+      "reason": "Reading a trace is an ordered habit: sort the features, class the trace, then act on the cause. Doing it on one evolving labour teaches the order better than a list of definitions.",
+      "intro": "Take one labour from a normal trace to the decision about birth.",
+      "case": [
+        {
+          "text": "A 29-year-old in her first labour at 40 weeks, on oxytocin at 10 mU a minute, 7 cm. Baseline 140, variability 15, accelerations seen, no decelerations. An hour later: baseline 155, variability 8, abrupt falls of 40 beats with most contractions, each lasting about 50 seconds, 6 contractions in 10 minutes."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Look at the second trace. Sort each finding.",
+          "hint": "What tells you the baby still has oxygen? What tells you it is under strain?",
+          "why": [
+            {
+              "text": "Moderate variability and recovery to baseline are still there, so the baby is compensating. But the baseline has climbed and the gaps between contractions have gone."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-ok",
+              "label": "Baby is coping"
+            },
+            {
+              "id": "bn-strain",
+              "label": "Baby is under strain"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-var",
+              "text": "Variability 8 beats",
+              "bin": "bn-ok",
+              "why": "6 to 25 is moderate. It is the best sign of an oxygenated brain."
+            },
+            {
+              "id": "it-return",
+              "text": "Each fall returns quickly to the baseline",
+              "bin": "bn-ok",
+              "why": "Quick recovery means oxygen is restored between contractions."
+            },
+            {
+              "id": "it-base",
+              "text": "Baseline up from 140 to 155",
+              "bin": "bn-strain",
+              "why": "155 is inside the normal range, but a steady climb shows stress hormones at work."
+            },
+            {
+              "id": "it-contr",
+              "text": "6 contractions in 10 minutes",
+              "bin": "bn-strain",
+              "why": "More than 5 is tachysystole: too little time to refill the placenta."
+            },
+            {
+              "id": "it-dec",
+              "text": "Abrupt falls with most contractions",
+              "bin": "bn-strain",
+              "why": "Recurrent variable decelerations: the cord is being squeezed."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-class",
+          "prompt": "Which NICHD category is the second trace?",
+          "hint": "Category III needs one particular loss.",
+          "why": [
+            {
+              "text": "Recurrent variable decelerations with moderate variability are category II."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-c1",
+              "text": "Category I",
+              "why": "Category I allows no variable decelerations."
+            },
+            {
+              "id": "op-c2",
+              "text": "Category II",
+              "right": true
+            },
+            {
+              "id": "op-c3",
+              "text": "Category III",
+              "why": "Variability would have to be absent, or the pattern sinusoidal."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is your first action?",
+          "hint": "What are you doing to this uterus?",
+          "why": [
+            {
+              "text": "Oxytocin is causing the tachysystole. Stop it, turn her, and feel for a cord. Then reassess."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-stop",
+              "text": "Stop oxytocin, turn her, examine for cord",
+              "right": true
+            },
+            {
+              "id": "op-o2",
+              "text": "Face mask oxygen and wait",
+              "why": "Oxygen does not help the baby of a mother who is not hypoxic."
+            },
+            {
+              "id": "op-cs",
+              "text": "Caesarean now",
+              "why": "The cause is reversible and the baby still has good variability."
+            },
+            {
+              "id": "op-up",
+              "text": "Raise oxytocin to finish sooner",
+              "why": "This shortens the gaps further."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-later",
+          "prompt": "What now?",
+          "adds": [
+            {
+              "text": "Contractions settle to 3 in 10 minutes. Forty minutes later: baseline 170, variability 2 beats, falls lasting 90 seconds that recover slowly. Thick meconium. Temperature 38.4 °C. Cervix 8 cm, head at the spines. No rise with scalp stimulation."
+            }
+          ],
+          "hint": "Has resuscitation worked? How close is birth?",
+          "why": [
+            {
+              "text": "The trace has worsened after the cause was treated: tachycardia, lost variability, long decelerations, infection and meconium. Birth is not close. Deliver by caesarean, start antibiotics, call the newborn team."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-wait",
+              "text": "Repeat the scalp stimulation in 30 minutes",
+              "why": "Everything points one way already; waiting costs reserve."
+            },
+            {
+              "id": "op-vac",
+              "text": "Vacuum extraction",
+              "why": "The cervix is not fully dilated."
+            },
+            {
+              "id": "op-del",
+              "text": "Caesarean section, antibiotics, newborn team",
+              "right": true
+            },
+            {
+              "id": "op-oxy",
+              "text": "Restart oxytocin at half the dose",
+              "why": "Restart only when the trace is normal again."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "On oxytocin, the baseline rises from 140 to 155, variability stays at 8, and abrupt falls come with most of 6 contractions in 10 minutes. Good variability and quick recovery show a baby who is coping; the climbing baseline, tachysystole and recurrent variable decelerations show strain. This is category II. First stop the oxytocin, turn her and feel for a cord; oxygen does not help. Later the baseline is 170, variability 2, decelerations are long and slow to recover, there is fever and thick meconium, and scalp stimulation gives no rise. The trace has worsened after treatment and she is only 8 cm, so deliver by caesarean, with antibiotics and the newborn team ready."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ct-after",
+      "level": 1,
+      "text": "After the birth, and in Indian labour rooms",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-ct-after",
+      "content": [
+        {
+          "text": "After the birth, take "
+        },
+        {
+          "text": "paired cord gases",
+          "bold": true
+        },
+        {
+          "text": ", artery and vein, whenever there was concern about the trace or the baby is born in poor condition. Artery pH under "
+        },
+        {
+          "text": "7.0",
+          "bold": true
+        },
+        {
+          "text": " with a base deficit of "
+        },
+        {
+          "text": "12 mmol/L or more",
+          "bold": true
+        },
+        {
+          "text": " is the level linked with brain injury. A term baby with that and signs of encephalopathy should be assessed for cooling, which must start within 6 hours of birth. Keep the trace: it is part of the record."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ct-india",
+      "content": [
+        {
+          "text": "Most Indian labour rooms have more women than machines or midwives. That argues "
+        },
+        {
+          "text": "for",
+          "bold": true
+        },
+        {
+          "text": " good auscultation, not against monitoring. Government training for skilled birth attendants asks for the fetal heart "
+        },
+        {
+          "text": "every 30 minutes",
+          "bold": true
+        },
+        {
+          "text": " in the active first stage and every 5 minutes in the second, plotted on the partograph; NICE and FIGO ask for every 15 minutes in the first stage. Keep the scarce CTG machines for women on oxytocin, with a scar, pre-eclampsia, growth restriction, meconium or fever. A small centre that hears a repeated fall should turn the woman, stop any oxytocin, and refer while the baby still has reserve."
+        }
+      ],
+      "sources": [
+        "MoHFW Guidelines for skilled birth attendants (2010)",
+        "WHO Labour Care Guide user's manual (2020)",
+        "NICE NG229: fetal monitoring in labour (2022, amended since)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ct-summary",
+      "points": [
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Low risk: auscultate for a minute after a contraction, every 15 minutes (WHO up to 30), then every 5. CTG for risk factors."
+            }
+          ]
+        },
+        {
+          "id": "p-var",
+          "text": [
+            {
+              "text": "Moderate variability (6 to 25) or accelerations mean the baby is coping now."
+            }
+          ]
+        },
+        {
+          "id": "p-dec",
+          "text": [
+            {
+              "text": "Early: head. Variable: cord. Late: placenta. A rise with every push: the mother."
+            }
+          ]
+        },
+        {
+          "id": "p-class",
+          "text": [
+            {
+              "text": "Category III: absent variability with recurrent late or variable decelerations or bradycardia, or sinusoidal. NICE pathological: 1 red or 2 amber."
+            }
+          ]
+        },
+        {
+          "id": "p-resus",
+          "text": [
+            {
+              "text": "Turn her, stop oxytocin, correct BP, tocolysis for tachysystole. No oxygen unless she is hypoxic."
+            }
+          ]
+        },
+        {
+          "id": "p-brady",
+          "text": [
+            {
+              "text": "A fall of 3 minutes: call and prepare. Not recovered by 9 minutes: birth should be under way."
+            }
+          ]
+        },
+        {
+          "id": "p-deliver",
+          "text": [
+            {
+              "text": "Deliver for category III that does not clear, or a category II trace that worsens in spite of treatment."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ct-admission",
+      "stem": [
+        {
+          "text": "A healthy 25-year-old at 39 weeks comes in spontaneous labour at 5 cm. The liquor is clear and the fetal heart is 140 by Doppler. The unit does a 20-minute CTG on every admission. What does the evidence support for her?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "CTG for 20 minutes, then auscultation if normal"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continuous CTG until birth"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Auscultation after a contraction, for a full minute, at set intervals"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A scalp electrode, for the best signal"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It feels like a sensible safety check, and many units do it. In low-risk women it adds caesareans without better outcomes for babies."
+            }
+          ],
+          "B": [
+            {
+              "text": "It does halve neonatal seizures, but they are rare, and there is no fall in death or cerebral palsy."
+            }
+          ],
+          "D": [
+            {
+              "text": "The signal is better, but the test is still not needed, and it breaks the baby's skin."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She has no risk factor. "
+          },
+          {
+            "text": "Intermittent auscultation",
+            "bold": true
+          },
+          {
+            "text": " every 15 to 30 minutes in the first stage and every 5 minutes in the second gives the same outcomes with fewer operations, and leaves her free to move. Move to CTG if a risk factor appears."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low risk: ears. High risk: paper."
+            }
+          ],
+          [
+            {
+              "text": "Listen after the contraction, for a minute, with a finger on her pulse."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not recommended by WHO or NICE."
+            }
+          ],
+          "B": [
+            {
+              "text": "For women with risk factors."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only when an indicated trace cannot be read."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO recommendations: intrapartum care for a positive childbirth experience (2018)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          },
+          {
+            "source": "Cochrane review: continuous CTG for fetal assessment during labour (2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "auscultation",
+        "admission CTG"
+      ],
+      "teaches": [
+        "b-ct-evidence",
+        "b-ct-ia"
+      ]
+    },
+    {
+      "id": "q-ct-type",
+      "stem": [
+        {
+          "text": "After an epidural top-up the mother feels faint and her BP is 84/50. The trace shows falls in heart rate that begin slowly after each contraction starts, reach their lowest after its peak, and recover after it ends. Variability is 10 beats. What is the mechanism and first treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Poor flow to the placenta from hypotension: side position, IV fluid, vasopressor"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cord compression: warm saline into the uterus"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Head compression: reassure her"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fetal anaemia: urgent caesarean"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Cord problems are the commonest cause of decelerations, but those are abrupt and change shape."
+            }
+          ],
+          "C": [
+            {
+              "text": "Early decelerations are also gradual, but the lowest point sits on the peak of the contraction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Anaemia gives a sinusoidal trace, not falls tied to contractions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Gradual falls with the lowest point after the peak are "
+          },
+          {
+            "text": "late decelerations",
+            "bold": true
+          },
+          {
+            "text": ". Sympathetic block has dropped her pressure and so the flow to the placenta. The good variability shows the baby is still coping. Treat the mother: left side, a fluid bolus because she is hypotensive, phenylephrine or ephedrine by the anaesthetist, and the trace should recover."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Late: after the peak, from the placenta."
+            }
+          ],
+          [
+            {
+              "text": "Fix her pressure and you fix the trace."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is for recurrent variable decelerations, and NICE does not offer it."
+            }
+          ],
+          "C": [
+            {
+              "text": "These are late, not early."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong pattern."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "late decelerations",
+        "epidural"
+      ],
+      "teaches": [
+        "b-ct-decels"
+      ]
+    },
+    {
+      "id": "q-ct-maternal",
+      "stem": [
+        {
+          "text": "A woman has been pushing for 40 minutes. The baseline was 150 with variable decelerations. For the last 10 minutes the trace has shown 105, rising to 135 with each push. What should you do now?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Be reassured, as accelerations mean a healthy baby"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Give oxygen and a fluid bolus"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Check her pulse at once and confirm the baby's heart rate by another method"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Turn up the oxytocin to finish the birth sooner"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is true in the first stage. In the second stage a rise with every push is most likely the mother."
+            }
+          ],
+          "B": [
+            {
+              "text": "They were once routine for any odd trace. They do not tell you whose heart this is."
+            }
+          ],
+          "D": [
+            {
+              "text": "Birth is near, but stronger contractions may harm a baby you cannot see."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A sudden change of level and rises with each push point to "
+          },
+          {
+            "text": "maternal heart rate",
+            "bold": true
+          },
+          {
+            "text": ". The baby's real state is unknown, and the last true trace was not normal. Compare with her pulse, use ultrasound or a scalp electrode, and be ready to expedite the birth if you cannot confirm the baby is well."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Babies slow with pushing. Mothers speed up."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "A false comfort."
+            }
+          ],
+          "B": [
+            {
+              "text": "Neither is advised without hypoxia or hypotension."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsafe."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "maternal heart rate",
+        "second stage"
+      ],
+      "teaches": [
+        "b-ct-maternal"
+      ]
+    },
+    {
+      "id": "q-ct-class",
+      "stem": [
+        {
+          "text": "At 6 cm the trace shows baseline 150, variability 12 beats, and late decelerations with most contractions for 40 minutes. How do NICHD and NICE class it?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Category III; normal"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Category I; suspicious"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Category III; pathological"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Category II; pathological"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Late decelerations feel like the worst class. In NICHD they reach category III only when variability is absent."
+            }
+          ],
+          "B": [
+            {
+              "text": "The baseline and variability are normal, but category I allows no late decelerations."
+            }
+          ],
+          "C": [
+            {
+              "text": "NICE is right here, and that makes the pair tempting."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With "
+          },
+          {
+            "text": "moderate variability",
+            "bold": true
+          },
+          {
+            "text": ", recurrent late decelerations are category II: unclear, but the brain still has oxygen. NICE counts late decelerations as a red feature however long they last, and one red makes the trace pathological. The label differs, the work does not: find the cause, treat it, and look again soon."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Category III needs a flat line (or a sine wave)."
+            }
+          ],
+          [
+            {
+              "text": "NICE: one red or two ambers."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Variability is moderate; and NICE makes late decelerations red."
+            }
+          ],
+          "B": [
+            {
+              "text": "Late decelerations rule out category I."
+            }
+          ],
+          "C": [
+            {
+              "text": "Category III needs absent variability."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "CTG classification"
+      ],
+      "teaches": [
+        "b-ct-nichd",
+        "b-ct-compare"
+      ]
+    },
+    {
+      "id": "q-ct-oxygen",
+      "stem": [
+        {
+          "text": "Late decelerations appear in a woman who is not in shock, with SpO2 98% and BP 120/76, on oxytocin with 4 contractions in 10 minutes. Which step should you leave out?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Turning her on her side"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reducing or stopping oxytocin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Oxygen by face mask"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Vaginal examination for cord and progress"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is so simple that it seems it cannot matter. It relieves pressure on the great vessels."
+            }
+          ],
+          "B": [
+            {
+              "text": "Four contractions in 10 minutes is normal, so the drip may seem innocent. More time between contractions still helps this baby."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is uncomfortable, and nothing suggests prolapse. But how close she is to birth decides the plan."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Oxygen to a mother with normal saturation does not improve cord pH, Apgar scores or admissions. ACOG (2025) "
+          },
+          {
+            "text": "recommends against",
+            "bold": true
+          },
+          {
+            "text": " routine use for category II or III traces, and NICE says it may harm the baby. This is a change from older teaching, where the mask was part of every resuscitation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Turn her, treat her pressure, drip off. No mask."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Do it first."
+            }
+          ],
+          "B": [
+            {
+              "text": "Reasonable with late decelerations."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: it does not help and may harm."
+            }
+          ],
+          "D": [
+            {
+              "text": "Needed."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)"
+          },
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "intrauterine resuscitation"
+      ],
+      "teaches": [
+        "b-ct-oxygen"
+      ]
+    },
+    {
+      "id": "q-ct-brady",
+      "stem": [
+        {
+          "text": "A woman at 5 cm on oxytocin, with a scar-free uterus, has a sudden fall in fetal heart to 75. At 3 minutes it has not recovered. BP is 118/70, there is no bleeding and no cord, and contractions are 7 in 10 minutes. The trace before was normal. What is the best action?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Wait until 10 minutes, since only then is it a true bradycardia"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Side position, stop oxytocin, terbutaline 0.25 mg SC, and call theatre to prepare"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Immediate caesarean before anything else"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fetal scalp blood sampling to confirm acidosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Ten minutes is the definition of a baseline change. It is not a safe time to wait."
+            }
+          ],
+          "C": [
+            {
+              "text": "If there were a prolapse, abruption or rupture this would be right. Here the cause is likely to reverse."
+            }
+          ],
+          "D": [
+            {
+              "text": "A number feels objective, but it takes minutes the baby may not have."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The likely cause is "
+          },
+          {
+            "text": "tachysystole",
+            "bold": true
+          },
+          {
+            "text": ", and it is reversible. Do two things at once: relieve the uterus and get ready to deliver. NICE advises expediting the birth if bradycardia persists for 9 minutes, or sooner with risk factors. Most fetuses with a normal trace before the fall recover once contractions space out."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "3 minutes: call. 9 minutes: birth under way."
+            }
+          ],
+          [
+            {
+              "text": "Resuscitate and prepare in parallel."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Preparation must begin at 3 minutes."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Resuscitate and prepare together."
+            }
+          ],
+          "D": [
+            {
+              "text": "Never during a prolonged deceleration."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NICE NG229: fetal monitoring in labour (2022, amended since)"
+          },
+          {
+            "source": "ACOG Clinical Practice Guideline No. 10: intrapartum fetal heart rate monitoring (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bradycardia",
+        "tachysystole"
+      ],
+      "teaches": [
+        "b-ct-alg",
+        "b-ct-resus"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ct-ia",
+      "front": [
+        {
+          "text": "Intermittent auscultation: when, how long, how often?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Straight after a contraction, for at least 1 minute. Every 15 minutes in the active first stage (WHO accepts 15 to 30), every 5 minutes in the second."
+        }
+      ],
+      "sourceBlockId": "b-ct-ia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-cochrane",
+      "front": [
+        {
+          "text": "Continuous CTG against auscultation: what changes?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Seizures halved; death and cerebral palsy unchanged; caesareans up by about 60%."
+        }
+      ],
+      "sourceBlockId": "b-ct-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-back",
+      "front": [
+        {
+          "text": "CTG started for a fall heard by Doppler is normal. When may it come off?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After 20 minutes of normal trace, if there is no other risk factor."
+        }
+      ],
+      "sourceBlockId": "b-ct-back",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-var",
+      "front": [
+        {
+          "text": "NICHD variability: minimal, moderate, marked?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Minimal: 5 beats or less. Moderate: 6 to 25. Marked: over 25. Absent: none visible."
+        }
+      ],
+      "sourceBlockId": "b-ct-terms",
+      "kind": "manual",
+      "sourcePart": "r-var"
+    },
+    {
+      "id": "c-ct-late",
+      "front": [
+        {
+          "text": "Late or early deceleration: what separates them?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Both are gradual. Early: lowest point on the peak of the contraction. Late: lowest point after the peak."
+        }
+      ],
+      "sourceBlockId": "b-ct-decels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-veal",
+      "front": [
+        {
+          "text": "VEAL CHOP?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Variable: cord. Early: head. Acceleration: oxygenated. Late: placenta."
+        }
+      ],
+      "sourceBlockId": "b-ct-veal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-sinus",
+      "front": [
+        {
+          "text": "Sinusoidal pattern: what is it and what causes it?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Smooth wave, 3 to 5 cycles a minute for 20 minutes or more, no accelerations. Severe fetal anaemia."
+        }
+      ],
+      "sourceBlockId": "b-ct-sinus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-mhr",
+      "front": [
+        {
+          "text": "Trace accelerates with every push in the second stage. What do you suspect?"
+        }
+      ],
+      "back": [
+        {
+          "text": "You are recording the mother's pulse."
+        }
+      ],
+      "sourceBlockId": "b-ct-maternal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-cat1",
+      "front": [
+        {
+          "text": "Category I needs what?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Baseline 110 to 160, moderate variability, no late or variable decelerations. Early decelerations and accelerations may be present or absent."
+        }
+      ],
+      "sourceBlockId": "b-ct-nichd",
+      "kind": "manual",
+      "sourcePart": "r-1"
+    },
+    {
+      "id": "c-ct-cat3",
+      "front": [
+        {
+          "text": "Category III is?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Absent variability with recurrent late or variable decelerations or bradycardia; or a sinusoidal pattern."
+        }
+      ],
+      "sourceBlockId": "b-ct-nichd",
+      "kind": "manual",
+      "sourcePart": "r-3"
+    },
+    {
+      "id": "c-ct-nice",
+      "front": [
+        {
+          "text": "NICE: suspicious and pathological?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Suspicious: 1 amber feature. Pathological: 1 red or 2 amber."
+        }
+      ],
+      "sourceBlockId": "b-ct-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-protect",
+      "front": [
+        {
+          "text": "Which two features make acidaemia unlikely in a category II trace?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Moderate variability and accelerations."
+        }
+      ],
+      "sourceBlockId": "b-ct-cat2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-resus",
+      "front": [
+        {
+          "text": "Intrauterine resuscitation: the core steps?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Side position, stop oxytocin, correct hypotension, terbutaline 0.25 mg SC if tachysystole persists, feel for a cord. No routine oxygen."
+        }
+      ],
+      "sourceBlockId": "b-ct-resus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-scalp",
+      "front": [
+        {
+          "text": "Scalp stimulation: what does a rise of 15 beats for 15 seconds tell you?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acidosis is unlikely at that moment. No rise is worrying but not proof."
+        }
+      ],
+      "sourceBlockId": "b-ct-scalp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-9min",
+      "front": [
+        {
+          "text": "Prolonged bradycardia: NICE timings?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Call for urgent review at 3 minutes and prepare. Expedite birth if it lasts 9 minutes, sooner with risk factors."
+        }
+      ],
+      "sourceBlockId": "b-ct-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-cordgas",
+      "front": [
+        {
+          "text": "Cord artery values linked with brain injury?"
+        }
+      ],
+      "back": [
+        {
+          "text": "pH under 7.0 and base deficit 12 mmol/L or more."
+        }
+      ],
+      "sourceBlockId": "b-ct-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-cat1cs",
+      "front": [
+        {
+          "text": "Decision to delivery: category 1 and category 2 caesarean?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Category 1: as soon as possible, most within 30 minutes. Category 2: within 75 minutes."
+        }
+      ],
+      "sourceBlockId": "b-ct-deliver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ct-sba",
+      "front": [
+        {
+          "text": "Fetal heart in the first stage: Indian SBA training, and NICE or FIGO?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Every 30 minutes, and every 15 minutes. All: every 5 minutes in the second stage."
+        }
+      ],
+      "sourceBlockId": "b-ct-india",
+      "kind": "manual"
+    }
+  ]
+}

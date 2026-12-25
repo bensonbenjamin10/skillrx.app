@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "obsh-resuscitation-transfusion",
+    "title": "Obstetric haemorrhage: resuscitation and transfusion",
+    "book": "williams-obstetrics-26e",
+    "chapter": 44,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Massive transfusion protocol",
+      "Obstetric shock index",
+      "DIC in pregnancy",
+      "Amniotic fluid embolism",
+      "Anti-D prophylaxis",
+      "Perimortem caesarean",
+      "Massive obstetric haemorrhage"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)",
+      "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)",
+      "RCOG Green-top Guideline 47: blood transfusion in obstetrics (2015)",
+      "ACOG Practice Bulletin 183: postpartum hemorrhage (2017)",
+      "ACOG Practice Bulletin 181: prevention of Rh D alloimmunization (2017), with the 2024 update on loss before 12 weeks",
+      "BSH guideline: anti-D immunoglobulin for haemolytic disease of the newborn (2014)",
+      "FOGSI guidance: anti-D immunoglobulin (2022)",
+      "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)",
+      "AHA scientific statement: cardiac arrest in pregnancy (2015)",
+      "WHO: Managing complications in pregnancy and childbirth (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-obsh-fib",
+    "q-obsh-antid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-obsh-see",
+      "level": 1,
+      "text": "Seeing shock early",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-physio",
+      "content": [
+        {
+          "text": "By term the blood volume has grown by about 40 to 50%, to nearly 100 mL/kg, or 6 to 7 L. This reserve is meant for birth, and it hides trouble: a healthy woman may lose "
+        },
+        {
+          "text": "a litre or more with a normal blood pressure",
+          "bold": true
+        },
+        {
+          "text": ". Pulse, breathing rate and pulse pressure change first. Hypotension, confusion and a falling urine output mean she has lost a quarter to a third of her volume. The reserve is much smaller in a woman who is anaemic, thin, or has pre-eclampsia, whose plasma volume never expanded."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obsh-classes",
+      "caption": "What the loss looks like in a healthy term woman",
+      "rowHeaders": true,
+      "columns": [
+        "Loss",
+        "Systolic pressure",
+        "Signs"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "500 to 1000 mL (10 to 15%)",
+            "Normal",
+            "Palpitations, dizziness, a slightly fast pulse"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "1000 to 1500 mL (15 to 25%)",
+            "Slightly low, 80 to 100 mmHg",
+            "Weakness, sweating, pulse above 100"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "1500 to 2000 mL (25 to 35%)",
+            "70 to 80 mmHg",
+            "Restless, pale, little urine"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "2000 to 3000 mL (35 to 45%)",
+            "50 to 70 mmHg",
+            "Collapse, air hunger, no urine"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-si",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "shock index",
+          "bold": true
+        },
+        {
+          "text": " is pulse divided by systolic pressure. After birth 0.7 to 0.9 is normal. "
+        },
+        {
+          "text": "Above 0.9 is a warning and above 1 is an abnormal sign",
+          "bold": true
+        },
+        {
+          "text": " in the 2025 WHO, FIGO and ICM guideline; in obstetric cohorts 1.7 or more marked women at high risk of death or a major complication. Its value is that it catches the woman whose two numbers each look tolerable: pulse 110 with a systolic of 100 gives 1.1. Beta-blockers, and raised pressure in pre-eclampsia, make it falsely low."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-obsh-trap-hb",
+      "title": "Where people go wrong: trusting the first haemoglobin",
+      "content": [
+        {
+          "text": "Red cells and plasma leave together, so a haemoglobin taken during a brisk bleed is "
+        },
+        {
+          "text": "near normal until fluid dilutes it",
+          "bold": true
+        },
+        {
+          "text": ". A value of 10.8 g/dL with a pulse of 130 does not mean she is fine. Decide on the measured loss, the shock index, lactate and base deficit, and repeat the haemoglobin and fibrinogen every 30 to 60 minutes."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-obsh-do",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call",
+          "text": [
+            {
+              "text": "Declare it aloud: “"
+            },
+            {
+              "text": "massive obstetric haemorrhage",
+              "bold": true
+            },
+            {
+              "text": "”. Obstetrician, anaesthetist, theatre, laboratory, blood bank, a runner and a scribe."
+            }
+          ]
+        },
+        {
+          "id": "i-airway",
+          "text": "Airway and oxygen; lay her flat. If she is still pregnant beyond 20 weeks, push the uterus to the left."
+        },
+        {
+          "id": "i-lines",
+          "text": "Two 14 or 16 gauge cannulas. If a vein fails, go into bone. Arterial line when there is time."
+        },
+        {
+          "id": "i-bloods",
+          "text": [
+            {
+              "text": "Cross-match, count, PT and APTT, "
+            },
+            {
+              "text": "fibrinogen",
+              "bold": true
+            },
+            {
+              "text": ", calcium, lactate, kidney function. Do a bedside clotting test if the laboratory is slow."
+            }
+          ]
+        },
+        {
+          "id": "i-warm",
+          "text": "Warm her, the room and every fluid. Catheter for hourly urine; aim for 0.5 mL/kg or more."
+        },
+        {
+          "id": "i-source",
+          "text": [
+            {
+              "text": "Stop the source at the same time",
+              "bold": true
+            },
+            {
+              "text": ". Resuscitation without control only buys minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-si",
+      "questionId": "q-obsh-si"
+    },
+    {
+      "type": "heading",
+      "id": "h-obsh-blood",
+      "level": 1,
+      "text": "Fluids, blood and massive transfusion",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-fluid",
+      "content": [
+        {
+          "text": "Start with warm Ringer lactate or saline in boluses of 250 to 500 mL, and look again after each. Crystalloid is a bridge: only about a quarter stays in the vessels, and litres of it dilute clotting factors, cool her and make the bleeding worse. After about "
+        },
+        {
+          "text": "1.5 to 2 L with bleeding still going on, the next bag should be blood",
+          "bold": true
+        },
+        {
+          "text": ". RCOG allows up to 3.5 L of clear fluid while waiting for blood; many units now stop earlier. Avoid starches and dextrose. Once the baby is born, and until the bleeding is controlled, a systolic of about 90 mmHg with a clear head is enough. Before birth aim higher, because the placenta depends on her pressure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-mtp",
+      "content": [
+        {
+          "text": "Do not wait for a haemoglobin to transfuse in continuing heavy bleeding with shock. Use "
+        },
+        {
+          "text": "O RhD-negative, Kell-negative",
+          "bold": true
+        },
+        {
+          "text": " red cells at once if there is no time, then group-specific (about 15 minutes), then cross-matched (about 45 minutes). Massive transfusion is commonly defined as 10 units of red cells in 24 hours, but waiting for that is useless at the bedside. Switch the protocol on early: about "
+        },
+        {
+          "text": "4 units within an hour",
+          "bold": true
+        },
+        {
+          "text": ", a loss of 1500 mL that is not controlled, or instability."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obsh-targets",
+      "caption": "Targets while she is bleeding",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Aim for",
+        "Give"
+      ],
+      "rows": [
+        {
+          "id": "r-hb",
+          "cells": [
+            "Haemoglobin",
+            "Above 8 g/dL during the bleed; 7 is acceptable once it has stopped",
+            "Red cells; one unit raises it by about 1 g/dL"
+          ]
+        },
+        {
+          "id": "r-fib",
+          "cells": [
+            "Fibrinogen",
+            [
+              {
+                "text": "Above 2 g/L (200 mg/dL)",
+                "bold": true
+              }
+            ],
+            "Cryoprecipitate 10 units, or fibrinogen concentrate 3 to 4 g"
+          ]
+        },
+        {
+          "id": "r-pt",
+          "cells": [
+            "PT and APTT",
+            "Below 1.5 times normal",
+            "Fresh frozen plasma 15 mL/kg (about 4 units)"
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "Above 50 x 10^9/L; order when below 75",
+            "One adult dose (an apheresis unit, or 4 to 6 random donor units)"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Ionised calcium",
+            "Above 1 mmol/L",
+            "Calcium chloride 10%, 10 mL, or calcium gluconate 10%, 30 mL, slowly"
+          ]
+        },
+        {
+          "id": "r-temp",
+          "cells": [
+            "Temperature and pH",
+            "Above 36 degrees C and 7.2",
+            "Warm fluids and air; restore flow"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-ratio",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "With no results to guide you, give a fixed pack. American units mostly use red cells, plasma and platelets close to "
+        },
+        {
+          "text": "1:1:1",
+          "bold": true
+        },
+        {
+          "text": ". RCOG gives plasma 12 to 15 mL/kg after 4 units of red cells if bleeding goes on and no results are back, sooner in abruption or amniotic fluid embolism, where clotting fails first. The ratios come from trauma, and pregnant women are different: they start with a high fibrinogen and lose it first. So use a pack to begin with and "
+        },
+        {
+          "text": "move to results as soon as they arrive",
+          "bold": true
+        },
+        {
+          "text": ". With a point-of-care device, a FIBTEM A5 above about 12 mm means extra fibrinogen is not needed yet."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-obsh-fib",
+      "content": [
+        {
+          "text": "Fibrinogen falls first and matters most.",
+          "bold": true
+        },
+        {
+          "text": " Normal at term is about 4 to 6 g/L. In early PPH a value of 2 g/L or less was followed by severe haemorrhage in every woman in one study; above 4 g/L most did well. Plasma holds too little to correct it quickly (about 2 g/L): cryoprecipitate or concentrate does."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-txharm",
+      "content": [
+        {
+          "text": "Massive transfusion harms in predictable ways. Citrate in plasma and red cells binds "
+        },
+        {
+          "text": "calcium",
+          "bold": true
+        },
+        {
+          "text": ": give calcium by about the fourth unit and watch for a long QT and a weak heart. Stored cells bring potassium. Cold and acid stop clotting enzymes. Overload (TACO) gives breathlessness with a high blood pressure and responds to a diuretic; lung injury (TRALI) comes within 6 hours, with low pressure and a normal heart, and needs support only. Check the bag against the wristband every time: the wrong unit kills more surely than the bleed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-fib",
+      "questionId": "q-obsh-fib"
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-salvage",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Cell salvage",
+          "bold": true
+        },
+        {
+          "text": " returns washed red cells and is safe at caesarean, including praevia and accreta; it carries no platelets or clotting factors. An RhD-negative mother with an RhD-positive baby then needs at least 1500 IU (300 micrograms) of anti-D and a test of the bleed. "
+        },
+        {
+          "text": "Recombinant factor VIIa",
+          "bold": true
+        },
+        {
+          "text": " is a last resort after surgery, fibrinogen, platelets, calcium, acid and temperature have been dealt with, because it causes arterial clots. Tranexamic acid 1 g goes in early, within 3 hours of birth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-calcium",
+      "questionId": "q-obsh-calcium"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-obsh-lesson",
+      "title": "Four results in a bleeding woman",
+      "minutes": 4,
+      "reason": "Working out the shock index, then choosing the right product from a real set of results, trains the matching of number to product, which a target table alone does not.",
+      "intro": "Read the numbers, then choose the next bag.",
+      "case": [
+        {
+          "text": "A 60 kg woman at 36 weeks has had a stillbirth from abruption and is still bleeding. Pulse 128, BP 92/50. Measured loss 1800 mL. She has had 2 L of Ringer lactate, 3 units of red cells and 1 g of tranexamic acid."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "reveal",
+          "id": "st-si",
+          "prompt": "Work out the shock index. What does it say?",
+          "hint": "Pulse over systolic.",
+          "why": "Above 1 is abnormal. She is still bleeding after 3 units, so the massive transfusion protocol should be running.",
+          "answer": [
+            {
+              "text": "128 divided by 92 is 1.4.",
+              "bold": true
+            },
+            {
+              "text": " Ongoing shock: activate the protocol now."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-prod",
+          "prompt": "Which product comes first now?",
+          "adds": [
+            {
+              "text": "Haemoglobin 8.1 g/dL, platelets 82, PT ratio 1.4, fibrinogen 1.1 g/L, ionised calcium 0.88 mmol/L, temperature 35.1."
+            }
+          ],
+          "hint": "Find the number furthest from its target.",
+          "why": "Fibrinogen is 1.1 against a target above 2. Ten units of cryoprecipitate, or 3 to 4 g of concentrate, is the fastest way back.",
+          "options": [
+            {
+              "id": "op-ffp",
+              "text": "Fresh frozen plasma 2 units",
+              "why": "Plasma holds about 2 g/L of fibrinogen, so two units barely move it, and her PT ratio is under 1.5."
+            },
+            {
+              "id": "op-plt",
+              "text": "Platelets",
+              "why": "At 82 she is above the ordering line of 75. Recheck soon."
+            },
+            {
+              "id": "op-cryo",
+              "text": "Cryoprecipitate 10 units or fibrinogen concentrate",
+              "right": true
+            },
+            {
+              "id": "op-crys",
+              "text": "Another litre of crystalloid",
+              "why": "It would dilute the little fibrinogen she has and cool her further."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-rest",
+          "prompt": "What else belongs in the next 10 minutes?",
+          "hint": "Think of calcium, heat and the source.",
+          "why": "Calcium and warmth let the clotting factors work, and the uterus is still the source. Heparin and an early factor VIIa make things worse.",
+          "bins": [
+            {
+              "id": "bn-yes",
+              "label": "Do it"
+            },
+            {
+              "id": "bn-no",
+              "label": "Leave it out"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-ca",
+              "text": "Calcium chloride 10%, 10 mL slowly",
+              "bin": "bn-yes",
+              "why": "Ionised calcium is 0.88 and more citrate is coming."
+            },
+            {
+              "id": "it-warm",
+              "text": "Forced-air warmer and warmed blood",
+              "bin": "bn-yes",
+              "why": "At 35.1 degrees her clotting enzymes are slowing."
+            },
+            {
+              "id": "it-ut",
+              "text": "Examine the uterus and treat atony",
+              "bin": "bn-yes",
+              "why": "Atony after abruption is common; products without source control are wasted."
+            },
+            {
+              "id": "it-hep",
+              "text": "Heparin for the intravascular coagulation",
+              "bin": "bn-no",
+              "why": "She is bleeding. Heparin has no place in haemorrhagic DIC of abruption."
+            },
+            {
+              "id": "it-f7",
+              "text": "Recombinant factor VIIa now",
+              "bin": "bn-no",
+              "why": "It cannot work without fibrinogen, calcium and warmth, and it causes arterial clots."
+            }
+          ]
+        }
+      ],
+      "fallback": "A 60 kg woman still bleeds after an abruption with a stillbirth: pulse 128, systolic 92, shock index 1.4, so the massive transfusion protocol should be active. Haemoglobin is 8.1, platelets 82, PT ratio 1.4, fibrinogen 1.1 g/L, calcium 0.88 and temperature 35.1. The fibrinogen is furthest from its target of above 2 g/L, so give cryoprecipitate 10 units or fibrinogen concentrate 3 to 4 g first. Two units of plasma would barely raise it. Give calcium, warm her, and treat the uterus. Heparin and early factor VIIa have no place."
+    },
+    {
+      "type": "heading",
+      "id": "h-obsh-dic",
+      "level": 1,
+      "text": "When the blood will not clot",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-dic",
+      "content": [
+        {
+          "text": "Obstetric disseminated intravascular coagulation (DIC) is always caused by something. Tissue factor from the placenta, amniotic fluid or infected tissue switches on clotting everywhere; fibrinogen and platelets are eaten up and fibrin breakdown products stop new clot forming. "
+        },
+        {
+          "text": "Dilution",
+          "bold": true
+        },
+        {
+          "text": " from too much clear fluid looks similar and often adds to it. The two need the same products, but true DIC does not stop until the trigger goes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obsh-causes",
+      "caption": "The trigger and what it asks of you",
+      "rowHeaders": true,
+      "columns": [
+        "Trigger",
+        "Clue",
+        "Beyond blood products"
+      ],
+      "rows": [
+        {
+          "id": "r-abr",
+          "cells": [
+            "Abruption",
+            "Woody uterus, dead fetus",
+            "Empty the uterus"
+          ]
+        },
+        {
+          "id": "r-afe",
+          "cells": [
+            "Amniotic fluid embolism",
+            "Sudden collapse, hypoxia and then bleeding, in labour or within 30 minutes of birth",
+            "Resuscitate, deliver, expect coagulopathy within minutes"
+          ]
+        },
+        {
+          "id": "r-hellp",
+          "cells": [
+            "HELLP or acute fatty liver",
+            "High liver enzymes; in fatty liver, low glucose and a long PT",
+            "Deliver; glucose; magnesium for HELLP"
+          ]
+        },
+        {
+          "id": "r-sepsis",
+          "cells": [
+            "Sepsis, septic abortion",
+            "Fever, or a low temperature; foul discharge",
+            "Antibiotics within the hour; remove the source"
+          ]
+        },
+        {
+          "id": "r-iufd",
+          "cells": [
+            "Dead fetus kept for more than about 4 weeks",
+            "Slow fall in fibrinogen",
+            "Check clotting before induction"
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Massive haemorrhage of any cause",
+            "Dilution, cold and acidosis",
+            "Stop the bleeding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-dicdx",
+      "content": [
+        {
+          "text": "Read the tests for pregnancy. A fibrinogen of 2.5 g/L is normal for other adults and low for her; the platelet count may be a little low in a healthy pregnancy; "
+        },
+        {
+          "text": "D-dimer is raised in all of them",
+          "bold": true
+        },
+        {
+          "text": " and is no help. PT and APTT lengthen late. Ordinary DIC scores miss cases, so pregnancy versions use platelets, the PT difference and fibrinogen. With no laboratory, put 2 mL of blood in a plain glass tube held in the hand: "
+        },
+        {
+          "text": "no firm clot by 7 minutes, or one that breaks up, means coagulopathy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-obsh-arrest",
+      "content": [
+        {
+          "text": "In cardiac arrest at 20 weeks or more (fundus at the umbilicus), give standard CPR with "
+        },
+        {
+          "text": "the uterus pushed to the left by hand",
+          "bold": true
+        },
+        {
+          "text": ", and lines above the diaphragm. Call for the scalpel and the neonatal team at the start. If there is no pulse after about 4 minutes, "
+        },
+        {
+          "text": "start the caesarean where she lies and have the baby out by 5",
+          "bold": true
+        },
+        {
+          "text": ". It is done for the mother."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-afe",
+      "content": [
+        {
+          "text": "Amniotic fluid embolism",
+          "bold": true
+        },
+        {
+          "text": " is a clinical diagnosis: sudden low pressure or arrest, hypoxia, and DIC, in labour or soon after birth, with nothing else to explain it. The right heart fails first, then the left. Treatment is good cardiac support: early intubation, noradrenaline, careful fluid, an echo at the bedside, early fibrinogen, and extracorporeal support where there is a team. No drug reverses it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-dic",
+      "questionId": "q-obsh-dic"
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-arrest",
+      "questionId": "q-obsh-arrest"
+    },
+    {
+      "type": "heading",
+      "id": "h-obsh-after",
+      "level": 1,
+      "text": "Anti-D, consent and moving her on",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-antid",
+      "content": [
+        {
+          "text": "Fetal RhD-positive cells in an RhD-negative mother can start antibodies that harm the next baby. Prevent it with anti-D immunoglobulin unless she already has anti-D antibodies. "
+        },
+        {
+          "text": "300 micrograms (1500 IU) covers about 30 mL of fetal whole blood, or 15 mL of fetal red cells.",
+          "bold": true
+        },
+        {
+          "text": " Give it within 72 hours; if that is missed, still give it, as some protection remains up to 10 days (FOGSI and ACOG accept up to 28)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obsh-antid-table",
+      "caption": "Anti-D: when and how much (BSH is the UK guideline)",
+      "rowHeaders": true,
+      "columns": [
+        "Event",
+        "FOGSI (2022)",
+        "ACOG",
+        "UK (BSH)"
+      ],
+      "rows": [
+        {
+          "id": "r-routine",
+          "cells": [
+            "Routine in pregnancy",
+            "300 micrograms at 28 weeks, if the indirect Coombs test is negative",
+            "300 micrograms at 28 weeks",
+            "1500 IU at 28 to 30 weeks, or 500 IU at 28 and 34 weeks"
+          ]
+        },
+        {
+          "id": "r-birth",
+          "cells": [
+            "After birth of an RhD-positive baby",
+            "300 micrograms within 72 hours",
+            "300 micrograms within 72 hours",
+            "At least 500 IU within 72 hours"
+          ]
+        },
+        {
+          "id": "r-early",
+          "cells": [
+            "Early event",
+            "150 micrograms before 20 weeks (300 if that is what is stocked)",
+            "50 micrograms is enough before 12 weeks; 300 is usual. A 2024 ACOG update suggests that testing and anti-D can be left out after an abortion or pregnancy loss before 12 weeks",
+            "250 IU before 12 weeks, only for ectopic, molar or surgical care, or heavy repeated bleeding"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Bleed, trauma, version or stillbirth after 20 weeks",
+            "300 micrograms",
+            "300 micrograms, and measure the fetomaternal bleed",
+            "At least 500 IU, and measure the bleed"
+          ]
+        },
+        {
+          "id": "r-big",
+          "cells": [
+            "Large fetomaternal bleed",
+            "Ask a haematologist",
+            "Another 300 micrograms for each further 15 mL of fetal red cells",
+            "125 IU IM for each mL of fetal red cells"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-obsh-trap-antid",
+      "title": "Where people go wrong: one dose fits every bleed",
+      "content": [
+        {
+          "text": "An abruption, a manual removal or a stillbirth can push far more than 30 mL of fetal blood across. "
+        },
+        {
+          "text": "Send a Kleihauer (or flow cytometry) and add doses.",
+          "bold": true
+        },
+        {
+          "text": " The dose at 28 weeks does not replace the one at birth (FOGSI lets you omit the second only if the first was given within 3 weeks and the bleed is not large). Repeated bleeds need repeat cover, about every 3 weeks. RhD-positive platelets given to an RhD-negative woman need anti-D too; fresh frozen plasma does not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-icu",
+      "content": [
+        {
+          "text": "When it stops, the risk changes. Keep her in high-dependency care for at least 24 hours with hourly pulse, pressure, urine and pad checks, and repeat the count, fibrinogen, calcium and creatinine. She now has "
+        },
+        {
+          "text": "a high clot risk",
+          "bold": true
+        },
+        {
+          "text": ": compression at once and low molecular weight heparin when she has not bled for about 6 to 12 hours and the platelets are above 50 (UK practice waits for 75). Give IV iron rather than more blood if she is stable above 7 g/dL. Failure to make milk, tiredness and no periods later suggest "
+        },
+        {
+          "text": "Sheehan syndrome",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-antid",
+      "questionId": "q-obsh-antid"
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-debrief",
+      "content": "Talk to her and her family the same day and again before she goes home: what happened, what was done, what it means for the next pregnancy (a bleed is more likely again, so she should book early and give birth where there is blood and a theatre). Write a timed record from the scribe’s notes. Screen for low mood and post-traumatic stress at the postnatal visit. Then hold a short team debrief: most reviews of maternal death find delay in recognising, calling or moving, not a missing drug."
+    },
+    {
+      "type": "text",
+      "id": "b-obsh-consent",
+      "content": [
+        {
+          "text": "Get consent for transfusion and possible hysterectomy "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " a high-risk birth, when there is time to talk. In an emergency where she cannot decide and delay risks her life, do what is needed to save her, get a second doctor’s opinion and write the reason down. A capable adult may refuse blood: respect it, record it in her own words with witnesses, see her alone, and plan with iron, tranexamic acid, cell salvage and early surgery."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-obsh-india",
+      "content": [
+        {
+          "text": "Consent",
+          "bold": true
+        },
+        {
+          "text": ": in Indian law the adult woman’s own consent is what counts; a husband’s signature is customary, not a legal need, and waiting for it is dangerous. The Supreme Court in Samira Kohli held that consent for one procedure does not cover another, unless it is needed to save life. "
+        },
+        {
+          "text": "Blood",
+          "bold": true
+        },
+        {
+          "text": ": a First Referral Unit must have a blood bank or storage unit; ask before you need it, because replacement donors take hours. Cryoprecipitate is often the only fibrinogen source. "
+        },
+        {
+          "text": "Referral",
+          "bold": true
+        },
+        {
+          "text": ": stabilise, phone ahead, send by 108 or 102 with a trained escort, oxytocin running, compression kept up, an anti-shock garment if there is one, and a note giving loss, drugs with times and blood group. LaQshya asks labour rooms to drill for this, and each maternal death goes to MDSR review."
+        }
+      ],
+      "sources": [
+        "Samira Kohli v Prabha Manchanda, Supreme Court of India (2008)",
+        "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)",
+        "MoHFW: LaQshya labour room quality improvement guidelines",
+        "MoHFW: Maternal Death Surveillance and Response (MDSR)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-obsh-q-consent",
+      "questionId": "q-obsh-consent"
+    },
+    {
+      "type": "summary",
+      "id": "b-obsh-summary",
+      "points": [
+        {
+          "id": "p-hide",
+          "text": "Pregnancy hides a litre. Pulse and shock index move before the pressure."
+        },
+        {
+          "id": "p-si",
+          "text": "Shock index above 0.9 is a warning, above 1 abnormal, 1.7 or more very high risk."
+        },
+        {
+          "id": "p-fluid",
+          "text": "Clear fluid is a bridge: about 1.5 to 2 L, then blood."
+        },
+        {
+          "id": "p-fib",
+          "text": "Keep fibrinogen above 2 g/L with cryoprecipitate or concentrate, not plasma alone."
+        },
+        {
+          "id": "p-targets",
+          "text": "Haemoglobin above 8 while bleeding, platelets above 50, PT ratio below 1.5, calcium above 1, warm."
+        },
+        {
+          "id": "p-dic",
+          "text": "DIC has a trigger: empty the uterus, treat sepsis, deliver."
+        },
+        {
+          "id": "p-antid",
+          "text": "Anti-D 300 micrograms at 28 weeks and within 72 hours; measure large bleeds."
+        },
+        {
+          "id": "p-consent",
+          "text": "Her own consent is enough. In an emergency, save life and document."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-obsh-si",
+      "stem": "After birth a woman’s pulse is 116 and BP 104/72. Haemoglobin sent now is 10.9 g/dL. The drape reads 900 mL and is still filling. How do you read this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stable: pressure and haemoglobin are both acceptable"
+        },
+        {
+          "key": "B",
+          "text": "Pain and anxiety are the likely cause of the fast pulse"
+        },
+        {
+          "key": "C",
+          "text": "Shock index above 1 with continuing loss: escalate now"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the haemoglobin in 4 hours and act if it falls"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two normal-looking numbers are persuasive, but both change late.",
+          "B": "They do raise the pulse, but not with 900 mL lost and more coming.",
+          "D": "It will fall, once she is diluted, but too late to help."
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "shock index is 1.1",
+            "bold": true
+          },
+          {
+            "text": ". Blood pressure is protected by the extra volume of pregnancy, and haemoglobin does not fall until fluid moves in."
+          }
+        ],
+        "memoryCues": [
+          "Pulse higher than systolic: act."
+        ],
+        "allOptions": {
+          "A": "The usual path to a late diagnosis.",
+          "B": "A diagnosis of exclusion.",
+          "C": "Correct: 116 over 104 is 1.1.",
+          "D": "Repeat it, but act now."
+        },
+        "references": [
+          {
+            "source": "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 47: blood transfusion in obstetrics (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "haemorrhage"
+      ],
+      "teaches": [
+        "b-obsh-si",
+        "b-obsh-trap-hb"
+      ]
+    },
+    {
+      "id": "q-obsh-fib",
+      "stem": "A bleeding woman has had 4 units of red cells and 4 of plasma. Haemoglobin 8.6 g/dL, platelets 90, PT ratio 1.3, fibrinogen 1.3 g/L. What should be given next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four more units of plasma"
+        },
+        {
+          "key": "B",
+          "text": "Cryoprecipitate 10 units or fibrinogen concentrate 3 to 4 g"
+        },
+        {
+          "key": "C",
+          "text": "Platelets, one adult dose"
+        },
+        {
+          "key": "D",
+          "text": "Nothing: 1.3 g/L is only just below the adult range"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Plasma does contain all factors, but at about 2 g/L it cannot lift a level of 1.3 quickly.",
+          "C": "90 is below normal, but above the ordering line of 75.",
+          "D": "The laboratory prints a non-pregnant range. At term normal is 4 to 6."
+        },
+        "whyRight": [
+          {
+            "text": "Keep fibrinogen "
+          },
+          {
+            "text": "above 2 g/L",
+            "bold": true
+          },
+          {
+            "text": " in obstetric bleeding. It falls first and needs a concentrated source."
+          }
+        ],
+        "memoryCues": [
+          "Low fibrinogen: cryo, not plasma."
+        ],
+        "allOptions": {
+          "A": "Volume without much fibrinogen.",
+          "B": "Correct: fibrinogen is the only value out of range.",
+          "C": "Recheck; not yet.",
+          "D": "Seriously low for her."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)"
+          },
+          {
+            "source": "Charbit et al., J Thromb Haemost 2007 (fibrinogen and severe PPH)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "fibrinogen"
+      ],
+      "teaches": [
+        "b-obsh-targets",
+        "b-obsh-fib"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "One number is wrong",
+          "body": "Compare each result with its target: haemoglobin 8, platelets 50, PT ratio 1.5, fibrinogen 2."
+        },
+        {
+          "kind": "compare",
+          "title": "Plasma or cryoprecipitate",
+          "body": "Plasma: about 2 g/L in a large volume. Cryoprecipitate: a small volume, many times stronger."
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": "Fibrinogen below 2 while bleeding: 10 units of cryoprecipitate or 3 to 4 g of concentrate."
+        }
+      ]
+    },
+    {
+      "id": "q-obsh-calcium",
+      "stem": "After 6 units of red cells and 4 of plasma given fast, the uterus is firm but she oozes, the pressure stays low and the QT is long. Which cause can be corrected in a minute at the bedside?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low ionised calcium from citrate"
+        },
+        {
+          "key": "B",
+          "text": "High potassium from stored cells"
+        },
+        {
+          "key": "C",
+          "text": "Transfusion-related lung injury"
+        },
+        {
+          "key": "D",
+          "text": "Fluid overload"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Stored blood does carry potassium, but it gives peaked T waves and a wide QRS.",
+          "C": "It follows plasma and gives low pressure, but its main sign is hypoxia with white lungs.",
+          "D": "Many units went in, but overload raises the pressure and causes breathlessness."
+        },
+        "whyRight": [
+          {
+            "text": "Citrate binds calcium.",
+            "bold": true
+          },
+          {
+            "text": " Low calcium weakens the heart, relaxes vessels and stops clotting. Give 10 mL of 10% calcium chloride, or 30 mL of 10% gluconate, and repeat by the ionised level."
+          }
+        ],
+        "memoryCues": [
+          "Fourth unit: think calcium."
+        ],
+        "allOptions": {
+          "A": "Correct: give calcium chloride or gluconate.",
+          "B": "Different ECG.",
+          "C": "No breathing problem here.",
+          "D": "The pressure is low."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 183: postpartum hemorrhage (2017)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Management of Obstetrical Hemorrhage (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "calcium"
+      ],
+      "teaches": [
+        "b-obsh-txharm",
+        "b-obsh-targets"
+      ]
+    },
+    {
+      "id": "q-obsh-dic",
+      "stem": "A district hospital has no clotting tests at night. A woman with abruption is oozing from her cannula sites. What is the quickest useful test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "D-dimer card test"
+        },
+        {
+          "key": "B",
+          "text": "Bleeding time from an earlobe prick"
+        },
+        {
+          "key": "C",
+          "text": "Haemoglobin by finger prick"
+        },
+        {
+          "key": "D",
+          "text": "Blood in a plain glass tube, watched for a firm clot by 7 minutes"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds like the DIC test, but D-dimer is raised in every late pregnancy.",
+          "B": "An old bedside test that says a little about platelets and nothing about fibrinogen.",
+          "C": "Useful, but it measures red cells, not clotting."
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "bedside clotting test",
+            "bold": true
+          },
+          {
+            "text": " in a plain glass tube shows whether there is enough fibrinogen to make a clot. If it fails, treat and move her without waiting."
+          }
+        ],
+        "memoryCues": [
+          "Seven minutes, plain glass."
+        ],
+        "allOptions": {
+          "A": "No help in pregnancy.",
+          "B": "Unreliable.",
+          "C": "Does not answer the question.",
+          "D": "Correct: no clot, or a clot that breaks up, means coagulopathy."
+        },
+        "references": [
+          {
+            "source": "WHO: Managing complications in pregnancy and childbirth (2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dic",
+        "bedside test"
+      ],
+      "teaches": [
+        "b-obsh-dicdx"
+      ]
+    },
+    {
+      "id": "q-obsh-arrest",
+      "stem": "A woman at 34 weeks collapses with no pulse in the labour ward. CPR has run for 4 minutes with the uterus displaced and there is no return of circulation. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move her to theatre for a caesarean"
+        },
+        {
+          "key": "B",
+          "text": "Go on for 20 minutes, then decide"
+        },
+        {
+          "key": "C",
+          "text": "Begin caesarean at the bedside now"
+        },
+        {
+          "key": "D",
+          "text": "Check the fetal heart first"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Theatre has light and tools, but the transfer interrupts compressions and wastes the minutes that count.",
+          "B": "That is the usual rhythm in other adults, but here the uterus is blocking the return of blood.",
+          "D": "You naturally want to know if the baby is alive, but the operation is for the mother."
+        },
+        "whyRight": [
+          {
+            "text": "Emptying the uterus frees the vena cava and helps CPR to work. "
+          },
+          {
+            "text": "Decide at 4 minutes, deliver by 5, on the spot.",
+            "bold": true
+          }
+        ],
+        "memoryCues": [
+          "4 to decide, 5 to deliver."
+        ],
+        "allOptions": {
+          "A": "Operate where she is.",
+          "B": "Too late for both.",
+          "C": "Correct: aim for birth by 5 minutes.",
+          "D": "Do not spend time on it."
+        },
+        "references": [
+          {
+            "source": "AHA scientific statement: cardiac arrest in pregnancy (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiac arrest",
+        "resuscitative caesarean"
+      ],
+      "teaches": [
+        "b-obsh-arrest"
+      ]
+    },
+    {
+      "id": "q-obsh-antid",
+      "stem": "An RhD-negative woman (no antibodies) had 300 micrograms of anti-D at 28 weeks. At 36 weeks she has a stillbirth from abruption. The baby is RhD positive, and the fetal red cell bleed is measured at 20 mL. How much anti-D does she need now (300 microgram vials)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: the dose at 28 weeks still covers her"
+        },
+        {
+          "key": "B",
+          "text": "Two vials, 600 micrograms"
+        },
+        {
+          "key": "C",
+          "text": "One vial, the standard dose after birth"
+        },
+        {
+          "key": "D",
+          "text": "None: the baby has died, so there is nothing to protect"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It covers the last trimester for small bleeds, and she has had a new large one.",
+          "C": "The standard dose is right for most births, but it covers only 15 mL.",
+          "D": "The aim is the next pregnancy."
+        },
+        "whyRight": [
+          {
+            "text": "300 micrograms covers 15 mL of fetal red cells",
+            "bold": true
+          },
+          {
+            "text": " (30 mL of whole blood). For 20 mL give two, within 72 hours, and check that the fetal cells have cleared."
+          }
+        ],
+        "memoryCues": [
+          "Fifteen red, thirty whole."
+        ],
+        "allOptions": {
+          "A": "Eight weeks old, and the bleed is large.",
+          "B": "Correct: one vial per 15 mL of fetal red cells, so 20 mL needs two.",
+          "C": "Leaves 5 mL uncovered.",
+          "D": "She still needs it."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 181: prevention of Rh D alloimmunization (2017)"
+          },
+          {
+            "source": "BSH guideline: anti-D immunoglobulin for haemolytic disease of the newborn (2014)"
+          },
+          {
+            "source": "FOGSI guidance: anti-D immunoglobulin (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "anti-d",
+        "rhesus"
+      ],
+      "teaches": [
+        "b-obsh-antid",
+        "b-obsh-antid-table",
+        "b-obsh-trap-antid"
+      ]
+    },
+    {
+      "id": "q-obsh-consent",
+      "stem": "A 24-year-old in shock from atonic PPH is drowsy and cannot discuss anything. All other steps have failed and she needs a hysterectomy. Her husband is travelling and cannot be reached. What is right in India?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Operate to save her life, with a second doctor’s opinion and a clear record"
+        },
+        {
+          "key": "B",
+          "text": "Wait until the husband signs"
+        },
+        {
+          "key": "C",
+          "text": "Get a court order"
+        },
+        {
+          "key": "D",
+          "text": "Continue uterotonics until she wakes and can decide"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hospital forms often have a line for him, so it feels like a legal need. It is not.",
+          "C": "It sounds safest for the hospital, but the law does not ask for it in an emergency.",
+          "D": "Respecting her choice is right, but she will not wake if she keeps bleeding."
+        },
+        "whyRight": [
+          {
+            "text": "When a patient "
+          },
+          {
+            "text": "cannot consent and delay threatens life",
+            "bold": true
+          },
+          {
+            "text": ", a doctor may do what is needed in good faith. Record the findings, the steps that failed, the second opinion and the time."
+          }
+        ],
+        "memoryCues": [
+          "Her consent if she can give it; necessity if she cannot."
+        ],
+        "allOptions": {
+          "A": "Correct: necessity covers life-saving treatment.",
+          "B": "Delay kills; his consent is not required.",
+          "C": "No time and no need.",
+          "D": "Her life comes first."
+        },
+        "references": [
+          {
+            "source": "Samira Kohli v Prabha Manchanda, Supreme Court of India (2008)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "consent",
+        "india"
+      ],
+      "teaches": [
+        "b-obsh-consent"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-obsh-volume",
+      "front": "How much can a healthy term woman lose with a normal blood pressure?",
+      "back": "About a litre or more; blood volume is up 40 to 50%.",
+      "sourceBlockId": "b-obsh-physio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-si",
+      "front": "Obstetric shock index: normal, abnormal, very high risk?",
+      "back": "0.7 to 0.9; above 1; 1.7 or more.",
+      "sourceBlockId": "b-obsh-si",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-hb",
+      "front": "Why is an early haemoglobin misleading in a bleed?",
+      "back": "Cells and plasma leave together; it falls only after dilution.",
+      "sourceBlockId": "b-obsh-trap-hb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-switch",
+      "front": "When do you stop clear fluid and give blood?",
+      "back": "After about 1.5 to 2 L if bleeding goes on.",
+      "sourceBlockId": "b-obsh-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-activate",
+      "front": "When to activate massive transfusion?",
+      "back": "About 4 units in an hour, uncontrolled loss of 1500 mL, or instability.",
+      "sourceBlockId": "b-obsh-mtp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-fib",
+      "front": "Fibrinogen target in obstetric bleeding, and how to reach it?",
+      "back": "Above 2 g/L: cryoprecipitate 10 units or concentrate 3 to 4 g.",
+      "sourceBlockId": "b-obsh-targets",
+      "kind": "manual",
+      "sourcePart": "r-fib"
+    },
+    {
+      "id": "c-obsh-plt",
+      "front": "Platelets while bleeding?",
+      "back": "Keep above 50 x 10^9/L; order below 75.",
+      "sourceBlockId": "b-obsh-targets",
+      "kind": "manual",
+      "sourcePart": "r-plt"
+    },
+    {
+      "id": "c-obsh-calcium",
+      "front": "Calcium in massive transfusion?",
+      "back": "From about the fourth unit: 10 mL of 10% chloride or 30 mL of 10% gluconate; ionised above 1 mmol/L.",
+      "sourceBlockId": "b-obsh-txharm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-ddimer",
+      "front": "Is D-dimer useful for DIC in pregnancy?",
+      "back": "No. It is raised in normal pregnancy.",
+      "sourceBlockId": "b-obsh-dicdx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-tube",
+      "front": "Bedside clotting test: what is abnormal?",
+      "back": "No firm clot by 7 minutes in plain glass, or a clot that breaks up.",
+      "sourceBlockId": "b-obsh-dicdx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-afe",
+      "front": "Amniotic fluid embolism: the triad?",
+      "back": "Sudden hypotension or arrest, hypoxia, and DIC, in labour or soon after birth.",
+      "sourceBlockId": "b-obsh-afe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-arrest",
+      "front": "Arrest at 20 weeks or more: timing of caesarean?",
+      "back": "Start at 4 minutes, baby out by 5, where she lies.",
+      "sourceBlockId": "b-obsh-arrest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-antid",
+      "front": "What does 300 micrograms of anti-D cover?",
+      "back": "30 mL of fetal whole blood, or 15 mL of fetal red cells.",
+      "sourceBlockId": "b-obsh-antid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obsh-antid-when",
+      "front": "Routine anti-D: when?",
+      "back": "28 weeks, and within 72 hours of birth if the baby is RhD positive.",
+      "sourceBlockId": "b-obsh-antid-table",
+      "kind": "manual",
+      "sourcePart": "r-birth"
+    },
+    {
+      "id": "c-obsh-husband",
+      "front": "Is a husband’s consent legally needed for a hysterectomy in India?",
+      "back": "No. The adult woman’s own consent counts; in an emergency, necessity applies.",
+      "sourceBlockId": "b-obsh-india",
+      "kind": "manual"
+    }
+  ]
+}

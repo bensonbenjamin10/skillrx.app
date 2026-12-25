@@ -1,0 +1,1858 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "thyr-nodule-cancer",
+    "title": "Thyroid nodule and thyroid cancer",
+    "book": "bailey-love-28e",
+    "chapter": 55,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Solitary thyroid nodule",
+      "TIRADS",
+      "Bethesda thyroid",
+      "Papillary thyroid carcinoma",
+      "Follicular thyroid carcinoma",
+      "Medullary thyroid carcinoma",
+      "Anaplastic thyroid carcinoma",
+      "DTC"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACR TI-RADS (2017)",
+      "Bethesda System for thyroid cytopathology (2023)",
+      "AJCC Cancer Staging Manual, 8th edition",
+      "ATA guidelines: adult differentiated thyroid cancer (2025)",
+      "ATA guidelines: thyroid nodules and DTC (2015)",
+      "ATA guidelines: medullary thyroid carcinoma (2015)",
+      "ATA guidelines: anaplastic thyroid cancer (2021)",
+      "BTA/BAETS consensus: thyroid nodules (2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T08:04:32Z",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-tn-hot",
+    "q-tn-lobectomy"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tn-nodule",
+      "level": 1,
+      "text": "Working up a thyroid nodule",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tn-start",
+      "content": [
+        {
+          "text": "Thyroid nodules are common and mostly harmless: ultrasound finds them in up to two thirds of adults, and "
+        },
+        {
+          "text": "fewer than 1 in 10 is cancer",
+          "bold": true
+        },
+        {
+          "text": ". The work-up has three questions. Is it making hormone? Does it look or feel malignant? Is it pressing on anything? A lump that moves up on swallowing lies in the thyroid or is fixed to the larynx; one that also moves on tongue protrusion is a thyroglossal cyst. Feel both lobes, get below the lower pole, and examine levels II to VI for nodes. Listen to the voice."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-risk",
+      "caption": "What raises the chance of cancer before any test",
+      "rowHeaders": true,
+      "columns": [
+        "Part of the assessment",
+        "Worrying finding",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age and sex",
+            "Child, or man; new growth in an older patient",
+            "A nodule in a child or a man is less often benign; rapid growth over 60 suggests anaplastic cancer or lymphoma"
+          ]
+        },
+        {
+          "id": "r-rad",
+          "cells": [
+            "Radiation",
+            "Neck or whole-body irradiation in childhood",
+            "Strongest known environmental cause of papillary cancer"
+          ]
+        },
+        {
+          "id": "r-fam",
+          "cells": [
+            "Family",
+            "Medullary cancer, MEN 2, or thyroid cancer in several close relatives",
+            "Changes both the tests and the operation"
+          ]
+        },
+        {
+          "id": "r-voice",
+          "cells": [
+            "Voice",
+            "Hoarseness with a cord palsy on the same side",
+            "A benign goitre rarely paralyses the nerve; cancer invades it"
+          ]
+        },
+        {
+          "id": "r-feel",
+          "cells": [
+            "Feel",
+            "Hard, fixed, irregular",
+            "Invasion of strap muscle, trachea or oesophagus"
+          ]
+        },
+        {
+          "id": "r-node",
+          "cells": [
+            "Neck",
+            "Firm node beside the jugular vein",
+            "Papillary and medullary cancer spread to nodes early"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tn-alg",
+      "title": "A new thyroid nodule: TSH first",
+      "nodes": [
+        {
+          "id": "a-tsh",
+          "text": "Measure TSH. What is it?",
+          "branches": [
+            {
+              "label": "Low",
+              "to": "a-scan"
+            },
+            {
+              "label": "Normal or high",
+              "to": "a-us"
+            }
+          ]
+        },
+        {
+          "id": "a-scan",
+          "text": "Thyroid scintigraphy, with ultrasound. Is the nodule hot?",
+          "branches": [
+            {
+              "label": "Hot (takes up the tracer, rest suppressed)",
+              "outcome": "Almost never cancer. No needle; treat the toxic nodule."
+            },
+            {
+              "label": "Cold or no different from the gland",
+              "to": "a-us2"
+            }
+          ]
+        },
+        {
+          "id": "a-us2",
+          "text": "Grade the non-hot nodule on ultrasound. Does it meet the size cut-off for its grade?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ultrasound-guided FNA."
+            },
+            {
+              "label": "No",
+              "outcome": "No needle now; follow up if the grade asks for it."
+            }
+          ]
+        },
+        {
+          "id": "a-us",
+          "text": "Ultrasound of the thyroid and the neck nodes. Suspicious node?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "FNA of the node (add thyroglobulin washout if needed) and of the nodule."
+            },
+            {
+              "label": "No",
+              "to": "a-size"
+            }
+          ]
+        },
+        {
+          "id": "a-size",
+          "text": "Does the nodule meet the TI-RADS size cut-off for its grade?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ultrasound-guided FNA, reported by Bethesda category."
+            },
+            {
+              "label": "No",
+              "outcome": "No needle now; repeat ultrasound if the grade asks for it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-tsh",
+      "content": [
+        {
+          "text": "TSH is the first blood test",
+          "bold": true
+        },
+        {
+          "text": ", and the only thyroid function test most patients need. A low TSH sends the patient for a radionuclide scan; a hot nodule hardly ever holds cancer, and its cells look crowded and atypical on FNA, so sampling it breeds needless surgery. Measure calcitonin if there is a family history of medullary cancer or MEN 2, or the cytology hints at it; guidelines differ on testing everyone. Thyroglobulin has no place before surgery: every goitre raises it."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-size",
+      "title": "Where people go wrong: size and number",
+      "content": [
+        {
+          "text": "A big nodule is not more likely to be cancer because it is big, and a multinodular gland is not safe because it has many nodules: "
+        },
+        {
+          "text": "the chance of cancer per patient is about the same",
+          "bold": true
+        },
+        {
+          "text": " in both. In a multinodular goitre, grade each nodule and needle the one with the worst ultrasound features, not the largest one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-hot",
+      "questionId": "q-tn-hot"
+    },
+    {
+      "type": "table",
+      "id": "b-tn-tirads",
+      "caption": "ACR TI-RADS: add the points from five features",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "0 points",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-comp",
+          "cells": [
+            "Composition",
+            "Cystic or spongiform",
+            "Mixed cystic and solid",
+            "Solid",
+            "None"
+          ]
+        },
+        {
+          "id": "r-echo",
+          "cells": [
+            "Echogenicity",
+            "Anechoic",
+            "Isoechoic or hyperechoic",
+            "Hypoechoic",
+            "Very hypoechoic"
+          ]
+        },
+        {
+          "id": "r-shape",
+          "cells": [
+            "Shape (transverse view)",
+            "Wider than tall",
+            "None",
+            "None",
+            "Taller than wide"
+          ]
+        },
+        {
+          "id": "r-margin",
+          "cells": [
+            "Margin",
+            "Smooth or ill-defined",
+            "None",
+            "Lobulated or irregular",
+            "Extends outside the thyroid"
+          ]
+        },
+        {
+          "id": "r-foci",
+          "cells": [
+            "Echogenic foci (add all present)",
+            "None, or large comet-tail artefacts",
+            "Macrocalcification",
+            "Rim calcification",
+            "Punctate echogenic foci"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tn-us-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ee8e0570ff93cb4765577ebc71703bf3df1b751847083f89d978c25f36d03fd0",
+        "width": 1599,
+        "height": 554
+      },
+      "alt": "Two greyscale ultrasound images of the left thyroid lobe. Left panel: a dark, solid nodule in the lower part of the lobe with coarse bright calcifications inside. Right panel: a larger dark, mostly solid nodule with a lobulated edge and small bright dots, pressing on the strap muscle in front of it.",
+      "caption": "Two suspicious nodules. (a) Markedly hypoechoic with macrocalcification; cytology was suspicious for malignancy. (b) Hypoechoic, lobulated, with punctate foci and a dent in the strap muscle; histology was papillary carcinoma.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound features of high-risk and malignant thyroid nodules (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664508/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Diagnostics (Basel) 2026;16(19):3103, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-tn-cutoffs",
+      "caption": "From points to action (ACR TI-RADS)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Points",
+        "FNA if",
+        "Follow-up scan if"
+      ],
+      "rows": [
+        {
+          "id": "r-tr1",
+          "cells": [
+            "TR1, benign",
+            "0",
+            "No",
+            "No"
+          ]
+        },
+        {
+          "id": "r-tr2",
+          "cells": [
+            "TR2, not suspicious",
+            "2",
+            "No",
+            "No"
+          ]
+        },
+        {
+          "id": "r-tr3",
+          "cells": [
+            "TR3, mildly suspicious",
+            "3",
+            "2.5 cm or more",
+            "1.5 cm or more"
+          ]
+        },
+        {
+          "id": "r-tr4",
+          "cells": [
+            "TR4, moderately suspicious",
+            "4 to 6",
+            "1.5 cm or more",
+            "1 cm or more"
+          ]
+        },
+        {
+          "id": "r-tr5",
+          "cells": [
+            "TR5, highly suspicious",
+            "7 or more",
+            "1 cm or more",
+            "0.5 cm or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-usother",
+      "content": [
+        {
+          "text": "Other systems reach the same place by a different road. The ATA (2015) names patterns, from very low to high suspicion; EU-TIRADS has five grades; the British U1 to U5 system leaves size out of the grade, though the 2026 BTA/BAETS consensus now advises that small indeterminate (U3) nodules under 1 cm can be left alone. "
+        },
+        {
+          "text": "Use one system, name it in the report, and act on its own cut-offs.",
+          "bold": true
+        },
+        {
+          "text": " Whatever the grade, the scan must also cover the lateral neck: rounded nodes without a hilum, with microcalcification or cystic change, suggest papillary cancer. A nodule found because it lights up focally on FDG PET carries about a one in three risk of cancer: scan it, and needle it from 1 cm."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-tirads",
+      "questionId": "q-tn-tirads"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-cyto",
+      "level": 1,
+      "text": "Cytology and what to do with it",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-tn-bethesda",
+      "caption": "Bethesda 2023: category, risk and usual action (adults)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Average risk of cancer",
+        "Usual next step"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            "I. Nondiagnostic",
+            "About 13%",
+            "Repeat FNA under ultrasound"
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "II. Benign",
+            "About 4%",
+            "Follow up by ultrasound grade and symptoms"
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            "III. Atypia of undetermined significance (AUS)",
+            "About 22%",
+            "Repeat FNA, molecular test, lobectomy or surveillance"
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            "IV. Follicular neoplasm",
+            "About 30%",
+            "Molecular test or diagnostic lobectomy"
+          ]
+        },
+        {
+          "id": "r-b5",
+          "cells": [
+            "V. Suspicious for malignancy",
+            "About 74%",
+            "Lobectomy or total thyroidectomy, as for cancer"
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            "VI. Malignant",
+            "About 97%",
+            "Surgery planned by stage; surveillance for selected tumours up to 1 cm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-fna-limit",
+      "content": [
+        {
+          "text": "FNA cannot tell a follicular adenoma from a follicular carcinoma.",
+          "bold": true
+        },
+        {
+          "text": " The difference is invasion of the capsule or of vessels, and only histology of the whole capsule shows it. Frozen section is unreliable for the same reason. That is why a follicular neoplasm needs its lobe removed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-indet",
+      "content": [
+        {
+          "text": "The 2023 edition gave each category one name: AUS replaced \"follicular lesion of undetermined significance\", and it is now split by whether the nuclei are atypical, which carries more risk. British reports use Thy1 to Thy5; Thy3a is close to III and Thy3f to IV. In both, go back to the ultrasound grade, the patient's risk factors and the nodule's size. Molecular panels, where available, can rule cancer out or find a high-risk mutation; BRAF V600E almost always means papillary cancer, while a RAS mutation does not separate adenoma from carcinoma. Cost keeps panels out of reach for most Indian patients, so "
+        },
+        {
+          "text": "diagnostic lobectomy",
+          "bold": true
+        },
+        {
+          "text": " is still the usual answer for category IV. NIFTP, the non-invasive follicular tumour with papillary-like nuclei, was once called cancer; removed whole, it needs no completion surgery and no radioiodine."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-beth4",
+      "questionId": "q-tn-beth4"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-dtc",
+      "level": 1,
+      "text": "Differentiated cancer: type, stage and operation",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-tn-types",
+      "caption": "The differentiated cancers",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Who and how it spreads",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r-ptc",
+          "cells": [
+            "Papillary (about 8 to 9 in 10)",
+            "Young to middle-aged adults; to neck nodes early, lungs later",
+            "Orphan Annie nuclei, nuclear grooves, psammoma bodies; often multifocal. Tall cell, columnar and hobnail subtypes behave worse"
+          ]
+        },
+        {
+          "id": "r-ftc",
+          "cells": [
+            "Follicular",
+            "Older adults, iodine-poor regions; by blood to lung and bone, seldom to nodes",
+            "Needs capsular or vascular invasion on histology. Four or more vessels invaded means high risk"
+          ]
+        },
+        {
+          "id": "r-otc",
+          "cells": [
+            "Oncocytic (once called Hurthle cell)",
+            "Older adults; nodes and blood",
+            "Its own type since the WHO 2022 classification; often takes up little radioiodine"
+          ]
+        },
+        {
+          "id": "r-pdtc",
+          "cells": [
+            "Poorly differentiated and high-grade",
+            "Older adults; nodes, lung, bone",
+            "Necrosis or many mitoses; between differentiated and anaplastic in outlook"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-tnm",
+      "caption": "AJCC 8th edition: the tumour and the nodes (papillary, follicular, oncocytic)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            "T1a / T1b",
+            "Up to 1 cm / over 1 to 2 cm, inside the thyroid"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "T2",
+            "Over 2 to 4 cm, inside the thyroid"
+          ]
+        },
+        {
+          "id": "r-t3a",
+          "cells": [
+            "T3a",
+            "Over 4 cm, inside the thyroid"
+          ]
+        },
+        {
+          "id": "r-t3b",
+          "cells": [
+            "T3b",
+            "Any size with gross spread into strap muscle only"
+          ]
+        },
+        {
+          "id": "r-t4a",
+          "cells": [
+            "T4a",
+            "Into subcutaneous tissue, larynx, trachea, oesophagus or recurrent laryngeal nerve"
+          ]
+        },
+        {
+          "id": "r-t4b",
+          "cells": [
+            "T4b",
+            "Into prevertebral fascia, or encasing the carotid artery or mediastinal vessels"
+          ]
+        },
+        {
+          "id": "r-n1a",
+          "cells": [
+            "N1a",
+            "Central nodes, levels VI and VII, one side or both"
+          ]
+        },
+        {
+          "id": "r-n1b",
+          "cells": [
+            "N1b",
+            "Lateral neck (levels I to V) or retropharyngeal nodes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-stage",
+      "caption": "AJCC 8th edition stage groups: age 55 is the hinge",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Under 55",
+        "55 or over"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "I",
+            "Any T, any N, M0",
+            "T1 or T2, N0, M0"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "II",
+            "Any T, any N, M1",
+            "T1 or T2 with N1, or any T3; M0"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "III",
+            "None",
+            "T4a, any N, M0"
+          ]
+        },
+        {
+          "id": "r-s4a",
+          "cells": [
+            "IVA",
+            "None",
+            "T4b, any N, M0"
+          ]
+        },
+        {
+          "id": "r-s4b",
+          "cells": [
+            "IVB",
+            "None",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-stage",
+      "title": "Where people go wrong: stage is not recurrence",
+      "content": [
+        {
+          "text": "AJCC stage predicts death; the ATA risk group predicts recurrence.",
+          "bold": true
+        },
+        {
+          "text": " A 30-year-old with nodes down both sides of the neck is stage I and still has a real chance that disease will come back. Note what the 8th edition changed: the age cut-off rose from 45 to 55, and microscopic spread beyond the thyroid no longer makes a tumour T3."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-stage",
+      "questionId": "q-tn-stage"
+    },
+    {
+      "type": "table",
+      "id": "b-tn-extent",
+      "caption": "How much thyroid to remove (ATA 2025)",
+      "rowHeaders": true,
+      "columns": [
+        "Disease before surgery",
+        "Operation"
+      ],
+      "rows": [
+        {
+          "id": "r-micro",
+          "cells": [
+            "Papillary, up to 1 cm, inside the thyroid, no nodes",
+            "Active surveillance or lobectomy; thermal ablation in selected patients"
+          ]
+        },
+        {
+          "id": "r-t1op",
+          "cells": [
+            "Up to 2 cm, no gross spread, cN0",
+            [
+              {
+                "text": "Lobectomy",
+                "bold": true
+              },
+              {
+                "text": ", unless the other lobe also needs removing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2op",
+          "cells": [
+            "Over 2 to 4 cm, one lobe, cN0",
+            "Lobectomy may be preferred; total thyroidectomy is reasonable if radioiodine is likely, the other lobe is nodular, or the patient chooses it"
+          ]
+        },
+        {
+          "id": "r-bigop",
+          "cells": [
+            "Over 4 cm, gross spread outside the thyroid, involved nodes or distant metastases",
+            [
+              {
+                "text": "Total thyroidectomy",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-neck",
+      "content": [
+        {
+          "text": "Map the nodes with ultrasound in every patient before surgery, and prove a suspicious lateral node by FNA, with thyroglobulin in the washout if cytology is unclear. "
+        },
+        {
+          "text": "Take out compartments, not single nodes.",
+          "bold": true
+        },
+        {
+          "text": " Central nodes involved: therapeutic clearance of level VI and upper VII. Lateral nodes involved: levels IIa, III, IV and Vb with the central compartment on that side, sparing the accessory nerve, jugular vein and sternomastoid. Prophylactic central dissection is not advised for most T1 and T2 cN0 papillary cancers or for most follicular cancers; it may be considered for T3 and T4 tumours. It costs parathyroids."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-as",
+      "content": "Active surveillance suits a papillary cancer of 1 cm or less, away from the trachea and the recurrent nerve, without nodes or aggressive cytology, in a patient who will return for scans. Ultrasound every 6 months for 1 to 2 years, then yearly. Operate if it grows by more than 3 mm, nodes appear, it threatens to leave the thyroid, or the patient changes their mind. Slow growers are commonest in people over 60.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-invade",
+      "content": "When the tumour touches the airway or gullet, look first: laryngoscopy, contrast CT or MRI, and endoscopy if invasion is suspected. A nerve that works before surgery is shaved clean if all visible tumour can come off; a nerve already paralysed and encased is resected. Tumour on the tracheal surface can be shaved; growth into the lumen needs a sleeve or window resection. Do not hold back contrast CT for fear of iodine: it clears within 1 to 2 months, before radioiodine is due.",
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-lobectomy",
+      "questionId": "q-tn-lobectomy"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-after",
+      "level": 1,
+      "text": "After surgery: risk, radioiodine and follow-up",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-tn-risk25",
+      "caption": "ATA 2025 risk of structural recurrence, papillary cancer (main features)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Chance",
+        "Typical findings"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low",
+            "Under 10%",
+            "T1 or T2, one focus, N0 or up to 5 nodes all 2 mm or less"
+          ]
+        },
+        {
+          "id": "r-lowint",
+          "cells": [
+            "Low-intermediate",
+            "10 to 15%",
+            "T3a, or T1 to T2 with multiple foci (on both sides only if 1 cm or less), microscopic extension, or central nodes over 2 mm or more than 5"
+          ]
+        },
+        {
+          "id": "r-inthigh",
+          "cells": [
+            "Intermediate-high",
+            "16 to 30%",
+            "Lateral nodes under 3 cm, aggressive histology, vascular invasion, bilateral foci over 1 cm, or two low-intermediate features"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            "Over 30%",
+            "Gross extension (T3b, T4), visible tumour left behind, node 3 cm or more, extranodal extension, poorly differentiated or high-grade tumour, distant metastasis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-rai",
+      "caption": "Radioiodine after total thyroidectomy (ATA 2025)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Give it?",
+        "Usual activity"
+      ],
+      "rows": [
+        {
+          "id": "r-rlow",
+          "cells": [
+            "Low",
+            "Not routinely",
+            "If used: 30 to 50 mCi (1.1 to 1.85 GBq)"
+          ]
+        },
+        {
+          "id": "r-rint",
+          "cells": [
+            "Both intermediate groups",
+            "Consider",
+            "30 to 100 mCi (1.1 to 3.7 GBq)"
+          ]
+        },
+        {
+          "id": "r-rhigh",
+          "cells": [
+            "High",
+            "Yes",
+            "100 to 150 mCi (3.7 to 5.55 GBq)"
+          ]
+        },
+        {
+          "id": "r-rmet",
+          "cells": [
+            "Distant metastases",
+            "Yes, if they take up iodine",
+            "100 to 200 mCi (3.7 to 7.4 GBq), or by dosimetry"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-rai-prep",
+      "content": "Radioiodine works only when TSH is above 30 mIU/L and the body is short of iodine. Raise TSH with recombinant TSH while thyroxine goes on, or by stopping thyroxine for 3 to 4 weeks. Give a low-iodine diet for about 2 weeks. Exclude pregnancy, stop breastfeeding at least 3 months earlier, and avoid conception for 6 months. It has no use in medullary or anaplastic cancer, whose cells do not take up iodine.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-followup",
+      "content": [
+        {
+          "text": "Give levothyroxine about 1.6 micrograms/kg a day after total thyroidectomy; after lobectomy give it only if the TSH rises. Measure thyroglobulin "
+        },
+        {
+          "text": "always with its antibody",
+          "bold": true
+        },
+        {
+          "text": ", which makes the result falsely low, at 6 to 12 weeks. An excellent response is an unstimulated thyroglobulin below 0.2 ng/mL after radioiodine, or below 2.5 ng/mL without it, with a clean neck scan. After lobectomy the other lobe still makes thyroglobulin, so follow mainly by ultrasound. "
+        },
+        {
+          "text": "TSH suppression has shrunk",
+          "bold": true
+        },
+        {
+          "text": ": the 2025 ATA goal is the normal range when the response is excellent or indeterminate, and below normal only for persistent disease. Long suppression costs bone and brings atrial fibrillation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-refractory",
+      "content": [
+        {
+          "text": "A rising thyroglobulin with a negative radioiodine scan calls for neck ultrasound, CT and FDG PET-CT. Resect disease confined to the neck. For progressive iodine-refractory disease, watch slow, silent metastases; treat progressive or threatening ones with "
+        },
+        {
+          "text": "lenvatinib",
+          "bold": true
+        },
+        {
+          "text": " (median time to progression or death 18.3 against 3.6 months on placebo in SELECT) or a drug matched to a RET or NTRK fusion. Bone and brain deposits may need surgery or radiotherapy first."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tn-india",
+      "content": [
+        {
+          "text": "Cancer registries show thyroid cancer rising in Indian women, from 2.5 to 3.5 per 100,000 between 2006-08 and 2012-14, with rates in Thiruvananthapuram many times those elsewhere. The authors judged about "
+        },
+        {
+          "text": "half of the cases in women to be overdiagnosis",
+          "bold": true
+        },
+        {
+          "text": ". The lesson for practice: do not add a thyroid scan to a health-check package, and do not needle a sub-centimetre nodule because it was found. At the other end, patients still arrive with neglected goitres, bone metastases and fixed nodes, for whom total thyroidectomy and radioiodine at a centre with a nuclear medicine ward remain the standard."
+        }
+      ],
+      "sources": [
+        "Panato C et al., J Clin Endocrinol Metab 2020 (Indian registries, 2006 to 2014)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-rai",
+      "questionId": "q-tn-rai"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-other",
+      "level": 1,
+      "text": "Medullary, anaplastic and lymphoma",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tn-mtc",
+      "content": [
+        {
+          "text": "Medullary cancer comes from the "
+        },
+        {
+          "text": "parafollicular C cells",
+          "bold": true
+        },
+        {
+          "text": ", so it makes calcitonin and CEA, contains amyloid, and ignores both iodine and TSH. About a quarter is inherited, through a germline RET mutation. It has often reached the nodes by the time the lump is felt. Diarrhoea or flushing means a heavy tumour load. Four things come before the knife:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tn-mtc-work",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ret",
+          "text": [
+            {
+              "text": "RET germline test",
+              "bold": true
+            },
+            {
+              "text": " in every patient, even without a family history."
+            }
+          ]
+        },
+        {
+          "id": "i-phaeo",
+          "text": [
+            {
+              "text": "Plasma or urinary metanephrines",
+              "bold": true
+            },
+            {
+              "text": " to exclude phaeochromocytoma, if RET is positive or unknown. If found, remove it first."
+            }
+          ]
+        },
+        {
+          "id": "i-ca",
+          "text": [
+            {
+              "text": "Serum calcium",
+              "bold": true
+            },
+            {
+              "text": ", with PTH if raised, for the hyperparathyroidism of MEN 2A."
+            }
+          ]
+        },
+        {
+          "id": "i-stage",
+          "text": [
+            {
+              "text": "Calcitonin, CEA and neck ultrasound.",
+              "bold": true
+            },
+            {
+              "text": " Calcitonin above 500 pg/mL: image neck, chest, liver and bone for metastases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-mtc-op",
+      "content": [
+        {
+          "text": "The operation is "
+        },
+        {
+          "text": "total thyroidectomy with central (level VI) dissection",
+          "bold": true
+        },
+        {
+          "text": ", even with a clean neck scan, plus lateral dissection on any side with proven nodes. If one lateral side is involved, consider the other when calcitonin exceeds 200 pg/mL. AJCC 8 stages this cancer on its own, and age plays no part: I is T1 N0; II is T2 or T3 with N0; III is N1a; IVA is T4a or N1b; IVB is T4b; IVC is any distant metastasis. Afterwards give thyroxine for replacement only. Follow calcitonin and CEA from about 3 months: undetectable is the best sign; above 150 pg/mL look for distant disease; a doubling time under 6 months is ominous. Progressive metastatic disease has drugs: selpercatinib for a RET mutation, otherwise vandetanib or cabozantinib."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-ret",
+      "caption": "RET mutation carriers: when to remove the thyroid (ATA 2015)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Codon",
+        "Syndrome",
+        "Thyroidectomy"
+      ],
+      "rows": [
+        {
+          "id": "r-hst",
+          "cells": [
+            "Highest",
+            "M918T",
+            "MEN 2B: phaeochromocytoma, mucosal neuromas, marfanoid build, no hyperparathyroidism",
+            "In the first year of life"
+          ]
+        },
+        {
+          "id": "r-hi",
+          "cells": [
+            "High",
+            "C634, A883F",
+            "Mostly MEN 2A: phaeochromocytoma, hyperparathyroidism",
+            "At 5 years, or earlier if calcitonin is raised"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderate",
+            "The others",
+            "MEN 2A or medullary cancer alone",
+            "When calcitonin rises, or around 5 years if the family prefers"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-tn-mn",
+      "mnemonic": "MEN 2A has the PTH, MEN 2B has the Bumps",
+      "expansion": [
+        {
+          "text": "2A",
+          "bold": true
+        },
+        {
+          "text": ": medullary cancer, phaeochromocytoma, "
+        },
+        {
+          "text": "parathyroid",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "2B",
+          "bold": true
+        },
+        {
+          "text": ": medullary cancer, phaeochromocytoma, mucosal and gut "
+        },
+        {
+          "text": "neuromas",
+          "bold": true
+        },
+        {
+          "text": " with a marfanoid build. In both, phaeochromocytoma is treated first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-mtc",
+      "questionId": "q-tn-mtc"
+    },
+    {
+      "type": "text",
+      "id": "b-tn-atc",
+      "content": [
+        {
+          "text": "Anaplastic cancer is rare and moves in weeks. The usual patient is over 60 with an old goitre that suddenly grows hard and fixed, with stridor, hoarseness and dysphagia. "
+        },
+        {
+          "text": "All of it is stage IV",
+          "bold": true
+        },
+        {
+          "text": ": IVA inside the thyroid (T1 to T3a, N0), IVB with gross extension or nodes, IVC with distant metastasis. Historical median survival is about 5 months. Get a core biopsy, because FNA may not separate it from lymphoma, and ask for "
+        },
+        {
+          "text": "BRAF V600E the same day",
+          "bold": true
+        },
+        {
+          "text": " by immunohistochemistry, confirmed by molecular test. Secure the airway plan early, with laryngoscopy and CT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-atc-rx",
+      "content": [
+        {
+          "text": "Resect IVA and IVB disease if a clear or microscopically positive margin is achievable, then give intensity-modulated radiotherapy with a taxane-based drug. Avoid laryngectomy and other mutilating resections in most patients. In BRAF V600E tumours, "
+        },
+        {
+          "text": "dabrafenib plus trametinib",
+          "bold": true
+        },
+        {
+          "text": " can shrink unresectable disease enough to operate, and is first choice in IVC. Do not perform a tracheostomy just in case: do it for a threatened airway, after a talk about what the patient wants. Offer palliative care from the first visit."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-lymph",
+      "content": [
+        {
+          "text": "Primary thyroid lymphoma",
+          "bold": true
+        },
+        {
+          "text": " can look the same: a gland that swells over weeks in an older woman, usually on long-standing Hashimoto thyroiditis. It is mostly diffuse large B-cell lymphoma; MALT lymphoma is slower. Core biopsy with immunohistochemistry makes the diagnosis. The treatment is chemoimmunotherapy, with or without radiotherapy, "
+        },
+        {
+          "text": "not thyroidectomy",
+          "bold": true
+        },
+        {
+          "text": ", and the airway often opens within days of steroids and chemotherapy. Metastases to the thyroid come most often from kidney, lung and breast."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-atc",
+      "questionId": "q-tn-atc"
+    },
+    {
+      "type": "summary",
+      "id": "b-tn-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "TSH first. Low: scan. Otherwise ultrasound of thyroid and nodes, graded by one named system."
+        },
+        {
+          "id": "p-2",
+          "text": "ACR TI-RADS: needle TR3 at 2.5 cm, TR4 at 1.5 cm, TR5 at 1 cm."
+        },
+        {
+          "id": "p-3",
+          "text": "Bethesda IV needs the lobe out, because only the whole capsule separates adenoma from carcinoma."
+        },
+        {
+          "id": "p-4",
+          "text": "AJCC 8: under 55 is stage I or II only, and the difference is distant metastasis."
+        },
+        {
+          "id": "p-5",
+          "text": "Up to 2 cm and contained: lobectomy. Over 4 cm, gross extension, nodes or metastases: total thyroidectomy."
+        },
+        {
+          "id": "p-6",
+          "text": "Low risk: no routine radioiodine and a normal TSH. High risk: 100 to 150 mCi."
+        },
+        {
+          "id": "p-7",
+          "text": "Medullary: RET, metanephrines, calcium, calcitonin first; then total thyroidectomy with central dissection."
+        },
+        {
+          "id": "p-8",
+          "text": "Anaplastic is always stage IV: airway plan, core biopsy and BRAF at once."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tn-hot",
+      "stem": "A 46-year-old woman has a 2.8 cm nodule in the right lobe. She has lost 3 kg and has palpitations. TSH is below 0.01 mIU/L, free T4 is raised. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound-guided FNA of the nodule"
+        },
+        {
+          "key": "B",
+          "text": "Radionuclide thyroid scan"
+        },
+        {
+          "key": "C",
+          "text": "Serum thyroglobulin"
+        },
+        {
+          "key": "D",
+          "text": "Contrast CT of the neck"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The nodule is large and palpable, and FNA is the test most associated with nodules. But a hyperfunctioning nodule is almost never cancer and gives falsely worrying cytology.",
+          "C": "It is a thyroid tumour marker, but only after the gland is out. Any goitre or thyrotoxicosis raises it.",
+          "D": "CT shows size and compression well, but she has no pressure symptoms, and the iodine load can worsen thyrotoxicosis and spoil the scan."
+        },
+        "whyRight": "A suppressed TSH with a nodule means asking where the hormone comes from. Scintigraphy separates a toxic adenoma (hot nodule, suppressed gland) from Graves disease with a coincidental cold nodule, which would need its own ultrasound grading and perhaps FNA.",
+        "memoryCues": [
+          "Low TSH: scan before you stab."
+        ],
+        "allOptions": {
+          "A": "Wrong order: function comes first when TSH is low.",
+          "B": "Correct: it shows whether the nodule is hot.",
+          "C": "Useful in follow-up of treated cancer only.",
+          "D": "Not a first test; iodinated contrast also blocks tracer uptake."
+        },
+        "references": [
+          {
+            "source": "ATA guidelines: thyroid nodules and DTC (2015)"
+          },
+          {
+            "source": "ATA guidelines: hyperthyroidism (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thyroid nodule",
+        "tsh",
+        "scintigraphy"
+      ],
+      "teaches": [
+        "b-tn-alg",
+        "b-tn-tsh"
+      ]
+    },
+    {
+      "id": "q-tn-tirads",
+      "stem": "A 39-year-old woman has a 2.0 cm thyroid nodule. TSH is normal. Ultrasound: solid, isoechoic, wider than tall, smooth margin, no echogenic foci. Neck nodes look normal. By ACR TI-RADS, what should happen next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnostic hemithyroidectomy"
+        },
+        {
+          "key": "B",
+          "text": "Ultrasound-guided FNA now"
+        },
+        {
+          "key": "C",
+          "text": "No further follow-up"
+        },
+        {
+          "key": "D",
+          "text": "Follow-up ultrasound, no FNA"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She has a solid lump and wants an answer, but surgery without cytology for a mildly suspicious nodule is overtreatment.",
+          "B": "2 cm feels large enough, and older habits needled every solid nodule above 1 cm. For TR3 the ACR cut-off is 2.5 cm.",
+          "C": "TR3 sounds benign, but at 1.5 cm or more ACR asks for follow-up scans."
+        },
+        "whyRight": "Solid scores 2 and isoechoic scores 1; the other features score 0. Three points is TR3. TR3 is needled at 2.5 cm or more and followed by ultrasound at 1.5 cm or more.",
+        "memoryCues": [
+          "FNA cut-offs fall as suspicion rises: 2.5, 1.5, 1 cm for TR3, TR4, TR5."
+        ],
+        "allOptions": {
+          "A": "No indication without cytology or symptoms.",
+          "B": "Right for a TR4 or TR5 nodule of this size.",
+          "C": "True of TR1 and TR2 only.",
+          "D": "Correct: TR3, 1.5 to 2.4 cm."
+        },
+        "references": [
+          {
+            "source": "ACR TI-RADS (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tirads",
+        "ultrasound",
+        "fna"
+      ],
+      "teaches": [
+        "b-tn-tirads",
+        "b-tn-cutoffs"
+      ]
+    },
+    {
+      "id": "q-tn-beth4",
+      "stem": "A 50-year-old man has a 3 cm solid hypoechoic nodule in the left lobe. FNA is reported as Bethesda IV, follicular neoplasm. There are no suspicious nodes and the right lobe is normal. Molecular testing is not available. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left hemithyroidectomy"
+        },
+        {
+          "key": "B",
+          "text": "Total thyroidectomy with central neck dissection"
+        },
+        {
+          "key": "C",
+          "text": "Core biopsy to look for capsular invasion"
+        },
+        {
+          "key": "D",
+          "text": "Repeat ultrasound in 12 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It feels safe to do it all once, but about 7 in 10 of these nodules are benign, and he would take on lifelong thyroxine and two nerves at risk.",
+          "C": "More tissue seems the answer, yet a core samples a strip and cannot examine the whole capsule.",
+          "D": "Most are benign, so waiting feels reasonable, but a risk near 30% in a 3 cm nodule is too high to leave unexplained."
+        },
+        "whyRight": "Follicular carcinoma is defined by capsular or vascular invasion. Removing the lobe gives the pathologist the whole capsule and leaves him one untouched nerve, two parathyroids and usually enough thyroid. If invasion is widespread, completion surgery follows.",
+        "memoryCues": [
+          "Follicular on FNA: the capsule holds the answer, so take the lobe."
+        ],
+        "allOptions": {
+          "A": "Correct: diagnosis and, often, full treatment.",
+          "B": "Overtreatment before a cancer diagnosis.",
+          "C": "Does not settle adenoma against carcinoma.",
+          "D": "Suits category II, not IV."
+        },
+        "references": [
+          {
+            "source": "Bethesda System for thyroid cytopathology (2023)"
+          },
+          {
+            "source": "ATA guidelines: thyroid nodules and DTC (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bethesda",
+        "follicular neoplasm"
+      ],
+      "teaches": [
+        "b-tn-bethesda",
+        "b-tn-fna-limit"
+      ]
+    },
+    {
+      "id": "q-tn-stage",
+      "stem": "A 41-year-old man has a 3.5 cm papillary cancer with involved nodes in the right lateral neck and iodine-avid lung metastases. What is his AJCC 8th edition stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage IVB"
+        },
+        {
+          "key": "B",
+          "text": "Stage III"
+        },
+        {
+          "key": "C",
+          "text": "Stage II"
+        },
+        {
+          "key": "D",
+          "text": "Stage I"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lung metastases mean stage IV in almost every cancer, and it would be IVB here if he were 55 or older.",
+          "B": "Lateral nodes sound like stage III, a memory of older editions.",
+          "D": "Young patients are mostly stage I, even with nodes, but not once there are distant metastases."
+        },
+        "whyRight": "Under 55 there are only two stages: I without distant metastasis and II with it. T and N do not count. The split reflects how well young patients survive, not how little disease they have.",
+        "memoryCues": [
+          "Under 55: M0 is I, M1 is II. Nothing else."
+        ],
+        "allOptions": {
+          "A": "Correct only from age 55.",
+          "B": "No stage III under 55.",
+          "C": "Correct: under 55 with M1.",
+          "D": "Would be right if M0."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ajcc",
+        "staging",
+        "papillary carcinoma"
+      ],
+      "teaches": [
+        "b-tn-stage"
+      ]
+    },
+    {
+      "id": "q-tn-lobectomy",
+      "stem": "A 34-year-old woman has a 1.6 cm papillary carcinoma in the right lobe, Bethesda VI. Ultrasound shows no spread outside the thyroid, a normal left lobe and normal nodes. She has no radiation history. What is the best operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total thyroidectomy with prophylactic central neck dissection"
+        },
+        {
+          "key": "B",
+          "text": "Right thyroid lobectomy"
+        },
+        {
+          "key": "C",
+          "text": "Total thyroidectomy, then radioiodine"
+        },
+        {
+          "key": "D",
+          "text": "Nodulectomy with a 1 cm margin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was common teaching, and it makes thyroglobulin easy to follow. But survival is no better and hypoparathyroidism is more frequent.",
+          "C": "It treats the whole gland, but low-risk disease gains nothing from radioiodine, so that is no reason to remove the good lobe.",
+          "D": "It works for other small tumours, but the smallest cancer operation on the thyroid is a full lobe: partial removal leaves the nerve bed scarred for any later surgery."
+        },
+        "whyRight": "For cancer up to 2 cm without gross extension or metastasis, the 2025 ATA guideline makes lobectomy the operation of choice. It risks one nerve, spares two parathyroids, and may spare her lifelong thyroxine. If histology shows high-risk features, completion can follow.",
+        "memoryCues": [
+          "Up to 2 cm and contained: take the lobe.",
+          "Over 4 cm, out, nodes or far: take it all."
+        ],
+        "allOptions": {
+          "A": "Not advised for cT1 cN0 disease.",
+          "B": "Correct for cT1 cN0 with a normal other lobe.",
+          "C": "Overtreatment.",
+          "D": "Never a cancer operation in the thyroid."
+        },
+        "references": [
+          {
+            "source": "ATA guidelines: adult differentiated thyroid cancer (2025)"
+          },
+          {
+            "source": "Bailey & Love 28e, The thyroid gland"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "papillary carcinoma",
+        "lobectomy"
+      ],
+      "teaches": [
+        "b-tn-extent"
+      ]
+    },
+    {
+      "id": "q-tn-rai",
+      "stem": "A 45-year-old man had a total thyroidectomy for a nodular gland. Histology: a single 2.4 cm classical papillary cancer, clear margins, no extension, 0 of 4 nodes. Six weeks later the unstimulated thyroglobulin is 0.4 ng/mL with no antibodies. Neck ultrasound is clean. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 mCi of radioiodine to complete treatment"
+        },
+        {
+          "key": "B",
+          "text": "Completion central neck dissection"
+        },
+        {
+          "key": "C",
+          "text": "Thyroxine to keep TSH below 0.1 mIU/L for 5 years"
+        },
+        {
+          "key": "D",
+          "text": "Thyroxine to a normal TSH, with thyroglobulin and ultrasound follow-up"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radioiodine used to follow every total thyroidectomy, and it feels like finishing the job. Trials in low-risk disease show no fewer recurrences.",
+          "B": "More surgery seems thorough, but no node is involved on histology or ultrasound.",
+          "C": "Lifelong suppression was taught for all cancers. In low-risk disease it brings fractures and atrial fibrillation without benefit."
+        },
+        "whyRight": "A T2 N0 single papillary cancer with clear margins is ATA low risk, below 10% recurrence. Without radioiodine, a thyroglobulin under 2.5 ng/mL is an excellent response. He needs replacement, not suppression, and simple surveillance.",
+        "memoryCues": [
+          "Low risk: no iodine, normal TSH."
+        ],
+        "allOptions": {
+          "A": "High-risk activity for a low-risk tumour.",
+          "B": "No target, and parathyroids at risk.",
+          "C": "For persistent disease only.",
+          "D": "Correct: low risk, excellent response."
+        },
+        "references": [
+          {
+            "source": "ATA guidelines: adult differentiated thyroid cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "radioiodine",
+        "tsh suppression",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-tn-risk25",
+        "b-tn-rai",
+        "b-tn-followup"
+      ]
+    },
+    {
+      "id": "q-tn-mtc",
+      "stem": "A 28-year-old man has a 2 cm nodule. FNA shows medullary carcinoma; calcitonin is 480 pg/mL. His mother died suddenly during an operation. BP is 158/98 mmHg. What must be done before thyroidectomy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plasma metanephrines"
+        },
+        {
+          "key": "B",
+          "text": "Radioiodine whole-body scan"
+        },
+        {
+          "key": "C",
+          "text": "TSH suppression with thyroxine for 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow examination"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It stages differentiated cancer, but C cells do not take up iodine.",
+          "C": "Suppression is linked with thyroid cancer, but C cells have no TSH drive.",
+          "D": "A search for spread sounds careful, but marrow is not a staging test here."
+        },
+        "whyRight": "Medullary cancer with a relative who died under anaesthesia and a raised pressure is MEN 2 until shown otherwise. An unblocked phaeochromocytoma can kill at induction. If metanephrines are raised, localise it, give an alpha blocker, remove the adrenal tumour, then return to the neck.",
+        "memoryCues": [
+          "Medullary cancer: metanephrines before the mask."
+        ],
+        "allOptions": {
+          "A": "Correct: exclude phaeochromocytoma first.",
+          "B": "Useless in medullary cancer.",
+          "C": "No role before or after.",
+          "D": "Imaging is chosen by calcitonin level."
+        },
+        "references": [
+          {
+            "source": "ATA guidelines: medullary thyroid carcinoma (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "medullary carcinoma",
+        "men 2",
+        "phaeochromocytoma"
+      ],
+      "teaches": [
+        "b-tn-mtc-work"
+      ]
+    },
+    {
+      "id": "q-tn-atc",
+      "stem": "A 70-year-old woman's goitre of 20 years has doubled in 5 weeks. It is stony hard and fixed, with one paralysed cord but no stridor at rest. Core biopsy shows anaplastic carcinoma encasing the carotid; the CT shows no distant spread. Which result will change her treatment most, and should be asked for today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum calcitonin"
+        },
+        {
+          "key": "B",
+          "text": "Serum thyroglobulin"
+        },
+        {
+          "key": "C",
+          "text": "BRAF V600E status"
+        },
+        {
+          "key": "D",
+          "text": "Radioiodine uptake"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the marker for a thyroid cancer, but for the medullary type, and the core has already given the diagnosis.",
+          "B": "It follows differentiated cancer after surgery. Anaplastic cells have usually stopped making it.",
+          "D": "Radioiodine treats the differentiated cancer it may have grown from, but anaplastic cells do not take it up."
+        },
+        "whyRight": "Carotid encasement makes this T4b, stage IVB and unresectable now. If BRAF V600E is present, dabrafenib with trametinib can shrink it quickly, sometimes enough for surgery. Results take days, and the disease moves in weeks, so immunohistochemistry is asked for at diagnosis.",
+        "memoryCues": [
+          "Anaplastic: airway, core, BRAF, all in the first days."
+        ],
+        "allOptions": {
+          "A": "No role in anaplastic cancer.",
+          "B": "Does not guide treatment.",
+          "C": "Correct: it opens targeted treatment and possibly surgery.",
+          "D": "Wastes time she does not have."
+        },
+        "references": [
+          {
+            "source": "ATA guidelines: anaplastic thyroid cancer (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anaplastic carcinoma",
+        "braf"
+      ],
+      "teaches": [
+        "b-tn-atc",
+        "b-tn-atc-rx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tn-hot",
+      "front": "Thyroid nodule with a low TSH: next test?",
+      "back": "Radionuclide scan. A hot nodule is almost never cancer and should not be needled.",
+      "sourceBlockId": "b-tn-tsh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-tirads",
+      "front": "ACR TI-RADS: FNA size for TR3, TR4 and TR5?",
+      "back": "2.5 cm, 1.5 cm and 1 cm. Follow up from 1.5, 1 and 0.5 cm.",
+      "sourceBlockId": "b-tn-cutoffs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-three",
+      "front": "Which ultrasound features score 3 points each in ACR TI-RADS?",
+      "back": "Very hypoechoic, taller than wide, extension outside the thyroid, and punctate echogenic foci.",
+      "sourceBlockId": "b-tn-tirads",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-mng",
+      "front": "Multinodular goitre: which nodule do you needle?",
+      "back": "The one with the worst ultrasound features, not the biggest.",
+      "sourceBlockId": "b-tn-trap-size",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-foll",
+      "front": "Why can FNA not diagnose follicular carcinoma?",
+      "back": "The diagnosis needs capsular or vascular invasion, seen only on histology of the whole capsule.",
+      "sourceBlockId": "b-tn-fna-limit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-beth",
+      "front": "Bethesda 2023: average cancer risk in III, IV, V and VI?",
+      "back": "About 22%, 30%, 74% and 97%.",
+      "sourceBlockId": "b-tn-bethesda",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-age",
+      "front": "AJCC 8th: differentiated cancer under 55, what stages exist?",
+      "back": "Only two: stage I without distant metastasis, stage II with it.",
+      "sourceBlockId": "b-tn-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-t3b",
+      "front": "AJCC 8th: what is T3b?",
+      "back": "Any size with gross invasion of strap muscle only. Microscopic extension no longer counts.",
+      "sourceBlockId": "b-tn-tnm",
+      "kind": "manual",
+      "sourcePart": "r-t3b"
+    },
+    {
+      "id": "c-tn-extent",
+      "front": "ATA 2025: when is total thyroidectomy the first operation for differentiated cancer?",
+      "back": "Over 4 cm, gross extension, involved nodes or distant metastases. Up to 2 cm: lobectomy.",
+      "sourceBlockId": "b-tn-extent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-ptcftc",
+      "front": "Papillary against follicular cancer: how does each spread?",
+      "back": "Papillary to neck nodes. Follicular by blood to lung and bone.",
+      "sourceBlockId": "b-tn-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-rai",
+      "front": "Radioiodine after total thyroidectomy, by risk (ATA 2025)?",
+      "back": "Low: not routinely. Intermediate: consider 30 to 100 mCi. High: 100 to 150 mCi.",
+      "sourceBlockId": "b-tn-rai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-tg",
+      "front": "What must be measured with every thyroglobulin, and why?",
+      "back": "Thyroglobulin antibody. It makes the result falsely low.",
+      "sourceBlockId": "b-tn-followup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-tsh",
+      "front": "TSH goal after an excellent response (ATA 2025)?",
+      "back": "The normal range. Go below it only for persistent disease.",
+      "sourceBlockId": "b-tn-followup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-mtc",
+      "front": "Medullary cancer: four checks before surgery?",
+      "back": "RET, metanephrines, calcium, and calcitonin with CEA plus neck ultrasound.",
+      "sourceBlockId": "b-tn-mtc-work",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-ret",
+      "front": "RET M918T and C634: when is prophylactic thyroidectomy done?",
+      "back": "M918T in the first year of life. C634 at 5 years, or earlier if calcitonin is raised.",
+      "sourceBlockId": "b-tn-ret",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-atc",
+      "front": "Anaplastic cancer: stages IVA, IVB and IVC?",
+      "back": "IVA inside the thyroid; IVB gross extension or nodes; IVC distant metastasis.",
+      "sourceBlockId": "b-tn-atc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-lymph",
+      "front": "Goitre growing in weeks on old Hashimoto disease: think of what, and how is it treated?",
+      "back": "Thyroid lymphoma. Core biopsy, then chemoimmunotherapy, not thyroidectomy.",
+      "sourceBlockId": "b-tn-lymph",
+      "kind": "manual"
+    }
+  ]
+}

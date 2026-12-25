@@ -1,0 +1,1973 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "breast-cancer-staging-surgery",
+    "title": "Breast cancer: risk, DCIS, staging and surgery",
+    "book": "bailey-love-28e",
+    "chapter": 58,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "DCIS",
+      "LCIS",
+      "BRCA",
+      "TNM breast",
+      "Breast conservation surgery",
+      "Modified radical mastectomy",
+      "Sentinel node biopsy",
+      "Axillary dissection",
+      "LABC",
+      "Paget disease of the nipple"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition",
+      "AJCC Version 9 breast staging update summary (for 2027)",
+      "ASCO guideline: sentinel lymph node biopsy in early-stage breast cancer (2025)",
+      "ASCO-SSO germline testing in breast cancer (2024)",
+      "SSO-ASTRO-ASCO margin guidelines (2014, 2016)",
+      "NCCN Breast Cancer",
+      "ESMO early breast cancer (2024)",
+      "National Cancer Grid breast cancer guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30"
+  },
+  "warmup": [
+    "q-bs-z11",
+    "q-bs-stage"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bs-risk",
+      "level": 1,
+      "text": "Who gets breast cancer, and which gene",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bs-riskfactors",
+      "content": [
+        {
+          "text": "Being a woman and growing older matter most. Then come family history, a gene variant, atypical hyperplasia or LCIS, dense breasts, and chest radiotherapy before 30. "
+        },
+        {
+          "text": "Oestrogen exposure",
+          "bold": true
+        },
+        {
+          "text": " links many of the rest: early periods, late menopause, no children or a first child after 30, obesity after the menopause, combined HRT, and alcohol. Breastfeeding protects. Most patients have no strong risk factor and no affected relative; only about "
+        },
+        {
+          "text": "5 to 10%",
+          "bold": true
+        },
+        {
+          "text": " carry a high-risk variant."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-genes",
+      "caption": "The genes worth knowing (figures are rounded lifetime risks)",
+      "rowHeaders": true,
+      "columns": [
+        "Gene",
+        "Breast cancer",
+        "Other cancers",
+        "Point to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-brca1",
+          "cells": [
+            "BRCA1",
+            "About 60 to 72%",
+            "Ovary 40% or more",
+            [
+              {
+                "text": "Often "
+              },
+              {
+                "text": "triple-negative",
+                "bold": true
+              },
+              {
+                "text": ", young"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brca2",
+          "cells": [
+            "BRCA2",
+            "About 55 to 70%",
+            "Ovary 15 to 30%, prostate, pancreas",
+            [
+              {
+                "text": "Often ER-positive; the main gene in "
+              },
+              {
+                "text": "male",
+                "bold": true
+              },
+              {
+                "text": " breast cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-palb2",
+          "cells": [
+            "PALB2",
+            "About 40 to 60%",
+            "Pancreas, ovary (small rise)",
+            "Managed much like BRCA2"
+          ]
+        },
+        {
+          "id": "r-tp53",
+          "cells": [
+            "TP53 (Li-Fraumeni)",
+            "Very high, often before 35",
+            "Sarcoma, brain, adrenal, leukaemia",
+            "Avoid radiotherapy when there is a choice"
+          ]
+        },
+        {
+          "id": "r-cdh1",
+          "cells": [
+            "CDH1",
+            "About 40%",
+            "Diffuse gastric cancer",
+            "Lobular breast cancer"
+          ]
+        },
+        {
+          "id": "r-pten",
+          "cells": [
+            "PTEN (Cowden)",
+            "High",
+            "Thyroid, endometrium",
+            "Mucocutaneous lesions, large head"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bs-carrier",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-screen",
+          "text": "BRCA1/2 carriers: yearly MRI from 25, with yearly mammography added from 30 (NCCN)."
+        },
+        {
+          "id": "i-rrso",
+          "text": "Remove tubes and ovaries once her family is complete: at 35 to 40 for BRCA1, 40 to 45 for BRCA2. No screening test finds ovarian cancer early enough."
+        },
+        {
+          "id": "i-rrm",
+          "text": "Bilateral risk-reducing mastectomy cuts breast cancer risk by 90% or more. It is a choice, not a duty."
+        },
+        {
+          "id": "i-drug",
+          "text": "Risk-reducing drugs: tamoxifen before the menopause; tamoxifen, raloxifene, exemestane or anastrozole after it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-testing",
+      "content": [
+        {
+          "text": "ASCO and SSO (2024) advise offering BRCA1/2 testing to "
+        },
+        {
+          "text": "every patient diagnosed at 65 or younger",
+          "bold": true
+        },
+        {
+          "text": ". Over 65, test if she is a candidate for a PARP inhibitor, has triple-negative disease, a personal or family history that suggests a variant, was assigned male at birth, or belongs to a founder population. The result changes the operation, the drugs and the family's care, so ask for it early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-brca",
+      "questionId": "q-bs-brca"
+    },
+    {
+      "type": "heading",
+      "id": "h-bs-types",
+      "level": 1,
+      "text": "DCIS, LCIS and the invasive types",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-bs-types",
+      "content": [
+        {
+          "text": "About three quarters of invasive cancers are of "
+        },
+        {
+          "text": "no special type",
+          "bold": true
+        },
+        {
+          "text": " (ductal). "
+        },
+        {
+          "text": "Lobular",
+          "bold": true
+        },
+        {
+          "text": " cancers, about 10 to 15%, have lost E-cadherin and grow in single files. They are vaguely felt, hard to see on a mammogram, more often multifocal, and spread to odd places: peritoneum, gut, ovary, meninges. Tubular, mucinous and cribriform types do well. Metaplastic cancer does badly. Report grade by the "
+        },
+        {
+          "text": "Nottingham system",
+          "bold": true
+        },
+        {
+          "text": ": tubules, nuclear pleomorphism and mitoses, each scored 1 to 3 and added."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-dcis",
+      "content": [
+        {
+          "text": "DCIS",
+          "bold": true
+        },
+        {
+          "text": " is malignant cells inside the duct, with the basement membrane intact, so it cannot spread. Most cases are found as "
+        },
+        {
+          "text": "microcalcification",
+          "bold": true
+        },
+        {
+          "text": " on a mammogram. Left alone, a share progresses to invasive cancer, faster when grade is high or there is comedo necrosis. Core biopsy underestimates it: up to about a quarter turn out to have invasion at surgery. LCIS is different. AJCC 8th edition removed it from Tis, because classic LCIS is a marker of risk and not a cancer to be cleared."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bs-calc-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8dfdeba4d9b3bbf96f41a93df403232c7486d464e2bc4b5c637eb4ef64988a96",
+        "width": 705,
+        "height": 739
+      },
+      "alt": "Two mammographic views of a right breast. Many small bright rods and branching specks lie scattered along lines from the central breast towards the nipple. White arrows mark an area of pulled tissue in the upper outer part, and the second view shows a thin metal localising wire ending among the specks.",
+      "caption": "Fine branching calcification following the ducts in a segment: the pattern of DCIS. Here, wire-guided excision also found invasive cancer, which is why the whole area must be removed and examined. The arrows mark distortion from an earlier operation.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Branching pleomorphic calcifications in a segmental distribution on mammography (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12248651/",
+        "licence": "cc-by-4.0",
+        "credit": "Mammogram: Diagnostics (Basel) 2025;15(13):1687, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-bs-dcis-rx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bcs",
+          "text": [
+            {
+              "text": "Wide local excision with a margin of "
+            },
+            {
+              "text": "2 mm",
+              "bold": true
+            },
+            {
+              "text": " (SSO-ASTRO-ASCO), wire or seed guided. Take a specimen X-ray to prove the calcification is out."
+            }
+          ]
+        },
+        {
+          "id": "i-rt",
+          "text": "Whole-breast radiotherapy after it halves local recurrence but does not improve survival. It may be left out in small, low-grade, widely excised lesions."
+        },
+        {
+          "id": "i-mast",
+          "text": "Simple mastectomy for extensive or multicentric DCIS, persistent positive margins, or her choice. Add sentinel node biopsy: it cannot be done after the breast is gone."
+        },
+        {
+          "id": "i-node",
+          "text": "No sentinel node biopsy with breast conservation for pure DCIS, unless there is a mass or strong suspicion of invasion."
+        },
+        {
+          "id": "i-endo",
+          "text": "If ER-positive and the breast is conserved: tamoxifen 20 mg daily for 5 years, or an aromatase inhibitor after the menopause. Tamoxifen 5 mg daily for 3 years is a tested low-dose option."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-comet",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Can low-risk DCIS be watched? In the "
+        },
+        {
+          "text": "COMET",
+          "bold": true
+        },
+        {
+          "text": " trial, women of 40 or over with grade 1 or 2, hormone receptor-positive DCIS were allotted to guideline care or active monitoring. At 2 years, invasive cancer in that breast had appeared in 5.9% with guideline care and 4.2% with monitoring. Two years is short for DCIS, so surgery is still the standard and monitoring needs an informed choice, ideally in a study."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-dcis",
+      "questionId": "q-bs-dcis"
+    },
+    {
+      "type": "text",
+      "id": "b-bs-paget",
+      "content": [
+        {
+          "text": "Paget's disease of the nipple",
+          "bold": true
+        },
+        {
+          "text": " is malignant cells in the nipple skin, nearly always with DCIS or invasive cancer beneath. The nipple itches, scales, then erodes. It starts on the "
+        },
+        {
+          "text": "nipple",
+          "bold": true
+        },
+        {
+          "text": "; eczema usually starts on the areola and is on both sides. Diagnose by punch biopsy, then mammogram, with MRI if that is normal. Treat by excising the nipple and areola with the tumour, plus radiotherapy, or by mastectomy."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-bs-staging",
+      "level": 1,
+      "text": "Staging by TNM",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-bs-t",
+      "caption": "T and clinical N, AJCC 8th edition",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-tis",
+          "cells": [
+            "Tis",
+            "DCIS, or Paget disease with no tumour beneath"
+          ]
+        },
+        {
+          "id": "r-t1",
+          "cells": [
+            "T1",
+            "2 cm or less. T1mi 1 mm or less; T1a to 5 mm; T1b to 10 mm; T1c to 20 mm"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "T2",
+            "Over 2 cm to 5 cm"
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "T3",
+            "Over 5 cm"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "T4",
+            [
+              {
+                "text": "Any size: "
+              },
+              {
+                "text": "T4a",
+                "bold": true
+              },
+              {
+                "text": " chest wall, not pectoralis alone; "
+              },
+              {
+                "text": "T4b",
+                "bold": true
+              },
+              {
+                "text": " skin ulcer, satellite nodules or oedema; "
+              },
+              {
+                "text": "T4c",
+                "bold": true
+              },
+              {
+                "text": " both; "
+              },
+              {
+                "text": "T4d",
+                "bold": true
+              },
+              {
+                "text": " inflammatory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n1",
+          "cells": [
+            "cN1",
+            "Mobile level I or II nodes on the same side"
+          ]
+        },
+        {
+          "id": "r-n2",
+          "cells": [
+            "cN2",
+            "N2a fixed or matted axillary nodes; N2b internal mammary nodes only"
+          ]
+        },
+        {
+          "id": "r-n3",
+          "cells": [
+            "cN3",
+            "N3a infraclavicular; N3b internal mammary with axillary; N3c supraclavicular"
+          ]
+        },
+        {
+          "id": "r-m1",
+          "cells": [
+            "M1",
+            "Distant spread. The opposite axilla counts as M1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-pn",
+      "caption": "Pathological N, by node count",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Nodes"
+      ],
+      "rows": [
+        {
+          "id": "r-i",
+          "cells": [
+            "pN0(i+)",
+            "Isolated tumour cells: 0.2 mm or less, or under 200 cells"
+          ]
+        },
+        {
+          "id": "r-mi",
+          "cells": [
+            "pN1mi",
+            "Micrometastasis: over 0.2 mm to 2 mm"
+          ]
+        },
+        {
+          "id": "r-n1a",
+          "cells": [
+            "pN1a",
+            "1 to 3 axillary nodes"
+          ]
+        },
+        {
+          "id": "r-n2a",
+          "cells": [
+            "pN2a",
+            "4 to 9"
+          ]
+        },
+        {
+          "id": "r-n3a",
+          "cells": [
+            "pN3a",
+            "10 or more, or an infraclavicular node"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-groups",
+      "caption": "Anatomic stage groups",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "TNM"
+      ],
+      "rows": [
+        {
+          "id": "r-s0",
+          "cells": [
+            "0",
+            "Tis N0"
+          ]
+        },
+        {
+          "id": "r-s1",
+          "cells": [
+            "I",
+            "T1 N0 (IA); T0 or T1 with N1mi (IB)"
+          ]
+        },
+        {
+          "id": "r-s2a",
+          "cells": [
+            "IIA",
+            "T0 or T1 with N1; T2 N0"
+          ]
+        },
+        {
+          "id": "r-s2b",
+          "cells": [
+            "IIB",
+            "T2 N1; T3 N0"
+          ]
+        },
+        {
+          "id": "r-s3a",
+          "cells": [
+            "IIIA",
+            "Any T up to T3 with N2; T3 N1"
+          ]
+        },
+        {
+          "id": "r-s3b",
+          "cells": [
+            "IIIB",
+            "T4 with N0 to N2"
+          ]
+        },
+        {
+          "id": "r-s3c",
+          "cells": [
+            "IIIC",
+            "Any T with N3"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "IV",
+            "M1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-prognostic",
+      "content": [
+        {
+          "text": "Anatomy alone misjudges outcome. The 8th edition added a "
+        },
+        {
+          "text": "prognostic stage",
+          "bold": true
+        },
+        {
+          "text": " that combines TNM with grade, HER2, ER, PR and, in T1-2 N0 ER-positive, HER2-negative disease, a low Oncotype DX score (below 11). A small triple-negative cancer is staged up; an ER-positive, HER2-positive, low-grade one is staged down. "
+        },
+        {
+          "text": "Old vs new:",
+          "bold": true
+        },
+        {
+          "text": " AJCC Version 9 applies to cancers diagnosed from "
+        },
+        {
+          "text": "1 January 2027",
+          "bold": true
+        },
+        {
+          "text": ". Its published summary bases pN3 on node count and not on level, drops level III from cN3, splits stage IV into IVA to IVD by subtype and extent of spread, and adds stage tables for after neoadjuvant treatment. Cancers diagnosed before that date keep the 8th edition."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bs-skin",
+      "content": [
+        {
+          "text": "Dimpling, nipple retraction and tethering do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " make a cancer T4. Ulceration, satellite skin nodules or oedema do. Nor does invasion of pectoralis: T4a needs ribs, intercostals or serratus."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-workup",
+      "content": [
+        {
+          "text": "Every patient needs both breasts imaged, axillary ultrasound with a needle to any suspicious node, and ER, PR and HER2. Do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " order CT, bone scan or PET-CT for stage I or II disease without symptoms: false alarms outnumber finds. Scan for clinical stage III, inflammatory cancer, symptoms, or abnormal liver tests or alkaline phosphatase. FDG PET-CT, or CT of chest and abdomen with a bone scan, are both accepted."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-stage",
+      "questionId": "q-bs-stage"
+    },
+    {
+      "type": "heading",
+      "id": "h-bs-breast-op",
+      "level": 1,
+      "text": "Operating on the breast",
+      "minutes": 8
+    },
+    {
+      "type": "pearl",
+      "id": "b-bs-bcs-equal",
+      "content": [
+        {
+          "text": "Breast conservation "
+        },
+        {
+          "text": "plus radiotherapy",
+          "bold": true
+        },
+        {
+          "text": " gives the same survival as mastectomy. Two large trials, NSABP B-06 and Milan, showed it with 20 years of follow-up. Offer both to every suitable woman; do not present mastectomy as the safer one."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-bcs-ci",
+      "caption": "Is breast conservation possible?",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "No, or not yet",
+        "Not a barrier"
+      ],
+      "rows": [
+        {
+          "id": "r-rt",
+          "cells": [
+            "Can she have radiotherapy?",
+            "Pregnant and radiotherapy cannot wait until after delivery; earlier chest radiotherapy; TP53 variant; active scleroderma or lupus (relative)",
+            "Age, on its own"
+          ]
+        },
+        {
+          "id": "r-clear",
+          "cells": [
+            "Can it all be cleared?",
+            "Widespread malignant calcification; margins still positive after re-excision; inflammatory cancer",
+            "Two or three foci in one breast, if all can be removed"
+          ]
+        },
+        {
+          "id": "r-shape",
+          "cells": [
+            "Will the breast look acceptable?",
+            "Large tumour in a small breast: shrink it with drugs first, or use oncoplastic surgery",
+            "Central tumour; nipple can be taken"
+          ]
+        },
+        {
+          "id": "r-gene",
+          "cells": [
+            "Is there a high-risk gene?",
+            "Discuss bilateral mastectomy; conservation is still allowed for BRCA",
+            "Family history alone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bs-wle",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-mark",
+          "text": "Mark the lesion: palpation, wire, seed or intraoperative ultrasound."
+        },
+        {
+          "id": "i-cut",
+          "text": "Cut in a skin crease or around the areola, over or close to the tumour. Take skin only if it is involved."
+        },
+        {
+          "id": "i-excise",
+          "text": "Remove the tumour with about 1 cm of normal tissue, down to pectoral fascia."
+        },
+        {
+          "id": "i-orient",
+          "text": "Orient the specimen with sutures or clips and X-ray it. Shave any side that looks close."
+        },
+        {
+          "id": "i-clip",
+          "text": "Clip the cavity for the boost, close the breast tissue, then skin. Volumes above about 10 to 20% of the breast need oncoplastic reshaping."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-margin",
+      "content": [
+        {
+          "text": "Margins.",
+          "bold": true
+        },
+        {
+          "text": " For invasive cancer, 'no ink on tumour' is enough (SSO-ASTRO). A wider margin does not lower recurrence. For pure DCIS, aim for 2 mm. DCIS around an invasive cancer follows the invasive rule. An involved margin means re-excision or mastectomy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-mastectomies",
+      "caption": "What each mastectomy takes",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Removes",
+        "Keeps"
+      ],
+      "rows": [
+        {
+          "id": "r-simple",
+          "cells": [
+            "Simple (total)",
+            "Breast, nipple, areola, pectoral fascia",
+            "Pectoral muscles, axillary nodes"
+          ]
+        },
+        {
+          "id": "r-mrm",
+          "cells": [
+            "Modified radical",
+            "The above with level I and II nodes. The Patey version also divides or takes pectoralis minor to reach level III",
+            "Pectoralis major"
+          ]
+        },
+        {
+          "id": "r-radical",
+          "cells": [
+            "Radical (Halsted)",
+            "Both pectoral muscles and levels I to III. Historical",
+            "Nothing useful"
+          ]
+        },
+        {
+          "id": "r-ssm",
+          "cells": [
+            "Skin-sparing",
+            "Breast, nipple and areola",
+            "Skin envelope, for immediate reconstruction"
+          ]
+        },
+        {
+          "id": "r-nsm",
+          "cells": [
+            "Nipple-sparing",
+            "Breast only",
+            "Skin and nipple. Needs a clear retroareolar margin and no skin or nipple disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bs-mrm-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-incision",
+          "text": "Mark an ellipse that takes nipple, tumour skin and biopsy scar, and still closes without tension."
+        },
+        {
+          "id": "i-flaps",
+          "text": "Raise flaps in the plane between subcutaneous fat and breast, up to the clavicle, medially to the sternal edge, laterally to latissimus dorsi, down to the inframammary fold. Too thin means necrosis; too thick leaves breast behind."
+        },
+        {
+          "id": "i-fascia",
+          "text": "Lift the breast off pectoralis major with its fascia, medial to lateral, controlling internal mammary perforators."
+        },
+        {
+          "id": "i-axilla",
+          "text": "Open the clavipectoral fascia, find the axillary vein and clear below it. Do not strip the vein."
+        },
+        {
+          "id": "i-nerves",
+          "text": [
+            {
+              "text": "Keep the "
+            },
+            {
+              "text": "long thoracic",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "thoracodorsal",
+              "bold": true
+            },
+            {
+              "text": " nerves and the medial pectoral bundle; keep the intercostobrachial nerve if it is free of disease."
+            }
+          ]
+        },
+        {
+          "id": "i-drain",
+          "text": "Place suction drains; remove when output falls to about 30 mL a day. Start shoulder exercises early."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bs-comps",
+      "caption": "Complications and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-haem",
+          "cells": [
+            "Haematoma",
+            "Swelling and pain within 24 hours",
+            "Return to theatre if tense or growing"
+          ]
+        },
+        {
+          "id": "r-sero",
+          "cells": [
+            "Seroma, the commonest",
+            "Fluid wave after drains come out",
+            "Aspirate if tense or painful; most settle"
+          ]
+        },
+        {
+          "id": "r-flap",
+          "cells": [
+            "Flap necrosis",
+            "Dusky, then black edge; smokers, diabetes, thin flaps",
+            "Conservative if small; debride and cover if large"
+          ]
+        },
+        {
+          "id": "r-wing",
+          "cells": [
+            "Winged scapula",
+            "Cannot push against a wall",
+            "Long thoracic nerve injury (serratus anterior); physiotherapy"
+          ]
+        },
+        {
+          "id": "r-td",
+          "cells": [
+            "Weak arm adduction and internal rotation",
+            "Latissimus dorsi weak",
+            "Thoracodorsal nerve injury; spoils a latissimus flap"
+          ]
+        },
+        {
+          "id": "r-icb",
+          "cells": [
+            "Numb inner upper arm",
+            "Common and usually permanent",
+            "Intercostobrachial nerve; reassure"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Chronic pain after surgery",
+            "Burning chest wall or arm pain beyond 3 months",
+            "Neuropathic drugs, physiotherapy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-recon",
+      "content": [
+        {
+          "text": "Reconstruction",
+          "bold": true
+        },
+        {
+          "text": " is offered to every woman having a mastectomy. Doing it at once saves the skin envelope and does not worsen survival. The implant route is a shorter operation, with an expander or implant and often a mesh. It risks infection, capsular contracture and, rarely, anaplastic large cell lymphoma with textured implants. The flap route uses latissimus dorsi, or abdominal tissue: DIEP spares the rectus muscle, TRAM takes it. "
+        },
+        {
+          "text": "If radiotherapy is likely, own tissue is safer than an implant",
+          "bold": true
+        },
+        {
+          "text": ", or delay it. Active smoking, poorly controlled diabetes and high BMI raise flap loss."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-wing",
+      "questionId": "q-bs-wing"
+    },
+    {
+      "type": "heading",
+      "id": "h-bs-axilla",
+      "level": 1,
+      "text": "The axilla and locally advanced disease",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-bs-slnb",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "sentinel node",
+          "bold": true
+        },
+        {
+          "text": " is the first node to drain the tumour. If it is clear, the rest almost always are. Inject technetium-99m colloid, blue dye or indocyanine green around the areola or tumour; two tracers used together find it most often. Remove every hot, blue or fluorescent node and any node that feels abnormal, usually 1 to 3. The false-negative rate is about 5 to 10%, but axillary recurrence is about 1%. "
+        },
+        {
+          "text": "Isosulfan and patent blue can cause anaphylaxis",
+          "bold": true
+        },
+        {
+          "text": "; methylene blue can burn skin. Avoid blue dye in pregnancy; technetium is allowed."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-bs-axilla-algo",
+      "title": "Early breast cancer going to surgery first: what to do with the axilla",
+      "nodes": [
+        {
+          "id": "n-us",
+          "text": "Axillary examination and ultrasound?",
+          "branches": [
+            {
+              "label": "Suspicious node, needle positive",
+              "to": "n-pos"
+            },
+            {
+              "label": "Clear, or needle negative",
+              "to": "n-omit"
+            }
+          ]
+        },
+        {
+          "id": "n-pos",
+          "text": "Clinically node-positive disease?",
+          "branches": [
+            {
+              "label": "HER2-positive or triple-negative, or bulky nodes",
+              "outcome": "Neoadjuvant treatment first, with the node clipped; restage after it."
+            },
+            {
+              "label": "Other, surgery first",
+              "outcome": "Axillary dissection, levels I and II. Limited disease in selected patients: discuss sentinel surgery with nodal radiotherapy."
+            }
+          ]
+        },
+        {
+          "id": "n-omit",
+          "text": "Postmenopausal, 50 or over, tumour 2 cm or less, grade 1 or 2, HR-positive and HER2-negative, having breast conservation?",
+          "branches": [
+            {
+              "label": "All yes",
+              "outcome": "Sentinel biopsy may be left out (ASCO 2025), if the result would not change other treatment."
+            },
+            {
+              "label": "Any no",
+              "to": "n-sln"
+            }
+          ]
+        },
+        {
+          "id": "n-sln",
+          "text": "Sentinel node biopsy result?",
+          "branches": [
+            {
+              "label": "Negative, isolated cells or micrometastasis",
+              "outcome": "No more axillary surgery."
+            },
+            {
+              "label": "1 or 2 nodes with macrometastasis",
+              "to": "n-few"
+            },
+            {
+              "label": "3 or more positive",
+              "outcome": "Axillary dissection, then nodal radiotherapy."
+            }
+          ]
+        },
+        {
+          "id": "n-few",
+          "text": "Which breast operation?",
+          "branches": [
+            {
+              "label": "Breast conservation with whole-breast radiotherapy",
+              "outcome": "No dissection (Z0011)."
+            },
+            {
+              "label": "Mastectomy, tumour up to 5 cm",
+              "outcome": "No dissection if she has chest wall and nodal radiotherapy (AMAROS, SENOMAC). Otherwise dissect."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-trials",
+      "content": [
+        {
+          "text": "The trials behind it.",
+          "bold": true
+        },
+        {
+          "text": " Z0011: 1 or 2 positive sentinel nodes, T1-2, breast conservation and whole-breast radiotherapy. Leaving out dissection did not harm 10-year survival. AMAROS: axillary radiotherapy controls a positive axilla as well as dissection, with about half the lymphoedema. SENOMAC extended this to mastectomy and larger tumours. "
+        },
+        {
+          "text": "SOUND and INSEMA",
+          "bold": true
+        },
+        {
+          "text": " went further and left out sentinel biopsy in small, ultrasound-negative cancers, without loss of disease-free survival. "
+        },
+        {
+          "text": "Old vs new:",
+          "bold": true
+        },
+        {
+          "text": " a positive sentinel node once meant dissection. Now, in most women, it does not. But do not drop all axillary treatment on this basis: in POSNOC (2026), giving neither dissection nor radiotherapy for 1 or 2 macrometastases raised 5-year axillary recurrence from 0.6% to 1.7% and missed its non-inferiority margin, though it caused less lymphoedema."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-alnd",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Axillary dissection",
+          "bold": true
+        },
+        {
+          "text": " still has a place: 3 or more positive sentinel nodes, bulky or fixed nodes, positive nodes left after neoadjuvant treatment, inflammatory cancer, or a sentinel node that cannot be found. Clear levels I and II between the axillary vein, latissimus dorsi and serratus, aiming for 10 or more nodes. Take level III only for gross disease there. Lymphoedema follows in about 1 in 5, against about 1 in 20 after sentinel biopsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-z11",
+      "questionId": "q-bs-z11"
+    },
+    {
+      "type": "text",
+      "id": "b-bs-labc",
+      "content": [
+        {
+          "text": "Locally advanced breast cancer",
+          "bold": true
+        },
+        {
+          "text": " is stage III: over 5 cm with nodes, T4, or fixed, internal mammary or supraclavicular nodes. Biopsy, test receptors, scan for spread and "
+        },
+        {
+          "text": "start with drugs, not the knife",
+          "bold": true
+        },
+        {
+          "text": ". Clip the tumour bed and the positive node first, or both may vanish. Image after treatment. Operate by breast conservation if the residue can be cleared and there is no inflammatory cancer, or by mastectomy. Give radiotherapy to the breast or chest wall and nodes "
+        },
+        {
+          "text": "by the stage before drugs",
+          "bold": true
+        },
+        {
+          "text": ", even after a complete response. If it stays inoperable, change drugs or give radiotherapy first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bs-postnact",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Axilla after neoadjuvant drugs.",
+          "bold": true
+        },
+        {
+          "text": " If nodes were positive and are now clinically clear, do sentinel biopsy with safeguards: dual tracer, "
+        },
+        {
+          "text": "3 or more nodes",
+          "bold": true
+        },
+        {
+          "text": ", and removal of the clipped node. Together these are called targeted axillary dissection, and bring the false-negative rate below 10%. If nodes are clear, stop. If tumour remains in a node, dissection is still the standard while Alliance A011202 tests radiotherapy instead. Early data from NEONOD2 (2026) suggest it may be left out for micrometastasis alone, but follow-up is only about 2 years. Inflammatory cancer always gets modified radical mastectomy with dissection."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bs-india",
+      "content": [
+        {
+          "text": "Breast cancer makes up about 3 in 10 cancers in Indian women, with 237,000 new cases and 96,000 deaths estimated for 2024. Women present roughly "
+        },
+        {
+          "text": "ten years younger",
+          "bold": true
+        },
+        {
+          "text": " than in the West, and many come with stage III disease, so neoadjuvant treatment and mastectomy are everyday work. Where nuclear medicine is missing, methylene blue alone or "
+        },
+        {
+          "text": "low axillary sampling",
+          "bold": true
+        },
+        {
+          "text": ", a Tata Memorial technique, are used in the clinically negative axilla. A Tata Memorial trial also found that 0.5% lidocaine injected around the tumour 7 to 10 minutes before surgery raised 5-year survival from 86.4% to 90.1%. It is cheap, but not yet in most guidelines."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN 2024, India fact sheet (IARC)",
+        "Badwe et al., J Clin Oncol 2023 (peritumoral lidocaine trial)",
+        "National Cancer Grid: breast cancer guidelines"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bs-order",
+      "title": "Where people go wrong: operating before thinking",
+      "content": [
+        {
+          "text": "An upfront operation on a HER2-positive or triple-negative cancer over 2 cm, or with nodes, throws away the chance to see how it responds. That response decides later drugs. Another common slip: starting chemotherapy "
+        },
+        {
+          "text": "without a clip",
+          "bold": true
+        },
+        {
+          "text": " in the tumour and the positive node."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-bs-lesson",
+      "title": "One cancer, from clinic to final stage",
+      "minutes": 5,
+      "reason": "Staging and axillary choices are rules applied in order to one patient. Working through them with new facts at each step teaches the order, which a table cannot.",
+      "intro": "Stage her, choose the operations, then deal with the sentinel node.",
+      "case": "57-year-old postmenopausal woman, 3 cm mass in the upper outer left breast, some skin dimpling. No nodes felt. Average breast size. Core: invasive carcinoma, grade 2, ER 90%, PR 60%, HER2 negative.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-stage",
+          "prompt": "What is her clinical stage by AJCC 8th edition?",
+          "why": [
+            {
+              "text": "3 cm is T2, no nodes is N0, and dimpling does not count. T2 N0 is "
+            },
+            {
+              "text": "IIA",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "hint": "Look at size first, then ask what dimpling changes.",
+          "adds": "Axillary ultrasound: normal nodes. No symptoms elsewhere.",
+          "options": [
+            {
+              "id": "op-iia",
+              "text": "T2 N0 M0, stage IIA",
+              "right": true
+            },
+            {
+              "id": "op-iiib",
+              "text": "T4b N0 M0, stage IIIB",
+              "why": "Dimpling is a tethered ligament. T4b needs ulcer, satellite nodules or oedema."
+            },
+            {
+              "id": "op-ia",
+              "text": "T1 N0 M0, stage IA",
+              "why": "T1 stops at 2 cm."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-op",
+          "prompt": "Which breast operation do you offer first?",
+          "why": "The tumour is single, small for the breast and can be cleared, and she can have radiotherapy. Survival is the same as with mastectomy.",
+          "options": [
+            {
+              "id": "op-mrm",
+              "text": "Modified radical mastectomy",
+              "why": "Larger surgery with no survival gain, and the axilla does not need clearing."
+            },
+            {
+              "id": "op-wle",
+              "text": "Wide local excision followed by radiotherapy",
+              "right": true
+            },
+            {
+              "id": "op-wleonly",
+              "text": "Wide local excision without radiotherapy",
+              "why": "Leaving out radiotherapy is for older women with small low-risk tumours. Hers is 3 cm."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ax",
+          "prompt": "And the axilla?",
+          "why": "She is node-negative on ultrasound, but the tumour is over 2 cm. She falls outside the ASCO 2025 criteria for leaving out sentinel biopsy.",
+          "hint": "Check the size limit for doing nothing.",
+          "options": [
+            {
+              "id": "op-none",
+              "text": "No axillary surgery",
+              "why": "That applies up to 2 cm, grade 1 to 2, HR-positive disease in women of 50 or over."
+            },
+            {
+              "id": "op-alnd",
+              "text": "Axillary dissection",
+              "why": "Never the first step in a clinically negative axilla."
+            },
+            {
+              "id": "op-sln",
+              "text": "Sentinel node biopsy",
+              "right": true
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-pos",
+          "prompt": "What now?",
+          "why": "T1-2, clinically node-negative, 1 positive sentinel node, breast conservation with whole-breast radiotherapy: Z0011 applies.",
+          "adds": "Pathology: 32 mm tumour, no ink on tumour. One of two sentinel nodes holds a 5 mm deposit.",
+          "options": [
+            {
+              "id": "op-stop",
+              "text": "No more axillary surgery; radiotherapy as planned",
+              "right": true
+            },
+            {
+              "id": "op-clear",
+              "text": "Go back for level I and II dissection",
+              "why": "No survival gain with 1 or 2 positive nodes in this setting."
+            },
+            {
+              "id": "op-margin",
+              "text": "Re-excise for a 1 cm margin",
+              "why": "For invasive cancer no ink on tumour is enough."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-final",
+          "prompt": "Give her final pathological stage.",
+          "why": "Pathology replaces the clinical stage. One node over 2 mm is pN1a.",
+          "answer": [
+            {
+              "text": "pT2 pN1a(sn) M0: anatomic stage "
+            },
+            {
+              "text": "IIB",
+              "bold": true
+            },
+            {
+              "text": ". Her prognostic stage will be lower, since she is ER-positive and grade 2."
+            }
+          ]
+        }
+      ],
+      "fallback": "A 57-year-old woman has a 3 cm, grade 2, ER-positive, HER2-negative cancer with dimpling and a clear axilla on ultrasound. She is cT2 N0, stage IIA: dimpling does not make T4. Offer wide local excision with radiotherapy. Do a sentinel biopsy, because the tumour is over 2 cm. If 1 of 2 sentinel nodes is positive she meets Z0011, so stop there. Margins with no ink on tumour are enough. Her final stage is pT2 pN1a, IIB."
+    },
+    {
+      "type": "question",
+      "id": "b-bs-q-labc",
+      "questionId": "q-bs-labc"
+    },
+    {
+      "type": "summary",
+      "id": "b-bs-summary",
+      "points": [
+        {
+          "id": "p-risk",
+          "text": "Offer BRCA1/2 testing to all patients of 65 or younger. BRCA1 carriers: ovaries out at 35 to 40."
+        },
+        {
+          "id": "p-dcis",
+          "text": "DCIS: excise with 2 mm, radiotherapy, endocrine therapy if ER-positive. Sentinel biopsy only with mastectomy or suspected invasion."
+        },
+        {
+          "id": "p-stage",
+          "text": "T by size, 2 and 5 cm. Clinical N by mobility, pathological N by count. Dimpling is not T4."
+        },
+        {
+          "id": "p-v9",
+          "text": "AJCC Version 9 replaces the 8th edition for cancers diagnosed from 1 January 2027."
+        },
+        {
+          "id": "p-bcs",
+          "text": "Conservation with radiotherapy equals mastectomy for survival. No ink on tumour is a clear margin."
+        },
+        {
+          "id": "p-axilla",
+          "text": "1 or 2 positive sentinel nodes with radiotherapy: no dissection. Small low-risk cancers after 50 may skip sentinel biopsy."
+        },
+        {
+          "id": "p-labc",
+          "text": "Stage III: biopsy, clip, drugs, surgery, radiotherapy by the original stage."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bs-brca",
+      "stem": "A 38-year-old woman with triple-negative breast cancer carries a BRCA1 variant. Her family is complete. Besides treating the cancer, what should be recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yearly CA-125 and pelvic ultrasound until 50"
+        },
+        {
+          "key": "B",
+          "text": "Risk-reducing removal of both tubes and ovaries, now that she is between 35 and 40"
+        },
+        {
+          "key": "C",
+          "text": "Salpingo-oophorectomy at 45 to 50"
+        },
+        {
+          "key": "D",
+          "text": "Tamoxifen in place of any surgery"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It offers action without surgery, but it does not find ovarian cancer early enough to save lives.",
+          "C": "Later surgery delays menopause. That window is too late for BRCA1.",
+          "D": "Tamoxifen lowers risk of ER-positive breast cancer. It does nothing for the ovary."
+        },
+        "whyRight": [
+          {
+            "text": "BRCA1 ovarian cancer comes early, so tubes and ovaries come out at "
+          },
+          {
+            "text": "35 to 40",
+            "bold": true
+          },
+          {
+            "text": " after childbearing. BRCA2 cancers come later, and 40 to 45 is accepted. Discuss the menopause and hormone options before surgery."
+          }
+        ],
+        "memoryCues": [
+          "One before two: BRCA1 at 35 to 40, BRCA2 at 40 to 45."
+        ],
+        "allOptions": {
+          "A": "No proven benefit.",
+          "B": "Correct: the recommended window for BRCA1.",
+          "C": "BRCA2 may wait to 40 to 45.",
+          "D": "Does not address ovarian risk."
+        },
+        "references": [
+          {
+            "source": "NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic, and Prostate"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "BRCA",
+        "risk reduction"
+      ],
+      "teaches": [
+        "b-bs-carrier",
+        "b-bs-genes"
+      ]
+    },
+    {
+      "id": "q-bs-dcis",
+      "stem": "A 56-year-old woman is having a mastectomy for 7 cm of high-grade DCIS. There is no mass and the axilla is normal on ultrasound. What should be done with the axilla?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sentinel node biopsy at the same operation"
+        },
+        {
+          "key": "B",
+          "text": "Nothing: DCIS cannot spread to nodes"
+        },
+        {
+          "key": "C",
+          "text": "Level I and II dissection"
+        },
+        {
+          "key": "D",
+          "text": "Axillary radiotherapy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "True of pure DCIS. But large high-grade DCIS often hides invasion that the core missed.",
+          "C": "A large, high-grade lesion sounds dangerous enough to clear.",
+          "D": "It treats nodes without surgery, but no nodal disease has been shown."
+        },
+        "whyRight": [
+          {
+            "text": "Extensive high-grade DCIS is upgraded to invasive cancer in a real share of cases. Once the breast is removed the lymphatic map is lost, so "
+          },
+          {
+            "text": "sentinel biopsy goes with the mastectomy",
+            "bold": true
+          },
+          {
+            "text": ". With breast conservation it can wait for the final report."
+          }
+        ],
+        "memoryCues": [
+          "Breast going? Take the sentinel now."
+        ],
+        "allOptions": {
+          "A": "Correct: this is the only chance to do it.",
+          "B": "Right with breast conservation, where a sentinel biopsy can still follow.",
+          "C": "Never for a clinically negative axilla in DCIS.",
+          "D": "No indication."
+        },
+        "references": [
+          {
+            "source": "ASCO guideline: sentinel lymph node biopsy in early-stage breast cancer (2025)"
+          },
+          {
+            "source": "NCCN Guidelines: Breast Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DCIS",
+        "sentinel node"
+      ],
+      "teaches": [
+        "b-bs-dcis-rx"
+      ]
+    },
+    {
+      "id": "q-bs-stage",
+      "stem": "A 49-year-old woman has a 4 cm cancer with skin dimpling and two mobile axillary nodes, one proven by needle. No distant disease. What are her clinical TNM and anatomic stage (AJCC 8th)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T4b N1 M0, stage IIIB"
+        },
+        {
+          "key": "B",
+          "text": "T2 N1 M0, stage IIB"
+        },
+        {
+          "key": "C",
+          "text": "T2 N2 M0, stage IIIA"
+        },
+        {
+          "key": "D",
+          "text": "T3 N1 M0, stage IIIA"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Skin is clearly involved to the eye, but dimpling is a pulled ligament, not skin disease.",
+          "C": "Two nodes suggests N2, but clinical N goes by mobility, not number.",
+          "D": "A 4 cm tumour feels large. T3 starts above 5 cm."
+        },
+        "whyRight": [
+          {
+            "text": "4 cm is T2. Mobile level I or II nodes are cN1 whatever their number. T2 N1 is "
+          },
+          {
+            "text": "IIB",
+            "bold": true
+          },
+          {
+            "text": ". Dimpling is ignored in T."
+          }
+        ],
+        "memoryCues": [
+          "Clinical N: does it move? Pathological N: how many?",
+          "Dimple is not T4."
+        ],
+        "allOptions": {
+          "A": "Needs ulcer, nodules or oedema.",
+          "B": "Correct: size sets T, mobility sets N.",
+          "C": "cN2a means fixed or matted.",
+          "D": "T2 is over 2 to 5 cm."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition: breast"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "TNM"
+      ],
+      "teaches": [
+        "b-bs-t",
+        "b-bs-groups",
+        "b-bs-skin"
+      ]
+    },
+    {
+      "id": "q-bs-wing",
+      "stem": "Six weeks after a modified radical mastectomy, a woman cannot lift her arm fully above the head. The medial border of her scapula stands out when she pushes on a wall. Which nerve was injured?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thoracodorsal nerve"
+        },
+        {
+          "key": "B",
+          "text": "Intercostobrachial nerve"
+        },
+        {
+          "key": "C",
+          "text": "Medial pectoral nerve"
+        },
+        {
+          "key": "D",
+          "text": "Long thoracic nerve"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lies close by on the same dissection field and is often named with it.",
+          "B": "The nerve most often cut in this operation, but it is only sensory.",
+          "C": "It is at risk near pectoralis minor. Injury wastes the pectoral muscle."
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "long thoracic nerve",
+            "bold": true
+          },
+          {
+            "text": " (C5 to C7) runs down the medial wall of the axilla on serratus anterior. Without serratus the scapula wings and the arm cannot rise above 90 degrees with power."
+          }
+        ],
+        "memoryCues": [
+          "C5, 6, 7 raise your wings to heaven."
+        ],
+        "allOptions": {
+          "A": "Weak latissimus dorsi: adduction and internal rotation.",
+          "B": "Numb inner upper arm.",
+          "C": "Pectoral wasting, no winging.",
+          "D": "Correct: serratus anterior holds the scapula to the chest wall."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The breast"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "axillary dissection",
+        "nerve injury"
+      ],
+      "teaches": [
+        "b-bs-mrm-steps",
+        "b-bs-comps"
+      ]
+    },
+    {
+      "id": "q-bs-z11",
+      "stem": "A 61-year-old woman has a wide local excision and sentinel biopsy for a 2.6 cm, grade 2, ER-positive, HER2-negative cancer. Margins are clear. One of three sentinel nodes has a 4 mm deposit. Whole-breast radiotherapy is planned. What next for the axilla?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Axillary dissection, levels I and II"
+        },
+        {
+          "key": "B",
+          "text": "Repeat sentinel node biopsy"
+        },
+        {
+          "key": "C",
+          "text": "No further axillary surgery"
+        },
+        {
+          "key": "D",
+          "text": "Remove levels I, II and III"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The reflex for decades: positive node, clear the axilla.",
+          "B": "More sampling seems to give more certainty. Three nodes already sampled are enough.",
+          "D": "Fits only gross disease up to the apex."
+        },
+        "whyRight": [
+          {
+            "text": "T2, clinically node-negative, 1 positive sentinel node, breast conservation with whole-breast radiotherapy: these are the "
+          },
+          {
+            "text": "Z0011",
+            "bold": true
+          },
+          {
+            "text": " conditions. Dissection adds arm swelling and no survival. The oncologist decides on nodal radiotherapy."
+          }
+        ],
+        "memoryCues": [
+          "One or two, conserve and radiate: leave the axilla."
+        ],
+        "allOptions": {
+          "A": "No survival gain, and much more lymphoedema.",
+          "B": "No role here.",
+          "C": "Correct: she fits Z0011.",
+          "D": "Kept for palpable disease at that level."
+        },
+        "references": [
+          {
+            "source": "ACOSOG Z0011 (JAMA 2017)"
+          },
+          {
+            "source": "ASCO guideline: sentinel lymph node biopsy in early-stage breast cancer (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sentinel node",
+        "Z0011"
+      ],
+      "teaches": [
+        "b-bs-trials",
+        "b-bs-axilla-algo"
+      ]
+    },
+    {
+      "id": "q-bs-labc",
+      "stem": "A 45-year-old woman has a 7 cm cancer with peau d'orange over the lower half and matted axillary nodes. ER-negative, HER2-positive. No distant spread. What is the first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neoadjuvant chemotherapy with HER2-directed therapy"
+        },
+        {
+          "key": "B",
+          "text": "Modified radical mastectomy at once"
+        },
+        {
+          "key": "C",
+          "text": "Radiotherapy to breast and nodes"
+        },
+        {
+          "key": "D",
+          "text": "Endocrine therapy for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Taking out a large, threatening tumour feels urgent, but skin and nodes will not clear well.",
+          "C": "Used when drugs fail to make it operable.",
+          "D": "Works slowly, and only when ER is positive."
+        },
+        "whyRight": [
+          {
+            "text": "T4 with fixed (N2) nodes is stage IIIB. "
+          },
+          {
+            "text": "Systemic treatment first",
+            "bold": true
+          },
+          {
+            "text": " shrinks it, treats hidden spread early and shows how it responds, which guides treatment later. Mastectomy with dissection, then radiotherapy, follow."
+          }
+        ],
+        "memoryCues": [
+          "Stage III: drug, knife, beam."
+        ],
+        "allOptions": {
+          "A": "Correct: drugs first for stage III.",
+          "B": "Comes after drugs.",
+          "C": "Comes after surgery.",
+          "D": "ER-negative: no effect."
+        },
+        "references": [
+          {
+            "source": "ESMO early breast cancer guideline (2024)"
+          },
+          {
+            "source": "NCCN Guidelines: Breast Cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "LABC",
+        "neoadjuvant"
+      ],
+      "teaches": [
+        "b-bs-labc"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bs-brca",
+      "front": "BRCA1 or BRCA2: which gives triple-negative disease, which is linked to male breast cancer?",
+      "back": "BRCA1: triple-negative. BRCA2: male breast cancer, and usually ER-positive.",
+      "sourceBlockId": "b-bs-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-test",
+      "front": "Who should be offered BRCA1/2 testing (ASCO-SSO 2024)?",
+      "back": "Every breast cancer patient of 65 or younger; older ones if criteria are met.",
+      "sourceBlockId": "b-bs-testing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-rrso",
+      "front": "Risk-reducing salpingo-oophorectomy: ages?",
+      "back": "BRCA1 at 35 to 40; BRCA2 at 40 to 45, once childbearing is complete.",
+      "sourceBlockId": "b-bs-carrier",
+      "kind": "manual",
+      "sourcePart": "i-rrso"
+    },
+    {
+      "id": "c-bs-lobular",
+      "front": "Lobular cancer: what is lost, and why is it missed?",
+      "back": "E-cadherin. It grows in single files with little mass, so the mammogram can look normal.",
+      "sourceBlockId": "b-bs-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-dcismargin",
+      "front": "Margin for DCIS and for invasive cancer?",
+      "back": "DCIS: 2 mm. Invasive: no ink on tumour.",
+      "sourceBlockId": "b-bs-margin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-dcissln",
+      "front": "When is sentinel biopsy done for DCIS?",
+      "back": "When mastectomy is done, or a mass suggests invasion.",
+      "sourceBlockId": "b-bs-dcis-rx",
+      "kind": "manual",
+      "sourcePart": "i-node"
+    },
+    {
+      "id": "c-bs-paget",
+      "front": "Paget's disease or eczema of the nipple?",
+      "back": "Paget starts on the nipple, one side, and does not heal. Punch biopsy.",
+      "sourceBlockId": "b-bs-paget",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-t",
+      "front": "T2 and T3: size limits?",
+      "back": "T2: over 2 to 5 cm. T3: over 5 cm.",
+      "sourceBlockId": "b-bs-t",
+      "kind": "manual",
+      "sourcePart": "r-t2"
+    },
+    {
+      "id": "c-bs-t4",
+      "front": "What makes T4?",
+      "back": "Chest wall (not pectoralis alone), skin ulcer, satellite nodules or oedema, or inflammatory cancer.",
+      "sourceBlockId": "b-bs-t",
+      "kind": "manual",
+      "sourcePart": "r-t4"
+    },
+    {
+      "id": "c-bs-pn",
+      "front": "pN1, pN2, pN3 by node count?",
+      "back": "1 to 3; 4 to 9; 10 or more.",
+      "sourceBlockId": "b-bs-pn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-mi",
+      "front": "Micrometastasis and isolated tumour cells: sizes?",
+      "back": "Micrometastasis over 0.2 to 2 mm; isolated cells 0.2 mm or less.",
+      "sourceBlockId": "b-bs-pn",
+      "kind": "manual",
+      "sourcePart": "r-mi"
+    },
+    {
+      "id": "c-bs-scan",
+      "front": "Who needs staging scans in breast cancer?",
+      "back": "Clinical stage III, inflammatory, symptoms or abnormal blood tests. Not stage I or II without symptoms.",
+      "sourceBlockId": "b-bs-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-bcsci",
+      "front": "Main barriers to breast conservation?",
+      "back": "Cannot have radiotherapy, cannot clear the margins, diffuse malignant calcification, inflammatory cancer.",
+      "sourceBlockId": "b-bs-bcs-ci",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-nerves",
+      "front": "Which two motor nerves are saved in axillary dissection?",
+      "back": "Long thoracic (serratus anterior) and thoracodorsal (latissimus dorsi).",
+      "sourceBlockId": "b-bs-mrm-steps",
+      "kind": "manual",
+      "sourcePart": "i-nerves"
+    },
+    {
+      "id": "c-bs-recon",
+      "front": "Radiotherapy likely after mastectomy: implant or flap?",
+      "back": "Own tissue is safer, or delay. Radiotherapy causes capsular contracture around implants.",
+      "sourceBlockId": "b-bs-recon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-z11",
+      "front": "Z0011: who avoids axillary dissection?",
+      "back": "T1-2, clinically node-negative, 1 or 2 positive sentinel nodes, breast conservation with whole-breast radiotherapy.",
+      "sourceBlockId": "b-bs-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-omit",
+      "front": "Who can skip sentinel biopsy (ASCO 2025)?",
+      "back": "Postmenopausal, 50 or over, 2 cm or less, grade 1 to 2, HR-positive, HER2-negative, negative axillary ultrasound, breast conservation.",
+      "sourceBlockId": "b-bs-axilla-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-tad",
+      "front": "Sentinel surgery after neoadjuvant drugs in node-positive disease: three safeguards?",
+      "back": "Dual tracer, 3 or more nodes, and removal of the clipped node.",
+      "sourceBlockId": "b-bs-postnact",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bs-labc",
+      "front": "Order of treatment in locally advanced breast cancer?",
+      "back": "Biopsy and clip, drugs, surgery, then radiotherapy by the original stage.",
+      "sourceBlockId": "b-bs-labc",
+      "kind": "manual"
+    }
+  ]
+}
