@@ -57,3 +57,12 @@ The server-only checks (book and chapter rows exist, block-id stability against 
    `POST …/topics/:slug/publish`.
 
 Block, question and card ids are permanent: when revising, keep ids; a changed answer needs a new question id.
+
+## Surgery and OBGYN (25 Dec 2026)
+
+`surgery/` (`bailey-love-28e`), `obstetrics/` (`williams-obstetrics-26e`) and `gynaecology/` (`williams-gynecology-4e`) are
+written without the books, at Benson's request: from the drafting model's own knowledge, checked against guidelines. Chapter
+numbers and names come from public contents listings, not the print. **Every page is the placeholder 1**, which the format
+requires; no block, question or card names a page. Before any of them is published the Library must stop showing the
+placeholder page, and must show both OBGYN books (it shows one book for a specialty today). Facts not yet confirmed
+against a source are marked UNCHECKED in each note's `.media.md`.
