@@ -9,7 +9,7 @@ export interface NewDraft {
   reading: SecondReading;
   origin: 'engine' | 'hand';
   findId: string | null;
-  /** The admin; null: the engine. */
+  /** The admin; null: the engine, or an update that came with the build. */
   actorId: string | null;
 }
 export interface SignOff {
