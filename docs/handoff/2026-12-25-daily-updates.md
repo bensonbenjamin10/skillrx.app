@@ -53,3 +53,5 @@ they show on Today only to doctors who study those, so not on the admin account,
 - The sepsis film says less than the mock-up did, because the review found lines the guideline does not support ("do not keep
   pouring fluid", "the lungs for oedema", the struck-out 30). It now also says who it is not for.
 - Listen for on a real iPhone: the music's volume under Rx, and "Music off".
+- Benson published the three in their first form at 4:06 to 4:10 pm IST, before the films were merged. The film versions therefore come as
+  corrections that wait in Updates to check; the live ones stand until they are signed off.

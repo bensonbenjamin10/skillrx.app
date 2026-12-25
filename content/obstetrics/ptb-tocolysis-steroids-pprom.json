@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ptb-tocolysis-steroids-pprom",
+    "title": "Preterm labour, PPROM and chorioamnionitis",
+    "book": "williams-obstetrics-26e",
+    "chapter": 45,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Preterm labor",
+      "Premature labour",
+      "Tocolytics",
+      "Antenatal corticosteroids",
+      "PPROM",
+      "Chorioamnionitis",
+      "Cervical cerclage",
+      "Short cervix"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG25: Preterm labour and birth (updated 2022)",
+      "SMFM Consult Series 70: short cervix (2024)",
+      "WHO recommendations: antenatal corticosteroids (2022)",
+      "WHO recommendation: tocolytic therapy (2022)",
+      "ACOG: intraamniotic infection (Committee Opinion 712; 2024 update of criteria)",
+      "ACOG Practice Bulletin 217: Prelabor rupture of membranes (2020)",
+      "MoHFW: antenatal corticosteroids in preterm labour, operational guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ptb-short",
+    "q-ptb-pprom"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ptb-risk",
+      "level": 1,
+      "text": "Risk and prevention",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-def",
+      "content": [
+        {
+          "text": "Preterm birth is birth "
+        },
+        {
+          "text": "before 37 completed weeks",
+          "bold": true
+        },
+        {
+          "text": ". Below 28 weeks is extremely preterm, 28 to 31+6 very preterm, 32 to 36+6 moderate to late preterm, and 34 to 36+6 late preterm. There are three routes: spontaneous labour with intact membranes, preterm prelabour rupture of membranes (PPROM), and birth we choose for the mother or the baby. Only the first two can be prevented by treating the cervix."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ptb-causes",
+      "caption": "Why the uterus starts early",
+      "rowHeaders": true,
+      "columns": [
+        "Pathway",
+        "Clues",
+        "What you can act on"
+      ],
+      "rows": [
+        {
+          "id": "r-prev",
+          "cells": [
+            "Previous spontaneous preterm birth",
+            "The strongest item in the history; the risk rises with each one and the earlier it was",
+            "Scan the cervix from 16 weeks"
+          ]
+        },
+        {
+          "id": "r-cx",
+          "cells": [
+            "Weak or damaged cervix",
+            "Painless mid-trimester loss, cone or large loop excision, caesarean at full dilatation",
+            "Scan the cervix; cerclage for the right woman"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infection and inflammation",
+            "Bacteriuria, chorioamnionitis, malaria, periodontal disease",
+            "Treat bacteriuria and malaria"
+          ]
+        },
+        {
+          "id": "r-stretch",
+          "cells": [
+            "Stretch",
+            "Twins, polyhydramnios, uterine anomaly",
+            "Avoid multiple embryo transfer"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Bleeding",
+            "Threatened miscarriage, abruption",
+            "Stop smoking and tobacco; treat hypertension"
+          ]
+        },
+        {
+          "id": "r-mat",
+          "cells": [
+            "The mother",
+            "Interval under 6 months, low weight, anaemia, teenage pregnancy, heavy work",
+            "Spacing, food, iron"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-scan",
+      "content": [
+        {
+          "text": "Measure the cervix by "
+        },
+        {
+          "text": "transvaginal scan with an empty bladder",
+          "bold": true
+        },
+        {
+          "text": ": probe withdrawn until the cervix is not squashed, magnified, calipers on the internal and external os along the canal, three readings over a few minutes, keep the shortest. At 16 to 24 weeks "
+        },
+        {
+          "text": "25 mm or less is short",
+          "bold": true
+        },
+        {
+          "text": ". The transabdominal view overestimates a short cervix when the bladder is full. Funnelling adds little once the closed length is known."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ptb-img-cx",
+      "kind": "scan",
+      "asset": {
+        "sha256": "92ff3ccc594dc1cf8bc4678e2804f50acc904608575c5c9ca9b794a3962a4813",
+        "width": 750,
+        "height": 530
+      },
+      "alt": "Panel A: transvaginal scan of a long closed cervix lying obliquely, with a yellow double-headed arrow drawn from the internal to the external os. The fetal head lies to the left. Panel B: a diagram of the same view, with cursors at the internal and external os and the cervical length marked between them.",
+      "caption": "Where the calipers go: internal os to external os, the closed canal only. A straight line is fine; a very curved canal is a long, reassuring one.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Transvaginal measurement of cervical length, scan and diagram (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12452594/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: AJOG Glob Rep 2025;5(4):100561, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ptb-prevent",
+      "caption": "Singleton pregnancy: what to offer",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Offer"
+      ],
+      "rows": [
+        {
+          "id": "r-hist-short",
+          "cells": [
+            [
+              {
+                "text": "Previous spontaneous birth before 34 weeks (or loss after 16) "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " cervix 25 mm or less"
+              }
+            ],
+            [
+              {
+                "text": "Vaginal progesterone or cerclage",
+                "bold": true
+              },
+              {
+                "text": ": discuss both"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-short-only",
+          "cells": [
+            "Short cervix, no such history",
+            [
+              {
+                "text": "Vaginal progesterone.",
+                "bold": true
+              },
+              {
+                "text": " SMFM recommends it at 20 mm or less and offers it at 21 to 25. No cerclage for the length alone. NICE will consider one after PPROM in an earlier pregnancy or cervical trauma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hist-only",
+          "cells": [
+            "Previous spontaneous preterm birth, cervix long",
+            "Consider vaginal progesterone; repeat the scan every 2 weeks to 24 weeks"
+          ]
+        },
+        {
+          "id": "r-three",
+          "cells": [
+            "Three or more preterm births or mid-trimester losses",
+            "History-indicated cerclage at 11 to 14 weeks. ACOG also accepts one or more painless mid-trimester losses"
+          ]
+        },
+        {
+          "id": "r-exam",
+          "cells": [
+            "Cervix open, membranes seen, 16 to 27+6 weeks, no infection, bleeding or contractions",
+            "Consider emergency cerclage with a senior; it gains weeks, not certainty"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-prog",
+      "content": [
+        {
+          "text": "Dose: "
+        },
+        {
+          "text": "progesterone 200 mg vaginally at night",
+          "bold": true
+        },
+        {
+          "text": " (or 90 mg gel), started between 16 and 24 weeks and continued to at least 34 weeks. Weekly intramuscular 17-hydroxyprogesterone caproate is the old advice. The PROLONG trial found no benefit, and the US regulator withdrew it in 2023. Do not start it for a short cervix. A cervical pessary and bed rest do not prevent preterm birth either."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-cerclage",
+      "content": [
+        {
+          "text": "McDonald",
+          "bold": true
+        },
+        {
+          "text": ": a purse-string of non-absorbable tape in four or five bites as high as possible, without dissecting the bladder. "
+        },
+        {
+          "text": "Shirodkar",
+          "bold": true
+        },
+        {
+          "text": ": the bladder is reflected so the stitch sits nearer the internal os. Neither is clearly better. A transabdominal stitch, before pregnancy or in the first trimester, is for a failed vaginal stitch or no vaginal cervix, and means caesarean birth. Risks are membrane rupture, bleeding, infection, and a torn cervix if she labours with the stitch in. Remove a vaginal stitch at "
+        },
+        {
+          "text": "36 to 37 weeks",
+          "bold": true
+        },
+        {
+          "text": ", or at once in established labour or infection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-short-ask",
+      "questionId": "q-ptb-short"
+    },
+    {
+      "type": "heading",
+      "id": "h-ptb-labour",
+      "level": 1,
+      "text": "Is this preterm labour?",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-dx",
+      "content": [
+        {
+          "text": "Diagnose preterm labour when there are "
+        },
+        {
+          "text": "regular contractions with cervical change",
+          "bold": true
+        },
+        {
+          "text": " before 37 weeks, or regular contractions with the cervix already 2 cm or more. Pain alone is not labour: 40 to 50% of women given steroids for a threatened preterm birth go on to give birth at term. So test before you treat, and treat fast if the test is positive."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ptb-assess",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-date",
+          "text": [
+            {
+              "text": "Date the pregnancy",
+              "bold": true
+            },
+            {
+              "text": " from the first-trimester scan. Every treatment below depends on the week."
+            }
+          ]
+        },
+        {
+          "id": "i-cause",
+          "text": [
+            {
+              "text": "Look for a cause:",
+              "bold": true
+            },
+            {
+              "text": " urine culture, abruption (tense, tender uterus), fever, ruptured membranes, twins."
+            }
+          ]
+        },
+        {
+          "id": "i-spec",
+          "text": [
+            {
+              "text": "Speculum first:",
+              "bold": true
+            },
+            {
+              "text": " pooling, bleeding, dilatation, swabs. Take the fibronectin swab before any gel or finger."
+            }
+          ]
+        },
+        {
+          "id": "i-digital",
+          "text": [
+            {
+              "text": "Digital examination",
+              "bold": true
+            },
+            {
+              "text": " only if the membranes are intact and the placenta is not low."
+            }
+          ]
+        },
+        {
+          "id": "i-fetus",
+          "text": [
+            {
+              "text": "Baby:",
+              "bold": true
+            },
+            {
+              "text": " heart rate, presentation, growth, liquor."
+            }
+          ]
+        },
+        {
+          "id": "i-place",
+          "text": [
+            {
+              "text": "Place:",
+              "bold": true
+            },
+            {
+              "text": " can this unit care for this baby? A baby moved inside the mother does better than one moved in an ambulance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ptb-algo",
+      "title": "Contractions, intact membranes, before 34 weeks",
+      "nodes": [
+        {
+          "id": "n-danger",
+          "text": "Fever, abruption, fetal compromise, or cervix 4 cm or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Do not try to stop labour. Treat the cause and prepare for birth. Give magnesium if under 30 weeks (consider to 34), and a steroid dose if there is no chorioamnionitis."
+            },
+            {
+              "label": "No",
+              "to": "n-ga"
+            }
+          ]
+        },
+        {
+          "id": "n-ga",
+          "text": "What is the gestation?",
+          "branches": [
+            {
+              "label": "24+0 to 29+6 weeks",
+              "outcome": "Treat on clinical suspicion: steroids, nifedipine from 26 weeks (consider from 24), transfer. NICE does not wait for a test this early."
+            },
+            {
+              "label": "30+0 to 33+6 weeks",
+              "to": "n-test"
+            }
+          ]
+        },
+        {
+          "id": "n-test",
+          "text": "Transvaginal cervical length. If you cannot scan, fetal fibronectin.",
+          "branches": [
+            {
+              "label": "Above 15 mm, or fibronectin 50 ng/mL or less",
+              "outcome": "Preterm labour is unlikely. Look for another cause of pain, observe, and send home with clear advice to return."
+            },
+            {
+              "label": "15 mm or less, or fibronectin above 50 ng/mL",
+              "outcome": "Treat as preterm labour: steroids, a tocolytic for 48 hours if there is no contraindication, and transfer."
+            },
+            {
+              "label": "No test available",
+              "outcome": "Treat as preterm labour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ptb-npv",
+      "content": [
+        {
+          "text": "The value of these tests is in a negative result.",
+          "bold": true
+        },
+        {
+          "text": " About 97 in 100 women with a negative result do not give birth within the week. A positive result is often wrong. Do not use the two tests together, and do not read fibronectin after recent sex, bleeding or ruptured membranes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-talk",
+      "content": [
+        {
+          "text": "Talk early, with the newborn doctor.",
+          "bold": true
+        },
+        {
+          "text": " Give plain numbers from your own unit: how many babies of this week go home, and how many have lasting problems. Survival climbs with each day before 28 weeks and is close to that of term babies by 34. Say what will happen to the baby in the first hour, and ask what the parents want if birth comes before about 24 weeks. A rushed talk at full dilatation is not consent."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-15-ask",
+      "questionId": "q-ptb-15"
+    },
+    {
+      "type": "heading",
+      "id": "h-ptb-rx",
+      "level": 1,
+      "text": "Four treatments and when they stop",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-why",
+      "content": [
+        {
+          "text": "No drug has been shown to save babies by stopping contractions. "
+        },
+        {
+          "text": "Tocolysis buys up to 48 hours",
+          "bold": true
+        },
+        {
+          "text": " for a steroid course and transfer. In the APOSTEL 8 trial (2025), atosiban at 30 to 33+6 weeks did no better than placebo for death or serious illness (8% and 9%). So use one drug, for a purpose, and stop at 48 hours or once she has been transferred. WHO allows a longer nifedipine course (3 to 7 days, or until transfer) but could not show that maintenance helps."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ptb-toco",
+      "caption": "Tocolytics: one at a time",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Avoid in",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-nif",
+          "cells": [
+            [
+              {
+                "text": "Nifedipine",
+                "bold": true
+              },
+              {
+                "text": " (WHO and NICE first choice)"
+              }
+            ],
+            "20 mg oral immediate-release, then 10 mg every 6 hours (WHO); many units use 10 to 20 mg every 4 to 8 hours. Side effects climb above 60 mg a day",
+            "Low BP, heart failure, aortic stenosis",
+            "Headache, flushing, low BP. Never crush under the tongue"
+          ]
+        },
+        {
+          "id": "r-atos",
+          "cells": [
+            [
+              {
+                "text": "Atosiban",
+                "bold": true
+              }
+            ],
+            "6.75 mg IV over 1 minute, 300 micrograms/min for 3 hours, then 100 micrograms/min for up to 45 hours",
+            "Few; useful in heart disease and diabetes",
+            "Nausea; cost"
+          ]
+        },
+        {
+          "id": "r-indo",
+          "cells": [
+            [
+              {
+                "text": "Indomethacin",
+                "bold": true
+              }
+            ],
+            "50 to 100 mg oral or rectal, then 25 to 50 mg every 6 hours, 48 hours at most",
+            "After 32 weeks (WHO: use before 28), low liquor, kidney disease, ulcer, NSAID-sensitive asthma, bleeding",
+            "Ductus arteriosus closing early, low liquor"
+          ]
+        },
+        {
+          "id": "r-terb",
+          "cells": [
+            [
+              {
+                "text": "Terbutaline",
+                "bold": true
+              }
+            ],
+            "0.25 mg SC, for one-off use such as tachysystole or version",
+            "Heart disease, uncontrolled diabetes, thyrotoxicosis, bleeding",
+            "Tachycardia, pulmonary oedema, high glucose, low potassium. WHO and NICE advise against betamimetics for preterm labour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ptb-trap-toco",
+      "title": "Where people go wrong: tocolysis for the wrong woman",
+      "content": [
+        {
+          "text": "Do not stop labour in "
+        },
+        {
+          "text": "chorioamnionitis, abruption or heavy bleeding, severe pre-eclampsia, fetal compromise, a dead baby or a lethal anomaly",
+          "bold": true
+        },
+        {
+          "text": ", or after 34 weeks. Do not run nifedipine with an IV betamimetic, or stack two tocolytics: pulmonary oedema follows, more so in twins and with generous IV fluid."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-steroid",
+      "content": [
+        {
+          "text": "Antenatal corticosteroids are the treatment that saves lives.",
+          "bold": true
+        },
+        {
+          "text": " Give dexamethasone "
+        },
+        {
+          "text": "6 mg IM every 12 hours, 4 doses",
+          "bold": true
+        },
+        {
+          "text": ", or betamethasone "
+        },
+        {
+          "text": "12 mg IM, 2 doses 24 hours apart",
+          "bold": true
+        },
+        {
+          "text": " (24 mg in all). The best effect is from 24 hours to 7 days after the first dose, but give the first dose even if birth seems close. They cut respiratory distress, brain haemorrhage and neonatal death. In the WHO ACTION-I trial at 26 to 33+6 weeks, which included Indian hospitals, neonatal death fell from 23.5% to 19.6%, with no rise in maternal infection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-toco-ask",
+      "questionId": "q-ptb-toco"
+    },
+    {
+      "type": "table",
+      "id": "b-ptb-ster-ga",
+      "caption": "Steroids by week: who says what",
+      "rowHeaders": true,
+      "columns": [
+        "Gestation",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-22",
+          "cells": [
+            "22+0 to 23+6",
+            "Case by case with parents and the newborn team, only if active care is planned"
+          ]
+        },
+        {
+          "id": "r-24",
+          "cells": [
+            [
+              {
+                "text": "24+0 to 33+6",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Give",
+                "bold": true
+              },
+              {
+                "text": ", if birth is likely within 7 days: every guideline agrees. Twins, growth restriction, diabetes, hypertension and PPROM are not reasons to hold back"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-34",
+          "cells": [
+            "34+0 to 36+6",
+            "ACOG: one course of betamethasone if no earlier course. NICE: consider up to 35+6. WHO and the Government of India: stop at 34 weeks"
+          ]
+        },
+        {
+          "id": "r-37",
+          "cells": [
+            "Planned caesarean at 37 to 38+6",
+            "Wait until 39 weeks if you can. Steroids lower breathing trouble a little, but their long-term safety at term is not settled (RCOG)"
+          ]
+        },
+        {
+          "id": "r-rep",
+          "cells": [
+            "A repeat",
+            "One repeat course if the first was more than 7 days ago, she is under 34 weeks and birth is again near (WHO, NICE). Weigh the effect on growth under 30 weeks or in a growth-restricted baby. Never weekly, and never more than 2 courses. The Indian guideline says no repeat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-late",
+      "content": [
+        {
+          "text": "The late preterm argument.",
+          "bold": true
+        },
+        {
+          "text": " In the US ALPS trial, betamethasone at 34 to 36+5 weeks cut the need for respiratory support (14.4% to 11.6%), but low glucose in the baby rose from 15% to 24%. Children were no different at 6 years or older. The gain is brief and mild, the harm needs glucose checks many units cannot do, and in US practice nearly 3 in 10 women given it still gave birth at term. WHO therefore advises against it before a planned late preterm caesarean and has a large trial (ACTION-III) running in low-resource settings, India included. If you do give it: singleton, no diabetes on treatment, no earlier course, and check the baby’s glucose."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-glucose",
+      "content": [
+        {
+          "text": "Expect maternal glucose to climb for about 5 days, so monitor diabetic women closely and raise insulin. The white cell count also climbs for a few days and can mimic infection. Fetal movements and heart rate variability may dip for 2 to 3 days. "
+        },
+        {
+          "text": "Overt chorioamnionitis is a reason not to start.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-late-ask",
+      "questionId": "q-ptb-late"
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-mg",
+      "content": [
+        {
+          "text": "Magnesium sulphate protects the brain.",
+          "bold": true
+        },
+        {
+          "text": " Give it when birth is expected within 24 hours: 4 g IV over 15 to 20 minutes, then 1 g an hour until birth or for 24 hours. In the 2024 Cochrane review it lowered cerebral palsy by about 30%, one case prevented for every 60 women treated. NICE and WHO: offer below 30 or 32 weeks; NICE: consider to 33+6. The MAGENTA trial found no gain at 30 to 34 weeks. It is not a useful tocolytic. For a planned birth, aim to start about 4 hours before, but never delay an urgent one. A woman already on magnesium for pre-eclampsia needs no second load. Watch knee jerks, breathing and urine as in eclampsia. The antidote is calcium gluconate 1 g (10 mL of 10%) IV over 10 minutes."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ptb-birth",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-gbs",
+          "text": [
+            {
+              "text": "Antibiotic in labour",
+              "bold": true
+            },
+            {
+              "text": " against group B streptococcus in every established preterm labour: benzylpenicillin 5 million units IV, then 2.5 to 3 million every 4 hours, or ampicillin 2 g IV, then 1 g every 4 hours. In penicillin allergy without anaphylaxis: cefazolin 2 g IV, then 1 g every 8 hours. No antibiotics for preterm labour before that if the membranes are intact."
+            }
+          ]
+        },
+        {
+          "id": "i-mode",
+          "text": [
+            {
+              "text": "Mode:",
+              "bold": true
+            },
+            {
+              "text": " vaginal birth if the head presents. Caesarean for the usual reasons, and often for a preterm breech between about 26 and 32 weeks. A low segment that has not formed may need a vertical cut."
+            }
+          ]
+        },
+        {
+          "id": "i-instr",
+          "text": [
+            {
+              "text": "Instruments:",
+              "bold": true
+            },
+            {
+              "text": " no vacuum below 32 weeks, and be cautious to 36. No scalp electrode or scalp sample below 34."
+            }
+          ]
+        },
+        {
+          "id": "i-cord",
+          "text": [
+            {
+              "text": "Cord:",
+              "bold": true
+            },
+            {
+              "text": " wait at least 60 seconds before clamping if mother and baby are stable. Keep the baby warm."
+            }
+          ]
+        },
+        {
+          "id": "i-kmc",
+          "text": [
+            {
+              "text": "After:",
+              "bold": true
+            },
+            {
+              "text": " early breast milk and kangaroo care."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-four-ask",
+      "questionId": "q-ptb-four"
+    },
+    {
+      "type": "heading",
+      "id": "h-ptb-pprom",
+      "level": 1,
+      "text": "Ruptured membranes and infection",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-rom",
+      "content": [
+        {
+          "text": "PPROM is rupture before labour and before 37 weeks. Diagnose it on a "
+        },
+        {
+          "text": "sterile speculum: fluid pooling",
+          "bold": true
+        },
+        {
+          "text": " in the posterior fornix. If you see none, test for IGFBP-1 or PAMG-1. Ferning supports it; nitrazine is misled by blood, semen and infection. Low liquor on scan is supportive only. "
+        },
+        {
+          "text": "No fingers in the vagina",
+          "bold": true
+        },
+        {
+          "text": " unless she is in labour. Admit, and check pulse, temperature, uterine tenderness, discharge, white cells, CRP and the CTG. No single test proves or excludes infection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ptb-romplan",
+      "caption": "PPROM: plan by week (no infection, no compromise)",
+      "rowHeaders": true,
+      "columns": [
+        "Gestation",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-23",
+          "cells": [
+            "Before viability (about 24 weeks)",
+            "Honest talk about survival, lung hypoplasia and maternal sepsis. Offer ending the pregnancy or careful waiting"
+          ]
+        },
+        {
+          "id": "r-24b",
+          "cells": [
+            [
+              {
+                "text": "24+0 to 33+6",
+                "bold": true
+              }
+            ],
+            "Wait. Antibiotics, one steroid course, magnesium if birth is near under 32 weeks, scans for growth and liquor"
+          ]
+        },
+        {
+          "id": "r-34b",
+          "cells": [
+            [
+              {
+                "text": "34+0 to 36+6",
+                "bold": true
+              }
+            ],
+            "A choice. NICE: wait to 37 if she wishes, but offer birth at once if group B streptococcus was found. ACOG: birth, or a period of waiting if she asks for it after counselling. It does not advise the antibiotic course from 34 weeks"
+          ]
+        },
+        {
+          "id": "r-any",
+          "cells": [
+            "Any week",
+            [
+              {
+                "text": "Deliver",
+                "bold": true
+              },
+              {
+                "text": " for chorioamnionitis, abruption, fetal compromise or cord prolapse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-abx",
+      "content": [
+        {
+          "text": "Antibiotics lengthen the gap to birth and lower infection.",
+          "bold": true
+        },
+        {
+          "text": " NICE and WHO: erythromycin 250 mg oral four times a day for 10 days or until labour. ACOG: ampicillin 2 g IV with erythromycin 250 mg IV every 6 hours for 48 hours, then amoxicillin 250 mg with erythromycin 333 mg oral every 8 hours for 5 days. A single oral dose of azithromycin 1 g can replace the erythromycin. Tocolysis has little place: at most a short course for transfer or steroids."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ptb-trap-coamox",
+      "title": "Where people go wrong: co-amoxiclav for ruptured membranes",
+      "content": [
+        {
+          "text": "In the ORACLE I trial, co-amoxiclav for PPROM was followed by "
+        },
+        {
+          "text": "more necrotising enterocolitis",
+          "bold": true
+        },
+        {
+          "text": " in babies. Do not use it here. And do not give antibiotics for preterm labour with intact membranes: ORACLE II found no benefit, and its 7-year follow-up found more cerebral palsy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-chorio",
+      "content": [
+        {
+          "text": "Suspect intraamniotic infection",
+          "bold": true
+        },
+        {
+          "text": " (chorioamnionitis) at 39.0 °C or more once, or at 38.0 to 38.9 °C with one of: maternal white cells above 15,000, pus from the cervix, or fetal heart rate above 160. ACOG’s 2024 update adds that fever need not be present when other signs are clear, which matters in PPROM. Uterine tenderness and foul liquor are late. Epidural, dehydration and misoprostol also cause fever."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-pprom-ask",
+      "questionId": "q-ptb-pprom"
+    },
+    {
+      "type": "text",
+      "id": "b-ptb-chorio-rx",
+      "content": [
+        {
+          "text": "Treat at once and "
+        },
+        {
+          "text": "move towards birth, whatever the week",
+          "bold": true
+        },
+        {
+          "text": ". Give ampicillin 2 g IV every 6 hours with gentamicin 5 mg/kg IV once a day, and paracetamol. In severe penicillin allergy, clindamycin 900 mg IV every 8 hours replaces the ampicillin. For caesarean add a single dose of clindamycin 900 mg or metronidazole 500 mg IV after the cord is clamped, for anaerobes. Infection alone is not a reason for caesarean. Expect atony and wound infection. After vaginal birth further doses are usually not needed; after caesarean give one more dose, longer if she is septic. Tell the newborn team."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ptb-india",
+      "content": [
+        {
+          "text": "India had about "
+        },
+        {
+          "text": "3.02 million preterm births in 2020",
+          "bold": true
+        },
+        {
+          "text": ", more than a fifth of the world total. Government guidelines tell every level of the public system to give "
+        },
+        {
+          "text": "dexamethasone 6 mg IM every 12 hours for 4 doses",
+          "bold": true
+        },
+        {
+          "text": " at 24 to 34 weeks in true preterm labour, bleeding, PPROM or severe pre-eclampsia. An ANM gives the first dose before referral, and completes the course only if referral is refused or impossible. Frank chorioamnionitis is the one absolute contraindication; diabetes and hypertension are not. No repeat course and no late preterm steroid are advised. Dexamethasone is chosen because it is cheap and needs no refrigeration. WHO’s caution applies in small centres: confirm the dates and make sure the baby will have care, because a six-country community trial of wide steroid use (ACT, 2015), India included, found more newborn deaths overall."
+        }
+      ],
+      "sources": [
+        "MoHFW: antenatal corticosteroids in preterm labour, operational guidelines",
+        "Ohuma et al., Lancet 2023: preterm birth estimates 2020",
+        "WHO recommendations: antenatal corticosteroids (2022)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ptb-chorio-ask",
+      "questionId": "q-ptb-chorio"
+    },
+    {
+      "type": "summary",
+      "id": "b-ptb-summary",
+      "points": [
+        {
+          "id": "p-cx",
+          "text": [
+            {
+              "text": "Scan the cervix vaginally at 16 to 24 weeks. 25 mm or less is short: vaginal progesterone 200 mg at night. Cerclage needs a history as well, or an open cervix."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "At 30 weeks or more, a cervix above 15 mm makes preterm labour unlikely."
+            }
+          ]
+        },
+        {
+          "id": "p-toco",
+          "text": [
+            {
+              "text": "Nifedipine for 48 hours, for steroids and transfer only. Atosiban for heart disease."
+            }
+          ]
+        },
+        {
+          "id": "p-ster",
+          "text": [
+            {
+              "text": "Steroids from 24 to 34 weeks: dexamethasone 6 mg IM every 12 hours, 4 doses. After 34 weeks guidelines differ."
+            }
+          ]
+        },
+        {
+          "id": "p-mg",
+          "text": [
+            {
+              "text": "Magnesium 4 g IV, then 1 g an hour, when birth is near before 30 to 32 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-rom",
+          "text": [
+            {
+              "text": "PPROM: erythromycin, steroids, no co-amoxiclav, no fingers. Infection means antibiotics and birth."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ptb-short",
+      "stem": "A 25-year-old primigravida has a transvaginal cervical length of 17 mm at 21 weeks. She has no pain, bleeding or discharge, and the cervix is closed on speculum examination. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "McDonald cerclage this week"
+        },
+        {
+          "key": "B",
+          "text": "Vaginal progesterone 200 mg at night until at least 34 weeks"
+        },
+        {
+          "key": "C",
+          "text": "17-hydroxyprogesterone caproate 250 mg IM weekly"
+        },
+        {
+          "key": "D",
+          "text": "Admission for bed rest and oral nifedipine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A short cervix looks like a mechanical problem. In a woman with no preterm birth behind her and a closed cervix, trials have not shown that a stitch helps.",
+          "C": "It was standard for years. The confirmatory trial failed and it was withdrawn in the United States.",
+          "D": "It feels active and safe. She is not in labour, and rest only adds clots and lost income."
+        },
+        "whyRight": "A cervix of 20 mm or less before 24 weeks in a singleton, with no earlier preterm birth, is the clearest indication for vaginal progesterone. It lowers birth before 33 to 34 weeks and neonatal illness.",
+        "memoryCues": [
+          "Short cervix alone: progesterone. Short cervix plus history: progesterone or a stitch.",
+          "The IM progesterone is gone; the vaginal one stays."
+        ],
+        "allOptions": {
+          "A": "No earlier loss, cervix closed: not indicated.",
+          "B": "Correct.",
+          "C": "Not effective for a short cervix.",
+          "D": "No role without contractions."
+        },
+        "references": [
+          {
+            "source": "SMFM Consult Series 70: short cervix (2024)"
+          },
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "preterm birth",
+        "cervical length",
+        "progesterone"
+      ],
+      "teaches": [
+        "b-ptb-prevent",
+        "b-ptb-prog"
+      ]
+    },
+    {
+      "id": "q-ptb-15",
+      "stem": "A woman at 31+2 weeks has painful contractions every 8 minutes. Membranes are intact, there is no fever or bleeding, and the cervix is closed. Transvaginal cervical length is 29 mm. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start nifedipine and steroids and admit for 48 hours"
+        },
+        {
+          "key": "B",
+          "text": "Send fetal fibronectin to confirm"
+        },
+        {
+          "key": "C",
+          "text": "Start magnesium sulphate"
+        },
+        {
+          "key": "D",
+          "text": "Look for another cause, observe, and discharge with advice to return"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Contractions at 31 weeks are alarming. But at 29 mm she is very unlikely to give birth soon, and a steroid course used now is wasted if she needs it later.",
+          "B": "A second test sounds careful. NICE advises against combining the two; the scan has answered the question.",
+          "C": "It protects the brain, but only when birth is expected within about 24 hours."
+        },
+        "whyRight": "At 30 weeks or more, a cervix longer than 15 mm makes preterm labour unlikely. Check urine, abdomen and baby, watch her for a few hours, and tell her when to come back.",
+        "memoryCues": [
+          "Over 15 mm: look elsewhere for the pain.",
+          "A steroid given today cannot be saved for next week."
+        ],
+        "allOptions": {
+          "A": "Overtreats a negative test.",
+          "B": "Adds no useful information.",
+          "C": "Birth is not near.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "preterm labour",
+        "cervical length"
+      ],
+      "teaches": [
+        "b-ptb-algo",
+        "b-ptb-npv"
+      ]
+    },
+    {
+      "id": "q-ptb-toco",
+      "stem": "A woman at 29 weeks with rheumatic mitral stenosis (breathless on moderate effort) has regular contractions and a cervix of 3 cm. Membranes are intact and there is no infection. You need 48 hours for steroids and transfer. Which tocolytic is the safest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atosiban infusion"
+        },
+        {
+          "key": "B",
+          "text": "Terbutaline 0.25 mg SC every 20 minutes"
+        },
+        {
+          "key": "C",
+          "text": "Nifedipine 20 mg oral"
+        },
+        {
+          "key": "D",
+          "text": "Isoxsuprine infusion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It works fast. It also drives the heart rate up, and tachycardia with mitral stenosis brings pulmonary oedema.",
+          "C": "It is the usual first choice. The fall in BP and reflex tachycardia are badly tolerated with a tight mitral valve.",
+          "D": "It is familiar on Indian wards. It is a betamimetic with the same risks as terbutaline."
+        },
+        "whyRight": "Atosiban blocks the oxytocin receptor and has little effect on the heart and circulation. It is the drug to keep for women in whom nifedipine or a betamimetic is unsafe. Limit IV fluid as well.",
+        "memoryCues": [
+          "Heart disease: atosiban.",
+          "Betamimetic plus mitral stenosis equals pulmonary oedema."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Dangerous here.",
+          "C": "Not in significant stenotic heart disease.",
+          "D": "A betamimetic by another name."
+        },
+        "references": [
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          },
+          {
+            "source": "WHO recommendation: tocolytic therapy (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tocolysis",
+        "heart disease"
+      ],
+      "teaches": [
+        "b-ptb-toco",
+        "b-ptb-trap-toco"
+      ]
+    },
+    {
+      "id": "q-ptb-late",
+      "stem": "A woman with insulin-treated gestational diabetes has severe pre-eclampsia at 35 weeks and needs caesarean today at a district hospital. A colleague asks for dexamethasone before the operation. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delay the caesarean 48 hours for a full steroid course"
+        },
+        {
+          "key": "B",
+          "text": "Give 2 doses 12 hours apart, then operate"
+        },
+        {
+          "key": "C",
+          "text": "Operate today with a newborn team ready, and no steroid"
+        },
+        {
+          "key": "D",
+          "text": "Give a single dose now and repeat it after a week"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More maturity sounds kinder to the baby. At 35 weeks the gain is small and her disease is the danger.",
+          "B": "A compromise feels safe. It still delays birth and still brings low glucose in the baby.",
+          "D": "Doses in hand look useful. She will not be pregnant in a week."
+        },
+        "whyRight": "WHO advises against steroids before a planned caesarean at 34 to 36+6 weeks, and the Indian guideline stops at 34. Diabetes adds the risk of low glucose in the baby, and women with pregestational diabetes were left out of the main trial. Her pre-eclampsia should not wait.",
+        "memoryCues": [
+          "After 34 weeks, never delay birth for a steroid.",
+          "Diabetes plus late steroid: low sugar in the baby."
+        ],
+        "allOptions": {
+          "A": "Puts the mother at risk for little gain.",
+          "B": "No guideline supports this.",
+          "C": "Correct.",
+          "D": "Pointless once she has given birth."
+        },
+        "references": [
+          {
+            "source": "WHO recommendations: antenatal corticosteroids (2022)"
+          },
+          {
+            "source": "MoHFW: antenatal corticosteroids in preterm labour, operational guidelines"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "corticosteroids",
+        "late preterm"
+      ],
+      "teaches": [
+        "b-ptb-ster-ga"
+      ]
+    },
+    {
+      "id": "q-ptb-four",
+      "stem": "A woman at 28 weeks arrives in advanced preterm labour: 7 cm, membranes bulging, no fever, no bleeding. Birth is likely in 2 to 3 hours. What should she receive now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; it is too late for any drug to help"
+        },
+        {
+          "key": "B",
+          "text": "Nifedipine, then steroids once contractions settle"
+        },
+        {
+          "key": "C",
+          "text": "Steroid first dose, magnesium 4 g IV, and antibiotic cover against group B streptococcus"
+        },
+        {
+          "key": "D",
+          "text": "Emergency cerclage"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids need 24 hours for full effect. But part of the benefit appears within hours, and magnesium works before that.",
+          "B": "Buying time is a good instinct at 3 cm. At 7 cm it will not work and delays the useful drugs.",
+          "D": "Bulging membranes suggest a stitch. Contractions and labour rule it out."
+        },
+        "whyRight": "She will give birth soon at 28 weeks. The first steroid dose, a magnesium load and intrapartum antibiotics all take minutes, and each helps this baby. Call the newborn team and keep the baby warm.",
+        "memoryCues": [
+          "Too late to stop is not too late to help.",
+          "Steroid, magnesium, antibiotic, warm team."
+        ],
+        "allOptions": {
+          "A": "Both drugs still help.",
+          "B": "Tocolysis is futile here.",
+          "C": "Correct.",
+          "D": "Contraindicated in labour."
+        },
+        "references": [
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          },
+          {
+            "source": "WHO recommendations: antenatal corticosteroids (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "preterm labour",
+        "magnesium",
+        "corticosteroids"
+      ],
+      "teaches": [
+        "b-ptb-steroid",
+        "b-ptb-mg"
+      ]
+    },
+    {
+      "id": "q-ptb-pprom",
+      "stem": "A woman at 30 weeks has had clear watery leaking for 5 hours. Fluid pools on speculum. Pulse 84, temperature 36.9, uterus soft, CTG normal. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral co-amoxiclav for 10 days and discharge"
+        },
+        {
+          "key": "B",
+          "text": "Admit, erythromycin 250 mg four times a day, steroid course, watch for infection"
+        },
+        {
+          "key": "C",
+          "text": "Induce labour now to prevent sepsis"
+        },
+        {
+          "key": "D",
+          "text": "Nifedipine until 34 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A broad drug feels protective. It is the one to avoid, because of necrotising enterocolitis.",
+          "C": "Infection is a real risk. But at 30 weeks prematurity is the greater danger to a baby with no sign of infection.",
+          "D": "It sounds like a way to hold the pregnancy. She has no contractions, and long tocolysis can hide infection."
+        },
+        "whyRight": "Well mother, well baby, 30 weeks: wait, with erythromycin for up to 10 days and one steroid course. Add magnesium when birth is near. Deliver for infection or compromise, or at 34 to 37 weeks by agreement.",
+        "memoryCues": [
+          "Leaking before 34: erythromycin, steroids, eyes open for infection.",
+          "Co-amoxiclav and preterm gut do not mix."
+        ],
+        "allOptions": {
+          "A": "Wrong antibiotic, and she needs admission first.",
+          "B": "Correct.",
+          "C": "Too early without infection.",
+          "D": "No contractions, no reason."
+        },
+        "references": [
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          },
+          {
+            "source": "ORACLE I trial (Lancet 2001)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PPROM",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-ptb-romplan",
+        "b-ptb-abx",
+        "b-ptb-trap-coamox"
+      ]
+    },
+    {
+      "id": "q-ptb-chorio",
+      "stem": "Six days after PPROM, a woman at 31+4 weeks has a temperature of 38.6 °C and a pulse of 118. The fetal heart rate is 175. The uterus is not tender. She finished her steroid course 4 days ago. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for the CRP and culture, and repeat in 12 hours"
+        },
+        {
+          "key": "B",
+          "text": "IV ampicillin and gentamicin, and continue the pregnancy to 34 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Repeat steroids and nifedipine for 48 hours"
+        },
+        {
+          "key": "D",
+          "text": "IV ampicillin and gentamicin, magnesium, and induction of labour"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The missing tenderness invites doubt. Tenderness is late, and fever with fetal tachycardia already meets the criteria.",
+          "B": "Antibiotics are right. But they do not clear an infected uterus while the membranes and placenta remain.",
+          "C": "31 weeks makes you want time. Infection is a contraindication to both."
+        },
+        "whyRight": "Fever of 38 to 38.9 with fetal tachycardia is suspected intraamniotic infection. The cure is birth under antibiotics. At 31+4 weeks add magnesium for the baby’s brain. Vaginal birth is preferred unless there is another reason for caesarean.",
+        "memoryCues": [
+          "Fever plus one: treat and deliver.",
+          "Antibiotics cover the birth; they do not replace it."
+        ],
+        "allOptions": {
+          "A": "Delay risks sepsis in both.",
+          "B": "Half the treatment.",
+          "C": "Contraindicated.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ACOG: intraamniotic infection (Committee Opinion 712; 2024 update of criteria)"
+          },
+          {
+            "source": "NICE NG25: Preterm labour and birth"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "chorioamnionitis",
+        "PPROM"
+      ],
+      "teaches": [
+        "b-ptb-chorio",
+        "b-ptb-chorio-rx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ptb-short",
+      "front": "What cervical length is short at 16 to 24 weeks, and how is it measured?",
+      "back": "25 mm or less, by transvaginal scan with an empty bladder.",
+      "sourceBlockId": "b-ptb-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-prog",
+      "front": "Vaginal progesterone for a short cervix: dose and duration?",
+      "back": "200 mg at night (or 90 mg gel), from 16 to 24 weeks until at least 34 weeks.",
+      "sourceBlockId": "b-ptb-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-stitch",
+      "front": "Short cervix with no earlier preterm birth: is cerclage indicated?",
+      "back": "No, unless the cervix is dilated. Give vaginal progesterone.",
+      "sourceBlockId": "b-ptb-prevent",
+      "kind": "manual",
+      "sourcePart": "r-short-only"
+    },
+    {
+      "id": "c-ptb-remove",
+      "front": "When is a vaginal cerclage removed?",
+      "back": "At 36 to 37 weeks, or at once in established labour or infection.",
+      "sourceBlockId": "b-ptb-cerclage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-15",
+      "front": "At 30 weeks or more with contractions, which cervical length makes preterm labour unlikely?",
+      "back": "More than 15 mm (or fibronectin 50 ng/mL or less).",
+      "sourceBlockId": "b-ptb-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-atos",
+      "front": "Atosiban dose?",
+      "back": "6.75 mg IV over 1 minute, 300 micrograms/min for 3 hours, then 100 micrograms/min for up to 45 hours.",
+      "sourceBlockId": "b-ptb-toco",
+      "kind": "manual",
+      "sourcePart": "r-atos"
+    },
+    {
+      "id": "c-ptb-indo",
+      "front": "Two fetal harms of indomethacin after 32 weeks?",
+      "back": "Early closure of the ductus arteriosus and low liquor.",
+      "sourceBlockId": "b-ptb-toco",
+      "kind": "manual",
+      "sourcePart": "r-indo"
+    },
+    {
+      "id": "c-ptb-ster",
+      "front": "Two antenatal steroid regimens?",
+      "back": "Dexamethasone 6 mg IM every 12 hours, 4 doses; or betamethasone 12 mg IM, 2 doses 24 hours apart.",
+      "sourceBlockId": "b-ptb-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-late",
+      "front": "Late preterm betamethasone: one gain, one harm?",
+      "back": "Less respiratory support (11.6% against 14.4%); more low glucose in the baby (24% against 15%).",
+      "sourceBlockId": "b-ptb-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-mg",
+      "front": "Magnesium for the baby’s brain: dose?",
+      "back": "4 g IV over 15 to 20 minutes, then 1 g an hour until birth or 24 hours.",
+      "sourceBlockId": "b-ptb-mg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-eryth",
+      "front": "Antibiotic for PPROM (NICE)?",
+      "back": "Erythromycin 250 mg oral four times a day for up to 10 days.",
+      "sourceBlockId": "b-ptb-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-coamox",
+      "front": "Why no co-amoxiclav in PPROM?",
+      "back": "More necrotising enterocolitis in babies (ORACLE I).",
+      "sourceBlockId": "b-ptb-trap-coamox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ptb-chorio",
+      "front": "When is intraamniotic infection suspected?",
+      "back": "39.0 °C or more; or 38.0 to 38.9 °C with raised white cells, cervical pus or fetal tachycardia.",
+      "sourceBlockId": "b-ptb-chorio",
+      "kind": "manual"
+    }
+  ]
+}

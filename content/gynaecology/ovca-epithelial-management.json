@@ -1,0 +1,2084 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ovca-epithelial-management",
+    "title": "Ovarian cancer and the suspicious adnexal mass: triage, staging and treatment",
+    "book": "williams-gynecology-4e",
+    "chapter": 35,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Ovarian carcinoma",
+      "Carcinoma ovary",
+      "High-grade serous carcinoma",
+      "CA-125",
+      "RMI",
+      "Risk of malignancy index",
+      "IOTA simple rules",
+      "Borderline ovarian tumour",
+      "BRCA",
+      "Risk-reducing salpingo-oophorectomy",
+      "PARP inhibitors"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "FIGO staging of cancer of the ovary, fallopian tube and peritoneum (2014); FIGO cancer report 2025",
+      "ESGO/ISUOG/IOTA/ESGE consensus: preoperative diagnosis of ovarian tumours (2021)",
+      "NICE CG122: ovarian cancer",
+      "NICE NG12: suspected cancer, age-specific CA-125 thresholds (2026)",
+      "RCOG Green-top 34 and 62: ovarian masses",
+      "ESMO/ESGO consensus: ovarian cancer (2024)",
+      "NCCN: ovarian cancer; genetic/familial high-risk assessment",
+      "ESGO/ESHRE/ESGE: fertility-sparing treatment of ovarian tumours (2024)",
+      "INDEX-TB guidelines (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T15:45:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ovca-rmi",
+    "q-ovca-brca"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ovca-risk",
+      "level": 1,
+      "text": "Origin, risk and prevention",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-origin",
+      "content": [
+        {
+          "text": "Epithelial cancer makes up about 9 in 10 ovarian cancers, and one type dominates. "
+        },
+        {
+          "text": "High-grade serous carcinoma",
+          "bold": true
+        },
+        {
+          "text": " usually starts in the fimbrial end of the fallopian tube, as a serous tubal intraepithelial carcinoma (STIC), and sheds cells onto the ovary and peritoneum. That explains two things: it is widespread by the time it is found in about 3 in 4 women, and cancers of the ovary, tube and peritoneum share one staging system and one treatment. The rarer types behave differently, so ask for the type and not just \"adenocarcinoma\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-types",
+      "caption": "The epithelial types",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Typical setting",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-hgsc",
+          "cells": [
+            "High-grade serous (about 7 in 10)",
+            "Age around 60, ascites, omental cake; TP53 mutated in nearly all; many have BRCA or other repair faults",
+            "Very sensitive to platinum at first; PARP inhibitors"
+          ]
+        },
+        {
+          "id": "r-lgsc",
+          "cells": [
+            "Low-grade serous",
+            "Younger; may follow a serous borderline tumour; KRAS or BRAF changes, normal p53",
+            "Responds poorly to chemotherapy. Surgery and hormone treatment (letrozole) matter more"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endometrioid",
+            "Endometriosis; may coexist with an endometrial cancer",
+            "Test MMR; sample the endometrium. Often early and curable"
+          ]
+        },
+        {
+          "id": "r-clear",
+          "cells": [
+            "Clear cell",
+            "Endometriosis; common in East Asia; clots and high calcium",
+            "Resists platinum when advanced. Give clot prevention"
+          ]
+        },
+        {
+          "id": "r-muc",
+          "cells": [
+            "Mucinous",
+            "Large, one-sided, multilocular; CA-125 may be normal and CEA or CA 19-9 raised",
+            [
+              {
+                "text": "Bilateral or under 10 cm: "
+              },
+              {
+                "text": "suspect spread from bowel, appendix, stomach or pancreas",
+                "bold": true
+              },
+              {
+                "text": " and look for it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ovca-modify",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-up",
+          "text": [
+            {
+              "text": "Risk goes up with:",
+              "bold": true
+            },
+            {
+              "text": " age, a family history, BRCA1 or BRCA2 and other repair genes, Lynch syndrome, endometriosis, never having been pregnant, HRT (a small rise)."
+            }
+          ]
+        },
+        {
+          "id": "i-down",
+          "text": [
+            {
+              "text": "Risk goes down with:",
+              "bold": true
+            },
+            {
+              "text": " each pregnancy, breastfeeding, the combined pill (about a fifth lower for every 5 years of use), tubal ligation, and removal of the tubes."
+            }
+          ]
+        },
+        {
+          "id": "i-opp",
+          "text": [
+            {
+              "text": "Opportunistic salpingectomy:",
+              "bold": true
+            },
+            {
+              "text": " offer removal of both tubes when an average-risk woman has a hysterectomy or wants sterilisation and her family is complete. The ovaries stay."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-screen",
+      "content": [
+        {
+          "text": "Screening does not work in women at average risk.",
+          "bold": true
+        },
+        {
+          "text": " The UK trial of over 200,000 women (UKCTOCS) found cancers earlier with serial CA-125 but did not cut deaths. Prevention therefore rests on finding carriers. Every woman with a non-mucinous epithelial cancer should be offered BRCA testing, whatever her age or family history, because many carriers have no known family history. A result helps her (PARP inhibitors) and her relatives."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-rrso",
+      "caption": "Risk-reducing surgery for carriers",
+      "rowHeaders": true,
+      "columns": [
+        "Gene",
+        "Lifetime ovarian cancer risk",
+        "Remove tubes and ovaries at"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            "BRCA1",
+            "39 to 58 in 100",
+            [
+              {
+                "text": "35 to 40 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "BRCA2",
+            "13 to 29 in 100",
+            [
+              {
+                "text": "40 to 45 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "RAD51C, RAD51D, BRIP1",
+            "Roughly 5 to 20 in 100",
+            "45 to 50 years"
+          ]
+        },
+        {
+          "id": "r-lynch",
+          "cells": [
+            "MLH1, MSH2, MSH6 (Lynch)",
+            "About 10 to 17 in 100, highest with MSH2; low with PMS2",
+            "With hysterectomy, from 35 to 40 years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ovca-rrso-steps",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-time",
+          "text": "Do it once her family is complete. The combined pill lowers risk meanwhile; scans and CA-125 do not replace surgery."
+        },
+        {
+          "id": "i-look",
+          "text": "Laparoscopy: inspect the whole peritoneum and take washings."
+        },
+        {
+          "id": "i-ip",
+          "text": "Find the ureter at the pelvic brim, then divide the infundibulopelvic ligament at least 2 cm above the ovary. Remove the whole tube to the uterine horn. Use a bag."
+        },
+        {
+          "id": "i-path",
+          "text": "Ask for the SEE-FIM protocol: the fimbria is sliced thinly to find hidden STIC or cancer, present in a few in every 100."
+        },
+        {
+          "id": "i-hrt",
+          "text": "Give HRT until about 51 if she has not had breast cancer. Watch bone and heart health."
+        },
+        {
+          "id": "i-left",
+          "text": "Tell her that a small risk of peritoneal cancer remains. Removing the tubes first and the ovaries later is still under trial."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-brca",
+      "questionId": "q-ovca-brca"
+    },
+    {
+      "type": "heading",
+      "id": "h-ovca-mass",
+      "level": 1,
+      "text": "The adnexal mass: benign or not?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-present",
+      "content": [
+        {
+          "text": "The symptoms are dull and are blamed on the bowel. "
+        },
+        {
+          "text": "Bloating that does not come and go, feeling full early, pelvic or abdominal pain, and frequent or urgent urination, on most days, above all from the age of 50",
+          "bold": true
+        },
+        {
+          "text": ", need a CA-125 and an ultrasound. NICE uses more than 12 days a month, and warns about \"irritable bowel syndrome\" that starts for the first time after 50. Later come ascites, a pleural effusion (usually right-sided), a mass, bowel obstruction or a clot in the leg."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ovca-markers",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ca",
+          "text": [
+            {
+              "text": "CA-125:",
+              "bold": true
+            },
+            {
+              "text": " NICE now sets the level that needs an urgent ultrasound by age: 35 IU/mL at 40 to 49 years, 31 at 50 to 59, 24 at 60 to 69, 25 at 70 to 79, and 31 from 80. One cut-off of 35 for everyone is the older rule. It is raised in only about half of stage I cancers, so scan if symptoms persist."
+            }
+          ]
+        },
+        {
+          "id": "i-false",
+          "text": [
+            {
+              "text": "False rises:",
+              "bold": true
+            },
+            {
+              "text": " endometriosis, pelvic infection, fibroids, periods, pregnancy, heart failure, cirrhosis, and "
+            },
+            {
+              "text": "abdominal tuberculosis",
+              "bold": true
+            },
+            {
+              "text": ". It is least reliable before the menopause."
+            }
+          ]
+        },
+        {
+          "id": "i-cea",
+          "text": [
+            {
+              "text": "CEA and CA 19-9:",
+              "bold": true
+            },
+            {
+              "text": " add for a mucinous or bilateral mass. A CA-125 to CEA ratio of 25 or less points to a bowel primary."
+            }
+          ]
+        },
+        {
+          "id": "i-young",
+          "text": [
+            {
+              "text": "Under 40:",
+              "bold": true
+            },
+            {
+              "text": " add AFP, beta-hCG and LDH for germ cell tumours. Inhibin helps if a granulosa cell tumour is suspected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-iota",
+      "caption": "IOTA simple rules (ultrasound)",
+      "rowHeaders": false,
+      "columns": [
+        "Benign features (B)",
+        "Malignant features (M)"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            [
+              {
+                "text": "B1",
+                "bold": true
+              },
+              {
+                "text": " Unilocular cyst"
+              }
+            ],
+            [
+              {
+                "text": "M1",
+                "bold": true
+              },
+              {
+                "text": " Irregular solid tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            [
+              {
+                "text": "B2",
+                "bold": true
+              },
+              {
+                "text": " Largest solid part under 7 mm"
+              }
+            ],
+            [
+              {
+                "text": "M2",
+                "bold": true
+              },
+              {
+                "text": " Ascites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            [
+              {
+                "text": "B3",
+                "bold": true
+              },
+              {
+                "text": " Acoustic shadows"
+              }
+            ],
+            [
+              {
+                "text": "M3",
+                "bold": true
+              },
+              {
+                "text": " At least 4 papillary projections"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            [
+              {
+                "text": "B4",
+                "bold": true
+              },
+              {
+                "text": " Smooth multilocular, under 100 mm"
+              }
+            ],
+            [
+              {
+                "text": "M4",
+                "bold": true
+              },
+              {
+                "text": " Irregular multilocular-solid, 100 mm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            [
+              {
+                "text": "B5",
+                "bold": true
+              },
+              {
+                "text": " No blood flow (colour score 1)"
+              }
+            ],
+            [
+              {
+                "text": "M5",
+                "bold": true
+              },
+              {
+                "text": " Very strong blood flow (colour score 4)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-iota-use",
+      "content": [
+        {
+          "text": "Read the rules like this: "
+        },
+        {
+          "text": "only M features means malignant, only B features means benign, both or neither means inconclusive.",
+          "bold": true
+        },
+        {
+          "text": " About 1 mass in 4 or 5 is inconclusive; send those to an expert scanner, use the IOTA ADNEX model, or treat them as suspicious. ADNEX gives a percentage risk from the woman's age, CA-125 if available, and the scan; most centres refer at 10% or more. O-RADS is the American College of Radiology's version of the same idea. In expert hands these beat the risk of malignancy index."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-ovca-rmi",
+      "mnemonic": "RMI = U x M x CA-125",
+      "expansion": [
+        {
+          "text": "U",
+          "bold": true
+        },
+        {
+          "text": ", ultrasound: one point each for multilocular, solid areas, both sides, ascites, metastases. No points scores 0, one point scores 1, two or more scores "
+        },
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": ", menopause: before = 1, after = "
+        },
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "CA-125",
+          "bold": true
+        },
+        {
+          "text": " in IU/mL as it is. Refer at 200 or more (RCOG) or 250 or more (NICE CG122)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-manage",
+      "caption": "What to do with the mass",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Before the menopause",
+        "After the menopause"
+      ],
+      "rows": [
+        {
+          "id": "r-simple-s",
+          "cells": [
+            "Simple cyst, up to 5 cm",
+            "No follow-up",
+            "3 cm or less: no follow-up. Over 3 cm to 5 cm, CA-125 normal and no symptoms: repeat scan and CA-125 in 4 to 6 months, discharge after a year if unchanged or smaller"
+          ]
+        },
+        {
+          "id": "r-simple-m",
+          "cells": [
+            "Simple cyst, 5 to 7 cm",
+            "Yearly scan",
+            "Consider removing both tubes and ovaries"
+          ]
+        },
+        {
+          "id": "r-big",
+          "cells": [
+            "Over 7 cm, or symptoms",
+            "MRI or surgery (cystectomy where possible)",
+            "Surgery"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "Complex but low-risk",
+            "Laparoscopic removal in a bag, no spill",
+            "Laparoscopic removal of both tubes and ovaries, intact"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High risk: M features, ADNEX 10% or more, high RMI, ascites",
+            [
+              {
+                "text": "Refer to gynaecological oncology before anyone operates.",
+                "bold": true
+              },
+              {
+                "text": " CT of chest, abdomen and pelvis"
+              }
+            ],
+            "The same"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ovca-trap-needle",
+      "title": "Where people go wrong: a needle in the wrong mass",
+      "content": [
+        {
+          "text": "Do not aspirate or biopsy an ovarian mass that looks confined to the ovary. Spill turns a stage IA cancer into "
+        },
+        {
+          "text": "IC1",
+          "bold": true
+        },
+        {
+          "text": ", which can mean chemotherapy she would not have needed, and a negative cytology proves nothing. The rule reverses when disease is widespread. If she will have chemotherapy first, get tissue: an "
+        },
+        {
+          "text": "image-guided core biopsy of the omentum or peritoneum",
+          "bold": true
+        },
+        {
+          "text": ", with ascitic fluid cytology only when a core cannot be had."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-rmi",
+      "questionId": "q-ovca-rmi"
+    },
+    {
+      "type": "india",
+      "id": "b-ovca-india",
+      "content": [
+        {
+          "text": "Ascites, an omental cake, weight loss and a high CA-125 in an Indian woman is "
+        },
+        {
+          "text": "ovarian cancer or abdominal tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ", and the CA-125 cannot tell them apart; it can pass 500 IU/mL in tuberculosis. Tap the fluid. Both give a low serum-ascites albumin gradient (below 1.1 g/dL). Tuberculosis gives a lymphocytic fluid with a raised adenosine deaminase (about 39 IU/L or more) and no malignant cells. Smears and molecular tests on the fluid are often negative, so take a "
+        },
+        {
+          "text": "core or laparoscopic biopsy",
+          "bold": true
+        },
+        {
+          "text": " before chemotherapy, a laparotomy or a trial of tuberculosis drugs. The National Cancer Grid publishes treatment guidelines matched to what Indian centres can deliver."
+        }
+      ],
+      "sources": [
+        "INDEX-TB guidelines (2016)",
+        "National Cancer Grid (India) guidelines: gynaecological cancers"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ovca-stage",
+      "level": 1,
+      "text": "Staging and the first operation",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-figo",
+      "caption": "FIGO 2014: ovary, tube and peritoneum",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-ia",
+          "cells": [
+            "IA, IB",
+            "One ovary or tube (IA) or both (IB), capsule intact, washings clear"
+          ]
+        },
+        {
+          "id": "r-ic",
+          "cells": [
+            "IC",
+            [
+              {
+                "text": "IC1",
+                "bold": true
+              },
+              {
+                "text": " spill at surgery. "
+              },
+              {
+                "text": "IC2",
+                "bold": true
+              },
+              {
+                "text": " ruptured before surgery, or tumour on the surface. "
+              },
+              {
+                "text": "IC3",
+                "bold": true
+              },
+              {
+                "text": " malignant cells in ascites or washings"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ii",
+          "cells": [
+            "IIA, IIB",
+            "Uterus, tubes or ovaries (IIA); other pelvic tissue (IIB)"
+          ]
+        },
+        {
+          "id": "r-iiia",
+          "cells": [
+            "IIIA",
+            [
+              {
+                "text": "IIIA1",
+                "bold": true
+              },
+              {
+                "text": " retroperitoneal nodes only: (i) up to 10 mm, (ii) over 10 mm. "
+              },
+              {
+                "text": "IIIA2",
+                "bold": true
+              },
+              {
+                "text": " microscopic peritoneal disease above the pelvic brim"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iiib",
+          "cells": [
+            "IIIB",
+            "Peritoneal deposits above the pelvis, up to 2 cm"
+          ]
+        },
+        {
+          "id": "r-iiic",
+          "cells": [
+            "IIIC",
+            [
+              {
+                "text": "Peritoneal deposits over 2 cm, including the "
+              },
+              {
+                "text": "capsule",
+                "bold": true
+              },
+              {
+                "text": " of liver or spleen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            "IVA, IVB",
+            [
+              {
+                "text": "IVA",
+                "bold": true
+              },
+              {
+                "text": " pleural effusion with malignant cells. "
+              },
+              {
+                "text": "IVB",
+                "bold": true
+              },
+              {
+                "text": " liver or spleen "
+              },
+              {
+                "text": "parenchyma",
+                "bold": true
+              },
+              {
+                "text": ", inguinal nodes, any organ outside the abdomen, or tumour through the full bowel wall"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-early-op",
+      "content": [
+        {
+          "text": "For disease that looks confined to the pelvis, the operation is also the staging. Through a midline incision, or by laparoscopy if the mass can come out intact, send washings and inspect every surface. Then do a total hysterectomy with removal of both tubes and ovaries, an infracolic omentectomy, and biopsies of the pelvis, paracolic gutters and diaphragm. Pelvic and para-aortic nodes are sampled if the result would change treatment; they can be left in low-grade or expansile mucinous disease. Remove the appendix only if it looks abnormal. "
+        },
+        {
+          "text": "Full staging moves about 1 in 5 women with apparent early disease to a higher stage.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ovca-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e485c0ef7db3e61098c4ca250b298ea64bb58a2bf4b1889c007ad71841d7e0c2",
+        "width": 750,
+        "height": 470
+      },
+      "alt": "Six contrast CT images of the abdomen and pelvis. Grey fluid surrounds the liver and fills the flanks and pelvis (white arrows). The fat in front of the bowel is streaky and hazy instead of clean and dark (blue arrows). The front-on view shows the bowel floating in the fluid.",
+      "caption": "Advanced high-grade serous carcinoma of the peritoneum: large ascites (white arrows) and early omental caking, seen as streaky, hazy omental fat (blue arrows). There was no ovarian mass, yet it is staged and treated as ovarian cancer.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of peritoneal high-grade serous carcinoma with ascites and omental caking (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13105303/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(3):e105776, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-stage",
+      "questionId": "q-ovca-stage"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ovca-zero",
+      "content": [
+        {
+          "text": "In advanced disease one surgical result matters more than any other: "
+        },
+        {
+          "text": "no visible tumour left behind",
+          "bold": true
+        },
+        {
+          "text": ". \"Optimal\" used to mean under 1 cm of residue. It now means none."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ovca-algo",
+      "title": "Stage III or IV: surgery first or chemotherapy first?",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Is she fit for a long operation (performance status 0 to 2, albumin and nutrition fair, no recent clot)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n2"
+            },
+            {
+              "label": "No",
+              "outcome": "Core biopsy, then 3 cycles of carboplatin and paclitaxel. Reassess for interval surgery."
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Do CT and, if needed, laparoscopy suggest that all visible disease can be removed in this centre?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Primary debulking to no visible residue, then 6 cycles of chemotherapy."
+            },
+            {
+              "label": "No: root of mesentery, widespread small bowel, many liver metastases",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Core biopsy, then 3 cycles. Has she responded?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Interval debulking to no visible residue, consider HIPEC in stage III, then 3 more cycles."
+            },
+            {
+              "label": "No, or progressing",
+              "outcome": "No debulking. Change drugs, review the pathology, involve palliative care."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-trust",
+      "content": [
+        {
+          "text": "For years EORTC 55971 and CHORUS showed the two routes to be equal, but few women in them had complete surgery. "
+        },
+        {
+          "text": "TRUST",
+          "bold": true
+        },
+        {
+          "text": " tested fit women in expert centres. Median survival was 54 months with surgery first and 48 months with chemotherapy first, a difference that did not reach statistical significance; time to progression was slightly longer with surgery first. So surgery first remains the aim for a fit woman whose disease can all be removed, and interval surgery is a sound choice for the rest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-debulk",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "caption": "Debulking: what is done and what goes wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Key point",
+        "Main risk"
+      ],
+      "rows": [
+        {
+          "id": "r-pelvis",
+          "cells": [
+            "Pelvic clearance, sometimes in one block with the rectosigmoid",
+            "Start in the retroperitoneum and find the ureters first",
+            "Ureter injury; anastomotic leak"
+          ]
+        },
+        {
+          "id": "r-oment",
+          "cells": [
+            "Total omentectomy",
+            "Along the greater curve of the stomach",
+            "Splenic tear, gastric serosal injury"
+          ]
+        },
+        {
+          "id": "r-dia",
+          "cells": [
+            "Diaphragm stripping",
+            "Mobilise the liver",
+            "Pleural effusion, pneumothorax"
+          ]
+        },
+        {
+          "id": "r-nodes",
+          "cells": [
+            "Nodes",
+            [
+              {
+                "text": "Remove only bulky ones.",
+                "bold": true
+              },
+              {
+                "text": " LION: routine removal of normal-looking nodes added deaths and complications, not survival"
+              }
+            ],
+            "Lymphocyst, bleeding"
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "After surgery",
+            "Heparin for 28 days; chemotherapy within about 6 weeks",
+            "Clots; delay"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-hipec",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "HIPEC",
+          "bold": true
+        },
+        {
+          "text": " is cisplatin 100 mg/m2 at 40 °C, washed through the abdomen for 90 minutes at the end of interval surgery, with sodium thiosulphate to protect the kidneys. In OVHIPEC-1 (stage III, unsuitable for primary surgery) it lengthened survival by about a year, 45 against 33 months, and the gain held at 10 years. It suits fit women in trained centres. It has no proven place outside interval surgery in the first line, and NICE still asks for special arrangements for consent and audit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-interval",
+      "questionId": "q-ovca-interval"
+    },
+    {
+      "type": "heading",
+      "id": "h-ovca-drugs",
+      "level": 1,
+      "text": "Chemotherapy, maintenance and relapse",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-chemo",
+      "caption": "Chemotherapy after surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Stage and grade",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "IA or IB, low-grade, fully staged",
+            "None"
+          ]
+        },
+        {
+          "id": "r-early",
+          "cells": [
+            "IA to IC high-grade, IC any grade, clear cell",
+            "Carboplatin with or without paclitaxel, 3 to 6 cycles; 6 for high-grade serous. For IA to IC1 clear cell the benefit is uncertain"
+          ]
+        },
+        {
+          "id": "r-adv",
+          "cells": [
+            "II to IV",
+            [
+              {
+                "text": "Carboplatin AUC 5 to 6 with paclitaxel 175 mg/m2 over 3 hours, every 3 weeks for 6 cycles",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-frail",
+          "cells": [
+            "Frail or older",
+            "Still aim for both drugs; carboplatin alone did worse in the EWOC-1 trial"
+          ]
+        },
+        {
+          "id": "r-bev",
+          "cells": [
+            "Bevacizumab added",
+            "7.5 or 15 mg/kg every 3 weeks with chemotherapy, then alone to about 12 to 15 months. Best in stage IV or bulky residue"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ovca-tox",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-calvert",
+          "text": [
+            {
+              "text": "Carboplatin dose",
+              "bold": true
+            },
+            {
+              "text": " (Calvert): total mg = AUC x (GFR + 25). Cap the GFR at 125 mL/min. Watch platelets."
+            }
+          ]
+        },
+        {
+          "id": "i-allergy",
+          "text": [
+            {
+              "text": "Carboplatin allergy",
+              "bold": true
+            },
+            {
+              "text": " appears late, typically from the second course of treatment. Paclitaxel reactions appear in the first minutes: premedicate."
+            }
+          ]
+        },
+        {
+          "id": "i-neuro",
+          "text": [
+            {
+              "text": "Neuropathy:",
+              "bold": true
+            },
+            {
+              "text": " switch paclitaxel to docetaxel."
+            }
+          ]
+        },
+        {
+          "id": "i-bev",
+          "text": [
+            {
+              "text": "Bevacizumab:",
+              "bold": true
+            },
+            {
+              "text": " high blood pressure, protein in the urine, clots, bowel perforation. Stop it at least 4 to 6 weeks before surgery, and restart no sooner than 28 days after; avoid it with bowel obstruction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-maint",
+      "caption": "Maintenance after a response to first-line platinum",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Maintenance",
+        "Evidence and limits"
+      ],
+      "rows": [
+        {
+          "id": "r-brca",
+          "cells": [
+            "BRCA mutated (germline or tumour)",
+            [
+              {
+                "text": "Olaparib 300 mg twice a day for 2 years",
+                "bold": true
+              },
+              {
+                "text": ", or niraparib"
+              }
+            ],
+            "SOLO-1: 67% alive at 7 years against 46.5% (a descriptive result, short of the preset level of proof)"
+          ]
+        },
+        {
+          "id": "r-hrd",
+          "cells": [
+            "BRCA normal, repair-deficient (HRD positive)",
+            "Olaparib with bevacizumab, or niraparib for up to 3 years",
+            "PAOLA-1, PRIMA: longer time to progression. PRIMA showed no overall survival gain"
+          ]
+        },
+        {
+          "id": "r-hrp",
+          "cells": [
+            "HRD negative",
+            "Bevacizumab if it was started, or observation",
+            "PARP inhibitors give little here. The US label now limits first-line niraparib to HRD-positive tumours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ovca-parp",
+      "content": [
+        {
+          "text": "A PARP inhibitor blocks repair of single-strand breaks. A cell that has already lost BRCA repair cannot survive that; a normal cell can. This is "
+        },
+        {
+          "text": "synthetic lethality",
+          "bold": true
+        },
+        {
+          "text": ". Niraparib is 200 mg once a day, or 300 mg if she weighs 77 kg or more and has platelets of 150,000 or more. Check a blood count weekly in its first month and monthly with any of them. Expect anaemia, low platelets and nausea. Myelodysplasia or acute leukaemia occurs in about 1 in 100."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-parp",
+      "questionId": "q-ovca-parp"
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-relapse",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "When it comes back",
+      "rowHeaders": true,
+      "columns": [
+        "Time since last platinum",
+        "Approach"
+      ],
+      "rows": [
+        {
+          "id": "r-sens",
+          "cells": [
+            "Over 6 months (platinum-sensitive)",
+            "Consider a second debulking if complete removal is likely: DESKTOP III improved survival in women chosen by a positive AGO score. Then carboplatin with paclitaxel, liposomal doxorubicin or gemcitabine. Add bevacizumab, or a PARP inhibitor afterwards if BRCA mutated and not used before"
+          ]
+        },
+        {
+          "id": "r-res",
+          "cells": [
+            "Under 6 months (platinum-resistant)",
+            [
+              {
+                "text": "One drug at a time: weekly paclitaxel, liposomal doxorubicin or topotecan, with or without bevacizumab. "
+              },
+              {
+                "text": "Mirvetuximab",
+                "bold": true
+              },
+              {
+                "text": " if folate receptor alpha is high (MIRASOL: survival 16.5 against 12.7 months; check the eyes). Pembrolizumab with weekly paclitaxel if PD-L1 CPS is 1 or more (KEYNOTE-B96; US approval February 2026)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "CA-125 rising, no symptoms, clear scan",
+            "Do not start chemotherapy for the number alone. The MRC OV05 trial found no survival gain and an earlier loss of quality of life"
+          ]
+        },
+        {
+          "id": "r-obs",
+          "cells": [
+            "Bowel obstruction",
+            "Fluids, a nasogastric tube, octreotide, dexamethasone. Surgery only for a single site in a fit woman; early palliative care for all"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ovca-border",
+      "level": 1,
+      "text": "Borderline tumours, fertility and follow-up",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ovca-border",
+      "content": [
+        {
+          "text": "A borderline tumour has atypical, piled-up epithelium but "
+        },
+        {
+          "text": "no destructive invasion of the stroma",
+          "bold": true
+        },
+        {
+          "text": ". Women are younger, about 3 in 4 are stage I, and over 95 in 100 with stage I disease are alive at 10 years. Serous and mucinous types are the commonest. Surgery is the whole treatment: chemotherapy does not help. Peritoneal implants in serous disease are usually non-invasive. If they invade, the disease is now called low-grade serous carcinoma and treated as such."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ovca-border-op",
+      "caption": "Surgery for borderline and early disease",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Operation",
+        "Counselling"
+      ],
+      "rows": [
+        {
+          "id": "r-done",
+          "cells": [
+            "Borderline, family complete",
+            [
+              {
+                "text": "Remove both tubes and ovaries; washings, omental and peritoneal biopsies. "
+              },
+              {
+                "text": "No lymphadenectomy.",
+                "bold": true
+              },
+              {
+                "text": " Hysterectomy adds nothing in serous disease"
+              }
+            ],
+            "Excellent outlook"
+          ]
+        },
+        {
+          "id": "r-one",
+          "cells": [
+            "Borderline, one ovary, wants children",
+            "Remove that tube and ovary, or cystectomy for serous disease; keep the uterus. Mucinous: remove the whole ovary, because relapse can be invasive",
+            "After cystectomy up to 3 in 10 relapse, nearly always as borderline; survival is not reduced"
+          ]
+        },
+        {
+          "id": "r-both",
+          "cells": [
+            "Borderline, both ovaries, wants children",
+            "Cystectomy on both sides, or remove one and cystectomy on the other",
+            "Freeze eggs or embryos early; scan every 6 months"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Invasive",
+                "bold": true
+              },
+              {
+                "text": " cancer, wants children"
+              }
+            ],
+            "Remove one tube and ovary with full staging: IA, or IC1 with a low-grade type",
+            "Not for high-grade serous. Sample the endometrium in endometrioid type"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ovca-trap-frozen",
+      "title": "Where people go wrong: trusting the frozen section",
+      "content": [
+        {
+          "text": "A frozen section can call an invasive tumour borderline, most often in a large mucinous mass where only a little is sampled. In a young woman, "
+        },
+        {
+          "text": "remove one ovary, stage, stop, and wait for the final report",
+          "bold": true
+        },
+        {
+          "text": ". A second operation can be done; a uterus and ovaries cannot be put back."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ovca-follow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-visit",
+          "text": [
+            {
+              "text": "Visits:",
+              "bold": true
+            },
+            {
+              "text": " every 3 to 4 months for 2 years, every 6 months to 5 years. Ask about bloating, pain and bowel habit; examine the abdomen and pelvis."
+            }
+          ]
+        },
+        {
+          "id": "i-tests",
+          "text": [
+            {
+              "text": "CA-125",
+              "bold": true
+            },
+            {
+              "text": " if it was raised at the start, after explaining what a rise will and will not lead to. CT for symptoms or a rise, not by routine."
+            }
+          ]
+        },
+        {
+          "id": "i-hrt",
+          "text": [
+            {
+              "text": "HRT",
+              "bold": true
+            },
+            {
+              "text": " is reasonable after most epithelial cancers and borderline tumours if menopausal symptoms are bad. Avoid it in low-grade serous cancer."
+            }
+          ]
+        },
+        {
+          "id": "i-outlook",
+          "text": [
+            {
+              "text": "Outlook:",
+              "bold": true
+            },
+            {
+              "text": " over 9 in 10 are alive at 5 years with stage I, about 3 in 10 with widespread disease. About 7 to 8 in 10 advanced cancers relapse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ovca-q-border",
+      "questionId": "q-ovca-border"
+    },
+    {
+      "type": "summary",
+      "id": "b-ovca-sum",
+      "points": [
+        {
+          "id": "p-tube",
+          "text": "High-grade serous cancer starts in the tube and spreads early. There is no useful screening at average risk."
+        },
+        {
+          "id": "p-carrier",
+          "text": "Test every non-mucinous epithelial cancer for BRCA. Remove tubes and ovaries at 35 to 40 (BRCA1) or 40 to 45 (BRCA2)."
+        },
+        {
+          "id": "p-triage",
+          "text": "IOTA rules or ADNEX, or RMI = U x M x CA-125. High risk goes to gynaecological oncology before surgery."
+        },
+        {
+          "id": "p-tb",
+          "text": "Ascites and a high CA-125 may be tuberculosis. Get tissue first."
+        },
+        {
+          "id": "p-stage",
+          "text": "Spill IC1, surface or earlier rupture IC2, cells in fluid IC3. Liver capsule IIIC, liver parenchyma IVB."
+        },
+        {
+          "id": "p-op",
+          "text": "Aim for no visible residue. Surgery first if fit and removable; otherwise 3 cycles, interval surgery (with HIPEC in selected women), 3 cycles."
+        },
+        {
+          "id": "p-drug",
+          "text": "Carboplatin and paclitaxel for 6 cycles, then olaparib for 2 years if BRCA mutated."
+        },
+        {
+          "id": "p-border",
+          "text": "Borderline: surgery alone, keep fertility, no chemotherapy, no node dissection."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ovca-brca",
+      "stem": [
+        {
+          "text": "A 37-year-old with a BRCA1 pathogenic variant has two children and wants no more. She feels well and her scan is normal. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "CA-125 and scan every 6 months until 50"
+        },
+        {
+          "key": "B",
+          "text": "Hysterectomy, keeping the tubes and ovaries"
+        },
+        {
+          "key": "C",
+          "text": "Removal of both tubes and ovaries now, with HRT until about 51 if she has had no breast cancer"
+        },
+        {
+          "key": "D",
+          "text": "Removal of both tubes and ovaries at the menopause"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Surveillance feels safe, and she is young.",
+          "B": "Hysterectomy sounds like the bigger cancer operation.",
+          "D": "It avoids a surgical menopause."
+        },
+        "whyRight": [
+          {
+            "text": "BRCA1 cancers begin early, so the advised age is "
+          },
+          {
+            "text": "35 to 40 years once her family is complete",
+            "bold": true
+          },
+          {
+            "text": ". Surgery cuts tubo-ovarian cancer by about 80% or more. HRT protects bone and heart."
+          }
+        ],
+        "memoryCues": [
+          "BRCA1: 35 to 40. BRCA2: 40 to 45.",
+          "One before two."
+        ],
+        "allOptions": {
+          "A": "No survival benefit from surveillance has been shown.",
+          "B": "The tubes and ovaries are the organs at risk.",
+          "C": "Correct.",
+          "D": "Too late for BRCA1."
+        },
+        "references": [
+          {
+            "source": "NCCN: genetic/familial high-risk assessment"
+          },
+          {
+            "source": "FIGO cancer report 2025: ovary, fallopian tube and peritoneum"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "BRCA"
+      ],
+      "teaches": [
+        "b-ovca-rrso",
+        "b-ovca-screen"
+      ]
+    },
+    {
+      "id": "q-ovca-rmi",
+      "stem": [
+        {
+          "text": "A 62-year-old has a multilocular right ovarian mass with solid areas and no ascites. CA-125 is 40 IU/mL. What are the RMI and the next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "40: repeat the scan in 4 months"
+        },
+        {
+          "key": "B",
+          "text": "120: laparoscopic cystectomy"
+        },
+        {
+          "key": "C",
+          "text": "240: aspirate the cyst for cytology"
+        },
+        {
+          "key": "D",
+          "text": "360: refer to gynaecological oncology"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The CA-125 is barely raised.",
+          "B": "You remembered one factor of 3 and missed the other.",
+          "C": "You doubled for two ultrasound features."
+        },
+        "whyRight": [
+          {
+            "text": "Two ultrasound features score U = 3, and she is postmenopausal, so M = 3. "
+          },
+          {
+            "text": "3 x 3 x 40 = 360",
+            "bold": true
+          },
+          {
+            "text": ", above both the 200 and the 250 cut-offs."
+          }
+        ],
+        "memoryCues": [
+          "U is 0, 1 or 3. It is never 2.",
+          "After the menopause, two features multiply CA-125 by 9."
+        ],
+        "allOptions": {
+          "A": "Ignores U and M.",
+          "B": "Uses only one 3; cystectomy after the menopause is also wrong.",
+          "C": "U is not 2, and aspiration can spill a cancer.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "NICE CG122: ovarian cancer"
+          },
+          {
+            "source": "RCOG Green-top 34: ovarian cysts in postmenopausal women"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "RMI"
+      ],
+      "teaches": [
+        "b-ovca-rmi",
+        "b-ovca-manage"
+      ]
+    },
+    {
+      "id": "q-ovca-stage",
+      "stem": [
+        {
+          "text": "At laparotomy for ovarian cancer there are 3 cm omental deposits and a plaque on the liver capsule. CT shows a small left pleural effusion; its cytology is negative. Which stage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "IIIC"
+        },
+        {
+          "key": "B",
+          "text": "IIIB"
+        },
+        {
+          "key": "C",
+          "text": "IVA"
+        },
+        {
+          "key": "D",
+          "text": "IVB"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The deposits are not large.",
+          "C": "There is a pleural effusion.",
+          "D": "The liver is involved."
+        },
+        "whyRight": [
+          {
+            "text": "Deposits over 2 cm above the pelvis are IIIC. "
+          },
+          {
+            "text": "Liver capsule is still IIIC",
+            "bold": true
+          },
+          {
+            "text": ", and an effusion counts as IVA only if the cytology is positive."
+          }
+        ],
+        "memoryCues": [
+          "Capsule C, parenchyma four.",
+          "No cells, no IVA."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Up to 2 cm.",
+          "C": "Needs malignant cells in the effusion.",
+          "D": "Needs parenchymal or extra-abdominal spread."
+        },
+        "references": [
+          {
+            "source": "FIGO staging of cancer of the ovary, fallopian tube and peritoneum (2014)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Epithelial Ovarian Cancer (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "FIGO 2014"
+      ],
+      "teaches": [
+        "b-ovca-figo"
+      ]
+    },
+    {
+      "id": "q-ovca-interval",
+      "stem": [
+        {
+          "text": "A fit 55-year-old with stage IIIC high-grade serous cancer had disease at the mesenteric root. After 3 cycles of carboplatin and paclitaxel, CT shows a good response with all remaining disease removable. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Three more cycles, then surgery only if CA-125 rises"
+        },
+        {
+          "key": "B",
+          "text": "Interval debulking to no visible residue, consider HIPEC, then 3 more cycles"
+        },
+        {
+          "key": "C",
+          "text": "Interval debulking with full pelvic and para-aortic lymphadenectomy"
+        },
+        {
+          "key": "D",
+          "text": "Switch to olaparib"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The drugs are working, so carrying on seems logical.",
+          "C": "Thorough surgery suggests taking all the nodes.",
+          "D": "PARP inhibitors follow a response to platinum."
+        },
+        "whyRight": [
+          {
+            "text": "After 3 cycles with a response, "
+          },
+          {
+            "text": "surgery to no visible residue",
+            "bold": true
+          },
+          {
+            "text": " comes next, then 3 more cycles. HIPEC at interval surgery lengthened survival in OVHIPEC-1."
+          }
+        ],
+        "memoryCues": [
+          "3, surgery, 3.",
+          "LION: leave normal nodes alone."
+        ],
+        "allOptions": {
+          "A": "Delays the most useful step.",
+          "B": "Correct.",
+          "C": "LION showed harm without benefit from removing normal nodes.",
+          "D": "Maintenance comes after surgery and all chemotherapy."
+        },
+        "references": [
+          {
+            "source": "OVHIPEC-1 trial"
+          },
+          {
+            "source": "LION trial"
+          },
+          {
+            "source": "TRUST trial"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Interval debulking"
+      ],
+      "teaches": [
+        "b-ovca-algo"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two routes",
+          "body": "Surgery then 6 cycles; or 3 cycles, surgery, 3 cycles. The goal of surgery is the same: nothing visible left."
+        },
+        {
+          "kind": "concept",
+          "title": "Who takes which?",
+          "body": "Fit and all removable: surgery first. Not fit, or not removable: chemotherapy first."
+        },
+        {
+          "kind": "compare",
+          "title": "The trials",
+          "body": "Older trials called the routes equal. TRUST, with better surgery, gave 54 against 48 months, not statistically significant."
+        },
+        {
+          "kind": "pearl",
+          "title": "What not to add",
+          "body": "No removal of normal-looking nodes. No HIPEC outside selected interval surgery."
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": "Response after 3 cycles means operate now, not after 6."
+        }
+      ]
+    },
+    {
+      "id": "q-ovca-parp",
+      "stem": [
+        {
+          "text": "A 49-year-old with stage IIIC high-grade serous cancer has no visible residue after surgery and a complete response to 6 cycles. She carries a germline BRCA2 variant. Best maintenance?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "None; observe with CA-125"
+        },
+        {
+          "key": "B",
+          "text": "Tamoxifen for 5 years"
+        },
+        {
+          "key": "C",
+          "text": "Weekly paclitaxel for a year"
+        },
+        {
+          "key": "D",
+          "text": "Olaparib 300 mg twice a day for 2 years"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is in complete remission.",
+          "B": "BRCA brings breast cancer drugs to mind.",
+          "C": "More of what worked seems sensible."
+        },
+        "whyRight": [
+          {
+            "text": "In SOLO-1, 2 years of olaparib left "
+          },
+          {
+            "text": "67% alive at 7 years against 46.5%",
+            "bold": true
+          },
+          {
+            "text": " with placebo in women with BRCA-mutated disease."
+          }
+        ],
+        "memoryCues": [
+          "BRCA and a response to platinum: PARP.",
+          "300 mg, twice a day, two years."
+        ],
+        "allOptions": {
+          "A": "Most relapse without maintenance.",
+          "B": "No role after high-grade serous cancer.",
+          "C": "Toxic, with no proven survival gain.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "SOLO-1 trial"
+          },
+          {
+            "source": "NCCN: ovarian cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PARP inhibitor"
+      ],
+      "teaches": [
+        "b-ovca-maint"
+      ]
+    },
+    {
+      "id": "q-ovca-border",
+      "stem": [
+        {
+          "text": "A 28-year-old has a 9 cm ovarian cyst with papillary projections removed by cystectomy at another hospital. Histology: serous borderline tumour. Staging biopsies and the other ovary are normal. She wants children. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Six cycles of carboplatin and paclitaxel"
+        },
+        {
+          "key": "B",
+          "text": "Hysterectomy with both tubes and ovaries removed"
+        },
+        {
+          "key": "C",
+          "text": "Follow-up with regular scans; relapse is possible but survival is not reduced"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic and para-aortic lymphadenectomy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tumour on a histology report sounds like it needs chemotherapy.",
+          "B": "It would lower the chance of relapse the most.",
+          "D": "Staging of ovarian cancer includes nodes."
+        },
+        "whyRight": [
+          {
+            "text": "Surgery alone treats a borderline tumour. After cystectomy "
+          },
+          {
+            "text": "up to 3 in 10 relapse",
+            "bold": true
+          },
+          {
+            "text": ", nearly always as another borderline tumour that can be removed. She should try to conceive without long delay."
+          }
+        ],
+        "memoryCues": [
+          "Borderline: no invasion, no chemotherapy, no nodes."
+        ],
+        "allOptions": {
+          "A": "No benefit in borderline disease.",
+          "B": "Not needed for survival; reasonable once her family is complete.",
+          "C": "Correct.",
+          "D": "Finds little and does not improve outcome."
+        },
+        "references": [
+          {
+            "source": "ESGO/ESHRE/ESGE: fertility-sparing treatment of ovarian tumours (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Borderline tumour"
+      ],
+      "teaches": [
+        "b-ovca-border",
+        "b-ovca-border-op"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ovca-origin",
+      "front": "Where does most high-grade serous \"ovarian\" cancer start?",
+      "back": "In the fimbrial end of the fallopian tube, as STIC.",
+      "sourceBlockId": "b-ovca-origin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-krk",
+      "front": "Bilateral or small mucinous ovarian tumour: think of what?",
+      "back": "Metastasis from bowel, appendix, stomach or pancreas.",
+      "sourceBlockId": "b-ovca-types",
+      "kind": "manual",
+      "sourcePart": "r-muc"
+    },
+    {
+      "id": "c-ovca-screen",
+      "front": "CA-125 screening at average risk: does it save lives?",
+      "back": "No (UKCTOCS).",
+      "sourceBlockId": "b-ovca-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-b2",
+      "front": "BRCA2: when to remove tubes and ovaries?",
+      "back": "40 to 45 years.",
+      "sourceBlockId": "b-ovca-rrso",
+      "kind": "manual",
+      "sourcePart": "r-b2"
+    },
+    {
+      "id": "c-ovca-iota",
+      "front": "IOTA simple rules: how do you read them?",
+      "back": "Only M: malignant. Only B: benign. Both or none: inconclusive.",
+      "sourceBlockId": "b-ovca-iota-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-m3",
+      "front": "IOTA: how many papillary projections make an M feature?",
+      "back": "At least 4.",
+      "sourceBlockId": "b-ovca-iota",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-rmi",
+      "front": "RMI formula?",
+      "back": "U (0, 1 or 3) x M (1 or 3) x CA-125.",
+      "sourceBlockId": "b-ovca-rmi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-simple",
+      "front": "Simple 4 cm cyst before the menopause?",
+      "back": "No follow-up.",
+      "sourceBlockId": "b-ovca-manage",
+      "kind": "manual",
+      "sourcePart": "r-simple-s"
+    },
+    {
+      "id": "c-ovca-tb",
+      "front": "Ascites with a high CA-125: which benign disease copies ovarian cancer in India?",
+      "back": "Abdominal tuberculosis. Biopsy first.",
+      "sourceBlockId": "b-ovca-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-ic1",
+      "front": "Cyst ruptured by the surgeon: which stage?",
+      "back": "IC1.",
+      "sourceBlockId": "b-ovca-figo",
+      "kind": "manual",
+      "sourcePart": "r-ic"
+    },
+    {
+      "id": "c-ovca-iiia1",
+      "front": "Nodes only, no peritoneal disease: which stage?",
+      "back": "IIIA1.",
+      "sourceBlockId": "b-ovca-figo",
+      "kind": "manual",
+      "sourcePart": "r-iiia"
+    },
+    {
+      "id": "c-ovca-resid",
+      "front": "Goal of debulking?",
+      "back": "No visible residual disease.",
+      "sourceBlockId": "b-ovca-zero",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-hipec",
+      "front": "HIPEC in OVHIPEC-1: drug and setting?",
+      "back": "Cisplatin 100 mg/m2 for 90 minutes at interval debulking, stage III.",
+      "sourceBlockId": "b-ovca-hipec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-chemo",
+      "front": "First-line chemotherapy for advanced disease?",
+      "back": "Carboplatin AUC 5 to 6 with paclitaxel 175 mg/m2 every 3 weeks, 6 cycles.",
+      "sourceBlockId": "b-ovca-chemo",
+      "kind": "manual",
+      "sourcePart": "r-adv"
+    },
+    {
+      "id": "c-ovca-parp",
+      "front": "Why do PARP inhibitors kill BRCA-deficient cells?",
+      "back": "Synthetic lethality: both DNA repair routes are lost.",
+      "sourceBlockId": "b-ovca-parp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ovca-six",
+      "front": "Relapse 4 months after the last platinum: what is it called?",
+      "back": "Platinum-resistant (under 6 months).",
+      "sourceBlockId": "b-ovca-relapse",
+      "kind": "manual",
+      "sourcePart": "r-res"
+    },
+    {
+      "id": "c-ovca-ca",
+      "front": "CA-125 doubles, she is well, CT is clear?",
+      "back": "Do not treat the number alone (MRC OV05).",
+      "sourceBlockId": "b-ovca-relapse",
+      "kind": "manual",
+      "sourcePart": "r-ca"
+    },
+    {
+      "id": "c-ovca-bot",
+      "front": "Borderline tumour: chemotherapy or node dissection?",
+      "back": "Neither.",
+      "sourceBlockId": "b-ovca-border-op",
+      "kind": "manual",
+      "sourcePart": "r-done"
+    },
+    {
+      "id": "c-ovca-frozen",
+      "front": "Frozen section \"borderline\" in a young woman?",
+      "back": "Remove one ovary, stage, stop, and wait for the final report.",
+      "sourceBlockId": "b-ovca-trap-frozen",
+      "kind": "manual"
+    }
+  ]
+}
