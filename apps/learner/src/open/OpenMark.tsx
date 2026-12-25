@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 export const OPEN_MARK = 40;
 
-/** The Rx mark over the moving notes: ringed in white so it holds on any of the sky's colours. Decorative. */
+/** The Rx mark over the moving notes: ringed in white, on the paper the notes lie on. Decorative. */
 export function OpenMark({ size = OPEN_MARK }: { size?: number }) {
   return (
     <View accessible={false} importantForAccessibility="no-hide-descendants" aria-hidden style={[styles.mark, { width: size, height: size, borderRadius: size / 2, borderWidth: size / 20 }]}>

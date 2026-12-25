@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   ring: { padding: 2, borderRadius: radius.md + 1, borderWidth: 2, borderColor: 'transparent' },
   now: { borderColor: openNotes.badge },
   page: { height: 52, borderRadius: radius.sm, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.frame, alignItems: 'center', justifyContent: 'center' },
-  done: { backgroundColor: color.teal, borderColor: color.teal },
+  done: { backgroundColor: color.ink, borderColor: color.ink },
   off: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   badge: { position: 'absolute', top: -6, right: -4, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: openNotes.badge },
   count: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: 20, color: color.ink, ...numerals },

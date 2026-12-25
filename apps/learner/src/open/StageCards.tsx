@@ -1,5 +1,5 @@
 import type { SegmentId } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, openNotes, radius, space, type } from '@skillrx/tokens';
 import { radioKeys } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { StageIcon } from './StageIcon';
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   tile: { flex: 1, flexDirection: 'column', gap: 6, paddingVertical: space.sm, paddingHorizontal: 2 },
   on: { borderColor: color.teal, backgroundColor: color.tealTint, boxShadow: `inset 0px 0px 0px 1px ${color.teal}` },
   pressed: { transform: [{ scale: 0.98 }] },
-  icon: { width: 56, height: 56, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: color.tealTint },
+  icon: { width: 56, height: 56, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: openNotes.tileDeep },
   text: { flex: 1, gap: 1 },
   title: { fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },

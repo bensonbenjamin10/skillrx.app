@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   cardSkip: { paddingBottom: space.sm },
   skipRoom: { height: touchTarget },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
+  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.sessionMark },
   kickerLarge: { fontSize: type.label.size },
   minutes: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
   minutesLarge: { fontSize: type.label.size },

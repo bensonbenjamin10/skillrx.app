@@ -4,12 +4,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Emphasised } from '../../start/Emphasised';
 import type { Track } from './model';
 
-const ON_TEAL = { accent: color.surface, surface: color.surface, outline: color.surface, text: color.tealText } as const;
+const ON_INK = { accent: color.surface, surface: color.surface, outline: color.surface, text: color.ink } as const;
 const ON_LATE = { accent: openNotes.late, surface: 'transparent', outline: openNotes.late, text: openNotes.late } as const;
 
 /**
  * Where the plan stands: the title, the server's sentence on the finish, and the road from today to the exam with the
- * finish on it. Teal while she finishes in time, amber when she would not.
+ * finish on it. Ink while she finishes in time, amber when she would not.
  */
 export function TrackCard({ track, onGoal }: { track: Track; onGoal: () => void }) {
   const { late, at } = track;
@@ -18,7 +18,7 @@ export function TrackCard({ track, onGoal }: { track: Track; onGoal: () => void 
     <View style={[styles.card, late && styles.late]}>
       <View style={styles.head}>
         <Text accessibilityRole="header" aria-level={2} style={[styles.title, ink]}>{track.title}</Text>
-        <Button size="md" variant="secondary" compact colors={late ? ON_LATE : ON_TEAL} label="Change goal" onPress={onGoal} />
+        <Button size="md" variant="secondary" compact colors={late ? ON_LATE : ON_INK} label="Change goal" onPress={onGoal} />
       </View>
       {track.line ? <Emphasised line={track.line} style={[styles.line, ink]} /> : null}
       <View style={[styles.road, late && styles.roadLate]} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -39,7 +39,7 @@ export function TrackCard({ track, onGoal }: { track: Track; onGoal: () => void 
 
 const FINISH = 22;
 const styles = StyleSheet.create({
-  card: { backgroundColor: color.teal, borderRadius: radius.xxl, paddingVertical: space.lg, paddingHorizontal: 18 },
+  card: { backgroundColor: color.ink, borderRadius: radius.xxl, paddingVertical: space.lg, paddingHorizontal: 18 },
   late: { backgroundColor: openNotes.lateTint },
   // With large text the button drops under the title, and the three facts take a line each.
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space.md, rowGap: space.sm },
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   roadLate: { backgroundColor: openNotes.roadLate },
   fill: { height: 10, borderRadius: 5, backgroundColor: openNotes.sun },
   fillLate: { backgroundColor: openNotes.lateFill },
-  finish: { position: 'absolute', top: (10 - FINISH) / 2, width: FINISH, height: FINISH, marginLeft: -FINISH / 2, borderRadius: FINISH / 2, borderWidth: 4, borderColor: color.teal, backgroundColor: openNotes.sun },
+  finish: { position: 'absolute', top: (10 - FINISH) / 2, width: FINISH, height: FINISH, marginLeft: -FINISH / 2, borderRadius: FINISH / 2, borderWidth: 4, borderColor: color.ink, backgroundColor: openNotes.sun },
   ends: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: space.md, rowGap: space.xs },
   end: { maxWidth: '100%' },
   label: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },

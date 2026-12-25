@@ -15,7 +15,7 @@ export function WeekDots({ today, layoutClass }: { today: Today; layoutClass: La
     <View style={styles.days}>
       {today.week.days.map((d) => {
         const isToday = d.date === today.date;
-        // A day set off and not read on: a rest mark, a dash in the dot (teal in today's ring), and the streak goes
+        // A day set off and not read on: a rest mark, a dash in the dot (ink in today's ring), and the streak goes
         // on over it (D-53). Read on, it is an ordinary day with its tick.
         const rest = !!d.off && !d.active;
         // A day before the path began is no missed day: no ring, a short dash (premium pass SH4-SH6).
@@ -44,13 +44,13 @@ const styles = StyleSheet.create({
   letter: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
   letterToday: { fontFamily: font.uiSemibold, color: color.ink },
   dot: { alignItems: 'center', justifyContent: 'center' },
-  on: { backgroundColor: color.teal },
-  now: { borderWidth: 2, borderColor: color.teal },
+  on: { backgroundColor: color.ink },
+  now: { borderWidth: 2, borderColor: color.ink },
   off: { backgroundColor: color.skeleton },
   // A day still to come or gone by unread: an open ring, dark enough to read as a control (3:1, SH4).
   open: { borderWidth: 1.5, borderColor: color.muted },
   beforeDash: { width: 12, height: 2, borderRadius: 1, backgroundColor: color.muted, opacity: 0.4 },
   dash: { width: 8, height: 2, borderRadius: 1, backgroundColor: color.muted },
-  dashToday: { backgroundColor: color.teal },
+  dashToday: { backgroundColor: color.ink },
   tick: { fontFamily: font.ui, fontSize: type.small.size, color: color.onAccent },
 });

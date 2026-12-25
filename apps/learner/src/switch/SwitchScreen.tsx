@@ -1,6 +1,5 @@
 import type { SwitchBody } from '@skillrx/contracts';
 import { openNotes } from '@skillrx/tokens';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import { useHistoryCloses } from '../nav/useHistoryCloses';
@@ -52,7 +51,6 @@ export function SwitchScreen({ open, onClose, onSwitched, initial }: Props) {
   return (
     <Modal visible={open} animationType="fade" onRequestClose={leave} statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'landscape']} {...({ 'aria-label': NAME } as object)}>
       <View style={styles.fill} accessibilityViewIsModal accessibilityLabel={NAME}>
-        {open ? <StatusBar style="light" /> : null}
         <NotesScene />
         <ChangeGoal key={visit} initial={initial} list={list} onList={setList} onSaving={(on) => (saving.current = on)} onClose={onClose} onSwitched={() => onceClosed(onSwitched)} />
       </View>

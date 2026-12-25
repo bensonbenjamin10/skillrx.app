@@ -87,7 +87,7 @@ export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefr
 // SessionCard's frame (padding 20, radius 20, its kicker sizes), so every card's words start on the same line (D-53).
 const styles = StyleSheet.create({
   card: { borderRadius: 20, backgroundColor: color.ink, padding: space.xl, gap: space.md },
-  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideActive },
+  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.sessionMark },
   kickerLarge: { fontSize: type.label.size, lineHeight: 18 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.onAccent },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.asideText },

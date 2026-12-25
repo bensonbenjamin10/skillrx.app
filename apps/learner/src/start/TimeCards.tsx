@@ -1,5 +1,5 @@
 import { formatMonthYear, type DailyMinutes, type PublicFinishAt } from '@skillrx/contracts';
-import { color, font, numerals, radius, space, type } from '@skillrx/tokens';
+import { color, font, numerals, openNotes, radius, space, type } from '@skillrx/tokens';
 import { radioKeys, useOpenLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -42,8 +42,8 @@ export function TimeCards({ options, value, finishes, stale, onChange }: Props) 
             style={({ pressed }) => [styles.card, on && styles.on, pressed && styles.pressed]}
           >
             <Svg width={face} height={face} viewBox="0 0 32 32" aria-hidden>
-              <Circle cx={16} cy={16} r={14} fill={m === 60 ? (on ? color.teal : color.tealLine) : color.surface} />
-              {m < 60 ? <Path d={slice(m)} fill={on ? color.teal : color.tealLine} /> : null}
+              <Circle cx={16} cy={16} r={14} fill={m === 60 ? (on ? color.ink : openNotes.sand) : color.surface} />
+              {m < 60 ? <Path d={slice(m)} fill={on ? color.ink : openNotes.sand} /> : null}
               <Circle cx={16} cy={16} r={14.4} fill="none" stroke={color.ink} strokeWidth={1.1} />
             </Svg>
             <Text style={styles.minutes}>{m} min</Text>

@@ -1,6 +1,5 @@
 import { openNotes } from '@skillrx/tokens';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { OpenSplash } from '../../src/open/OpenSplash';
@@ -28,7 +27,6 @@ export default function OpenLayout() {
   }, []);
   return (
     <View style={[styles.fill, CLIP]}>
-      <StatusBar style="light" />
       <NotesScene running={front} />
       <ThemeProvider value={SEE_THROUGH}>
         <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: styles.clear }} />

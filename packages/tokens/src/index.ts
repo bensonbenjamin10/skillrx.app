@@ -42,6 +42,7 @@ export const color = {
   sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line
   sessionChip: '#1C2A3F', // "In today's note" section chips
   sessionReason: '#D0D5DD', // Rx's reason
+  sessionMark: '#FFE08A', // the card's name and the step she is on
   // A tab's keys tip on the web's island (board WebIslandKeys): an ink pill with these on it.
   tipEdge: '#475467', // its hairline, so it shows over an ink card and where the system forces its colours
   tipQuiet: '#C9CED6', // "then", between the two keys
@@ -228,11 +229,11 @@ export const level = {
  * (`dawn`), top to bottom; the pages and what is drawn on them; and the panel's own few colours.
  */
 export const openNotes = {
-  night: ['#064A43', '#0A6A5E', '#0B7A6B'],
-  dawn: ['#0A6D60', '#17988A', '#7FD4B4'],
+  night: ['#EDE4D3', '#F2EADC', '#F7F1E6'],
+  dawn: ['#F6E3B4', '#FAEDCB', '#FCF5E4'],
   glow: '#FFF6DA',
-  shade: 'rgba(6,60,54,0.34)', // over a page that is not in front
-  shadow: 'rgba(0,30,30,0.35)',
+  shade: 'rgba(120,96,60,0.12)', // over a page that is not in front
+  shadow: 'rgba(80,60,30,0.22)',
   mark: '#FFF1A8', // the highlighter over a key line
   fever: '#C8372D',
   feverTint: '#FFF5F2',
@@ -244,13 +245,16 @@ export const openNotes = {
   chartMid: '#3FA595',
   bone: '#DFE5EA', // the lines of a page not spelled out
   boneQuiet: '#C3CCD6',
-  outline: 'rgba(255,255,255,0.55)', // "I have an account" over the sky
-  outlineFill: 'rgba(6,40,36,0.45)',
+  outline: 'rgba(15,27,45,0.5)', // "I have an account" over the sky
+  outlineFill: 'rgba(255,255,255,0.6)',
   examMonth: '#A1291F', // the month on the exam's flag
   late: '#7A3606', // Rx's words when the finish falls after the exam: 8:1 on lateTint
   lateTint: '#FFF3D6',
   sun: '#FFE08A', // the finish on the plan's track
-  road: 'rgba(255,255,255,0.28)', // the road to the exam on Me's teal card
+  road: '#2C3B52', // the road to the exam on Me's ink card
+  tile: '#FBF6EC', // what she kept, on paper
+  tileDeep: '#F7F1E6', // a choice's drawing (where she stands, a degree)
+  sand: '#DCCFB6', // a drawing's quiet part, a line between choices
   roadLate: '#E9CF9A',
   lateFill: '#B45309',
   badge: '#FFC94D', // today's ring and a day's count on Me

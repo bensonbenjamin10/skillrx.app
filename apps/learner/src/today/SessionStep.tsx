@@ -13,7 +13,7 @@ export function SessionStep({ n, title, line, now, done = false, last, large }: 
       {/* A lone step has no number, so no marker either: an empty teal circle meant nothing (A3-14). */}
       {n === null && !done ? null : (
         <View style={[styles.dot, large && styles.dotLarge, done ? styles.dotDone : now ? styles.dotNow : styles.dotNext]}>
-          <Text style={[styles.n, !now && !done && styles.nNext, done && styles.nDone]}>{done ? '✓' : n}</Text>
+          <Text style={[styles.n, now ? styles.nNow : !done && styles.nNext, done && styles.nDone]}>{done ? '✓' : n}</Text>
         </View>
       )}
       <View style={styles.text}>
@@ -31,12 +31,13 @@ const styles = StyleSheet.create({
   railLarge: { left: 15, top: 38, bottom: -8 },
   dot: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   dotLarge: { width: 32, height: 32, borderRadius: 16 },
-  dotNow: { backgroundColor: color.teal },
+  dotNow: { backgroundColor: color.sessionMark },
   dotNext: { borderWidth: 1.5, borderColor: color.asideLine },
-  dotDone: { backgroundColor: color.sessionChip, borderWidth: 1.5, borderColor: color.asideActive },
+  dotDone: { backgroundColor: color.sessionChip, borderWidth: 1.5, borderColor: color.asideText },
   n: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.onAccent },
   nNext: { color: color.asideText },
-  nDone: { color: color.asideActive },
+  nNow: { color: color.ink },
+  nDone: { color: color.asideText },
   text: { flex: 1, gap: 1, paddingTop: 3 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
   titleLarge: { fontSize: type.lead.size },

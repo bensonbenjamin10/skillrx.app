@@ -36,7 +36,7 @@ export function WelcomeBack({ draft, onUseNew }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { ...level.card, padding: space.lg, gap: space.xs, borderRadius: radius.card, borderWidth: 1.5, borderColor: color.teal, backgroundColor: color.surface },
+  card: { ...level.card, padding: space.lg, gap: space.xs, borderRadius: radius.card, borderWidth: 1.5, borderColor: color.ink, backgroundColor: color.surface },
   title: { fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line, color: color.ink },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   actions: { marginTop: space.md, gap: space.sm },
