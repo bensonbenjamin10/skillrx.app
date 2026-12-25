@@ -27,7 +27,8 @@ words could not be read by the checker, by a screen reader, or corrected.
 6. **The engine writes all of it.** One call writes the words, one call a scene draws it, and what cannot be drawn falls
    back to a plain, neutral scene of ours with its words whole. If only the film's words are refused, the update goes without a film. No clinical photograph is ever made by a model.
 7. **A file that ships with the build may replace its own earlier version** while that still waits exactly as it came.
-   One a doctor edited, sent back, discarded, published or withdrew is never replaced.
+   One signed off just as it came gets the newer version as a draft correction: the live one stands until a doctor signs the new one off.
+   One a doctor edited, sent back, discarded or withdrew is left alone.
 
 ## Consequences
 

@@ -30,11 +30,13 @@ export interface Articles {
   list(max: number): Promise<StoredUpdate[]>;
   /**
    * New by slug, or in place of the draft that waits (sent back or not). With `over`, only when the row is still as the
-   * writer left it: `null`, no update by this name yet; else this draft, sent back for this (or not at all). Null: it is not, and nothing changed.
+   * writer left it: `null`, no update by this name yet; else this draft (`hash` null: a row with none waiting), sent back for this (or not at all). Null: it is not, and nothing changed.
    */
-  saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string | null } | null): Promise<StoredUpdate | null>;
+  saveDraft(d: NewDraft, now: Date, over?: { hash: string | null; sentBackFor: string | null } | null): Promise<StoredUpdate | null>;
   /** Who kept this draft: an admin; null, the server itself. */
   keptBy(id: string, hash: string): Promise<string | null>;
+  /** Whether this very version was ever a draft here. */
+  wasDraft(id: string, hash: string): Promise<boolean>;
   /** How the second reading ended, and the checks after it, only while the same draft waits. */
   recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean>;
   /** Each decides on the row as it stands, under its lock. */

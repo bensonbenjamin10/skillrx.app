@@ -20,8 +20,8 @@ https://claude.ai/artifact/ErowUkdWWZM4g5Xx5ZTZU3, approved the same day (privat
 
 The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
 (drawings and steps), `update-film.ts` (the film) and `update-extras.ts` (number, chart, check). Reviewed drafts from people are kept in `content/updates/<slug>.json`. A minute after a
-deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded, sent back, edited or published is left alone, and one still waiting as an earlier build brought it
-gives way to this build's version. Off with
+deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded, sent back, edited or withdrawn is left alone, with two exceptions. One still waiting as an earlier build brought it
+gives way to this build's version, and one signed off just as a build brought it gets this build's version as a correction, which waits for its own sign-off. Off with
 `UPDATES_LOAD_SHIPPED=false`. A merge that touches only `content/` does not redeploy the server (ADR-0037), so its files come with the next deploy.
 
 ## Routes

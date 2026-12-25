@@ -66,7 +66,7 @@ export class DrizzleArticles implements Articles {
     return rows.map(toUpdate);
   }
 
-  saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string | null } | null): Promise<StoredUpdate | null> {
+  saveDraft(d: NewDraft, now: Date, over?: { hash: string | null; sentBackFor: string | null } | null): Promise<StoredUpdate | null> {
     return this.handle.db.transaction(async (tx) => {
       const [was] = await tx.select({ hash: articles.draftHash, sentBackFor: articles.sentBackFor }).from(articles).where(eq(articles.slug, d.document.slug)).limit(1).for('update');
       if (over !== undefined && (over ? was?.hash !== over.hash || was.sentBackFor !== over.sentBackFor : !!was)) return null;
@@ -84,13 +84,22 @@ export class DrizzleArticles implements Articles {
   }
 
   async keptBy(id: string, hash: string): Promise<string | null> {
+    return (await this.drafted(id, hash))?.actorId ?? null;
+  }
+
+  async wasDraft(id: string, hash: string): Promise<boolean> {
+    return !!(await this.drafted(id, hash));
+  }
+
+  /** The last time this version was kept as a draft. */
+  private async drafted(id: string, hash: string): Promise<{ actorId: string | null } | undefined> {
     const [r] = await this.handle.db
       .select({ actorId: events.actorId })
       .from(events)
       .where(and(eq(events.articleId, id), eq(events.what, 'drafted'), sql`${events.detail}->>'hash' = ${hash}`))
       .orderBy(desc(events.at))
       .limit(1);
-    return r?.actorId ?? null;
+    return r;
   }
 
   async recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean> {

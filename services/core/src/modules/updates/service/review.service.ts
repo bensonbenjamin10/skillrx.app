@@ -63,15 +63,16 @@ export class UpdatesReviewService implements OnApplicationShutdown {
 
   /**
    * The updates that came with this build and were never here before wait as drafts for a doctor. One that was here,
-   * whatever became of it (discarded, sent back, live, withdrawn), is left alone; only one that still waits as an earlier
-   * build brought it, which no doctor has touched, gives way to this build's. Returns how many came.
+   * whatever became of it (discarded, sent back, edited, withdrawn), is left alone, but for two: one that still waits as an
+   * earlier build brought it, untouched, gives way to this build's; and one signed off just as a build brought it gets
+   * this build's as a correction that waits for its own sign-off, the live one standing meanwhile. Returns how many came.
    */
   async loadShipped(now = new Date()): Promise<number> {
     let came = 0;
     for (const document of await this.shipped.all()) {
       const hash = hashUpdate(document);
       const was = await this.articles.bySlug(document.slug);
-      if (was && !(await this.waitsAsShipped(was, hash))) continue;
+      if (was && !(await this.standsAsShipped(was, hash))) continue;
       try {
         await this.refuse(document);
       } catch (e) {
@@ -82,7 +83,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
       }
       const originals = await this.checking.open(document);
       const draft = { document, hash, claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
-      const u = await this.articles.saveDraft(draft, now, was?.draft ? { hash: was.draft.hash, sentBackFor: null } : null);
+      const u = await this.articles.saveDraft(draft, now, was ? { hash: was.draft?.hash ?? null, sentBackFor: null } : null);
       if (!u) continue; // another server was first, or a doctor acted meanwhile
       came++;
       log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
@@ -91,10 +92,11 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     return came;
   }
 
-  /** Never signed off, sent back or edited, and not this very file. */
-  private async waitsAsShipped(u: StoredUpdate, hash: string): Promise<boolean> {
-    if (!u.draft || u.draft.hash === hash || u.draft.sentBackFor || u.live || u.withdrawn || u.origin !== 'hand') return false;
-    return (await this.articles.keptBy(u.id, u.draft.hash)) === null;
+  /** Its newest version, waiting or live, is one a build brought and no doctor changed, and this one was never here (not even to be discarded). */
+  private async standsAsShipped(u: StoredUpdate, hash: string): Promise<boolean> {
+    const newest = u.draft ?? u.live;
+    if (!newest || u.draft?.sentBackFor || u.withdrawn || u.origin !== 'hand') return false;
+    return (await this.articles.keptBy(u.id, newest.hash)) === null && !(await this.articles.wasDraft(u.id, hash));
   }
 
   async discard(id: string, hash: string, actorId: string, now = new Date()): Promise<{ id: string }> {
