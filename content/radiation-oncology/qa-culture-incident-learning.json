@@ -1,0 +1,1865 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "qa-culture-incident-learning",
+    "title": "Safety culture, incident learning and root cause analysis in radiotherapy",
+    "book": "perez-brady-8e",
+    "chapter": 13,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Just culture",
+      "RO-ILS",
+      "Incident learning system",
+      "Root cause analysis radiotherapy",
+      "Second victim",
+      "Error disclosure",
+      "Hierarchy of interventions",
+      "ASTRO APEx"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1148,
+      "to": 1199
+    },
+    "guidelines": [
+      "ASTRO Safety is No Accident (2019)",
+      "ASTRO APEx Program Standards (current)",
+      "AAPM consensus recommendations for incident learning databases (Ford, Med Phys 2012)",
+      "WHO Patient safety incident reporting and learning systems: technical report and guidance (2020)",
+      "London Protocol: systems analysis of clinical incidents (Taylor-Adams and Vincent 2004)",
+      "ISMP hierarchy of effectiveness of risk-reduction strategies",
+      "IAEA SAFRON (Safety in Radiation Oncology)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-qc-hier",
+    "q-qc-just"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-safety-culture",
+      "name": "Safety culture",
+      "definition": [
+        {
+          "text": "A culture in which bad news travels up quickly: anyone can raise a concern, stop a treatment that looks wrong and report an error without fear, and leaders act on it."
+        }
+      ],
+      "block": "b-qc-culture"
+    },
+    {
+      "slug": "ro-incident-learning-system",
+      "name": "Incident learning system",
+      "definition": [
+        {
+          "text": "Collects incidents, near misses and unsafe conditions from any staff member so a team can change the process. Feedback is the strongest predictor of whether staff keep reporting."
+        }
+      ],
+      "block": "b-qc-ils"
+    },
+    {
+      "slug": "ro-root-cause-analysis",
+      "name": "Root cause analysis",
+      "definition": [
+        {
+          "text": "Works out why an event happened so the fix stops it recurring: a multidisciplinary team, a timeline first, then repeated \"why?\" until the process is reached, with owned and measured actions."
+        }
+      ],
+      "block": "b-qc-rca"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-qc-culture",
+      "level": 1,
+      "text": "Safety culture and just culture",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-qc-culture",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "safety culture",
+          "bold": true
+        },
+        {
+          "text": " is one in which bad news travels upward quickly: anyone can raise a concern, stop a treatment that looks wrong, and report an error without fear, and leaders act on what they hear. ASTRO's "
+        },
+        {
+          "text": "Safety is No Accident",
+          "bold": true
+        },
+        {
+          "text": " puts it as a department where every member of staff is invited to propose and carry out changes that make care safer and better. The policy document is the easy part. The test is what happens when the policy costs something: a delayed first fraction, a full machine list, or a question about a senior colleague's plan that nobody wants to ask."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-apex",
+      "content": [
+        {
+          "text": "ASTRO's "
+        },
+        {
+          "text": "APEx",
+          "bold": true
+        },
+        {
+          "text": " accreditation turns this into standards a practice must show. In summary: a written patient-safety policy; reporting and tracking of incidents and "
+        },
+        {
+          "text": "near misses",
+          "concept": "ro-near-miss"
+        },
+        {
+          "text": ", with an "
+        },
+        {
+          "text": "anonymous route",
+          "bold": true
+        },
+        {
+          "text": "; regular feedback to staff on what reports led to; "
+        },
+        {
+          "text": "no reprisal",
+          "bold": true
+        },
+        {
+          "text": " for reporting; "
+        },
+        {
+          "text": "no procedure starts while a safety question is unresolved",
+          "bold": true
+        },
+        {
+          "text": "; a named leader accountable for the safety programme; "
+        },
+        {
+          "text": "interdisciplinary safety rounds at least quarterly",
+          "bold": true
+        },
+        {
+          "text": " to review events and plan action; immediate review of any incident that reaches a patient; compliance with mandatory reporting; and participation in a patient safety organisation. Patients are given a role too."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qc-just-table",
+      "caption": "Just culture: matching the response to the behaviour (after Marx and Reason)",
+      "rowHeaders": true,
+      "columns": [
+        "Behaviour",
+        "What it looks like",
+        "Fair response"
+      ],
+      "rows": [
+        {
+          "id": "r-qj-error",
+          "cells": [
+            [
+              {
+                "text": "Human error",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An unintended slip, lapse or mistake"
+              }
+            ],
+            [
+              {
+                "text": "Console the person; fix the system that allowed it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qj-risk",
+          "cells": [
+            [
+              {
+                "text": "At-risk behaviour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A shortcut whose risk the person did not see or thought was justified, often a local norm (\"we always skip that check when busy\")"
+              }
+            ],
+            [
+              {
+                "text": "Coach; remove the incentives and pressures that made the shortcut normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qj-reckless",
+          "cells": [
+            [
+              {
+                "text": "Reckless behaviour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Conscious disregard of a substantial, unjustified risk"
+              }
+            ],
+            [
+              {
+                "text": "Disciplinary action is fair here"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qj-impair",
+          "cells": [
+            [
+              {
+                "text": "Impairment",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Acting under the influence of drugs, alcohol or illness"
+              }
+            ],
+            [
+              {
+                "text": "Remove from duty; confidential help and monitoring"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-just",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "just culture is not a blame-free culture",
+          "bold": true
+        },
+        {
+          "text": ". Everyone stays accountable for their choices, but the response depends on the behaviour, not on the outcome: the same slip earns the same response whether or not the patient was harmed. Reason's culpability test asks in order: was harm intended; was the person impaired; did they knowingly break a sound, workable rule; and would "
+        },
+        {
+          "text": "three peers with similar training have done the same in that situation",
+          "bold": true
+        },
+        {
+          "text": " (the substitution test)? If yes to the last, the problem is the system."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-measure",
+      "content": [
+        {
+          "text": "Culture can be measured and it predicts outcomes. The AHRQ "
+        },
+        {
+          "text": "Hospital Survey on Patient Safety Culture",
+          "bold": true
+        },
+        {
+          "text": " (SOPS) is free and widely used; hospitals with better scores have fewer adverse events. In radiation oncology, physicians working where peer review was welcomed were far more likely to take part in it than those in hostile settings, and starting a departmental incident learning system "
+        },
+        {
+          "text": "improved",
+          "bold": true
+        },
+        {
+          "text": " measured safety culture. Leaders set the tone by "
+        },
+        {
+          "text": "humble inquiry",
+          "bold": true
+        },
+        {
+          "text": " (asking front-line staff questions they do not know the answer to), by protecting time for checks, and by \"no-fly\" rules: treatment does not start until every required check is complete."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-qc-blame-trap",
+      "title": "Where people go wrong: the reminder email",
+      "content": [
+        {
+          "text": "After an error, the reflex is to name who slipped, send a department email asking everyone to be careful, and add a checklist line. Each feels like action. Together they tell staff that reporting brings blame, add weak barriers, and leave the cause in place. Treat the event as a "
+        },
+        {
+          "text": "system problem the team solves together",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-just",
+      "questionId": "q-qc-just"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-culture",
+      "questionId": "q-qc-culture"
+    },
+    {
+      "type": "heading",
+      "id": "h-qc-interventions",
+      "level": 1,
+      "text": "Which fixes work: the hierarchy of interventions",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-qc-hier",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-qc-hier-i1",
+          "text": [
+            {
+              "text": "Forcing functions and constraints",
+              "bold": true
+            },
+            {
+              "text": " (strongest): the "
+            },
+            {
+              "text": "record-and-verify",
+              "concept": "ro-record-and-verify"
+            },
+            {
+              "text": " system refuses an unapproved plan or a missing accessory code; a door interlock stops the beam."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i2",
+          "text": [
+            {
+              "text": "Automation and computerisation",
+              "bold": true
+            },
+            {
+              "text": ": software compares plan, prescription and record-and-verify parameters; QA results are captured without transcription."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i3",
+          "text": [
+            {
+              "text": "Standardisation and simplification",
+              "bold": true
+            },
+            {
+              "text": ": standard prescriptions, structure names, templates, clinical protocols; accreditation."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i4",
+          "text": [
+            {
+              "text": "Staffing",
+              "bold": true
+            },
+            {
+              "text": ": meeting published staffing guidance so checks have time."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i5",
+          "text": [
+            {
+              "text": "Policies and rules",
+              "bold": true
+            },
+            {
+              "text": ": written procedures, kept in one place."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i6",
+          "text": [
+            {
+              "text": "Checklists and independent double checks",
+              "bold": true
+            },
+            {
+              "text": ": useful, but only as good as the attention behind them."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i7",
+          "text": [
+            {
+              "text": "Risk assessment and learning from events",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "FMEA",
+              "concept": "ro-tg-100-fmea"
+            },
+            {
+              "text": ", incident learning, case studies."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i8",
+          "text": [
+            {
+              "text": "Education and information",
+              "bold": true
+            },
+            {
+              "text": ": training, competency review, onboarding."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-hier-i9",
+          "text": [
+            {
+              "text": "Vigilance and exhortation",
+              "bold": true
+            },
+            {
+              "text": " (weakest): \"chronic unease\" is a good personal habit, but telling people to be careful changes little."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-additive",
+      "content": [
+        {
+          "text": "The ladder comes from the Institute for Safe Medication Practices and was later adapted to clinical communication. Two habits work against it. Busy departments reach for the "
+        },
+        {
+          "text": "quick, weak fixes",
+          "bold": true
+        },
+        {
+          "text": " (an email, a teaching session) because they cost little today. And people "
+        },
+        {
+          "text": "favour adding steps over removing them",
+          "bold": true
+        },
+        {
+          "text": ", even when deleting a redundant step would make the process more reliable. Every added check takes time from other checks, so a good action plan climbs the ladder and asks what can be taken out."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-accred",
+      "content": [
+        {
+          "text": "Accreditation",
+          "bold": true
+        },
+        {
+          "text": " brings outside eyes, which see what insiders have stopped noticing. In the United States, "
+        },
+        {
+          "text": "ASTRO APEx",
+          "bold": true
+        },
+        {
+          "text": " (launched 2014) assesses five pillars (process of care, the radiation oncology team, safety, quality management, patient-centred care) through a self-assessment followed by a facility visit. The "
+        },
+        {
+          "text": "ACR",
+          "bold": true
+        },
+        {
+          "text": " Radiation Oncology Practice Accreditation has run since 1987, and ACRO also accredits. The self-assessment is itself a quality exercise: most departments find and fix gaps before the visit."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qc-hier-pearl",
+      "content": [
+        {
+          "text": "Strong fixes change the system; weak fixes ask people to remember.",
+          "bold": true
+        },
+        {
+          "text": " Climb the ladder: forcing function, automation, standardisation, before checklist, training or reminder."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-hier",
+      "questionId": "q-qc-hier"
+    },
+    {
+      "type": "heading",
+      "id": "h-qc-ils",
+      "level": 1,
+      "text": "Incident learning systems",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-qc-ils",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "incident learning system (ILS)",
+          "bold": true
+        },
+        {
+          "text": " collects reports of incidents, near misses and unsafe conditions from any staff member, so a multidisciplinary team can analyse them and change the process. It is "
+        },
+        {
+          "text": "retrospective",
+          "bold": true
+        },
+        {
+          "text": " risk analysis: it learns from what has happened. Its value lies in the loop from report to analysis to action to "
+        },
+        {
+          "text": "feedback to the reporter",
+          "bold": true
+        },
+        {
+          "text": "; feedback is the strongest predictor of whether staff keep reporting. WHO's 2020 guidance notes that health care still learns from incidents far more slowly than other high-risk industries."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-qc-ils-table",
+      "caption": "Pooled incident learning systems in radiotherapy",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Run by",
+        "Scope"
+      ],
+      "rows": [
+        {
+          "id": "r-qi-roils",
+          "cells": [
+            [
+              {
+                "text": "RO-ILS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ASTRO and AAPM, through a patient safety organisation (from 2014)"
+              }
+            ],
+            [
+              {
+                "text": "United States; publishes aggregate reports and case studies"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qi-safron",
+          "cells": [
+            [
+              {
+                "text": "SAFRON",
+                "bold": true
+              },
+              {
+                "text": " (Safety in Radiation Oncology)"
+              }
+            ],
+            [
+              {
+                "text": "IAEA"
+              }
+            ],
+            [
+              {
+                "text": "International, free, voluntary; external beam, brachytherapy and radionuclide therapy; open to Indian centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qi-rosis",
+          "cells": [
+            [
+              {
+                "text": "ROSIS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Began as a European (ESTRO-linked) voluntary system"
+              }
+            ],
+            [
+              {
+                "text": "International, departmental reporting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qi-nsir",
+          "cells": [
+            [
+              {
+                "text": "NSIR-RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Canadian Partnership for Quality Radiotherapy and CIHI"
+              }
+            ],
+            [
+              {
+                "text": "Canada; national taxonomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qi-uk",
+          "cells": [
+            [
+              {
+                "text": "UK national radiotherapy error reporting"
+              }
+            ],
+            [
+              {
+                "text": "UK health security agency with NHS"
+              }
+            ],
+            [
+              {
+                "text": "England; regular published analyses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-qi-va",
+          "cells": [
+            [
+              {
+                "text": "RIRAS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "US Veterans Health Administration"
+              }
+            ],
+            [
+              {
+                "text": "VA radiotherapy centres"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-ils-design",
+      "content": [
+        {
+          "text": "Setting up an ILS means choosing a "
+        },
+        {
+          "text": "local, pooled or combined",
+          "bold": true
+        },
+        {
+          "text": " system (pooled systems let you learn from other centres' events), adopting a "
+        },
+        {
+          "text": "standard taxonomy",
+          "bold": true
+        },
+        {
+          "text": " such as the AAPM consensus structure (where in the process the event began, where it was found, its causes and severity, dosimetric impact), and making reporting "
+        },
+        {
+          "text": "quick",
+          "bold": true
+        },
+        {
+          "text": ", because lack of time is the commonest reason for not reporting. Staff need training to write a narrative with enough detail to investigate and no names to blame. The aim is "
+        },
+        {
+          "text": "learning, not counting",
+          "bold": true
+        },
+        {
+          "text": ": a stack of unread reports is worse than none, because it teaches staff that reporting is pointless."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-ils-common",
+      "content": [
+        {
+          "text": "Pooled data show the same pathways again and again: a "
+        },
+        {
+          "text": "problematic plan approved for treatment",
+          "bold": true
+        },
+        {
+          "text": ", mismatches between prescription, plan and record-and-verify (often dose per fraction or number of fractions), wrong or missing "
+        },
+        {
+          "text": "shift instructions",
+          "bold": true
+        },
+        {
+          "text": ", imaging registered to the wrong anatomy, missing "
+        },
+        {
+          "text": "bolus",
+          "bold": true
+        },
+        {
+          "text": " or the wrong accessory, and wrong-site set-ups. Many events begin in planning or treatment preparation and are found only at the treatment unit, which is why checks earlier in the chain pay off. Newer workflows (adaptive planning, AI contouring, multi-site ablative treatment) are being adopted faster than safety data accumulate."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-qc-safron-trap",
+      "title": "Where people go wrong: two SAFRONs",
+      "content": [
+        {
+          "text": "IAEA SAFRON",
+          "bold": true
+        },
+        {
+          "text": " is the incident learning system. "
+        },
+        {
+          "text": "SAFRON II",
+          "bold": true
+        },
+        {
+          "text": " is an Australian lung metastasis "
+        },
+        {
+          "text": "SABR",
+          "concept": "ro-sbrt"
+        },
+        {
+          "text": " trial (one fraction against four). Same acronym, unrelated things."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-ils",
+      "questionId": "q-qc-ils"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-feedback",
+      "questionId": "q-qc-feedback"
+    },
+    {
+      "type": "heading",
+      "id": "h-qc-rca",
+      "level": 1,
+      "text": "Root cause analysis and the London Protocol",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-qc-rca",
+      "content": [
+        {
+          "text": "Root cause analysis (RCA)",
+          "bold": true
+        },
+        {
+          "text": " works out why an event happened so that the fix stops it recurring. The rules: a "
+        },
+        {
+          "text": "multidisciplinary",
+          "bold": true
+        },
+        {
+          "text": " team that includes people from every step involved; a timeline of what actually happened before any talk of solutions; "
+        },
+        {
+          "text": "repeated \"why?\" questions",
+          "bold": true
+        },
+        {
+          "text": " (the five whys) until the answers reach the process; causes written as "
+        },
+        {
+          "text": "system statements",
+          "bold": true
+        },
+        {
+          "text": ", not as \"lack of\" something (\"lack of communication\" just invites \"more communication\"); and actions chosen from high on the hierarchy of interventions, each with an owner and a measure. The US VA National Center for Patient Safety publishes a widely used RCA method."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-london",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "London Protocol",
+          "bold": true
+        },
+        {
+          "text": " extends RCA. It treats an incident as a "
+        },
+        {
+          "text": "chain",
+          "bold": true
+        },
+        {
+          "text": " of care-delivery problems, each shaped by contributory factors (patient, task and technology, individual, team, work environment, organisation, institutional context), rather than one or two root causes. Its goal is broader than explaining one event: it uses the event as a window on how safe the whole system is."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-rca-example",
+      "content": [
+        {
+          "text": "A worked example of our own. A patient is planned for 30 Gy in 10 fractions to the pelvis. At clinic the consultant changes this to 20 Gy in 5 because of frailty and says so in the clinic note and to the planner by phone; the directive is not changed. The plan is built from the directive, checked against the directive, and the patient receives two fractions of 3 Gy before a nurse notices the mismatch. "
+        },
+        {
+          "text": "Why",
+          "bold": true
+        },
+        {
+          "text": " was the old dose planned? The directive was the planner's source. "
+        },
+        {
+          "text": "Why",
+          "bold": true
+        },
+        {
+          "text": " was the directive unchanged? Changes were allowed by note and phone, so there were two sources of truth. "
+        },
+        {
+          "text": "Why",
+          "bold": true
+        },
+        {
+          "text": " did the physics check not catch it? It compared plan with directive, not with the clinic note. Weak fixes would be an email about updating directives and a checklist line. A strong fix is a "
+        },
+        {
+          "text": "single electronic prescription",
+          "bold": true
+        },
+        {
+          "text": " that is the only way to change dose, with the plan unable to be approved unless it matches."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-qc-rca-pearl",
+      "content": [
+        {
+          "text": "Ask why until you reach the process, and never stop at \"lack of\".",
+          "bold": true
+        },
+        {
+          "text": " Then pick the fix from the top of the hierarchy, and remember every added check costs time somewhere else."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-rca",
+      "questionId": "q-qc-rca"
+    },
+    {
+      "type": "heading",
+      "id": "h-qc-after",
+      "level": 1,
+      "text": "After an error: disclosure, the second victim and the impaired colleague",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-qc-disclose",
+      "content": [
+        {
+          "text": "When an error reaches a patient and matters to them, "
+        },
+        {
+          "text": "disclose it promptly",
+          "bold": true
+        },
+        {
+          "text": ". A practical threshold is any error that needs extra care (a re-plan, extra tests, closer follow-up) or could affect health. The old \"deny and defend\" stance is indefensible: patients cannot exercise autonomy without the facts, and open disclosure with apology has been followed by "
+        },
+        {
+          "text": "fewer claims and lower legal costs",
+          "bold": true
+        },
+        {
+          "text": " (the University of Michigan programme is the best known). Prompt disclosure means some facts are still unknown, and that is acceptable if said plainly."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-qc-disclose-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-qc-disclose-steps-i1",
+          "text": [
+            {
+              "text": "Prepare",
+              "bold": true
+            },
+            {
+              "text": ": learn the facts available, involve risk management, rehearse; a disclosure coach helps if available."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-disclose-steps-i2",
+          "text": [
+            {
+              "text": "Tell it straight",
+              "bold": true
+            },
+            {
+              "text": ": what happened, in plain words, and that it should not have happened; apologise."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-disclose-steps-i3",
+          "text": [
+            {
+              "text": "Do not speculate",
+              "bold": true
+            },
+            {
+              "text": ": say what is not yet known and when you will speak again; set a date."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-disclose-steps-i4",
+          "text": [
+            {
+              "text": "Listen",
+              "bold": true
+            },
+            {
+              "text": ": give the patient and family time to react and ask."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-disclose-steps-i5",
+          "text": [
+            {
+              "text": "Plan the remedy",
+              "bold": true
+            },
+            {
+              "text": ": what will be done for them now, in line with their goals, and what will change to protect others."
+            }
+          ]
+        },
+        {
+          "id": "b-qc-disclose-steps-i6",
+          "text": [
+            {
+              "text": "Follow up",
+              "bold": true
+            },
+            {
+              "text": ": keep the promised meeting and share what the investigation found."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-second",
+      "content": [
+        {
+          "text": "Clinicians involved in an error are often harmed too: guilt, fear, intrusive replay of the event, loss of confidence, sometimes depression, substance misuse or thoughts of suicide. Albert Wu named them "
+        },
+        {
+          "text": "second victims",
+          "bold": true
+        },
+        {
+          "text": " (BMJ 2000). Most recover, but some leave practice. Recovery tends to pass from chaos and self-doubt through \"enduring the inquisition\" to one of three ends: "
+        },
+        {
+          "text": "dropping out, surviving or thriving",
+          "bold": true
+        },
+        {
+          "text": ". What helps: "
+        },
+        {
+          "text": "early peer support",
+          "bold": true
+        },
+        {
+          "text": " (rapid-response programmes such as RISE at Johns Hopkins and Code Lavender at Cleveland Clinic), cover for clinical duties in the first hours, professional counselling when needed, and above all a non-punitive investigation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-qc-impaired",
+      "content": [
+        {
+          "text": "A just culture expects colleagues to speak up about one another, including an "
+        },
+        {
+          "text": "impaired colleague",
+          "bold": true
+        },
+        {
+          "text": ": someone working while severely sleep-deprived, distracted, mentally unwell or using alcohol or drugs. The report triggers a "
+        },
+        {
+          "text": "confidential",
+          "bold": true
+        },
+        {
+          "text": " process: confirm whether impairment occurred and whether there is a pattern, protect patients now, arrange treatment and monitoring, and plan a return to practice once recovered. The aim is to get the colleague help, not to end a career."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-qc-india",
+      "content": [
+        {
+          "text": "In India, a patient harmed by an error can seek redress through the "
+        },
+        {
+          "text": "consumer courts",
+          "bold": true
+        },
+        {
+          "text": ": the Supreme Court in "
+        },
+        {
+          "text": "Indian Medical Association v V.P. Shantha (1995)",
+          "bold": true
+        },
+        {
+          "text": " brought paid medical services under consumer protection law, now the "
+        },
+        {
+          "text": "Consumer Protection Act, 2019",
+          "bold": true
+        },
+        {
+          "text": ". The fear of criminal prosecution that silences reporting has a specific answer in "
+        },
+        {
+          "text": "Jacob Mathew",
+          "bold": true,
+          "concept": "ro-jacob-mathew"
+        },
+        {
+          "text": " v State of Punjab (2005)",
+          "bold": true
+        },
+        {
+          "text": ": criminal liability needs "
+        },
+        {
+          "text": "gross",
+          "bold": true
+        },
+        {
+          "text": " negligence or recklessness, not an error of judgement or a slip. The professional duties of honesty and record-keeping sit in the "
+        },
+        {
+          "text": "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002",
+          "bold": true
+        },
+        {
+          "text": ". India has no national radiotherapy incident learning system, so departments run local reporting and can join "
+        },
+        {
+          "text": "IAEA SAFRON",
+          "bold": true
+        },
+        {
+          "text": " free of charge; events involving radiation sources must also be reported to the "
+        },
+        {
+          "text": "AERB",
+          "bold": true,
+          "concept": "ro-aerb"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "Indian Medical Association v V.P. Shantha (1995) 6 SCC 651",
+        "Jacob Mathew v State of Punjab (2005) 6 SCC 1",
+        "Consumer Protection Act, 2019",
+        "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002",
+        "IAEA SAFRON"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-disclose",
+      "questionId": "q-qc-disclose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-qc-second",
+      "questionId": "q-qc-second"
+    },
+    {
+      "type": "summary",
+      "id": "b-qc-summary",
+      "points": [
+        {
+          "id": "p-qc-culture",
+          "text": [
+            {
+              "text": "Safety culture: bad news travels up, anyone can stop the line, leaders act."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-apex",
+          "text": [
+            {
+              "text": "APEx: anonymous reporting, feedback, no reprisal, quarterly interdisciplinary safety rounds, named safety lead."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-just",
+          "text": [
+            {
+              "text": "Just culture is not blame-free: console error, coach at-risk behaviour, sanction recklessness; use the substitution test."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-hier",
+          "text": [
+            {
+              "text": "Hierarchy: forcing functions > automation > standardisation > rules > checklists > training > exhortation."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-subtract",
+          "text": [
+            {
+              "text": "People prefer adding steps; good fixes climb the ladder and remove redundant steps."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-ils",
+          "text": [
+            {
+              "text": "ILS is retrospective learning; feedback keeps people reporting; use a standard taxonomy (AAPM)."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-systems",
+          "text": [
+            {
+              "text": "RO-ILS (ASTRO/AAPM), IAEA SAFRON (free, international), ROSIS, NSIR-RT."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-rca",
+          "text": [
+            {
+              "text": "RCA: team, timeline, five whys, no \"lack of\" causes, strong actions with owners; London Protocol looks at the chain."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-disclose",
+          "text": [
+            {
+              "text": "Disclose promptly, plainly, with apology and no speculation; set a follow-up date."
+            }
+          ]
+        },
+        {
+          "id": "p-qc-second",
+          "text": [
+            {
+              "text": "Second victims need early peer support and cover; impaired colleagues need confidential help."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-qc-just",
+      "stem": "A therapist, under time pressure, skips the second-person check of bolus placement because \"everyone does when the list is running late\". Bolus is missed for one fraction. Under a just culture, what is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dismiss the therapist for breaking the rule"
+        },
+        {
+          "key": "B",
+          "text": "Coach the therapist and remove the pressures that made skipping the check normal"
+        },
+        {
+          "key": "C",
+          "text": "Take no action because no serious harm followed"
+        },
+        {
+          "key": "D",
+          "text": "Send an email reminding all therapists to check bolus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rule was broken, so sanction feels fair, but a shortcut that has become the local norm is at-risk behaviour, not recklessness.",
+          "C": "The outcome was minor, but a just culture responds to the behaviour, not the outcome.",
+          "D": "An email feels like action, but it is exhortation, the weakest intervention."
+        },
+        "whyRight": "Skipping a check because it has become normal under pressure is **at-risk behaviour**: the person did not see the risk as substantial. The just response is to **coach**, and to fix the **system**: staffing, scheduling, and ideally a forcing function (an accessory check the record-and-verify system requires).",
+        "memoryCues": [
+          "Error: console. At-risk: coach. Reckless: sanction.",
+          "Respond to behaviour, not outcome."
+        ],
+        "allOptions": {
+          "A": "Reserved for recklessness.",
+          "B": "Correct.",
+          "C": "Outcome bias.",
+          "D": "Weakest fix."
+        },
+        "references": [
+          {
+            "source": "Marx D. Patient safety and the just culture (2001)"
+          },
+          {
+            "source": "Boysen PG. Ochsner J 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "culture"
+      ],
+      "teaches": [
+        "b-qc-just-table",
+        "b-qc-just"
+      ]
+    },
+    {
+      "id": "q-qc-culture",
+      "stem": "Which of these is an APEx standard for a culture of safety?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Incident reports must carry the reporter's name"
+        },
+        {
+          "key": "B",
+          "text": "Interdisciplinary safety rounds at least quarterly"
+        },
+        {
+          "key": "C",
+          "text": "Only physicists may stop a treatment"
+        },
+        {
+          "key": "D",
+          "text": "Near misses need not be recorded"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Named reports seem more accountable, but APEx requires an anonymous route to keep people reporting.",
+          "C": "Physicists do stop treatments, but the standard is that any concern from anyone halts the procedure until it is resolved.",
+          "D": "Near misses feel harmless, but APEx requires them to be reported and tracked."
+        },
+        "whyRight": "APEx expects a practice to hold **interdisciplinary safety rounds at least quarterly**, with a named safety lead, anonymous reporting, feedback, no reprisal, tracking of incidents **and near misses**, and no procedure started while a concern is open.",
+        "memoryCues": [
+          "APEx: quarterly safety rounds.",
+          "Anonymous route, feedback, no reprisal."
+        ],
+        "allOptions": {
+          "A": "Anonymous route required.",
+          "B": "Correct.",
+          "C": "Anyone can raise a stop.",
+          "D": "Near misses are tracked."
+        },
+        "references": [
+          {
+            "source": "ASTRO APEx Program Standards (current)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "culture",
+        "accreditation"
+      ],
+      "teaches": [
+        "b-qc-apex"
+      ]
+    },
+    {
+      "id": "q-qc-hier",
+      "stem": "After a patient is treated with an unapproved plan, which corrective action is strongest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Re-train all therapists on plan approval"
+        },
+        {
+          "key": "B",
+          "text": "Configure the record-and-verify system so an unapproved plan cannot be delivered"
+        },
+        {
+          "key": "C",
+          "text": "Add a line to the daily time-out checklist"
+        },
+        {
+          "key": "D",
+          "text": "Post a warning notice at each console"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Training feels thorough, but it sits low on the hierarchy and fades with staff turnover.",
+          "C": "A checklist line adds a barrier, but one that depends on the same attention that failed.",
+          "D": "A notice is exhortation; people stop seeing it within days."
+        },
+        "whyRight": "A **forcing function** makes the error impossible: the machine will not treat an unapproved plan. It is at the top of the hierarchy of interventions, above automation, standardisation, checklists, training and reminders.",
+        "memoryCues": [
+          "Make the wrong action impossible.",
+          "Forcing function at the top."
+        ],
+        "allOptions": {
+          "A": "Education: weak.",
+          "B": "Correct.",
+          "C": "Checklist: middling.",
+          "D": "Exhortation: weakest."
+        },
+        "references": [
+          {
+            "source": "ISMP hierarchy of effectiveness"
+          },
+          {
+            "source": "ASTRO Safety is No Accident (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "interventions"
+      ],
+      "teaches": [
+        "b-qc-hier"
+      ]
+    },
+    {
+      "id": "q-qc-ils",
+      "stem": "What does the AAPM consensus on incident learning recommend so that pooled radiotherapy reports can be analysed together?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Free-text narratives only"
+        },
+        {
+          "key": "B",
+          "text": "A standard taxonomy, including where in the process the event began and where it was found"
+        },
+        {
+          "key": "C",
+          "text": "Reports limited to events that harmed patients"
+        },
+        {
+          "key": "D",
+          "text": "Each report signed by the head of department"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Narratives matter, but without common fields reports from different centres cannot be compared.",
+          "C": "Harmful events feel most important, but near misses and unsafe conditions give most of the learning.",
+          "D": "Sign-off sounds rigorous but slows reporting and deters it."
+        },
+        "whyRight": "The AAPM consensus (Ford 2012) set a **common structure and taxonomy**: process step of origin and of detection, causes, severity and dosimetric impact. Common fields make pooled systems such as RO-ILS useful.",
+        "memoryCues": [
+          "Same fields everywhere: origin, detection, cause, severity."
+        ],
+        "allOptions": {
+          "A": "Not comparable.",
+          "B": "Correct.",
+          "C": "Near misses teach most.",
+          "D": "Barrier to reporting."
+        },
+        "references": [
+          {
+            "source": "Ford EC et al. Med Phys 2012;39:7272-90"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "incident learning"
+      ],
+      "teaches": [
+        "b-qc-ils-design",
+        "b-qc-ils-table"
+      ]
+    },
+    {
+      "id": "q-qc-feedback",
+      "stem": "In a large AHRQ survey, which factor most strongly predicted how often staff reported events?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anonymity of the system"
+        },
+        {
+          "key": "B",
+          "text": "Receiving feedback about reported errors"
+        },
+        {
+          "key": "C",
+          "text": "Mandatory reporting quotas"
+        },
+        {
+          "key": "D",
+          "text": "Financial reward for reports"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Anonymity helps, but it was not the strongest predictor.",
+          "C": "Quotas generate numbers, not learning, and breed trivial reports.",
+          "D": "Rewards sound motivating but were not the finding and can distort reporting."
+        },
+        "whyRight": "**Feedback** about errors was the strongest predictor of reporting. Staff who never hear what happened to their reports conclude they are ignored and stop.",
+        "memoryCues": [
+          "No feedback, no reports."
+        ],
+        "allOptions": {
+          "A": "Helps, not strongest.",
+          "B": "Correct.",
+          "C": "Counts, not learning.",
+          "D": "Not the finding."
+        },
+        "references": [
+          {
+            "source": "Burlison JD et al. J Patient Saf 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "incident learning"
+      ],
+      "teaches": [
+        "b-qc-ils"
+      ],
+      "concepts": [
+        "ro-incident-learning-system"
+      ]
+    },
+    {
+      "id": "q-qc-rca",
+      "stem": "An RCA team writes the root cause as \"lack of communication between doctor and planner\". What is wrong with this statement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; communication failures are the commonest cause"
+        },
+        {
+          "key": "B",
+          "text": "It presupposes the fix (more communication) and does not say which process failed"
+        },
+        {
+          "key": "C",
+          "text": "It names an individual"
+        },
+        {
+          "key": "D",
+          "text": "RCA should not consider communication"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Communication is often involved, which makes the phrase feel right, but it explains nothing about the process.",
+          "C": "It names no one; the problem is vagueness, not blame.",
+          "D": "Communication is a legitimate contributory factor; it just has to be specified."
+        },
+        "whyRight": "A \"lack of\" cause points straight to \"add more of it\", which yields reminders and meetings. A good causal statement names the process: \"dose changes could be made by clinic note or phone, so the directive and the clinic note could disagree\", which leads to a strong fix such as a single electronic prescription.",
+        "memoryCues": [
+          "Never stop at \"lack of\".",
+          "Name the process, then fix the process."
+        ],
+        "allOptions": {
+          "A": "Too vague.",
+          "B": "Correct.",
+          "C": "No one named.",
+          "D": "It can, specifically."
+        },
+        "references": [
+          {
+            "source": "VA National Center for Patient Safety: Root Cause Analysis"
+          },
+          {
+            "source": "Taylor-Adams S, Vincent C. Clin Risk 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rca"
+      ],
+      "teaches": [
+        "b-qc-rca",
+        "b-qc-rca-example"
+      ],
+      "concepts": [
+        "ro-root-cause-analysis"
+      ]
+    },
+    {
+      "id": "q-qc-disclose",
+      "stem": "A patient received two fractions to a field shifted 1 cm from the plan; a re-plan is needed. The investigation is not finished. What should the consultant do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait until the investigation is complete before telling the patient"
+        },
+        {
+          "key": "B",
+          "text": "Disclose now, explain what is known, apologise, avoid speculation and set a date to talk again"
+        },
+        {
+          "key": "C",
+          "text": "Tell the patient the re-plan is routine"
+        },
+        {
+          "key": "D",
+          "text": "Leave disclosure to the hospital's legal team"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Waiting for full facts feels more accurate, but disclosure should be prompt; unknowns can be stated as unknown.",
+          "C": "Calling it routine avoids distress, but it is deception and removes the patient's choice.",
+          "D": "Risk management should support, but the treating clinician usually discloses."
+        },
+        "whyRight": "Errors that need extra care warrant **prompt disclosure**: plain facts, apology, no guessing, a **date for the next conversation**, and a plan. Open disclosure respects autonomy and is linked to fewer claims.",
+        "memoryCues": [
+          "Prompt, plain, sorry, no guessing, next date."
+        ],
+        "allOptions": {
+          "A": "Too late.",
+          "B": "Correct.",
+          "C": "Deception.",
+          "D": "Clinician leads."
+        },
+        "references": [
+          {
+            "source": "Evans SB, Decker R. IJROBP 2011"
+          },
+          {
+            "source": "Boothman RC et al. J Health Life Sci Law 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "disclosure",
+        "ethics"
+      ],
+      "teaches": [
+        "b-qc-disclose",
+        "b-qc-disclose-steps"
+      ]
+    },
+    {
+      "id": "q-qc-second",
+      "stem": "A physicist whose calculation error led to an overdose cannot sleep and is replaying the event. What helps most in the first days?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Return to full duties at once to restore confidence"
+        },
+        {
+          "key": "B",
+          "text": "Early peer support and cover for clinical duties"
+        },
+        {
+          "key": "C",
+          "text": "A formal disciplinary hearing to bring closure"
+        },
+        {
+          "key": "D",
+          "text": "Avoid discussing the event with anyone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Getting back on the horse sounds healthy, but acute distress impairs performance and most staff want cover at first.",
+          "C": "Closure sounds good, but a punitive process deepens second-victim harm and is not warranted for an error.",
+          "D": "Silence protects privacy but isolates; peer support works better."
+        },
+        "whyRight": "This is the **second victim** response. Early, proactive **peer support** (RISE, Code Lavender), **cover for clinical duties**, counselling if needed and a **non-punitive** investigation improve recovery.",
+        "memoryCues": [
+          "Second victim: support early, cover duties."
+        ],
+        "allOptions": {
+          "A": "Too soon.",
+          "B": "Correct.",
+          "C": "Punitive.",
+          "D": "Isolating."
+        },
+        "references": [
+          {
+            "source": "Wu AW. BMJ 2000;320:726-7"
+          },
+          {
+            "source": "Scott SD et al. Qual Saf Health Care 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "second victim"
+      ],
+      "teaches": [
+        "b-qc-second"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-qc-culture",
+      "front": "Safety culture in one line?",
+      "back": "A culture where bad news travels up and anyone can stop the line.",
+      "sourceBlockId": "b-qc-culture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-apex-rounds",
+      "front": "APEx: how often interdisciplinary safety rounds?",
+      "back": "At least quarterly.",
+      "sourceBlockId": "b-qc-apex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-just",
+      "front": "Just culture: error, at-risk, reckless?",
+      "back": "Console, coach, sanction.",
+      "sourceBlockId": "b-qc-just-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-subst",
+      "front": "The substitution test?",
+      "back": "Would three similarly trained peers have done the same in that situation? If yes, fix the system.",
+      "sourceBlockId": "b-qc-just",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-sops",
+      "front": "AHRQ SOPS?",
+      "back": "Hospital Survey on Patient Safety Culture; better scores, fewer adverse events.",
+      "sourceBlockId": "b-qc-measure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-top",
+      "front": "Strongest intervention type?",
+      "back": "Forcing functions and constraints.",
+      "sourceBlockId": "b-qc-hier",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-bottom",
+      "front": "Weakest intervention type?",
+      "back": "Exhortation (reminders to be careful).",
+      "sourceBlockId": "b-qc-hier",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-subtract",
+      "front": "A bias in choosing fixes?",
+      "back": "People favour adding steps over removing them.",
+      "sourceBlockId": "b-qc-additive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-apex",
+      "front": "APEx five pillars?",
+      "back": "Process of care, team, safety, quality management, patient-centred care.",
+      "sourceBlockId": "b-qc-accred",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-feedback",
+      "front": "Strongest predictor of event reporting?",
+      "back": "Feedback to reporters.",
+      "sourceBlockId": "b-qc-ils",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-safron",
+      "front": "IAEA SAFRON?",
+      "back": "Free international radiotherapy incident learning system; open to Indian centres.",
+      "sourceBlockId": "b-qc-ils-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-roils",
+      "front": "RO-ILS run by?",
+      "back": "ASTRO and AAPM, through a patient safety organisation.",
+      "sourceBlockId": "b-qc-ils-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-common",
+      "front": "Commonest RO-ILS pathway?",
+      "back": "A problematic plan approved for treatment.",
+      "sourceBlockId": "b-qc-ils-common",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-lackof",
+      "front": "Why avoid \"lack of\" root causes?",
+      "back": "They presuppose the fix and hide the failing process.",
+      "sourceBlockId": "b-qc-rca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-london",
+      "front": "London Protocol vs classic RCA?",
+      "back": "Looks at a chain of care problems and contributory factors, and at system safety, not one root cause.",
+      "sourceBlockId": "b-qc-london",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-disclose",
+      "front": "Threshold for disclosing an error?",
+      "back": "Any error that needs extra care or could affect health.",
+      "sourceBlockId": "b-qc-disclose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-second",
+      "front": "Second victim?",
+      "back": "A clinician harmed emotionally by involvement in an error (Wu 2000).",
+      "sourceBlockId": "b-qc-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-qc-jacob",
+      "front": "Jacob Mathew v State of Punjab (2005)?",
+      "back": "Criminal liability needs gross negligence or recklessness, not a simple error.",
+      "sourceBlockId": "b-qc-india",
+      "kind": "manual"
+    }
+  ]
+}

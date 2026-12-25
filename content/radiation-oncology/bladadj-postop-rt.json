@@ -1,0 +1,2769 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "bladadj-postop-rt",
+  "title": "Radiation after radical cystectomy: pelvic relapse risk, the adjuvant trials, the CTV atlas and toxicity",
+  "book": "perez-brady-8e",
+  "chapter": 70,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 21
+   }
+  ],
+  "aliases": [
+   "Postoperative radiation for bladder cancer",
+   "Cystectomy bed radiation",
+   "BART trial Tata Memorial",
+   "Penn SWOG locoregional failure risk",
+   "Preoperative radiation for bladder cancer"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 4539,
+   "to": 4561
+  },
+  "guidelines": [
+   "NCCN Guidelines: Bladder Cancer (current version)",
+   "NRG consensus contouring guideline for adjuvant RT after cystectomy (Baumann et al., IJROBP 2016)",
+   "IBIS consensus update for adjuvant RT after cystectomy (Verghote, Pract Radiat Oncol 2022)",
+   "NRG/RTOG pelvic nodal CTV consensus atlas (prostate; Hall et al., IJROBP 2021)",
+   "CTCAE v5.0 (NCI, 2017)",
+   "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-ba-risk",
+  "q-ba-pof"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ba-risk",
+   "level": 1,
+   "text": "Why the pelvis matters after cystectomy, and who is at risk",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ba-intro",
+   "content": [
+    {
+     "text": "After radical cystectomy for locally advanced (pT3 to pT4 or node-positive) disease, only about "
+    },
+    {
+     "text": "10 to 40% are alive at 5 years",
+     "bold": true
+    },
+    {
+     "text": ". Distant spread is the familiar threat, but roughly "
+    },
+    {
+     "text": "one patient in three relapses in the pelvis first",
+     "bold": true
+    },
+    {
+     "text": ". Adjuvant cisplatin is the usual answer to distant risk, yet many patients are too frail after surgery to receive it. "
+    },
+    {
+     "text": "Perioperative chemotherapy does not lower pelvic relapse",
+     "bold": true
+    },
+    {
+     "text": ": neither SWOG 8710 (neoadjuvant MVAC), the MRC/EORTC BA06 30894 trial (neoadjuvant CMV) nor the Penn surgical series showed better local control with it. Postoperative pelvic radiation is the tool aimed squarely at that gap. "
+    },
+    {
+     "text": "Bladder preservation",
+     "concept": "ro-trimodality-therapy-bladder"
+    },
+    {
+     "text": " and definitive chemoradiation are covered in the notes \"Muscle-invasive bladder cancer: trimodality bladder preservation, the evidence and choosing patients\" and \"Bladder chemoradiation: sensitisers, BCON, 55 Gy versus 64 Gy, target volumes and adaptive radiation\"."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-lrf-tbl",
+   "caption": "How often the pelvis fails after cystectomy for pT3 or worse disease (modern series)",
+   "rowHeaders": true,
+   "columns": [
+    "Series",
+    "Who was followed",
+    "Pelvic (locoregional) failure"
+   ],
+   "rows": [
+    {
+     "id": "r-lrf-swog",
+     "cells": [
+      [
+       {
+        "text": "SWOG 8710",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Trial of cystectomy with or without neoadjuvant MVAC"
+       }
+      ],
+      [
+       {
+        "text": "About 32%",
+        "bold": true
+       },
+       {
+        "text": " at 5 years (cumulative incidence)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lrf-penn",
+     "cells": [
+      [
+       {
+        "text": "Penn series",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "442 cystectomy patients scanned (CT or MRI) every 6 months"
+       }
+      ],
+      [
+       {
+        "text": "About 28%",
+        "bold": true
+       },
+       {
+        "text": " at 5 years"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lrf-prom",
+     "cells": [
+      [
+       {
+        "text": "PROMETRICS 2011",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Prospective European cohort operated in 2011"
+       }
+      ],
+      [
+       {
+        "text": "15 to 39%, by risk group"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lrf-other",
+     "cells": [
+      [
+       {
+        "text": "Korea (Ku 2014) and Tata Memorial (Murthy 2021)"
+       }
+      ],
+      [
+       {
+        "text": "Retrospective institutional cohorts"
+       }
+      ],
+      [
+       {
+        "text": "Similarly high; TMC found many relapses in the cystectomy bed"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-salvage",
+   "content": [
+    {
+     "text": "Pelvic relapse is rarely salvaged.",
+     "bold": true
+    },
+    {
+     "text": " Median survival after it is about "
+    },
+    {
+     "text": "9 months",
+     "bold": true
+    },
+    {
+     "text": ", and in the Penn series only "
+    },
+    {
+     "text": "1 of 80",
+     "bold": true
+    },
+    {
+     "text": " patients with a pelvic relapse was alive at 5 years. Surgery is seldom possible. Salvage radiation is hard for three reasons: there is no bladder left to push bowel out of the pelvis, so "
+    },
+    {
+     "text": "small bowel or the neobladder fills the target",
+     "bold": true
+    },
+    {
+     "text": "; gross disease needs "
+    },
+    {
+     "text": "more than about 60 Gy",
+     "bold": true
+    },
+    {
+     "text": " in 2 Gy fractions; and small bowel tolerates only about 50 to 55 Gy. By contrast, about "
+    },
+    {
+     "text": "50 Gy",
+     "bold": true
+    },
+    {
+     "text": " is enough for microscopic disease in the adjuvant setting. Even without a survival gain, preventing pelvic relapse spares patients ureteric and bowel obstruction, pelvic pain, venous obstruction and leg oedema. Older series (Pollack, J Urol 1995) also linked pelvic control with fewer distant metastases, a further reason to prevent pelvic relapse."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-risk-intro",
+   "content": [
+    {
+     "text": "Three models sort patients by pelvic risk. The best known is the "
+    },
+    {
+     "text": "Penn/SWOG model",
+     "bold": true
+    },
+    {
+     "text": " (Baumann 2013, Christodouleas 2014). It pooled the Penn imaging cohort with the SWOG 8710 trial cohort and used "
+    },
+    {
+     "text": "competing-risk analysis",
+     "bold": true
+    },
+    {
+     "text": ", counting pelvic failure (below the aortic bifurcation) only when it came before, or within 3 months of, distant metastasis. Three factors mattered: "
+    },
+    {
+     "text": "pathological T stage, margin status and the number of nodes removed (under 10 versus 10 or more)",
+     "bold": true
+    },
+    {
+     "text": ". Node status was significant in an ordinary Cox model but dropped out once death and distant failure were treated as competing events."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-risk-tbl",
+   "caption": "Penn/SWOG pelvic-failure risk groups and 5-year cumulative incidence",
+   "rowHeaders": true,
+   "columns": [
+    "Group",
+    "Definition",
+    "5-year pelvic failure"
+   ],
+   "rows": [
+    {
+     "id": "r-rk-low",
+     "cells": [
+      [
+       {
+        "text": "Low",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "pT2 or less"
+       }
+      ],
+      [
+       {
+        "text": "About 8%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rk-int",
+     "cells": [
+      [
+       {
+        "text": "Intermediate",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "pT3 or more, clear margins and 10 or more nodes removed"
+       }
+      ],
+      [
+       {
+        "text": "About 20%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rk-high",
+     "cells": [
+      [
+       {
+        "text": "High",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "pT3 or more with a "
+       },
+       {
+        "text": "positive margin",
+        "bold": true
+       },
+       {
+        "text": " or "
+       },
+       {
+        "text": "fewer than 10 nodes",
+        "bold": true
+       },
+       {
+        "text": " removed"
+       }
+      ],
+      [
+       {
+        "text": "About 41%",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-salvage",
+   "questionId": "q-ba-salvage"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-other-models",
+   "content": [
+    {
+     "text": "The model held up in a European prospective cohort ("
+    },
+    {
+     "text": "PROMETRICS 2011",
+     "bold": true
+    },
+    {
+     "text": ", 565 patients) and a Korean cohort (398 patients). Adding tumour gene expression from the Cancer Genome Atlas did not improve it, though smoking status did. Two alternatives exist. "
+    },
+    {
+     "text": "Reddy (Chicago, 2016)",
+     "bold": true
+    },
+    {
+     "text": " found only pT and pN stage predicted pelvic failure, but without competing-risk methods. "
+    },
+    {
+     "text": "Murthy (Tata Memorial, 2021)",
+     "bold": true
+    },
+    {
+     "text": " built groups from "
+    },
+    {
+     "text": "pT stage, pN stage and lymphovascular invasion",
+     "bold": true
+    },
+    {
+     "text": ", with pelvic failure of about "
+    },
+    {
+     "text": "7%, 22% and 35%",
+     "bold": true
+    },
+    {
+     "text": " in low, intermediate and high risk."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ba-nodes-trap",
+   "title": "Where people go wrong: reading pN0 as low risk",
+   "content": [
+    {
+     "text": "A pT3 tumour reported as pN0 after a dissection that yielded "
+    },
+    {
+     "text": "only 6 nodes",
+     "bold": true
+    },
+    {
+     "text": " is not reassuring. A small node count means a limited dissection, so disease may have been left behind. In the Penn/SWOG model it moves the patient into the "
+    },
+    {
+     "text": "high-risk",
+     "bold": true
+    },
+    {
+     "text": " group, alongside a positive margin."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-risk",
+   "questionId": "q-ba-risk"
+  },
+  {
+   "type": "heading",
+   "id": "h-ba-evidence",
+   "level": 1,
+   "text": "The evidence: Cairo, Ghent, the closed and running trials, and preoperative radiation",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-ba-early",
+   "content": [
+    {
+     "text": "Adjuvant pelvic radiation was tried in Europe and the United States in the 1970s and 1980s and dropped, mainly because large two-dimensional fields gave "
+    },
+    {
+     "text": "too much late bowel injury",
+     "bold": true
+    },
+    {
+     "text": ". Its revival came from the "
+    },
+    {
+     "text": "Egyptian National Cancer Institute (NCI) in Cairo",
+     "bold": true
+    },
+    {
+     "text": ". In "
+    },
+    {
+     "text": "Zaghloul et al. (IJROBP 1992)",
+     "bold": true
+    },
+    {
+     "text": ", 236 patients with pT3a to pT4a disease were randomised after cystectomy to observation, "
+    },
+    {
+     "text": "50 Gy in 25 daily fractions",
+     "bold": true
+    },
+    {
+     "text": ", or "
+    },
+    {
+     "text": "37.5 Gy in 1.25 Gy fractions three times a day over 12 days",
+     "bold": true
+    },
+    {
+     "text": ". Five-year disease-free survival was "
+    },
+    {
+     "text": "25% with observation against 44% and 49% with radiation",
+     "bold": true
+    },
+    {
+     "text": ", and pelvic control "
+    },
+    {
+     "text": "50% against 93% and 87%",
+     "bold": true
+    },
+    {
+     "text": ". About 80% of tumours were "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": " linked to schistosomiasis, so Western centres doubted it applied to urothelial cancer, although benefit did not differ by histology."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-trials-tbl",
+   "caption": "Modern adjuvant radiation studies after cystectomy (most patients urothelial unless stated)",
+   "rowHeaders": true,
+   "columns": [
+    "Study",
+    "Design and patients",
+    "Treatment compared",
+    "Main result"
+   ],
+   "rows": [
+    {
+     "id": "r-tr-ph2",
+     "cells": [
+      [
+       {
+        "text": "Cairo phase II (Zaghloul, JAMA Surg 2018)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Randomised, 120 patients; pT3b to T4a, pN+ or grade 3, clear margins"
+       }
+      ],
+      [
+       {
+        "text": "Gemcitabine-cisplatin x4 with RT (45 Gy in 1.5 Gy twice daily, after cycle 2) vs chemotherapy alone"
+       }
+      ],
+      [
+       {
+        "text": "2-year locoregional control "
+       },
+       {
+        "text": "96% vs 69%",
+        "bold": true
+       },
+       {
+        "text": "; DFS 68% vs 56% (P = .07) and OS 71% vs 60% (P = .11), not powered for these"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-ph3",
+     "cells": [
+      [
+       {
+        "text": "Cairo phase III"
+       }
+      ],
+      [
+       {
+        "text": "Randomised, 153 patients"
+       }
+      ],
+      [
+       {
+        "text": "RT alone vs sequential chemotherapy plus RT"
+       }
+      ],
+      [
+       {
+        "text": "No DFS difference overall; in the urothelial subgroup (post hoc, 81 patients) chemoradiation improved DFS and OS"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-rtvch",
+     "cells": [
+      [
+       {
+        "text": "Cairo RT vs chemotherapy (ASCO 2019)"
+       }
+      ],
+      [
+       {
+        "text": "123 patients across the trial arms"
+       }
+      ],
+      [
+       {
+        "text": "RT alone vs chemotherapy alone"
+       }
+      ],
+      [
+       {
+        "text": "2-year DFS 54% vs 47%; locoregional control better with RT; OS similar"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-scc",
+     "cells": [
+      [
+       {
+        "text": "Cairo squamous subgroup"
+       }
+      ],
+      [
+       {
+        "text": "77 patients with squamous cell carcinoma"
+       }
+      ],
+      [
+       {
+        "text": "RT with or without chemotherapy vs chemotherapy alone"
+       }
+      ],
+      [
+       {
+        "text": "OS "
+       },
+       {
+        "text": "71% vs 43%",
+        "bold": true
+       },
+       {
+        "text": " favouring radiation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-2024",
+     "cells": [
+      [
+       {
+        "text": "Cairo RT vs observation (IJROBP 2024)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Randomised, 122 urothelial patients, some after neoadjuvant chemotherapy"
+       }
+      ],
+      [
+       {
+        "text": "50 Gy in 25 to pelvic nodes and cystectomy bed vs observation"
+       }
+      ],
+      [
+       {
+        "text": "3-year locoregional recurrence-free survival "
+       },
+       {
+        "text": "81% vs 71%",
+        "bold": true
+       },
+       {
+        "text": "; DFS and OS favoured RT but were not significant"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-ghent",
+     "cells": [
+      [
+       {
+        "text": "Ghent phase II (Fonteyne, Eur Urol Focus 2022)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Single arm, multicentre, 72 patients; any of pT3 or worse, under 10 nodes, pN+ or R+"
+       }
+      ],
+      [
+       {
+        "text": "IMRT (VMAT) 50 Gy in 25 to pelvic nodes; bed only if margin positive; boost to positive nodes"
+       }
+      ],
+      [
+       {
+        "text": "2-year local relapse-free 83%; acute grade 3 bowel toxicity 6% plus one bowel-obstruction death; some relapses in the unirradiated bed"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-ncdb",
+     "cells": [
+      [
+       {
+        "text": "NCDB (Fischer-Valuck, Cancer Med 2019)"
+       }
+      ],
+      [
+       {
+        "text": "Registry, 15,124 cystectomies for pT3 or worse; 512 (3%) irradiated"
+       }
+      ],
+      [
+       {
+        "text": "Adjuvant RT vs none"
+       }
+      ],
+      [
+       {
+        "text": "Better OS with RT on multivariable analysis ("
+       },
+       {
+        "text": "HR 0.87, 95% CI 0.78 to 0.97",
+        "bold": true
+       },
+       {
+        "text": "); propensity-matched median OS 19.8 vs 16.9 months; retrospective"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tr-bart",
+     "cells": [
+      [
+       {
+        "text": "BART phase III (Tata Memorial; ASTRO 2025)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Randomised, 153 urothelial patients, most after chemotherapy"
+       }
+      ],
+      [
+       {
+        "text": "IMRT 50.4 Gy in 28 to bed and pelvic nodes vs observation"
+       }
+      ],
+      [
+       {
+        "text": "Locoregional recurrence "
+       },
+       {
+        "text": "8% vs 26%",
+        "bold": true
+       },
+       {
+        "text": "; locoregional failure-free survival significantly better; DFS and OS better but not significant"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-trials-read",
+   "content": [
+    {
+     "text": "How to read the Cairo programme: radiation "
+    },
+    {
+     "text": "consistently improves pelvic control",
+     "bold": true
+    },
+    {
+     "text": "; the survival signal is real but comes from trials not powered for survival, post hoc subgroups and a registry. Two findings stand out. First, "
+    },
+    {
+     "text": "sequential chemotherapy plus radiation",
+     "bold": true
+    },
+    {
+     "text": " beat either alone in urothelial patients, suggesting older adjuvant chemotherapy trials may have failed partly because they left the pelvis untreated. Second, radiation alone gave disease-free survival close to chemotherapy alone (post hoc, a better than 90% probability that the true 2-year gap was under 10 points, though the trial was not built to test non-inferiority), so it is a fair choice for a fit patient who "
+    },
+    {
+     "text": "cannot have or declines systemic therapy",
+     "bold": true
+    },
+    {
+     "text": ". For "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": ", which answers poorly to chemotherapy, adjuvant radiation should be offered firmly."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-zag",
+   "questionId": "q-ba-zag"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-gu001",
+   "content": [
+    {
+     "text": "NRG GU001",
+     "bold": true
+    },
+    {
+     "text": " (NCT02316548) was a "
+    },
+    {
+     "text": "randomised phase II",
+     "bold": true
+    },
+    {
+     "text": " trial (target 185 patients; the 8e trial table calls it phase III, but the protocol title says phase II). It randomised pT3 or worse, node-positive, margin-positive or under-10-node patients to observation or "
+    },
+    {
+     "text": "IMRT 50.4 Gy in 28 fractions",
+     "bold": true
+    },
+    {
+     "text": " to the pelvic nodes (up to L5-S1), adding the bed only for positive margins. It "
+    },
+    {
+     "text": "closed early for poor accrual",
+     "bold": true
+    },
+    {
+     "text": " in 2017 after 14 patients, so it gives no efficacy answer; its legacy is the risk groups, the contouring atlas and the IMRT requirement it set. "
+    },
+    {
+     "text": "GETUG-AFU 30 (Bladder-ART)",
+     "bold": true
+    },
+    {
+     "text": ", a French UNICANCER randomised phase II trial of observation versus IMRT 50.4 Gy in 28 (bed only if margin positive; neobladder excluded when margins are positive), was recruiting when the 8e went to press; it has since closed to accrual with 81 patients, and results are expected after 2027."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ba-india-bart",
+   "content": [
+    {
+     "text": "BART (Bladder Adjuvant RadioTherapy)",
+     "bold": true
+    },
+    {
+     "text": ", led by "
+    },
+    {
+     "text": "Vedang Murthy at Tata Memorial Centre, Mumbai",
+     "bold": true
+    },
+    {
+     "text": " (NCT02951325), is the largest randomised trial of adjuvant radiation versus observation in "
+    },
+    {
+     "text": "urothelial",
+     "bold": true
+    },
+    {
+     "text": " cancer: 153 patients from 4 Indian centres with pT3 or worse, pN+, a positive margin, under 10 nodes removed, or cT3 or worse disease downstaged by neoadjuvant chemotherapy. Radiation was "
+    },
+    {
+     "text": "stoma-sparing IMRT 50.4 Gy in 28 fractions to the cystectomy bed and pelvic nodes up to the aortic bifurcation",
+     "bold": true
+    },
+    {
+     "text": ", with a "
+    },
+    {
+     "text": "simultaneous boost",
+     "concept": "ro-simultaneous-integrated-boost"
+    },
+    {
+     "text": " to "
+    },
+    {
+     "text": "54 to 56 Gy",
+     "bold": true
+    },
+    {
+     "text": " to the bed when margins were positive (only about 5% were). About 90% also had perioperative chemotherapy and none had immunotherapy. The "
+    },
+    {
+     "text": "toxicity report (IJROBP 2025)",
+     "bold": true
+    },
+    {
+     "text": " found more acute grade 2 effects with radiation (17.5% vs 1.1%) but "
+    },
+    {
+     "text": "no difference in acute grade 3 (1.6% vs 4.2%) or late grade 3 to 4 events (8.4% vs 10.5% with observation)",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "efficacy results (ASTRO 2025, after the 8e went to press)",
+     "bold": true
+    },
+    {
+     "text": " showed "
+    },
+    {
+     "text": "locoregional recurrence of 8% with radiation against 26% with observation",
+     "bold": true
+    },
+    {
+     "text": " and significantly better locoregional failure-free survival; disease-free and overall survival were higher with radiation but not significantly so. Earlier, the same group showed that the "
+    },
+    {
+     "text": "cystectomy bed accounted for 29% of pelvic relapses even after clear margins",
+     "bold": true
+    },
+    {
+     "text": " (Urol Oncol 2021), which is why BART treats the bed in everyone. A pooled IBIS analysis with the Cairo and GETUG trials is planned. For Indian patients, many of whom cannot afford a year of adjuvant immunotherapy, a 5 to 6 week IMRT course is a realistic way to cut pelvic relapse."
+    }
+   ],
+   "sources": [
+    "Murthy V et al. BART acute and late toxicity, phase III RCT. Int J Radiat Oncol Biol Phys 2025;121(3):728-736",
+    "Murthy V et al. BART clinical outcomes, phase III RCT. ASTRO 2025 abstract, Int J Radiat Oncol Biol Phys",
+    "Murthy V et al. Locoregional recurrence after cystectomy. Urol Oncol 2021;39(8):496.e9-496.e15",
+    "ClinicalTrials.gov NCT02951325"
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-preop",
+   "content": [
+    {
+     "text": "Preoperative radiation",
+     "bold": true
+    },
+    {
+     "text": " was tested in six randomised trials in the 1970s to 1990s. Five were negative; the exception, from Cairo (Awwad, 1979), was the only one limited to "
+    },
+    {
+     "text": "cT3 to T4 disease",
+     "bold": true
+    },
+    {
+     "text": ", and a 1998 meta-analysis found no overall benefit. The trials diluted any effect by including early tumours and used crude 2D fields. The idea persists because preoperative radiation could raise the chance of a "
+    },
+    {
+     "text": "clear margin",
+     "bold": true
+    },
+    {
+     "text": ", needs "
+    },
+    {
+     "text": "smaller fields with less bowel in them",
+     "bold": true
+    },
+    {
+     "text": ", and works on "
+    },
+    {
+     "text": "better-oxygenated tumour",
+     "bold": true
+    },
+    {
+     "text": "; in rectal cancer, preoperative treatment beat postoperative in a randomised trial (German "
+    },
+    {
+     "text": "CAO/ARO/AIO-94",
+     "concept": "ro-german-rectal-trial"
+    },
+    {
+     "text": "). Today it is investigational, for example the single-arm "
+    },
+    {
+     "text": "RACE IT",
+     "bold": true
+    },
+    {
+     "text": " study of preoperative radiation with immunotherapy (NCT03529890)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-bart",
+   "questionId": "q-ba-bart"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-io",
+   "content": [
+    {
+     "text": "Adjuvant immunotherapy changed the backdrop.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "CheckMate 274",
+     "bold": true
+    },
+    {
+     "text": " (nivolumab for 1 year) improved disease-free survival over placebo in high-risk resected urothelial cancer. "
+    },
+    {
+     "text": "AMBASSADOR",
+     "bold": true
+    },
+    {
+     "text": " (pembrolizumab for 1 year, NEJM 2025; 702 patients) also improved disease-free survival (median 29.6 vs 14.2 months, HR 0.73); an overall survival gain was not shown at that analysis. "
+    },
+    {
+     "text": "IMvigor010",
+     "bold": true
+    },
+    {
+     "text": " (atezolizumab) was negative overall, but patients with "
+    },
+    {
+     "text": "detectable ",
+     "bold": true
+    },
+    {
+     "text": "circulating tumour DNA",
+     "bold": true,
+     "concept": "ro-circulating-tumour-dna"
+    },
+    {
+     "text": " after surgery benefited. Newer than the 8e, the ctDNA-guided "
+    },
+    {
+     "text": "IMvigor011",
+     "bold": true
+    },
+    {
+     "text": " trial (NEJM 2025) randomised 250 ctDNA-positive patients and found atezolizumab improved both disease-free survival (HR 0.64) and overall survival (HR 0.59); patients who stayed ctDNA-negative did well without treatment (DFS 88% at 2 years). None of these trials reported pelvic failure separately, so we do not know how much immunotherapy lowers pelvic relapse, and "
+    },
+    {
+     "text": "radiation and immunotherapy are not alternatives",
+     "bold": true
+    },
+    {
+     "text": " but may complement each other. Perioperative systemic choices, including NIAGARA, are in \"Muscle-invasive bladder cancer: trimodality bladder preservation, the evidence and choosing patients\"."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-ba-targets",
+   "level": 1,
+   "text": "Patterns of pelvic failure and the consensus CTV",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ba-pof",
+   "content": [
+    {
+     "text": "Target design rests on where the pelvis actually fails. "
+    },
+    {
+     "text": "Baumann et al. (IJROBP 2013)",
+     "bold": true
+    },
+    {
+     "text": " mapped 5-year failure at eight pelvic sites in the 442 Penn patients. pT3 or worse tumours failed more at almost every site, and among them "
+    },
+    {
+     "text": "only margin status changed the pattern",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-pof-tbl",
+   "caption": "5-year failure by site in pT3 patients, by margin status (Penn series, Baumann 2013)",
+   "rowHeaders": true,
+   "columns": [
+    "Site",
+    "Margin negative",
+    "Margin positive"
+   ],
+   "rows": [
+    {
+     "id": "r-pf-ci",
+     "cells": [
+      [
+       {
+        "text": "Common iliac nodes"
+       }
+      ],
+      [
+       {
+        "text": "About 10%"
+       }
+      ],
+      [
+       {
+        "text": "About 9%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pf-obt",
+     "cells": [
+      [
+       {
+        "text": "Obturator nodes"
+       }
+      ],
+      [
+       {
+        "text": "About 9%"
+       }
+      ],
+      [
+       {
+        "text": "About 17%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pf-iee",
+     "cells": [
+      [
+       {
+        "text": "Internal and external iliac nodes"
+       }
+      ],
+      [
+       {
+        "text": "About 7%"
+       }
+      ],
+      [
+       {
+        "text": "About 19%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pf-bed",
+     "cells": [
+      [
+       {
+        "text": "Cystectomy bed",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 2%",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "About 13%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pf-ps",
+     "cells": [
+      [
+       {
+        "text": "Presacral nodes"
+       }
+      ],
+      [
+       {
+        "text": "Under 1%"
+       }
+      ],
+      [
+       {
+        "text": "About 6%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pf-cov",
+     "cells": [
+      [
+       {
+        "text": "Share of failures inside the proposed CTV"
+       }
+      ],
+      [
+       {
+        "text": "76% with iliac and obturator nodes only"
+       }
+      ],
+      [
+       {
+        "text": "91% once presacral nodes and the bed are added"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-pof-more",
+   "content": [
+    {
+     "text": "The conclusion was that "
+    },
+    {
+     "text": "every high-risk patient needs the pelvic sidewall nodes",
+     "bold": true
+    },
+    {
+     "text": " (common, internal and external iliac, obturator), while the "
+    },
+    {
+     "text": "bed and presacral nodes matter most when margins are positive",
+     "bold": true
+    },
+    {
+     "text": ". Reddy (Chicago, 2016) found the same sidewall-dominant pattern with more bed failures after positive margins. Later data pushed the bed back in: at Tata Memorial "
+    },
+    {
+     "text": "29% of failures (9 of 31) were in the bed despite negative margins",
+     "bold": true
+    },
+    {
+     "text": ", and Ghent saw bed relapses in patients whose bed was left out."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-pof",
+   "questionId": "q-ba-pof"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-atlas",
+   "content": [
+    {
+     "text": "Because the targets were poorly defined, "
+    },
+    {
+     "text": "Baumann et al. (IJROBP 2016)",
+     "bold": true
+    },
+    {
+     "text": " built "
+    },
+    {
+     "text": "consensus contouring guidelines",
+     "bold": true
+    },
+    {
+     "text": " with 24 radiation oncologists and urologists from 15 institutions in 5 countries, then tested the written instructions on new contourers and found consistent contours. The proposal: "
+    },
+    {
+     "text": "margin-negative",
+     "bold": true
+    },
+    {
+     "text": " high-risk patients get the "
+    },
+    {
+     "text": "pelvic nodes",
+     "bold": true
+    },
+    {
+     "text": " (internal and external iliac, obturator, distal common iliac and presacral); "
+    },
+    {
+     "text": "margin-positive",
+     "bold": true
+    },
+    {
+     "text": " patients get the "
+    },
+    {
+     "text": "nodes plus the cystectomy bed",
+     "bold": true
+    },
+    {
+     "text": ". Organs at risk are the "
+    },
+    {
+     "text": "rectum, bowel space, pelvic bone marrow and the urinary diversion",
+     "bold": true
+    },
+    {
+     "text": ". NRG, GETUG-AFU, Tata Memorial and Ghent adopted the atlas. An external check from Chicago (Reddy, 2017) suggested raising the top of the common iliac volume to the "
+    },
+    {
+     "text": "aortic bifurcation",
+     "bold": true
+    },
+    {
+     "text": " and widening the obturator region medially."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-bed-tbl",
+   "caption": "Cystectomy bed CTV: the borders of the NRG atlas, kept by IBIS (summarised in our words)",
+   "rowHeaders": true,
+   "columns": [
+    "Border",
+    "Where to stop"
+   ],
+   "rows": [
+    {
+     "id": "r-bed-sup",
+     "cells": [
+      [
+       {
+        "text": "Superior"
+       }
+      ],
+      [
+       {
+        "text": "2 cm above the top of the pubic symphysis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bed-ant",
+     "cells": [
+      [
+       {
+        "text": "Anterior"
+       }
+      ],
+      [
+       {
+        "text": "Behind the pubic bones; above and below the symphysis, stop at a vertical plane through its back surface"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bed-post",
+     "cells": [
+      [
+       {
+        "text": "Posterior"
+       }
+      ],
+      [
+       {
+        "text": "Reaches back to touch the outer front third of the anorectum without entering it; higher up, where there is no rectum, stop at a plane drawn upward from the rectum's front wall"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bed-lat",
+     "cells": [
+      [
+       {
+        "text": "Lateral"
+       }
+      ],
+      [
+       {
+        "text": "Out to the obturator internus on each side; below the muscle, out to the vaginal wall or "
+       },
+       {
+        "text": "prostate bed",
+        "concept": "ro-prostate-bed-ctv"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bed-inf",
+     "cells": [
+      [
+       {
+        "text": "Inferior"
+       }
+      ],
+      [
+       {
+        "text": "Men: one CT slice (2 to 3 mm) above the "
+       },
+       {
+        "text": "penile bulb",
+        "concept": "ro-penile-bulb"
+       },
+       {
+        "text": ". Women: 1 cm below the lower edge of the obturator foramen"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-ibis",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "International Bladder Investigator Society (IBIS)",
+     "bold": true
+    },
+    {
+     "text": " updated the guidance in 2022 (Verghote et al., Pract Radiat Oncol), after Ghent mapped its pelvic relapses and found several in a cystectomy bed left out because margins were clear. Nodes are drawn with the "
+    },
+    {
+     "text": "NRG pelvic nodal atlas",
+     "bold": true
+    },
+    {
+     "text": " written for prostate cancer, including the "
+    },
+    {
+     "text": "whole common iliac region up to the aortic bifurcation",
+     "bold": true
+    },
+    {
+     "text": ", with one change: the "
+    },
+    {
+     "text": "7 mm margin around the vessels is not trimmed off bowel",
+     "bold": true
+    },
+    {
+     "text": ", because bowel moves and trimming underdoses the nodes. The bed borders are unchanged, but the "
+    },
+    {
+     "text": "bed is now included for every pT3 to T4 or node-positive patient whatever the margin",
+     "bold": true
+    },
+    {
+     "text": ", except that it may be left out for a "
+    },
+    {
+     "text": "margin-negative patient with a neobladder",
+     "bold": true
+    },
+    {
+     "text": ". If common iliac nodes were involved, the nodal volume can extend 1 to 2 cm above the bifurcation. This is newer than the NRG atlas: where they differ, follow IBIS and the protocol you treat on."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ba-bed-pearl",
+   "content": [
+    {
+     "text": "Clear margins do not make the bed safe.",
+     "bold": true
+    },
+    {
+     "text": " The NRG atlas left the bed out for margin-negative patients; Cairo treated it in everyone with 92 to 96% local control, Tata Memorial found bed relapses after clear margins, and IBIS now includes it. Leave it out mainly to protect a neobladder when margins are clear."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-ibis",
+   "questionId": "q-ba-ibis"
+  },
+  {
+   "type": "heading",
+   "id": "h-ba-plan",
+   "level": 1,
+   "text": "Selecting, simulating, contouring and dosing",
+   "minutes": 7
+  },
+  {
+   "type": "algorithm",
+   "id": "b-ba-alg",
+   "title": "Should this patient have adjuvant pelvic radiation after cystectomy?",
+   "nodes": [
+    {
+     "id": "n-ba-stage",
+     "text": "What did the pathology show?",
+     "branches": [
+      {
+       "label": "pT2 or less, pN0, clear margins, 10 or more nodes",
+       "outcome": "No radiation; surveillance (pelvic failure about 8%)."
+      },
+      {
+       "label": "pT3 to T4, pN+, positive margin or under 10 nodes",
+       "to": "n-ba-mets"
+      }
+     ]
+    },
+    {
+     "id": "n-ba-mets",
+     "text": "Post-operative CT (or PET-CT) shows distant metastases?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Systemic therapy; radiation only for palliation."
+      },
+      {
+       "label": "No",
+       "to": "n-ba-fit"
+      }
+     ]
+    },
+    {
+     "id": "n-ba-fit",
+     "text": "Recovered, good performance status, and bowel and diversion healed?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Systemic therapy if fit for it, or observation."
+      },
+      {
+       "label": "Yes",
+       "outcome": "Discuss adjuvant RT with the tumour board (NCCN: an option to consider for pT3 to T4 or node-positive disease): strongly for a positive margin or squamous cell carcinoma, or when adjuvant chemotherapy or immunotherapy is not possible. Pelvic nodes plus bed (IBIS), IMRT 50 to 50.4 Gy; ideally before starting immunotherapy, or as part of a clinical trial."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-sim",
+   "content": [
+    {
+     "text": "Timing:",
+     "bold": true
+    },
+    {
+     "text": " start about "
+    },
+    {
+     "text": "6 to 12 weeks after cystectomy",
+     "bold": true
+    },
+    {
+     "text": ", or up to about 4 months when adjuvant chemotherapy comes first. "
+    },
+    {
+     "text": "Restage first",
+     "bold": true
+    },
+    {
+     "text": " with CT (or PET-CT) of chest, abdomen and pelvis to exclude metastases and find gross nodes. "
+    },
+    {
+     "text": "Simulation:",
+     "bold": true
+    },
+    {
+     "text": " empty the stoma bag; give oral contrast if bowel loops are to be drawn individually; intravenous contrast helps vessel delineation but is often withheld for poor renal function. The "
+    },
+    {
+     "text": "rectum is often distended after cystectomy",
+     "bold": true
+    },
+    {
+     "text": "; avoid strong laxatives to chase it, because the distension usually persists through treatment and a plan built on an artificially empty rectum will not match."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-contour",
+   "content": [
+    {
+     "text": "Contouring tips (IBIS and expert guidance):",
+     "bold": true
+    },
+    {
+     "text": " do "
+    },
+    {
+     "text": "not carve the nodal or bed CTV out of bowel",
+     "bold": true
+    },
+    {
+     "text": ", since bowel moves daily. Small lymphoceles may sit inside the nodal CTV; large ones can be partly excluded in node-negative patients. Draw the "
+    },
+    {
+     "text": "bowel as one bag",
+     "bold": true
+    },
+    {
+     "text": " from at least 3 cm above the target down to the last visible loop. Find an "
+    },
+    {
+     "text": "ileal conduit",
+     "bold": true
+    },
+    {
+     "text": " by tracing a ureter down from the renal pelvis (a radiologist and contrast help), and draw the "
+    },
+    {
+     "text": "stoma",
+     "bold": true
+    },
+    {
+     "text": " as an avoidance structure. Contour the "
+    },
+    {
+     "text": "neobladder",
+     "bold": true
+    },
+    {
+     "text": " as an organ at risk."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ba-dose-tbl",
+   "caption": "Adjuvant dose schedules in trials and guidelines",
+   "rowHeaders": true,
+   "columns": [
+    "Setting",
+    "Schedule",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-ds-std",
+     "cells": [
+      [
+       {
+        "text": "Standard elective dose"
+       }
+      ],
+      [
+       {
+        "text": "50 to 50.4 Gy in 25 to 28 fractions",
+        "bold": true
+       },
+       {
+        "text": " (guidelines allow 45 to 50.4 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "Ghent, NRG GU001, BART, Cairo 2024; NCCN"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-bid",
+     "cells": [
+      [
+       {
+        "text": "Twice daily (Cairo)"
+       }
+      ],
+      [
+       {
+        "text": "45 Gy in 30 fractions of 1.5 Gy, two a day"
+       }
+      ],
+      [
+       {
+        "text": "Cairo phase II and III"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-bed",
+     "cells": [
+      [
+       {
+        "text": "Bed boost for positive margin"
+       }
+      ],
+      [
+       {
+        "text": "Simultaneous boost to 54 to 56 Gy in 28 (BART); 55 Gy in 25 (Bladder-Aid, Milan); sequential to 55.8 Gy (Emory)"
+       }
+      ],
+      [
+       {
+        "text": "Trial protocols"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-node",
+     "cells": [
+      [
+       {
+        "text": "Gross or positive nodes"
+       }
+      ],
+      [
+       {
+        "text": "Boost if small bowel allows (Ghent gave a simultaneous boost to positive nodes, to 64 Gy)"
+       }
+      ],
+      [
+       {
+        "text": "Case by case"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-twice",
+   "content": [
+    {
+     "text": "Is 45 Gy twice daily weaker than 50 Gy daily? On paper, with an "
+    },
+    {
+     "text": "alpha/beta",
+     "concept": "ro-alpha-beta-ratio"
+    },
+    {
+     "text": " of 10, 45 Gy in 1.5 Gy fractions gives an EQD2 of about "
+    },
+    {
+     "text": "43 Gy",
+     "bold": true
+    },
+    {
+     "text": ". But it finishes in about "
+    },
+    {
+     "text": "3 weeks instead of 5",
+     "bold": true
+    },
+    {
+     "text": ", so less "
+    },
+    {
+     "text": "tumour repopulation",
+     "concept": "ro-accelerated-repopulation"
+    },
+    {
+     "text": " occurs during treatment; once that is counted, the two schedules are close, which is why the 8e calls their BED similar."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-dose",
+   "questionId": "q-ba-dose"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-tech",
+   "content": [
+    {
+     "text": "Technique:",
+     "bold": true
+    },
+    {
+     "text": " IMRT, VMAT or protons are strongly recommended; NRG GU001, BART and GETUG-AFU 30 required IMRT (the older Cairo trials used 3D conformal fields). In a well-made IMRT plan the urinary diversion's mean dose can be held to about 5 Gy or less. A planning comparison (Baumann, Med Dosim 2015) found "
+    },
+    {
+     "text": "IMRT and pencil-beam protons both lowered bowel and rectal dose compared with 3D conformal plans",
+     "bold": true
+    },
+    {
+     "text": ", with no clear winner between them. Spare the "
+    },
+    {
+     "text": "stoma, conduit and neobladder",
+     "bold": true
+    },
+    {
+     "text": " as priorities and verify set-up with "
+    },
+    {
+     "text": "daily cone-beam CT",
+     "bold": true
+    },
+    {
+     "text": ". Pelvic bone marrow matters too: in the Emory phase II trial, higher mean marrow dose predicted lower white cell and neutrophil nadirs, and proton plans cut mean marrow dose (about 27 to 16 Gy) and small bowel dose (about 22 to 13 Gy)."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-ba-plan-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "dafdffe54fc560806edfc401a8099cd31bcfc0b0b5947eade756db485da7d849",
+    "width": 800,
+    "height": 1170
+   },
+   "alt": "Top: sagittal and axial CT slices comparing a VMAT photon plan with a proton plan for postoperative pelvic radiation; red high-dose regions cover a U-shaped pelvic nodal and cystectomy bed target, with a wider low-dose wash in the VMAT plan. Bottom: dose-volume histogram with two steep CTV curves between about 51 and 55 Gy and lower small bowel and bone marrow curves for protons than for VMAT.",
+   "caption": "Postoperative pelvic radiation after cystectomy (Emory phase II trial, 50.4 Gy with a higher-dose CTV), VMAT beside a comparison proton plan. Both cover the nodal and bed CTV; the DVH shows protons lowering mean small bowel (about 21 to 14 Gy) and bone marrow dose (about 26 to 18 Gy) in this patient.",
+   "source": {
+    "origin": "open-licence",
+    "title": "VMAT and proton plans with DVH for postoperative bladder radiation (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8768898/",
+    "licence": "cc-by-3.0",
+    "credit": "Plan: Int J Part Ther 2021;8(3):1-10, CC BY 3.0, via PMC",
+    "retrievedAt": "2026-12-21"
+   }
+  },
+  {
+   "type": "heading",
+   "id": "h-ba-tox",
+   "level": 1,
+   "text": "Toxicity, the neobladder, immunotherapy and follow-up",
+   "minutes": 6
+  },
+  {
+   "type": "table",
+   "id": "b-ba-tox-tbl",
+   "caption": "Reported serious toxicity with modern adjuvant radiation",
+   "rowHeaders": true,
+   "columns": [
+    "Study",
+    "Technique",
+    "Serious toxicity"
+   ],
+   "rows": [
+    {
+     "id": "r-tx-cairo",
+     "cells": [
+      [
+       {
+        "text": "Cairo phase II (2018)"
+       }
+      ],
+      [
+       {
+        "text": "3D conformal, 45 Gy twice daily, with chemotherapy"
+       }
+      ],
+      [
+       {
+        "text": "Late grade 3 or worse bowel: "
+       },
+       {
+        "text": "6.7% vs 2.2%",
+        "bold": true
+       },
+       {
+        "text": " with chemotherapy alone"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tx-ghent",
+     "cells": [
+      [
+       {
+        "text": "Ghent (2022)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT 50 Gy in 25"
+       }
+      ],
+      [
+       {
+        "text": "Acute grade 3 bowel 6% (4 of 72) plus one grade 5 bowel obstruction; 2-year cumulative grade 3 or worse bowel "
+       },
+       {
+        "text": "17%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tx-bart",
+     "cells": [
+      [
+       {
+        "text": "BART (2025)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT 50.4 Gy in 28, bed and nodes"
+       }
+      ],
+      [
+       {
+        "text": "Acute grade 2: 17.5% vs 1.1%; acute grade 3: 1.6% vs 4.2% (observation); late grade 3 to 4: "
+       },
+       {
+        "text": "8.4% vs 10.5%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tx-neo",
+     "cells": [
+      [
+       {
+        "text": "Neobladder series (Ballas 2017)"
+       }
+      ],
+      [
+       {
+        "text": "Pelvic nodal RT, 25 patients"
+       }
+      ],
+      [
+       {
+        "text": "No acute grade 3 bowel effects, one grade 3 urinary event, no late grade 2 or worse"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-neob",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "neobladder is not an absolute bar",
+     "bold": true
+    },
+    {
+     "text": " to adjuvant radiation if bowel-sparing IMRT is used and, with clear margins, the bed is left out. The concerns are neobladder or conduit "
+    },
+    {
+     "text": "fibrosis, incontinence, fistula, ureteroileal stricture and small-bowel obstruction",
+     "bold": true
+    },
+    {
+     "text": ". Many of these also occur after cystectomy alone, which is why BART saw similar late grade 3 to 4 rates in both arms. Grade with "
+    },
+    {
+     "text": "CTCAE v5",
+     "bold": true
+    },
+    {
+     "text": ": for example, grade 3 diarrhoea means 7 or more extra stools a day over baseline, a severe rise in ostomy output, or a need for admission; grade 3 small-bowel obstruction means admission or elective surgery is needed."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ba-tox-trap",
+   "title": "Where people go wrong: blaming every late problem on radiation",
+   "content": [
+    {
+     "text": "Uretero-intestinal strictures, conduit stenosis and bowel adhesions are surgical complications too. In BART, late grade 3 to 4 events ran at about "
+    },
+    {
+     "text": "10% with observation alone",
+     "bold": true
+    },
+    {
+     "text": ". Investigate a late hydronephrosis for recurrence and stricture before calling it radiation injury."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ba-io-rt",
+   "content": [
+    {
+     "text": "Radiation with immunotherapy:",
+     "bold": true
+    },
+    {
+     "text": " there are no phase I data for the adjuvant setting, but definitive bladder chemoradiation to about 64 Gy with atezolizumab had acceptable acute toxicity in "
+    },
+    {
+     "text": "INTACT (SWOG/NRG S1806)",
+     "bold": true
+    },
+    {
+     "text": " although grade 3 events were somewhat more frequent with atezolizumab, mostly blood counts (see \"Bladder radiation: toxicity, follow-up, salvage, palliation and uncommon histologies\"), and the adjuvant dose is lower and given without concurrent chemotherapy. The authors' advice: give "
+    },
+    {
+     "text": "radiation before starting immunotherapy",
+     "bold": true
+    },
+    {
+     "text": ", as AMBASSADOR required when radiation was used, since immunotherapy then runs for about a year. If immunotherapy has already begun, either pause it during radiation or confirm the patient has no immune-related bowel toxicity first, because pelvic radiation can worsen colitis. An ASTRO consensus on these questions was planned when the 8e was written."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-tox",
+   "questionId": "q-ba-tox"
+  },
+  {
+   "type": "text",
+   "id": "b-ba-follow",
+   "content": [
+    {
+     "text": "Follow-up",
+     "bold": true
+    },
+    {
+     "text": " follows the post-cystectomy schedule (NCCN): CT of chest, abdomen and pelvis (urographic phase for the upper tracts) roughly every 3 to 6 months for 2 years, then less often; renal function and electrolytes; urethral checks where the urethra was kept; and "
+    },
+    {
+     "text": "vitamin B12",
+     "bold": true
+    },
+    {
+     "text": " yearly with ileal diversions. Ask at each visit about bowel frequency, stoma output, continence and leg swelling, and record toxicity by CTCAE v5."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-ba-io",
+   "questionId": "q-ba-io"
+  },
+  {
+   "type": "summary",
+   "id": "b-ba-summary",
+   "points": [
+    {
+     "id": "p-ba-1",
+     "text": [
+      {
+       "text": "About one in three patients with pT3 or worse disease relapses in the pelvis after cystectomy; perioperative chemotherapy does not prevent it, and salvage rarely works."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-2",
+     "text": [
+      {
+       "text": "Penn/SWOG risk: pT3+ with positive margin or under 10 nodes, about 41% at 5 years; pT3+ otherwise about 20%; pT2 or less about 8%."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-3",
+     "text": [
+      {
+       "text": "Cairo trials: radiation lifts pelvic control (96% vs 69% with chemotherapy alone); survival gains are suggestive, not proven."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-4",
+     "text": [
+      {
+       "text": "NRG GU001 (randomised phase II) closed for poor accrual. BART (Tata Memorial, 153 patients) showed no excess grade 3 toxicity and cut locoregional recurrence (8% vs 26%) without a significant survival gain yet; GETUG-AFU 30 results are awaited."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-5",
+     "text": [
+      {
+       "text": "Sidewall nodes fail most; the bed fails after positive margins and sometimes after clear ones. IBIS: nodes to the aortic bifurcation plus the bed for all, except a margin-negative neobladder."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-6",
+     "text": [
+      {
+       "text": "IMRT 50 to 50.4 Gy in 25 to 28 fractions, boost a positive-margin bed to about 54 to 56 Gy, daily CBCT, spare stoma, conduit and neobladder."
+      }
+     ]
+    },
+    {
+     "id": "p-ba-7",
+     "text": [
+      {
+       "text": "Offer it firmly for positive margins, squamous cell carcinoma and patients who cannot have systemic therapy; give it before immunotherapy."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ba-salvage",
+   "stem": "A 64-year-old had cystectomy and ileal conduit 14 months ago for pT3bN0 urothelial cancer, clear margins, 14 nodes. CT now shows a 4 cm left obturator nodal mass with small bowel loops draped over it; no distant disease. Why is curative salvage radiation hard here?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Urothelial cancer is intrinsically radioresistant"
+    },
+    {
+     "key": "B",
+     "text": "Gross disease needs more than about 60 Gy, above what the adjacent small bowel tolerates"
+    },
+    {
+     "key": "C",
+     "text": "The ileal conduit cannot be spared by any technique"
+    },
+    {
+     "key": "D",
+     "text": "Prior chemotherapy prevents further radiation"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Bladder cancer is radioresponsive; trimodality therapy cures many. The limit is bowel, not tumour biology.",
+     "C": "IMRT routinely keeps conduit dose low; the conduit is not the main barrier.",
+     "D": "Chemotherapy history does not forbid radiation; it may even sensitise."
+    },
+    "whyRight": "Without a bladder, small bowel falls into the pelvis. A gross nodal mass needs **more than about 60 Gy** in 2 Gy fractions, while small bowel tolerates about **50 to 55 Gy**. That is why pelvic relapse has a median survival of about 9 months and why prevention at about 50 Gy for microscopic disease is the better strategy.",
+    "memoryCues": [
+     "Salvage needs 60+, bowel tolerates about 54.",
+     "Prevent rather than chase."
+    ],
+    "allOptions": {
+     "A": "False premise.",
+     "B": "Correct.",
+     "C": "IMRT spares the conduit.",
+     "D": "Not a contraindication."
+    },
+    "references": [
+     {
+      "source": "Baumann BC et al. Bladder cancer patterns of pelvic failure. Int J Radiat Oncol Biol Phys 2013"
+     },
+     {
+      "source": "Christodouleas JP et al. Int J Radiat Oncol Biol Phys 2016 (editorial: a question worth asking)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "treatment",
+    "recurrence"
+   ],
+   "teaches": [
+    "b-ba-salvage"
+   ]
+  },
+  {
+   "id": "q-ba-risk",
+   "stem": "After cystectomy for urothelial cancer, which patient falls in the Penn/SWOG high-risk group for pelvic failure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "pT2 N1, clear margins, 18 nodes removed"
+    },
+    {
+     "key": "B",
+     "text": "pT3a N0, clear margins, 7 nodes removed"
+    },
+    {
+     "key": "C",
+     "text": "pT3b N0, clear margins, 15 nodes removed"
+    },
+    {
+     "key": "D",
+     "text": "pT2 N0, focal positive soft tissue margin, 12 nodes"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Node positivity feels high risk, but in the competing-risk model pN dropped out; pT2 is the low group.",
+     "C": "pT3b sounds advanced, but with clear margins and 10 or more nodes this is the intermediate group (about 20%).",
+     "D": "A positive margin raises risk only in the model when the tumour is pT3 or more; pT2 stays low risk."
+    },
+    "whyRight": "High risk is **pT3 or more with either a positive margin or fewer than 10 nodes removed**: about **41%** pelvic failure at 5 years. A low node count signals an incomplete dissection.",
+    "memoryCues": [
+     "High = pT3+ plus R+ or <10 nodes.",
+     "pN drops out with competing risks."
+    ],
+    "allOptions": {
+     "A": "Low risk group.",
+     "B": "Correct: under 10 nodes.",
+     "C": "Intermediate.",
+     "D": "Low (pT2)."
+    },
+    "references": [
+     {
+      "source": "Christodouleas JP et al. Cancer 2014;120:1272-1280"
+     },
+     {
+      "source": "Baumann BC et al. Int J Radiat Oncol Biol Phys 2013;85:81-88"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "risk",
+    "prognosis"
+   ],
+   "teaches": [
+    "b-ba-risk-tbl",
+    "b-ba-risk-intro"
+   ]
+  },
+  {
+   "id": "q-ba-zag",
+   "stem": "In the Cairo randomised phase II trial of adjuvant gemcitabine-cisplatin with or without radiation after cystectomy, what was the main finding?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Overall survival improved significantly with radiation"
+    },
+    {
+     "key": "B",
+     "text": "2-year locoregional control improved from about 69% to 96% with radiation"
+    },
+    {
+     "key": "C",
+     "text": "Radiation doubled late grade 3 bowel toxicity to over 20%"
+    },
+    {
+     "key": "D",
+     "text": "Benefit was confined to squamous cell carcinoma"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "OS trended better (71% vs 60%) but was not significant; the trial was not powered for it.",
+     "C": "Late grade 3 or worse bowel toxicity was 6.7% vs 2.2%, low with 3D conformal planning.",
+     "D": "Benefit was seen regardless of histology; most patients were urothelial."
+    },
+    "whyRight": "The primary end point was **locoregional control: 96% vs 69% at 2 years**. Disease-free (68% vs 56%) and overall survival (71% vs 60%) leaned the same way without reaching significance.",
+    "memoryCues": [
+     "Cairo: 96 vs 69 local control.",
+     "Survival trends only."
+    ],
+    "allOptions": {
+     "A": "Not significant.",
+     "B": "Correct.",
+     "C": "6.7% vs 2.2%.",
+     "D": "All histologies."
+    },
+    "references": [
+     {
+      "source": "Zaghloul MS et al. JAMA Surg 2018;153:e174591"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials"
+   ],
+   "teaches": [
+    "b-ba-trials-tbl"
+   ]
+  },
+  {
+   "id": "q-ba-bart",
+   "stem": "What has the BART trial from Tata Memorial Centre shown so far (toxicity report 2025, efficacy at ASTRO 2025)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A significant overall survival gain with adjuvant radiation"
+    },
+    {
+     "key": "B",
+     "text": "Fewer locoregional recurrences (about 8% vs 26%) with no excess grade 3 toxicity; disease-free and overall survival not significantly different"
+    },
+    {
+     "key": "C",
+     "text": "Closure for poor accrual, like NRG GU001"
+    },
+    {
+     "key": "D",
+     "text": "That the cystectomy bed can be safely left out after clear margins"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Overall survival was numerically higher with radiation, but the difference was not significant; the trial was powered for locoregional control.",
+     "C": "That was NRG GU001, which closed after 14 patients; BART completed accrual of 153.",
+     "D": "The same group found bed relapses after clear margins, so BART treated the bed in all patients."
+    },
+    "whyRight": "BART first reported toxicity: **more acute grade 2** effects with IMRT but **no difference in acute grade 3 (1.6% vs 4.2%) or late grade 3 to 4 (8.4% vs 10.5%)**. The efficacy report then showed **locoregional recurrence 8% vs 26%** and better locoregional failure-free survival, with disease-free and overall survival trends that did not reach significance.",
+    "memoryCues": [
+     "BART: safe, and fewer pelvic relapses.",
+     "Survival gain not yet proven."
+    ],
+    "allOptions": {
+     "A": "Not significant.",
+     "B": "Correct.",
+     "C": "GU001, not BART.",
+     "D": "Opposite of TMC data."
+    },
+    "references": [
+     {
+      "source": "Murthy V et al. Int J Radiat Oncol Biol Phys 2025;121(3):728-736"
+     },
+     {
+      "source": "Murthy V et al. BART clinical outcomes. ASTRO 2025 annual meeting abstract"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "india"
+   ],
+   "teaches": [
+    "b-ba-india-bart"
+   ]
+  },
+  {
+   "id": "q-ba-io",
+   "stem": "A 59-year-old had cystectomy for pT3bN1 urothelial cancer with a positive soft-tissue margin. Adjuvant nivolumab is planned and the tumour board also recommends pelvic radiation. What sequence fits the expert advice?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give nivolumab for 1 year, then radiation"
+    },
+    {
+     "key": "B",
+     "text": "Give radiation first, then start nivolumab"
+    },
+    {
+     "key": "C",
+     "text": "Choose one; radiation and immunotherapy cannot be combined"
+    },
+    {
+     "key": "D",
+     "text": "Give both concurrently from week 1 without any check of bowel tolerance"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Finishing immunotherapy first delays local therapy by a year, past the window for treating microscopic disease.",
+     "C": "They address different failure patterns; small series show the combination is feasible.",
+     "D": "Pelvic radiation can worsen immune colitis; if both run together, bowel tolerance to immunotherapy should be confirmed first."
+    },
+    "whyRight": "Give **adjuvant radiation before immunotherapy**, as AMBASSADOR required when radiation was used, because immunotherapy then continues for about a year. Immunotherapy trials did not report pelvic failure separately, so radiation is complementary, especially for a positive margin.",
+    "memoryCues": [
+     "RT first, then a year of IO.",
+     "Positive margin: radiate."
+    ],
+    "allOptions": {
+     "A": "Too long a delay.",
+     "B": "Correct.",
+     "C": "Complementary, not exclusive.",
+     "D": "Unsafe without checks."
+    },
+    "references": [
+     {
+      "source": "Bajorin DF et al. (CheckMate 274) N Engl J Med 2021"
+     },
+     {
+      "source": "Apolo AB et al. (AMBASSADOR) N Engl J Med 2025"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "treatment",
+    "immunotherapy"
+   ],
+   "teaches": [
+    "b-ba-io",
+    "b-ba-io-rt"
+   ]
+  },
+  {
+   "id": "q-ba-pof",
+   "stem": "In the Penn patterns-of-failure study, how did a positive margin change where pT3 tumours relapsed in the pelvis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It mostly raised para-aortic failures"
+    },
+    {
+     "key": "B",
+     "text": "It raised cystectomy bed and presacral failures, on top of more sidewall nodal failures"
+    },
+    {
+     "key": "C",
+     "text": "It made no difference; only nodal status mattered"
+    },
+    {
+     "key": "D",
+     "text": "It shifted failures from the nodes entirely into the bed"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Para-aortic nodes lie above the aortic bifurcation and were outside the pelvic failure definition.",
+     "C": "Margin status was the only factor that changed the pattern among pT3 or worse tumours.",
+     "D": "Sidewall nodes stayed the commonest sites; bed failures rose but did not replace them."
+    },
+    "whyRight": "With a positive margin, bed failure rose from about **2% to 13%** and presacral from under 1% to about 6%, while sidewall failures also climbed. Covering nodes alone caught 76% of failures in margin-negative patients; adding bed and presacral caught 91% in margin-positive ones.",
+    "memoryCues": [
+     "Margin positive: add bed and presacral.",
+     "Sidewall nodes always."
+    ],
+    "allOptions": {
+     "A": "Outside the pelvis.",
+     "B": "Correct.",
+     "C": "Margin mattered.",
+     "D": "Nodes still dominate."
+    },
+    "references": [
+     {
+      "source": "Baumann BC et al. Int J Radiat Oncol Biol Phys 2013;85:363-369"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "target volumes"
+   ],
+   "teaches": [
+    "b-ba-pof-tbl",
+    "b-ba-pof"
+   ]
+  },
+  {
+   "id": "q-ba-ibis",
+   "stem": "A 52-year-old man has an orthotopic neobladder after cystectomy for pT3aN1 urothelial cancer with clear margins. Following the IBIS guidance, which CTV is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Pelvic nodes from the aortic bifurcation down, without the cystectomy bed"
+    },
+    {
+     "key": "B",
+     "text": "Cystectomy bed alone"
+    },
+    {
+     "key": "C",
+     "text": "Pelvic nodes plus cystectomy bed, with the nodal margin cropped off all bowel"
+    },
+    {
+     "key": "D",
+     "text": "No radiation; node-positive disease needs only chemotherapy"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Sidewall nodes are the commonest failure sites; the bed alone would miss most relapses.",
+     "C": "IBIS includes the bed for most pT3+ or pN+ patients, but allows leaving it out with clear margins and a neobladder; and it specifically says not to crop the nodal margin off bowel.",
+     "D": "Node-positive disease carries high pelvic risk; radiation is an option alongside systemic therapy."
+    },
+    "whyRight": "IBIS includes the bed for every pT3 to T4 or pN+ patient **except a margin-negative patient with a neobladder**, where omitting it protects the reservoir. Nodes follow the NRG pelvic nodal atlas **up to the aortic bifurcation**, and the 7 mm vessel margin is **not trimmed off bowel**.",
+    "memoryCues": [
+     "Neobladder plus clear margin: nodes only.",
+     "Never crop nodes off bowel."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Misses sidewall.",
+     "C": "Bed optional here; never crop.",
+     "D": "RT is an option."
+    },
+    "references": [
+     {
+      "source": "Verghote F et al. IBIS update of consensus adjuvant RT guidelines. Pract Radiat Oncol 2022;12:524-532"
+     },
+     {
+      "source": "Baumann BC et al. Int J Radiat Oncol Biol Phys 2016;96:78-86"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "target volumes"
+   ],
+   "teaches": [
+    "b-ba-ibis"
+   ]
+  },
+  {
+   "id": "q-ba-dose",
+   "stem": "Which adjuvant schedule matches the modern trials after cystectomy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "64 Gy in 32 fractions to the whole pelvis"
+    },
+    {
+     "key": "B",
+     "text": "50 to 50.4 Gy in 25 to 28 fractions by IMRT, with a boost to about 54 to 56 Gy for a positive-margin bed"
+    },
+    {
+     "key": "C",
+     "text": "30 Gy in 10 fractions with 3D conformal fields"
+    },
+    {
+     "key": "D",
+     "text": "40 Gy in 20 fractions with concurrent cisplatin"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "64 Gy is a definitive bladder dose; it would exceed small bowel tolerance across a large postoperative field.",
+     "C": "30 Gy in 10 is a palliative schedule, too low for microscopic disease.",
+     "D": "Concurrent chemotherapy was not used; Cairo gave chemotherapy sequentially, and 40 Gy is below the tested dose."
+    },
+    "whyRight": "Ghent, NRG GU001, BART and the 2024 Cairo trial gave **50 to 50.4 Gy in 25 to 28 fractions with IMRT**; BART boosted a margin-positive bed to **54 to 56 Gy**. Guidelines allow 45 to 50.4 Gy.",
+    "memoryCues": [
+     "Microscopic disease: about 50 Gy.",
+     "Boost a positive-margin bed."
+    ],
+    "allOptions": {
+     "A": "Definitive dose.",
+     "B": "Correct.",
+     "C": "Palliative.",
+     "D": "Not tested."
+    },
+    "references": [
+     {
+      "source": "Fonteyne V et al. Eur Urol Focus 2022"
+     },
+     {
+      "source": "Murthy V et al. Int J Radiat Oncol Biol Phys 2025"
+     },
+     {
+      "source": "NCCN Guidelines: Bladder Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dose"
+   ],
+   "teaches": [
+    "b-ba-dose-tbl"
+   ]
+  },
+  {
+   "id": "q-ba-tox",
+   "stem": "A patient 9 months after adjuvant IMRT (ileal conduit, BART-style volumes) has new right hydronephrosis. What is the best first step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Diagnose radiation ureteric stricture and stent"
+    },
+    {
+     "key": "B",
+     "text": "Image for pelvic or nodal recurrence and look for a ureteroileal anastomotic stricture"
+    },
+    {
+     "key": "C",
+     "text": "Start steroids for radiation fibrosis"
+    },
+    {
+     "key": "D",
+     "text": "Reassure; hydronephrosis after radiation always resolves"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radiation is one cause, but strictures occur after cystectomy alone and recurrence must be excluded.",
+     "C": "Steroids do not treat fibrotic or malignant obstruction.",
+     "D": "Obstruction threatens the kidney and can signal relapse; it needs work-up."
+    },
+    "whyRight": "Late hydronephrosis after cystectomy has several causes: **anastomotic stricture, recurrence or radiation**. In BART late grade 3 to 4 events were about 10% even with observation, so **rule out recurrence and surgical stricture** before labelling it radiation injury.",
+    "memoryCues": [
+     "New hydronephrosis: think recurrence first.",
+     "Strictures happen without RT."
+    ],
+    "allOptions": {
+     "A": "Premature.",
+     "B": "Correct.",
+     "C": "No role.",
+     "D": "False reassurance."
+    },
+    "references": [
+     {
+      "source": "Murthy V et al. Int J Radiat Oncol Biol Phys 2025"
+     },
+     {
+      "source": "CTCAE v5.0"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-ba-tox-trap",
+    "b-ba-neob"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ba-lrf",
+   "front": "Share of pT3+ patients who relapse in the pelvis after cystectomy?",
+   "back": "About one in three (SWOG 8710: 32% at 5 years).",
+   "sourceBlockId": "b-ba-lrf-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-salvage",
+   "front": "Why is salvage of a pelvic relapse after cystectomy rarely curative?",
+   "back": "Gross disease needs over about 60 Gy; small bowel in the empty pelvis tolerates about 50 to 55 Gy. Median survival about 9 months.",
+   "sourceBlockId": "b-ba-salvage",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-risk",
+   "front": "Penn/SWOG high-risk group for pelvic failure?",
+   "back": "pT3+ with a positive margin or fewer than 10 nodes removed: about 41% at 5 years.",
+   "sourceBlockId": "b-ba-risk-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-risk-int",
+   "front": "Penn/SWOG intermediate group?",
+   "back": "pT3+ with clear margins and 10 or more nodes: about 20% at 5 years.",
+   "sourceBlockId": "b-ba-risk-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-murthy",
+   "front": "Factors in the Tata Memorial (Murthy 2021) pelvic-risk model?",
+   "back": "pT stage, pN stage and lymphovascular invasion (about 7%, 22%, 35%).",
+   "sourceBlockId": "b-ba-other-models",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-zag92",
+   "front": "Zaghloul 1992 (Cairo) adjuvant RT result?",
+   "back": "5-year DFS 25% (observation) vs 44 to 49% (RT); pelvic control 50% vs 87 to 93%. Mostly squamous.",
+   "sourceBlockId": "b-ba-early",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-gu001",
+   "front": "Fate of NRG GU001?",
+   "back": "Randomised phase II (target 185) that closed in 2017 after 14 patients for poor accrual: no efficacy answer.",
+   "sourceBlockId": "b-ba-gu001",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-bart",
+   "front": "BART (Tata Memorial): volume, dose and main result?",
+   "back": "IMRT 50.4 Gy in 28 to bed and nodes up to the aortic bifurcation (SIB 54 to 56 Gy to bed if R+); locoregional recurrence about 8% vs 26%, survival gain not significant.",
+   "sourceBlockId": "b-ba-india-bart",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-bart-tox",
+   "front": "BART late grade 3 to 4 toxicity, RT vs observation?",
+   "back": "8.4% vs 10.5%: no excess.",
+   "sourceBlockId": "b-ba-tox-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-preop",
+   "front": "Status of preoperative RT before cystectomy?",
+   "back": "Five of six old trials negative, meta-analysis no benefit; investigational (e.g. RACE IT).",
+   "sourceBlockId": "b-ba-preop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-pof-r0",
+   "front": "Commonest failure sites after pT3 cystectomy with clear margins?",
+   "back": "Sidewall nodes: common iliac, obturator, internal/external iliac. Bed about 2%.",
+   "sourceBlockId": "b-ba-pof-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-pof-r1",
+   "front": "Cystectomy bed failure with a positive margin (pT3, Penn)?",
+   "back": "About 13% at 5 years (vs about 2% with clear margins).",
+   "sourceBlockId": "b-ba-pof-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-oar",
+   "front": "OARs named in the 2016 adjuvant bladder consensus?",
+   "back": "Rectum, bowel space, pelvic bone marrow, urinary diversion.",
+   "sourceBlockId": "b-ba-atlas",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-bed-sup",
+   "front": "Superior border of the cystectomy bed CTV?",
+   "back": "2 cm above the top of the pubic symphysis.",
+   "sourceBlockId": "b-ba-bed-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-ibis",
+   "front": "IBIS: when may the cystectomy bed be left out?",
+   "back": "Only for a margin-negative patient with a neobladder; otherwise include it for all pT3-4 or pN+.",
+   "sourceBlockId": "b-ba-ibis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-timing",
+   "front": "When does adjuvant RT start after cystectomy?",
+   "back": "About 6 to 12 weeks after surgery; up to about 4 months if chemotherapy comes first.",
+   "sourceBlockId": "b-ba-sim",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-dose",
+   "front": "Standard adjuvant dose after cystectomy?",
+   "back": "50 to 50.4 Gy in 25 to 28 fractions by IMRT (guidelines 45 to 50.4 Gy).",
+   "sourceBlockId": "b-ba-dose-tbl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-neob",
+   "front": "Is a neobladder a contraindication to adjuvant RT?",
+   "back": "Not absolute: use bowel-sparing IMRT and omit the bed if margins are clear.",
+   "sourceBlockId": "b-ba-neob",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-io-seq",
+   "front": "Adjuvant RT and immunotherapy: which first?",
+   "back": "Radiation first, then a year of immunotherapy (as in AMBASSADOR).",
+   "sourceBlockId": "b-ba-io-rt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ba-imv011",
+   "front": "IMvigor011: who benefits from adjuvant atezolizumab?",
+   "back": "Patients with detectable ctDNA after cystectomy: DFS HR 0.64 and OS HR 0.59 (NEJM 2025).",
+   "sourceBlockId": "b-ba-io",
+   "kind": "manual"
+  }
+ ]
+}

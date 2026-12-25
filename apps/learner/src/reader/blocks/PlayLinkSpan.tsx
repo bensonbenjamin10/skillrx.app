@@ -1,4 +1,5 @@
 import { Platform, Text } from 'react-native';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { useVideoLinks } from './media/video/VideoLinks';
 import { PLAY_CHIP_FACE, PLAY_CHIP_WEB, playChipText } from './runText';
@@ -14,6 +15,7 @@ import type { PlayLink } from './media/video/videoTime';
  */
 export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLink; style: object[] }) {
   const t = useReaderTheme();
+  const grow = useGrown();
   const links = useVideoLinks();
   if (!links) return <Text style={style}>{text}</Text>;
   const web = Platform.OS === 'web';
@@ -21,7 +23,7 @@ export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLi
   const look = on ? { color: t.onAccent, backgroundColor: t.teal } : { color: t.tealText, backgroundColor: t.tealTint };
   return (
     <Text accessibilityRole="link" accessibilityLabel={on ?? text} accessibilityHint="Plays this part of the video" onPress={() => links.play(link)} suppressHighlighting style={[...style, web ? reach : null]} {...(web ? STORED(text) : null)}>
-      <Text style={[{ ...PLAY_CHIP_FACE, ...look }, web ? PLAY_CHIP_WEB : null]}>{playChipText(text, web, on)}</Text>
+      <Text style={[grow({ ...PLAY_CHIP_FACE, ...look }), web ? PLAY_CHIP_WEB : null]}>{playChipText(text, web, on)}</Text>
     </Text>
   );
 }

@@ -60,6 +60,38 @@
     "q-ckdc-esa",
     "q-ckdc-start"
   ],
+  "concepts": [
+    {
+      "slug": "ckd-mbd",
+      "name": "CKD-mineral and bone disorder (CKD-MBD)",
+      "definition": [
+        {
+          "text": "Abnormal calcium, phosphate, PTH and vitamin D, abnormal bone, and vessel calcification in CKD. FGF-23 rises first, calcitriol falls, then PTH climbs (secondary hyperparathyroidism)."
+        }
+      ],
+      "block": "b-ckdc-mbd-path"
+    },
+    {
+      "slug": "uraemia",
+      "name": "Uraemia",
+      "definition": [
+        {
+          "text": "Syndrome of GFR below about 15: tiredness, nausea, itch, restless legs and neuropathy, then bleeding, pericarditis and encephalopathy. Urea is a marker, not the toxin."
+        }
+      ],
+      "block": "b-ckdc-uraemia"
+    },
+    {
+      "slug": "kidney-failure-risk-equation",
+      "name": "Kidney Failure Risk Equation",
+      "definition": [
+        {
+          "text": "Uses age, sex, eGFR and UACR to give the 2-year and 5-year risk of kidney failure. A 5-year risk of 3 to 5% supports referral; a 2-year risk above 40% means prepare for dialysis or transplant."
+        }
+      ],
+      "block": "b-ckdc-kfre"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +112,14 @@
           "bold": true
         },
         {
-          "text": ". Early signs are vague: tiredness, poor appetite, nausea in the morning, itching, poor sleep and poor concentration. Later come weight and muscle loss, a metallic taste, hiccups, restless legs, peripheral neuropathy, a bleeding tendency from platelet dysfunction, pericarditis and, at the end, encephalopathy with asterixis, myoclonus and seizures. Urea is a marker, not the toxin: symptoms track GFR, nutrition and the patient more than any one number."
+          "text": ". Early signs are vague: tiredness, poor appetite, nausea in the morning, itching, poor sleep and poor concentration. Later come weight and muscle loss, a metallic taste, hiccups, "
+        },
+        {
+          "text": "restless legs",
+          "concept": "restless-legs-syndrome"
+        },
+        {
+          "text": ", peripheral neuropathy, a bleeding tendency from platelet dysfunction, pericarditis and, at the end, encephalopathy with asterixis, myoclonus and seizures. Urea is a marker, not the toxin: symptoms track GFR, nutrition and the patient more than any one number."
         }
       ]
     },
@@ -307,7 +346,12 @@
       "id": "b-ckdc-anaemia",
       "content": [
         {
-          "text": "Anaemia of CKD is normocytic and hypoproliferative",
+          "text": "Anaemia of CKD",
+          "bold": true,
+          "concept": "anaemia-of-ckd"
+        },
+        {
+          "text": " is normocytic and hypoproliferative",
           "bold": true
         },
         {
@@ -404,7 +448,8 @@
         },
         {
           "text": "secondary hyperparathyroidism",
-          "bold": true
+          "bold": true,
+          "concept": "secondary-hyperparathyroidism"
         },
         {
           "text": ". The glands grow, become nodular and stop responding to calcium; autonomous secretion with hypercalcaemia is tertiary hyperparathyroidism."
@@ -569,7 +614,8 @@
       "content": [
         {
           "text": "Calciphylaxis",
-          "bold": true
+          "bold": true,
+          "concept": "calciphylaxis"
         },
         {
           "text": " (calcific uraemic arteriolopathy) is the deadliest calcification: painful violaceous skin plaques that ulcerate and turn black, on fatty areas such as thighs and abdomen, mostly on dialysis. Risk rises with high phosphate, calcium load, warfarin and obesity. Treatment is wound care, pain relief, stopping warfarin and calcium, intensified dialysis and often sodium thiosulfate."
@@ -859,7 +905,11 @@
             ],
             [
               {
-                "text": "Nephrogenic systemic fibrosis with older agents at eGFR under 30"
+                "text": "Nephrogenic systemic fibrosis",
+                "concept": "nephrogenic-systemic-fibrosis"
+              },
+              {
+                "text": " with older agents at eGFR under 30"
               }
             ],
             [
@@ -1014,7 +1064,14 @@
           "bold": true
         },
         {
-          "text": " The Kidney Failure Risk Equation uses age, sex, eGFR and UACR to give the 2-year and 5-year risk of kidney failure. KDIGO 2024: "
+          "text": " The Kidney Failure Risk Equation uses age, sex, eGFR and "
+        },
+        {
+          "text": "UACR",
+          "concept": "urine-albumin-creatinine-ratio"
+        },
+        {
+          "text": " to give the 2-year and 5-year risk of kidney failure. KDIGO 2024: "
         },
         {
           "text": "a 5-year risk of 3 to 5% supports referral to a nephrologist; a 2-year risk above 10% supports multidisciplinary care; and a 2-year risk above 40% is the time to prepare for kidney replacement",
@@ -1083,7 +1140,12 @@
           "id": "i-serositis",
           "text": [
             {
-              "text": "Uraemic pericarditis or pleuritis.",
+              "text": "Uraemic pericarditis",
+              "bold": true,
+              "concept": "uraemic-pericarditis"
+            },
+            {
+              "text": " or pleuritis.",
               "bold": true
             }
           ]
@@ -1093,7 +1155,8 @@
           "text": [
             {
               "text": "Uraemic encephalopathy",
-              "bold": true
+              "bold": true,
+              "concept": "uraemic-encephalopathy"
             },
             {
               "text": ": confusion, asterixis, myoclonus, seizures."
@@ -1545,6 +1608,9 @@
       ],
       "teaches": [
         "b-ckdc-mbd-path"
+      ],
+      "concepts": [
+        "ckd-mbd"
       ]
     },
     {
@@ -1826,6 +1892,9 @@
       "teaches": [
         "b-ckdc-fistula",
         "b-ckdc-kfre"
+      ],
+      "concepts": [
+        "kidney-failure-risk-equation"
       ]
     }
   ],

@@ -54,6 +54,38 @@
     "q-htx-refer",
     "q-htx-denerv"
   ],
+  "concepts": [
+    {
+      "slug": "cardiac-allograft-vasculopathy",
+      "name": "Cardiac allograft vasculopathy",
+      "definition": [
+        {
+          "text": "Immune-driven diffuse narrowing of a transplanted heart's arteries, in about half of recipients by 10 years. Silent as the heart is denervated. Statin for all; mTOR inhibitors slow it."
+        }
+      ],
+      "block": "b-htx-cav"
+    },
+    {
+      "slug": "advanced-heart-failure-referral",
+      "name": "Advanced heart failure: when to refer",
+      "definition": [
+        {
+          "text": "I NEED HELP lists the triggers: inotropes, NYHA III to IV, end-organ dysfunction, EF 35% or less, ICD shocks, more than one admission a year, oedema, low BP, drugs not tolerated. One is enough."
+        }
+      ],
+      "block": "b-htx-ineed"
+    },
+    {
+      "slug": "mechanical-circulatory-support",
+      "name": "Temporary mechanical circulatory support",
+      "definition": [
+        {
+          "text": "Devices that buy time in cardiogenic shock as a bridge to decision: intra-aortic balloon pump, percutaneous microaxial pump (Impella) or VA-ECMO."
+        }
+      ],
+      "block": "b-htx-mcs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -67,7 +99,14 @@
       "id": "b-htx-refer",
       "content": [
         {
-          "text": "The basics of advanced heart failure, the LVAD and transplant are in \"Chronic heart failure: four pillars, devices and advanced care\". This note goes further. The commonest error is "
+          "text": "The basics of advanced heart failure, the "
+        },
+        {
+          "text": "LVAD",
+          "concept": "lvad"
+        },
+        {
+          "text": " and transplant are in \"Chronic heart failure: four pillars, devices and advanced care\". This note goes further. The commonest error is "
         },
         {
           "text": "referring too late",
@@ -284,7 +323,8 @@
         },
         {
           "text": "endomyocardial biopsy",
-          "bold": true
+          "bold": true,
+          "concept": "endomyocardial-biopsy"
         },
         {
           "text": " (ISHLT 0R to 3R); grade 2R or higher is treated with pulse methylprednisolone. "
@@ -294,7 +334,14 @@
           "bold": true
         },
         {
-          "text": " comes with donor-specific antibodies and is treated with plasma exchange, IVIG and sometimes rituximab. Rejection is often silent; it can present as new atrial flutter or AF, a falling EF or heart failure. Surveillance biopsies are frequent in the first year; "
+          "text": " comes with "
+        },
+        {
+          "text": "donor-specific antibodies",
+          "concept": "donor-specific-antibodies"
+        },
+        {
+          "text": " and is treated with plasma exchange, IVIG and sometimes rituximab. Rejection is often silent; it can present as new atrial flutter or AF, a falling EF or heart failure. Surveillance biopsies are frequent in the first year; "
         },
         {
           "text": "gene expression profiling and donor-derived cell-free DNA",
@@ -367,7 +414,21 @@
           "bold": true
         },
         {
-          "text": " Skin cancer is the commonest cancer; post-transplant lymphoproliferative disorder follows EBV, highest in an EBV-negative recipient of a positive donor; and calcineurin inhibitors slowly damage the kidneys. Median survival after heart transplant is now about 12 years."
+          "text": " Skin cancer is the commonest cancer; "
+        },
+        {
+          "text": "post-transplant lymphoproliferative disorder",
+          "concept": "ptld"
+        },
+        {
+          "text": " follows EBV, highest in an EBV-negative recipient of a positive donor; and calcineurin inhibitors slowly damage the kidneys. Median survival after "
+        },
+        {
+          "text": "heart transplant",
+          "concept": "heart-transplantation"
+        },
+        {
+          "text": " is now about 12 years."
         }
       ]
     },
@@ -452,7 +513,15 @@
         {
           "id": "r1",
           "cells": [
-            "Low flow, low pulsatility, suction alarms, ventricular ectopics",
+            [
+              {
+                "text": "Low flow, low pulsatility, suction alarms, "
+              },
+              {
+                "text": "ventricular ectopics",
+                "concept": "premature-ventricular-complex"
+              }
+            ],
             "Too little preload: bleeding, dehydration, **right ventricular failure**, tamponade",
             "Echo; fluids; look for bleeding; support the RV"
           ]
@@ -469,7 +538,18 @@
           "id": "r3",
           "cells": [
             "Melaena, falling Hb",
-            "GI bleeding from angiodysplasia and acquired von Willebrand disease on warfarin",
+            [
+              {
+                "text": "GI bleeding from "
+              },
+              {
+                "text": "angiodysplasia",
+                "concept": "angiodysplasia"
+              },
+              {
+                "text": " and acquired von Willebrand disease on warfarin"
+              }
+            ],
             "Hold antithrombotics briefly, endoscopy, transfuse; octreotide for recurrent bleeds"
           ]
         },
@@ -507,7 +587,14 @@
           "bold": true
         },
         {
-          "text": ". Most are done in the south and west: Tamil Nadu (TRANSTAN) leads, followed by Karnataka, Maharashtra and Telangana, with green corridors and air transfers to move hearts within the 4-hour ischaemic window, and some government medical colleges now transplant. Allocation runs through NOTTO's national, regional and state networks under the THOTA rules. Durable LVADs are implanted in only a few centres because of their cost, so "
+          "text": ". Most are done in the south and west: Tamil Nadu (TRANSTAN) leads, followed by Karnataka, Maharashtra and Telangana, with green corridors and air transfers to move hearts within the 4-hour ischaemic window, and some government medical colleges now transplant. Allocation runs through NOTTO's national, regional and state networks under the "
+        },
+        {
+          "text": "THOTA",
+          "concept": "thota"
+        },
+        {
+          "text": " rules. Durable LVADs are implanted in only a few centres because of their cost, so "
         },
         {
           "text": "early referral, while transplant is still possible, matters more in India than anywhere",
@@ -645,6 +732,9 @@
       "teaches": [
         "b-htx-refer",
         "b-htx-ineed"
+      ],
+      "concepts": [
+        "advanced-heart-failure-referral"
       ]
     },
     {
@@ -804,6 +894,9 @@
       ],
       "teaches": [
         "b-htx-cav"
+      ],
+      "concepts": [
+        "cardiac-allograft-vasculopathy"
       ]
     },
     {

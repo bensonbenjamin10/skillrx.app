@@ -5,7 +5,7 @@ import { PathPlanService } from '../service/path-plan.service';
 
 const r = routes.path;
 
-/** The Path tab (R1-37): the signed-in doctor's whole plan by week. */
+/** The signed-in doctor's whole plan by week (R1-37): read by Plan with Rx, and by installed apps with the Path tab. */
 @Controller()
 @UseGuards(AuthGuard)
 export class PathPlanController {

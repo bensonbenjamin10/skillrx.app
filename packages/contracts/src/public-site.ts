@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DailyMinutes, SegmentId } from './curriculum';
+import { DailyMinutes, ExamCalendar, SegmentId } from './curriculum';
 import { PathPreview } from './path';
 import { route } from './route';
 import { WaitlistJoinBody, WaitlistLeaveBody, WaitlistResponse } from './public-waitlist';
@@ -20,11 +20,17 @@ const Part = z.string().regex(/^[a-z0-9-]{1,40}$/, 'a lower-case id');
 export const PublicPreviewParams = z.object({ segment: Part, specialtyId: Part, residencyYear: Part, examId: Part, minutes: Part });
 export type PublicPreviewParams = z.infer<typeof PublicPreviewParams>;
 
+/** `?date=` on a choice: the exam date she set, in place of the exam's usual date (ADR-0034, the app's opening). */
+export const PublicPreviewQuery = z.object({ date: z.iso.date().optional() });
+export type PublicPreviewQuery = z.infer<typeof PublicPreviewQuery>;
+
 export const PublicPreviewOptions = z.object({
-  segments: z.array(z.object({ id: SegmentId, title: z.string(), hasSpecialty: z.boolean(), hasResidencyYear: z.boolean(), examIds: z.array(z.string()).min(1) })),
-  /** `short`: the name as a subject ("Medicine"), as the plan's own lines say it. */
-  specialties: z.array(z.object({ id: z.string(), name: z.string(), short: z.string() })),
-  exams: z.array(z.object({ id: z.string(), name: z.string() })),
+  /** `subtitle`: what the stage reads for ("Learn your specialty, exit exam, NEET SS"), as onboarding says it. */
+  segments: z.array(z.object({ id: SegmentId, title: z.string(), subtitle: z.string(), hasSpecialty: z.boolean(), hasResidencyYear: z.boolean(), examIds: z.array(z.string()).min(1) })),
+  /** `short`: the name as a subject ("Medicine"), as the plan's own lines say it. `degree`: "MD", for "MD General Medicine". */
+  specialties: z.array(z.object({ id: z.string(), name: z.string(), short: z.string(), degree: z.enum(['MD', 'MS']) })),
+  /** `when`: the server's words for the exam's month ("usually held in May", "booked any time", "announced for Aug 2027"). */
+  exams: z.array(z.object({ id: z.string(), name: z.string(), calendar: ExamCalendar, announcedDate: z.iso.date().nullable(), when: z.string() })),
   dailyMinutes: z.array(DailyMinutes),
 });
 export type PublicPreviewOptions = z.infer<typeof PublicPreviewOptions>;
@@ -39,6 +45,14 @@ export const PublicPreviewChoice = z.object({
   targetDate: z.iso.date(),
 });
 export type PublicPreviewChoice = z.infer<typeof PublicPreviewChoice>;
+
+export const PublicFinish = z.object({
+  by: z.iso.date(),
+  line: z.string(),
+  after: z.boolean(),
+  fits: z.object({ minutes: DailyMinutes, line: z.string() }).nullable(),
+});
+export type PublicFinish = z.infer<typeof PublicFinish>;
 
 export const PublicPathPreview = z.object({
   options: PublicPreviewOptions,
@@ -57,6 +71,14 @@ export const PublicPathPreview = z.object({
   upNext: z.array(z.object({ title: z.string(), date: z.iso.date(), day: z.string() })).max(3),
   /** How many notes are published for the subject, and the line that says so. */
   live: z.object({ count: z.number().int().nonnegative(), line: z.string() }),
+  /**
+   * When she finishes every live note once at this daily time (ADR-0034), and the server's sentence for it, always with
+   * the year: "At 30 min a day you finish all 173 notes by Sun 16 May 2027, about 17 months before your exit exam."
+   * `after`: the finish falls after the exam (the app shows the sentence in amber). `fits`: the least daily time on
+   * offer that finishes before the exam, with its words ("finishes before it"); null when none does, or none is needed.
+   * Null while nothing is published.
+   */
+  finish: PublicFinish.nullable(),
   preview: PathPreview,
 });
 export type PublicPathPreview = z.infer<typeof PublicPathPreview>;
@@ -109,8 +131,11 @@ export type AskDemoResponse = z.infer<typeof AskDemoResponse>;
 export const publicSiteRoutes = {
   /** The default choice: a first-year resident on the pilot subject, 15 minutes a night. */
   pathPreview: route({ method: 'GET', path: '/v1/public/path-preview', response: PublicPathPreview }),
-  /** One choice. A choice the catalogue does not offer is VALIDATION_FAILED. May be cached for five minutes. */
-  pathPreviewFor: route({ method: 'GET', path: '/v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes', params: PublicPreviewParams, response: PublicPathPreview }),
+  /**
+   * One choice. A choice the catalogue does not offer is VALIDATION_FAILED, as is a `date` onboarding would refuse.
+   * May be cached for five minutes.
+   */
+  pathPreviewFor: route({ method: 'GET', path: '/v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes', params: PublicPreviewParams, query: PublicPreviewQuery, response: PublicPathPreview }),
   /**
    * A visitor's typed question about `ASK_DEMO`. Needs `WEBSITE_KEY_HEADER`. Never cached. DEMO_LIMIT (429, with
    * `left`, `cap` and `retryAfterSeconds`) once the visitor's or the shared share of the day is used; RATE_LIMITED

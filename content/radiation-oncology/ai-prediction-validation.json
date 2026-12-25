@@ -1,0 +1,1961 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ai-prediction-validation",
+    "title": "AI outcome prediction, radiomics, model validation, pitfalls and regulation",
+    "book": "perez-brady-8e",
+    "chapter": 32,
+    "order": 3,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "Radiomics",
+      "Dosiomics",
+      "AI model validation",
+      "SHIELD-RT",
+      "TRIPOD-AI",
+      "Software as a medical device",
+      "AI regulation India",
+      "ArteraAI"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2156,
+      "to": 2209
+    },
+    "guidelines": [
+      "TRIPOD+AI statement (Collins, BMJ 2024)",
+      "CLAIM 2024 update: checklist for AI in medical imaging (Radiol Artif Intell 2024)",
+      "CONSORT-AI and SPIRIT-AI extensions (Nat Med 2020)",
+      "DECIDE-AI reporting guideline (Nat Med 2022)",
+      "IBSI feature definitions (Zwanenburg, Radiology 2020)",
+      "FDA final guidance on PCCPs for AI-enabled device software (December 2024)",
+      "IMDRF Software as a Medical Device: key definitions (2013)",
+      "Medical Devices Rules, 2017 (CDSCO, India)",
+      "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare (2023)",
+      "NCCN Guidelines: Prostate Cancer (current version)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-aip-calib",
+    "q-aip-shield"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-radiomics",
+      "name": "Radiomics",
+      "definition": [
+        {
+          "text": "Turning an image into hundreds of measured features (shape, first-order statistics, texture) inside a contour, then modelling them to predict outcome, toxicity or tumour genotype."
+        }
+      ],
+      "block": "b-aip-radiomics"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aip-radiomics",
+      "level": 1,
+      "text": "Radiomics, dosiomics and deep image features",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-aip-radiomics",
+      "content": [
+        {
+          "text": "Radiomics",
+          "bold": true
+        },
+        {
+          "text": " turns an image into numbers. Formulas applied to the voxel intensities inside a contour give hundreds of "
+        },
+        {
+          "text": "features",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "shape",
+          "bold": true
+        },
+        {
+          "text": " (volume, sphericity), "
+        },
+        {
+          "text": "first-order",
+          "bold": true
+        },
+        {
+          "text": " statistics (mean, skewness, entropy of the intensity histogram) and "
+        },
+        {
+          "text": "texture",
+          "bold": true
+        },
+        {
+          "text": " (how intensities are arranged in space). Combined with a statistical or ML model, they aim to predict outcome, toxicity, or tumour genotype ("
+        },
+        {
+          "text": "radiogenomics",
+          "bold": true
+        },
+        {
+          "text": "), as a non-invasive biomarker."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aip-pipeline",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-aip-pipeline-i1",
+          "text": [
+            {
+              "text": "Question first.",
+              "bold": true
+            },
+            {
+              "text": " Is there a clinical decision the model would change, and what is the current benchmark it must beat?"
+            }
+          ]
+        },
+        {
+          "id": "b-aip-pipeline-i2",
+          "text": [
+            {
+              "text": "Data.",
+              "bold": true
+            },
+            {
+              "text": " Choose the modality, collect and curate images and outcomes, contour, check quality; record scanner, slice thickness and reconstruction kernel."
+            }
+          ]
+        },
+        {
+          "id": "b-aip-pipeline-i3",
+          "text": [
+            {
+              "text": "Preprocess.",
+              "bold": true
+            },
+            {
+              "text": " Resample to common voxel size, normalise intensities, reduce artefacts so features mean the same across scanners."
+            }
+          ]
+        },
+        {
+          "id": "b-aip-pipeline-i4",
+          "text": [
+            {
+              "text": "Select features.",
+              "bold": true
+            },
+            {
+              "text": " Drop unstable and redundant features (test-retest, contour variation); reduce dimensions with LASSO or PCA."
+            }
+          ]
+        },
+        {
+          "id": "b-aip-pipeline-i5",
+          "text": [
+            {
+              "text": "Model and validate.",
+              "bold": true
+            },
+            {
+              "text": " Pick a method suited to sample size and outcome type; test on held-out and external data against the standard of care."
+            }
+          ]
+        },
+        {
+          "id": "b-aip-pipeline-i6",
+          "text": [
+            {
+              "text": "After validation.",
+              "bold": true
+            },
+            {
+              "text": " Examine feature importance, subgroup performance, stability and failure cases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-standards",
+      "content": [
+        {
+          "text": "Two community standards keep radiomics honest. The "
+        },
+        {
+          "text": "Image Biomarker Standardisation Initiative (IBSI)",
+          "bold": true
+        },
+        {
+          "text": " defines how each feature is calculated, so values from different software agree. The "
+        },
+        {
+          "text": "Radiomics Quality Score (RQS)",
+          "bold": true
+        },
+        {
+          "text": " grades a study on items such as feature stability testing, external validation, calibration and open data; most published radiomics studies score low, mainly for lack of external validation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-dosiomics",
+      "content": [
+        {
+          "text": "Dosiomics",
+          "bold": true
+        },
+        {
+          "text": " applies the same texture and shape features to the "
+        },
+        {
+          "text": "3D dose distribution",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "DVH",
+          "concept": "ro-dose-volume-histogram"
+        },
+        {
+          "text": " throws away "
+        },
+        {
+          "text": "where",
+          "bold": true
+        },
+        {
+          "text": " the dose falls inside an organ; dosiomic features keep spatial pattern. They improved prediction of rectal and urinary toxicity after prostate RT (most for rectal), pneumonitis after lung SBRT and xerostomia in head and neck cancer, and have been combined with PET and CT features to predict local failure. Compare classic DVH-based "
+        },
+        {
+          "text": "NTCP",
+          "concept": "ro-ntcp"
+        },
+        {
+          "text": " in \"Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-deep",
+      "content": [
+        {
+          "text": "Deep features",
+          "bold": true
+        },
+        {
+          "text": " skip the hand-made formulas: a CNN learns its own image features from raw data. Hand-crafted radiomics needs a full 3D contour of the lesion; some deep methods need only a "
+        },
+        {
+          "text": "single seed click",
+          "bold": true
+        },
+        {
+          "text": " or no contour at all, which removes a source of variation and work. Deep models can also measure "
+        },
+        {
+          "text": "body composition",
+          "bold": true
+        },
+        {
+          "text": " (sarcopenia, which predicts toxicity in head and neck RT) and "
+        },
+        {
+          "text": "coronary calcium",
+          "bold": true
+        },
+        {
+          "text": " on planning CT (cardiac risk), turning every planning scan into a health assessment."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aip-feature-trap",
+      "title": "Where people go wrong: more features than patients",
+      "content": [
+        {
+          "text": "A study with 100 patients and 1,000 features will always find some that \"predict\" the outcome by chance. Without strict feature reduction, a fixed analysis plan and "
+        },
+        {
+          "text": "external validation",
+          "bold": true
+        },
+        {
+          "text": ", the result is noise with a p-value. Ask how many patients had the event, not just how many were studied."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-dosiomics",
+      "questionId": "q-aip-dosiomics"
+    },
+    {
+      "type": "heading",
+      "id": "h-aip-predict",
+      "level": 1,
+      "text": "Outcome, toxicity and response prediction",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-aip-decision",
+      "content": [
+        {
+          "text": "At consultation, AI tools can read information a clinician cannot easily quantify. Examples: a deep model that detects "
+        },
+        {
+          "text": "extranodal extension",
+          "bold": true
+        },
+        {
+          "text": " on pre-treatment CT in head and neck cancer, which bears on whether to escalate adjuvant therapy; quantitative imaging to predict response to chemoradiation in lung cancer; and image-based prediction of histology when biopsy is unsafe. In prescription, models aim to predict a tumour's "
+        },
+        {
+          "text": "radiosensitivity",
+          "bold": true
+        },
+        {
+          "text": " and the dose achievable given its neighbours, before planning reveals a conflict late."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-artera",
+      "content": [
+        {
+          "text": "The most mature example is a "
+        },
+        {
+          "text": "multimodal pathology model for localised prostate cancer",
+          "bold": true
+        },
+        {
+          "text": " (ArteraAI Prostate). It combines "
+        },
+        {
+          "text": "digitised biopsy slides",
+          "bold": true
+        },
+        {
+          "text": " with clinical variables. The 2022 development paper trained and validated it on 5,654 patients from "
+        },
+        {
+          "text": "five NRG/RTOG phase III trials",
+          "bold": true
+        },
+        {
+          "text": " (9202, 9408, 9413, 9910, 0126), and it "
+        },
+        {
+          "text": "risk-stratified better than NCCN risk groups",
+          "bold": true
+        },
+        {
+          "text": " for distant metastasis, biochemical failure, prostate cancer death and overall survival. A "
+        },
+        {
+          "text": "predictive",
+          "bold": true
+        },
+        {
+          "text": " version, built on other trials and locked before testing on RTOG 9408, found that only model-positive men (about a third) gained from short-term "
+        },
+        {
+          "text": "ADT",
+          "concept": "ro-androgen-deprivation-therapy"
+        },
+        {
+          "text": " with RT; model-negative men did not. A separate model for long-term ADT in high-risk men drew on further trials, including RTOG 0521 (the 8e lists 0521 with the others). "
+        },
+        {
+          "text": "Update beyond the 8e:",
+          "bold": true
+        },
+        {
+          "text": " NCCN prostate guidelines have listed it since 2024 among advanced prognostic tools for intermediate- and high-risk disease, with the caution that, without prospective trials, such tools should guide treatment carefully; the FDA authorised it by the De Novo route in 2025."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-toxicity",
+      "content": [
+        {
+          "text": "Toxicity prediction",
+          "bold": true
+        },
+        {
+          "text": " draws on dose distribution, imaging, comorbidity, other treatments (immunotherapy) and germline variants (such as ATM). Published AI models predict dysphagia, xerostomia and mucositis in head and neck cancer, and pneumonitis, oesophagitis, rectal toxicity and seizures elsewhere. In advanced cervical cancer, a deep model analysing rectal dose maps predicted rectal toxicity and its "
+        },
+        {
+          "text": "saliency maps",
+          "bold": true
+        },
+        {
+          "text": " pointed to the rectal regions driving risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-shield",
+      "content": [
+        {
+          "text": "The randomised trial to know: SHIELD-RT (Hong, JCO 2020).",
+          "bold": true
+        },
+        {
+          "text": " An ML model trained on EHR data flagged patients starting RT or chemoradiation at high risk of an emergency visit or admission. Of 963 courses screened, 311 were high risk and were randomised: those given "
+        },
+        {
+          "text": "twice-weekly extra clinical evaluation",
+          "bold": true
+        },
+        {
+          "text": " had fewer acute care visits than those with standard weekly review ("
+        },
+        {
+          "text": "12.3% vs 22.3%",
+          "bold": true
+        },
+        {
+          "text": "). It shows the full chain: model, action, patient outcome, tested prospectively."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-response",
+      "content": [
+        {
+          "text": "Response assessment.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "RECIST",
+          "concept": "ro-recist"
+        },
+        {
+          "text": " measures size and misreads immunotherapy effects such as "
+        },
+        {
+          "text": "pseudoprogression",
+          "bold": true,
+          "concept": "ro-pseudoprogression"
+        },
+        {
+          "text": " and post-radiation change. AI can follow tumours across serial scans: in one lung study, deep models on CT at about 1, 3 and 6 months after RT predicted survival and, in trimodality patients, pathological response, without manual contours. AI-measured tumour volume stratified risk better than manual RECIST, and models can pick early "
+        },
+        {
+          "text": "recurrence hidden within radiation fibrosis",
+          "bold": true
+        },
+        {
+          "text": " after lung SBRT."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-aip-alg",
+      "title": "Should this prediction model change my patient's treatment?",
+      "nodes": [
+        {
+          "id": "n-ext",
+          "text": "Has it been validated on patients outside the development data (another centre or time)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Research only; do not use for decisions."
+            },
+            {
+              "label": "Yes",
+              "to": "n-pop"
+            }
+          ]
+        },
+        {
+          "id": "n-pop",
+          "text": "Does my patient resemble the validation population (disease, stage, treatment, scanner, ethnicity)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Prediction may not hold; use clinical judgement, consider local validation."
+            },
+            {
+              "label": "Yes",
+              "to": "n-cal"
+            }
+          ]
+        },
+        {
+          "id": "n-cal",
+          "text": "Is it calibrated (predicted risk matches observed) and better than current tools?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Do not let it override established risk groups."
+            },
+            {
+              "label": "Yes",
+              "to": "n-act"
+            }
+          ]
+        },
+        {
+          "id": "n-act",
+          "text": "Is there evidence that acting on it improves outcome (trial, guideline listing)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Use it in shared decision-making, explaining its uncertainty."
+            },
+            {
+              "label": "Not yet",
+              "outcome": "Use as supporting information only; document the reasoning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-shield",
+      "questionId": "q-aip-shield"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-artera",
+      "questionId": "q-aip-artera"
+    },
+    {
+      "type": "heading",
+      "id": "h-aip-validate",
+      "level": 1,
+      "text": "Validating a model and the pitfalls that sink it",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-aip-val-levels",
+      "caption": "Levels of validation, weakest to strongest (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "What it means",
+        "What it proves"
+      ],
+      "rows": [
+        {
+          "id": "r-aip-val-levels-1",
+          "cells": [
+            [
+              {
+                "text": "Apparent"
+              }
+            ],
+            [
+              {
+                "text": "Tested on the data it was trained on"
+              }
+            ],
+            [
+              {
+                "text": "Nothing; always optimistic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-val-levels-2",
+          "cells": [
+            [
+              {
+                "text": "Internal (split, cross-validation, bootstrap)"
+              }
+            ],
+            [
+              {
+                "text": "Held-out patients from the same source"
+              }
+            ],
+            [
+              {
+                "text": "Not overfitted to individuals; says little about other centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-val-levels-3",
+          "cells": [
+            [
+              {
+                "text": "Temporal"
+              }
+            ],
+            [
+              {
+                "text": "Same centre, later patients"
+              }
+            ],
+            [
+              {
+                "text": "Holds as practice changes over time"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-val-levels-4",
+          "cells": [
+            [
+              {
+                "text": "External (geographic)"
+              }
+            ],
+            [
+              {
+                "text": "Different centres, scanners, populations"
+              }
+            ],
+            [
+              {
+                "text": "Generalisability; the minimum before clinical use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-val-levels-5",
+          "cells": [
+            [
+              {
+                "text": "Prospective, then randomised impact study"
+              }
+            ],
+            [
+              {
+                "text": "Used live, with outcomes measured"
+              }
+            ],
+            [
+              {
+                "text": "That acting on it helps patients"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-metrics",
+      "content": [
+        {
+          "text": "Report three things, not one. "
+        },
+        {
+          "text": "Discrimination",
+          "bold": true
+        },
+        {
+          "text": ": does the model rank higher-risk patients above lower-risk ones? (AUC for a yes/no outcome, C-index for time to event; 0.5 is chance.) "
+        },
+        {
+          "text": "Calibration",
+          "bold": true
+        },
+        {
+          "text": ": does a predicted 20% risk mean 20 of 100 such patients have the event? (calibration plot, slope and intercept). A model can discriminate well and still be badly calibrated in a new hospital. "
+        },
+        {
+          "text": "Clinical utility",
+          "bold": true
+        },
+        {
+          "text": ": does using it at a chosen threshold do more good than harm? ("
+        },
+        {
+          "text": "decision curve analysis",
+          "bold": true
+        },
+        {
+          "text": ", net benefit)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aip-pitfalls",
+      "caption": "Pitfalls that make an AI model look better than it is (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Pitfall",
+        "What happens",
+        "Check"
+      ],
+      "rows": [
+        {
+          "id": "r-aip-pitfalls-1",
+          "cells": [
+            [
+              {
+                "text": "Overfitting"
+              }
+            ],
+            [
+              {
+                "text": "Too many features or parameters for the number of events"
+              }
+            ],
+            [
+              {
+                "text": "Events per feature; external validation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-2",
+          "cells": [
+            [
+              {
+                "text": "Data leakage"
+              }
+            ],
+            [
+              {
+                "text": "Information from test patients reaches training: same patient's scans in both sets, features selected on all data before splitting"
+              }
+            ],
+            [
+              {
+                "text": "Split by patient before any step"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-3",
+          "cells": [
+            [
+              {
+                "text": "Class imbalance"
+              }
+            ],
+            [
+              {
+                "text": "Rare event (grade 3 toxicity); model predicts \"no\" for everyone and looks accurate"
+              }
+            ],
+            [
+              {
+                "text": "Report sensitivity, precision, AUC-PR, not accuracy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-4",
+          "cells": [
+            [
+              {
+                "text": "Noisy ground truth"
+              }
+            ],
+            [
+              {
+                "text": "Labels are inconsistent contours or poorly graded toxicity"
+              }
+            ],
+            [
+              {
+                "text": "Who labelled, by what standard"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-5",
+          "cells": [
+            [
+              {
+                "text": "Dataset shift"
+              }
+            ],
+            [
+              {
+                "text": "Scanner, protocol, population or practice changes after training"
+              }
+            ],
+            [
+              {
+                "text": "Local testing; monitor drift"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-6",
+          "cells": [
+            [
+              {
+                "text": "Shortcut learning"
+              }
+            ],
+            [
+              {
+                "text": "Model uses a hidden cue (scanner type, a marker, the hospital) linked to the outcome"
+              }
+            ],
+            [
+              {
+                "text": "Saliency review; test across sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-7",
+          "cells": [
+            [
+              {
+                "text": "Spectrum bias"
+              }
+            ],
+            [
+              {
+                "text": "Developed on clear-cut cases, used on borderline ones"
+              }
+            ],
+            [
+              {
+                "text": "Validation population matches use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-pitfalls-8",
+          "cells": [
+            [
+              {
+                "text": "Bias against groups"
+              }
+            ],
+            [
+              {
+                "text": "Under-represented groups get worse performance"
+              }
+            ],
+            [
+              {
+                "text": "Report performance by subgroup"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-ai-vs-stats",
+      "content": [
+        {
+          "text": "AI is not a better version of statistics; it answers a different question.",
+          "bold": true
+        },
+        {
+          "text": " Classical models (regression, Cox) test a prespecified hypothesis with few chosen predictors, give interpretable effects with confidence intervals and are easy to audit for fairness. ML and DL discover patterns in high-dimensional data (images, text, dose grids), select features automatically and predict well, but are less stable, harder to interpret and can amplify bias. For tabular data with a handful of variables, well-built regression often performs as well as ML."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-reporting",
+      "content": [
+        {
+          "text": "Reporting guidelines tell you what a good paper must show. "
+        },
+        {
+          "text": "TRIPOD+AI (BMJ 2024)",
+          "bold": true
+        },
+        {
+          "text": " for prediction models built with regression or ML; "
+        },
+        {
+          "text": "CLAIM",
+          "bold": true
+        },
+        {
+          "text": " (updated 2024) for AI in medical imaging; "
+        },
+        {
+          "text": "CONSORT-AI and SPIRIT-AI (2020)",
+          "bold": true
+        },
+        {
+          "text": " for randomised trials of AI and their protocols; "
+        },
+        {
+          "text": "DECIDE-AI (2022)",
+          "bold": true
+        },
+        {
+          "text": " for early live clinical evaluation. A paper that cannot tick their core items (data sources, handling of missing data, external validation, calibration) should not change practice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-rwd",
+      "content": [
+        {
+          "text": "AI's place in research is "
+        },
+        {
+          "text": "real-world data",
+          "bold": true
+        },
+        {
+          "text": ": it can extract and model routine clinical data at a scale trials cannot, which helps where trials are hard to run (rare tumours such as sarcoma, SBRT versus surgery in early lung cancer) or where practice has outrun evidence. Randomised phase III trials remain the top of the evidence ladder; real-world AI analyses generate hypotheses and fill gaps. See \"Survival analysis, hazard ratios and reading a radiation trial critically\"."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-aip-mn",
+      "mnemonic": "DCU: the three questions for any model",
+      "expansion": [
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "iscrimination (does it rank risk?), "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "alibration (are its numbers right here?), "
+        },
+        {
+          "text": "U",
+          "bold": true
+        },
+        {
+          "text": "tility (does acting on it help, by decision curve or trial?)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-calib",
+      "questionId": "q-aip-calib"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-leak",
+      "questionId": "q-aip-leak"
+    },
+    {
+      "type": "heading",
+      "id": "h-aip-regulation",
+      "level": 1,
+      "text": "Regulation, ethics, privacy and India",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-aip-samd",
+      "content": [
+        {
+          "text": "Regulators treat most clinical AI as "
+        },
+        {
+          "text": "Software as a Medical Device (SaMD)",
+          "bold": true
+        },
+        {
+          "text": ": software with a medical purpose (diagnosis, treatment, prevention) that is not part of a hardware device. The term and its risk framework come from the "
+        },
+        {
+          "text": "International Medical Device Regulators Forum (IMDRF)",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Auto-contouring",
+          "concept": "ro-auto-contouring"
+        },
+        {
+          "text": ", planning decision support and outcome predictors used in care are all SaMD. In the US most reach the market by "
+        },
+        {
+          "text": "510(k)",
+          "bold": true
+        },
+        {
+          "text": " clearance (equivalence to an existing device), some by De Novo, few by full approval."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-numbers",
+      "content": [
+        {
+          "text": "The 8e text predates current figures.",
+          "bold": true
+        },
+        {
+          "text": " It cites about 500 FDA-authorised AI devices by the end of 2022, over three quarters in imaging. The FDA's public list of AI-enabled devices reached "
+        },
+        {
+          "text": "about 1,430 by the end of 2025",
+          "bold": true
+        },
+        {
+          "text": ", still roughly three quarters in radiology. Most reached the market on retrospective performance testing; few authorisations rest on prospective clinical studies."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-locked",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "locked",
+          "bold": true
+        },
+        {
+          "text": " model gives the same output for the same input and changes only by a new authorised version. A "
+        },
+        {
+          "text": "continuously learning",
+          "bold": true
+        },
+        {
+          "text": " model changes as it sees data, which could track practice but also drift unseen. The FDA's answer is the "
+        },
+        {
+          "text": "Predetermined Change Control Plan (PCCP)",
+          "bold": true
+        },
+        {
+          "text": ", finalised in December 2024: the maker states in advance what may change, how changes will be tested and how users will be told. In the EU, AI that is, or is a safety part of, a medical device needing notified-body assessment is "
+        },
+        {
+          "text": "high-risk",
+          "bold": true
+        },
+        {
+          "text": " under the "
+        },
+        {
+          "text": "AI Act (in force August 2024)",
+          "bold": true
+        },
+        {
+          "text": ", on top of the Medical Device Regulation. The chapter proposes "
+        },
+        {
+          "text": "risk-based evaluation",
+          "bold": true
+        },
+        {
+          "text": ": phase I/II-type evidence for low-risk tools used under continuous expert oversight, randomised evidence for high-risk tools acting without routine human review, and "
+        },
+        {
+          "text": "post-market monitoring",
+          "bold": true
+        },
+        {
+          "text": " for all."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aip-ethics",
+      "caption": "Ethics and governance issues (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Issue",
+        "What it means in practice"
+      ],
+      "rows": [
+        {
+          "id": "r-aip-ethics-1",
+          "cells": [
+            [
+              {
+                "text": "Accountability"
+              }
+            ],
+            [
+              {
+                "text": "The clinician remains responsible for decisions made with AI; liability law is still evolving"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-2",
+          "cells": [
+            [
+              {
+                "text": "Transparency"
+              }
+            ],
+            [
+              {
+                "text": "Black-box models are hard to audit for errors and bias; prefer tools that publish training data and failure modes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-3",
+          "cells": [
+            [
+              {
+                "text": "Equity"
+              }
+            ],
+            [
+              {
+                "text": "Models trained on unrepresentative data can widen disparities; ask for subgroup results"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-4",
+          "cells": [
+            [
+              {
+                "text": "Consent and disclosure"
+              }
+            ],
+            [
+              {
+                "text": "Patients should know when AI shaped their care, including in trials classed as minimal risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-5",
+          "cells": [
+            [
+              {
+                "text": "Privacy"
+              }
+            ],
+            [
+              {
+                "text": "De-identifying images, genomic data and notes is hard; faces can be rebuilt from head CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-6",
+          "cells": [
+            [
+              {
+                "text": "Federated learning"
+              }
+            ],
+            [
+              {
+                "text": "Centres share model weights, not patient data; reduces but does not abolish privacy risk (weights can leak information)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aip-ethics-7",
+          "cells": [
+            [
+              {
+                "text": "Commercial conflict"
+              }
+            ],
+            [
+              {
+                "text": "Proprietary planning systems limit independent testing and integration"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aip-india-reg",
+      "content": [
+        {
+          "text": "Regulation in India.",
+          "bold": true
+        },
+        {
+          "text": " Since the February 2020 notification under the Drugs and Cosmetics Act, every medical device, "
+        },
+        {
+          "text": "software included",
+          "bold": true
+        },
+        {
+          "text": ", that is intended for diagnosis, prevention, monitoring or treatment is regulated by "
+        },
+        {
+          "text": "CDSCO",
+          "bold": true
+        },
+        {
+          "text": " under the "
+        },
+        {
+          "text": "Medical Devices Rules, 2017",
+          "bold": true
+        },
+        {
+          "text": ", classed by risk (A to D); licensing became compulsory for class A and B devices from October 2022 and for class C and D from October 2023. The "
+        },
+        {
+          "text": "ICMR 2023 AI guidelines",
+          "bold": true
+        },
+        {
+          "text": " set principles including autonomy, safety, data privacy, accountability, fairness and validity, and require ethics committee review of AI research. The "
+        },
+        {
+          "text": "DPDP Act 2023",
+          "bold": true
+        },
+        {
+          "text": " governs consent for personal data. "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " licenses radiotherapy facilities and approves radiotherapy equipment under the Atomic Energy Act, and its safety code requires a QA programme run by qualified medical physicists. It has no AI-specific rule; in practice an AI tool that changes contours or plans should be commissioned and checked within that programme."
+        }
+      ],
+      "sources": [
+        "Medical Devices Rules, 2017 (CDSCO); Ministry of Health notification S.O. 648(E), 11 February 2020",
+        "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare, 2023",
+        "Digital Personal Data Protection Act, 2023",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: Radiation Therapy Sources, Equipment and Installations"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aip-india-practice",
+      "content": [
+        {
+          "text": "Practice in India.",
+          "bold": true
+        },
+        {
+          "text": " The case for AI is strong: patients per radiation oncologist and per linac are high, and a few centres hold most of the expertise. Standardised auto-contours and plans could lift quality in smaller centres, and AI-assisted peer review across networks could extend senior review. The obstacles are equally real: models trained on Western patients and scanners, advanced-stage tumours that distort anatomy, a mixed fleet including "
+        },
+        {
+          "text": "cobalt units",
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " and older CTs, records split across paper and incompatible systems, and cost. "
+        },
+        {
+          "text": "Validate locally, start with OARs, keep human review",
+          "bold": true
+        },
+        {
+          "text": ", and contribute Indian data to multi-centre and federated efforts."
+        }
+      ],
+      "sources": [
+        "Perez & Brady 8e, chapter 32",
+        "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare, 2023"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aip-future",
+      "content": [
+        {
+          "text": "Where the field is heading, and what it asks of you.",
+          "bold": true
+        },
+        {
+          "text": " Multimodal, foundation and generalist models will combine imaging, pathology, genomics and notes. The barriers named in the chapter remain: scarce standardised data, proprietary software, a focus on easy endpoints (overall survival, Dice) instead of "
+        },
+        {
+          "text": "toxicity and patient-centred outcomes",
+          "bold": true
+        },
+        {
+          "text": ", missing external validation, and opacity. The radiation oncologist's work will move from drawing contours toward "
+        },
+        {
+          "text": "checking AI output, counselling and judgement",
+          "bold": true
+        },
+        {
+          "text": ", and training will need data literacy alongside contouring."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-pccp",
+      "questionId": "q-aip-pccp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-aip-india",
+      "questionId": "q-aip-india"
+    },
+    {
+      "type": "summary",
+      "id": "b-aip-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Radiomics: shape, first-order and texture features; IBSI standardises them, RQS grades studies."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Dosiomics keeps where the dose falls; DVHs only say how much."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Multimodal prostate pathology AI: built on five NRG/RTOG trials, NCCN-listed since 2024, FDA De Novo 2025."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "SHIELD-RT: ML-flagged patients with twice-weekly review had fewer acute care visits (12.3% vs 22.3%)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "External validation is the minimum; report discrimination, calibration and clinical utility."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Pitfalls: overfitting, leakage, imbalance, noisy labels, dataset shift, shortcut learning, subgroup bias."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Reporting: TRIPOD+AI, CLAIM, CONSORT-AI, SPIRIT-AI, DECIDE-AI."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "AI is SaMD; FDA PCCP (2024) governs planned changes; EU AI Act calls medical AI high-risk."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "India: CDSCO (MDR 2017) for the device, AERB for facility QA, ICMR 2023 for ethics, DPDP Act 2023 for data."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aip-dosiomics",
+      "stem": "What does dosiomics add over a DVH-based NTCP model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It replaces the need for contours"
+        },
+        {
+          "key": "B",
+          "text": "It keeps the spatial pattern of dose within the organ, which a DVH discards"
+        },
+        {
+          "key": "C",
+          "text": "It uses only clinical variables"
+        },
+        {
+          "key": "D",
+          "text": "It measures delivered dose with in vivo dosimeters"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dosiomic features are still extracted inside a contoured organ.",
+          "C": "Dosiomics is built on the 3D dose grid, not clinical variables, though both are often combined.",
+          "D": "Dosiomics analyses the planned dose distribution; it is not a measurement method."
+        },
+        "whyRight": "A DVH records **how much** of an organ gets each dose but not **where**. **Dosiomic** texture and shape features describe the dose's spatial pattern, which can carry extra information about toxicity risk.",
+        "memoryCues": [
+          "DVH: how much. Dosiomics: how much and where."
+        ],
+        "allOptions": {
+          "A": "Still needs contours.",
+          "B": "Correct.",
+          "C": "Dose-based.",
+          "D": "Planned dose."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 32"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiomics"
+      ],
+      "teaches": [
+        "b-aip-dosiomics"
+      ]
+    },
+    {
+      "id": "q-aip-shield",
+      "stem": "What did the SHIELD-RT randomised trial show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An AI model predicted pneumonitis better than V20"
+        },
+        {
+          "key": "B",
+          "text": "Extra clinical review of patients flagged by an ML model as high risk reduced acute care visits during RT"
+        },
+        {
+          "key": "C",
+          "text": "AI auto-contouring shortened planning time"
+        },
+        {
+          "key": "D",
+          "text": "Deep learning improved overall survival in lung cancer"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pneumonitis models exist, but SHIELD-RT predicted acute care visits from EHR data.",
+          "C": "SHIELD-RT was not a contouring trial.",
+          "D": "SHIELD-RT did not test survival; its endpoint was acute care visits during treatment."
+        },
+        "whyRight": "SHIELD-RT (Hong, JCO 2020) randomised 311 ML-flagged high-risk courses to **twice-weekly review** versus weekly: acute care visits fell from **22.3% to 12.3%**. It is the model for testing AI by **patient outcome**, not accuracy alone.",
+        "memoryCues": [
+          "SHIELD-RT: flag, act, fewer admissions."
+        ],
+        "allOptions": {
+          "A": "Different question.",
+          "B": "Correct.",
+          "C": "Not contouring.",
+          "D": "Survival not tested."
+        },
+        "references": [
+          {
+            "source": "Hong JC et al. Machine learning-directed clinical evaluations during radiation and chemoradiation therapy: a randomized controlled trial (SHIELD-RT). J Clin Oncol 2020;38:3652-3661"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-aip-shield"
+      ]
+    },
+    {
+      "id": "q-aip-artera",
+      "stem": "A man has NCCN intermediate-risk prostate cancer planned for RT. A multimodal digital pathology test is offered. What evidence base supports this kind of test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A single-centre retrospective series of 200 patients"
+        },
+        {
+          "key": "B",
+          "text": "Development and validation on biopsy slides from several NRG/RTOG phase III radiotherapy trials"
+        },
+        {
+          "key": "C",
+          "text": "A randomised trial showing the test improves survival"
+        },
+        {
+          "key": "D",
+          "text": "Validation only against PSA kinetics"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many AI tools rest on such series, but this one was built on randomised trial cohorts, which is what sets it apart.",
+          "C": "No completed randomised trial has yet assigned treatment by the test; the evidence is prognostic and predictive validation on existing trial data, and NCCN asks that it be used carefully for that reason.",
+          "D": "Endpoints included distant metastasis, prostate cancer death and overall survival."
+        },
+        "whyRight": "The multimodal prostate model was trained and validated on **digitised biopsies from five NRG/RTOG phase III trials** and outperformed NCCN risk groups; a predictive version, locked and then tested on RTOG 9408, identified the men who gain from short-term ADT. That trial-based validation is why NCCN lists it.",
+        "memoryCues": [
+          "Trial slides, trial endpoints."
+        ],
+        "allOptions": {
+          "A": "Not this tool.",
+          "B": "Correct.",
+          "C": "No such trial yet.",
+          "D": "Broader endpoints."
+        },
+        "references": [
+          {
+            "source": "Esteva A et al. Prostate cancer therapy personalization via multi-modal deep learning on randomized phase III clinical trials. npj Digit Med 2022;5:71"
+          },
+          {
+            "source": "Spratt DE et al. Artificial intelligence predictive model for hormone therapy use in prostate cancer. NEJM Evid 2023"
+          },
+          {
+            "source": "NCCN Guidelines: Prostate Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prostate"
+      ],
+      "teaches": [
+        "b-aip-artera"
+      ]
+    },
+    {
+      "id": "q-aip-calib",
+      "stem": "A toxicity model has an AUC of 0.80 in an external cohort, but predicts 30% grade 2 pneumonitis in a group where 10% occurred. What is the problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Poor discrimination"
+        },
+        {
+          "key": "B",
+          "text": "Poor calibration"
+        },
+        {
+          "key": "C",
+          "text": "Data leakage"
+        },
+        {
+          "key": "D",
+          "text": "Class imbalance"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An AUC of 0.80 means the model still ranks patients well; discrimination is acceptable.",
+          "C": "Leakage inflates internal results; it does not explain systematic over-prediction in a new cohort.",
+          "D": "Imbalance affects how accuracy is read, but the issue here is a mismatch of predicted and observed risk."
+        },
+        "whyRight": "The model ranks risk well (**discrimination**) but its absolute numbers are wrong for this population (**calibration**). Recalibrating to local event rates is often needed before predictions are used in counselling.",
+        "memoryCues": [
+          "Ranks right, numbers wrong: calibration."
+        ],
+        "allOptions": {
+          "A": "AUC is fine.",
+          "B": "Correct.",
+          "C": "Not leakage.",
+          "D": "Not the main issue."
+        },
+        "references": [
+          {
+            "source": "Van Calster B et al. Calibration: the Achilles heel of predictive analytics. BMC Med 2019"
+          },
+          {
+            "source": "Collins GS et al. TRIPOD+AI. BMJ 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "validation"
+      ],
+      "teaches": [
+        "b-aip-metrics"
+      ]
+    },
+    {
+      "id": "q-aip-leak",
+      "stem": "A team selects the 20 best radiomic features using all 300 patients, then splits them into training and test sets and reports a test AUC of 0.88. What is wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; the test set was held out for modelling"
+        },
+        {
+          "key": "B",
+          "text": "Data leakage: feature selection used the test patients' outcomes"
+        },
+        {
+          "key": "C",
+          "text": "The test set should be larger than the training set"
+        },
+        {
+          "key": "D",
+          "text": "Radiomic features cannot be selected statistically"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The split looks clean, but the features were chosen knowing every patient's outcome, including the test patients.",
+          "C": "Split proportions vary; the flaw is the order of steps.",
+          "D": "Statistical feature selection (LASSO and others) is standard when done inside the training data."
+        },
+        "whyRight": "Every step that learns from outcomes, including **feature selection**, must happen **after** the split, on training data only. Otherwise the test patients have already shaped the model and the test AUC is inflated: **data leakage**.",
+        "memoryCues": [
+          "Split first, then learn anything."
+        ],
+        "allOptions": {
+          "A": "Leaked.",
+          "B": "Correct.",
+          "C": "Not the flaw.",
+          "D": "Allowed inside training."
+        },
+        "references": [
+          {
+            "source": "Collins GS et al. TRIPOD+AI. BMJ 2024"
+          },
+          {
+            "source": "Lambin P et al. Nat Rev Clin Oncol 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "validation"
+      ],
+      "teaches": [
+        "b-aip-pitfalls"
+      ]
+    },
+    {
+      "id": "q-aip-pccp",
+      "stem": "A vendor wants its auto-contouring model to keep learning from each hospital's edits after approval. Under current US regulation, what makes this possible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; all AI devices must stay locked forever"
+        },
+        {
+          "key": "B",
+          "text": "A Predetermined Change Control Plan agreed in advance describing what may change and how it is tested"
+        },
+        {
+          "key": "C",
+          "text": "Continuous learning needs no regulatory review because it only improves the model"
+        },
+        {
+          "key": "D",
+          "text": "The hospital's ethics committee approval"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Locked models are the default, but the FDA now has a route for planned changes.",
+          "C": "A learning model can also get worse or drift; that is exactly why changes need a plan and testing.",
+          "D": "Ethics committees govern research, not market authorisation of device changes."
+        },
+        "whyRight": "The FDA's **PCCP** guidance (final, December 2024) lets a maker specify in advance the **changes**, the **validation method** and the **user communication**; changes within the plan do not need a fresh submission.",
+        "memoryCues": [
+          "PCCP: plan the change before you change."
+        ],
+        "allOptions": {
+          "A": "Outdated.",
+          "B": "Correct.",
+          "C": "Unsafe assumption.",
+          "D": "Wrong body."
+        },
+        "references": [
+          {
+            "source": "US FDA. Marketing submission recommendations for a predetermined change control plan for AI-enabled device software functions. Final guidance, December 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "regulation"
+      ],
+      "teaches": [
+        "b-aip-locked"
+      ]
+    },
+    {
+      "id": "q-aip-india",
+      "stem": "An Indian hospital plans to buy an imported AI auto-contouring product for clinical use. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Software is not regulated as a medical device in India"
+        },
+        {
+          "key": "B",
+          "text": "It is a medical device under the Medical Devices Rules, 2017, regulated by CDSCO, and should be locally commissioned within the AERB-required QA programme"
+        },
+        {
+          "key": "C",
+          "text": "AERB alone licenses AI software"
+        },
+        {
+          "key": "D",
+          "text": "ICMR guidelines replace any need for local validation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Before the February 2020 notification only a list of notified device types was regulated; since then every medical device, software included, falls under the MDR 2017.",
+          "C": "AERB licenses radiotherapy facilities and approves radiation equipment; licensing of medical device software sits with CDSCO.",
+          "D": "ICMR's guidelines set ethical principles for AI research and use; they do not replace commissioning a tool on local cases."
+        },
+        "whyRight": "Software with a medical purpose is a **medical device** under the **MDR 2017** (CDSCO, risk classes A to D). Clinically, it still needs **local commissioning and QA** like any planning tool, within the QA programme AERB requires of a radiotherapy facility.",
+        "memoryCues": [
+          "India: CDSCO for the device, AERB for the facility, ICMR for ethics, DPDP for data."
+        ],
+        "allOptions": {
+          "A": "Out of date.",
+          "B": "Correct.",
+          "C": "Wrong regulator.",
+          "D": "Misreads ICMR."
+        },
+        "references": [
+          {
+            "source": "Medical Devices Rules, 2017 (CDSCO); notification S.O. 648(E), 11 February 2020"
+          },
+          {
+            "source": "ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare, 2023"
+          },
+          {
+            "source": "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: Radiation Therapy Sources, Equipment and Installations"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "regulation"
+      ],
+      "teaches": [
+        "b-aip-india-reg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aip-feat",
+      "front": "Three classes of radiomic features?",
+      "back": "Shape, first-order (histogram) and texture.",
+      "sourceBlockId": "b-aip-radiomics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-ibsi",
+      "front": "What do IBSI and RQS do?",
+      "back": "IBSI standardises feature calculation; RQS grades the quality of radiomics studies.",
+      "sourceBlockId": "b-aip-standards",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-dosio",
+      "front": "What is dosiomics?",
+      "back": "Radiomic features computed on the 3D dose distribution, keeping spatial dose pattern.",
+      "sourceBlockId": "b-aip-dosiomics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-deep",
+      "front": "Advantage of deep features over hand-crafted radiomics?",
+      "back": "No full 3D contour needed (seed point or none); features learned from raw data.",
+      "sourceBlockId": "b-aip-deep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-artera",
+      "front": "Multimodal prostate AI test (ArteraAI): data, trials, status?",
+      "back": "Digitised biopsy slides plus clinical data; five NRG/RTOG phase III trials (2022); beats NCCN risk groups; NCCN-listed since 2024.",
+      "sourceBlockId": "b-aip-artera",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-shield",
+      "front": "SHIELD-RT result?",
+      "back": "311 ML-flagged high-risk courses randomised; twice-weekly review cut acute care visits from 22.3% to 12.3%.",
+      "sourceBlockId": "b-aip-shield",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-ene",
+      "front": "AI image biomarker in head and neck cancer named in the chapter?",
+      "back": "Extranodal extension detected on pre-treatment CT.",
+      "sourceBlockId": "b-aip-decision",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-resp",
+      "front": "Why does RECIST fall short after RT and immunotherapy?",
+      "back": "Size-only: misreads pseudoprogression and radiation change; AI tracks volume and phenotype.",
+      "sourceBlockId": "b-aip-response",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-ext",
+      "front": "Minimum validation before clinical use?",
+      "back": "External validation on other centres, scanners and populations.",
+      "sourceBlockId": "b-aip-val-levels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-dcu",
+      "front": "Three properties to report for a prediction model?",
+      "back": "Discrimination (AUC/C-index), calibration, clinical utility (decision curve).",
+      "sourceBlockId": "b-aip-metrics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-leak",
+      "front": "What is data leakage?",
+      "back": "Test-set information reaching training, e.g. feature selection on all patients before splitting.",
+      "sourceBlockId": "b-aip-pitfalls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-shortcut",
+      "front": "What is shortcut learning?",
+      "back": "The model uses a hidden cue (scanner, hospital, marker) linked to the outcome instead of the disease.",
+      "sourceBlockId": "b-aip-pitfalls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-tripod",
+      "front": "Reporting guidelines: ML prediction models; AI randomised trials?",
+      "back": "TRIPOD+AI (BMJ 2024); CONSORT-AI and SPIRIT-AI (2020).",
+      "sourceBlockId": "b-aip-reporting",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-samd",
+      "front": "What is SaMD?",
+      "back": "Software as a Medical Device: medical-purpose software not part of hardware (IMDRF term).",
+      "sourceBlockId": "b-aip-samd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-pccp",
+      "front": "What is an FDA PCCP?",
+      "back": "Predetermined Change Control Plan: pre-agreed model changes, testing and user notice (final guidance Dec 2024).",
+      "sourceBlockId": "b-aip-locked",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-fed",
+      "front": "Federated learning?",
+      "back": "Centres share model weights, not patient data; privacy risk reduced, not removed.",
+      "sourceBlockId": "b-aip-ethics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-cdsco",
+      "front": "Who regulates AI medical software in India?",
+      "back": "CDSCO, under the Medical Devices Rules, 2017.",
+      "sourceBlockId": "b-aip-india-reg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aip-dpdp",
+      "front": "Indian data law relevant to AI on patient records?",
+      "back": "Digital Personal Data Protection Act, 2023.",
+      "sourceBlockId": "b-aip-india-reg",
+      "kind": "manual"
+    }
+  ]
+}

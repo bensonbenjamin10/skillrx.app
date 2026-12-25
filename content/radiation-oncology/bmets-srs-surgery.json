@@ -1,0 +1,3149 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "bmets-srs-surgery",
+  "title": "Brain metastases: surgery, radiosurgery dose, SRS versus WBRT and postoperative SRS",
+  "book": "perez-brady-8e",
+  "chapter": 101,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 48
+   },
+   {
+    "segment": "practice",
+    "minutes": 25
+   }
+  ],
+  "aliases": [
+   "Stereotactic radiosurgery for brain metastases",
+   "SRS brain metastases",
+   "RTOG 90-05",
+   "N0574",
+   "N107C",
+   "Cavity SRS",
+   "Postoperative radiosurgery",
+   "Radionecrosis",
+   "Brain metastasis velocity"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 6416,
+   "to": 6459
+  },
+  "guidelines": [
+   "ASTRO brain metastases guideline (Gondi, Pract Radiat Oncol 2022)",
+   "ASCO-SNO-ASTRO brain metastases guideline (Vogelbaum, J Clin Oncol 2022)",
+   "EANO-ESMO brain metastases guideline (Le Rhun, Ann Oncol 2021)",
+   "NCCN Guidelines: Central Nervous System Cancers (current version)",
+   "Postoperative cavity SRS contouring consensus (Soliman, IJROBP 2018)",
+   "AAPM TG-101 stereotactic body radiotherapy report (2010)",
+   "Tata Memorial Centre evidence-based management guidelines"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-bs-dose",
+  "q-bs-n0574"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-cavity-srs",
+   "name": "Cavity (postoperative) SRS",
+   "definition": [
+    {
+     "text": "Standard after resection of a brain metastasis. Single-fraction SRS loses local control in large cavities, so many centres give 27 Gy in 3 or 30 Gy in 5 to those."
+    }
+   ],
+   "block": "b-bs-cavity-pearl"
+  },
+  {
+   "slug": "ro-preoperative-srs",
+   "name": "Preoperative SRS",
+   "definition": [
+    {
+     "text": "Radiosurgery to the intact metastasis before resection: easy to see, no cavity margin, slightly lower dose. An option in experienced centres, not a standard, until NRG BN012 reports."
+    }
+   ],
+   "block": "b-bs-preop"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-bs-surgery",
+   "level": 1,
+   "text": "Surgery for a single brain metastasis",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-bs-terms",
+   "content": [
+    {
+     "text": "Two words are used carefully in the trials. A "
+    },
+    {
+     "text": "single",
+     "bold": true
+    },
+    {
+     "text": " metastasis is the only lesion in the brain, whatever the rest of the body shows. A "
+    },
+    {
+     "text": "solitary",
+     "bold": true
+    },
+    {
+     "text": " metastasis is the only metastasis anywhere. Surgery offers what radiation cannot: "
+    },
+    {
+     "text": "immediate relief of mass effect",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "tissue diagnosis",
+     "bold": true
+    },
+    {
+     "text": ", and removal of a large or necrotic lesion that radiation controls poorly. Radiation, by contrast, relieves pressure only slowly."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bs-surg-trials",
+   "caption": "The three randomised trials of surgery plus WBRT versus WBRT alone for a single metastasis",
+   "rowHeaders": false,
+   "columns": [
+    "Trial",
+    "Patients",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-bs-surg1",
+     "cells": [
+      [
+       {
+        "text": "Patchell",
+        "bold": true
+       },
+       {
+        "text": " (Kentucky, NEJM 1990)"
+       }
+      ],
+      [
+       {
+        "text": "48; KPS 70 or more"
+       }
+      ],
+      [
+       {
+        "text": "Survival "
+       },
+       {
+        "text": "about 40 versus 15 weeks",
+        "bold": true
+       },
+       {
+        "text": "; local recurrence 20% versus 52%; independence kept far longer (about 38 versus 8 weeks)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-surg2",
+     "cells": [
+      [
+       {
+        "text": "Noordijk",
+        "bold": true
+       },
+       {
+        "text": " (Dutch, 1994)"
+       }
+      ],
+      [
+       {
+        "text": "63; good performance status"
+       }
+      ],
+      [
+       {
+        "text": "Survival "
+       },
+       {
+        "text": "about 10 versus 6 months",
+        "bold": true
+       },
+       {
+        "text": "; the gain was confined to patients with "
+       },
+       {
+        "text": "stable extracranial disease",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-surg3",
+     "cells": [
+      [
+       {
+        "text": "Mintz",
+        "bold": true
+       },
+       {
+        "text": " (Canadian, 1996)"
+       }
+      ],
+      [
+       {
+        "text": "84; KPS 50 or more, nearly half with extracranial metastases"
+       }
+      ],
+      [
+       {
+        "text": "No benefit",
+        "bold": true
+       },
+       {
+        "text": " (about 5.6 versus 6.3 months)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-surg-who",
+   "content": [
+    {
+     "text": "Read together, the trials say surgery helps the "
+    },
+    {
+     "text": "fit patient (KPS 70 or more) with controlled extracranial disease",
+     "bold": true
+    },
+    {
+     "text": ", and not the frail patient with spreading cancer. In practice, resect when there is "
+    },
+    {
+     "text": "mass effect or a midline shift",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "obstructive hydrocephalus",
+     "bold": true
+    },
+    {
+     "text": " from a posterior fossa lesion, a lesion "
+    },
+    {
+     "text": "over about 3 to 4 cm",
+     "bold": true
+    },
+    {
+     "text": ", a cystic or necrotic lesion, or "
+    },
+    {
+     "text": "doubt about the diagnosis",
+     "bold": true
+    },
+    {
+     "text": ". Resection alone is never enough: without radiation, the cavity relapses in about half of patients (see the next sections)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bs-cerebellar-pearl",
+   "content": [
+    {
+     "text": "A large cerebellar metastasis with hydrocephalus goes to theatre the same day",
+     "bold": true
+    },
+    {
+     "text": ", not to the simulator. Decompression saves life in hours; radiation follows once the wound heals."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-surg",
+   "questionId": "q-bs-surg"
+  },
+  {
+   "type": "heading",
+   "id": "h-bs-srs",
+   "level": 1,
+   "text": "Radiosurgery: dose by size, technique and radionecrosis",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-bs-srs-what",
+   "content": [
+    {
+     "text": "Stereotactic radiosurgery (SRS) gives "
+    },
+    {
+     "text": "one large dose",
+     "bold": true
+    },
+    {
+     "text": " to a small, sharply defined target with a "
+    },
+    {
+     "text": "steep fall-off",
+     "bold": true
+    },
+    {
+     "text": " into normal brain; split into 2 to 5 fractions it is called fractionated stereotactic RT (FSRT or hypofractionated SRT). It is delivered with "
+    },
+    {
+     "text": "Gamma Knife",
+     "bold": true
+    },
+    {
+     "text": " (cobalt-60 sources, usually prescribed to about the 50% isodose), a "
+    },
+    {
+     "text": "linac",
+     "bold": true
+    },
+    {
+     "text": " with cones or a fine multileaf collimator (prescribed to about the 70 to 90% isodose), or a robotic linac. The target is the "
+    },
+    {
+     "text": "enhancing lesion on thin-slice contrast T1 MRI",
+     "bold": true
+    },
+    {
+     "text": " (1 mm or less) fused to planning CT; the PTV margin is "
+    },
+    {
+     "text": "0 to 2 mm",
+     "bold": true
+    },
+    {
+     "text": ", depending on immobilisation (frame or mask) and image guidance. Plans are judged by "
+    },
+    {
+     "text": "conformity",
+     "bold": true
+    },
+    {
+     "text": " (prescription isodose volume over target volume, ideally under about 1.5 to 2) and "
+    },
+    {
+     "text": "gradient",
+     "bold": true
+    },
+    {
+     "text": " (how fast the dose falls)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bs-dose",
+   "caption": "SRS and FSRT doses for intact metastases and cavities",
+   "rowHeaders": false,
+   "columns": [
+    "Situation",
+    "Dose",
+    "Source"
+   ],
+   "rows": [
+    {
+     "id": "r-bs-dose1",
+     "cells": [
+      [
+       {
+        "text": "Intact lesion "
+       },
+       {
+        "text": "2 cm or less",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "24 Gy",
+        "bold": true
+       },
+       {
+        "text": " maximum tolerated; many centres give 20 to 24 Gy"
+       }
+      ],
+      [
+       {
+        "text": "RTOG 90-05 (Shaw 2000)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-dose2",
+     "cells": [
+      [
+       {
+        "text": "Intact lesion "
+       },
+       {
+        "text": "2.1 to 3 cm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "18 Gy",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "RTOG 90-05"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-dose3",
+     "cells": [
+      [
+       {
+        "text": "Intact lesion "
+       },
+       {
+        "text": "3.1 to 4 cm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "15 Gy",
+        "bold": true
+       },
+       {
+        "text": ", or better FSRT"
+       }
+      ],
+      [
+       {
+        "text": "RTOG 90-05"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-dose4",
+     "cells": [
+      [
+       {
+        "text": "Lesion over about 2.5 to 3 cm, near the brainstem or optic apparatus, or "
+       },
+       {
+        "text": "brain V12",
+        "concept": "ro-brain-v12"
+       },
+       {
+        "text": " Gy over about 10 mL"
+       }
+      ],
+      [
+       {
+        "text": "FSRT 27 Gy in 3 or 30 Gy in 5",
+        "bold": true
+       },
+       {
+        "text": " (24 Gy in 3 and 25 Gy in 5 also used)"
+       }
+      ],
+      [
+       {
+        "text": "ASTRO 2022 (conditional)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-dose5",
+     "cells": [
+      [
+       {
+        "text": "Resection cavity",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Single fraction "
+       },
+       {
+        "text": "12 to 20 Gy by cavity volume",
+        "bold": true
+       },
+       {
+        "text": " (N107C: 20 Gy under 4.2 mL, then 18, 17, 15 and 14 Gy as the volume rises, and 12 Gy for 30 mL or more); for larger cavities "
+       },
+       {
+        "text": "27 Gy in 3 or 30 Gy in 5",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "N107C protocol; ASTRO 2022"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-dose6",
+     "cells": [
+      [
+       {
+        "text": "Before surgery",
+        "bold": true
+       },
+       {
+        "text": " (preoperative SRS)"
+       }
+      ],
+      [
+       {
+        "text": "About 20% below the usual dose; median "
+       },
+       {
+        "text": "15 Gy",
+        "bold": true
+       },
+       {
+        "text": " in the largest series"
+       }
+      ],
+      [
+       {
+        "text": "PROPS-BM (2021)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bs-9005-trap",
+   "title": "Where people go wrong: reading RTOG 90-05 as the dose that controls tumours",
+   "content": [
+    {
+     "text": "RTOG 90-05",
+     "concept": "ro-rtog-90-05"
+    },
+    {
+     "text": " was a "
+    },
+    {
+     "text": "dose-escalation toxicity trial in previously irradiated tumours",
+     "bold": true
+    },
+    {
+     "text": " (recurrent primary brain tumours and metastases after earlier RT). Its numbers are "
+    },
+    {
+     "text": "ceilings set by necrosis",
+     "bold": true
+    },
+    {
+     "text": ", not doses proven to control a tumour. At 15 Gy, lesions of 3 to 4 cm recur often. For large lesions, "
+    },
+    {
+     "text": "fractionate",
+     "bold": true
+    },
+    {
+     "text": " (27 Gy in 3, 30 Gy in 5) or resect."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-necrosis",
+   "content": [
+    {
+     "text": "Radionecrosis",
+     "bold": true,
+     "concept": "ro-radionecrosis"
+    },
+    {
+     "text": " (adverse radiation effect)",
+     "bold": true
+    },
+    {
+     "text": " appears "
+    },
+    {
+     "text": "6 months to 2 years",
+     "bold": true
+    },
+    {
+     "text": " after SRS, in roughly 5 to 15% of treated lesions. Risk rises with "
+    },
+    {
+     "text": "lesion size",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "brain volume receiving 12 Gy",
+     "bold": true
+    },
+    {
+     "text": " (keep V12 at about "
+    },
+    {
+     "text": "10 mL or less",
+     "bold": true
+    },
+    {
+     "text": " for single fractions), "
+    },
+    {
+     "text": "repeat SRS",
+     "bold": true
+    },
+    {
+     "text": " to the same spot, and "
+    },
+    {
+     "text": "concurrent drugs",
+     "bold": true
+    },
+    {
+     "text": ": checkpoint inhibitors, HER2-directed antibody-drug conjugates (T-DM1) and some TKIs. Telling it from tumour growth is hard: "
+    },
+    {
+     "text": "perfusion MRI (low blood volume favours necrosis)",
+     "bold": true
+    },
+    {
+     "text": ", amino-acid PET and serial MRI help, and sometimes only resection answers. Treat only if symptomatic: "
+    },
+    {
+     "text": "steroids",
+     "bold": true
+    },
+    {
+     "text": ", then "
+    },
+    {
+     "text": "bevacizumab",
+     "bold": true
+    },
+    {
+     "text": " (a small randomised trial showed less oedema), laser interstitial thermal therapy, or resection. Single-fraction organ limits (AAPM TG-101): "
+    },
+    {
+     "text": "brainstem maximum about 15 Gy",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "optic pathway maximum about 10 Gy",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-dose",
+   "questionId": "q-bs-dose"
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-necrosis",
+   "questionId": "q-bs-necrosis"
+  },
+  {
+   "type": "heading",
+   "id": "h-bs-vs",
+   "level": 1,
+   "text": "One to four metastases: SRS alone or SRS plus WBRT",
+   "minutes": 11
+  },
+  {
+   "type": "text",
+   "id": "b-bs-boost",
+   "content": [
+    {
+     "text": "The first question was whether SRS adds to "
+    },
+    {
+     "text": "WBRT",
+     "concept": "ro-whole-brain-radiotherapy"
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "RTOG 95-08",
+     "bold": true
+    },
+    {
+     "text": " (Andrews, Lancet 2004; 333 patients with 1 to 3 metastases, WBRT 37.5 Gy in 15 with or without an SRS boost) found "
+    },
+    {
+     "text": "no overall survival gain",
+     "bold": true
+    },
+    {
+     "text": ", except in the planned subgroup with a "
+    },
+    {
+     "text": "single metastasis (about 6.5 versus 4.9 months)",
+     "bold": true
+    },
+    {
+     "text": "; the boost improved local control and performance status and reduced steroid use. A small Pittsburgh trial (27 patients, 2 to 4 lesions) showed far better local control with the boost but used a loose definition of failure. Later reanalysis of RTOG 95-08 by "
+    },
+    {
+     "text": "GPA",
+     "concept": "ro-graded-prognostic-assessment"
+    },
+    {
+     "text": " suggested survival benefit only in the best-prognosis group, a hypothesis."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bs-omit",
+   "caption": "The trials that asked the reverse question: can WBRT be left out after SRS or surgery?",
+   "rowHeaders": false,
+   "columns": [
+    "Trial",
+    "Patients and arms",
+    "Brain control",
+    "Cognition, function and survival"
+   ],
+   "rows": [
+    {
+     "id": "r-bs-omit1",
+     "cells": [
+      [
+       {
+        "text": "JROSG 99-1",
+        "bold": true
+       },
+       {
+        "text": " (Aoyama, JAMA 2006)"
+       }
+      ],
+      [
+       {
+        "text": "132; 1 to 4 lesions; SRS with or without WBRT 30 Gy in 10"
+       }
+      ],
+      [
+       {
+        "text": "1-year brain recurrence "
+       },
+       {
+        "text": "76% without versus 47% with WBRT",
+        "bold": true
+       },
+       {
+        "text": "; more salvage needed"
+       }
+      ],
+      [
+       {
+        "text": "Survival "
+       },
+       {
+        "text": "same",
+        "bold": true
+       },
+       {
+        "text": " (about 8 versus 7.5 months)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-omit2",
+     "cells": [
+      [
+       {
+        "text": "EORTC 22952",
+        "bold": true
+       },
+       {
+        "text": " (Kocher, JCO 2011)"
+       }
+      ],
+      [
+       {
+        "text": "359; 1 to 3 lesions after SRS or surgery; WBRT or observation"
+       }
+      ],
+      [
+       {
+        "text": "WBRT "
+       },
+       {
+        "text": "cut local and distant relapse (most after surgery: operated site 27% versus 59%)",
+        "bold": true
+       },
+       {
+        "text": " and reduced neurological death"
+       }
+      ],
+      [
+       {
+        "text": "Functional independence and survival same",
+        "bold": true
+       },
+       {
+        "text": " (about 10 months)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-omit3",
+     "cells": [
+      [
+       {
+        "text": "MD Anderson",
+        "bold": true
+       },
+       {
+        "text": " (Chang, Lancet Oncol 2009)"
+       }
+      ],
+      [
+       {
+        "text": "58; 1 to 3 lesions; SRS with or without WBRT"
+       }
+      ],
+      [
+       {
+        "text": "Better control with WBRT"
+       }
+      ],
+      [
+       {
+        "text": "Memory decline at 4 months "
+       },
+       {
+        "text": "52% with WBRT versus 24% without",
+        "bold": true
+       },
+       {
+        "text": "; stopped early. Survival oddly longer with SRS alone"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-omit4",
+     "cells": [
+      [
+       {
+        "text": "NCCTG N0574 / Alliance",
+        "bold": true
+       },
+       {
+        "text": " (Brown, JAMA 2016)"
+       }
+      ],
+      [
+       {
+        "text": "213; 1 to 3 lesions under 3 cm; SRS with or without WBRT 30 Gy in 12"
+       }
+      ],
+      [
+       {
+        "text": "1-year local control "
+       },
+       {
+        "text": "90% versus 73%",
+        "bold": true
+       },
+       {
+        "text": "; distant control "
+       },
+       {
+        "text": "92% versus 70%",
+        "bold": true
+       },
+       {
+        "text": ", both better with WBRT"
+       }
+      ],
+      [
+       {
+        "text": "Cognitive deterioration at 3 months 92% with WBRT versus 64% without",
+        "bold": true
+       },
+       {
+        "text": "; quality of life better without; "
+       },
+       {
+        "text": "survival same",
+        "bold": true
+       },
+       {
+        "text": " (about 7.4 months with WBRT versus 10.4 without, not significant)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-synthesis",
+   "content": [
+    {
+     "text": "The pattern is consistent: "
+    },
+    {
+     "text": "WBRT roughly halves brain relapse, does not lengthen life, and costs memory and quality of life.",
+     "bold": true
+    },
+    {
+     "text": " So the standard for "
+    },
+    {
+     "text": "1 to 4 metastases (and many with 5 to 10)",
+     "bold": true
+    },
+    {
+     "text": " in a patient with reasonable performance status is "
+    },
+    {
+     "text": "SRS alone with MRI every 2 to 3 months",
+     "bold": true
+    },
+    {
+     "text": ", and salvage SRS for new lesions (ASTRO 2022; ASCO-SNO-ASTRO 2021; EANO-ESMO 2021). The 8e chapter's authors stress the other side: WBRT prevents neurological death in some trials, and secondary analyses suggest favourable-GPA NSCLC patients may live longer with it. Treat that as a reason to "
+    },
+    {
+     "text": "discuss",
+     "bold": true
+    },
+    {
+     "text": ", not to give WBRT routinely."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-bs-surveillance-trap",
+   "title": "Where people go wrong: leaving out WBRT means leaving out surveillance",
+   "content": [
+    {
+     "text": "Omitting WBRT works only because "
+    },
+    {
+     "text": "new lesions are found small",
+     "bold": true
+    },
+    {
+     "text": " and treated with SRS. That needs "
+    },
+    {
+     "text": "MRI every 2 to 3 months for the first year",
+     "bold": true
+    },
+    {
+     "text": ", then less often, and a patient who can come back. If follow-up imaging is unlikely, the case for SRS alone weakens."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-n0574",
+   "questionId": "q-bs-n0574"
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-jrosg",
+   "questionId": "q-bs-jrosg"
+  },
+  {
+   "type": "heading",
+   "id": "h-bs-postop",
+   "level": 1,
+   "text": "After resection: cavity SRS, and SRS before surgery",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-bs-patchell98",
+   "content": [
+    {
+     "text": "Radiation after resection is not optional. "
+    },
+    {
+     "text": "Patchell (JAMA 1998)",
+     "bold": true
+    },
+    {
+     "text": " randomised 95 patients after resection of a single metastasis to WBRT (50.4 Gy in 28) or observation. Without WBRT, "
+    },
+    {
+     "text": "70% relapsed in the brain",
+     "bold": true
+    },
+    {
+     "text": " (46% at the operated site); with it, 18%. "
+    },
+    {
+     "text": "Neurological death fell from 44% to 14%",
+     "bold": true
+    },
+    {
+     "text": ". Survival was the same, but the trial was powered for recurrence, not survival. The question since then has been which radiation: whole brain or just the cavity."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-bs-cavity-trials",
+   "caption": "Cavity SRS: the two randomised trials",
+   "rowHeaders": false,
+   "columns": [
+    "Trial",
+    "Design",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-bs-cav1",
+     "cells": [
+      [
+       {
+        "text": "MD Anderson",
+        "bold": true
+       },
+       {
+        "text": " (Mahajan, Lancet Oncol 2017)"
+       }
+      ],
+      [
+       {
+        "text": "132; 1 to 3 metastases, complete resection; "
+       },
+       {
+        "text": "cavity SRS versus observation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "12-month local control "
+       },
+       {
+        "text": "72% versus 43%",
+        "bold": true
+       },
+       {
+        "text": "; control best for cavities from tumours "
+       },
+       {
+        "text": "2.5 cm or less",
+        "bold": true
+       },
+       {
+        "text": " (about 91%); survival same"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bs-cav2",
+     "cells": [
+      [
+       {
+        "text": "NCCTG N107C / CEC.3",
+        "bold": true
+       },
+       {
+        "text": " (Brown, Lancet Oncol 2017)"
+       }
+      ],
+      [
+       {
+        "text": "194; one resected metastasis (cavity 5 cm or less) and up to 3 intact; "
+       },
+       {
+        "text": "cavity SRS 12 to 20 Gy versus WBRT",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Cognitive-deterioration-free survival longer with SRS",
+        "bold": true
+       },
+       {
+        "text": " (HR about 0.47); survival same (about 12 months); but "
+       },
+       {
+        "text": "surgical-bed control at 12 months about 61% versus 81%",
+        "bold": true
+       },
+       {
+        "text": " and earlier intracranial progression with SRS"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-bs-cavity-pearl",
+   "content": [
+    {
+     "text": "Surgery then cavity SRS is the standard",
+     "bold": true
+    },
+    {
+     "text": " (ASTRO 2022, NCCN), but N107C showed single-fraction cavity SRS loses local control in large cavities. That is why many centres now give "
+    },
+    {
+     "text": "FSRT (27 Gy in 3 or 30 Gy in 5)",
+     "bold": true
+    },
+    {
+     "text": " to larger cavities, and why preoperative SRS is being tested."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-cavity-tech",
+   "content": [
+    {
+     "text": "Contouring a cavity",
+     "bold": true
+    },
+    {
+     "text": " (consensus of Soliman, IJROBP 2018). Use a postoperative contrast MRI fused to planning CT, ideally within about 3 to 4 weeks of surgery, before the cavity regrows or shrinks. The CTV is the "
+    },
+    {
+     "text": "whole enhancing cavity wall plus the surgical tract",
+     "bold": true
+    },
+    {
+     "text": " seen on imaging. Where the tumour touched the dura before surgery, extend "
+    },
+    {
+     "text": "5 to 10 mm along the bone flap",
+     "bold": true
+    },
+    {
+     "text": " beyond the contact; where it touched a venous sinus, "
+    },
+    {
+     "text": "1 to 5 mm along the sinus",
+     "bold": true
+    },
+    {
+     "text": ". Do not add margin into normal brain beyond these. PTV 0 to 2 mm. Piecemeal resection and posterior fossa tumours carry a higher risk of "
+    },
+    {
+     "text": "nodular leptomeningeal disease",
+     "bold": true
+    },
+    {
+     "text": " after surgery."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-preop",
+   "content": [
+    {
+     "text": "Preoperative SRS",
+     "bold": true
+    },
+    {
+     "text": " treats the intact lesion, which is easy to see, needs no cavity margin and can take a slightly lower dose; it may also sterilise cells that spill at surgery. In the "
+    },
+    {
+     "text": "PROPS-BM",
+     "bold": true
+    },
+    {
+     "text": " cohort (Prabhu, 2021; 242 patients, median 15 Gy, surgery usually within days), cavity recurrence was about "
+    },
+    {
+     "text": "15% at 1 year",
+     "bold": true
+    },
+    {
+     "text": " and meningeal disease about "
+    },
+    {
+     "text": "6%",
+     "bold": true
+    },
+    {
+     "text": ", with "
+    },
+    {
+     "text": "4%",
+     "bold": true
+    },
+    {
+     "text": " serious surgical complications. Randomised evidence is pending: "
+    },
+    {
+     "text": "NRG BN012",
+     "bold": true
+    },
+    {
+     "text": " compares preoperative with postoperative SRS for a resectable metastasis of 2 to 5 cm (up to 4 lesions in total). Until it reports, preoperative SRS is an option in experienced centres, not a standard."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-n107c",
+   "questionId": "q-bs-n107c"
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-cavity",
+   "questionId": "q-bs-cavity"
+  },
+  {
+   "type": "heading",
+   "id": "h-bs-multi",
+   "level": 1,
+   "text": "Five or more metastases, distant relapse and small cell lung cancer",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-bs-jlgk",
+   "content": [
+    {
+     "text": "Number matters less than "
+    },
+    {
+     "text": "total volume",
+     "bold": true
+    },
+    {
+     "text": ". The Japanese "
+    },
+    {
+     "text": "JLGK0901",
+     "bold": true
+    },
+    {
+     "text": " study (Yamamoto, Lancet Oncol 2014; about 1,200 patients, largest lesion under 10 mL and under 3 cm, "
+    },
+    {
+     "text": "total volume 15 mL or less",
+     "bold": true
+    },
+    {
+     "text": ") treated 1 to 10 metastases with SRS alone: patients with "
+    },
+    {
+     "text": "5 to 10 lesions lived as long as those with 2 to 4",
+     "bold": true
+    },
+    {
+     "text": " (median about 10.8 months each), with similar toxicity and cognitive outcomes. A randomised MD Anderson trial in "
+    },
+    {
+     "text": "4 to 15 metastases",
+     "bold": true
+    },
+    {
+     "text": " (Li, 2020 report) found "
+    },
+    {
+     "text": "better memory with SRS than with WBRT",
+     "bold": true
+    },
+    {
+     "text": " at 4 months, the same survival, and earlier return to systemic therapy (about 2 versus 4 weeks). ASTRO 2022 conditionally recommends SRS for "
+    },
+    {
+     "text": "5 to 10 lesions",
+     "bold": true
+    },
+    {
+     "text": " in fit patients; the CCTG CE.7 trial (SRS versus "
+    },
+    {
+     "text": "HA-WBRT",
+     "concept": "ro-hippocampal-avoidance"
+    },
+    {
+     "text": " with "
+    },
+    {
+     "text": "memantine",
+     "concept": "ro-memantine"
+    },
+    {
+     "text": " for 5 to 15) will settle the comparison with the modern WBRT."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-bmv",
+   "content": [
+    {
+     "text": "After SRS alone, "
+    },
+    {
+     "text": "40 to 60% of patients develop new distant lesions within a year",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Brain metastasis velocity (BMV)",
+     "bold": true
+    },
+    {
+     "text": ", the number of new lesions per year since the first SRS, predicts what happens next: "
+    },
+    {
+     "text": "under 4 a year (low)",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "4 to 13 (intermediate)",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "over 13 (high)",
+     "bold": true
+    },
+    {
+     "text": ", with median survival about "
+    },
+    {
+     "text": "12.5, 7 and 4.6 months",
+     "bold": true
+    },
+    {
+     "text": ". Low BMV suits repeated SRS; high BMV argues for "
+    },
+    {
+     "text": "HA-WBRT with memantine",
+     "bold": true
+    },
+    {
+     "text": ". NRG BN009 is testing salvage SRS with or without HA-WBRT in patients with high velocity."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-bs-sclc",
+   "content": [
+    {
+     "text": "Small cell lung cancer",
+     "bold": true
+    },
+    {
+     "text": " was excluded from the SRS-alone trials because it seeds the brain diffusely, so "
+    },
+    {
+     "text": "WBRT (now HA-WBRT with memantine where possible) remains the default",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "FIRE-SCLC",
+     "bold": true
+    },
+    {
+     "text": " cohort (Rusthoven, JAMA Oncol 2020; 710 patients given SRS first, no prior WBRT or "
+    },
+    {
+     "text": "PCI",
+     "concept": "ro-prophylactic-cranial-irradiation"
+    },
+    {
+     "text": ") found 12-month local failure about "
+    },
+    {
+     "text": "7%",
+     "bold": true
+    },
+    {
+     "text": " and distant brain failure about "
+    },
+    {
+     "text": "42%",
+     "bold": true
+    },
+    {
+     "text": ", median survival about 8.5 months. In the propensity-matched comparison WBRT delayed CNS progression (HR about 0.38) but did not lengthen CNS progression-free survival (about 4 months in both) or survival, which was in fact slightly longer after SRS (about 6.5 versus 5.2 months), a retrospective result open to selection bias. For a few SCLC metastases, SRS with close MRI is reasonable; NRG CC009 compares SRS with HA-WBRT for 10 or fewer lesions. Prophylactic cranial irradiation is covered in 'Small cell lung cancer: thoracic radiation, PCI and palliative lung radiation'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-bmv",
+   "questionId": "q-bs-bmv"
+  },
+  {
+   "type": "algorithm",
+   "id": "b-bs-alg",
+   "title": "First radiation decision in newly diagnosed brain metastases (non-SCLC)",
+   "nodes": [
+    {
+     "id": "n-prog",
+     "text": "KPS under about 50 to 60, expected survival of weeks, and no effective systemic therapy?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Dexamethasone and palliative care (QUARTZ); WBRT 20 Gy in 5 only for symptoms not controlled by steroids."
+      },
+      {
+       "label": "No",
+       "to": "n-mass"
+      }
+     ]
+    },
+    {
+     "id": "n-mass",
+     "text": "Mass effect, hydrocephalus, a lesion over about 3 to 4 cm, or tissue needed?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Resect, then SRS or FSRT to the cavity; SRS to the other lesions."
+      },
+      {
+       "label": "No",
+       "to": "n-drug"
+      }
+     ]
+    },
+    {
+     "id": "n-drug",
+     "text": "Small, asymptomatic lesions with a CNS-active drug available (EGFR, ALK, some melanoma or HER2) and MRI every 2 to 3 months assured?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Drug first; SRS at the first sign of growth (or upfront SRS)."
+      },
+      {
+       "label": "No",
+       "to": "n-srs"
+      }
+     ]
+    },
+    {
+     "id": "n-srs",
+     "text": "1 to 4 lesions, or 5 to 10 (up to about 15) with a small total volume?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "SRS alone (FSRT for large lesions); MRI every 2 to 3 months; salvage SRS for new lesions."
+      },
+      {
+       "label": "No",
+       "to": "n-wb"
+      }
+     ]
+    },
+    {
+     "id": "n-wb",
+     "text": "No lesion within 5 mm of either hippocampus, no leptomeningeal disease, expected survival 4 months or more?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "HA-WBRT 30 Gy in 10 with memantine."
+      },
+      {
+       "label": "No",
+       "outcome": "WBRT 30 Gy in 10 (20 Gy in 5 if poor prognosis), with memantine if expected to live months."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-bs-india",
+   "content": [
+    {
+     "text": "Radiosurgery capacity in India is concentrated in large cities: "
+    },
+    {
+     "text": "Gamma Knife units are few",
+     "bold": true
+    },
+    {
+     "text": ", so most SRS is given on "
+    },
+    {
+     "text": "linacs with a thermoplastic mask, cone or multileaf collimation and image guidance",
+     "bold": true
+    },
+    {
+     "text": ". Where SRS is not available or affordable, "
+    },
+    {
+     "text": "FSRT on an IMRT-capable linac (for example 27 Gy in 3 or 30 Gy in 5)",
+     "bold": true
+    },
+    {
+     "text": " to 1 to 4 lesions is a practical way to avoid WBRT. Many patients travel far, so "
+    },
+    {
+     "text": "plan the 2 to 3-monthly MRI before choosing SRS alone",
+     "bold": true
+    },
+    {
+     "text": "; if follow-up is unlikely, discuss the trade-off of HA-WBRT openly. Surgery for single large metastases is widely available in neurosurgical centres, and cavity SRS should follow rather than WBRT where possible."
+    }
+   ],
+   "sources": [
+    "Tata Memorial Centre evidence-based management guidelines: neuro-oncology",
+    "Association of Radiation Oncologists of India (AROI) practice guidance"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-bs-q-multi",
+   "questionId": "q-bs-multi"
+  },
+  {
+   "type": "summary",
+   "id": "b-bs-summary",
+   "points": [
+    {
+     "id": "p-bs1",
+     "text": [
+      {
+       "text": "Surgery plus WBRT beat WBRT alone for a single metastasis in fit patients with stable systemic disease (Patchell 1990, Noordijk)."
+      }
+     ]
+    },
+    {
+     "id": "p-bs2",
+     "text": [
+      {
+       "text": "RTOG 90-05 single-fraction ceilings: 24, 18, 15 Gy for 2, 3, 4 cm; larger lesions get 27 Gy in 3 or 30 Gy in 5."
+      }
+     ]
+    },
+    {
+     "id": "p-bs3",
+     "text": [
+      {
+       "text": "Keep brain V12 at about 10 mL or less; radionecrosis peaks at 6 to 24 months, more with immunotherapy and HER2 conjugates."
+      }
+     ]
+    },
+    {
+     "id": "p-bs4",
+     "text": [
+      {
+       "text": "Adding WBRT to SRS halves brain relapse but never improves survival and harms memory (JROSG 99-1, EORTC 22952, Chang, N0574)."
+      }
+     ]
+    },
+    {
+     "id": "p-bs5",
+     "text": [
+      {
+       "text": "SRS alone with MRI every 2 to 3 months is standard for 1 to 4 lesions, and an option for 5 to 10 with small total volume."
+      }
+     ]
+    },
+    {
+     "id": "p-bs6",
+     "text": [
+      {
+       "text": "After resection, always radiate: cavity SRS (N107C, Mahajan) instead of WBRT; fractionate large cavities; extend along the dura 5 to 10 mm."
+      }
+     ]
+    },
+    {
+     "id": "p-bs7",
+     "text": [
+      {
+       "text": "Preoperative SRS is promising (PROPS-BM) and under test (NRG BN012)."
+      }
+     ]
+    },
+    {
+     "id": "p-bs8",
+     "text": [
+      {
+       "text": "High brain metastasis velocity (over 13 a year) favours HA-WBRT; SCLC defaults to WBRT, though SRS is reasonable for a few lesions."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-bs-surg",
+   "stem": [
+    {
+     "text": "Which patient gained survival from adding resection to WBRT in the randomised trials of a single brain metastasis?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "KPS 50 with widespread liver metastases"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "KPS 80 with stable extracranial disease"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Any patient with a lesion under 1 cm"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "KPS 60 with an uncontrolled primary"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Removing the brain lesion seems worthwhile in anyone, but the Canadian trial, with frailer patients and more extracranial disease, found no benefit."
+      }
+     ],
+     "C": [
+      {
+       "text": "Small lesions are easy to remove, yet they are exactly the lesions radiosurgery treats without an operation."
+      }
+     ],
+     "D": [
+      {
+       "text": "An uncontrolled primary means death from systemic disease, which the brain operation does not change."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Patchell (1990) and Noordijk (1994) showed longer survival with surgery in "
+     },
+     {
+      "text": "fit patients",
+      "bold": true
+     },
+     {
+      "text": ", and Noordijk's benefit was limited to those with "
+     },
+     {
+      "text": "stable extracranial disease",
+      "bold": true
+     },
+     {
+      "text": ". The Mintz trial, with poorer KPS and more extracranial spread, was negative."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Surgery helps when the brain is the problem, not the body."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Frail, systemic disease: no gain."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "SRS territory."
+      }
+     ],
+     "D": [
+      {
+       "text": "Systemic disease decides survival."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Patchell RA et al. N Engl J Med 1990;322(8):494-500"
+     },
+     {
+      "source": "Noordijk EM et al. Int J Radiat Oncol Biol Phys 1994;29(4):711-717"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "evidence",
+    "surgery"
+   ],
+   "teaches": [
+    "b-bs-surg-trials"
+   ]
+  },
+  {
+   "id": "q-bs-dose",
+   "stem": [
+    {
+     "text": "A 2.6 cm metastasis in the right parietal lobe, away from critical structures, is to be treated with single-fraction SRS. Which marginal dose follows RTOG 90-05?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "24 Gy"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "20 Gy"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "18 Gy"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "12 Gy"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "24 Gy is the dose most people remember, but it is the ceiling for lesions of 2 cm or less."
+      }
+     ],
+     "B": [
+      {
+       "text": "20 Gy is common practice for small lesions and the dose for the smallest cavities, so it sounds like a safe middle."
+      }
+     ],
+     "D": [
+      {
+       "text": "12 Gy is the bottom of the cavity range and too low for an intact lesion of this size."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "RTOG 90-05",
+      "bold": true
+     },
+     {
+      "text": " set maximum tolerated single doses by largest diameter: "
+     },
+     {
+      "text": "24 Gy up to 2 cm, 18 Gy for 2.1 to 3 cm, 15 Gy for 3.1 to 4 cm",
+      "bold": true
+     },
+     {
+      "text": ". A 2.6 cm lesion gets "
+     },
+     {
+      "text": "18 Gy",
+      "bold": true
+     },
+     {
+      "text": "; many centres would offer 27 Gy in 3 instead."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "24, 18, 15 Gy for 2, 3, 4 cm."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "For 2 cm or less."
+      }
+     ],
+     "B": [
+      {
+       "text": "Not the RTOG 90-05 band."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Cavity range, not intact lesion."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Shaw E et al. (RTOG 90-05) Int J Radiat Oncol Biol Phys 2000;47(2):291-298"
+     },
+     {
+      "source": "Gondi V et al. ASTRO brain metastases guideline, Pract Radiat Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dose"
+   ],
+   "teaches": [
+    "b-bs-dose"
+   ]
+  },
+  {
+   "id": "q-bs-necrosis",
+   "stem": [
+    {
+     "text": "Ten months after SRS (20 Gy) to a melanoma metastasis, during ipilimumab and nivolumab, the lesion has grown with more oedema. The patient has mild headache. Perfusion MRI shows low relative cerebral blood volume. What is the most likely diagnosis and first step?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Tumour progression; repeat SRS"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Radionecrosis; dexamethasone and close MRI"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Tumour progression; start WBRT"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Abscess; antibiotics"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Growth on MRI looks like progression, and melanoma is aggressive, so re-treating feels urgent; low perfusion argues against active tumour."
+      }
+     ],
+     "C": [
+      {
+       "text": "WBRT is used for new diffuse disease, not for a single growing treated lesion."
+      }
+     ],
+     "D": [
+      {
+       "text": "Ring enhancement with oedema fits abscess, but there is no infection history and the setting fits a treatment effect."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Growth "
+     },
+     {
+      "text": "6 to 24 months after SRS",
+      "bold": true
+     },
+     {
+      "text": ", during "
+     },
+     {
+      "text": "checkpoint inhibitors",
+      "bold": true
+     },
+     {
+      "text": ", with "
+     },
+     {
+      "text": "low blood volume on perfusion MRI",
+      "bold": true
+     },
+     {
+      "text": " points to "
+     },
+     {
+      "text": "radionecrosis",
+      "bold": true
+     },
+     {
+      "text": ". Treat symptoms with "
+     },
+     {
+      "text": "steroids",
+      "bold": true
+     },
+     {
+      "text": " and follow with MRI; "
+     },
+     {
+      "text": "bevacizumab",
+      "bold": true
+     },
+     {
+      "text": " or resection if it does not settle. Re-irradiating necrosis makes it worse."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Low perfusion favours necrosis; high perfusion favours tumour."
+      }
+     ],
+     [
+      {
+       "text": "Immunotherapy raises necrosis risk after SRS."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Re-irradiating necrosis harms."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong tool for one lesion."
+      }
+     ],
+     "D": [
+      {
+       "text": "No supporting features."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Levin VA et al. Int J Radiat Oncol Biol Phys 2011;79(5):1487-1495"
+     },
+     {
+      "source": "Gondi V et al. ASTRO brain metastases guideline, Pract Radiat Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "toxicity"
+   ],
+   "teaches": [
+    "b-bs-necrosis"
+   ]
+  },
+  {
+   "id": "q-bs-n0574",
+   "stem": [
+    {
+     "text": "In NCCTG N0574, patients with 1 to 3 small metastases got SRS with or without WBRT. Which finding best describes the trial?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "WBRT improved survival and cognition"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "WBRT improved brain control but caused more cognitive deterioration, with no survival gain"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "SRS alone gave better local control"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The arms did not differ in any end point"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Better brain control might be expected to protect cognition, but WBRT itself caused more decline."
+      }
+     ],
+     "C": [
+      {
+       "text": "SRS alone spares cognition, which makes it feel better overall, but WBRT improved both local and distant control."
+      }
+     ],
+     "D": [
+      {
+       "text": "Survival was the same, which can make the trial seem neutral; cognition and control clearly differed."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "N0574",
+      "bold": true
+     },
+     {
+      "text": ": cognitive deterioration at 3 months was "
+     },
+     {
+      "text": "92% with WBRT versus 64% without",
+      "bold": true
+     },
+     {
+      "text": ", quality of life was better without, "
+     },
+     {
+      "text": "brain control was better with WBRT",
+      "bold": true
+     },
+     {
+      "text": ", and "
+     },
+     {
+      "text": "overall survival did not differ",
+      "bold": true
+     },
+     {
+      "text": ". This is the core evidence for SRS alone."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "WBRT: better control, worse memory, same survival."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Cognition was worse with WBRT."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "WBRT improved control."
+      }
+     ],
+     "D": [
+      {
+       "text": "Cognition and control differed."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Brown PD et al. (N0574) JAMA 2016;316(4):401-409"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "evidence"
+   ],
+   "teaches": [
+    "b-bs-omit"
+   ]
+  },
+  {
+   "id": "q-bs-jrosg",
+   "stem": [
+    {
+     "text": "A 62-year-old with breast cancer, KPS 80 and controlled systemic disease has three brain metastases of 0.8, 1.2 and 1.9 cm. MRI follow-up is assured. What is the recommended treatment?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "WBRT 30 Gy in 10 alone"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "SRS to all three lesions, then MRI every 2 to 3 months"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "SRS plus WBRT"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Resect the largest lesion and give WBRT"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "WBRT treats microscopic disease too, but it causes more memory loss than SRS without longer survival."
+      }
+     ],
+     "C": [
+      {
+       "text": "Adding WBRT does halve relapse in the brain, which makes it look like the thorough choice; it did not improve survival and harmed cognition."
+      }
+     ],
+     "D": [
+      {
+       "text": "None of the lesions is large or causing mass effect."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "For "
+     },
+     {
+      "text": "1 to 4 metastases",
+      "bold": true
+     },
+     {
+      "text": " in a fit patient, "
+     },
+     {
+      "text": "SRS alone with close MRI",
+      "bold": true
+     },
+     {
+      "text": " is the standard (ASTRO 2022; ASCO-SNO-ASTRO 2021). JROSG 99-1, EORTC 22952 and N0574 showed adding WBRT improves brain control but not survival, at a cognitive cost."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "One to four lesions, fit patient: SRS alone, watch with MRI."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Cognitive cost without benefit."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "More relapse control, no survival gain, worse cognition."
+      }
+     ],
+     "D": [
+      {
+       "text": "No indication for surgery."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Gondi V et al. ASTRO brain metastases guideline, Pract Radiat Oncol 2022"
+     },
+     {
+      "source": "Aoyama H et al. (JROSG 99-1) JAMA 2006;295(21):2483-2491"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "decision"
+   ],
+   "teaches": [
+    "b-bs-synthesis"
+   ]
+  },
+  {
+   "id": "q-bs-n107c",
+   "stem": [
+    {
+     "text": "A patient has a 3.8 cm metastasis resected completely. The postoperative cavity is 3.2 cm. Two small intact lesions remain. Based on N107C and current guidelines, what radiation is preferred?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "WBRT 30 Gy in 10"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Observation with MRI"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "SRS to the two lesions and SRS (often fractionated) to the cavity"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "WBRT then SRS boost to the cavity"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "WBRT gave better surgical-bed control in N107C, which makes it look safer for a large cavity; it cost cognition without longer survival."
+      }
+     ],
+     "B": [
+      {
+       "text": "Observation keeps memory intact, but without radiation the cavity relapses in about half of patients."
+      }
+     ],
+     "D": [
+      {
+       "text": "Combining both seems maximal, but it adds the cognitive cost of WBRT without proven benefit."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "N107C",
+      "bold": true
+     },
+     {
+      "text": " showed cavity SRS preserved cognition better than WBRT with the same survival. Treat the cavity and the intact lesions with SRS. For a cavity this large, "
+     },
+     {
+      "text": "fractionated SRT (for example 27 Gy in 3 or 30 Gy in 5)",
+      "bold": true
+     },
+     {
+      "text": " improves local control compared with a reduced single dose (ASTRO 2022)."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "After resection: treat the cavity, not the whole brain."
+      }
+     ],
+     [
+      {
+       "text": "Big cavity: fractionate."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Cognitive cost."
+      }
+     ],
+     "B": [
+      {
+       "text": "Cavity relapse about half."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Adds WBRT toxicity."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Brown PD et al. (N107C) Lancet Oncol 2017;18(8):1049-1060"
+     },
+     {
+      "source": "Mahajan A et al. Lancet Oncol 2017;18(8):1040-1048"
+     },
+     {
+      "source": "Gondi V et al. ASTRO brain metastases guideline, Pract Radiat Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "evidence",
+    "dose"
+   ],
+   "teaches": [
+    "b-bs-cavity-trials",
+    "b-bs-cavity-pearl"
+   ],
+   "concepts": [
+    "ro-cavity-srs"
+   ]
+  },
+  {
+   "id": "q-bs-cavity",
+   "stem": [
+    {
+     "text": "A metastasis that abutted the dura over the left frontal convexity was resected. When contouring the cavity for SRS, which extension does the consensus recommend?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "A uniform 1 cm margin into brain around the cavity"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "5 to 10 mm along the bone flap beyond the area of preoperative dural contact"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The whole frontal lobe"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "No margin at all, cavity wall only"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A uniform margin feels safe, but it irradiates normal brain where recurrence is rare."
+      }
+     ],
+     "C": [
+      {
+       "text": "A lobe volume is an old WBRT-era idea and far too large."
+      }
+     ],
+     "D": [
+      {
+       "text": "The cavity wall alone misses the meninges, where tumour in contact with the dura tends to recur."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The "
+     },
+     {
+      "text": "Soliman 2018 consensus",
+      "bold": true
+     },
+     {
+      "text": " contours the whole cavity and surgical tract, and where the tumour touched the dura adds "
+     },
+     {
+      "text": "5 to 10 mm along the bone flap",
+      "bold": true
+     },
+     {
+      "text": " beyond the contact (1 to 5 mm along a venous sinus), without a general expansion into brain."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Dura touched: extend along the flap 5 to 10 mm."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Treats normal brain needlessly."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Far too large."
+      }
+     ],
+     "D": [
+      {
+       "text": "Misses dural recurrence."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Soliman H et al. Int J Radiat Oncol Biol Phys 2018;100(2):436-442"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "contouring"
+   ],
+   "teaches": [
+    "b-bs-cavity-tech"
+   ]
+  },
+  {
+   "id": "q-bs-bmv",
+   "stem": [
+    {
+     "text": "A patient treated with SRS alone for two metastases 6 months ago now has eight new lesions. What does this brain metastasis velocity suggest?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Low velocity; repeat SRS and continue MRI"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Intermediate velocity; observe"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "High velocity (about 16 a year); consider HA-WBRT with memantine"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Velocity is not calculable after one relapse"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Eight lesions can still be treated with SRS, which makes repeat SRS tempting; at this rate new lesions will keep appearing."
+      }
+     ],
+     "B": [
+      {
+       "text": "Eight new lesions sounds intermediate, but the rate is per year: 8 in 6 months is about 16 a year."
+      }
+     ],
+     "D": [
+      {
+       "text": "BMV is designed for exactly this moment: the first distant relapse after SRS."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "BMV = new lesions since first SRS divided by years since first SRS",
+      "bold": true
+     },
+     {
+      "text": ": 8 in 0.5 years = "
+     },
+     {
+      "text": "16 per year, high (over 13)",
+      "bold": true
+     },
+     {
+      "text": ", with median survival about 4.6 months and a high chance of more relapses. This favours "
+     },
+     {
+      "text": "HA-WBRT with memantine",
+      "bold": true
+     },
+     {
+      "text": " (if the hippocampi are clear) over serial SRS."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "BMV: under 4 low, 4 to 13 intermediate, over 13 high."
+      }
+     ],
+     [
+      {
+       "text": "Divide by years, not months."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Velocity is high, not low."
+      }
+     ],
+     "B": [
+      {
+       "text": "Rate per year is above 13."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "It is calculated at first distant relapse."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Farris M et al. Int J Radiat Oncol Biol Phys 2017;98(1):131-141"
+     },
+     {
+      "source": "McTyre ER et al. Radiother Oncol 2020;142:168-174"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "decision"
+   ],
+   "teaches": [
+    "b-bs-bmv"
+   ]
+  },
+  {
+   "id": "q-bs-multi",
+   "stem": [
+    {
+     "text": "A fit 55-year-old with lung adenocarcinoma (no driver mutation) has seven metastases, all under 1.5 cm, total volume 6 mL, none near the hippocampi. Which option is best supported?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "WBRT 30 Gy in 10 is the only standard for more than 4 lesions"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "SRS to all seven lesions with close MRI follow-up"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Supportive care alone"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Resection of the largest lesion"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Older guidelines drew the SRS line at 4 lesions, so WBRT looks like the rule; JLGK0901 and the MD Anderson 4 to 15 trial changed that."
+      }
+     ],
+     "C": [
+      {
+       "text": "QUARTZ applies to patients with very poor performance status, not to a fit 55-year-old."
+      }
+     ],
+     "D": [
+      {
+       "text": "No lesion causes mass effect or needs tissue."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In "
+     },
+     {
+      "text": "JLGK0901",
+      "bold": true
+     },
+     {
+      "text": ", patients with "
+     },
+     {
+      "text": "5 to 10 lesions",
+      "bold": true
+     },
+     {
+      "text": " (total volume 15 mL or less) did as well with SRS alone as those with 2 to 4, and the MD Anderson trial in 4 to 15 lesions found "
+     },
+     {
+      "text": "better memory with SRS than WBRT",
+      "bold": true
+     },
+     {
+      "text": " with the same survival. ASTRO 2022 conditionally supports SRS here. HA-WBRT with memantine remains a reasonable alternative."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Volume, not count, limits SRS."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Outdated count rule."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "For very poor performance status."
+      }
+     ],
+     "D": [
+      {
+       "text": "No indication."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Yamamoto M et al. (JLGK0901) Lancet Oncol 2014;15(4):387-395"
+     },
+     {
+      "source": "Gondi V et al. ASTRO brain metastases guideline, Pract Radiat Oncol 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "decision",
+    "evidence"
+   ],
+   "teaches": [
+    "b-bs-jlgk",
+    "b-bs-alg"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-bs-single",
+   "front": [
+    {
+     "text": "Single versus solitary brain metastasis?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Single: only lesion in the brain. Solitary: only metastasis in the body."
+    }
+   ],
+   "sourceBlockId": "b-bs-terms",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-patchell90",
+   "front": [
+    {
+     "text": "Patchell 1990 result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Surgery plus WBRT versus WBRT: survival about 40 versus 15 weeks."
+    }
+   ],
+   "sourceBlockId": "b-bs-surg-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-surg-ind",
+   "front": [
+    {
+     "text": "Indications to resect a brain metastasis?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Mass effect, hydrocephalus, lesion over 3 to 4 cm, necrotic or cystic lesion, diagnostic doubt; fit patient."
+    }
+   ],
+   "sourceBlockId": "b-bs-surg-who",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-9005",
+   "front": [
+    {
+     "text": "RTOG 90-05 single-fraction doses by diameter?"
+    }
+   ],
+   "back": [
+    {
+     "text": "24 Gy for 2 cm or less; 18 Gy for 2.1 to 3 cm; 15 Gy for 3.1 to 4 cm."
+    }
+   ],
+   "sourceBlockId": "b-bs-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-fsrt",
+   "front": [
+    {
+     "text": "Common FSRT schedules for large brain metastases?"
+    }
+   ],
+   "back": [
+    {
+     "text": "27 Gy in 3 or 30 Gy in 5."
+    }
+   ],
+   "sourceBlockId": "b-bs-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-v12",
+   "front": [
+    {
+     "text": "Brain V12 Gy limit for single-fraction SRS?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 10 mL or less; necrosis risk rises steeply above it."
+    }
+   ],
+   "sourceBlockId": "b-bs-necrosis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-rn-drugs",
+   "front": [
+    {
+     "text": "Drugs that raise radionecrosis risk after SRS?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Checkpoint inhibitors, T-DM1 and other HER2 drug conjugates, some TKIs."
+    }
+   ],
+   "sourceBlockId": "b-bs-necrosis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-tg101",
+   "front": [
+    {
+     "text": "Single-fraction brainstem and optic pathway maximums (TG-101)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Brainstem about 15 Gy; optic pathway about 10 Gy."
+    }
+   ],
+   "sourceBlockId": "b-bs-necrosis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-9508",
+   "front": [
+    {
+     "text": "RTOG 95-08: who gained survival from an SRS boost to WBRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Only patients with a single metastasis (about 6.5 versus 4.9 months)."
+    }
+   ],
+   "sourceBlockId": "b-bs-boost",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-n0574",
+   "front": [
+    {
+     "text": "N0574 cognitive deterioration at 3 months?"
+    }
+   ],
+   "back": [
+    {
+     "text": "92% with SRS plus WBRT versus 64% with SRS alone; survival the same."
+    }
+   ],
+   "sourceBlockId": "b-bs-omit",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-jrosg",
+   "front": [
+    {
+     "text": "JROSG 99-1: 1-year brain recurrence with and without WBRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 47% with WBRT versus 76% with SRS alone; survival the same."
+    }
+   ],
+   "sourceBlockId": "b-bs-omit",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-mri-fu",
+   "front": [
+    {
+     "text": "MRI schedule after SRS alone?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Every 2 to 3 months in the first year, then less often."
+    }
+   ],
+   "sourceBlockId": "b-bs-surveillance-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-patchell98",
+   "front": [
+    {
+     "text": "Patchell 1998: brain relapse after resection with and without WBRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "18% with WBRT versus 70% without; neurological death 14% versus 44%."
+    }
+   ],
+   "sourceBlockId": "b-bs-patchell98",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-n107c",
+   "front": [
+    {
+     "text": "N107C: cavity SRS versus WBRT?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Better cognition with SRS, same survival, worse surgical-bed control (about 61% versus 81% at 12 months)."
+    }
+   ],
+   "sourceBlockId": "b-bs-cavity-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-mahajan",
+   "front": [
+    {
+     "text": "Mahajan 2017: cavity SRS versus observation, 12-month local control?"
+    }
+   ],
+   "back": [
+    {
+     "text": "72% versus 43%."
+    }
+   ],
+   "sourceBlockId": "b-bs-cavity-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-dura",
+   "front": [
+    {
+     "text": "Cavity CTV where the tumour touched the dura?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Extend 5 to 10 mm along the bone flap beyond the contact (1 to 5 mm along a sinus)."
+    }
+   ],
+   "sourceBlockId": "b-bs-cavity-tech",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-preop",
+   "front": [
+    {
+     "text": "Main advantages of preoperative SRS?"
+    }
+   ],
+   "back": [
+    {
+     "text": "No cavity margin, lower dose, possibly less nodular leptomeningeal disease; NRG BN012 testing it."
+    }
+   ],
+   "sourceBlockId": "b-bs-preop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-jlgk",
+   "front": [
+    {
+     "text": "JLGK0901 finding?"
+    }
+   ],
+   "back": [
+    {
+     "text": "SRS alone for 5 to 10 lesions (total 15 mL or less) gave survival equal to 2 to 4 lesions."
+    }
+   ],
+   "sourceBlockId": "b-bs-jlgk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-bmv",
+   "front": [
+    {
+     "text": "Brain metastasis velocity bands?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Under 4 a year low, 4 to 13 intermediate, over 13 high (median survival about 12.5, 7, 4.6 months)."
+    }
+   ],
+   "sourceBlockId": "b-bs-bmv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-sclc",
+   "front": [
+    {
+     "text": "Why is WBRT still default for SCLC brain metastases?"
+    }
+   ],
+   "back": [
+    {
+     "text": "SCLC was excluded from SRS trials and seeds diffusely; FIRE-SCLC distant failure about 42% at 1 year."
+    }
+   ],
+   "sourceBlockId": "b-bs-sclc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-bs-distant",
+   "front": [
+    {
+     "text": "Distant brain failure at 1 year after SRS alone?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 40 to 60%."
+    }
+   ],
+   "sourceBlockId": "b-bs-bmv",
+   "kind": "manual"
+  }
+ ]
+}

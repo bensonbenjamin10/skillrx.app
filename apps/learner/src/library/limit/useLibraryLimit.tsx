@@ -119,6 +119,6 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
     [limit, metered, due, plans],
   );
   const rows: RowsLimit = useMemo(() => ({ limit, metered, gate, preview }), [limit, metered, gate, preview]);
-  const banner = (compact: boolean): ReactNode => (limit ? <LimitBanner limit={limit} due={due} onPlans={plans} compact={compact} /> : null);
+  const banner = (gutter = 20): ReactNode => (limit ? <LimitBanner limit={limit} due={due} onPlans={plans} gutter={gutter} /> : null);
   return { rows, gate, banner, preview, known: state.phase !== 'unknown', reload: read };
 }

@@ -20,7 +20,7 @@ const make = (
   const section = async () => (asked.notes++, { state: 'no_match', items: [], next: null, meaningFailed: false });
   const reads = { bookTitle: async () => 'Harrison’s 21e', notes: section, questions: more.questions ? async () => ({ state: 'ok', items: more.questions, next: null, meaningFailed: false }) : section, saved: async (...a: unknown[]) => (asked.within.push(a[4] as SavedWithin), saved(a[4] as SavedWithin)) } as unknown as SearchReadService;
   const embeddings = { query: async () => (asked.embedded++, { ok: true, vector: [1], model: 'm' }) } as unknown as EmbeddingService;
-  const study = { studyOf: async () => ({ specialtyId: 'general-medicine', segment: null }) };
+  const study = { studyOf: async () => ({ specialtyId: 'general-medicine', segment: null, residencyYear: null }) };
   const savedItems = { items: async (doctorId: string) => stored.filter((i) => i.doctorId === doctorId) } as unknown as Saved;
   const attempts = { countedIn: async (_d: string, slugs: readonly string[]) => (asked.answers.push([...slugs]), (more.countedIn ?? (async () => []))(slugs)) } as unknown as Attempts;
   return { asked, s: new SearchService(reads, embeddings, study, savedItems, attempts, { GEMINI_EMBED_MODEL: 'm' } as Env) };

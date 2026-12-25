@@ -1,0 +1,3015 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "onc-img-head-chest-anatomy",
+  "title": "Oncologic anatomy and imaging for contouring: brain, skull base, neck, brachial plexus, chest and breast",
+  "book": "perez-brady-8e",
+  "chapter": 30,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Skull base foramina",
+   "Cranial nerves in nasopharyngeal cancer",
+   "Neck node levels",
+   "Retropharyngeal nodes",
+   "Brachial plexus contouring",
+   "IASLC lymph node map",
+   "Mediastinal lymph node stations",
+   "Lobe-specific nodal spread",
+   "Internal mammary nodes",
+   "BI-RADS"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 2034,
+   "to": 2111
+  },
+  "guidelines": [
+   "Grégoire V et al. neck node levels consensus (Radiother Oncol 2014)",
+   "RTOG brachial plexus atlas (Hall, IJROBP 2008)",
+   "IASLC lymph node map (Rusch, J Thorac Oncol 2009)",
+   "ESTRO breast contouring consensus (Offersen, Radiother Oncol 2015)",
+   "ACR BI-RADS Atlas 5th edition",
+   "DARS contouring guideline (Christianen, Radiother Oncol 2011)",
+   "NCCN Guidelines: Head and Neck, NSCLC, Breast (current)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-oi2-cn",
+  "q-oi2-station"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-retropharyngeal-nodes",
+   "name": "Retropharyngeal nodes",
+   "definition": [
+    {
+     "text": "Nodes of Rouvière, in front of the prevertebral fascia from skull base to about the hyoid. They drain the nasopharynx, posterior pharyngeal wall and pyriform sinus; read them on CT or MRI."
+    }
+   ],
+   "block": "b-oi2-rp"
+  },
+  {
+   "slug": "ro-brachial-plexus-contouring",
+   "name": "Brachial plexus contouring",
+   "definition": [
+    {
+     "text": "Nerves from C5 to T1, hard to see on CT. Start at the neural foramina, follow the gap between anterior and middle scalenes, then the subclavian and axillary vessels. Maximum often about 66 Gy."
+    }
+   ],
+   "block": "b-oi2-bp-contour"
+  },
+  {
+   "slug": "ro-internal-mammary-nodes",
+   "name": "Internal mammary nodes",
+   "definition": [
+    {
+     "text": "Nodes along the internal thoracic vessels, mostly in the first three intercostal spaces. They drain medial and central breast tumours especially; contour by the ESTRO or RTOG/NRG breast atlas."
+    }
+   ],
+   "block": "b-oi2-axilla"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-oi2-cns",
+   "level": 1,
+   "text": "Brain, cranial nerves and spine",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-meninges",
+   "content": [
+    {
+     "text": "The brain and cord are wrapped in "
+    },
+    {
+     "text": "dura, arachnoid and pia",
+     "bold": true
+    },
+    {
+     "text": "; the arachnoid and pia together are the "
+    },
+    {
+     "text": "leptomeninges",
+     "bold": true
+    },
+    {
+     "text": ", with CSF in the subarachnoid space between them. "
+    },
+    {
+     "text": "Meningiomas",
+     "bold": true
+    },
+    {
+     "text": " grow from arachnoid cap cells, sit against the dura and push rather than invade brain. Once tumour cells reach the CSF, by blood or by direct extension, the "
+    },
+    {
+     "text": "whole craniospinal axis is at risk",
+     "bold": true
+    },
+    {
+     "text": ": deposits cause raised pressure, cranial nerve palsies, radicular pain and seizures. Leptomeningeal spread is classic for "
+    },
+    {
+     "text": "medulloblastoma and other embryonal tumours, acute lymphoblastic leukaemia",
+     "bold": true
+    },
+    {
+     "text": ", and among solid cancers "
+    },
+    {
+     "text": "breast, lung and melanoma",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-hippo",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "hippocampus",
+     "bold": true
+    },
+    {
+     "text": ", in the medial temporal lobe, holds the neural stem-cell niche needed for new memories, and metastases rarely land in it. Whole-brain radiation causes dose-dependent hippocampal atrophy and memory decline, so "
+    },
+    {
+     "text": "hippocampal-avoidance WBRT",
+     "bold": true
+    },
+    {
+     "text": " contours each hippocampus on a thin-slice T1 post-contrast MRI and keeps the dose to it low. RTOG 0933 and the randomised "
+    },
+    {
+     "text": "NRG CC001",
+     "bold": true
+    },
+    {
+     "text": " trial (with memantine) showed less cognitive failure. Details are in 'Brain metastases: prognosis (GPA), steroids, whole-brain RT, hippocampal avoidance and systemic therapy'."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-foramina",
+   "caption": "Skull-base openings a radiation oncologist must know, with what passes through them",
+   "rowHeaders": true,
+   "columns": [
+    "Opening (fossa)",
+    "Main contents",
+    "Why it matters"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-foramina-1",
+     "cells": [
+      [
+       {
+        "text": "Cribriform plate (anterior)"
+       }
+      ],
+      [
+       {
+        "text": "Olfactory fibres (I)"
+       }
+      ],
+      [
+       {
+        "text": "Route for "
+       },
+       {
+        "text": "olfactory neuroblastoma",
+        "concept": "ro-esthesioneuroblastoma"
+       },
+       {
+        "text": " and sinonasal cancer into the anterior fossa"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-2",
+     "cells": [
+      [
+       {
+        "text": "Optic canal (middle)"
+       }
+      ],
+      [
+       {
+        "text": "Optic nerve (II), ophthalmic artery"
+       }
+      ],
+      [
+       {
+        "text": "Optic nerve meningioma; optic apparatus is a dose-limiting OAR"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-3",
+     "cells": [
+      [
+       {
+        "text": "Superior orbital fissure (middle)"
+       }
+      ],
+      [
+       {
+        "text": "III, IV, V1, VI"
+       }
+      ],
+      [
+       {
+        "text": "Orbital apex and cavernous sinus spread"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-4",
+     "cells": [
+      [
+       {
+        "text": "Foramen rotundum (middle)"
+       }
+      ],
+      [
+       {
+        "text": "V2",
+        "bold": true
+       },
+       {
+        "text": " (maxillary)"
+       }
+      ],
+      [
+       {
+        "text": "Perineural spread from the pterygopalatine fossa"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-5",
+     "cells": [
+      [
+       {
+        "text": "Foramen ovale (middle)"
+       }
+      ],
+      [
+       {
+        "text": "V3",
+        "bold": true
+       },
+       {
+        "text": " (mandibular)"
+       }
+      ],
+      [
+       {
+        "text": "Perineural spread from the masticator space; NPC"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-6",
+     "cells": [
+      [
+       {
+        "text": "Foramen spinosum (middle)"
+       }
+      ],
+      [
+       {
+        "text": "Middle meningeal artery"
+       }
+      ],
+      [
+       {
+        "text": "Landmark next to ovale"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-7",
+     "cells": [
+      [
+       {
+        "text": "Foramen lacerum region (middle)"
+       }
+      ],
+      [
+       {
+        "text": "Internal carotid artery passes above it (from the carotid canal)"
+       }
+      ],
+      [
+       {
+        "text": "NPC climbs here to reach the cavernous sinus"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-8",
+     "cells": [
+      [
+       {
+        "text": "Internal acoustic meatus (posterior)"
+       }
+      ],
+      [
+       {
+        "text": "VII, VIII"
+       }
+      ],
+      [
+       {
+        "text": "Vestibular schwannoma"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-9",
+     "cells": [
+      [
+       {
+        "text": "Stylomastoid foramen"
+       }
+      ],
+      [
+       {
+        "text": "VII leaves the skull"
+       }
+      ],
+      [
+       {
+        "text": "Parotid cancer perineural spread"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-10",
+     "cells": [
+      [
+       {
+        "text": "Jugular foramen",
+        "bold": true
+       },
+       {
+        "text": " (posterior)"
+       }
+      ],
+      [
+       {
+        "text": "IX, X, XI",
+        "bold": true
+       },
+       {
+        "text": ", internal jugular vein"
+       }
+      ],
+      [
+       {
+        "text": "Parapharyngeal or retrostyloid disease, paraganglioma"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-11",
+     "cells": [
+      [
+       {
+        "text": "Hypoglossal canal (posterior)"
+       }
+      ],
+      [
+       {
+        "text": "XII",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Tongue deviation from skull-base or high nodal disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-foramina-12",
+     "cells": [
+      [
+       {
+        "text": "Foramen magnum"
+       }
+      ],
+      [
+       {
+        "text": "Medulla, vertebral arteries, spinal roots of XI"
+       }
+      ],
+      [
+       {
+        "text": "Clivus and craniocervical tumours"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-npc-cn",
+   "content": [
+    {
+     "text": "Nasopharyngeal cancer shows why this anatomy matters.",
+     "bold": true
+    },
+    {
+     "text": " About one patient in five presents with a cranial nerve palsy, most often "
+    },
+    {
+     "text": "V and VI",
+     "bold": true
+    },
+    {
+     "text": ". The usual primary site, the "
+    },
+    {
+     "text": "fossa of Rosenmüller",
+     "bold": true,
+     "concept": "ro-fossa-of-rosenmuller"
+    },
+    {
+     "text": " behind the torus tubarius, lies just below the foramina lacerum, ovale and rotundum. Tumour reaching the foramen ovale or rotundum gives an isolated "
+    },
+    {
+     "text": "V3 or V2",
+     "bold": true
+    },
+    {
+     "text": " deficit; tumour climbing past the lacerum region into the "
+    },
+    {
+     "text": "cavernous sinus",
+     "bold": true
+    },
+    {
+     "text": " meets "
+    },
+    {
+     "text": "III, IV, V1 and V2 in its lateral wall and VI free inside beside the carotid",
+     "bold": true
+    },
+    {
+     "text": ", and VI, with its long course over the clivus, is often first. Lateral spread into the parapharyngeal space, or high retropharyngeal and retrostyloid nodes, can catch the "
+    },
+    {
+     "text": "jugular foramen and hypoglossal canal (IX to XII)",
+     "bold": true
+    },
+    {
+     "text": ": loss of gag, hoarseness, weak trapezius and a deviated tongue, even without intracranial disease. See 'Nasopharyngeal carcinoma: spread, EBV, pathology, workup and AJCC 9th edition staging'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-pons",
+   "content": [
+    {
+     "text": "The pons packs long tracts and cranial nuclei together. A diffuse pontine glioma causes "
+    },
+    {
+     "text": "crossed signs",
+     "bold": true
+    },
+    {
+     "text": ": weakness of the opposite limbs (corticospinal tract), palsies of VI and VII on the same side (nuclei), and "
+    },
+    {
+     "text": "ataxia",
+     "bold": true
+    },
+    {
+     "text": " from the middle cerebellar peduncle. Because most cranial motor nuclei get input from both hemispheres (corticobulbar fibres), a unilateral upper motor neuron lesion weakens them only partly."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-spine",
+   "content": [
+    {
+     "text": "Spine and cord.",
+     "bold": true
+    },
+    {
+     "text": " There are usually 33 vertebrae (7 cervical, 12 thoracic, 5 lumbar, 5 sacral, 4 coccygeal); the count below the neck varies, so "
+    },
+    {
+     "text": "number vertebrae from a fixed landmark",
+     "bold": true
+    },
+    {
+     "text": " (C2 or the sacrum) on whole-spine imaging before treating a single level. The cord ends at the "
+    },
+    {
+     "text": "conus, usually at L1 to L2 in adults",
+     "bold": true
+    },
+    {
+     "text": " (lower, about L2 to L3, in infants), and the cauda equina continues below. The "
+    },
+    {
+     "text": "thecal sac usually ends at S2",
+     "bold": true
+    },
+    {
+     "text": ", but MRI shows it anywhere from about S1 to S3, so the lower border of a "
+    },
+    {
+     "text": "craniospinal",
+     "bold": true
+    },
+    {
+     "text": " field is set on the patient's own MRI rather than a fixed bony level."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-cn",
+   "questionId": "q-oi2-cn"
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-brain-img",
+   "content": [
+    {
+     "text": "Brain tumour imaging.",
+     "bold": true
+    },
+    {
+     "text": " About half of adult intracranial tumours are metastases, most often from lung, then breast, then melanoma. "
+    },
+    {
+     "text": "Contrast-enhanced MRI",
+     "bold": true
+    },
+    {
+     "text": " is the test for brain metastases: they sit at the "
+    },
+    {
+     "text": "grey-white junction",
+     "bold": true
+    },
+    {
+     "text": ", where vessels narrow and trap emboli, about "
+    },
+    {
+     "text": "80% in the cerebral hemispheres, 15% in the cerebellum and 5% in the brainstem",
+     "bold": true
+    },
+    {
+     "text": ", enhance avidly and carry more oedema than their size suggests. "
+    },
+    {
+     "text": "Glioblastoma",
+     "bold": true
+    },
+    {
+     "text": " is a T1-dark mass with a thick enhancing rim around necrosis and surrounding T2/FLAIR signal that contains tumour cells; it spreads along white-matter tracts and can cross the corpus callosum. "
+    },
+    {
+     "text": "Low-grade gliomas",
+     "bold": true
+    },
+    {
+     "text": " are usually non-enhancing and bright on T2/FLAIR. "
+    },
+    {
+     "text": "Primary CNS lymphoma",
+     "bold": true
+    },
+    {
+     "text": " enhances evenly, is relatively dark on T2 and restricts diffusion. "
+    },
+    {
+     "text": "Meningiomas",
+     "bold": true
+    },
+    {
+     "text": " are dural-based, enhance evenly, often show a "
+    },
+    {
+     "text": "CSF cleft",
+     "bold": true
+    },
+    {
+     "text": " and a "
+    },
+    {
+     "text": "dural tail",
+     "bold": true
+    },
+    {
+     "text": " (mostly reactive dura, not always tumour), and about a fifth calcify or thicken adjacent bone. "
+    },
+    {
+     "text": "Pituitary adenomas",
+     "bold": true
+    },
+    {
+     "text": " are micro (under 10 mm) or macro (10 mm or more); macroadenomas are the commonest suprasellar mass in adults."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-oi2-gtv-trap",
+   "title": "Where people go wrong: contouring on the wrong sequence",
+   "content": [
+    {
+     "text": "Each tumour is drawn on the sequence that shows it: glioblastoma "
+    },
+    {
+     "text": "GTV on T1 post-contrast plus the resection cavity",
+     "bold": true
+    },
+    {
+     "text": ", with FLAIR informing the CTV (EORTC-ESTRO 2016 and NRG approaches differ on including oedema); "
+    },
+    {
+     "text": "low-grade glioma on FLAIR",
+     "bold": true
+    },
+    {
+     "text": "; "
+    },
+    {
+     "text": "meningioma on T1 post-contrast",
+     "bold": true
+    },
+    {
+     "text": " with CT for bone; metastases for radiosurgery on "
+    },
+    {
+     "text": "thin-slice (1 mm) T1 post-contrast",
+     "bold": true
+    },
+    {
+     "text": " taken close to treatment. A planning MRI weeks old can miss new or larger metastases."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-spine-img",
+   "content": [
+    {
+     "text": "Spinal metastases and cord compression.",
+     "bold": true
+    },
+    {
+     "text": " MRI finds marrow replacement before the cortex is destroyed, so it is more sensitive than radiographs or CT; PET-CT is similar in sensitivity and covers the whole body during staging. For suspected "
+    },
+    {
+     "text": "cord compression, image the whole spine with MRI urgently",
+     "bold": true
+    },
+    {
+     "text": ": sagittal T2 shows the CSF column being squeezed and cord oedema, T1 shows marrow disease, and other levels are involved in a sizeable minority. See 'Metastatic spinal cord compression: recognition, steroids, surgery and radiation dose'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-csi",
+   "questionId": "q-oi2-csi"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi2-hn",
+   "level": 1,
+   "text": "Head and neck: node levels, subsites and imaging",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-hn-flow",
+   "content": [
+    {
+     "text": "Lymph from the upper aerodigestive tract flows in a fairly predictable order down the "
+    },
+    {
+     "text": "jugular chain",
+     "bold": true
+    },
+    {
+     "text": " to the junction of the internal jugular and subclavian veins. Elective nodal volumes rest on that order. The 8e chapter describes the older six-level system; contouring today uses the "
+    },
+    {
+     "text": "2014 consensus of Grégoire and colleagues",
+     "bold": true
+    },
+    {
+     "text": ", which keeps levels I to VI and adds four more (below). The full borders, nodal staging and extranodal extension are in 'The neck in head and neck cancer: node levels, Grégoire 2014 delineation, N staging and extranodal extension'."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-levels",
+   "caption": "Neck node levels (2014 consensus) and the primaries that feed them",
+   "rowHeaders": true,
+   "columns": [
+    "Level",
+    "Where (short form)",
+    "Main primaries draining there"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-levels-1",
+     "cells": [
+      [
+       {
+        "text": "Ia submental / Ib submandibular"
+       }
+      ],
+      [
+       {
+        "text": "Between the anterior digastric bellies / around the submandibular gland"
+       }
+      ],
+      [
+       {
+        "text": "Lip, floor of mouth, anterior tongue, gingivobuccal; Ib also from large level II disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-2",
+     "cells": [
+      [
+       {
+        "text": "II (IIa in front of, IIb behind the internal jugular vein)"
+       }
+      ],
+      [
+       {
+        "text": "Upper jugular: C1 to the hyoid"
+       }
+      ],
+      [
+       {
+        "text": "Almost every pharyngeal and oral site; jugulodigastric node is the classic first stop"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-3",
+     "cells": [
+      [
+       {
+        "text": "III"
+       }
+      ],
+      [
+       {
+        "text": "Mid jugular: hyoid to cricoid"
+       }
+      ],
+      [
+       {
+        "text": "Larynx, hypopharynx, oropharynx, oral tongue (skip spread)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-4",
+     "cells": [
+      [
+       {
+        "text": "IV (IVa jugular, IVb medial supraclavicular)"
+       }
+      ],
+      [
+       {
+        "text": "Lower jugular: cricoid to the clavicle"
+       }
+      ],
+      [
+       {
+        "text": "Larynx, hypopharynx, cervical oesophagus, thyroid"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-5",
+     "cells": [
+      [
+       {
+        "text": "V (Va, Vb, Vc)"
+       }
+      ],
+      [
+       {
+        "text": "Posterior triangle behind sternocleidomastoid"
+       }
+      ],
+      [
+       {
+        "text": "Nasopharynx, oropharynx; skin of scalp and neck"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-6",
+     "cells": [
+      [
+       {
+        "text": "VI (VIa anterior jugular, VIb pre- and paratracheal, prelaryngeal \"Delphian\")"
+       }
+      ],
+      [
+       {
+        "text": "Central neck below the hyoid"
+       }
+      ],
+      [
+       {
+        "text": "Subglottic or transglottic larynx, hypopharynx and cervical oesophagus extending down, thyroid"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-7",
+     "cells": [
+      [
+       {
+        "text": "VII (VIIa retropharyngeal, VIIb retrostyloid)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Behind the pharynx; up the carotid sheath to the skull base"
+       }
+      ],
+      [
+       {
+        "text": "Nasopharynx, posterior pharyngeal wall, pyriform sinus, oropharynx with level II disease"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-levels-8",
+     "cells": [
+      [
+       {
+        "text": "VIII parotid, IX buccofacial, X retroauricular and occipital"
+       }
+      ],
+      [
+       {
+        "text": "Superficial groups"
+       }
+      ],
+      [
+       {
+        "text": "Skin, parotid and facial primaries"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-rp",
+   "content": [
+    {
+     "text": "Two groups lie outside the classic six levels and are easy to forget. The "
+    },
+    {
+     "text": "retropharyngeal nodes (of Rouvière)",
+     "bold": true
+    },
+    {
+     "text": " sit in front of the prevertebral fascia, beside the longus muscles, from the skull base down to about the hyoid; they drain the "
+    },
+    {
+     "text": "nasopharynx, posterior pharyngeal wall and pyriform sinus",
+     "bold": true
+    },
+    {
+     "text": ", are not felt clinically, and must be read on CT or MRI. The "
+    },
+    {
+     "text": "retrostyloid (junctional) nodes",
+     "bold": true
+    },
+    {
+     "text": " run up the carotid sheath above level II to the jugular foramen and are at risk when level II on the same side is involved."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-subsites",
+   "content": [
+    {
+     "text": "Subsites and their escape routes.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "Oral tongue",
+     "bold": true
+    },
+    {
+     "text": " cancer spreads through the tongue muscles, down to the floor of mouth and back to the anterior tonsillar pillar. "
+    },
+    {
+     "text": "Floor of mouth",
+     "bold": true
+    },
+    {
+     "text": " cancer invades genioglossus, geniohyoid and the tongue root, the mandible, and levels Ia and Ib. "
+    },
+    {
+     "text": "Buccal mucosa",
+     "bold": true
+    },
+    {
+     "text": " cancer travels up to the infratemporal fossa, down to the submandibular region, forward to the commissure and back to the retromolar trigone. The "
+    },
+    {
+     "text": "nasopharynx",
+     "bold": true
+    },
+    {
+     "text": " is roofed by sphenoid and clivus, backed by the prevertebral fascia of C1 to C2, and has the parapharyngeal space beside it with few barriers to the skull base. The "
+    },
+    {
+     "text": "oropharynx",
+     "bold": true
+    },
+    {
+     "text": " is the tonsils, base of tongue, soft palate and posterior wall; base-of-tongue extent is hard to judge clinically, so MRI and PET-CT help draw the GTV. The "
+    },
+    {
+     "text": "hypopharynx",
+     "bold": true
+    },
+    {
+     "text": " is pyriform sinus (most), posterior wall and postcricoid area. The "
+    },
+    {
+     "text": "larynx",
+     "bold": true
+    },
+    {
+     "text": " is supraglottis, glottis (a band about 1 cm deep from the ventricle down, including the cords and commissures) and subglottis (to the lower edge of the cricoid)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-oi2-glottis-pearl",
+   "content": [
+    {
+     "text": "The true cords have almost no lymphatics.",
+     "bold": true
+    },
+    {
+     "text": " That is why T1 to T2 glottic cancer is treated to the larynx alone with no elective neck, while even an early "
+    },
+    {
+     "text": "supraglottic",
+     "bold": true
+    },
+    {
+     "text": " cancer, with rich lymphatics draining to both sides, needs bilateral elective nodal treatment of levels II to IV."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-swallow",
+   "content": [
+    {
+     "text": "Swallowing structures as organs at risk.",
+     "bold": true
+    },
+    {
+     "text": " The "
+    },
+    {
+     "text": "pharyngeal constrictor muscles",
+     "bold": true
+    },
+    {
+     "text": " line the back of the naso-, oro- and hypopharynx; dose to the superior and middle constrictors, the supraglottic larynx and, in some series, the floor-of-mouth muscles (genioglossus, mylohyoid, geniohyoid, anterior digastric) predicts long-term dysphagia and aspiration. These "
+    },
+    {
+     "text": "dysphagia-aspiration-related structures",
+     "bold": true
+    },
+    {
+     "text": " have their own contouring guideline (Christianen, Radiother Oncol 2011); limits are in 'Head, neck and chest: dose limits for salivary glands, larynx, lung, heart and oesophagus'."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-hn-img",
+   "content": [
+    {
+     "text": "Imaging the head and neck.",
+     "bold": true
+    },
+    {
+     "text": " Staging joins examination, endoscopy and biopsy with imaging. "
+    },
+    {
+     "text": "Contrast-enhanced CT",
+     "bold": true
+    },
+    {
+     "text": " is the baseline for the primary and neck. "
+    },
+    {
+     "text": "MRI",
+     "bold": true
+    },
+    {
+     "text": " is better for the oral cavity, oropharynx, nasopharynx, skull base and perineural spread. "
+    },
+    {
+     "text": "FDG PET-CT",
+     "bold": true
+    },
+    {
+     "text": " finds distant disease in stage III to IV, finds the primary in an unknown-primary neck, and settles equivocal nodes. But "
+    },
+    {
+     "text": "no imaging has a high enough negative predictive value to omit elective nodal treatment",
+     "bold": true
+    },
+    {
+     "text": " when the primary carries a real risk of occult spread. After chemoradiation the logic reverses: a negative PET-CT at about 12 weeks is reliable enough to skip a planned neck dissection (PET-NECK; see 'Imaging for radiation oncology: CT, MRI, ultrasound, PET and response criteria')."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-glottic",
+   "questionId": "q-oi2-glottic"
+  },
+  {
+   "type": "india",
+   "id": "b-oi2-india",
+   "content": [
+    {
+     "text": "In India the commonest head and neck cancers are "
+    },
+    {
+     "text": "gingivobuccal (buccal mucosa, alveolus, retromolar trigone) and tongue",
+     "bold": true
+    },
+    {
+     "text": " cancers linked to chewed tobacco and areca nut. Their routes matter for contouring: buccal cancer climbs into the "
+    },
+    {
+     "text": "masticator space and infratemporal fossa",
+     "bold": true
+    },
+    {
+     "text": " and spreads to "
+    },
+    {
+     "text": "levels Ib and II",
+     "bold": true
+    },
+    {
+     "text": " first, and patients often present late with skin or bone involvement. The ICMR consensus document on buccal mucosa cancer and the TMC head and neck guidelines describe these patterns and the adjuvant fields that follow."
+    }
+   ],
+   "sources": [
+    "ICMR consensus document for management of buccal mucosa cancer",
+    "TMC evidence-based management guidelines: head and neck"
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-oi2-plexus",
+   "level": 1,
+   "text": "The brachial plexus",
+   "minutes": 4
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-bp-anat",
+   "content": [
+    {
+     "text": "The plexus forms from the ventral rami of "
+    },
+    {
+     "text": "C5 to T1",
+     "bold": true
+    },
+    {
+     "text": ". Roots become "
+    },
+    {
+     "text": "upper, middle and lower trunks",
+     "bold": true
+    },
+    {
+     "text": " in the neck between the "
+    },
+    {
+     "text": "anterior and middle scalene",
+     "bold": true
+    },
+    {
+     "text": " muscles, divide behind the clavicle, and form "
+    },
+    {
+     "text": "lateral, medial and posterior cords",
+     "bold": true
+    },
+    {
+     "text": " around the axillary artery behind pectoralis minor, ending as the musculocutaneous, median, ulnar, radial and axillary nerves. It crosses the lung apex and runs into the axilla, so it is in the field for "
+    },
+    {
+     "text": "neck, apical lung (",
+     "bold": true
+    },
+    {
+     "text": "superior sulcus",
+     "bold": true,
+     "concept": "ro-pancoast-tumour"
+    },
+    {
+     "text": ") and breast nodal",
+     "bold": true
+    },
+    {
+     "text": " treatment; injury (plexopathy) is disabling and largely irreversible."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-bp-contour",
+   "content": [
+    {
+     "text": "Contouring it on CT",
+     "bold": true
+    },
+    {
+     "text": " (RTOG atlas, Hall, IJROBP 2008): it is hard to see directly, so follow landmarks. Start at the neural foramina from "
+    },
+    {
+     "text": "C4-C5 to T1-T2",
+     "bold": true
+    },
+    {
+     "text": "; follow the space "
+    },
+    {
+     "text": "between the anterior and middle scalene",
+     "bold": true
+    },
+    {
+     "text": " muscles down to the first rib, where the middle scalene ends; then trace the "
+    },
+    {
+     "text": "posterior edge of the subclavian, then axillary, vessels",
+     "bold": true
+    },
+    {
+     "text": " as a surrogate for the trunks and cords into the axilla. MRI (T2 or STIR) shows the nerves themselves and, with contrast-enhanced T1, is the test of choice for "
+    },
+    {
+     "text": "superior sulcus resectability",
+     "bold": true
+    },
+    {
+     "text": "; CT is better for rib and vertebral invasion. Many head and neck protocols cap the plexus maximum dose at about "
+    },
+    {
+     "text": "66 Gy",
+     "bold": true
+    },
+    {
+     "text": ", and SBRT protocols set much lower limits per course."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-oi2-bp-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "2495b98482a873e35a4aafd1c996559cce463a6373db9781dd10f84046ab5891",
+    "width": 1600,
+    "height": 545
+   },
+   "alt": "Six planning CT panels in three columns labelled Tangential, Semicircular and Circular. In each column the top panel is a multiplanar reformatted view of the lower neck and upper chest and the bottom panel is an axial slice. A thin yellow contour marks the brachial plexus running between the scalene muscles and behind the subclavian vessels; a purple contour marks a tumour that touches it on one side (left), wraps half-way round it (middle) or surrounds it completely (right).",
+   "caption": "Representative planning CT cases with the brachial plexus (yellow) and a tumour (purple) that touches it on one side, wraps half-way round it or encases it; upper row reformatted views, lower row axial slices. The plexus runs between the scalene muscles and then behind the subclavian vessels, the course the RTOG method follows. Once tumour encases the plexus, the plexus sits inside the target and a plexus limit can be met only by under-dosing tumour.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Brachial plexus contours on planning CT with tangential, semicircular and circular tumour contact (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664325/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cancers (Basel) 2026;18(19):3189, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-bp",
+   "questionId": "q-oi2-bp"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi2-thorax",
+   "level": 1,
+   "text": "Thorax: nodal stations, spread patterns and landmarks",
+   "minutes": 9
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-iaslc",
+   "caption": "IASLC lymph node map (Rusch 2009) used for lung cancer staging and contouring",
+   "rowHeaders": true,
+   "columns": [
+    "Station",
+    "Location",
+    "N category for an ipsilateral lung primary"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-iaslc-1",
+     "cells": [
+      [
+       {
+        "text": "1R / 1L"
+       }
+      ],
+      [
+       {
+        "text": "Low cervical, supraclavicular and sternal notch (cricoid to clavicles; midline of trachea divides R and L)"
+       }
+      ],
+      [
+       {
+        "text": "N3",
+        "bold": true
+       },
+       {
+        "text": " (any side)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-2",
+     "cells": [
+      [
+       {
+        "text": "2R / 2L"
+       }
+      ],
+      [
+       {
+        "text": "Upper paratracheal; "
+       },
+       {
+        "text": "the left lateral border of the trachea",
+        "bold": true
+       },
+       {
+        "text": " divides R from L"
+       }
+      ],
+      [
+       {
+        "text": "N2 (ipsilateral), N3 (contralateral)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-3",
+     "cells": [
+      [
+       {
+        "text": "3a / 3p"
+       }
+      ],
+      [
+       {
+        "text": "Prevascular / retrotracheal"
+       }
+      ],
+      [
+       {
+        "text": "N2"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-4",
+     "cells": [
+      [
+       {
+        "text": "4R / 4L"
+       }
+      ],
+      [
+       {
+        "text": "Lower paratracheal, down to the azygos arch (R) and the upper edge of the left main pulmonary artery (L)"
+       }
+      ],
+      [
+       {
+        "text": "N2 or N3 by side"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-5",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Subaortic (aortopulmonary window)"
+       }
+      ],
+      [
+       {
+        "text": "N2 (usually left-sided tumours)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-6",
+     "cells": [
+      [
+       {
+        "text": "6"
+       }
+      ],
+      [
+       {
+        "text": "Para-aortic (beside ascending aorta and arch)"
+       }
+      ],
+      [
+       {
+        "text": "N2"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-7",
+     "cells": [
+      [
+       {
+        "text": "7"
+       }
+      ],
+      [
+       {
+        "text": "Subcarinal",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "N2 (midline: counts as ipsilateral)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-8",
+     "cells": [
+      [
+       {
+        "text": "8, 9"
+       }
+      ],
+      [
+       {
+        "text": "Paraoesophageal below the carina; pulmonary ligament"
+       }
+      ],
+      [
+       {
+        "text": "N2"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-iaslc-9",
+     "cells": [
+      [
+       {
+        "text": "10 to 14"
+       }
+      ],
+      [
+       {
+        "text": "Hilar, interlobar, lobar, segmental, subsegmental"
+       }
+      ],
+      [
+       {
+        "text": "N1",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-lobe-spread",
+   "content": [
+    {
+     "text": "Lobe-specific spread.",
+     "bold": true
+    },
+    {
+     "text": " Lung cancers often "
+    },
+    {
+     "text": "skip the hilum",
+     "bold": true
+    },
+    {
+     "text": " and go straight to the mediastinum, especially from the upper lobes. "
+    },
+    {
+     "text": "Right-sided",
+     "bold": true
+    },
+    {
+     "text": " tumours drain mainly to the "
+    },
+    {
+     "text": "right paratracheal (2R, 4R) and subcarinal (7)",
+     "bold": true
+    },
+    {
+     "text": " stations. "
+    },
+    {
+     "text": "Left upper lobe",
+     "bold": true
+    },
+    {
+     "text": " tumours go first to the "
+    },
+    {
+     "text": "aortopulmonary window and para-aortic stations (5, 6)",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Lower lobe",
+     "bold": true
+    },
+    {
+     "text": " tumours on either side go to the "
+    },
+    {
+     "text": "subcarinal, paraoesophageal and pulmonary ligament",
+     "bold": true
+    },
+    {
+     "text": " stations (7, 8, 9), and "
+    },
+    {
+     "text": "left lower lobe",
+     "bold": true
+    },
+    {
+     "text": " tumours cross to the right mediastinum more often than others. Supraclavicular nodes are rarely involved without upper paratracheal disease. These patterns guide involved-field and postoperative radiation volumes, which now treat involved stations rather than whole elective mediastina."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-nsclc-img",
+   "content": [
+    {
+     "text": "Staging the mediastinum.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "PET-CT",
+     "bold": true
+    },
+    {
+     "text": " is the standard non-invasive test, with sensitivity and specificity both around "
+    },
+    {
+     "text": "80 to 90%",
+     "bold": true
+    },
+    {
+     "text": " for mediastinal nodes, better than CT, but not good enough to replace tissue: "
+    },
+    {
+     "text": "EBUS-TBNA",
+     "bold": true
+    },
+    {
+     "text": " (with oesophageal EUS) is the first sampling step (ASTER trial), with mediastinoscopy when suspicion stays high. N0 operable disease goes to surgery; ipsilateral N2 to induction therapy or definitive chemoradiation; N3 to non-surgical treatment. For planning, the "
+    },
+    {
+     "text": "oesophagus",
+     "bold": true
+    },
+    {
+     "text": " can be hard to follow below the carina; a sip of dilute oral contrast on the planning CT helps, and IV contrast separates nodes from vessels and shows the coronary arteries."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-station",
+   "questionId": "q-oi2-station"
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-sulcus-pleura",
+   "content": [
+    {
+     "text": "Superior sulcus.",
+     "bold": true
+    },
+    {
+     "text": " The subclavian vessels lie in front of the lung apex, the plexus crosses over it, and the "
+    },
+    {
+     "text": "stellate ganglion",
+     "bold": true
+    },
+    {
+     "text": " sits behind beside the T1 root; an apical tumour therefore produces shoulder and arm pain, hand weakness, arm swelling or "
+    },
+    {
+     "text": "Horner syndrome",
+     "bold": true
+    },
+    {
+     "text": ", and can invade ribs, vertebrae, trachea or oesophagus. "
+    },
+    {
+     "text": "Pleura.",
+     "bold": true
+    },
+    {
+     "text": " The parietal pleura reaches further than most people draw it: the "
+    },
+    {
+     "text": "costodiaphragmatic recess",
+     "bold": true
+    },
+    {
+     "text": " goes down posteriorly to about the level of the mid-kidney (around T12), and the "
+    },
+    {
+     "text": "costomediastinal recess",
+     "bold": true
+    },
+    {
+     "text": " reaches medially in front of the heart and wraps over the descending aorta. Mesothelioma and "
+    },
+    {
+     "text": "thymoma drop metastases",
+     "bold": true
+    },
+    {
+     "text": " follow these spaces, so "
+    },
+    {
+     "text": "hemithoracic volumes",
+     "concept": "ro-hemithoracic-radiation"
+    },
+    {
+     "text": " must reach the bottom of the recess."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-thymus-heart",
+   "content": [
+    {
+     "text": "Thymus.",
+     "bold": true
+    },
+    {
+     "text": " A bilobed anterior mediastinal gland of epithelium and lymphocytes that involutes after adolescence. "
+    },
+    {
+     "text": "Thymoma and ",
+     "bold": true
+    },
+    {
+     "text": "thymic carcinoma",
+     "bold": true,
+     "concept": "ro-thymic-carcinoma"
+    },
+    {
+     "text": " come from the epithelium, "
+    },
+    {
+     "text": "primary mediastinal large B-cell lymphoma",
+     "concept": "ro-primary-mediastinal-lymphoma"
+    },
+    {
+     "text": " from its B cells, and T-lymphoblastic lymphoma from its T cells. Thymic tumours spread mainly along the "
+    },
+    {
+     "text": "pleura and pericardium",
+     "bold": true
+    },
+    {
+     "text": "; nodal and blood-borne spread are uncommon. On contrast CT, a preserved fat plane argues against invasion, but losing it does not prove invasion; "
+    },
+    {
+     "text": "size 7 cm or more, lobulated edges and infiltration of mediastinal fat",
+     "bold": true
+    },
+    {
+     "text": " predict stage III or higher (Marom 2011). "
+    },
+    {
+     "text": "Heart.",
+     "bold": true
+    },
+    {
+     "text": " Dose to cardiac substructures matters more than mean heart dose alone; the "
+    },
+    {
+     "text": "left anterior descending artery",
+     "bold": true
+    },
+    {
+     "text": " runs in the anterior interventricular groove, and in lung cancer series an "
+    },
+    {
+     "text": "LAD V15 Gy of 10% or more",
+     "bold": true
+    },
+    {
+     "text": " was linked with more major cardiac events and deaths (Atkins, JAMA Oncol 2021). Contour it on a contrast CT."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-oeso",
+   "caption": "Oesophageal landmarks measured from the incisors at endoscopy",
+   "rowHeaders": true,
+   "columns": [
+    "Landmark",
+    "Distance from incisors"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-oeso-1",
+     "cells": [
+      [
+       {
+        "text": "Cricopharyngeus (upper end of the oesophagus)"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "15 cm",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-oeso-2",
+     "cells": [
+      [
+       {
+        "text": "Thoracic inlet (end of the cervical oesophagus)"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "18 to 20 cm",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-oeso-3",
+     "cells": [
+      [
+       {
+        "text": "Carina (upper thoracic oesophagus ends near here)"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "25 cm",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-oeso-4",
+     "cells": [
+      [
+       {
+        "text": "Lower thoracic oesophagus begins"
+       }
+      ],
+      [
+       {
+        "text": "About 30 cm"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-oeso-5",
+     "cells": [
+      [
+       {
+        "text": "Gastro-oesophageal junction"
+       }
+      ],
+      [
+       {
+        "text": "About "
+       },
+       {
+        "text": "40 cm",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-oeso-img",
+   "content": [
+    {
+     "text": "These distances let you turn an endoscopy report into a planning CT level. "
+    },
+    {
+     "text": "EUS",
+     "bold": true
+    },
+    {
+     "text": " is the most accurate test for T stage (accuracy around 90% in experienced hands) and, with FNA, for nodes; "
+    },
+    {
+     "text": "PET-CT",
+     "bold": true
+    },
+    {
+     "text": " is for distant disease and is better than CT. After neoadjuvant chemoradiation, PET can suggest a complete response, most relevant in squamous cancer, but it does not replace endoscopic biopsies when deciding whether to operate. See 'Oesophageal cancer: anatomy, spread, workup and staging'."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-lad",
+   "questionId": "q-oi2-lad"
+  },
+  {
+   "type": "heading",
+   "id": "h-oi2-breast",
+   "level": 1,
+   "text": "Breast: anatomy, nodes and imaging",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-breast-anat",
+   "content": [
+    {
+     "text": "The breast sits on pectoralis major (about two thirds) and serratus anterior, from the "
+    },
+    {
+     "text": "sternal edge to the mid-axillary line",
+     "bold": true
+    },
+    {
+     "text": " and from about the "
+    },
+    {
+     "text": "2nd to the 6th rib",
+     "bold": true
+    },
+    {
+     "text": ", with an "
+    },
+    {
+     "text": "axillary tail",
+     "bold": true
+    },
+    {
+     "text": " running up toward the axilla; the upper outer quadrant holds the most tissue and the most cancers (around 40 to 50%). Each of 15 to 20 lobes drains by a lactiferous duct, where most cancers start. Suspensory (Cooper) ligaments tether it to the skin; when dermal lymphatics are blocked by tumour, the skin swells around the tethered pores and gives "
+    },
+    {
+     "text": "peau d'orange",
+     "bold": true
+    },
+    {
+     "text": ". Men have a rudimentary ductal system and can develop cancer, especially with "
+    },
+    {
+     "text": "BRCA2",
+     "bold": true
+    },
+    {
+     "text": " mutations."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-axilla",
+   "content": [
+    {
+     "text": "Nodes.",
+     "bold": true
+    },
+    {
+     "text": " Most lymph goes to the "
+    },
+    {
+     "text": "axilla",
+     "bold": true
+    },
+    {
+     "text": ", divided by "
+    },
+    {
+     "text": "pectoralis minor",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "level I",
+     "bold": true
+    },
+    {
+     "text": " lateral and below it, "
+    },
+    {
+     "text": "level II",
+     "bold": true
+    },
+    {
+     "text": " behind it (with the interpectoral "
+    },
+    {
+     "text": "Rotter nodes",
+     "bold": true
+    },
+    {
+     "text": " between the pectorals), "
+    },
+    {
+     "text": "level III",
+     "bold": true
+    },
+    {
+     "text": " medial to it (infraclavicular). A standard dissection takes levels I and II. "
+    },
+    {
+     "text": "Internal mammary nodes",
+     "bold": true
+    },
+    {
+     "text": " lie along the internal thoracic vessels, mostly in the "
+    },
+    {
+     "text": "first three intercostal spaces",
+     "bold": true
+    },
+    {
+     "text": ", and drain medial and central tumours especially. Contouring follows the "
+    },
+    {
+     "text": "ESTRO",
+     "bold": true
+    },
+    {
+     "text": " (Offersen 2015) or "
+    },
+    {
+     "text": "RTOG/NRG",
+     "bold": true
+    },
+    {
+     "text": " breast atlases."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-imn",
+   "caption": "How often internal mammary nodes were involved in extended radical mastectomy series (our summary of Urban, Livingston and Huang)",
+   "rowHeaders": true,
+   "columns": [
+    "Situation",
+    "Approximate IMN involvement"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-imn-1",
+     "cells": [
+      [
+       {
+        "text": "Axilla negative, outer tumour"
+       }
+      ],
+      [
+       {
+        "text": "About 3 to 13%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-imn-2",
+     "cells": [
+      [
+       {
+        "text": "Axilla negative, medial or central tumour"
+       }
+      ],
+      [
+       {
+        "text": "About 7 to 20%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-imn-3",
+     "cells": [
+      [
+       {
+        "text": "Axilla positive, outer tumour"
+       }
+      ],
+      [
+       {
+        "text": "About 23 to 42%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-imn-4",
+     "cells": [
+      [
+       {
+        "text": "Axilla positive, medial or central tumour"
+       }
+      ],
+      [
+       {
+        "text": "About 36 to 65%",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-imn-5",
+     "cells": [
+      [
+       {
+        "text": "4 or more positive axillary nodes (Huang)"
+       }
+      ],
+      [
+       {
+        "text": "About 43%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-imn-trials",
+   "content": [
+    {
+     "text": "These old surgical numbers explain why modern trials of "
+    },
+    {
+     "text": "regional nodal irradiation",
+     "concept": "ro-regional-nodal-irradiation"
+    },
+    {
+     "text": " including the internal mammary chain ("
+    },
+    {
+     "text": "MA.20, ",
+     "bold": true
+    },
+    {
+     "text": "EORTC 22922",
+     "bold": true,
+     "concept": "ro-eortc-22922"
+    },
+    {
+     "text": ", DBCG-IMN, KROG 08-06",
+     "bold": true
+    },
+    {
+     "text": ") found modest gains in disease control and, in some, breast cancer mortality, largest for medial and central tumours with positive nodes. The decisions are in 'Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation'."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-oi2-birads",
+   "caption": "BI-RADS assessment categories and what follows",
+   "rowHeaders": true,
+   "columns": [
+    "Category",
+    "Meaning",
+    "Chance of cancer",
+    "Action"
+   ],
+   "rows": [
+    {
+     "id": "r-oi2-birads-1",
+     "cells": [
+      [
+       {
+        "text": "0"
+       }
+      ],
+      [
+       {
+        "text": "Incomplete"
+       }
+      ],
+      [
+       {
+        "text": "Not assigned"
+       }
+      ],
+      [
+       {
+        "text": "More imaging"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-2",
+     "cells": [
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "Negative"
+       }
+      ],
+      [
+       {
+        "text": "Essentially 0"
+       }
+      ],
+      [
+       {
+        "text": "Routine screening"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-3",
+     "cells": [
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "Benign finding"
+       }
+      ],
+      [
+       {
+        "text": "Essentially 0"
+       }
+      ],
+      [
+       {
+        "text": "Routine screening"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-4",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "Probably benign"
+       }
+      ],
+      [
+       {
+        "text": "2% or less",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Short-interval follow-up (about 6 months)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-5",
+     "cells": [
+      [
+       {
+        "text": "4 (4A, 4B, 4C)"
+       }
+      ],
+      [
+       {
+        "text": "Suspicious"
+       }
+      ],
+      [
+       {
+        "text": "Over 2% to under 95%"
+       }
+      ],
+      [
+       {
+        "text": "Biopsy",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-6",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Highly suggestive of cancer"
+       }
+      ],
+      [
+       {
+        "text": "95% or more",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Biopsy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-oi2-birads-7",
+     "cells": [
+      [
+       {
+        "text": "6"
+       }
+      ],
+      [
+       {
+        "text": "Biopsy-proven cancer"
+       }
+      ],
+      [
+       {
+        "text": "Known"
+       }
+      ],
+      [
+       {
+        "text": "Treat"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-oi2-breast-img",
+   "content": [
+    {
+     "text": "Mammography",
+     "bold": true
+    },
+    {
+     "text": " (craniocaudal and mediolateral oblique views; the oblique shows the upper outer quadrant and tail best) is the base test for screening and follow-up; screening lowers breast cancer mortality by roughly 20 to 35% in women aged about 40 to 70. Its sensitivity is about 75 to 85% overall and falls sharply in "
+    },
+    {
+     "text": "dense breasts",
+     "bold": true
+    },
+    {
+     "text": ". Suspicious signs are spiculated or irregular masses and "
+    },
+    {
+     "text": "clustered pleomorphic or fine linear branching calcifications",
+     "bold": true
+    },
+    {
+     "text": " (DCIS). "
+    },
+    {
+     "text": "Digital breast tomosynthesis",
+     "bold": true
+    },
+    {
+     "text": " reduces overlap, finds more cancers and recalls fewer women, and helps after breast conservation. "
+    },
+    {
+     "text": "Ultrasound",
+     "bold": true
+    },
+    {
+     "text": " separates cysts from solid lesions, guides biopsy and assesses axillary nodes. "
+    },
+    {
+     "text": "MRI",
+     "bold": true
+    },
+    {
+     "text": " is for screening high-risk women ("
+    },
+    {
+     "text": "BRCA carriers, lifetime risk about 20 to 25% or more, chest radiation between about 10 and 30 years of age",
+     "bold": true
+    },
+    {
+     "text": ", as for Hodgkin lymphoma) and selected problems; routine preoperative MRI did not reduce re-operation in the "
+    },
+    {
+     "text": "COMICE",
+     "bold": true
+    },
+    {
+     "text": " trial and raises mastectomy rates."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-oi2-birads",
+   "questionId": "q-oi2-birads"
+  },
+  {
+   "type": "summary",
+   "id": "b-oi2-summary",
+   "points": [
+    {
+     "id": "p1",
+     "text": [
+      {
+       "text": "Leptomeningeal spread puts the whole craniospinal axis at risk; hippocampal avoidance protects memory in WBRT."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "text": [
+      {
+       "text": "Rotundum V2, ovale V3, jugular foramen IX-XI, hypoglossal canal XII; NPC most often hits V and VI."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "text": [
+      {
+       "text": "Cord ends L1-L2; thecal sac usually S2 but variable: set the CSI lower border on MRI."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "text": [
+      {
+       "text": "Brain mets at the grey-white junction (80/15/5); draw each tumour on the sequence that shows it."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "text": [
+      {
+       "text": "Neck levels I-X (Grégoire 2014); retropharyngeal nodes drain nasopharynx, posterior wall and pyriform sinus."
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "text": [
+      {
+       "text": "True cords lack lymphatics (no elective neck); supraglottis drains bilaterally."
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "text": [
+      {
+       "text": "Brachial plexus on CT: C5 to T1 roots at the foramina, between the scalenes, behind the subclavian vessels."
+      }
+     ]
+    },
+    {
+     "id": "p8",
+     "text": [
+      {
+       "text": "IASLC: 1 is N3, 2-9 N2 (contralateral N3), 10-14 N1; left tracheal border splits R from L."
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "text": [
+      {
+       "text": "Lobe-specific spread: right to 2R/4R/7, left upper to 5/6, lower lobes to 7-9."
+      }
+     ]
+    },
+    {
+     "id": "p10",
+     "text": [
+      {
+       "text": "Oesophagus: 15 cm cricopharyngeus, 25 cm carina, 40 cm GOJ; LAD V15 under 10% in lung plans."
+      }
+     ]
+    },
+    {
+     "id": "p11",
+     "text": [
+      {
+       "text": "Axilla by pectoralis minor; IMN risk highest for medial tumours with a positive axilla; BI-RADS 4-5 means biopsy."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-oi2-cn",
+   "stem": "A 45-year-old with nasopharyngeal carcinoma has numbness over the lower lip and chin and wasting of the left masseter, with normal eye movements. Which opening has the tumour most likely reached?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Foramen rotundum"
+    },
+    {
+     "key": "B",
+     "text": "Foramen ovale"
+    },
+    {
+     "key": "C",
+     "text": "Superior orbital fissure"
+    },
+    {
+     "key": "D",
+     "text": "Jugular foramen"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Rotundum carries V2, which supplies the cheek and upper lip; it has no motor fibres to the masseter.",
+     "C": "The superior orbital fissure carries III, IV, V1 and VI; eye movements would be affected.",
+     "D": "The jugular foramen carries IX, X and XI: gag, voice and trapezius, not chin sensation."
+    },
+    "whyRight": "Chin and lower-lip numbness plus masseter weakness is **V3**, sensory and motor, which leaves the skull through the **foramen ovale**. NPC reaches it by spreading up and laterally from the fossa of Rosenmüller.",
+    "memoryCues": [
+     "Rotundum = V2 (round cheek); ovale = V3 (oval jaw)."
+    ],
+    "allOptions": {
+     "A": "V2 only.",
+     "B": "Correct: V3.",
+     "C": "Would affect eye movements.",
+     "D": "Lower cranial nerves."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "anatomy",
+    "nasopharynx"
+   ],
+   "teaches": [
+    "b-oi2-foramina",
+    "b-oi2-npc-cn"
+   ]
+  },
+  {
+   "id": "q-oi2-csi",
+   "stem": "You are planning craniospinal irradiation for a 9-year-old with medulloblastoma. How should the inferior border of the spinal field be set?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At the bottom of S2 in every patient"
+    },
+    {
+     "key": "B",
+     "text": "At L2, where the cord ends"
+    },
+    {
+     "key": "C",
+     "text": "Below the end of the thecal sac as seen on the patient's spinal MRI"
+    },
+    {
+     "key": "D",
+     "text": "At the coccyx, to include the filum terminale"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "S2 is the textbook level, but the sac ends anywhere from about S1 to S3; a fixed level can miss CSF.",
+     "B": "The cord ends near L1 to L2, but CSF and tumour cells fill the sac below it.",
+     "D": "Treating to the coccyx adds marrow and pelvic dose without covering more CSF."
+    },
+    "whyRight": "Medulloblastoma seeds the **CSF**, so the target is the whole **thecal sac**, which ends at a **variable level (about S1 to S3)**. Set the border on the patient's own MRI.",
+    "memoryCues": [
+     "Treat the sac, not the cord; find it on MRI."
+    ],
+    "allOptions": {
+     "A": "Fixed level can miss.",
+     "B": "Cord is not the target.",
+     "C": "Correct.",
+     "D": "Overtreats."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     },
+     {
+      "source": "SIOPE/COG craniospinal guidance"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "anatomy",
+    "CNS"
+   ],
+   "teaches": [
+    "b-oi2-spine"
+   ]
+  },
+  {
+   "id": "q-oi2-glottic",
+   "stem": "A 62-year-old smoker has a T2 N0 glottic squamous cancer with normal cord mobility. His colleague with a T2 N0 supraglottic cancer is to be treated the same day. Which statement about the radiation fields is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Both need elective bilateral neck levels II to IV"
+    },
+    {
+     "key": "B",
+     "text": "Neither needs elective neck treatment at T2 N0"
+    },
+    {
+     "key": "C",
+     "text": "The glottic cancer needs the larynx only; the supraglottic cancer needs elective bilateral levels II to IV"
+    },
+    {
+     "key": "D",
+     "text": "The glottic cancer needs the ipsilateral neck; the supraglottic cancer needs the larynx only"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Treating both alike feels safe, but the true cords have almost no lymphatics, so elective neck treatment adds toxicity for very little gain in early glottic cancer.",
+     "B": "The supraglottis drains richly to both sides of the neck; occult nodal disease is common even at T2 N0.",
+     "D": "This reverses the anatomy: glottic lymphatics are sparse, supraglottic ones rich and bilateral."
+    },
+    "whyRight": "**Sparse glottic lymphatics** allow larynx-only fields for early glottic cancer. The **supraglottis** has a **rich, bilateral** lymphatic network, so even early tumours need elective treatment of both necks (levels II to IV), or neck dissection.",
+    "memoryCues": [
+     "Cords: no lymph, no neck. Supraglottis: both necks."
+    ],
+    "allOptions": {
+     "A": "Overtreats the glottic case.",
+     "B": "Undertreats the supraglottic case.",
+     "C": "Correct.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     },
+     {
+      "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "anatomy",
+    "larynx"
+   ],
+   "teaches": [
+    "b-oi2-subsites",
+    "b-oi2-glottis-pearl"
+   ]
+  },
+  {
+   "id": "q-oi2-bp",
+   "stem": "You are contouring the brachial plexus on a non-contrast planning CT for a right apical lung tumour. Which landmark best guides the contour at the level of C6 to C7?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The space between the anterior and middle scalene muscles"
+    },
+    {
+     "key": "B",
+     "text": "The space between sternocleidomastoid and the anterior scalene"
+    },
+    {
+     "key": "C",
+     "text": "The carotid sheath"
+    },
+    {
+     "key": "D",
+     "text": "The posterior edge of the first rib throughout its course"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The gap in front of anterior scalene holds the phrenic nerve and subclavian vein, not the plexus trunks.",
+     "C": "The carotid sheath is medial and anterior; it holds the vagus, not the plexus.",
+     "D": "The first rib marks where the middle scalene ends and the plexus joins the subclavian artery; it is not a contour along the whole course."
+    },
+    "whyRight": "In the neck the trunks pass in the **interscalene gap, between anterior and middle scalene**. Below the first rib, follow the **posterior edge of the subclavian then axillary vessels** (RTOG atlas, Hall 2008).",
+    "memoryCues": [
+     "Plexus: between the scalenes, then behind the artery."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Phrenic nerve territory.",
+     "C": "Vagus territory.",
+     "D": "Only a level marker."
+    },
+    "references": [
+     {
+      "source": "Hall WH et al. IJROBP 2008"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "anatomy",
+    "OAR"
+   ],
+   "teaches": [
+    "b-oi2-bp-anat",
+    "b-oi2-bp-contour"
+   ],
+   "concepts": [
+    "ro-brachial-plexus-contouring"
+   ]
+  },
+  {
+   "id": "q-oi2-station",
+   "stem": "A right lower lobe adenocarcinoma has a biopsy-proven node at station 4L and a positive station 7 node. What is the N category?",
+   "options": [
+    {
+     "key": "A",
+     "text": "N1"
+    },
+    {
+     "key": "B",
+     "text": "N2"
+    },
+    {
+     "key": "C",
+     "text": "N3"
+    },
+    {
+     "key": "D",
+     "text": "N2, because both nodes are mediastinal"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "N1 is stations 10 to 14 (hilar and intrapulmonary); both nodes here are mediastinal.",
+     "B": "Station 7 alone would be N2, which makes N2 feel right, but 4L is on the opposite side from a right-sided primary.",
+     "D": "Being mediastinal does not settle it; laterality does, and 4L is contralateral to a right lung tumour."
+    },
+    "whyRight": "For a **right** lung primary, **4L is contralateral mediastinal**, which is **N3**. Station 7 is midline and counts as ipsilateral N2, but the highest category wins.",
+    "memoryCues": [
+     "Contralateral mediastinum or any supraclavicular = N3."
+    ],
+    "allOptions": {
+     "A": "Not hilar.",
+     "B": "Misses the contralateral node.",
+     "C": "Correct.",
+     "D": "Ignores laterality."
+    },
+    "references": [
+     {
+      "source": "Rusch VW et al. (IASLC map) J Thorac Oncol 2009"
+     },
+     {
+      "source": "AJCC Cancer Staging Manual 8th ed / IASLC 9th edition TNM (2024)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "anatomy",
+    "lung",
+    "staging"
+   ],
+   "teaches": [
+    "b-oi2-iaslc"
+   ]
+  },
+  {
+   "id": "q-oi2-lad",
+   "stem": "In a stage III NSCLC plan the mean heart dose is acceptable, but 18% of the left anterior descending artery receives 15 Gy or more. What does current evidence suggest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "No concern: only mean heart dose predicts cardiac events"
+    },
+    {
+     "key": "B",
+     "text": "The LAD V15 is above the roughly 10% level linked with more cardiac events and deaths; re-plan to lower it if targets allow"
+    },
+    {
+     "key": "C",
+     "text": "LAD dose matters only in left breast cancer"
+    },
+    {
+     "key": "D",
+     "text": "Coronary dose matters only above 40 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Mean heart dose is the familiar limit, but substructure analyses show LAD dose adds independent risk.",
+     "C": "LAD dose was studied first in breast cancer, but lung cancer data (Atkins 2021) show the same link in NSCLC.",
+     "D": "The association was seen at a low threshold, V15 Gy; there is no evidence that low doses are safe."
+    },
+    "whyRight": "In NSCLC, **LAD V15 Gy of 10% or more** was associated with more **major adverse cardiac events and all-cause mortality** in a cohort of 701 patients (Atkins, JAMA Oncol 2021). Contour the LAD and keep V15 under about 10% where target coverage allows.",
+    "memoryCues": [
+     "LAD: V15 under 10%."
+    ],
+    "allOptions": {
+     "A": "Incomplete.",
+     "B": "Correct.",
+     "C": "Lung data exist.",
+     "D": "Threshold is low."
+    },
+    "references": [
+     {
+      "source": "Atkins KM et al. JAMA Oncol 2021"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "heart",
+    "OAR",
+    "lung"
+   ],
+   "teaches": [
+    "b-oi2-thymus-heart"
+   ]
+  },
+  {
+   "id": "q-oi2-birads",
+   "stem": "A 52-year-old's screening mammogram shows a new cluster of fine linear branching calcifications, reported as BI-RADS 4C. What is the next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat mammogram in 6 months"
+    },
+    {
+     "key": "B",
+     "text": "Stereotactic or image-guided core biopsy"
+    },
+    {
+     "key": "C",
+     "text": "Breast MRI instead of biopsy"
+    },
+    {
+     "key": "D",
+     "text": "Routine screening in 2 years"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Short-interval follow-up is for BI-RADS 3 (2% or less risk); 4C carries a high probability of cancer.",
+     "C": "MRI may map extent later, but it does not replace tissue diagnosis for a suspicious finding.",
+     "D": "Routine screening is for categories 1 and 2."
+    },
+    "whyRight": "BI-RADS **4** means **biopsy** (4C: a high, but under 95%, chance of cancer). **Fine linear branching calcifications** suggest **DCIS** spreading along a duct; stereotactic vacuum-assisted biopsy is usual.",
+    "memoryCues": [
+     "3 = wait; 4 and 5 = biopsy."
+    ],
+    "allOptions": {
+     "A": "That is for BI-RADS 3.",
+     "B": "Correct.",
+     "C": "Not a substitute for tissue.",
+     "D": "For 1-2."
+    },
+    "references": [
+     {
+      "source": "ACR BI-RADS Atlas, 5th edition"
+     },
+     {
+      "source": "Perez & Brady 8e, ch 30"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "breast",
+    "imaging"
+   ],
+   "teaches": [
+    "b-oi2-birads"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-oi2-lepto",
+   "front": "Tumours that classically spread via CSF?",
+   "back": "Medulloblastoma and other embryonal tumours, ALL; among solid cancers breast, lung and melanoma.",
+   "sourceBlockId": "b-oi2-meninges",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-ovale",
+   "front": "Foramen rotundum and ovale carry what?",
+   "back": "Rotundum V2; ovale V3.",
+   "sourceBlockId": "b-oi2-foramina",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-jugular",
+   "front": "Contents of the jugular foramen?",
+   "back": "IX, X, XI and the internal jugular vein.",
+   "sourceBlockId": "b-oi2-foramina",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-cav",
+   "front": "Nerves of the cavernous sinus?",
+   "back": "III, IV, V1, V2 in the lateral wall; VI free inside beside the carotid.",
+   "sourceBlockId": "b-oi2-npc-cn",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-mets",
+   "front": "Distribution of brain metastases?",
+   "back": "Grey-white junction; about 80% cerebrum, 15% cerebellum, 5% brainstem.",
+   "sourceBlockId": "b-oi2-brain-img",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-rp",
+   "front": "Primaries that drain to retropharyngeal nodes?",
+   "back": "Nasopharynx, posterior pharyngeal wall, pyriform sinus (and oropharynx with level II disease).",
+   "sourceBlockId": "b-oi2-rp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-vi",
+   "front": "When is level VI at risk?",
+   "back": "Subglottic or transglottic larynx, hypopharynx or cervical oesophagus extending down, thyroid.",
+   "sourceBlockId": "b-oi2-levels",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-glottis",
+   "front": "Why no elective neck for early glottic cancer?",
+   "back": "The true cords have almost no lymphatics.",
+   "sourceBlockId": "b-oi2-glottis-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-hnpet",
+   "front": "Can a negative staging PET-CT replace elective neck treatment?",
+   "back": "No; its negative predictive value is too low for occult disease.",
+   "sourceBlockId": "b-oi2-hn-img",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-bp-land",
+   "front": "CT landmarks for contouring the brachial plexus (RTOG)?",
+   "back": "C5 to T1 roots (neural foramina C4-C5 to T1-T2), between anterior and middle scalene, then behind the subclavian and axillary vessels.",
+   "sourceBlockId": "b-oi2-bp-contour",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-sulcus",
+   "front": "Best imaging for superior sulcus resectability?",
+   "back": "Contrast-enhanced MRI (plexus and vessels); CT for rib and vertebra.",
+   "sourceBlockId": "b-oi2-bp-contour",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-n3",
+   "front": "Which stations are N3 for a right lung tumour?",
+   "back": "Any station 1 (supraclavicular/scalene) and left-sided mediastinal stations (2L, 4L, and other contralateral).",
+   "sourceBlockId": "b-oi2-iaslc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-24",
+   "front": "What divides 2R/4R from 2L/4L?",
+   "back": "The left lateral border of the trachea.",
+   "sourceBlockId": "b-oi2-iaslc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-lul",
+   "front": "First mediastinal stations for left upper lobe tumours?",
+   "back": "Aortopulmonary window (5) and para-aortic (6).",
+   "sourceBlockId": "b-oi2-lobe-spread",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-carina",
+   "front": "Carina and GOJ distance from incisors?",
+   "back": "About 25 cm and 40 cm.",
+   "sourceBlockId": "b-oi2-oeso",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-thymic",
+   "front": "CT features predicting stage III or more thymic tumour?",
+   "back": "Size 7 cm or more, lobulated contour, infiltration of mediastinal fat.",
+   "sourceBlockId": "b-oi2-thymus-heart",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-axlevels",
+   "front": "Axillary levels are defined by which muscle?",
+   "back": "Pectoralis minor: I lateral/below, II behind, III medial.",
+   "sourceBlockId": "b-oi2-axilla",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-imn",
+   "front": "Where are most involved internal mammary nodes?",
+   "back": "First three intercostal spaces.",
+   "sourceBlockId": "b-oi2-axilla",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-bi3",
+   "front": "BI-RADS 3 risk and action?",
+   "back": "2% or less; short-interval follow-up.",
+   "sourceBlockId": "b-oi2-birads",
+   "kind": "manual"
+  },
+  {
+   "id": "c-oi2-mri-hr",
+   "front": "Who gets screening breast MRI?",
+   "back": "BRCA carriers, lifetime risk about 20-25% or more, chest RT at about age 10-30.",
+   "sourceBlockId": "b-oi2-breast-img",
+   "kind": "manual"
+  }
+ ]
+}

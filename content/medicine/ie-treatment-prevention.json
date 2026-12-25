@@ -44,6 +44,18 @@
     "q-iet-mssa",
     "q-iet-prophylaxis"
   ],
+  "concepts": [
+    {
+      "slug": "endocarditis-prophylaxis",
+      "name": "Endocarditis prophylaxis",
+      "definition": [
+        {
+          "text": "One antibiotic dose before gum or root dental work, only for the highest risk: past endocarditis, prosthetic valve or repair material, some congenital heart disease. Amoxicillin 2 g is usual."
+        }
+      ],
+      "block": "b-iet-prophylaxis"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -194,7 +206,12 @@
         {
           "id": "r-hacek",
           "cells": [
-            "HACEK",
+            [
+              {
+                "text": "HACEK",
+                "concept": "hacek-organisms"
+              }
+            ],
             "Ceftriaxone 2 g IV once daily (ciprofloxacin if a cephalosporin cannot be used)",
             "4 weeks native; 6 weeks prosthetic"
           ]
@@ -210,7 +227,14 @@
           "bold": true
         },
         {
-          "text": ": penicillins and vancomycin inhibit them but do not kill them alone. A cell-wall agent damages the wall so an aminoglycoside can enter, and the pair kills (synergy). High-level aminoglycoside resistance abolishes that synergy. The alternative pair, "
+          "text": ": penicillins and vancomycin inhibit them but do not kill them alone. A cell-wall agent damages the wall so an aminoglycoside can enter, and the pair kills (synergy). "
+        },
+        {
+          "text": "High-level aminoglycoside resistance",
+          "concept": "high-level-aminoglycoside-resistance"
+        },
+        {
+          "text": " abolishes that synergy. The alternative pair, "
         },
         {
           "text": "ampicillin plus ceftriaxone",
@@ -224,7 +248,14 @@
           "bold": true
         },
         {
-          "text": ": ceftriaxone works only as ampicillin's partner, never alone. E. faecium is often resistant to ampicillin and vancomycin and needs the team. As with S. gallolyticus, look for a colonic lesion with colonoscopy."
+          "text": ": ceftriaxone works only as ampicillin's partner, never alone. E. faecium is often resistant to ampicillin and vancomycin and needs the team. As with "
+        },
+        {
+          "text": "S. gallolyticus",
+          "concept": "s-gallolyticus"
+        },
+        {
+          "text": ", look for a colonic lesion with colonoscopy."
         }
       ]
     },
@@ -433,7 +464,21 @@
           "bold": true
         },
         {
-          "text": " need long oral courses: Coxiella, doxycycline plus hydroxychloroquine for at least 18 months, guided by serology; Bartonella, doxycycline for 4 weeks plus gentamicin for 2 weeks; Brucella, doxycycline with co-trimoxazole and rifampicin for months; T. whipplei, doxycycline plus hydroxychloroquine for at least 18 months."
+          "text": " need long oral courses: Coxiella, doxycycline plus hydroxychloroquine for at least 18 months, guided by serology; "
+        },
+        {
+          "text": "Bartonella",
+          "concept": "bartonella"
+        },
+        {
+          "text": ", doxycycline for 4 weeks plus gentamicin for 2 weeks; Brucella, doxycycline with co-trimoxazole and rifampicin for months; "
+        },
+        {
+          "text": "T. whipplei",
+          "concept": "whipples-disease"
+        },
+        {
+          "text": ", doxycycline plus hydroxychloroquine for at least 18 months."
         }
       ],
       "segments": [
@@ -711,7 +756,14 @@
           "bold": true
         },
         {
-          "text": ", surgery is usually delayed by about 4 weeks, although the team can operate earlier in selected patients. A large or bleeding mycotic aneurysm is secured (coiled or clipped) first."
+          "text": ", surgery is usually delayed by about 4 weeks, although the team can operate earlier in selected patients. A large or bleeding "
+        },
+        {
+          "text": "mycotic aneurysm",
+          "concept": "mycotic-aneurysm"
+        },
+        {
+          "text": " is secured (coiled or clipped) first."
         }
       ]
     },
@@ -839,7 +891,14 @@
           "bold": true
         },
         {
-          "text": " in IE because of haemorrhage from septic arteritis and mycotic aneurysms. Mechanical thrombectomy may be considered in selected patients."
+          "text": " in IE because of haemorrhage from septic arteritis and mycotic aneurysms. "
+        },
+        {
+          "text": "Mechanical thrombectomy",
+          "concept": "mechanical-thrombectomy"
+        },
+        {
+          "text": " may be considered in selected patients."
         }
       ]
     },
@@ -987,7 +1046,18 @@
       "type": "trap",
       "id": "b-iet-rhd-trap",
       "title": "Where people go wrong: RHD and the dentist",
-      "content": "Rheumatic mitral regurgitation is a predisposition for IE (a minor Duke criterion), so it feels as if it must need dental prophylaxis. Under AHA guidance native rheumatic valve disease alone is not in the highest-risk group, and ESC 2023 puts it with bicuspid valves, degenerative valve disease, devices and hypertrophic cardiomyopathy in an intermediate-risk group where routine prophylaxis is not recommended and the decision is individual. And **benzathine penicillin is secondary prophylaxis of rheumatic fever, not endocarditis prophylaxis**: a patient on it who does need dental cover should get a drug from another class. Regular dental care is the protection that is proven for everyone."
+      "content": [
+        {
+          "text": "Rheumatic mitral regurgitation is a predisposition for IE (a minor "
+        },
+        {
+          "text": "Duke criterion",
+          "concept": "duke-iscid-criteria"
+        },
+        {
+          "text": "), so it feels as if it must need dental prophylaxis. Under AHA guidance native rheumatic valve disease alone is not in the highest-risk group, and ESC 2023 puts it with bicuspid valves, degenerative valve disease, devices and hypertrophic cardiomyopathy in an intermediate-risk group where routine prophylaxis is not recommended and the decision is individual. And **benzathine penicillin is secondary prophylaxis of rheumatic fever, not endocarditis prophylaxis**: a patient on it who does need dental cover should get a drug from another class. Regular dental care is the protection that is proven for everyone."
+        }
+      ]
     },
     {
       "type": "question",
@@ -1699,6 +1769,9 @@
       ],
       "teaches": [
         "b-iet-prophylaxis"
+      ],
+      "concepts": [
+        "endocarditis-prophylaxis"
       ]
     },
     {

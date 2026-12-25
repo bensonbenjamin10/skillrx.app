@@ -55,6 +55,48 @@
     "q-tox-anticholinergic",
     "q-tox-charcoal"
   ],
+  "concepts": [
+    {
+      "slug": "toxidrome",
+      "name": "Toxidrome",
+      "definition": [
+        {
+          "text": "Cluster of signs produced by one class of poison. Read it in a fixed order: conscious level, pupils, skin (wet or dry), bowel sounds, temperature and muscle tone."
+        }
+      ],
+      "block": "b-tox-toxidrome-idea"
+    },
+    {
+      "slug": "activated-charcoal",
+      "name": "Activated charcoal",
+      "definition": [
+        {
+          "text": "Binds most drugs in the gut: 50 g in adults (1 g/kg in children), best within 1 hour. Not with an unprotected airway, or after a corrosive or a hydrocarbon."
+        }
+      ],
+      "block": "b-tox-charcoal-text"
+    },
+    {
+      "slug": "urine-alkalinisation",
+      "name": "Urine alkalinisation",
+      "definition": [
+        {
+          "text": "Sodium bicarbonate to a urine pH of 7.5 to 8.5 traps weak acids: used for salicylate, phenobarbital and methotrexate. Keep potassium replaced, because hypokalaemia stops it working."
+        }
+      ],
+      "block": "b-tox-alkalinise"
+    },
+    {
+      "slug": "flumazenil",
+      "name": "Flumazenil",
+      "definition": [
+        {
+          "text": "Benzodiazepine antidote that is not part of the coma cocktail: in an unknown overdose it can precipitate seizures, especially after a tricyclic or in a long-term benzodiazepine user."
+        }
+      ],
+      "block": "b-tox-coma-cocktail"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -195,7 +237,15 @@
         {
           "id": "r-og",
           "cells": [
-            "Raised osmolar gap",
+            [
+              {
+                "text": "Raised "
+              },
+              {
+                "text": "osmolar gap",
+                "concept": "osmolar-gap"
+              }
+            ],
             "Measured osmolality − [2 × Na + glucose/18 + urea/2.8 in mg/dL]; normal under about 10",
             "Methanol, ethylene glycol, ethanol, isopropanol, propylene glycol"
           ]
@@ -244,7 +294,14 @@
           "bold": true
         },
         {
-          "text": " warns of torsades, treated with magnesium and correction of potassium. Bradycardia with a block suggests digoxin, a beta-blocker, a calcium channel blocker or yellow oleander."
+          "text": " warns of torsades, treated with magnesium and correction of potassium. Bradycardia with a block suggests digoxin, a beta-blocker, a calcium channel blocker or "
+        },
+        {
+          "text": "yellow oleander",
+          "concept": "yellow-oleander-poisoning"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -291,7 +348,14 @@
           "bold": true
         },
         {
-          "text": " most of what kills in India: organophosphates, aluminium phosphide, paraquat, oleander, methanol, iron and lithium. A positive screen for an opioid or a benzodiazepine may reflect a drug taken days ago, or one given in the ambulance. "
+          "text": " most of what kills in India: organophosphates, "
+        },
+        {
+          "text": "aluminium phosphide",
+          "concept": "aluminium-phosphide-poisoning"
+        },
+        {
+          "text": ", paraquat, oleander, methanol, iron and lithium. A positive screen for an opioid or a benzodiazepine may reflect a drug taken days ago, or one given in the ambulance. "
         },
         {
           "text": "Treat the patient in front of you, not the screen.",
@@ -387,7 +451,18 @@
           "cells": [
             "Serotonin syndrome",
             "Clonus (worst in the legs), hyperreflexia, agitation, sweating, fever, raised tone",
-            "SSRIs with tramadol, linezolid, triptans or MAO inhibitors",
+            [
+              {
+                "text": "SSRIs with tramadol, linezolid, "
+              },
+              {
+                "text": "triptans",
+                "concept": "triptans"
+              },
+              {
+                "text": " or MAO inhibitors"
+              }
+            ],
             "Stop the drug, benzodiazepines, cooling; cyproheptadine if severe"
           ]
         }
@@ -445,14 +520,16 @@
         },
         {
           "text": "Neuroleptic malignant syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "neuroleptic-malignant-syndrome"
         },
         {
           "text": " builds over days on a dopamine blocker, with lead-pipe rigidity, stupor and a high creatine kinase. "
         },
         {
           "text": "Malignant hyperthermia",
-          "bold": true
+          "bold": true,
+          "concept": "malignant-hyperthermia"
         },
         {
           "text": " follows suxamethonium or a volatile anaesthetic in theatre and needs dantrolene. All three need aggressive cooling; a temperature above 41 C is the emergency, not the diagnosis."
@@ -837,7 +914,18 @@
           "cells": [
             "Methanol and ethylene glycol",
             "Fomepizole, or ethanol if it is not available",
-            "Add folinic acid for methanol, thiamine and pyridoxine for ethylene glycol"
+            [
+              {
+                "text": "Add "
+              },
+              {
+                "text": "folinic acid",
+                "concept": "folinic-acid"
+              },
+              {
+                "text": " for methanol, thiamine and pyridoxine for ethylene glycol"
+              }
+            ]
           ]
         },
         {
@@ -961,7 +1049,12 @@
           "text": "Every patient who survives a deliberate ingestion needs a psychiatric assessment before discharge, and a plan that limits access to the agent. Under the "
         },
         {
-          "text": "Mental Healthcare Act 2017, section 115",
+          "text": "Mental Healthcare Act 2017",
+          "bold": true,
+          "concept": "mental-healthcare-act-2017"
+        },
+        {
+          "text": ", section 115",
           "bold": true
         },
         {
@@ -1357,6 +1450,9 @@
       "teaches": [
         "b-tox-charcoal-text",
         "b-tox-phails"
+      ],
+      "concepts": [
+        "activated-charcoal"
       ]
     },
     {
@@ -1530,6 +1626,9 @@
       "teaches": [
         "b-tox-mdac",
         "b-tox-alkalinise"
+      ],
+      "concepts": [
+        "urine-alkalinisation"
       ]
     },
     {

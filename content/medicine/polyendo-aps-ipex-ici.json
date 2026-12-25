@@ -41,7 +41,8 @@
     "guidelines": [
       "Endocrine Society clinical practice guideline: diagnosis and treatment of primary adrenal insufficiency, 2016",
       "ASCO guideline: management of immune-related adverse events with checkpoint inhibitors, 2021",
-      "ESE clinical practice guideline: endocrine adverse conditions with immune checkpoint inhibitors, Husebye 2022", "ESMO clinical practice guideline: management of toxicities from immunotherapy, 2022",
+      "ESE clinical practice guideline: endocrine adverse conditions with immune checkpoint inhibitors, Husebye 2022",
+      "ESMO clinical practice guideline: management of toxicities from immunotherapy, 2022",
       "ICMR guidelines for management of type 1 diabetes, 2022"
     ]
   },
@@ -52,6 +53,38 @@
   "warmup": [
     "q-ps-aps1",
     "q-ps-order"
+  ],
+  "concepts": [
+    {
+      "slug": "aps-1",
+      "name": "Autoimmune polyendocrine syndrome type 1",
+      "definition": [
+        {
+          "text": "Recessive AIRE disease of childhood: chronic mucocutaneous candidiasis, then hypoparathyroidism, then Addison disease. Two of the three make the diagnosis."
+        }
+      ],
+      "block": "b-ps-aps1"
+    },
+    {
+      "slug": "aps-2",
+      "name": "Autoimmune polyendocrine syndrome type 2",
+      "definition": [
+        {
+          "text": "Addison disease with autoimmune thyroid disease, type 1 diabetes or both, usually starting between 20 and 40. No candidiasis or hypoparathyroidism, unlike APS-1."
+        }
+      ],
+      "block": "b-ps-aps2"
+    },
+    {
+      "slug": "ipex-syndrome",
+      "name": "IPEX syndrome",
+      "definition": [
+        {
+          "text": "FOXP3 mutation with loss of regulatory T cells: infant boys with intractable watery diarrhoea, diabetes and eczema. Stem cell transplant is the cure."
+        }
+      ],
+      "block": "b-ps-ipex"
+    }
   ],
   "blocks": [
     {
@@ -69,7 +102,16 @@
           "text": "Start with a bedside question. "
         },
         {
-          "text": "A 34-year-old woman on levothyroxine for Hashimoto thyroiditis has become darker, tired and salt-hungry: what links them?",
+          "text": "A 34-year-old woman on levothyroxine for ",
+          "bold": true
+        },
+        {
+          "text": "Hashimoto thyroiditis",
+          "bold": true,
+          "concept": "hashimoto-thyroiditis"
+        },
+        {
+          "text": " has become darker, tired and salt-hungry: what links them?",
           "bold": true
         },
         {
@@ -130,7 +172,15 @@
         {
           "id": "r3",
           "cells": [
-            "Hashimoto thyroiditis and Graves disease",
+            [
+              {
+                "text": "Hashimoto thyroiditis and "
+              },
+              {
+                "text": "Graves disease",
+                "concept": "graves-disease"
+              }
+            ],
             "Anti-TPO; TSH-receptor antibodies"
           ]
         },
@@ -211,7 +261,12 @@
           "text": ", the thymic gene that displays proteins from distant organs so that T cells reacting to them are deleted. It is rare worldwide but commoner in Finns, Sardinians and Iranian Jews. The classic triad comes in order through childhood: "
         },
         {
-          "text": "chronic mucocutaneous candidiasis (usually first, often before age 5), then hypoparathyroidism, then Addison disease",
+          "text": "chronic mucocutaneous candidiasis",
+          "bold": true,
+          "concept": "chronic-mucocutaneous-candidiasis"
+        },
+        {
+          "text": " (usually first, often before age 5), then hypoparathyroidism, then Addison disease",
           "bold": true
         },
         {
@@ -253,7 +308,14 @@
           "bold": true
         },
         {
-          "text": ", the master gene of regulatory T cells. Infant boys present in the first months with "
+          "text": ", the master gene of "
+        },
+        {
+          "text": "regulatory T cells",
+          "concept": "regulatory-t-cells"
+        },
+        {
+          "text": ". Infant boys present in the first months with "
         },
         {
           "text": "intractable watery diarrhoea, diabetes in the newborn period and eczema",
@@ -315,7 +377,14 @@
           "bold": true
         },
         {
-          "text": ", often with vitiligo, coeliac disease, pernicious anaemia, premature ovarian insufficiency or myasthenia gravis. There is no candidiasis and no hypoparathyroidism, which separates it from APS-1. Roughly half of people with autoimmune Addison disease have or will develop another autoimmune disease, so each diagnosis is a prompt to screen for the rest."
+          "text": ", often with vitiligo, coeliac disease, pernicious anaemia, "
+        },
+        {
+          "text": "premature ovarian insufficiency",
+          "concept": "premature-ovarian-insufficiency"
+        },
+        {
+          "text": " or myasthenia gravis. There is no candidiasis and no hypoparathyroidism, which separates it from APS-1. Roughly half of people with autoimmune Addison disease have or will develop another autoimmune disease, so each diagnosis is a prompt to screen for the rest."
         }
       ]
     },
@@ -339,7 +408,14 @@
           "bold": true
         },
         {
-          "text": ". The same rule applies to hypopituitarism."
+          "text": ". The same rule applies to "
+        },
+        {
+          "text": "hypopituitarism",
+          "concept": "hypopituitarism"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -495,7 +571,14 @@
                 "bold": true
               },
               {
-                "text": "; diabetes insipidus is rare"
+                "text": "; "
+              },
+              {
+                "text": "diabetes insipidus",
+                "concept": "diabetes-insipidus"
+              },
+              {
+                "text": " is rare"
               }
             ]
           ]
@@ -514,7 +597,14 @@
                 "bold": true
               },
               {
-                "text": ", low C-peptide; lifelong insulin"
+                "text": ", low "
+              },
+              {
+                "text": "C-peptide",
+                "concept": "c-peptide"
+              },
+              {
+                "text": "; lifelong insulin"
               }
             ]
           ]
@@ -665,6 +755,9 @@
       ],
       "teaches": [
         "b-ps-aps1"
+      ],
+      "concepts": [
+        "aps-1"
       ]
     },
     {
@@ -718,6 +811,9 @@
       ],
       "teaches": [
         "b-ps-ipex"
+      ],
+      "concepts": [
+        "ipex-syndrome"
       ]
     },
     {

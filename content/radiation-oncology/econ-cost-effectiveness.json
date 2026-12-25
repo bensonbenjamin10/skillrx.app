@@ -1,0 +1,3312 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "econ-cost-effectiveness",
+    "title": "Cost-effectiveness and costing in radiation oncology: QALYs, ICERs, thresholds, sensitivity analysis and TDABC",
+    "book": "perez-brady-8e",
+    "chapter": 37,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Cost-effectiveness analysis",
+      "ICER",
+      "QALY",
+      "Incremental cost-effectiveness ratio",
+      "Willingness-to-pay threshold",
+      "Markov model",
+      "Decision analysis",
+      "Probabilistic sensitivity analysis",
+      "Time-driven activity-based costing",
+      "TDABC",
+      "Standard gamble",
+      "HTAIn threshold"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2393,
+      "to": 2459
+    },
+    "guidelines": [
+      "Sher DJ, Punglia RS. Decision analysis and cost-effectiveness analysis: a primer. Semin Radiat Oncol 2014",
+      "Second Panel on Cost-Effectiveness in Health and Medicine (Sanders, JAMA 2016)",
+      "CHEERS 2022 reporting statement",
+      "NICE health technology evaluations: the manual (2022)",
+      "HTAIn methods manual (Department of Health Research, MoHFW)",
+      "Kaplan RS, Porter ME. How to solve the cost crisis in health care. Harv Bus Rev 2011"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ce-qaly",
+    "q-ce-dom"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-qaly",
+      "name": "Quality-adjusted life year (QALY)",
+      "definition": [
+        {
+          "text": "Time in a health state multiplied by its utility, added up over all states. Two years at utility 0.75 give 1.5 QALYs. It puts length and quality of life on one scale."
+        }
+      ],
+      "block": "b-ce-qaly-pearl"
+    },
+    {
+      "slug": "ro-icer",
+      "name": "Incremental cost-effectiveness ratio (ICER)",
+      "definition": [
+        {
+          "text": "Extra cost of a new option divided by its extra effect, usually cost per QALY gained. An option that is cheaper and more effective dominates, and the other is dropped."
+        }
+      ],
+      "block": "b-ce-icer"
+    },
+    {
+      "slug": "ro-tdabc",
+      "name": "Time-driven activity-based costing (TDABC)",
+      "definition": [
+        {
+          "text": "Costs care from the patient's path: the cost per minute of each person or machine times the minutes used. In radiation, staff time, not the machine, is the largest share of a course's cost."
+        }
+      ],
+      "block": "b-ce-tdabc"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ce-decision",
+      "level": 1,
+      "text": "Decision analysis, utilities and the QALY",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ce-hsr",
+      "content": [
+        {
+          "text": "Health services research",
+          "bold": true
+        },
+        {
+          "text": " (outcomes research) studies access to care, its cost and its quality. Randomised trials remain the best evidence of effect, but they are slow, costly, sometimes unethical or impractical, report the result for an average patient, and often finish after the technique has moved on. "
+        },
+        {
+          "text": "Decision analysis",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "cost-effectiveness analysis",
+          "bold": true
+        },
+        {
+          "text": " combine the best available numbers from trials, registries and expert opinion in a model, so that a choice can be studied when no single trial answers it and the effect of every uncertain number can be tested. A shorter overview sits in \"Evidence-based radiation oncology: levels of evidence, GRADE, comparative effectiveness and technology assessment\"; this note works the methods through."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-tree",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "decision tree",
+          "bold": true
+        },
+        {
+          "text": " lays out a choice and its consequences from left to right. A "
+        },
+        {
+          "text": "square is a decision node",
+          "bold": true
+        },
+        {
+          "text": " (the clinician or patient chooses), a "
+        },
+        {
+          "text": "circle is a chance node",
+          "bold": true
+        },
+        {
+          "text": " (events happen with a probability), and a "
+        },
+        {
+          "text": "triangle is a terminal node",
+          "bold": true
+        },
+        {
+          "text": " (an end state with a value). The probabilities leaving any chance node must "
+        },
+        {
+          "text": "add up to 1",
+          "bold": true
+        },
+        {
+          "text": ". To find the best option you "
+        },
+        {
+          "text": "'roll back' the tree",
+          "bold": true
+        },
+        {
+          "text": ": at each chance node multiply each branch's probability by its value and add them; the option with the highest expected value wins."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ce-rollback",
+      "caption": "Rolling back a simple tree (invented numbers): an 80-year-old with a 2 cm peripheral lung cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Option",
+        "Chance events",
+        "Expected value (probability of being alive and controlled at 3 years)"
+      ],
+      "rows": [
+        {
+          "id": "r-rb-surg",
+          "cells": [
+            [
+              {
+                "text": "Lobectomy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "4% die from the operation; of survivors, 85% are controlled"
+              }
+            ],
+            [
+              {
+                "text": "0.96 × 0.85 = "
+              },
+              {
+                "text": "0.816",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rb-sbrt",
+          "cells": [
+            [
+              {
+                "text": "SBRT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1% die from treatment; of survivors, 80% are controlled"
+              }
+            ],
+            [
+              {
+                "text": "0.99 × 0.80 = "
+              },
+              {
+                "text": "0.792",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rb-thr",
+          "cells": [
+            [
+              {
+                "text": "Threshold",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At what operative mortality do the options tie?"
+              }
+            ],
+            [
+              {
+                "text": "0.792 / 0.85 = 0.932, so the tie comes at about "
+              },
+              {
+                "text": "6.8% operative mortality",
+                "bold": true
+              },
+              {
+                "text": "; above that, SBRT has the higher expected value"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-utility",
+      "content": [
+        {
+          "text": "Survival alone ignores how a person lives. A "
+        },
+        {
+          "text": "utility",
+          "bold": true
+        },
+        {
+          "text": " is a number for how much a person values a health state, on a scale where "
+        },
+        {
+          "text": "0 is dead and 1 is full health",
+          "bold": true
+        },
+        {
+          "text": " (some instruments allow negative values for states judged worse than death). Utilities reflect "
+        },
+        {
+          "text": "preference under uncertainty",
+          "bold": true
+        },
+        {
+          "text": ": they come from a choice made in the face of risk, so they are not the same thing as a descriptive quality-of-life score. They are measured directly or indirectly (table). Indirect instruments such as the "
+        },
+        {
+          "text": "EQ-5D-5L",
+          "bold": true
+        },
+        {
+          "text": " turn a short questionnaire into a utility using a country's "
+        },
+        {
+          "text": "value set",
+          "bold": true
+        },
+        {
+          "text": ", and India has its own EQ-5D-5L value set (published in 2022)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ce-umethods",
+      "caption": "Ways of measuring a utility",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "What the person is asked",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-um-sg",
+          "cells": [
+            [
+              {
+                "text": "Standard gamble",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Choose between living for sure in the health state, or a gamble with probability p of full health and 1 - p of immediate death; p is varied until the two feel equal"
+              }
+            ],
+            [
+              {
+                "text": "The utility is the "
+              },
+              {
+                "text": "p at indifference",
+                "bold": true
+              },
+              {
+                "text": ". The person faces a real risk, which makes it the reference method of expected utility theory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-tto",
+          "cells": [
+            [
+              {
+                "text": "Time trade-off",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "How many years of full health would you accept in place of 10 years in this state?"
+              }
+            ],
+            [
+              {
+                "text": "If 7 years feel equal to 10 in the state, utility = 7/10 = "
+              },
+              {
+                "text": "0.7",
+                "bold": true
+              },
+              {
+                "text": ". No risk involved"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-vas",
+          "cells": [
+            [
+              {
+                "text": "Visual analogue (rating) scale",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mark the state on a line from dead to full health"
+              }
+            ],
+            [
+              {
+                "text": "Simple, but not a choice, so not a true utility"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-um-eq",
+          "cells": [
+            [
+              {
+                "text": "Indirect: EQ-5D, SF-6D, HUI",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Answer a short health questionnaire"
+              }
+            ],
+            [
+              {
+                "text": "A national value set converts the answers to a utility; the usual source in published models"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ce-qaly-pearl",
+      "content": [
+        {
+          "text": "QALYs = time in a health state × the utility of that state, added up over all states.",
+          "bold": true
+        },
+        {
+          "text": " Two years at utility 0.75 give 1.5 QALYs. The QALY is the standard measure of effect in cost-utility analysis because it puts length and quality of life on one scale."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-daly",
+      "content": [
+        {
+          "text": "Do not confuse the QALY with the "
+        },
+        {
+          "text": "DALY (disability-adjusted life year)",
+          "bold": true
+        },
+        {
+          "text": ", which counts "
+        },
+        {
+          "text": "health lost",
+          "bold": true
+        },
+        {
+          "text": " (years of life lost plus years lived with disability, weighted by disability). QALYs are gained and more is better; DALYs are averted and fewer is better. Global burden of disease work and many low- and middle-income country studies, including Indian ones, use DALYs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-sg",
+      "questionId": "q-ce-sg"
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-qaly",
+      "questionId": "q-ce-qaly"
+    },
+    {
+      "type": "heading",
+      "id": "h-ce-icer",
+      "level": 1,
+      "text": "Cost-effectiveness analysis: the ICER, dominance, perspective and thresholds",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-ce-types",
+      "caption": "Kinds of economic evaluation",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Effects measured as",
+        "When it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-ty-cma",
+          "cells": [
+            [
+              {
+                "text": "Cost-minimisation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Assumed equal"
+              }
+            ],
+            [
+              {
+                "text": "Two options proven equally effective (for example two equivalent fractionation schedules); compare cost only"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-cea",
+          "cells": [
+            [
+              {
+                "text": "Cost-effectiveness",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Natural units (life-years, local control, cases avoided)"
+              }
+            ],
+            [
+              {
+                "text": "Options with one shared outcome"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-cua",
+          "cells": [
+            [
+              {
+                "text": "Cost-utility",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QALYs"
+              }
+            ],
+            [
+              {
+                "text": "The usual form in oncology and HTA; often still called cost-effectiveness"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-cba",
+          "cells": [
+            [
+              {
+                "text": "Cost-benefit",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Money"
+              }
+            ],
+            [
+              {
+                "text": "Effects valued in rupees or dollars; rare in health"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ty-bia",
+          "cells": [
+            [
+              {
+                "text": "Budget impact",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Total spending for a payer over a few years"
+              }
+            ],
+            [
+              {
+                "text": "Affordability, separate from value for money"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-icer",
+      "content": [
+        {
+          "text": "The result of a cost-effectiveness analysis is the "
+        },
+        {
+          "text": "incremental cost-effectiveness ratio (ICER)",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "(cost of new - cost of comparator) / (effect of new - effect of comparator)",
+          "bold": true
+        },
+        {
+          "text": ", usually expressed as cost per QALY gained. Strategies are ranked by effect. A strategy that is "
+        },
+        {
+          "text": "cheaper and more effective dominates",
+          "bold": true
+        },
+        {
+          "text": " the other (strong dominance), and the dominated one is dropped. A strategy is removed by "
+        },
+        {
+          "text": "extended dominance",
+          "bold": true
+        },
+        {
+          "text": " when its ICER is higher than that of the next, more effective strategy, because a mix of its neighbours would buy more health for the same money. ICERs are then calculated only between the strategies that remain, each against the next less effective one."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ce-plane",
+      "caption": "The cost-effectiveness plane (new treatment against the comparator)",
+      "rowHeaders": true,
+      "columns": [
+        "Quadrant",
+        "Cost",
+        "Effect",
+        "Decision"
+      ],
+      "rows": [
+        {
+          "id": "r-pl-se",
+          "cells": [
+            [
+              {
+                "text": "South-east"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ],
+            [
+              {
+                "text": "Higher"
+              }
+            ],
+            [
+              {
+                "text": "Dominant",
+                "bold": true
+              },
+              {
+                "text": ": adopt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pl-ne",
+          "cells": [
+            [
+              {
+                "text": "North-east"
+              }
+            ],
+            [
+              {
+                "text": "Higher"
+              }
+            ],
+            [
+              {
+                "text": "Higher"
+              }
+            ],
+            [
+              {
+                "text": "Adopt if the ICER is below the threshold (the usual case)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pl-sw",
+          "cells": [
+            [
+              {
+                "text": "South-west"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ],
+            [
+              {
+                "text": "Adopt only if the saving per QALY lost is large enough; often hard to accept"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pl-nw",
+          "cells": [
+            [
+              {
+                "text": "North-west"
+              }
+            ],
+            [
+              {
+                "text": "Higher"
+              }
+            ],
+            [
+              {
+                "text": "Lower"
+              }
+            ],
+            [
+              {
+                "text": "Dominated",
+                "bold": true
+              },
+              {
+                "text": ": reject"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-persp",
+      "content": [
+        {
+          "text": "Three choices change the answer. "
+        },
+        {
+          "text": "Perspective",
+          "bold": true
+        },
+        {
+          "text": ": a payer analysis counts only what the payer pays; a health-system analysis counts all health-care costs; a "
+        },
+        {
+          "text": "societal",
+          "bold": true
+        },
+        {
+          "text": " analysis adds the patient's travel and time, caregivers' time and lost productivity. Radiation, given daily for weeks, carries large societal costs, so a societal view favours shorter courses even more. "
+        },
+        {
+          "text": "Time horizon",
+          "bold": true
+        },
+        {
+          "text": ": long enough (often lifetime) to capture late toxicity and survival. "
+        },
+        {
+          "text": "Discounting",
+          "bold": true
+        },
+        {
+          "text": ": future costs and QALYs are reduced to present value, usually at "
+        },
+        {
+          "text": "3% a year",
+          "bold": true
+        },
+        {
+          "text": " (US Second Panel and India's "
+        },
+        {
+          "text": "HTAIn",
+          "concept": "ro-health-technology-assessment"
+        },
+        {
+          "text": ") or "
+        },
+        {
+          "text": "3.5%",
+          "bold": true
+        },
+        {
+          "text": " (NICE). Reporting should follow the "
+        },
+        {
+          "text": "CHEERS 2022",
+          "bold": true
+        },
+        {
+          "text": " checklist."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-dom",
+      "questionId": "q-ce-dom"
+    },
+    {
+      "type": "table",
+      "id": "b-ce-thresholds",
+      "caption": "Willingness-to-pay thresholds in use",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Threshold per QALY (or DALY)",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-th-us",
+          "cells": [
+            [
+              {
+                "text": "USA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "$100,000 to $150,000",
+                "bold": true
+              },
+              {
+                "text": " per QALY"
+              }
+            ],
+            [
+              {
+                "text": "No official figure; the range used by ICER (the US review body) and most current US radiation models. Older work used $50,000, and some argue for up to $200,000"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-th-uk",
+          "cells": [
+            [
+              {
+                "text": "England (NICE)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "£25,000 to £35,000",
+                "bold": true
+              },
+              {
+                "text": " per QALY"
+              }
+            ],
+            [
+              {
+                "text": "Raised from £20,000 to £30,000 for technology appraisals from April 2026; higher values are accepted for severe disease (severity modifier), and highly specialised technologies have their own, higher range"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-th-who",
+          "cells": [
+            [
+              {
+                "text": "WHO-CHOICE (old)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 times GDP per capita per DALY averted"
+              }
+            ],
+            [
+              {
+                "text": "WHO no longer recommends using these multiples alone for decisions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-th-in",
+          "cells": [
+            [
+              {
+                "text": "India (HTAIn)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 times GDP per capita",
+                "bold": true
+              },
+              {
+                "text": " per QALY"
+              }
+            ],
+            [
+              {
+                "text": "About Rs 2.3 lakh (2024-25) to Rs 2.4 lakh (2025-26 advance estimate) per QALY on MoSPI's new 2022-23 base series; the figure moves with each year's GDP estimate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ce-htain",
+      "content": [
+        {
+          "text": "India has built its own machinery. "
+        },
+        {
+          "text": "HTAIn",
+          "bold": true
+        },
+        {
+          "text": " in the Department of Health Research commissions economic evaluations (often from PGIMER Chandigarh, AIIMS and other regional resource centres) and advises the Ministry and the National Health Authority, including on "
+        },
+        {
+          "text": "PM-JAY",
+          "concept": "ro-pm-jay"
+        },
+        {
+          "text": " packages. Its methods use a "
+        },
+        {
+          "text": "societal perspective, so patients' own costs count as well as the health system's",
+          "bold": true
+        },
+        {
+          "text": ", a 3% discount rate, "
+        },
+        {
+          "text": "1 times GDP per capita per QALY",
+          "bold": true
+        },
+        {
+          "text": " as the threshold, the Indian EQ-5D-5L value set and unit costs from the "
+        },
+        {
+          "text": "National Health System Cost Database",
+          "bold": true
+        },
+        {
+          "text": ". A US model built on Medicare payments does "
+        },
+        {
+          "text": "not transfer",
+          "bold": true
+        },
+        {
+          "text": " to India: relative prices of machines, staff, drugs and travel differ, and family costs weigh far more."
+        }
+      ],
+      "sources": [
+        "HTAIn methods manual (Department of Health Research, MoHFW)",
+        "Jyani G, Prinja S et al. EQ-5D-5L value set for India (2022)",
+        "National Health System Cost Database for India (PGIMER Chandigarh)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ce-trap",
+      "title": "Where people go wrong: cost-effective is not cheap, and not affordable",
+      "content": [
+        {
+          "text": "An ICER below the threshold means the extra health is worth the extra money, "
+        },
+        {
+          "text": "not that it saves money",
+          "bold": true
+        },
+        {
+          "text": ". A treatment can be cost-effective yet unaffordable if many patients need it, which is what "
+        },
+        {
+          "text": "budget impact analysis",
+          "bold": true
+        },
+        {
+          "text": " shows. Only a treatment in the south-east quadrant both saves money and improves health."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-ext",
+      "questionId": "q-ce-ext"
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-thr",
+      "questionId": "q-ce-thr"
+    },
+    {
+      "type": "heading",
+      "id": "h-ce-costing",
+      "level": 1,
+      "text": "What a radiation course costs: fixed and variable costs and time-driven activity-based costing",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ce-costs",
+      "content": [
+        {
+          "text": "Radiation is "
+        },
+        {
+          "text": "capital-intensive",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Fixed costs",
+          "bold": true
+        },
+        {
+          "text": " do not change with the number of patients: the machine, the bunker, maintenance contracts, the planning system and salaried staff. A conventional CT-based linac costs roughly "
+        },
+        {
+          "text": "$4 to 5 million",
+          "bold": true
+        },
+        {
+          "text": ", an "
+        },
+        {
+          "text": "MR-linac",
+          "concept": "ro-mr-linac"
+        },
+        {
+          "text": " about twice that, and a proton centre tens to hundreds of millions (see \"Proton therapy evidence by site: the randomised trials, choosing patients, cost and access in India\"). "
+        },
+        {
+          "text": "Variable costs",
+          "bold": true
+        },
+        {
+          "text": " follow each patient: simulation, contouring, planning, QA, imaging and each fraction's machine and staff time. Because fixed costs dominate, the "
+        },
+        {
+          "text": "cost per patient falls as throughput rises",
+          "bold": true
+        },
+        {
+          "text": ": the fixed costs are spread over more courses each day and over the machine's working life (about 10 years for a linac); many Indian centres run two shifts for this reason. Complex techniques raise variable cost through "
+        },
+        {
+          "text": "staff time",
+          "bold": true
+        },
+        {
+          "text": ": IMRT planning and "
+        },
+        {
+          "text": "patient-specific QA",
+          "concept": "ro-patient-specific-qa"
+        },
+        {
+          "text": ", daily cone-beam CT, and for MR-guided adaptive treatment, a team at the console for each fraction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-charges",
+      "content": [
+        {
+          "text": "Three numbers are easily confused. A "
+        },
+        {
+          "text": "charge",
+          "bold": true
+        },
+        {
+          "text": " is the price a hospital lists; a "
+        },
+        {
+          "text": "payment",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "reimbursement",
+          "bold": true
+        },
+        {
+          "text": " is what a payer actually gives (a PM-JAY package rate, a Medicare fee); a "
+        },
+        {
+          "text": "cost",
+          "bold": true
+        },
+        {
+          "text": " is the value of the resources used. Charges and payments are often used as stand-ins for cost in published models, which is one reason results differ between countries. Traditional hospital accounting spreads overheads "
+        },
+        {
+          "text": "top-down",
+          "bold": true
+        },
+        {
+          "text": ", for example by the number of fractions, which makes every fraction look the same and hides the extra physicist and physician time that complex plans consume."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-tdabc",
+      "content": [
+        {
+          "text": "Time-driven activity-based costing (TDABC)",
+          "bold": true
+        },
+        {
+          "text": ", from Kaplan and Anderson (2004) and applied to health care by "
+        },
+        {
+          "text": "Kaplan and Porter (2011)",
+          "bold": true
+        },
+        {
+          "text": ", costs care "
+        },
+        {
+          "text": "bottom-up from the patient's path",
+          "bold": true
+        },
+        {
+          "text": ". It needs only two estimates for each resource: its "
+        },
+        {
+          "text": "capacity cost rate",
+          "bold": true
+        },
+        {
+          "text": " (what it costs per minute to have that person or machine available) and the "
+        },
+        {
+          "text": "minutes each step uses",
+          "bold": true
+        },
+        {
+          "text": ". The steps: (1) choose the condition and the care cycle, (2) "
+        },
+        {
+          "text": "map the process",
+          "bold": true
+        },
+        {
+          "text": ", every step and who or what does it, (3) estimate the time of each step, (4) find the total cost of each resource (salary and benefits, or equipment depreciation, maintenance and space), (5) find its "
+        },
+        {
+          "text": "practical capacity",
+          "bold": true
+        },
+        {
+          "text": ", the minutes it is really available for patients, usually about "
+        },
+        {
+          "text": "80 to 85%",
+          "bold": true
+        },
+        {
+          "text": " of paid time, (6) "
+        },
+        {
+          "text": "capacity cost rate = cost of the resource / practical capacity",
+          "bold": true
+        },
+        {
+          "text": ", (7) multiply rate by time for each step and add. Radiation studies with TDABC (MD Anderson in the USA, the ESTRO-HERO activity-based model in Europe) show that "
+        },
+        {
+          "text": "staff time, not the machine, is the largest share of a course's cost",
+          "bold": true
+        },
+        {
+          "text": ", that short schedules such as SBRT cost less per course despite longer fractions, and they expose steps that add time but little value."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ce-india-cost",
+      "content": [
+        {
+          "text": "Indian costing studies, mostly from PGIMER Chandigarh with the National Health Authority and HTAIn, have measured the "
+        },
+        {
+          "text": "unit cost of radiotherapy by technique",
+          "bold": true
+        },
+        {
+          "text": " in public hospitals to inform PM-JAY package rates. Indian costs per course are far lower in absolute terms than in high-income countries because salaries are lower and machines run long hours, but the "
+        },
+        {
+          "text": "capital is bought at near-global prices",
+          "bold": true
+        },
+        {
+          "text": ", so machine utilisation is the main lever. A "
+        },
+        {
+          "text": "cobalt unit",
+          "bold": true,
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " costs less to buy and maintain and needs less physics support, which still matters where engineers are scarce, but its source must be replaced about every five years, and it cannot deliver modern conformal treatment as well as a linac. The IAEA offers costing tools to help ministries plan a new radiotherapy service."
+        }
+      ],
+      "sources": [
+        "National Health System Cost Database for India (PGIMER Chandigarh, HTAIn)",
+        "IAEA guidance on planning and costing radiotherapy services"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ce-tdabc-trap",
+      "title": "Where people go wrong: costing by fraction",
+      "content": [
+        {
+          "text": "Dividing a department's annual cost by its fractions gives one 'cost per fraction' for everything. That "
+        },
+        {
+          "text": "over-costs simple palliative fractions and under-costs complex plans",
+          "bold": true
+        },
+        {
+          "text": ", and it makes a 30-fraction course look six times dearer than a 5-fraction course even when the short course needs much more planning and QA. Cost the time each step actually uses."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ce-lesson",
+      "title": "Costing two prostate courses with TDABC",
+      "minutes": 7,
+      "reason": "TDABC is a chain of small steps (choose the denominator, find a rate, multiply time, add the extra planning, then read the result against how the centre is paid). Doing it once with real-looking numbers shows why short courses cost less and why payment design matters.",
+      "intro": "Compare the delivery and planning cost of a 20-fraction course with a 5-fraction SBRT course at one Indian centre. All numbers are invented for practice.",
+      "case": [
+        {
+          "text": "A centre runs one linac for two shifts. The linac's yearly cost (depreciation, service contract, bunker share, power) is "
+        },
+        {
+          "text": "Rs 1.2 crore",
+          "bold": true
+        },
+        {
+          "text": ". It is paid for 300 days × 16 hours, and the centre judges that about "
+        },
+        {
+          "text": "83%",
+          "bold": true
+        },
+        {
+          "text": " of that time is truly available for patients. A pair of therapists costs "
+        },
+        {
+          "text": "Rs 16 lakh",
+          "bold": true
+        },
+        {
+          "text": " a year and is available for "
+        },
+        {
+          "text": "96,000 practical minutes",
+          "bold": true
+        },
+        {
+          "text": ". Moderately hypofractionated prostate treatment uses "
+        },
+        {
+          "text": "20 fractions of 15 minutes",
+          "bold": true
+        },
+        {
+          "text": "; SBRT uses "
+        },
+        {
+          "text": "5 fractions of 30 minutes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-ce-denom",
+          "prompt": "What should the linac's yearly cost be divided by to get its capacity cost rate?",
+          "hint": "TDABC uses the time the resource can really give to patients.",
+          "why": [
+            {
+              "text": "The rate uses "
+            },
+            {
+              "text": "practical capacity",
+              "bold": true
+            },
+            {
+              "text": ", not total paid time, because breaks, maintenance and QA take part of every day. Here: 300 × 16 × 60 = 288,000 paid minutes; 83% of that is about "
+            },
+            {
+              "text": "240,000 practical minutes",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ce-prac",
+              "text": "Its practical capacity, about 240,000 minutes a year",
+              "right": true
+            },
+            {
+              "id": "op-ce-paid",
+              "text": "All paid minutes, 288,000 a year",
+              "why": "Using every paid minute pretends the machine never stops for QA or service, so it under-costs each minute."
+            },
+            {
+              "id": "op-ce-frac",
+              "text": "The number of fractions it delivers in a year",
+              "why": "That is top-down costing by fraction, which treats a 10-minute and a 30-minute fraction as the same."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ce-rate",
+          "prompt": "What are the capacity cost rates of the linac and of the therapist pair, and their sum per minute of treatment?",
+          "hint": "Rate = cost / practical minutes.",
+          "why": [
+            {
+              "text": "Linac: 1,20,00,000 / 2,40,000 = "
+            },
+            {
+              "text": "Rs 50 per minute",
+              "bold": true
+            },
+            {
+              "text": ". Therapists: 16,00,000 / 96,000 = about "
+            },
+            {
+              "text": "Rs 17 per minute",
+              "bold": true
+            },
+            {
+              "text": ". Together a minute in the treatment room costs about "
+            },
+            {
+              "text": "Rs 67",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": [
+            {
+              "text": "About Rs 67 per minute",
+              "bold": true
+            },
+            {
+              "text": " (Rs 50 linac + Rs 17 therapists)."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ce-deliv",
+          "prompt": "What is the delivery cost of each course?",
+          "hint": "Minutes per course × Rs 67.",
+          "why": [
+            {
+              "text": "20 × 15 = 300 minutes × 67 = "
+            },
+            {
+              "text": "Rs 20,100",
+              "bold": true
+            },
+            {
+              "text": ". SBRT: 5 × 30 = 150 minutes × 67 = "
+            },
+            {
+              "text": "Rs 10,050",
+              "bold": true
+            },
+            {
+              "text": ". Longer fractions, but half the room time overall."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ce-d-right",
+              "text": "About Rs 20,100 for 20 fractions and Rs 10,050 for SBRT",
+              "right": true
+            },
+            {
+              "id": "op-ce-d-same",
+              "text": "About the same, because SBRT fractions take twice as long",
+              "why": "Twice as long per fraction but a quarter of the fractions gives half the total time."
+            },
+            {
+              "id": "op-ce-d-four",
+              "text": "SBRT costs a quarter as much, since it has a quarter of the fractions",
+              "why": "That counts fractions, not minutes; each SBRT fraction uses double the time."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ce-plan",
+          "prompt": "SBRT needs about 120 more minutes of physicist time (Rs 25 per minute) and 60 more minutes of radiation oncologist time (Rs 40 per minute) for planning and QA. Is it still cheaper?",
+          "hint": "Add the extra planning cost to the SBRT delivery cost.",
+          "why": [
+            {
+              "text": "Extra planning: 120 × 25 + 60 × 40 = 3,000 + 2,400 = "
+            },
+            {
+              "text": "Rs 5,400",
+              "bold": true
+            },
+            {
+              "text": ". SBRT total for these steps: 10,050 + 5,400 = Rs 15,450, still about "
+            },
+            {
+              "text": "Rs 4,650 less",
+              "bold": true
+            },
+            {
+              "text": " than the 20-fraction course. This is the usual TDABC finding: staff time shifts toward planning but the course still costs less."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ce-p-yes",
+              "text": "Yes, by about Rs 4,650",
+              "right": true
+            },
+            {
+              "id": "op-ce-p-no",
+              "text": "No, the extra planning makes SBRT dearer",
+              "why": "Rs 5,400 extra is less than the Rs 10,050 saved in room time."
+            },
+            {
+              "id": "op-ce-p-ign",
+              "text": "Planning time should be left out because staff are salaried anyway",
+              "why": "Salaried time is still a resource with a capacity cost rate; leaving it out is the error TDABC was built to avoid."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ce-pay",
+          "prompt": "How does the payment model change what the shorter course means for the centre?",
+          "hint": "Think per fraction versus per course.",
+          "why": [
+            {
+              "text": "Paid "
+            },
+            {
+              "text": "per fraction",
+              "bold": true
+            },
+            {
+              "text": ", the 5-fraction course brings in far less and the centre loses income despite the lower cost. Paid "
+            },
+            {
+              "text": "one package per course",
+              "bold": true
+            },
+            {
+              "text": " (as under PM-JAY), the centre keeps the saving. Either way the patient saves 15 days of travel and lost wages. Value-based payment aims to make the centre's interest match the patient's."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ce-pay-r",
+              "text": "Under a per-course package the centre keeps the saving; under per-fraction payment it loses income",
+              "right": true
+            },
+            {
+              "id": "op-ce-pay-n",
+              "text": "The payment model does not matter once the cost is known",
+              "why": "Cost is only half of the margin; revenue depends on how the centre is paid."
+            },
+            {
+              "id": "op-ce-pay-f",
+              "text": "Per-fraction payment rewards SBRT because each fraction is longer",
+              "why": "Fee schedules pay per fraction delivered, mostly regardless of its length; fewer fractions means less income."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "TDABC divides each resource's yearly cost by its "
+        },
+        {
+          "text": "practical capacity",
+          "bold": true
+        },
+        {
+          "text": " (here about 240,000 linac minutes, 83% of paid time) to get a "
+        },
+        {
+          "text": "capacity cost rate",
+          "bold": true
+        },
+        {
+          "text": ": Rs 50 per minute for the linac and about Rs 17 for the therapist pair, "
+        },
+        {
+          "text": "Rs 67 per room minute",
+          "bold": true
+        },
+        {
+          "text": ". The 20 × 15-minute course uses 300 minutes ("
+        },
+        {
+          "text": "Rs 20,100",
+          "bold": true
+        },
+        {
+          "text": "); SBRT, 5 × 30 minutes, uses 150 ("
+        },
+        {
+          "text": "Rs 10,050",
+          "bold": true
+        },
+        {
+          "text": "). SBRT's extra planning and QA (120 physicist minutes at Rs 25 and 60 physician minutes at Rs 40) add "
+        },
+        {
+          "text": "Rs 5,400",
+          "bold": true
+        },
+        {
+          "text": ", so it still costs about "
+        },
+        {
+          "text": "Rs 4,650 less",
+          "bold": true
+        },
+        {
+          "text": ". Under a per-course package the centre keeps that saving; under per-fraction payment it loses income, though the patient gains 15 fewer treatment days either way."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-ccr",
+      "questionId": "q-ce-ccr"
+    },
+    {
+      "type": "heading",
+      "id": "h-ce-uncertainty",
+      "level": 1,
+      "text": "Handling uncertainty, Markov models and reading radiation cost-effectiveness studies",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ce-sens",
+      "content": [
+        {
+          "text": "Every input to a model is uncertain, so "
+        },
+        {
+          "text": "sensitivity analysis",
+          "bold": true
+        },
+        {
+          "text": " is part of every honest analysis. "
+        },
+        {
+          "text": "One-way analysis",
+          "bold": true
+        },
+        {
+          "text": " varies one input over its plausible range; the value at which the preferred option changes is a "
+        },
+        {
+          "text": "threshold",
+          "bold": true
+        },
+        {
+          "text": ". Several one-way analyses are drawn as a "
+        },
+        {
+          "text": "tornado diagram",
+          "bold": true
+        },
+        {
+          "text": ", widest bar on top, to show which inputs drive the result. "
+        },
+        {
+          "text": "Two- and three-way analyses",
+          "bold": true
+        },
+        {
+          "text": " vary inputs together. In "
+        },
+        {
+          "text": "probabilistic sensitivity analysis (PSA)",
+          "bold": true
+        },
+        {
+          "text": " each input gets a distribution (beta for probabilities and utilities, gamma or lognormal for costs), and a "
+        },
+        {
+          "text": "Monte Carlo simulation",
+          "bold": true
+        },
+        {
+          "text": " draws from all of them thousands of times. The results are shown as a scatter on the cost-effectiveness plane and as a "
+        },
+        {
+          "text": "cost-effectiveness acceptability curve (CEAC)",
+          "bold": true
+        },
+        {
+          "text": ": the probability that the new option is cost-effective at each willingness-to-pay. "
+        },
+        {
+          "text": "Value of information analysis",
+          "bold": true
+        },
+        {
+          "text": " asks whether more research is worth paying for."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ce-sens-pearl",
+      "content": [
+        {
+          "text": "The tornado diagram tells you what to measure next.",
+          "bold": true
+        },
+        {
+          "text": " If the result swings on late rectal toxicity after SBRT, that is the number a trial or registry should pin down."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ce-markov",
+      "content": [
+        {
+          "text": "When risks continue over time, as with recurrence after cancer treatment, a "
+        },
+        {
+          "text": "Markov model",
+          "bold": true
+        },
+        {
+          "text": " is used. Its rules: the patient is always in one of a "
+        },
+        {
+          "text": "finite set of mutually exclusive health states",
+          "bold": true
+        },
+        {
+          "text": "; time passes in "
+        },
+        {
+          "text": "equal cycles",
+          "bold": true
+        },
+        {
+          "text": " (months or years); a patient can move "
+        },
+        {
+          "text": "once per cycle",
+          "bold": true
+        },
+        {
+          "text": " according to "
+        },
+        {
+          "text": "transition probabilities",
+          "bold": true
+        },
+        {
+          "text": "; and the model has "
+        },
+        {
+          "text": "no memory",
+          "bold": true
+        },
+        {
+          "text": ", so everyone in a state faces the same probabilities whatever their history (the "
+        },
+        {
+          "text": "Markov assumption",
+          "bold": true
+        },
+        {
+          "text": "). Memory can be added with "
+        },
+        {
+          "text": "tunnel states",
+          "bold": true
+        },
+        {
+          "text": " (for example 'first year after recurrence') or by simulating patients one at a time ("
+        },
+        {
+          "text": "microsimulation",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Death is an absorbing state",
+          "bold": true
+        },
+        {
+          "text": ". Each state carries a cost and a utility per cycle, so costs and QALYs build up as the cohort moves; a "
+        },
+        {
+          "text": "half-cycle correction",
+          "bold": true
+        },
+        {
+          "text": " adjusts for transitions happening, on average, mid-cycle."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ce-examples",
+      "caption": "Three radiation cost-effectiveness models",
+      "rowHeaders": true,
+      "columns": [
+        "Question and model",
+        "Result",
+        "Main limitation"
+      ],
+      "rows": [
+        {
+          "id": "r-ex-pros",
+          "cells": [
+            [
+              {
+                "text": "SBRT versus IMRT for ",
+                "bold": true
+              },
+              {
+                "text": "low-risk prostate cancer",
+                "bold": true,
+                "concept": "ro-low-risk-prostate-cancer"
+              },
+              {
+                "text": " (Sher and colleagues, 2014; Markov, US payer, 2012 Medicare prices)"
+              }
+            ],
+            [
+              {
+                "text": "SBRT cost far less (about $10,000 to 19,000 against about $27,600 for IMRT). IMRT gained slightly more QALYs only because worse SBRT toxicity was assumed; its ICER was about "
+              },
+              {
+                "text": "$285,000 to 591,000 per QALY",
+                "bold": true
+              },
+              {
+                "text": ", so SBRT was the better value"
+              }
+            ],
+            [
+              {
+                "text": "SBRT data were immature then; later trials (PACE-B, "
+              },
+              {
+                "text": "HYPO-RT-PC",
+                "concept": "ro-hypo-rt-pc-trial"
+              },
+              {
+                "text": ") supported equal control"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ex-oligo",
+          "cells": [
+            [
+              {
+                "text": "SABR versus standard care for oligometastases",
+                "bold": true
+              },
+              {
+                "text": " (Kumar and colleagues, IJROBP 2021; inputs from SABR-COMET)"
+              }
+            ],
+            [
+              {
+                "text": "SABR added about "
+              },
+              {
+                "text": "$54,000 and 1.88 QALYs",
+                "bold": true
+              },
+              {
+                "text": ": ICER about "
+              },
+              {
+                "text": "$29,000 per QALY",
+                "bold": true
+              },
+              {
+                "text": " (health-sector view), cost-effective in about 99% of PSA runs at $100,000 per QALY"
+              }
+            ],
+            [
+              {
+                "text": "Almost all inputs came from one heterogeneous phase II trial; results held across sensitivity analyses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ex-rect",
+          "cells": [
+            [
+              {
+                "text": "Short-course RT with total neoadjuvant therapy versus long-course chemoradiation for rectal cancer",
+                "bold": true
+              },
+              {
+                "text": " (Chin and colleagues, 2022; inputs from "
+              },
+              {
+                "text": "RAPIDO",
+                "concept": "ro-rapido-trial"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            [
+              {
+                "text": "Short course with TNT was "
+              },
+              {
+                "text": "cheaper and slightly more effective (2.21 against 2.12 QALYs): dominant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One trial; no quality-of-life data yet for short-course TNT"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-markov",
+      "questionId": "q-ce-markov"
+    },
+    {
+      "type": "text",
+      "id": "b-ce-read",
+      "content": [
+        {
+          "text": "When you read a radiation cost-effectiveness study, ask: "
+        },
+        {
+          "text": "Where do the effect numbers come from",
+          "bold": true
+        },
+        {
+          "text": ", one trial or many? How far beyond the trial's follow-up is survival "
+        },
+        {
+          "text": "extrapolated",
+          "bold": true
+        },
+        {
+          "text": ", and what happens under other assumptions? Are "
+        },
+        {
+          "text": "toxicity utilities",
+          "bold": true
+        },
+        {
+          "text": " realistic? Whose "
+        },
+        {
+          "text": "prices",
+          "bold": true
+        },
+        {
+          "text": " are used, and are they costs or payments? Which "
+        },
+        {
+          "text": "perspective",
+          "bold": true
+        },
+        {
+          "text": ", and are patients' travel and time counted? Is there a "
+        },
+        {
+          "text": "PSA and a CEAC",
+          "bold": true
+        },
+        {
+          "text": "? Who funded it? And for Indian practice, would the answer hold at "
+        },
+        {
+          "text": "Indian prices and the HTAIn threshold",
+          "bold": true
+        },
+        {
+          "text": "? Related trial reading skills are in \"Clinical trials in radiation oncology: ethics, phases, dose finding and trial designs\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ce-q-ceac",
+      "questionId": "q-ce-ceac"
+    },
+    {
+      "type": "summary",
+      "id": "b-ce-summary",
+      "points": [
+        {
+          "id": "p-ce-1",
+          "text": [
+            {
+              "text": "Decision tree: square = decision, circle = chance (probabilities sum to 1), triangle = outcome; roll back by multiplying and adding."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-2",
+          "text": [
+            {
+              "text": "Utility 0 (dead) to 1 (full health): standard gamble (p at indifference), time trade-off (years accepted / years in state), or EQ-5D with a national value set (India has one)."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-3",
+          "text": [
+            {
+              "text": "QALY = time × utility; DALY counts health lost."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-4",
+          "text": [
+            {
+              "text": "ICER = Δcost / ΔQALY. Cheaper and better = dominant; drop strongly and extendedly dominated options before calculating."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-5",
+          "text": [
+            {
+              "text": "Thresholds: USA about $100,000 to 150,000; NICE £25,000 to 35,000 (from April 2026); India (HTAIn) 1 times GDP per capita per QALY. Discount 3% (3.5% NICE). Report with CHEERS 2022."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-6",
+          "text": [
+            {
+              "text": "Cost-effective is not cost-saving and not affordable; budget impact is separate."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-7",
+          "text": [
+            {
+              "text": "Radiation is capital-heavy: cost per patient falls with throughput. TDABC: capacity cost rate = resource cost ÷ practical capacity in minutes (about 80 to 85% of paid time); cost of a step = that rate × the minutes it takes; staff time is the largest share."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-8",
+          "text": [
+            {
+              "text": "Sensitivity: one-way and tornado, PSA with Monte Carlo and the CEAC. Markov: finite states, fixed cycles, no memory (tunnel states fix it), death absorbing."
+            }
+          ]
+        },
+        {
+          "id": "p-ce-9",
+          "text": [
+            {
+              "text": "Examples: SBRT better value than IMRT for low-risk prostate; SABR for oligometastases about $29,000 per QALY; short-course TNT dominant over long-course CRT."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ce-sg",
+      "stem": [
+        {
+          "text": "In a standard gamble, a woman says she is indifferent between living with permanent faecal incontinence for sure and a treatment that gives a 90% chance of full health and a 10% chance of immediate death. What is her utility for life with incontinence?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.10"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0.90"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "0.81"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It cannot be found without a time trade-off"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The 10% risk of death is the number she accepts, which makes it feel like the answer, but utility is the chance of full health at indifference."
+            }
+          ],
+          "C": [
+            {
+              "text": "Squaring or multiplying probabilities is how a tree is rolled back, not how a standard gamble is read."
+            }
+          ],
+          "D": [
+            {
+              "text": "The time trade-off is another method, not a required second step."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "At the point of indifference the utility of the certain state equals the "
+          },
+          {
+            "text": "probability of full health in the gamble",
+            "bold": true
+          },
+          {
+            "text": ": here "
+          },
+          {
+            "text": "0.90",
+            "bold": true
+          },
+          {
+            "text": ". A person willing to risk more death to escape a state values that state lower."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Standard gamble: utility = p(full health) at indifference."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "That is the risk of death she accepts."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not how the gamble is read."
+            }
+          ],
+          "D": [
+            {
+              "text": "The gamble gives a utility on its own."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sher DJ, Punglia RS. Decision analysis and cost-effectiveness analysis for comparative effectiveness research: a primer. Semin Radiat Oncol 2014"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "utility"
+      ],
+      "teaches": [
+        "b-ce-umethods",
+        "b-ce-utility"
+      ]
+    },
+    {
+      "id": "q-ce-qaly",
+      "stem": [
+        {
+          "text": "After treatment a patient lives 2 years with no evidence of disease (utility 0.85), then 1 year with metastatic disease (utility 0.6), then dies. How many QALYs is that, without discounting?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3.0"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2.3"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1.45"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2.55"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Three years is the life expectancy, which is the number you see first, but QALYs weight each year by its utility."
+            }
+          ],
+          "C": [
+            {
+              "text": "This adds the two utilities (0.85 + 0.6) without multiplying each by the years spent in that state; QALYs add time × utility for each state."
+            }
+          ],
+          "D": [
+            {
+              "text": "This counts both years without disease at full weight or uses the wrong utility for the metastatic year."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "QALYs = Σ (time in state × utility): 2 × 0.85 + 1 × 0.6 = 1.7 + 0.6 = "
+          },
+          {
+            "text": "2.3 QALYs",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Time × utility, state by state, then add."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unadjusted life-years."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Utilities added without weighting by time."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong weighting."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "qaly"
+      ],
+      "teaches": [
+        "b-ce-qaly-pearl",
+        "b-ce-utility"
+      ],
+      "concepts": [
+        "ro-qaly"
+      ]
+    },
+    {
+      "id": "q-ce-dom",
+      "stem": [
+        {
+          "text": "A cost-effectiveness model finds that a new five-fraction schedule costs Rs 30,000 less than the standard 25-fraction schedule and gives 0.04 more QALYs. How should the result be reported?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "An ICER of minus Rs 7.5 lakh per QALY, which is below the threshold"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The new schedule dominates the standard one"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The new schedule is dominated"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The result needs a threshold before any conclusion"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The arithmetic gives a negative ratio, which looks like a valid ICER, but negative ICERs are not reported because they mix the dominant and dominated quadrants."
+            }
+          ],
+          "C": [
+            {
+              "text": "Dominated means costlier and less effective, the opposite of this result."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thresholds matter in the north-east quadrant; a cheaper and better option needs none."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cheaper and more effective = dominant",
+            "bold": true
+          },
+          {
+            "text": " (south-east quadrant). Report it as dominance rather than a negative ICER, which can mislead because a negative ratio also arises when an option is dearer and worse."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cheaper and better: dominant, no threshold needed."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Negative ICERs are not reported."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Opposite quadrant."
+            }
+          ],
+          "D": [
+            {
+              "text": "No threshold needed when dominant."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          },
+          {
+            "source": "CHEERS 2022 reporting statement"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "icer"
+      ],
+      "teaches": [
+        "b-ce-icer",
+        "b-ce-plane"
+      ],
+      "concepts": [
+        "ro-icer"
+      ]
+    },
+    {
+      "id": "q-ce-ext",
+      "stem": [
+        {
+          "text": "Three strategies for a cancer: A costs Rs 1,00,000 for 5.0 QALYs; B costs Rs 2,20,000 for 5.2 QALYs; C costs Rs 2,60,000 for 5.6 QALYs. Which statement is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "B is strongly dominated by A"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "B is removed by extended dominance; the ICER of C against A is Rs 2.7 lakh per QALY"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "C is dominated because it is the most expensive"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Report B against A (Rs 6 lakh per QALY) and C against B (Rs 1 lakh per QALY)"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "B costs more than A, which feels like dominance, but it is also more effective, so it is not strongly dominated."
+            }
+          ],
+          "C": [
+            {
+              "text": "The most expensive option is often assumed to be worst, but cost alone never makes an option dominated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Calculating each step in order looks thorough, but the ICER of B (Rs 6 lakh) exceeds that of the next step (C against B, Rs 1 lakh), the sign of extended dominance."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "B against A: 1,20,000 / 0.2 = Rs 6 lakh per QALY. C against B: 40,000 / 0.4 = Rs 1 lakh. Because B's ICER is "
+          },
+          {
+            "text": "higher than that of the next more effective option",
+            "bold": true
+          },
+          {
+            "text": ", B is "
+          },
+          {
+            "text": "extendedly dominated",
+            "bold": true
+          },
+          {
+            "text": " and removed. Then C against A: 1,60,000 / 0.6 = about "
+          },
+          {
+            "text": "Rs 2.7 lakh per QALY",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ICERs must rise along the frontier; a step that falls exposes extended dominance."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "B is more effective than A."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cost alone does not dominate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ignores extended dominance."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "icer"
+      ],
+      "teaches": [
+        "b-ce-icer"
+      ],
+      "concepts": [
+        "ro-icer"
+      ]
+    },
+    {
+      "id": "q-ce-thr",
+      "stem": [
+        {
+          "text": "An Indian HTA of a new radiotherapy technique finds an ICER of about Rs 1.5 lakh per QALY against the current standard. Using the threshold HTAIn applies, how is it judged?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cost-effective, because it is below about 1 times GDP per capita per QALY"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Not cost-effective, because it is above 1 times GDP per capita"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Cost-effective only if below 3 times GDP per capita"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It cannot be judged without converting to US dollars at $100,000 per QALY"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "India's GDP per capita is often underestimated; at current estimates it is about Rs 2.3 to 2.4 lakh, above Rs 1.5 lakh."
+            }
+          ],
+          "C": [
+            {
+              "text": "Three times GDP per capita is the old WHO-CHOICE upper band, which HTAIn does not use."
+            }
+          ],
+          "D": [
+            {
+              "text": "US thresholds reflect US income and prices and do not apply in India."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HTAIn uses "
+          },
+          {
+            "text": "1 times GDP per capita per QALY gained",
+            "bold": true
+          },
+          {
+            "text": ", about Rs 2.3 to 2.4 lakh at current estimates, so an ICER of Rs 1.5 lakh is "
+          },
+          {
+            "text": "cost-effective",
+            "bold": true
+          },
+          {
+            "text": ". Affordability is a separate budget impact question."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "India: 1 × GDP per capita per QALY."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Rs 1.5 lakh is below the threshold."
+            }
+          ],
+          "C": [
+            {
+              "text": "Old WHO-CHOICE band."
+            }
+          ],
+          "D": [
+            {
+              "text": "US thresholds do not transfer."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "HTAIn methods manual (Department of Health Research, MoHFW)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "threshold"
+      ],
+      "teaches": [
+        "b-ce-thresholds",
+        "b-ce-htain"
+      ]
+    },
+    {
+      "id": "q-ce-ccr",
+      "stem": [
+        {
+          "text": "A TDABC team is costing a radiation oncologist's time. Her yearly salary and benefits are Rs 36 lakh. She is paid for 2,000 hours a year but spends about 400 of them on teaching, meetings and leave. What is her capacity cost rate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Rs 30 per minute"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Rs 37.5 per minute"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Rs 1,800 per hour of clinic only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Rs 375 per minute"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Dividing by all 2,000 paid hours (1,20,000 minutes) gives Rs 30, which feels right, but TDABC divides by practical capacity."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rs 1,800 is the cost per paid hour (36 lakh / 2,000), still using total rather than practical time."
+            }
+          ],
+          "D": [
+            {
+              "text": "This uses 9,600 minutes, a tenth of the true 96,000, so the rate comes out ten times too high; check the arithmetic."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Practical capacity = 1,600 hours × 60 = 96,000 minutes. "
+          },
+          {
+            "text": "Capacity cost rate = 36,00,000 / 96,000 = Rs 37.5 per minute.",
+            "bold": true
+          },
+          {
+            "text": " Each patient-facing step is then costed as Rs 37.5 × the minutes it takes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cost of the resource ÷ practical (not paid) minutes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Uses paid, not practical, time."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Per paid hour, not practical."
+            }
+          ],
+          "D": [
+            {
+              "text": "Arithmetic error."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kaplan RS, Porter ME. How to solve the cost crisis in health care. Harv Bus Rev 2011"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tdabc"
+      ],
+      "teaches": [
+        "b-ce-tdabc"
+      ],
+      "concepts": [
+        "ro-tdabc"
+      ]
+    },
+    {
+      "id": "q-ce-markov",
+      "stem": [
+        {
+          "text": "A Markov model of prostate cancer gives the same yearly risk of death to every patient in the 'recurrence' state, whether the recurrence happened 1 month or 8 years ago. Which property is this, and how is it usually fixed if it matters?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The absorbing-state rule; fixed by removing death from the model"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The Markov (memoryless) assumption; fixed with tunnel states or microsimulation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Half-cycle correction; fixed by shortening the cycle"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Discounting; fixed by using 0%"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Death is the absorbing state, which concerns leaving the model, not memory within a state."
+            }
+          ],
+          "C": [
+            {
+              "text": "Half-cycle correction deals with when in a cycle transitions happen, which also involves time, but not history."
+            }
+          ],
+          "D": [
+            {
+              "text": "Discounting concerns the value of future costs and QALYs, not transition risks."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A Markov model has "
+          },
+          {
+            "text": "no memory",
+            "bold": true
+          },
+          {
+            "text": ": everyone in a state faces the same transition probabilities. When time since an event matters, modellers add "
+          },
+          {
+            "text": "tunnel states",
+            "bold": true
+          },
+          {
+            "text": " (for example year 1, year 2 after recurrence) or simulate patients individually ("
+          },
+          {
+            "text": "microsimulation",
+            "bold": true
+          },
+          {
+            "text": ")."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Markov = memoryless; tunnels give it memory."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong property."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "A timing adjustment, not memory."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unrelated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Sher DJ, Punglia RS. Semin Radiat Oncol 2014"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "markov"
+      ],
+      "teaches": [
+        "b-ce-markov"
+      ]
+    },
+    {
+      "id": "q-ce-ceac",
+      "stem": [
+        {
+          "text": "A probabilistic sensitivity analysis of SABR for oligometastases gives a cost-effectiveness acceptability curve showing a 99% probability of cost-effectiveness at $100,000 per QALY. What does this mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "SABR improves survival in 99% of patients"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "In 99% of the simulated parameter sets, SABR's ICER was below $100,000 per QALY"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "SABR saves money 99% of the time"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The P value for SABR's benefit is 0.01"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The curve is about model runs, not individual patients, though the wording can suggest that."
+            }
+          ],
+          "C": [
+            {
+              "text": "Being under the threshold is not saving money; SABR added cost in the base case."
+            }
+          ],
+          "D": [
+            {
+              "text": "PSA probabilities look like statistical confidence, but they are not hypothesis tests."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In PSA each Monte Carlo run draws every input from its distribution; the CEAC plots the "
+          },
+          {
+            "text": "share of runs in which the option is cost-effective at each willingness-to-pay",
+            "bold": true
+          },
+          {
+            "text": ". Here SABR was cost-effective in 99% of runs at $100,000 per QALY (Kumar 2021)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CEAC: share of simulations under the threshold at each WTP."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a clinical response rate."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cost-effective, not cost-saving."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a significance test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Kumar A et al. Cost-effectiveness analysis of SABR in patients with oligometastatic cancer. IJROBP 2021;109(5):1185-1194"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 37"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uncertainty"
+      ],
+      "teaches": [
+        "b-ce-sens",
+        "b-ce-examples"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ce-nodes",
+      "front": [
+        {
+          "text": "Decision tree symbols?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Square = decision node; circle = chance node (probabilities sum to 1); triangle = terminal outcome."
+        }
+      ],
+      "sourceBlockId": "b-ce-tree",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-sg",
+      "front": [
+        {
+          "text": "Standard gamble utility?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The probability of full health in the gamble at which the person is indifferent to the certain state."
+        }
+      ],
+      "sourceBlockId": "b-ce-umethods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-tto",
+      "front": [
+        {
+          "text": "Time trade-off utility?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Years of full health accepted divided by years in the state (7 for 10 = 0.7)."
+        }
+      ],
+      "sourceBlockId": "b-ce-umethods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-qaly",
+      "front": [
+        {
+          "text": "QALY?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Time in each state × its utility, added up. 2 years at 0.5 = 1 QALY."
+        }
+      ],
+      "sourceBlockId": "b-ce-qaly-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-daly",
+      "front": [
+        {
+          "text": "QALY versus DALY?"
+        }
+      ],
+      "back": [
+        {
+          "text": "QALYs are health gained (more is better); DALYs are health lost (fewer is better)."
+        }
+      ],
+      "sourceBlockId": "b-ce-daly",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-icer",
+      "front": [
+        {
+          "text": "ICER formula?"
+        }
+      ],
+      "back": [
+        {
+          "text": "(Cost new - cost comparator) / (effect new - effect comparator), usually per QALY."
+        }
+      ],
+      "sourceBlockId": "b-ce-icer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-ext",
+      "front": [
+        {
+          "text": "Extended dominance?"
+        }
+      ],
+      "back": [
+        {
+          "text": "An option whose ICER is higher than that of the next more effective option; removed before ICERs are recalculated."
+        }
+      ],
+      "sourceBlockId": "b-ce-icer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-persp",
+      "front": [
+        {
+          "text": "Payer versus societal perspective?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Payer counts what it pays; societal adds patients' and caregivers' time, travel and lost productivity."
+        }
+      ],
+      "sourceBlockId": "b-ce-persp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-disc",
+      "front": [
+        {
+          "text": "Usual discount rates?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3% a year (US Second Panel, HTAIn); 3.5% (NICE)."
+        }
+      ],
+      "sourceBlockId": "b-ce-persp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-thr",
+      "front": [
+        {
+          "text": "Willingness-to-pay thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "USA about $100,000 to 150,000; NICE £25,000 to 35,000 (from April 2026); India (HTAIn) 1 × GDP per capita per QALY."
+        }
+      ],
+      "sourceBlockId": "b-ce-thresholds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-fixed",
+      "front": [
+        {
+          "text": "Why does cost per radiation patient fall with throughput?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fixed costs (machine, bunker, salaried staff) dominate and are spread over more patients."
+        }
+      ],
+      "sourceBlockId": "b-ce-costs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-ccr",
+      "front": [
+        {
+          "text": "TDABC capacity cost rate?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cost of supplying the resource / its practical capacity in minutes (about 80 to 85% of paid time)."
+        }
+      ],
+      "sourceBlockId": "b-ce-tdabc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-tdabc",
+      "front": [
+        {
+          "text": "Largest cost share of a radiation course in TDABC studies?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Staff time, not the machine."
+        }
+      ],
+      "sourceBlockId": "b-ce-tdabc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-tornado",
+      "front": [
+        {
+          "text": "What does a tornado diagram show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "One-way sensitivity analyses ranked by how much each input swings the result."
+        }
+      ],
+      "sourceBlockId": "b-ce-sens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-ceac",
+      "front": [
+        {
+          "text": "CEAC?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Probability the option is cost-effective at each willingness-to-pay, from PSA."
+        }
+      ],
+      "sourceBlockId": "b-ce-sens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-markov",
+      "front": [
+        {
+          "text": "Markov assumption?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No memory: everyone in a state has the same transition probabilities; tunnel states add memory."
+        }
+      ],
+      "sourceBlockId": "b-ce-markov",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-sabr",
+      "front": [
+        {
+          "text": "SABR for oligometastases, ICER (Kumar 2021)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About $29,000 per QALY: about $54,000 more for 1.88 more QALYs."
+        }
+      ],
+      "sourceBlockId": "b-ce-examples",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ce-tnt",
+      "front": [
+        {
+          "text": "Short-course TNT versus long-course CRT for rectal cancer (Chin 2022)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dominant: cheaper and slightly more QALYs (RAPIDO inputs)."
+        }
+      ],
+      "sourceBlockId": "b-ce-examples",
+      "kind": "manual"
+    }
+  ]
+}

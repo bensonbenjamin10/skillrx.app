@@ -1,6 +1,7 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import { asideWords } from './asideWords';
 
 /**
  * The four setup steps after sign-in, in the order the doctor meets them, the same four the phone and tablet count
@@ -21,8 +22,8 @@ export function SetupAside({ current }: { current: number | null }) {
         <Text style={styles.name}>SkillRx</Text>
       </View>
       <View style={styles.intro}>
-        <Text accessibilityRole="header" style={styles.title}>Let’s set up your path.</Text>
-        <Text style={styles.lede}>Two minutes, then your first topic. You can change any answer later.</Text>
+        <Text accessibilityRole="header" style={styles.title}>{asideWords(current).title}</Text>
+        <Text style={styles.lede}>{asideWords(current).lede}</Text>
       </View>
       <View style={styles.steps}>
         {SETUP_STEPS.map((s, i) => {

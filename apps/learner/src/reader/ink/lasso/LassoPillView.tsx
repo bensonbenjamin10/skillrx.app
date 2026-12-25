@@ -1,5 +1,5 @@
 import { font, radius, type } from '@skillrx/tokens';
-import { RxMark, useFontScale, useReaderLayout } from '@skillrx/ui';
+import { RxMark, useFontScale } from '@skillrx/ui';
 import { useState, useSyncExternalStore } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
@@ -28,11 +28,10 @@ export function LassoPillView({ shown, onAction }: { shown: Signal<LassoShown | 
   const s = useSyncExternalStore(shown.subscribe, shown.get);
   const [slot, setSlot] = useState(0);
   const fontScale = useFontScale();
-  const { markLane } = useReaderLayout();
   const actions = s?.pill.kind === 'actions' ? s.pill.actions : null;
   const words = actions ? lassoWords(actions, slot, fontScale) : null;
   return (
-    <View pointerEvents="box-none" style={[styles.layer, { left: -markLane }]} onLayout={(e) => setSlot(e.nativeEvent.layout.width)}>
+    <View pointerEvents="box-none" style={styles.layer} onLayout={(e) => setSlot(e.nativeEvent.layout.width)}>
       {actions && words && slot > 0 ? (
         <View accessibilityRole="toolbar" accessibilityLabel={LASSO_PILL_NAME} style={[styles.pill, { backgroundColor: t.float, borderColor: t.floatEdge, shadowColor: t.floatShadow, ...SHADOW }]}>
           {actions.map((a) => {

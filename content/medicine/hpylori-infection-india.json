@@ -50,6 +50,38 @@
     "q-hpi-dysp",
     "q-hpi-test"
   ],
+  "concepts": [
+    {
+      "slug": "helicobacter-pylori",
+      "name": "Helicobacter pylori",
+      "definition": [
+        {
+          "text": "Urease-making Gram-negative rod caught in childhood and carried for life unless treated. Causes chronic gastritis, most peptic ulcers, non-cardia gastric cancer and gastric MALT lymphoma."
+        }
+      ],
+      "block": "b-hpi-bug"
+    },
+    {
+      "slug": "urea-breath-test",
+      "name": "Urea breath test",
+      "definition": [
+        {
+          "text": "Non-invasive 13C test for H. pylori, about 95% accurate. Stop PPIs 2 weeks before, and antibiotics and bismuth 4 weeks before, or it can be falsely negative."
+        }
+      ],
+      "block": "b-hpi-tests"
+    },
+    {
+      "slug": "vonoprazan",
+      "name": "Vonoprazan",
+      "definition": [
+        {
+          "text": "Potassium-competitive acid blocker: faster and steadier than a PPI, needs no activation by acid and is unaffected by CYP2C19 genotype. Used with amoxicillin as dual therapy for H. pylori."
+        }
+      ],
+      "block": "b-hpi-von"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -63,7 +95,14 @@
       "id": "b-hpi-case",
       "content": [
         {
-          "text": "A 34-year-old clerk has had upper abdominal burning after meals for 3 months. No weight loss, no vomiting, no anaemia, no family history of gastric cancer. He has taken two 7-day 'H. pylori kits' from a chemist. "
+          "text": "A 34-year-old clerk has had upper abdominal burning after meals for 3 months. No weight loss, no vomiting, no anaemia, no family history of "
+        },
+        {
+          "text": "gastric cancer",
+          "concept": "gastric-cancer"
+        },
+        {
+          "text": ". He has taken two 7-day 'H. pylori kits' from a chemist. "
         },
         {
           "text": "This note follows him",
@@ -122,7 +161,18 @@
         {
           "id": "r-extra",
           "cells": [
-            "Unexplained iron-deficiency anaemia, adult immune thrombocytopenia, vitamin B12 deficiency",
+            [
+              {
+                "text": "Unexplained iron-deficiency anaemia, adult "
+              },
+              {
+                "text": "immune thrombocytopenia",
+                "concept": "immune-thrombocytopenia"
+              },
+              {
+                "text": ", vitamin B12 deficiency"
+              }
+            ],
             "Eradication helps a share of patients"
           ]
         }
@@ -185,7 +235,12 @@
           "text": " and "
         },
         {
-          "text": "gastric MALT lymphoma",
+          "text": "gastric MALT",
+          "bold": true,
+          "concept": "malt-lymphoma"
+        },
+        {
+          "text": " lymphoma",
           "bold": true
         },
         {
@@ -241,7 +296,16 @@
           "text": " and histology, and for culture or molecular resistance testing where available. "
         },
         {
-          "text": "Stop PPIs 2 weeks before, and antibiotics and bismuth 4 weeks before",
+          "text": "Stop ",
+          "bold": true
+        },
+        {
+          "text": "PPIs",
+          "bold": true,
+          "concept": "proton-pump-inhibitor"
+        },
+        {
+          "text": " 2 weeks before, and antibiotics and bismuth 4 weeks before",
           "bold": true
         },
         {
@@ -274,7 +338,14 @@
       "id": "b-hpi-case2",
       "content": [
         {
-          "text": "Back to our clerk: he is 34 with no alarm features, so a breath test is right. He stops his PPI for 2 weeks and the "
+          "text": "Back to our clerk: he is 34 with no "
+        },
+        {
+          "text": "alarm features",
+          "concept": "gi-alarm-features"
+        },
+        {
+          "text": ", so a breath test is right. He stops his PPI for 2 weeks and the "
         },
         {
           "text": "urea breath test is positive",
@@ -351,7 +422,15 @@
           "cells": [
             "**Bismuth quadruple**",
             "PPI twice daily, bismuth, tetracycline, metronidazole",
-            "First line in high clarithromycin resistance (Maastricht VI, ISG); also in penicillin allergy"
+            [
+              {
+                "text": "First line in high clarithromycin resistance (Maastricht VI, ISG); also in "
+              },
+              {
+                "text": "penicillin allergy",
+                "concept": "penicillin-allergy"
+              }
+            ]
           ]
         },
         {
@@ -640,6 +719,9 @@
       "teaches": [
         "b-hpi-tests",
         "b-hpi-ppi"
+      ],
+      "concepts": [
+        "urea-breath-test"
       ]
     },
     {
@@ -754,6 +836,9 @@
       ],
       "teaches": [
         "b-hpi-von"
+      ],
+      "concepts": [
+        "vonoprazan"
       ]
     },
     {

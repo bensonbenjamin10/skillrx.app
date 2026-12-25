@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACK_SLOT, TIME_SLOT, backAtLabel, backLine, barSlot, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, previewLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopLine, untilReset, usedLine } from './limitView';
+import { backAtLabel, backLine, buySoonLine, chipLabel, everyMetered, heldAtLimit, libraryLimitOf, limitDayOf, limitLead, nextReadIn, opensLine, recallLabel, reopenLine, resetClock, sheetLook, stopButtons, stopWords, untilReset, usedLine } from './limitView';
 
 const four = new Date(2026, 11, 17, 4, 0).toISOString();
 const half = new Date(2026, 11, 17, 6, 30).toISOString();
@@ -43,7 +43,7 @@ describe('the daily limit in the Library (R1-179, D-89)', () => {
     expect(libraryLimitOf({ state: 'unlimited', allowanceSeconds: 900, resetsAt: four })).toBeNull();
   });
   it('words the preview’s line (rule 4)', () => {
-    expect(previewLine({ minutes: 15, resetsAt: four })).toBe('Opens at 4 am. Today’s 15 free minutes are used.');
+    expect(opensLine(four)).toBe('Opens at 4\u00a0am');
   });
   it('reads Today’s due cards, and nothing about the taster (billing says that on the rows, R1-186)', () => {
     expect(limitDayOf({ recall: { cards: 8, minutes: 4, answered: 0 } })).toEqual({ due: 8 });
@@ -80,9 +80,9 @@ describe('the note at the limit (rules 9 and 11)', () => {
   });
   it('the stop says when free reading is back', () => {
     expect(backLine(four)).toBe('Free reading is back at 4 am');
-    expect(stopLine(false, four)).toBe('You finished this section. Free reading is back at 4 am.');
-    expect(stopLine(true, four)).toBe('Free reading is back at 4 am. This note opens then.');
-    expect(stopLine(false, null)).toBe('You finished this section. Free reading comes back when your daily free time resets.');
+    expect(stopWords(false, four)).toEqual({ title: 'You finished this section', line: 'Free reading is back at 4 am. Your place is saved.' });
+    expect(stopWords(true, four)).toEqual({ title: 'Opens at 4 am', line: 'Free reading is back at 4 am.' });
+    expect(stopWords(false, null).line).toBe('Free reading comes back when your daily free time resets. Your place is saved.');
   });
 });
 
@@ -102,7 +102,7 @@ describe('a doctor at the limit, from the notes list to the note (narrative)', (
     expect(limitLead(day.due, false).buy).toBe('line');
     // In a note already open when free time ran out: the bar and the stop.
     expect(backAtLabel(limit!.resetsAt)).toBe('Back at 4 am');
-    expect(stopLine(false, limit!.resetsAt)).toBe('You finished this section. Free reading is back at 4 am.');
+    expect(stopWords(false, limit!.resetsAt).line).toBe('Free reading is back at 4 am. Your place is saved.');
   });
 });
 
@@ -163,13 +163,5 @@ describe('the stop block and the top bar at the limit (rules 9 and 11)', () => {
     expect(stopButtons(null)).toBeNull();
     expect(stopButtons(8)).toEqual({ recall: true, plans: true });
     expect(stopButtons(0)).toEqual({ recall: false, plans: true });
-  });
-  it('the top bar’s slot: the minutes in 76, Back at in one fixed width with a clock, Listening over both', () => {
-    expect(barSlot({ listening: false, paused: false, backAt: null, minutesLeft: 14 })).toEqual({ text: '14 min left', clock: false, width: TIME_SLOT, lit: false });
-    const back = barSlot({ listening: false, paused: false, backAt: backAtLabel(four), minutesLeft: 14 });
-    expect(back).toEqual({ text: backAtLabel(four), clock: true, width: BACK_SLOT, lit: false });
-    // Its width never follows its words.
-    expect(barSlot({ listening: false, paused: false, backAt: backAtLabel(half), minutesLeft: 3 }).width).toBe(back.width);
-    expect(barSlot({ listening: true, paused: true, backAt: 'Back at 4 am', minutesLeft: 14 })).toEqual({ text: 'Paused', clock: false, width: TIME_SLOT, lit: true });
   });
 });

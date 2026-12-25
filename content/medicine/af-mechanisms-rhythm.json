@@ -50,6 +50,48 @@
     "q-afr-ratedrug",
     "q-afr-cv"
   ],
+  "concepts": [
+    {
+      "slug": "atrial-fibrillation",
+      "name": "Atrial fibrillation (AF)",
+      "definition": [
+        {
+          "text": "Commonest sustained arrhythmia. The ECG shows no P waves and an irregularly irregular RR interval; a reviewed single-lead trace of 30 seconds is enough. A watch alert alone is not a diagnosis."
+        }
+      ],
+      "block": "b-afr-ecg"
+    },
+    {
+      "slug": "af-cardioversion",
+      "name": "Cardioversion of AF: stroke cover",
+      "definition": [
+        {
+          "text": "AF over 24 hours or of unknown duration (ESC 2024): 3 weeks of anticoagulation first, or a TOE to exclude thrombus. Then anticoagulate at least 4 weeks after the shock."
+        }
+      ],
+      "block": "b-afr-cv-rules"
+    },
+    {
+      "slug": "pulmonary-vein-isolation",
+      "name": "Catheter ablation for AF",
+      "definition": [
+        {
+          "text": "Isolates the pulmonary veins electrically and keeps sinus rhythm better than drugs. First-line option in symptomatic paroxysmal AF (ESC 2024). Rare late danger: atrio-oesophageal fistula."
+        }
+      ],
+      "block": "b-afr-ablation"
+    },
+    {
+      "slug": "af-rate-control",
+      "name": "Rate control in AF",
+      "definition": [
+        {
+          "text": "Start with a lenient target: resting heart rate below 110 a minute. Tighten only if symptoms persist or LV function falls. If one drug is not enough, usually add digoxin to a beta-blocker."
+        }
+      ],
+      "block": "b-afr-target-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -222,7 +264,8 @@
         },
         {
           "text": "tachycardia-induced cardiomyopathy",
-          "bold": true
+          "bold": true,
+          "concept": "tachycardia-induced-cardiomyopathy"
         },
         {
           "text": ", which recovers once the rate or rhythm is controlled. Blood pools in the "
@@ -417,7 +460,14 @@
           "bold": true
         },
         {
-          "text": ". The QRS is narrow unless there is bundle branch block, aberration or an accessory pathway. ESC 2024 accepts "
+          "text": ". The QRS is narrow unless there is bundle branch block, aberration or an "
+        },
+        {
+          "text": "accessory pathway",
+          "concept": "wolff-parkinson-white"
+        },
+        {
+          "text": ". ESC 2024 accepts "
         },
         {
           "text": "a 12-lead ECG, or a single-lead or multi-lead tracing of 30 seconds or more",
@@ -475,7 +525,12 @@
         {
           "id": "r-mat",
           "cells": [
-            "Multifocal atrial tachycardia",
+            [
+              {
+                "text": "Multifocal atrial tachycardia",
+                "concept": "multifocal-atrial-tachycardia"
+              }
+            ],
             "Rate above 100, at least three P-wave shapes with varying PR; seen in severe lung disease; treat the lung, not with cardioversion"
           ]
         },
@@ -644,7 +699,14 @@
           "bold": true
         },
         {
-          "text": ": finding moderate or severe mitral stenosis changes the anticoagulant to a vitamin K antagonist, and may lead to balloon mitral valvotomy. Indian data also show hypertension, diabetes and heart failure as frequent partners of AF, and oral anticoagulants used in far fewer patients than need them."
+          "text": ": finding moderate or severe mitral stenosis changes the anticoagulant to a vitamin K antagonist, and may lead to "
+        },
+        {
+          "text": "balloon mitral valvotomy",
+          "concept": "ptmc"
+        },
+        {
+          "text": ". Indian data also show hypertension, diabetes and heart failure as frequent partners of AF, and oral anticoagulants used in far fewer patients than need them."
         }
       ],
       "sources": [
@@ -946,7 +1008,12 @@
           "text": "Flecainide can slow AF into "
         },
         {
-          "text": "atrial flutter at about 200 a minute",
+          "text": "atrial flutter",
+          "bold": true,
+          "concept": "atrial-flutter"
+        },
+        {
+          "text": " at about 200 a minute",
           "bold": true
         },
         {
@@ -1141,13 +1208,23 @@
       "content": [
         {
           "text": "Pre-excited AF",
-          "bold": true
+          "bold": true,
+          "concept": "pre-excited-af"
         },
         {
           "text": " occurs when an accessory pathway (Wolff-Parkinson-White) conducts AF straight to the ventricles. The ECG shows a "
         },
         {
-          "text": "very fast (often above 200), irregular, broad-complex tachycardia with QRS shapes that change beat to beat",
+          "text": "very fast (often above 200), irregular, ",
+          "bold": true
+        },
+        {
+          "text": "broad-complex tachycardia",
+          "bold": true,
+          "concept": "wide-complex-tachycardia"
+        },
+        {
+          "text": " with QRS shapes that change beat to beat",
           "bold": true
         },
         {
@@ -1282,7 +1359,16 @@
           "text": "A patient in sinus rhythm after ablation feels cured, and stopping the anticoagulant seems logical. But AF often recurs without symptoms, and the stroke risk factors are still there. "
         },
         {
-          "text": "Anticoagulation after ablation follows the CHA2DS2-VA score, not the procedure's success.",
+          "text": "Anticoagulation after ablation follows the ",
+          "bold": true
+        },
+        {
+          "text": "CHA2DS2-VA",
+          "bold": true,
+          "concept": "cha2ds2-va"
+        },
+        {
+          "text": " score, not the procedure's success.",
           "bold": true
         },
         {
@@ -2161,6 +2247,9 @@
       ],
       "teaches": [
         "b-afr-cv-rules"
+      ],
+      "concepts": [
+        "af-cardioversion"
       ]
     },
     {
@@ -2276,6 +2365,9 @@
       ],
       "teaches": [
         "b-afr-ablation"
+      ],
+      "concepts": [
+        "pulmonary-vein-isolation"
       ]
     }
   ],

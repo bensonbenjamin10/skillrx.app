@@ -50,6 +50,28 @@
     "q-peri-stemi",
     "q-peri-colchicine"
   ],
+  "concepts": [
+    {
+      "slug": "acute-pericarditis",
+      "name": "Acute pericarditis",
+      "definition": [
+        {
+          "text": "Inflamed pericardium. ESC 2025: typical pain plus at least one of a rub, new widespread ST elevation or PR depression, a new or worse effusion, raised CRP, or inflammation on cardiac MRI."
+        }
+      ],
+      "block": "b-peri-criteria"
+    },
+    {
+      "slug": "dressler-syndrome",
+      "name": "Dressler syndrome",
+      "definition": [
+        {
+          "text": "Immune pericarditis, usually 1 to 8 weeks after a myocardial infarction. Early pericarditis comes at 1 to 4 days and is local inflammation over the infarct."
+        }
+      ],
+      "block": "b-peri-post-mi"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -127,7 +149,15 @@
           "id": "r-autoimmune",
           "cells": [
             "Systemic autoimmune",
-            "SLE, rheumatoid arthritis, systemic sclerosis, vasculitis, familial Mediterranean fever",
+            [
+              {
+                "text": "SLE, rheumatoid arthritis, systemic sclerosis, vasculitis, "
+              },
+              {
+                "text": "familial Mediterranean fever",
+                "concept": "familial-mediterranean-fever"
+              }
+            ],
             "Other organs involved; recurrent episodes"
           ]
         },
@@ -159,7 +189,18 @@
           "id": "r-other",
           "cells": [
             "Radiation and drugs",
-            "Mediastinal radiotherapy; hydralazine, procainamide, isoniazid (drug-induced lupus), checkpoint inhibitors",
+            [
+              {
+                "text": "Mediastinal radiotherapy; hydralazine, procainamide, isoniazid ("
+              },
+              {
+                "text": "drug-induced lupus",
+                "concept": "drug-induced-lupus"
+              },
+              {
+                "text": "), checkpoint inhibitors"
+              }
+            ],
             "Years after chest radiation; the drug history"
           ]
         }
@@ -194,7 +235,8 @@
       "content": [
         {
           "text": "Uraemic pericarditis",
-          "bold": true
+          "bold": true,
+          "concept": "uraemic-pericarditis"
         },
         {
           "text": " comes in two forms: before dialysis starts, and in patients on dialysis that is not adequate. The ECG often lacks the typical diffuse ST elevation, because the inflammation does not reach the myocardium beneath the epicardium. The treatment is "
@@ -289,7 +331,14 @@
           "bold": true
         },
         {
-          "text": ": a pericardial rub; new widespread ST elevation or PR depression on the ECG; a new or worsening pericardial effusion; a raised CRP; or pericardial inflammation on cardiac MRI (oedema or late gadolinium enhancement). The older 2015 rule, still widely taught, needed 2 of 4 (pain, rub, ECG, effusion) and counted CRP and imaging only as supportive. The 2025 guideline also groups pericarditis and myocarditis under one umbrella term, "
+          "text": ": a pericardial rub; new widespread ST elevation or PR depression on the ECG; a new or worsening "
+        },
+        {
+          "text": "pericardial effusion",
+          "concept": "pericardial-effusion"
+        },
+        {
+          "text": "; a raised CRP; or pericardial inflammation on cardiac MRI (oedema or late gadolinium enhancement). The older 2015 rule, still widely taught, needed 2 of 4 (pain, rub, ECG, effusion) and counted CRP and imaging only as supportive. The 2025 guideline also groups pericarditis and myocarditis under one umbrella term, "
         },
         {
           "text": "inflammatory myopericardial syndrome (IMPS)",
@@ -573,7 +622,15 @@
           "id": "r-colchicine",
           "cells": [
             "Colchicine (added to either)",
-            "**0.5 mg once daily under 70 kg; 0.5 mg twice daily at 70 kg or more**; no loading dose",
+            [
+              {
+                "text": "**0.5 mg once daily under 70 kg; 0.5 mg twice daily at 70 kg or more**; no "
+              },
+              {
+                "text": "loading dose",
+                "concept": "loading-dose"
+              }
+            ],
             "**At least 3 months** for a first episode; no taper is needed, though some taper it last"
           ]
         },
@@ -672,7 +729,14 @@
           "bold": true
         },
         {
-          "text": " is tuberculous until shown otherwise. Do not keep escalating NSAIDs and steroids: tap the fluid or look for TB elsewhere (chest X-ray, sputum NAAT, nodes) and test for HIV. Empirical steroids in undiagnosed TB pericarditis can spread the infection. Aspirin, ibuprofen and colchicine are cheap and widely available, so the first-line regimen is affordable everywhere."
+          "text": " is tuberculous until shown otherwise. Do not keep escalating NSAIDs and steroids: tap the fluid or look for TB elsewhere (chest X-ray, sputum NAAT, nodes) and test for HIV. Empirical steroids in undiagnosed "
+        },
+        {
+          "text": "TB pericarditis",
+          "concept": "tuberculous-pericarditis"
+        },
+        {
+          "text": " can spread the infection. Aspirin, ibuprofen and colchicine are cheap and widely available, so the first-line regimen is affordable everywhere."
         }
       ],
       "sources": [
@@ -749,7 +813,8 @@
         },
         {
           "text": "autoinflammatory",
-          "bold": true
+          "bold": true,
+          "concept": "autoinflammatory-disease"
         },
         {
           "text": ": an innate immune response driven by the inflammasome and "
@@ -1032,7 +1097,14 @@
           "bold": true
         },
         {
-          "text": ": a clot behind the right atrium or the left ventricle gives hypotension and a raised venous pressure without the classic signs, and transthoracic echo can miss it. Ask for a transoesophageal echo or CT when the picture fits."
+          "text": ": a clot behind the right atrium or the left ventricle gives hypotension and a raised venous pressure without the classic signs, and transthoracic echo can miss it. Ask for a "
+        },
+        {
+          "text": "transoesophageal echo",
+          "concept": "transoesophageal-echo"
+        },
+        {
+          "text": " or CT when the picture fits."
         }
       ]
     },
@@ -1630,6 +1702,9 @@
       "teaches": [
         "b-peri-post-mi",
         "b-peri-postmi-trap"
+      ],
+      "concepts": [
+        "dressler-syndrome"
       ]
     },
     {

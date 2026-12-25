@@ -52,6 +52,48 @@
     "q-gnr-types",
     "q-gnr-anca-tx"
   ],
+  "concepts": [
+    {
+      "slug": "rapidly-progressive-glomerulonephritis",
+      "name": "Rapidly progressive glomerulonephritis (RPGN)",
+      "definition": [
+        {
+          "text": "Nephritis that destroys kidney function over days to weeks, with crescents on biopsy. An emergency: send ANCA, anti-GBM, ANA and complement the same day, and biopsy within days."
+        }
+      ],
+      "block": "b-gnr-def"
+    },
+    {
+      "slug": "anti-gbm-disease",
+      "name": "Anti-GBM disease (Goodpasture syndrome)",
+      "definition": [
+        {
+          "text": "Autoantibodies to type IV collagen cause crescentic nephritis, often with lung haemorrhage. Biopsy shows linear IgG. Start plasma exchange, high-dose steroids and cyclophosphamide at once."
+        }
+      ],
+      "block": "b-gnr-gbm"
+    },
+    {
+      "slug": "mpgn",
+      "name": "Membranoproliferative GN (MPGN)",
+      "definition": [
+        {
+          "text": "A biopsy pattern of thickened, double-contoured capillary walls, not a diagnosis. Look for hepatitis C with cryoglobulins, hepatitis B, endocarditis, autoimmune disease or a monoclonal gammopathy."
+        }
+      ],
+      "block": "b-gnr-mpgn"
+    },
+    {
+      "slug": "c3-glomerulopathy",
+      "name": "C3 glomerulopathy",
+      "definition": [
+        {
+          "text": "Glomerular C3 deposits with little or no immunoglobulin, from uncontrolled alternative complement activity. C3 is often low. Treat with mycophenolate and steroids, or complement inhibitors."
+        }
+      ],
+      "block": "b-gnr-mpgn"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -193,7 +235,21 @@
             ],
             [
               {
-                "text": "Lupus nephritis, IgA nephropathy and IgA vasculitis, post-infectious GN, MPGN, cryoglobulinaemia"
+                "text": "Lupus nephritis, "
+              },
+              {
+                "text": "IgA nephropathy",
+                "concept": "iga-nephropathy"
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "IgA vasculitis",
+                "concept": "iga-vasculitis"
+              },
+              {
+                "text": ", post-infectious GN, MPGN, cryoglobulinaemia"
               }
             ]
           ]
@@ -274,8 +330,13 @@
           "text": " from a drug, and "
         },
         {
-          "text": "myeloma cast nephropathy",
+          "text": "myeloma ",
           "bold": true
+        },
+        {
+          "text": "cast nephropathy",
+          "bold": true,
+          "concept": "cast-nephropathy"
         },
         {
           "text": " come into the same differential. A blood film, platelets and urine for light chains belong in the first set of tests."
@@ -566,14 +627,16 @@
         },
         {
           "text": "microscopic polyangiitis",
-          "bold": true
+          "bold": true,
+          "concept": "microscopic-polyangiitis"
         },
         {
           "text": " (MPA), "
         },
         {
           "text": "granulomatosis with polyangiitis",
-          "bold": true
+          "bold": true,
+          "concept": "granulomatosis-with-polyangiitis"
         },
         {
           "text": " (GPA) and eosinophilic granulomatosis with polyangiitis (EGPA). ANCA activate primed neutrophils, which damage vessel walls, so the kidney shows "
@@ -1263,7 +1326,12 @@
           "text": ", an active sediment, or an unexplained fall in eGFR, because the class sets the treatment and urine alone cannot predict it. Serology tracks activity: "
         },
         {
-          "text": "anti-dsDNA rises and C3 and C4 fall",
+          "text": "anti-dsDNA",
+          "bold": true,
+          "concept": "anti-dsdna"
+        },
+        {
+          "text": " rises and C3 and C4 fall",
           "bold": true
         },
         {
@@ -1402,7 +1470,8 @@
         },
         {
           "text": "belimumab",
-          "bold": true
+          "bold": true,
+          "concept": "belimumab"
         },
         {
           "text": "; or mycophenolate with a "
@@ -1419,7 +1488,14 @@
           "bold": true
         },
         {
-          "text": " unless contraindicated. Obinutuzumab, an anti-CD20 antibody, was approved in the US for lupus nephritis in October 2025 after the REGENCY trial. Maintenance runs at least 3 years; aim for proteinuria below 0.5 g/g."
+          "text": " unless contraindicated. Obinutuzumab, an anti-CD20 antibody, was approved in the US for "
+        },
+        {
+          "text": "lupus nephritis",
+          "concept": "lupus-nephritis"
+        },
+        {
+          "text": " in October 2025 after the REGENCY trial. Maintenance runs at least 3 years; aim for proteinuria below 0.5 g/g."
         }
       ],
       "segments": [
@@ -1941,6 +2017,9 @@
       "teaches": [
         "b-gnr-gbm-dx",
         "b-gnr-gbm"
+      ],
+      "concepts": [
+        "anti-gbm-disease"
       ]
     },
     {
@@ -2627,6 +2706,10 @@
       ],
       "teaches": [
         "b-gnr-mpgn"
+      ],
+      "concepts": [
+        "mpgn",
+        "c3-glomerulopathy"
       ]
     }
   ],

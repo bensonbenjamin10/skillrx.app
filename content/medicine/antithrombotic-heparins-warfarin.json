@@ -54,6 +54,58 @@
     "q-hw-mech",
     "q-hw-overlap"
   ],
+  "concepts": [
+    {
+      "slug": "unfractionated-heparin",
+      "name": "Unfractionated heparin",
+      "definition": [
+        {
+          "text": "IV anticoagulant that must be monitored: aPTT 1.5 to 2.5 times control or anti-Xa 0.3 to 0.7 units/mL. Choose it when you may need to stop fast or CrCl is under 30 mL/min."
+        }
+      ],
+      "block": "b-hw-ufh-dose"
+    },
+    {
+      "slug": "low-molecular-weight-heparin",
+      "name": "Low molecular weight heparin (LMWH)",
+      "definition": [
+        {
+          "text": "Injected anticoagulant with a predictable effect and no routine monitoring. Enoxaparin 1 mg/kg twice daily treats VTE; once daily if CrCl is under 30 mL/min. The anticoagulant of pregnancy."
+        }
+      ],
+      "block": "b-hw-lmwh"
+    },
+    {
+      "slug": "protamine",
+      "name": "Protamine",
+      "definition": [
+        {
+          "text": "Antidote to heparin: about 1 mg per 100 units of UFH given in the last 2 to 3 hours, by slow IV injection (at most 50 mg). It reverses LMWH only partly and fondaparinux not at all."
+        }
+      ],
+      "block": "b-hw-prot"
+    },
+    {
+      "slug": "vitamin-k-antagonists",
+      "name": "Warfarin and other vitamin K antagonists",
+      "definition": [
+        {
+          "text": "Block vitamin K recycling, so factors II, VII, IX and X do not work. Full effect takes days: overlap with heparin for at least 5 days. Needed, not a DOAC, for mechanical valves."
+        }
+      ],
+      "block": "b-hw-warf-mech"
+    },
+    {
+      "slug": "inr",
+      "name": "INR",
+      "definition": [
+        {
+          "text": "Prothrombin time standardised across laboratories. Usual warfarin target 2.0 to 3.0 for VTE and AF; 2.5 to 3.5 for a mechanical mitral valve."
+        }
+      ],
+      "block": "b-hw-inr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -297,7 +349,14 @@
           "bold": true
         },
         {
-          "text": ". For VTE, give a weight-based bolus (about 80 units/kg) and an infusion (about 18 units/kg/hour), then adjust to an "
+          "text": ". For "
+        },
+        {
+          "text": "VTE",
+          "concept": "venous-thromboembolism"
+        },
+        {
+          "text": ", give a weight-based bolus (about 80 units/kg) and an infusion (about 18 units/kg/hour), then adjust to an "
         },
         {
           "text": "aPTT 1.5 to 2.5 times control",
@@ -344,7 +403,14 @@
           "bold": true
         },
         {
-          "text": " of UFH given in the last 2 to 3 hours, by slow IV injection (at most 50 mg). It reverses LMWH only partly and fondaparinux not at all. Given fast it causes hypotension and bradycardia; people previously exposed to protamine (NPH insulin, past cardiac surgery) and those allergic to fish can have anaphylaxis."
+          "text": " of UFH given in the last 2 to 3 hours, by slow IV injection (at most 50 mg). It reverses LMWH only partly and fondaparinux not at all. Given fast it causes hypotension and bradycardia; people previously exposed to protamine (NPH insulin, past cardiac surgery) and those allergic to fish can have "
+        },
+        {
+          "text": "anaphylaxis",
+          "concept": "anaphylaxis"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -357,7 +423,8 @@
         },
         {
           "text": "Heparin-induced thrombocytopenia",
-          "bold": true
+          "bold": true,
+          "concept": "heparin-induced-thrombocytopenia"
         },
         {
           "text": " (an immune fall in platelets 5 to 10 days after starting, with clots, not bleeding: see the platelet disorders note). "
@@ -488,7 +555,14 @@
           "bold": true
         },
         {
-          "text": " is a synthetic pentasaccharide given once daily (2.5 mg for prophylaxis and in NSTEMI; 5 to 10 mg by weight for VTE treatment). It does not cross-react with HIT antibodies in practice, so it is used when HIT is suspected and as an alternative in heparin allergy. It is contraindicated with "
+          "text": " is a synthetic pentasaccharide given once daily (2.5 mg for prophylaxis and in "
+        },
+        {
+          "text": "NSTEMI",
+          "concept": "nste-acs"
+        },
+        {
+          "text": "; 5 to 10 mg by weight for VTE treatment). It does not cross-react with HIT antibodies in practice, so it is used when HIT is suspected and as an alternative in heparin allergy. It is contraindicated with "
         },
         {
           "text": "CrCl under 30 mL/min",
@@ -715,7 +789,14 @@
           "bold": true
         },
         {
-          "text": ". Start with about 5 mg a day (less in the elderly, the frail, those with liver disease, heart failure or interacting drugs), check the INR every few days, and adjust. Large loading doses add bleeding and the risk of skin necrosis without faster protection; a 10 mg start suits only young, healthy outpatients."
+          "text": ". Start with about 5 mg a day (less in the elderly, the frail, those with liver disease, heart failure or interacting drugs), check the INR every few days, and adjust. Large "
+        },
+        {
+          "text": "loading doses",
+          "concept": "loading-dose"
+        },
+        {
+          "text": " add bleeding and the risk of skin necrosis without faster protection; a 10 mg start suits only young, healthy outpatients."
         }
       ]
     },
@@ -840,7 +921,14 @@
             ],
             [
               {
-                "text": "Block CYP2C9 or CYP3A4, or disturb gut flora making vitamin K"
+                "text": "Block CYP2C9 or CYP3A4, or disturb "
+              },
+              {
+                "text": "gut flora",
+                "concept": "gut-flora"
+              },
+              {
+                "text": " making vitamin K"
               }
             ]
           ]
@@ -863,7 +951,14 @@
                 "bold": true
               },
               {
-                "text": ", carbamazepine, phenobarbital, phenytoin (after early rise), St John's wort; vitamin K-rich food or supplements"
+                "text": ", carbamazepine, phenobarbital, phenytoin (after early rise), "
+              },
+              {
+                "text": "St John's wort",
+                "concept": "st-johns-wort"
+              },
+              {
+                "text": "; vitamin K-rich food or supplements"
               }
             ],
             [
@@ -1007,7 +1102,16 @@
           "text": "A high INR without bleeding usually needs only a missed dose or two and a search for the cause. Major bleeding needs "
         },
         {
-          "text": "four-factor PCC plus IV vitamin K",
+          "text": "four-factor ",
+          "bold": true
+        },
+        {
+          "text": "PCC",
+          "bold": true,
+          "concept": "prothrombin-complex-concentrate"
+        },
+        {
+          "text": " plus IV vitamin K",
           "bold": true
         },
         {
@@ -1346,6 +1450,9 @@
       ],
       "teaches": [
         "b-hw-prot"
+      ],
+      "concepts": [
+        "protamine"
       ]
     },
     {
@@ -1682,6 +1789,9 @@
       ],
       "teaches": [
         "b-hw-inr"
+      ],
+      "concepts": [
+        "inr"
       ]
     },
     {

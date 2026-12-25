@@ -1,0 +1,2433 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "imrt-volumes-reporting",
+  "title": "ICRU volumes, margins and dose reporting: GTV to PTV, ICRU 83 and plan evaluation",
+  "book": "perez-brady-8e",
+  "chapter": 10,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "ICRU 50 62 83",
+   "GTV CTV PTV ITV PRV",
+   "PTV margin recipe",
+   "van Herk margin",
+   "Dose-volume reporting",
+   "Homogeneity and conformity index"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 940,
+   "to": 1013
+  },
+  "guidelines": [
+   "ICRU Report 50 (1993)",
+   "ICRU Report 62 (1999)",
+   "ICRU Report 83 (2010)",
+   "AAPM TG-76: respiratory motion management (Keall, Med Phys 2006)",
+   "van Herk margin recipe (IJROBP 2000)",
+   "ASTRO recommendations for documenting IMRT (Holmes, IJROBP 2009)",
+   "RTOG radiosurgery QA guidelines (Shaw, IJROBP 1993)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-iv-itv",
+  "q-iv-vanherk"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-gross-tumour-volume",
+   "name": "Gross tumour volume (GTV)",
+   "definition": [
+    {
+     "text": "Disease you can see, feel or image. It is drawn before the machine or technique is chosen; a tumour bed after complete resection has no GTV but still has a CTV."
+    }
+   ],
+   "block": "b-iv-gtv-ctv"
+  },
+  {
+   "slug": "ro-clinical-target-volume",
+   "name": "Clinical target volume (CTV)",
+   "definition": [
+    {
+     "text": "The GTV plus the subclinical spread you cannot image: microscopic extension around it and the routes the disease takes, such as nodes and perineural paths."
+    }
+   ],
+   "block": "b-iv-gtv-ctv"
+  },
+  {
+   "slug": "ro-planning-target-volume",
+   "name": "Planning target volume (PTV)",
+   "definition": [
+    {
+     "text": "Geometric envelope around the CTV so that it gets its dose despite organ motion, set-up error and machine tolerances. It is a planning tool, not tissue, and can include air, bone or an organ."
+    }
+   ],
+   "block": "b-iv-ptv"
+  },
+  {
+   "slug": "ro-internal-target-volume",
+   "name": "Internal target volume (ITV)",
+   "definition": [
+    {
+     "text": "The CTV plus a margin for its movement inside the patient, such as breathing or bladder filling. Worth drawing when motion is large, as in lung and liver."
+    }
+   ],
+   "block": "b-iv-itv-prv"
+  },
+  {
+   "slug": "ro-planning-risk-volume",
+   "name": "Planning organ-at-risk volume (PRV)",
+   "definition": [
+    {
+     "text": "Margin around an organ at risk for its own motion and set-up error, used mainly for serial organs. A 5 mm margin around the spinal cord is common."
+    }
+   ],
+   "block": "b-iv-itv-prv"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-iv-volumes",
+   "level": 1,
+   "text": "The ICRU volumes: from target volume to GTV, CTV, ITV, PTV and PRV",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-iv-why",
+   "content": [
+    {
+     "text": "Before 1978 two centres could both say \"60 Gy to the tumour\" and mean different things. The International Commission on Radiation Units and Measurements (ICRU) set a shared language in four reports: "
+    },
+    {
+     "text": "ICRU 29 (1978)",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "ICRU 50 (1993)",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "ICRU 62 (1999, a supplement to 50, not a replacement)",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "ICRU 83 (2010, for IMRT)",
+     "bold": true
+    },
+    {
+     "text": ". ICRU 29 had one \"target volume\", plus two volumes defined by dose rather than anatomy: the treatment volume (inside the minimum target isodose) and the irradiated volume (dose that matters for normal tissue). Even then it asked planners to allow for breathing, filling organs and set-up variation, without saying how."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-gtv-ctv",
+   "content": [
+    {
+     "text": "ICRU 50 split the target into three. The "
+    },
+    {
+     "text": "GTV",
+     "bold": true
+    },
+    {
+     "text": " is disease you can see, feel or image. The "
+    },
+    {
+     "text": "CTV",
+     "bold": true
+    },
+    {
+     "text": " adds the subclinical spread you cannot image: microscopic extension around the GTV and the routes the disease takes (nodes, perineural and perivascular paths). Both are "
+    },
+    {
+     "text": "clinical, anatomical concepts, drawn before choosing the machine or technique",
+     "bold": true
+    },
+    {
+     "text": ". Labels keep them apart: GTV-T and GTV-N, CTV-T and CTV-N (or CTV-N1, CTV-N2). A tumour bed after complete resection has no GTV but still has a CTV-T."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-ptv",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "PTV",
+     "bold": true
+    },
+    {
+     "text": " is a "
+    },
+    {
+     "text": "static geometric envelope",
+     "bold": true
+    },
+    {
+     "text": " around the CTV so that the CTV gets its dose despite organ motion, "
+    },
+    {
+     "text": "set-up error",
+     "concept": "ro-set-up-error"
+    },
+    {
+     "text": " and machine tolerances. It is a planning and reporting tool, not tissue: it can include air, bone or an organ at risk. Several PTVs at different doses are named by dose, for example "
+    },
+    {
+     "text": "PTV70 and PTV56",
+     "bold": true
+    },
+    {
+     "text": " in a head and neck SIB plan. ICRU 50 kept the dose-based volumes as the "
+    },
+    {
+     "text": "treated volume",
+     "bold": true
+    },
+    {
+     "text": " (enclosed by the isodose the oncologist chooses as adequate for the aim) and the "
+    },
+    {
+     "text": "irradiated volume",
+     "bold": true
+    },
+    {
+     "text": ". It defined a "
+    },
+    {
+     "text": "hot spot",
+     "bold": true
+    },
+    {
+     "text": " as dose above 100% of the PTV dose outside the PTV, significant if at least "
+    },
+    {
+     "text": "15 mm across",
+     "bold": true
+    },
+    {
+     "text": " (smaller in tiny organs such as the optic nerve; ICRU 29 had used an area of 2 cm² in one section)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-itv-prv",
+   "content": [
+    {
+     "text": "ICRU 62 split the PTV margin in two because the errors differ in kind. The "
+    },
+    {
+     "text": "internal margin (IM)",
+     "bold": true
+    },
+    {
+     "text": " covers changes of the CTV inside the patient (breathing, rectal and bladder filling); added to the CTV it gives the "
+    },
+    {
+     "text": "ITV",
+     "bold": true
+    },
+    {
+     "text": ", worth drawing explicitly when motion is large, as in lung and liver. The "
+    },
+    {
+     "text": "set-up margin (SM)",
+     "bold": true
+    },
+    {
+     "text": " covers the patient and beam relative to the machine and shrinks with better immobilisation and imaging. ICRU 62 also brought the "
+    },
+    {
+     "text": "planning organ-at-risk volume (PRV)",
+     "bold": true
+    },
+    {
+     "text": ", a margin around an organ at risk for its own motion and set-up error (a 5 mm cord PRV is common), and the idea of "
+    },
+    {
+     "text": "serial, parallel and serial-parallel",
+     "bold": true
+    },
+    {
+     "text": " organs. ICRU 83 added the "
+    },
+    {
+     "text": "remaining volume at risk (RVR)",
+     "bold": true
+    },
+    {
+     "text": ": the imaged body minus the CTVs and the organs at risk, whose dose is reported because unexpected late effects and second cancers arise there."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-iv-icru-table",
+   "caption": "The ICRU volumes: when each arrived and what it is for (our summary)",
+   "rowHeaders": true,
+   "columns": [
+    "Volume",
+    "First defined",
+    "Accounts for",
+    "Drawn by"
+   ],
+   "rows": [
+    {
+     "id": "r-iv-gtv",
+     "cells": [
+      [
+       {
+        "text": "GTV"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 50 (1993)"
+       }
+      ],
+      [
+       {
+        "text": "Visible or palpable disease"
+       }
+      ],
+      [
+       {
+        "text": "Oncologist, from imaging and examination"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-ctv",
+     "cells": [
+      [
+       {
+        "text": "CTV"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 50"
+       }
+      ],
+      [
+       {
+        "text": "Microscopic spread and nodal or perineural routes"
+       }
+      ],
+      [
+       {
+        "text": "Oncologist, from pathology knowledge and consensus atlases"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-itv",
+     "cells": [
+      [
+       {
+        "text": "ITV (CTV + internal margin)"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 62 (1999)"
+       }
+      ],
+      [
+       {
+        "text": "Motion and shape change of the CTV inside the body"
+       }
+      ],
+      [
+       {
+        "text": "From 4D CT, several scans or a motion study"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-ptv",
+     "cells": [
+      [
+       {
+        "text": "PTV"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 50; split into IM and SM in ICRU 62"
+       }
+      ],
+      [
+       {
+        "text": "Set-up and machine uncertainty (and internal motion if no ITV)"
+       }
+      ],
+      [
+       {
+        "text": "Margin recipe or department data, agreed with physics"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-prv",
+     "cells": [
+      [
+       {
+        "text": "PRV"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 62"
+       }
+      ],
+      [
+       {
+        "text": "Motion and set-up error of an organ at risk"
+       }
+      ],
+      [
+       {
+        "text": "Margin around the organ, mainly serial organs"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-rvr",
+     "cells": [
+      [
+       {
+        "text": "RVR"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 83 (2010)"
+       }
+      ],
+      [
+       {
+        "text": "Low dose to the rest of the body (late effects, second cancers)"
+       }
+      ],
+      [
+       {
+        "text": "Body contour minus CTVs and organs at risk"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-iv-pearl",
+   "content": [
+    {
+     "text": "GTV and CTV belong to the disease; ITV, PTV and PRV belong to the uncertainty.",
+     "bold": true
+    },
+    {
+     "text": " Never shrink a CTV to solve a dose problem: that is a decision to leave disease untreated, and it should be made openly as a clinical choice, not hidden in a contour."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-iv-crop-trap",
+   "title": "Where people go wrong: cropping the PTV off an organ at risk and reporting the cropped volume",
+   "content": [
+    {
+     "text": "When a PTV overlaps the cord PRV or the rectum, it is tempting to subtract the overlap and report coverage of what is left. ICRU 83 asks that the "
+    },
+    {
+     "text": "PTV itself is not altered",
+     "bold": true
+    },
+    {
+     "text": ": build separate optimisation structures (for example PTV minus PRV, and the overlap region at a lower goal), but "
+    },
+    {
+     "text": "report dose to the whole PTV",
+     "bold": true
+    },
+    {
+     "text": ", overlap included, and let the oncologist accept the under-dose knowingly. Count overlapping voxels in both structures when you read the DVH. NRG trial protocols such as NRG-BR001 state the priority for each overlap in advance (cord before coverage; bowel left to the treating physician)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-itv",
+   "questionId": "q-iv-itv"
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-crop",
+   "questionId": "q-iv-crop"
+  },
+  {
+   "type": "heading",
+   "id": "h-iv-margins",
+   "level": 1,
+   "text": "Margins: systematic and random error, recipes, motion and the skin",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-iv-errors",
+   "content": [
+    {
+     "text": "Every uncertainty is either "
+    },
+    {
+     "text": "systematic",
+     "bold": true
+    },
+    {
+     "text": " (the same each day for that patient: a contour drawn 3 mm too small, a planning CT taken with a full rectum, a laser offset) or "
+    },
+    {
+     "text": "random",
+     "bold": true
+    },
+    {
+     "text": " (different each day: daily set-up, daily filling). A systematic error "
+    },
+    {
+     "text": "shifts the whole dose cloud",
+     "bold": true
+    },
+    {
+     "text": " for every fraction, so it can miss the CTV. A random error only "
+    },
+    {
+     "text": "blurs the dose edge",
+     "bold": true
+    },
+    {
+     "text": ", which costs a little coverage at the margin. So "
+    },
+    {
+     "text": "systematic error needs about three to four times as much margin per millimetre",
+     "bold": true
+    },
+    {
+     "text": " as random error. All errors that arise in preparation (simulation, imaging, contouring, planning) are systematic by nature."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-sigma",
+   "content": [
+    {
+     "text": "To measure your own errors, image a group of patients (for example 20 to 30 per site) every day or on a set schedule and record the shift in each direction. For each patient take the "
+    },
+    {
+     "text": "mean",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "standard deviation",
+     "bold": true
+    },
+    {
+     "text": " of their shifts. The "
+    },
+    {
+     "text": "population systematic error, Σ",
+     "bold": true
+    },
+    {
+     "text": ", is the standard deviation of the patient means; the "
+    },
+    {
+     "text": "random error, σ",
+     "bold": true
+    },
+    {
+     "text": ", is the root mean square of the patient standard deviations. Independent sources (set-up, organ motion, delineation) add "
+    },
+    {
+     "text": "in quadrature",
+     "bold": true
+    },
+    {
+     "text": ": Σ total = √(Σ₁² + Σ₂² + Σ₃²), and the same for σ. A group mean far from zero points to a fixable fault, such as a laser or couch offset."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-vanherk",
+   "content": [
+    {
+     "text": "The best known recipe is "
+    },
+    {
+     "text": "van Herk",
+     "bold": true,
+     "concept": "ro-van-herk-margin"
+    },
+    {
+     "text": "'s: PTV margin = 2.5Σ + 0.7σ",
+     "bold": true
+    },
+    {
+     "text": ". It aims for "
+    },
+    {
+     "text": "90% of patients to have the CTV receive at least 95% of the prescribed dose",
+     "bold": true
+    },
+    {
+     "text": ", assuming typical photon penumbra. Stroom's variant, "
+    },
+    {
+     "text": "2Σ + 0.7σ",
+     "bold": true
+    },
+    {
+     "text": ", aims for 99% of the CTV volume to get 95% of the dose on average. For a "
+    },
+    {
+     "text": "serial organ",
+     "concept": "ro-serial-parallel-organs"
+    },
+    {
+     "text": " at risk, McKenzie proposed a smaller PRV recipe, about "
+    },
+    {
+     "text": "1.3Σ ± 0.5σ",
+     "bold": true
+    },
+    {
+     "text": " (the sign of the random term depends on whether the organ lies in or beside the high-dose region). These recipes assume many fractions and smooth dose edges; with few fractions (SBRT), rotations or steep gradients they are only a starting point."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-aniso",
+   "content": [
+    {
+     "text": "Margins are rarely the same in every direction. Prostate motion is largest "
+    },
+    {
+     "text": "anterior-posterior and superior-inferior",
+     "bold": true
+    },
+    {
+     "text": ", and a smaller posterior margin is often accepted to spare the rectal wall. In 3D conformal plans there is a second margin, from "
+    },
+    {
+     "text": "PTV to the field edge",
+     "bold": true
+    },
+    {
+     "text": ", for penumbra: about "
+    },
+    {
+     "text": "5 mm is a starting point",
+     "bold": true
+    },
+    {
+     "text": ", larger superiorly and inferiorly in coplanar plans because no beam fills dose into the ends of the PTV, while lateral and anterior-posterior edges get fill-in from the crossing beams. In IMRT the optimiser handles this itself, but it still needs a PTV that is right."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-4dct",
+   "content": [
+    {
+     "text": "For moving targets, an ordinary helical CT catches each slice at a random breathing phase and can "
+    },
+    {
+     "text": "distort the shape and position",
+     "bold": true
+    },
+    {
+     "text": " of a lung tumour. "
+    },
+    {
+     "text": "4D CT",
+     "bold": true
+    },
+    {
+     "text": " sorts the images by phase using a breathing signal (belt, infrared marker or surface camera). The ITV is drawn on all phases or on a "
+    },
+    {
+     "text": "maximum intensity projection",
+     "bold": true
+    },
+    {
+     "text": " (beware the MIP where a tumour touches diaphragm or chest wall), and the dose is calculated on the average scan. A 4D CT is a "
+    },
+    {
+     "text": "snapshot of a few breaths",
+     "bold": true
+    },
+    {
+     "text": "; irregular breathers move differently on the day. AAPM TG-76 advises active management when motion exceeds about "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "abdominal compression",
+     "concept": "ro-abdominal-compression"
+    },
+    {
+     "text": ", breath-hold, gating or tracking. Most centres still use the passive ITV approach. Details are in \"SBRT physics and technique: programme standards, motion management, image guidance and steep dose gradients\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-skin",
+   "content": [
+    {
+     "text": "A PTV grown from a superficial CTV often runs "
+    },
+    {
+     "text": "outside the skin or into the build-up region",
+     "bold": true
+    },
+    {
+     "text": ". The dose there cannot reach the prescription, so the DVH looks poor and the optimiser pushes fluence up and burns the skin. Use an evaluation structure, "
+    },
+    {
+     "text": "PTV_eval, cropped about 3 to 5 mm inside the skin",
+     "bold": true
+    },
+    {
+     "text": ", for optimisation and reporting, and add bolus only when the skin is truly at risk of disease. Know which structure the coverage numbers refer to before approving the plan."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-iv-india",
+   "content": [
+    {
+     "text": "Margins borrowed from a trial assume that trial's imaging. Many Indian departments still treat some patients on "
+    },
+    {
+     "text": "cobalt-60 units",
+     "bold": true
+    },
+    {
+     "text": " or linacs with "
+    },
+    {
+     "text": "weekly rather than daily imaging",
+     "bold": true
+    },
+    {
+     "text": ", and patients may lose weight quickly during head and neck treatment. A 3 to 5 mm PTV from a daily-CBCT protocol is then too small. Measure your own Σ and σ for each major site and machine, as van Herk and the UK Royal College of Radiologists' IGRT guidance recommend, and repeat the audit when the imaging protocol changes. AERB requires a documented QA programme for every treatment technique; a margin audit belongs in it."
+    }
+   ],
+   "sources": [
+    "van Herk M. Errors and margins in radiotherapy. Semin Radiat Oncol 2004;14:52-64",
+    "Royal College of Radiologists. On target 2: updated guidance for image-guided radiotherapy (2021)",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-iv-lesson",
+   "title": "Working out a prostate PTV margin from your own department's data",
+   "minutes": 6,
+   "reason": "The margin recipe only makes sense once you have put real numbers through it, and seen which errors image guidance removes and which it cannot.",
+   "intro": "Use your department's set-up and motion data to work out an anterior-posterior prostate margin, then see what daily fiducial matching changes.",
+   "case": [
+    {
+     "text": "Twenty prostate patients were imaged daily. In the anterior-posterior direction, matching to bone, the team found: "
+    },
+    {
+     "text": "set-up Σ 2.0 mm and σ 2.5 mm",
+     "bold": true
+    },
+    {
+     "text": "; "
+    },
+    {
+     "text": "prostate motion relative to bone Σ 2.5 mm and σ 1.5 mm",
+     "bold": true
+    },
+    {
+     "text": ". A contouring study gives a "
+    },
+    {
+     "text": "delineation Σ of 2.0 mm",
+     "bold": true
+    },
+    {
+     "text": " (random delineation error is negligible). The recipe is "
+    },
+    {
+     "text": "M = 2.5Σ + 0.7σ",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-iv-sys",
+     "prompt": "Which of these is a systematic error for a given patient?",
+     "hint": "Does it repeat every fraction?",
+     "why": [
+      {
+       "text": "A contour drawn too small is wrong "
+      },
+      {
+       "text": "on every fraction",
+       "bold": true
+      },
+      {
+       "text": ", so it shifts the dose cloud for the whole course. Day-to-day set-up scatter and daily filling vary and are random; a once-off couch knock is a random event too."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-sys-del",
+       "text": "The prostate contoured 2 mm short at the base",
+       "right": true
+      },
+      {
+       "id": "op-sys-day",
+       "text": "Day-to-day scatter of the set-up around its mean",
+       "why": "That changes each day: it is the random component, σ."
+      },
+      {
+       "id": "op-sys-gas",
+       "text": "Rectal gas on one treatment day",
+       "why": "One day's gas is a random event; a full rectum on the planning CT would be systematic."
+      },
+      {
+       "id": "op-sys-knock",
+       "text": "A single knock to the couch during one fraction",
+       "why": "A one-off event is random (or an incident), not a repeated offset."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-iv-sum",
+     "prompt": "Combine the sources. What are the total Σ and σ when matching to bone?",
+     "why": [
+      {
+       "text": "Add in quadrature. Σ = √(2.0² + 2.5² + 2.0²) = √14.25 = "
+      },
+      {
+       "text": "3.8 mm",
+       "bold": true
+      },
+      {
+       "text": ". σ = √(2.5² + 1.5²) = √8.5 = "
+      },
+      {
+       "text": "2.9 mm",
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ],
+     "answer": [
+      {
+       "text": "Σ about 3.8 mm and σ about 2.9 mm.",
+       "bold": true
+      },
+      {
+       "text": " Adding the millimetres directly (6.5 mm and 4.0 mm) would overstate both."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-iv-m",
+     "prompt": "What anterior-posterior margin does the recipe give with bony matching?",
+     "why": [
+      {
+       "text": "Use the unrounded totals: 2.5 × 3.78 + 0.7 × 2.92 = 9.4 + 2.0 = "
+      },
+      {
+       "text": "about 11.5 mm",
+       "bold": true
+      },
+      {
+       "text": " (with the rounded 3.8 and 2.9 it is 9.5 + 2.0, the same answer). Systematic error supplies more than four-fifths of it."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-m-115",
+       "text": "About 11.5 mm",
+       "right": true
+      },
+      {
+       "id": "op-m-67",
+       "text": "About 6.7 mm",
+       "why": "That is 1 × Σ + 1 × σ (3.8 + 2.9), ignoring the heavier weight on systematic error."
+      },
+      {
+       "id": "op-m-19",
+       "text": "About 19 mm",
+       "why": "That comes from adding the sources linearly instead of in quadrature: 2.5 × 6.5 + 0.7 × 4.0 = 16.3 + 2.8 = 19 mm."
+      },
+      {
+       "id": "op-m-5",
+       "text": "5 mm, the usual trial margin",
+       "why": "A borrowed margin may not fit this department's errors; the data say more is needed with bony matching."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-iv-igrt",
+     "prompt": "The department starts daily online matching to implanted fiducials, which removes set-up error and inter-fraction prostate motion but leaves a match error (Σ 1.0, σ 1.0 mm) and intrafraction motion (σ 1.5 mm). Delineation Σ stays 2.0 mm. What margin now?",
+     "hint": "Σ = √(2.0² + 1.0²); σ = √(1.0² + 1.5²).",
+     "why": [
+      {
+       "text": "Σ = √5 = 2.24 mm and σ = √3.25 = 1.80 mm, so M = 2.5 × 2.24 + 0.7 × 1.80 = 5.6 + 1.3 = 6.9, "
+      },
+      {
+       "text": "about 7 mm",
+       "bold": true
+      },
+      {
+       "text": ". The margin falls by about 40%, not to zero."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-ig-7",
+       "text": "About 7 mm",
+       "right": true
+      },
+      {
+       "id": "op-ig-0",
+       "text": "Close to zero: daily IGRT removes the need for a margin",
+       "why": "IGRT cannot see the contouring error or motion during the beam."
+      },
+      {
+       "id": "op-ig-4",
+       "text": "About 4 mm",
+       "why": "That leaves out the delineation Σ: 2.5 × 1.0 + 0.7 × 1.8 = 3.8 mm. Image matching cannot remove a contouring error."
+      },
+      {
+       "id": "op-ig-11",
+       "text": "Still about 11.5 mm",
+       "why": "Fiducial matching removes the two largest systematic sources."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-iv-floor",
+     "prompt": "Which error now sets the floor that no amount of daily imaging can remove?",
+     "why": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "delineation error",
+       "bold": true
+      },
+      {
+       "text": " is baked into the plan: the images are matched to the contour, so a wrong contour is matched perfectly every day. Only better imaging (MRI), atlases and peer review reduce it."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-fl-del",
+       "text": "Delineation (contouring) error",
+       "right": true
+      },
+      {
+       "id": "op-fl-laser",
+       "text": "Laser alignment error",
+       "why": "With daily image matching, skin marks and lasers no longer set the final position."
+      },
+      {
+       "id": "op-fl-couch",
+       "text": "Couch sag",
+       "why": "Image matching after positioning corrects it."
+      },
+      {
+       "id": "op-fl-bone",
+       "text": "Bony set-up error",
+       "why": "Matching to fiducials replaces bony set-up."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Systematic errors repeat every fraction and shift the dose; random errors blur it. Sources add in quadrature. Bony matching: Σ = √(2² + 2.5² + 2²) = 3.8 mm, σ = √(2.5² + 1.5²) = 2.9 mm, margin 2.5Σ + 0.7σ = 9.4 + 2.0 = 11.5 mm (adding linearly would give about 19 mm). Daily fiducial matching: Σ = √(2² + 1²) = 2.2 mm, σ = √(1² + 1.5²) = 1.8 mm, margin 5.6 + 1.3 = about 7 mm, a fall of about 40%. Delineation error remains and sets the floor (2.5 × 2.0 = 5 mm of the 7)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-vanherk",
+   "questionId": "q-iv-vanherk"
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-skin",
+   "questionId": "q-iv-skin"
+  },
+  {
+   "type": "heading",
+   "id": "h-iv-report",
+   "level": 1,
+   "text": "Prescribing and reporting dose: from the ICRU reference point to ICRU 83",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-iv-refpoint",
+   "content": [
+    {
+     "text": "ICRU 50 and 62 reported dose at an "
+    },
+    {
+     "text": "ICRU reference point",
+     "bold": true
+    },
+    {
+     "text": " chosen to be clinically relevant, easy to define, where dose is accurately known and "
+    },
+    {
+     "text": "away from steep gradients",
+     "bold": true
+    },
+    {
+     "text": ": usually the centre of the PTV or where the beam axes cross. They asked for the PTV dose to stay within "
+    },
+    {
+     "text": "+7% and −5%",
+     "bold": true
+    },
+    {
+     "text": " of the prescription, and put the decision on any larger heterogeneity on the oncologist. They also left the oncologist free to prescribe as they wished, but asked that the dose be reported in the standard way and the original prescription stated as well."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-83",
+   "content": [
+    {
+     "text": "IMRT plans have no natural single point, and a single-voxel minimum or maximum is unreliable: it sits in a steep gradient, depends on grid size and contour, and moves from day to day. "
+    },
+    {
+     "text": "ICRU 83 (2010)",
+     "bold": true
+    },
+    {
+     "text": " therefore moved to "
+    },
+    {
+     "text": "dose-volume reporting",
+     "bold": true
+    },
+    {
+     "text": ". For each PTV report the "
+    },
+    {
+     "text": "near-minimum D98%",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "near-maximum D2%",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "median D50%",
+     "bold": true
+    },
+    {
+     "text": " (the closest heir to the old reference point dose) and the "
+    },
+    {
+     "text": "mean",
+     "bold": true
+    },
+    {
+     "text": ". For a "
+    },
+    {
+     "text": "serial organ",
+     "bold": true
+    },
+    {
+     "text": " report a near-maximum, D2% (many trials now use "
+    },
+    {
+     "text": "D0.03 cm³",
+     "bold": true
+    },
+    {
+     "text": " or D0.1 cm³ instead); for a "
+    },
+    {
+     "text": "parallel organ",
+     "bold": true
+    },
+    {
+     "text": " report the "
+    },
+    {
+     "text": "mean dose and the Vx",
+     "bold": true
+    },
+    {
+     "text": " that predicts toxicity. Report the RVR too. If a biological metric ("
+    },
+    {
+     "text": "TCP",
+     "concept": "ro-tumour-control-probability"
+    },
+    {
+     "text": ", NTCP, EUD) is reported, state the "
+    },
+    {
+     "text": "model and its parameters",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-iv-levels",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-iv-l1",
+     "text": [
+      {
+       "text": "Level 1 (minimum)",
+       "bold": true
+      },
+      {
+       "text": ": prescribed dose and the D50%, D98% and D2% of each PTV, enough to compare with others."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-l2",
+     "text": [
+      {
+       "text": "Level 2 (advanced, the standard for IMRT and trials)",
+       "bold": true
+      },
+      {
+       "text": ": full 3D dose computation with heterogeneity correction, DVHs of all targets and organs, and the near-max, mean and Vx metrics."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-l3",
+     "text": [
+      {
+       "text": "Level 3 (developmental)",
+       "bold": true
+      },
+      {
+       "text": ": research measures such as TCP, NTCP, EUD or biologically weighted dose, with the model stated."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-indices",
+   "content": [
+    {
+     "text": "Plan-quality indices put a number on shape. "
+    },
+    {
+     "text": "ICRU 83 homogeneity index, HI = (D2% − D98%) / D50%",
+     "bold": true
+    },
+    {
+     "text": ": 0 is perfectly uniform. "
+    },
+    {
+     "text": "RTOG conformity index = prescription isodose volume / target volume",
+     "bold": true
+    },
+    {
+     "text": ": 1 to 2 was per protocol in the RTOG radiosurgery guidelines (Shaw 1993). The "
+    },
+    {
+     "text": "Paddick conformity index",
+     "bold": true,
+     "concept": "ro-gradient-index"
+    },
+    {
+     "text": " = (target volume inside the prescription isodose)² / (target volume × prescription isodose volume)",
+     "bold": true
+    },
+    {
+     "text": " punishes both under-coverage and spill, with 1 as ideal. Dose fall-off is judged by the "
+    },
+    {
+     "text": "Paddick gradient index (50% isodose volume / 100% isodose volume)",
+     "bold": true
+    },
+    {
+     "text": " for radiosurgery and by "
+    },
+    {
+     "text": "R50% (50% isodose volume / PTV)",
+     "bold": true
+    },
+    {
+     "text": " in "
+    },
+    {
+     "text": "RTOG 0813",
+     "concept": "ro-rtog-0813"
+    },
+    {
+     "text": " and 0915 lung SBRT, which set acceptable R50% by PTV size."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-iv-metrics",
+   "caption": "Plan metrics a resident should be able to read off and judge",
+   "rowHeaders": true,
+   "columns": [
+    "Metric",
+    "What it measures",
+    "Ideal",
+    "Where it comes from"
+   ],
+   "rows": [
+    {
+     "id": "r-iv-m-d98",
+     "cells": [
+      [
+       {
+        "text": "D98% of PTV"
+       }
+      ],
+      [
+       {
+        "text": "Near-minimum: coverage of the cold edge"
+       }
+      ],
+      [
+       {
+        "text": "Close to the prescription (protocols set the limit, often 95%)"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 83"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-m-d2",
+     "cells": [
+      [
+       {
+        "text": "D2% of PTV"
+       }
+      ],
+      [
+       {
+        "text": "Near-maximum: the hot spot"
+       }
+      ],
+      [
+       {
+        "text": "Within the protocol limit (often 107 to 110%)"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 83"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-m-d95",
+     "cells": [
+      [
+       {
+        "text": "D95% or V100%"
+       }
+      ],
+      [
+       {
+        "text": "Common IMRT prescription (95% of PTV gets 100%)"
+       }
+      ],
+      [
+       {
+        "text": "As prescribed"
+       }
+      ],
+      [
+       {
+        "text": "Institutional and trial protocols"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-m-hi",
+     "cells": [
+      [
+       {
+        "text": "HI = (D2 − D98)/D50"
+       }
+      ],
+      [
+       {
+        "text": "Uniformity"
+       }
+      ],
+      [
+       {
+        "text": "0"
+       }
+      ],
+      [
+       {
+        "text": "ICRU 83"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-m-ci",
+     "cells": [
+      [
+       {
+        "text": "Paddick CI"
+       }
+      ],
+      [
+       {
+        "text": "Fit of the prescription isodose to the target"
+       }
+      ],
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "Paddick 2000"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iv-m-gi",
+     "cells": [
+      [
+       {
+        "text": "Paddick GI, R50%"
+       }
+      ],
+      [
+       {
+        "text": "Steepness of dose fall-off"
+       }
+      ],
+      [
+       {
+        "text": "As low as achievable (R50% tables by PTV size)"
+       }
+      ],
+      [
+       {
+        "text": "Paddick 2006; RTOG 0813, 0915"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-iv-presc-trap",
+   "title": "Where people go wrong: comparing two plans, or two trials, prescribed differently",
+   "content": [
+    {
+     "text": "\"60 Gy\" prescribed to the isocentre, to D95% of the PTV, or to the mean are "
+    },
+    {
+     "text": "different treatments",
+     "bold": true
+    },
+    {
+     "text": ": a D95% prescription on a heterogeneous plan gives a higher median dose than an isocentre prescription. Before comparing your plan with a trial, check how that trial prescribed and normalised. Surveys found most institutions still do not follow ICRU 83 fully. ASTRO's IMRT documentation guidance asks for a written planning directive, a summary of planning goals and whether they were met, and summaries of image guidance and motion management, so another team could understand exactly what was given."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-d98",
+   "questionId": "q-iv-d98"
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-hi",
+   "questionId": "q-iv-hi"
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-paddick",
+   "questionId": "q-iv-paddick"
+  },
+  {
+   "type": "heading",
+   "id": "h-iv-evaluate",
+   "level": 1,
+   "text": "Evaluating a plan: DVHs, slices and biological models",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-iv-dvh",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "differential DVH",
+     "bold": true
+    },
+    {
+     "text": " counts how many voxels fall in each dose bin; its shape changes with the bin width, so it is used little. The "
+    },
+    {
+     "text": "cumulative DVH",
+     "bold": true
+    },
+    {
+     "text": " plots, for each dose, the volume receiving "
+    },
+    {
+     "text": "at least",
+     "bold": true
+    },
+    {
+     "text": " that dose: it starts at 100% at 0 Gy, and a target curve with a sharp shoulder near the prescription means even coverage. Vx, Dx, D0.03 cm³ and the mean are read from it, and the QUANTEC and protocol limits are written in its language (see \"Normal tissue tolerance: Emami to QUANTEC, HyTEC and PENTEC, reading a DVH and NTCP models\"). But a DVH has "
+    },
+    {
+     "text": "no spatial information",
+     "bold": true
+    },
+    {
+     "text": ": it cannot show whether the cold 2% sits in the gross tumour or at the skin, or whether a hot spot lies in the bowel."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-iv-review",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-iv-r1",
+     "text": [
+      {
+       "text": "Contours and prescription first",
+       "bold": true
+      },
+      {
+       "text": ": right patient, right structures drawn to the definitions the limits assume, dose per fraction and number of fractions as prescribed."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r2",
+     "text": [
+      {
+       "text": "Coverage",
+       "bold": true
+      },
+      {
+       "text": ": D98% and D95% of each PTV, and coverage of the GTV and CTV themselves."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r3",
+     "text": [
+      {
+       "text": "Hot spots",
+       "bold": true
+      },
+      {
+       "text": ": D2%, and where the 105 to 110% isodose lies, slice by slice; outside the PTV it should not fall in a serial organ, bowel or anastomosis."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r4",
+     "text": [
+      {
+       "text": "Organs at risk",
+       "bold": true
+      },
+      {
+       "text": " against each named constraint, with its source and fraction size."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r5",
+     "text": [
+      {
+       "text": "Low-dose spread",
+       "bold": true
+      },
+      {
+       "text": ": R50%, lung V5, body V5 to V10, and dose to the RVR, especially in children and in young patients with a long life ahead."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r6",
+     "text": [
+      {
+       "text": "Scroll every slice",
+       "bold": true
+      },
+      {
+       "text": " with isodose lines or a colour wash, and look at the 3D view for unexpected dose in beam entry paths."
+      }
+     ]
+    },
+    {
+     "id": "i-iv-r7",
+     "text": [
+      {
+       "text": "Calculation and delivery",
+       "bold": true
+      },
+      {
+       "text": ": heterogeneity-corrected algorithm, a fine enough dose grid, sensible MU and modulation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-tcp",
+   "content": [
+    {
+     "text": "Plans can also be ranked with models, which turn a DVH into a probability. "
+    },
+    {
+     "text": "Tumour control probability (TCP)",
+     "bold": true
+    },
+    {
+     "text": " rises along a "
+    },
+    {
+     "text": "sigmoid",
+     "bold": true
+    },
+    {
+     "text": " with dose, described by the dose for 50% control (D50) and the slope at that point (γ50). For a non-uniform dose the tumour is split into small sub-volumes, each with its own TCP, and the tumour TCP is their "
+    },
+    {
+     "text": "product",
+     "bold": true
+    },
+    {
+     "text": ": one cold sub-volume pulls the whole value down. This assumes the "
+    },
+    {
+     "text": "clonogens",
+     "concept": "ro-clonogen"
+    },
+    {
+     "text": " are evenly spread and equally sensitive, which is rarely true."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-iv-ntcp",
+   "content": [
+    {
+     "text": "For normal tissue the "
+    },
+    {
+     "text": "Lyman-Kutcher-Burman (LKB) NTCP model",
+     "bold": true
+    },
+    {
+     "text": " uses three parameters: "
+    },
+    {
+     "text": "TD50",
+     "bold": true
+    },
+    {
+     "text": " (whole-organ dose for 50% complication), "
+    },
+    {
+     "text": "m",
+     "bold": true
+    },
+    {
+     "text": " (the slope) and "
+    },
+    {
+     "text": "n",
+     "bold": true
+    },
+    {
+     "text": " (the volume effect: "
+    },
+    {
+     "text": "n near 1 is a large volume effect, as in parallel organs like lung or liver; n near 0 is a small one, as in serial organs like cord",
+     "bold": true
+    },
+    {
+     "text": "). The Kutcher-Burman step reduces a non-uniform DVH to an effective volume at the maximum dose. Niemierko's "
+    },
+    {
+     "text": "generalised EUD",
+     "bold": true
+    },
+    {
+     "text": ", gEUD = (Σ vᵢ Dᵢᵃ)^(1/a), gives the uniform dose with the same effect: "
+    },
+    {
+     "text": "a = 1 is the mean dose",
+     "bold": true
+    },
+    {
+     "text": ", large positive a tends to the maximum (serial organs), and "
+    },
+    {
+     "text": "negative a",
+     "bold": true
+    },
+    {
+     "text": " suits tumours, where cold spots dominate. Model values are best used to "
+    },
+    {
+     "text": "rank rival plans",
+     "bold": true
+    },
+    {
+     "text": ", not to quote a patient's absolute risk."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-iv-cross-pearl",
+   "content": [
+    {
+     "text": "When two DVHs for the same organ "
+    },
+    {
+     "text": "cross",
+     "bold": true
+    },
+    {
+     "text": ", neither plan is simply better: one gives more volume a low dose, the other less volume a high dose. Decide by the organ's architecture (serial: protect the maximum; parallel: protect the mean and Vx) and by which end point matters to this patient."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-geud",
+   "questionId": "q-iv-geud"
+  },
+  {
+   "type": "question",
+   "id": "b-iv-q-dvh",
+   "questionId": "q-iv-dvh"
+  },
+  {
+   "type": "summary",
+   "id": "b-iv-summary",
+   "points": [
+    {
+     "id": "p-iv-1",
+     "text": [
+      {
+       "text": "GTV and CTV are clinical and drawn first; ITV adds internal motion; PTV adds set-up and machine error; PRV pads organs at risk; RVR is the rest of the body (ICRU 50, 62, 83)."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-2",
+     "text": [
+      {
+       "text": "Do not crop the reported PTV; use optimisation structures and report the overlap."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-3",
+     "text": [
+      {
+       "text": "Systematic errors shift the dose and need about 2.5 times their size; random errors blur it (van Herk 2.5Σ + 0.7σ)."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-4",
+     "text": [
+      {
+       "text": "Sources add in quadrature; IGRT removes set-up and organ position error, never delineation error."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-5",
+     "text": [
+      {
+       "text": "4D CT and an ITV for motion over about 5 mm; PTV_eval 3 to 5 mm inside the skin."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-6",
+     "text": [
+      {
+       "text": "ICRU 83: report D98%, D50%, D2% and mean for PTVs; near-max for serial organs, mean and Vx for parallel organs."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-7",
+     "text": [
+      {
+       "text": "HI = (D2 − D98)/D50; Paddick CI ideal 1; gradient index and R50% for fall-off."
+      }
+     ]
+    },
+    {
+     "id": "p-iv-8",
+     "text": [
+      {
+       "text": "The DVH has no geography: scroll the slices; use TCP, NTCP and gEUD to rank plans, not to promise outcomes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-iv-itv",
+   "stem": "A lung tumour moves 14 mm superior-inferior on 4D CT. Which ICRU volume accounts for this motion?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The internal target volume"
+    },
+    {
+     "key": "B",
+     "text": "The clinical target volume"
+    },
+    {
+     "key": "C",
+     "text": "The planning organ-at-risk volume"
+    },
+    {
+     "key": "D",
+     "text": "The treated volume"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The CTV feels like \"the tumour plus what moves with it\", but it is purely about microscopic spread and is drawn before any motion is considered.",
+     "C": "The PRV is a margin for motion, but around an organ at risk, not around the target.",
+     "D": "The treated volume sounds like \"where dose goes\", but it is defined by an isodose surface, not by anatomy or motion."
+    },
+    "whyRight": "ICRU 62 split the PTV margin into an **internal margin** (motion and shape change of the CTV inside the body) and a set-up margin. **CTV plus internal margin = ITV**, used explicitly when motion is large, as here.",
+    "memoryCues": [
+     "ITV = CTV + internal margin.",
+     "PTV = ITV + set-up margin."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Microscopic spread only.",
+     "C": "Organ-at-risk margin.",
+     "D": "Dose-defined volume."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 62 (1999)"
+     },
+     {
+      "source": "AAPM TG-76 (Keall, Med Phys 2006)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "volumes"
+   ],
+   "teaches": [
+    "b-iv-itv-prv"
+   ],
+   "concepts": [
+    "ro-internal-target-volume",
+    "ro-planning-risk-volume"
+   ]
+  },
+  {
+   "id": "q-iv-crop",
+   "stem": "A head and neck PTV70 overlaps the 5 mm spinal cord PRV by 2 cm³. What does ICRU 83 recommend for reporting?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Report coverage of the whole PTV, overlap included, and optimise with separate sub-structures"
+    },
+    {
+     "key": "B",
+     "text": "Subtract the PRV from the PTV and report the cropped PTV"
+    },
+    {
+     "key": "C",
+     "text": "Shrink the CTV until the overlap disappears"
+    },
+    {
+     "key": "D",
+     "text": "Report only the CTV dose, since the PTV is a geometric concept"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Cropping makes the coverage numbers look good, but it hides a real under-dose of the volume the CTV may occupy.",
+     "C": "It removes the conflict on paper, but it changes the clinical target to fix a dose problem.",
+     "D": "The CTV matters most, yet ICRU 83 still asks for PTV dose-volume reporting because the CTV position is uncertain."
+    },
+    "whyRight": "ICRU 83 asks that the **PTV is not altered** for overlap. Use optimisation structures (PTV minus PRV, overlap at a lower goal) but **report the whole PTV**, so the accepted under-dose is visible. Cord before coverage is the usual priority.",
+    "memoryCues": [
+     "Optimise on pieces, report the whole."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Hides the compromise.",
+     "C": "Changes the clinical target.",
+     "D": "PTV is still reported."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 83 (2010)"
+     },
+     {
+      "source": "Al-Hallaq HA et al. NRG-BR001 technical requirements, Pract Radiat Oncol 2016"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "reporting"
+   ],
+   "teaches": [
+    "b-iv-crop-trap",
+    "b-iv-pearl"
+   ]
+  },
+  {
+   "id": "q-iv-vanherk",
+   "stem": "Department data for pelvic set-up give a total systematic error Σ of 3 mm and a random error σ of 4 mm. By the van Herk recipe, what PTV margin is needed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 10 mm"
+    },
+    {
+     "key": "B",
+     "text": "About 7 mm"
+    },
+    {
+     "key": "C",
+     "text": "About 14 mm"
+    },
+    {
+     "key": "D",
+     "text": "About 5 mm"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Adding Σ and σ directly (3 + 4) feels natural, but systematic error needs much more weight than random.",
+     "C": "Weighting both errors equally at 2 (2 × 3 + 2 × 4 = 14) treats random error like systematic error; random error only blurs the edge.",
+     "D": "5 mm is a familiar trial number, but it ignores these measured errors."
+    },
+    "whyRight": "**M = 2.5Σ + 0.7σ = 2.5 × 3 + 0.7 × 4 = 7.5 + 2.8 = about 10 mm.** The recipe aims for 90% of patients to have the CTV receive at least 95% of the dose.",
+    "memoryCues": [
+     "Systematic times 2.5, random times 0.7."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Unweighted sum.",
+     "C": "Random error over-weighted.",
+     "D": "Borrowed, not measured."
+    },
+    "references": [
+     {
+      "source": "van Herk M et al. IJROBP 2000;47:1121-1135"
+     },
+     {
+      "source": "van Herk M. Semin Radiat Oncol 2004"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "margins",
+    "calculation"
+   ],
+   "teaches": [
+    "b-iv-vanherk"
+   ]
+  },
+  {
+   "id": "q-iv-skin",
+   "stem": "A post-mastectomy chest wall PTV extends 4 mm outside the skin. The optimiser keeps raising fluence and the skin dose is 115%. What is the best fix?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Optimise and report on a PTV cropped 3 to 5 mm inside the skin, adding bolus only if the skin itself is a target"
+    },
+    {
+     "key": "B",
+     "text": "Increase the PTV priority until coverage reaches 95%"
+    },
+    {
+     "key": "C",
+     "text": "Switch off heterogeneity correction"
+    },
+    {
+     "key": "D",
+     "text": "Delete the skin from the body contour"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "More priority seems to win coverage, but the voxels in air can never reach dose, so the optimiser only overdoses the skin further.",
+     "C": "It changes the numbers but is wrong physics, and air outside the body is not a heterogeneity problem.",
+     "D": "Editing the body contour makes the calculation false."
+    },
+    "whyRight": "Dose outside the skin and in the build-up region cannot reach the prescription. Use a **PTV_eval cropped about 3 to 5 mm under the skin** for optimisation and reporting, and use bolus only if the skin is at risk of disease (for example inflammatory breast cancer).",
+    "memoryCues": [
+     "Air cannot be dosed: crop to PTV_eval."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Burns skin more.",
+     "C": "Wrong physics.",
+     "D": "False geometry."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 83 (2010)"
+     },
+     {
+      "source": "RTOG breast contouring atlas"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "planning"
+   ],
+   "teaches": [
+    "b-iv-skin"
+   ]
+  },
+  {
+   "id": "q-iv-d98",
+   "stem": "ICRU 83 replaced the minimum PTV dose with which quantity, and why?",
+   "options": [
+    {
+     "key": "A",
+     "text": "D98%, because a single-voxel minimum lies in a steep gradient and depends on grid and contour"
+    },
+    {
+     "key": "B",
+     "text": "D95%, because 95% coverage is the usual prescription"
+    },
+    {
+     "key": "C",
+     "text": "D50%, because the median is the old reference point"
+    },
+    {
+     "key": "D",
+     "text": "Dmean, because it averages out errors"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "D95% is a common prescription metric, so it feels like \"the coverage number\", but ICRU 83 named D98% as the near-minimum.",
+     "C": "D50% is ICRU 83's heir to the reference point, but it describes the middle, not the cold edge.",
+     "D": "The mean is reported too, but it hides cold spots."
+    },
+    "whyRight": "ICRU 83 reports the **near-minimum D98%** and **near-maximum D2%** instead of single-voxel extremes, which sit in steep gradients, depend on calculation resolution and delineation, and move from day to day. D50% and the mean are reported as well.",
+    "memoryCues": [
+     "Near-min D98, near-max D2, median D50."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Prescription metric, not near-minimum.",
+     "C": "Median.",
+     "D": "Hides cold spots."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 83 (2010)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "physics",
+    "reporting"
+   ],
+   "teaches": [
+    "b-iv-83"
+   ]
+  },
+  {
+   "id": "q-iv-hi",
+   "stem": "A PTV has D2% 66.0 Gy, D98% 57.0 Gy and D50% 60.0 Gy. What is the ICRU 83 homogeneity index?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.15"
+    },
+    {
+     "key": "B",
+     "text": "1.10"
+    },
+    {
+     "key": "C",
+     "text": "0.86"
+    },
+    {
+     "key": "D",
+     "text": "9 Gy"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "1.10 is D2/D50, a \"max over prescription\" style index, which feels familiar from radiosurgery.",
+     "C": "0.86 is D98/D2 (57/66), a minimum-over-maximum ratio where 1 is ideal; it is not the ICRU 83 form.",
+     "D": "9 Gy is the right numerator, but the index is normalised to the median."
+    },
+    "whyRight": "**HI = (D2% − D98%) / D50% = (66 − 57) / 60 = 0.15.** Zero is perfectly uniform; the lower, the more homogeneous.",
+    "memoryCues": [
+     "HI = (D2 − D98) / D50; 0 is ideal."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Different index.",
+     "C": "D98/D2, not ICRU 83.",
+     "D": "Not normalised."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 83 (2010)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "calculation"
+   ],
+   "teaches": [
+    "b-iv-indices"
+   ]
+  },
+  {
+   "id": "q-iv-paddick",
+   "stem": "For a 4 cm³ target, the prescription isodose encloses 5 cm³, of which 3.6 cm³ is inside the target. What is the Paddick conformity index?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.65"
+    },
+    {
+     "key": "B",
+     "text": "1.25"
+    },
+    {
+     "key": "C",
+     "text": "0.90"
+    },
+    {
+     "key": "D",
+     "text": "0.72"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "1.25 is the RTOG index (prescription isodose volume / target volume), which ignores whether the isodose actually sits on the target.",
+     "C": "0.90 is target coverage alone (3.6 / 4).",
+     "D": "0.72 is the selectivity alone (3.6 / 5)."
+    },
+    "whyRight": "**Paddick CI = (TV_PIV)² / (TV × PIV) = 3.6² / (4 × 5) = 12.96 / 20 = 0.65.** It is coverage (0.90) times selectivity (0.72), so it punishes both a missed target and spill.",
+    "memoryCues": [
+     "Paddick = coverage × selectivity."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "RTOG CI.",
+     "C": "Coverage only.",
+     "D": "Selectivity only."
+    },
+    "references": [
+     {
+      "source": "Paddick I. J Neurosurg 2000;93(Suppl 3):219-222"
+     },
+     {
+      "source": "Shaw E et al. IJROBP 1993;27:1231-1239"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "calculation",
+    "plan quality"
+   ],
+   "teaches": [
+    "b-iv-indices"
+   ]
+  },
+  {
+   "id": "q-iv-geud",
+   "stem": "In the generalised EUD, which value of the parameter a makes gEUD equal to the mean dose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a = 1"
+    },
+    {
+     "key": "B",
+     "text": "a large and positive, such as 20"
+    },
+    {
+     "key": "C",
+     "text": "a negative, such as −10"
+    },
+    {
+     "key": "D",
+     "text": "a = 0"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Large a makes gEUD approach the maximum dose, the behaviour wanted for serial organs.",
+     "C": "Negative a weights cold spots, which suits tumours.",
+     "D": "a = 0 feels like \"neutral\", but the formula is undefined there (it tends to a geometric mean)."
+    },
+    "whyRight": "gEUD = (Σ vᵢ Dᵢᵃ)^(1/a). With **a = 1** it is the volume-weighted **mean**, appropriate for parallel organs; large positive a tends to the maximum (serial organs); negative a for tumours.",
+    "memoryCues": [
+     "a = 1 mean; big a max; negative a tumour."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Tends to maximum.",
+     "C": "Tumour behaviour.",
+     "D": "Undefined."
+    },
+    "references": [
+     {
+      "source": "Niemierko A. Med Phys 1997;24:103-110"
+     },
+     {
+      "source": "Niemierko A. Med Phys 1999;26:1100 (gEUD abstract)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "models"
+   ],
+   "teaches": [
+    "b-iv-ntcp"
+   ]
+  },
+  {
+   "id": "q-iv-dvh",
+   "stem": "A prostate plan meets every DVH goal. On review of the slices, the 107% isodose sits on the anterior rectal wall. What is the right action?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Re-optimise to move the hot spot off the rectal wall, even though every DVH goal is met"
+    },
+    {
+     "key": "B",
+     "text": "Approve: the DVH constraints are the evidence base"
+    },
+    {
+     "key": "C",
+     "text": "Lower the prescription by 7%"
+    },
+    {
+     "key": "D",
+     "text": "Ignore it because the rectal V70 is within limits"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "DVH limits are evidence-based, so a passing DVH feels sufficient, but a DVH cannot show where a hot spot lies.",
+     "C": "Dropping the whole prescription cuts tumour dose everywhere to fix one place.",
+     "D": "V70 can pass while a small high-dose region lies right on the wall."
+    },
+    "whyRight": "A DVH has **no spatial information**. A hot spot in a serial structure or a wall where a fistula or ulcer could form must be moved, even when the metrics pass. **Always scroll the slices.**",
+    "memoryCues": [
+     "DVH has no geography."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "DVH is not enough.",
+     "C": "Underdoses tumour.",
+     "D": "Metric passes, risk remains."
+    },
+    "references": [
+     {
+      "source": "ICRU Report 83 (2010)"
+     },
+     {
+      "source": "QUANTEC rectum (Michalski, IJROBP 2010)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "plan evaluation"
+   ],
+   "teaches": [
+    "b-iv-dvh",
+    "b-iv-review"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-iv-reports",
+   "front": "The four ICRU reports on external beam volumes and their years?",
+   "back": "ICRU 29 (1978), 50 (1993), 62 (1999, supplement), 83 (2010, IMRT).",
+   "sourceBlockId": "b-iv-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-ctv",
+   "front": "What is the CTV?",
+   "back": "GTV plus subclinical spread (microscopic extension and spread routes); clinical, drawn before choosing technique.",
+   "sourceBlockId": "b-iv-gtv-ctv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-hotspot",
+   "front": "ICRU 50 definition of a significant hot spot?",
+   "back": "Dose above 100% of the PTV dose outside the PTV, at least 15 mm across (smaller in small organs).",
+   "sourceBlockId": "b-iv-ptv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-itv",
+   "front": "ITV = ?",
+   "back": "CTV + internal margin (ICRU 62); PTV = ITV + set-up margin.",
+   "sourceBlockId": "b-iv-itv-prv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-rvr",
+   "front": "What is the RVR?",
+   "back": "ICRU 83 remaining volume at risk: imaged body minus CTVs and organs at risk; its dose is reported.",
+   "sourceBlockId": "b-iv-itv-prv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-sys",
+   "front": "Systematic vs random error: effect on dose?",
+   "back": "Systematic shifts the whole dose cloud (can miss the CTV); random blurs the edge.",
+   "sourceBlockId": "b-iv-errors",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-sigma",
+   "front": "How are Σ and σ found from patient data?",
+   "back": "Σ = SD of each patient's mean error; σ = root mean square of each patient's SD. Sources add in quadrature.",
+   "sourceBlockId": "b-iv-sigma",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-vanherk",
+   "front": "van Herk margin recipe and its aim?",
+   "back": "2.5Σ + 0.7σ: 90% of patients get at least 95% of the dose to the CTV.",
+   "sourceBlockId": "b-iv-vanherk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-4dct",
+   "front": "When does AAPM TG-76 advise active motion management?",
+   "back": "When target motion exceeds about 5 mm.",
+   "sourceBlockId": "b-iv-4dct",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-ptveval",
+   "front": "PTV_eval near the skin?",
+   "back": "PTV cropped about 3 to 5 mm inside the skin for optimisation and reporting.",
+   "sourceBlockId": "b-iv-skin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-icru50-het",
+   "front": "ICRU 50 dose homogeneity goal?",
+   "back": "PTV dose within +7% and −5% of the prescription.",
+   "sourceBlockId": "b-iv-refpoint",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-83",
+   "front": "ICRU 83 PTV reporting metrics?",
+   "back": "D98% (near-min), D50% (median), D2% (near-max) and mean.",
+   "sourceBlockId": "b-iv-83",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-oar83",
+   "front": "ICRU 83 metrics for serial and parallel organs?",
+   "back": "Serial: near-maximum (D2%; trials often D0.03 cm³). Parallel: mean dose and Vx.",
+   "sourceBlockId": "b-iv-83",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-hi",
+   "front": "ICRU 83 homogeneity index?",
+   "back": "(D2% − D98%) / D50%; 0 is ideal.",
+   "sourceBlockId": "b-iv-indices",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-paddick",
+   "front": "Paddick conformity index?",
+   "back": "(TV inside PIV)² / (TV × PIV); 1 is ideal.",
+   "sourceBlockId": "b-iv-indices",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-dvh",
+   "front": "What can a cumulative DVH not show?",
+   "back": "Where in space the dose falls (no spatial information).",
+   "sourceBlockId": "b-iv-dvh",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-lkb-n",
+   "front": "LKB parameter n near 1 vs near 0?",
+   "back": "Near 1: large volume effect (parallel organ). Near 0: small volume effect (serial organ).",
+   "sourceBlockId": "b-iv-ntcp",
+   "kind": "manual"
+  },
+  {
+   "id": "c-iv-geud",
+   "front": "gEUD with a = 1?",
+   "back": "The mean dose; large positive a tends to maximum, negative a suits tumours.",
+   "sourceBlockId": "b-iv-ntcp",
+   "kind": "manual"
+  }
+ ]
+}

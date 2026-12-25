@@ -1,0 +1,1641 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "myel-solitary-plasmacytoma",
+    "title": "Solitary plasmacytoma of bone and extramedullary plasmacytoma: staging, radiation dose, volumes and progression to myeloma",
+    "book": "perez-brady-8e",
+    "chapter": 88,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Solitary bone plasmacytoma",
+      "Extramedullary plasmacytoma",
+      "Plasmacytoma radiotherapy dose",
+      "ILROG plasmacytoma guideline",
+      "Solitary plasmacytoma with minimal marrow involvement"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5763,
+      "to": 5816
+    },
+    "guidelines": [
+      "ILROG guidelines for plasma cell neoplasms (Tsang, IJROBP 2018)",
+      "IMWG updated diagnostic criteria (Rajkumar, Lancet Oncol 2014)",
+      "European expert panel on solitary plasmacytoma (Caers, J Hematol Oncol 2018)",
+      "NCCN Guidelines: Multiple Myeloma, solitary plasmacytoma (current version)",
+      "IMWG imaging consensus (Hillengass, Lancet Oncol 2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-sp-dose",
+    "q-sp-criteria"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-solitary-plasmacytoma",
+      "name": "Solitary plasmacytoma",
+      "definition": [
+        {
+          "text": "Single mass of clonal plasma cells with no myeloma elsewhere. About three quarters arise in bone, mostly the vertebrae; the rest mostly in the upper aerodigestive tract."
+        }
+      ],
+      "block": "b-sp-what"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sp-define",
+      "level": 1,
+      "text": "Defining a true solitary plasmacytoma",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sp-what",
+      "content": [
+        {
+          "text": "A solitary plasmacytoma is a single mass of clonal plasma cells with no "
+        },
+        {
+          "text": "myeloma",
+          "concept": "ro-multiple-myeloma"
+        },
+        {
+          "text": " elsewhere. There are two kinds. "
+        },
+        {
+          "text": "Solitary bone plasmacytoma (SBP)",
+          "bold": true
+        },
+        {
+          "text": " is the commoner, about three quarters of cases; it sits mostly in the axial skeleton, "
+        },
+        {
+          "text": "the vertebrae most of all",
+          "bold": true
+        },
+        {
+          "text": ", then pelvis, ribs, skull and proximal long bones, and presents with pain, a pathological fracture or cord or root compression, with a lytic lesion and often a soft-tissue component. "
+        },
+        {
+          "text": "Extramedullary plasmacytoma (EMP)",
+          "bold": true
+        },
+        {
+          "text": " arises outside bone, in about 80% of cases in the "
+        },
+        {
+          "text": "upper aerodigestive tract",
+          "bold": true
+        },
+        {
+          "text": " (nasal cavity, paranasal sinuses, nasopharynx, tonsil, larynx), and presents with obstruction, epistaxis, a neck or throat mass or hoarseness; the gut, lung and skin are less common sites. Patients are younger than those with myeloma (median late 50s to early 60s) and two thirds are men."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-criteria",
+      "caption": "Solitary plasmacytoma or not: the IMWG 2014 categories",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Marrow (biopsy away from the lesion)",
+        "Imaging outside the lesion",
+        "Approximate 3-year risk of myeloma"
+      ],
+      "rows": [
+        {
+          "id": "r-sp-pure",
+          "cells": [
+            [
+              {
+                "text": "Solitary plasmacytoma"
+              }
+            ],
+            [
+              {
+                "text": "No clonal plasma cells"
+              }
+            ],
+            [
+              {
+                "text": "Normal (whole-body MRI or PET-CT, or at least spine and pelvis MRI or CT)"
+              }
+            ],
+            [
+              {
+                "text": "About 10% for bone; lower for extramedullary"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sp-mmi",
+          "cells": [
+            [
+              {
+                "text": "Solitary plasmacytoma with minimal marrow involvement"
+              }
+            ],
+            [
+              {
+                "text": "Clonal plasma cells present but under 10%"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "About 60% for bone, about 20% for extramedullary"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sp-mm",
+          "cells": [
+            [
+              {
+                "text": "Multiple myeloma"
+              }
+            ],
+            [
+              {
+                "text": "10% or more, or any count with a second lesion"
+              }
+            ],
+            [
+              {
+                "text": "Any second lytic or focal lesion"
+              }
+            ],
+            [
+              {
+                "text": "Already myeloma; treat systemically"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-path",
+      "content": [
+        {
+          "text": "Under the microscope a plasmacytoma is a sheet of plasma cells, CD138 and CD38 positive, with "
+        },
+        {
+          "text": "light chain restriction",
+          "bold": true
+        },
+        {
+          "text": " (all kappa or all lambda). A small M-protein is found in a third to three quarters of patients, more often with bone lesions; it is usually low (well under the myeloma range). In the head and neck, two mimics matter: "
+        },
+        {
+          "text": "extranodal ",
+          "bold": true
+        },
+        {
+          "text": "marginal zone (MALT) lymphoma",
+          "bold": true,
+          "concept": "ro-malt-lymphoma"
+        },
+        {
+          "text": " with heavy plasmacytic differentiation, and "
+        },
+        {
+          "text": "plasmablastic lymphoma",
+          "bold": true
+        },
+        {
+          "text": " or anaplastic plasmacytoma, often EBV-positive and linked to HIV or other immune suppression. Ask the pathologist for a B-cell panel (CD20, PAX5), EBER and Ki-67 when the morphology is not classic."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sp-histo",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "8aa1023d7be7bc763f83dfe0c6555947bd16ae6cf816a7fd6df1d30392bc5545",
+        "width": 750,
+        "height": 486
+      },
+      "alt": "High-power H&E section of a nasopharyngeal mass: sheets of round tumour cells with dense purple cytoplasm and round, eccentric nuclei; two arrows point to cells with a pale zone beside the nucleus.",
+      "caption": "Extramedullary plasmacytoma of the nasopharynx at high power: sheets of plasma cells with eccentric nuclei and a pale perinuclear zone (arrows), with some pleomorphism. Light chain restriction and CD138 staining confirm the diagnosis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Extramedullary plasmacytoma: atypical plasma cells at high power (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241747/",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: Cureus 2023;15(5):e38512, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sp-workup",
+      "content": [
+        {
+          "text": "Calling a lesion solitary is the whole game, because the treatment is local. The IMWG requires: "
+        },
+        {
+          "text": "biopsy of the lesion",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "marrow aspirate and trephine from another site with flow cytometry",
+          "bold": true
+        },
+        {
+          "text": " (flow finds small clonal populations that morphology misses); serum and urine electrophoresis with immunofixation and "
+        },
+        {
+          "text": "serum free light chains",
+          "bold": true
+        },
+        {
+          "text": "; CRAB blood tests; and "
+        },
+        {
+          "text": "whole-body MRI or FDG PET-CT",
+          "bold": true
+        },
+        {
+          "text": ". In older series, spine MRI alone found further lesions in roughly a third to a half of patients thought to have SBP."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sp-stage-trap",
+      "title": "Where people go wrong: staging with a skeletal survey",
+      "content": [
+        {
+          "text": "A clear skeletal survey and an iliac crest biopsy read as 'no excess plasma cells' do not make a lesion solitary. Without whole-body MRI or PET-CT and flow cytometry, many 'solitary' lesions are early myeloma, and curative local radiation is then the wrong plan. A second biopsy-proven lytic lesion means myeloma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-criteria",
+      "questionId": "q-sp-criteria"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-prognosis",
+      "level": 1,
+      "text": "Prognosis and progression to myeloma",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sp-prog",
+      "content": [
+        {
+          "text": "Local control after radiation is high for both kinds, so the main threat is "
+        },
+        {
+          "text": "progression to myeloma",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "bone lesions progress far more often",
+          "bold": true
+        },
+        {
+          "text": ". The Rare Cancer Network series (Ozsahin, IJROBP 2006; 258 patients treated 1977 to 2001) found 10-year progression of about "
+        },
+        {
+          "text": "72% after SBP against 36% after EMP",
+          "bold": true
+        },
+        {
+          "text": ", with most events in the first 2 to 3 years, which suggests occult myeloma at diagnosis. Patients staged with MRI or PET-CT do better: in a multicentre series of patients treated from 2000 (Elsayad, Cancers 2020) 5-year myeloma-free survival was about 69% for SBP and higher for EMP, with overall survival near 90% or more. Survival after EMP in older series ranged widely (10-year overall survival roughly 40 to 90%), reflecting staging as much as biology."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-factors",
+      "caption": "What predicts progression to myeloma after a solitary plasmacytoma",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Effect",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-f-site",
+          "cells": [
+            [
+              {
+                "text": "Bone rather than extramedullary site"
+              }
+            ],
+            [
+              {
+                "text": "Higher risk"
+              }
+            ],
+            [
+              {
+                "text": "The most consistent factor"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-marrow",
+          "cells": [
+            [
+              {
+                "text": "Clonal plasma cells on marrow flow"
+              }
+            ],
+            [
+              {
+                "text": "Much higher risk"
+              }
+            ],
+            [
+              {
+                "text": "Defines minimal marrow involvement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-img",
+          "cells": [
+            [
+              {
+                "text": "Extra lesions or diffuse change on MRI or PET-CT"
+              }
+            ],
+            [
+              {
+                "text": "High risk; more than one focal lesion is myeloma"
+              }
+            ],
+            [
+              {
+                "text": "Includes generalised osteopenia on older imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-flc",
+          "cells": [
+            [
+              {
+                "text": "Abnormal serum free light chain ratio at diagnosis"
+              }
+            ],
+            [
+              {
+                "text": "Higher risk"
+              }
+            ],
+            [
+              {
+                "text": "Part of the Mayo model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-mprot",
+          "cells": [
+            [
+              {
+                "text": "M-protein of 5 g/L or more that persists 1 to 2 years after diagnosis"
+              }
+            ],
+            [
+              {
+                "text": "Higher risk"
+              }
+            ],
+            [
+              {
+                "text": "A small M-protein before radiation is common and not adverse by itself"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-ig",
+          "cells": [
+            [
+              {
+                "text": "Suppressed uninvolved immunoglobulins"
+              }
+            ],
+            [
+              {
+                "text": "Higher risk"
+              }
+            ],
+            [
+              {
+                "text": "Suggests a wider clone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-size",
+          "cells": [
+            [
+              {
+                "text": "Size 5 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "Higher local failure"
+              }
+            ],
+            [
+              {
+                "text": "Argues for a higher dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-grade",
+          "cells": [
+            [
+              {
+                "text": "Anaplastic or plasmablastic histology"
+              }
+            ],
+            [
+              {
+                "text": "Worse outcome"
+              }
+            ],
+            [
+              {
+                "text": "Check it is not lymphoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-age",
+          "cells": [
+            [
+              {
+                "text": "Older age"
+              }
+            ],
+            [
+              {
+                "text": "Inconsistent"
+              }
+            ],
+            [
+              {
+                "text": "Adverse in some series, not others"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-dingli",
+      "content": [
+        {
+          "text": "The Mayo Clinic model for SBP (Dingli, Blood 2006; 116 patients) used two simple tests: an "
+        },
+        {
+          "text": "abnormal serum free light chain ratio at diagnosis",
+          "bold": true
+        },
+        {
+          "text": " and an "
+        },
+        {
+          "text": "M-protein still at 5 g/L or more 1 to 2 years after diagnosis",
+          "bold": true
+        },
+        {
+          "text": ". With neither, about one patient in eight progressed by 5 years; with one, about a quarter; with both, about six in ten. It predates flow cytometry and PET staging, but it explains why the M-protein is followed after treatment."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sp-mprot-pearl",
+      "content": [
+        {
+          "text": "A low M-protein before radiation is expected; one that does not go away is the warning.",
+          "bold": true
+        },
+        {
+          "text": " Many patients with SBP have a small paraprotein at diagnosis. If it falls to nothing after radiation the clone was local; if it persists or rises, look for myeloma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-prog",
+      "questionId": "q-sp-progression"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-treat",
+      "level": 1,
+      "text": "Treatment: radiation dose, surgery and systemic therapy",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sp-rt",
+      "content": [
+        {
+          "text": "Radiation alone is the standard treatment for both SBP and EMP",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "curative intent",
+          "concept": "ro-curative-intent"
+        },
+        {
+          "text": ". Local control in published series is roughly 80 to 95% (often higher in modern series), and many patients with EMP are cured. The dose evidence is retrospective and confounded (bulkier tumours got more), but two patterns recur: "
+        },
+        {
+          "text": "tumours under 5 cm are controlled by about 35 to 40 Gy",
+          "bold": true
+        },
+        {
+          "text": ", while "
+        },
+        {
+          "text": "tumours of 5 cm or more fail more often",
+          "bold": true
+        },
+        {
+          "text": " at that dose (Tsang, IJROBP 2001); and several EMP series report better control at 40 Gy or more. Local failure still happens occasionally at 50 Gy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sp-dose",
+      "caption": "Dose for solitary plasmacytoma (ILROG 2018, conventional fractions of 1.8 to 2 Gy)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Dose",
+        "Typical schedule"
+      ],
+      "rows": [
+        {
+          "id": "r-d-sbp-small",
+          "cells": [
+            [
+              {
+                "text": "SBP under 5 cm"
+              }
+            ],
+            [
+              {
+                "text": "35 to 40 Gy"
+              }
+            ],
+            [
+              {
+                "text": "40 Gy in 20 fractions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-sbp-big",
+          "cells": [
+            [
+              {
+                "text": "SBP 5 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "40 to 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy in 25 or 50 Gy in 25"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-emp",
+          "cells": [
+            [
+              {
+                "text": "EMP (any size)"
+              }
+            ],
+            [
+              {
+                "text": "40 to 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "45 to 50 Gy in 25"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-postop",
+          "cells": [
+            [
+              {
+                "text": "After surgery (fixation or excision)"
+              }
+            ],
+            [
+              {
+                "text": "Same as intact disease, covering the operative bed and hardware"
+              }
+            ],
+            [
+              {
+                "text": "Start once the wound has healed"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-nccn",
+      "content": [
+        {
+          "text": "Other guidelines agree in substance. "
+        },
+        {
+          "text": "NCCN lists 40 to 50 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 1.8 to 2 Gy fractions for both bone and extramedullary plasmacytoma (older versions set 40 Gy as a minimum whatever the size; ILROG accepts 35 to 40 Gy for a bone lesion under 5 cm), and the European expert panel (Caers, J Hematol Oncol 2018) is similar. A palliative schedule such as 8 Gy in 1 or 20 Gy in 5 is the wrong dose for a solitary plasmacytoma: it relieves pain but does not cure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-surgery",
+      "content": [
+        {
+          "text": "Surgery is for mechanics, not cure.",
+          "bold": true
+        },
+        {
+          "text": " A spine that is unstable, a cord that is being compressed by bone fragments or failing quickly, or a long bone at high risk of fracture needs decompression or fixation first, then radiation to the whole operative bed, because surgery alone leaves microscopic disease and recurs often. For a small EMP that has been completely excised (for example a polyp), radiation is still usually advised; after incomplete excision it is mandatory. In the head and neck, mutilating resections are never justified when radiation cures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-systemic",
+      "content": [
+        {
+          "text": "Adjuvant systemic therapy is "
+        },
+        {
+          "text": "not standard",
+          "bold": true
+        },
+        {
+          "text": " for a properly staged plasmacytoma. The only randomised trial (Aviles, 1996) gave 53 patients with SBP radiation alone or radiation followed by 3 years of melphalan and prednisone: progression to myeloma was about 12% against 54% at a median follow-up near 9 years. It was small, used crude staging, and used a drug that damages marrow and causes leukaemia, so it has not changed practice. Trials are testing novel agents after radiation (for example lenalidomide with dexamethasone in the UK, and bortezomib-lenalidomide-dexamethasone in China); patients with minimal marrow involvement or other high-risk features are the ones to offer them."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sp-alg",
+      "title": "Managing a biopsy-proven plasmacytoma",
+      "nodes": [
+        {
+          "id": "n-sp-stage",
+          "text": "After whole-body MRI or PET-CT, marrow flow, FLC and CRAB tests: is it truly solitary?",
+          "branches": [
+            {
+              "label": "No: a second lesion, CRAB, or marrow 10% or more",
+              "outcome": "Multiple myeloma: systemic therapy; radiation only for symptoms or threat."
+            },
+            {
+              "label": "Yes",
+              "to": "n-sp-mech"
+            }
+          ]
+        },
+        {
+          "id": "n-sp-mech",
+          "text": "Spinal instability, rapidly failing neurology from bone, or impending long-bone fracture?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Decompression or fixation, then radiation to the bed and hardware at curative dose."
+            },
+            {
+              "label": "No",
+              "to": "n-sp-type"
+            }
+          ]
+        },
+        {
+          "id": "n-sp-type",
+          "text": "Bone or extramedullary, and how big?",
+          "branches": [
+            {
+              "label": "Bone, under 5 cm",
+              "outcome": "35 to 40 Gy (for example 40 Gy in 20)."
+            },
+            {
+              "label": "Bone, 5 cm or more",
+              "outcome": "40 to 50 Gy."
+            },
+            {
+              "label": "Extramedullary",
+              "outcome": "40 to 50 Gy; no elective nodes unless a bulky tumour sits next to a nodal station."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-dose",
+      "questionId": "q-sp-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-postop",
+      "questionId": "q-sp-postop"
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-aviles",
+      "questionId": "q-sp-aviles"
+    },
+    {
+      "type": "heading",
+      "id": "h-sp-volumes",
+      "level": 1,
+      "text": "Target volumes, technique and follow-up",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sp-isrt",
+      "content": [
+        {
+          "text": "ILROG (Tsang, IJROBP 2018) replaced landmark fields with "
+        },
+        {
+          "text": "involved-site radiation",
+          "bold": true,
+          "concept": "ro-involved-site-radiotherapy"
+        },
+        {
+          "text": " (ISRT)",
+          "bold": true
+        },
+        {
+          "text": " planned on CT. The old habit of adding "
+        },
+        {
+          "text": "two vertebrae above and below",
+          "bold": true
+        },
+        {
+          "text": " the involved one is abandoned. "
+        },
+        {
+          "text": "GTV",
+          "bold": true
+        },
+        {
+          "text": ": the lesion as seen on the pre-treatment CT, MRI and PET, fused to the planning scan. "
+        },
+        {
+          "text": "CTV",
+          "bold": true
+        },
+        {
+          "text": ": GTV plus a margin for microscopic spread, "
+        },
+        {
+          "text": "0.5 to 3 cm depending on site",
+          "bold": true
+        },
+        {
+          "text": ", trimmed at anatomical barriers: about "
+        },
+        {
+          "text": "0.5 to 1 cm in soft tissue",
+          "bold": true
+        },
+        {
+          "text": " (head and neck EMP); about "
+        },
+        {
+          "text": "2 to 3 cm along the marrow cavity",
+          "bold": true
+        },
+        {
+          "text": " of a long bone, without treating the whole bone; for a vertebra, ILROG allows the whole involved vertebral body in the CTV when the extent of marrow spread is uncertain, since it adds little toxicity, but neighbouring normal vertebrae are not added. "
+        },
+        {
+          "text": "ITV",
+          "bold": true,
+          "concept": "ro-internal-target-volume"
+        },
+        {
+          "text": " where the target moves (4D-CT). "
+        },
+        {
+          "text": "PTV",
+          "bold": true
+        },
+        {
+          "text": " typically 0.5 to 1 cm, depending on immobilisation and image guidance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-nodes",
+      "content": [
+        {
+          "text": "Elective nodal radiation is not routine",
+          "bold": true
+        },
+        {
+          "text": " for SBP or EMP. ILROG allows the first draining nodal station only when there is strong reason to fear nodal spread, typically a bulky EMP (for example of Waldeyer's ring) lying next to the nodes, where covering them adds little toxicity. Involved nodes, if present, are part of the GTV."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-technique",
+      "content": [
+        {
+          "text": "Plan in 3D at a minimum; skin lesions alone can be treated clinically with electrons or superficial X-rays. Use "
+        },
+        {
+          "text": "IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": " where the target abuts critical organs: sinonasal and nasopharyngeal EMP near the optic nerves, chiasm, brainstem and parotids; sternal or rib SBP near heart and lung. "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " separates tumour from inflamed sinus mucosa, which CT cannot. At 40 to 50 Gy most organ limits are met easily, but keep the usual limits for the lens, lacrimal gland and parotids. SBRT and protons are investigational (small series and case reports)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sp-plan",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4392af5e96ac799eeda926884d3bf3e5f4cf2560ebab3f5843ffc2a99d357827",
+        "width": 750,
+        "height": 403
+      },
+      "alt": "Axial and sagittal CT of the head with a colour-wash radiation dose distribution covering a nasopharyngeal mass and extending forward into the nasal cavity; isodose lines labelled 100, 95 and 80 per cent; the spinal cord outlined behind.",
+      "caption": "A radiation plan for a nasopharyngeal extramedullary plasmacytoma: the 95% isodose wraps the target from the nasopharynx into the nasal cavity, with fall-off before the brainstem and cord. Conformal planning keeps a curative 40 to 50 Gy away from the critical structures nearby.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Extramedullary plasmacytoma of the nasopharynx: radiation dose distribution (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241747/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2023;15(5):e38512, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sp-follow",
+      "content": [
+        {
+          "text": "Assess response with imaging "
+        },
+        {
+          "text": "3 to 6 months after radiation",
+          "bold": true
+        },
+        {
+          "text": " (ILROG). A bony defect never fills in on CT and a "
+        },
+        {
+          "text": "residual soft-tissue mass is common",
+          "bold": true
+        },
+        {
+          "text": "; if it is stable on repeat scans it need not be chased, and "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": " sorts active from burnt-out tissue when in doubt. Check "
+        },
+        {
+          "text": "serum and urine M-protein and free light chains",
+          "bold": true
+        },
+        {
+          "text": " every 3 to 6 months, with blood count, calcium and creatinine, because a rising protein usually signals myeloma before symptoms do. New pain or a new lesion means re-staging with whole-body imaging and marrow. Follow-up is lifelong; progression can be late."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-relapse",
+      "content": [
+        {
+          "text": "Patterns of failure decide what comes next. A "
+        },
+        {
+          "text": "local failure",
+          "bold": true
+        },
+        {
+          "text": " in the field is re-biopsied and re-staged; if still solitary it may be re-treated with surgery or further radiation within tolerance. A "
+        },
+        {
+          "text": "new plasmacytoma elsewhere",
+          "bold": true
+        },
+        {
+          "text": " with a lytic lesion meets the myeloma definition and is treated systemically, with radiation only for symptoms. "
+        },
+        {
+          "text": "Progression to myeloma",
+          "bold": true
+        },
+        {
+          "text": " is managed as myeloma."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sp-india",
+      "content": [
+        {
+          "text": "ILROG's 2018 guideline on plasma cell neoplasms had a "
+        },
+        {
+          "text": "Tata Memorial Centre",
+          "bold": true
+        },
+        {
+          "text": " radiation oncologist among its authors, and Indian centres follow its doses. Where PET-CT or whole-body MRI is not available or affordable, the minimum before curative treatment is "
+        },
+        {
+          "text": "MRI of the whole spine and pelvis",
+          "bold": true
+        },
+        {
+          "text": " (or whole-body low-dose CT) plus a marrow with flow cytometry; staging by skeletal survey alone should be named as a limitation in the plan. A limb, rib or pelvic SBP can be treated well on a "
+        },
+        {
+          "text": "cobalt unit",
+          "concept": "ro-cobalt-60-unit"
+        },
+        {
+          "text": " with CT planning; sinonasal and nasopharyngeal EMP close to the optic pathway should go to a centre with IMRT. Sinonasal masses in India are often first treated as fungal or polypoid sinusitis, so ask for CD138 and light chain stains when a 'polyp' shows sheets of plasma cells."
+        }
+      ],
+      "sources": [
+        "Tsang RW, Campbell BA, Goda JS et al. ILROG guidelines. Int J Radiat Oncol Biol Phys 2018",
+        "Tata Memorial Centre evidence-based management guidelines: haematolymphoid malignancies",
+        "ICMR consensus document for management of multiple myeloma"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-ctv",
+      "questionId": "q-sp-ctv"
+    },
+    {
+      "type": "question",
+      "id": "b-sp-q-follow",
+      "questionId": "q-sp-followup"
+    },
+    {
+      "type": "summary",
+      "id": "b-sp-summary",
+      "points": [
+        {
+          "id": "p-sp-1",
+          "text": [
+            {
+              "text": "Solitary means one biopsy-proven lesion, clean whole-body MRI or PET-CT, no CRAB, and a marrow (with flow) under 10% clonal cells."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-2",
+          "text": [
+            {
+              "text": "Bone progresses to myeloma far more than extramedullary (about 72% vs 36% at 10 years in older series)."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-3",
+          "text": [
+            {
+              "text": "ILROG dose: SBP under 5 cm 35 to 40 Gy; SBP 5 cm or more and all EMP 40 to 50 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-4",
+          "text": [
+            {
+              "text": "Surgery only for instability, compression or fracture; always radiation afterwards."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-5",
+          "text": [
+            {
+              "text": "No routine adjuvant systemic therapy (Aviles 1996 too old to change practice)."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-6",
+          "text": [
+            {
+              "text": "ISRT: CTV = GTV + 0.5 to 3 cm (soft tissue 0.5 to 1, long bone 2 to 3 along the canal); no two-vertebrae rule; no elective nodes."
+            }
+          ]
+        },
+        {
+          "id": "p-sp-7",
+          "text": [
+            {
+              "text": "Image at 3 to 6 months; M-protein and FLC every 3 to 6 months for life."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sp-criteria",
+      "stem": "A 55-year-old has a biopsy-proven plasmacytoma of the T9 vertebra. PET-CT shows no other lesion. Calcium, creatinine and haemoglobin are normal. An iliac crest marrow shows 4% plasma cells, which are kappa-restricted on flow cytometry. How is this classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiple myeloma"
+        },
+        {
+          "key": "B",
+          "text": "Solitary plasmacytoma with minimal marrow involvement"
+        },
+        {
+          "key": "C",
+          "text": "Smouldering myeloma"
+        },
+        {
+          "key": "D",
+          "text": "Solitary plasmacytoma without marrow involvement, because the plasma cell count is normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The clone in the marrow makes you think of myeloma, but myeloma needs 10% or more or a second lesion.",
+          "C": "Smouldering myeloma needs 10% or more marrow plasma cells or a large M-protein, and has no plasmacytoma.",
+          "D": "A count of 4% looks normal, but the flow shows the cells are clonal, which is what matters."
+        },
+        "whyRight": "A single lesion with **clonal marrow plasma cells under 10%** is a **solitary plasmacytoma with minimal marrow involvement** (IMWG 2014). It is still treated with curative radiation, but its 3-year risk of myeloma for a bone lesion is about 60%, so follow-up is tight and trials of added therapy are worth offering.",
+        "memoryCues": [
+          "Clonal but under ten: minimal marrow involvement."
+        ],
+        "allOptions": {
+          "A": "Under the 10% threshold.",
+          "B": "Correct.",
+          "C": "Wrong entity.",
+          "D": "Clonality, not count."
+        },
+        "references": [
+          {
+            "source": "Rajkumar SV et al. Lancet Oncol 2014"
+          },
+          {
+            "source": "Caers J et al. J Hematol Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-sp-criteria"
+      ]
+    },
+    {
+      "id": "q-sp-progression",
+      "stem": "Which feature most strongly predicts later progression to myeloma after radiation for a solitary plasmacytoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A small M-protein at diagnosis that disappears after radiation"
+        },
+        {
+          "key": "B",
+          "text": "An extramedullary site in the nasopharynx"
+        },
+        {
+          "key": "C",
+          "text": "A bone site with an abnormal free light chain ratio and an M-protein that persists 2 years after diagnosis"
+        },
+        {
+          "key": "D",
+          "text": "Age under 50"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An M-protein at diagnosis sounds ominous, but a small one is common and losing it after radiation is reassuring.",
+          "B": "Head and neck EMP is the most common EMP, and EMP progresses less often than bone disease.",
+          "D": "Younger age is not adverse; age is an inconsistent factor at most."
+        },
+        "whyRight": "Bone site, an **abnormal FLC ratio at diagnosis** and a **M-protein persisting 1 to 2 years after diagnosis** are the classic adverse factors (Mayo model, Dingli 2006): with both lab factors, about 60% progress by 5 years.",
+        "memoryCues": [
+          "Bone, bad ratio, protein that stays: myeloma coming."
+        ],
+        "allOptions": {
+          "A": "Favourable.",
+          "B": "Lower risk.",
+          "C": "Correct.",
+          "D": "Not adverse."
+        },
+        "references": [
+          {
+            "source": "Dingli D et al. Blood 2006"
+          },
+          {
+            "source": "Ozsahin M et al. Int J Radiat Oncol Biol Phys 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prognosis"
+      ],
+      "teaches": [
+        "b-sp-factors",
+        "b-sp-dingli"
+      ]
+    },
+    {
+      "id": "q-sp-dose",
+      "stem": "A properly staged solitary plasmacytoma of the left iliac bone measures 6.5 cm with a soft-tissue component. What dose does ILROG recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 Gy in 1 fraction"
+        },
+        {
+          "key": "B",
+          "text": "30 Gy in 10 fractions"
+        },
+        {
+          "key": "C",
+          "text": "35 Gy in 20 fractions"
+        },
+        {
+          "key": "D",
+          "text": "40 to 50 Gy in 20 to 25 fractions"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Myeloma is radiosensitive and 8 Gy relieves pain, but this is a potentially curable tumour and needs a curative dose.",
+          "B": "30 Gy in 10 is a good palliative or cord compression schedule in myeloma, not a curative dose for a large plasmacytoma.",
+          "C": "35 to 40 Gy suits a bone lesion under 5 cm; larger tumours fail more often at that level."
+        },
+        "whyRight": "ILROG 2018: **SBP under 5 cm, 35 to 40 Gy; SBP 5 cm or more and all EMP, 40 to 50 Gy**, in conventional fractions. Bulky tumours had more local failures at lower doses.",
+        "memoryCues": [
+          "Five centimetres: step up to 40 to 50."
+        ],
+        "allOptions": {
+          "A": "Palliative.",
+          "B": "Palliative.",
+          "C": "For small SBP.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          },
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2001"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-sp-dose",
+        "b-sp-rt"
+      ]
+    },
+    {
+      "id": "q-sp-postop",
+      "stem": "A man with a solitary plasmacytoma of L2 had posterior decompression and pedicle screw fixation for cord compression from retropulsed bone. The pathology confirms plasmacytoma; staging confirms it is solitary. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation, since the tumour was debulked"
+        },
+        {
+          "key": "B",
+          "text": "Radiation to the whole operative bed and hardware, about 40 to 50 Gy, once the wound has healed"
+        },
+        {
+          "key": "C",
+          "text": "8 Gy single fraction to L2 for pain"
+        },
+        {
+          "key": "D",
+          "text": "Melphalan and prednisone for 3 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Debulking feels like treatment, but surgery leaves microscopic disease and recurs often without radiation.",
+          "C": "A single fraction would relieve pain but not cure a solitary plasmacytoma.",
+          "D": "One small old trial used melphalan-prednisone, but adjuvant systemic therapy is not standard and alkylators harm marrow."
+        },
+        "whyRight": "Surgery was for mechanics. **Radiation is still the curative treatment**, covering the operative bed and the full length of the hardware at curative dose, starting once the wound has healed.",
+        "memoryCues": [
+          "Surgery fixes the spine; radiation treats the tumour."
+        ],
+        "allOptions": {
+          "A": "High local recurrence.",
+          "B": "Correct.",
+          "C": "Palliative dose.",
+          "D": "Not standard."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment",
+        "surgery"
+      ],
+      "teaches": [
+        "b-sp-surgery"
+      ]
+    },
+    {
+      "id": "q-sp-aviles",
+      "stem": "What did the randomised trial of melphalan and prednisone after radiation for solitary bone plasmacytoma (Aviles 1996) show, and why is it not standard practice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No difference in progression; the drug was too toxic"
+        },
+        {
+          "key": "B",
+          "text": "Lower progression to myeloma with chemotherapy, but the trial was small, used crude staging and an alkylator that harms marrow"
+        },
+        {
+          "key": "C",
+          "text": "Better overall survival with chemotherapy, now standard in NCCN"
+        },
+        {
+          "key": "D",
+          "text": "Better local control with chemotherapy, but more fractures"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Toxicity is part of the story, but the trial did show less progression.",
+          "C": "There is no survival-based recommendation for adjuvant systemic therapy in NCCN or ILROG.",
+          "D": "Local control after radiation is already high; the endpoint was progression to myeloma."
+        },
+        "whyRight": "About 12% vs 54% progressed to myeloma, but **53 patients, pre-MRI/PET staging and 3 years of melphalan** (stem cell damage, secondary leukaemia) mean it is not followed. Modern trials test novel agents.",
+        "memoryCues": [
+          "Old trial, small, alkylator: not practice."
+        ],
+        "allOptions": {
+          "A": "Progression did fall.",
+          "B": "Correct.",
+          "C": "Not standard.",
+          "D": "Wrong endpoint."
+        },
+        "references": [
+          {
+            "source": "Avilés A et al. Hematol Oncol 1996"
+          },
+          {
+            "source": "Caers J et al. J Hematol Oncol 2018"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "evidence"
+      ],
+      "teaches": [
+        "b-sp-systemic"
+      ]
+    },
+    {
+      "id": "q-sp-ctv",
+      "stem": "You are contouring a solitary plasmacytoma of the mid-shaft of the right humerus for curative radiation. Which CTV fits ILROG guidance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The whole humerus"
+        },
+        {
+          "key": "B",
+          "text": "GTV with about 2 to 3 cm along the marrow canal, less radially, trimmed at bone and fascial barriers"
+        },
+        {
+          "key": "C",
+          "text": "GTV plus 0.5 cm in all directions"
+        },
+        {
+          "key": "D",
+          "text": "Two adjacent bones above and below, by analogy with vertebrae"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating the whole bone was once common, but it adds marrow dose without better control.",
+          "C": "A 0.5 cm margin suits soft-tissue EMP, but disease spreads further along a marrow cavity.",
+          "D": "The 'two above and below' habit for vertebrae has itself been abandoned."
+        },
+        "whyRight": "ILROG ISRT: **CTV = GTV + 0.5 to 3 cm depending on site**; in a long bone extend **2 to 3 cm longitudinally** along the marrow and respect anatomical barriers. The whole bone is not needed.",
+        "memoryCues": [
+          "Long bone: long margin along the canal, not the whole bone."
+        ],
+        "allOptions": {
+          "A": "Outdated.",
+          "B": "Correct.",
+          "C": "Too tight longitudinally.",
+          "D": "Outdated."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contouring"
+      ],
+      "teaches": [
+        "b-sp-isrt"
+      ]
+    },
+    {
+      "id": "q-sp-followup",
+      "stem": "Four months after 45 Gy for a nasal cavity EMP, MRI shows a smaller but persistent soft-tissue mass. M-protein is undetectable. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Biopsy the mass at once"
+        },
+        {
+          "key": "B",
+          "text": "Boost the residual mass with 10 Gy"
+        },
+        {
+          "key": "C",
+          "text": "Watch with repeat imaging (PET-CT if in doubt) and M-protein checks"
+        },
+        {
+          "key": "D",
+          "text": "Start systemic myeloma therapy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A remaining mass tempts a biopsy, but residual soft tissue is common after radiation and usually inactive.",
+          "B": "A boost treats the scan, not the tumour; plasmacytomas often shrink slowly.",
+          "D": "Nothing suggests myeloma; the protein is gone."
+        },
+        "whyRight": "Residual masses are common after radiation for plasmacytoma. **Repeat imaging, using PET-CT to judge activity**, and follow the M-protein and FLC. Act only if the mass grows or stays metabolically active.",
+        "memoryCues": [
+          "Residual is not recurrent."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Unnecessary.",
+          "C": "Correct.",
+          "D": "No myeloma."
+        },
+        "references": [
+          {
+            "source": "Tsang RW et al. Int J Radiat Oncol Biol Phys 2018"
+          },
+          {
+            "source": "Hillengass J et al. Lancet Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up"
+      ],
+      "teaches": [
+        "b-sp-follow"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sp-site",
+      "front": "Commonest site of SBP and of EMP?",
+      "back": "SBP: vertebra. EMP: upper aerodigestive tract (about 80%).",
+      "sourceBlockId": "b-sp-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-mmi",
+      "front": "Minimal marrow involvement: definition and 3-year risk?",
+      "back": "Clonal marrow plasma cells under 10%; about 60% (bone) and 20% (EMP) progress in 3 years.",
+      "sourceBlockId": "b-sp-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-mimic",
+      "front": "Two pathology mimics of head and neck EMP?",
+      "back": "MALT lymphoma with plasmacytic differentiation; plasmablastic lymphoma (EBV, HIV).",
+      "sourceBlockId": "b-sp-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-workup",
+      "front": "Mandatory staging for suspected SP?",
+      "back": "Lesion biopsy, marrow with flow, SPEP/IFE/FLC, CRAB tests, whole-body MRI or PET-CT.",
+      "sourceBlockId": "b-sp-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-rcn",
+      "front": "Rare Cancer Network 10-year progression to myeloma?",
+      "back": "SBP about 72%, EMP about 36%.",
+      "sourceBlockId": "b-sp-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-dingli",
+      "front": "Mayo model for SBP progression?",
+      "back": "Abnormal FLC ratio at diagnosis and M-protein 5 g/L or more persisting 1 to 2 years after diagnosis; 5-year progression about 13%, 26%, 62% with 0, 1, 2 factors.",
+      "sourceBlockId": "b-sp-dingli",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-mprot",
+      "front": "Small M-protein before RT: meaning?",
+      "back": "Common, not adverse; persistence after RT is adverse.",
+      "sourceBlockId": "b-sp-mprot-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-dose-small",
+      "front": "ILROG dose for SBP under 5 cm?",
+      "back": "35 to 40 Gy.",
+      "sourceBlockId": "b-sp-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-dose-big",
+      "front": "ILROG dose for SBP 5 cm or more and for EMP?",
+      "back": "40 to 50 Gy.",
+      "sourceBlockId": "b-sp-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-surg",
+      "front": "Role of surgery in SP?",
+      "back": "Instability, compression, fracture risk; always followed by RT.",
+      "sourceBlockId": "b-sp-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-aviles",
+      "front": "Aviles 1996 result?",
+      "back": "RT plus melphalan-prednisone: progression about 12% vs 54%; small, old, not standard.",
+      "sourceBlockId": "b-sp-systemic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-ctv",
+      "front": "ILROG CTV margin range for SP?",
+      "back": "GTV + 0.5 to 3 cm by site: soft tissue 0.5 to 1 cm; long bone 2 to 3 cm along the canal.",
+      "sourceBlockId": "b-sp-isrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-nodes",
+      "front": "Elective nodes for SP?",
+      "back": "No, except bulky EMP next to a nodal station.",
+      "sourceBlockId": "b-sp-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-mri",
+      "front": "Why MRI for sinonasal EMP planning?",
+      "back": "Separates tumour from inflamed mucosa.",
+      "sourceBlockId": "b-sp-technique",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-resp",
+      "front": "When to image response after RT for SP?",
+      "back": "3 to 6 months; PET-CT for a residual mass.",
+      "sourceBlockId": "b-sp-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sp-second",
+      "front": "A second biopsy-proven lytic plasmacytoma means?",
+      "back": "Multiple myeloma: systemic therapy.",
+      "sourceBlockId": "b-sp-relapse",
+      "kind": "manual"
+    }
+  ]
+}

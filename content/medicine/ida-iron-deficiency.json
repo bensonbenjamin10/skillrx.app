@@ -54,6 +54,48 @@
     "q-ida-gi-workup",
     "q-ida-thal"
   ],
+  "concepts": [
+    {
+      "slug": "iron-deficiency-anaemia",
+      "name": "Iron deficiency anaemia",
+      "definition": [
+        {
+          "text": "A low ferritin settles it: under 15 µg/L (many use 30), or under 70 with inflammation. In men and after menopause, unexplained iron deficiency is blood loss until proved otherwise."
+        }
+      ],
+      "block": "b-ida-ferritin"
+    },
+    {
+      "slug": "hepcidin",
+      "name": "Hepcidin",
+      "definition": [
+        {
+          "text": "Liver hormone that destroys ferroportin and so traps iron in gut cells and macrophages. It rises with iron loading and inflammation, and falls with iron deficiency, hypoxia and active erythropoiesis."
+        }
+      ],
+      "block": "b-ida-hepcidin"
+    },
+    {
+      "slug": "anaemia-mukt-bharat",
+      "name": "Anaemia Mukt Bharat",
+      "definition": [
+        {
+          "text": "India's anaemia programme of iron-folic acid by age group: twice weekly under 5, weekly in older children and women, and daily in pregnancy (60 mg iron, 500 µg folic acid) for at least 180 days."
+        }
+      ],
+      "block": "b-ida-amb-doses"
+    },
+    {
+      "slug": "ferric-carboxymaltose",
+      "name": "Ferric carboxymaltose",
+      "definition": [
+        {
+          "text": "IV iron that replaces a full deficit in one or two visits. It often lowers serum phosphate, and repeated doses can cause osteomalacia: check phosphate before repeating it."
+        }
+      ],
+      "block": "b-ida-phosphate-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -274,7 +316,18 @@
           "id": "r-c-loss",
           "cells": [
             "Blood loss",
-            "**Menstruation**; GI loss from ulcers, NSAIDs or aspirin, angiodysplasia, **colorectal or gastric cancer**, hookworm; haematuria; frequent blood donation"
+            [
+              {
+                "text": "**Menstruation**; GI loss from ulcers, NSAIDs or aspirin, "
+              },
+              {
+                "text": "angiodysplasia",
+                "concept": "angiodysplasia"
+              },
+              {
+                "text": ", **colorectal or gastric cancer**, hookworm; haematuria; frequent blood donation"
+              }
+            ]
           ]
         },
         {
@@ -372,7 +425,14 @@
           "bold": true
         },
         {
-          "text": ", higher than in NFHS-4. Causes stack: a cereal-based diet rich in phytates, tea with meals, hookworm, closely spaced pregnancies, and in some regions malaria, fluorosis and haemoglobinopathies. "
+          "text": ", higher than in NFHS-4. Causes stack: a cereal-based diet rich in phytates, tea with meals, hookworm, closely spaced pregnancies, and in some regions malaria, "
+        },
+        {
+          "text": "fluorosis",
+          "concept": "skeletal-fluorosis"
+        },
+        {
+          "text": " and haemoglobinopathies. "
         },
         {
           "text": "Anaemia Mukt Bharat",
@@ -495,7 +555,8 @@
         },
         {
           "text": "Restless legs",
-          "bold": true
+          "bold": true,
+          "concept": "restless-legs-syndrome"
         },
         {
           "text": " are more common. Long-standing deficiency damages fast-growing epithelium: "
@@ -508,7 +569,12 @@
           "text": " (thin, flat, then spoon-shaped nails), angular cheilitis, atrophic glossitis and, rarely, a post-cricoid web with dysphagia ("
         },
         {
-          "text": "Plummer-Vinson or Paterson-Brown-Kelly syndrome",
+          "text": "Plummer-Vinson",
+          "bold": true,
+          "concept": "plummer-vinson-syndrome"
+        },
+        {
+          "text": " or Paterson-Brown-Kelly syndrome",
           "bold": true
         },
         {
@@ -791,7 +857,8 @@
         },
         {
           "text": "Mentzer index",
-          "bold": true
+          "bold": true,
+          "concept": "mentzer-index"
         },
         {
           "text": " (MCV divided by the red cell count in millions) under 13 leans to trait, over 13 to iron deficiency; it is a screen only. Check ferritin before iron and do HPLC when ferritin is normal. Iron deficiency can lower HbA2 and hide a trait, so recheck HPLC after iron repletion if suspicion stays."
@@ -913,14 +980,28 @@
           "bold": true
         },
         {
-          "text": " (coeliac disease, autoimmune gastritis, H. pylori, PPIs, gastric surgery), "
+          "text": " (coeliac disease, "
+        },
+        {
+          "text": "autoimmune gastritis",
+          "concept": "autoimmune-gastritis"
+        },
+        {
+          "text": ", H. pylori, PPIs, gastric surgery), "
         },
         {
           "text": "wrong diagnosis",
           "bold": true
         },
         {
-          "text": " (thalassaemia trait, anaemia of inflammation, sideroblastic anaemia) or a "
+          "text": " (thalassaemia trait, "
+        },
+        {
+          "text": "anaemia of inflammation",
+          "concept": "anaemia-of-inflammation"
+        },
+        {
+          "text": ", sideroblastic anaemia) or a "
         },
         {
           "text": "second deficiency",
@@ -1011,7 +1092,14 @@
           "bold": true
         },
         {
-          "text": " It raises intact FGF23, the kidney wastes phosphate, and hypophosphataemia follows in about half or more of patients in trials (58% in the pooled data the BSG cites), far more often than with ferric derisomaltose. Usually silent, but repeated doses can cause "
+          "text": " It raises intact "
+        },
+        {
+          "text": "FGF23",
+          "concept": "fgf23"
+        },
+        {
+          "text": ", the kidney wastes phosphate, and hypophosphataemia follows in about half or more of patients in trials (58% in the pooled data the BSG cites), far more often than with ferric derisomaltose. Usually silent, but repeated doses can cause "
         },
         {
           "text": "osteomalacia and fractures",
@@ -1396,6 +1484,9 @@
       ],
       "teaches": [
         "b-ida-hepcidin"
+      ],
+      "concepts": [
+        "hepcidin"
       ]
     },
     {
@@ -1562,6 +1653,9 @@
       ],
       "teaches": [
         "b-ida-amb-doses"
+      ],
+      "concepts": [
+        "anaemia-mukt-bharat"
       ]
     },
     {
@@ -1619,6 +1713,9 @@
       ],
       "teaches": [
         "b-ida-ferritin"
+      ],
+      "concepts": [
+        "iron-deficiency-anaemia"
       ]
     },
     {
@@ -1897,6 +1994,9 @@
       ],
       "teaches": [
         "b-ida-phosphate-pearl"
+      ],
+      "concepts": [
+        "ferric-carboxymaltose"
       ]
     }
   ],

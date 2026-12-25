@@ -1,0 +1,2000 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tumpath-tme-normalisation-rt",
+    "title": "Normalising the tumour microenvironment: vessels, stroma, immunity and radiation combinations",
+    "book": "perez-brady-8e",
+    "chapter": 4,
+    "order": 2,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Vascular normalisation",
+      "Normalisation window",
+      "Mechanotherapeutics",
+      "Immune excluded tumour",
+      "NBTXR3"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 491,
+      "to": 545
+    },
+    "guidelines": [
+      "Martin JD, Seano G, Jain RK. Normalizing function of tumor vessels. Annu Rev Physiol 2019",
+      "NCCN Guidelines: Non-Small Cell Lung Cancer, Kidney Cancer, Hepatocellular Carcinoma (current versions)",
+      "Steel GG, Peckham MJ. Exploitable mechanisms in combined radiotherapy-chemotherapy. IJROBP 1979"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-tn-window",
+    "q-tn-desert"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-vascular-normalisation",
+      "name": "Vascular normalisation",
+      "definition": [
+        {
+          "text": "Idea that a judicious antiangiogenic dose prunes immature tumour vessels and steadies the rest, improving flow and oxygen for a time. In mice the window lasted only a few days."
+        }
+      ],
+      "block": "b-tn-hyp"
+    },
+    {
+      "slug": "ro-nbtxr3",
+      "name": "NBTXR3 (hafnium oxide nanoparticles)",
+      "definition": [
+        {
+          "text": "Hafnium oxide particles injected once into the tumour to raise local radiation dose. Doubled pathological complete response in soft tissue sarcoma (about 16% against 8%); still investigational."
+        }
+      ],
+      "block": "b-tn-nano"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tn-vasc",
+      "level": 1,
+      "text": "Vascular normalisation and its window",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tn-hyp",
+      "content": [
+        {
+          "text": "If useless vessels cause hypoxia, removing some of them might help. "
+        },
+        {
+          "text": "Jain (Nat Med 2001)",
+          "bold": true
+        },
+        {
+          "text": " proposed that a "
+        },
+        {
+          "text": "judicious",
+          "bold": true
+        },
+        {
+          "text": " dose of antiangiogenic therapy prunes the most immature vessels and steadies the rest, so that the network becomes more like a normal one: less leaky, better covered by pericytes, lower interstitial pressure, better flow and "
+        },
+        {
+          "text": "less hypoxia",
+          "bold": true
+        },
+        {
+          "text": ". During this "
+        },
+        {
+          "text": "normalisation window",
+          "bold": true
+        },
+        {
+          "text": ", oxygen and drugs reach the tumour better, so radiation and chemotherapy should work better. In mice given an anti-VEGFR2 antibody, the window lasted only a few days (roughly days 2 to 5), and radiation given inside it controlled tumours better than radiation given before or after (Winkler, Cancer Cell 2004)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-modes",
+      "caption": "What antiangiogenic therapy can do to tumour vessels",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "What happens",
+        "Effect on oxygen"
+      ],
+      "rows": [
+        {
+          "id": "r-nm-passive",
+          "cells": [
+            [
+              {
+                "text": "Passive normalisation"
+              }
+            ],
+            [
+              {
+                "text": "Immature vessels are pruned; the mature ones left are efficient"
+              }
+            ],
+            [
+              {
+                "text": "Better, if enough vessels remain to supply the tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nm-active",
+          "cells": [
+            [
+              {
+                "text": "Active normalisation"
+              }
+            ],
+            [
+              {
+                "text": "Existing vessels are fortified: pericytes recruited, junctions tightened"
+              }
+            ],
+            [
+              {
+                "text": "Better and more lasting; linked to better chemotherapy response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nm-regress",
+          "cells": [
+            [
+              {
+                "text": "Excess pruning (regression)"
+              }
+            ],
+            [
+              {
+                "text": "Too high a dose or too long a course removes most vessels"
+              }
+            ],
+            [
+              {
+                "text": "Worse: deeper hypoxia, invasion, resistance"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-evidence",
+      "content": [
+        {
+          "text": "Human evidence is real but mostly correlative. In "
+        },
+        {
+          "text": "rectal cancer",
+          "bold": true
+        },
+        {
+          "text": ", one dose of bevacizumab lowered interstitial pressure and vessel density and raised pericyte coverage (Willett, Nat Med 2004). In "
+        },
+        {
+          "text": "recurrent glioblastoma",
+          "bold": true
+        },
+        {
+          "text": ", the pan-VEGFR inhibitor cediranib normalised vessels on MRI within a day, eased oedema, and the effect waned over about a month (Batchelor, Cancer Cell 2007); patients whose perfusion and oxygenation rose lived longer. Similar links between normalisation and outcome were reported in breast cancer and in non-small cell lung cancer treated with bevacizumab. "
+        },
+        {
+          "text": "But the randomised trials disappoint:",
+          "bold": true
+        },
+        {
+          "text": " cediranib did not beat lomustine in recurrent glioblastoma (REGAL, Batchelor 2013), and bevacizumab with upfront chemoradiation did not lengthen survival (AVAglio, RTOG 0825). The likely reasons: only some patients normalise, the window is short and its timing unknown in each patient, and no validated biomarker selects them."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-pearl-dose",
+      "content": [
+        {
+          "text": "For normalisation, the dose of antiangiogenic drug matters more than \"more is better\".",
+          "bold": true
+        },
+        {
+          "text": " Too little does nothing; too much prunes vessels away and deepens hypoxia. Drugs that fortify vessels (active normalisation) widen the window."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-window",
+      "questionId": "q-tn-window"
+    },
+    {
+      "type": "text",
+      "id": "b-tn-biomarker",
+      "content": [
+        {
+          "text": "Because normalisation is patient-specific, the chapter's authors argue that "
+        },
+        {
+          "text": "oxygenation itself is the biomarker to follow",
+          "bold": true
+        },
+        {
+          "text": ": perfusion MRI, hypoxia PET and circulating markers could show who has normalised and when. Until such a biomarker is validated prospectively, antiangiogenic drugs should not be given with radiation outside trials or approved indications. Hypoxia measurement methods are tabulated in "
+        },
+        {
+          "text": "Tumour hypoxia, HIF signalling and ",
+          "bold": true
+        },
+        {
+          "text": "angiogenesis",
+          "bold": true,
+          "concept": "ro-angiogenesis"
+        },
+        {
+          "text": ": how the microenvironment resists radiation",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-window",
+      "title": "Where people go wrong: timing radiation to a window nobody measured",
+      "content": [
+        {
+          "text": "Mouse windows of a few days do not transfer directly to patients; in glioblastoma the cediranib effect lasted weeks, and immunotherapy-induced normalisation took months. Without imaging, the window in a given patient is a guess. Treat normalisation as a hypothesis that explains trial results, not as a reason to schedule radiation around an antiangiogenic dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-gbm",
+      "questionId": "q-tn-gbm"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-stroma",
+      "level": 1,
+      "text": "Stroma: fibroblasts, solid stress and mechanotherapeutics",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tn-caf",
+      "content": [
+        {
+          "text": "Cancer-associated fibroblasts",
+          "bold": true
+        },
+        {
+          "text": " are activated by TGF-β, PDGF and hypoxia (through CTGF and Sonic hedgehog). They contract, divide and lay down collagen and hyaluronan. The stiff matrix stores and passes on the force of the growing tumour ("
+        },
+        {
+          "text": "solid stress",
+          "bold": true
+        },
+        {
+          "text": "), which squeezes blood vessels and lymphatics shut; trapped fluid raises interstitial pressure. Pancreatic cancer is the classic example: dense stroma, poor perfusion, poor drug delivery. CAFs are not one cell type: myofibroblastic CAFs build matrix, inflammatory CAFs secrete IL-6, and antigen-presenting CAFs exist too (Öhlund 2017; Elyada 2019). CAFs also suppress immunity: they coat cancer cells with CXCL12, which keeps T cells out (Feig 2013), and their TGF-β turns naive T cells into Tregs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-deplete",
+      "caption": "Two ways to treat the stroma",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "Examples",
+        "What happened"
+      ],
+      "rows": [
+        {
+          "id": "r-dp-reprog",
+          "cells": [
+            [
+              {
+                "text": "Reprogram",
+                "bold": true
+              },
+              {
+                "text": " CAFs to a quiet state (mechanotherapeutics)"
+              }
+            ],
+            [
+              {
+                "text": "Losartan and other angiotensin receptor blockers; ACE inhibitors; vitamin D receptor ligands"
+              }
+            ],
+            [
+              {
+                "text": "Less matrix and solid stress, vessels reopen, perfusion and drug delivery improve in mice; retrospective data link long-term ACE inhibitor or ARB use to longer survival in some cancers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp-destroy",
+          "cells": [
+            [
+              {
+                "text": "Destroy",
+                "bold": true
+              },
+              {
+                "text": " CAFs or digest matrix"
+              }
+            ],
+            [
+              {
+                "text": "Hedgehog inhibitor IPI-926; PEGylated hyaluronidase (PEGPH20); deleting αSMA-positive fibroblasts in mice"
+              }
+            ],
+            [
+              {
+                "text": "Hedgehog trial stopped for harm (2012); PEGPH20 phase 3 HALO-301 negative (2020); in mice, removing fibroblasts made pancreatic cancers more aggressive and immunosuppressed (Özdemir 2014)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-losartan",
+      "content": [
+        {
+          "text": "Losartan in pancreatic cancer",
+          "bold": true
+        },
+        {
+          "text": " shows both the promise and the problem. In a single-arm phase 2 trial, FOLFIRINOX plus losartan followed by chemoradiation in locally advanced pancreatic cancer gave an "
+        },
+        {
+          "text": "R0 resection rate of 61%",
+          "bold": true
+        },
+        {
+          "text": ", high for this disease (Murphy, JAMA Oncol 2019). A randomised phase 2 trial then gave total neoadjuvant FOLFIRINOX and stereotactic radiation alone, with losartan, or with losartan and nivolumab, in "
+        },
+        {
+          "text": "borderline resectable or locally advanced",
+          "concept": "ro-borderline-resectable-pancreas"
+        },
+        {
+          "text": " disease (NCT03563248, ASCO 2023): "
+        },
+        {
+          "text": "losartan, with or without nivolumab, did not raise the R0 resection rate",
+          "bold": true
+        },
+        {
+          "text": " or improve survival, which the investigators linked partly to variable surgical decisions. For now losartan is not a standard sensitiser. Local practice for this disease is in "
+        },
+        {
+          "text": "Locally advanced pancreatic cancer: ",
+          "bold": true
+        },
+        {
+          "text": "LAP07",
+          "bold": true,
+          "concept": "ro-lap07"
+        },
+        {
+          "text": ", SBRT, MR-guided adaptive RT and palliation",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tn-order",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-or-both",
+          "text": [
+            {
+              "text": "Vessels both "
+            },
+            {
+              "text": "leaky and compressed",
+              "bold": true
+            },
+            {
+              "text": ": combine antiangiogenic and mechanotherapeutic drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-or-mech1",
+          "text": [
+            {
+              "text": "Few perfused vessels",
+              "bold": true
+            },
+            {
+              "text": ": start with the mechanotherapeutic, which reopens small collapsed vessels, so the antiangiogenic drug then has vessels to normalise rather than prune."
+            }
+          ]
+        },
+        {
+          "id": "i-or-aat1",
+          "text": [
+            {
+              "text": "After antiangiogenic therapy",
+              "bold": true
+            },
+            {
+              "text": ", a mechanotherapeutic can undo the CAF activation and matrix build-up that antiangiogenic drugs provoke."
+            }
+          ]
+        },
+        {
+          "id": "i-or-caveat",
+          "text": [
+            {
+              "text": "These sequences come from mouse work and small trials; none is a clinical rule."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-stroma",
+      "questionId": "q-tn-stroma"
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-order",
+      "questionId": "q-tn-order"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-immune",
+      "level": 1,
+      "text": "Immune phenotypes and how the microenvironment blocks immunity",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-tn-phenotypes",
+      "caption": "Three immune phenotypes of solid tumours",
+      "rowHeaders": true,
+      "columns": [
+        "Phenotype",
+        "What the biopsy shows",
+        "Main barrier",
+        "Response to checkpoint drugs",
+        "Microenvironment lever"
+      ],
+      "rows": [
+        {
+          "id": "r-ph-desert",
+          "cells": [
+            [
+              {
+                "text": "Immune desert"
+              }
+            ],
+            [
+              {
+                "text": "Few T cells anywhere"
+              }
+            ],
+            [
+              {
+                "text": "No priming: VEGF blocks dendritic cell maturation; hypoxia recruits Tregs"
+              }
+            ],
+            [
+              {
+                "text": "Poorest"
+              }
+            ],
+            [
+              {
+                "text": "Normalise vessels to restore antigen presentation and priming"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ph-excl",
+          "cells": [
+            [
+              {
+                "text": "Immune excluded"
+              }
+            ],
+            [
+              {
+                "text": "T cells stuck in stroma or margin"
+              }
+            ],
+            [
+              {
+                "text": "Abnormal vessels with few adhesion molecules; dense matrix; TGF-β and CXCL12 from CAFs"
+              }
+            ],
+            [
+              {
+                "text": "Poor"
+              }
+            ],
+            [
+              {
+                "text": "Vascular and stromal normalisation; TGF-β or CXCR4 blockade"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ph-infl",
+          "cells": [
+            [
+              {
+                "text": "Inflamed"
+              }
+            ],
+            [
+              {
+                "text": "T cells among cancer cells, interferon signature"
+              }
+            ],
+            [
+              {
+                "text": "Checkpoints, Tregs, MDSCs, M2-like macrophages, acid pH, hypoxia"
+              }
+            ],
+            [
+              {
+                "text": "Best"
+              }
+            ],
+            [
+              {
+                "text": "Checkpoint blockade plus relief of hypoxia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-barriers",
+      "content": [
+        {
+          "text": "The same signals that make vessels abnormal also block immunity. "
+        },
+        {
+          "text": "VEGF",
+          "bold": true
+        },
+        {
+          "text": " stops dendritic cells maturing, recruits Tregs, myeloid-derived suppressor cells and M2-like macrophages, raises checkpoint receptors (PD-1, TIM-3) on CD8 T cells, and lowers the endothelial adhesion molecules "
+        },
+        {
+          "text": "ICAM-1 and VCAM-1",
+          "bold": true
+        },
+        {
+          "text": " that T cells need to grip the vessel wall and leave it. "
+        },
+        {
+          "text": "HIF-1α",
+          "bold": true
+        },
+        {
+          "text": " raises PD-L1 on suppressor myeloid cells, macrophages and cancer cells. "
+        },
+        {
+          "text": "TGF-β",
+          "bold": true
+        },
+        {
+          "text": " excludes T cells (Mariathasan 2018) and makes Tregs. Hypoxia also slows T-cell migration and makes cancer cells shed MICA (an MHC class I-related stress ligand that NK and CD8 T cells recognise through NKG2D), so even immune cells that arrive see less of the cancer. Low perfusion means few T cells arrive at all. How radiation itself primes and suppresses immunity is covered in "
+        },
+        {
+          "text": "Radiation and the immune system: ",
+          "bold": true
+        },
+        {
+          "text": "in situ vaccination",
+          "bold": true,
+          "concept": "ro-in-situ-vaccination"
+        },
+        {
+          "text": ", ",
+          "bold": true
+        },
+        {
+          "text": "immunogenic cell death",
+          "bold": true,
+          "concept": "ro-immunogenic-cell-death"
+        },
+        {
+          "text": ", cGAS-STING and the abscopal effect",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-icb-normal",
+      "content": [
+        {
+          "text": "The traffic runs both ways: "
+        },
+        {
+          "text": "immunotherapy can normalise vessels",
+          "bold": true
+        },
+        {
+          "text": ". In mouse tumours that responded to checkpoint blockade, perfusion rose, and this needed "
+        },
+        {
+          "text": "CD8 T cells and interferon-γ",
+          "bold": true
+        },
+        {
+          "text": " (Zheng, Nat Commun 2018). In early tumours, Th1 CD4 cells recruited pericytes and normalised vessels (Tian, Nature 2017). The dose of interferon-γ decides the result: "
+        },
+        {
+          "text": "low levels fortify vessels",
+          "bold": true
+        },
+        {
+          "text": " and raise ICAM-1 and VCAM-1; "
+        },
+        {
+          "text": "high levels make vessels regress",
+          "bold": true
+        },
+        {
+          "text": " and cut flow, much like an overdose of antiangiogenic drug. Eosinophils activated by checkpoint blockade, STING agonists acting on endothelium, CpG oligonucleotides acting on macrophages, and Treg depletion all produced normalisation in models. In patients with glioblastoma who responded to checkpoint blockade, vessel leakiness fell, but only after about 6 months. A rise in perfusion may therefore mark response to immunotherapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-desert",
+      "questionId": "q-tn-desert"
+    },
+    {
+      "type": "table",
+      "id": "b-tn-aaticb",
+      "caption": "Antiangiogenic drug plus checkpoint inhibitor: phase 3 successes",
+      "rowHeaders": true,
+      "columns": [
+        "Cancer",
+        "Trial",
+        "Combination",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-ai-nsclc",
+          "cells": [
+            [
+              {
+                "text": "Non-squamous NSCLC, first line"
+              }
+            ],
+            [
+              {
+                "text": "IMpower150 (Socinski, NEJM 2018)"
+              }
+            ],
+            [
+              {
+                "text": "Atezolizumab, bevacizumab, carboplatin, paclitaxel"
+              }
+            ],
+            [
+              {
+                "text": "Longer PFS and OS than bevacizumab with chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ai-rcc1",
+          "cells": [
+            [
+              {
+                "text": "Advanced renal cancer"
+              }
+            ],
+            [
+              {
+                "text": "KEYNOTE-426 (Rini, NEJM 2019)"
+              }
+            ],
+            [
+              {
+                "text": "Pembrolizumab with axitinib"
+              }
+            ],
+            [
+              {
+                "text": "Longer OS than sunitinib"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ai-rcc2",
+          "cells": [
+            [
+              {
+                "text": "Advanced renal cancer"
+              }
+            ],
+            [
+              {
+                "text": "JAVELIN Renal 101 (Motzer, NEJM 2019)"
+              }
+            ],
+            [
+              {
+                "text": "Avelumab with axitinib"
+              }
+            ],
+            [
+              {
+                "text": "Longer PFS than sunitinib"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ai-hcc",
+          "cells": [
+            [
+              {
+                "text": "Unresectable hepatocellular cancer"
+              }
+            ],
+            [
+              {
+                "text": "IMbrave150 (Finn, NEJM 2020)"
+              }
+            ],
+            [
+              {
+                "text": "Atezolizumab with bevacizumab"
+              }
+            ],
+            [
+              {
+                "text": "Longer OS than sorafenib; first-line standard (newer than the 8e examples)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ai-endo",
+          "cells": [
+            [
+              {
+                "text": "Advanced endometrial cancer after platinum"
+              }
+            ],
+            [
+              {
+                "text": "KEYNOTE-775 (Makker, NEJM 2022)"
+              }
+            ],
+            [
+              {
+                "text": "Lenvatinib with pembrolizumab"
+              }
+            ],
+            [
+              {
+                "text": "Longer OS than chemotherapy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-pearl-ifn",
+      "content": [
+        {
+          "text": "Interferon-γ is a dimmer, not a switch.",
+          "bold": true
+        },
+        {
+          "text": " Low levels from a working T-cell response normalise vessels; high levels make them regress. In mouse liver cancer, giving the checkpoint drug "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the antiangiogenic drug fortified vessels so the later drug normalised rather than pruned them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-ifn",
+      "questionId": "q-tn-ifn"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-rt",
+      "level": 1,
+      "text": "Radiation and the microenvironment: effects and combinations",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-tn-rt-tme",
+      "content": [
+        {
+          "text": "Radiation changes the microenvironment in opposite directions. It can "
+        },
+        {
+          "text": "worsen hypoxia",
+          "bold": true
+        },
+        {
+          "text": ": it kills oxic cells first, so the surviving fraction is briefly more hypoxic, and it kills dividing endothelial cells, which can prune vessels too far. It can "
+        },
+        {
+          "text": "relieve hypoxia",
+          "bold": true
+        },
+        {
+          "text": ": dead cells consume no oxygen, and fewer cells mean less solid stress, so squeezed vessels and lymphatics reopen; fewer cells also make less VEGF. The drop in solid stress "
+        },
+        {
+          "text": "lowers interstitial pressure for a while",
+          "bold": true
+        },
+        {
+          "text": ", a window in which large molecules and nanoparticles penetrate better. Radiation also raises endothelial P-selectin, which drug carriers can be designed to target. The net effect depends on dose, fractionation and tumour type, and it is rarely measured in patients."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-chemo",
+      "caption": "How chemotherapy and radiation help each other",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "Example drugs",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-ch-spatial",
+          "cells": [
+            [
+              {
+                "text": "Spatial cooperation",
+                "concept": "ro-spatial-cooperation"
+              }
+            ],
+            [
+              {
+                "text": "Any systemic drug"
+              }
+            ],
+            [
+              {
+                "text": "Radiation controls the primary, the drug treats micrometastases outside the field: additive, not synergistic (Steel and Peckham 1979)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-damage",
+          "cells": [
+            [
+              {
+                "text": "More initial DNA damage"
+              }
+            ],
+            [
+              {
+                "text": "Halogenated pyrimidines, cisplatin"
+              }
+            ],
+            [
+              {
+                "text": "Drug in or on DNA makes radiation damage worse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-repair",
+          "cells": [
+            [
+              {
+                "text": "Less repair of sublethal damage"
+              }
+            ],
+            [
+              {
+                "text": "Cisplatin, gemcitabine and other nucleoside analogues"
+              }
+            ],
+            [
+              {
+                "text": "Matters most with many small fractions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-cycle",
+          "cells": [
+            [
+              {
+                "text": "Cell-cycle effects"
+              }
+            ],
+            [
+              {
+                "text": "Taxanes (hold cells in sensitive G2/M); nucleoside analogues (kill S-phase cells, which radiation spares)"
+              }
+            ],
+            [
+              {
+                "text": "Each kills the cells the other misses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-hypox",
+          "cells": [
+            [
+              {
+                "text": "Less hypoxia, or kill hypoxic cells"
+              }
+            ],
+            [
+              {
+                "text": "Paclitaxel (kills cells, reopens vessels, lowers oxygen use); hypoxia-activated drugs"
+              }
+            ],
+            [
+              {
+                "text": "Improves oxygen for later fractions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-repop",
+          "cells": [
+            [
+              {
+                "text": "Less repopulation"
+              }
+            ],
+            [
+              {
+                "text": "Most cytotoxics given concurrently"
+              }
+            ],
+            [
+              {
+                "text": "Fewer clonogens regrow between fractions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch-cost",
+          "cells": [
+            [
+              {
+                "text": "The price"
+              }
+            ],
+            [
+              {
+                "text": "All"
+              }
+            ],
+            [
+              {
+                "text": "More normal-tissue toxicity; the gain must outweigh it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-nano",
+      "content": [
+        {
+          "text": "High atomic number nanoparticles",
+          "bold": true
+        },
+        {
+          "text": " are a physical way to raise dose inside the tumour. Radiation ejects inner-shell electrons from the heavy atoms ("
+        },
+        {
+          "text": "photoelectric",
+          "concept": "ro-photoelectric-effect"
+        },
+        {
+          "text": " and Auger electrons), adding local dose and free radicals; the effect is largest with kilovoltage beams and smaller at megavoltage. Hafnium oxide particles ("
+        },
+        {
+          "text": "NBTXR3",
+          "bold": true
+        },
+        {
+          "text": ") are injected into the tumour once; in "
+        },
+        {
+          "text": "Act.In.Sarc",
+          "bold": true
+        },
+        {
+          "text": " (Bonvalot, Lancet Oncol 2019), preoperative radiation with NBTXR3 doubled the pathological complete response rate in soft tissue sarcoma of the limb or trunk wall (about "
+        },
+        {
+          "text": "16% vs 8%",
+          "bold": true
+        },
+        {
+          "text": "). The 8e text calls this an EMA approval, which it never was: it received a European "
+        },
+        {
+          "text": "CE mark as a medical device",
+          "bold": true
+        },
+        {
+          "text": " (as Hensify) in 2019 for sarcoma. In July 2025 European authorities reclassified it as a medicinal product, so it is now developed as an investigational drug (JNJ-1900) and is not an approved medicine; a phase 3 trial in older patients with head and neck cancer unfit for cisplatin (NANORAY-312) continues. Systemic nanoparticles rely on the enhanced permeability and retention effect, which is patchy in human tumours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-chemo",
+      "questionId": "q-tn-chemo"
+    },
+    {
+      "type": "text",
+      "id": "b-tn-combo",
+      "content": [
+        {
+          "text": "Combining radiation with microenvironment-normalising drugs rests on four ideas: "
+        },
+        {
+          "text": "normalise first",
+          "bold": true
+        },
+        {
+          "text": " so oxygen and drugs reach the tumour before radiation; let "
+        },
+        {
+          "text": "radiation lower interstitial pressure",
+          "bold": true
+        },
+        {
+          "text": " so large drugs and nanoparticles enter afterwards; give systemic agents that also reach "
+        },
+        {
+          "text": "unirradiated metastases",
+          "bold": true
+        },
+        {
+          "text": "; and use normalisation to let T cells, primed by radiation-induced antigen release, "
+        },
+        {
+          "text": "get into",
+          "bold": true
+        },
+        {
+          "text": " distant tumours. The immune trial evidence (PACIFIC, "
+        },
+        {
+          "text": "PEMBRO-RT",
+          "concept": "ro-pembro-rt"
+        },
+        {
+          "text": " and the negative concurrent head and neck trials) is in "
+        },
+        {
+          "text": "Radiation with immunotherapy: PACIFIC, PEMBRO-RT, the negative trials and combined toxicity",
+          "bold": true
+        },
+        {
+          "text": ", and the dose and lymphopenia questions are in "
+        },
+        {
+          "text": "Radiation immune suppression and the dose, field and timing questions: lymphopenia, fractionation and sequencing",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tn-challenges",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ch-models",
+          "text": [
+            {
+              "text": "Models:",
+              "bold": true
+            },
+            {
+              "text": " subcutaneous implants have a different microenvironment from tumours grown in the organ of origin; human xenografts in immunodeficient mice cannot test immune effects; genetically engineered mouse tumours reproduce stroma best."
+            }
+          ]
+        },
+        {
+          "id": "i-ch-design",
+          "text": [
+            {
+              "text": "Design:",
+              "bold": true
+            },
+            {
+              "text": " test new drugs on top of the real standard (often chemoradiation), with endpoints fixed in advance and reported fully."
+            }
+          ]
+        },
+        {
+          "id": "i-ch-window",
+          "text": [
+            {
+              "text": "Time windows:",
+              "bold": true
+            },
+            {
+              "text": " normalisation fades as tumours switch on other angiogenic pathways; the best gap between radiation and immunotherapy is unknown."
+            }
+          ]
+        },
+        {
+          "id": "i-ch-image",
+          "text": [
+            {
+              "text": "Biomarkers:",
+              "bold": true
+            },
+            {
+              "text": " imaging of perfusion, oxygen and drug distribution is needed to time combinations; histology and sequencing show little of the physiology."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-model",
+      "title": "Where people go wrong: trusting a mouse result",
+      "content": [
+        {
+          "text": "A strong result in a subcutaneous xenograft says little about a human tumour in its organ: the stroma, vessels and immune system all differ. Losartan, hedgehog inhibitors and many sensitisers looked convincing in mice and failed or stalled in patients. Ask which model was used before believing a combination."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tn-india",
+      "content": [
+        {
+          "text": "For Indian practice the useful lesson is "
+        },
+        {
+          "text": "cheap, repurposed drugs are not yet proven sensitisers",
+          "bold": true
+        },
+        {
+          "text": ": losartan, metformin and similar generics are inexpensive, but their benefit with radiation rests on retrospective and phase 2 data, so they belong in trials. Cost shapes the immunotherapy side too: Tata Memorial Centre showed that "
+        },
+        {
+          "text": "low-dose nivolumab",
+          "bold": true
+        },
+        {
+          "text": " (20 mg every 3 weeks) added to oral metronomic chemotherapy improved overall survival in palliative head and neck cancer (Patil, J Clin Oncol 2023), a model of affordable immunotherapy. Bevacizumab biosimilars are widely available in India at lower cost than the originator."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. J Clin Oncol 2023",
+        "Murphy JE et al. JAMA Oncol 2019",
+        "CDSCO approvals of bevacizumab biosimilars"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-nano",
+      "questionId": "q-tn-nano"
+    },
+    {
+      "type": "question",
+      "id": "b-tn-q-rt",
+      "questionId": "q-tn-rt"
+    },
+    {
+      "type": "summary",
+      "id": "b-tn-summary",
+      "points": [
+        {
+          "id": "p-tn-1",
+          "text": [
+            {
+              "text": "Judicious antiangiogenic dosing normalises vessels; too much prunes them and deepens hypoxia."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-2",
+          "text": [
+            {
+              "text": "In mice the normalisation window lasted days and radiation inside it worked better (Winkler 2004)."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-3",
+          "text": [
+            {
+              "text": "Human normalisation is real (Willett 2004, Batchelor 2007) but randomised trials (REGAL, AVAglio, RTOG 0825) gave no OS gain."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-4",
+          "text": [
+            {
+              "text": "Reprogram CAFs (losartan) rather than destroy them (hedgehog inhibitor, PEGPH20 failed)."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-5",
+          "text": [
+            {
+              "text": "Desert, excluded, inflamed: VEGF, TGF-β and hypoxia block T-cell priming, entry and killing."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-6",
+          "text": [
+            {
+              "text": "Checkpoint drugs normalise vessels through CD8 T cells and interferon-γ; high interferon-γ causes regression."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-7",
+          "text": [
+            {
+              "text": "Antiangiogenic plus checkpoint combinations won in NSCLC, renal, liver and endometrial cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-8",
+          "text": [
+            {
+              "text": "Radiation both worsens and relieves hypoxia, and briefly lowers interstitial pressure."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-9",
+          "text": [
+            {
+              "text": "Chemo-RT gains: spatial cooperation, damage, repair, cell cycle, hypoxia, repopulation."
+            }
+          ]
+        },
+        {
+          "id": "p-tn-10",
+          "text": [
+            {
+              "text": "NBTXR3 doubled pCR in sarcoma (16% vs 8%); once CE-marked as a device, it is now an investigational medicinal product, not an approved drug."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tn-window",
+      "stem": "In mouse tumours, radiation given a few days after starting an anti-VEGFR2 antibody worked better than radiation given before it or weeks later. What best explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A transient normalisation window with better perfusion and oxygenation"
+        },
+        {
+          "key": "B",
+          "text": "The antibody directly sensitised cancer cell DNA to radiation"
+        },
+        {
+          "key": "C",
+          "text": "Weeks of the antibody had killed every vessel, so the tumour was already dead"
+        },
+        {
+          "key": "D",
+          "text": "Radiation given first had made the antibody inactive"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Antiangiogenic antibodies act on vessels, not on cancer cell DNA.",
+          "C": "Late on, excess pruning makes tumours more hypoxic, not dead; that is why the late group did worse.",
+          "D": "Radiation does not inactivate antibodies; the order mattered because of vessel state."
+        },
+        "whyRight": "Judicious anti-VEGF therapy briefly **normalises** vessels: pericyte cover rises, leakiness and interstitial pressure fall, oxygen improves. Radiation inside this **window** kills more cells (Winkler, Cancer Cell 2004). Later, continued pruning reduces vessels and hypoxia returns.",
+        "memoryCues": [
+          "Normalise, then irradiate.",
+          "Too long: pruning, hypoxia back."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Vessel effect, not DNA.",
+          "C": "Late = hypoxic, not dead.",
+          "D": "Not the mechanism."
+        },
+        "references": [
+          {
+            "source": "Winkler F et al. Cancer Cell 2004"
+          },
+          {
+            "source": "Jain RK. Nat Med 2001"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "normalisation"
+      ],
+      "teaches": [
+        "b-tn-hyp",
+        "b-tn-modes"
+      ],
+      "concepts": [
+        "ro-vascular-normalisation"
+      ]
+    },
+    {
+      "id": "q-tn-gbm",
+      "stem": "A resident says, \"Normalisation is proven, so cediranib should improve survival in recurrent glioblastoma.\" Which fact answers this best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "REGAL found no survival gain over lomustine, although responders who normalised lived longer"
+        },
+        {
+          "key": "B",
+          "text": "Cediranib never changed vessels on MRI in humans"
+        },
+        {
+          "key": "C",
+          "text": "Normalisation occurs only in mice"
+        },
+        {
+          "key": "D",
+          "text": "Cediranib was too toxic to give"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cediranib did normalise vessels on MRI within a day (Batchelor 2007); that is why the hypothesis seemed proven.",
+          "C": "Human normalisation is documented in glioblastoma and rectal cancer.",
+          "D": "Toxicity was not the reason the phase 3 failed."
+        },
+        "whyRight": "Normalisation is real in patients, and its degree correlated with survival, but **the randomised phase 3 REGAL showed no gain**. The window is short, only some patients normalise, and there is no validated biomarker to select them.",
+        "memoryCues": [
+          "Correlation in responders is not a trial win."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "It did normalise vessels.",
+          "C": "Also seen in patients.",
+          "D": "Not why it failed."
+        },
+        "references": [
+          {
+            "source": "Batchelor TT et al. Cancer Cell 2007"
+          },
+          {
+            "source": "Batchelor TT et al. (REGAL) J Clin Oncol 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "normalisation",
+        "trials"
+      ],
+      "teaches": [
+        "b-tn-evidence"
+      ]
+    },
+    {
+      "id": "q-tn-stroma",
+      "stem": "Which stromal strategy has the most supportive data so far for improving perfusion in pancreatic cancer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reprogramming fibroblasts to a quiet state, for example with losartan"
+        },
+        {
+          "key": "B",
+          "text": "Depleting fibroblasts with a hedgehog inhibitor"
+        },
+        {
+          "key": "C",
+          "text": "Digesting hyaluronan with PEGPH20"
+        },
+        {
+          "key": "D",
+          "text": "Deleting αSMA-positive fibroblasts"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Removing stroma sounds like the direct fix, but the hedgehog inhibitor trial was stopped for harm.",
+          "C": "Digesting the matrix should lower pressure, but HALO-301 was negative.",
+          "D": "In mice, deleting these fibroblasts made tumours more aggressive and immunosuppressed."
+        },
+        "whyRight": "Fibroblasts also restrain tumours, so **destroying** them backfires. **Reprogramming** them (mechanotherapeutics such as losartan) lowers matrix and solid stress, reopens vessels and improves delivery, and gave a 61% R0 rate in a single-arm phase 2 trial, though the later randomised trial (NCT03563248) did not raise R0 resection rates.",
+        "memoryCues": [
+          "Reprogram, don't destroy."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Stopped for harm.",
+          "C": "Negative phase 3.",
+          "D": "Worse tumours in mice."
+        },
+        "references": [
+          {
+            "source": "Murphy JE et al. JAMA Oncol 2019"
+          },
+          {
+            "source": "Van Cutsem E et al. (HALO-301) J Clin Oncol 2020"
+          },
+          {
+            "source": "Özdemir BC et al. Cancer Cell 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stroma"
+      ],
+      "teaches": [
+        "b-tn-deplete",
+        "b-tn-losartan"
+      ]
+    },
+    {
+      "id": "q-tn-order",
+      "stem": "A tumour model has very few perfused vessels because most are compressed. Which order of drugs does the chapter's reasoning favour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mechanotherapeutic first, then an antiangiogenic drug"
+        },
+        {
+          "key": "B",
+          "text": "High-dose antiangiogenic drug alone"
+        },
+        {
+          "key": "C",
+          "text": "Antiangiogenic drug first, then a mechanotherapeutic"
+        },
+        {
+          "key": "D",
+          "text": "No stromal drug; radiation alone will reopen vessels"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Giving more antiangiogenic drug to a poorly perfused tumour prunes the few vessels it has and deepens hypoxia.",
+          "C": "This order suits tumours where antiangiogenic therapy has provoked fibrosis, not tumours short of open vessels.",
+          "D": "Radiation can lower solid stress, but it is not dependable and was not the chapter's point."
+        },
+        "whyRight": "With **few perfused vessels**, decompress first: a mechanotherapeutic reopens small collapsed vessels, giving the later antiangiogenic drug immature vessels to **normalise** rather than prune. Leaky and compressed vessels suit both together; after antiangiogenic therapy a mechanotherapeutic can undo the fibrosis it provokes. All of this is model-based.",
+        "memoryCues": [
+          "Few open vessels: decompress first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Over-prunes.",
+          "C": "Suits post-antiangiogenic fibrosis.",
+          "D": "Not dependable."
+        },
+        "references": [
+          {
+            "source": "Martin JD, Seano G, Jain RK. Annu Rev Physiol 2019"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "stroma",
+        "normalisation"
+      ],
+      "teaches": [
+        "b-tn-order"
+      ]
+    },
+    {
+      "id": "q-tn-desert",
+      "stem": "A biopsy shows T cells crowded in the fibrous stroma at the tumour edge but none among the cancer cells. Which phenotype is this and what is the main barrier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immune excluded; abnormal vessels and dense matrix with TGF-β"
+        },
+        {
+          "key": "B",
+          "text": "Immune desert; lack of antigen presentation"
+        },
+        {
+          "key": "C",
+          "text": "Inflamed; high PD-L1"
+        },
+        {
+          "key": "D",
+          "text": "Immune excluded; lack of tumour antigens"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A desert has few T cells anywhere; here T cells are present but stuck.",
+          "C": "Inflamed tumours have T cells among the cancer cells.",
+          "D": "T cells have been primed and recruited, so antigen is not the missing piece; entry is."
+        },
+        "whyRight": "T cells present but held at the margin or in stroma = **immune excluded**. The barrier is **entry**: few adhesion molecules on abnormal vessels, dense CAF matrix, and TGF-β and CXCL12 signalling. Vascular and stromal normalisation, and TGF-β or CXCR4 blockade, target it.",
+        "memoryCues": [
+          "Excluded: T cells at the door.",
+          "Desert: no T cells at all."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Desert has no T cells.",
+          "C": "Inflamed has T cells inside.",
+          "D": "Entry, not antigen."
+        },
+        "references": [
+          {
+            "source": "Chen DS, Mellman I. Nature 2017"
+          },
+          {
+            "source": "Mariathasan S et al. Nature 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "immunology"
+      ],
+      "teaches": [
+        "b-tn-phenotypes",
+        "b-tn-barriers"
+      ]
+    },
+    {
+      "id": "q-tn-ifn",
+      "stem": "In mouse tumours that respond to checkpoint blockade, vessels become better perfused. Which pair is needed for this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CD8 T cells and interferon-γ"
+        },
+        {
+          "key": "B",
+          "text": "Regulatory T cells and TGF-β"
+        },
+        {
+          "key": "C",
+          "text": "Neutrophils and VEGF"
+        },
+        {
+          "key": "D",
+          "text": "B cells and IL-6"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tregs and TGF-β suppress immunity and promote fibrosis; they work against normalisation.",
+          "C": "VEGF drives abnormal vessels.",
+          "D": "IL-6 is an inflammatory CAF product, not the mediator of checkpoint-induced normalisation."
+        },
+        "whyRight": "Checkpoint-induced normalisation needed **CD8 T cells and interferon-γ** (Zheng 2018). Interferon-γ at low levels raises ICAM-1 and VCAM-1 and fortifies vessels; at high levels it causes regression. Early in tumour growth, Th1 CD4 cells did the same via pericyte recruitment.",
+        "memoryCues": [
+          "CD8 + IFN-γ normalise; too much IFN-γ regresses."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Suppressive.",
+          "C": "Abnormalising.",
+          "D": "Not the mediator."
+        },
+        "references": [
+          {
+            "source": "Zheng X et al. Nat Commun 2018"
+          },
+          {
+            "source": "Tian L et al. Nature 2017"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "immunology",
+        "normalisation"
+      ],
+      "teaches": [
+        "b-tn-icb-normal"
+      ]
+    },
+    {
+      "id": "q-tn-chemo",
+      "stem": "Gemcitabine given with fractionated radiation in pancreatic cancer mainly adds to radiation inside the field by which mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inhibiting repair of sublethal damage and killing S-phase cells"
+        },
+        {
+          "key": "B",
+          "text": "Spatial cooperation only"
+        },
+        {
+          "key": "C",
+          "text": "Being activated in hypoxic cells"
+        },
+        {
+          "key": "D",
+          "text": "Cutting normal-tissue toxicity"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Spatial cooperation is real for any systemic drug, but it is additive and does not explain sensitisation in the field.",
+          "C": "Hypoxia-activated prodrugs are a different class; gemcitabine is a nucleoside analogue.",
+          "D": "Combined treatment raises normal-tissue toxicity; it does not cut it."
+        },
+        "whyRight": "Nucleoside analogues such as gemcitabine **inhibit repair** of sublethal radiation damage and **kill S-phase cells**, which radiation spares; this matters most with many small fractions. The price of every in-field interaction is more normal-tissue toxicity.",
+        "memoryCues": [
+          "Gemcitabine: repair down, S phase killed."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Additive only.",
+          "C": "Wrong class.",
+          "D": "Toxicity goes up."
+        },
+        "references": [
+          {
+            "source": "Steel GG, Peckham MJ. IJROBP 1979"
+          },
+          {
+            "source": "Lawrence TS et al. Semin Radiat Oncol 2003"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chemoradiation"
+      ],
+      "teaches": [
+        "b-tn-chemo"
+      ]
+    },
+    {
+      "id": "q-tn-nano",
+      "stem": "What did the Act.In.Sarc trial show for NBTXR3 hafnium oxide nanoparticles?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About double the pathological complete response rate with preoperative radiation in soft tissue sarcoma"
+        },
+        {
+          "key": "B",
+          "text": "Better overall survival in head and neck cancer"
+        },
+        {
+          "key": "C",
+          "text": "Less wound toxicity after preoperative radiation"
+        },
+        {
+          "key": "D",
+          "text": "Benefit only with carbon ion therapy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Head and neck is being tested in phase 3, but Act.In.Sarc was a sarcoma trial with a pathological endpoint.",
+          "C": "The trial did not show a reduction in wound complications.",
+          "D": "The trial used conventional photon radiation."
+        },
+        "whyRight": "In **Act.In.Sarc**, one intratumoural injection of NBTXR3 before preoperative radiation raised pathological complete response from about **8% to 16%** in limb and trunk wall sarcoma. It received a European CE mark as a device in 2019, but since 2025 Europe treats it as a medicinal product, and it remains investigational.",
+        "memoryCues": [
+          "Hafnium in, pCR doubled."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not shown.",
+          "C": "Not shown.",
+          "D": "Photons."
+        },
+        "references": [
+          {
+            "source": "Bonvalot S et al. (Act.In.Sarc) Lancet Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiosensitisers"
+      ],
+      "teaches": [
+        "b-tn-nano"
+      ],
+      "concepts": [
+        "ro-nbtxr3"
+      ]
+    },
+    {
+      "id": "q-tn-rt",
+      "stem": "Which statement about radiation's effect on tumour oxygenation is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It can both worsen hypoxia (killing oxic cells and endothelium) and relieve it (less oxygen use and less vessel compression)"
+        },
+        {
+          "key": "B",
+          "text": "It always improves oxygenation"
+        },
+        {
+          "key": "C",
+          "text": "It always worsens oxygenation"
+        },
+        {
+          "key": "D",
+          "text": "It has no effect on vessels, only on cancer cells"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Reoxygenation is taught as a general rule, but radiation also kills endothelium and can over-prune.",
+          "C": "Fewer cells consume less oxygen and press less on vessels, so oxygen often improves.",
+          "D": "Radiation kills dividing endothelial cells and changes perfusion and interstitial pressure."
+        },
+        "whyRight": "Radiation's net effect on oxygen is **two-sided**: it removes oxic cells and dividing endothelium (worse), and lowers consumption and solid stress so vessels reopen (better). It also briefly lowers interstitial pressure, letting large molecules in. The balance depends on dose, schedule and tumour.",
+        "memoryCues": [
+          "Radiation cuts both ways on oxygen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not always.",
+          "C": "Not always.",
+          "D": "It does affect vessels."
+        },
+        "references": [
+          {
+            "source": "Martin JD, Seano G, Jain RK. Annu Rev Physiol 2019"
+          },
+          {
+            "source": "Stylianopoulos T et al. PNAS 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiobiology",
+        "microenvironment"
+      ],
+      "teaches": [
+        "b-tn-rt-tme"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tn-jain",
+      "front": "Vascular normalisation hypothesis (Jain 2001)?",
+      "back": "Judicious antiangiogenic dosing prunes immature vessels and fortifies the rest, improving flow and oxygen.",
+      "sourceBlockId": "b-tn-hyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-winkler",
+      "front": "Normalisation window in mice (Winkler 2004)?",
+      "back": "About days 2 to 5 after anti-VEGFR2; radiation in the window worked better.",
+      "sourceBlockId": "b-tn-hyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-modes",
+      "front": "Passive vs active normalisation?",
+      "back": "Passive: pruning immature vessels. Active: fortifying existing vessels with pericytes (more lasting).",
+      "sourceBlockId": "b-tn-modes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-regal",
+      "front": "Cediranib in recurrent glioblastoma (REGAL)?",
+      "back": "Normalised vessels on MRI, but no survival gain over lomustine.",
+      "sourceBlockId": "b-tn-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-willett",
+      "front": "Bevacizumab in rectal cancer (Willett 2004)?",
+      "back": "Lowered interstitial pressure and vessel density, raised pericyte coverage.",
+      "sourceBlockId": "b-tn-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-caf",
+      "front": "Three CAF subtypes?",
+      "back": "Myofibroblastic (matrix), inflammatory (IL-6), antigen-presenting.",
+      "sourceBlockId": "b-tn-caf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-destroy",
+      "front": "Stroma-destroying trials in pancreatic cancer?",
+      "back": "Hedgehog inhibitor IPI-926 stopped for harm; PEGPH20 (HALO-301) negative.",
+      "sourceBlockId": "b-tn-deplete",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-losartan",
+      "front": "Losartan with FOLFIRINOX then chemoradiation (Murphy 2019)?",
+      "back": "R0 resection 61% in locally advanced pancreatic cancer (single-arm phase 2).",
+      "sourceBlockId": "b-tn-losartan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-order",
+      "front": "Few perfused vessels: which drug first?",
+      "back": "Mechanotherapeutic first, then antiangiogenic.",
+      "sourceBlockId": "b-tn-order",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-pheno",
+      "front": "Three immune phenotypes, best to worst for checkpoint drugs?",
+      "back": "Inflamed, excluded, desert.",
+      "sourceBlockId": "b-tn-phenotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-vegf-imm",
+      "front": "Three immune effects of VEGF?",
+      "back": "Blocks dendritic cell maturation; recruits Tregs, MDSCs, M2 macrophages; lowers ICAM-1 and VCAM-1.",
+      "sourceBlockId": "b-tn-barriers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-icb-vessel",
+      "front": "What normalises vessels after checkpoint blockade?",
+      "back": "CD8 T cells and interferon-γ (low levels; high levels cause regression).",
+      "sourceBlockId": "b-tn-icb-normal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-imbrave",
+      "front": "IMbrave150?",
+      "back": "Atezolizumab plus bevacizumab beat sorafenib for OS in unresectable HCC.",
+      "sourceBlockId": "b-tn-aaticb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-impower",
+      "front": "IMpower150?",
+      "back": "Atezolizumab, bevacizumab, carboplatin, paclitaxel in non-squamous NSCLC: longer PFS and OS.",
+      "sourceBlockId": "b-tn-aaticb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-rt-ifp",
+      "front": "What does radiation do to interstitial pressure?",
+      "back": "Lowers it for a while (less solid stress, lymphatics reopen): a window for large drugs.",
+      "sourceBlockId": "b-tn-rt-tme",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-steel",
+      "front": "Six ways chemotherapy adds to radiation?",
+      "back": "Spatial cooperation, more damage, less repair, cell-cycle effects, hypoxia, repopulation.",
+      "sourceBlockId": "b-tn-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-nbt",
+      "front": "NBTXR3 in Act.In.Sarc?",
+      "back": "Preoperative RT plus hafnium oxide: pCR about 16% vs 8%. CE-marked as a device in 2019; reclassified in Europe as a medicinal product (2025), still investigational.",
+      "sourceBlockId": "b-tn-nano",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-models",
+      "front": "Why are human xenografts poor models for microenvironment drugs?",
+      "back": "Immunodeficient mice: no immune system, and mouse stroma.",
+      "sourceBlockId": "b-tn-challenges",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-india",
+      "front": "Low-dose nivolumab trial from Tata Memorial?",
+      "back": "20 mg every 3 weeks with metronomic chemotherapy improved OS in palliative head and neck cancer (Patil 2023).",
+      "sourceBlockId": "b-tn-india",
+      "kind": "manual"
+    }
+  ]
+}

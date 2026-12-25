@@ -1,0 +1,1637 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ph-bt-sources",
+    "title": "Brachytherapy sources, source strength and calibration",
+    "book": "khan-physics-6e",
+    "chapter": 900,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Brachytherapy sources",
+      "Air kerma strength",
+      "Iridium-192 HDR source",
+      "Well chamber calibration",
+      "Source decay calculation",
+      "Permanent seed implant dose"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AAPM TG-43U1 (Rivard 2004)",
+      "AAPM TG-56 code of practice for brachytherapy physics (1997)",
+      "AAPM TG-40 comprehensive QA (1994)",
+      "AAPM TG-64 permanent prostate seed implants (1999)",
+      "ICRU Report 38 (1985)",
+      "ICRU Report 89 (2016)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-19T12:00:00Z"
+  },
+  "warmup": [
+    "q-ps-energy",
+    "q-ps-decay"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ps-sources",
+      "level": 1,
+      "text": "The sources and what decides each one's use",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ps-intro",
+      "content": [
+        {
+          "text": "Brachytherapy puts sealed radioactive sources inside or against the target. Close to a source the dose is governed by the "
+        },
+        {
+          "text": "inverse square law",
+          "bold": true
+        },
+        {
+          "text": ", so it is very high in the target and falls steeply before it reaches normal tissue a few centimetres away. Three properties decide where each source is used: its "
+        },
+        {
+          "text": "photon energy",
+          "bold": true
+        },
+        {
+          "text": " (how far it penetrates and how much shielding staff need), its "
+        },
+        {
+          "text": "half-life",
+          "bold": true
+        },
+        {
+          "text": " (how often it must be replaced, and whether it can be left in for good) and its "
+        },
+        {
+          "text": "specific activity",
+          "bold": true
+        },
+        {
+          "text": " (whether a strong source can be made tiny enough for a stepping afterloader)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-radium",
+      "content": [
+        {
+          "text": "Radium-226",
+          "bold": true
+        },
+        {
+          "text": " founded the subject and the old dosage systems were written for it, but it was abandoned: its decay chain makes "
+        },
+        {
+          "text": "radon gas",
+          "bold": true
+        },
+        {
+          "text": ", so a cracked capsule contaminates the room, and its high-energy gamma rays need heavy shielding. "
+        },
+        {
+          "text": "Caesium-137",
+          "bold": true
+        },
+        {
+          "text": " replaced it for low dose rate gynaecological work because it has a single 0.662 MeV gamma ray and no gaseous daughter. Today most temporary implants use "
+        },
+        {
+          "text": "iridium-192",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "cobalt-60",
+          "bold": true
+        },
+        {
+          "text": " in a high dose rate afterloader, and permanent implants use "
+        },
+        {
+          "text": "iodine-125",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "palladium-103",
+          "bold": true
+        },
+        {
+          "text": " seeds."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-source-table",
+      "caption": "Brachytherapy sources (half-lives and energies from nuclear data; half-value layers in lead as tabulated by Khan)",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Half-life",
+        "Emission used",
+        "HVL lead",
+        "Main use today"
+      ],
+      "rows": [
+        {
+          "id": "r-co60",
+          "cells": [
+            [
+              {
+                "text": "Cobalt-60"
+              }
+            ],
+            [
+              {
+                "text": "5.27 years"
+              }
+            ],
+            [
+              {
+                "text": "Gamma 1.17 and 1.33 MeV (mean 1.25 MeV)"
+              }
+            ],
+            [
+              {
+                "text": "11 mm"
+              }
+            ],
+            [
+              {
+                "text": "HDR afterloader (common in India)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cs137",
+          "cells": [
+            [
+              {
+                "text": "Caesium-137"
+              }
+            ],
+            [
+              {
+                "text": "30 years"
+              }
+            ],
+            [
+              {
+                "text": "Gamma 0.662 MeV"
+              }
+            ],
+            [
+              {
+                "text": "5.5 mm"
+              }
+            ],
+            [
+              {
+                "text": "Old LDR gynaecological sources; constancy checks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ir192",
+          "cells": [
+            [
+              {
+                "text": "Iridium-192"
+              }
+            ],
+            [
+              {
+                "text": "73.8 days"
+              }
+            ],
+            [
+              {
+                "text": "Many gamma lines, mean about 0.38 MeV"
+              }
+            ],
+            [
+              {
+                "text": "2.5 mm"
+              }
+            ],
+            [
+              {
+                "text": "HDR and PDR stepping source; LDR wires"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i125",
+          "cells": [
+            [
+              {
+                "text": "Iodine-125"
+              }
+            ],
+            [
+              {
+                "text": "59.4 days"
+              }
+            ],
+            [
+              {
+                "text": "Photons 27 to 35 keV (mean about 28 keV)"
+              }
+            ],
+            [
+              {
+                "text": "0.025 mm"
+              }
+            ],
+            [
+              {
+                "text": "Permanent prostate seeds; eye plaques"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd103",
+          "cells": [
+            [
+              {
+                "text": "Palladium-103"
+              }
+            ],
+            [
+              {
+                "text": "17.0 days"
+              }
+            ],
+            [
+              {
+                "text": "X-rays about 21 keV"
+              }
+            ],
+            [
+              {
+                "text": "0.008 mm"
+              }
+            ],
+            [
+              {
+                "text": "Permanent prostate seeds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ru106",
+          "cells": [
+            [
+              {
+                "text": "Ruthenium-106"
+              }
+            ],
+            [
+              {
+                "text": "About 1 year"
+              }
+            ],
+            [
+              {
+                "text": "Beta rays from its daughter rhodium-106 (maximum 3.5 MeV)"
+              }
+            ],
+            [
+              {
+                "text": "Not used (beta)"
+              }
+            ],
+            [
+              {
+                "text": "Eye plaques for thinner uveal melanomas"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ps-source-pearl",
+      "content": [
+        {
+          "text": "Energy decides the shielding; half-life decides the logistics.",
+          "bold": true
+        },
+        {
+          "text": " Iridium-192 is changed every three to four months, cobalt-60 about every five years, and I-125 or Pd-103 seeds simply stay in the patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-hdr-source",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "HDR stepping source",
+          "bold": true
+        },
+        {
+          "text": " is a small cylinder of iridium-192, a few millimetres long and well under a millimetre across, welded to the end of a steel drive cable. A new source is about "
+        },
+        {
+          "text": "370 GBq (10 Ci)",
+          "bold": true
+        },
+        {
+          "text": ". Iridium-192 has a high specific activity, so that strength fits in a capsule that passes through a thin needle; the afterloader steps it through "
+        },
+        {
+          "text": "dwell positions",
+          "bold": true
+        },
+        {
+          "text": ", and the time it stays at each shapes the dose. Cobalt-60 HDR sources are made to similar outer dimensions at about "
+        },
+        {
+          "text": "74 GBq (2 Ci)",
+          "bold": true
+        },
+        {
+          "text": ". At the distances that matter clinically the two give "
+        },
+        {
+          "text": "similar dose distributions",
+          "bold": true
+        },
+        {
+          "text": "; the clinical comparison for cervix is in \"Cervical cancer: image-guided adaptive brachytherapy\"."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ps-co60-plan-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b3e9b8b577b817f56cdb876d13904e353555d9a441196373189736854b06e92e",
+        "width": 750,
+        "height": 717
+      },
+      "alt": "Three CT planes of a pelvis (two reconstructions and an axial slice) with an intracavitary applicator in the cervix. Coloured isodose lines from 5.6 Gy to 14 Gy form tight rings around the applicator; a legend lists the isodose levels and the bladder, rectum and HR-CTV contours.",
+      "caption": "A cobalt-60 HDR cervix plan with a 7 Gy prescription: the isodose lines from 5.6 to 14 Gy sit within a centimetre or two of the applicator. This steep fall-off, from inverse square, is the same for every brachytherapy source.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Cobalt-60 HDR cervix brachytherapy isodose distribution in three planes (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12420530/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: J Cancer Res Clin Oncol 2025;151(9):247, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-19"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ps-low-energy",
+      "content": [
+        {
+          "text": "Iodine-125 and palladium-103 seeds",
+          "bold": true
+        },
+        {
+          "text": " are titanium capsules about the size of a grain of rice. Their photons are so soft that tissue absorbs them within a few centimetres and a thin lead sheet stops them, which is why a patient can go home with a hundred seeds in the prostate. The same softness makes the dose very sensitive to the seed's construction, which is one reason the TG-43 formalism uses data measured for each seed model. In the eye, "
+        },
+        {
+          "text": "I-125 seeds in a gold plaque",
+          "bold": true
+        },
+        {
+          "text": " (the COMS design) treat medium uveal melanomas, while "
+        },
+        {
+          "text": "ruthenium-106 beta plaques",
+          "bold": true
+        },
+        {
+          "text": " suit thinner tumours because beta rays penetrate only a few millimetres."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-energy",
+      "questionId": "q-ps-energy"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-ru106",
+      "questionId": "q-ps-ru106"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-strength",
+      "level": 1,
+      "text": "Specifying source strength: from milligrams of radium to the U",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ps-old-units",
+      "content": [
+        {
+          "text": "Old systems specified sources by "
+        },
+        {
+          "text": "milligrams of radium",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "milligram radium equivalent",
+          "bold": true
+        },
+        {
+          "text": ", then by "
+        },
+        {
+          "text": "apparent activity",
+          "bold": true
+        },
+        {
+          "text": ": the activity of an unfiltered point source of the same nuclide that would give the same exposure rate as the real, encapsulated source. Apparent activity was a trap. It depends on the "
+        },
+        {
+          "text": "exposure rate constant",
+          "bold": true
+        },
+        {
+          "text": " used to convert it, and the vendor and the hospital did not always use the same constant, so a source could be specified correctly on paper and still be entered wrongly in the planning system."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-sk",
+      "content": [
+        {
+          "text": "Modern practice uses the "
+        },
+        {
+          "text": "air kerma strength, S_K",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "air kerma rate in vacuo",
+          "bold": true
+        },
+        {
+          "text": " at a distance d along the transverse bisector of the source, multiplied by d squared. In vacuo means corrected for attenuation and scatter in air; d is large compared with the source so the source behaves as a point. Only photons above a cut-off energy, "
+        },
+        {
+          "text": "5 keV",
+          "bold": true
+        },
+        {
+          "text": " in TG-43U1, are counted, so that low-energy characteristic x-rays from the capsule do not inflate it. The unit is "
+        },
+        {
+          "text": "1 U = 1 µGy m² h⁻¹ = 1 cGy cm² h⁻¹",
+          "bold": true
+        },
+        {
+          "text": ". S_K is what the national standards laboratories measure, what the vendor's certificate states, and the quantity the TG-43 formalism starts from (see \"The TG-43 dose formalism, dose-rate classes and implant systems\")."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ps-unit-pearl",
+      "content": [
+        {
+          "text": "1 U = 1 µGy m² h⁻¹ = 1 cGy cm² h⁻¹.",
+          "bold": true
+        },
+        {
+          "text": " Air kerma strength is measured in air, at a distance, and then corrected to vacuum."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-rakr",
+      "content": [
+        {
+          "text": "European and ICRU documents use the "
+        },
+        {
+          "text": "reference air kerma rate",
+          "bold": true
+        },
+        {
+          "text": ": the air kerma rate in vacuo at "
+        },
+        {
+          "text": "1 m",
+          "bold": true
+        },
+        {
+          "text": ", in µGy per hour. It is numerically equal to S_K in U; only the name differs. Multiplied by the treatment time it gives the "
+        },
+        {
+          "text": "total reference air kerma (TRAK)",
+          "bold": true
+        },
+        {
+          "text": ", which ICRU 38 and ICRU 89 ask you to report for every intracavitary treatment because it tracks the integral dose the patient receives and can be compared between centres."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ps-units-trap",
+      "title": "Where people go wrong: entering source strength in the wrong quantity",
+      "content": [
+        {
+          "text": "A planning system expects S_K in U (or reference air kerma rate). Typing an activity in GBq or Ci, or an apparent activity converted with a different exposure rate constant, scales every dwell time by the wrong factor. "
+        },
+        {
+          "text": "Enter the certificate's S_K, then check it against your own measurement and against the decay-corrected value the planning system displays.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-unit",
+      "questionId": "q-ps-unit"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-trak",
+      "questionId": "q-ps-trak"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-calibration",
+      "level": 1,
+      "text": "Calibration: from the national standard to your well chamber",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ps-chain",
+      "content": [
+        {
+          "text": "Every source strength used for a patient is "
+        },
+        {
+          "text": "traceable",
+          "bold": true
+        },
+        {
+          "text": " through a chain. A national "
+        },
+        {
+          "text": "primary standard",
+          "bold": true
+        },
+        {
+          "text": " measures S_K for a source model; for low-energy seeds in the United States this is NIST's wide-angle free-air chamber, introduced in 1999. A "
+        },
+        {
+          "text": "secondary standards laboratory",
+          "bold": true
+        },
+        {
+          "text": " (an ADCL in the United States) uses that standard to calibrate the hospital's "
+        },
+        {
+          "text": "well chamber",
+          "bold": true
+        },
+        {
+          "text": " for that source model. The hospital then measures each new source in its own chamber. For Ir-192 HDR, where for years there was no direct primary standard in the United States, the calibration was built by "
+        },
+        {
+          "text": "interpolating",
+          "bold": true
+        },
+        {
+          "text": " between thimble-chamber calibrations at caesium-137 and a 250 kV x-ray beam (the Goetsch method)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-well",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "well chamber",
+          "bold": true
+        },
+        {
+          "text": " is a re-entrant ionisation chamber: the source is placed in an insert in its central well, so the chamber nearly surrounds it and collects almost all of its radiation. Before use the physicist finds the "
+        },
+        {
+          "text": "sweet spot",
+          "bold": true
+        },
+        {
+          "text": ", the source position along the insert where the response is maximal and flat, by stepping the source through it; small positioning errors there change the reading little. The reading is corrected for "
+        },
+        {
+          "text": "temperature and pressure",
+          "bold": true
+        },
+        {
+          "text": " (for a chamber open to air), "
+        },
+        {
+          "text": "ion recombination",
+          "bold": true
+        },
+        {
+          "text": " and the electrometer calibration, then multiplied by the "
+        },
+        {
+          "text": "calibration coefficient for that source model",
+          "bold": true
+        },
+        {
+          "text": ". A coefficient for one model does not apply to another, because the spectrum and capsule differ. Constancy is checked with a long-lived reference source."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-acceptance",
+      "content": [
+        {
+          "text": "AAPM practice (TG-40, TG-56) is that the physicist "
+        },
+        {
+          "text": "measures every HDR source independently",
+          "bold": true
+        },
+        {
+          "text": " before clinical use and compares the result with the vendor's certificate; a difference of more than about "
+        },
+        {
+          "text": "3%",
+          "bold": true
+        },
+        {
+          "text": " is investigated and resolved before any patient is treated. The measured value is what goes into the planning system. For batches of low-energy seeds, a sample of "
+        },
+        {
+          "text": "at least 10%",
+          "bold": true
+        },
+        {
+          "text": " of the seeds is assayed, and seeds sterile-packed in cartridges can be checked by a third party or with a spare non-sterile batch."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ps-model-trap",
+      "title": "Where people go wrong: using one source model's calibration coefficient for another",
+      "content": [
+        {
+          "text": "After a vendor changes the HDR source model, the old well chamber coefficient may look close enough. It is not valid: "
+        },
+        {
+          "text": "calibrate the chamber for the new model",
+          "bold": true
+        },
+        {
+          "text": " (or obtain the model's coefficient from the standards laboratory) before measuring the new source."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ps-india-cal",
+      "content": [
+        {
+          "text": "In India the "
+        },
+        {
+          "text": "Radiation Standards Section of BARC",
+          "bold": true
+        },
+        {
+          "text": " holds the national standards to which therapy dosimeters, including well chambers for HDR sources, are traceable. "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " expects each new HDR source to come with its supplier's certificate and to be measured by the institution's medical physicist with a calibrated well chamber before treatment, and the QA records to be kept for inspection. A cobalt-60 HDR unit needs this new-source measurement only about once in five years, an iridium-192 unit about four times a year."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: radiation therapy sources, equipment and installations",
+        "BARC Radiation Standards Section: calibration services for therapy dosimeters",
+        "AAPM TG-56 code of practice for brachytherapy physics (Nath 1997)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-sweetspot",
+      "questionId": "q-ps-sweetspot"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-discrepancy",
+      "questionId": "q-ps-discrepancy"
+    },
+    {
+      "type": "heading",
+      "id": "h-ps-decay",
+      "level": 1,
+      "text": "Decay arithmetic for temporary and permanent implants",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ps-decay-law",
+      "content": [
+        {
+          "text": "Source strength falls exponentially: "
+        },
+        {
+          "text": "S = S₀ e^(−λt)",
+          "bold": true
+        },
+        {
+          "text": ", with the decay constant "
+        },
+        {
+          "text": "λ = 0.693 / T½",
+          "bold": true
+        },
+        {
+          "text": ". For iridium-192 that is 0.693 / 73.8 = 0.0094 per day, so an Ir-192 source loses "
+        },
+        {
+          "text": "about 1% of its strength each day",
+          "bold": true
+        },
+        {
+          "text": ", and dwell times for the same plan lengthen by about 1% a day. The planning system decay-corrects S_K from the calibration date, but the physicist checks the date and the displayed strength on every plan, because a wrong calibration date is a silent dose error."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-mean-life",
+      "content": [
+        {
+          "text": "For a "
+        },
+        {
+          "text": "permanent implant",
+          "bold": true
+        },
+        {
+          "text": " the source is never removed, so the total dose is the initial dose rate multiplied by the "
+        },
+        {
+          "text": "mean life",
+          "bold": true
+        },
+        {
+          "text": ", τ = 1 / λ = "
+        },
+        {
+          "text": "1.44 × T½",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "D = Ḋ₀ × 1.44 T½",
+          "bold": true
+        },
+        {
+          "text": ". Using the half-life instead of the mean life underestimates the total dose by about 31%. The fraction of the total dose given by time t is "
+        },
+        {
+          "text": "1 − e^(−λt)",
+          "bold": true
+        },
+        {
+          "text": ": half in one half-life, about 90% in 3.3 half-lives."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ps-permanent-table",
+      "caption": "Permanent prostate seeds: the arithmetic (I-125 prescription per AAPM TG-64; both monotherapy doses reaffirmed by the ABS in 2005; dose rates computed from D = Ḋ₀ × 1.44 T½)",
+      "rowHeaders": true,
+      "columns": [
+        "Seed",
+        "Half-life",
+        "Mean life",
+        "Monotherapy prescription",
+        "Initial dose rate"
+      ],
+      "rows": [
+        {
+          "id": "r-perm-i125",
+          "cells": [
+            [
+              {
+                "text": "Iodine-125"
+              }
+            ],
+            [
+              {
+                "text": "59.4 days"
+              }
+            ],
+            [
+              {
+                "text": "85.5 days"
+              }
+            ],
+            [
+              {
+                "text": "145 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 7 cGy per hour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-perm-pd103",
+          "cells": [
+            [
+              {
+                "text": "Palladium-103"
+              }
+            ],
+            [
+              {
+                "text": "17.0 days"
+              }
+            ],
+            [
+              {
+                "text": "24.5 days"
+              }
+            ],
+            [
+              {
+                "text": "125 Gy"
+              }
+            ],
+            [
+              {
+                "text": "About 21 cGy per hour"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ps-decay-pearl",
+      "content": [
+        {
+          "text": "Permanent implant: total dose = initial dose rate × 1.44 × half-life.",
+          "bold": true
+        },
+        {
+          "text": " Pd-103 gives its dose about three times faster than I-125."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ps-temp-decay",
+      "content": [
+        {
+          "text": "For a "
+        },
+        {
+          "text": "temporary LDR implant",
+          "bold": true
+        },
+        {
+          "text": " lasting hours to a few days with Cs-137 or Ir-192 wires, decay during the treatment is negligible for Cs-137 and small for Ir-192 (about 3% over three days), so dose is dose rate × time, with the source strength corrected to the day of insertion. For an "
+        },
+        {
+          "text": "HDR",
+          "bold": true
+        },
+        {
+          "text": " source the correction is to the day and time of each fraction."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ps-decay-trap",
+      "title": "Where people go wrong: half-life for mean life",
+      "content": [
+        {
+          "text": "Multiplying an I-125 initial dose rate of 7 cGy per hour by the half-life (59.4 days, 1,426 hours) gives about 100 Gy; the true total is about 145 Gy. "
+        },
+        {
+          "text": "Use 1.44 × T½ for a permanent implant.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-meanlife",
+      "questionId": "q-ps-meanlife"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ps-decay",
+      "questionId": "q-ps-decay"
+    },
+    {
+      "type": "summary",
+      "id": "b-ps-summary",
+      "points": [
+        {
+          "id": "p-ps-props",
+          "text": [
+            {
+              "text": "Energy decides shielding and penetration; half-life decides replacement and permanent use; specific activity decides whether a tiny HDR source is possible."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-half",
+          "text": [
+            {
+              "text": "Co-60 5.27 years; Cs-137 30 years; Ir-192 73.8 days; I-125 59.4 days; Pd-103 17.0 days."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-energy",
+          "text": [
+            {
+              "text": "Co-60 mean 1.25 MeV; Cs-137 0.662 MeV; Ir-192 mean about 0.38 MeV; I-125 about 28 keV; Pd-103 about 21 keV; Ru-106 eye plaques are beta emitters."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-sk",
+          "text": [
+            {
+              "text": "Air kerma strength: air kerma rate in vacuo at d times d²; 1 U = 1 µGy m² h⁻¹ = 1 cGy cm² h⁻¹; 5 keV cut-off."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-trak",
+          "text": [
+            {
+              "text": "Reference air kerma rate at 1 m equals S_K numerically; TRAK is reported for every intracavitary treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-well",
+          "text": [
+            {
+              "text": "Well chamber at its sweet spot, corrected for temperature, pressure and recombination, with the coefficient for that source model."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-3pc",
+          "text": [
+            {
+              "text": "Measure every HDR source; investigate more than about 3% from the certificate; assay at least 10% of a seed batch."
+            }
+          ]
+        },
+        {
+          "id": "p-ps-meanlife",
+          "text": [
+            {
+              "text": "Permanent implant dose = Ḋ₀ × 1.44 T½; Ir-192 loses about 1% a day."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ps-energy",
+      "stem": "A ward nurse asks which of these brachytherapy sources is stopped by the thinnest layer of lead. Which is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cobalt-60"
+        },
+        {
+          "key": "B",
+          "text": "Caesium-137"
+        },
+        {
+          "key": "C",
+          "text": "Iridium-192"
+        },
+        {
+          "key": "D",
+          "text": "Palladium-103"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cobalt-60 is a familiar HDR source, but its 1.25 MeV gamma rays need the thickest lead of all, about 11 mm per half-value layer.",
+          "B": "Caesium-137 replaced radium partly because it is easier to handle, but its 0.662 MeV gamma ray still needs several millimetres of lead per halving.",
+          "C": "Iridium-192 is lower in energy than cobalt and caesium, so it feels like the answer, but at a mean of about 0.38 MeV it still needs millimetres of lead."
+        },
+        "whyRight": "Shielding follows photon energy. **Palladium-103** emits x-rays of about 21 keV, so its half-value layer in lead is a few thousandths of a millimetre; I-125 (about 28 keV) is similar. This is why permanent-seed patients can go home.",
+        "memoryCues": [
+          "Soft seeds, thin lead.",
+          "The lower the keV, the thinner the shield."
+        ],
+        "allOptions": {
+          "A": "Thickest lead.",
+          "B": "Mid-energy.",
+          "C": "Still millimetres of lead.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: brachytherapy source table"
+          },
+          {
+            "source": "NNDC nuclear data"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "sources"
+      ],
+      "teaches": [
+        "b-ps-source-table"
+      ]
+    },
+    {
+      "id": "q-ps-ru106",
+      "stem": "Why is a ruthenium-106 plaque chosen for a thin uveal melanoma rather than for a thick one?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It emits beta rays, whose dose falls off within a few millimetres"
+        },
+        {
+          "key": "B",
+          "text": "Its half-life is too short for a thick tumour"
+        },
+        {
+          "key": "C",
+          "text": "Its photons are too energetic for the eye"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be made in a curved plaque"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Half-life affects how often plaques are replaced; at about a year Ru-106 lasts longer than I-125, so half-life is not the limit.",
+          "C": "Ruthenium-106 plaques are used for their beta rays, not photons; the problem is too little penetration, not too much.",
+          "D": "Ruthenium plaques are made curved to fit the globe; shape is not the limit."
+        },
+        "whyRight": "Ru-106 decays to rhodium-106, whose **beta rays** penetrate only a few millimetres of tissue. That spares the rest of the eye for a thin tumour but cannot reach the apex of a thick one, where an **I-125 plaque** (photons) is used.",
+        "memoryCues": [
+          "Beta for thin, iodine for thick."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Half-life about a year.",
+          "C": "Beta emitter, not photons.",
+          "D": "Plaques are curved."
+        },
+        "references": [
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: eye plaques"
+          },
+          {
+            "source": "ABS-OOTF consensus guidelines for uveal melanoma brachytherapy (2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "sources"
+      ],
+      "teaches": [
+        "b-ps-low-energy",
+        "b-ps-source-table"
+      ]
+    },
+    {
+      "id": "q-ps-unit",
+      "stem": "What is 1 U of air kerma strength?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 µGy m² h⁻¹, which equals 1 cGy cm² h⁻¹"
+        },
+        {
+          "key": "B",
+          "text": "1 mCi of apparent activity"
+        },
+        {
+          "key": "C",
+          "text": "1 cGy per hour in water at 1 cm"
+        },
+        {
+          "key": "D",
+          "text": "1 mg radium equivalent"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Apparent activity was the quantity S_K replaced; the conversion between them depends on an exposure rate constant.",
+          "C": "Dose rate in water at 1 cm per unit S_K is the dose-rate constant Λ, a different quantity with units cGy h⁻¹ U⁻¹.",
+          "D": "Milligram radium equivalent is the oldest specification and is not a unit of air kerma."
+        },
+        "whyRight": "**S_K = K̇_air(d) × d²**, measured in vacuo along the transverse bisector. **1 U = 1 µGy m² h⁻¹ = 1 cGy cm² h⁻¹.** It is measured in air, not water.",
+        "memoryCues": [
+          "U is air kerma rate times distance squared."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Old quantity.",
+          "C": "That is Λ.",
+          "D": "Oldest quantity."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-43U1 (Rivard 2004)"
+          },
+          {
+            "source": "AAPM TG-56 (Nath 1997)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "dosimetry"
+      ],
+      "teaches": [
+        "b-ps-sk"
+      ]
+    },
+    {
+      "id": "q-ps-trak",
+      "stem": "ICRU 38 and ICRU 89 ask you to report total reference air kerma for an intracavitary treatment. What does it tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The integral radiation the patient received, comparable between centres"
+        },
+        {
+          "key": "B",
+          "text": "The dose at point A"
+        },
+        {
+          "key": "C",
+          "text": "The D2cm³ of the bladder"
+        },
+        {
+          "key": "D",
+          "text": "The minimum dose to the CTV-HR"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Point A dose comes from the plan geometry; TRAK is independent of any point.",
+          "C": "Organ D2cm³ needs contours and a DVH; TRAK uses only source strength and time.",
+          "D": "Target coverage also needs contours; TRAK is a source-based quantity."
+        },
+        "whyRight": "**TRAK = reference air kerma rate × treatment time**, summed over sources and dwells. It reflects how much radiation was put into the patient and so tracks integral dose and some late effects. It can be compared between centres because it does not depend on contours or points.",
+        "memoryCues": [
+          "TRAK: how much radiation went in, not where it went."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Geometric point.",
+          "C": "Needs DVH.",
+          "D": "Needs contours."
+        },
+        "references": [
+          {
+            "source": "ICRU Report 38 (1985)"
+          },
+          {
+            "source": "ICRU Report 89 (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "reporting"
+      ],
+      "teaches": [
+        "b-ps-rakr"
+      ]
+    },
+    {
+      "id": "q-ps-sweetspot",
+      "stem": "Before measuring a new HDR source in the well chamber, the physicist steps the source along the insert and records the reading at each position. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To find the sweet spot, where the response is maximal and insensitive to small positioning errors"
+        },
+        {
+          "key": "B",
+          "text": "To measure the source's half-life"
+        },
+        {
+          "key": "C",
+          "text": "To check for a leaking source"
+        },
+        {
+          "key": "D",
+          "text": "To calibrate the electrometer"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Half-life is a nuclear constant; it is not measured in a few minutes of stepping.",
+          "C": "Leakage is checked by a wipe test, not by a response curve.",
+          "D": "The electrometer is calibrated separately by the standards laboratory."
+        },
+        "whyRight": "The well chamber's response varies along the insert. At the **sweet spot** it is maximal and nearly flat, so a millimetre of positioning error barely changes the reading. The calibration coefficient applies at that position.",
+        "memoryCues": [
+          "Measure at the top of the curve, where it is flat."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not measured this way.",
+          "C": "Wipe test.",
+          "D": "Done by the lab."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-56 (Nath 1997)"
+          },
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: source calibration"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "calibration"
+      ],
+      "teaches": [
+        "b-ps-well"
+      ]
+    },
+    {
+      "id": "q-ps-discrepancy",
+      "stem": "Your well chamber measures a new Ir-192 HDR source 4.5% weaker than its certificate. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat with the certificate value"
+        },
+        {
+          "key": "B",
+          "text": "Investigate and resolve the difference before any clinical use"
+        },
+        {
+          "key": "C",
+          "text": "Average the two values"
+        },
+        {
+          "key": "D",
+          "text": "Treat with your value and report later"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The certificate is not checked by anyone else in the hospital; that is exactly why the independent measurement exists.",
+          "C": "Averaging hides an error that may be in either measurement; neither number is yet trustworthy.",
+          "D": "Your value may itself be wrong (wrong coefficient, insert or sweet spot); a 4.5% difference must be explained first."
+        },
+        "whyRight": "AAPM practice is that a difference of more than **about 3%** between the institution's measurement and the certificate is **investigated before treatment**: repeat the measurement, check the calibration coefficient (right model?), insert, sweet spot, temperature and pressure, and contact the vendor. Treat only once the cause is known.",
+        "memoryCues": [
+          "Over 3%: stop and explain."
+        ],
+        "allOptions": {
+          "A": "Unchecked.",
+          "B": "Correct.",
+          "C": "Hides the error.",
+          "D": "Unexplained."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-40 (Kutcher 1994)"
+          },
+          {
+            "source": "AAPM TG-56 (Nath 1997)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "calibration",
+        "qa"
+      ],
+      "teaches": [
+        "b-ps-acceptance"
+      ]
+    },
+    {
+      "id": "q-ps-meanlife",
+      "stem": "An I-125 prostate implant starts at 7 cGy per hour. About what total dose will it give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 Gy"
+        },
+        {
+          "key": "B",
+          "text": "145 Gy"
+        },
+        {
+          "key": "C",
+          "text": "168 Gy"
+        },
+        {
+          "key": "D",
+          "text": "210 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "About 100 Gy is what you get if you multiply by the half-life; a permanent implant keeps giving dose beyond one half-life.",
+          "C": "168 Gy is 7 cGy per hour times 100 days; there is no 100-day rule.",
+          "D": "210 Gy would need about 1.44 × 87 days, a longer half-life than iodine-125 has."
+        },
+        "whyRight": "Total dose = **Ḋ₀ × 1.44 × T½** = 7 cGy/h × 1.44 × 59.4 days × 24 h = about **14,400 cGy, 144 Gy**, which is why an initial rate of about 7 cGy per hour matches the 145 Gy monotherapy prescription.",
+        "memoryCues": [
+          "Mean life is 1.44 half-lives."
+        ],
+        "allOptions": {
+          "A": "Used half-life.",
+          "B": "Correct.",
+          "C": "No such rule.",
+          "D": "Wrong half-life."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-64 (Yu 1999)"
+          },
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: permanent implants"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "calculation"
+      ],
+      "teaches": [
+        "b-ps-mean-life",
+        "b-ps-permanent-table"
+      ]
+    },
+    {
+      "id": "q-ps-decay",
+      "stem": "An Ir-192 HDR source measured 40,000 U on its calibration day. About what is its strength 74 days later?",
+      "options": [
+        {
+          "key": "A",
+          "text": "40,000 U"
+        },
+        {
+          "key": "B",
+          "text": "30,000 U"
+        },
+        {
+          "key": "C",
+          "text": "20,000 U"
+        },
+        {
+          "key": "D",
+          "text": "10,000 U"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Planning systems decay-correct automatically, which can make the strength feel fixed, but the source decays every day.",
+          "B": "30,000 U is roughly the strength after about a month, not after one half-life.",
+          "D": "10,000 U would be two half-lives, about 148 days."
+        },
+        "whyRight": "74 days is about one **half-life of Ir-192 (73.8 days)**, so the strength halves to about **20,000 U** and every dwell time doubles. This is why Ir-192 sources are replaced every three to four months.",
+        "memoryCues": [
+          "Ir-192: half in 74 days, about 1% a day."
+        ],
+        "allOptions": {
+          "A": "Ignores decay.",
+          "B": "About a month.",
+          "C": "Correct.",
+          "D": "Two half-lives."
+        },
+        "references": [
+          {
+            "source": "NNDC nuclear data"
+          },
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: source decay"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "calculation"
+      ],
+      "teaches": [
+        "b-ps-decay-law",
+        "b-ps-source-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ps-radium",
+      "front": "Why was radium-226 abandoned?",
+      "back": "Its decay chain makes radon gas (contamination if the capsule cracks) and its high-energy gamma rays need heavy shielding.",
+      "sourceBlockId": "b-ps-radium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-halflives",
+      "front": "Half-lives: Co-60, Cs-137, Ir-192, I-125, Pd-103?",
+      "back": "5.27 years, 30 years, 73.8 days, 59.4 days, 17.0 days.",
+      "sourceBlockId": "b-ps-source-table",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ps-energies",
+      "front": "Mean energies: Co-60, Cs-137, Ir-192, I-125, Pd-103?",
+      "back": "1.25 MeV, 0.662 MeV, about 0.38 MeV, about 28 keV, about 21 keV.",
+      "sourceBlockId": "b-ps-source-table",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ps-hdr",
+      "front": "Strength of a new HDR Ir-192 source and Co-60 source?",
+      "back": "About 370 GBq (10 Ci) for Ir-192; about 74 GBq (2 Ci) for Co-60.",
+      "sourceBlockId": "b-ps-hdr-source",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-ru",
+      "front": "Ru-106 versus I-125 eye plaque?",
+      "back": "Ru-106 gives beta rays (a few mm): thin tumours. I-125 photons reach the apex of thicker tumours.",
+      "sourceBlockId": "b-ps-low-energy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-sk",
+      "front": "Define air kerma strength.",
+      "back": "Air kerma rate in vacuo at distance d on the transverse bisector, times d², counting photons above 5 keV. 1 U = 1 µGy m² h⁻¹ = 1 cGy cm² h⁻¹.",
+      "sourceBlockId": "b-ps-sk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-apparent",
+      "front": "What was wrong with apparent activity?",
+      "back": "It depends on the exposure rate constant used; vendor and hospital could use different ones, so the strength could be entered wrongly.",
+      "sourceBlockId": "b-ps-old-units",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-rakr",
+      "front": "Reference air kerma rate and TRAK?",
+      "back": "Air kerma rate in vacuo at 1 m (equal to S_K in U). TRAK = that rate × time; report it for intracavitary treatments (ICRU 38, 89).",
+      "sourceBlockId": "b-ps-rakr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-chain",
+      "front": "The calibration chain for a brachytherapy source?",
+      "back": "Primary standard (e.g. NIST WAFAC for seeds) → secondary lab (ADCL) calibrates your well chamber for the model → you measure each source.",
+      "sourceBlockId": "b-ps-chain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-goetsch",
+      "front": "How was Ir-192 HDR calibrated without a primary standard in the US?",
+      "back": "By interpolating thimble-chamber calibrations between Cs-137 and 250 kV x-rays (Goetsch method).",
+      "sourceBlockId": "b-ps-chain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-well",
+      "front": "Well chamber corrections?",
+      "back": "Sweet spot position, temperature and pressure, ion recombination, electrometer, and a calibration coefficient for that source model.",
+      "sourceBlockId": "b-ps-well",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-3pc",
+      "front": "Institution's HDR measurement differs from certificate by more than?",
+      "back": "About 3%: investigate before treating. For seed batches assay at least 10%.",
+      "sourceBlockId": "b-ps-acceptance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-decayday",
+      "front": "How fast does Ir-192 decay per day?",
+      "back": "About 1% per day (λ = 0.693 / 73.8 days).",
+      "sourceBlockId": "b-ps-decay-law",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-meanlife",
+      "front": "Total dose of a permanent implant?",
+      "back": "D = Ḋ₀ × 1.44 × T½ (the mean life).",
+      "sourceBlockId": "b-ps-mean-life",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ps-rx",
+      "front": "Monotherapy prescriptions for prostate seeds?",
+      "back": "I-125 145 Gy, Pd-103 125 Gy (TG-64 for I-125; ABS 2005 for both).",
+      "sourceBlockId": "b-ps-permanent-table",
+      "kind": "auto"
+    }
+  ]
+}

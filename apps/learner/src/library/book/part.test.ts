@@ -1,9 +1,10 @@
 import type { LibraryCounts, LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { partItems, runLine } from './part';
-import { emptySections, homeEyebrow, noteMeta, partLine, SHOW_ALL } from './show';
+import { partItems, runLine, sectionLine } from './part';
+import { homeLine, noteLabel, partLine, partSpoken, partTally, rowWords, SHOW_ALL, titleParts, type Show } from './show';
 
-const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
+const TO_READ: Show = { pick: 'toRead', hy: false, short: false };
+const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, short: 1, shortRead: 0, shortHighYield: 1, shortHighYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
 const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
   slug,
   title: slug,
@@ -15,6 +16,7 @@ const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): L
   checks: 4,
   checksAnswered: 0,
   checksRight: 0,
+  stoppedAt: null,
   sections: [],
   reviewedBy: 'x',
   reviewedAt: null,
@@ -46,21 +48,19 @@ describe('a part as one list (boards LibPart*, LibStates)', () => {
     ],
   );
 
-  it('heads each section, joins chapters with no note into one run, and heads a chapter with two notes once', () => {
+  it('heads each section, and joins chapters with no note into one run', () => {
     const items = partItems(p, SHOW_ALL);
-    expect(items.map((i) => i.kind)).toEqual(['section', 'note', 'run', 'note', 'section', 'chapter', 'note', 'note', 'run']);
+    expect(items.map((i) => i.kind)).toEqual(['section', 'note', 'run', 'note', 'section', 'note', 'note', 'run']);
     const run = items[2] as Extract<(typeof items)[number], { kind: 'run' }>;
     expect(runLine(run)).toBe('Ch 120–121 · no notes yet');
-    const lone = items[8] as Extract<(typeof items)[number], { kind: 'run' }>;
+    const lone = items[7] as Extract<(typeof items)[number], { kind: 'run' }>;
     expect(runLine(lone)).toBe('Ch 139 · Chapter 139');
-    expect(items.filter((i) => 'place' in i).map((i) => ('place' in i ? i.place : ''))).toEqual(['first', 'mid', 'last', 'first', 'mid', 'mid', 'last']);
   });
 
-  it('under a filter hides runs and rows, and joins sections left with nothing into one line', () => {
-    const items = partItems(p, { pick: 'toRead', hy: false });
-    expect(items.map((i) => i.kind)).toEqual(['section', 'note', 'empty']);
-    expect(items[2]).toMatchObject({ text: 'Section 2 · none to read' });
-    expect(items[1]).toMatchObject({ place: 'only' });
+  it('under a filter hides runs, rows that do not match and sections left with nothing', () => {
+    const items = partItems(p, TO_READ);
+    expect(items.map((i) => i.kind)).toEqual(['section', 'note']);
+    expect(items[0]).toMatchObject({ title: 'Basic Considerations', line: '2 notes' });
   });
 });
 
@@ -71,41 +71,55 @@ describe('a chapter another note covers (topic.alsoCovers)', () => {
   it('is its own row, opening the covering note, and breaks the run of chapters with no note', () => {
     const items = partItems(p, SHOW_ALL);
     expect(items.map((i) => i.kind)).toEqual(['note', 'covered', 'run']);
-    expect(items[1]).toMatchObject({ number: 123, title: 'Chapter 123', by, place: 'mid' });
+    expect(items[1]).toMatchObject({ number: 123, title: 'Chapter 123', by });
     expect(items[2]).toMatchObject({ from: 124, to: 125 });
   });
 
   it('hides under a filter, as a run does', () => {
-    expect(partItems(p, { pick: 'toRead', hy: false }).map((i) => i.kind)).toEqual(['note']);
+    expect(partItems(p, TO_READ).map((i) => i.kind)).toEqual(['note']);
   });
 });
 
 describe('the words', () => {
-  it("says a part's line in each filter", () => {
-    expect(partLine(counts({ notes: 31, read: 6 }), SHOW_ALL)).toBe('6 of 31 notes read');
-    expect(partLine(counts({ notes: 0, chapters: 4 }), SHOW_ALL)).toBe('4 chapters · notes on the way');
-    expect(partLine(counts({ notes: 9, read: 2, highYield: 9, highYieldRead: 2 }), { pick: 'toRead', hy: true })).toBe('7 high-yield to read · 2 of 9 read');
+  it("says a part's line", () => {
+    expect(partLine(5, counts({ notes: 31, read: 6 }))).toBe('Part 5, 6 of 31 read');
+    expect(partLine(5, counts({ notes: 31, read: 6 }), true)).toBe('6 of 31 read');
+    expect(partLine(5, counts({ notes: 0 }), true)).toBe('Notes on the way');
+    expect(partLine(0, counts({ notes: 9, read: 0 }))).toBe('0 of 9 read');
   });
-  it("says Home's eyebrow", () => {
-    expect(homeEyebrow("HARRISON'S 21E", 20, 20, SHOW_ALL)).toBe("HARRISON'S 21E · 20 parts");
-    expect(homeEyebrow("HARRISON'S 21E", 20, 10, { pick: 'toRead', hy: true })).toBe('10 parts with high yield to read');
+  it("counts a part's row: read of all once begun, else how many, else what the filter leaves", () => {
+    expect(partTally(counts({ notes: 118, read: 2 }), SHOW_ALL)).toEqual({ text: '2 of 118', begun: true });
+    expect(partTally(counts({ notes: 60, read: 0 }), SHOW_ALL)).toEqual({ text: '60', begun: false });
+    expect(partTally(counts({ notes: 0, read: 0 }), SHOW_ALL)).toEqual({ text: 'On the way', begun: false });
+    expect(partTally(counts({ notes: 9, read: 2 }), TO_READ)).toEqual({ text: '7', begun: false });
+    expect(partSpoken(counts({ short: 4, shortRead: 1 }), { pick: 'toRead', hy: false, short: true })).toBe('3 notes to read, up to 15 minutes');
+    expect(partSpoken(counts({ notes: 1, read: 0 }), SHOW_ALL)).toBe('0 of 1 note read');
   });
-  it("gives a note's one meta line", () => {
-    expect(noteMeta(note('a', 119, { state: 'read', checksAnswered: 5, checksRight: 4 }))).toBe('Ch 119 · Read · 4 of 5 right');
-    expect(noteMeta(note('a', 122))).toBe('Ch 122 · 10 min · 4 checks');
-    expect(noteMeta(note('a', 130, { state: 'continue', minutesLeft: 6 }))).toBe('Ch 130 · Continue · 6 min left');
-    expect(noteMeta(note('a', 128, { state: 'today', minutes: 12 }))).toBe('Ch 128 · Today · 12 min');
-    // A phone row with the limit's clock chip drops the checks and the score, so the line stays whole (R1-179 L1).
-    expect(noteMeta(note('a', 122), true, true)).toBe('Ch 122 · 10 min');
-    expect(noteMeta(note('a', 119, { state: 'read', checksAnswered: 5, checksRight: 4 }), true, true)).toBe('Ch 119 · Read');
-    expect(noteMeta(note('a', 130, { state: 'continue', minutesLeft: 6 }), true, true)).toBe('Ch 130 · Continue · 6 min');
-    // Beside the High yield tag on a phone, "left" is dropped rather than cut (design pass F2).
-    expect(noteMeta(note('a', 138, { state: 'continue', minutesLeft: 7 }), true)).toBe('Ch 138 · Continue · 7 min');
+  it('combines High yield and Up to 15 min', () => {
+    expect(homeLine(counts({ shortHighYield: 1, shortHighYieldRead: 0 }), 1, { pick: 'all', hy: true, short: true })).toBe('1 note, 1 part');
+    expect(homeLine(counts({ short: 106 }), 14, { ...SHOW_ALL, short: true })).toBe('106 notes, 14 parts');
   });
+  it('splits a title at its colon: the topic, then what it covers', () => {
+    expect(titleParts('Osteomyelitis: haematogenous, vertebral')).toEqual({ name: 'Osteomyelitis', about: 'Haematogenous, vertebral' });
+    expect(titleParts('Fever of unknown origin')).toEqual({ name: 'Fever of unknown origin', about: null });
+  });
+  it("gives a note's row: the topic, one line under it, and the time left", () => {
+    expect(rowWords(note('Osteomyelitis: vertebral', 126))).toEqual({ name: 'Osteomyelitis', under: 'Vertebral', time: '10 min', today: false });
+    expect(rowWords(note('Endocarditis', 128, { state: 'continue', minutesLeft: 7, stoppedAt: 'Diagnosis' }))).toEqual({ name: 'Endocarditis', under: 'You stopped at: Diagnosis', time: '7 min left', today: false });
+    expect(rowWords(note('Fever', 122, { state: 'read', checksAnswered: 5, checksRight: 4 }))).toEqual({ name: 'Fever', under: 'Read, 4 of 5 checks right', time: null, today: false });
+    expect(rowWords(note('Fever: causes', 122, { state: 'read' })).under).toBe('Read');
+    expect(rowWords(note('Fever', 122, { state: 'today' })).today).toBe(true);
+  });
+  it('reads a row to a screen reader, its whole title first', () => {
+    expect(noteLabel(note('Osteomyelitis: vertebral', 126))).toBe('Osteomyelitis: vertebral. 10 min. Chapter 126.');
+    expect(noteLabel(note('Endocarditis', 128, { state: 'continue', minutesLeft: 7, stoppedAt: 'Diagnosis' }))).toBe('Endocarditis. You stopped at: Diagnosis. 7 min left. Chapter 128.');
+  });
+});
 
-  it('reads four or more empty sections in a row as a range, three or fewer as a list', () => {
-    expect(emptySections([14, 15, 16, 17, 18, 19, 20], { pick: 'read', hy: false })).toBe('Sections 14 to 20 · none read');
-    expect(emptySections([3, 4, 5], { pick: 'read', hy: false })).toBe('Sections 3, 4 and 5 · none read');
-    expect(emptySections([3, 5, 6, 7], { pick: 'read', hy: false })).toBe('Sections 3, 5, 6 and 7 · none read');
+describe('a section’s count', () => {
+  it('is its notes, or how many the filter leaves; one with none yet says so', () => {
+    expect(sectionLine(counts(), SHOW_ALL)).toBe('3 notes');
+    expect(sectionLine(counts({ notes: 2, read: 1 }), TO_READ)).toBe('1 note');
+    expect(sectionLine(counts({ notes: 0, read: 0, highYield: 0 }), SHOW_ALL)).toBe('No notes yet');
   });
 });

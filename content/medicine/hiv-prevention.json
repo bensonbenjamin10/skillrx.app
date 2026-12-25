@@ -55,6 +55,28 @@
     "q-hivp-pep",
     "q-hivp-infant"
   ],
+  "concepts": [
+    {
+      "slug": "hiv-post-exposure-prophylaxis",
+      "name": "HIV post-exposure prophylaxis",
+      "definition": [
+        {
+          "text": "28 days of three antiretrovirals after a risky exposure, started as soon as possible: ideally within 2 hours (NACO) or 24 hours (WHO) and no later than 72 hours. TLD is the usual regimen."
+        }
+      ],
+      "block": "b-hivp-pep"
+    },
+    {
+      "slug": "hiv-pre-exposure-prophylaxis",
+      "name": "HIV pre-exposure prophylaxis (PrEP)",
+      "definition": [
+        {
+          "text": "Antiretrovirals taken by HIV-negative people at substantial risk. Daily oral tenofovir DF with emtricitabine (or lamivudine) prevents over 90% of sexual infections; it fails mostly from missed doses."
+        }
+      ],
+      "block": "b-hivp-prep"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -93,7 +115,8 @@
         },
         {
           "text": "opioid substitution therapy",
-          "bold": true
+          "bold": true,
+          "concept": "opioid-substitution-therapy"
         },
         {
           "text": ", prevents blood-borne spread. "
@@ -123,7 +146,14 @@
           "bold": true
         },
         {
-          "text": " In the HPTN 052 trial, early ART for the partner with HIV cut transmission to the other partner by about 96%; later couple studies found no linked transmission at all from suppressed partners."
+          "text": " In the HPTN 052 trial, "
+        },
+        {
+          "text": "early ART",
+          "concept": "antiretroviral-therapy"
+        },
+        {
+          "text": " for the partner with HIV cut transmission to the other partner by about 96%; later couple studies found no linked transmission at all from suppressed partners."
         }
       ]
     },
@@ -142,8 +172,13 @@
           "text": " run with community organisations for female sex workers, men who have sex with men, transgender and hijra people, people who inject drugs, migrants and truckers: condoms, STI treatment, needle-syringe programmes and "
         },
         {
-          "text": "opioid substitution therapy with buprenorphine",
+          "text": "opioid substitution therapy with ",
           "bold": true
+        },
+        {
+          "text": "buprenorphine",
+          "bold": true,
+          "concept": "buprenorphine"
         },
         {
           "text": ", testing, and linkage to ART. Blood banks screen every unit, and transfusion-transmitted HIV is now rare. The programme aims to end AIDS as a public health threat by 2030, in line with the SDGs."
@@ -207,7 +242,25 @@
           "text": " after the exposure. WHO does not start it after 72 hours; NACO allows a later start only after counselling on its low benefit. WHO and NACO now give "
         },
         {
-          "text": "TLD (tenofovir, lamivudine and dolutegravir) for 28 days",
+          "text": "TLD (",
+          "bold": true
+        },
+        {
+          "text": "tenofovir",
+          "bold": true,
+          "concept": "tenofovir"
+        },
+        {
+          "text": ", lamivudine and ",
+          "bold": true
+        },
+        {
+          "text": "dolutegravir",
+          "bold": true,
+          "concept": "dolutegravir"
+        },
+        {
+          "text": ") for 28 days",
           "bold": true
         },
         {
@@ -264,7 +317,14 @@
               "bold": true
             },
             {
-              "text": ": a vaccinated responder needs nothing more; an unvaccinated person gets the vaccine and, if the source is HBsAg positive, hepatitis B immunoglobulin."
+              "text": ": a vaccinated responder needs nothing more; an unvaccinated person gets the vaccine and, if the source is HBsAg positive, "
+            },
+            {
+              "text": "hepatitis B immunoglobulin",
+              "concept": "hbig"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -576,7 +636,14 @@
           "bold": true
         },
         {
-          "text": ", not PrEP: PEP's three drugs treat a possible new infection. After the 28 days, test again and move straight to PrEP if the risk continues. Flu-like illness in the weeks before starting PrEP may be acute HIV: defer PrEP and retest, with an RNA test where available."
+          "text": ", not PrEP: PEP's three drugs treat a possible new infection. After the 28 days, test again and move straight to PrEP if the risk continues. Flu-like illness in the weeks before starting PrEP may be "
+        },
+        {
+          "text": "acute HIV",
+          "concept": "acute-hiv-infection"
+        },
+        {
+          "text": ": defer PrEP and retest, with an RNA test where available."
         }
       ]
     },
@@ -661,7 +728,14 @@
               "bold": true
             },
             {
-              "text": ", whatever the CD4 count or gestation, the same day if possible, and continue it through breastfeeding and for life."
+              "text": ", whatever the "
+            },
+            {
+              "text": "CD4 count",
+              "concept": "cd4-count"
+            },
+            {
+              "text": " or gestation, the same day if possible, and continue it through breastfeeding and for life."
             }
           ]
         },
@@ -1017,6 +1091,9 @@
       "teaches": [
         "b-hivp-pep",
         "b-hivp-pep-trap"
+      ],
+      "concepts": [
+        "hiv-post-exposure-prophylaxis"
       ]
     },
     {
@@ -1131,6 +1208,9 @@
       ],
       "teaches": [
         "b-hivp-prep"
+      ],
+      "concepts": [
+        "hiv-pre-exposure-prophylaxis"
       ]
     },
     {

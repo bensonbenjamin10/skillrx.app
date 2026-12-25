@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, endInView, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -15,6 +15,8 @@ describe('reading position', () => {
     expect(firstBlockInView(ids, heights, 0, 200, 600)).toBe('c');
     expect(firstBlockInView(ids, heights, 0, 0, 600)).toBe('a');
     expect(firstBlockInView(ids, heights, 0, 108, 600)).toBe('b');
+    // A mnemonic in the margin (no height) is never where it starts: its place on the screen is the block's before it.
+    expect(firstBlockInView(ids, new Map(heights).set('b', 0), 0, 108, 600)).not.toBe('b');
     // One long block fills the view (d from 500, view 300 tall at 520): no top in view, the block on the reading line.
     expect(firstBlockInView(ids, heights, 0, 520, 300)).toBe('d');
   });
@@ -24,6 +26,14 @@ describe('reading position', () => {
     expect(blockTop(ids, heights, 'c')).toBe(420);
     expect(blockTop(ids, new Map([['a', 120]]), 'c')).toBeUndefined();
     expect(blockTop(ids, heights, 'zz')).toBeUndefined();
+  });
+
+  it('a block in the margin (no height of its own) starts where the block it stands beside does', () => {
+    const aside = new Map(heights).set('b', 0);
+    expect(blockTop(ids, aside, 'b')).toBe(0);
+    expect(blockTop(ids, aside, 'c')).toBe(120);
+    // It is never where she is: the block under it is.
+    expect(blockAtLine(ids, aside, 0, 120 - READ_LINE)).toBe('c');
   });
 
   it('restoring a block puts that same block on the reading line, whatever sits above the column', () => {
@@ -135,5 +145,28 @@ describe('a play link brings its video into view (R1-159, review U1)', () => {
     expect(playerOffset(0, 844, 900, 197)).toBe(828);
     expect(playerOffset(1000, 844, 900, 197)).toBe(828);
     expect(playerOffset(0, 0, 40, 197)).toBe(0);
+  });
+});
+
+describe('the end of the note in view (R1-266)', () => {
+  // The column starts at 100: a 120, b 300, c 80, then d.
+  const all = new Map([...heights, ['d', 200]]);
+  it('is reached once the last block’s foot and a little of the end show', () => {
+    const foot = 100 + 120 + 300 + 80 + 200;
+    expect(endInView(ids, all, 100, foot + 40 - 600, 600)).toBe(true);
+    expect(endInView(ids, all, 100, foot + 39 - 600, 600)).toBe(false);
+  });
+  it('is not reached before the note is laid out, or cut before its last block', () => {
+    expect(endInView(ids, new Map([['a', 120]]), 100, 9999, 600)).toBe(false);
+    expect(endInView(ids, all, 100, 9999, 0)).toBe(false);
+    expect(endInView([], all, 100, 9999, 600)).toBe(false);
+  });
+
+  it('a note that ends on a mnemonic in the margin ends at the foot of the block beside it', () => {
+    const last = ids[ids.length - 1]!;
+    const aside = new Map(all).set(last, 0);
+    const end = 100 + ids.reduce((y, id) => y + aside.get(id)!, 0) + 40;
+    expect(endInView(ids, aside, 100, end - 600, 600)).toBe(true);
+    expect(endInView(ids, aside, 100, end - 601, 600)).toBe(false);
   });
 });

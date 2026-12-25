@@ -51,6 +51,38 @@
     "q-sy-seizure",
     "q-sy-risk"
   ],
+  "concepts": [
+    {
+      "slug": "syncope",
+      "name": "Syncope",
+      "definition": [
+        {
+          "text": "Short loss of consciousness from low blood flow to the brain, with rapid onset and full spontaneous recovery. Take a history, lying and standing BP and an ECG; on exertion or lying down, think heart."
+        }
+      ],
+      "block": "b-sy-def"
+    },
+    {
+      "slug": "vasovagal-syncope",
+      "name": "Vasovagal syncope",
+      "definition": [
+        {
+          "text": "Benign reflex faint from standing, emotion or pain, with warmth, sweating and nausea first. Reassure, teach the triggers, lie down at the first warning, and tense the legs and arms."
+        }
+      ],
+      "block": "b-sy-reflex-tx"
+    },
+    {
+      "slug": "implantable-loop-recorder",
+      "name": "Implantable loop recorder",
+      "definition": [
+        {
+          "text": "Implanted rhythm monitor that records for years. Used for recurrent, infrequent unexplained syncope, or after a negative full work-up in a high-risk patient."
+        }
+      ],
+      "block": "b-sy-monitor"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -195,7 +227,18 @@
           "id": "r-oh",
           "cells": [
             "Orthostatic hypotension",
-            "Drugs (diuretics, alpha-blockers, nitrates, antidepressants); volume loss (vomiting, diarrhoea, bleeding, heat); autonomic failure (Parkinson's, multiple system atrophy, diabetes, amyloid)",
+            [
+              {
+                "text": "Drugs (diuretics, alpha-blockers, nitrates, antidepressants); volume loss (vomiting, diarrhoea, bleeding, heat); autonomic failure (Parkinson's, "
+              },
+              {
+                "text": "multiple system atrophy",
+                "concept": "multiple-system-atrophy"
+              },
+              {
+                "text": ", diabetes, amyloid)"
+              }
+            ],
             "On standing up; after meals; older; on several BP-lowering drugs"
           ]
         },
@@ -203,7 +246,18 @@
           "id": "r-cardiac",
           "cells": [
             "Cardiac",
-            "Arrhythmia (sinus node disease, AV block, VT, SVT, inherited channel disease, device fault); structural (aortic stenosis, obstructive HCM, PE, tamponade, dissection, atrial myxoma, pulmonary hypertension)",
+            [
+              {
+                "text": "Arrhythmia (sinus node disease, AV block, VT, SVT, inherited channel disease, device fault); structural (aortic stenosis, obstructive HCM, PE, tamponade, dissection, "
+              },
+              {
+                "text": "atrial myxoma",
+                "concept": "atrial-myxoma"
+              },
+              {
+                "text": ", pulmonary hypertension)"
+              }
+            ],
             "During exertion or lying down; palpitations just before; no prodrome; known heart disease; family history of sudden death"
           ]
         }
@@ -416,7 +470,15 @@
         {
           "id": "r-avb",
           "cells": [
-            "Mobitz II or complete heart block",
+            [
+              {
+                "text": "Mobitz II",
+                "concept": "second-degree-av-block"
+              },
+              {
+                "text": " or complete heart block"
+              }
+            ],
             "Paroxysmal AV block with asystole",
             "AV block note"
           ]
@@ -440,7 +502,15 @@
         {
           "id": "r-vt",
           "cells": [
-            "Sustained or non-sustained VT",
+            [
+              {
+                "text": "Sustained or "
+              },
+              {
+                "text": "non-sustained VT",
+                "concept": "nsvt"
+              }
+            ],
             "Ventricular tachycardia",
             "VT notes"
           ]
@@ -457,7 +527,15 @@
           "id": "r-qt",
           "cells": [
             "QTc over 460 ms on repeated ECGs",
-            "Long QT syndrome; torsades",
+            [
+              {
+                "text": "Long QT syndrome",
+                "concept": "long-qt-syndrome"
+              },
+              {
+                "text": "; torsades"
+              }
+            ],
             "Polymorphic VT and VF note"
           ]
         },
@@ -1066,7 +1144,14 @@
           "bold": true
         },
         {
-          "text": " for suspected reflex syncope, orthostatic hypotension, POTS or psychogenic pseudosyncope; an "
+          "text": " for suspected reflex syncope, orthostatic hypotension, "
+        },
+        {
+          "text": "POTS",
+          "concept": "pots"
+        },
+        {
+          "text": " or psychogenic pseudosyncope; an "
         },
         {
           "text": "EP study",
@@ -1210,7 +1295,14 @@
           "bold": true
         },
         {
-          "text": " is treated by treating its cause, and each has its own note: pacing for sinus node disease and AV block, ablation or an ICD for VT, ablation for SVT and WPW, valve replacement for aortic stenosis, the HCM pathway, and treatment of PE, tamponade or dissection. An "
+          "text": " is treated by treating its cause, and each has its own note: pacing for "
+        },
+        {
+          "text": "sinus node disease",
+          "concept": "sick-sinus-syndrome"
+        },
+        {
+          "text": " and AV block, ablation or an ICD for VT, ablation for SVT and WPW, valve replacement for aortic stenosis, the HCM pathway, and treatment of PE, tamponade or dissection. An "
         },
         {
           "text": "ICD",
@@ -1333,7 +1425,14 @@
           "bold": true
         },
         {
-          "text": " is listed in the national heat-illness plan: a faint after prolonged standing or work in heat, from peripheral vasodilation and volume loss. Cool, lay flat, give oral fluids and check that it is not heat stroke (confusion, temperature 40 °C or above). Fainting at "
+          "text": " is listed in the national heat-illness plan: a faint after prolonged standing or work in heat, from peripheral vasodilation and volume loss. Cool, lay flat, give oral fluids and check that it is not "
+        },
+        {
+          "text": "heat stroke",
+          "concept": "heat-stroke"
+        },
+        {
+          "text": " (confusion, temperature 40 °C or above). Fainting at "
         },
         {
           "text": "school assemblies, crowded religious gatherings and long queues",
@@ -1930,6 +2029,9 @@
       ],
       "teaches": [
         "b-sy-reflex-tx"
+      ],
+      "concepts": [
+        "vasovagal-syncope"
       ]
     },
     {

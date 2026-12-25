@@ -54,6 +54,48 @@
     "q-hma-dic",
     "q-hma-padh"
   ],
+  "concepts": [
+    {
+      "slug": "hypersplenism",
+      "name": "Hypersplenism",
+      "definition": [
+        {
+          "text": "A big spleen of any cause pools and destroys blood cells: mild anaemia, thrombocytopenia and leucopenia with a normal or busy marrow. Treat the cause."
+        }
+      ],
+      "block": "b-hma-spleen"
+    },
+    {
+      "slug": "microangiopathic-haemolytic-anaemia",
+      "name": "Microangiopathic haemolytic anaemia",
+      "definition": [
+        {
+          "text": "Red cells sliced by fibrin strands or platelet clumps in small vessels: intravascular, Coombs-negative haemolysis with schistocytes. Normal clotting points to TTP or HUS, abnormal clotting to DIC."
+        }
+      ],
+      "block": "b-hma-maha-def"
+    },
+    {
+      "slug": "haemolytic-uraemic-syndrome",
+      "name": "Haemolytic uraemic syndrome",
+      "definition": [
+        {
+          "text": "Microangiopathy led by acute kidney injury. Typical form follows Shiga toxin diarrhoea in young children: supportive care, no antibiotics in STEC. Atypical form is complement-driven: C5 inhibitors."
+        }
+      ],
+      "block": "b-hma-hus"
+    },
+    {
+      "slug": "blackwater-fever",
+      "name": "Blackwater fever",
+      "definition": [
+        {
+          "text": "Massive intravascular haemolysis in falciparum malaria, with dark urine and acute kidney injury. Classically after irregular quinine use, sometimes with G6PD deficiency."
+        }
+      ],
+      "block": "b-hma-malaria"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -85,7 +127,8 @@
         },
         {
           "text": "schistocytes",
-          "bold": true
+          "bold": true,
+          "concept": "schistocytes"
         },
         {
           "text": " (fragments, helmet cells and small triangles). Abnormal heart valves and devices do the same in larger vessels."
@@ -187,14 +230,36 @@
         {
           "id": "r-c-preg",
           "cells": [
-            "**Pregnancy: HELLP, pre-eclampsia**",
+            [
+              {
+                "text": "**Pregnancy: "
+              },
+              {
+                "text": "HELLP",
+                "concept": "hellp-syndrome"
+              },
+              {
+                "text": ", pre-eclampsia**"
+              }
+            ],
             "Third trimester or post-partum; raised liver enzymes; delivery treats it"
           ]
         },
         {
           "id": "r-c-other",
           "cells": [
-            "**Scleroderma renal crisis, cancer, drugs, transplant**",
+            [
+              {
+                "text": "**"
+              },
+              {
+                "text": "Scleroderma renal crisis",
+                "concept": "scleroderma-renal-crisis"
+              },
+              {
+                "text": ", cancer, drugs, transplant**"
+              }
+            ],
             "Mucin-secreting adenocarcinoma; gemcitabine, mitomycin C, calcineurin inhibitors, quinine"
           ]
         },
@@ -861,7 +926,14 @@
           "bold": true
         },
         {
-          "text": " sepsis causes the most violent haemolysis known. Its alpha-toxin, a phospholipase, strips the red cell membrane: plasma turns red, spherocytes appear, the haemoglobin falls within hours, and the haematocrit is much lower than the haemoglobin would suggest. It follows septic abortion, gas gangrene, biliary or bowel cancer and neutropenia. "
+          "text": " sepsis causes the most violent haemolysis known. Its alpha-toxin, a phospholipase, strips the red cell membrane: plasma turns red, spherocytes appear, the haemoglobin falls within hours, and the haematocrit is much lower than the haemoglobin would suggest. It follows septic abortion, "
+        },
+        {
+          "text": "gas gangrene",
+          "concept": "gas-gangrene"
+        },
+        {
+          "text": ", biliary or bowel cancer and neutropenia. "
         },
         {
           "text": "Massive intravascular haemolysis in a septic patient is Clostridium until proved otherwise",
@@ -872,7 +944,8 @@
         },
         {
           "text": "Babesia",
-          "bold": true
+          "bold": true,
+          "concept": "babesiosis"
         },
         {
           "text": " (ticks, splenectomised patients) and "
@@ -970,14 +1043,28 @@
           "bold": true
         },
         {
-          "text": " venom activates clotting factors and consumes them (venom-induced consumption coagulopathy), and also causes "
+          "text": " venom activates clotting factors and consumes them ("
+        },
+        {
+          "text": "venom-induced consumption coagulopathy",
+          "concept": "venom-induced-coagulopathy"
+        },
+        {
+          "text": "), and also causes "
         },
         {
           "text": "intravascular haemolysis, thrombotic microangiopathy and acute kidney injury",
           "bold": true
         },
         {
-          "text": ". Bee and hornet swarms, spider bites (Loxosceles) and some sea snakes also haemolyse."
+          "text": ". Bee and hornet swarms, spider bites (Loxosceles) and some "
+        },
+        {
+          "text": "sea snakes",
+          "concept": "sea-snake-bite"
+        },
+        {
+          "text": " also haemolyse."
         }
       ]
     },
@@ -1086,7 +1173,14 @@
           "bold": true
         },
         {
-          "text": " The alkaline phosphatase is often strikingly low and the bilirubin very high. Look for Kayser-Fleischer rings, check ceruloplasmin and urine copper, and refer early to a transplant centre."
+          "text": " The alkaline phosphatase is often strikingly low and the bilirubin very high. Look for Kayser-Fleischer rings, check "
+        },
+        {
+          "text": "ceruloplasmin",
+          "concept": "ceruloplasmin"
+        },
+        {
+          "text": " and urine copper, and refer early to a transplant centre."
         }
       ]
     },
@@ -1388,6 +1482,9 @@
       "teaches": [
         "b-hma-hus",
         "b-hma-ttp-hus"
+      ],
+      "concepts": [
+        "haemolytic-uraemic-syndrome"
       ]
     },
     {

@@ -55,6 +55,48 @@
     "q-hdm-redflag",
     "q-hdm-criteria"
   ],
+  "concepts": [
+    {
+      "slug": "migraine",
+      "name": "Migraine",
+      "definition": [
+        {
+          "text": "Attacks of 4 to 72 hours with two of: one-sided, pulsating, moderate or severe, worse with activity; plus nausea or vomiting, or dislike of both light and sound. Five attacks needed."
+        }
+      ],
+      "block": "b-hdm-criteria"
+    },
+    {
+      "slug": "migraine-with-aura",
+      "name": "Migraine with aura",
+      "definition": [
+        {
+          "text": "Usually visual: a flickering zigzag crescent that grows over 5 to 20 minutes and leaves a blind patch, seen in both eyes. Pins and needles may march from hand to face."
+        }
+      ],
+      "block": "b-hdm-aura"
+    },
+    {
+      "slug": "chronic-migraine",
+      "name": "Chronic migraine",
+      "definition": [
+        {
+          "text": "Headache on 15 or more days a month for more than 3 months, with migraine features on at least 8 of those days. Overuse of acute medicine, obesity and poor sleep are risk factors."
+        }
+      ],
+      "block": "b-hdm-chronic"
+    },
+    {
+      "slug": "hemiplegic-migraine",
+      "name": "Hemiplegic migraine",
+      "definition": [
+        {
+          "text": "Migraine whose aura includes reversible weakness, lasting up to 72 hours. Familial (CACNA1A, ATP1A2, SCN1A) or sporadic. Exclude stroke the first time."
+        }
+      ],
+      "block": "b-hdm-forms"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -75,7 +117,14 @@
           "bold": true
         },
         {
-          "text": " the headache is the disease: migraine, tension-type headache, cluster headache and their relatives. In a "
+          "text": " the headache is the disease: migraine, tension-type headache, "
+        },
+        {
+          "text": "cluster headache",
+          "concept": "cluster-headache"
+        },
+        {
+          "text": " and their relatives. In a "
         },
         {
           "text": "secondary headache",
@@ -155,7 +204,15 @@
           "cells": [
             "**O**nset sudden",
             "Peak within a minute: thunderclap",
-            "Subarachnoid haemorrhage, RCVS, dissection, venous sinus thrombosis, pituitary apoplexy"
+            [
+              {
+                "text": "Subarachnoid haemorrhage, RCVS, dissection, venous sinus thrombosis, "
+              },
+              {
+                "text": "pituitary apoplexy",
+                "concept": "pituitary-apoplexy"
+              }
+            ]
           ]
         },
         {
@@ -195,7 +252,14 @@
           "bold": true
         },
         {
-          "text": ". A non-contrast CT within 6 hours of onset, read by an experienced radiologist, is close to fully sensitive. After 6 hours, or if the scan is doubtful, do a lumbar puncture at least 12 hours after onset for xanthochromia. A normal CT and CSF still leave RCVS, dissection and venous sinus thrombosis, which need vessel imaging."
+          "text": ". A non-contrast CT within 6 hours of onset, read by an experienced radiologist, is close to fully sensitive. After 6 hours, or if the scan is doubtful, do a lumbar puncture at least 12 hours after onset for "
+        },
+        {
+          "text": "xanthochromia",
+          "concept": "xanthochromia"
+        },
+        {
+          "text": ". A normal CT and CSF still leave RCVS, dissection and venous sinus thrombosis, which need vessel imaging."
         }
       ]
     },
@@ -330,7 +394,21 @@
           "bold": true
         },
         {
-          "text": ", and modern drugs are built around it. Triptans (5-HT1B/1D agonists) cut its release and constrict meningeal vessels. Gepants block the CGRP receptor. Monoclonal antibodies bind CGRP itself (fremanezumab, galcanezumab, eptinezumab) or its receptor (erenumab)."
+          "text": ", and modern drugs are built around it. "
+        },
+        {
+          "text": "Triptans",
+          "concept": "triptans"
+        },
+        {
+          "text": " (5-HT1B/1D agonists) cut its release and constrict meningeal vessels. "
+        },
+        {
+          "text": "Gepants",
+          "concept": "cgrp-drugs"
+        },
+        {
+          "text": " block the CGRP receptor. Monoclonal antibodies bind CGRP itself (fremanezumab, galcanezumab, eptinezumab) or its receptor (erenumab)."
         }
       ]
     },
@@ -404,7 +482,8 @@
         },
         {
           "text": "allodynia",
-          "bold": true
+          "bold": true,
+          "concept": "allodynia"
         },
         {
           "text": " has set in (the scalp hurts to touch), central sensitisation is established and a triptan works much less well. The rule for an attack that is clearly a migraine is to "
@@ -759,7 +838,12 @@
         {
           "id": "r-f-vest",
           "cells": [
-            "Vestibular migraine",
+            [
+              {
+                "text": "Vestibular migraine",
+                "concept": "vestibular-migraine"
+              }
+            ],
             "Episodes of vertigo of moderate or severe intensity lasting 5 minutes to 72 hours in someone with migraine, half with migraine features (Bárány Society and IHS criteria; in the ICHD-3 appendix)."
           ]
         },
@@ -851,7 +935,14 @@
           "bold": true
         },
         {
-          "text": ", and about 1% for medication-overuse headache; most sufferers had never seen a doctor for it. Secondary causes are more often infections here: think of "
+          "text": ", and about 1% for "
+        },
+        {
+          "text": "medication-overuse headache",
+          "concept": "medication-overuse-headache"
+        },
+        {
+          "text": "; most sufferers had never seen a doctor for it. Secondary causes are more often infections here: think of "
         },
         {
           "text": "tuberculous meningitis, neurocysticercosis, brain abscess",
@@ -1205,6 +1296,9 @@
       ],
       "teaches": [
         "b-hdm-criteria"
+      ],
+      "concepts": [
+        "migraine"
       ]
     },
     {
@@ -1259,6 +1353,9 @@
       "teaches": [
         "b-hdm-sinus-trap",
         "b-hdm-criteria"
+      ],
+      "concepts": [
+        "migraine"
       ]
     },
     {

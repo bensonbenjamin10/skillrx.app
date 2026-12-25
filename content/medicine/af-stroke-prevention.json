@@ -50,6 +50,38 @@
     "q-afs-score",
     "q-afs-ms"
   ],
+  "concepts": [
+    {
+      "slug": "cha2ds2-va",
+      "name": "CHA2DS2-VA score",
+      "definition": [
+        {
+          "text": "Stroke risk score in AF (ESC 2024), without the female sex point of CHA2DS2-VASc. 2 or more: anticoagulate; 1: consider it; 0: not needed."
+        }
+      ],
+      "block": "b-afs-thresholds"
+    },
+    {
+      "slug": "has-bled",
+      "name": "HAS-BLED score",
+      "definition": [
+        {
+          "text": "Bleeding risk score on anticoagulants; 3 or more is high risk. Use it to fix modifiable factors such as BP, NSAIDs, alcohol and anaemia, not to withhold anticoagulation."
+        }
+      ],
+      "block": "b-afs-bleed-use"
+    },
+    {
+      "slug": "left-atrial-appendage-occlusion",
+      "name": "Left atrial appendage occlusion",
+      "definition": [
+        {
+          "text": "Catheter device that plugs the appendage to prevent AF stroke. For patients who cannot take long-term anticoagulation, such as after a major bleed whose cause cannot be fixed."
+        }
+      ],
+      "block": "b-afs-laao"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -117,7 +149,15 @@
           "id": "r-c",
           "cells": [
             "C",
-            "Congestive heart failure, or LV dysfunction",
+            [
+              {
+                "text": "Congestive heart failure",
+                "concept": "heart-failure"
+              },
+              {
+                "text": ", or LV dysfunction"
+              }
+            ],
             "1"
           ]
         },
@@ -210,7 +250,14 @@
           "bold": true
         },
         {
-          "text": " Paroxysmal or permanent, symptomatic or silent, in sinus rhythm after cardioversion or ablation: a patient with CHA2DS2-VA of 2 or more needs the anticoagulant. And a score of 0 or 1 is not a free pass: it is reviewed every year."
+          "text": " Paroxysmal or permanent, symptomatic or silent, in sinus rhythm "
+        },
+        {
+          "text": "after cardioversion",
+          "concept": "af-cardioversion"
+        },
+        {
+          "text": " or ablation: a patient with CHA2DS2-VA of 2 or more needs the anticoagulant. And a score of 0 or 1 is not a free pass: it is reviewed every year."
         }
       ]
     },
@@ -255,8 +302,13 @@
           "text": ". ESC 2024 also advises anticoagulation regardless of score in "
         },
         {
-          "text": "hypertrophic cardiomyopathy and cardiac amyloidosis",
+          "text": "hypertrophic cardiomyopathy and ",
           "bold": true
+        },
+        {
+          "text": "cardiac amyloidosis",
+          "bold": true,
+          "concept": "cardiac-amyloidosis"
         },
         {
           "text": ", where stroke risk is high even in young patients."
@@ -431,7 +483,14 @@
           "bold": true
         },
         {
-          "text": " before the risk of a subdural haematoma outweighed the stroke benefit. Prevent the falls; keep the anticoagulant."
+          "text": " before the risk of a "
+        },
+        {
+          "text": "subdural haematoma",
+          "concept": "subdural-haematoma"
+        },
+        {
+          "text": " outweighed the stroke benefit. Prevent the falls; keep the anticoagulant."
         }
       ]
     },
@@ -463,7 +522,15 @@
           "id": "r-dabi",
           "cells": [
             "Dabigatran",
-            "Idarucizumab 5 g IV",
+            [
+              {
+                "text": "Idarucizumab",
+                "concept": "doac-reversal"
+              },
+              {
+                "text": " 5 g IV"
+              }
+            ],
             "A monoclonal antibody fragment that binds dabigatran; dabigatran can also be dialysed"
           ]
         },
@@ -694,7 +761,14 @@
           "bold": true
         },
         {
-          "text": ", with no less bleeding. Other valve disease (mitral regurgitation, aortic stenosis or regurgitation, a bioprosthetic valve beyond the first three months, TAVI) is not a bar: "
+          "text": ", with no less bleeding. Other valve disease (mitral regurgitation, aortic stenosis or regurgitation, a bioprosthetic valve beyond the first three months, "
+        },
+        {
+          "text": "TAVI",
+          "concept": "tavi"
+        },
+        {
+          "text": ") is not a bar: "
         },
         {
           "text": "DOACs are fine",
@@ -885,7 +959,14 @@
           "bold": true
         },
         {
-          "text": ". Before balloon mitral valvotomy, a "
+          "text": ". Before "
+        },
+        {
+          "text": "balloon mitral valvotomy",
+          "concept": "ptmc"
+        },
+        {
+          "text": ", a "
         },
         {
           "text": "TOE to exclude left atrial thrombus",
@@ -1074,6 +1155,9 @@
       "teaches": [
         "b-afs-cha",
         "b-afs-thresholds"
+      ],
+      "concepts": [
+        "cha2ds2-va"
       ]
     },
     {
@@ -1248,6 +1332,9 @@
       ],
       "teaches": [
         "b-afs-bleed-use"
+      ],
+      "concepts": [
+        "has-bled"
       ]
     },
     {
@@ -1534,6 +1621,9 @@
       ],
       "teaches": [
         "b-afs-laao"
+      ],
+      "concepts": [
+        "left-atrial-appendage-occlusion"
       ]
     },
     {

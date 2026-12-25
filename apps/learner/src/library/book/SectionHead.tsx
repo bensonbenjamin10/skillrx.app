@@ -1,33 +1,27 @@
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, numerals, space, type } from '@skillrx/tokens';
+import { useLibraryLayout } from '@skillrx/ui';
 import { forwardRef, type ComponentRef } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
-
-const web = Platform.OS === 'web';
+import { StyleSheet, Text, View } from 'react-native';
 
 /**
- * A section's head (boards LibPart*, rule 2): "SECTION 1" and its count on one line, then the book's own name in the
- * heading face, two lines at most. It sticks while its section scrolls (rule 2): on the web held `stick` points from the
- * top of the scroller (under the compact head); the apps draw the held head over the list instead (`PartScreen`). A
- * heading for a screen reader, which hears the number, the name and the count.
+ * A section's head (boards PartPhone, LibraryUpright): the book's own name, a step under the part's and a step over the
+ * notes', with its count at the right, and the rule its rows hang from. A heading for a screen reader, which hears the
+ * section's number too.
  */
-export const SectionHead = forwardRef<ComponentRef<typeof View>, { number: number; title: string; line: string; stick?: number }>(function SectionHead({ number, title, line, stick }, ref) {
+export const SectionHead = forwardRef<ComponentRef<typeof View>, { number: number; title: string; line: string; gutter?: number }>(function SectionHead({ number, title, line, gutter = 20 }, ref) {
+  const beside = useLibraryLayout().panes > 1;
   return (
-    <View ref={ref} style={[styles.head, web && stick !== undefined ? ({ position: 'sticky', top: stick, zIndex: 1 } as object) : null]} accessibilityRole="header" aria-level={2} accessibilityLabel={`Section ${number}, ${title}. ${line}.`}>
-      <View style={styles.top}>
-        <Text style={styles.eyebrow}>{`SECTION ${number}`}</Text>
-        <Text style={styles.count}>{line}</Text>
-      </View>
-      <Text style={styles.title} numberOfLines={2}>
-        {title}
-      </Text>
+    <View ref={ref} style={[styles.head, { paddingHorizontal: gutter }]} accessible accessibilityRole="header" aria-level={2} accessibilityLabel={`Section ${number}, ${title}. ${line}.`}>
+      <Text style={[styles.title, beside && styles.beside]}>{title}</Text>
+      <Text style={styles.count}>{line}</Text>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  head: { paddingTop: space.lg, paddingBottom: space.sm, gap: 2, backgroundColor: color.frame },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md },
-  eyebrow: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6, color: color.tealText },
-  count: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
-  title: { fontFamily: font.heading, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
+  head: { flexDirection: 'row', alignItems: 'baseline', gap: space.md, paddingTop: space.lg, paddingBottom: space.sm, borderBottomWidth: 1, borderBottomColor: color.line },
+  title: { flex: 1, fontFamily: font.heading, fontSize: type.headline.size, lineHeight: type.headline.line, letterSpacing: -0.2, color: color.ink },
+  // Beside the parts, the part's own name is a step smaller, and so is this.
+  beside: { fontSize: type.lead.size, lineHeight: type.lead.line },
+  count: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, ...numerals },
 });

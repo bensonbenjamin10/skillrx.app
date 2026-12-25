@@ -15,6 +15,9 @@ import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
+import { clearStartDraft, isSavingStart } from '../../src/start/draft';
+import { finishStart } from '../../src/start/finishStart';
+import { SavedPlanAside } from '../../src/start/SavedPlanAside';
 import { holdFor } from '../../src/me/deletion/hold';
 import { AdNotice } from '../../src/me/ad/AdNotice';
 import { APP_VERSION } from '../../src/me/ad/appVersion';
@@ -45,6 +48,7 @@ const changeNumber = () => (router.canGoBack() ? router.back() : router.replace(
 /** Spine step 2b: the code (boards "SignUp", "Sign in (web)", States). Checks itself once all six digits are in. */
 export default function CodeEntry() {
   const start = useRef(pendingSignIn()).current;
+  const opening = useRef(isSavingStart()).current;
   const { client, signedIn, status } = useSession();
   const { terms, reload } = useTerms();
   const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
@@ -87,9 +91,15 @@ export default function CodeEntry() {
       // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
       const back = takeAfterSignIn();
       // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
-      const [step] = await Promise.all([stepHref(primeOnboarding(client, session.doctor.id)), adToastAfterSignIn(client, session, ad.allowed)]);
+      // A doctor who came through the opening (ADR-0034): her answers are saved now, and her first note opens.
+      const [{ to: step, saved }] = await Promise.all([
+        opening ? finishStart(client, session.doctor.id) : stepHref(primeOnboarding(client, session.doctor.id)).then((to) => ({ to, saved: false })),
+        adToastAfterSignIn(client, session, ad.allowed),
+      ]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.
       leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
+      // Her answers are saved: dropped only now that the screens showing them are gone.
+      if (saved) clearStartDraft();
     } catch (e) {
       leaving.current = false;
       const lock = lockoutSeconds(e);
@@ -157,7 +167,7 @@ export default function CodeEntry() {
   const shownProblem = problem?.kind === 'locked' ? { ...problem, message: lockoutMessage(lockLeft) } : problem;
   const help = codeProblemHelp(shownProblem?.kind ?? '', left);
   return (
-    <SignInFrame holdBack={busy}>
+    <SignInFrame holdBack={busy} aside={opening ? <SavedPlanAside /> : undefined}>
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
       {/* One code screen at every size: no sign-in sub-stepper beside the setup rail (round 3, A3-04). */}
       <View style={[styles.sentRow, styles.sent]}>

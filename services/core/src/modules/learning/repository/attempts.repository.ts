@@ -2,9 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AnswerSource, AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
-import { and, asc, count, eq, gte, inArray } from 'drizzle-orm';
+import { and, asc, count, eq, gte, inArray, isNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { CountedAnswer, CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
+import type { PickTally } from '../domain/others';
 import type { Attempts } from './attempts';
 
 type Row = typeof attempts.$inferSelect;
@@ -98,5 +99,21 @@ export class DrizzleAttempts implements Attempts {
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.correct, false)))
       .groupBy(attempts.questionId);
     return Object.fromEntries(rows.map((r) => [r.questionId, Number(r.n)]));
+  }
+
+  async picks(topicSlug: string, questions: readonly { id: string; correct: OptionKey }[], year: number | null): Promise<PickTally[]> {
+    if (!questions.length) return [];
+    const db = this.handle.db;
+    const first = db
+      .selectDistinctOn([attempts.questionId, attempts.doctorId], { questionId: attempts.questionId, chosen: attempts.chosen, residencyYear: attempts.residencyYear })
+      .from(attempts)
+      .where(and(eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true), or(...questions.map((q) => and(eq(attempts.questionId, q.id), or(isNull(attempts.correctOption), eq(attempts.correctOption, q.correct)))))))
+      .orderBy(attempts.questionId, attempts.doctorId, asc(attempts.answeredAt), asc(attempts.createdAt))
+      .as('first');
+    const rows = await db
+      .select({ questionId: first.questionId, chosen: first.chosen, all: count(), year: sql<number>`count(*) filter (where ${first.residencyYear} = ${year}::int)::int` })
+      .from(first)
+      .groupBy(first.questionId, first.chosen);
+    return rows.map((r) => ({ questionId: r.questionId, chosen: r.chosen as OptionKey, all: Number(r.all), year: Number(r.year) }));
   }
 }

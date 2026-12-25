@@ -1,33 +1,26 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
-import { StyleSheet, View } from 'react-native';
-import { plain } from './model';
+import { View } from 'react-native';
 import { OptionRow, type OptionState } from './OptionRow';
-import { choiceColumns } from './options';
 
 interface Props {
   options: Question['options'];
   stateOf: (k: OptionKey) => OptionState;
   /** Omitted once the question is answered (or where the list only shows the outcome). */
   onPick?: (k: OptionKey) => void;
+  /** The rows' side padding: they run to the edges of what holds them, and their words start on its line. */
+  pad: number;
 }
 
 /**
- * THE answer-option list (round 3, A3-01): every place options render (warm-up, quick check, the explanation sheet)
- * draws them through this one component. Each option is a full-width row whose text wraps, at least 48 tall with 8
- * between rows; two to a row only when every option is short ({@link choiceColumns}). Never a hug-width pill.
+ * THE answer-option list (round 3, A3-01): every place options render (warm-up, quick check, Ask Rx's "Check me") draws
+ * them through this one component, as full-width ruled rows whose text wraps (boards ReaderPhone, ReaderPhonePick).
  */
-export function ChoiceList({ options, stateOf, onPick }: Props) {
-  const half = choiceColumns(options.map((o) => ({ text: plain(o.text) }))) === 2;
+export function ChoiceList({ options, stateOf, onPick, pad }: Props) {
   return (
-    <View accessibilityRole="radiogroup" style={half ? styles.grid : styles.list}>
+    <View accessibilityRole="radiogroup">
       {options.map((o) => (
-        <OptionRow key={o.key} half={half} k={o.key} text={o.text} state={stateOf(o.key)} onPress={onPick ? () => onPick(o.key) : undefined} />
+        <OptionRow key={o.key} k={o.key} text={o.text} state={stateOf(o.key)} onPress={onPick ? () => onPick(o.key) : undefined} pad={pad} />
       ))}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  list: { flexDirection: 'column', alignItems: 'stretch', gap: 8 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-});

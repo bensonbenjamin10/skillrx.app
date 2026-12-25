@@ -51,6 +51,28 @@
     "q-uto-infected",
     "q-uto-pod"
   ],
+  "concepts": [
+    {
+      "slug": "hydronephrosis",
+      "name": "Hydronephrosis",
+      "definition": [
+        {
+          "text": "Dilated calyces and renal pelvis on ultrasound, usually from obstruction. Early, dry or encased kidneys can be blocked without dilating. Fever with an obstructed kidney needs drainage within hours."
+        }
+      ],
+      "block": "b-uto-imaging"
+    },
+    {
+      "slug": "post-obstructive-diuresis",
+      "name": "Post-obstructive diuresis",
+      "definition": [
+        {
+          "text": "High urine output after relief of bilateral obstruction or a blocked single kidney: over 200 mL an hour for two hours, or over 3 L a day. Replace only part of the output and check electrolytes often."
+        }
+      ],
+      "block": "b-uto-pod"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -128,21 +150,48 @@
           "id": "r3",
           "cells": [
             "Outside the ureter",
-            "Cervical, prostate, bladder or rectal cancer; retroperitoneal fibrosis; pregnancy; lymph nodes"
+            [
+              {
+                "text": "Cervical, prostate, bladder or "
+              },
+              {
+                "text": "rectal cancer",
+                "concept": "colorectal-cancer"
+              },
+              {
+                "text": "; retroperitoneal fibrosis; pregnancy; lymph nodes"
+              }
+            ]
           ]
         },
         {
           "id": "r4",
           "cells": [
             "Bladder and outlet",
-            "Benign prostatic enlargement, urethral stricture, neurogenic bladder (diabetes, spinal cord disease), anticholinergic drugs"
+            [
+              {
+                "text": "Benign prostatic enlargement",
+                "concept": "benign-prostatic-hyperplasia"
+              },
+              {
+                "text": ", urethral stricture, neurogenic bladder (diabetes, spinal cord disease), anticholinergic drugs"
+              }
+            ]
           ]
         },
         {
           "id": "r5",
           "cells": [
             "Children",
-            "Posterior urethral valves in boys, pelviureteric junction obstruction, vesicoureteric reflux"
+            [
+              {
+                "text": "Posterior urethral valves in boys, pelviureteric junction obstruction, "
+              },
+              {
+                "text": "vesicoureteric reflux",
+                "concept": "vesicoureteric-reflux"
+              }
+            ]
           ]
         }
       ]
@@ -394,10 +443,26 @@
           "bold": true
         },
         {
-          "text": " the block was: near-full recovery after a week of complete obstruction is usual, much less after many weeks. Chronic partial obstruction damages the distal tubule: the urine cannot be concentrated (nocturia, thirst), and a "
+          "text": " the block was: near-full recovery after a week of complete obstruction is usual, much less after many weeks. Chronic partial obstruction damages the distal tubule: the urine cannot be concentrated ("
         },
         {
-          "text": "hyperkalaemic distal renal tubular acidosis (type 4 pattern)",
+          "text": "nocturia",
+          "concept": "nocturia"
+        },
+        {
+          "text": ", thirst), and a "
+        },
+        {
+          "text": "hyperkalaemic distal ",
+          "bold": true
+        },
+        {
+          "text": "renal tubular acidosis",
+          "bold": true,
+          "concept": "renal-tubular-acidosis"
+        },
+        {
+          "text": " (type 4 pattern)",
           "bold": true
         },
         {
@@ -584,6 +649,9 @@
       "teaches": [
         "b-uto-imaging",
         "b-uto-trap"
+      ],
+      "concepts": [
+        "hydronephrosis"
       ]
     },
     {
@@ -693,6 +761,9 @@
       ],
       "teaches": [
         "b-uto-pod"
+      ],
+      "concepts": [
+        "post-obstructive-diuresis"
       ]
     },
     {

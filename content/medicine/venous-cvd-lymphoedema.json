@@ -55,6 +55,38 @@
     "q-venous-ceap",
     "q-lymph-stemmer"
   ],
+  "concepts": [
+    {
+      "slug": "chronic-venous-disease",
+      "name": "Chronic venous disease",
+      "definition": [
+        {
+          "text": "Leaking or blocked leg veins, graded by CEAP class: C2 varicose veins (3 mm or more), C3 oedema, C4 skin changes, C5 healed ulcer, C6 active ulcer."
+        }
+      ],
+      "block": "b-venous-ceap"
+    },
+    {
+      "slug": "venous-ulcer",
+      "name": "Venous leg ulcer",
+      "definition": [
+        {
+          "text": "Shallow, wet ulcer with an irregular edge in the gaiter area above the medial malleolus; pulses present, pain eased by elevation. An arterial ulcer is punched out, dry and pale with absent pulses."
+        }
+      ],
+      "block": "b-venous-ulcers"
+    },
+    {
+      "slug": "lymphoedema",
+      "name": "Lymphoedema",
+      "definition": [
+        {
+          "text": "Swelling from failed lymph drainage. In the leg it includes the foot, with squared toes. Stemmer sign: you cannot pinch up the skin at the base of the second toe; a negative sign does not exclude it."
+        }
+      ],
+      "block": "b-lymph-clinical"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -151,10 +183,18 @@
         },
         {
           "text": "post-thrombotic syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "post-thrombotic-syndrome"
         },
         {
-          "text": " (DVT itself is treated in the VTE treatment note, vte-treatment). Rarer causes are congenital malformations (Klippel-Trenaunay) and compression of the left common iliac vein by the right iliac artery ("
+          "text": " (DVT itself is treated in the "
+        },
+        {
+          "text": "VTE",
+          "concept": "venous-thromboembolism"
+        },
+        {
+          "text": " treatment note, vte-treatment). Rarer causes are congenital malformations (Klippel-Trenaunay) and compression of the left common iliac vein by the right iliac artery ("
         },
         {
           "text": "May-Thurner",
@@ -404,7 +444,14 @@
           "bold": true
         },
         {
-          "text": " Feel the pulses and measure the ankle-brachial index in every patient with an ulcer or before strong compression. Mixed arterial and venous disease is common in older patients. Strong compression on a leg with poor inflow can cause pressure necrosis. With mixed disease and a moderately reduced ABI (about 0.6 to 0.8), use modified, lighter compression under close supervision. ESVS 2022 advises "
+          "text": " Feel the pulses and measure the "
+        },
+        {
+          "text": "ankle-brachial index",
+          "concept": "ankle-brachial-index"
+        },
+        {
+          "text": " in every patient with an ulcer or before strong compression. Mixed arterial and venous disease is common in older patients. Strong compression on a leg with poor inflow can cause pressure necrosis. With mixed disease and a moderately reduced ABI (about 0.6 to 0.8), use modified, lighter compression under close supervision. ESVS 2022 advises "
         },
         {
           "text": "no sustained compression if the ABI is below 0.6, the ankle pressure below 60 mmHg or the toe pressure below 30 mmHg",
@@ -435,7 +482,21 @@
           "bold": true
         },
         {
-          "text": " for squamous cell carcinoma (Marjolin ulcer) or basal cell carcinoma."
+          "text": " for squamous cell carcinoma ("
+        },
+        {
+          "text": "Marjolin ulcer",
+          "concept": "marjolin-ulcer"
+        },
+        {
+          "text": ") or "
+        },
+        {
+          "text": "basal cell carcinoma",
+          "concept": "basal-cell-carcinoma"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -634,7 +695,14 @@
           "bold": true
         },
         {
-          "text": ". In a Mangalore review of 170 patients, prolonged standing was the commonest risk factor (about half, mostly in unskilled manual workers), about half had pigmentation and 45 percent a healed ulcer. In a Jharkhand series of 56 patients, two-thirds stood for long hours at work and nearly half had an active ulcer. Stockings are hard to wear in heat, and ulcers are often dressed without compression, so ask about both. In districts endemic for lymphatic filariasis, a swollen leg may be filarial rather than venous; check the history and the foot (see below)."
+          "text": ". In a Mangalore review of 170 patients, prolonged standing was the commonest risk factor (about half, mostly in unskilled manual workers), about half had pigmentation and 45 percent a healed ulcer. In a Jharkhand series of 56 patients, two-thirds stood for long hours at work and nearly half had an active ulcer. Stockings are hard to wear in heat, and ulcers are often dressed without compression, so ask about both. In districts endemic for "
+        },
+        {
+          "text": "lymphatic filariasis",
+          "concept": "lymphatic-filariasis"
+        },
+        {
+          "text": ", a swollen leg may be filarial rather than venous; check the history and the foot (see below)."
         }
       ],
       "sources": [
@@ -673,7 +741,8 @@
         },
         {
           "text": "cellulitis",
-          "bold": true
+          "bold": true,
+          "concept": "cellulitis"
         },
         {
           "text": " damages the lymphatics further."
@@ -728,7 +797,18 @@
           "cells": [
             "Secondary: cancer and its treatment",
             "Axillary or groin node dissection, radiotherapy, tumour infiltration",
-            "Arm lymphoedema after breast cancer surgery is the commonest in high-income countries"
+            [
+              {
+                "text": "Arm lymphoedema after "
+              },
+              {
+                "text": "breast cancer",
+                "concept": "breast-cancer"
+              },
+              {
+                "text": " surgery is the commonest in high-income countries"
+              }
+            ]
           ]
         },
         {
@@ -1031,6 +1111,9 @@
       ],
       "teaches": [
         "b-venous-ceap"
+      ],
+      "concepts": [
+        "chronic-venous-disease"
       ]
     },
     {
@@ -1088,6 +1171,9 @@
       ],
       "teaches": [
         "b-venous-ulcers"
+      ],
+      "concepts": [
+        "venous-ulcer"
       ]
     },
     {
@@ -1311,6 +1397,9 @@
       "teaches": [
         "b-lymph-compare",
         "b-lymph-clinical"
+      ],
+      "concepts": [
+        "lymphoedema"
       ]
     },
     {

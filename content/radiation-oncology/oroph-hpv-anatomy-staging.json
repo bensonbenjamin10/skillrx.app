@@ -1,0 +1,2222 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "oroph-hpv-anatomy-staging",
+    "title": "Oropharyngeal cancer: HPV, subsites, spread and AJCC 8th edition staging",
+    "book": "perez-brady-8e",
+    "chapter": 51,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "p16-positive oropharyngeal cancer staging",
+      "HPV testing oropharyngeal cancer",
+      "Tonsil cancer",
+      "Base of tongue cancer",
+      "Cystic neck node HPV"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3221,
+      "to": 3268
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition (2017)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "CAP guideline: HPV testing in head and neck carcinomas (Lewis, 2018; updated 2025)",
+      "TMC evidence-based management guidelines: oropharyngeal cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-oroph-p16",
+    "q-oroph-stage"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-p16-immunohistochemistry",
+      "name": "p16 immunohistochemistry",
+      "definition": [
+        {
+          "text": "Working test for HPV-driven cancer. In the oropharynx, positive means at least 70% of tumour cells with moderate to strong nuclear and cytoplasmic staining; it chooses the staging system."
+        }
+      ],
+      "block": "b-oroph-testing"
+    },
+    {
+      "slug": "ro-hpv-positive-oropharyngeal-cancer",
+      "name": "HPV-positive oropharyngeal cancer",
+      "definition": [
+        {
+          "text": "Oropharyngeal cancer driven by HPV, over 90% HPV16, with a better prognosis. AJCC 8th edition gives p16-positive disease its own T, N and stage groups."
+        }
+      ],
+      "block": "b-oroph-stage-why"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oroph-two",
+      "level": 1,
+      "text": "Two diseases in one throat",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-epi",
+      "content": [
+        {
+          "text": "Oropharyngeal cancer now comes in two forms that share an address and little else. The older form is driven by "
+        },
+        {
+          "text": "tobacco and alcohol",
+          "bold": true
+        },
+        {
+          "text": ", behaves like other head and neck squamous cancers and is falling wherever smoking falls. The newer form is driven by "
+        },
+        {
+          "text": "human papillomavirus (HPV)",
+          "bold": true
+        },
+        {
+          "text": ", mostly in people who smoked little or not at all, and it has risen steeply in North America and northern Europe: in the United States HPV-positive cases rose by more than 200% between the late 1980s and the early 2000s (Chaturvedi, JCO 2011), and about "
+        },
+        {
+          "text": "70% of new US cases are now HPV-associated",
+          "bold": true
+        },
+        {
+          "text": ". The HPV patient is typically a "
+        },
+        {
+          "text": "man in his fifties",
+          "bold": true
+        },
+        {
+          "text": " (about three men for every woman), 5 to 10 years younger than the smoker, and the infection was acquired more than a decade earlier. "
+        },
+        {
+          "text": "Oral sex with many partners and early sexual debut",
+          "bold": true
+        },
+        {
+          "text": " raise the risk; marijuana use has also been linked."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oroph-india-epi",
+      "content": [
+        {
+          "text": "India's oropharyngeal cancer is still mostly the "
+        },
+        {
+          "text": "tobacco-driven, HPV-negative",
+          "bold": true
+        },
+        {
+          "text": " disease. Indian series report HPV-driven tumours as a "
+        },
+        {
+          "text": "minority",
+          "bold": true
+        },
+        {
+          "text": ", with wide variation by region and by the test used, and the global pooled data show the HPV-positive share is far lower outside North America and northern Europe. Two practical results follow. First, most Indian patients present with "
+        },
+        {
+          "text": "bulky, often base of tongue, stage III to IV disease",
+          "bold": true
+        },
+        {
+          "text": " in heavy tobacco users, and the favourable HPV prognosis applies to few of them. Second, prevention here still means "
+        },
+        {
+          "text": "tobacco control",
+          "bold": true
+        },
+        {
+          "text": "; HPV vaccination, now possible with the Indian-made quadrivalent vaccine and recommended for girls by NTAGI, protects the next generation rather than today's patients."
+        }
+      ],
+      "sources": [
+        "Mehanna H et al. Head Neck 2013 (HPV share of OPC by region)",
+        "ICMR-NCDIR National Cancer Registry Programme report 2020",
+        "NTAGI recommendation on HPV vaccination, 2022"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-hpv-bio",
+      "content": [
+        {
+          "text": "HPV16 causes more than 90%",
+          "bold": true
+        },
+        {
+          "text": " of HPV-associated oropharyngeal cancers, and HPV16 infection raises the risk of the cancer roughly 14-fold. The virus makes two oncoproteins. "
+        },
+        {
+          "text": "E6 degrades p53",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "E7",
+          "bold": true,
+          "concept": "ro-hpv-e6-e7"
+        },
+        {
+          "text": " inactivates the retinoblastoma protein (Rb)",
+          "bold": true
+        },
+        {
+          "text": ". With Rb out of action, the cell loses the brake that normally keeps "
+        },
+        {
+          "text": "p16 (a CDK inhibitor)",
+          "bold": true
+        },
+        {
+          "text": " low, so p16 piles up in the nucleus and cytoplasm. That is why HPV-driven tumours show "
+        },
+        {
+          "text": "wild-type TP53, strong p16 and nonkeratinising or basaloid histology",
+          "bold": true
+        },
+        {
+          "text": ", while smoking-driven tumours show TP53 mutation, low p16 and keratinisation. Viral oncogenes are necessary but not sufficient: other genetic hits are still needed for cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-testing",
+      "content": [
+        {
+          "text": "p16 immunohistochemistry",
+          "bold": true
+        },
+        {
+          "text": " is the working test. The College of American Pathologists guideline (Lewis, Arch Pathol Lab Med 2018, updated 2025) calls a tumour positive when "
+        },
+        {
+          "text": "at least 70% of tumour cells show moderate to strong nuclear and cytoplasmic staining",
+          "bold": true
+        },
+        {
+          "text": ". For a tonsil or base of tongue primary where HPV-driven cancer is common, p16 alone is enough, and AJCC 8th edition uses p16 to choose the staging system. The 2025 update asks for an "
+        },
+        {
+          "text": "HPV-specific test",
+          "bold": true
+        },
+        {
+          "text": " as well when p16 is equivocal (50 to 70% of cells, or widespread but weak), when p16 and the histology do not fit, for a "
+        },
+        {
+          "text": "neck node from an unknown primary",
+          "concept": "ro-neck-unknown-primary"
+        },
+        {
+          "text": ", for subsites other than the tonsil and base of tongue, in trials that de-escalate on HPV status, and "
+        },
+        {
+          "text": "in regions where HPV-driven cancer is uncommon",
+          "bold": true
+        },
+        {
+          "text": ". The preferred HPV-specific tests are "
+        },
+        {
+          "text": "RNA in situ hybridisation for E6/E7 mRNA",
+          "bold": true
+        },
+        {
+          "text": ", which now works on routine fixed tissue and shows virus that is actively transcribing inside tumour cells, and "
+        },
+        {
+          "text": "DNA PCR",
+          "bold": true
+        },
+        {
+          "text": " that covers high-risk types beyond HPV16; DNA in situ hybridisation is no longer advised because it is less sensitive. A fine-needle aspirate may not carry enough cells; a core biopsy settles it."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-oroph-p16-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "d99a695b5805ca5d7dbad00d5ab1e5d64b08b043bcc287e45e333f5df8f47168",
+        "width": 750,
+        "height": 560
+      },
+      "alt": "Low-power micrograph of tumour nests stained deep brown throughout, separated by pale, unstained bands of stroma.",
+      "caption": [
+        {
+          "text": "Diffuse, strong p16 staining",
+          "bold": true
+        },
+        {
+          "text": " in a tonsillar squamous cell carcinoma: nearly every tumour cell is brown, nucleus and cytoplasm, while the stroma between the nests stays pale. Patchy or weak staining does not meet the 70% rule."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "p16-positive, poorly differentiated squamous cell carcinoma of the left tonsil (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547066/",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: Cureus 2025;17(9):e92974, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-p16",
+      "questionId": "q-oroph-p16"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-discord",
+      "content": [
+        {
+          "text": "p16 and HPV tests "
+        },
+        {
+          "text": "disagree in up to about a fifth",
+          "bold": true
+        },
+        {
+          "text": " of cases, because of non-16 HPV types, low viral load or p16 switched on by other routes. The discordant group matters: in the EPIC-OPC individual patient data analysis (Mehanna, Lancet Oncol 2023), patients who were "
+        },
+        {
+          "text": "p16-positive but HPV-negative, or the reverse, had 5-year survival of about 55%",
+          "bold": true
+        },
+        {
+          "text": ", far below the roughly 80% of concordant positives and closer to the roughly 40% of double negatives. "
+        },
+        {
+          "text": "Smoking also erodes the HPV advantage",
+          "bold": true
+        },
+        {
+          "text": ": risk of death and progression climbs with each pack-year (Gillison, JCO 2012), and heavy smokers with HPV-positive tumours more often carry TP53 mutations and behave like HPV-negative disease. The RTOG 0129 risk groups that combine HPV, pack-years and stage are in the note “Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity”."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oroph-smoke-pearl",
+      "content": [
+        {
+          "text": "HPV status is prognostic in every treatment setting",
+          "bold": true
+        },
+        {
+          "text": ": after chemoradiation, after radiation alone and after surgery. In the RTOG 0129 reanalysis (Ang, NEJM 2010), "
+        },
+        {
+          "text": "3-year overall survival was 82.4% for HPV-positive and 57.1% for HPV-negative tumours",
+          "bold": true
+        },
+        {
+          "text": ", and after adjustment for age, stage, smoking and treatment arm the "
+        },
+        {
+          "text": "hazard ratio",
+          "concept": "ro-hazard-ratio"
+        },
+        {
+          "text": " for death was 0.42 (about 58% lower risk). The 8e chapter prints the HPV-negative figure as 54%; the published paper gives 57.1%. HPV status changes the forecast; on its own it does not yet change the standard treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-smoke",
+      "questionId": "q-oroph-discord"
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph-anat",
+      "level": 1,
+      "text": "Subsites, nerves and spread",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-anatomy",
+      "content": [
+        {
+          "text": "The oropharynx sits behind the oral cavity, from the "
+        },
+        {
+          "text": "plane of the hard palate",
+          "bold": true
+        },
+        {
+          "text": " above to the "
+        },
+        {
+          "text": "plane of the hyoid (the floor of the vallecula)",
+          "bold": true
+        },
+        {
+          "text": " below, opening into the nasopharynx above and the larynx and hypopharynx below. Its front door is the ring formed by the "
+        },
+        {
+          "text": "circumvallate papillae, the anterior tonsillar pillars and the junction of hard and soft palate",
+          "bold": true
+        },
+        {
+          "text": ". It has four subsites. The "
+        },
+        {
+          "text": "lateral wall",
+          "bold": true
+        },
+        {
+          "text": " holds the palatine tonsil, the tonsillar fossa and the anterior (palatoglossal) and posterior (palatopharyngeal) pillars. The "
+        },
+        {
+          "text": "anterior wall",
+          "bold": true
+        },
+        {
+          "text": " is the "
+        },
+        {
+          "text": "base of tongue",
+          "bold": true
+        },
+        {
+          "text": " (the posterior third, behind the circumvallate papillae) with the vallecula. The "
+        },
+        {
+          "text": "superior wall",
+          "bold": true
+        },
+        {
+          "text": " is the under-surface of the "
+        },
+        {
+          "text": "soft palate and uvula",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "posterior pharyngeal wall",
+          "bold": true
+        },
+        {
+          "text": " lies on the prevertebral fascia. The tonsil and base of tongue carry the lymphoid tissue of "
+        },
+        {
+          "text": "Waldeyer's ring",
+          "bold": true
+        },
+        {
+          "text": ", which is why lymphoma also arises here."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-nerves",
+      "content": [
+        {
+          "text": "Nerves explain the symptoms. The "
+        },
+        {
+          "text": "glossopharyngeal nerve (IX)",
+          "bold": true
+        },
+        {
+          "text": " carries sensation and taste from the base of tongue and the tonsillar region, with the internal laryngeal branch of the vagus supplying the area near the vallecula. Its "
+        },
+        {
+          "text": "tympanic branch (Jacobson's nerve)",
+          "bold": true
+        },
+        {
+          "text": " also supplies the middle ear, so a tonsil or base of tongue cancer causes "
+        },
+        {
+          "text": "pain felt deep in the ear",
+          "bold": true
+        },
+        {
+          "text": " with a normal ear on examination. The soft palate is moved mainly through the "
+        },
+        {
+          "text": "pharyngeal plexus (vagus)",
+          "bold": true
+        },
+        {
+          "text": ", with tensor veli palatini supplied by the mandibular nerve (V3); its sensation comes through the lesser palatine nerves (V2) and IX. When the palate cannot rise, food and fluid come back through the nose and speech turns hypernasal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph-subsite-table",
+      "caption": "Oropharyngeal subsites: how each behaves (own summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Subsite",
+        "Local spread and clues",
+        "Nodes and the other side"
+      ],
+      "rows": [
+        {
+          "id": "r-sub-tonsil",
+          "cells": [
+            [
+              {
+                "text": "Tonsil and pillars",
+                "bold": true
+              },
+              {
+                "text": " (commonest)"
+              }
+            ],
+            [
+              {
+                "text": "Forward to the retromolar trigone and soft palate; down the glossotonsillar sulcus to the base of tongue; outward to the parapharyngeal space and "
+              },
+              {
+                "text": "medial pterygoid (trismus)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Level II first; contralateral spread "
+              },
+              {
+                "text": "uncommon while the tumour stays lateral",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sub-bot",
+          "cells": [
+            [
+              {
+                "text": "Base of tongue",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Infiltrates deeply and silently; hard to see, so "
+              },
+              {
+                "text": "palpate",
+                "bold": true
+              },
+              {
+                "text": "; down to the vallecula, "
+              },
+              {
+                "text": "pre-epiglottic space",
+                "concept": "ro-paraglottic-pre-epiglottic-space"
+              },
+              {
+                "text": " and larynx; forward into the oral tongue"
+              }
+            ],
+            [
+              {
+                "text": "Nodes common at presentation, often large with a small primary; "
+              },
+              {
+                "text": "bilateral drainage",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sub-sp",
+          "cells": [
+            [
+              {
+                "text": "Soft palate and uvula",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Often superficial; spreads along the palate to the tonsillar pillars and nasopharynx"
+              }
+            ],
+            [
+              {
+                "text": "Midline structure: "
+              },
+              {
+                "text": "both sides and retropharyngeal nodes",
+                "bold": true
+              },
+              {
+                "text": " at risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sub-ppw",
+          "cells": [
+            [
+              {
+                "text": "Posterior pharyngeal wall",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Spreads up and down the wall; prevertebral fascia and muscle limit resectability"
+              }
+            ],
+            [
+              {
+                "text": "Retropharyngeal and bilateral",
+                "bold": true
+              },
+              {
+                "text": " nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-otalgia",
+      "questionId": "q-oroph-otalgia"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-nodes",
+      "content": [
+        {
+          "text": "Oropharyngeal cancer is a "
+        },
+        {
+          "text": "nodal disease",
+          "bold": true
+        },
+        {
+          "text": ": many patients present with a neck lump. The first station is "
+        },
+        {
+          "text": "ipsilateral level II",
+          "bold": true
+        },
+        {
+          "text": ", followed in order by III and IV; isolated skip metastases are rare (about 0.3% in a classic surgical series, Candela 1990). Spread to level I or V is uncommon in the untreated neck without bulky level II disease. The "
+        },
+        {
+          "text": "lateral ",
+          "bold": true
+        },
+        {
+          "text": "retropharyngeal nodes",
+          "bold": true,
+          "concept": "ro-retropharyngeal-nodes"
+        },
+        {
+          "text": " (Rouvière's) are at risk from posterior wall, soft palate and advanced tonsil tumours and in any heavily involved neck. Primaries near or across the "
+        },
+        {
+          "text": "midline",
+          "bold": true
+        },
+        {
+          "text": " (base of tongue, soft palate, posterior wall) drain to both sides. HPV-positive nodes are often "
+        },
+        {
+          "text": "cystic",
+          "bold": true
+        },
+        {
+          "text": ", and an apparently benign cystic neck lump in an adult may be one."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oroph-cyst-trap",
+      "title": "Where people go wrong: the adult 'branchial cyst'",
+      "content": [
+        {
+          "text": "A smooth cystic swelling in the upper neck of a 45-year-old is a "
+        },
+        {
+          "text": "metastatic HPV-positive oropharyngeal cancer until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ", not a branchial cleft cyst. Fine-needle aspiration of cyst fluid is often non-diagnostic; repeat it under ultrasound at the solid wall, take a core, and examine and image the tonsils and base of tongue. "
+        },
+        {
+          "text": "Never excise the node first",
+          "bold": true
+        },
+        {
+          "text": ": an open biopsy spills tumour and complicates later treatment of the neck."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-cyst",
+      "questionId": "q-oroph-cyst"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-distant",
+      "content": [
+        {
+          "text": "Distant metastasis is the exception at diagnosis and affects about "
+        },
+        {
+          "text": "15% of patients over the course of the disease",
+          "bold": true
+        },
+        {
+          "text": ", most often in the "
+        },
+        {
+          "text": "lung",
+          "bold": true
+        },
+        {
+          "text": ", then bone and liver. The risk rises with "
+        },
+        {
+          "text": "T4 primaries, N3 or bulky nodes, low neck (level IV) nodes, extranodal extension and lymphovascular invasion",
+          "bold": true
+        },
+        {
+          "text": "; these patients need chest imaging, usually by PET-CT. HPV-positive disease can metastasise "
+        },
+        {
+          "text": "later and to less usual sites",
+          "bold": true
+        },
+        {
+          "text": " (brain, skin, distant nodes), and a few such patients with limited metastases live long with local treatment of each deposit."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph-workup",
+      "level": 1,
+      "text": "Examination, imaging and biopsy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-presentation",
+      "content": [
+        {
+          "text": "Symptoms follow the subsite. A "
+        },
+        {
+          "text": "painless neck mass",
+          "bold": true
+        },
+        {
+          "text": " is the commonest first sign, especially in HPV-positive disease. Others are a persistent "
+        },
+        {
+          "text": "sore throat",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "odynophagia",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "referred ear pain",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "muffled ('hot potato') voice",
+          "bold": true
+        },
+        {
+          "text": " from a bulky base of tongue, "
+        },
+        {
+          "text": "trismus",
+          "bold": true,
+          "concept": "ro-trismus"
+        },
+        {
+          "text": " when the pterygoids are invaded, "
+        },
+        {
+          "text": "nasal regurgitation",
+          "bold": true
+        },
+        {
+          "text": " and hypernasal speech from soft palate tumours, and weight loss. A "
+        },
+        {
+          "text": "fixed",
+          "bold": true
+        },
+        {
+          "text": " node suggests extranodal spread into the surrounding tissue."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-exam",
+      "content": [
+        {
+          "text": "Examine every accessible mucosal surface, looking for the extent of the primary, the best biopsy site and a "
+        },
+        {
+          "text": "synchronous second primary",
+          "bold": true
+        },
+        {
+          "text": " (common in smokers). Look at the tonsils, pillars and soft palate with two tongue depressors; "
+        },
+        {
+          "text": "palpate the tonsillar fossa and base of tongue",
+          "bold": true
+        },
+        {
+          "text": " (last, because it triggers gagging), since submucosal disease is felt before it is seen. Follow with "
+        },
+        {
+          "text": "flexible endoscopy",
+          "bold": true
+        },
+        {
+          "text": " to see the base of tongue, vallecula, lower tonsil and larynx; record it so response can be compared later. Measure "
+        },
+        {
+          "text": "trismus as the inter-incisor distance",
+          "bold": true
+        },
+        {
+          "text": ". Note any fullness of the parapharyngeal space, which can be an enlarged retropharyngeal node. Map each node by level, size, consistency, fixity and skin involvement, examining with the neck turned slightly towards the side to relax the sternocleidomastoid. See the dentist early: extractions should be done "
+        },
+        {
+          "text": "at least 2 weeks before radiation",
+          "bold": true
+        },
+        {
+          "text": " (dental care is in “Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare”)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-imaging",
+      "content": [
+        {
+          "text": "Contrast CT of the neck",
+          "bold": true
+        },
+        {
+          "text": " (thin slices, under 5 mm) is the baseline for primary extent and nodes: a node is suspicious when it is over about 1 cm, round, loses its fatty hilum, enhances or is necrotic. Measure both axial and craniocaudal size for staging. "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " shows soft tissue better: base of tongue and oral tongue extent, parapharyngeal and skull base spread, perineural disease, and it helps where dental fillings ruin the CT or iodinated contrast is unsafe. "
+        },
+        {
+          "text": "FDG PET-CT",
+          "bold": true
+        },
+        {
+          "text": " is recommended for stage III to IV disease (NCCN) to stage the neck and find distant metastases, and to look for an unknown primary. Image the chest (CT or PET-CT) in N2 or worse, low neck nodes or advanced primaries. Then "
+        },
+        {
+          "text": "examination under anaesthesia with endoscopy and biopsy",
+          "bold": true
+        },
+        {
+          "text": " for deep primaries, and p16 on the tissue."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oroph-pet-pearl",
+      "content": [
+        {
+          "text": "Scan before you cut.",
+          "bold": true
+        },
+        {
+          "text": " Biopsy, tonsillectomy and infection all make tissue light up on FDG PET. Get the PET-CT and MRI before the examination under anaesthesia, so the images show the tumour and not the surgeon's footprints."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-pet",
+      "questionId": "q-oroph-pet"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-unknown",
+      "content": [
+        {
+          "text": "Neck node, no primary.",
+          "bold": true
+        },
+        {
+          "text": " When a p16-positive squamous node appears and examination is normal, PET-CT comes first, then examination under anaesthesia with directed biopsies, "
+        },
+        {
+          "text": "ipsilateral palatine tonsillectomy",
+          "bold": true
+        },
+        {
+          "text": " and, increasingly, "
+        },
+        {
+          "text": "transoral lingual tonsillectomy",
+          "bold": true
+        },
+        {
+          "text": "; together these find a small tonsil or base of tongue primary in most patients. A p16-positive node with no primary found is staged as "
+        },
+        {
+          "text": "T0 in the HPV-mediated oropharyngeal system",
+          "bold": true
+        },
+        {
+          "text": "; an EBV-positive node points to the nasopharynx instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-histology",
+      "content": [
+        {
+          "text": "More than 95% are squamous cell carcinomas.",
+          "bold": true
+        },
+        {
+          "text": " HPV-positive tumours look "
+        },
+        {
+          "text": "nonkeratinising and basaloid",
+          "bold": true
+        },
+        {
+          "text": " and used to be called poorly differentiated, which wrongly suggested a bad outlook; grading is not applied to them now. The rest are minor salivary gland cancers, lymphomas of Waldeyer's ring, lymphoepithelial carcinoma and rare sarcomas, each managed on its own terms."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-oroph-stage",
+      "level": 1,
+      "text": "AJCC 8th edition: two staging systems",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-stage-why",
+      "content": [
+        {
+          "text": "Under the 7th edition, most HPV-positive patients were stage IV yet most were cured, so the stages no longer sorted prognosis. The 8th edition (2017), built on the ICON-S cohort (O'Sullivan, Lancet Oncol 2016), therefore gives "
+        },
+        {
+          "text": "p16-positive oropharyngeal cancer its own T, N and stage groups",
+          "bold": true
+        },
+        {
+          "text": ", while p16-negative disease keeps the familiar system with ENE added. Use "
+        },
+        {
+          "text": "p16",
+          "bold": true
+        },
+        {
+          "text": " to choose the system; a p16-negative or untested tumour goes in the p16-negative system. The T size cut-offs are shared: "
+        },
+        {
+          "text": "2 cm and 4 cm",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "extension to the lingual surface of the epiglottis makes T3",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph-t-table",
+      "caption": "AJCC 8th edition T category for oropharyngeal cancer, p16-positive against p16-negative (own layout)",
+      "rowHeaders": true,
+      "columns": [
+        "T",
+        "p16-positive",
+        "p16-negative"
+      ],
+      "rows": [
+        {
+          "id": "r-t0",
+          "cells": [
+            [
+              {
+                "text": "T0"
+              }
+            ],
+            [
+              {
+                "text": "No primary found; p16-positive node"
+              }
+            ],
+            [
+              {
+                "text": "Not used (an unknown primary goes to the unknown primary chapter)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tis",
+          "cells": [
+            [
+              {
+                "text": "Tis"
+              }
+            ],
+            [
+              {
+                "text": "Not used"
+              }
+            ],
+            [
+              {
+                "text": "Carcinoma in situ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "2 cm or less"
+              }
+            ],
+            [
+              {
+                "text": "2 cm or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "Over 2 cm, up to 4 cm"
+              }
+            ],
+            [
+              {
+                "text": "Over 2 cm, up to 4 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            [
+              {
+                "text": "T3"
+              }
+            ],
+            [
+              {
+                "text": "Over 4 cm, or onto the "
+              },
+              {
+                "text": "lingual surface of the epiglottis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Same"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "One T4 only",
+                "bold": true
+              },
+              {
+                "text": ": larynx, extrinsic tongue muscle, medial pterygoid, hard palate, mandible "
+              },
+              {
+                "text": "or beyond",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "T4a",
+                "bold": true
+              },
+              {
+                "text": ": larynx, extrinsic tongue muscle, medial pterygoid, hard palate, mandible. "
+              },
+              {
+                "text": "T4b",
+                "bold": true
+              },
+              {
+                "text": ": lateral pterygoid, pterygoid plates, lateral nasopharynx, skull base, or carotid encasement"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph-n-table",
+      "caption": "AJCC 8th edition N category for oropharyngeal cancer (own layout)",
+      "rowHeaders": true,
+      "columns": [
+        "N",
+        "p16-positive, clinical",
+        "p16-positive, pathological",
+        "p16-negative, clinical"
+      ],
+      "rows": [
+        {
+          "id": "r-n1",
+          "cells": [
+            [
+              {
+                "text": "N1"
+              }
+            ],
+            [
+              {
+                "text": "One or more ipsilateral nodes",
+                "bold": true
+              },
+              {
+                "text": ", none over 6 cm"
+              }
+            ],
+            [
+              {
+                "text": "4 or fewer",
+                "bold": true
+              },
+              {
+                "text": " nodes"
+              }
+            ],
+            [
+              {
+                "text": "Single ipsilateral node 3 cm or less, ENE-negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n2",
+          "cells": [
+            [
+              {
+                "text": "N2"
+              }
+            ],
+            [
+              {
+                "text": "Contralateral or bilateral",
+                "bold": true
+              },
+              {
+                "text": " nodes, none over 6 cm"
+              }
+            ],
+            [
+              {
+                "text": "More than 4",
+                "bold": true
+              },
+              {
+                "text": " nodes"
+              }
+            ],
+            [
+              {
+                "text": "N2a single ipsilateral over 3 to 6 cm; N2b multiple ipsilateral; N2c bilateral or contralateral; all 6 cm or less and ENE-negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n3",
+          "cells": [
+            [
+              {
+                "text": "N3"
+              }
+            ],
+            [
+              {
+                "text": "Any node "
+              },
+              {
+                "text": "over 6 cm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not used"
+              }
+            ],
+            [
+              {
+                "text": "N3a node over 6 cm, ENE-negative; "
+              },
+              {
+                "text": "N3b any node with clinically overt ENE",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oroph-group-table",
+      "caption": "AJCC 8th edition stage groups for oropharyngeal cancer (own summary; M1 is stage IV in the p16-positive system and IVC in the p16-negative)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "p16-positive, clinical",
+        "p16-positive, pathological",
+        "p16-negative"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "T0 to T2 with N0 to N1"
+              }
+            ],
+            [
+              {
+                "text": "T0 to T2 with N0 to N1"
+              }
+            ],
+            [
+              {
+                "text": "T1 N0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "II"
+              }
+            ],
+            [
+              {
+                "text": "T0 to T2 N2, or T3 N0 to N2"
+              }
+            ],
+            [
+              {
+                "text": "T0 to T2 N2, or T3 to T4 N0 to N1"
+              }
+            ],
+            [
+              {
+                "text": "T2 N0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "III"
+              }
+            ],
+            [
+              {
+                "text": "Any N3, or T4 with any N"
+              }
+            ],
+            [
+              {
+                "text": "T3 to T4 with N2"
+              }
+            ],
+            [
+              {
+                "text": "T3 N0, or T1 to T3 N1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "IV"
+              }
+            ],
+            [
+              {
+                "text": "M1"
+              }
+            ],
+            [
+              {
+                "text": "M1"
+              }
+            ],
+            [
+              {
+                "text": "IVA: T4a N0 to N1, or T1 to T4a N2. IVB: T4b any N, or any N3. IVC: M1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-ene",
+      "content": [
+        {
+          "text": "Extranodal extension (ENE)",
+          "bold": true
+        },
+        {
+          "text": " works differently in the two systems. In "
+        },
+        {
+          "text": "p16-negative",
+          "bold": true
+        },
+        {
+          "text": " disease, clinically overt ENE (skin invasion, deep muscle infiltration or fixation, or a cranial nerve, "
+        },
+        {
+          "text": "brachial plexus",
+          "concept": "ro-brachial-plexus-contouring"
+        },
+        {
+          "text": ", sympathetic trunk or phrenic nerve palsy) makes "
+        },
+        {
+          "text": "cN3b",
+          "bold": true
+        },
+        {
+          "text": ", whatever the node size; imaging alone is supportive but not enough. Pathologically, a single node of 3 cm or less with ENE is "
+        },
+        {
+          "text": "pN2a",
+          "bold": true
+        },
+        {
+          "text": ", and ENE in a larger node or in more than one node is "
+        },
+        {
+          "text": "pN3b",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "p16-positive",
+          "bold": true
+        },
+        {
+          "text": " disease, ENE does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " enter the N category at all, and pathological N simply "
+        },
+        {
+          "text": "counts nodes: 4 or fewer is pN1, more than 4 is pN2",
+          "bold": true
+        },
+        {
+          "text": ". ENE still matters for treatment: after surgery it is an indication to add cisplatin in either system."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-stage",
+      "questionId": "q-oroph-stage"
+    },
+    {
+      "type": "pearl",
+      "id": "b-oroph-stage-pearl",
+      "content": [
+        {
+          "text": "p16-positive stage I is not small disease.",
+          "bold": true
+        },
+        {
+          "text": " A 4 cm tonsil cancer with several ipsilateral nodes up to 6 cm is stage I. Its excellent prognosis is real, but the treatment it needs is set by the tumour and nodes in front of you, not by the stage number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-pn",
+      "questionId": "q-oroph-pn"
+    },
+    {
+      "type": "text",
+      "id": "b-oroph-t4",
+      "content": [
+        {
+          "text": "Three staging details trip people up. "
+        },
+        {
+          "text": "A p16-positive tumour has no T4b",
+          "bold": true
+        },
+        {
+          "text": ": invasion of the lateral pterygoid or skull base, or carotid encasement, is simply T4 and stage III, though it may still be unresectable. "
+        },
+        {
+          "text": "Mucosal spread from the base of tongue or vallecula onto the lingual surface of the epiglottis is T3, not laryngeal invasion.",
+          "bold": true
+        },
+        {
+          "text": " And the "
+        },
+        {
+          "text": "de-escalation trials",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "RTOG 1016",
+          "concept": "ro-cetuximab-replacing-cisplatin"
+        },
+        {
+          "text": ", NRG HN002, E3311) enrolled patients by "
+        },
+        {
+          "text": "7th edition",
+          "bold": true
+        },
+        {
+          "text": " stage; translating their eligibility into 8th edition terms has to be done node by node, not stage by stage."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oroph-deesc-trap",
+      "title": "Where people go wrong: reading the 8th edition stage as a treatment plan",
+      "content": [
+        {
+          "text": "The 8th edition stage groups predict survival; they were not designed to pick treatment. Moving a T2 N1 patient from 7th edition stage III to 8th edition stage I does not license dropping chemotherapy or dose. NCCN still selects treatment for p16-positive disease by the "
+        },
+        {
+          "text": "T and N detail",
+          "bold": true
+        },
+        {
+          "text": " (for example, a single ipsilateral node of 3 cm or less against several nodes or one larger than 3 cm), and reduced-dose regimens belong in trials."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-oroph-q-t4",
+      "questionId": "q-oroph-t4"
+    },
+    {
+      "type": "india",
+      "id": "b-oroph-india-stage",
+      "content": [
+        {
+          "text": "p16 immunohistochemistry is cheap and available in most Indian cancer centres, so "
+        },
+        {
+          "text": "every oropharyngeal cancer should be tested and staged by AJCC 8th edition",
+          "bold": true
+        },
+        {
+          "text": ". In heavy tobacco users p16 is a less faithful marker of HPV, and the discordant p16-positive, HPV-negative group does worse; the 2025 CAP update asks for an HPV-specific test (RNA in situ hybridisation or PCR) alongside p16 where HPV-driven cancer is uncommon, which describes most of India, and it matters most when a decision would depend on HPV status. Tata Memorial Centre guidelines treat locally advanced oropharyngeal cancer, whatever its p16 status, with full-dose chemoradiation outside trials."
+        }
+      ],
+      "sources": [
+        "TMC evidence-based management guidelines: oropharyngeal cancer",
+        "Lewis JS et al. CAP guideline update, Arch Pathol Lab Med 2025",
+        "Mehanna H et al. EPIC-OPC, Lancet Oncol 2023"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-oroph-summary",
+      "points": [
+        {
+          "id": "p-two",
+          "text": [
+            {
+              "text": "Two diseases: tobacco-driven HPV-negative and HPV16-driven; in the US about 70% are HPV-positive, in India a minority."
+            }
+          ]
+        },
+        {
+          "id": "p-p16",
+          "text": [
+            {
+              "text": "p16 IHC (70% or more of cells, strong nuclear and cytoplasmic) is the staging surrogate; add an HPV-specific test for unknown primaries, discordance and trials."
+            }
+          ]
+        },
+        {
+          "id": "p-discord",
+          "text": [
+            {
+              "text": "Discordant p16 and HPV results and heavy smoking erode the HPV survival advantage."
+            }
+          ]
+        },
+        {
+          "id": "p-sub",
+          "text": [
+            {
+              "text": "Four subsites: tonsil (lateral wall), base of tongue (anterior wall), soft palate (superior wall), posterior wall."
+            }
+          ]
+        },
+        {
+          "id": "p-otalgia",
+          "text": [
+            {
+              "text": "Referred otalgia runs through IX (Jacobson's nerve); trismus means pterygoid invasion; nasal regurgitation means soft palate."
+            }
+          ]
+        },
+        {
+          "id": "p-nodes",
+          "text": [
+            {
+              "text": "Level II first; midline primaries drain both sides; posterior wall and soft palate reach the retropharyngeal nodes; a cystic adult neck node is cancer until proven otherwise."
+            }
+          ]
+        },
+        {
+          "id": "p-t",
+          "text": [
+            {
+              "text": "T: 2 and 4 cm cut-offs; lingual epiglottis makes T3; p16-positive has a single T4 and allows T0."
+            }
+          ]
+        },
+        {
+          "id": "p-n",
+          "text": [
+            {
+              "text": "p16-positive cN: ipsilateral N1, contralateral or bilateral N2, over 6 cm N3; pN counts nodes (4 or fewer, more than 4); ENE does not change p16-positive N."
+            }
+          ]
+        },
+        {
+          "id": "p-stage",
+          "text": [
+            {
+              "text": "p16-positive stage IV means M1 only; p16-negative clinical ENE is cN3b and stage IVB."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oroph-p16",
+      "stem": "A 52-year-old non-smoker has a 3 cm left tonsil squamous cell carcinoma. The pathologist reports p16 staining that is moderate to strong, nuclear and cytoplasmic, in about 80% of tumour cells. What is the correct next step for staging?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage it in the AJCC 8th edition p16-positive system"
+        },
+        {
+          "key": "B",
+          "text": "Confirm with HPV DNA PCR before using the p16-positive system"
+        },
+        {
+          "key": "C",
+          "text": "Stage it in the p16-negative system until E6/E7 mRNA is tested"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the biopsy because p16 must stain 100% of cells"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "PCR is a real HPV test and the 2025 CAP update asks for one in some settings (equivocal p16, unknown primary, trials, low-prevalence regions), so confirming feels thorough; but AJCC chooses the staging system by p16, and this result is clearly positive.",
+          "C": "Testing for E6/E7 mRNA is the most specific HPV test, which makes it sound necessary, but AJCC stages by p16, and a p16-positive tumour is never put in the p16-negative system while waiting.",
+          "D": "Strong staining sounds like it should be total, but the threshold is 70% of tumour cells, and 80% meets it."
+        },
+        "whyRight": "**p16 positivity is moderate to strong nuclear and cytoplasmic staining in at least 70% of tumour cells** (CAP 2018, unchanged in 2025). For a primary in the oropharynx, a positive p16 puts the patient in the **AJCC 8th edition HPV-mediated system**. CAP 2025 adds an HPV-specific test (RNA in situ hybridisation or PCR) for equivocal staining, unknown primaries, trials and regions where HPV-driven cancer is uncommon, such as most of India; that refines the prognosis but does not change how the tumour is staged.",
+        "memoryCues": [
+          "p16: 70% or more, strong, nuclear and cytoplasmic.",
+          "Oropharyngeal primary: p16 alone is enough to stage."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed to choose the staging system.",
+          "C": "Not required for staging.",
+          "D": "Threshold is 70%, not 100%."
+        },
+        "references": [
+          {
+            "source": "Lewis JS et al. Arch Pathol Lab Med 2018 (CAP guideline) and 2025 update"
+          },
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition (2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hpv",
+        "pathology",
+        "staging"
+      ],
+      "teaches": [
+        "b-oroph-testing"
+      ],
+      "concepts": [
+        "ro-p16-immunohistochemistry"
+      ]
+    },
+    {
+      "id": "q-oroph-discord",
+      "stem": "Two patients have T2 N1 tonsil cancer. Patient X is p16-positive and HPV in situ hybridisation positive. Patient Y is p16-positive but HPV-negative on both ISH and PCR. Both have smoked under 10 pack-years. What does the evidence say about patient Y?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Y has the same prognosis as X because staging uses p16"
+        },
+        {
+          "key": "B",
+          "text": "Y has a clearly worse prognosis than X, closer to HPV-negative disease"
+        },
+        {
+          "key": "C",
+          "text": "Y has a better prognosis than X because p16 is a tumour suppressor"
+        },
+        {
+          "key": "D",
+          "text": "Y's result is a laboratory error and should be ignored"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are stage I by p16, so the same forecast seems logical; but EPIC-OPC showed discordant patients do much worse than concordant positives.",
+          "C": "p16 is indeed a tumour suppressor, but its overexpression here is a marker of Rb loss, not a protective effect.",
+          "D": "Discordance is common (up to about a fifth) and is often biological, not an error."
+        },
+        "whyRight": "In the **EPIC-OPC** analysis (Mehanna, Lancet Oncol 2023), **p16/HPV discordant** patients had 5-year survival of about 55%, against about 80% for concordant positives and about 40% for double negatives. A p16-positive, HPV-negative patient should not be counted as low risk, and should not enter de-escalation.",
+        "memoryCues": [
+          "Discordant p16 and HPV: prognosis in between, nearer the negatives.",
+          "No de-escalation on p16 alone when HPV is negative."
+        ],
+        "allOptions": {
+          "A": "Wrong: discordance carries a worse outlook.",
+          "B": "Correct.",
+          "C": "Wrong: p16 here is only a marker.",
+          "D": "Wrong: discordance is frequent and real."
+        },
+        "references": [
+          {
+            "source": "Mehanna H et al. Lancet Oncol 2023 (EPIC-OPC)"
+          },
+          {
+            "source": "Gillison ML et al. JCO 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hpv",
+        "prognosis"
+      ],
+      "teaches": [
+        "b-oroph-discord"
+      ]
+    },
+    {
+      "id": "q-oroph-otalgia",
+      "stem": "A 58-year-old man has had right ear pain for two months. Otoscopy is normal. Which finding best explains his pain, and through which nerve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A right tonsil or base of tongue cancer, through the glossopharyngeal nerve's tympanic branch"
+        },
+        {
+          "key": "B",
+          "text": "A soft palate cancer, through the facial nerve"
+        },
+        {
+          "key": "C",
+          "text": "A posterior pharyngeal wall cancer, through the accessory nerve"
+        },
+        {
+          "key": "D",
+          "text": "Retropharyngeal nodes compressing the trigeminal ganglion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The soft palate is in the oropharynx and the facial nerve has an ear branch, so it sounds plausible, but soft palate tumours present with nasal regurgitation rather than otalgia, and VII is not the path.",
+          "C": "Posterior wall tumours are oropharyngeal, but the accessory nerve is motor and carries no pain from the ear.",
+          "D": "Retropharyngeal nodes do lie near the skull base, but referred otalgia from the oropharynx runs through IX, not V."
+        },
+        "whyRight": "Pain from the tonsil and base of tongue travels in the **glossopharyngeal nerve (IX)**, whose **tympanic branch (Jacobson's nerve)** also supplies the middle ear, so the brain places the pain in the ear. **Unexplained otalgia with a normal ear needs the tonsils and base of tongue examined and palpated.**",
+        "memoryCues": [
+          "Ear pain, normal ear: look at the tonsil and tongue base.",
+          "IX via Jacobson's nerve."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong nerve and wrong typical symptom.",
+          "C": "Motor nerve only.",
+          "D": "Not the referred-pain path."
+        },
+        "references": [
+          {
+            "source": "Standard head and neck anatomy texts"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anatomy",
+        "presentation"
+      ],
+      "teaches": [
+        "b-oroph-nerves"
+      ]
+    },
+    {
+      "id": "q-oroph-cyst",
+      "stem": "A 46-year-old non-smoking man has a smooth, fluctuant 3 cm swelling at the angle of the jaw. An ultrasound calls it a branchial cleft cyst. Fine-needle aspiration yields clear fluid with no diagnostic cells. What should come next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excise the cyst for diagnosis"
+        },
+        {
+          "key": "B",
+          "text": "Reassure and review in three months"
+        },
+        {
+          "key": "C",
+          "text": "Ultrasound-guided core of the cyst wall with examination and imaging of the tonsils and base of tongue"
+        },
+        {
+          "key": "D",
+          "text": "Start antibiotics for an infected cyst"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Excision gives a clear answer and would cure a true branchial cyst, but if it is a metastasis it spills tumour and complicates neck treatment.",
+          "B": "A benign-looking ultrasound and bland fluid are reassuring, but cystic metastases often look just like this.",
+          "D": "A neck swelling may be infected, but there are no signs of infection and antibiotics only delay diagnosis."
+        },
+        "whyRight": "**A new cystic neck mass in an adult is a cystic nodal metastasis, usually from HPV-positive oropharyngeal cancer, until proven otherwise.** Cyst fluid is often acellular, so sample the solid wall under ultrasound (or take a core), test for p16, and look for the primary with endoscopy, PET-CT and examination under anaesthesia. **Do not excise the node first.**",
+        "memoryCues": [
+          "Adult cystic neck mass: think HPV oropharynx.",
+          "Core the wall; find the primary; never excise first."
+        ],
+        "allOptions": {
+          "A": "Wrong first step.",
+          "B": "Unsafe delay.",
+          "C": "Correct.",
+          "D": "No basis; delays diagnosis."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers, occult primary"
+          },
+          {
+            "source": "Goldenberg D et al. Head Neck 2008 (cystic nodal metastases)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "presentation",
+        "hpv",
+        "workup"
+      ],
+      "teaches": [
+        "b-oroph-nodes"
+      ]
+    },
+    {
+      "id": "q-oroph-pet",
+      "stem": "A 60-year-old with a suspected base of tongue cancer and a 4 cm level II node is booked for examination under anaesthesia and biopsy tomorrow. A PET-CT has been requested for next week. What is the problem with this order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: PET-CT is only needed if the biopsy is positive"
+        },
+        {
+          "key": "B",
+          "text": "Biopsy will cause FDG uptake that can blur the PET reading of the primary's extent"
+        },
+        {
+          "key": "C",
+          "text": "PET-CT is contraindicated after general anaesthesia"
+        },
+        {
+          "key": "D",
+          "text": "The PET-CT should be replaced by an ultrasound of the neck"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It seems efficient to confirm cancer before an expensive scan, but the scan's main value here is mapping disease before tissue is disturbed.",
+          "C": "Anaesthesia is not a contraindication; the issue is the inflammation the biopsy leaves.",
+          "D": "Ultrasound helps sample nodes but cannot stage the primary or find distant disease."
+        },
+        "whyRight": "**Image before biopsy.** Surgical trauma and inflammation take up FDG, so a PET-CT after examination under anaesthesia can overstate the primary and confuse a search for a second site. For stage III to IV disease, PET-CT (and MRI where useful) should precede the EUA.",
+        "memoryCues": [
+          "Scan before you cut.",
+          "Inflammation lights up on FDG PET."
+        ],
+        "allOptions": {
+          "A": "Wrong: order matters.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Inadequate for staging."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "imaging",
+        "workup"
+      ],
+      "teaches": [
+        "b-oroph-imaging"
+      ]
+    },
+    {
+      "id": "q-oroph-stage",
+      "stem": "A 55-year-old has a 3.5 cm p16-positive left tonsil cancer with three left level II and III nodes, the largest 4 cm, and no distant spread. What is the clinical AJCC 8th edition stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage I (T2 N1)"
+        },
+        {
+          "key": "B",
+          "text": "Stage II (T2 N2)"
+        },
+        {
+          "key": "C",
+          "text": "Stage III (T2 N2b)"
+        },
+        {
+          "key": "D",
+          "text": "Stage IVA (T2 N2b)"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Several nodes sounds like N2, as it was in the 7th edition, but in the p16-positive system any number of ipsilateral nodes up to 6 cm is N1.",
+          "C": "N2b is a p16-negative (and 7th edition) category; it does not exist in the p16-positive clinical system.",
+          "D": "Stage IVA is how the 7th edition, or the p16-negative system, would label it."
+        },
+        "whyRight": "In p16-positive disease, **cN1 is one or more ipsilateral nodes, none over 6 cm**, and **T0 to T2 with N0 to N1 is stage I**. So this patient is **T2 N1, stage I**. The same tumour in the p16-negative system would be T2 N2b, stage IVA.",
+        "memoryCues": [
+          "p16-positive: all ipsilateral nodes up to 6 cm are N1.",
+          "T0 to T2 N0 to N1: stage I."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong N.",
+          "C": "N2b is not a p16-positive category.",
+          "D": "7th edition or p16-negative thinking."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition (2017)"
+          },
+          {
+            "source": "O'Sullivan B et al. Lancet Oncol 2016 (ICON-S)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-oroph-group-table",
+        "b-oroph-n-table"
+      ]
+    },
+    {
+      "id": "q-oroph-pn",
+      "stem": "After transoral resection and neck dissection for a p16-positive tonsil cancer, the pathology shows 3 positive nodes out of 32, one with 2 mm of extranodal extension. What is the pathological N category, and what does the ENE change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "pN1; ENE does not change the category but is an indication to add cisplatin"
+        },
+        {
+          "key": "B",
+          "text": "pN2; ENE upstages any node count"
+        },
+        {
+          "key": "C",
+          "text": "pN3b; ENE in any node is N3b"
+        },
+        {
+          "key": "D",
+          "text": "pN1; ENE is irrelevant in HPV-positive disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "ENE does upstage in the p16-negative system, so carrying that rule over feels natural; in the p16-positive pathological system only the count matters.",
+          "C": "pN3b is the p16-negative category for ENE in multiple nodes or a node over 3 cm.",
+          "D": "The category ignores ENE, but treatment does not: ENE remains an indication for postoperative cisplatin."
+        },
+        "whyRight": "p16-positive **pN counts nodes: 4 or fewer is pN1, more than 4 is pN2**; ENE is not part of it. ENE still drives treatment: after surgery, **ENE or a positive margin is the indication for concurrent cisplatin** with postoperative radiation (EORTC 22931 and RTOG 9501 pooled analysis), although trials are testing whether minor ENE (1 mm or less) in HPV-positive disease needs it.",
+        "memoryCues": [
+          "p16-positive pN: 4 or fewer nodes N1; over 4 N2.",
+          "ENE: no change in N, still adds cisplatin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong rule.",
+          "C": "Wrong system.",
+          "D": "Category yes, treatment no."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition (2017)"
+          },
+          {
+            "source": "Bernier J et al. Head Neck 2005"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "pathology"
+      ],
+      "teaches": [
+        "b-oroph-ene"
+      ]
+    },
+    {
+      "id": "q-oroph-t4",
+      "stem": "A p16-positive base of tongue cancer invades the lateral pterygoid muscle. Nodes are N1. How is the primary categorised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T4b, because lateral pterygoid invasion is very advanced disease"
+        },
+        {
+          "key": "B",
+          "text": "T4, because the p16-positive system has a single T4"
+        },
+        {
+          "key": "C",
+          "text": "T3, because it is over 4 cm"
+        },
+        {
+          "key": "D",
+          "text": "T4a, because the lateral pterygoid counts with the medial"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "In the p16-negative system lateral pterygoid invasion is T4b, which makes this answer feel right, but the p16-positive system has no T4b.",
+          "C": "Size alone would give T3, but invasion of these structures overrides size.",
+          "D": "In the p16-negative system the lateral pterygoid is T4b, not T4a; and the p16-positive system has no subdivision."
+        },
+        "whyRight": "The p16-positive system has **one T4**: larynx, extrinsic tongue muscle, medial pterygoid, hard palate, mandible **or beyond**, which includes the lateral pterygoid. T4 with N0 to N2 is **clinical stage III**. Whether it can be resected is a separate, surgical question.",
+        "memoryCues": [
+          "p16-positive: one T4, no T4b.",
+          "p16-positive T4 any N: stage III."
+        ],
+        "allOptions": {
+          "A": "p16-negative category.",
+          "B": "Correct.",
+          "C": "Invasion overrides size.",
+          "D": "Wrong in both systems."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition (2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-oroph-t4"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oroph-us70",
+      "front": "Share of new US oropharyngeal cancers that are HPV-associated?",
+      "back": "About 70%.",
+      "sourceBlockId": "b-oroph-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-hpv16",
+      "front": "HPV type behind more than 90% of HPV-positive oropharyngeal cancers?",
+      "back": "HPV16.",
+      "sourceBlockId": "b-oroph-hpv-bio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-e6e7",
+      "front": "What do HPV E6 and E7 do, and why is p16 high?",
+      "back": "E6 degrades p53; E7 inactivates Rb, removing Rb's feedback that keeps p16 low, so p16 accumulates.",
+      "sourceBlockId": "b-oroph-hpv-bio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-p16rule",
+      "front": "CAP definition of p16 positivity, and when does CAP 2025 add an HPV-specific test?",
+      "back": "Moderate to strong nuclear and cytoplasmic staining in at least 70% of tumour cells. Add RNA in situ hybridisation or PCR for equivocal p16, unknown primary nodes, trials and low-prevalence regions such as India.",
+      "sourceBlockId": "b-oroph-testing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-0129",
+      "front": "RTOG 0129 reanalysis: 3-year overall survival, HPV-positive against HPV-negative?",
+      "back": "82.4% against 57.1% (Ang, NEJM 2010); adjusted hazard ratio for death 0.42. (The 8e chapter misprints 54%.)",
+      "sourceBlockId": "b-oroph-smoke-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-subsites",
+      "front": "The four oropharyngeal subsites?",
+      "back": "Lateral wall (tonsil, fossa, pillars), anterior wall (base of tongue, vallecula), superior wall (soft palate, uvula), posterior wall.",
+      "sourceBlockId": "b-oroph-anatomy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-jacobson",
+      "front": "Nerve for referred otalgia from tonsil cancer?",
+      "back": "Glossopharyngeal (IX), via its tympanic branch (Jacobson's nerve).",
+      "sourceBlockId": "b-oroph-nerves",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-first-node",
+      "front": "First nodal station for oropharyngeal cancer?",
+      "back": "Ipsilateral level II; skip metastases are rare (about 0.3%).",
+      "sourceBlockId": "b-oroph-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-rp",
+      "front": "Which oropharyngeal subsites put the retropharyngeal nodes at risk?",
+      "back": "Posterior pharyngeal wall and soft palate (and advanced tonsil or a heavily involved neck).",
+      "sourceBlockId": "b-oroph-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-unknown",
+      "front": "Surgical search for an unknown primary with a p16-positive node?",
+      "back": "PET-CT first, then EUA with palatine tonsillectomy and transoral lingual tonsillectomy.",
+      "sourceBlockId": "b-oroph-unknown",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-trismus",
+      "front": "Trismus in oropharyngeal cancer means?",
+      "back": "Pterygoid muscle (masticator) invasion.",
+      "sourceBlockId": "b-oroph-presentation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-dm",
+      "front": "Commonest site of distant metastasis from oropharyngeal cancer?",
+      "back": "Lung (then bone, liver); about 15% develop distant spread.",
+      "sourceBlockId": "b-oroph-distant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-t3epi",
+      "front": "What makes an oropharyngeal tumour T3 regardless of size?",
+      "back": "Extension to the lingual surface of the epiglottis.",
+      "sourceBlockId": "b-oroph-t-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-cn-pos",
+      "front": "p16-positive clinical N1, N2, N3?",
+      "back": "N1: ipsilateral node(s) up to 6 cm. N2: contralateral or bilateral up to 6 cm. N3: over 6 cm.",
+      "sourceBlockId": "b-oroph-n-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-pn-pos",
+      "front": "p16-positive pathological N?",
+      "back": "pN1: 4 or fewer nodes. pN2: more than 4.",
+      "sourceBlockId": "b-oroph-ene",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-stage1",
+      "front": "p16-positive clinical stage I?",
+      "back": "T0 to T2 with N0 to N1.",
+      "sourceBlockId": "b-oroph-group-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oroph-cn3b",
+      "front": "p16-negative cN3b?",
+      "back": "Any node with clinically overt extranodal extension.",
+      "sourceBlockId": "b-oroph-ene",
+      "kind": "manual"
+    }
+  ]
+}

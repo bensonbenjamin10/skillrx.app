@@ -27,7 +27,7 @@ export const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> 
   form: { phone: null, tablet: 520, desktop: 560 },
   /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
   chat: { phone: null, tablet: 520, desktop: 560 },
-  reader: { phone: null, tablet: 600, desktop: 680 },
+  reader: { phone: null, tablet: 672, desktop: 672 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
@@ -108,10 +108,10 @@ export const APP_TWO_COLUMNS_FROM = 720;
  * The tab island's measures (board TodayIsland*), owned here: a tab's least width and height, the pill's padding and
  * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom (`stripPad`; a browser
  * window has no safe area, so the web's strip has its own, `webStrip`: 82 tall with the pill, which is 61 with a tab's
- * glyph and label). In the apps the strip sits below the page, so nothing floating needs to clear it; on the web it is
+ * glyph and label; `divider` sets Search, the island's door, apart from the tabs: ADR-0032). In the apps the strip sits below the page, so nothing floating needs to clear it; on the web it is
  * held at the foot of the page's scroller, and `AppScreen` keeps what floats over the page above it.
  */
-export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 } } as const;
+export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 }, divider: { width: 1, height: 28, marginX: 6 } } as const;
 
 export interface AppLayout extends Layout {
   nav: AppNav;

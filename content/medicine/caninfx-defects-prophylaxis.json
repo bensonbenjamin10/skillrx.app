@@ -53,6 +53,28 @@
     "q-cif-defect",
     "q-cif-hbv"
   ],
+  "concepts": [
+    {
+      "slug": "crbsi",
+      "name": "Catheter-related bloodstream infection",
+      "definition": [
+        {
+          "text": "Bacteraemia with a central line as its source. Take paired cultures from line and vein before antibiotics: the line is likely if its culture turns positive 2 hours or more before the peripheral one."
+        }
+      ],
+      "block": "b-cif-line-dx"
+    },
+    {
+      "slug": "neutropenic-enterocolitis",
+      "name": "Neutropenic enterocolitis (typhlitis)",
+      "definition": [
+        {
+          "text": "Necrotising inflammation of the caecum and right colon in deep neutropenia: fever, right lower quadrant pain, thick caecal wall on CT. Bowel rest, fluids, antibiotics for anaerobes and Pseudomonas."
+        }
+      ],
+      "block": "b-cif-abdo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -124,7 +146,22 @@
           "cells": [
             "Asplenia",
             "Splenectomy, splenic irradiation",
-            "Overwhelming pneumococcal, meningococcal and Hib sepsis; Capnocytophaga after dog bites; severe malaria and babesiosis"
+            [
+              {
+                "text": "Overwhelming pneumococcal, meningococcal and Hib sepsis; "
+              },
+              {
+                "text": "Capnocytophaga",
+                "concept": "capnocytophaga-sepsis"
+              },
+              {
+                "text": " after dog bites; severe malaria and "
+              },
+              {
+                "text": "babesiosis",
+                "concept": "babesiosis"
+              }
+            ]
           ]
         },
         {
@@ -228,7 +265,14 @@
           "bold": true
         },
         {
-          "text": " Overwhelming post-splenectomy infection can go from fever to shock and purpura within hours. Give a third-generation cephalosporin at once; the patient should carry a standby antibiotic and a card saying they are asplenic."
+          "text": " "
+        },
+        {
+          "text": "Overwhelming post-splenectomy infection",
+          "concept": "overwhelming-post-splenectomy-infection"
+        },
+        {
+          "text": " can go from fever to shock and purpura within hours. Give a third-generation cephalosporin at once; the patient should carry a standby antibiotic and a card saying they are asplenic."
         }
       ]
     },
@@ -253,7 +297,8 @@
         },
         {
           "text": "Ecthyma gangrenosum",
-          "bold": true
+          "bold": true,
+          "concept": "ecthyma-gangrenosum"
         },
         {
           "text": ", a painless red macule that becomes a haemorrhagic blister and then a black ulcer with a red rim, is classically "
@@ -303,14 +348,28 @@
           "bold": true
         },
         {
-          "text": " CT finds nodules early; a nodule with a ground-glass rim (the halo sign) suggests invasive aspergillosis. Send serum galactomannan, and galactomannan on bronchoalveolar lavage, and start voriconazole or isavuconazole without waiting. "
+          "text": " CT finds nodules early; a nodule with a ground-glass rim (the halo sign) suggests "
+        },
+        {
+          "text": "invasive aspergillosis",
+          "concept": "invasive-aspergillosis"
+        },
+        {
+          "text": ". Send serum galactomannan, and galactomannan on bronchoalveolar lavage, and start voriconazole or isavuconazole without waiting. "
         },
         {
           "text": "Diffuse ground-glass shadowing with hypoxia in a patient on steroids suggests Pneumocystis",
           "bold": true
         },
         {
-          "text": ": a high LDH and beta-D-glucan support it, and PCR on lavage confirms it."
+          "text": ": a high LDH and "
+        },
+        {
+          "text": "beta-D-glucan",
+          "concept": "beta-d-glucan"
+        },
+        {
+          "text": " support it, and PCR on lavage confirms it."
         }
       ]
     },
@@ -533,7 +592,8 @@
         },
         {
           "text": "Candidaemia",
-          "bold": true
+          "bold": true,
+          "concept": "candidaemia"
         },
         {
           "text": " means removing the line, an echinocandin, an eye examination, and treatment for 14 days after the first negative culture."
@@ -1051,7 +1111,14 @@
           "bold": true
         },
         {
-          "text": " A patient on chemotherapy who plans travel to a yellow fever zone should not receive yellow fever vaccine; delay travel or give a medical exemption letter."
+          "text": " A patient on chemotherapy who plans travel to a yellow fever zone should not receive "
+        },
+        {
+          "text": "yellow fever vaccine",
+          "concept": "yellow-fever-vaccine"
+        },
+        {
+          "text": "; delay travel or give a medical exemption letter."
         }
       ]
     },
@@ -1367,6 +1434,9 @@
       ],
       "teaches": [
         "b-cif-abdo"
+      ],
+      "concepts": [
+        "neutropenic-enterocolitis"
       ]
     },
     {
@@ -1419,6 +1489,9 @@
       ],
       "teaches": [
         "b-cif-line-dx"
+      ],
+      "concepts": [
+        "crbsi"
       ]
     },
     {

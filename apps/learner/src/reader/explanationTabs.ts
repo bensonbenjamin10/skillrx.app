@@ -23,8 +23,8 @@ export function tabsFor(q: Question, correct: boolean): Tab[] {
   return tabs;
 }
 
-/** What a tab says, as paragraphs of rich text. */
-export function tabBody(q: Question, tab: TabId, chosen: OptionKey): Span[][] {
+/** What a tab says, as paragraphs of rich text; the options are a list of their own (`OptionList`). */
+export function tabBody(q: Question, tab: Exclude<TabId, 'options'>, chosen: OptionKey): Span[][] {
   const e = q.explanation;
   switch (tab) {
     case 'pick':
@@ -33,8 +33,6 @@ export function tabBody(q: Question, tab: TabId, chosen: OptionKey): Span[][] {
       return [e.whyRight];
     case 'cue':
       return e.memoryCues;
-    case 'options':
-      return q.options.map((o) => [{ text: `${o.key}. `, bold: true as const }, ...(e.allOptions[o.key] ?? [])]);
     case 'refs':
       return e.references.map((r) => [{ text: r.page ? `${r.source}, p. ${r.page}` : r.source }]);
   }

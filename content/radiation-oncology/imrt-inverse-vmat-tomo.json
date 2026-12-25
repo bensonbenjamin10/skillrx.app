@@ -1,0 +1,2026 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "imrt-inverse-vmat-tomo",
+  "title": "Inverse planning, IMRT delivery, VMAT and helical tomotherapy, and where IMRT changed outcomes",
+  "book": "perez-brady-8e",
+  "chapter": 10,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 30
+   },
+   {
+    "segment": "practice",
+    "minutes": 16
+   }
+  ],
+  "aliases": [
+   "Inverse planning",
+   "VMAT",
+   "Helical tomotherapy",
+   "Step-and-shoot and sliding window",
+   "Knowledge-based planning",
+   "Multicriteria optimisation",
+   "CT simulation"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 940,
+   "to": 1013
+  },
+  "guidelines": [
+   "AAPM TG-66: CT simulator QA (Mutic, Med Phys 2003)",
+   "AAPM TG-132: image registration (Brock, Med Phys 2017)",
+   "AAPM TG-263: nomenclature (Mayo, IJROBP 2018)",
+   "AAPM TG-284: MRI simulation (Glide-Hurst, Med Phys 2021)",
+   "AAPM TG-148: helical tomotherapy QA (Langen, Med Phys 2010)",
+   "AAPM MPPG 5: TPS dose algorithm commissioning"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-ip-dao",
+  "q-ip-tomo"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-imrt",
+   "name": "Intensity-modulated radiotherapy (IMRT)",
+   "definition": [
+    {
+     "text": "Modulated beams, planned by computer from dose goals. It gains most when the target wraps round a sensitive organ or needs several dose levels; the cost is more low dose and more monitor units."
+    }
+   ],
+   "block": "b-ip-why-imrt"
+  },
+  {
+   "slug": "ro-vmat",
+   "name": "Volumetric modulated arc therapy (VMAT)",
+   "definition": [
+    {
+     "text": "IMRT given while the gantry turns, with leaf shape, dose rate and gantry speed all changing. An arc takes about 1 to 3 minutes; the price is a wider low-dose bath."
+    }
+   ],
+   "block": "b-ip-vmat"
+  },
+  {
+   "slug": "ro-tomotherapy",
+   "name": "Helical tomotherapy",
+   "definition": [
+    {
+     "text": "A 6 MV linac on a CT-style ring: a narrow fan beam rotates while the couch moves through. Long targets need no field junctions, so it suits craniospinal and total marrow treatment."
+    }
+   ],
+   "block": "b-ip-tomo"
+  },
+  {
+   "slug": "ro-simultaneous-integrated-boost",
+   "name": "Simultaneous integrated boost (SIB)",
+   "definition": [
+    {
+     "text": "Several dose levels delivered in one plan. It is one of the situations where IMRT gains most, along with targets that wrap round a sensitive organ."
+    }
+   ],
+   "block": "b-ip-why-imrt"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ip-sim",
+   "level": 1,
+   "text": "Simulation, imaging and contouring for conformal planning",
+   "minutes": 7
+  },
+  {
+   "type": "list",
+   "id": "b-ip-chain",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-ip-c1",
+     "text": [
+      {
+       "text": "Position and immobilise",
+       "bold": true
+      },
+      {
+       "text": " the patient as they will be treated; index the device to the couch so it sits the same on CT and linac."
+      }
+     ]
+    },
+    {
+     "id": "i-ip-c2",
+     "text": [
+      {
+       "text": "Image",
+       "bold": true
+      },
+      {
+       "text": ": planning CT in treatment position, with MRI or PET registered as needed."
+      }
+     ]
+    },
+    {
+     "id": "i-ip-c3",
+     "text": [
+      {
+       "text": "Contour",
+       "bold": true
+      },
+      {
+       "text": " targets (oncologist) and organs at risk (oncologist or dosimetrist)."
+      }
+     ]
+    },
+    {
+     "id": "i-ip-c4",
+     "text": [
+      {
+       "text": "Prescribe",
+       "bold": true
+      },
+      {
+       "text": ": doses for each PTV and constraints for each organ, in a written directive."
+      }
+     ]
+    },
+    {
+     "id": "i-ip-c5",
+     "text": [
+      {
+       "text": "Plan",
+       "bold": true
+      },
+      {
+       "text": ": forward (3DCRT) or inverse (IMRT, VMAT, tomotherapy), then "
+      },
+      {
+       "text": "evaluate",
+       "bold": true
+      },
+      {
+       "text": " and revise until the oncologist approves."
+      }
+     ]
+    },
+    {
+     "id": "i-ip-c6",
+     "text": [
+      {
+       "text": "Check and implement",
+       "bold": true
+      },
+      {
+       "text": ": independent physics check, patient-specific QA for modulated plans, transfer to "
+      },
+      {
+       "text": "record-and-verify",
+       "concept": "ro-record-and-verify"
+      },
+      {
+       "text": ", image-guided set-up, first-day and weekly checks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-ct",
+   "content": [
+    {
+     "text": "A CT simulator is a diagnostic-quality scanner with a flat couch top, external lasers and virtual simulation software that makes "
+    },
+    {
+     "text": "digitally reconstructed radiographs (DRRs)",
+     "bold": true
+    },
+    {
+     "text": ". Take a scout view first to check alignment. Slices of "
+    },
+    {
+     "text": "2 to 3 mm",
+     "bold": true
+    },
+    {
+     "text": " suit most sites; "
+    },
+    {
+     "text": "1 mm",
+     "bold": true
+    },
+    {
+     "text": " is needed for small structures such as the optic chiasm and nerves, radiosurgery targets and fiducial markers. The CT gives both geometry and "
+    },
+    {
+     "text": "electron density",
+     "bold": true
+    },
+    {
+     "text": ": CT numbers are converted through a measured "
+    },
+    {
+     "text": "CT number to electron density curve",
+     "bold": true
+    },
+    {
+     "text": ", because "
+    },
+    {
+     "text": "Compton scattering",
+     "concept": "ro-compton-scattering"
+    },
+    {
+     "text": " dominates at megavoltage energies. An error of about 10% in electron density changes dose little, but a wrong curve, a large "
+    },
+    {
+     "text": "extended field-of-view",
+     "bold": true
+    },
+    {
+     "text": " region or uncorrected contrast or metal can. Override the density of dense contrast and characterise metal (hip prostheses) before calculating."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-fusion",
+   "content": [
+    {
+     "text": "MRI shows soft tissue (brain, prostate, cervix, head and neck) and PET shows metabolic disease that CT cannot. Both are "
+    },
+    {
+     "text": "registered",
+     "bold": true
+    },
+    {
+     "text": " to the planning CT, ideally acquired in the treatment position on a flat couch. "
+    },
+    {
+     "text": "AAPM TG-132",
+     "bold": true
+    },
+    {
+     "text": " sets out how to commission and check rigid and deformable registration; "
+    },
+    {
+     "text": "TG-284",
+     "bold": true
+    },
+    {
+     "text": " covers MRI simulation, where "
+    },
+    {
+     "text": "geometric distortion",
+     "bold": true
+    },
+    {
+     "text": " worsens away from the magnet centre and RF coils change immobilisation (carbon fibre and some devices are not MR-safe). "
+    },
+    {
+     "text": "MR-only planning",
+     "concept": "ro-synthetic-ct"
+    },
+    {
+     "text": " makes a synthetic CT for dose; see \"Oncologic anatomy and imaging of the abdomen and pelvis, and MR-guided radiotherapy\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-contour",
+   "content": [
+    {
+     "text": "Contouring is the weakest link",
+     "bold": true
+    },
+    {
+     "text": " in the whole chain. Studies of the same case drawn by different oncologists show large variation, and no later step can correct a wrong target. Use "
+    },
+    {
+     "text": "consensus atlases",
+     "bold": true
+    },
+    {
+     "text": " (RTOG/NRG, ESTRO-ACROP, site groups) and "
+    },
+    {
+     "text": "peer review contours before planning",
+     "bold": true
+    },
+    {
+     "text": ". Use the right CT window: a lung GTV drawn on a mediastinal window can look much smaller than on a lung window (about width 1600, level −600 HU). Name structures by "
+    },
+    {
+     "text": "AAPM TG-263",
+     "bold": true
+    },
+    {
+     "text": " so planning templates, scripts, audits and big-data work read them correctly. Auto-contouring by AI now drafts most organs at risk well and needs review for targets; see \"AI auto-contouring, knowledge-based planning and AI in radiotherapy QA\"."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ip-window-pearl",
+   "content": [
+    {
+     "text": "Draw the GTV on the window that shows the disease.",
+     "bold": true
+    },
+    {
+     "text": " Lung window for a lung nodule, soft tissue window for nodal and mediastinal spread, and PET or MRI alongside. A narrow window shrinks a spiculated tumour."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-density",
+   "questionId": "q-ip-density"
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-window",
+   "questionId": "q-ip-window"
+  },
+  {
+   "type": "heading",
+   "id": "h-ip-inverse",
+   "level": 1,
+   "text": "Forward and inverse planning",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-ip-forward",
+   "content": [
+    {
+     "text": "In "
+    },
+    {
+     "text": "forward planning",
+     "bold": true
+    },
+    {
+     "text": " (3DCRT) the planner chooses beam angles in the "
+    },
+    {
+     "text": "beam's eye view",
+     "bold": true
+    },
+    {
+     "text": ", shapes each aperture to the PTV with the MLC plus a penumbra margin, adds wedges or compensators, sets weights, calculates and judges the result, then repeats. Non-coplanar beams need a collision check of gantry, couch and patient. Forward planning is quick, transparent and robust, and is still right for many palliative and simple fields. It struggles with "
+    },
+    {
+     "text": "concave targets",
+     "bold": true
+    },
+    {
+     "text": " wrapped round an organ at risk, such as a nodal PTV round the cord."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-inverse",
+   "content": [
+    {
+     "text": "Inverse planning",
+     "bold": true
+    },
+    {
+     "text": " turns the goals into mathematics. The planner sets beam angles or arcs and enters "
+    },
+    {
+     "text": "objectives",
+     "bold": true
+    },
+    {
+     "text": ": minimum and maximum doses, dose-volume points and mean doses for each target and organ, each with a "
+    },
+    {
+     "text": "weight or priority",
+     "bold": true
+    },
+    {
+     "text": ". The system divides each beam into "
+    },
+    {
+     "text": "beamlets",
+     "bold": true
+    },
+    {
+     "text": " (pencil beams a few millimetres across), and an optimiser repeatedly adjusts their intensities to minimise an "
+    },
+    {
+     "text": "objective function",
+     "bold": true
+    },
+    {
+     "text": ", the weighted sum of how far each goal is missed. The ideal intensity map is then converted by "
+    },
+    {
+     "text": "leaf sequencing",
+     "bold": true
+    },
+    {
+     "text": " into deliverable MLC positions and the dose is recalculated. Some quality is lost in that step. "
+    },
+    {
+     "text": "Direct aperture or direct machine parameter optimisation",
+     "bold": true
+    },
+    {
+     "text": " (DAO, DMPO) optimises the leaf positions and weights themselves, so what is optimised is what will be delivered, with fewer segments and MU."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-objectives",
+   "content": [
+    {
+     "text": "Good IMRT depends on good objectives and helper structures. Common tools: "
+    },
+    {
+     "text": "rings",
+     "bold": true
+    },
+    {
+     "text": " around the PTV to pull dose in; a "
+    },
+    {
+     "text": "normal tissue objective",
+     "bold": true
+    },
+    {
+     "text": " for dose fall-off; optimisation-only structures such as PTV minus PRV and the overlap at a lower goal; and "
+    },
+    {
+     "text": "hot and cold spot structures",
+     "bold": true
+    },
+    {
+     "text": " added in later rounds. Priorities state the trade-off openly: cord PRV and brainstem above coverage, parotid below coverage. Unachievable goals make the optimiser chase noise; very loose goals leave sparing on the table. "
+    },
+    {
+     "text": "Biological objectives",
+     "bold": true
+    },
+    {
+     "text": " (gEUD) are available in many systems and suit parallel organs."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-mco",
+   "content": [
+    {
+     "text": "Two tools tackle the trade-offs. "
+    },
+    {
+     "text": "Multicriteria optimisation (MCO)",
+     "bold": true
+    },
+    {
+     "text": " computes a set of "
+    },
+    {
+     "text": "Pareto-optimal plans",
+     "bold": true
+    },
+    {
+     "text": ", where no goal can improve without another getting worse, and lets the oncologist slide between them (more parotid sparing for a little less coverage) in real time. "
+    },
+    {
+     "text": "Knowledge-based planning",
+     "bold": true,
+     "concept": "ro-knowledge-based-planning"
+    },
+    {
+     "text": " (KBP)",
+     "bold": true
+    },
+    {
+     "text": " learns from a library of earlier good plans to "
+    },
+    {
+     "text": "predict achievable DVHs",
+     "bold": true
+    },
+    {
+     "text": " for a new patient from their anatomy, and sets objectives from the prediction; Varian RapidPlan is the best known. KBP reduces planner-to-planner variation, helps standardise plans in multicentre trials and can carry an expert centre's quality to a smaller one. Its plans are only as good as the plans it learnt from. More in \"AI auto-contouring, knowledge-based planning and AI in radiotherapy QA\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-calc",
+   "content": [
+    {
+     "text": "The dose engine matters most where tissue density changes. "
+    },
+    {
+     "text": "Pencil-beam algorithms",
+     "bold": true,
+     "concept": "ro-dose-algorithms"
+    },
+    {
+     "text": " with simple corrections "
+    },
+    {
+     "text": "overestimate dose inside and beyond lung",
+     "bold": true
+    },
+    {
+     "text": " and are not acceptable for lung SBRT. "
+    },
+    {
+     "text": "Convolution-superposition",
+     "bold": true
+    },
+    {
+     "text": " (collapsed cone, AAA) models lateral electron transport and is the standard; "
+    },
+    {
+     "text": "Acuros XB",
+     "bold": true
+    },
+    {
+     "text": " (a Boltzmann solver) and "
+    },
+    {
+     "text": "Monte Carlo",
+     "bold": true
+    },
+    {
+     "text": " are more accurate still at interfaces and in bone and report "
+    },
+    {
+     "text": "dose to medium",
+     "bold": true
+    },
+    {
+     "text": " rather than dose to water. When a department moves from one class to another, prescriptions may need review. The "
+    },
+    {
+     "text": "dose grid",
+     "bold": true
+    },
+    {
+     "text": " must be fine enough for the gradients: about 5 mm was adequate for 3D plans, but IMRT normally uses "
+    },
+    {
+     "text": "2 to 3 mm",
+     "bold": true
+    },
+    {
+     "text": " and radiosurgery "
+    },
+    {
+     "text": "1 to 2 mm",
+     "bold": true
+    },
+    {
+     "text": ". Brachytherapy still largely calculates in water with TG-43 (see \"The TG-43 dose formalism, dose-rate classes and implant systems\")."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ip-optimiser-pearl",
+   "content": [
+    {
+     "text": "The optimiser does what you asked, not what you meant.",
+     "bold": true
+    },
+    {
+     "text": " A target goal without a ring can spill dose into the body; a missing structure is a structure it will not protect. Read the plan as if no one wrote the objectives."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ip-mu-trap",
+   "title": "Where people go wrong: treating a highly modulated plan as a better plan",
+   "content": [
+    {
+     "text": "Pushing every goal makes a plan with "
+    },
+    {
+     "text": "many small segments and high MU",
+     "bold": true
+    },
+    {
+     "text": ". Such plans are more sensitive to small leaf errors, harder to verify and expose the body to more "
+    },
+    {
+     "text": "leakage dose",
+     "bold": true
+    },
+    {
+     "text": ". If two plans are clinically close, choose the simpler one. Check MU against what is typical for the site, and watch plan complexity measures."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-dao",
+   "questionId": "q-ip-dao"
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-calc",
+   "questionId": "q-ip-calc"
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-kbp",
+   "questionId": "q-ip-kbp"
+  },
+  {
+   "type": "heading",
+   "id": "h-ip-delivery",
+   "level": 1,
+   "text": "Delivering IMRT: fixed fields, VMAT, helical tomotherapy and beyond",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ip-static",
+   "content": [
+    {
+     "text": "Fixed-gantry IMRT is delivered in two ways. In "
+    },
+    {
+     "text": "step-and-shoot",
+     "bold": true
+    },
+    {
+     "text": " (segmental) the leaves move to a shape, the beam fires, then stops while the leaves move to the next shape. In "
+    },
+    {
+     "text": "sliding window",
+     "bold": true
+    },
+    {
+     "text": " (dynamic) leaf pairs sweep across the field with the beam on, their gaps setting the intensity. Both need more MU than an open field, typically "
+    },
+    {
+     "text": "two to several times",
+     "bold": true
+    },
+    {
+     "text": " a 3D plan. That raises "
+    },
+    {
+     "text": "head leakage and scatter to the whole body",
+     "bold": true
+    },
+    {
+     "text": ": Hall and Wuu estimated that moving from conventional radiotherapy to IMRT might almost double second cancers among survivors, from about "
+    },
+    {
+     "text": "1% to 1.75% at 10 years",
+     "bold": true
+    },
+    {
+     "text": ", a reason to keep MU and low-dose spread sensible, especially in children. Small-field effects of the MLC (leaf transmission, the rounded leaf end and its "
+    },
+    {
+     "text": "dosimetric leaf gap",
+     "bold": true
+    },
+    {
+     "text": ", and the "
+    },
+    {
+     "text": "tongue-and-groove",
+     "bold": true
+    },
+    {
+     "text": " effect) must be modelled in commissioning."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-vmat",
+   "content": [
+    {
+     "text": "Volumetric modulated arc therapy (VMAT)",
+     "bold": true
+    },
+    {
+     "text": ", introduced by Otto in 2008, delivers modulation while the gantry turns. The MLC shape, "
+    },
+    {
+     "text": "dose rate and gantry speed",
+     "bold": true
+    },
+    {
+     "text": " all change through one or more arcs, defined at control points every few degrees. Compared with fixed-field IMRT it gives similar or better conformity with "
+    },
+    {
+     "text": "fewer MU",
+     "bold": true
+    },
+    {
+     "text": " and delivery in about "
+    },
+    {
+     "text": "1 to 3 minutes per arc",
+     "bold": true
+    },
+    {
+     "text": ", which shortens time on the couch and so intrafraction motion. Partial arcs, couch kicks and collimator rotation are used to avoid organs and tongue-and-groove patterns. The price is a wider "
+    },
+    {
+     "text": "low-dose bath",
+     "bold": true
+    },
+    {
+     "text": ", which matters in lung (V5) and breast (contralateral breast and heart)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-tomo",
+   "content": [
+    {
+     "text": "Helical tomotherapy",
+     "bold": true
+    },
+    {
+     "text": " mounts a "
+    },
+    {
+     "text": "6 MV linac on a CT-style ring",
+     "bold": true
+    },
+    {
+     "text": ". A narrow fan beam is shaped by a "
+    },
+    {
+     "text": "binary MLC",
+     "bold": true
+    },
+    {
+     "text": " of 64 leaves, each fully open or shut, while the gantry rotates continuously and the couch moves through the bore, like a helical CT. Field width is set by the jaws (typically "
+    },
+    {
+     "text": "1.0, 2.5 or 5.0 cm",
+     "bold": true
+    },
+    {
+     "text": ", dynamic jaws in newer units). The "
+    },
+    {
+     "text": "pitch",
+     "bold": true
+    },
+    {
+     "text": " (couch travel per rotation divided by field width) is kept low, and values near 0.86 divided by a whole number (such as 0.43 or 0.287) minimise an off-axis ripple in dose, the "
+    },
+    {
+     "text": "thread effect",
+     "bold": true
+    },
+    {
+     "text": ". The same beam detuned to about 3.5 MV makes an "
+    },
+    {
+     "text": "MVCT",
+     "bold": true
+    },
+    {
+     "text": " for daily image guidance (newer units add kV CT). Its long treatment length without field junctions suits "
+    },
+    {
+     "text": "craniospinal, total marrow and other long targets",
+     "bold": true
+    },
+    {
+     "text": " (see \"TBI technique and TMI/TMLI: extended-distance set-up, dosimetry, lung shielding, dose rate, boosts and marrow-targeted IMRT\"). Treatment times are longer than VMAT, and the low-dose spread is large."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ip-compare",
+   "caption": "IMRT delivery methods compared (our summary)",
+   "rowHeaders": true,
+   "columns": [
+    "Method",
+    "How dose is modulated",
+    "Strengths",
+    "Watch out for"
+   ],
+   "rows": [
+    {
+     "id": "r-ip-3d",
+     "cells": [
+      [
+       {
+        "text": "3DCRT (forward)"
+       }
+      ],
+      [
+       {
+        "text": "Shaped apertures, wedges, weights"
+       }
+      ],
+      [
+       {
+        "text": "Simple, robust, few MU, easy to check"
+       }
+      ],
+      [
+       {
+        "text": "Poor for concave targets near organs at risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-ss",
+     "cells": [
+      [
+       {
+        "text": "Step-and-shoot IMRT"
+       }
+      ],
+      [
+       {
+        "text": "Several MLC segments per fixed beam, beam off between"
+       }
+      ],
+      [
+       {
+        "text": "Easy to verify field by field"
+       }
+      ],
+      [
+       {
+        "text": "More MU; longer than VMAT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-dmlc",
+     "cells": [
+      [
+       {
+        "text": "Sliding window IMRT"
+       }
+      ],
+      [
+       {
+        "text": "Leaf pairs sweep with beam on"
+       }
+      ],
+      [
+       {
+        "text": "Smooth modulation"
+       }
+      ],
+      [
+       {
+        "text": "Sensitive to leaf-gap calibration; high MU"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-vmat",
+     "cells": [
+      [
+       {
+        "text": "VMAT"
+       }
+      ],
+      [
+       {
+        "text": "MLC, dose rate and gantry speed vary through arcs"
+       }
+      ],
+      [
+       {
+        "text": "Fast; fewer MU; widely available"
+       }
+      ],
+      [
+       {
+        "text": "Low-dose bath; plan complexity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-tomo",
+     "cells": [
+      [
+       {
+        "text": "Helical tomotherapy"
+       }
+      ],
+      [
+       {
+        "text": "Binary MLC fan beam, rotating gantry, moving couch"
+       }
+      ],
+      [
+       {
+        "text": "Long targets without junctions; MVCT built in"
+       }
+      ],
+      [
+       {
+        "text": "Long delivery; large low-dose region; pitch choice"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-mr",
+     "cells": [
+      [
+       {
+        "text": "MR-linac"
+       }
+      ],
+      [
+       {
+        "text": "IMRT on a linac inside an MR scanner"
+       }
+      ],
+      [
+       {
+        "text": "Soft-tissue imaging during treatment; online adaptation"
+       }
+      ],
+      [
+       {
+        "text": "Magnetic field effects on dose; long sessions; cost"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-4pi",
+   "content": [
+    {
+     "text": "Newer techniques push geometry further. "
+    },
+    {
+     "text": "Non-coplanar \"4π\" IMRT",
+     "bold": true
+    },
+    {
+     "text": " optimises both fluence and many couch and gantry angles (often 14 to 22 beams), lowering dose to nearby organs in brain, liver, lung and prostate studies; collision checks become essential. "
+    },
+    {
+     "text": "Single-isocentre multi-target",
+     "bold": true
+    },
+    {
+     "text": " plans (for several brain metastases) treat lesions far from the isocentre with non-coplanar arcs. Off-axis targets are more sensitive to "
+    },
+    {
+     "text": "rotation",
+     "bold": true
+    },
+    {
+     "text": ": a 1° rotational error moves a target "
+    },
+    {
+     "text": "5 cm from the isocentre by almost 1 mm",
+     "bold": true
+    },
+    {
+     "text": ", so 6-degree-of-freedom correction and tight QA are needed (see \"Stereotactic radiosurgery of the CNS: radiobiology, platforms, plan quality, dose by size and normal-tissue risk\"). MR-linacs (1.5 T and 0.35 T systems) and ring-gantry linacs extend image guidance and adaptation."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-tomo",
+   "questionId": "q-ip-tomo"
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-vmat",
+   "questionId": "q-ip-vmat"
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-offaxis",
+   "questionId": "q-ip-offaxis"
+  },
+  {
+   "type": "heading",
+   "id": "h-ip-clinical",
+   "level": 1,
+   "text": "Where IMRT changed outcomes, and when 3D is enough",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-ip-why-imrt",
+   "content": [
+    {
+     "text": "IMRT gains most where the target is "
+    },
+    {
+     "text": "concave or wraps round",
+     "bold": true
+    },
+    {
+     "text": " a sensitive organ, where organs at risk lie close to a high-dose target, for "
+    },
+    {
+     "text": "simultaneous integrated boosts",
+     "bold": true
+    },
+    {
+     "text": " (several dose levels in one plan) and for reirradiation. It brings costs: more planning and QA time, steeper gradients that make "
+    },
+    {
+     "text": "geometric errors and contour errors matter more",
+     "bold": true
+    },
+    {
+     "text": ", a larger low-dose volume and more MU. A plan that meets every goal on the planning CT can still under-dose a tumour if the patient shifts or loses weight, which is why IMRT pushed image guidance and adaptation into routine use."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ip-evidence",
+   "caption": "Randomised and comparative evidence for IMRT over 2D or 3D techniques",
+   "rowHeaders": true,
+   "columns": [
+    "Site and study",
+    "Comparison",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-ip-e-parsport",
+     "cells": [
+      [
+       {
+        "text": "Head and neck, PARSPORT (Nutting, Lancet Oncol 2011)"
+       }
+      ],
+      [
+       {
+        "text": "Parotid-sparing IMRT vs conventional RT"
+       }
+      ],
+      [
+       {
+        "text": "Grade 2 or worse xerostomia at 12 months about 38% vs 74%; same locoregional control"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-npc",
+     "cells": [
+      [
+       {
+        "text": "Nasopharynx (Kam, JCO 2007; Pow, IJROBP 2006)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT vs 2D RT"
+       }
+      ],
+      [
+       {
+        "text": "Less xerostomia, better salivary flow and quality of life"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-tmc",
+     "cells": [
+      [
+       {
+        "text": "Head and neck, Tata Memorial (Gupta, Radiother Oncol 2012)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT vs 3DCRT"
+       }
+      ],
+      [
+       {
+        "text": "Less grade 2 or worse xerostomia, similar control"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-breast",
+     "cells": [
+      [
+       {
+        "text": "Breast (Pignol, JCO 2008; Donovan 2007; Mukesh, JCO 2013)"
+       }
+      ],
+      [
+       {
+        "text": "Breast IMRT vs wedged tangents"
+       }
+      ],
+      [
+       {
+        "text": "Less moist desquamation and better cosmetic outcome"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-cx",
+     "cells": [
+      [
+       {
+        "text": "Cervix, postoperative, PARCER (Chopra, JCO 2021)"
+       }
+      ],
+      [
+       {
+        "text": "Image-guided IMRT vs 3DCRT"
+       }
+      ],
+      [
+       {
+        "text": "Late grade 2 or worse bowel toxicity roughly halved"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-anal",
+     "cells": [
+      [
+       {
+        "text": "Anal canal, "
+       },
+       {
+        "text": "RTOG 0529",
+        "concept": "ro-rtog-0529"
+       },
+       {
+        "text": " (Kachnic, IJROBP 2013)"
+       }
+      ],
+      [
+       {
+        "text": "Dose-painted IMRT vs "
+       },
+       {
+        "text": "RTOG 98-11",
+        "concept": "ro-rtog-98-11"
+       },
+       {
+        "text": " history"
+       }
+      ],
+      [
+       {
+        "text": "Less acute haematological, GI and skin toxicity"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-lung",
+     "cells": [
+      [
+       {
+        "text": "Lung, "
+       },
+       {
+        "text": "RTOG 0617",
+        "concept": "ro-rtog-0617"
+       },
+       {
+        "text": " secondary analysis (Chun, JCO 2017)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT vs 3DCRT, non-randomised within the trial"
+       }
+      ],
+      [
+       {
+        "text": "Less grade 3 or worse pneumonitis (about 3.5% vs 7.9%) despite larger targets"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ip-e-prost",
+     "cells": [
+      [
+       {
+        "text": "Prostate (Zelefsky, IJROBP 2002, MSKCC)"
+       }
+      ],
+      [
+       {
+        "text": "IMRT vs 3DCRT at about 81 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Lower late rectal toxicity, which made dose escalation safe"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ip-crossrefs",
+   "content": [
+    {
+     "text": "Site detail lives in the site notes: parotid and lung limits in \"Head, neck and chest: dose limits for salivary glands, larynx, lung, heart and oesophagus\", the PARCER trial in \"Cervical cancer: surgery, adjuvant radiation and definitive chemoradiation\", and dose painting in \"Anal cancer: dose, IMRT target volumes, response at 26 weeks and toxicity\". Where IMRT is "
+    },
+    {
+     "text": "not",
+     "bold": true
+    },
+    {
+     "text": " needed: most palliative fields, simple whole-brain and many tangential breast plans with field-in-field forward planning, and some superficial or single-field treatments."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ip-india",
+   "content": [
+    {
+     "text": "Two Tata Memorial Centre randomised trials gave Indian evidence that IMRT is worth its cost: in "
+    },
+    {
+     "text": "head and neck cancer",
+     "bold": true
+    },
+    {
+     "text": " IMRT cut grade 2 or worse xerostomia compared with 3DCRT (Gupta, 2012), and in "
+    },
+    {
+     "text": "postoperative cervix cancer",
+     "bold": true
+    },
+    {
+     "text": " image-guided IMRT halved late bowel toxicity (PARCER, 2021). Many Indian patients are still treated on cobalt units or with 3D plans, and IMRT planning and QA time is scarce. Priorities that follow: give IMRT first to sites where trials show a gain (head and neck, postoperative pelvis, reirradiation, paediatrics), shared knowledge-based models and templates from experienced centres can lift plan quality elsewhere, and the AERB requires the QA programme to cover every technique before it is used."
+    }
+   ],
+   "sources": [
+    "Gupta T et al. Radiother Oncol 2012",
+    "Chopra S et al. (PARCER) J Clin Oncol 2021",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ip-geo-trap",
+   "title": "Where people go wrong: sharper dose, same old margins and imaging",
+   "content": [
+    {
+     "text": "IMRT's steep gradients mean a 5 mm shift can move a cold edge onto the tumour or a hot edge onto the cord. Moving from 3D to IMRT without "
+    },
+    {
+     "text": "better immobilisation, daily or frequent image guidance and contour peer review",
+     "bold": true
+    },
+    {
+     "text": " gives the risks of IMRT without its benefits. Margins should come from measured errors (see \"ICRU volumes, margins and dose reporting: GTV to PTV, ICRU 83 and plan evaluation\")."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ip-q-parsport",
+   "questionId": "q-ip-parsport"
+  },
+  {
+   "type": "summary",
+   "id": "b-ip-summary",
+   "points": [
+    {
+     "id": "p-ip-1",
+     "text": [
+      {
+       "text": "The chain: position, image, contour, prescribe, plan, check, image-guide; contouring is the weakest link."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-2",
+     "text": [
+      {
+       "text": "CT numbers are turned into electron density by a measured curve; override contrast, check metal and extended field of view."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-3",
+     "text": [
+      {
+       "text": "Forward planning shapes beams by hand; inverse planning optimises beamlet intensities against weighted objectives."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-4",
+     "text": [
+      {
+       "text": "DAO/DMPO optimises deliverable apertures; MCO navigates Pareto trade-offs; KBP predicts achievable DVHs."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-5",
+     "text": [
+      {
+       "text": "Pencil beam overdoses lung; use convolution-superposition, Acuros or Monte Carlo; 2 to 3 mm grid for IMRT."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-6",
+     "text": [
+      {
+       "text": "Step-and-shoot and sliding window need more MU; VMAT is faster with fewer MU; tomotherapy is a ring linac with a binary MLC, MVCT and a low pitch (near 0.86/n) against the thread effect."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-7",
+     "text": [
+      {
+       "text": "Off-axis targets: 1° rotation at 5 cm moves about 1 mm."
+      }
+     ]
+    },
+    {
+     "id": "p-ip-8",
+     "text": [
+      {
+       "text": "IMRT evidence: PARSPORT, TMC head and neck, PARCER, breast IMRT, RTOG 0529, RTOG 0617 secondary analysis."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ip-window",
+   "stem": "A spiculated left upper lobe nodule is contoured on a soft tissue window (width 400, level 40). What is the main risk?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The GTV will be drawn too small, missing the spiculated edge"
+    },
+    {
+     "key": "B",
+     "text": "The GTV will be drawn too large, including lung parenchyma"
+    },
+    {
+     "key": "C",
+     "text": "The dose calculation will use wrong electron densities"
+    },
+    {
+     "key": "D",
+     "text": "No risk: window settings do not change contours"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A wider target seems the danger with lung, but a narrow soft tissue window hides low-density spicules and shrinks the apparent tumour.",
+     "C": "Window and level change only the display, not the CT numbers the dose engine uses.",
+     "D": "The data are the same, but what the eye sees and draws changes greatly."
+    },
+    "whyRight": "A **soft tissue window makes a lung nodule look smaller**. Use a **lung window** (about width 1600, level −600) for the parenchymal GTV and a soft tissue window for mediastinal or chest wall spread, with PET alongside.",
+    "memoryCues": [
+     "Lung nodule: lung window."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Opposite.",
+     "C": "Display only.",
+     "D": "It matters."
+    },
+    "references": [
+     {
+      "source": "RTOG/NRG lung contouring guidance"
+     },
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "contouring",
+    "imaging"
+   ],
+   "teaches": [
+    "b-ip-contour",
+    "b-ip-window-pearl"
+   ]
+  },
+  {
+   "id": "q-ip-density",
+   "stem": "A pelvic plan is calculated on a CT with dense oral and IV contrast in the bowel and bladder. What should be done?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Override the contrast-filled regions to tissue-equivalent density before calculating"
+    },
+    {
+     "key": "B",
+     "text": "Nothing: errors under 10% in electron density are negligible"
+    },
+    {
+     "key": "C",
+     "text": "Turn off heterogeneity correction for the whole plan"
+    },
+    {
+     "key": "D",
+     "text": "Rescan without contrast and contour on the new scan only"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Small density errors are indeed minor, but dense contrast inflates CT numbers far more than 10%, and the contrast will not be there during treatment.",
+     "C": "Switching off corrections removes real heterogeneities such as bone and gas too.",
+     "D": "Contrast helps contouring; the usual answer is to keep it for contours and override it for dose, or to use a non-contrast scan for dose."
+    },
+    "whyRight": "Contrast is not present during treatment and raises CT numbers well above tissue. **Override its density** (or calculate on a matched non-contrast scan) so the dose engine sees tissue.",
+    "memoryCues": [
+     "Contrast for contours, not for dose."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Error is large here.",
+     "C": "Loses real heterogeneity.",
+     "D": "Wastes useful contrast."
+    },
+    "references": [
+     {
+      "source": "AAPM TG-66 (CT simulator QA, Mutic, Med Phys 2003)"
+     },
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "dose calculation"
+   ],
+   "teaches": [
+    "b-ip-ct"
+   ]
+  },
+  {
+   "id": "q-ip-dao",
+   "stem": "What is the main advantage of direct aperture (or direct machine parameter) optimisation over fluence optimisation followed by leaf sequencing?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It optimises deliverable MLC shapes and weights, so no quality is lost in conversion and fewer MU are used"
+    },
+    {
+     "key": "B",
+     "text": "It removes the need for patient-specific QA"
+    },
+    {
+     "key": "C",
+     "text": "It allows the planner to skip writing objectives"
+    },
+    {
+     "key": "D",
+     "text": "It produces a uniform fluence across each beam"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Deliverability is better, which feels like \"less to check\", but QA still checks calculation and delivery.",
+     "C": "Objectives are still the heart of inverse planning.",
+     "D": "Uniform fluence would be 3D conformal, not IMRT."
+    },
+    "whyRight": "Conventional inverse planning optimises an **ideal fluence** that **leaf sequencing** then approximates, losing some quality. **DAO/DMPO** optimises the **apertures and weights directly**, so the optimised plan is the delivered plan, usually with **fewer segments and MU**.",
+    "memoryCues": [
+     "DAO: optimise what you deliver."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "QA still needed.",
+     "C": "Objectives still needed.",
+     "D": "That is 3DCRT."
+    },
+    "references": [
+     {
+      "source": "Shepard DM et al. Med Phys 2002;29:1007-1018"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "planning"
+   ],
+   "teaches": [
+    "b-ip-inverse"
+   ]
+  },
+  {
+   "id": "q-ip-calc",
+   "stem": "A peripheral lung SBRT plan was calculated with a pencil-beam algorithm. What is the likely error?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dose in and around the low-density lung tumour is overestimated, so the target is under-dosed in reality"
+    },
+    {
+     "key": "B",
+     "text": "Dose is underestimated, so the patient is overdosed"
+    },
+    {
+     "key": "C",
+     "text": "No error: pencil beam is exact for small fields"
+    },
+    {
+     "key": "D",
+     "text": "Only the skin dose is wrong"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Low density means less attenuation, which seems to suggest more dose than calculated, but loss of lateral electron equilibrium in lung reduces the real dose at the tumour edge.",
+     "C": "Small fields are where pencil-beam simplifications fail most.",
+     "D": "Build-up is a separate issue; the main error is at the lung-tumour interface."
+    },
+    "whyRight": "Pencil-beam algorithms poorly model **lateral electron transport in low-density lung**, so they **overestimate** dose to the tumour periphery. RTOG lung SBRT trials required **heterogeneity-corrected convolution-superposition or better**; use collapsed cone, AAA, Acuros or Monte Carlo.",
+    "memoryCues": [
+     "Pencil beam lies in lung."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Direction wrong.",
+     "C": "Worst for small fields.",
+     "D": "Main error is internal."
+    },
+    "references": [
+     {
+      "source": "Knöös T et al. Phys Med Biol 2006;51:5785-5807"
+     },
+     {
+      "source": "RTOG 0915 protocol"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "dose calculation"
+   ],
+   "teaches": [
+    "b-ip-calc"
+   ]
+  },
+  {
+   "id": "q-ip-kbp",
+   "stem": "What does a knowledge-based planning model such as RapidPlan do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Predicts the achievable DVH for each organ from the new patient's anatomy, using a library of earlier plans, and sets objectives from it"
+    },
+    {
+     "key": "B",
+     "text": "Produces several Pareto-optimal plans for the physician to choose between"
+    },
+    {
+     "key": "C",
+     "text": "Contours the organs at risk automatically"
+    },
+    {
+     "key": "D",
+     "text": "Replaces the need for physician approval"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That describes multicriteria optimisation, the other trade-off tool.",
+     "C": "Auto-contouring is a separate AI tool, though often sold alongside.",
+     "D": "Every plan still needs physician review and approval."
+    },
+    "whyRight": "**KBP learns from earlier plans** to predict an **achievable DVH range** for a new patient's geometry and turns it into optimisation objectives, giving one plan and reducing variation. MCO instead gives a set of Pareto plans to navigate.",
+    "memoryCues": [
+     "KBP predicts; MCO navigates."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "That is MCO.",
+     "C": "Auto-contouring.",
+     "D": "Approval remains."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     },
+     {
+      "source": "Fogliata A et al. (RapidPlan validation) Radiat Oncol 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "planning",
+    "AI"
+   ],
+   "teaches": [
+    "b-ip-mco"
+   ]
+  },
+  {
+   "id": "q-ip-tomo",
+   "stem": "Which feature belongs to helical tomotherapy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A binary MLC shaping a fan beam while the couch moves continuously through a rotating ring"
+    },
+    {
+     "key": "B",
+     "text": "Dose rate and gantry speed varying through a C-arm arc"
+    },
+    {
+     "key": "C",
+     "text": "Leaf pairs sweeping across a fixed field with the beam on"
+    },
+    {
+     "key": "D",
+     "text": "A cobalt-60 source on a robotic arm"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Variable dose rate and gantry speed through an arc is VMAT.",
+     "C": "Sweeping leaves on a fixed field is sliding-window IMRT.",
+     "D": "A robotic arm carries a compact linac in CyberKnife, not tomotherapy."
+    },
+    "whyRight": "Helical tomotherapy is a **6 MV linac on a CT-like ring**, with a **binary 64-leaf MLC** opening and shutting a **fan beam** while the couch travels through the bore. A low pitch, ideally near 0.86/n, limits the thread effect, and an MVCT gives image guidance.",
+    "memoryCues": [
+     "Tomo: ring, fan, binary MLC, moving couch."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "VMAT.",
+     "C": "Sliding window.",
+     "D": "Wrong machine."
+    },
+    "references": [
+     {
+      "source": "Mackie TR et al. Med Phys 1993;20:1709-1719"
+     },
+     {
+      "source": "AAPM TG-148 (Langen, Med Phys 2010)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "delivery"
+   ],
+   "teaches": [
+    "b-ip-tomo"
+   ],
+   "concepts": [
+    "ro-tomotherapy"
+   ]
+  },
+  {
+   "id": "q-ip-vmat",
+   "stem": "Compared with fixed-field step-and-shoot IMRT, what does VMAT usually give?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Shorter delivery and fewer MU, at the cost of a wider low-dose region"
+    },
+    {
+     "key": "B",
+     "text": "Longer delivery but no low-dose region"
+    },
+    {
+     "key": "C",
+     "text": "More MU and more leakage dose"
+    },
+    {
+     "key": "D",
+     "text": "Inability to deliver simultaneous integrated boosts"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Arcs spread entry dose round the patient, so the low-dose region grows, not vanishes.",
+     "C": "VMAT typically uses fewer MU than fixed-field IMRT.",
+     "D": "VMAT delivers SIB plans routinely."
+    },
+    "whyRight": "VMAT modulates **MLC, dose rate and gantry speed** through arcs, delivering in **about 1 to 3 minutes per arc** with **fewer MU**. Entry from many angles widens the **low-dose bath**, relevant to lung V5 and breast.",
+    "memoryCues": [
+     "VMAT: fast, fewer MU, low-dose bath."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Opposite.",
+     "C": "Fewer MU.",
+     "D": "SIB is routine."
+    },
+    "references": [
+     {
+      "source": "Otto K. Med Phys 2008;35:310-317"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "delivery"
+   ],
+   "teaches": [
+    "b-ip-vmat"
+   ],
+   "concepts": [
+    "ro-vmat"
+   ]
+  },
+  {
+   "id": "q-ip-offaxis",
+   "stem": "Three brain metastases are treated with one isocentre; one lesion lies 6 cm from the isocentre. The CBCT match leaves a 1° uncorrected rotation. About how far is that lesion displaced?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 1 mm"
+    },
+    {
+     "key": "B",
+     "text": "About 0.1 mm"
+    },
+    {
+     "key": "C",
+     "text": "About 6 mm"
+    },
+    {
+     "key": "D",
+     "text": "None, since rotations do not move targets"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Rotations sound small, but displacement grows with distance from the pivot.",
+     "C": "6 mm would need about a 6° rotation.",
+     "D": "Rotation about the isocentre leaves only the isocentre itself still."
+    },
+    "whyRight": "Displacement ≈ distance × sin(angle) = 60 mm × 0.017 = **about 1 mm**, enough to matter for a radiosurgery margin of 0 to 1 mm. Use **6-degree-of-freedom** correction and check rotations for off-axis targets.",
+    "memoryCues": [
+     "Off-axis: 1° at 6 cm ≈ 1 mm."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too small.",
+     "C": "Too large.",
+     "D": "Rotation moves off-axis points."
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e ch. 10"
+     },
+     {
+      "source": "Roper J et al. IJROBP 2015 (single-isocentre rotational errors)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "calculation",
+    "SRS"
+   ],
+   "teaches": [
+    "b-ip-4pi"
+   ]
+  },
+  {
+   "id": "q-ip-parsport",
+   "stem": "What did the PARSPORT trial show?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Parotid-sparing IMRT roughly halved grade 2 or worse xerostomia at 12 months with the same tumour control"
+    },
+    {
+     "key": "B",
+     "text": "IMRT improved overall survival in head and neck cancer"
+    },
+    {
+     "key": "C",
+     "text": "IMRT cut late bowel toxicity after hysterectomy"
+    },
+    {
+     "key": "D",
+     "text": "IMRT reduced pneumonitis in stage III lung cancer"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Better targeting seems likely to help survival, but PARSPORT tested toxicity and showed no survival difference.",
+     "C": "That was PARCER, the Tata Memorial pelvic trial.",
+     "D": "That was a secondary analysis of RTOG 0617."
+    },
+    "whyRight": "PARSPORT (Nutting, Lancet Oncol 2011) randomised oropharyngeal and hypopharyngeal cancers to **parotid-sparing IMRT or conventional RT**: grade 2 or worse xerostomia at 12 months about **38% vs 74%**, with no loss of locoregional control.",
+    "memoryCues": [
+     "PARSPORT: parotids, xerostomia halved."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No survival end point win.",
+     "C": "PARCER.",
+     "D": "RTOG 0617 secondary."
+    },
+    "references": [
+     {
+      "source": "Nutting CM et al. Lancet Oncol 2011;12:127-136"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "evidence",
+    "head and neck"
+   ],
+   "teaches": [
+    "b-ip-evidence"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ip-slice",
+   "front": "Planning CT slice thickness for most sites and for optic structures?",
+   "back": "2 to 3 mm for most; 1 mm for optic chiasm and nerves, SRS and fiducials.",
+   "sourceBlockId": "b-ip-ct",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-ed",
+   "front": "Why are CT numbers converted to electron density?",
+   "back": "Compton scattering dominates at megavoltage energies, and it depends on electron density.",
+   "sourceBlockId": "b-ip-ct",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-tg132",
+   "front": "AAPM TG-132 covers?",
+   "back": "Commissioning and QA of image registration and fusion (rigid and deformable).",
+   "sourceBlockId": "b-ip-fusion",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-tg263",
+   "front": "AAPM TG-263 covers?",
+   "back": "Standard naming of targets and organs at risk.",
+   "sourceBlockId": "b-ip-contour",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-weak",
+   "front": "Weakest link in the conformal chain?",
+   "back": "Target delineation (contouring).",
+   "sourceBlockId": "b-ip-contour",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-forward",
+   "front": "When does forward 3D planning struggle?",
+   "back": "Concave targets wrapped round an organ at risk (e.g. nodes round the cord).",
+   "sourceBlockId": "b-ip-forward",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-dao",
+   "front": "Advantage of DAO/DMPO?",
+   "back": "Optimises deliverable apertures directly: no sequencing loss, fewer segments and MU.",
+   "sourceBlockId": "b-ip-inverse",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-mco",
+   "front": "What is a Pareto-optimal plan?",
+   "back": "One where no goal can improve without another getting worse (used in MCO).",
+   "sourceBlockId": "b-ip-mco",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-pb",
+   "front": "Error of pencil-beam algorithms in lung?",
+   "back": "Overestimates dose in and beyond lung; use convolution-superposition or better.",
+   "sourceBlockId": "b-ip-calc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-grid",
+   "front": "Typical dose grid for IMRT and for SRS?",
+   "back": "About 2 to 3 mm for IMRT; 1 to 2 mm for SRS.",
+   "sourceBlockId": "b-ip-calc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-ss",
+   "front": "Step-and-shoot vs sliding window?",
+   "back": "Step-and-shoot: beam off while leaves move. Sliding window: leaves sweep with beam on.",
+   "sourceBlockId": "b-ip-static",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-hall",
+   "front": "Hall and Wuu estimate of second cancers, conventional RT to IMRT?",
+   "back": "About 1% to 1.75% at 10 years in survivors, from more MU and leakage.",
+   "sourceBlockId": "b-ip-static",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-vmat",
+   "front": "What varies during VMAT?",
+   "back": "MLC shape, dose rate and gantry speed.",
+   "sourceBlockId": "b-ip-vmat",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-pitch",
+   "front": "Tomotherapy pitch and why it is kept low?",
+   "back": "Couch travel per rotation / field width; kept low, ideally near 0.86/n (0.43, 0.287), to limit the thread (ripple) effect.",
+   "sourceBlockId": "b-ip-tomo",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-offaxis",
+   "front": "Displacement from a 1° rotation 5 cm off isocentre?",
+   "back": "Almost 1 mm.",
+   "sourceBlockId": "b-ip-4pi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-parsport",
+   "front": "PARSPORT result?",
+   "back": "Grade ≥2 xerostomia at 12 months about 38% vs 74% with parotid-sparing IMRT.",
+   "sourceBlockId": "b-ip-evidence",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ip-0617",
+   "front": "RTOG 0617 secondary analysis on IMRT?",
+   "back": "Less grade ≥3 pneumonitis (about 3.5% vs 7.9%) than 3DCRT despite larger targets.",
+   "sourceBlockId": "b-ip-evidence",
+   "kind": "manual"
+  }
+ ]
+}

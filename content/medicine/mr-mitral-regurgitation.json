@@ -50,6 +50,38 @@
     "q-mr-acute",
     "q-mr-ef60"
   ],
+  "concepts": [
+    {
+      "slug": "mitral-regurgitation",
+      "name": "Mitral regurgitation",
+      "definition": [
+        {
+          "text": "Backflow into the left atrium in systole. Primary: the valve is diseased, and fixing it cures. Secondary: a dilated ventricle or atrium pulls normal leaflets apart, so treat that first."
+        }
+      ],
+      "block": "b-mr-intro"
+    },
+    {
+      "slug": "acute-mitral-regurgitation",
+      "name": "Acute severe mitral regurgitation",
+      "definition": [
+        {
+          "text": "Papillary muscle or chordal rupture, or endocarditis, floods a small stiff atrium: flash pulmonary oedema and often shock. The murmur can be soft, short or absent."
+        }
+      ],
+      "block": "b-mr-acute"
+    },
+    {
+      "slug": "secondary-mitral-regurgitation",
+      "name": "Secondary (functional) mitral regurgitation",
+      "definition": [
+        {
+          "text": "Normal leaflets pulled apart by a dilated heart. Give full HFrEF drugs, CRT if indicated and revascularise if ischaemic; regrade at about 3 months. Only MR still severe needs a valve procedure."
+        }
+      ],
+      "block": "b-mr-gdmt"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -120,7 +152,11 @@
             ],
             [
               {
-                "text": "Mid-systolic click and late systolic murmur; a flail segment on echo"
+                "text": "Mid-systolic click",
+                "concept": "mid-systolic-click"
+              },
+              {
+                "text": " and late systolic murmur; a flail segment on echo"
               }
             ]
           ]
@@ -344,7 +380,11 @@
       "id": "b-mr-mvp-pointer",
       "content": [
         {
-          "text": "Mitral valve prolapse is the commonest cause of primary MR in high-income countries and has its own chapter (ch. 265). Two forms matter for surgery: "
+          "text": "Mitral valve prolapse",
+          "concept": "mitral-valve-prolapse"
+        },
+        {
+          "text": " is the commonest cause of primary MR in high-income countries and has its own chapter (ch. 265). Two forms matter for surgery: "
         },
         {
           "text": "Barlow disease",
@@ -378,7 +418,8 @@
         },
         {
           "text": "secondary prophylaxis with benzathine penicillin",
-          "bold": true
+          "bold": true,
+          "concept": "rheumatic-fever-prophylaxis"
         },
         {
           "text": " if the valve is rheumatic. Rheumatic valves are harder to repair durably than degenerative ones, so many young Indians end up with a replacement."
@@ -475,7 +516,12 @@
           "text": " the atrium is small and stiff. The sudden regurgitant volume raises left atrial pressure at once, so the patient has "
         },
         {
-          "text": "flash pulmonary oedema and often cardiogenic shock",
+          "text": "flash pulmonary oedema",
+          "bold": true,
+          "concept": "flash-pulmonary-oedema"
+        },
+        {
+          "text": " and often cardiogenic shock",
           "bold": true
         },
         {
@@ -486,7 +532,14 @@
           "bold": true
         },
         {
-          "text": ", because the atrial pressure rises so fast that the systolic gradient falls early. Causes are papillary muscle rupture after MI (the posteromedial muscle, with its single blood supply, tears most often), chordal rupture in a myxomatous valve, infective endocarditis and chest trauma. The post-MI picture is covered in 'After the artery: complications and secondary prevention'."
+          "text": ", because the atrial pressure rises so fast that the systolic gradient falls early. Causes are "
+        },
+        {
+          "text": "papillary muscle rupture",
+          "concept": "papillary-muscle-rupture"
+        },
+        {
+          "text": " after MI (the posteromedial muscle, with its single blood supply, tears most often), chordal rupture in a myxomatous valve, infective endocarditis and chest trauma. The post-MI picture is covered in 'After the artery: complications and secondary prevention'."
         }
       ]
     },
@@ -547,7 +600,14 @@
               "bold": true
             },
             {
-              "text": " when hypotensive: an intra-aortic balloon pump lowers afterload and raises forward flow; ventilate as needed."
+              "text": " when hypotensive: an "
+            },
+            {
+              "text": "intra-aortic balloon pump",
+              "concept": "mechanical-circulatory-support"
+            },
+            {
+              "text": " lowers afterload and raises forward flow; ventilate as needed."
             }
           ]
         },
@@ -1432,7 +1492,16 @@
           "id": "i-quad",
           "text": [
             {
-              "text": "Full guideline-directed medical therapy (GDMT) for HFrEF",
+              "text": "Full ",
+              "bold": true
+            },
+            {
+              "text": "guideline-directed medical therapy",
+              "bold": true,
+              "concept": "four-pillars-hfref"
+            },
+            {
+              "text": " (GDMT) for HFrEF",
               "bold": true
             },
             {
@@ -1445,7 +1514,8 @@
           "text": [
             {
               "text": "Cardiac resynchronisation",
-              "bold": true
+              "bold": true,
+              "concept": "cardiac-resynchronisation-therapy"
             },
             {
               "text": " when indicated (LBBB with a wide QRS): it makes the papillary muscles contract together and often reduces MR at once."
@@ -1966,6 +2036,9 @@
       "teaches": [
         "b-mr-acute",
         "b-mr-acute-mgmt"
+      ],
+      "concepts": [
+        "acute-mitral-regurgitation"
       ]
     },
     {
@@ -2374,6 +2447,9 @@
       ],
       "teaches": [
         "b-mr-gdmt"
+      ],
+      "concepts": [
+        "secondary-mitral-regurgitation"
       ]
     },
     {

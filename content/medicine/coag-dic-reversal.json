@@ -56,6 +56,58 @@
     "q-cod-isth",
     "q-cod-warf"
   ],
+  "concepts": [
+    {
+      "slug": "disseminated-intravascular-coagulation",
+      "name": "Disseminated intravascular coagulation (DIC)",
+      "definition": [
+        {
+          "text": "Widespread clotting that uses up platelets and factors, so patients clot and ooze. Causes: sepsis, trauma, obstetric disasters, APL, viper bites. Treat the cause; blood products are for bleeding."
+        }
+      ],
+      "block": "b-cod-dic-what"
+    },
+    {
+      "slug": "vitamin-k-deficiency",
+      "name": "Vitamin K deficiency",
+      "definition": [
+        {
+          "text": "Factors II, VII, IX and X are made but do not work, so the PT lengthens first. Causes: poor intake with antibiotics, cholestasis, malabsorption, rodenticides. IV vitamin K corrects it within 24 hours."
+        }
+      ],
+      "block": "b-cod-vitk"
+    },
+    {
+      "slug": "vitamin-k-deficiency-bleeding",
+      "name": "Vitamin K deficiency bleeding of the newborn",
+      "definition": [
+        {
+          "text": "Bleeding from birth to 12 weeks; the late form, in breastfed babies, presents as a brain bleed in half. One IM dose of vitamin K 1 mg at birth prevents almost all of it."
+        }
+      ],
+      "block": "b-cod-vkdb"
+    },
+    {
+      "slug": "prothrombin-complex-concentrate",
+      "name": "Prothrombin complex concentrate (PCC)",
+      "definition": [
+        {
+          "text": "Clotting factor concentrate that corrects a warfarin INR in minutes. For major bleeding give four-factor PCC 25 to 50 IU/kg with IV vitamin K 5 to 10 mg; plasma is the fallback."
+        }
+      ],
+      "block": "b-cod-major"
+    },
+    {
+      "slug": "doac-reversal",
+      "name": "DOAC reversal",
+      "definition": [
+        {
+          "text": "For major bleeding: idarucizumab 5 g IV reverses dabigatran; four-factor PCC about 50 IU/kg, or andexanet alfa where licensed, for factor Xa inhibitors. For minor bleeding, stop the drug and wait."
+        }
+      ],
+      "block": "b-cod-doac"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +132,14 @@
           "bold": true
         },
         {
-          "text": ", major trauma and burns, obstetric disasters (abruption, amniotic fluid embolism, severe postpartum haemorrhage), acute promyelocytic leukaemia, and viper bites. Mucin-secreting cancers cause a slow, compensated DIC that shows as clots more than bleeding."
+          "text": ", major trauma and burns, obstetric disasters (abruption, amniotic fluid embolism, severe postpartum haemorrhage), "
+        },
+        {
+          "text": "acute promyelocytic leukaemia",
+          "concept": "acute-promyelocytic-leukaemia"
+        },
+        {
+          "text": ", and viper bites. Mucin-secreting cancers cause a slow, compensated DIC that shows as clots more than bleeding."
         }
       ]
     },
@@ -175,7 +234,14 @@
           "text": "; under 5, repeat in a day or two. Trends matter more than a single value: fibrinogen rises in inflammation, so a \"normal\" fibrinogen that has halved in a day in a septic patient is DIC moving."
         },
         {
-          "text": " In sepsis, the 2025 ISTH update uses the sepsis-induced coagulopathy (SIC) score (platelets, INR and SOFA) to catch DIC early, before it is overt."
+          "text": " In sepsis, the 2025 ISTH update uses the sepsis-induced coagulopathy (SIC) score (platelets, INR and "
+        },
+        {
+          "text": "SOFA",
+          "concept": "sofa-score"
+        },
+        {
+          "text": ") to catch DIC early, before it is overt."
         }
       ]
     },
@@ -188,7 +254,8 @@
         },
         {
           "text": "venom-induced consumption coagulopathy",
-          "bold": true
+          "bold": true,
+          "concept": "venom-induced-coagulopathy"
         },
         {
           "text": " after a Russell's viper or saw-scaled viper bite. The bedside "
@@ -306,7 +373,14 @@
           "bold": true
         },
         {
-          "text": " (10 mg slowly) starts to lower the PT within a few hours and corrects it fully in 12 to 24 hours; oral vitamin K takes about a day when it can be absorbed. In obstructive jaundice, bile salts are missing, so give it intravenously before an ERCP or surgery. A PT that does not correct after IV vitamin K points to liver failure rather than deficiency."
+          "text": " (10 mg slowly) starts to lower the PT within a few hours and corrects it fully in 12 to 24 hours; oral vitamin K takes about a day when it can be absorbed. In obstructive jaundice, bile salts are missing, so give it intravenously before an "
+        },
+        {
+          "text": "ERCP",
+          "concept": "ercp"
+        },
+        {
+          "text": " or surgery. A PT that does not correct after IV vitamin K points to liver failure rather than deficiency."
         }
       ]
     },
@@ -386,7 +460,14 @@
           "bold": true
         },
         {
-          "text": " system: the INR is long, yet patients clot (portal vein thrombosis, DVT) as well as bleed. "
+          "text": " system: the INR is long, yet patients clot (portal vein thrombosis, "
+        },
+        {
+          "text": "DVT",
+          "concept": "deep-vein-thrombosis"
+        },
+        {
+          "text": ") as well as bleed. "
         },
         {
           "text": "The INR does not predict procedural bleeding in cirrhosis.",
@@ -406,7 +487,14 @@
           "bold": true
         },
         {
-          "text": " before procedures. Most bleeding in cirrhosis is from portal pressure (varices), not from the clotting tests. Before a high-risk procedure, platelets of about 50 x 10^9/L and fibrinogen above about 1.2 g/L (AGA 2019) are common targets; a TPO receptor agonist (avatrombopag, lusutrombopag) can raise the platelets for a planned procedure; viscoelastic tests (TEG, ROTEM) guide products when available. Paracentesis is safe at almost any INR. The note on complications of cirrhosis covers variceal bleeding."
+          "text": " before procedures. Most bleeding in cirrhosis is from portal pressure (varices), not from the clotting tests. Before a high-risk procedure, platelets of about 50 x 10^9/L and fibrinogen above about 1.2 g/L (AGA 2019) are common targets; a TPO receptor agonist (avatrombopag, lusutrombopag) can raise the platelets for a planned procedure; viscoelastic tests (TEG, ROTEM) guide products when available. Paracentesis is safe at almost any INR. The note on complications of cirrhosis covers "
+        },
+        {
+          "text": "variceal bleeding",
+          "concept": "variceal-bleeding"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -560,7 +648,14 @@
           "bold": true
         },
         {
-          "text": " where it is licensed. Andexanet was withdrawn from the US market in December 2025 after a randomised trial in brain bleeds (ANNEXA-I) showed more thrombosis; it remains licensed in Europe. Activated charcoal helps if the dose was taken in the last few hours. "
+          "text": " where it is licensed. Andexanet was withdrawn from the US market in December 2025 after a randomised trial in brain bleeds (ANNEXA-I) showed more thrombosis; it remains licensed in Europe. "
+        },
+        {
+          "text": "Activated charcoal",
+          "concept": "activated-charcoal"
+        },
+        {
+          "text": " helps if the dose was taken in the last few hours. "
         },
         {
           "text": "Heparin",
@@ -571,7 +666,8 @@
         },
         {
           "text": "protamine",
-          "bold": true
+          "bold": true,
+          "concept": "protamine"
         },
         {
           "text": " (1 mg per 100 units of heparin given in the last 2 to 3 hours); protamine only partly reverses LMWH. The notes on treating DVT and PE and on AF stroke prevention cover choosing and dosing these drugs."
@@ -982,6 +1078,9 @@
       ],
       "teaches": [
         "b-cod-vitk"
+      ],
+      "concepts": [
+        "vitamin-k-deficiency"
       ]
     },
     {
@@ -1035,6 +1134,9 @@
       ],
       "teaches": [
         "b-cod-vkdb"
+      ],
+      "concepts": [
+        "vitamin-k-deficiency-bleeding"
       ]
     },
     {
@@ -1146,6 +1248,9 @@
       "teaches": [
         "b-cod-major",
         "b-cod-ffp-warf-trap"
+      ],
+      "concepts": [
+        "prothrombin-complex-concentrate"
       ]
     },
     {
@@ -1254,6 +1359,9 @@
       ],
       "teaches": [
         "b-cod-doac"
+      ],
+      "concepts": [
+        "doac-reversal"
       ]
     }
   ],

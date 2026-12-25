@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 export const TAB_HEAD_HEIGHT = type.pageTitle.line + space.xs + type.label.line;
 
 /**
- * The head of a tab's page (Today, Path, Library; boards *WebIsland, *Island): its words start at the page's top and
+ * The head of a tab's page (Today, Library; boards *WebIsland, *Island): its words start at the page's top and
  * what ends the row (the stage chip) is centred on one line, the same line on every tab. The head is one height on
  * the three tabs, so the first card under it never moves when the doctor changes tab (design pass on PR 61, W1). A
  * line that wraps makes the head taller (a long exam name; Today's line on a narrow tablet); the chip keeps its place

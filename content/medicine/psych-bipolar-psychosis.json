@@ -58,6 +58,58 @@
     "q-psy-li-tox",
     "q-psy-dystonia"
   ],
+  "concepts": [
+    {
+      "slug": "bipolar-disorder",
+      "name": "Bipolar disorder",
+      "definition": [
+        {
+          "text": "Mania (at least a week of high or irritable mood with raised energy) makes it bipolar I; bipolar II needs hypomania (at least 4 days) and major depression. Most time is spent depressed."
+        }
+      ],
+      "block": "b-psy-mania"
+    },
+    {
+      "slug": "lithium",
+      "name": "Lithium",
+      "definition": [
+        {
+          "text": "Mood stabiliser: target 0.6 to 0.8 mmol/L, 12 hours after the last dose. Check eGFR, TSH and calcium every 6 months. It can cause nephrogenic diabetes insipidus, hypothyroidism and hypercalcaemia."
+        }
+      ],
+      "block": "b-psy-li"
+    },
+    {
+      "slug": "clozapine",
+      "name": "Clozapine",
+      "definition": [
+        {
+          "text": "The antipsychotic that works when two others have failed. Watch for agranulocytosis (weekly counts for 18 weeks), myocarditis in the first two months, seizures and severe constipation."
+        }
+      ],
+      "block": "b-psy-ap-treat"
+    },
+    {
+      "slug": "tardive-dyskinesia",
+      "name": "Tardive dyskinesia",
+      "definition": [
+        {
+          "text": "Repetitive chewing, lip-smacking and tongue movements after months to years on a dopamine blocker. Review the drug, stop anticholinergics; switch to clozapine or use a VMAT2 inhibitor."
+        }
+      ],
+      "block": "b-psy-eps"
+    },
+    {
+      "slug": "mental-healthcare-act-2017",
+      "name": "Mental Healthcare Act 2017",
+      "definition": [
+        {
+          "text": "Indian rights-based law: every adult is presumed to have capacity, and may write an advance directive and name a nominated representative. Mental Health Review Boards oversee admissions."
+        }
+      ],
+      "block": "b-psy-mhca"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -122,8 +174,13 @@
           "text": "A first manic episode after 40, or one with confusion or neurological signs, needs a medical search: "
         },
         {
-          "text": "corticosteroids, levodopa, stimulants and cannabis, hyperthyroidism, a frontal or temporal lesion, HIV, neurosyphilis",
+          "text": "corticosteroids, levodopa, stimulants and cannabis, hyperthyroidism, a frontal or temporal lesion, HIV, ",
           "bold": true
+        },
+        {
+          "text": "neurosyphilis",
+          "bold": true,
+          "concept": "neurosyphilis"
         },
         {
           "text": ". Antidepressants can switch a person with bipolar disorder into mania, which is why antidepressants are not used alone in bipolar depression."
@@ -220,7 +277,18 @@
           "id": "r-li-preg",
           "cells": [
             "Pregnancy",
-            "Small rise in cardiac malformation risk (Ebstein anomaly); weigh against relapse; specialist planning, closer levels"
+            [
+              {
+                "text": "Small rise in cardiac malformation risk ("
+              },
+              {
+                "text": "Ebstein anomaly",
+                "concept": "ebstein-anomaly"
+              },
+              {
+                "text": "); weigh against relapse; specialist planning, closer levels"
+              }
+            ]
           ]
         }
       ]
@@ -302,7 +370,14 @@
           "bold": true
         },
         {
-          "text": " is advised for severe neurological features, kidney failure or a very high level. Activated charcoal does not bind lithium."
+          "text": " is advised for severe neurological features, kidney failure or a very high level. "
+        },
+        {
+          "text": "Activated charcoal",
+          "concept": "activated-charcoal"
+        },
+        {
+          "text": " does not bind lithium."
         }
       ]
     },
@@ -428,7 +503,14 @@
               "bold": true
             },
             {
-              "text": ": think of autoimmune encephalitis."
+              "text": ": think of "
+            },
+            {
+              "text": "autoimmune encephalitis",
+              "concept": "autoimmune-encephalitis"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -463,7 +545,16 @@
       "id": "b-psy-nmdar",
       "content": [
         {
-          "text": "A young woman with new psychosis, then seizures, odd mouth and limb movements and a fluctuating pulse and blood pressure, has anti-NMDA receptor encephalitis until proved otherwise.",
+          "text": "A young woman with new psychosis, then seizures, odd mouth and limb movements and a fluctuating pulse and blood pressure, has ",
+          "bold": true
+        },
+        {
+          "text": "anti-NMDA receptor encephalitis",
+          "bold": true,
+          "concept": "anti-nmda-receptor-encephalitis"
+        },
+        {
+          "text": " until proved otherwise.",
           "bold": true
         },
         {
@@ -491,7 +582,8 @@
         },
         {
           "text": "agranulocytosis",
-          "bold": true
+          "bold": true,
+          "concept": "agranulocytosis"
         },
         {
           "text": " (blood counts weekly for the first 18 weeks, then less often), "
@@ -635,7 +727,12 @@
       "id": "b-psy-nms",
       "content": [
         {
-          "text": "Neuroleptic malignant syndrome (NMS)",
+          "text": "Neuroleptic malignant syndrome",
+          "bold": true,
+          "concept": "neuroleptic-malignant-syndrome"
+        },
+        {
+          "text": " (NMS)",
           "bold": true
         },
         {
@@ -688,7 +785,14 @@
           "bold": true
         },
         {
-          "text": ", cooling, IV fluids and a monitored bed, with benzodiazepines; bromocriptine or dantrolene in severe cases; ECT if it is refractory."
+          "text": ", cooling, IV fluids and a monitored bed, with benzodiazepines; bromocriptine or dantrolene in severe cases; "
+        },
+        {
+          "text": "ECT",
+          "concept": "electroconvulsive-therapy"
+        },
+        {
+          "text": " if it is refractory."
         }
       ]
     },
@@ -1290,6 +1394,9 @@
       "teaches": [
         "b-psy-mania",
         "b-psy-bp-secondary"
+      ],
+      "concepts": [
+        "bipolar-disorder"
       ]
     },
     {
@@ -1555,6 +1662,9 @@
       ],
       "teaches": [
         "b-psy-li"
+      ],
+      "concepts": [
+        "lithium"
       ]
     },
     {
@@ -1816,6 +1926,9 @@
       ],
       "teaches": [
         "b-psy-ap-treat"
+      ],
+      "concepts": [
+        "clozapine"
       ]
     },
     {
@@ -1946,6 +2059,9 @@
       ],
       "teaches": [
         "b-psy-eps"
+      ],
+      "concepts": [
+        "tardive-dyskinesia"
       ]
     },
     {
@@ -2069,6 +2185,9 @@
       ],
       "teaches": [
         "b-psy-eps"
+      ],
+      "concepts": [
+        "tardive-dyskinesia"
       ]
     },
     {

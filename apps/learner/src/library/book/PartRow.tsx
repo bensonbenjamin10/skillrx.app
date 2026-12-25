@@ -1,55 +1,49 @@
 import type { LibraryCounts } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import { RowChevron } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { partBar, partLine, type Show } from './show';
+import { color, font, numerals, space, type } from '@skillrx/tokens';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { partSpoken, partTally, type Show } from './show';
+
+const web = Platform.OS === 'web';
 
 /**
- * One of the book's parts on Home (boards LibHome*, LibStates "A part row's kinds"): its number in a tile, the book's
- * own name (two lines at most, the number never moves), how much is read in the filter's terms, then "Today's topic"
- * or "Continue" when the part holds it, and a 4 px bar once a note is read.
+ * One of the book's parts (boards Main, LibraryUpright, LibrarySide): its number, the book's own name and its count at the
+ * right, teal once a note is read, with "Today" on the part her Path is in. Edge to edge: a rule closes the row inside
+ * its gutter. Beside the notes (`chosen` set) the open part stands on white, in bold.
  */
-export function PartRow({ number, title, counts, show, tag, onPress }: { number: number; title: string; counts: LibraryCounts; show: Show; tag: 'today' | 'continue' | null; onPress: () => void }) {
-  const line = partLine(counts, show);
-  const bar = partBar(counts, show);
-  const tagText = tag === 'today' ? 'Today’s topic' : tag === 'continue' ? 'Continue' : null;
+export function PartRow({ number, title, counts, show, today, gutter = 20, chosen, onPress }: { number: number; title: string; counts: LibraryCounts; show: Show; today: boolean; gutter?: number; chosen?: boolean; onPress: () => void }) {
+  const tally = partTally(counts, show);
+  const pane = chosen !== undefined;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${number > 0 ? `Part ${number}, ` : ''}${title}. ${line}${tagText ? `. ${tagText}` : ''}.`}
+      accessibilityLabel={`${number > 0 ? `Part ${number}, ` : ''}${title}. ${partSpoken(counts, show)}${today ? '. Today’s topic is here' : ''}.`}
+      accessibilityState={pane && !web ? { selected: chosen } : undefined}
+      {...(web && chosen ? { 'aria-current': 'true' as const } : null)}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [{ paddingHorizontal: gutter }, chosen && styles.chosen, pressed && styles.pressed]}
     >
-      <View style={styles.tile}>
-        <Text style={styles.number}>{number > 0 ? number : '–'}</Text>
+      <View style={[styles.row, pane && styles.paneRow]}>
+        <Text style={[styles.number, pane && styles.paneNumber, chosen && styles.teal]}>{number > 0 ? number : '–'}</Text>
+        <Text style={[styles.title, pane && styles.paneTitle, chosen && styles.bold]}>{title}</Text>
+        {today && !chosen ? <Text style={styles.today}>Today</Text> : null}
+        <Text style={[styles.count, tally.begun && styles.begun]}>{tally.text}</Text>
       </View>
-      <View style={styles.words}>
-        <Text style={styles.title} numberOfLines={2}>{title}</Text>
-        <Text style={styles.line}>
-          {line}
-          {/* The dot keeps to the tag, so a wrapped line never ends in it (design pass L4). */}
-          {tagText ? <Text style={styles.tag}>{` ·\u00a0${tagText}`}</Text> : null}
-        </Text>
-        {bar !== null ? (
-          <View style={styles.track}>
-            <View style={[styles.fill, { width: `${Math.round(bar * 100)}%` }]} />
-          </View>
-        ) : null}
-      </View>
-      <RowChevron />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.md, paddingHorizontal: space.lg, minHeight: 64 },
+  row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: color.line },
+  paneRow: { paddingVertical: space.md },
+  chosen: { backgroundColor: color.surface },
   pressed: { opacity: 0.7 },
-  tile: { width: 32, height: 32, borderRadius: radius.sm, backgroundColor: color.frame, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 2 },
-  number: { fontFamily: font.heading, fontSize: type.label.size, color: color.ink },
-  words: { flex: 1, gap: 2 },
-  title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
-  line: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
-  tag: { fontFamily: font.uiSemibold, color: color.tealText },
-  track: { marginTop: 6, height: 4, borderRadius: 2, backgroundColor: color.frame, width: '85%', maxWidth: 240, overflow: 'hidden' },
-  fill: { height: 4, borderRadius: 2, backgroundColor: color.teal },
+  number: { width: 32, fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.body.line, color: color.muted, ...numerals },
+  paneNumber: { width: 28, lineHeight: type.label.line },
+  teal: { color: color.tealText },
+  title: { flex: 1, fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
+  paneTitle: { fontSize: type.label.size, lineHeight: type.label.line },
+  bold: { fontFamily: font.uiSemibold },
+  today: { marginLeft: space.md, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.body.line, color: color.ink },
+  count: { marginLeft: space.md, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.body.line, color: color.muted, ...numerals },
+  begun: { fontFamily: font.uiSemibold, color: color.tealText },
 });

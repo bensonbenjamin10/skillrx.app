@@ -1,4 +1,5 @@
-import type { OptionKey } from '@skillrx/contracts';
+import type { OptionKey, OthersAnswered, Span } from '@skillrx/contracts';
+import { plain } from './model';
 import type { OptionState } from './OptionRow';
 import type { Answer } from './useAnswers';
 
@@ -13,13 +14,20 @@ export function optionState(k: OptionKey, answer: Answer | undefined, picked: Op
   return k === right ? 'answer' : 'other';
 }
 
-/** Two options to a row only when every option is at most this many characters (round 2 A19, round 3 A3-01). */
-export const SHORT_OPTION = 12;
+const FARED: Partial<Record<OptionState, string>> = { rightPick: 'your answer, right', wrongPick: 'your answer, not right', answer: 'the right answer' };
 
-/**
- * How many options share a row: two only while every option is short ("Lymphoma", "TB"), so a long option never sits
- * beside another as a ragged, hug-width pill; otherwise one full-width row each, whose text wraps.
- */
-export function choiceColumns(options: readonly { text: string }[]): 1 | 2 {
-  return options.length > 1 && options.every((o) => o.text.length <= SHORT_OPTION) ? 2 : 1;
+/** What a screen reader hears for an option: its letter and words, then how it fared, which the row only draws. */
+export function optionSaid(k: OptionKey, text: readonly Span[], state: OptionState): string {
+  const fared = FARED[state];
+  return `${k}. ${plain(text)}${fared ? `, ${fared}` : ''}`;
 }
+
+/** The verdict's one line, in the note and in the fuller explanation. */
+export const verdictLine = (correct: boolean, right: OptionKey): string => (correct ? `Right. It’s ${right}.` : `Not quite. It’s ${right}.`);
+
+/** The link to the fuller explanation names what is behind it: why her pick felt right, or what a right answer leaves to read; and how others answered, when that is there (R1-271). */
+export const moreLink = (correct: boolean, chosen: OptionKey, others: boolean): string =>
+  others ? (correct ? 'The clue, and how others answered' : `Why ${chosen} felt right, and how others answered`) : correct ? 'The clue and the other options' : `Why ${chosen} felt right, and more`;
+
+/** Whose answers the shares are (R1-271): "First answers from about 210 residents in year 2". */
+export const othersLine = (o: OthersAnswered): string => `First answers from about ${o.about.toLocaleString('en-IN')} ${o.group === 'year' ? `residents in year ${o.year}` : 'doctors on SkillRx'}`;

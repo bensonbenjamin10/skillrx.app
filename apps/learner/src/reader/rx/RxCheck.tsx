@@ -2,10 +2,11 @@ import type { OptionKey } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, RxMark } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from '../blocks/Rich';
 import { ChoiceList } from '../ChoiceList';
 import { ConfidenceButtons } from '../ConfidenceButtons';
+import { focusOn, NO_RING, TAKES_FOCUS } from '../focusOn';
 import { QuestionStem } from '../QuestionStem';
 import { SendProblem } from '../SendProblem';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
@@ -14,20 +15,12 @@ import { checkOption, checkView, VERDICT, type Check } from './checks';
 import { RxSaid } from './RxSaid';
 import type { RxChecks } from './useRxChecks';
 
-const WEB = Platform.OS === 'web';
 type TextNode = ComponentRef<typeof Text>;
-/** Puts the keyboard (the web) or the screen reader (the apps) on a line; the conversation does the scrolling. */
-function focusOn(node: TextNode | null): void {
-  if (!node) return;
-  if (WEB) (node as unknown as { focus?: (o: { preventScroll: boolean }) => void }).focus?.({ preventScroll: true });
-  else AccessibilityInfo.sendAccessibilityEvent(node, 'focus');
-}
-/** A line that takes the keyboard only by script, and shows no ring for it. */
-const TAKES_FOCUS = WEB ? { tabIndex: -1 as const } : null;
-// The web's focus ring only: Android cannot parse `outlineStyle: none` (R1-167 device check).
-const NO_RING = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 /** A card opened this long ago or less was opened by the tap just made: the keyboard follows it. */
 const JUST_OPENED_MS = 1500;
+
+/** The card's side padding; the options' lines run to its edges. */
+const SIDE = 16;
 
 interface Props {
   check: Check;
@@ -89,7 +82,9 @@ export function RxCheck({ check, checks, onVerdict }: Props) {
           </Text>
         </View>
         <QuestionStem spans={q.stem} />
-        <ChoiceList options={q.options} stateOf={(k) => checkOption(view, k, answer, picked, q.correct)} onPick={view === 'open' ? (key) => setPick({ tries: check.tries, key }) : undefined} />
+        <View style={styles.options}>
+          <ChoiceList options={q.options} stateOf={(k) => checkOption(view, k, answer, picked, q.correct)} onPick={view === 'open' ? (key) => setPick({ tries: check.tries, key }) : undefined} pad={SIDE} />
+        </View>
         {view === 'open' && picked ? <ConfidenceButtons key={check.tries} onAnswer={(c) => checks.pick(check, picked, c)} /> : null}
         {view === 'sending' ? <Text style={[styles.note, { color: t.muted }]}>Checking your answer…</Text> : null}
         {view === 'failed' ? <SendProblem onRetry={() => checks.retry(check)} gone={answer?.gone} /> : null}
@@ -118,7 +113,8 @@ export function RxCheck({ check, checks, onVerdict }: Props) {
 
 const styles = StyleSheet.create({
   turn: { gap: 14 },
-  card: { borderWidth: 1, borderRadius: radius.xl - 2, paddingVertical: 14, paddingHorizontal: 16, gap: 10 },
+  card: { borderWidth: 1, borderRadius: radius.xl - 2, paddingVertical: 14, paddingHorizontal: SIDE, gap: 10 },
+  options: { marginHorizontal: -SIDE },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   label: { flex: 1, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
   name: { fontFamily: font.uiSemibold },

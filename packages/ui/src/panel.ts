@@ -1,6 +1,6 @@
 import { appLayoutFor, ISLAND, TABLET_MIN_SIDE } from './layout';
 
-/** A panel beside an app page (Plan with Rx beside the Path, boards PlanTablet and PlanWeb): its width. */
+/** A panel beside an app page (Plan with Rx beside Today, boards PlanTablet and PlanWeb): its width. */
 export const APP_PANEL_WIDTH = 440;
 /** The narrowest the page keeps beside a panel; narrower, the panel's work opens as a screen of its own. */
 const PAGE_MIN_BESIDE = 680;
@@ -23,8 +23,8 @@ export function panelPlaceFor(width: number, height: number, web: boolean): Pane
   return appLayoutFor(width, height, web).layoutClass === 'phone' ? 'screen' : 'sheet';
 }
 
-/** The island's width with its four tabs at their least (board TodayIsland*). */
-const ISLAND_WIDTH = 4 * ISLAND.tabMinWidth + 3 * ISLAND.gap + 2 * ISLAND.pillPad;
+/** The island's width: its three tabs and Search at their least, and the divider between (ADR-0032, ADR-0036). */
+const ISLAND_WIDTH = 4 * ISLAND.tabMinWidth + 4 * ISLAND.gap + ISLAND.divider.width + 2 * ISLAND.divider.marginX + 2 * ISLAND.pillPad;
 /** The page's right edge keeps this far from the panel; the island clears it by at least `ISLAND_CLEAR`. */
 const PAGE_TO_PANEL = 40;
 const ISLAND_CLEAR = 16;

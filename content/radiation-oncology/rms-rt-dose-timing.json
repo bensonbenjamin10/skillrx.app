@@ -1,0 +1,2752 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rms-rt-dose-timing",
+    "title": "Rhabdomyosarcoma radiotherapy: dose by group, target volumes, timing and COG versus EpSSG",
+    "book": "perez-brady-8e",
+    "chapter": 93,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "RMS radiation dose",
+      "Rhabdomyosarcoma radiotherapy",
+      "COG versus EpSSG",
+      "Delayed primary excision",
+      "RMS target volume",
+      "Whole lung irradiation RMS",
+      "IRS-IV hyperfractionation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 6054,
+      "to": 6101
+    },
+    "guidelines": [
+      "COG soft tissue sarcoma protocols and radiotherapy guidelines (ARST0331, ARST0531, ARST1431, ARST2031)",
+      "EpSSG RMS 2005 and FaR-RMS radiotherapy guidelines",
+      "NCCN Guidelines: Soft Tissue Sarcoma (current version; rhabdomyosarcoma principles)",
+      "CTCAE version 5.0"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rm2-group2",
+    "q-rm2-dpe"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rm2-local",
+      "level": 1,
+      "text": "Local control: what surgery can and cannot do",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-intro",
+      "content": [
+        {
+          "text": "With modern chemotherapy, "
+        },
+        {
+          "text": "local failure is the commonest way RMS comes back",
+          "bold": true
+        },
+        {
+          "text": ", and salvage after relapse is poor. Only about "
+        },
+        {
+          "text": "20% of tumours sit where a clean excision costs nothing",
+          "bold": true
+        },
+        {
+          "text": " in function or appearance; another 20% are excised with microscopic residual, and about "
+        },
+        {
+          "text": "60% can only be biopsied",
+          "bold": true
+        },
+        {
+          "text": " or are metastatic. So for most children "
+        },
+        {
+          "text": "radiation is the main local therapy",
+          "bold": true
+        },
+        {
+          "text": ", and the radiation oncologist must be at the first team meeting, not the one at week 12. See \"Rhabdomyosarcoma: biology, fusion status, staging and COG and EpSSG risk groups\" for stage, group and risk."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rm2-surgery",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rm2-surgery-1",
+          "text": [
+            {
+              "text": "Biopsy first",
+              "bold": true
+            },
+            {
+              "text": " (open, or core with enough tissue for fusion testing). Excise at diagnosis only if it costs no function or appearance."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-surgery-2",
+          "text": [
+            {
+              "text": "A margin of about "
+            },
+            {
+              "text": "5 mm of normal tissue",
+              "bold": true
+            },
+            {
+              "text": " is usually needed to call a resection complete (group I); less may be accepted at some sites."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-surgery-3",
+          "text": [
+            {
+              "text": "After an "
+            },
+            {
+              "text": "unplanned \"shelling out\"",
+              "bold": true
+            },
+            {
+              "text": " of a mass thought benign (common at the limb, trunk and paratesticular sites), consider "
+            },
+            {
+              "text": "pretreatment re-excision",
+              "bold": true
+            },
+            {
+              "text": " before chemotherapy: children made margin-negative do better than those left in group II."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-surgery-4",
+          "text": [
+            {
+              "text": "No mutilating surgery up front",
+              "bold": true
+            },
+            {
+              "text": ": amputation, orbital exenteration, "
+            },
+            {
+              "text": "radical neck dissection",
+              "concept": "ro-neck-dissection"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "pelvic exenteration",
+              "concept": "ro-pelvic-exenteration"
+            },
+            {
+              "text": " and therapeutic lymphadenectomy are kept for failure."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-surgery-5",
+          "text": [
+            {
+              "text": "Node surgery is for staging",
+              "bold": true
+            },
+            {
+              "text": " (sentinel node biopsy, RPLND in older boys), not for cure: involved nodes are irradiated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-dpe",
+      "content": [
+        {
+          "text": "Delayed primary excision (DPE)",
+          "bold": true
+        },
+        {
+          "text": ", a second-look operation after induction (week 9 to 12), can turn a partial response into a complete resection. In the IRS-V intermediate-risk study (D9803), DPE let the dose fall to "
+        },
+        {
+          "text": "36 Gy after clear margins",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "41.4 Gy after microscopic residual",
+          "bold": true
+        },
+        {
+          "text": " without losing local control at the bladder dome, extremity and trunk (Rodeberg, Int J Cancer 2015). On ARST1431, children who had DPE had far fewer local failures than those given radiation alone (about 6% vs 20% at 3 years), though surgeons chose the easier tumours, so selection explains part of it. What DPE must not do is "
+        },
+        {
+          "text": "replace",
+          "bold": true
+        },
+        {
+          "text": " radiation: omitting radiation after DPE gave worse local control and survival in earlier trials. Second-look surgery also shows how misleading residual imaging is: in IRS-III, about a quarter of clinical partial responders and over 40% of non-responders had "
+        },
+        {
+          "text": "no viable tumour",
+          "bold": true
+        },
+        {
+          "text": " at operation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-group1",
+      "content": [
+        {
+          "text": "Group I",
+          "bold": true
+        },
+        {
+          "text": " (completely resected) "
+        },
+        {
+          "text": "fusion-negative",
+          "bold": true,
+          "concept": "ro-foxo1-fusion"
+        },
+        {
+          "text": " tumours need no radiation, provided the child receives the alkylator-containing chemotherapy. For "
+        },
+        {
+          "text": "group I alveolar or fusion-positive",
+          "bold": true
+        },
+        {
+          "text": " tumours, a pooled analysis of IRS-I to III (Wolden, JCO 1999) found better failure-free and overall survival with radiation, and an IRS-IV analysis did not confirm it. A later COG analysis of D9602, D9803 and ARST0531 (Aye, Pediatr Blood Cancer 2020) settled the question by fusion status: "
+        },
+        {
+          "text": "fusion-positive group I tumours did much better with radiation",
+          "bold": true
+        },
+        {
+          "text": ", fusion-negative ones did the same without it. So "
+        },
+        {
+          "text": "COG gives 36 Gy",
+          "bold": true
+        },
+        {
+          "text": " to fusion-positive group I tumours. EpSSG (FaR-RMS) also irradiates them, at "
+        },
+        {
+          "text": "41.4 Gy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rm2-trap-response",
+      "title": "Where people go wrong: escalating because the mass is still there",
+      "content": [
+        {
+          "text": "In COG data, "
+        },
+        {
+          "text": "the degree of response to induction chemotherapy does not predict outcome",
+          "bold": true
+        },
+        {
+          "text": " in group III RMS, and up to "
+        },
+        {
+          "text": "40% of residual masses at the end of therapy contain no tumour",
+          "bold": true
+        },
+        {
+          "text": ". A persisting mass is not a reason to add dose or surgery on its own. (EpSSG does use response, giving a boost to poor responders; FDG PET response is being studied as a better marker.)"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-group2",
+      "questionId": "q-rm2-group2"
+    },
+    {
+      "type": "heading",
+      "id": "h-rm2-dose",
+      "level": 1,
+      "text": "Dose by group: the COG schedule",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-rm2-cogdose",
+      "caption": "COG radiation dose by clinical situation (1.8 Gy daily fractions), and where each number came from",
+      "rowHeaders": true,
+      "columns": [
+        "Situation at the time of local therapy",
+        "Dose",
+        "Evidence behind it"
+      ],
+      "rows": [
+        {
+          "id": "r-rm2-cogdose-1",
+          "cells": [
+            [
+              {
+                "text": "Group I, fusion negative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No RT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IRS-I and III: no gain with alkylator chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-2",
+          "cells": [
+            [
+              {
+                "text": "Group I, fusion positive (alveolar)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "36 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wolden 1999 pooled IRS-I to III"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-3",
+          "cells": [
+            [
+              {
+                "text": "Group IIA",
+                "bold": true
+              },
+              {
+                "text": " (microscopic residual, N0)"
+              }
+            ],
+            [
+              {
+                "text": "36 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "D9602"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-4",
+          "cells": [
+            [
+              {
+                "text": "Group IIB or IIC",
+                "bold": true
+              },
+              {
+                "text": " (involved nodes, resected)"
+              }
+            ],
+            [
+              {
+                "text": "41.4 Gy",
+                "bold": true
+              },
+              {
+                "text": " to the involved nodal region (and to the primary if IIC)"
+              }
+            ],
+            [
+              {
+                "text": "IRS-IV, D9602"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-5",
+          "cells": [
+            [
+              {
+                "text": "Group III",
+                "bold": true
+              },
+              {
+                "text": " (gross residual or biopsy only)"
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IRS-IV (hyperfractionation no better)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-6",
+          "cells": [
+            [
+              {
+                "text": "Group III orbit with complete response",
+                "bold": true
+              },
+              {
+                "text": " to induction"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "D9602 and ARST0331: 45 Gy failed without a complete response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-7",
+          "cells": [
+            [
+              {
+                "text": "Group III, tumour over 5 cm at diagnosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy",
+                "bold": true
+              },
+              {
+                "text": "; ARST1431 boosted gross residual to 59.4 Gy, but local failure did not fall, so the boost is unproven"
+              }
+            ],
+            [
+              {
+                "text": "D9803 (local failure 25% vs 10% for 5 cm or more vs smaller) and ARST0531; Jackson, IJROBP 2025 (ARST1431)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-8",
+          "cells": [
+            [
+              {
+                "text": "After DPE",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "36 Gy (clear), 41.4 Gy (microscopic), 50.4 Gy (gross)"
+              }
+            ],
+            [
+              {
+                "text": "D9803"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-cogdose-9",
+          "cells": [
+            [
+              {
+                "text": "Unresected clinically involved nodes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50.4 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "COG protocols"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-rm2-mn",
+      "mnemonic": "36, 41, 50, 45",
+      "expansion": [
+        {
+          "text": "36",
+          "bold": true
+        },
+        {
+          "text": " for microscopic (and resected fusion positive), "
+        },
+        {
+          "text": "41.4",
+          "bold": true
+        },
+        {
+          "text": " for resected nodes, "
+        },
+        {
+          "text": "50.4",
+          "bold": true
+        },
+        {
+          "text": " for gross disease, "
+        },
+        {
+          "text": "45",
+          "bold": true
+        },
+        {
+          "text": " only for an orbit that has melted away. The tempting fifth number, 59.4 for big tumours, was tested on ARST1431 and did not help."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-dose-ev",
+      "content": [
+        {
+          "text": "Investigators have never drawn a clean dose-response curve for RMS, but three things recur. "
+        },
+        {
+          "text": "Microscopic disease is controlled by about 36 to 41.4 Gy",
+          "bold": true
+        },
+        {
+          "text": " in about 90% of children. "
+        },
+        {
+          "text": "Tumour size predicts local failure",
+          "bold": true
+        },
+        {
+          "text": ": tumours over 5 cm failed more often after 50.4 Gy on D9803, ARST0531 and ARST1431. Raising the dose has not fixed this: the IRS-IV "
+        },
+        {
+          "text": "hyperfractionated",
+          "concept": "ro-hyperfractionation"
+        },
+        {
+          "text": " 59.4 Gy and the ARST1431 daily-fraction boost to 59.4 Gy both left local failure unchanged, and FaR-RMS is now testing escalation in a randomised way. And "
+        },
+        {
+          "text": "younger children given lower doses relapse more",
+          "bold": true
+        },
+        {
+          "text": ", so reducing dose because a child is small is a trade, not a free gain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-dpe",
+      "questionId": "q-rm2-dpe"
+    },
+    {
+      "type": "trap",
+      "id": "b-rm2-trap-infant",
+      "title": "Where people go wrong: dropping dose just because the child is small",
+      "content": [
+        {
+          "text": "Infants and toddlers are where late effects bite hardest, and both COG and EpSSG allow some modification under 3 years. But in COG and European series, "
+        },
+        {
+          "text": "children under 3 given reduced or no radiation had more local failures",
+          "bold": true
+        },
+        {
+          "text": ", and many were not salvaged. Any reduction should follow a protocol rule and a team decision with the family, not a reflex."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-size",
+      "questionId": "q-rm2-size"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rm2-dosealg",
+      "title": "Choosing the COG primary-site dose",
+      "nodes": [
+        {
+          "id": "n-g1",
+          "text": "Was the tumour completely resected at diagnosis (group I)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-fp"
+            },
+            {
+              "label": "No",
+              "to": "n-dpe"
+            }
+          ]
+        },
+        {
+          "id": "n-fp",
+          "text": "Is it fusion positive (alveolar)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "36 Gy"
+            },
+            {
+              "label": "No",
+              "outcome": "No radiation"
+            }
+          ]
+        },
+        {
+          "id": "n-dpe",
+          "text": "Gross residual after the first surgery (group III)?",
+          "branches": [
+            {
+              "label": "No (group II)",
+              "outcome": "36 Gy if N0; 41.4 Gy where nodes were involved"
+            },
+            {
+              "label": "Yes",
+              "to": "n-ex"
+            }
+          ]
+        },
+        {
+          "id": "n-ex",
+          "text": "Delayed primary excision done?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "36 Gy clear margin, 41.4 Gy microscopic, 50.4 Gy gross"
+            },
+            {
+              "label": "No",
+              "to": "n-orb"
+            }
+          ]
+        },
+        {
+          "id": "n-orb",
+          "text": "Orbit with a complete response, or tumour over 5 cm at diagnosis?",
+          "branches": [
+            {
+              "label": "Orbit, complete response",
+              "outcome": "45 Gy"
+            },
+            {
+              "label": "Over 5 cm",
+              "outcome": "50.4 Gy (a 59.4 Gy boost on ARST1431 did not improve local control; consider DPE where feasible, or a trial)"
+            },
+            {
+              "label": "Neither",
+              "outcome": "50.4 Gy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rm2-europe",
+      "level": 1,
+      "text": "The European approach: COG versus EpSSG",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-epssg-rt",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "EpSSG RMS 2005",
+          "bold": true
+        },
+        {
+          "text": ", response was assessed after three cycles (week 9) and radiation began with the fifth cycle, at about "
+        },
+        {
+          "text": "week 13",
+          "bold": true
+        },
+        {
+          "text": ". Doses ran from "
+        },
+        {
+          "text": "36 to 50.4 Gy",
+          "bold": true
+        },
+        {
+          "text": ", set by histology, IRS group, response and the result of any delayed surgery, with a possible "
+        },
+        {
+          "text": "5.4 Gy boost",
+          "bold": true
+        },
+        {
+          "text": " for poor responders. Radiation could be "
+        },
+        {
+          "text": "omitted",
+          "bold": true
+        },
+        {
+          "text": " for selected favourable embryonal tumours in complete remission or after a clean delayed resection, and was modified in "
+        },
+        {
+          "text": "children under 3",
+          "bold": true
+        },
+        {
+          "text": ". The current "
+        },
+        {
+          "text": "FaR-RMS",
+          "bold": true
+        },
+        {
+          "text": " study keeps the week 13 start (week 22 for metastatic disease) and simplifies the doses: "
+        },
+        {
+          "text": "41.4 Gy",
+          "bold": true
+        },
+        {
+          "text": " for any adjuvant radiation with surgery, for nodes and for unresectable tumours in complete response; "
+        },
+        {
+          "text": "50.4 Gy",
+          "bold": true
+        },
+        {
+          "text": " for definitive treatment of residual disease. It then randomises three questions: "
+        },
+        {
+          "text": "preoperative versus postoperative",
+          "bold": true
+        },
+        {
+          "text": " radiation; for resectable tumours at "
+        },
+        {
+          "text": "higher local failure risk",
+          "bold": true
+        },
+        {
+          "text": " (unfavourable site or age 18 and over) "
+        },
+        {
+          "text": "41.4 vs 50.4 Gy",
+          "bold": true
+        },
+        {
+          "text": "; and for unresectable tumours with an incomplete response at higher risk "
+        },
+        {
+          "text": "50.4 vs 59.4 Gy",
+          "bold": true
+        },
+        {
+          "text": ". For metastatic disease with two or more adverse factors, it randomises "
+        },
+        {
+          "text": "radiation to all metastatic sites versus the primary and nodes only",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rm2-compare",
+      "caption": "COG and EpSSG side by side: what a radiation oncologist must know",
+      "rowHeaders": true,
+      "columns": [
+        "Issue",
+        "COG (North America)",
+        "EpSSG (Europe)"
+      ],
+      "rows": [
+        {
+          "id": "r-rm2-compare-1",
+          "cells": [
+            [
+              {
+                "text": "Chemotherapy backbone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "VAC, or VAC alternating with vincristine-irinotecan"
+              }
+            ],
+            [
+              {
+                "text": "IVA; then "
+              },
+              {
+                "text": "6 months of vinorelbine with oral cyclophosphamide",
+                "bold": true
+              },
+              {
+                "text": " maintenance for high risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-2",
+          "cells": [
+            [
+              {
+                "text": "When RT starts",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "week 13",
+                "bold": true
+              },
+              {
+                "text": " in current protocols (low risk ARST0331, ARST1431); ARST0531 tried "
+              },
+              {
+                "text": "week 4",
+                "bold": true
+              },
+              {
+                "text": " and had more local failure than D9803; high-risk metastatic disease about week 20"
+              }
+            ],
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "week 13",
+                "bold": true
+              },
+              {
+                "text": " after four cycles (FaR-RMS: week 22 for metastatic disease)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-3",
+          "cells": [
+            [
+              {
+                "text": "Parameningeal with intracranial extension",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "D9803 treated intracranial extension at day 0; analyses of IRS-IV and D9803 found that delay did not harm tumours with nerve palsy or skull-base erosion, and ARST1431 started at week 13"
+              }
+            ],
+            [
+              {
+                "text": "Week 13 like other sites (RMS 2005 parameningeal cohort: 5-year EFS 60%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-4",
+          "cells": [
+            [
+              {
+                "text": "Group I alveolar",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "36 Gy if fusion positive"
+              }
+            ],
+            [
+              {
+                "text": "41.4 Gy if fusion positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-5",
+          "cells": [
+            [
+              {
+                "text": "Uses response to set dose?",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No: dose follows group and DPE result"
+              }
+            ],
+            [
+              {
+                "text": "Yes: boost for poor responders, possible omission after complete response"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-6",
+          "cells": [
+            [
+              {
+                "text": "Omitting RT for group II and III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rare (risk of local failure, seen with orbit and vagina)"
+              }
+            ],
+            [
+              {
+                "text": "Accepted for selected favourable embryonal tumours and young children, with salvage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-7",
+          "cells": [
+            [
+              {
+                "text": "Paratesticular nodes in older boys",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "RPLND at 10 years and over",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Imaging only; nodes treated if positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rm2-compare-8",
+          "cells": [
+            [
+              {
+                "text": "Risk factors used",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stage, group, fusion, age (metastatic), TP53/MYOD1"
+              }
+            ],
+            [
+              {
+                "text": "Group, site, nodes, size and age, fusion"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm2-trade",
+      "content": [
+        {
+          "text": "The two schools trade differently.",
+          "bold": true
+        },
+        {
+          "text": " COG accepts more radiation for fewer local relapses; EpSSG accepts more local relapses (many salvaged) for less radiation, especially in young children. Overall survival is broadly similar, so the choice is about late effects and family priorities. Whatever the choice, "
+        },
+        {
+          "text": "treat the child on one protocol end to end",
+          "bold": true
+        },
+        {
+          "text": ": mixing COG chemotherapy with European omission rules removes the safety net each was designed with."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-compare",
+      "questionId": "q-rm2-compare"
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-cws",
+      "content": [
+        {
+          "text": "The German "
+        },
+        {
+          "text": "CWS",
+          "bold": true
+        },
+        {
+          "text": " group adds a third style: "
+        },
+        {
+          "text": "accelerated hyperfractionation, 1.6 Gy twice daily",
+          "bold": true
+        },
+        {
+          "text": ", to "
+        },
+        {
+          "text": "32 Gy",
+          "bold": true
+        },
+        {
+          "text": " for good responders and "
+        },
+        {
+          "text": "44.8 Gy",
+          "bold": true
+        },
+        {
+          "text": " for poor responders or gross residual, with radiation left out after a complete resection. In CWS-96 bladder and prostate tumours treated this way, 5-year EFS was about 70%. A pooled North American and European analysis of bladder and prostate RMS found "
+        },
+        {
+          "text": "better local control when radiation was part of first-line treatment",
+          "bold": true
+        },
+        {
+          "text": ", without a difference in overall survival, which shows how effective salvage can be."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rm2-india",
+      "content": [
+        {
+          "text": "Indian centres usually follow "
+        },
+        {
+          "text": "COG or EpSSG-style protocols, or a hybrid of them",
+          "bold": true
+        },
+        {
+          "text": ", chosen by drug availability and cost. Whichever is chosen, use its radiation rules with it. Ifosfamide-based IVA needs inpatient hydration and mesna; VAC can largely be given as day care. Many children need "
+        },
+        {
+          "text": "daily anaesthesia",
+          "bold": true
+        },
+        {
+          "text": " for radiation, which limits linac slots, so book it when chemotherapy starts. "
+        },
+        {
+          "text": "Proton therapy",
+          "bold": true
+        },
+        {
+          "text": " for children is available at the "
+        },
+        {
+          "text": "Apollo Proton Cancer Centre, Chennai",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Tata Memorial's ACTREC proton centre, Navi Mumbai",
+          "bold": true
+        },
+        {
+          "text": "; for very young children with head and neck or pelvic tumours, ask early whether referral is feasible."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre Evidence Based Management Guidelines (paediatric solid tumours)",
+        "Apollo Proton Cancer Centre, Chennai",
+        "Tata Memorial Centre proton therapy facility, ACTREC"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rm2-volumes",
+      "level": 1,
+      "text": "Target volumes, technique and timing with chemotherapy",
+      "minutes": 8
+    },
+    {
+      "type": "list",
+      "id": "b-rm2-volumes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rm2-volumes-1",
+          "text": [
+            {
+              "text": "GTV1",
+              "bold": true
+            },
+            {
+              "text": ": the tumour and involved nodes "
+            },
+            {
+              "text": "as they were before chemotherapy or debulking surgery",
+              "bold": true
+            },
+            {
+              "text": ", from the diagnostic MRI fused to the planning CT."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-volumes-2",
+          "text": [
+            {
+              "text": "Pushing borders",
+              "bold": true
+            },
+            {
+              "text": ": where the tumour only displaced organs into a body cavity (pelvis, abdomen, chest) and they have fallen back, the GTV follows the "
+            },
+            {
+              "text": "post-chemotherapy",
+              "bold": true
+            },
+            {
+              "text": " edge in that direction; invaded tissue stays in."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-volumes-3",
+          "text": [
+            {
+              "text": "CTV1 = GTV1 + 1 cm",
+              "bold": true
+            },
+            {
+              "text": ", trimmed at anatomical barriers that were not breached (bone, fascia, the bony orbit, the air of a body cavity); FaR-RMS adds 2 cm along the length of a limb. Cover surgical beds; involved nodal regions go in."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-volumes-4",
+          "text": [
+            {
+              "text": "Boost volume",
+              "bold": true
+            },
+            {
+              "text": " (where used): GTV2 = residual tumour after induction (and any bulky residual nodes), CTV2 = GTV2 + about 0.5 cm, taken to 50.4 Gy."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-volumes-5",
+          "text": [
+            {
+              "text": "PTV",
+              "bold": true
+            },
+            {
+              "text": ": usually about "
+            },
+            {
+              "text": "3 to 5 mm",
+              "bold": true
+            },
+            {
+              "text": ", set by immobilisation, imaging guidance and modality (FaR-RMS allows 3 to 10 mm by local practice; protons need their own robustness margins)."
+            }
+          ]
+        },
+        {
+          "id": "i-rm2-volumes-6",
+          "text": [
+            {
+              "text": "No elective nodal radiation",
+              "bold": true
+            },
+            {
+              "text": " for clinically and pathologically negative nodes in a child receiving chemotherapy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-volumes-ev",
+      "content": [
+        {
+          "text": "The 1 cm CTV is the modern standard in both COG and FaR-RMS; D9803 still used 1.5 to 2 cm. Moving to smaller margins has not shifted the pattern of failure: most local failures in RMS occur "
+        },
+        {
+          "text": "inside the high-dose region",
+          "bold": true
+        },
+        {
+          "text": ", which is why trials keep returning to dose, drugs and surgery rather than wider fields. "
+        },
+        {
+          "text": "Parameningeal",
+          "bold": true
+        },
+        {
+          "text": " tumours are the exception that taught the rule: when fields were too tight, tumour returned along the meninges, so any involved meninges must be covered."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-gtv",
+      "questionId": "q-rm2-gtv"
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-drugs",
+      "content": [
+        {
+          "text": "Timing with chemotherapy matters.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Actinomycin D and doxorubicin",
+          "bold": true
+        },
+        {
+          "text": " sensitise normal tissue and cause "
+        },
+        {
+          "text": "radiation recall",
+          "bold": true,
+          "concept": "ro-radiation-recall"
+        },
+        {
+          "text": ", so they are "
+        },
+        {
+          "text": "held during radiation",
+          "bold": true
+        },
+        {
+          "text": " (and actinomycin is restarted with care afterwards). "
+        },
+        {
+          "text": "Vincristine and cyclophosphamide",
+          "bold": true
+        },
+        {
+          "text": " can usually continue alongside radiation. Irinotecan with abdominal or pelvic fields worsens diarrhoea, so protocols adjust it. Grade all acute toxicity with "
+        },
+        {
+          "text": "CTCAE",
+          "bold": true,
+          "concept": "ro-ctcae"
+        },
+        {
+          "text": " v5",
+          "bold": true
+        },
+        {
+          "text": " and keep breaks short: an interrupted course of radiation in RMS costs control."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-technique",
+      "content": [
+        {
+          "text": "IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": " is standard to shape dose around growing bone, gonads, kidneys and the eyes. "
+        },
+        {
+          "text": "Protons",
+          "bold": true
+        },
+        {
+          "text": " cut the integral (low) dose to the rest of the body in almost every site, and early results show similar local control with encouraging acute and early late toxicity, especially in the head and neck; long-term late-effect data are still maturing. Children under about 5 usually need "
+        },
+        {
+          "text": "daily anaesthesia",
+          "bold": true
+        },
+        {
+          "text": ", and reproducible immobilisation is essential. For "
+        },
+        {
+          "text": "limbs",
+          "bold": true
+        },
+        {
+          "text": ", avoid treating the whole circumference: spare a "
+        },
+        {
+          "text": "strip of skin and soft tissue",
+          "bold": true
+        },
+        {
+          "text": " for lymph drainage, avoid joints and growth plates where possible, and start "
+        },
+        {
+          "text": "physiotherapy",
+          "bold": true
+        },
+        {
+          "text": " during treatment. "
+        },
+        {
+          "text": "Brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " (bladder, prostate, vagina, some head and neck sites) gives a sharp dose fall-off in specialised centres; it is covered in \"Rhabdomyosarcoma by site: orbit, parameningeal, bladder-prostate brachytherapy, other sites and late effects\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-actino",
+      "questionId": "q-rm2-actino"
+    },
+    {
+      "type": "heading",
+      "id": "h-rm2-mets",
+      "level": 1,
+      "text": "Metastatic disease and relapse",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-mets",
+      "content": [
+        {
+          "text": "Metastatic RMS is treated with "
+        },
+        {
+          "text": "intensive multi-agent chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " (on COG ARST0431, a dose-compressed schedule with vincristine-irinotecan, VDC and ifosfamide-etoposide; 3-year EFS about 38%; in Europe, intensified IVA-based therapy then maintenance). "
+        },
+        {
+          "text": "High-dose chemotherapy with stem-cell rescue does not help.",
+          "bold": true
+        },
+        {
+          "text": " Local therapy to the primary follows the rules for its site; COG high-risk protocols give it at about week 20. Increasingly, "
+        },
+        {
+          "text": "every metastatic site that can be treated is irradiated",
+          "bold": true
+        },
+        {
+          "text": " (FaR-RMS: 41.4 Gy), and FaR-RMS tests this by randomisation in the poor-prognosis group. "
+        },
+        {
+          "text": "Lung metastases",
+          "bold": true
+        },
+        {
+          "text": " get "
+        },
+        {
+          "text": "whole-lung radiation, 15 Gy in 10 fractions of 1.5 Gy",
+          "bold": true
+        },
+        {
+          "text": ", in COG trials (given with the primary-site radiation) and in FaR-RMS. In a COG review of four trials (Luo, JCO 2024), more than half the children with lung metastases never received the whole-lung radiation the protocol asked for, and those who did had better 5-year EFS (38% vs 25%). SBRT to residual nodules is under study. Note the cross-tumour differences: "
+        },
+        {
+          "text": "Wilms tumour",
+          "concept": "ro-wilms-tumour"
+        },
+        {
+          "text": " uses 12 Gy, and European Ewing protocols give 18 Gy from age 14, so do not carry those numbers over. Bone metastases are treated with a full dose where feasible; diffuse marrow disease is not irradiated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm2-relapse",
+      "content": [
+        {
+          "text": "Relapse is hard to cure",
+          "bold": true
+        },
+        {
+          "text": ": after IRS-I and II, only about 1 in 6 survived 5 years after recurrence. Children with a better chance are those with embryonal or botryoid tumours, local relapse only, and those who relapse after minimal first treatment (for example group I disease never irradiated). Salvage combines second-line chemotherapy (vincristine-irinotecan, ifosfamide-etoposide and others) with "
+        },
+        {
+          "text": "whatever local therapy was not used first",
+          "bold": true
+        },
+        {
+          "text": ": surgery, external beam (including re-irradiation with care) or "
+        },
+        {
+          "text": "brachytherapy",
+          "bold": true
+        },
+        {
+          "text": ", which has salvaged selected head and neck and pelvic relapses. Before calling a residual mass a relapse, "
+        },
+        {
+          "text": "get tissue",
+          "bold": true
+        },
+        {
+          "text": ": masses without viable tumour are common."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm2-wli",
+      "questionId": "q-rm2-wli"
+    },
+    {
+      "type": "summary",
+      "id": "b-rm2-summary",
+      "points": [
+        {
+          "id": "p-rm2-summary-1",
+          "text": [
+            {
+              "text": "Local failure is the commonest failure; about 60% of tumours can only be biopsied, so radiation is the main local therapy."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-2",
+          "text": [
+            {
+              "text": "Biopsy first; no mutilating surgery up front; node surgery stages, radiation treats."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-3",
+          "text": [
+            {
+              "text": "COG doses: 36 Gy microscopic or resected fusion positive; 41.4 Gy resected nodes; 50.4 Gy gross; 45 Gy orbit with complete response. The 59.4 Gy boost for tumours over 5 cm did not help on ARST1431."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-4",
+          "text": [
+            {
+              "text": "After delayed excision: 36 Gy clear, 41.4 Gy microscopic, 50.4 Gy gross. DPE lowered local failure on ARST1431 in selected patients; it never replaces RT."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-5",
+          "text": [
+            {
+              "text": "IRS-IV: 59.4 Gy hyperfractionated no better than 50.4 Gy daily."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-6",
+          "text": [
+            {
+              "text": "Timing: about week 13 in COG (ARST1431) and EpSSG; week 4 (ARST0531) did worse. FaR-RMS randomises pre- vs postoperative RT and dose escalation."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-7",
+          "text": [
+            {
+              "text": "GTV = pre-chemotherapy infiltrated extent (post-chemotherapy edge for pushing borders); CTV + 1 cm; PTV 3 to 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-8",
+          "text": [
+            {
+              "text": "Hold actinomycin D and doxorubicin during RT; continue vincristine and cyclophosphamide."
+            }
+          ]
+        },
+        {
+          "id": "p-rm2-summary-9",
+          "text": [
+            {
+              "text": "Metastatic: treat all sites where feasible; whole lung 15 Gy in 10 fractions."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rm2-group2",
+      "stem": [
+        {
+          "text": "A 5-year-old has a 3 cm embryonal RMS of the paraspinal muscles excised with a microscopically positive margin; nodes and staging are negative. The parents ask whether chemotherapy alone will do. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Chemotherapy alone: microscopic disease is controlled by VAC"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radiation to the tumour bed at about 36 Gy with chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Re-excision is mandatory; radiation is only for gross residual disease"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radiation 50.4 Gy because the site is unfavourable"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Microscopic residual sounds trivial against modern chemotherapy, and in Europe some small favourable tumours are spared RT."
+            }
+          ],
+          "C": [
+            {
+              "text": "Re-excision is reasonable before chemotherapy if it is clean and safe, but radiation is not reserved for gross disease."
+            }
+          ],
+          "D": [
+            {
+              "text": "The unfavourable site makes a higher dose feel safer, but the dose follows the amount of residual disease."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Group II RMS needs radiation: "
+          },
+          {
+            "text": "local control with routine RT is about 90%",
+            "bold": true
+          },
+          {
+            "text": ", and omitting it loses control. For microscopic residual with uninvolved nodes, "
+          },
+          {
+            "text": "36 Gy",
+            "bold": true
+          },
+          {
+            "text": " (D9602) is the COG dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Microscopic residual still means radiation: 36 Gy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Leads to local failure."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Re-excision is optional; RT is not only for gross disease."
+            }
+          ],
+          "D": [
+            {
+              "text": "50.4 Gy is for gross residual."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          },
+          {
+            "source": "Raney RB et al. JCO 2011;29(10):1312-1318 (D9602)"
+          },
+          {
+            "source": "Breneman J et al. IJROBP 2012;83(2):720-726 (D9602 reduced-dose RT)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "group II",
+        "dose"
+      ],
+      "teaches": [
+        "b-rm2-surgery",
+        "b-rm2-group1"
+      ]
+    },
+    {
+      "id": "q-rm2-dpe",
+      "stem": [
+        {
+          "text": "A 10-year-old with intermediate-risk RMS of the bladder dome has a partial cystectomy at week 12 after induction. Pathology shows viable tumour at a microscopic margin; nodes are negative. What COG dose does the tumour bed receive?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "36 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "41.4 Gy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "50.4 Gy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No radiation; the margin will be covered by continuing chemotherapy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "36 Gy is the dose for microscopic residual after the first surgery (group IIA), so it is easy to carry over."
+            }
+          ],
+          "C": [
+            {
+              "text": "He was group III at diagnosis, so 50.4 Gy feels like the right number."
+            }
+          ],
+          "D": [
+            {
+              "text": "The tumour has responded and been resected, so stopping local therapy can feel reasonable."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After "
+          },
+          {
+            "text": "delayed primary excision",
+            "bold": true
+          },
+          {
+            "text": ", D9803 used "
+          },
+          {
+            "text": "36 Gy for clear margins and 41.4 Gy for microscopic residual",
+            "bold": true
+          },
+          {
+            "text": ", with local control equal to definitive 50.4 Gy. Omitting radiation after DPE worsened local control."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After a second look: clean 36, close 41.4."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Only if the margins were clear."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Only if gross residual remained."
+            }
+          ],
+          "D": [
+            {
+              "text": "Omission worsens local control."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Rodeberg DA et al. Int J Cancer 2015;137(1):204-211 (D9803 delayed excision)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DPE",
+        "dose"
+      ],
+      "teaches": [
+        "b-rm2-cogdose",
+        "b-rm2-dpe"
+      ]
+    },
+    {
+      "id": "q-rm2-size",
+      "stem": [
+        {
+          "text": "An 8-year-old has a 7 cm fusion-negative embryonal RMS of the retroperitoneum, biopsied only (group III), with a partial response after induction. On which evidence does the question of a boost to 59.4 Gy rest?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "IRS-IV showed hyperfractionated 59.4 Gy improved local control"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "D9803 and ARST0531 showed more local failure after 50.4 Gy in tumours 5 cm or more at diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "EpSSG RMS 2005 randomised 50.4 vs 59.4 Gy and found a benefit"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Tumours over 5 cm need 59.4 Gy because their residual is always viable"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "IRS-IV did use 59.4 Gy, so it is the trial that comes to mind, but it showed no gain."
+            }
+          ],
+          "C": [
+            {
+              "text": "Europe is testing dose escalation, but in FaR-RMS, not in RMS 2005, and there is no result yet."
+            }
+          ],
+          "D": [
+            {
+              "text": "Residual masses are often non-viable; the boost rests on failure data, not on the mass."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Secondary analyses of "
+          },
+          {
+            "text": "D9803 and ARST0531",
+            "bold": true
+          },
+          {
+            "text": " found "
+          },
+          {
+            "text": "more local failure in tumours over 5 cm",
+            "bold": true
+          },
+          {
+            "text": " after standard 50.4 Gy (on D9803, 25% vs 10%). That led COG to boost these tumours to "
+          },
+          {
+            "text": "59.4 Gy on ARST1431",
+            "bold": true
+          },
+          {
+            "text": ", but the boost "
+          },
+          {
+            "text": "did not lower local failure",
+            "bold": true
+          },
+          {
+            "text": " (Jackson 2025), and EpSSG is randomising escalation in FaR-RMS. For this child, 50.4 Gy remains the standard; delayed excision or a trial are the ways to do better."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Big tumours fail more: test a bigger dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "IRS-IV was negative."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not RMS 2005; FaR-RMS, ongoing."
+            }
+          ],
+          "D": [
+            {
+              "text": "Residual is often non-viable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Wolden SL et al. IJROBP 2015;93(5):1071-1076 (D9803 local control by size)"
+          },
+          {
+            "source": "Casey DL et al. Cancer 2019;125(18):3242-3248 (ARST0531 local failure)"
+          },
+          {
+            "source": "Jackson CB et al. IJROBP 2025;123(1):54-62 (ARST1431 dose escalation)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose",
+        "size"
+      ],
+      "teaches": [
+        "b-rm2-dose-ev"
+      ]
+    },
+    {
+      "id": "q-rm2-compare",
+      "stem": [
+        {
+          "text": "Which statement about COG and EpSSG approaches to RMS radiotherapy is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "EpSSG gives no radiation to completely resected alveolar tumours, whereas COG gives 36 Gy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "COG uses response to induction chemotherapy to decide whether to omit radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "EpSSG generally starts local therapy around week 13 and may boost poor responders"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "COG performs RPLND only for boys under 10 with paratesticular tumours"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "COG irradiates more, so it is natural to assume Europe spares group I alveolar disease, but EpSSG gives 41.4 Gy to fusion-positive group I tumours."
+            }
+          ],
+          "B": [
+            {
+              "text": "Response-adapted treatment is a European habit; COG data found response did not predict outcome."
+            }
+          ],
+          "D": [
+            {
+              "text": "The age rule is the reverse: COG samples the retroperitoneum at 10 and over."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "EpSSG reassesses after induction and starts "
+          },
+          {
+            "text": "local therapy at about week 13",
+            "bold": true
+          },
+          {
+            "text": ", adding a "
+          },
+          {
+            "text": "boost for poor responders",
+            "bold": true
+          },
+          {
+            "text": "; COG sets dose by group and DPE result, not response."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Europe reads the response; North America reads the group."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "EpSSG irradiates group I alveolar."
+            }
+          ],
+          "B": [
+            {
+              "text": "COG does not adapt to response."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "COG RPLND is for 10 and over."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "EpSSG RMS 2005 radiotherapy guidelines (Schoot RA et al. Head Neck 2025;47(3):974-982)"
+          },
+          {
+            "source": "FaR-RMS protocol v2.0c (2024)"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "EpSSG",
+        "COG"
+      ],
+      "teaches": [
+        "b-rm2-epssg-rt",
+        "b-rm2-compare"
+      ]
+    },
+    {
+      "id": "q-rm2-gtv",
+      "stem": [
+        {
+          "text": "A 3-year-old has a 9 cm embryonal RMS of the prostate that pushed the bladder and bowel upwards. After 12 weeks of chemotherapy it has shrunk to 3 cm and the bowel has fallen back into the pelvis. How should GTV1 be drawn?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The full 9 cm pre-chemotherapy volume, including the space now filled by bowel"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Only the 3 cm residual, since the rest has responded"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The pre-chemotherapy extent of invaded tissue, but following the post-chemotherapy edge where the tumour only pushed into the cavity"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The whole pelvis to 36 Gy, then a boost to the residual"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The rule \"treat the pre-chemotherapy volume\" is drilled in, so applying it literally feels safe, but it irradiates bowel that never held tumour."
+            }
+          ],
+          "B": [
+            {
+              "text": "Treating only the residual feels child-friendly, but it under-treats tissue the tumour infiltrated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Whole-pelvis fields belong to the 2D era and add marrow, bone and bowel dose for no gain."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "GTV1 is the "
+          },
+          {
+            "text": "pre-chemotherapy extent of tissue the tumour infiltrated",
+            "bold": true
+          },
+          {
+            "text": ". Where a large tumour simply "
+          },
+          {
+            "text": "pushed",
+            "bold": true
+          },
+          {
+            "text": " into a body cavity and normal organs have returned, the target follows the "
+          },
+          {
+            "text": "post-chemotherapy",
+            "bold": true
+          },
+          {
+            "text": " border in that direction. Then add a 1 cm CTV."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Infiltrated: before chemo. Pushed: after chemo."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Over-treats displaced bowel."
+            }
+          ],
+          "B": [
+            {
+              "text": "Under-treats infiltrated tissue."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Outdated, too large."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "COG ARST1431 radiotherapy guidelines"
+          },
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volumes",
+        "pelvis"
+      ],
+      "teaches": [
+        "b-rm2-volumes"
+      ]
+    },
+    {
+      "id": "q-rm2-actino",
+      "stem": [
+        {
+          "text": "During week 13 of VAC chemotherapy a 6-year-old starts radiation to a parameningeal RMS. Which drug should be held while radiation is given?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Vincristine"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cyclophosphamide"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Actinomycin D"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Mesna"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Vincristine is the most frequent drug in the schedule, so it is the one people think of holding, but it does not sensitise to radiation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Cyclophosphamide is the toxic alkylator, but it can continue with radiation."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mesna only protects the bladder from alkylator metabolites."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Actinomycin D",
+            "bold": true
+          },
+          {
+            "text": " (like doxorubicin) "
+          },
+          {
+            "text": "radiosensitises",
+            "bold": true
+          },
+          {
+            "text": " mucosa and skin and causes "
+          },
+          {
+            "text": "radiation recall",
+            "bold": true
+          },
+          {
+            "text": "; it is omitted during radiation. Vincristine and cyclophosphamide continue."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Actinomycin and Adriamycin: away while the beam is on."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Continues."
+            }
+          ],
+          "B": [
+            {
+              "text": "Continues."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not relevant."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          },
+          {
+            "source": "COG ARST protocols (drug modifications during RT)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chemotherapy",
+        "recall"
+      ],
+      "teaches": [
+        "b-rm2-drugs"
+      ]
+    },
+    {
+      "id": "q-rm2-wli",
+      "stem": [
+        {
+          "text": "A 12-year-old with fusion-positive RMS of the forearm has four lung nodules at diagnosis that disappear with chemotherapy. What lung treatment is standard at local-therapy time under COG practice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing: nodules in complete response need no radiation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Whole-lung radiation, about 15 Gy in 10 fractions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "SBRT to each nodule site, 50 Gy in 5 fractions"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Bilateral wedge resections of the nodule sites"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A complete radiological response feels like cure, but microscopic disease in the lungs is the rule."
+            }
+          ],
+          "C": [
+            {
+              "text": "SBRT is precise and fashionable, but for RMS it remains investigational and treats only visible nodules."
+            }
+          ],
+          "D": [
+            {
+              "text": "Surgery feels definitive, but lung metastasectomy has no proven role here."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Whole-lung radiation is the standard for lung metastases in RMS (COG trials and FaR-RMS: "
+          },
+          {
+            "text": "15 Gy in 10 fractions of 1.5 Gy",
+            "bold": true
+          },
+          {
+            "text": "), whatever the response. In a COG review, children who received it had better 5-year EFS (38% vs 25%). SBRT to residual nodules is under study."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lung metastases: treat both lungs, low dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Leaves micrometastases."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Investigational."
+            }
+          ],
+          "D": [
+            {
+              "text": "No proven role."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch 93"
+          },
+          {
+            "source": "Luo LY et al. JCO 2024;42(36):4263-4270 (COG whole-lung irradiation)"
+          },
+          {
+            "source": "FaR-RMS protocol v2.0c (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metastatic",
+        "whole lung"
+      ],
+      "teaches": [
+        "b-rm2-mets"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rm2-margin",
+      "front": [
+        {
+          "text": "What margin makes an RMS resection complete (group I)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 5 mm of normal tissue (less accepted at some sites)."
+        }
+      ],
+      "sourceBlockId": "b-rm2-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-dpe",
+      "front": [
+        {
+          "text": "After delayed primary excision, COG doses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "36 Gy if margins clear; 41.4 Gy if microscopic residual; 50.4 Gy if gross residual."
+        }
+      ],
+      "sourceBlockId": "b-rm2-dpe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-g1alv",
+      "front": [
+        {
+          "text": "Group I alveolar (fusion positive) RMS: RT? (COG, EpSSG)"
+        }
+      ],
+      "back": [
+        {
+          "text": "Yes: COG 36 Gy; EpSSG about 41.4 Gy. Fusion-negative group I: no RT."
+        }
+      ],
+      "sourceBlockId": "b-rm2-group1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-g3",
+      "front": [
+        {
+          "text": "COG dose for group III RMS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "50.4 Gy in 1.8 Gy fractions (orbit with complete response 45 Gy). A 59.4 Gy boost for tumours over 5 cm (ARST1431) did not improve local control."
+        }
+      ],
+      "sourceBlockId": "b-rm2-cogdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-nodes",
+      "front": [
+        {
+          "text": "COG dose to resected involved nodes, and to unresected ones?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Resected (group IIB/IIC): 41.4 Gy. Unresected gross nodes: 50.4 Gy."
+        }
+      ],
+      "sourceBlockId": "b-rm2-cogdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-size",
+      "front": [
+        {
+          "text": "Which tumour feature most consistently predicts local failure after RT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Size 5 cm or more at diagnosis (D9803, ARST0531); also younger age with lower dose."
+        }
+      ],
+      "sourceBlockId": "b-rm2-dose-ev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-epssg",
+      "front": [
+        {
+          "text": "EpSSG RMS 2005 RT doses?"
+        }
+      ],
+      "back": [
+        {
+          "text": "36 to 50.4 Gy by histology, group, response and surgery (about 41.4 Gy microscopic, 50.4 Gy gross), with a possible 5.4 Gy boost for poor responders; start about week 13."
+        }
+      ],
+      "sourceBlockId": "b-rm2-epssg-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-start",
+      "front": [
+        {
+          "text": "When does primary-site RT start in COG and EpSSG today?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Both about week 13 (ARST1431, FaR-RMS). ARST0531 tried week 4 and had more local failure. Metastatic: about week 20 (COG), week 22 (FaR-RMS)."
+        }
+      ],
+      "sourceBlockId": "b-rm2-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-cws",
+      "front": [
+        {
+          "text": "CWS radiation schedule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1.6 Gy twice daily: 32 Gy for good response, 44.8 Gy for poor response or gross residual."
+        }
+      ],
+      "sourceBlockId": "b-rm2-cws",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-farrms",
+      "front": [
+        {
+          "text": "What radiation questions does FaR-RMS test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pre- vs postoperative RT; 41.4 vs 50.4 Gy (resectable, higher local-failure risk); 50.4 vs 59.4 Gy (unresectable, incomplete response); RT to all metastatic sites vs primary only."
+        }
+      ],
+      "sourceBlockId": "b-rm2-epssg-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-ctv",
+      "front": [
+        {
+          "text": "COG RMS CTV margin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "GTV (pre-chemotherapy, adjusted for pushing borders) + 1 cm, trimmed at uninvaded anatomical barriers."
+        }
+      ],
+      "sourceBlockId": "b-rm2-volumes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-fail",
+      "front": [
+        {
+          "text": "Where do most RMS local failures occur?"
+        }
+      ],
+      "back": [
+        {
+          "text": "In-field (inside the high-dose region), supporting dose questions rather than larger margins."
+        }
+      ],
+      "sourceBlockId": "b-rm2-volumes-ev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-recall",
+      "front": [
+        {
+          "text": "Which drugs are held during RT for RMS, and why?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Actinomycin D and doxorubicin: radiosensitisation and radiation recall."
+        }
+      ],
+      "sourceBlockId": "b-rm2-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-wli",
+      "front": [
+        {
+          "text": "Whole-lung radiation dose for RMS lung metastases?"
+        }
+      ],
+      "back": [
+        {
+          "text": "15 Gy in 10 fractions of 1.5 Gy (COG and FaR-RMS), given with the primary-site RT."
+        }
+      ],
+      "sourceBlockId": "b-rm2-mets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-relapse",
+      "front": [
+        {
+          "text": "Who does better after relapse of RMS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Embryonal or botryoid, local-only relapse, relapse after minimal first-line therapy."
+        }
+      ],
+      "sourceBlockId": "b-rm2-relapse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rm2-hdct",
+      "front": [
+        {
+          "text": "Does high-dose chemotherapy with stem-cell rescue help metastatic RMS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No."
+        }
+      ],
+      "sourceBlockId": "b-rm2-mets",
+      "kind": "manual"
+    }
+  ]
+}

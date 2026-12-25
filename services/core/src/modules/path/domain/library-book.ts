@@ -1,4 +1,4 @@
-import { type BookMap, type LibraryContents, type LibraryCounts, type LibraryHome, type LibraryNoteRow, type LibraryPart, type LibraryStates, nearestNotes } from '@skillrx/contracts';
+import { type BookMap, isShortNote, type LibraryContents, type LibraryCounts, type LibraryHome, type LibraryNoteRow, type LibraryPart, type LibraryStates, nearestNotes, sectionMinutes } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
 import type { Plan } from './planner';
 
@@ -55,6 +55,7 @@ function lay(i: BookInput): Laid {
         part: partOf(c),
         section: c.sectionNumber,
         metered: i.metered(t.slug),
+        stoppedAt: where.minutesLeft !== null ? (shelf.get(t.slug)?.place?.stoppedAt ?? null) : null,
       };
     });
     byChapter.set(c.number, notes);
@@ -77,11 +78,16 @@ function coversOf(book: BookMap): Map<number, string> {
 function countsOf(chapters: readonly Chapter[], laid: Laid, covered: ReadonlyMap<number, string>): LibraryCounts {
   const notes = chapters.flatMap((c) => laid.byChapter.get(c.number) ?? []);
   const read = notes.filter((n) => n.state === 'read');
+  const short = notes.filter(isShortNote);
   return {
     notes: notes.length,
     read: read.length,
     highYield: notes.filter((n) => n.highYield).length,
     highYieldRead: read.filter((n) => n.highYield).length,
+    short: short.length,
+    shortRead: short.filter((n) => n.state === 'read').length,
+    shortHighYield: short.filter((n) => n.highYield).length,
+    shortHighYieldRead: short.filter((n) => n.highYield && n.state === 'read').length,
     chapters: chapters.length,
     chaptersWithNotes: chapters.filter((c) => c.topics.length > 0 || covered.has(c.number)).length,
   };
@@ -96,8 +102,16 @@ function partsOf(book: BookMap): Array<{ number: number; title: string | null; c
 
 /** Home for a subject with nothing published: no book, no counts, and (when there is one) a subject to read meanwhile. */
 export function emptyHome(subject: LibraryHome['subject'], own: boolean, elsewhere: LibraryHome['elsewhere']): LibraryHome {
-  const counts: LibraryCounts = { notes: 0, read: 0, highYield: 0, highYieldRead: 0, chapters: 0, chaptersWithNotes: 0 };
+  const counts: LibraryCounts = { notes: 0, read: 0, highYield: 0, highYieldRead: 0, short: 0, shortRead: 0, shortHighYield: 0, shortHighYieldRead: 0, chapters: 0, chaptersWithNotes: 0 };
   return { subject, own, book: null, elsewhere, contentsHash: null, counts, continue: null, today: null, parts: [], stand: { slugs: [], first: [] } };
+}
+
+/** The sections of the note to carry on with, their whole minutes adding up to the note's, and how much of each is read. */
+function progressOf(n: LibraryNoteRow, shelf: readonly ShelfEntry[]): NonNullable<LibraryHome['continue']>['progress'] {
+  const place = shelf.find((s) => s.slug === n.slug)?.place;
+  if (!place) return [];
+  const minutes = sectionMinutes(place.sections, place.blocks, n.minutes);
+  return place.sections.map((s, i) => ({ title: s.title, minutes: minutes[i]!, read: s.read }));
 }
 
 /**
@@ -123,7 +137,7 @@ export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
     elsewhere: null,
     contentsHash,
     counts: countsOf(i.book.chapters, laid, covered),
-    continue: partRead[0] ?? null,
+    continue: partRead[0] ? { ...partRead[0], progress: progressOf(partRead[0], i.shelf) } : null,
     today: today ? { slug: today.slug, title: today.title, part: today.part } : null,
     parts: partsOf(i.book).map((p) => ({ number: p.number, title: p.title, counts: countsOf(p.chapters, laid, covered), today: today?.part === p.number })),
     stand: { slugs: stand.map((n) => n.slug), first: stand.slice(0, 3) },

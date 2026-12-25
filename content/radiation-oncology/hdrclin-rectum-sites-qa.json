@@ -1,0 +1,2399 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hdrclin-rectum-sites-qa",
+    "title": "HDR beyond the cervix and prostate: rectum, skin, head and neck, sarcoma, breast, palliative lumens and clinician QA",
+    "book": "perez-brady-8e",
+    "chapter": 24,
+    "order": 3,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 37
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Endoluminal rectal brachytherapy",
+      "Skin HDR brachytherapy selection",
+      "Endobronchial brachytherapy schedules",
+      "Sarcoma HDR brachytherapy",
+      "HDR written directive"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1793,
+      "to": 1821
+    },
+    "guidelines": [
+      "ABS consensus statement for skin brachytherapy (Shah, Brachytherapy 2020)",
+      "ABS soft tissue sarcoma brachytherapy guidelines (Naghavi, Brachytherapy 2017)",
+      "ABS endobronchial and oesophageal brachytherapy guidance",
+      "AAPM TG-40, TG-56, TG-59 and Medical Physics Practice Guideline 13",
+      "US NRC 10 CFR Part 35",
+      "ABS consensus for accelerated partial breast irradiation (Shah, Brachytherapy 2018)",
+      "NSABP B-39/RTOG 0413 protocol",
+      "AERB safety code for brachytherapy facilities"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-ho-rect",
+    "q-ho-skin"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-written-directive",
+      "name": "Written directive",
+      "definition": [
+        {
+          "text": "Signed and dated order made before planning: isotope, treatment site, total dose, dose per fraction and overall period. Any change is written before the next fraction."
+        }
+      ],
+      "block": "b-ho-qa-steps"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ho-rectum",
+      "level": 1,
+      "text": "Endoluminal HDR for rectal cancer",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ho-rect-why",
+      "content": [
+        {
+          "text": "Brachytherapy can escalate the dose to a rectal tumour far beyond what IMRT can give without injuring the bowel. Two aims drive it. "
+        },
+        {
+          "text": "Before surgery",
+          "bold": true
+        },
+        {
+          "text": ", a boost may raise the pathological complete response rate: pooled series of preoperative chemoradiation with an HDR boost report a weighted mean pCR of about "
+        },
+        {
+          "text": "22%",
+          "bold": true
+        },
+        {
+          "text": ", against about "
+        },
+        {
+          "text": "12%",
+          "bold": true
+        },
+        {
+          "text": " for chemoradiation alone (Buckley, IJROBP 2017, against a 2013 Cochrane review: an indirect comparison, not a trial). "
+        },
+        {
+          "text": "For organ preservation",
+          "bold": true
+        },
+        {
+          "text": ", a higher dose raises the chance of a clinical complete response; the OPERA trial proved this with "
+        },
+        {
+          "text": "contact X-ray",
+          "bold": true,
+          "concept": "ro-contact-x-ray-brachytherapy"
+        },
+        {
+          "text": " (50 kV) brachytherapy, taught in \"Rectal cancer: watch and wait, dMMR immunotherapy, RT technique and colon RT\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ho-rect-compare",
+      "caption": "Contact X-ray against endoluminal HDR",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Contact X-ray (Papillon)",
+        "Endoluminal HDR (iridium-192)"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-rect-compare-1",
+          "cells": [
+            [
+              {
+                "text": "Applicator"
+              }
+            ],
+            [
+              {
+                "text": "Rigid proctoscope with a 50 kV tube"
+              }
+            ],
+            [
+              {
+                "text": "Single- or multichannel rectal applicator, often with shielding or a double balloon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-rect-compare-2",
+          "cells": [
+            [
+              {
+                "text": "Best tumour"
+              }
+            ],
+            [
+              {
+                "text": "Small ("
+              },
+              {
+                "text": "under about 3 cm",
+                "bold": true
+              },
+              {
+                "text": "), superficial, reachable low tumours"
+              }
+            ],
+            [
+              {
+                "text": "Larger (3 cm or more) or thicker",
+                "bold": true
+              },
+              {
+                "text": " residual tumours, prescribed to about "
+              },
+              {
+                "text": "1 cm",
+                "bold": true
+              },
+              {
+                "text": " depth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-rect-compare-3",
+          "cells": [
+            [
+              {
+                "text": "Key evidence"
+              }
+            ],
+            [
+              {
+                "text": "OPERA: contact boost after 45 Gy/25 raised 3-year organ preservation (about 81% vs 59%)"
+              }
+            ],
+            [
+              {
+                "text": "Phase 1-2 and registry data, for example the McGill registry of 94 patients unfit for surgery (Garant, IJROBP 2019): after 40 Gy in 16, "
+              },
+              {
+                "text": "10 Gy x 3 weekly",
+                "bold": true
+              },
+              {
+                "text": " gave a clinical complete response in about "
+              },
+              {
+                "text": "86%",
+                "bold": true
+              },
+              {
+                "text": ", 2-year local control about 72%, late bleeding needing iron, transfusion or argon plasma treatment about 13%. The Dutch HERBERT phase 1 study tested a similar boost in elderly or inoperable patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-rect-compare-4",
+          "cells": [
+            [
+              {
+                "text": "Main late effect"
+              }
+            ],
+            [
+              {
+                "text": "Rectal bleeding from telangiectasia, mostly grade 1-2"
+              }
+            ],
+            [
+              {
+                "text": "Proctitis and bleeding; ulceration if the mucosal dose is high"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-rect-tech",
+      "content": [
+        {
+          "text": "Technique.",
+          "bold": true
+        },
+        {
+          "text": " Wait about "
+        },
+        {
+          "text": "3 weeks after EBRT",
+          "bold": true
+        },
+        {
+          "text": " so that acute proctitis settles. A gastroenterologist examines the tumour with a flexible scope, confirms response and places "
+        },
+        {
+          "text": "radio-opaque clips",
+          "bold": true
+        },
+        {
+          "text": " at its upper and lower edges. Insert the applicator, then CT with it in place, making sure that "
+        },
+        {
+          "text": "no stool, air or gel lies between the applicator and the tumour",
+          "bold": true
+        },
+        {
+          "text": " and that the residual is "
+        },
+        {
+          "text": "no more than about 1 cm thick",
+          "bold": true
+        },
+        {
+          "text": ". The CTV is the "
+        },
+        {
+          "text": "residual macroscopic tumour",
+          "bold": true
+        },
+        {
+          "text": "; prescribe to up to 1 cm depth while keeping the "
+        },
+        {
+          "text": "mucosal surface under about 200%",
+          "bold": true
+        },
+        {
+          "text": " of the prescription, and shield or displace the uninvolved wall. "
+        },
+        {
+          "text": "Replan each week",
+          "bold": true
+        },
+        {
+          "text": ", because the tumour shrinks between fractions."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ho-rect-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5336bfbbcec052fb49b97ba1529f3adab7118d19ce1741e04a32f1f2ad7cb84a",
+        "width": 755,
+        "height": 291
+      },
+      "alt": "Two axial CT slices of the pelvis side by side, each with a round endorectal applicator in the rectum, a red hatched crescent labelled HDR-CTV on one side of the rectal wall, and coloured isodose circles for 5, 10, 20 and 30 Gy. In the left panel an arrow marks a mucosal point receiving 60 Gy; in the right panel the same kind of arrow reads 20 Gy.",
+      "caption": "Endorectal HDR plans without (a) and with (b) an inflated balloon on the applicator. The balloon moves the source away from the rectal mucosa, so the marked mucosal dose falls from about 60 Gy to about 20 Gy. This is why shielded or balloon applicators are used to protect the rectal wall.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Endorectal HDR brachytherapy: effect of an applicator balloon on mucosal dose (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9563024/",
+        "licence": "cc-by-4.0",
+        "credit": "Treatment plans: Cancers (Basel) 2022;14(19):4846, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-ho-pearl-rect",
+      "content": [
+        {
+          "text": "Small and flat: contact X-ray. Bigger or thicker: endoluminal HDR.",
+          "bold": true
+        },
+        {
+          "text": " Either way, the dose falls so fast that tumour more than about 1 cm deep is underdosed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-rect",
+      "questionId": "q-ho-rect"
+    },
+    {
+      "type": "text",
+      "id": "b-ho-rect-fu",
+      "content": [
+        {
+          "text": "Follow-up without surgery",
+          "bold": true
+        },
+        {
+          "text": ": endoscopy "
+        },
+        {
+          "text": "6-8 weeks",
+          "bold": true
+        },
+        {
+          "text": " after the last fraction to judge response; then examination with endoscopy every "
+        },
+        {
+          "text": "3 months for 2 years",
+          "bold": true
+        },
+        {
+          "text": ", every "
+        },
+        {
+          "text": "6 months to 5 years",
+          "bold": true
+        },
+        {
+          "text": ", then yearly, with pelvic MRI or staging CT every 6-12 months. Regrowth found early can still be resected."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-recttime",
+      "questionId": "q-ho-recttime"
+    },
+    {
+      "type": "heading",
+      "id": "h-ho-skin",
+      "level": 1,
+      "text": "Skin, head and neck and sarcoma: where HDR still earns its place",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ho-skin-select",
+      "content": [
+        {
+          "text": "The skin note covers applicators, margins and the GEC-ESTRO ACROP schedules (\"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\"). What the ABS skin consensus adds is "
+        },
+        {
+          "text": "selection",
+          "bold": true
+        },
+        {
+          "text": ". Good candidates have a "
+        },
+        {
+          "text": "well-defined T1-T2N0 BCC or SCC of 4 cm or less",
+          "bold": true
+        },
+        {
+          "text": " without perineural or lymphovascular invasion. Poor candidates have tumours "
+        },
+        {
+          "text": "over 4 cm",
+          "bold": true
+        },
+        {
+          "text": ", ill-defined edges, "
+        },
+        {
+          "text": "perineural invasion",
+          "bold": true
+        },
+        {
+          "text": ", extension beyond the subcutaneous fat, or "
+        },
+        {
+          "text": "chronic immunosuppression",
+          "bold": true
+        },
+        {
+          "text": ". Avoid it altogether in poorly controlled "
+        },
+        {
+          "text": "connective tissue disease",
+          "bold": true
+        },
+        {
+          "text": " and in "
+        },
+        {
+          "text": "radiosensitivity or cancer-predisposition syndromes",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "ataxia telangiectasia",
+          "concept": "ro-ataxia-telangiectasia"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "naevoid BCC",
+          "bold": true,
+          "concept": "ro-gorlin-syndrome"
+        },
+        {
+          "text": " (Gorlin) syndrome",
+          "bold": true
+        },
+        {
+          "text": " and Li-Fraumeni syndrome. A meta-analysis of T1-T2N0 skin cancers found brachytherapy and Mohs surgery gave "
+        },
+        {
+          "text": "better cosmesis",
+          "bold": true
+        },
+        {
+          "text": " than external beam or standard excision, with low early recurrence for all."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-skin-plan",
+      "content": [
+        {
+          "text": "Measure and "
+        },
+        {
+          "text": "photograph",
+          "bold": true
+        },
+        {
+          "text": " the lesion and document the set-up, because each fraction must reproduce it. A "
+        },
+        {
+          "text": "rigid cone",
+          "bold": true
+        },
+        {
+          "text": " has a single dwell position, so nothing can be optimised; "
+        },
+        {
+          "text": "flaps, moulds and interstitial implants",
+          "bold": true
+        },
+        {
+          "text": " need CT with a "
+        },
+        {
+          "text": "radio-opaque wire",
+          "bold": true
+        },
+        {
+          "text": " around the inked PTV. Keep the "
+        },
+        {
+          "text": "surface dose under about 140%",
+          "bold": true
+        },
+        {
+          "text": "; surface techniques reach only "
+        },
+        {
+          "text": "3-4 mm",
+          "bold": true
+        },
+        {
+          "text": ", so lesions "
+        },
+        {
+          "text": "deeper than 5 mm",
+          "bold": true
+        },
+        {
+          "text": " (lip, eyelid) need "
+        },
+        {
+          "text": "interstitial",
+          "bold": true
+        },
+        {
+          "text": " catheters about 1 cm apart and about 5 mm under the skin. ABS hypofractionated schedules are "
+        },
+        {
+          "text": "42 Gy in 6",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "42 Gy in 7",
+          "bold": true
+        },
+        {
+          "text": " on alternate days, or "
+        },
+        {
+          "text": "40 Gy in 8",
+          "bold": true
+        },
+        {
+          "text": " on alternate days or twice weekly; sensitive sites and larger lesions suit "
+        },
+        {
+          "text": "55 Gy in 20",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "60-70 Gy in 30-35",
+          "bold": true
+        },
+        {
+          "text": ". Review every 3-12 months for 3 years, then yearly. HDR surface work also treats Merkel cell carcinoma, "
+        },
+        {
+          "text": "keloids",
+          "concept": "ro-keloid"
+        },
+        {
+          "text": ", cutaneous lymphoma and angiosarcoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-hn",
+      "content": [
+        {
+          "text": "Head and neck.",
+          "bold": true
+        },
+        {
+          "text": " The applicator follows the subsite: interstitial needles or tubes for the "
+        },
+        {
+          "text": "oropharynx",
+          "bold": true
+        },
+        {
+          "text": " (base of tongue, tonsil) and deeper "
+        },
+        {
+          "text": "oral cavity",
+          "bold": true
+        },
+        {
+          "text": " tumours; moulds or intracavitary applicators for superficial oral, sinus and "
+        },
+        {
+          "text": "nasopharyngeal",
+          "bold": true
+        },
+        {
+          "text": " disease. The Tata Memorial randomised trial (Budrukkar, IJROBP 2023; 90 patients) in "
+        },
+        {
+          "text": "T1-T2N0 oropharyngeal cancer",
+          "bold": true
+        },
+        {
+          "text": " gave 50 Gy in 25 then either an "
+        },
+        {
+          "text": "HDR interstitial boost of 21 Gy in 7",
+          "bold": true
+        },
+        {
+          "text": " or an "
+        },
+        {
+          "text": "EBRT boost of 20 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": ": salivary scintigraphy showed xerostomia in about "
+        },
+        {
+          "text": "14% vs 44%",
+          "bold": true
+        },
+        {
+          "text": ", with no significant difference in 3-year local control (about 66% vs 56%; a small trial). Oral cavity implants are in \"Oral cavity cancer: radiation volumes, brachytherapy, subsites and aftercare\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-sarcoma",
+      "content": [
+        {
+          "text": "Soft tissue sarcoma.",
+          "bold": true
+        },
+        {
+          "text": " Preoperative EBRT is now the default (less late fibrosis than postoperative treatment), and at MSKCC "
+        },
+        {
+          "text": "IMRT gave better local control than LDR brachytherapy",
+          "bold": true
+        },
+        {
+          "text": ". HDR keeps a place "
+        },
+        {
+          "text": "after resection",
+          "bold": true
+        },
+        {
+          "text": " when preoperative EBRT is not possible, for example after "
+        },
+        {
+          "text": "previous radiation",
+          "bold": true
+        },
+        {
+          "text": " or near a critical organ. Clip the margins, lay catheters "
+        },
+        {
+          "text": "parallel and about 1 cm apart",
+          "bold": true
+        },
+        {
+          "text": " across the bed, and "
+        },
+        {
+          "text": "wait 4-7 days for wound healing",
+          "bold": true
+        },
+        {
+          "text": " before loading. ABS-quoted doses: "
+        },
+        {
+          "text": "HDR alone 30-54 Gy",
+          "bold": true
+        },
+        {
+          "text": " over 4-7 days, twice daily; or an "
+        },
+        {
+          "text": "HDR boost of 12-20 Gy",
+          "bold": true
+        },
+        {
+          "text": " over 2-3 days, twice daily, followed by "
+        },
+        {
+          "text": "EBRT 45-50 Gy",
+          "bold": true
+        },
+        {
+          "text": ". Volumes and the MSKCC LDR rules are in \"Soft tissue sarcoma: target volumes (RTOG 0630), planning, toxicity, brachytherapy and other roles\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ho-trap-load",
+      "title": "Where people go wrong: loading sarcoma catheters the day after surgery",
+      "content": [
+        {
+          "text": "Loading early feels efficient, but radiation to a fresh wound impairs healing; the MSKCC LDR experience and later HDR series wait "
+        },
+        {
+          "text": "about 4-7 days",
+          "bold": true
+        },
+        {
+          "text": ". Plan the wait into the admission rather than shortening it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-skin",
+      "questionId": "q-ho-skin"
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-sarc",
+      "questionId": "q-ho-sarc"
+    },
+    {
+      "type": "heading",
+      "id": "h-ho-breast",
+      "level": 1,
+      "text": "Breast: partial-breast brachytherapy in practice",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ho-br-intro",
+      "content": [
+        {
+          "text": "The trials comparing partial-breast irradiation with whole-breast treatment, and today's selection rules, are in \"Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation\". This section adds the brachytherapy-specific evidence and the planning rules. Brachytherapy suits partial-breast treatment because the dose hugs the cavity with little scatter to the heart, lung and the rest of the breast. It comes as "
+        },
+        {
+          "text": "multicatheter interstitial",
+          "bold": true,
+          "concept": "ro-multicatheter-brachytherapy"
+        },
+        {
+          "text": " implants (any cavity shape, technically demanding) or "
+        },
+        {
+          "text": "single-entry intracavitary",
+          "bold": true
+        },
+        {
+          "text": " devices: a single-lumen balloon (near-spherical dose only), a multilumen balloon or a strut-based device, the last two able to pull dose away from skin and ribs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ho-br-trials",
+      "caption": "Brachytherapy partial-breast evidence not covered in the breast note",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Design and dose",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-br-trials-1",
+          "cells": [
+            [
+              {
+                "text": "Hungarian NIO trial",
+                "bold": true
+              },
+              {
+                "text": " (Polgár)"
+              }
+            ],
+            [
+              {
+                "text": "258 women randomised; partial breast by interstitial HDR "
+              },
+              {
+                "text": "36.4 Gy in 7",
+                "bold": true
+              },
+              {
+                "text": " twice daily (or electrons) vs whole breast 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "20-year in-breast recurrence "
+              },
+              {
+                "text": "9.6% vs 7.9%",
+                "bold": true
+              },
+              {
+                "text": " (not significant); excellent or good cosmesis "
+              },
+              {
+                "text": "79% vs 60%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-trials-2",
+          "cells": [
+            [
+              {
+                "text": "GEC-ESTRO",
+                "bold": true
+              },
+              {
+                "text": ", 10-year update (Strnad)"
+              }
+            ],
+            [
+              {
+                "text": "Interstitial HDR 32 Gy in 8 or 30.1 Gy in 7, or PDR 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "In-breast recurrence 3.5% vs 1.6% (not significant); fewer late grade 3 effects (about 1% vs 4%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-trials-3",
+          "cells": [
+            [
+              {
+                "text": "MammoSite registry",
+                "bold": true
+              },
+              {
+                "text": " (American Society of Breast Surgeons)"
+              }
+            ],
+            [
+              {
+                "text": "1,449 women (13% DCIS); single-lumen balloon, "
+              },
+              {
+                "text": "34 Gy in 10",
+                "bold": true
+              },
+              {
+                "text": " twice daily"
+              }
+            ],
+            [
+              {
+                "text": "5-year in-breast recurrence 3.8%; excellent or good cosmesis 91%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-trials-4",
+          "cells": [
+            [
+              {
+                "text": "Strut-based device registry",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "250 women; 34 Gy in 10 twice daily"
+              }
+            ],
+            [
+              {
+                "text": "4-year in-breast recurrence 3.6%; excellent or good cosmesis about 86%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-br-select",
+      "content": [
+        {
+          "text": "Who qualifies differs a little between societies. The "
+        },
+        {
+          "text": "ABS",
+          "bold": true
+        },
+        {
+          "text": " (2018) is the broadest: age "
+        },
+        {
+          "text": "45 or over",
+          "bold": true
+        },
+        {
+          "text": ", invasive cancer of any histology or "
+        },
+        {
+          "text": "DCIS",
+          "concept": "ro-dcis"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "3 cm or less",
+          "bold": true
+        },
+        {
+          "text": ", node negative, any ER status, HER2 negative, no extensive LVSI, no tumour on ink (2 mm for DCIS). GEC-ESTRO low risk needs age 50 or over and excludes DCIS. The 8e table quotes the 2017 ASTRO consensus; the "
+        },
+        {
+          "text": "2024 ASTRO guideline",
+          "bold": true
+        },
+        {
+          "text": " has replaced it and is the one to follow for external-beam and brachytherapy PBI alike."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ho-br-plan",
+      "caption": "Planning rules from NSABP B-39/RTOG 0413 (34 Gy in 10 twice daily)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Single-entry device",
+        "Multicatheter interstitial"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-br-plan-1",
+          "cells": [
+            [
+              {
+                "text": "CTV"
+              }
+            ],
+            [
+              {
+                "text": "Cavity (device surface) + "
+              },
+              {
+                "text": "10 mm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cavity + "
+              },
+              {
+                "text": "15 mm",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-plan-2",
+          "cells": [
+            [
+              {
+                "text": "Evaluation volume"
+              }
+            ],
+            [
+              {
+                "text": "CTV cropped "
+              },
+              {
+                "text": "5 mm from the skin",
+                "bold": true
+              },
+              {
+                "text": " and at the chest wall"
+              }
+            ],
+            [
+              {
+                "text": "Same"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-plan-3",
+          "cells": [
+            [
+              {
+                "text": "Prescription and coverage"
+              }
+            ],
+            [
+              {
+                "text": "At 1 cm from the device surface; 90% of the dose to at least 90% of the evaluation volume"
+              }
+            ],
+            [
+              {
+                "text": "90% of the dose to at least 90% of the evaluation volume"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-plan-4",
+          "cells": [
+            [
+              {
+                "text": "Hot spots"
+              }
+            ],
+            [
+              {
+                "text": "V150 50 cm³ or less, V200 10 cm³ or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "V150 70 cm³ or less, V200 20 cm³ or less",
+                "bold": true
+              },
+              {
+                "text": "; dose homogeneity index (1 - V150/V100) at least 0.75"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-br-plan-5",
+          "cells": [
+            [
+              {
+                "text": "Rest of breast and skin"
+              }
+            ],
+            [
+              {
+                "text": "Under 60% of the whole breast receives 50% of the dose; skin maximum 145% or less; skin bridge at least about 5 mm"
+              }
+            ],
+            [
+              {
+                "text": "Under 60% of the whole breast receives 50% of the dose"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-br-tech",
+      "content": [
+        {
+          "text": "Devices are placed at lumpectomy or later under ultrasound; check on CT that the device fills the cavity without air or fluid gaps and that the "
+        },
+        {
+          "text": "skin bridge",
+          "bold": true
+        },
+        {
+          "text": " is adequate (about 5 mm for a single-lumen balloon, less for multilumen devices). Interstitial implants are done at surgery or "
+        },
+        {
+          "text": "4-12 weeks",
+          "bold": true
+        },
+        {
+          "text": " later with a template or freehand, guided by a CT or ultrasound preplan. Schedules: "
+        },
+        {
+          "text": "34 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": " twice daily (B-39) or "
+        },
+        {
+          "text": "32 Gy in 8",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "30.1 Gy in 7",
+          "bold": true
+        },
+        {
+          "text": " (GEC-ESTRO). Review every "
+        },
+        {
+          "text": "3 months for 2 years",
+          "bold": true
+        },
+        {
+          "text": ", every 6 months to 5 years, then yearly; early visits catch "
+        },
+        {
+          "text": "seroma, haematoma and infection",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ho-pearl-br",
+      "content": [
+        {
+          "text": "Round dose, round cavity.",
+          "bold": true
+        },
+        {
+          "text": " A single-lumen balloon only works when the cavity is spherical, the device fills it, and the skin and ribs are not too close; otherwise use a multilumen device, needles or external beam."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-breast",
+      "questionId": "q-ho-breast"
+    },
+    {
+      "type": "heading",
+      "id": "h-ho-lumen",
+      "level": 1,
+      "text": "Airway, oesophagus and bile duct: palliative HDR",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ho-airway",
+      "content": [
+        {
+          "text": "Airway.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Endobronchial HDR",
+          "concept": "ro-endobronchial-brachytherapy"
+        },
+        {
+          "text": " is mainly palliation for patients who cannot have more external beam (poor lung function, previous radiation). A catheter goes down the bronchoscope "
+        },
+        {
+          "text": "beyond the tumour",
+          "bold": true
+        },
+        {
+          "text": " until it wedges in a smaller bronchus; the outer end is taped at the nose and "
+        },
+        {
+          "text": "marked",
+          "bold": true
+        },
+        {
+          "text": " so that any slip is seen; CT planning is preferred. It helps tumour "
+        },
+        {
+          "text": "inside the lumen",
+          "bold": true
+        },
+        {
+          "text": "; extrinsic compression is underdosed (see \"Palliative radiation for visceral metastases and recurrences: bleeding, airway and SVC obstruction, liver, spleen and the pelvis\"). A Cochrane review found "
+        },
+        {
+          "text": "external beam alone palliates at least as well as brachytherapy alone",
+          "bold": true
+        },
+        {
+          "text": " in fit patients, and "
+        },
+        {
+          "text": "no clear benefit from adding brachytherapy to external beam",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ho-lumen-sched",
+      "caption": "Palliative HDR schedules in three lumens",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Schedules",
+        "Evidence note"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-lumen-sched-1",
+          "cells": [
+            [
+              {
+                "text": "Bronchus (ABS)"
+              }
+            ],
+            [
+              {
+                "text": "10 Gy x 1",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "15 Gy x 1",
+                "bold": true
+              },
+              {
+                "text": ", 14.2-20 Gy in 2, 22.5 Gy in 3, 24 Gy in 4, 30 Gy in 5"
+              }
+            ],
+            [
+              {
+                "text": "A randomised trial (Niemoeller 2013: 7.2 Gy x 2 vs 3.8 Gy x 4) found better tumour response with "
+              },
+              {
+                "text": "2 larger fractions",
+                "bold": true
+              },
+              {
+                "text": " than with 4 smaller ones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-lumen-sched-2",
+          "cells": [
+            [
+              {
+                "text": "Oesophagus"
+              }
+            ],
+            [
+              {
+                "text": "16 Gy in 2",
+                "bold": true
+              },
+              {
+                "text": " or "
+              },
+              {
+                "text": "18 Gy in 3",
+                "bold": true
+              },
+              {
+                "text": " (equal palliation in the IAEA randomised trial, Sur 2002); single 12 Gy in "
+              },
+              {
+                "text": "SIEGE",
+                "concept": "ro-siege-trial"
+              }
+            ],
+            [
+              {
+                "text": "Adding EBRT: a smaller South African trial (Sur 2004) found no gain, the larger IAEA trial (Rosenblatt 2010) did. "
+              },
+              {
+                "text": "No HDR boost with chemoradiation",
+                "bold": true
+              },
+              {
+                "text": " (RTOG 92-07 fistula about 12%)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-lumen-sched-3",
+          "cells": [
+            [
+              {
+                "text": "Bile duct"
+              }
+            ],
+            [
+              {
+                "text": "25 Gy in 5 or 30 Gy in 6 through a drainage catheter (PTBD or ERCP route)"
+              }
+            ],
+            [
+              {
+                "text": "Stent patency about "
+              },
+              {
+                "text": "10 months with brachytherapy vs 4-6 months",
+                "bold": true
+              },
+              {
+                "text": " without, in a systematic review"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-lumen-note",
+      "content": [
+        {
+          "text": "The oesophageal technique, ABS selection criteria and the stent trials are in \"Oesophageal cancer: palliation, brachytherapy, re-irradiation and toxicity\"; biliary brachytherapy in curative and transplant protocols is in \"Cholangiocarcinoma and gallbladder cancer: BILCAP, SWOG S0809, radiotherapy and the Gangetic belt\". In all three lumens the same rule holds: the catheter must "
+        },
+        {
+          "text": "pass the whole tumour",
+          "bold": true
+        },
+        {
+          "text": ", its position must be "
+        },
+        {
+          "text": "fixed and marked",
+          "bold": true
+        },
+        {
+          "text": ", and the plan must be checked against the organ around it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-airway",
+      "questionId": "q-ho-airway"
+    },
+    {
+      "type": "heading",
+      "id": "h-ho-qa",
+      "level": 1,
+      "text": "The clinician's side of an HDR quality programme",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ho-qa-frame",
+      "content": [
+        {
+          "text": "Afterloader physics, interlocks, source checks and the stuck-source drill are in \"HDR afterloading: quality assurance, radiation protection and emergencies\". The radiation oncologist has duties of their own. A "
+        },
+        {
+          "text": "brachytherapy quality management programme",
+          "bold": true
+        },
+        {
+          "text": " has three parts: "
+        },
+        {
+          "text": "quality assurance",
+          "bold": true
+        },
+        {
+          "text": " (the written policies and procedures), "
+        },
+        {
+          "text": "quality control",
+          "bold": true
+        },
+        {
+          "text": " (the measurements that test them) and "
+        },
+        {
+          "text": "continuous quality improvement",
+          "bold": true
+        },
+        {
+          "text": ". Its documents cover acceptance, annual, monthly and daily QA, plan QA, pre-treatment checks, emergencies and the end-of-treatment chart check, following "
+        },
+        {
+          "text": "AAPM TG-40 and TG-59",
+          "bold": true
+        },
+        {
+          "text": " and the newer "
+        },
+        {
+          "text": "AAPM Medical Physics Practice Guideline 13.a (HDR brachytherapy, part A; JACMP 2023)",
+          "bold": true
+        },
+        {
+          "text": ". HDR needs them more than external beam because planning and treatment happen "
+        },
+        {
+          "text": "within hours",
+          "bold": true
+        },
+        {
+          "text": ", often with an anaesthetised patient waiting."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ho-qa-steps",
+      "caption": "Each fraction: what the clinician must do (US NRC model, used by the chapter)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Requirement"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-qa-steps-1",
+          "cells": [
+            [
+              {
+                "text": "Before planning"
+              }
+            ],
+            [
+              {
+                "text": "A "
+              },
+              {
+                "text": "written directive",
+                "bold": true
+              },
+              {
+                "text": ", signed and dated: isotope, treatment site, total dose, dose per fraction, overall period. "
+              },
+              {
+                "text": "Any change is written before the next fraction",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-qa-steps-2",
+          "cells": [
+            [
+              {
+                "text": "Identity and consent"
+              }
+            ],
+            [
+              {
+                "text": "Two identifiers (patient's own answer and a photo in the chart; wristband if one fails); signed informed consent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-qa-steps-3",
+          "cells": [
+            [
+              {
+                "text": "Applicator"
+              }
+            ],
+            [
+              {
+                "text": "Physician places it; dummy positions verified on CT, MRI or films and reviewed with the physicist"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-qa-steps-4",
+          "cells": [
+            [
+              {
+                "text": "Plan check"
+              }
+            ],
+            [
+              {
+                "text": "Independent check",
+                "bold": true
+              },
+              {
+                "text": " of the plan and the data sent to the afterloader: prescription, lengths, dwell positions and times, total time, channels, source strength; physicist signs, physician signs the printout and isodoses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-qa-steps-5",
+          "cells": [
+            [
+              {
+                "text": "Treatment"
+              }
+            ],
+            [
+              {
+                "text": "Only the patient in the room; the "
+              },
+              {
+                "text": "authorised physician and physicist present at the console",
+                "bold": true
+              },
+              {
+                "text": " throughout"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-qa-steps-6",
+          "cells": [
+            [
+              {
+                "text": "After"
+              }
+            ],
+            [
+              {
+                "text": "Survey the patient",
+                "bold": true
+              },
+              {
+                "text": " before leaving the room; physician signs the record of dose, applicators and loading"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ho-qa-periodic",
+      "content": [
+        {
+          "text": "Periodic checks in the same model: monthly well-chamber check of source activity, timer accuracy, "
+        },
+        {
+          "text": "source position within 1 mm",
+          "bold": true
+        },
+        {
+          "text": " and transfer tube length; "
+        },
+        {
+          "text": "calibration at each source exchange within 5% of the vendor's stated activity",
+          "bold": true
+        },
+        {
+          "text": " (a larger gap stops treatment until a qualified physicist reviews it), with the well chamber calibrated at an accredited laboratory within 2 years; an "
+        },
+        {
+          "text": "autoradiograph",
+          "bold": true
+        },
+        {
+          "text": " of each new source; HDR charts reviewed by colleagues "
+        },
+        {
+          "text": "monthly",
+          "bold": true
+        },
+        {
+          "text": "; an annual audit of at least "
+        },
+        {
+          "text": "10%",
+          "bold": true
+        },
+        {
+          "text": " of HDR courses; a source inventory at least every "
+        },
+        {
+          "text": "3 months",
+          "bold": true
+        },
+        {
+          "text": "; records kept for at least "
+        },
+        {
+          "text": "3 years",
+          "bold": true
+        },
+        {
+          "text": ". Indian centres apply the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " licence conditions instead of the NRC rules, but the logic is the same."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ho-pearl-wd",
+      "content": [
+        {
+          "text": "No directive, no source.",
+          "bold": true
+        },
+        {
+          "text": " The written directive is signed before the first fraction, and every change is written before the fraction it changes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-wd",
+      "questionId": "q-ho-wd"
+    },
+    {
+      "type": "text",
+      "id": "b-ho-training",
+      "content": [
+        {
+          "text": "Brachytherapy use has fallen in several countries because it takes time that payment systems do not reward and because external beam keeps improving; graduating residents report "
+        },
+        {
+          "text": "little confidence",
+          "bold": true
+        },
+        {
+          "text": " in brachytherapy outside the cervix. The cure is deliberate training: "
+        },
+        {
+          "text": "workshops, externships and mentored cases",
+          "bold": true
+        },
+        {
+          "text": ". The cervix results quoted across these notes came from teams who did many implants."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ho-india",
+      "content": [
+        {
+          "text": "India has the opposite case mix: residents in high-volume cervix centres do many intracavitary and interstitial insertions, yet "
+        },
+        {
+          "text": "prostate, breast, skin, rectal and head and neck HDR",
+          "bold": true
+        },
+        {
+          "text": " are rare outside a few institutions, although one of the few randomised trials of a head and neck HDR boost (Budrukkar, oropharynx, IJROBP 2023) came from Tata Memorial. The "
+        },
+        {
+          "text": "Indian Brachytherapy Society",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "AROI",
+          "bold": true
+        },
+        {
+          "text": " run hands-on workshops, and AERB requires a "
+        },
+        {
+          "text": "radiological safety officer",
+          "bold": true
+        },
+        {
+          "text": ", licensed staff and reported incidents for every afterloader. Using the gynaecology afterloader for skin moulds, oesophagus, airway and sarcoma catheters is a cheap way to widen experience."
+        }
+      ],
+      "sources": [
+        "Indian Brachytherapy Society (IBS) workshops and guidelines",
+        "AERB safety code for brachytherapy facilities",
+        "AROI teaching programmes",
+        "Budrukkar A et al. IMRT alone vs IMRT and brachytherapy, early oropharyngeal cancer RCT. IJROBP 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ho-q-calib",
+      "questionId": "q-ho-calib"
+    },
+    {
+      "type": "summary",
+      "id": "b-ho-summary",
+      "points": [
+        {
+          "id": "p-ho-1",
+          "text": [
+            {
+              "text": "Rectal HDR: endoluminal applicator, wait 3 weeks after EBRT, clip the edges, residual 1 cm or less, prescribe to 1 cm, mucosa under 200%, replan weekly."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-2",
+          "text": [
+            {
+              "text": "Contact X-ray for small superficial tumours (OPERA); HDR for larger or thicker ones."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-3",
+          "text": [
+            {
+              "text": "Skin HDR: T1-T2N0, 4 cm or less, well defined, no PNI; avoid in Gorlin, ataxia telangiectasia, Li-Fraumeni, active connective tissue disease."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-4",
+          "text": [
+            {
+              "text": "Skin ABS schedules: 42 Gy/6, 42 Gy/7, 40 Gy/8; surface dose under 140%; interstitial if deeper than 5 mm."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-5",
+          "text": [
+            {
+              "text": "Oropharynx T1-2N0 (Tata Memorial trial): HDR boost 21 Gy/7 cut scintigraphic xerostomia (14% vs 44%) versus an IMRT boost, with no significant difference in local control."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-6",
+          "text": [
+            {
+              "text": "Sarcoma HDR: postoperative when preop EBRT is impossible; catheters 1 cm apart; load after 4-7 days; 30-54 Gy alone or 12-20 Gy boost + 45-50 Gy."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-br",
+          "text": [
+            {
+              "text": "Breast brachytherapy PBI: NIO 20-year recurrence 9.6% vs 7.9% with better cosmesis; B-39 device CTV cavity + 10 mm, interstitial + 15 mm; keep about 5 mm skin bridge."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-7",
+          "text": [
+            {
+              "text": "Airway HDR is palliation for intraluminal tumour; EBRT alone palliates as well in fit patients."
+            }
+          ]
+        },
+        {
+          "id": "p-ho-8",
+          "text": [
+            {
+              "text": "Clinician QA: written directive before, changes before the next fraction, independent plan check, physician and physicist at the console, survey after; calibration within 5%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ho-breast",
+      "stem": "A single-lumen balloon is placed for partial-breast HDR. On the planning CT, the balloon surface lies 3 mm from the skin. What is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as planned; skin dose is not a concern with HDR"
+        },
+        {
+          "key": "B",
+          "text": "Recognise the skin bridge is too thin: the skin will be overdosed with a single-lumen device; reposition, use a multilumen device or choose another technique"
+        },
+        {
+          "key": "C",
+          "text": "Prescribe at 2 cm instead of 1 cm to push dose away from skin"
+        },
+        {
+          "key": "D",
+          "text": "Add bolus over the skin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HDR spares distant tissue, but tissue a few millimetres from the device surface gets a very high dose.",
+          "C": "Moving the prescription depth outwards raises the dose at every point, including the skin.",
+          "D": "Bolus raises skin dose; it is used to build dose up, not to protect skin."
+        },
+        "whyRight": "A single-lumen balloon gives a near-spherical dose, so the skin must be about **5 mm or more** from the balloon surface (B-39 kept skin maximum at 145% or less). With a thin bridge, reposition, use a **multilumen or strut-based** device that can shape dose away from the skin, or use interstitial or external-beam PBI.",
+        "memoryCues": [
+          "Single lumen, round dose: keep 5 mm of skin.",
+          "Multilumen devices can bend dose."
+        ],
+        "allOptions": {
+          "A": "Skin will be overdosed.",
+          "B": "Correct.",
+          "C": "Worsens it.",
+          "D": "Wrong tool."
+        },
+        "references": [
+          {
+            "source": "Vicini FA et al. (NSABP B-39/RTOG 0413) Lancet 2019, protocol planning rules"
+          },
+          {
+            "source": "Shah C et al. ABS consensus for APBI, Brachytherapy 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast",
+        "technique"
+      ],
+      "teaches": [
+        "b-ho-br-plan",
+        "b-ho-br-tech"
+      ]
+    },
+    {
+      "id": "q-ho-rect",
+      "stem": "An 84-year-old unfit for surgery has a low rectal adenocarcinoma. After 40 Gy in 16 fractions, endoscopy shows a 4 cm residual, about 8 mm thick on MRI. Which boost suits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contact X-ray brachytherapy"
+        },
+        {
+          "key": "B",
+          "text": "Endoluminal HDR brachytherapy prescribed to about 1 cm depth"
+        },
+        {
+          "key": "C",
+          "text": "No boost: watch and wait"
+        },
+        {
+          "key": "D",
+          "text": "Interstitial perineal template implant"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Contact X-ray gives the best evidence for organ preservation (OPERA), but it suits small superficial tumours under about 3 cm, not a 4 cm residual.",
+          "C": "Stopping at 40 Gy leaves a gross residual tumour underdosed, with little chance of a complete response.",
+          "D": "Interstitial needles are used for some anal and low rectal tumours, but an endoluminal applicator treats an 8 mm thick luminal residual without needles."
+        },
+        "whyRight": "**Endoluminal HDR** reaches larger (3 cm or more) residual tumours up to about **1 cm** thick, prescribed to 1 cm depth with the mucosal dose kept under about 200%. In the McGill registry of unfit patients (Garant 2019), 40 Gy in 16 then 10 Gy x 3 weekly gave a clinical complete response in about 86%.",
+        "memoryCues": [
+          "Small and flat: contact X-ray.",
+          "Bigger, up to 1 cm thick: endoluminal HDR."
+        ],
+        "allOptions": {
+          "A": "Tumour too large.",
+          "B": "Correct.",
+          "C": "Undertreats.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "Garant A et al. Image guided adaptive endorectal brachytherapy in the nonoperative management of rectal cancer. Int J Radiat Oncol Biol Phys 2019"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          },
+          {
+            "source": "Gerard JP et al. (OPERA) Lancet Gastroenterol Hepatol 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rectum",
+        "technique"
+      ],
+      "teaches": [
+        "b-ho-rect-compare"
+      ]
+    },
+    {
+      "id": "q-ho-recttime",
+      "stem": "When should an endoluminal HDR rectal boost start after external beam, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The day after EBRT ends, to avoid tumour repopulation"
+        },
+        {
+          "key": "B",
+          "text": "About 3 weeks after EBRT, once acute proctitis has settled"
+        },
+        {
+          "key": "C",
+          "text": "Six months later, after a full response assessment"
+        },
+        {
+          "key": "D",
+          "text": "During EBRT, concurrently on the same days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repopulation is a real worry, but inflamed mucosa tolerates an applicator and a high surface dose poorly.",
+          "C": "Waiting for full response suits a watch-and-wait decision, not a planned boost; the tumour regrows and the course is too long.",
+          "D": "Concurrent delivery adds the acute effects together on the same mucosa."
+        },
+        "whyRight": "Wait about **3 weeks** after EBRT so that **acute proctitis settles**, then confirm response at endoscopy, place clips at the tumour edges, and start weekly HDR with replanning each week.",
+        "memoryCues": [
+          "Three weeks for the mucosa to calm.",
+          "Clip the edges, then implant."
+        ],
+        "allOptions": {
+          "A": "Mucosa still inflamed.",
+          "B": "Correct.",
+          "C": "Too late.",
+          "D": "Overlapping toxicity."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rectum",
+        "technique"
+      ],
+      "teaches": [
+        "b-ho-rect-tech"
+      ]
+    },
+    {
+      "id": "q-ho-skin",
+      "stem": "Which patient with a 1.5 cm nodular BCC on the cheek is the poorest candidate for HDR skin brachytherapy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An 82-year-old on aspirin"
+        },
+        {
+          "key": "B",
+          "text": "A 45-year-old with naevoid basal cell carcinoma (Gorlin) syndrome"
+        },
+        {
+          "key": "C",
+          "text": "A 70-year-old who declines surgery"
+        },
+        {
+          "key": "D",
+          "text": "A 76-year-old with mild type 2 diabetes"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Aspirin does not affect surface brachytherapy; there is no bleeding risk from a mould or cone.",
+          "C": "Declining surgery is a common, valid reason to choose brachytherapy.",
+          "D": "Diabetes slows healing a little but is not a contraindication."
+        },
+        "whyRight": "**Gorlin syndrome** (naevoid BCC syndrome) makes patients prone to **new BCCs in irradiated skin**, so radiation is avoided. The ABS also advises against brachytherapy in ataxia telangiectasia, Li-Fraumeni syndrome and poorly controlled connective tissue disease.",
+        "memoryCues": [
+          "Gorlin, AT, Li-Fraumeni: keep radiation away.",
+          "Declining surgery is a good reason, not a bar."
+        ],
+        "allOptions": {
+          "A": "Not relevant.",
+          "B": "Correct.",
+          "C": "Suitable.",
+          "D": "Suitable."
+        },
+        "references": [
+          {
+            "source": "Shah C et al. ABS consensus statement for skin brachytherapy. Brachytherapy 2020"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "skin",
+        "selection"
+      ],
+      "teaches": [
+        "b-ho-skin-select"
+      ]
+    },
+    {
+      "id": "q-ho-sarc",
+      "stem": "A man with a recurrent thigh sarcoma in a field irradiated 6 years ago has a resection with catheters laid across the bed. When should HDR loading begin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In theatre, before closure"
+        },
+        {
+          "key": "B",
+          "text": "On the first day after surgery"
+        },
+        {
+          "key": "C",
+          "text": "After about 4-7 days, once the wound has begun to heal"
+        },
+        {
+          "key": "D",
+          "text": "After 6 weeks, when the wound is fully healed"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Intraoperative treatment is a different technique; afterloaded catheters are loaded after planning.",
+          "B": "Day 1 loading shortens the admission, but early radiation to the wound raised complications in the MSKCC experience.",
+          "D": "Six weeks is too long; catheters cannot stay in place and the tumour bed repopulates."
+        },
+        "whyRight": "Wait about **4-7 days** for early wound healing, then CT-plan and treat twice daily. In a previously irradiated field, HDR alone (30-54 Gy over 4-7 days) avoids another course of external beam.",
+        "memoryCues": [
+          "Load after day 4-7.",
+          "Previous RT is a classic reason for postoperative HDR."
+        ],
+        "allOptions": {
+          "A": "Not this technique.",
+          "B": "Too early.",
+          "C": "Correct.",
+          "D": "Too late."
+        },
+        "references": [
+          {
+            "source": "Holloway CL et al. ABS consensus statement for sarcoma brachytherapy. Brachytherapy 2013; updated by Naghavi AO et al. Brachytherapy 2017"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoma",
+        "technique"
+      ],
+      "teaches": [
+        "b-ho-sarcoma"
+      ]
+    },
+    {
+      "id": "q-ho-airway",
+      "stem": "A 74-year-old with a left main bronchus tumour has haemoptysis. He had 60 Gy chemoradiation 14 months ago and his FEV1 is 0.9 L. Bronchoscopy shows tumour within the lumen. What is the most suitable radiation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Endobronchial HDR, for example 7.5 Gy x 3 or 10 Gy x 1"
+        },
+        {
+          "key": "B",
+          "text": "External beam 30 Gy in 10 fractions"
+        },
+        {
+          "key": "C",
+          "text": "SBRT 50 Gy in 5"
+        },
+        {
+          "key": "D",
+          "text": "No radiation: tranexamic acid only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "External beam is the usual palliation, but after 60 Gy to the same site and with poor lung function, more EBRT carries real risk.",
+          "C": "SBRT to a central airway already irradiated risks fatal haemorrhage.",
+          "D": "Tranexamic acid may help briefly but does not treat the bleeding tumour."
+        },
+        "whyRight": "Endobronchial HDR suits **intraluminal** tumour in patients who **cannot have more external beam** (previous radiation, poor lung function). ABS schedules range from 10-15 Gy x 1 to 30 Gy in 5; two larger fractions gave better response than four smaller ones in one trial.",
+        "memoryCues": [
+          "Inside the lumen, already irradiated: endobronchial HDR.",
+          "Outside the lumen: brachytherapy misses."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risky re-irradiation.",
+          "C": "Dangerous here.",
+          "D": "Inadequate."
+        },
+        "references": [
+          {
+            "source": "ABS endobronchial brachytherapy guideline"
+          },
+          {
+            "source": "Reveiz L et al. Cochrane Database Syst Rev 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "palliation",
+        "lung"
+      ],
+      "teaches": [
+        "b-ho-airway",
+        "b-ho-lumen-sched"
+      ]
+    },
+    {
+      "id": "q-ho-wd",
+      "stem": "After the first of five cervix HDR fractions the plan must change from 7 Gy to 6 Gy per fraction with one extra fraction. What is required?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tell the physicist verbally at the console"
+        },
+        {
+          "key": "B",
+          "text": "A written, signed and dated revision of the written directive before the next fraction"
+        },
+        {
+          "key": "C",
+          "text": "Nothing until the course is complete"
+        },
+        {
+          "key": "D",
+          "text": "A new consent only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Verbal instructions are fast, but they leave no record and are a classic source of errors.",
+          "C": "Recording the change afterwards means the delivered treatment was never authorised.",
+          "D": "Consent may need updating, but it does not replace the prescription record."
+        },
+        "whyRight": "The **written directive** states isotope, site, total dose, dose per fraction and overall period, and **any change must be written, signed and dated before the next fraction**. It is the document every independent check is made against.",
+        "memoryCues": [
+          "No directive, no source.",
+          "Change it in writing before it happens."
+        ],
+        "allOptions": {
+          "A": "No record.",
+          "B": "Correct.",
+          "C": "Unauthorised treatment.",
+          "D": "Not a prescription."
+        },
+        "references": [
+          {
+            "source": "US NRC 10 CFR 35.40"
+          },
+          {
+            "source": "AAPM TG-59 (Kubo 1998)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "quality",
+        "safety"
+      ],
+      "teaches": [
+        "b-ho-qa-steps"
+      ],
+      "concepts": [
+        "ro-written-directive"
+      ]
+    },
+    {
+      "id": "q-ho-calib",
+      "stem": "A new iridium-192 source is measured in the well chamber at 6.5% above the vendor's decay-corrected activity. What should happen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as planned; vendor certificates are approximate"
+        },
+        {
+          "key": "B",
+          "text": "Use the vendor value, since it is certified"
+        },
+        {
+          "key": "C",
+          "text": "Hold treatment until a qualified physicist has reviewed the discrepancy"
+        },
+        {
+          "key": "D",
+          "text": "Scale every dwell time down by 6.5% and treat"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Certificates do carry uncertainty, but a gap over 5% exceeds what the regulation accepts.",
+          "B": "Trusting the certificate over your own measurement removes the independent check that catches wrong sources.",
+          "D": "Correcting on the spot assumes your measurement is right; the point is to find out which number is wrong first."
+        },
+        "whyRight": "The NRC model requires the measured and stated activity to agree **within 5%**. A larger difference **stops treatment** until a qualified physicist reviews it, because either the source or the measuring chain is wrong and every patient's dose depends on the answer.",
+        "memoryCues": [
+          "Over 5%: stop and review.",
+          "Your well chamber is the independent check."
+        ],
+        "allOptions": {
+          "A": "Exceeds tolerance.",
+          "B": "Skips the check.",
+          "C": "Correct.",
+          "D": "Premature correction."
+        },
+        "references": [
+          {
+            "source": "US NRC 10 CFR 35.633"
+          },
+          {
+            "source": "AAPM TG-56; AAPM MPPG 13.a (Richardson, J Appl Clin Med Phys 2023)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 24"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "quality",
+        "physics"
+      ],
+      "teaches": [
+        "b-ho-qa-periodic"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ho-nio",
+      "front": "Hungarian NIO trial of interstitial HDR partial breast: 20-year result?",
+      "back": "In-breast recurrence 9.6% vs 7.9% (NS); better cosmesis (79% vs 60% excellent or good).",
+      "sourceBlockId": "b-ho-br-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-mammo",
+      "front": "MammoSite registry dose and 5-year in-breast recurrence?",
+      "back": "34 Gy in 10 twice daily; 3.8%.",
+      "sourceBlockId": "b-ho-br-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-abs-apbi",
+      "front": "ABS 2018 partial-breast eligibility?",
+      "back": "Age 45+, invasive or DCIS, 3 cm or less, node negative, HER2 negative, no extensive LVSI, clear margins.",
+      "sourceBlockId": "b-ho-br-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-b39",
+      "front": "B-39 brachytherapy hot-spot limits?",
+      "back": "Device: V150 50 cm³ or less, V200 10 cm³ or less. Interstitial: V150 70 cm³ or less, V200 20 cm³ or less, DHI 0.75 or more.",
+      "sourceBlockId": "b-ho-br-plan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-pcr",
+      "front": "Pooled pCR with preoperative HDR rectal boost vs chemoradiation alone?",
+      "back": "About 22% vs 12% (indirect comparison).",
+      "sourceBlockId": "b-ho-rect-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-cx-hdr",
+      "front": "Contact X-ray vs endoluminal HDR for rectum: which tumour?",
+      "back": "Contact: small (under 3 cm), superficial. HDR: larger or thicker, to about 1 cm depth.",
+      "sourceBlockId": "b-ho-rect-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-rect-reg",
+      "front": "McGill registry (Garant 2019): endoluminal HDR schedule and result in unfit rectal patients?",
+      "back": "40 Gy/16 then 10 Gy x 3 weekly to 1 cm: cCR about 86%, 2-year LC about 72%.",
+      "sourceBlockId": "b-ho-rect-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-rect-tech",
+      "front": "Rectal HDR technique essentials?",
+      "back": "Start 3 weeks after EBRT, clips at edges, residual 1 cm or less, prescribe to 1 cm, mucosa under 200%, replan weekly.",
+      "sourceBlockId": "b-ho-rect-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-rect-fu",
+      "front": "Endoscopy timing after rectal HDR without surgery?",
+      "back": "6-8 weeks, then every 3 months for 2 years, 6-monthly to 5 years.",
+      "sourceBlockId": "b-ho-rect-fu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-skin-sel",
+      "front": "Ideal skin cancer for HDR (ABS)?",
+      "back": "Well-defined T1-T2N0 BCC or SCC, 4 cm or less, no PNI or LVI.",
+      "sourceBlockId": "b-ho-skin-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-skin-ci",
+      "front": "Syndromes that contraindicate skin brachytherapy?",
+      "back": "Ataxia telangiectasia, Gorlin (naevoid BCC) syndrome, Li-Fraumeni; also poorly controlled connective tissue disease.",
+      "sourceBlockId": "b-ho-skin-select",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-skin-sched",
+      "front": "ABS hypofractionated skin HDR schedules?",
+      "back": "42 Gy/6 or 42 Gy/7 alternate days; 40 Gy/8 alternate days or twice weekly.",
+      "sourceBlockId": "b-ho-skin-plan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-oroph",
+      "front": "Tata Memorial trial (Budrukkar 2023): HDR vs IMRT boost in T1-2N0 oropharynx?",
+      "back": "21 Gy/7 HDR vs 20 Gy/10 EBRT after 50/25: xerostomia on scintigraphy at 6 months 14% vs 44%; 3-year local control not significantly different.",
+      "sourceBlockId": "b-ho-hn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-sarc",
+      "front": "Sarcoma HDR doses (ABS)?",
+      "back": "Alone 30-54 Gy over 4-7 days bid; boost 12-20 Gy over 2-3 days bid + EBRT 45-50 Gy.",
+      "sourceBlockId": "b-ho-sarcoma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-bronch",
+      "front": "ABS endobronchial HDR schedules?",
+      "back": "10 or 15 Gy x 1; 14.2-20 Gy/2; 22.5 Gy/3; 24 Gy/4; 30 Gy/5.",
+      "sourceBlockId": "b-ho-lumen-sched",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-oeso",
+      "front": "Oesophageal HDR palliation schedules shown equal in a trial?",
+      "back": "16 Gy in 2 and 18 Gy in 3.",
+      "sourceBlockId": "b-ho-lumen-sched",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-bile",
+      "front": "Effect of intraluminal HDR on biliary stent patency?",
+      "back": "About 10 months vs 4-6 months without.",
+      "sourceBlockId": "b-ho-lumen-sched",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-wd",
+      "front": "Contents of an HDR written directive?",
+      "back": "Isotope, site, total dose, dose per fraction, overall period; changes written before the next fraction.",
+      "sourceBlockId": "b-ho-qa-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-console",
+      "front": "Who must be at the console during HDR treatment (NRC model)?",
+      "back": "The authorised physician and the medical physicist.",
+      "sourceBlockId": "b-ho-qa-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ho-calib",
+      "front": "Tolerance between measured and stated Ir-192 source activity?",
+      "back": "5%; beyond it, stop until a qualified physicist reviews.",
+      "sourceBlockId": "b-ho-qa-periodic",
+      "kind": "manual"
+    }
+  ]
+}

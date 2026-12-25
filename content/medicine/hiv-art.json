@@ -52,6 +52,38 @@
     "q-hiva-tb",
     "q-hiva-switch"
   ],
+  "concepts": [
+    {
+      "slug": "antiretroviral-therapy",
+      "name": "Antiretroviral therapy: when to start",
+      "definition": [
+        {
+          "text": "Offered to every person with HIV whatever the CD4 count, within 7 days of diagnosis or the same day if ready, unless the history or examination calls for a pause."
+        }
+      ],
+      "block": "b-hiva-treatall"
+    },
+    {
+      "slug": "dolutegravir",
+      "name": "Dolutegravir: interactions",
+      "definition": [
+        {
+          "text": "HIV integrase inhibitor. Give 50 mg twice daily with rifampicin and separate it from antacids, calcium and iron. It raises metformin levels, and creatinine by 10 to 15% with no change in true GFR."
+        }
+      ],
+      "block": "b-hiva-dtg-points"
+    },
+    {
+      "slug": "immune-reconstitution-inflammatory-syndrome",
+      "name": "Immune reconstitution inflammatory syndrome (IRIS)",
+      "definition": [
+        {
+          "text": "Inflammation that flares as immunity recovers, usually in the first 3 months of ART: a treated infection worsens (paradoxical) or a silent one appears (unmasking). Low CD4 raises the risk."
+        }
+      ],
+      "block": "b-hiva-iris"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -137,7 +169,8 @@
           "cells": [
             [
               {
-                "text": "TB meningitis"
+                "text": "TB meningitis",
+                "concept": "tb-meningitis"
               }
             ],
             [
@@ -215,7 +248,21 @@
           "bold": true
         },
         {
-          "text": " before the first dose. In cryptococcal meningitis, early ART raised deaths (the COAT trial) through IRIS in a closed skull. A headache with a CD4 count under 200 needs a CrAg test and a lumbar puncture first; ART follows weeks later."
+          "text": " before the first dose. In "
+        },
+        {
+          "text": "cryptococcal meningitis",
+          "concept": "cryptococcal-meningitis"
+        },
+        {
+          "text": ", early ART raised deaths (the COAT trial) through IRIS in a closed skull. A headache with a CD4 count under 200 needs a "
+        },
+        {
+          "text": "CrAg",
+          "concept": "cryptococcal-antigen"
+        },
+        {
+          "text": " test and a lumbar puncture first; ART follows weeks later."
         }
       ]
     },
@@ -341,7 +388,11 @@
             ],
             [
               {
-                "text": "Salvage therapy for heavily treated patients; lenacapavir also as PrEP"
+                "text": "Salvage therapy for heavily treated patients; lenacapavir also as "
+              },
+              {
+                "text": "PrEP",
+                "concept": "hiv-pre-exposure-prophylaxis"
               }
             ]
           ]
@@ -371,7 +422,14 @@
           "bold": true
         },
         {
-          "text": " too: the early signal of neural tube defects with dolutegravir at conception shrank to a very small difference as more pregnancies were counted. Children get dolutegravir-based ART, with dispersible 10 mg dolutegravir tablets for the youngest. TLE (efavirenz 400 mg) is the alternative where dolutegravir cannot be used."
+          "text": " too: the early signal of "
+        },
+        {
+          "text": "neural tube defects",
+          "concept": "neural-tube-defects"
+        },
+        {
+          "text": " with dolutegravir at conception shrank to a very small difference as more pregnancies were counted. Children get dolutegravir-based ART, with dispersible 10 mg dolutegravir tablets for the youngest. TLE (efavirenz 400 mg) is the alternative where dolutegravir cannot be used."
         }
       ]
     },
@@ -546,7 +604,14 @@
           "bold": true
         },
         {
-          "text": " (after an HLA-B*57:01 test where available) or with tenofovir alafenamide; with "
+          "text": " (after an "
+        },
+        {
+          "text": "HLA-B*57:01",
+          "concept": "hla-b-57-01"
+        },
+        {
+          "text": " test where available) or with tenofovir alafenamide; with "
         },
         {
           "text": "severe anaemia",
@@ -826,7 +891,11 @@
                 "bold": true
               },
               {
-                "text": " in the first weeks; rash; hepatotoxicity; gynaecomastia"
+                "text": " in the first weeks; rash; hepatotoxicity; "
+              },
+              {
+                "text": "gynaecomastia",
+                "concept": "gynaecomastia"
               }
             ]
           ]
@@ -964,7 +1033,12 @@
           "text": "A patient who gets worse weeks after starting ART may have IRIS, but may also have "
         },
         {
-          "text": "drug-resistant TB, a new infection, a drug reaction or poor adherence",
+          "text": "drug-resistant TB",
+          "bold": true,
+          "concept": "drug-resistant-tb"
+        },
+        {
+          "text": ", a new infection, a drug reaction or poor adherence",
           "bold": true
         },
         {
@@ -1161,6 +1235,9 @@
       ],
       "teaches": [
         "b-hiva-dtg-points"
+      ],
+      "concepts": [
+        "dolutegravir"
       ]
     },
     {
@@ -1387,6 +1464,9 @@
       "teaches": [
         "b-hiva-iris",
         "b-hiva-iris-rx"
+      ],
+      "concepts": [
+        "immune-reconstitution-inflammatory-syndrome"
       ]
     }
   ],

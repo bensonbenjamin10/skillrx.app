@@ -3,6 +3,7 @@ import { SourceSerif4_400Regular, SourceSerif4_600SemiBold } from '@expo-google-
 import { SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
 import { useFonts } from 'expo-font';
 import { color } from '@skillrx/tokens';
+import { useAppLayout } from '@skillrx/ui';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
@@ -32,6 +33,8 @@ function PushOnStart() {
 }
 
 export default function RootLayout() {
+  // On a phone Search is a tab (ADR-0036); elsewhere it is a page opened from the island, and slides as one.
+  const searchTab = useAppLayout().nav === 'bar';
   const [loaded, error] = useFonts(FONTS);
   // Render with system fonts if a font file fails, rather than a blank app. Until the fonts arrive, the app frame colour.
   if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: color.frame }} />;
@@ -45,6 +48,7 @@ export default function RootLayout() {
           {/* The tabs: one takes another's place with no slide (AppNav): replaced in the apps, a history entry on the web. */}
           <Stack.Screen name="today" options={{ animation: 'none' }} />
           <Stack.Screen name="path" options={{ animation: 'none' }} />
+          <Stack.Screen name="search" options={{ animation: searchTab ? 'none' : 'default' }} />
           <Stack.Screen name="library" options={{ animation: 'none' }} />
         </Stack>
       </SessionProvider>

@@ -51,6 +51,38 @@
     "q-sep-qsofa",
     "q-sep-lactate"
   ],
+  "concepts": [
+    {
+      "slug": "septic-shock",
+      "name": "Septic shock",
+      "definition": [
+        {
+          "text": "Sepsis that, after adequate fluid, needs a vasopressor to keep MAP at 65 mmHg or more and has a lactate above 2 mmol/L. Both parts are needed. Hospital mortality is above 40%."
+        }
+      ],
+      "block": "b-sep-shock"
+    },
+    {
+      "slug": "sofa-score",
+      "name": "SOFA score",
+      "definition": [
+        {
+          "text": "Scores six organs from 0 to 4: lungs, clotting, liver, circulation, brain and kidney. With infection, an acute rise of 2 points or more from baseline defines sepsis."
+        }
+      ],
+      "block": "b-sep-sofa"
+    },
+    {
+      "slug": "sirs",
+      "name": "SIRS",
+      "definition": [
+        {
+          "text": "Two or more of: temperature above 38 or below 36 °C, heart rate above 90, breathing rate above 20, white cells above 12,000 or below 4,000. Dropped from the sepsis definition as not specific."
+        }
+      ],
+      "block": "b-sep-sirs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -414,7 +446,8 @@
         },
         {
           "text": "Superantigens",
-          "bold": true
+          "bold": true,
+          "concept": "superantigens"
         },
         {
           "text": " (staphylococcal TSST-1, streptococcal pyrogenic exotoxins) skip antigen processing: they link MHC class II to T-cell receptors directly and activate up to a fifth of all T cells at once, which is why toxic shock is so abrupt."
@@ -437,7 +470,8 @@
         },
         {
           "text": "distributive shock",
-          "bold": true
+          "bold": true,
+          "concept": "distributive-shock"
         },
         {
           "text": " with a warm periphery early on. In the microcirculation, some capillaries are blocked while others shunt flow, so tissues can be short of oxygen even when the MAP looks acceptable. Cells also use oxygen poorly because mitochondria are injured."
@@ -567,7 +601,8 @@
             ],
             [
               {
-                "text": "Sepsis-associated encephalopathy"
+                "text": "Sepsis-associated encephalopathy",
+                "concept": "sepsis-associated-encephalopathy"
               }
             ],
             [
@@ -787,7 +822,12 @@
           "text": ", mottled skin, a "
         },
         {
-          "text": "capillary refill time above 3 seconds",
+          "text": "capillary refill time",
+          "bold": true,
+          "concept": "capillary-refill-time"
+        },
+        {
+          "text": " above 3 seconds",
           "bold": true
         },
         {
@@ -814,7 +854,14 @@
           "bold": true
         },
         {
-          "text": " that spread fast suggest meningococcaemia; ecthyma gangrenosum (a necrotic ulcer with a black centre) suggests Pseudomonas in a neutropenic patient; a diffuse \"sunburn\" erythroderma suggests toxic shock; an "
+          "text": " that spread fast suggest meningococcaemia; "
+        },
+        {
+          "text": "ecthyma gangrenosum",
+          "concept": "ecthyma-gangrenosum"
+        },
+        {
+          "text": " (a necrotic ulcer with a black centre) suggests Pseudomonas in a neutropenic patient; a diffuse \"sunburn\" erythroderma suggests toxic shock; an "
         },
         {
           "text": "eschar",
@@ -1025,7 +1072,14 @@
           "bold": true
         },
         {
-          "text": " adds points for respiratory rate, oxygen saturation, supplemental oxygen, temperature, systolic BP, heart rate and consciousness; a score of 5 or more calls for urgent review, and 7 or more for an emergency response. A positive screen starts the clock on the hour-1 bundle (see the management note)."
+          "text": " adds points for respiratory rate, oxygen saturation, supplemental oxygen, temperature, systolic BP, heart rate and consciousness; a score of 5 or more calls for urgent review, and 7 or more for an emergency response. A positive screen starts the clock on the "
+        },
+        {
+          "text": "hour-1 bundle",
+          "concept": "hour-1-bundle"
+        },
+        {
+          "text": " (see the management note)."
         }
       ]
     },
@@ -1126,7 +1180,8 @@
         },
         {
           "text": "melioidosis",
-          "bold": true
+          "bold": true,
+          "concept": "melioidosis"
         },
         {
           "text": " all present as fever with organ failure, and several need treatment the usual sepsis regimen does not give. Scrub typhus needs "
@@ -1139,7 +1194,12 @@
           "text": " (look for the eschar in the groin, axilla or under the waistband); leptospirosis brings jaundice, AKI and lung haemorrhage after water exposure; melioidosis (Burkholderia pseudomallei) hits people with diabetes and needs ceftazidime or a carbapenem. "
         },
         {
-          "text": "Dengue shock is plasma leakage, not sepsis",
+          "text": "Dengue shock",
+          "bold": true,
+          "concept": "severe-dengue"
+        },
+        {
+          "text": " is plasma leakage, not sepsis",
           "bold": true
         },
         {
@@ -1298,6 +1358,9 @@
       ],
       "teaches": [
         "b-sep-shock"
+      ],
+      "concepts": [
+        "septic-shock"
       ]
     },
     {
@@ -1357,6 +1420,9 @@
       "teaches": [
         "b-sep-sofa",
         "b-sep-qsofa"
+      ],
+      "concepts": [
+        "sofa-score"
       ]
     },
     {

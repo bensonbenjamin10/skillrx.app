@@ -5,7 +5,9 @@
     "title": "Haemophilus, Moraxella and HACEK: Hib vaccine, epiglottitis and culture-negative endocarditis",
     "book": "harrisons-21e",
     "chapter": 157,
-    "alsoCovers": [158],
+    "alsoCovers": [
+      158
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -55,6 +57,58 @@
   "warmup": [
     "q-hib-epig",
     "q-hacek"
+  ],
+  "concepts": [
+    {
+      "slug": "hacek-organisms",
+      "name": "HACEK organisms",
+      "definition": [
+        {
+          "text": "Slow-growing gram-negative mouth bacteria causing 1 to 3% of infective endocarditis: subacute, with large vegetations that embolise. Modern blood culture systems grow most within 5 days."
+        }
+      ],
+      "block": "b-hacek-text"
+    },
+    {
+      "slug": "epiglottitis",
+      "name": "Epiglottitis",
+      "definition": [
+        {
+          "text": "Fever, severe sore throat, drooling, muffled voice and stridor over hours, sitting forward. Do not examine a child's throat with a tongue depressor; secure the airway, then give ceftriaxone."
+        }
+      ],
+      "block": "b-hib-epig"
+    },
+    {
+      "slug": "hib",
+      "name": "Haemophilus influenzae type b (Hib)",
+      "definition": [
+        {
+          "text": "Capsulated H. influenzae that invades through the blood in unvaccinated children under 5: meningitis, epiglottitis, pneumonia, septic arthritis. Prevented by conjugate vaccine."
+        }
+      ],
+      "block": "b-hib-types-table"
+    },
+    {
+      "slug": "moraxella-catarrhalis",
+      "name": "Moraxella catarrhalis",
+      "definition": [
+        {
+          "text": "Gram-negative airway diplococcus that destroys plain amoxicillin. Think of it when amoxicillin fails in otitis or a COPD flare, and add clavulanate."
+        }
+      ],
+      "block": "b-mor-bl"
+    },
+    {
+      "slug": "kingella-kingae",
+      "name": "Kingella kingae",
+      "definition": [
+        {
+          "text": "HACEK organism that causes septic arthritis and osteomyelitis in children under 4. Inoculate joint fluid into blood culture bottles or use PCR."
+        }
+      ],
+      "block": "b-hacek-members"
+    }
   ],
   "blocks": [
     {
@@ -147,14 +201,28 @@
             ],
             [
               {
-                "text": "Meningitis, epiglottitis, pneumonia with bacteraemia, septic arthritis, facial cellulitis",
+                "text": "Meningitis, epiglottitis, pneumonia with bacteraemia, ",
+                "bold": true
+              },
+              {
+                "text": "septic arthritis",
+                "bold": true,
+                "concept": "septic-arthritis"
+              },
+              {
+                "text": ", facial cellulitis",
                 "bold": true
               }
             ],
             [
               {
-                "text": "Otitis media, sinusitis, COPD exacerbations",
+                "text": "Otitis media, sinusitis, ",
                 "bold": true
+              },
+              {
+                "text": "COPD exacerbations",
+                "bold": true,
+                "concept": "copd-exacerbation"
               },
               {
                 "text": ", conjunctivitis, adult pneumonia"
@@ -366,7 +434,14 @@
           "bold": true
         },
         {
-          "text": " It causes otitis and sinusitis in children and bronchitis or pneumonia in older adults with COPD. When amoxicillin fails in otitis or a COPD flare, think Moraxella or beta-lactamase-producing NTHi and add clavulanate."
+          "text": " It causes otitis and sinusitis in children and bronchitis or pneumonia in older adults with "
+        },
+        {
+          "text": "COPD",
+          "concept": "copd"
+        },
+        {
+          "text": ". When amoxicillin fails in otitis or a COPD flare, think Moraxella or beta-lactamase-producing NTHi and add clavulanate."
         }
       ]
     },
@@ -417,7 +492,12 @@
           "text": ", introduced in the "
         },
         {
-          "text": "Universal Immunisation Programme from 2011",
+          "text": "Universal Immunisation Programme",
+          "bold": true,
+          "concept": "universal-immunization-programme"
+        },
+        {
+          "text": " from 2011",
           "bold": true
         },
         {
@@ -442,7 +522,14 @@
           "bold": true
         },
         {
-          "text": ". Hib meningitis in young children has fallen where coverage is high, so in a child with bacterial meningitis, "
+          "text": ". Hib meningitis in young children has fallen where coverage is high, so in a child with "
+        },
+        {
+          "text": "bacterial meningitis",
+          "concept": "bacterial-meningitis"
+        },
+        {
+          "text": ", "
         },
         {
           "text": "check the card",
@@ -534,7 +621,14 @@
           "bold": true
         },
         {
-          "text": ", so prolonged incubation is rarely needed. Major Duke criteria count them as typical organisms."
+          "text": ", so prolonged incubation is rarely needed. Major "
+        },
+        {
+          "text": "Duke criteria",
+          "concept": "duke-iscid-criteria"
+        },
+        {
+          "text": " count them as typical organisms."
         }
       ]
     },
@@ -592,8 +686,13 @@
             ],
             [
               {
-                "text": "Human bites and clenched-fist injuries",
+                "text": "Human bites and ",
                 "bold": true
+              },
+              {
+                "text": "clenched-fist injuries",
+                "bold": true,
+                "concept": "fight-bite"
               },
               {
                 "text": ", injecting drug users; resistant to clindamycin and metronidazole"
@@ -611,7 +710,11 @@
             ],
             [
               {
-                "text": "Periodontitis; endocarditis; mixed infection with Actinomyces"
+                "text": "Periodontitis; endocarditis; mixed infection with "
+              },
+              {
+                "text": "Actinomyces",
+                "concept": "actinomycosis"
               }
             ]
           ]
@@ -826,6 +929,9 @@
       ],
       "teaches": [
         "b-hib-epig"
+      ],
+      "concepts": [
+        "epiglottitis"
       ]
     },
     {
@@ -880,6 +986,9 @@
       "teaches": [
         "b-mor-bl",
         "b-hib-treat-table"
+      ],
+      "concepts": [
+        "moraxella-catarrhalis"
       ]
     },
     {
@@ -996,6 +1105,9 @@
       "teaches": [
         "b-hacek-text",
         "b-hacek-rx"
+      ],
+      "concepts": [
+        "hacek-organisms"
       ]
     },
     {
@@ -1049,6 +1161,9 @@
       ],
       "teaches": [
         "b-hacek-members"
+      ],
+      "concepts": [
+        "kingella-kingae"
       ]
     }
   ],

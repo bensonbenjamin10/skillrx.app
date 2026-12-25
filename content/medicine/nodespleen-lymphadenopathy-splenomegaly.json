@@ -50,6 +50,28 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T20:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "non-cirrhotic-portal-fibrosis",
+      "name": "Non-cirrhotic portal fibrosis",
+      "definition": [
+        {
+          "text": "Portal hypertension without cirrhosis, in young Indian adults: a huge spleen and well-tolerated variceal bleeding, with normal liver tests and usually no ascites."
+        }
+      ],
+      "block": "b-ns-india-spleen"
+    },
+    {
+      "slug": "tuberculous-lymphadenitis",
+      "name": "Tuberculous lymphadenitis",
+      "definition": [
+        {
+          "text": "Commonest extrapulmonary TB in India: painless, matted, usually cervical nodes, often with a clear chest X-ray. Aspirate or biopsy for cytology, acid-fast bacilli and NAAT; treat for 6 months."
+        }
+      ],
+      "block": "b-ns-india-tb"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -133,7 +155,25 @@
           "id": "r5",
           "cells": [
             "Generalised with fever",
-            "EBV, CMV, HIV, toxoplasma, secondary syphilis, SLE, drugs (phenytoin), lymphoma, leukaemia"
+            [
+              {
+                "text": "EBV, CMV, HIV, "
+              },
+              {
+                "text": "toxoplasma",
+                "concept": "toxoplasmosis"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "secondary syphilis",
+                "concept": "secondary-syphilis"
+              },
+              {
+                "text": ", SLE, drugs (phenytoin), lymphoma, leukaemia"
+              }
+            ]
           ]
         },
         {
@@ -248,7 +288,14 @@
                 "bold": true
               },
               {
-                "text": ", thalassaemia major, Gaucher disease, hairy cell leukaemia, splenic marginal zone lymphoma, "
+                "text": ", thalassaemia major, "
+              },
+              {
+                "text": "Gaucher disease",
+                "concept": "gaucher-disease"
+              },
+              {
+                "text": ", hairy cell leukaemia, splenic marginal zone lymphoma, "
               },
               {
                 "text": "non-cirrhotic portal fibrosis",
@@ -285,11 +332,19 @@
           "bold": true
         },
         {
-          "text": " (Bihar, Jharkhand, West Bengal, eastern Uttar Pradesh) gives fever for weeks, weight loss, darkened skin and pancytopenia; the rK39 rapid test confirms it. "
+          "text": " (Bihar, Jharkhand, West Bengal, eastern Uttar Pradesh) gives fever for weeks, weight loss, darkened skin and pancytopenia; the "
+        },
+        {
+          "text": "rK39",
+          "concept": "rk39-test"
+        },
+        {
+          "text": " rapid test confirms it. "
         },
         {
           "text": "Hyperreactive malarial splenomegaly",
-          "bold": true
+          "bold": true,
+          "concept": "hyperreactive-malarial-splenomegaly"
         },
         {
           "text": " follows years of repeated malaria in endemic areas: very high IgM and malaria antibodies, and the spleen shrinks over months of antimalarial prophylaxis. "
@@ -341,7 +396,18 @@
                 "bold": true
               }
             ],
-            "Blasts, tear drops, hairy cells, parasites, target cells, a CML picture"
+            [
+              {
+                "text": "Blasts, tear drops, hairy cells, parasites, "
+              },
+              {
+                "text": "target cells",
+                "concept": "target-cells"
+              },
+              {
+                "text": ", a CML picture"
+              }
+            ]
           ]
         },
         {
@@ -379,7 +445,15 @@
         {
           "id": "r5",
           "cells": [
-            "BCR::ABL1, JAK2",
+            [
+              {
+                "text": "BCR::ABL1",
+                "concept": "bcr-abl1-philadelphia-chromosome"
+              },
+              {
+                "text": ", JAK2"
+              }
+            ],
             "CML, myelofibrosis"
           ]
         },
@@ -401,7 +475,14 @@
           "bold": true
         },
         {
-          "text": " After splenectomy (or with a non-working spleen in sickle cell disease) the risk is overwhelming infection with capsulated bacteria: pneumococcus, meningococcus and Haemophilus. Vaccinate at least 2 weeks before a planned splenectomy, or 2 weeks after an emergency one; teach the patient to start antibiotics and come in at the first fever; and warn that malaria is worse. Howell-Jolly bodies on the smear show the spleen is gone or not working. A big spleen from EBV or malaria can rupture, so contact sports wait until it shrinks."
+          "text": " After splenectomy (or with a non-working spleen in sickle cell disease) the risk is overwhelming infection with capsulated bacteria: pneumococcus, meningococcus and Haemophilus. Vaccinate at least 2 weeks before a planned splenectomy, or 2 weeks after an emergency one; teach the patient to start antibiotics and come in at the first fever; and warn that malaria is worse. "
+        },
+        {
+          "text": "Howell-Jolly bodies",
+          "concept": "howell-jolly-bodies"
+        },
+        {
+          "text": " on the smear show the spleen is gone or not working. A big spleen from EBV or malaria can rupture, so contact sports wait until it shrinks."
         }
       ]
     },
@@ -706,6 +787,9 @@
       "teaches": [
         "b-ns-india-spleen",
         "b-ns-trap"
+      ],
+      "concepts": [
+        "non-cirrhotic-portal-fibrosis"
       ]
     }
   ],

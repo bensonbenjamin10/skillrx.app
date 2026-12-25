@@ -51,6 +51,48 @@
     "q-avh1-window",
     "q-avh1-route"
   ],
+  "concepts": [
+    {
+      "slug": "hepatitis-a",
+      "name": "Hepatitis A",
+      "definition": [
+        {
+          "text": "Faecal-oral RNA virus, shed in stool for about two weeks before jaundice. Most children under 6 have no jaundice; most adults do, and liver failure risk rises with age. Immunity is lifelong."
+        }
+      ],
+      "block": "b-avh1-hav"
+    },
+    {
+      "slug": "hepatitis-e",
+      "name": "Hepatitis E",
+      "definition": [
+        {
+          "text": "Commonest cause of acute viral hepatitis in Indian adults. Genotypes 1 and 2 cause large outbreaks through faecally contaminated water; 3 and 4 come from undercooked pig, boar or deer meat."
+        }
+      ],
+      "block": "b-avh1-hev"
+    },
+    {
+      "slug": "hbsag",
+      "name": "HBsAg (hepatitis B surface antigen)",
+      "definition": [
+        {
+          "text": "Marks current hepatitis B infection, acute or chronic; present for more than 6 months means chronic. IgM anti-HBc marks recent infection; anti-HBs alone means vaccinated."
+        }
+      ],
+      "block": "b-avh1-markers"
+    },
+    {
+      "slug": "igm-anti-hbc",
+      "name": "IgM anti-HBc",
+      "definition": [
+        {
+          "text": "Antibody that marks acute hepatitis B. In the window period it is the only marker: HBsAg has gone and anti-HBs is not yet detectable."
+        }
+      ],
+      "block": "b-avh1-window-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -71,7 +113,14 @@
           "bold": true
         },
         {
-          "text": " and lead to cirrhosis and liver cancer. Only hepatitis B is a DNA virus; the other four carry RNA. Hepatitis D cannot live alone: it needs hepatitis B's surface antigen for its coat."
+          "text": " and lead to cirrhosis and liver cancer. Only hepatitis B is a DNA virus; the other four carry RNA. "
+        },
+        {
+          "text": "Hepatitis D",
+          "concept": "hepatitis-d"
+        },
+        {
+          "text": " cannot live alone: it needs hepatitis B's surface antigen for its coat."
         }
       ]
     },
@@ -130,7 +179,15 @@
             "Like HBV",
             "Blood and sex, only with HBV",
             "Yes, especially after superinfection",
-            "Hepatitis B vaccine protects"
+            [
+              {
+                "text": "Hepatitis B vaccine",
+                "concept": "hepatitis-b-vaccine"
+              },
+              {
+                "text": " protects"
+              }
+            ]
           ]
         },
         {
@@ -251,7 +308,8 @@
         },
         {
           "text": "cccDNA",
-          "bold": true
+          "bold": true,
+          "concept": "cccdna"
         },
         {
           "text": " (covalently closed circular DNA), a stable template that drugs do not remove; it is why hepatitis B can reactivate years later. The virus copies itself through an RNA step and reverse transcription. Its four genes make the surface proteins (S, with pre-S1 and pre-S2), the core and the secreted e antigen (C, with precore), the polymerase (P) and the X protein (X)."
@@ -286,7 +344,15 @@
           "id": "r-igm",
           "cells": [
             "IgM anti-HBc",
-            "Recent infection: the marker of acute hepatitis B, and the only one present in the window period. Can reappear at low level in a flare of chronic hepatitis B"
+            [
+              {
+                "text": "Recent infection: the marker of acute hepatitis B, and the only one present in the window period. Can reappear at low level in a flare of "
+              },
+              {
+                "text": "chronic hepatitis B",
+                "concept": "chronic-hepatitis-b"
+              }
+            ]
           ]
         },
         {
@@ -351,7 +417,14 @@
           "bold": true
         },
         {
-          "text": ", 1 to 10 weeks after exposure, before symptoms and before the ALT rises; HBeAg and HBV DNA rise with it. "
+          "text": ", 1 to 10 weeks after exposure, before symptoms and before the ALT rises; "
+        },
+        {
+          "text": "HBeAg",
+          "concept": "hbeag"
+        },
+        {
+          "text": " and HBV DNA rise with it. "
         },
         {
           "text": "IgM anti-HBc appears with the first symptoms",
@@ -522,7 +595,8 @@
       "content": [
         {
           "text": "Hepatitis C",
-          "bold": true
+          "bold": true,
+          "concept": "hepatitis-c"
         },
         {
           "text": " is an enveloped RNA virus with eight genotypes; "
@@ -566,7 +640,8 @@
         },
         {
           "text": "HCV RNA",
-          "bold": true
+          "bold": true,
+          "concept": "hcv-rna"
         },
         {
           "text": " (or HCV core antigen, which WHO accepts where RNA testing is hard to reach) shows current infection and is detectable within 1 to 2 weeks of exposure. Acute hepatitis C is shown by HCV RNA with a negative anti-HCV, or by a new anti-HCV in someone known to be negative before."
@@ -699,7 +774,14 @@
           "bold": true
         },
         {
-          "text": ". Pockets of very high prevalence, such as parts of Punjab, Haryana and the north-east among people who inject drugs, show this. Screening of donated blood for anti-HCV, auto-disable syringes and free testing and treatment under the National Viral Hepatitis Control Programme target these routes."
+          "text": ". Pockets of very high prevalence, such as parts of Punjab, Haryana and the north-east among people who inject drugs, show this. Screening of donated blood for anti-HCV, auto-disable syringes and free testing and treatment under the "
+        },
+        {
+          "text": "National Viral Hepatitis Control Programme",
+          "concept": "nvhcp"
+        },
+        {
+          "text": " target these routes."
         }
       ],
       "sources": [
@@ -1023,6 +1105,9 @@
       ],
       "teaches": [
         "b-avh1-hav"
+      ],
+      "concepts": [
+        "hepatitis-a"
       ]
     },
     {
@@ -1081,6 +1166,9 @@
       "teaches": [
         "b-avh1-markers",
         "b-avh1-vaccine-pearl"
+      ],
+      "concepts": [
+        "hbsag"
       ]
     },
     {
@@ -1140,6 +1228,9 @@
       "teaches": [
         "b-avh1-hbv-course",
         "b-avh1-window-pearl"
+      ],
+      "concepts": [
+        "igm-anti-hbc"
       ]
     },
     {
@@ -1367,6 +1458,9 @@
       "teaches": [
         "b-avh1-hev-tests",
         "b-avh1-hev"
+      ],
+      "concepts": [
+        "hepatitis-e"
       ]
     }
   ],

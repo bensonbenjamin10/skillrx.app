@@ -53,6 +53,38 @@
     "q-gp-giardia-iga",
     "q-gp-trich"
   ],
+  "concepts": [
+    {
+      "slug": "giardiasis",
+      "name": "Giardiasis",
+      "definition": [
+        {
+          "text": "Small bowel protozoal infection from cysts in water or food: greasy, foul stools, bloating and weight loss, with no blood or fever. Severe or chronic disease suggests IgA deficiency or CVID."
+        }
+      ],
+      "block": "b-gp-giardia"
+    },
+    {
+      "slug": "cryptosporidiosis",
+      "name": "Cryptosporidiosis",
+      "definition": [
+        {
+          "text": "Water-borne protozoal diarrhoea, lasting 1 to 2 weeks in healthy people. In HIV with CD4 under 100 it is chronic and wasting, with cholangiopathy; the cure is immune recovery on ART."
+        }
+      ],
+      "block": "b-gp-crypto"
+    },
+    {
+      "slug": "trichomoniasis",
+      "name": "Trichomoniasis",
+      "definition": [
+        {
+          "text": "Commonest curable STI, caused by Trichomonas vaginalis. Women take metronidazole 500 mg twice a day for 7 days, men 2 g once. Treat all partners and retest women at 3 months."
+        }
+      ],
+      "block": "b-gp-trich-rx"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -109,13 +141,19 @@
         },
         {
           "text": "lactose intolerance",
-          "bold": true
+          "bold": true,
+          "concept": "lactose-intolerance"
         },
         {
           "text": " after cure. Severe or chronic giardiasis suggests "
         },
         {
-          "text": "IgA deficiency or common variable immunodeficiency",
+          "text": "IgA deficiency",
+          "bold": true,
+          "concept": "iga-deficiency"
+        },
+        {
+          "text": " or common variable immunodeficiency",
           "bold": true
         },
         {
@@ -166,7 +204,14 @@
       "title": "Where people go wrong: treating a dysentery as giardia, and vice versa",
       "content": [
         {
-          "text": "Metronidazole is given for both, so giardia and amoebiasis get blurred. "
+          "text": "Metronidazole is given for both, so giardia and "
+        },
+        {
+          "text": "amoebiasis",
+          "concept": "amoebiasis-treatment"
+        },
+        {
+          "text": " get blurred. "
         },
         {
           "text": "Giardia lives in the small bowel and never causes blood",
@@ -222,7 +267,16 @@
           "text": " for 1 to 2 weeks in healthy people. In "
         },
         {
-          "text": "HIV with a CD4 count under 100",
+          "text": "HIV with a ",
+          "bold": true
+        },
+        {
+          "text": "CD4 count",
+          "bold": true,
+          "concept": "cd4-count"
+        },
+        {
+          "text": " under 100",
           "bold": true
         },
         {
@@ -444,7 +498,16 @@
       "id": "b-gp-afb-pearl",
       "content": [
         {
-          "text": "Watery diarrhoea in advanced HIV and a routine stool test is 'negative': ask for a modified acid-fast (modified Ziehl-Neelsen) stain.",
+          "text": "Watery diarrhoea in ",
+          "bold": true
+        },
+        {
+          "text": "advanced HIV",
+          "bold": true,
+          "concept": "advanced-hiv-disease"
+        },
+        {
+          "text": " and a routine stool test is 'negative': ask for a modified acid-fast (modified Ziehl-Neelsen) stain.",
           "bold": true
         },
         {
@@ -559,7 +622,14 @@
           "bold": true
         },
         {
-          "text": " are mostly asymptomatic, or have mild urethritis. It raises the risk of "
+          "text": " are mostly asymptomatic, or have mild "
+        },
+        {
+          "text": "urethritis",
+          "concept": "urethritis"
+        },
+        {
+          "text": ". It raises the risk of "
         },
         {
           "text": "HIV acquisition and preterm birth",
@@ -607,7 +677,14 @@
           "bold": true
         },
         {
-          "text": " shows jerkily motile trichomonads but misses about half of infections, and must be read within minutes. The discharge, pH and wet mount set it apart from bacterial vaginosis and candida; see the note 'STIs: the syndromic approach, urethritis, cervicitis and vaginal discharge'."
+          "text": " shows jerkily motile trichomonads but misses about half of infections, and must be read within minutes. The discharge, pH and wet mount set it apart from "
+        },
+        {
+          "text": "bacterial vaginosis",
+          "concept": "bacterial-vaginosis"
+        },
+        {
+          "text": " and candida; see the note 'STIs: the syndromic approach, urethritis, cervicitis and vaginal discharge'."
         }
       ]
     },
@@ -785,6 +862,9 @@
       ],
       "teaches": [
         "b-gp-giardia"
+      ],
+      "concepts": [
+        "giardiasis"
       ]
     },
     {
@@ -841,6 +921,9 @@
       ],
       "teaches": [
         "b-gp-crypto"
+      ],
+      "concepts": [
+        "cryptosporidiosis"
       ]
     },
     {
@@ -950,6 +1033,9 @@
       "teaches": [
         "b-gp-trich",
         "b-gp-trich-rx"
+      ],
+      "concepts": [
+        "trichomoniasis"
       ]
     },
     {
@@ -1006,6 +1092,9 @@
       ],
       "teaches": [
         "b-gp-trich-rx"
+      ],
+      "concepts": [
+        "trichomoniasis"
       ]
     }
   ],

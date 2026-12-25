@@ -53,6 +53,48 @@
     "q-apl-asp",
     "q-apl-pras"
   ],
+  "concepts": [
+    {
+      "slug": "dual-antiplatelet-therapy",
+      "name": "Dual antiplatelet therapy (DAPT)",
+      "definition": [
+        {
+          "text": "Aspirin plus a P2Y12 inhibitor, usually for 12 months after an acute coronary syndrome and often 6 after a stent for stable disease. Shorter if bleeding risk is high; early stopping risks stent clots."
+        }
+      ],
+      "block": "b-apl-dapt"
+    },
+    {
+      "slug": "p2y12-inhibitors",
+      "name": "P2Y12 inhibitors",
+      "definition": [
+        {
+          "text": "Antiplatelet drugs that block the ADP receptor: clopidogrel, prasugrel, ticagrelor, cangrelor. Prasugrel is contraindicated after stroke or TIA; ticagrelor can cause breathlessness."
+        }
+      ],
+      "block": "b-apl-p2y12-table"
+    },
+    {
+      "slug": "clopidogrel",
+      "name": "Clopidogrel",
+      "definition": [
+        {
+          "text": "Antiplatelet prodrug activated by CYP2C19. Loss-of-function alleles, common in South Asians, weaken it and raise stent thrombosis; prasugrel and ticagrelor do not depend on CYP2C19."
+        }
+      ],
+      "block": "b-apl-cyp"
+    },
+    {
+      "slug": "gp-iib-iiia-antagonists",
+      "name": "GP IIb/IIIa antagonists",
+      "definition": [
+        {
+          "text": "Strongest antiplatelet drugs (eptifibatide, tirofiban), IV only, used in PCI as bail-out for a large thrombus or no-reflow. Check platelets after starting: the count can fall within hours."
+        }
+      ],
+      "block": "b-apl-gp"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -135,7 +177,21 @@
           "bold": true
         },
         {
-          "text": " gives the full antiplatelet effect; higher doses add no protection but more gastric bleeding. Loading for an acute coronary syndrome is 150 to 300 mg chewed (in Indian practice often 325 mg). Side effects: gastric erosions and bleeding, and asthma or nasal polyps in aspirin-exacerbated respiratory disease."
+          "text": " gives the full antiplatelet effect; higher doses add no protection but more gastric bleeding. Loading for an "
+        },
+        {
+          "text": "acute coronary syndrome",
+          "concept": "acute-coronary-syndrome"
+        },
+        {
+          "text": " is 150 to 300 mg chewed (in Indian practice often 325 mg). Side effects: gastric erosions and bleeding, and asthma or nasal polyps in "
+        },
+        {
+          "text": "aspirin-exacerbated respiratory disease",
+          "concept": "aspirin-exacerbated-respiratory-disease"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -164,7 +220,14 @@
           "bold": true
         },
         {
-          "text": " vascular disease (secondary prevention): after an MI, an ischaemic stroke or a stent. For people "
+          "text": " vascular disease (secondary prevention): after an MI, an "
+        },
+        {
+          "text": "ischaemic stroke",
+          "concept": "ischaemic-stroke"
+        },
+        {
+          "text": " or a stent. For people "
         },
         {
           "text": "without",
@@ -393,7 +456,8 @@
         },
         {
           "text": "CYP2C19",
-          "bold": true
+          "bold": true,
+          "concept": "cyp2c19"
         },
         {
           "text": ". People who carry a "
@@ -403,7 +467,14 @@
           "bold": true
         },
         {
-          "text": " (CYP2C19*2 or *3) make less active drug, have more platelet reactivity on treatment and more stent thrombosis after PCI. These alleles are "
+          "text": " (CYP2C19*2 or *3) make less active drug, have more platelet reactivity on treatment and more "
+        },
+        {
+          "text": "stent thrombosis",
+          "concept": "stent-thrombosis"
+        },
+        {
+          "text": " after PCI. These alleles are "
         },
         {
           "text": "common in South Asians and East Asians",
@@ -534,7 +605,8 @@
         },
         {
           "text": "platelet transfusion",
-          "bold": true
+          "bold": true,
+          "concept": "platelet-transfusion"
         },
         {
           "text": " helps for clopidogrel and prasugrel and works poorly within a day of ticagrelor, because free drug binds the new platelets."
@@ -629,7 +701,14 @@
           "bold": true
         },
         {
-          "text": " (PDE3 inhibitor) improves walking distance in intermittent claudication and is "
+          "text": " (PDE3 inhibitor) improves walking distance in "
+        },
+        {
+          "text": "intermittent claudication",
+          "concept": "peripheral-artery-disease"
+        },
+        {
+          "text": " and is "
         },
         {
           "text": "contraindicated in heart failure",
@@ -681,7 +760,14 @@
           "bold": true
         },
         {
-          "text": ", usually within a week, and continue clopidogrel plus a DOAC: triple therapy bleeds. The full DAPT plan sits in the STEMI and secondary prevention notes."
+          "text": ", usually within a week, and continue clopidogrel plus a DOAC: triple therapy bleeds. The full DAPT plan sits in the "
+        },
+        {
+          "text": "STEMI",
+          "concept": "stemi"
+        },
+        {
+          "text": " and secondary prevention notes."
         }
       ]
     },
@@ -1023,6 +1109,10 @@
       "teaches": [
         "b-apl-cyp",
         "b-apl-p2y12-table"
+      ],
+      "concepts": [
+        "p2y12-inhibitors",
+        "clopidogrel"
       ]
     },
     {
@@ -1136,6 +1226,9 @@
       "teaches": [
         "b-apl-pras-trap",
         "b-apl-p2y12-table"
+      ],
+      "concepts": [
+        "p2y12-inhibitors"
       ]
     },
     {
@@ -1245,6 +1338,9 @@
       ],
       "teaches": [
         "b-apl-gp"
+      ],
+      "concepts": [
+        "gp-iib-iiia-antagonists"
       ]
     },
     {
@@ -1358,6 +1454,9 @@
       ],
       "teaches": [
         "b-apl-dapt"
+      ],
+      "concepts": [
+        "dual-antiplatelet-therapy"
       ]
     },
     {

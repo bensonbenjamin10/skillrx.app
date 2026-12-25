@@ -54,6 +54,28 @@
     "q-sah-lp",
     "q-sah-nimo"
   ],
+  "concepts": [
+    {
+      "slug": "subarachnoid-haemorrhage",
+      "name": "Subarachnoid haemorrhage",
+      "definition": [
+        {
+          "text": "Usually a ruptured aneurysm with thunderclap headache. CT within 6 hours of onset detects almost all; sensitivity then falls, to about half by a week."
+        }
+      ],
+      "block": "b-sah-ct"
+    },
+    {
+      "slug": "intracranial-aneurysm",
+      "name": "Unruptured intracranial aneurysm",
+      "definition": [
+        {
+          "text": "Found in about 3% of adults. Smoking, hypertension, family history, polycystic kidney disease and coarctation raise the risk. Screen people with two or more affected first-degree relatives."
+        }
+      ],
+      "block": "b-sah-unruptured"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -147,7 +169,14 @@
                 "bold": true
               },
               {
-                "text": ": dissection, AVM, RCVS, cortical vein thrombosis, cocaine"
+                "text": ": dissection, AVM, "
+              },
+              {
+                "text": "RCVS",
+                "concept": "rcvs"
+              },
+              {
+                "text": ", cortical vein thrombosis, cocaine"
               }
             ],
             [
@@ -173,7 +202,8 @@
         },
         {
           "text": "thunderclap headache",
-          "bold": true
+          "bold": true,
+          "concept": "thunderclap-headache"
         },
         {
           "text": ": sudden, severe, and at its worst "
@@ -293,7 +323,8 @@
         },
         {
           "text": "Ottawa SAH rule",
-          "bold": true
+          "bold": true,
+          "concept": "ottawa-sah-rule"
         },
         {
           "text": ". It applies to alert adults with a new severe non-traumatic headache that peaked within an hour. If "
@@ -418,7 +449,8 @@
         },
         {
           "text": "xanthochromia",
-          "bold": true
+          "bold": true,
+          "concept": "xanthochromia"
         },
         {
           "text": ", the yellow colour of bilirubin made from red cells broken down in the CSF: it takes about 12 hours to form and lasts about two weeks, which separates it from a traumatic tap. A falling red cell count from tube 1 to tube 4 suggests a traumatic tap but does not exclude SAH. "
@@ -457,7 +489,11 @@
             ],
             [
               {
-                "text": "GCS, plus whether there is a motor deficit"
+                "text": "GCS",
+                "concept": "glasgow-coma-scale"
+              },
+              {
+                "text": ", plus whether there is a motor deficit"
               }
             ],
             [
@@ -1218,7 +1254,14 @@
           "bold": true
         },
         {
-          "text": " Cerebral salt wasting drains volume, and fluid restriction on top of it shrinks the circulation just when DCI threatens."
+          "text": " "
+        },
+        {
+          "text": "Cerebral salt wasting",
+          "concept": "cerebral-salt-wasting"
+        },
+        {
+          "text": " drains volume, and fluid restriction on top of it shrinks the circulation just when DCI threatens."
         }
       ]
     },
@@ -1241,11 +1284,23 @@
           "text": ", a family history (two or more first-degree relatives), "
         },
         {
-          "text": "autosomal dominant polycystic kidney disease",
+          "text": "autosomal dominant ",
           "bold": true
         },
         {
-          "text": ", vascular Ehlers-Danlos syndrome and coarctation of the aorta. Size, site (posterior circulation is worse), growth and a past SAH raise the rupture risk; stopping smoking and controlling pressure lower it. Screening is offered to people with two or more affected first-degree relatives and, in some centres, to those with polycystic kidneys and a family history of aneurysm."
+          "text": "polycystic kidney disease",
+          "bold": true,
+          "concept": "polycystic-kidney-disease"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "vascular Ehlers-Danlos syndrome",
+          "concept": "vascular-ehlers-danlos"
+        },
+        {
+          "text": " and coarctation of the aorta. Size, site (posterior circulation is worse), growth and a past SAH raise the rupture risk; stopping smoking and controlling pressure lower it. Screening is offered to people with two or more affected first-degree relatives and, in some centres, to those with polycystic kidneys and a family history of aneurysm."
         }
       ]
     },
@@ -1762,6 +1817,9 @@
       "teaches": [
         "b-sah-ct",
         "b-sah-lp"
+      ],
+      "concepts": [
+        "subarachnoid-haemorrhage"
       ]
     },
     {
@@ -2508,6 +2566,9 @@
       ],
       "teaches": [
         "b-sah-unruptured"
+      ],
+      "concepts": [
+        "intracranial-aneurysm"
       ]
     }
   ],

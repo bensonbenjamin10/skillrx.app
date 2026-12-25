@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
@@ -33,8 +34,8 @@ export function useWindowShape(): string {
   return `${width}x${height}`;
 }
 
-/** Whether the reader's side panel is open, and whether it is Ask Rx's (wider): set by `ReaderScreen` for everything inside it. */
-export const ReaderPanelOpen = createContext<boolean | 'rx'>(false);
+/** Whether the reader's side panel is open: set by `ReaderScreen` for everything inside it. */
+export const ReaderPanelOpen = createContext(false);
 
 /** Whether the doctor has put the section list away with the top bar's Contents button: set by `ReaderScreen` for everything inside it. */
 export const ReaderListHidden = createContext(false);
@@ -44,7 +45,7 @@ export const ReaderListHidden = createContext(false);
  * `ReaderScreen`, as it says; outside it (the screen that renders `ReaderScreen`), pass `panelOpen` and `listHidden`
  * as that screen is about to render it, or the frame is the closed one while the panel is open (review M3).
  */
-export function useReaderLayout(panelOpen?: boolean | 'rx', listHidden?: boolean): ReaderLayout {
+export function useReaderLayout(panelOpen?: boolean, listHidden?: boolean): ReaderLayout {
   const { width, height } = useWindowDimensions();
   const inside = useContext(ReaderPanelOpen);
   const hidden = useContext(ReaderListHidden);
@@ -58,6 +59,12 @@ export function useReaderLayout(panelOpen?: boolean | 'rx', listHidden?: boolean
 export function useAppLayout(reserve = 0): AppLayout {
   const { width, height } = useWindowDimensions();
   return appLayoutFor(width - reserve, height, Platform.OS === 'web');
+}
+
+/** The Library's panes for the current window ({@link libraryLayoutFor}); re-renders on rotate and resize. */
+export function useLibraryLayout(): LibraryLayout {
+  const { width, height } = useWindowDimensions();
+  return libraryLayoutFor(width, height, Platform.OS === 'web');
 }
 
 /** A card over the screen for the current window: a bottom sheet on phones, a centred card at most 640 wide on tablet and web. */
@@ -89,10 +96,11 @@ export function useFormTop(): number {
 
 /**
  * Whether the primary pointer is fine (a mouse or trackpad), read in the seam like every other device question: on
- * the web from `(pointer: fine)`; false where there is no such query (phone and tablet apps, a server render).
+ * the web from `(pointer: fine)`; false where there is no such query (phone and tablet apps, a server render). `any`:
+ * whether any pointer is fine (a tablet with a trackpad keyboard), not only the primary one.
  */
-export function hasFinePointer(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
+export function hasFinePointer(any = false): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(any ? '(any-pointer: fine)' : '(pointer: fine)').matches;
 }
 
 /**

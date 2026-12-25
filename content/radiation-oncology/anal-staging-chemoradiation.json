@@ -1,0 +1,3185 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "anal-staging-chemoradiation",
+    "title": "Anal cancer: anatomy, HIV, AJCC 9th staging and the chemoradiation trials",
+    "book": "perez-brady-8e",
+    "chapter": 68,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Anal canal carcinoma",
+      "Squamous cell carcinoma of the anus",
+      "Nigro regimen",
+      "ACT I trial",
+      "ACT II trial",
+      "RTOG 98-11",
+      "RTOG 87-04",
+      "Mitomycin 5-FU chemoradiation",
+      "Anal cancer in HIV",
+      "AJCC 9th anal cancer staging",
+      "Anal margin cancer"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4448,
+      "to": 4497
+    },
+    "guidelines": [
+      "NCCN Guidelines: Anal Carcinoma (current version)",
+      "ESMO anal cancer clinical practice guideline (Rao, Ann Oncol 2021)",
+      "AJCC Cancer Staging System, Anus, version 9 (Janczewski, CA Cancer J Clin 2023)",
+      "ASCRS clinical practice guidelines for anal squamous cell cancers (Dis Colon Rectum 2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-anal-t4",
+    "q-anal-8704"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-nigro-regimen",
+      "name": "Nigro regimen",
+      "definition": [
+        {
+          "text": "The first anal cancer chemoradiation (1974): 30 Gy over 3 weeks with infusional 5-FU and mitomycin C. Specimens showed no residual cancer, so it became definitive treatment, with APR kept for failure."
+        }
+      ],
+      "block": "b-anal-nigro"
+    },
+    {
+      "slug": "ro-act-ii-trial",
+      "name": "ACT II trial",
+      "definition": [
+        {
+          "text": "Anal cancer trial (940 patients) of 50.4 Gy in 28 fractions without a gap. Cisplatin matched mitomycin (complete response about 90% by 26 weeks), and maintenance chemotherapy added nothing."
+        }
+      ],
+      "block": "b-anal-act2"
+    },
+    {
+      "slug": "ro-rtog-98-11",
+      "name": "RTOG 98-11",
+      "definition": [
+        {
+          "text": "Anal cancer trial in which radiation with 5-FU and mitomycin beat induction then concurrent cisplatin and 5-FU: 5-year disease-free survival 68% vs 58%, overall survival 78% vs 71%."
+        }
+      ],
+      "block": "b-anal-9811"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-anal-anat",
+      "level": 1,
+      "text": "Anatomy, pathology, HPV and HIV, and how anal cancer spreads",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-anal-anat-canal",
+      "content": [
+        {
+          "text": "Measured the AJCC and UICC way, the "
+        },
+        {
+          "text": "anal canal is 3 to 4 cm long",
+          "bold": true
+        },
+        {
+          "text": ". Its upper end is the "
+        },
+        {
+          "text": "anorectal ring",
+          "bold": true
+        },
+        {
+          "text": ", the top of the sphincter complex and puborectalis that you feel on rectal examination. Its lower end is the "
+        },
+        {
+          "text": "anal verge",
+          "bold": true
+        },
+        {
+          "text": ", the point where canal lining gives way to true skin. The dentate line is not the staging boundary. Skin out to "
+        },
+        {
+          "text": "5 cm from the verge",
+          "bold": true
+        },
+        {
+          "text": " counts as "
+        },
+        {
+          "text": "perianal (anal margin) skin",
+          "bold": true
+        },
+        {
+          "text": ". In the female perineum the question is where the tumour started: one centred on the anus is an anal cancer, one centred on the vulva is a "
+        },
+        {
+          "text": "vulvar cancer",
+          "concept": "ro-vulvar-cancer"
+        },
+        {
+          "text": ". If you cannot tell, stage it as anal canal, which commits the patient to the fuller treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-anat-epith",
+      "content": [
+        {
+          "text": "From below upwards the lining changes four times: hair-bearing perianal skin, a hairless modified squamous zone up to the "
+        },
+        {
+          "text": "dentate line",
+          "bold": true
+        },
+        {
+          "text": ", about 2 cm of "
+        },
+        {
+          "text": "transitional (cloacogenic) zone",
+          "bold": true
+        },
+        {
+          "text": ", then rectal glandular mucosa. The transitional zone is where HPV acts most, much like the cervical "
+        },
+        {
+          "text": "transformation zone",
+          "concept": "ro-transformation-zone"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-anat-lymph",
+      "caption": "Lymph drainage of the anal region and what it means for the radiation field (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Site of tumour",
+        "First nodes",
+        "Field consequence"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-anat-lymph-1",
+          "cells": [
+            [
+              {
+                "text": "Perianal skin, verge, canal below the dentate line"
+              }
+            ],
+            [
+              {
+                "text": "Superficial inguinal (then femoral, external iliac)"
+              }
+            ],
+            [
+              {
+                "text": "Inguinal nodes are part of the elective volume for almost every canal cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-anat-lymph-2",
+          "cells": [
+            [
+              {
+                "text": "Around and above the dentate line"
+              }
+            ],
+            [
+              {
+                "text": "Internal pudendal, internal iliac, obturator"
+              }
+            ],
+            [
+              {
+                "text": "Internal iliac and obturator nodes in the pelvic CTV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-anat-lymph-3",
+          "cells": [
+            [
+              {
+                "text": "Upper canal"
+              }
+            ],
+            [
+              {
+                "text": "Perirectal (mesorectal) and superior rectal nodes up the inferior mesenteric chain"
+              }
+            ],
+            [
+              {
+                "text": "Mesorectum and presacral space in the CTV"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-path",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "85 to 90%",
+          "bold": true
+        },
+        {
+          "text": " of canal cancers are "
+        },
+        {
+          "text": "squamous cell carcinoma",
+          "bold": true
+        },
+        {
+          "text": ". The old labels basaloid, cloacogenic, transitional and keratinising are now all squamous cell carcinoma, because they behave and are treated the same. Most of the rest are "
+        },
+        {
+          "text": "adenocarcinomas",
+          "bold": true
+        },
+        {
+          "text": ": those from rectal-type mucosa that reach into the upper canal are staged and treated as rectal cancer; the rare ones from anal glands or fistulas are aggressive. The precursor is "
+        },
+        {
+          "text": "anal intraepithelial neoplasia",
+          "bold": true
+        },
+        {
+          "text": ", now reported as low- or high-grade squamous intraepithelial lesion (HSIL). Fewer than about 1% of AIN lesions a year become invasive."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-risk",
+      "content": [
+        {
+          "text": "The cause is "
+        },
+        {
+          "text": "high-risk HPV",
+          "bold": true,
+          "concept": "ro-hpv-cervical-cancer"
+        },
+        {
+          "text": ", mainly "
+        },
+        {
+          "text": "HPV 16",
+          "bold": true
+        },
+        {
+          "text": ", found in about "
+        },
+        {
+          "text": "85%",
+          "bold": true
+        },
+        {
+          "text": " of anal squamous cancers. Risk rises with receptive anal intercourse, many sexual partners and a history of cervical, vulvar or vaginal neoplasia. "
+        },
+        {
+          "text": "Loss of cell-mediated immunity",
+          "bold": true
+        },
+        {
+          "text": " multiplies the risk: in the US AIDS-cancer registry linkage the relative risk was about "
+        },
+        {
+          "text": "38 in men and 7 in women with HIV",
+          "bold": true
+        },
+        {
+          "text": ", and organ-transplant recipients carry about a 10-fold excess. Antiretroviral therapy has not cut the incidence, because people with HIV now live long enough for HPV disease to progress. "
+        },
+        {
+          "text": "Smoking",
+          "bold": true
+        },
+        {
+          "text": " adds up to a 4-fold risk and may worsen local control. Haemorrhoids, fissures, fistulas and inflammatory bowel disease are not risk factors."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-spread",
+      "content": [
+        {
+          "text": "Anal cancer spreads "
+        },
+        {
+          "text": "locally and to nodes far more than by blood",
+          "bold": true
+        },
+        {
+          "text": ". It reaches the sphincter muscles early, and about half have grown up into the rectum or down onto the perianal skin. In women the rectovaginal septum is a common route forward; prostate invasion in men is less frequent. About "
+        },
+        {
+          "text": "a quarter have nodal disease",
+          "bold": true
+        },
+        {
+          "text": " at diagnosis; inguinal nodes are clinically involved in up to about 20% and occultly in another 10 to 20%. Under 10% have distant metastases at presentation (liver, lung, para-aortic nodes). After treatment, "
+        },
+        {
+          "text": "pelvic (locoregional) failure is commoner than distant failure",
+          "bold": true
+        },
+        {
+          "text": ", which is why the radiation volume, not systemic therapy, decides most outcomes."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anal-extiliac-trap",
+      "title": "Where people go wrong: calling external iliac nodes metastatic",
+      "content": [
+        {
+          "text": "Older UICC/AJCC editions (and some text that still quotes them) put external iliac nodes in M1. Since the "
+        },
+        {
+          "text": "AJCC 8th edition",
+          "bold": true
+        },
+        {
+          "text": " they are "
+        },
+        {
+          "text": "regional: N1b",
+          "bold": true
+        },
+        {
+          "text": " (external iliac alone) or "
+        },
+        {
+          "text": "N1c",
+          "bold": true
+        },
+        {
+          "text": " (external iliac plus inguinal, mesorectal or internal iliac). "
+        },
+        {
+          "text": "Common iliac and para-aortic nodes are M1.",
+          "bold": true
+        },
+        {
+          "text": " A patient with external iliac nodes is still treated for cure with chemoradiation."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anal-field-pearl",
+      "content": [
+        {
+          "text": "HPV disease is a field disease.",
+          "bold": true
+        },
+        {
+          "text": " Every woman with anal cancer needs a gynaecological examination and cervical screening, and every patient needs the perianal skin and genitals examined: synchronous or later cervical, vulvar, vaginal and penile neoplasia are common."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-nodes",
+      "questionId": "q-anal-nodes"
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-staging",
+      "level": 1,
+      "text": "Workup, AJCC 9th staging and prognosis",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-anal-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Digital rectal examination and anoscopy",
+              "bold": true
+            },
+            {
+              "text": ", often under anaesthesia: size, distance from the verge, circumferential extent, sphincter tone and continence, fixation, vaginal or prostatic involvement. Measure the tumour: size is the T category."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Biopsy",
+              "bold": true
+            },
+            {
+              "text": " of the primary. "
+            },
+            {
+              "text": "Fine-needle aspiration or core biopsy of an enlarged inguinal node",
+              "bold": true
+            },
+            {
+              "text": ", since about half of palpable inguinal nodes are only reactive."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "MRI pelvis",
+              "bold": true
+            },
+            {
+              "text": " for the primary and pelvic nodes (the most accurate test); "
+            },
+            {
+              "text": "CT chest and abdomen",
+              "bold": true
+            },
+            {
+              "text": "; "
+            },
+            {
+              "text": "PET-CT",
+              "bold": true
+            },
+            {
+              "text": " is recommended by NCCN and changes nodal staging in roughly a quarter, but false positives in the groin are common."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "HIV test",
+              "bold": true
+            },
+            {
+              "text": " for everyone not known to be positive; if positive, CD4 count and viral load. Blood count, renal and liver function before "
+            },
+            {
+              "text": "mitomycin",
+              "concept": "ro-mitomycin-c"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Gynaecological examination and cervical screening in women; pregnancy test; "
+            },
+            {
+              "text": "fertility counselling",
+              "bold": true
+            },
+            {
+              "text": " (sperm banking, ovarian protection) before pelvic radiation."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Colonoscopy is often done but seldom changes management."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-tnm",
+      "caption": "Anal canal and perianal TNM, AJCC 8th and version 9 (T sizes and N1a/N1b/N1c unchanged; version 9 adds obturator nodes to N1a)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-tnm-1",
+          "cells": [
+            [
+              {
+                "text": "T1"
+              }
+            ],
+            [
+              {
+                "text": "2 cm or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-2",
+          "cells": [
+            [
+              {
+                "text": "T2"
+              }
+            ],
+            [
+              {
+                "text": "More than 2 cm, up to 5 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-3",
+          "cells": [
+            [
+              {
+                "text": "T3"
+              }
+            ],
+            [
+              {
+                "text": "More than 5 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-4",
+          "cells": [
+            [
+              {
+                "text": "T4"
+              }
+            ],
+            [
+              {
+                "text": "Any size, invading an adjacent organ: vagina, urethra, bladder. Invasion of the rectal wall, perianal skin, subcutaneous tissue or sphincter alone is "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " T4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-5",
+          "cells": [
+            [
+              {
+                "text": "N1a"
+              }
+            ],
+            [
+              {
+                "text": "Inguinal, mesorectal (including superior rectal), internal iliac or obturator nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-6",
+          "cells": [
+            [
+              {
+                "text": "N1b"
+              }
+            ],
+            [
+              {
+                "text": "External iliac nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-7",
+          "cells": [
+            [
+              {
+                "text": "N1c"
+              }
+            ],
+            [
+              {
+                "text": "External iliac plus any N1a node"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-tnm-8",
+          "cells": [
+            [
+              {
+                "text": "M1"
+              }
+            ],
+            [
+              {
+                "text": "Distant metastasis, including common iliac and para-aortic nodes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-ajcc9",
+      "caption": "Stage groups: what the AJCC 9th edition (version 9, 2023) changed",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "AJCC 8th (book)",
+        "AJCC 9th (current)"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-ajcc9-1",
+          "cells": [
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "T1 N0"
+              }
+            ],
+            [
+              {
+                "text": "T1 N0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-2",
+          "cells": [
+            [
+              {
+                "text": "IIA"
+              }
+            ],
+            [
+              {
+                "text": "T2 N0"
+              }
+            ],
+            [
+              {
+                "text": "T2 N0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-3",
+          "cells": [
+            [
+              {
+                "text": "IIB"
+              }
+            ],
+            [
+              {
+                "text": "T3 N0"
+              }
+            ],
+            [
+              {
+                "text": "T1 to T2 N1",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-4",
+          "cells": [
+            [
+              {
+                "text": "IIIA"
+              }
+            ],
+            [
+              {
+                "text": "T1 to T2 N1"
+              }
+            ],
+            [
+              {
+                "text": "T3 N0 or T3 N1",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-5",
+          "cells": [
+            [
+              {
+                "text": "IIIB"
+              }
+            ],
+            [
+              {
+                "text": "T4 N0"
+              }
+            ],
+            [
+              {
+                "text": "T4 N0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-6",
+          "cells": [
+            [
+              {
+                "text": "IIIC"
+              }
+            ],
+            [
+              {
+                "text": "T3 to T4 N1"
+              }
+            ],
+            [
+              {
+                "text": "T4 N1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-7",
+          "cells": [
+            [
+              {
+                "text": "IV"
+              }
+            ],
+            [
+              {
+                "text": "Any M1"
+              }
+            ],
+            [
+              {
+                "text": "Any M1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-ajcc9-8",
+          "cells": [
+            [
+              {
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "text": "Tis (HSIL)"
+              }
+            ],
+            [
+              {
+                "text": "Removed: HSIL is not given a stage"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-ajcc9-why",
+      "content": [
+        {
+          "text": "The 8th edition grouped T1 to T2 N1 tumours as stage IIIA, yet in the National Cancer Database these patients lived "
+        },
+        {
+          "text": "longer",
+          "bold": true
+        },
+        {
+          "text": " than those with T3 N0 (stage IIB). The "
+        },
+        {
+          "text": "AJCC version 9 anus chapter",
+          "bold": true
+        },
+        {
+          "text": " (Janczewski, CA Cancer J Clin 2023) therefore swapped them, because "
+        },
+        {
+          "text": "T category predicts survival more strongly than node status",
+          "bold": true
+        },
+        {
+          "text": " in anal cancer. Version 9 also drops Tis and stage 0, since HSIL is not invasive cancer, and names the obturator nodes as N1a. The Perez 8e chapter prints the 8th edition table, and its text still calls external iliac nodes M1; use version 9 today. "
+        },
+        {
+          "text": "Perianal (anal margin) cancers are staged with the same anus system",
+          "bold": true
+        },
+        {
+          "text": " (since the 8th edition), not with the skin cancer table the book reprints from UICC 7th."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-ajcc9",
+      "questionId": "q-anal-ajcc9"
+    },
+    {
+      "type": "table",
+      "id": "b-anal-prog-groups",
+      "caption": "RTOG 98-11 prognostic groups by tumour size and nodes (3-year figures, our layout)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Disease-free survival",
+        "Colostomy (crude)",
+        "Overall survival"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-prog-groups-1",
+          "cells": [
+            [
+              {
+                "text": "5 cm or less, node negative"
+              }
+            ],
+            [
+              {
+                "text": "74%"
+              }
+            ],
+            [
+              {
+                "text": "11%"
+              }
+            ],
+            [
+              {
+                "text": "86%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-prog-groups-2",
+          "cells": [
+            [
+              {
+                "text": "Over 5 cm, node negative"
+              }
+            ],
+            [
+              {
+                "text": "65%"
+              }
+            ],
+            [
+              {
+                "text": "17%"
+              }
+            ],
+            [
+              {
+                "text": "75%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-prog-groups-3",
+          "cells": [
+            [
+              {
+                "text": "5 cm or less, node positive"
+              }
+            ],
+            [
+              {
+                "text": "48%"
+              }
+            ],
+            [
+              {
+                "text": "9%"
+              }
+            ],
+            [
+              {
+                "text": "75%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-prog-groups-4",
+          "cells": [
+            [
+              {
+                "text": "Over 5 cm, node positive"
+              }
+            ],
+            [
+              {
+                "text": "30%"
+              }
+            ],
+            [
+              {
+                "text": "24%"
+              }
+            ],
+            [
+              {
+                "text": "63%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-prog",
+      "content": [
+        {
+          "text": "Read the table this way: "
+        },
+        {
+          "text": "tumour size predicts colostomy",
+          "bold": true
+        },
+        {
+          "text": " (over 5 cm, hazard ratio about 1.8 for colostomy in RTOG 98-11), while "
+        },
+        {
+          "text": "nodes predict survival but not primary control",
+          "bold": true
+        },
+        {
+          "text": ". Both together are worst. In the NCDB, 5-year survival fell from about 69% for T1 to about 34% for T4, and from about 63% to 37% with nodal disease. Other adverse factors are male sex, continued smoking, a low CD4 count or AIDS in people with HIV, and a slow or incomplete response to chemoradiation. Molecular markers such as p53 and Ki-67 do not yet guide treatment. "
+        },
+        {
+          "text": "p16-positive",
+          "bold": true,
+          "concept": "ro-p16-immunohistochemistry"
+        },
+        {
+          "text": " (HPV-driven) tumours",
+          "bold": true
+        },
+        {
+          "text": " do better than p16-negative ones in several series, but p16 does not change today's treatment outside trials."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-t4",
+      "questionId": "q-anal-t4"
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-crt",
+      "level": 1,
+      "text": "Chemoradiation: from Nigro to ACT II",
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-anal-nigro",
+      "content": [
+        {
+          "text": "In 1974 "
+        },
+        {
+          "text": "Norman Nigro",
+          "bold": true
+        },
+        {
+          "text": " at Wayne State gave three patients "
+        },
+        {
+          "text": "30 Gy over 3 weeks with infusional 5-FU and a bolus of mitomycin C",
+          "bold": true
+        },
+        {
+          "text": " as a prelude to "
+        },
+        {
+          "text": "abdominoperineal resection",
+          "concept": "ro-abdominoperineal-resection"
+        },
+        {
+          "text": " (APR). The resected specimens showed no residual cancer. Within a decade the preoperative regimen had become "
+        },
+        {
+          "text": "definitive treatment",
+          "bold": true
+        },
+        {
+          "text": ", with APR kept for persistent or recurrent disease. No randomised trial ever compared chemoradiation with APR; series showing equal survival with the anus kept in most patients were enough."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-act1",
+      "content": [
+        {
+          "text": "The UK "
+        },
+        {
+          "text": "ACT I",
+          "bold": true
+        },
+        {
+          "text": " trial (UKCCCR, Lancet 1996) randomised "
+        },
+        {
+          "text": "577",
+          "bold": true
+        },
+        {
+          "text": " patients with canal or margin cancers to "
+        },
+        {
+          "text": "45 Gy",
+          "bold": true
+        },
+        {
+          "text": " in 20 to 25 fractions alone or with "
+        },
+        {
+          "text": "5-FU",
+          "bold": true
+        },
+        {
+          "text": " (infusion in the first and last weeks) and "
+        },
+        {
+          "text": "mitomycin 12 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " on day 1. Responders got a boost after a "
+        },
+        {
+          "text": "6-week gap",
+          "bold": true
+        },
+        {
+          "text": " (15 Gy external beam or 25 Gy iridium-192 implant). Three-year "
+        },
+        {
+          "text": "locoregional failure fell from 61% to 39%",
+          "bold": true
+        },
+        {
+          "text": ". Survival was not significantly better at first; at about 13 years, chemoradiation still gave fewer anal cancer deaths and better colostomy-free survival, with an overall survival trend (hazard ratio 0.86). The smaller "
+        },
+        {
+          "text": "EORTC 22861",
+          "bold": true
+        },
+        {
+          "text": " trial (103 patients, locally advanced) agreed: 5-year locoregional failure about 32% vs 48% and better colostomy-free survival."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-8704",
+      "content": [
+        {
+          "text": "Was mitomycin needed, given its marrow toxicity? "
+        },
+        {
+          "text": "RTOG 87-04/ECOG 1289",
+          "bold": true
+        },
+        {
+          "text": " (Flam, JCO 1996; "
+        },
+        {
+          "text": "291",
+          "bold": true
+        },
+        {
+          "text": " patients) gave 45 to 50.4 Gy with 5-FU, with or without "
+        },
+        {
+          "text": "mitomycin 10 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " on days 1 and 29. Mitomycin halved "
+        },
+        {
+          "text": "4-year colostomy (9% vs 22%)",
+          "bold": true
+        },
+        {
+          "text": " and local failure (16% vs 34%) and raised disease-free survival (73% vs 51%), without a significant overall survival difference. Toxic deaths were 2.7% vs 0.7%. "
+        },
+        {
+          "text": "Mitomycin stayed.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anal-mmc-pearl",
+      "content": [
+        {
+          "text": "ACT I proved chemotherapy is needed; RTOG 87-04 proved mitomycin is needed.",
+          "bold": true
+        },
+        {
+          "text": " Together they fixed RT + 5-FU + mitomycin as the standard every later trial had to beat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-8704",
+      "questionId": "q-anal-8704"
+    },
+    {
+      "type": "text",
+      "id": "b-anal-9811",
+      "content": [
+        {
+          "text": "RTOG 98-11",
+          "bold": true
+        },
+        {
+          "text": " (Ajani, JAMA 2008; final report Gunderson, JCO 2012; "
+        },
+        {
+          "text": "649",
+          "bold": true
+        },
+        {
+          "text": " evaluable) tested cisplatin. The control arm was RT with 5-FU and mitomycin. The experimental arm gave "
+        },
+        {
+          "text": "two cycles of induction cisplatin and 5-FU",
+          "bold": true
+        },
+        {
+          "text": ", then RT with cisplatin and 5-FU. Radiation was 45 Gy in 1.8 Gy fractions, with a boost to 55 to 59 Gy for T3, T4, node-positive or residual T2 disease, "
+        },
+        {
+          "text": "without a planned gap",
+          "bold": true
+        },
+        {
+          "text": ". At 5 years the mitomycin arm won on "
+        },
+        {
+          "text": "disease-free survival (68% vs 58%)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "overall survival (78% vs 71%)",
+          "bold": true
+        },
+        {
+          "text": ", with colostomy (about 12% vs 17%) and locoregional failure (about 20% vs 27%) trending the same way. Mitomycin gave more grade 3 to 4 haematological toxicity; late severe toxicity was the same."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-act2",
+      "content": [
+        {
+          "text": "The cisplatin arm of RTOG 98-11 also delayed radiation by about two months of induction, so was cisplatin worse, or the delay? "
+        },
+        {
+          "text": "ACT II",
+          "bold": true
+        },
+        {
+          "text": " (James, Lancet Oncol 2013; "
+        },
+        {
+          "text": "940",
+          "bold": true
+        },
+        {
+          "text": " patients) answered with a 2 x 2 design and no induction: "
+        },
+        {
+          "text": "50.4 Gy in 28 fractions without a gap",
+          "bold": true
+        },
+        {
+          "text": ", 5-FU 1,000 mg/m²/day on days 1 to 4 and 29 to 32, with either "
+        },
+        {
+          "text": "mitomycin 12 mg/m² on day 1",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "cisplatin 60 mg/m² on days 1 and 29",
+          "bold": true
+        },
+        {
+          "text": "; then two cycles of maintenance cisplatin and 5-FU or none. Complete response by 26 weeks was about "
+        },
+        {
+          "text": "90% in both arms",
+          "bold": true
+        },
+        {
+          "text": " (the 8e text prints 94% and 95%; the primary paper reports about 90% in each arm), and 3-year progression-free survival was the same with either drug and "
+        },
+        {
+          "text": "the same with or without maintenance (74% vs 73%)",
+          "bold": true
+        },
+        {
+          "text": ". Mitomycin caused more grade 3 to 4 haematological toxicity (about 26% vs 16%) but similar neutropenic sepsis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-accord",
+      "content": [
+        {
+          "text": "ACCORD 03",
+          "bold": true
+        },
+        {
+          "text": " (Peiffert, JCO 2012; 307 patients with tumours 4 cm or more or node-positive) used a 2 x 2 design too: induction cisplatin-5-FU or not, and a standard 15 Gy boost or a higher one (20 to 25 Gy) after 45 Gy with cisplatin-5-FU. "
+        },
+        {
+          "text": "Neither induction nor the higher boost improved 5-year colostomy-free survival.",
+          "bold": true
+        },
+        {
+          "text": " The message of ACT II and ACCORD 03 together: "
+        },
+        {
+          "text": "the cure comes from the chemoradiation itself",
+          "bold": true
+        },
+        {
+          "text": "; chemotherapy before or after adds toxicity, not control."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anal-trial-table",
+      "caption": "Practice-defining anal cancer trials (our summary)",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Question",
+        "Result that changed practice"
+      ],
+      "rows": [
+        {
+          "id": "r-anal-trial-table-1",
+          "cells": [
+            [
+              {
+                "text": "Nigro (1974)"
+              }
+            ],
+            [
+              {
+                "text": "Preoperative 30 Gy + 5-FU + mitomycin"
+              }
+            ],
+            [
+              {
+                "text": "Cancers disappeared; chemoradiation became definitive therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-2",
+          "cells": [
+            [
+              {
+                "text": "ACT I (1996, 577)"
+              }
+            ],
+            [
+              {
+                "text": "RT alone vs RT + 5-FU + mitomycin"
+              }
+            ],
+            [
+              {
+                "text": "Locoregional failure 61% to 39%; fewer anal cancer deaths long term"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-3",
+          "cells": [
+            [
+              {
+                "text": "EORTC 22861 (1997, 103)"
+              }
+            ],
+            [
+              {
+                "text": "Same question, advanced disease"
+              }
+            ],
+            [
+              {
+                "text": "Better local control and colostomy-free survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-4",
+          "cells": [
+            [
+              {
+                "text": "RTOG 87-04 (1996, 291)"
+              }
+            ],
+            [
+              {
+                "text": "RT + 5-FU with or without mitomycin"
+              }
+            ],
+            [
+              {
+                "text": "Colostomy 22% to 9%: mitomycin is needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-5",
+          "cells": [
+            [
+              {
+                "text": "RTOG 98-11 (2008/2012, 649)"
+              }
+            ],
+            [
+              {
+                "text": "Mitomycin CRT vs induction then cisplatin CRT"
+              }
+            ],
+            [
+              {
+                "text": "Mitomycin arm: better DFS and OS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-6",
+          "cells": [
+            [
+              {
+                "text": "ACCORD 03 (2012, 307)"
+              }
+            ],
+            [
+              {
+                "text": "Induction; boost dose escalation"
+              }
+            ],
+            [
+              {
+                "text": "Neither helped colostomy-free survival"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anal-trial-table-7",
+          "cells": [
+            [
+              {
+                "text": "ACT II (2013, 940)"
+              }
+            ],
+            [
+              {
+                "text": "Mitomycin vs cisplatin; maintenance"
+              }
+            ],
+            [
+              {
+                "text": "Equal efficacy; maintenance useless; 50.4 Gy no gap"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-9811",
+      "questionId": "q-anal-9811"
+    },
+    {
+      "type": "text",
+      "id": "b-anal-cape",
+      "content": [
+        {
+          "text": "Capecitabine",
+          "bold": true,
+          "concept": "ro-capecitabine-with-radiation"
+        },
+        {
+          "text": " 825 mg/m² twice daily on radiation days",
+          "bold": true
+        },
+        {
+          "text": " can replace infusional 5-FU (UK phase II with a single mitomycin dose; accepted by NCCN and ESMO and now usual in UK practice). It spares the patient a pump and a port. "
+        },
+        {
+          "text": "Anti-EGFR drugs",
+          "bold": true
+        },
+        {
+          "text": " added to chemoradiation were tried and dropped: ACCORD 16 stopped early with 88% grade 3 to 4 toxicity, and ECOG 3205 and AMC 045 (in people with HIV) gave high toxicity with locoregional failure no better than standard."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anal-cis-trap",
+      "title": "Where people go wrong: 'cisplatin failed in RTOG 98-11, so never use it'",
+      "content": [
+        {
+          "text": "RTOG 98-11 changed two things at once: the drug "
+        },
+        {
+          "text": "and",
+          "bold": true
+        },
+        {
+          "text": " two months of induction before radiation. ACT II, with no induction, found "
+        },
+        {
+          "text": "cisplatin as effective as mitomycin",
+          "bold": true
+        },
+        {
+          "text": ". Mitomycin with 5-FU stays the standard, but "
+        },
+        {
+          "text": "concurrent cisplatin is a sound alternative",
+          "bold": true
+        },
+        {
+          "text": " when mitomycin is risky (poor marrow, frailty). What is wrong is "
+        },
+        {
+          "text": "induction chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " that delays radiation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-act2",
+      "questionId": "q-anal-act2"
+    },
+    {
+      "type": "heading",
+      "id": "h-anal-special",
+      "level": 1,
+      "text": "Special situations: HIV, perianal cancer, adenocarcinoma, the unfit and metastatic disease",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-anal-hiv",
+      "content": [
+        {
+          "text": "People with HIV present about "
+        },
+        {
+          "text": "20 years younger",
+          "bold": true
+        },
+        {
+          "text": " and were excluded from most trials. Give them the "
+        },
+        {
+          "text": "same full-dose chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ", with antiretroviral therapy continued (check drug interactions and avoid marrow-toxic agents such as zidovudine where possible). Expect "
+        },
+        {
+          "text": "harsher acute reactions",
+          "bold": true
+        },
+        {
+          "text": ": skin breakdown in the perineum, "
+        },
+        {
+          "text": "proctitis",
+          "concept": "ro-radiation-proctitis"
+        },
+        {
+          "text": " and falling blood counts. A "
+        },
+        {
+          "text": "CD4 count under 200/µL",
+          "bold": true
+        },
+        {
+          "text": " or an AIDS diagnosis predicts worse toxicity and poorer control; lower CD4 counts are linked to more recurrences. Control rates are similar to HIV-negative patients in many modern series, but when people with HIV die after treatment, the cause is more often the anal cancer itself than other illness."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anal-hiv-pearl",
+      "content": [
+        {
+          "text": "Do not cut the dose or drop mitomycin just because the patient has HIV.",
+          "bold": true
+        },
+        {
+          "text": " NCCN treats people with HIV on effective antiretroviral therapy exactly like others; individual dose changes are made for a low CD4 count, active AIDS illness or poor marrow, not for the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-hiv",
+      "questionId": "q-anal-hiv"
+    },
+    {
+      "type": "text",
+      "id": "b-anal-perianal",
+      "content": [
+        {
+          "text": "Perianal (anal margin) cancers",
+          "bold": true
+        },
+        {
+          "text": " behave like skin cancer and can often be cut out. "
+        },
+        {
+          "text": "Wide local excision",
+          "bold": true
+        },
+        {
+          "text": " is enough for a "
+        },
+        {
+          "text": "T1 N0 (or selected T2 N0), well or moderately differentiated tumour",
+          "bold": true
+        },
+        {
+          "text": " that can be removed with a clear margin (about "
+        },
+        {
+          "text": "1 cm",
+          "bold": true
+        },
+        {
+          "text": " is the usual target) "
+        },
+        {
+          "text": "without harming the sphincter",
+          "bold": true
+        },
+        {
+          "text": "; fewer than 5% of small well-differentiated tumours have nodal spread. If the margin is involved and re-excision is not possible, give radiation or chemoradiation. The UK "
+        },
+        {
+          "text": "PLATO ACT3",
+          "bold": true
+        },
+        {
+          "text": " cohort tested this: small margin tumours were excised, those with a clear margin were observed, and those with a margin of 1 mm or less had lower-dose chemoradiation. Larger margin tumours, or any that reach into the canal, get the same chemoradiation as canal cancer. The regional nodes are the "
+        },
+        {
+          "text": "inguinal",
+          "bold": true
+        },
+        {
+          "text": " nodes (about 10% risk, mainly with T3 to T4 or poorly differentiated tumours, which is when elective groin radiation is added). For a tumour inside the canal, local excision followed by radiation has no proven advantage over chemoradiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-adeno",
+      "content": [
+        {
+          "text": "Adenocarcinoma",
+          "bold": true
+        },
+        {
+          "text": " of the upper canal arising in rectal-type mucosa is managed as low rectal cancer: see \"Rectal cancer neoadjuvant therapy: German trial, short course and TNT\". Adenocarcinoma from "
+        },
+        {
+          "text": "anal glands or fistula tracts",
+          "bold": true
+        },
+        {
+          "text": " is more aggressive and spreads early; the usual approach is neoadjuvant chemoradiation followed by "
+        },
+        {
+          "text": "APR",
+          "bold": true
+        },
+        {
+          "text": ", because chemoradiation alone fails more often than in squamous cancer. Five-year survival after surgery alone is under about 50%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-unfit",
+      "content": [
+        {
+          "text": "For a patient "
+        },
+        {
+          "text": "too frail for any chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ", radiation alone still cures many small tumours: older series controlled roughly 90% of T1, 65 to 75% of T2 and under half of T3 to T4 tumours, using about "
+        },
+        {
+          "text": "60 to 65 Gy",
+          "bold": true
+        },
+        {
+          "text": " to the primary in 1.8 to 2 Gy fractions (sometimes with a brachytherapy boost) and 36 to 50 Gy to elective nodes. For an older patient who can take some chemotherapy, a single dose of mitomycin with capecitabine is a gentler alternative to two mitomycin doses with infusional 5-FU."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anal-met",
+      "content": [
+        {
+          "text": "Metastatic or unresectable recurrent disease.",
+          "bold": true
+        },
+        {
+          "text": " The "
+        },
+        {
+          "text": "InterAACT",
+          "bold": true
+        },
+        {
+          "text": " randomised phase II trial (Rao, JCO 2020) made "
+        },
+        {
+          "text": "carboplatin and paclitaxel",
+          "bold": true
+        },
+        {
+          "text": " first-line, with response similar to cisplatin-5-FU but far less grade 3 to 4 toxicity (about 36% vs 62%) and median survival about 20 months. The Perez 8e text describes "
+        },
+        {
+          "text": "POD1UM-303/InterAACT 2",
+          "bold": true
+        },
+        {
+          "text": " as ongoing; it has since reported (Rao, Lancet 2025; "
+        },
+        {
+          "text": "308",
+          "bold": true
+        },
+        {
+          "text": " patients): adding the PD-1 antibody "
+        },
+        {
+          "text": "retifanlimab",
+          "bold": true
+        },
+        {
+          "text": " to carboplatin-paclitaxel improved median progression-free survival from "
+        },
+        {
+          "text": "7.4 to 9.3 months",
+          "bold": true
+        },
+        {
+          "text": " (hazard ratio 0.63), with an overall survival trend, and the US FDA approved it in May 2025. Second-line nivolumab gives responses in about a quarter. Pelvic radiation remains useful for "
+        },
+        {
+          "text": "palliation",
+          "bold": true
+        },
+        {
+          "text": " of bleeding, pain and obstruction."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-anal-india-1",
+      "content": [
+        {
+          "text": "Anal cancer is uncommon in India, but it presents late. In an "
+        },
+        {
+          "text": "AIIMS New Delhi",
+          "bold": true
+        },
+        {
+          "text": " series of 83 patients with anal canal squamous cancer (Gulf J Oncolog 2011), most were men and about "
+        },
+        {
+          "text": "half had advanced disease",
+          "bold": true
+        },
+        {
+          "text": ", and fewer than a third were alive without disease with the sphincter kept. India has about "
+        },
+        {
+          "text": "2.5 million people living with HIV",
+          "bold": true
+        },
+        {
+          "text": " (NACO estimates, 2023), most now on free antiretroviral therapy under the National AIDS Control Programme; as they live longer, HPV-related anal cancer will rise, so offer an HIV test to every patient and ask about anal symptoms in HIV clinics. In practice, an inguinal node in an Indian patient is often first assumed to be tuberculous or reactive: "
+        },
+        {
+          "text": "sample the node",
+          "bold": true
+        },
+        {
+          "text": " before you leave the groin out of the field."
+        }
+      ],
+      "sources": [
+        "Anal canal SCC: disease profile and treatment results, AIIMS New Delhi. Gulf J Oncolog 2011;(10):27-32",
+        "NACO. India HIV Estimates 2023: technical report. MoHFW, New Delhi"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anal-perianal",
+      "questionId": "q-anal-perianal"
+    },
+    {
+      "type": "summary",
+      "id": "b-anal-sum1",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "The canal runs 3 to 4 cm from the anorectal ring to the verge; perianal skin is within 5 cm of the verge."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "HPV 16 drives about 85%; HIV, transplant immunosuppression and smoking raise the risk."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Spread is local and nodal; external iliac nodes are N1b, common iliac are M1."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "AJCC 9th: T1 to T2 N1 is now IIB and T3 N0 to N1 is IIIA, because T matters more than N."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Size predicts colostomy; nodes predict survival (RTOG 98-11 groups)."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Standard: RT with 5-FU (or capecitabine) and mitomycin, no planned gap (Nigro, ACT I, RTOG 87-04, RTOG 98-11)."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Cisplatin is an equal concurrent alternative (ACT II); induction and maintenance chemotherapy add nothing."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "HIV: same full treatment; CD4 under 200 predicts toxicity. Metastatic: carboplatin-paclitaxel with retifanlimab."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-anal-nodes",
+      "stem": [
+        {
+          "text": "A 55-year-old woman with a 4 cm anal canal squamous cancer has an enlarged left external iliac node and a biopsy-proven left inguinal node on PET-CT. Nothing else is seen. What is her N category under the AJCC 8th and 9th editions?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "N1a"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "N1b"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "N1c"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "M1"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Inguinal nodes alone would be N1a, but the external iliac node moves her up."
+            }
+          ],
+          "B": [
+            {
+              "text": "N1b is external iliac nodes alone; she also has an inguinal node."
+            }
+          ],
+          "D": [
+            {
+              "text": "External iliac nodes were M1 in older editions; since the 8th edition they are regional. Common iliac nodes are M1."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "External iliac plus any inguinal, mesorectal or internal iliac node is "
+          },
+          {
+            "text": "N1c",
+            "bold": true
+          },
+          {
+            "text": ", and she is still treated for cure with chemoradiation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "N1a inguinal, mesorectal or internal iliac; N1b external iliac; N1c both."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Inguinal only."
+            }
+          ],
+          "B": [
+            {
+              "text": "External iliac only."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Old editions only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging System, Anus, version 9 (2023)"
+          },
+          {
+            "source": "Janczewski LM et al. CA Cancer J Clin 2023;73(5):516-523"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "nodes"
+      ],
+      "teaches": [
+        "b-anal-extiliac-trap",
+        "b-anal-tnm"
+      ]
+    },
+    {
+      "id": "q-anal-ajcc9",
+      "stem": [
+        {
+          "text": "A man has a 1.8 cm anal canal squamous cancer and one biopsy-proven inguinal node, M0. What stage is he under the AJCC 9th edition (version 9)?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stage IIA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stage IIB"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stage IIIA"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stage IIIC"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "IIA is T2 N0; he has a node."
+            }
+          ],
+          "C": [
+            {
+              "text": "This was his stage under the 8th edition; version 9 moved T1 to T2 N1 down to IIB because these patients outlive T3 N0."
+            }
+          ],
+          "D": [
+            {
+              "text": "IIIC is now T4 N1."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In AJCC version 9, "
+          },
+          {
+            "text": "T1 to T2 N1 is stage IIB",
+            "bold": true
+          },
+          {
+            "text": " and T3 N0 to N1 is IIIA. The change followed NCDB data showing that T category drives survival more than nodes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Version 9: small tumour with nodes = IIB; big tumour = IIIA."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "T2 N0."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "8th edition stage."
+            }
+          ],
+          "D": [
+            {
+              "text": "T4 N1."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Janczewski LM et al. CA Cancer J Clin 2023;73(5):516-523"
+          },
+          {
+            "source": "American Cancer Society. Anal cancer stages (AJCC version 9)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "AJCC 9th"
+      ],
+      "teaches": [
+        "b-anal-ajcc9"
+      ]
+    },
+    {
+      "id": "q-anal-t4",
+      "stem": [
+        {
+          "text": "Which finding makes an anal canal squamous cancer T4?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Invasion of the external sphincter"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Spread onto the perianal skin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Invasion of the posterior vaginal wall"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Tumour larger than 5 cm"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Sphincter invasion is common and is specifically excluded from T4."
+            }
+          ],
+          "B": [
+            {
+              "text": "Perianal skin spread is also excluded; size decides T in that case."
+            }
+          ],
+          "D": [
+            {
+              "text": "Over 5 cm is T3; T4 is about the organ invaded, not size."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "T4 means invasion of an "
+          },
+          {
+            "text": "adjacent organ",
+            "bold": true
+          },
+          {
+            "text": " such as the "
+          },
+          {
+            "text": "vagina, urethra or bladder",
+            "bold": true
+          },
+          {
+            "text": ". Rectal wall, perianal skin, subcutaneous tissue and sphincter muscle do not count."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "T4 = another organ (vagina, urethra, bladder)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Excluded."
+            }
+          ],
+          "B": [
+            {
+              "text": "Excluded."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is T3."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging System, Anus, version 9 (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-anal-tnm"
+      ]
+    },
+    {
+      "id": "q-anal-8704",
+      "stem": [
+        {
+          "text": "What did RTOG 87-04 establish about mitomycin C in anal cancer chemoradiation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It improved overall survival significantly"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It reduced colostomy and local failure, without a significant survival gain"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It could be dropped because 5-FU alone gave the same local control"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It reduced acute toxicity compared with 5-FU alone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Survival was not significantly different; disease-free survival was."
+            }
+          ],
+          "C": [
+            {
+              "text": "That was the hypothesis the trial disproved: local failure doubled without mitomycin."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mitomycin added haematological toxicity and more toxic deaths."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Adding mitomycin to RT and 5-FU cut "
+          },
+          {
+            "text": "4-year colostomy from 22% to 9%",
+            "bold": true
+          },
+          {
+            "text": " and local failure from 34% to 16%, and raised disease-free survival, at the cost of more marrow toxicity."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "87-04: mitomycin keeps the anus (colostomy 22% to 9%)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not significant."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Disproved."
+            }
+          ],
+          "D": [
+            {
+              "text": "More toxicity."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Flam M et al. J Clin Oncol 1996;14:2527-2539"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "evidence",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-anal-8704"
+      ]
+    },
+    {
+      "id": "q-anal-9811",
+      "stem": [
+        {
+          "text": "In RTOG 98-11 the cisplatin arm did worse than the mitomycin arm. Which feature of the trial design makes it hard to blame cisplatin itself?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The cisplatin arm received a lower radiation dose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The cisplatin arm had two cycles of induction chemotherapy that delayed radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The cisplatin arm excluded node-positive patients"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The mitomycin arm received maintenance chemotherapy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Radiation was identical in both arms."
+            }
+          ],
+          "C": [
+            {
+              "text": "Both arms enrolled the same stages."
+            }
+          ],
+          "D": [
+            {
+              "text": "There was no maintenance in RTOG 98-11; maintenance was tested in ACT II."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The experimental arm combined "
+          },
+          {
+            "text": "cisplatin with induction chemotherapy",
+            "bold": true
+          },
+          {
+            "text": ", delaying radiation by about two months. ACT II, without induction, found cisplatin and mitomycin equally effective."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "98-11 changed two things; ACT II isolated the drug."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Same dose."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Same stages."
+            }
+          ],
+          "D": [
+            {
+              "text": "No maintenance."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Gunderson LL et al. J Clin Oncol 2012;30:4344-4351"
+          },
+          {
+            "source": "James RD et al. Lancet Oncol 2013;14:516-524"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "evidence",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-anal-9811",
+        "b-anal-cis-trap"
+      ],
+      "concepts": [
+        "ro-rtog-98-11"
+      ]
+    },
+    {
+      "id": "q-anal-act2",
+      "stem": [
+        {
+          "text": "A 62-year-old completes 50.4 Gy in 28 fractions with 5-FU and mitomycin and has a complete clinical response. Her daughter asks whether two cycles of cisplatin and 5-FU afterwards would lower the chance of relapse. What does the evidence say?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Yes: ACT II showed better progression-free survival with maintenance"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No: ACT II found no benefit from maintenance chemotherapy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Yes, but only for node-positive disease in ACCORD 03"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No, because maintenance is only tested with cisplatin-based chemoradiation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Three-year progression-free survival was 74% with and 73% without maintenance."
+            }
+          ],
+          "C": [
+            {
+              "text": "ACCORD 03 tested induction, not maintenance, and it did not help either."
+            }
+          ],
+          "D": [
+            {
+              "text": "ACT II tested maintenance after both mitomycin and cisplatin chemoradiation and it helped neither."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In ACT II, two cycles of maintenance cisplatin-5-FU after chemoradiation gave "
+          },
+          {
+            "text": "no gain in progression-free or overall survival",
+            "bold": true
+          },
+          {
+            "text": ". Chemoradiation alone is the cure."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Before or after: extra chemo adds nothing (ACCORD 03, ACT II)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "74 vs 73%."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That was induction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Both arms tested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "James RD et al. Lancet Oncol 2013;14:516-524"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "evidence"
+      ],
+      "teaches": [
+        "b-anal-act2",
+        "b-anal-accord"
+      ],
+      "concepts": [
+        "ro-act-ii-trial"
+      ]
+    },
+    {
+      "id": "q-anal-hiv",
+      "stem": [
+        {
+          "text": "A 38-year-old man with HIV on antiretroviral therapy (viral load undetectable, CD4 520/µL) has a T3 N1 anal canal squamous cancer. How should his chemoradiation be planned?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Radiation alone, because chemotherapy is too toxic in HIV"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Standard full-dose chemoradiation with 5-FU and mitomycin, continuing antiretroviral therapy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Halve the mitomycin dose and stop antiretroviral therapy during treatment"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Abdominoperineal resection first, because HIV patients respond poorly"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "With a good CD4 count he can take full chemoradiation; radiation alone would give up control."
+            }
+          ],
+          "C": [
+            {
+              "text": "Stopping antiretrovirals is harmful and there is no reason to cut mitomycin with this CD4 count."
+            }
+          ],
+          "D": [
+            {
+              "text": "Response rates in well-controlled HIV are similar; surgery stays for salvage."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "People with HIV on effective therapy get the "
+          },
+          {
+            "text": "same chemoradiation",
+            "bold": true
+          },
+          {
+            "text": ". Dose changes are considered for a "
+          },
+          {
+            "text": "CD4 count under 200/µL",
+            "bold": true
+          },
+          {
+            "text": ", AIDS illness or poor marrow, not for HIV itself."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Treat the cancer, not the HIV label; watch CD4 under 200."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Undertreats."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Harmful."
+            }
+          ],
+          "D": [
+            {
+              "text": "Salvage only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Anal Carcinoma (current version)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 68"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "HIV",
+        "special situations"
+      ],
+      "teaches": [
+        "b-anal-hiv"
+      ]
+    },
+    {
+      "id": "q-anal-perianal",
+      "stem": [
+        {
+          "text": "A 70-year-old has a 1.5 cm well-differentiated squamous cancer of the perianal skin, 3 cm from the verge, with normal groins. What is the preferred first treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Chemoradiation with 5-FU and mitomycin as for canal cancer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wide local excision with a clear margin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Abdominoperineal resection"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Radiation to the primary and both groins"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is for larger margin tumours or those entering the canal; this one can be removed without touching the sphincter."
+            }
+          ],
+          "C": [
+            {
+              "text": "APR is salvage for canal cancer, never first treatment for a small skin tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiation is the fall-back if the margin is involved and cannot be re-excised."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A small, well-differentiated "
+          },
+          {
+            "text": "T1 N0 anal margin cancer",
+            "bold": true
+          },
+          {
+            "text": " away from the sphincter is treated by "
+          },
+          {
+            "text": "wide local excision",
+            "bold": true
+          },
+          {
+            "text": " (about 1 cm margin), with radiation reserved for a close or involved margin."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Margin T1, sphincter safe: excise."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "For bigger ones."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Never first."
+            }
+          ],
+          "D": [
+            {
+              "text": "Fall-back."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Anal Carcinoma (current version)"
+          },
+          {
+            "source": "Rao S et al. ESMO anal cancer guideline, Ann Oncol 2021;32:1087-1100"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "perianal"
+      ],
+      "teaches": [
+        "b-anal-perianal"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-anal-canal",
+      "front": [
+        {
+          "text": "Anal canal length and landmarks (AJCC)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 to 4 cm, from the anorectal ring (top of the sphincter) to the anal verge."
+        }
+      ],
+      "sourceBlockId": "b-anal-anat-canal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-perianal-def",
+      "front": [
+        {
+          "text": "Perianal (anal margin) skin is defined as?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Skin within 5 cm of the anal verge."
+        }
+      ],
+      "sourceBlockId": "b-anal-anat-canal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-hpv",
+      "front": [
+        {
+          "text": "Main cause of anal squamous cancer and how often?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-risk HPV, mainly HPV 16, in about 85%."
+        }
+      ],
+      "sourceBlockId": "b-anal-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-hiv-rr",
+      "front": [
+        {
+          "text": "Relative risk of anal cancer in men with HIV (US registry linkage)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 38 (about 7 in women)."
+        }
+      ],
+      "sourceBlockId": "b-anal-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-spread",
+      "front": [
+        {
+          "text": "Commonest pattern of failure after chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Locoregional (pelvic and nodal), more than distant."
+        }
+      ],
+      "sourceBlockId": "b-anal-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-extiliac",
+      "front": [
+        {
+          "text": "External iliac node in anal canal cancer: N or M?"
+        }
+      ],
+      "back": [
+        {
+          "text": "N1b (regional) since AJCC 8th; with any N1a node it is N1c. Common iliac is M1."
+        }
+      ],
+      "sourceBlockId": "b-anal-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-t-sizes",
+      "front": [
+        {
+          "text": "Anal canal T1, T2, T3 cut-offs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1 2 cm or less; T2 over 2 to 5 cm; T3 over 5 cm."
+        }
+      ],
+      "sourceBlockId": "b-anal-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-t4",
+      "front": [
+        {
+          "text": "What makes an anal canal cancer T4?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Invasion of an adjacent organ (vagina, urethra, bladder); not sphincter, rectal wall or perianal skin."
+        }
+      ],
+      "sourceBlockId": "b-anal-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-ajcc9",
+      "front": [
+        {
+          "text": "AJCC 9th: stage of T1 to T2 N1 and of T3 N0 to N1?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1 to T2 N1 is IIB; T3 N0 to N1 is IIIA."
+        }
+      ],
+      "sourceBlockId": "b-anal-ajcc9",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-prog",
+      "front": [
+        {
+          "text": "RTOG 98-11: what predicts colostomy and what predicts survival?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Size over 5 cm predicts colostomy; nodes predict survival but not primary control."
+        }
+      ],
+      "sourceBlockId": "b-anal-prog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-nigro",
+      "front": [
+        {
+          "text": "Nigro regimen (1974)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "30 Gy over 3 weeks with infusional 5-FU and bolus mitomycin, first given before APR."
+        }
+      ],
+      "sourceBlockId": "b-anal-nigro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-act1",
+      "front": [
+        {
+          "text": "ACT I headline result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Adding 5-FU and mitomycin to 45 Gy cut 3-year locoregional failure from 61% to 39%."
+        }
+      ],
+      "sourceBlockId": "b-anal-act1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-8704",
+      "front": [
+        {
+          "text": "RTOG 87-04 headline result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mitomycin cut 4-year colostomy from 22% to 9%."
+        }
+      ],
+      "sourceBlockId": "b-anal-8704",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-9811",
+      "front": [
+        {
+          "text": "RTOG 98-11: 5-year DFS and OS, mitomycin vs induction plus cisplatin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DFS 68% vs 58%; OS 78% vs 71%, favouring mitomycin."
+        }
+      ],
+      "sourceBlockId": "b-anal-9811",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-act2",
+      "front": [
+        {
+          "text": "ACT II regimen and answers?"
+        }
+      ],
+      "back": [
+        {
+          "text": "50.4 Gy/28 no gap; mitomycin = cisplatin; maintenance chemotherapy no benefit."
+        }
+      ],
+      "sourceBlockId": "b-anal-act2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-hiv-cd4",
+      "front": [
+        {
+          "text": "In HIV, what predicts worse toxicity and control with chemoradiation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CD4 count under 200/µL or an AIDS diagnosis."
+        }
+      ],
+      "sourceBlockId": "b-anal-hiv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-margin-wle",
+      "front": [
+        {
+          "text": "Which anal margin cancer can be treated by local excision alone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "T1 N0, well or moderately differentiated, removable with a clear (about 1 cm) margin without harming the sphincter."
+        }
+      ],
+      "sourceBlockId": "b-anal-perianal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-gland-adeno",
+      "front": [
+        {
+          "text": "Anal gland or fistula adenocarcinoma: usual treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Neoadjuvant chemoradiation then abdominoperineal resection."
+        }
+      ],
+      "sourceBlockId": "b-anal-adeno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anal-pod1um",
+      "front": [
+        {
+          "text": "POD1UM-303 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Retifanlimab with carboplatin-paclitaxel: median PFS 9.3 vs 7.4 months (HR 0.63) in advanced anal cancer."
+        }
+      ],
+      "sourceBlockId": "b-anal-met",
+      "kind": "manual"
+    }
+  ]
+}

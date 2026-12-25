@@ -1,4 +1,4 @@
-import { formatDayMonth, formatMonthYear, type Today, type TodayTopic } from '@skillrx/contracts';
+import { formatMonthYear, type Today, type TodayTopic } from '@skillrx/contracts';
 
 /** "Good morning", "Good afternoon" or "Good evening" by the device's clock, with the doctor's name when we have it. */
 export function greeting(hour: number, name: string | null): string {
@@ -41,19 +41,17 @@ export const SEGMENT_LABEL: Record<string, string> = { mbbs: 'MBBS', pg: 'PG asp
 const NBSP = '\u00A0';
 
 /**
- * The line under the path's bar: where the plan stands and its first mock ("Week 2 of your plan · first mock Sun 3
- * Jan"), or that the path is finished. The plan's week, not the calendar's (the "This week" card is Monday to Sunday).
+ * "Your path began on Friday." under the week while some of its days come before the path's first day; "Your path
+ * begins today." on that first day.
  */
-export function pathLine(status: Today['status'], week: number, firstMock: string | null): string {
-  if (status === 'pathDone') return 'Path complete';
-  // The mock's phrase never breaks inside and the dot stays with the words before it, so a narrow card breaks the line
-  // after the dot and never splits the date.
-  const mock = firstMock ? `first mock ${dayName(firstMock)} ${formatDayMonth(firstMock)}`.replace(/ /g, NBSP) : null;
-  return `Week ${week} of your plan${mock ? `${NBSP}· ${mock}` : ''}`;
+export function beganLine(days: Today['week']['days'], today: string): string | null {
+  const first = days.find((d) => !d.before);
+  if (!first || first === days[0]) return null;
+  if (first.date === today) return 'Your path begins today.';
+  // Read on before it began: a goal switched mid-week laid a new path.
+  const full = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(`${first.date}T00:00:00Z`).getUTCDay()]!;
+  return `Your ${days.some((d) => d.before && d.active) ? 'new path' : 'path'} began on ${full}.`;
 }
-
-/** "2 of 5 read": the path's topics, every published one. */
-export const pathCount = (done: number, total: number): string => `${done} of ${total} read`;
 
 /** A sentence whose last two words stay on one line, so it never wraps to a single word ("… so it comes first."). */
 export const lastWordsTogether = (text: string): string => text.replace(/ (\S+)$/, `${NBSP}$1`);

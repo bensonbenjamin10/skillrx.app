@@ -1,5 +1,5 @@
 import { font, type } from '@skillrx/tokens';
-import { StatusStrip, useReaderLayout } from '@skillrx/ui';
+import { StatusStrip } from '@skillrx/ui';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { backHead, backRowHead, backRowLine } from './alsoIn';
@@ -27,10 +27,6 @@ export function NoteBacklinks({ topic, title, closed }: { topic: string; title: 
   const t = useReaderTheme();
   const state = useBacklinks(topic);
   const here = useHere(title);
-  // A phone's rows and strip run from margin to margin, into the mark lane; their words start on the note's line (rule 1).
-  const lane = useReaderLayout().markLane;
-  const edge = { marginLeft: -lane };
-  const words = { paddingLeft: lane };
   const head = state.kind === 'ready' ? backHead(state.links) : null;
   // Once today's free reading is used another note would open on the limit: the list waits for tomorrow.
   if (closed || state.kind === 'none' || (state.kind === 'ready' && !head)) return null;
@@ -39,7 +35,7 @@ export function NoteBacklinks({ topic, title, closed }: { topic: string; title: 
     return (
       <View style={styles.section}>
         {heading}
-        <View style={edge}>
+        <View>
           <StatusStrip text="Couldn’t load the other places." action={{ label: 'Try again', onPress: state.retry }} colors={{ tint: t.amberTint, dot: t.amber, text: t.amberText }} />
         </View>
       </View>
@@ -51,10 +47,10 @@ export function NoteBacklinks({ topic, title, closed }: { topic: string; title: 
         {heading}
         {head ? <Text style={[styles.sub, { color: t.muted }]}>{head.sub}</Text> : null}
       </View>
-      <View style={edge}>
+      <View>
         {state.kind === 'loading'
           ? SKELETON.map(([a, b]) => (
-              <View key={a} aria-hidden style={[styles.row, styles.skel, words, { borderTopColor: t.border }]}>
+              <View key={a} aria-hidden style={[styles.row, styles.skel, { borderTopColor: t.border }]}>
                 <View style={[styles.barA, { width: `${a}%`, backgroundColor: t.track }]} />
                 <View style={[styles.barB, { width: `${b}%`, backgroundColor: t.track }]} />
               </View>
@@ -67,7 +63,7 @@ export function NoteBacklinks({ topic, title, closed }: { topic: string; title: 
                 accessibilityHint="Opens that note at its section"
                 onPress={() => openNoteAt(p, here)}
                 {...enterKeys(() => openNoteAt(p, here))}
-                style={({ pressed }) => [styles.row, styles.link, words, { borderTopColor: t.border }, pressed && { backgroundColor: t.panel }]}
+                style={({ pressed }) => [styles.row, styles.link, { borderTopColor: t.border }, pressed && { backgroundColor: t.panel }]}
               >
                 <View style={styles.words}>
                   <Text style={[styles.rowHead, { color: t.ink }]}>{backRowHead(p)}</Text>

@@ -1,0 +1,2437 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ovary-staging-systemic",
+    "title": "Ovarian, tubal and peritoneal cancer: origin, FIGO 2014 staging, surgery and systemic therapy",
+    "book": "perez-brady-8e",
+    "chapter": 78,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "FIGO 2014 ovarian staging",
+      "Serous tubal intraepithelial carcinoma",
+      "PARP inhibitor maintenance",
+      "SOLO-1 trial",
+      "Neoadjuvant chemotherapy ovary"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5200,
+      "to": 5273
+    },
+    "guidelines": [
+      "FIGO 2014 ovarian staging (Prat 2014), kept in the FIGO Cancer Report updates of 2021 and 2025",
+      "NCCN Guidelines: Ovarian Cancer (current version)",
+      "ESMO-ESGO consensus conference recommendations on ovarian cancer (Ann Oncol 2024)",
+      "TMC evidence-based management guidelines: ovarian cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-os-iiia1",
+    "q-os-parp"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-ca-125",
+      "name": "CA-125",
+      "definition": [
+        {
+          "text": "Ovarian cancer marker. Starting chemotherapy on a rising level alone did not lengthen survival and worsened quality of life (MRC OV05), so image her and confirm the relapse first."
+        }
+      ],
+      "block": "b-os-ca125-trap"
+    },
+    {
+      "slug": "ro-platinum-sensitive-relapse",
+      "name": "Platinum-sensitive relapse",
+      "definition": [
+        {
+          "text": "Ovarian cancer relapse traditionally defined as beyond 6 months from platinum. Treated with a platinum doublet, plus bevacizumab or PARP maintenance; selected women gain from secondary cytoreduction."
+        }
+      ],
+      "block": "b-os-recurrence"
+    },
+    {
+      "slug": "ro-interval-debulking",
+      "name": "Interval debulking",
+      "definition": [
+        {
+          "text": "Ovarian cancer surgery after about three cycles of carboplatin and paclitaxel, then three more, when complete resection looks impossible at first. Survival equalled primary surgery in two trials."
+        }
+      ],
+      "block": "b-os-nact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-os-biology",
+      "level": 1,
+      "text": "Where it starts, who gets it and how it spreads",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-os-why",
+      "content": [
+        {
+          "text": "Ovarian, fallopian tube and primary peritoneal carcinomas are now treated as "
+        },
+        {
+          "text": "one disease family",
+          "bold": true
+        },
+        {
+          "text": ", staged together and treated alike. For a radiation oncologist the chapter is mostly about context: radiation has "
+        },
+        {
+          "text": "no routine place in first-line treatment",
+          "bold": true
+        },
+        {
+          "text": ", but you will be asked to palliate, to treat an isolated recurrence, and to explain why the "
+        },
+        {
+          "text": "whole-abdominal radiation",
+          "concept": "ro-whole-abdominal-radiotherapy"
+        },
+        {
+          "text": " of the past was dropped. To do that well you need the surgery and drug story the gynaecological oncologist is working from. The plain-language overview for students sits in the medicine note "
+        },
+        {
+          "text": "Cervical, ovarian and endometrial cancer",
+          "bold": true
+        },
+        {
+          "text": " (section \"Ovarian cancer: CA-125, BRCA and PARP inhibitors\"); this note goes to resident depth."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-origin",
+      "content": [
+        {
+          "text": "The old idea was that every ovarian carcinoma grew from the ovary's surface epithelium, damaged by repeated ovulation. Two findings changed that. First, careful sectioning of the "
+        },
+        {
+          "text": "fimbrial end of the tube",
+          "bold": true
+        },
+        {
+          "text": " in risk-reducing specimens from BRCA carriers found tiny in-situ cancers, "
+        },
+        {
+          "text": "serous tubal intraepithelial carcinoma (STIC)",
+          "bold": true
+        },
+        {
+          "text": ", with the same TP53 mutation as the later invasive cancer. Most "
+        },
+        {
+          "text": "high-grade serous carcinomas (HGSC)",
+          "bold": true
+        },
+        {
+          "text": " are now thought to start in the tube and seed the ovary and peritoneum early. Second, the "
+        },
+        {
+          "text": "endometriosis-associated",
+          "bold": true
+        },
+        {
+          "text": " cancers (clear cell and endometrioid) follow a different, stepwise path from atypical endometriosis. Hence the "
+        },
+        {
+          "text": "two-pathway model",
+          "bold": true
+        },
+        {
+          "text": ": slow, genomically quiet type I tumours and fast, genomically chaotic type II tumours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-os-types",
+      "caption": "Epithelial histotypes: our summary of the main differences (proportions are approximate, from WHO 2020-era pathology series)",
+      "rowHeaders": true,
+      "columns": [
+        "Histotype",
+        "Share of carcinomas",
+        "Molecular hallmark",
+        "Behaviour that matters clinically"
+      ],
+      "rows": [
+        {
+          "id": "r-os-types-1",
+          "cells": [
+            [
+              {
+                "text": "High-grade serous",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 70%"
+              }
+            ],
+            [
+              {
+                "text": "TP53 mutation in nearly all; homologous recombination deficiency (HRD) in about half, including BRCA1/2"
+              }
+            ],
+            [
+              {
+                "text": "Presents at stage III-IV; platinum-sensitive at first; target of PARP inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-types-2",
+          "cells": [
+            [
+              {
+                "text": "Endometrioid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 10%"
+              }
+            ],
+            [
+              {
+                "text": "CTNNB1, PTEN, ARID1A; some mismatch-repair deficient"
+              }
+            ],
+            [
+              {
+                "text": "Often stage I-II, often low grade; may coexist with endometrial cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-types-3",
+          "cells": [
+            [
+              {
+                "text": "Clear cell",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 6-10% (up to a quarter in Japan and East Asia)"
+              }
+            ],
+            [
+              {
+                "text": "ARID1A (about half), PIK3CA"
+              }
+            ],
+            [
+              {
+                "text": "Endometriosis-linked; relative platinum resistance; thrombosis and hypercalcaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-types-4",
+          "cells": [
+            [
+              {
+                "text": "Mucinous",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 3-4%"
+              }
+            ],
+            [
+              {
+                "text": "KRAS, HER2 amplification in some"
+              }
+            ],
+            [
+              {
+                "text": "Large unilateral masses; exclude a gut (often appendiceal) primary first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-types-5",
+          "cells": [
+            [
+              {
+                "text": "Low-grade serous",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 5%"
+              }
+            ],
+            [
+              {
+                "text": "KRAS, BRAF, NRAS (MAPK pathway)"
+              }
+            ],
+            [
+              {
+                "text": "Indolent, chemoresistant; hormone therapy has a role"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-genes",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "15-20%",
+          "bold": true
+        },
+        {
+          "text": " of epithelial ovarian cancers arise in women with a germline pathogenic variant, mostly "
+        },
+        {
+          "text": "BRCA1",
+          "bold": true
+        },
+        {
+          "text": " (lifetime ovarian risk roughly 40%) and "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": " (roughly 15-20%), with smaller shares from "
+        },
+        {
+          "text": "Lynch syndrome",
+          "bold": true,
+          "concept": "ro-lynch-syndrome"
+        },
+        {
+          "text": " (mismatch-repair genes; more endometrioid and clear cell, younger, earlier stage) and from RAD51C, RAD51D, BRIP1 and PALB2. BRCA carriers tend to present with high-grade serous disease, yet live longer, because their tumours stay sensitive to platinum and PARP inhibitors. Current NCCN and ESMO-ESGO guidance is that "
+        },
+        {
+          "text": "every woman with epithelial ovarian, tubal or peritoneal cancer is offered germline testing",
+          "bold": true
+        },
+        {
+          "text": ", and that tumours without a germline variant are tested for somatic BRCA and HRD, because the result decides maintenance therapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-risk",
+      "content": [
+        {
+          "text": "Non-genetic risk follows "
+        },
+        {
+          "text": "ovulation and hormones",
+          "bold": true
+        },
+        {
+          "text": ". Risk rises with age, nulliparity, infertility, early menarche and late menopause, "
+        },
+        {
+          "text": "endometriosis",
+          "bold": true
+        },
+        {
+          "text": " (clear cell and endometrioid types), polycystic ovaries, obesity and menopausal hormone therapy; "
+        },
+        {
+          "text": "smoking",
+          "bold": true
+        },
+        {
+          "text": " is linked to mucinous tumours, and talc use has a small, debated association with serous cancer. Risk falls with "
+        },
+        {
+          "text": "parity, breastfeeding and the combined oral contraceptive pill",
+          "bold": true
+        },
+        {
+          "text": " (about 20% less for each 5 years of use, and the protection lasts decades after stopping), and with "
+        },
+        {
+          "text": "tubal ligation, hysterectomy or salpingectomy",
+          "bold": true
+        },
+        {
+          "text": ". The protective effect of tubal surgery fits the tubal-origin model."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-screen",
+      "content": [
+        {
+          "text": "Screening has failed so far. The US "
+        },
+        {
+          "text": "PLCO",
+          "bold": true
+        },
+        {
+          "text": " trial (CA-125 plus transvaginal ultrasound) found no fall in ovarian cancer deaths and a high rate of serious complications from operations on false positives. The UK "
+        },
+        {
+          "text": "UKCTOCS",
+          "bold": true
+        },
+        {
+          "text": " trial of more than 200,000 women found more early-stage cancers in the multimodal arm but "
+        },
+        {
+          "text": "no reduction in deaths",
+          "bold": true
+        },
+        {
+          "text": " at a median of 16 years (Menon, Lancet 2021). No guideline recommends population screening. For carriers the evidence-based step is "
+        },
+        {
+          "text": "risk-reducing salpingo-oophorectomy",
+          "bold": true
+        },
+        {
+          "text": ", usually at 35-40 for BRCA1 and 40-45 for BRCA2 (NCCN), which cuts ovarian and tubal cancer risk by about 80%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-spread",
+      "content": [
+        {
+          "text": "Ovarian cancer spreads mainly by "
+        },
+        {
+          "text": "exfoliation into peritoneal fluid",
+          "bold": true
+        },
+        {
+          "text": ". Cells ride the clockwise flow up the right paracolic gutter to the "
+        },
+        {
+          "text": "right hemidiaphragm",
+          "bold": true
+        },
+        {
+          "text": ", and seed the pouch of Douglas, omentum, bowel serosa and liver capsule; omental \"cake\" and ascites follow. "
+        },
+        {
+          "text": "Lymphatic spread",
+          "bold": true
+        },
+        {
+          "text": " is the second route: along the ovarian vessels to "
+        },
+        {
+          "text": "para-aortic nodes near the renal hilum",
+          "bold": true
+        },
+        {
+          "text": ", and through the broad ligament to the pelvic nodes; the round ligament occasionally carries it to the groin. About one in ten apparently ovary-confined cancers already has para-aortic nodes, and tubal primaries reach nodes earlier because of the tube's rich lymphatics. Spread across the diaphragm gives a malignant pleural effusion, the commonest stage IV finding; blood-borne liver or lung parenchymal metastases at diagnosis are uncommon (a few per cent)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-os-spread-pearl",
+      "content": [
+        {
+          "text": "The whole peritoneal cavity is the target organ.",
+          "bold": true
+        },
+        {
+          "text": " That single fact explains why surgery aims at every visible deposit, why chemotherapy is systemic, and why the only radiation ever tried as primary treatment covered the entire abdomen from diaphragm to pelvic floor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-stic",
+      "questionId": "q-os-stic"
+    },
+    {
+      "type": "text",
+      "id": "b-os-histo-notes",
+      "content": [
+        {
+          "text": "Three histology habits worth keeping. "
+        },
+        {
+          "text": "Borderline (low malignant potential) tumours",
+          "bold": true
+        },
+        {
+          "text": " have atypical proliferation without destructive stromal invasion; most are stage I and 10-year survival exceeds 95%, so they are not treated as carcinomas. "
+        },
+        {
+          "text": "Mucinous carcinoma",
+          "bold": true
+        },
+        {
+          "text": " in the ovary is often a metastasis from the appendix, colon, stomach or pancreas, especially when bilateral and small; a CEA to CA-125 ratio, imaging and endoscopy help. "
+        },
+        {
+          "text": "Non-epithelial tumours",
+          "bold": true
+        },
+        {
+          "text": " (germ cell and sex cord-stromal) behave differently and are covered in "
+        },
+        {
+          "text": "Ovarian cancer radiation: whole-abdominal RT, ",
+          "bold": true
+        },
+        {
+          "text": "clear cell carcinoma",
+          "bold": true,
+          "concept": "ro-ovarian-clear-cell-carcinoma"
+        },
+        {
+          "text": ", granulosa cell and germ cell tumours",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-testing",
+      "questionId": "q-os-testing"
+    },
+    {
+      "type": "heading",
+      "id": "h-os-stage",
+      "level": 1,
+      "text": "Workup and FIGO 2014 staging",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-os-present",
+      "content": [
+        {
+          "text": "Symptoms are vague and late: "
+        },
+        {
+          "text": "persistent bloating, early satiety, pelvic or abdominal pain, urinary frequency",
+          "bold": true
+        },
+        {
+          "text": " and change in bowel habit, often treated as dyspepsia for months. Signs that point to cancer are a "
+        },
+        {
+          "text": "fixed or irregular pelvic mass, an upper-abdominal mass and ascites",
+          "bold": true
+        },
+        {
+          "text": ". Tubal cancer is classically described with a triad (pain, mass, watery or bloody discharge) and with "
+        },
+        {
+          "text": "hydrops tubae profluens",
+          "bold": true
+        },
+        {
+          "text": " (a gush of watery discharge as a distended tube empties), but few patients show either. Germ cell and sex cord-stromal tumours present younger and earlier, sometimes with hormonal effects such as precocious puberty, abnormal bleeding or virilisation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-workup",
+      "content": [
+        {
+          "text": "A suspicious adnexal mass is assessed with "
+        },
+        {
+          "text": "transvaginal ultrasound",
+          "bold": true
+        },
+        {
+          "text": " (solid papillary parts with flow, thick irregular septa, ascites) scored by a system such as IOTA or O-RADS, then "
+        },
+        {
+          "text": "contrast CT of chest, abdomen and pelvis",
+          "bold": true
+        },
+        {
+          "text": " to map peritoneal, nodal and pleural disease; MRI characterises an indeterminate mass and PET-CT helps find disease outside the abdomen. Bloods: "
+        },
+        {
+          "text": "CA-125",
+          "bold": true
+        },
+        {
+          "text": " (raised in most advanced serous cancers but also in endometriosis, fibroids, cirrhosis and any serosal fluid); "
+        },
+        {
+          "text": "CEA and ",
+          "bold": true
+        },
+        {
+          "text": "CA 19-9",
+          "bold": true,
+          "concept": "ro-ca19-9"
+        },
+        {
+          "text": " when a mucinous or gut primary is possible; "
+        },
+        {
+          "text": "AFP, beta-hCG, LDH and inhibin",
+          "bold": true
+        },
+        {
+          "text": " in girls and young women, where germ cell and sex cord-stromal tumours are likely. Avoid needling an apparently early cyst (spill upstages it); a core biopsy, or ascitic or pleural cytology, is needed before "
+        },
+        {
+          "text": "neoadjuvant chemotherapy",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-staging-intro",
+      "content": [
+        {
+          "text": "Staging is "
+        },
+        {
+          "text": "surgical and pathological",
+          "bold": true
+        },
+        {
+          "text": ". FIGO revised it in "
+        },
+        {
+          "text": "2014",
+          "bold": true
+        },
+        {
+          "text": " (Prat, Int J Gynaecol Obstet 2014), merging ovarian, tubal and peritoneal cancers in one system, splitting IC into three, dropping the old IIC, and redefining stage III around retroperitoneal nodes. FIGO's later cancer-report chapters (the 2021 update and the 2025 update by Renz and colleagues) review management and keep these stage definitions, and AJCC 8th edition TNM maps onto them. The 8e chapter labels its table a 2021 or 2024 update; whatever year is printed, the stages you apply are the 2014 ones."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-os-figo",
+      "caption": "FIGO 2014 staging for ovarian, fallopian tube and primary peritoneal cancer, in our own words",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What defines it"
+      ],
+      "rows": [
+        {
+          "id": "r-os-figo-1",
+          "cells": [
+            [
+              {
+                "text": "IA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One ovary or tube; capsule intact, no surface tumour, washings negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-2",
+          "cells": [
+            [
+              {
+                "text": "IB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Both ovaries or tubes, otherwise as IA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-3",
+          "cells": [
+            [
+              {
+                "text": "IC1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IA or IB with spill during surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-4",
+          "cells": [
+            [
+              {
+                "text": "IC2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Capsule ruptured before surgery, or tumour on the ovarian or tubal surface"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-5",
+          "cells": [
+            [
+              {
+                "text": "IC3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Malignant cells in ascites or peritoneal washings"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-6",
+          "cells": [
+            [
+              {
+                "text": "IIA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Extension or implants on the uterus, the tubes or the ovaries"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-7",
+          "cells": [
+            [
+              {
+                "text": "IIB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Extension to other pelvic intraperitoneal tissues (below the brim)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-8",
+          "cells": [
+            [
+              {
+                "text": "IIIA1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Positive retroperitoneal nodes only, proven on cytology or histology: (i) deposit up to 10 mm, (ii) over 10 mm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-9",
+          "cells": [
+            [
+              {
+                "text": "IIIA2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Microscopic peritoneal disease above the pelvic brim, with or without positive nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-10",
+          "cells": [
+            [
+              {
+                "text": "IIIB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Visible peritoneal deposits above the brim, 2 cm or less, with or without positive nodes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-11",
+          "cells": [
+            [
+              {
+                "text": "IIIC",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Peritoneal deposits above the brim over 2 cm, with or without nodes; includes spread to the liver or splenic capsule without parenchymal invasion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-12",
+          "cells": [
+            [
+              {
+                "text": "IVA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pleural effusion with positive cytology"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-figo-13",
+          "cells": [
+            [
+              {
+                "text": "IVB",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Parenchymal liver or spleen metastases, extra-abdominal organs, inguinal nodes or nodes outside the abdomen, and transmural bowel involvement"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-os-figo-trap",
+      "title": "Where people go wrong: three FIGO 2014 slips",
+      "content": [
+        {
+          "text": "Nodes alone are IIIA1, not stage II or IV.",
+          "bold": true
+        },
+        {
+          "text": " A woman with disease confined to one ovary and a positive para-aortic node is IIIA1, however small the node, and the 8e chapter's wording that mixes microscopic peritoneal seeding into IIIA1 is not FIGO's: microscopic extrapelvic peritoneal disease is "
+        },
+        {
+          "text": "IIIA2",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Capsule versus parenchyma:",
+          "bold": true
+        },
+        {
+          "text": " a deposit on the liver capsule is IIIC; one inside the liver is IVB. "
+        },
+        {
+          "text": "Groin nodes are IVB",
+          "bold": true
+        },
+        {
+          "text": ", because they lie outside the abdomen, even though they drain the round ligament."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-prognosis",
+      "content": [
+        {
+          "text": "Survival falls steeply with stage: roughly "
+        },
+        {
+          "text": "80-90%",
+          "bold": true
+        },
+        {
+          "text": " at 5 years for stage I, about "
+        },
+        {
+          "text": "65-70%",
+          "bold": true
+        },
+        {
+          "text": " for II, "
+        },
+        {
+          "text": "35-40%",
+          "bold": true
+        },
+        {
+          "text": " for III and "
+        },
+        {
+          "text": "about 20%",
+          "bold": true
+        },
+        {
+          "text": " for IV in the FIGO annual reports (newer cohorts treated with PARP inhibitors do better). Within a stage, the strongest factors are "
+        },
+        {
+          "text": "residual disease after surgery",
+          "bold": true
+        },
+        {
+          "text": " (none visible is best; 1 cm or less, the old \"optimal\", is next; more than 1 cm does worst), "
+        },
+        {
+          "text": "grade and histotype",
+          "bold": true
+        },
+        {
+          "text": " (low-grade serous and endometrioid do well; clear cell and mucinous do badly once advanced), "
+        },
+        {
+          "text": "BRCA and HRD status",
+          "bold": true
+        },
+        {
+          "text": ", performance status and age. Pre-operative CA-125 mostly reflects bulk; its fall during chemotherapy (rate and nadir) carries more prognostic weight."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-os-ic-mn",
+      "mnemonic": "IC: Spill, Surface, Sample",
+      "expansion": [
+        {
+          "text": "IC1",
+          "bold": true
+        },
+        {
+          "text": " spill at surgery, "
+        },
+        {
+          "text": "IC2",
+          "bold": true
+        },
+        {
+          "text": " surface tumour or rupture before surgery, "
+        },
+        {
+          "text": "IC3",
+          "bold": true
+        },
+        {
+          "text": " sample (ascites or washings) positive."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-iiia1",
+      "questionId": "q-os-iiia1"
+    },
+    {
+      "type": "text",
+      "id": "b-os-iv",
+      "content": [
+        {
+          "text": "Two stage IV details often matter to radiation oncologists. A malignant pleural effusion is IVA and usually responds to chemotherapy; a solitary supraclavicular or inguinal node is IVB, yet behaves biologically like low-volume disease, and is one of the situations in which local treatment of residual or recurrent nodal disease later becomes a reasonable question (see "
+        },
+        {
+          "text": "Recurrent ovarian cancer: palliative radiation, involved-field salvage and SBRT for ",
+          "bold": true
+        },
+        {
+          "text": "oligometastases",
+          "bold": true,
+          "concept": "ro-oligometastatic-disease"
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-ic",
+      "questionId": "q-os-ic"
+    },
+    {
+      "type": "heading",
+      "id": "h-os-surgery",
+      "level": 1,
+      "text": "Surgery: staging, cytoreduction and neoadjuvant chemotherapy",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-os-staging-op",
+      "content": [
+        {
+          "text": "For apparently early disease, "
+        },
+        {
+          "text": "comprehensive surgical staging",
+          "bold": true
+        },
+        {
+          "text": " by a gynaecological oncologist means: washings, total hysterectomy and bilateral salpingo-oophorectomy with the mass removed intact, infracolic omentectomy, inspection and biopsy of all peritoneal surfaces including the diaphragm and gutters, and "
+        },
+        {
+          "text": "pelvic and para-aortic lymphadenectomy",
+          "bold": true
+        },
+        {
+          "text": " up to the renal veins. About one in four to one in three women who look stage I are upstaged by this. In young women with "
+        },
+        {
+          "text": "stage IA or IC unilateral",
+          "bold": true
+        },
+        {
+          "text": " disease of favourable type, "
+        },
+        {
+          "text": "fertility-sparing surgery",
+          "bold": true
+        },
+        {
+          "text": " (unilateral salpingo-oophorectomy with full staging, keeping uterus and the other ovary) is acceptable (NCCN, ESMO-ESGO)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-cytored",
+      "content": [
+        {
+          "text": "For advanced disease the aim is "
+        },
+        {
+          "text": "complete cytoreduction (no visible residual)",
+          "bold": true
+        },
+        {
+          "text": ", using bowel resection, diaphragm peritonectomy, splenectomy and other upper-abdominal procedures where needed. Each step towards zero residual buys survival; in a meta-analysis of more than 13,000 women, the proportion achieving complete resection predicted median survival. Two trials pruned the operation. "
+        },
+        {
+          "text": "LION",
+          "bold": true
+        },
+        {
+          "text": " (Harter, NEJM 2019) randomised 650 women with advanced disease, complete macroscopic resection and "
+        },
+        {
+          "text": "clinically normal nodes",
+          "bold": true
+        },
+        {
+          "text": " to systematic pelvic and para-aortic lymphadenectomy or none: no gain in survival, more complications and deaths. Bulky nodes are still removed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-nact",
+      "content": [
+        {
+          "text": "When complete resection looks impossible or the patient is too frail, "
+        },
+        {
+          "text": "neoadjuvant chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " (usually three cycles of carboplatin and paclitaxel) followed by "
+        },
+        {
+          "text": "interval debulking",
+          "bold": true
+        },
+        {
+          "text": " and three more cycles is the alternative. "
+        },
+        {
+          "text": "EORTC 55971",
+          "bold": true
+        },
+        {
+          "text": " (Vergote, NEJM 2010; 670 women with IIIC-IV, many with metastases over 10 cm) and "
+        },
+        {
+          "text": "CHORUS",
+          "bold": true
+        },
+        {
+          "text": " (Kehoe, Lancet 2015; 550 women) found "
+        },
+        {
+          "text": "equal survival",
+          "bold": true
+        },
+        {
+          "text": " with less surgical morbidity and more complete resections at interval surgery. Critics noted the short median survival (about 30 months) in both trials, reflecting very bulky disease, and expert centres still prefer primary surgery when complete resection is achievable. "
+        },
+        {
+          "text": "OVHIPEC-1",
+          "bold": true
+        },
+        {
+          "text": " (van Driel, NEJM 2018; 245 women) added hyperthermic intraperitoneal cisplatin at interval surgery and improved median overall survival (about 46 vs 34 months); it is an NCCN option at interval debulking."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-os-surg-pearl",
+      "content": [
+        {
+          "text": "The surgeon's operation note is your planning document.",
+          "bold": true
+        },
+        {
+          "text": " Record the extent of disease before debulking, where residual was left and its size. If you are ever asked to treat a localised recurrence, the original disease map and residual sites tell you whether this is a true isolated relapse or the tip of peritoneal disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-lion",
+      "questionId": "q-os-lion"
+    },
+    {
+      "type": "text",
+      "id": "b-os-second-look",
+      "content": [
+        {
+          "text": "Two operations have dropped out. "
+        },
+        {
+          "text": "Second-look laparotomy",
+          "bold": true
+        },
+        {
+          "text": " after chemotherapy found residual disease in many women who looked clear, but acting on it did not improve survival, so it is no longer done outside trials. "
+        },
+        {
+          "text": "Interval debulking after a failed primary attempt",
+          "bold": true
+        },
+        {
+          "text": " helped in an old EORTC trial but not in the later GOG 152, where the first operation had been done by gynaecological oncologists."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-nact",
+      "questionId": "q-os-nact"
+    },
+    {
+      "type": "heading",
+      "id": "h-os-systemic",
+      "level": 1,
+      "text": "Systemic therapy: the context every radiation oncologist needs",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-os-early-chemo",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "early disease",
+          "bold": true
+        },
+        {
+          "text": ", observation is enough for well-staged "
+        },
+        {
+          "text": "IA-IB low-grade",
+          "bold": true
+        },
+        {
+          "text": " tumours (5-year survival about 90%). Everyone else (high grade, clear cell, IC, II) gets carboplatin-based chemotherapy. "
+        },
+        {
+          "text": "ICON1",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "ACTION",
+          "bold": true
+        },
+        {
+          "text": " (pooled, 925 women; Trimbos, JNCI 2003) showed that adjuvant platinum improved 5-year survival from about 74% to 82%, with the gain concentrated in women who had not been fully staged. "
+        },
+        {
+          "text": "GOG 157",
+          "bold": true
+        },
+        {
+          "text": " compared three with six cycles of carboplatin-paclitaxel: recurrence 25% vs 20% (not significant) with more toxicity from six; a later analysis found the extra cycles helped "
+        },
+        {
+          "text": "high-grade serous",
+          "bold": true
+        },
+        {
+          "text": " tumours. Common practice: 3-6 cycles, six for high-grade serous and stage II."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-firstline",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "advanced disease",
+          "bold": true
+        },
+        {
+          "text": " the backbone since "
+        },
+        {
+          "text": "GOG 111",
+          "bold": true
+        },
+        {
+          "text": " (paclitaxel beat cyclophosphamide with cisplatin) and "
+        },
+        {
+          "text": "GOG 158",
+          "bold": true
+        },
+        {
+          "text": " (carboplatin as good as cisplatin, less toxic) is "
+        },
+        {
+          "text": "carboplatin AUC 5-6 with paclitaxel 175 mg/m² every 3 weeks for six cycles",
+          "bold": true
+        },
+        {
+          "text": ". Adding a third cytotoxic drug did not help (GOG 182-ICON5, more than 4,000 women), and changing the schedule has mostly disappointed: the Japanese "
+        },
+        {
+          "text": "JGOG 3016",
+          "bold": true
+        },
+        {
+          "text": " dose-dense weekly paclitaxel trial improved survival, but "
+        },
+        {
+          "text": "ICON8",
+          "bold": true
+        },
+        {
+          "text": " (Clamp, Lancet 2019) in a mainly European population did not, and "
+        },
+        {
+          "text": "GOG 262",
+          "bold": true
+        },
+        {
+          "text": " helped only women not given "
+        },
+        {
+          "text": "bevacizumab",
+          "concept": "ro-bevacizumab"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Intraperitoneal",
+          "bold": true
+        },
+        {
+          "text": " chemotherapy raised survival in "
+        },
+        {
+          "text": "GOG 172",
+          "bold": true
+        },
+        {
+          "text": " (median 66 vs 50 months) but only 42% finished it, and "
+        },
+        {
+          "text": "GOG 252",
+          "bold": true
+        },
+        {
+          "text": " in the bevacizumab era found no gain; it is now rarely used. Weekly low-dose carboplatin-paclitaxel suits older or frail women."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-bev",
+      "content": [
+        {
+          "text": "Bevacizumab",
+          "bold": true
+        },
+        {
+          "text": " with chemotherapy and as maintenance (about 15 months) lengthened progression-free survival by a few months in "
+        },
+        {
+          "text": "GOG 218",
+          "bold": true
+        },
+        {
+          "text": " (14.1 vs 10.3 months; Burger, NEJM 2011) and "
+        },
+        {
+          "text": "ICON7",
+          "bold": true
+        },
+        {
+          "text": ", without overall survival gain except in ICON7's high-risk group (stage IV, or III with over 1 cm residual), where it bought about 5 months. It raises the risk of hypertension, proteinuria, wound problems and "
+        },
+        {
+          "text": "bowel perforation",
+          "bold": true
+        },
+        {
+          "text": ", which matters if you plan abdominal or pelvic radiation in the same months."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-os-parp",
+      "caption": "First-line PARP inhibitor maintenance after response to platinum: the trials behind current practice",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Who",
+        "Drug",
+        "Headline result"
+      ],
+      "rows": [
+        {
+          "id": "r-os-parp-1",
+          "cells": [
+            [
+              {
+                "text": "SOLO-1",
+                "bold": true
+              },
+              {
+                "text": " (Moore, NEJM 2018)"
+              }
+            ],
+            [
+              {
+                "text": "BRCA-mutated, stage III-IV"
+              }
+            ],
+            [
+              {
+                "text": "Olaparib for 2 years"
+              }
+            ],
+            [
+              {
+                "text": "PFS HR about 0.3; at 7 years 67% alive vs 47% with placebo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-parp-2",
+          "cells": [
+            [
+              {
+                "text": "PRIMA",
+                "bold": true
+              },
+              {
+                "text": " (González-Martín, NEJM 2019)"
+              }
+            ],
+            [
+              {
+                "text": "All comers, higher-risk stage III-IV"
+              }
+            ],
+            [
+              {
+                "text": "Niraparib"
+              }
+            ],
+            [
+              {
+                "text": "PFS gain largest in HRD-positive; no overall survival gain in the final analysis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-os-parp-3",
+          "cells": [
+            [
+              {
+                "text": "PAOLA-1",
+                "bold": true
+              },
+              {
+                "text": " (Ray-Coquard, NEJM 2019)"
+              }
+            ],
+            [
+              {
+                "text": "Any BRCA status, on bevacizumab"
+              }
+            ],
+            [
+              {
+                "text": "Olaparib plus bevacizumab"
+              }
+            ],
+            [
+              {
+                "text": "In HRD-positive tumours 5-year survival about 65% vs 48%; little benefit if HRD-negative"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-parp-how",
+      "content": [
+        {
+          "text": "PARP inhibitors work by "
+        },
+        {
+          "text": "synthetic lethality",
+          "bold": true
+        },
+        {
+          "text": ": cells that cannot repair "
+        },
+        {
+          "text": "double-strand breaks",
+          "concept": "ro-double-strand-break"
+        },
+        {
+          "text": " by "
+        },
+        {
+          "text": "homologous recombination",
+          "concept": "ro-homologous-recombination"
+        },
+        {
+          "text": " (BRCA loss, HRD) die when the backup single-strand repair enzyme is blocked. The practical message from the trials: "
+        },
+        {
+          "text": "BRCA-mutated",
+          "bold": true
+        },
+        {
+          "text": " tumours gain most, "
+        },
+        {
+          "text": "HRD-positive",
+          "bold": true
+        },
+        {
+          "text": " gain substantially, "
+        },
+        {
+          "text": "HRD-negative",
+          "bold": true
+        },
+        {
+          "text": " gain little. Common toxicities are anaemia, thrombocytopenia, fatigue and nausea, with a small risk of "
+        },
+        {
+          "text": "myelodysplasia or AML",
+          "bold": true
+        },
+        {
+          "text": ". PARP inhibitors also "
+        },
+        {
+          "text": "sensitise tissues to radiation",
+          "bold": true
+        },
+        {
+          "text": "; when you irradiate a woman taking one, most centres pause it around a course that treats much bowel or marrow (see "
+        },
+        {
+          "text": "Recurrent ovarian cancer: palliative radiation, involved-field salvage and SBRT for oligometastases",
+          "bold": true
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-os-recurrence",
+      "content": [
+        {
+          "text": "About 70% of women with advanced disease relapse. Treatment is chosen by the "
+        },
+        {
+          "text": "platinum-free interval",
+          "bold": true
+        },
+        {
+          "text": " and by what she has already received. "
+        },
+        {
+          "text": "Platinum-sensitive",
+          "bold": true
+        },
+        {
+          "text": " relapse (traditionally beyond 6 months; ESMO-ESGO now asks whether platinum is still a good option rather than applying a strict cut-off): a platinum doublet, with bevacizumab (OCEANS: longer progression-free survival, no overall survival gain) or followed by PARP maintenance if not used before. Selected women with a long interval, good performance status, little ascites and a previous complete resection benefit from "
+        },
+        {
+          "text": "secondary cytoreduction",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "DESKTOP III",
+          "bold": true
+        },
+        {
+          "text": " (Harter, NEJM 2021; 407 women) improved median survival (about 54 vs 46 months) when complete resection was achieved, while "
+        },
+        {
+          "text": "GOG 213",
+          "bold": true
+        },
+        {
+          "text": " (no strict selection score) did not. "
+        },
+        {
+          "text": "Platinum-resistant",
+          "bold": true
+        },
+        {
+          "text": " relapse: single-agent weekly paclitaxel, liposomal doxorubicin or topotecan, with "
+        },
+        {
+          "text": "bevacizumab",
+          "bold": true
+        },
+        {
+          "text": " (AURELIA: PFS 6.7 vs 3.4 months), or "
+        },
+        {
+          "text": "mirvetuximab soravtansine",
+          "bold": true
+        },
+        {
+          "text": " for tumours with high folate receptor alpha (MIRASOL, NEJM 2023: survival gain). Response rates are low and survival is about a year, which is where palliative and local radiation come in."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-os-ca125-trap",
+      "title": "Where people go wrong: treating a rising CA-125 alone",
+      "content": [
+        {
+          "text": "A rising CA-125 in a well woman is not an emergency. The "
+        },
+        {
+          "text": "MRC OV05/EORTC 55955",
+          "bold": true
+        },
+        {
+          "text": " trial (Rustin, Lancet 2010) found that starting chemotherapy on the marker alone, months before symptoms, did "
+        },
+        {
+          "text": "not lengthen survival",
+          "bold": true
+        },
+        {
+          "text": " and worsened quality of life. Image her, discuss the options, and keep local treatment (including radiation) for a confirmed, localised, symptomatic or clearly oligometastatic site."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-os-alg",
+      "title": "Where radiation fits in epithelial ovarian cancer today",
+      "nodes": [
+        {
+          "id": "n-os-setting",
+          "text": "What is the clinical setting?",
+          "branches": [
+            {
+              "label": "Newly diagnosed, any stage",
+              "outcome": "Surgery and chemotherapy (with bevacizumab or PARP maintenance as indicated). No routine radiation, including for clear cell (ESMO-ESGO, NCCN)."
+            },
+            {
+              "label": "Recurrence",
+              "to": "n-os-rec"
+            }
+          ]
+        },
+        {
+          "id": "n-os-rec",
+          "text": "How many sites, and are there symptoms?",
+          "branches": [
+            {
+              "label": "Symptomatic site (bleeding, pain, obstruction, nerve or cord)",
+              "outcome": "Short palliative course to the symptomatic site; continue systemic therapy around it."
+            },
+            {
+              "label": "One to a few sites, long interval, no diffuse peritoneal disease",
+              "outcome": "Discuss surgery, SBRT or involved-field RT as local consolidation with systemic therapy."
+            },
+            {
+              "label": "Diffuse peritoneal disease",
+              "outcome": "Systemic therapy; radiation only for a symptomatic site."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-os-india",
+      "content": [
+        {
+          "text": "Ovarian cancer is the "
+        },
+        {
+          "text": "third most common cancer in Indian women",
+          "bold": true
+        },
+        {
+          "text": " after breast and cervix, with roughly "
+        },
+        {
+          "text": "47,000 new cases a year",
+          "bold": true
+        },
+        {
+          "text": " (GLOBOCAN 2022). Most present at stage III-IV with ascites, and many Indian centres, including the Tata Memorial Centre, use "
+        },
+        {
+          "text": "neoadjuvant chemotherapy with interval debulking",
+          "bold": true
+        },
+        {
+          "text": " more often than Western units, because of tumour bulk, nutrition and theatre access. Germline BRCA testing is now offered by many tertiary centres, and lower-cost "
+        },
+        {
+          "text": "generic olaparib",
+          "bold": true
+        },
+        {
+          "text": " has made maintenance more affordable, though HRD testing is still limited outside large cities. The ICMR consensus document and TMC guidelines follow NCCN and ESMO-ESGO in giving radiation no first-line role."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN 2022 India fact sheet (IARC)",
+        "TMC evidence-based management guidelines: ovarian cancer",
+        "ICMR consensus document on ovarian cancer (ICMR resource guidelines)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-parp",
+      "questionId": "q-os-parp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-desktop",
+      "questionId": "q-os-desktop"
+    },
+    {
+      "type": "summary",
+      "id": "b-os-summary",
+      "points": [
+        {
+          "id": "p-os-1",
+          "text": [
+            {
+              "text": "Most high-grade serous cancers start in the fimbria (STIC); clear cell and endometrioid grow from endometriosis."
+            }
+          ]
+        },
+        {
+          "id": "p-os-2",
+          "text": [
+            {
+              "text": "Every woman with epithelial ovarian cancer is offered germline testing; tumour BRCA and HRD decide maintenance."
+            }
+          ]
+        },
+        {
+          "id": "p-os-3",
+          "text": [
+            {
+              "text": "FIGO 2014: IC1 spill, IC2 rupture or surface, IC3 cytology; nodes only IIIA1; capsule IIIC, parenchyma IVB."
+            }
+          ]
+        },
+        {
+          "id": "p-os-4",
+          "text": [
+            {
+              "text": "Complete cytoreduction is the strongest modifiable factor; LION: no lymphadenectomy for normal nodes; NACT equals primary surgery in bulky disease."
+            }
+          ]
+        },
+        {
+          "id": "p-os-5",
+          "text": [
+            {
+              "text": "First line: carboplatin-paclitaxel x6; bevacizumab adds PFS; PARP maintenance (SOLO-1, PRIMA, PAOLA-1) transformed BRCA and HRD-positive outcomes."
+            }
+          ]
+        },
+        {
+          "id": "p-os-6",
+          "text": [
+            {
+              "text": "Relapse: platinum-sensitive gets platinum again (DESKTOP III surgery for selected); platinum-resistant has poor response and survival."
+            }
+          ]
+        },
+        {
+          "id": "p-os-7",
+          "text": [
+            {
+              "text": "Radiation: no routine first-line role; used for palliation and selected localised recurrence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-os-bev-rt",
+      "questionId": "q-os-bev-rt"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-os-stic",
+      "stem": "A 41-year-old BRCA1 carrier has risk-reducing salpingo-oophorectomy. Full sectioning of the specimen shows a small focus of serous tubal intraepithelial carcinoma in the fimbria and nothing else. What does this finding best illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Most high-grade serous carcinomas start in the distal fallopian tube"
+        },
+        {
+          "key": "B",
+          "text": "Incessant ovulation damages the ovarian surface epithelium"
+        },
+        {
+          "key": "C",
+          "text": "Low-grade serous cancers progress through a borderline stage"
+        },
+        {
+          "key": "D",
+          "text": "BRCA1 cancers usually arise in endometriosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the classic textbook theory and still explains some risk factors, but it does not explain a tubal precursor.",
+          "C": "Stepwise progression is real, but it belongs to low-grade serous (type I) tumours, not to STIC.",
+          "D": "Endometriosis is the soil of clear cell and endometrioid cancers; BRCA1 tumours are high-grade serous."
+        },
+        "whyRight": "STIC in the **fimbria**, with the same TP53 change as later invasive tumours, is the evidence that most **high-grade serous carcinomas begin in the distal tube** and seed the ovary and peritoneum. It is why the fimbria must be fully sectioned and why opportunistic salpingectomy is being studied for prevention.",
+        "memoryCues": [
+          "STIC: the tube starts it.",
+          "Type I slow and quiet; type II fast and chaotic."
+        ],
+        "allOptions": {
+          "A": "Correct: the tubal origin model.",
+          "B": "Older surface epithelium theory.",
+          "C": "Type I pathway.",
+          "D": "Endometriosis gives clear cell and endometrioid."
+        },
+        "references": [
+          {
+            "source": "Kurman RJ, Shih IM. Am J Surg Pathol 2010 (dualistic model)"
+          },
+          {
+            "source": "NCCN Guidelines: Genetic/Familial High-Risk Assessment (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pathology",
+        "genetics"
+      ],
+      "teaches": [
+        "b-os-origin"
+      ]
+    },
+    {
+      "id": "q-os-testing",
+      "stem": "A 58-year-old has stage IIIC high-grade serous carcinoma. She has no family history of breast or ovarian cancer. Which genetic testing is recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None, as there is no family history"
+        },
+        {
+          "key": "B",
+          "text": "Germline testing, and tumour testing for somatic BRCA and HRD if germline is negative"
+        },
+        {
+          "key": "C",
+          "text": "Tumour mismatch-repair immunohistochemistry only"
+        },
+        {
+          "key": "D",
+          "text": "Germline testing only if she is under 50"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Family history misses a large share of carriers; testing is universal.",
+          "C": "Mismatch-repair testing matters for endometrioid and clear cell tumours, but it does not replace BRCA and HRD testing in high-grade serous disease.",
+          "D": "Age limits belong to other cancers; ovarian cancer testing has no age cut-off."
+        },
+        "whyRight": "Guidelines (NCCN, ESMO-ESGO) offer **germline testing to every woman** with epithelial ovarian, tubal or peritoneal cancer, because about one in five carries a variant and many have no family history. **Tumour testing** for somatic BRCA and **HRD** follows, because it decides first-line PARP inhibitor maintenance.",
+        "memoryCues": [
+          "Every ovarian cancer: germline test.",
+          "Then tumour BRCA and HRD for maintenance."
+        ],
+        "allOptions": {
+          "A": "Misses carriers.",
+          "B": "Correct.",
+          "C": "Lynch screen; not enough here.",
+          "D": "No age cut-off."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Ovarian Cancer (current version)"
+          },
+          {
+            "source": "ESMO-ESGO consensus conference recommendations on ovarian cancer (Ann Oncol 2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "genetics",
+        "workup"
+      ],
+      "teaches": [
+        "b-os-genes"
+      ]
+    },
+    {
+      "id": "q-os-iiia1",
+      "stem": "At staging laparotomy, a 52-year-old has a 9 cm high-grade serous tumour confined to the right ovary with an intact capsule and negative washings. Peritoneal biopsies are negative. One para-aortic node contains a 6 mm metastasis. What is the FIGO 2014 stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IA"
+        },
+        {
+          "key": "B",
+          "text": "IIIA1(i)"
+        },
+        {
+          "key": "C",
+          "text": "IIIA2"
+        },
+        {
+          "key": "D",
+          "text": "IVB"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The ovary alone looks like IA, but nodes override the ovarian findings.",
+          "C": "IIIA2 needs microscopic peritoneal disease above the brim; here the peritoneal biopsies were negative.",
+          "D": "Distant nodes (inguinal or outside the abdomen) are IVB; para-aortic nodes are regional."
+        },
+        "whyRight": "A positive **retroperitoneal node with no extrapelvic peritoneal disease** is **IIIA1**, and a deposit of 10 mm or less is **IIIA1(i)**. Para-aortic nodes are regional for the ovary, so this is stage III, not IV.",
+        "memoryCues": [
+          "Nodes only: IIIA1.",
+          "10 mm splits (i) from (ii)."
+        ],
+        "allOptions": {
+          "A": "Ignores the node.",
+          "B": "Correct.",
+          "C": "Needs peritoneal microscopic disease.",
+          "D": "Para-aortic is regional."
+        },
+        "references": [
+          {
+            "source": "Prat J. FIGO Committee on Gynecologic Oncology. Int J Gynaecol Obstet 2014"
+          },
+          {
+            "source": "Berek JS et al. FIGO Cancer Report 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-os-figo",
+        "b-os-figo-trap"
+      ]
+    },
+    {
+      "id": "q-os-ic",
+      "stem": "A 34-year-old has a 7 cm clear cell carcinoma of the left ovary. The capsule was intact before surgery but tore during removal. Washings are negative and full staging is otherwise negative. What is the FIGO 2014 stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IA"
+        },
+        {
+          "key": "B",
+          "text": "IC1"
+        },
+        {
+          "key": "C",
+          "text": "IC2"
+        },
+        {
+          "key": "D",
+          "text": "IC3"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many surgeons call an intraoperative tear minor, but FIGO 2014 upstages it to IC1.",
+          "C": "IC2 is rupture before the operation or tumour on the surface, which signals a different biology from a surgical tear.",
+          "D": "IC3 needs malignant cells in ascites or washings; here they were negative."
+        },
+        "whyRight": "**Surgical spill** of an otherwise ovary-confined tumour is **IC1**. Rupture before surgery or surface tumour is IC2, and positive washings or ascites is IC3.",
+        "memoryCues": [
+          "Spill, Surface, Sample: IC1, IC2, IC3."
+        ],
+        "allOptions": {
+          "A": "Ignores the spill.",
+          "B": "Correct.",
+          "C": "Rupture before surgery.",
+          "D": "Positive washings."
+        },
+        "references": [
+          {
+            "source": "Prat J. Int J Gynaecol Obstet 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-os-figo",
+        "b-os-ic-mn"
+      ]
+    },
+    {
+      "id": "q-os-lion",
+      "stem": "A 60-year-old has stage IIIC high-grade serous cancer. At primary surgery all visible disease is removed. Preoperative CT and palpation at surgery show no enlarged pelvic or para-aortic nodes. What does trial evidence say about systematic lymphadenectomy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It improves overall survival and should be done"
+        },
+        {
+          "key": "B",
+          "text": "It adds morbidity without survival benefit and can be omitted"
+        },
+        {
+          "key": "C",
+          "text": "It is needed to decide whether she needs para-aortic radiation"
+        },
+        {
+          "key": "D",
+          "text": "It improves survival only in BRCA carriers"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Removing more disease sounds better, and microscopic nodal disease was common, but survival did not improve.",
+          "C": "Para-aortic radiation has no role in first-line treatment, so nodal status would not change radiation.",
+          "D": "No BRCA-specific benefit was shown."
+        },
+        "whyRight": "**LION** randomised women with complete macroscopic resection and **clinically negative nodes**: systematic lymphadenectomy gave no survival or progression-free benefit and more complications, including postoperative deaths. It is omitted; bulky nodes are still resected.",
+        "memoryCues": [
+          "LION: clinically normal nodes stay."
+        ],
+        "allOptions": {
+          "A": "LION negative.",
+          "B": "Correct.",
+          "C": "No first-line RT.",
+          "D": "Not shown."
+        },
+        "references": [
+          {
+            "source": "Harter P et al. (LION) NEJM 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery",
+        "evidence"
+      ],
+      "teaches": [
+        "b-os-cytored"
+      ]
+    },
+    {
+      "id": "q-os-nact",
+      "stem": "A frail 72-year-old with stage IV disease (malignant pleural effusion, bulky omental cake, ECOG 2) is seen in tumour board. Which approach has randomised evidence of equal survival with less morbidity than primary debulking?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whole-abdominal radiation followed by surgery"
+        },
+        {
+          "key": "B",
+          "text": "Neoadjuvant carboplatin-paclitaxel, interval debulking, then further chemotherapy"
+        },
+        {
+          "key": "C",
+          "text": "Primary debulking with systematic lymphadenectomy"
+        },
+        {
+          "key": "D",
+          "text": "Best supportive care only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radiation covers the whole abdomen, but it has no role in first-line treatment and would delay chemotherapy.",
+          "C": "Aggressive primary surgery in a frail woman risks major morbidity, and LION showed no benefit of lymphadenectomy.",
+          "D": "Even frail women with stage IV disease often respond well to platinum; withholding treatment is not the evidence-based choice."
+        },
+        "whyRight": "**EORTC 55971** and **CHORUS** showed that neoadjuvant chemotherapy with interval debulking gives **survival equal to primary surgery** in bulky stage IIIC-IV disease, with fewer complications and more complete resections. It suits frail women and those in whom complete primary resection is unlikely.",
+        "memoryCues": [
+          "Bulky or frail: NACT, interval debulking."
+        ],
+        "allOptions": {
+          "A": "No first-line role.",
+          "B": "Correct.",
+          "C": "Morbid; LION negative.",
+          "D": "Undertreats a chemosensitive cancer."
+        },
+        "references": [
+          {
+            "source": "Vergote I et al. (EORTC 55971) NEJM 2010"
+          },
+          {
+            "source": "Kehoe S et al. (CHORUS) Lancet 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "surgery",
+        "evidence"
+      ],
+      "teaches": [
+        "b-os-nact"
+      ],
+      "concepts": [
+        "ro-interval-debulking"
+      ]
+    },
+    {
+      "id": "q-os-parp",
+      "stem": "A 49-year-old with stage IIIC high-grade serous cancer has complete response after surgery and six cycles of carboplatin-paclitaxel. She carries a germline BRCA1 variant. What is the evidence-based next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consolidative whole-abdominal radiation"
+        },
+        {
+          "key": "B",
+          "text": "Olaparib maintenance for 2 years"
+        },
+        {
+          "key": "C",
+          "text": "Three more cycles of chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Observation with CA-125 every month"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Consolidative WAI improved progression-free survival in an old Scandinavian trial, but it has no place now and would add bowel toxicity to a woman about to start a PARP inhibitor.",
+          "C": "Extra cycles of the same drugs have not improved survival and add neuropathy and marrow toxicity.",
+          "D": "Observation would waste the largest maintenance benefit seen in ovarian cancer, and acting on a marker alone does not help (OV05)."
+        },
+        "whyRight": "**SOLO-1** showed that **olaparib maintenance for 2 years** in BRCA-mutated advanced disease after response to platinum cut the risk of progression by about 70%, with a lasting overall survival gain at 7 years. It is the standard (NCCN category 1).",
+        "memoryCues": [
+          "BRCA plus platinum response: olaparib 2 years."
+        ],
+        "allOptions": {
+          "A": "Historical; not current.",
+          "B": "Correct.",
+          "C": "No benefit.",
+          "D": "Misses SOLO-1 benefit."
+        },
+        "references": [
+          {
+            "source": "Moore K et al. (SOLO-1) NEJM 2018"
+          },
+          {
+            "source": "DiSilvestro P et al. J Clin Oncol 2023 (SOLO-1 7-year OS)"
+          },
+          {
+            "source": "NCCN Guidelines: Ovarian Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic therapy",
+        "evidence"
+      ],
+      "teaches": [
+        "b-os-parp",
+        "b-os-parp-how"
+      ]
+    },
+    {
+      "id": "q-os-desktop",
+      "stem": "A 63-year-old relapses 20 months after complete primary debulking and chemotherapy. PET-CT shows a single 3 cm splenic hilar deposit and no ascites; ECOG 0. Which trial supports offering secondary cytoreduction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GOG 213"
+        },
+        {
+          "key": "B",
+          "text": "DESKTOP III"
+        },
+        {
+          "key": "C",
+          "text": "MRC OV05"
+        },
+        {
+          "key": "D",
+          "text": "AURELIA"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "GOG 213 also tested secondary surgery, but without a strict selection score, and found no survival benefit; it is the trial that cautions, not supports.",
+          "C": "OV05 tested early versus delayed chemotherapy on a rising CA-125, not surgery.",
+          "D": "AURELIA tested bevacizumab with chemotherapy in platinum-resistant relapse."
+        },
+        "whyRight": "**DESKTOP III** selected women with platinum-sensitive first relapse who were **AGO-score positive** (ECOG 0, ascites under 500 mL, complete resection at the first operation) and showed an **overall survival gain** when secondary surgery achieved complete resection.",
+        "memoryCues": [
+          "DESKTOP: select by AGO score, then operate."
+        ],
+        "allOptions": {
+          "A": "Negative surgical trial.",
+          "B": "Correct.",
+          "C": "Marker-led timing trial.",
+          "D": "Platinum-resistant bevacizumab."
+        },
+        "references": [
+          {
+            "source": "Harter P et al. (DESKTOP III) NEJM 2021"
+          },
+          {
+            "source": "Coleman RL et al. (GOG 213 surgical) NEJM 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recurrence",
+        "surgery"
+      ],
+      "teaches": [
+        "b-os-recurrence"
+      ],
+      "concepts": [
+        "ro-platinum-sensitive-relapse"
+      ]
+    },
+    {
+      "id": "q-os-bev-rt",
+      "stem": "A woman on bevacizumab maintenance needs pelvic radiation for a bleeding vaginal recurrence. Which bevacizumab risk is most relevant to planning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ototoxicity"
+        },
+        {
+          "key": "B",
+          "text": "Bowel perforation and fistula"
+        },
+        {
+          "key": "C",
+          "text": "Interstitial lung disease"
+        },
+        {
+          "key": "D",
+          "text": "Peripheral neuropathy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ototoxicity belongs to cisplatin, also used in ovarian cancer, so it comes to mind.",
+          "C": "Lung toxicity is more of a concern with immunotherapy or bleomycin.",
+          "D": "Neuropathy comes from paclitaxel and platinum, the partners of bevacizumab, not from bevacizumab itself."
+        },
+        "whyRight": "Bevacizumab raises the risk of **gastrointestinal perforation and fistula** (GOG 218, AURELIA), and pelvic or abdominal radiation adds to bowel injury. Keep the field tight, discuss pausing the drug with the medical oncologist, and avoid high doses to bowel.",
+        "memoryCues": [
+          "Bevacizumab plus bowel radiation: think perforation."
+        ],
+        "allOptions": {
+          "A": "Cisplatin.",
+          "B": "Correct.",
+          "C": "Not typical.",
+          "D": "Taxane and platinum."
+        },
+        "references": [
+          {
+            "source": "Burger RA et al. (GOG 218) NEJM 2011"
+          },
+          {
+            "source": "Pujade-Lauraine E et al. (AURELIA) J Clin Oncol 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic therapy",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-os-bev"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-os-stic",
+      "front": "What is STIC and why does it matter?",
+      "back": "Serous tubal intraepithelial carcinoma in the fimbria: the likely precursor of most high-grade serous carcinomas.",
+      "sourceBlockId": "b-os-origin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-cc-genes",
+      "front": "Clear cell ovarian carcinoma: key mutations and associations?",
+      "back": "ARID1A and PIK3CA; endometriosis, thrombosis, hypercalcaemia, relative platinum resistance.",
+      "sourceBlockId": "b-os-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-brca-risk",
+      "front": "Lifetime ovarian cancer risk with BRCA1 and BRCA2?",
+      "back": "About 40% (BRCA1) and about 15-20% (BRCA2).",
+      "sourceBlockId": "b-os-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-ukctocs",
+      "front": "Did UKCTOCS show that screening reduces ovarian cancer deaths?",
+      "back": "No. More early-stage cancers, but no mortality reduction at about 16 years (Lancet 2021).",
+      "sourceBlockId": "b-os-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-spread",
+      "front": "Main route of spread of epithelial ovarian cancer?",
+      "back": "Transcoelomic: peritoneal fluid carries cells to the right hemidiaphragm, omentum, gutters and pouch of Douglas.",
+      "sourceBlockId": "b-os-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-figo-ic",
+      "front": "FIGO 2014 IC1, IC2, IC3?",
+      "back": "IC1 surgical spill; IC2 rupture before surgery or surface tumour; IC3 malignant ascites or washings.",
+      "sourceBlockId": "b-os-figo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-figo-iiia",
+      "front": "FIGO 2014 IIIA1 versus IIIA2?",
+      "back": "IIIA1: positive retroperitoneal nodes only ((i) up to 10 mm, (ii) over 10 mm). IIIA2: microscopic extrapelvic peritoneal disease.",
+      "sourceBlockId": "b-os-figo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-figo-ivb",
+      "front": "Which findings make ovarian cancer IVB?",
+      "back": "Liver or spleen parenchymal metastases, extra-abdominal organs, inguinal or extra-abdominal nodes, transmural bowel involvement.",
+      "sourceBlockId": "b-os-figo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-residual",
+      "front": "Strongest modifiable prognostic factor in advanced ovarian cancer?",
+      "back": "Residual disease after surgery: no visible residual is best.",
+      "sourceBlockId": "b-os-prognosis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-lion",
+      "front": "What did LION show?",
+      "back": "Systematic lymphadenectomy in advanced disease with complete resection and clinically normal nodes: no survival gain, more morbidity.",
+      "sourceBlockId": "b-os-cytored",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-nact",
+      "front": "EORTC 55971 and CHORUS: result?",
+      "back": "Neoadjuvant chemotherapy plus interval debulking gave survival equal to primary surgery in bulky IIIC-IV, with less morbidity.",
+      "sourceBlockId": "b-os-nact",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-hipec",
+      "front": "OVHIPEC-1: what and what result?",
+      "back": "HIPEC cisplatin at interval debulking; median OS about 46 vs 34 months.",
+      "sourceBlockId": "b-os-nact",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-gog157",
+      "front": "GOG 157: 3 vs 6 cycles in high-risk early disease?",
+      "back": "No overall difference in recurrence; six cycles helped high-grade serous tumours and added toxicity.",
+      "sourceBlockId": "b-os-early-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-firstline",
+      "front": "Standard first-line chemotherapy for advanced ovarian cancer?",
+      "back": "Carboplatin AUC 5-6 with paclitaxel 175 mg/m² every 3 weeks, six cycles.",
+      "sourceBlockId": "b-os-firstline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-solo1",
+      "front": "SOLO-1 result?",
+      "back": "Olaparib 2 years in BRCA-mutated advanced disease: PFS HR about 0.3; 7-year OS 67% vs 47%.",
+      "sourceBlockId": "b-os-parp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-desktop",
+      "front": "DESKTOP III selection (AGO score)?",
+      "back": "ECOG 0, ascites under 500 mL, complete resection at first surgery: secondary cytoreduction improved OS if complete.",
+      "sourceBlockId": "b-os-recurrence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-os-ov05",
+      "front": "Treat a rising CA-125 alone (OV05)?",
+      "back": "No: early chemotherapy on marker alone did not improve survival.",
+      "sourceBlockId": "b-os-ca125-trap",
+      "kind": "manual"
+    }
+  ]
+}

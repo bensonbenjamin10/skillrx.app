@@ -53,6 +53,28 @@
     "q-mal-albumin",
     "q-mal-refeed-risk"
   ],
+  "concepts": [
+    {
+      "slug": "refeeding-syndrome",
+      "name": "Refeeding syndrome",
+      "definition": [
+        {
+          "text": "Harm from feeding a starved patient too fast: insulin drives phosphate, potassium and magnesium into cells and thiamine is used up. Usually starts within 2 to 5 days; IV dextrose alone can do it."
+        }
+      ],
+      "block": "b-mal-refeed-mech"
+    },
+    {
+      "slug": "glim-criteria",
+      "name": "GLIM criteria for malnutrition",
+      "definition": [
+        {
+          "text": "Worldwide definition of malnutrition (2019). After a positive risk screen, it needs at least one phenotypic and at least one aetiological criterion; the phenotypic criteria grade severity."
+        }
+      ],
+      "block": "b-mal-glim"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -118,14 +140,16 @@
         },
         {
           "text": "cachexia",
-          "bold": true
+          "bold": true,
+          "concept": "cachexia"
         },
         {
           "text": ": weight and muscle loss driven by disease (cancer, heart failure, COPD, CKD, TB). "
         },
         {
           "text": "Sarcopenia",
-          "bold": true
+          "bold": true,
+          "concept": "sarcopenia"
         },
         {
           "text": " is loss of muscle mass and strength, usually with age."
@@ -330,7 +354,21 @@
           "bold": true
         },
         {
-          "text": " (age, APACHE II, SOFA, comorbidities, days in hospital before ICU, with or without IL-6) picks patients most likely to benefit from active feeding; a modified NUTRIC of 5 or more is high risk."
+          "text": " (age, "
+        },
+        {
+          "text": "APACHE II",
+          "concept": "apache-ii"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "SOFA",
+          "concept": "sofa-score"
+        },
+        {
+          "text": ", comorbidities, days in hospital before ICU, with or without IL-6) picks patients most likely to benefit from active feeding; a modified NUTRIC of 5 or more is high risk."
         }
       ]
     },
@@ -578,7 +616,18 @@
       "items": [
         {
           "id": "i-route",
-          "text": "Feed by mouth if possible: food first, then oral nutritional supplements. Tube feeding if intake stays inadequate; parenteral only if the gut cannot be used (Enteral and parenteral nutrition: choosing the route, tubes and complications covers the route)."
+          "text": [
+            {
+              "text": "Feed by mouth if possible: food first, then oral nutritional supplements. Tube feeding if intake stays inadequate; parenteral only if the gut cannot be used (Enteral and "
+            },
+            {
+              "text": "parenteral nutrition",
+              "concept": "parenteral-nutrition"
+            },
+            {
+              "text": ": choosing the route, tubes and complications covers the route)."
+            }
+          ]
         },
         {
           "id": "i-energy",
@@ -667,10 +716,18 @@
         },
         {
           "text": "Wernicke encephalopathy",
-          "bold": true
+          "bold": true,
+          "concept": "wernicke-encephalopathy"
         },
         {
-          "text": " and Shoshin beriberi follow thiamine depletion."
+          "text": " and "
+        },
+        {
+          "text": "Shoshin beriberi",
+          "concept": "beriberi"
+        },
+        {
+          "text": " follow thiamine depletion."
         }
       ]
     },
@@ -696,7 +753,15 @@
         {
           "id": "r-wl",
           "cells": [
-            "Unintentional weight loss in 3 to 6 months",
+            [
+              {
+                "text": "Unintentional weight loss",
+                "concept": "unintended-weight-loss"
+              },
+              {
+                "text": " in 3 to 6 months"
+              }
+            ],
             "Over 15%",
             "Over 10%"
           ]
@@ -1366,6 +1431,9 @@
       "teaches": [
         "b-mal-glim",
         "b-mal-glim-table"
+      ],
+      "concepts": [
+        "glim-criteria"
       ]
     },
     {
@@ -1584,6 +1652,9 @@
       "teaches": [
         "b-mal-refeed-mech",
         "b-mal-refeed-features"
+      ],
+      "concepts": [
+        "refeeding-syndrome"
       ]
     },
     {

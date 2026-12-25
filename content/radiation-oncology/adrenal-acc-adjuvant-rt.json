@@ -1,0 +1,2603 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "adrenal-acc-adjuvant-rt",
+    "title": "Adrenocortical carcinoma: staging, surgery, mitotane and adjuvant radiotherapy",
+    "book": "perez-brady-8e",
+    "chapter": 83,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Adrenocortical carcinoma",
+      "ACC radiotherapy",
+      "Adjuvant mitotane",
+      "ENSAT staging",
+      "Weiss score",
+      "Adrenal bed radiotherapy",
+      "ADIUVO trial",
+      "FIRM-ACT"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 5494,
+      "to": 5510
+    },
+    "guidelines": [
+      "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)",
+      "ESMO-EURACAN guideline: adrenocortical carcinoma and phaeochromocytoma (Ann Oncol 2020)",
+      "NCCN Guidelines: Neuroendocrine and Adrenal Tumors (current version)",
+      "AJCC Cancer Staging Manual 8th edition (2017): adrenal cortical carcinoma",
+      "WHO Classification of Endocrine and Neuroendocrine Tumours, 5th edition (2022)",
+      "QUANTEC normal tissue reviews (IJROBP 2010)",
+      "ESE-ENSAT guideline: adrenal incidentalomas (Eur J Endocrinol 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-acc-stage",
+    "q-acc-r1"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-adrenocortical-carcinoma",
+      "name": "Adrenocortical carcinoma",
+      "definition": [
+        {
+          "text": "Rare cancer of the adrenal cortex. Only complete (R0) resection cures it: open adrenalectomy with the capsule intact. Capsule rupture or spill sharply raises local and peritoneal relapse."
+        }
+      ],
+      "block": "b-acc-surg"
+    },
+    {
+      "slug": "ro-mitotane",
+      "name": "Mitotane",
+      "definition": [
+        {
+          "text": "Drug toxic to adrenal cortical cells, used in high-risk adrenocortical carcinoma. Aim for a plasma level of 14 to 20 mg/L; every patient needs hydrocortisone replacement."
+        }
+      ],
+      "block": "b-acc-mitotane"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-acc-basics",
+      "level": 1,
+      "text": "Where the adrenal sits and who gets adrenocortical carcinoma",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-acc-anat",
+      "content": [
+        {
+          "text": "Each adrenal caps the upper inner pole of its kidney. Gerota fascia wraps both organs, yet a fibrous plane runs between gland and kidney, so either can be removed alone unless tumour crosses that plane. The "
+        },
+        {
+          "text": "right gland",
+          "bold": true
+        },
+        {
+          "text": " is a small pyramid tucked "
+        },
+        {
+          "text": "behind the inferior vena cava",
+          "bold": true
+        },
+        {
+          "text": " and against the bare area of the "
+        },
+        {
+          "text": "liver",
+          "bold": true
+        },
+        {
+          "text": ", with the diaphragm behind it. The "
+        },
+        {
+          "text": "left gland",
+          "bold": true
+        },
+        {
+          "text": " is a crescent lying along the "
+        },
+        {
+          "text": "left crus",
+          "bold": true
+        },
+        {
+          "text": ", with the "
+        },
+        {
+          "text": "stomach",
+          "bold": true
+        },
+        {
+          "text": " (across the lesser sac), the "
+        },
+        {
+          "text": "pancreatic tail",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "spleen",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "left renal vein",
+          "bold": true
+        },
+        {
+          "text": " close by. Three small arteries feed each gland (from the inferior phrenic artery, the aorta and the renal artery), but "
+        },
+        {
+          "text": "one central vein",
+          "bold": true
+        },
+        {
+          "text": " drains it: a "
+        },
+        {
+          "text": "very short right vein straight into the IVC",
+          "bold": true
+        },
+        {
+          "text": " and a longer "
+        },
+        {
+          "text": "left vein into the left renal vein",
+          "bold": true
+        },
+        {
+          "text": ". That short right vein is why right-sided tumours reach the cava early. Lymph runs mainly to "
+        },
+        {
+          "text": "para-aortic and aortocaval nodes",
+          "bold": true
+        },
+        {
+          "text": " near the renal pedicle and coeliac axis; a minority of channels track with the splanchnic nerves "
+        },
+        {
+          "text": "across the diaphragm to retrocrural and posterior mediastinal nodes",
+          "bold": true
+        },
+        {
+          "text": ", and on the right side some drainage runs into the liver itself."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-acc-neigh",
+      "content": [
+        {
+          "text": "Draw the neighbours before the target. "
+        },
+        {
+          "text": "Right adrenal bed:",
+          "bold": true
+        },
+        {
+          "text": " liver, IVC, duodenum, right kidney. "
+        },
+        {
+          "text": "Left adrenal bed:",
+          "bold": true
+        },
+        {
+          "text": " stomach, pancreatic tail, spleen, splenic flexure, left kidney. "
+        },
+        {
+          "text": "Both sides:",
+          "bold": true
+        },
+        {
+          "text": " spinal cord and small bowel. Every plan for this disease is decided by these organs, not by the tumour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-epi",
+      "content": [
+        {
+          "text": "Adrenocortical carcinoma (ACC) is rare: about "
+        },
+        {
+          "text": "1 case per million people a year",
+          "bold": true
+        },
+        {
+          "text": " (registries give 0.5 to 2). Benign cortical adenomas are common, and incidental adrenal masses turn up on a few percent of abdominal CT scans, so the carcinoma hides among many harmless lumps. Age has "
+        },
+        {
+          "text": "two peaks: under 5 years and the 40s to 50s",
+          "bold": true
+        },
+        {
+          "text": ", and women are affected slightly more often. Most cases are sporadic. The syndromes to know are "
+        },
+        {
+          "text": "Li-Fraumeni (germline TP53)",
+          "bold": true
+        },
+        {
+          "text": ", which accounts for a large share of "
+        },
+        {
+          "text": "childhood ACC",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "Beckwith-Wiedemann",
+          "bold": true
+        },
+        {
+          "text": " (11p15, with "
+        },
+        {
+          "text": "Wilms tumour",
+          "concept": "ro-wilms-tumour"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "hepatoblastoma",
+          "concept": "ro-hepatoblastoma"
+        },
+        {
+          "text": "), "
+        },
+        {
+          "text": "MEN1",
+          "bold": true
+        },
+        {
+          "text": ", and, added since the 8e text, "
+        },
+        {
+          "text": "Lynch syndrome",
+          "bold": true
+        },
+        {
+          "text": " and familial adenomatous polyposis. Because an ACC at any age meets the revised Chompret criteria for germline TP53 testing, offer "
+        },
+        {
+          "text": "genetic counselling to every patient with ACC",
+          "bold": true
+        },
+        {
+          "text": ", and test every child for TP53."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-present",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "60% of ACCs secrete hormones",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Cortisol",
+          "bold": true
+        },
+        {
+          "text": " is the commonest, giving a Cushing syndrome that comes on over months, often with hypokalaemia and diabetes. "
+        },
+        {
+          "text": "Androgens",
+          "bold": true
+        },
+        {
+          "text": " cause virilisation in women and are the usual presentation in "
+        },
+        {
+          "text": "children",
+          "bold": true
+        },
+        {
+          "text": ". A tumour that makes "
+        },
+        {
+          "text": "cortisol and androgens together",
+          "bold": true
+        },
+        {
+          "text": " in an adult is very likely to be malignant. Oestrogen-secreting tumours (feminisation in men) and aldosterone-secreting carcinomas are rare. Non-functioning tumours present late, in older patients and slightly more often in men, with pain, fullness, early satiety, weight loss, fever or a palpable mass; they are often "
+        },
+        {
+          "text": "over 6 cm",
+          "bold": true
+        },
+        {
+          "text": " at diagnosis. ACC breaches its capsule early and spreads to "
+        },
+        {
+          "text": "lung, liver, nodes and bone",
+          "bold": true
+        },
+        {
+          "text": ". Older series put 5-year survival for all stages at only 20% to 25%; outcome by stage is in the next section."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-genetics",
+      "questionId": "q-acc-genetics"
+    },
+    {
+      "type": "heading",
+      "id": "h-acc-workup",
+      "level": 1,
+      "text": "Workup, staging and pathology",
+      "minutes": 7
+    },
+    {
+      "type": "trap",
+      "id": "b-acc-biopsy",
+      "title": "Where people go wrong: biopsying the adrenal mass first",
+      "content": [
+        {
+          "text": "Two rules. First, "
+        },
+        {
+          "text": "exclude ",
+          "bold": true
+        },
+        {
+          "text": "phaeochromocytoma",
+          "bold": true,
+          "concept": "ro-phaeochromocytoma"
+        },
+        {
+          "text": " biochemically before any needle goes into an adrenal mass",
+          "bold": true
+        },
+        {
+          "text": ": a biopsy of an unsuspected phaeochromocytoma can cause haemorrhage, a hypertensive crisis or capsular rupture. Second, "
+        },
+        {
+          "text": "do not biopsy a mass that looks like a resectable ACC",
+          "bold": true
+        },
+        {
+          "text": ". A needle cannot reliably tell adenoma from carcinoma, and puncturing the capsule risks seeding the track and the retroperitoneum. Biopsy has a place only when the result changes management: a suspected metastasis from another cancer, or unresectable or metastatic disease where tissue is needed before systemic therapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-hormones",
+      "content": [
+        {
+          "text": "Every patient with a suspected adrenal tumour has a hormone screen, because the result changes surgery, steroid cover and follow-up. "
+        },
+        {
+          "text": "Cortisol:",
+          "bold": true
+        },
+        {
+          "text": " 1 mg overnight dexamethasone suppression test, with ACTH (suppressed when the adrenal is the source) and, where needed, 24-hour urinary cortisol. "
+        },
+        {
+          "text": "Sex steroids and precursors:",
+          "bold": true
+        },
+        {
+          "text": " DHEA-S, androstenedione, testosterone, 17-hydroxyprogesterone, and oestradiol in men and postmenopausal women. "
+        },
+        {
+          "text": "Mineralocorticoid:",
+          "bold": true
+        },
+        {
+          "text": " aldosterone-to-renin ratio when there is hypertension or hypokalaemia (the cut-off depends on the units the laboratory uses). "
+        },
+        {
+          "text": "Catecholamines:",
+          "bold": true
+        },
+        {
+          "text": " plasma free or 24-hour urinary fractionated "
+        },
+        {
+          "text": "metanephrines",
+          "concept": "ro-metanephrines"
+        },
+        {
+          "text": ". Two reasons matter to the radiation oncologist: a secreted hormone becomes a "
+        },
+        {
+          "text": "tumour marker for follow-up",
+          "bold": true
+        },
+        {
+          "text": ", and a patient with "
+        },
+        {
+          "text": "cortisol excess will have a suppressed opposite gland",
+          "bold": true
+        },
+        {
+          "text": ", so needs steroid cover after adrenalectomy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-imaging",
+      "content": [
+        {
+          "text": "CT with an adrenal protocol",
+          "bold": true
+        },
+        {
+          "text": " (thin slices, unenhanced then contrast phases) is the first test. An unenhanced attenuation of "
+        },
+        {
+          "text": "10 HU or less means a lipid-rich adenoma",
+          "bold": true
+        },
+        {
+          "text": "; current incidentaloma guidance (ESE-ENSAT 2023) needs no further imaging for such a lesion under 4 cm, which replaces the routine repeat scans of older teaching. ACC is usually "
+        },
+        {
+          "text": "large, heterogeneous and irregular",
+          "bold": true
+        },
+        {
+          "text": ", with necrosis, calcification, invasion of neighbours and sometimes "
+        },
+        {
+          "text": "thrombus in the renal vein or IVC",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " shows venous extension well and helps when CT is unclear. "
+        },
+        {
+          "text": "FDG PET-CT",
+          "bold": true
+        },
+        {
+          "text": " helps with an indeterminate mass and with staging. Stage the chest with "
+        },
+        {
+          "text": "CT",
+          "bold": true
+        },
+        {
+          "text": " (the lung is a common site); add bone or brain imaging for symptoms. Older texts suggested angiography or cavography for vascular invasion; cross-sectional imaging now does this job."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-biopsy",
+      "questionId": "q-acc-biopsy"
+    },
+    {
+      "type": "table",
+      "id": "b-acc-tnm",
+      "caption": "Adrenocortical carcinoma staging: ENSAT 2008, adopted as AJCC 8th edition",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-tnm-1",
+          "cells": [
+            [
+              {
+                "text": "T1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5 cm or less, confined to the adrenal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-2",
+          "cells": [
+            [
+              {
+                "text": "T2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over 5 cm, confined to the adrenal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-3",
+          "cells": [
+            [
+              {
+                "text": "T3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any size, invading periadrenal fat but not adjacent organs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-4",
+          "cells": [
+            [
+              {
+                "text": "T4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any size, invading adjacent organs (kidney, liver, pancreas, spleen, diaphragm) "
+              },
+              {
+                "text": "or tumour thrombus in the renal vein or IVC",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-5",
+          "cells": [
+            [
+              {
+                "text": "N1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Regional lymph node metastasis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-6",
+          "cells": [
+            [
+              {
+                "text": "Stage I / II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "T1 N0 / T2 N0 (M0)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-7",
+          "cells": [
+            [
+              {
+                "text": "Stage III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "T1-2 N1, or T3-4 with any N",
+                "bold": true
+              },
+              {
+                "text": " (M0)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-8",
+          "cells": [
+            [
+              {
+                "text": "Stage IV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any distant metastasis (M1)",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-9",
+          "cells": [
+            [
+              {
+                "text": "5-year disease-specific survival",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 80% (I), 60% (II), 50% (III) and 13% (IV) in the German ENSAT validation (Fassnacht, Cancer 2009)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-tnm-old",
+      "content": [
+        {
+          "text": "The 8e chapter's staging table (credited to UICC 8th) prints the "
+        },
+        {
+          "text": "older grouping",
+          "bold": true
+        },
+        {
+          "text": ", in which locally invasive tumours with positive nodes (T3 N1, T4 N1) count as "
+        },
+        {
+          "text": "stage IV",
+          "bold": true
+        },
+        {
+          "text": ". That is the scheme used up to the UICC and AJCC 7th editions. ENSAT (2008), adopted by "
+        },
+        {
+          "text": "AJCC 8th and UICC 8th",
+          "bold": true
+        },
+        {
+          "text": ", keeps "
+        },
+        {
+          "text": "stage IV for distant metastases only",
+          "bold": true
+        },
+        {
+          "text": ", because node-positive or invasive tumours without distant spread did better than metastatic disease and are still treated with "
+        },
+        {
+          "text": "curative intent",
+          "concept": "ro-curative-intent"
+        },
+        {
+          "text": ". The book's T4 also omits venous tumour thrombus, which current T4 includes. Use the ENSAT/AJCC 8th grouping in notes, trials and tumour boards."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-path",
+      "content": [
+        {
+          "text": "Malignancy is decided on histology with the "
+        },
+        {
+          "text": "Weiss score",
+          "bold": true
+        },
+        {
+          "text": ": nine features (high nuclear grade, more than 5 mitoses per 50 high-power fields, atypical mitoses, clear cells making up 25% or less of the tumour, diffuse architecture, necrosis, and venous, sinusoidal and capsular invasion). A score of "
+        },
+        {
+          "text": "3 or more means carcinoma",
+          "bold": true
+        },
+        {
+          "text": ". Oncocytic, myxoid and sarcomatoid variants have their own criteria. "
+        },
+        {
+          "text": "SF-1 staining",
+          "bold": true
+        },
+        {
+          "text": " confirms adrenocortical origin when the source is in doubt. WHO 2022 grades ACC as "
+        },
+        {
+          "text": "low grade (20 mitoses or fewer per 50 HPF) or high grade (more than 20)",
+          "bold": true
+        },
+        {
+          "text": ". Beyond stage and margin, the strongest prognostic marker is the "
+        },
+        {
+          "text": "Ki-67 index",
+          "bold": true
+        },
+        {
+          "text": " (Beuschlein, JCEM 2015): after an R0 resection, Ki-67 "
+        },
+        {
+          "text": "under 10%",
+          "bold": true
+        },
+        {
+          "text": " marks the best group, and "
+        },
+        {
+          "text": "20% or more",
+          "bold": true
+        },
+        {
+          "text": " the worst. The S-GRAS score combines stage, grade (Ki-67 or mitoses), resection status, age and symptoms."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-stage",
+      "questionId": "q-acc-stage"
+    },
+    {
+      "type": "heading",
+      "id": "h-acc-surgery",
+      "level": 1,
+      "text": "Surgery and systemic therapy: what radiotherapy is added to",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-acc-surg",
+      "content": [
+        {
+          "text": "Complete (R0) resection is the only treatment that cures ACC",
+          "bold": true
+        },
+        {
+          "text": ", and margin status is the strongest factor that the team controls. For a suspected carcinoma the standard is an "
+        },
+        {
+          "text": "open adrenalectomy with the capsule kept intact",
+          "bold": true
+        },
+        {
+          "text": ", en bloc with periadrenal fat and with any adherent kidney, spleen, pancreas or liver; laparoscopy is reserved for small tumours without invasion in expert hands. "
+        },
+        {
+          "text": "Venous thrombus in the renal vein or IVC does not rule out surgery.",
+          "bold": true
+        },
+        {
+          "text": " Capsule rupture or tumour spill raises local and peritoneal relapse sharply. ESE-ENSAT suggests a "
+        },
+        {
+          "text": "locoregional lymphadenectomy",
+          "bold": true
+        },
+        {
+          "text": " (periadrenal and renal hilar nodes) to stage the disease, although a wider dissection has not been shown to improve survival (Saade 2015, cited in the 8e chapter). Debulking a primary when metastases are present is used to control hormone excess or symptoms. Preoperative chemotherapy to shrink a borderline tumour is not standard. Even after R0 surgery, "
+        },
+        {
+          "text": "local relapse in the bed is common",
+          "bold": true
+        },
+        {
+          "text": ", and that is the problem radiation addresses."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-acc-risk",
+      "caption": "Risk after resection and what it adds (ESE-ENSAT 2018; the panel calls the 10% Ki-67 split arbitrary)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Defined by",
+        "Adjuvant plan"
+      ],
+      "rows": [
+        {
+          "id": "r-risk-1",
+          "cells": [
+            [
+              {
+                "text": "Low to intermediate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stage I-II, R0, "
+              },
+              {
+                "text": "Ki-67 10% or less",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Observation is reasonable (ADIUVO found no benefit from mitotane); "
+              },
+              {
+                "text": "no radiation",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk-2",
+          "cells": [
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stage III, "
+              },
+              {
+                "text": "R1 or Rx",
+                "bold": true
+              },
+              {
+                "text": ", or "
+              },
+              {
+                "text": "Ki-67 over 10%",
+                "bold": true
+              },
+              {
+                "text": " (capsule rupture or spill also raises risk)"
+              }
+            ],
+            [
+              {
+                "text": "Adjuvant mitotane",
+                "bold": true
+              },
+              {
+                "text": "; consider "
+              },
+              {
+                "text": "tumour-bed radiation",
+                "bold": true
+              },
+              {
+                "text": " case by case for R1, Rx and stage III"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk-3",
+          "cells": [
+            [
+              {
+                "text": "Very high",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ki-67 over 30%, a large vena cava thrombus, or stage IV after complete resection (the guideline also cites R1 as a reason some give chemotherapy)"
+              }
+            ],
+            [
+              {
+                "text": "Mitotane, with "
+              },
+              {
+                "text": "cisplatin-based chemotherapy",
+                "bold": true
+              },
+              {
+                "text": " considered (ADIUVO-2 is testing added chemotherapy); radiation as for high risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk-4",
+          "cells": [
+            [
+              {
+                "text": "Gross residual or unresectable",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "R2, inoperable, unfit"
+              }
+            ],
+            [
+              {
+                "text": "Mitotane with or without EDP; "
+              },
+              {
+                "text": "definitive radiation",
+                "bold": true
+              },
+              {
+                "text": " for local control"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-mitotane",
+      "content": [
+        {
+          "text": "Mitotane",
+          "bold": true
+        },
+        {
+          "text": " is a relative of the insecticide DDT that is selectively toxic to adrenal cortical cells: it damages their mitochondria and blocks steroid synthesis, and it also inhibits the P-glycoprotein drug pump. Alone, in measurable disease, it shrinks the tumour in only a minority (older series: about 14% to 36%), usually partially and briefly. "
+        },
+        {
+          "text": "Adjuvant use rests on Terzolo (NEJM 2007)",
+          "bold": true
+        },
+        {
+          "text": ", a retrospective comparison of 177 resected patients from Italy and Germany: those given mitotane relapsed much later (median recurrence-free survival about 42 months against 10 and 25 months in the two control groups). The only randomised trial, "
+        },
+        {
+          "text": "ADIUVO",
+          "bold": true
+        },
+        {
+          "text": " (Terzolo, Lancet Diabetes Endocrinol 2023), took "
+        },
+        {
+          "text": "low to intermediate risk",
+          "bold": true
+        },
+        {
+          "text": " patients (R0, Ki-67 10% or less) and found "
+        },
+        {
+          "text": "no gain in recurrence-free survival",
+          "bold": true
+        },
+        {
+          "text": ", so mitotane is now for high-risk patients. Dosing aims for a "
+        },
+        {
+          "text": "plasma level of 14 to 20 mg/L",
+          "bold": true
+        },
+        {
+          "text": ", which can take months to reach; above 20 mg/L neurotoxicity rises. ESE-ENSAT advises starting as soon as clinically possible after surgery and continuing for "
+        },
+        {
+          "text": "at least 2 years and not more than 5",
+          "bold": true
+        },
+        {
+          "text": ". Because mitotane destroys the remaining cortex, every patient needs "
+        },
+        {
+          "text": "hydrocortisone replacement, at higher than usual doses",
+          "bold": true
+        },
+        {
+          "text": ", since the drug speeds cortisol breakdown (CYP3A4 induction) and raises cortisol-binding globulin; fludrocortisone is often added. Other effects: nausea, diarrhoea, lethargy, ataxia and confusion, raised liver enzymes, high cholesterol, central hypothyroidism and gynaecomastia. It interacts with many drugs and is "
+        },
+        {
+          "text": "teratogenic",
+          "bold": true
+        },
+        {
+          "text": ", and it stays in fat for months after stopping."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-chemo",
+      "content": [
+        {
+          "text": "For advanced disease, single drugs (doxorubicin, cisplatin) did little. The Italian phase II trial of "
+        },
+        {
+          "text": "etoposide, doxorubicin and cisplatin with mitotane (EDP-M)",
+          "bold": true
+        },
+        {
+          "text": " reported a response rate near 49% (Berruti 2005), and the randomised "
+        },
+        {
+          "text": "FIRM-ACT",
+          "bold": true
+        },
+        {
+          "text": " trial (Fassnacht, NEJM 2012; 304 patients) made EDP-M the first-line standard: responses about "
+        },
+        {
+          "text": "23% vs 9%",
+          "bold": true
+        },
+        {
+          "text": " and progression-free survival "
+        },
+        {
+          "text": "5.0 vs 2.1 months",
+          "bold": true
+        },
+        {
+          "text": " against streptozotocin with mitotane, with no significant overall survival gain (crossover was allowed). Second-line options (gemcitabine with capecitabine, checkpoint inhibitors) give low response rates. For "
+        },
+        {
+          "text": "limited metastatic disease after a long disease-free interval",
+          "bold": true
+        },
+        {
+          "text": " (over about a year), local treatment of each site (surgery, ablation or stereotactic radiation) is recommended because it can give long control."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-adiuvo",
+      "questionId": "q-acc-adiuvo"
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-mitolevel",
+      "questionId": "q-acc-mitolevel"
+    },
+    {
+      "type": "pearl",
+      "id": "b-acc-mito-rt",
+      "content": [
+        {
+          "text": "Mitotane is usually continued through adjuvant radiation.",
+          "bold": true
+        },
+        {
+          "text": " Laboratory work suggests it may sensitise ACC cells to radiation, and published series have not shown a clear rise in serious toxicity, but nausea from both adds up: give a regular antiemetic, check liver tests, and make sure the patient is on adequate hydrocortisone, because vomiting in a patient on mitotane can tip into an adrenal crisis."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-acc-rt",
+      "level": 1,
+      "text": "Adjuvant and definitive radiotherapy: indications, volumes, dose, and the kidney and liver limits",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-acc-rt-evidence",
+      "content": [
+        {
+          "text": "ACC was long called radioresistant, a view formed in the era of opposed fields and low doses. Modern series disagree. In a matched comparison (Fassnacht, JCEM 2006), "
+        },
+        {
+          "text": "local recurrence was 2 of 14 with adjuvant radiation against 11 of 14 without",
+          "bold": true
+        },
+        {
+          "text": " (about 14% vs 79%), with no difference in overall survival. The Michigan series (Sabolch, IJROBP 2011 and 2015) again found "
+        },
+        {
+          "text": "much lower local recurrence with tumour-bed radiation",
+          "bold": true
+        },
+        {
+          "text": " after resection, and pooled analyses of the retrospective series agree on local control while overall survival results are mixed. An old British series quoted in the 8e text (Magee 1987) reported 10-year crude survival of about a third after resection and adjuvant radiation. For advanced disease, a retrospective series from five European centres cited by the 8e text (Kimpel, Br J Cancer 2023; 80 patients, 132 lesions given conventional, stereotactic or brachytherapy doses) found that most treated lesions shrank or stayed stable, with objective responses in about 44%. "
+        },
+        {
+          "text": "There is no randomised trial",
+          "bold": true
+        },
+        {
+          "text": ", so the decision is made case by case at a specialist tumour board."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-acc-rt-ind",
+      "caption": "When to offer radiation for adrenocortical carcinoma",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Radiation",
+        "Basis"
+      ],
+      "rows": [
+        {
+          "id": "r-ind-1",
+          "cells": [
+            [
+              {
+                "text": "R0, stage I-II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Do not",
+                "bold": true
+              },
+              {
+                "text": " offer adjuvant radiation"
+              }
+            ],
+            [
+              {
+                "text": "ESE-ENSAT 2018 (suggests against routine use); 8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-2",
+          "cells": [
+            [
+              {
+                "text": "R1 (microscopic positive margin)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Consider",
+                "bold": true
+              },
+              {
+                "text": " tumour-bed radiation with mitotane, case by case"
+              }
+            ],
+            [
+              {
+                "text": "ESE-ENSAT 2018 (individualised); 8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-3",
+          "cells": [
+            [
+              {
+                "text": "Rx (margin uncertain)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Consider tumour-bed radiation"
+              }
+            ],
+            [
+              {
+                "text": "ESE-ENSAT 2018; 8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-9",
+          "cells": [
+            [
+              {
+                "text": "Capsule rupture or tumour spill",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The 8e text lists spill as a reason to consider bed radiation; ESE-ENSAT "
+              },
+              {
+                "text": "advises against it after widespread spill",
+                "bold": true
+              },
+              {
+                "text": ", since the risk is peritoneal, beyond any bed field"
+              }
+            ],
+            [
+              {
+                "text": "ESE-ENSAT 2018; 8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-4",
+          "cells": [
+            [
+              {
+                "text": "R0, stage III (T3-4 or N1)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Consider, case by case"
+              }
+            ],
+            [
+              {
+                "text": "ESE-ENSAT 2018"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-5",
+          "cells": [
+            [
+              {
+                "text": "High grade, Ki-67 over 10%, very large tumour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Consider only with other risk features; not routine for Ki-67 over 10% alone"
+              }
+            ],
+            [
+              {
+                "text": "NCCN; 8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-6",
+          "cells": [
+            [
+              {
+                "text": "Gross residual, unresectable or medically unfit",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Definitive radiation",
+                "bold": true
+              },
+              {
+                "text": " with mitotane; preoperative radiation if it may make a tumour operable"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-7",
+          "cells": [
+            [
+              {
+                "text": "Local recurrence",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Re-resect if possible, then radiation if not given before"
+              }
+            ],
+            [
+              {
+                "text": "ESMO-EURACAN 2020"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind-8",
+          "cells": [
+            [
+              {
+                "text": "Bone, nodal or brain metastases; oligometastases",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Palliative radiation or "
+              },
+              {
+                "text": "SBRT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "8e chapter; ESE-ENSAT 2018"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-rt-vol",
+      "content": [
+        {
+          "text": "Simulation:",
+          "bold": true
+        },
+        {
+          "text": " supine, arms above the head, with oral and IV contrast and a "
+        },
+        {
+          "text": "4D-CT",
+          "bold": true
+        },
+        {
+          "text": ", because the adrenal bed moves with breathing. Fuse the "
+        },
+        {
+          "text": "preoperative CT or MRI",
+          "bold": true
+        },
+        {
+          "text": " so the original tumour extent can be drawn, and mark surgical clips. "
+        },
+        {
+          "text": "Target:",
+          "bold": true
+        },
+        {
+          "text": " the CTV covers the "
+        },
+        {
+          "text": "tumour bed as it was before surgery",
+          "bold": true
+        },
+        {
+          "text": ", the site of any positive margin and areas the operation disturbed, with a margin (commonly about 1 to 2 cm) trimmed off intact liver, kidney, bowel and bone that the tumour did not invade. The 8e chapter also treats the "
+        },
+        {
+          "text": "regional nodes",
+          "bold": true
+        },
+        {
+          "text": ", including the interaortocaval and contralateral para-aortic nodes, to 45 Gy when they are not involved; many modern series treat the "
+        },
+        {
+          "text": "bed alone",
+          "bold": true
+        },
+        {
+          "text": " because isolated nodal relapse is uncommon. "
+        },
+        {
+          "text": "No consensus contouring guideline exists for ACC",
+          "bold": true
+        },
+        {
+          "text": ", so state your choice and its reason in the plan. Build an ITV from the 4D-CT, add a PTV margin, plan with "
+        },
+        {
+          "text": "IMRT or VMAT",
+          "bold": true
+        },
+        {
+          "text": " (standard here because of the nearby organs) and image daily with CBCT. "
+        },
+        {
+          "text": "Start within about 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " of surgery (the 8e text); ESE-ENSAT says as soon as the patient has recovered."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-r1",
+      "questionId": "q-acc-r1"
+    },
+    {
+      "type": "table",
+      "id": "b-acc-rt-dose",
+      "caption": "Dose and fractionation for adrenocortical carcinoma",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Dose",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-dose-1",
+          "cells": [
+            [
+              {
+                "text": "Adjuvant, high risk or microscopic residue (R0 high risk, R1, Rx)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 to 54 Gy",
+                "bold": true
+              },
+              {
+                "text": " in 1.8 to 2 Gy fractions (8e); ESE-ENSAT advises "
+              },
+              {
+                "text": "50 to 60 Gy",
+                "bold": true
+              },
+              {
+                "text": " to the bed in about 2 Gy fractions where organs allow"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter; ESE-ENSAT 2018"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-2",
+          "cells": [
+            [
+              {
+                "text": "Elective regional nodes (if treated)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "45 Gy"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-3",
+          "cells": [
+            [
+              {
+                "text": "Gross residual or unresectable",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "50 to 60 Gy",
+                "bold": true
+              },
+              {
+                "text": " over 5 to 6 weeks"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-4",
+          "cells": [
+            [
+              {
+                "text": "SBRT for an inoperable primary or adrenal oligometastasis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 Gy in 3 to 50 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter (case series only)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-5",
+          "cells": [
+            [
+              {
+                "text": "Palliation of bulky disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 to 40 Gy over 2 to 3 weeks"
+              }
+            ],
+            [
+              {
+                "text": "8e chapter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dose-6",
+          "cells": [
+            [
+              {
+                "text": "Painful bone metastasis, poor performance status",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "8 Gy single fraction or 20 Gy in 5"
+              }
+            ],
+            [
+              {
+                "text": "Bone metastasis guidelines (ASTRO)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-acc-oar",
+      "caption": "Organ limits for conventional fractionation in the adrenal bed (QUANTEC unless stated)",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Limit",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-oar-1",
+          "cells": [
+            [
+              {
+                "text": "Both kidneys (combined)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean under 15 to 18 Gy",
+                "bold": true
+              },
+              {
+                "text": "; V12 under 55%, V20 under 32%, V23 under 30%, V28 under 20%"
+              }
+            ],
+            [
+              {
+                "text": "Keeps the risk of clinical renal dysfunction under about 5%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-2",
+          "cells": [
+            [
+              {
+                "text": "Single remaining kidney",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No validated number: "
+              },
+              {
+                "text": "keep the dose as low as achievable",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC gives no limit; get a renogram and protect it as the patient's only kidney"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-3",
+          "cells": [
+            [
+              {
+                "text": "Liver",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mean dose to the normal liver (liver minus target) under about 30 to 32 Gy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "QUANTEC: under 32 Gy for liver metastases, under 28 Gy for primary liver cancer with "
+              },
+              {
+                "text": "Child-Pugh",
+                "concept": "ro-child-pugh-score"
+              },
+              {
+                "text": " A function"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-4",
+          "cells": [
+            [
+              {
+                "text": "Spinal cord",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Maximum 50 Gy"
+              }
+            ],
+            [
+              {
+                "text": "Myelopathy risk about 0.2%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oar-5",
+          "cells": [
+            [
+              {
+                "text": "Small bowel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Individual loops V15 under 120 cm³, or peritoneal space V45 under 195 cm³"
+              }
+            ],
+            [
+              {
+                "text": "Duodenum and stomach: keep small volumes at or below about 54 Gy (institutional practice; no QUANTEC limit)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-acc-kidney",
+      "content": [
+        {
+          "text": "Ask first: how many kidneys does this patient have, and how well does each work?",
+          "bold": true
+        },
+        {
+          "text": " If the kidney was taken en bloc with the tumour, the opposite kidney is the only one, and a split-function renogram before planning sets how much dose it can take. If both kidneys remain and the ipsilateral one must take a high dose, that is acceptable only when the renogram shows the other kidney carries enough function. On the right, the "
+        },
+        {
+          "text": "liver",
+          "bold": true
+        },
+        {
+          "text": " usually limits the dose; on the left, the "
+        },
+        {
+          "text": "stomach and small bowel",
+          "bold": true
+        },
+        {
+          "text": " do."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acc-tox",
+      "content": [
+        {
+          "text": "Acute effects",
+          "bold": true
+        },
+        {
+          "text": " (grade with CTCAE v5): nausea and vomiting (worse with mitotane), fatigue, gastritis, diarrhoea and a mild fall in blood counts. "
+        },
+        {
+          "text": "Late effects:",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "radiation nephropathy",
+          "bold": true,
+          "concept": "ro-radiation-nephropathy"
+        },
+        {
+          "text": ", which shows 6 to 18 months later as hypertension, a rising creatinine and anaemia; "
+        },
+        {
+          "text": "radiation-induced liver disease",
+          "bold": true,
+          "concept": "ro-rild"
+        },
+        {
+          "text": " (classically within about 3 months, with an enlarged liver, ascites and a raised alkaline phosphatase out of proportion to bilirubin); and duodenal or gastric ulceration with bleeding. "
+        },
+        {
+          "text": "Follow-up",
+          "bold": true
+        },
+        {
+          "text": " (ESE-ENSAT 2018): CT of the chest, abdomen and pelvis every "
+        },
+        {
+          "text": "3 months for 2 years",
+          "bold": true
+        },
+        {
+          "text": ", then at longer intervals to at least 5 years (many centres continue to 10 years); the original hormone markers if the tumour secreted; mitotane levels, cortisol replacement and thyroid tests while on mitotane; and blood pressure and renal function after radiation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-kidney",
+      "questionId": "q-acc-kidney"
+    },
+    {
+      "type": "india",
+      "id": "b-acc-india",
+      "content": [
+        {
+          "text": "ACC is rare in India as elsewhere, and patients are usually seen at a few tertiary centres; many present with "
+        },
+        {
+          "text": "large, non-functioning or locally invasive tumours",
+          "bold": true
+        },
+        {
+          "text": " after a delay. "
+        },
+        {
+          "text": "Mitotane is a costly specialty drug",
+          "bold": true
+        },
+        {
+          "text": " here, supplied mainly as the branded product through distributors: confirm a steady supply and the cost before planning a 2-year adjuvant course, and "
+        },
+        {
+          "text": "arrange where plasma mitotane levels will be measured",
+          "bold": true
+        },
+        {
+          "text": " before starting, because dosing depends on them. Referral to a high-volume adrenal surgical unit matters more than any adjuvant decision, because R0 resection with an intact capsule is the main determinant of cure. IMRT or VMAT with daily image guidance is available in most Indian tertiary centres; where only 3D planning is possible, a renogram and careful field shaping are still mandatory."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre evidence-based management guidelines",
+        "ICMR National Cancer Registry Programme report 2020",
+        "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acc-dose",
+      "questionId": "q-acc-dose"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-acc-alg",
+      "title": "Adrenocortical carcinoma after surgery: is radiation indicated?",
+      "nodes": [
+        {
+          "id": "n-acc-margin",
+          "text": "What was the resection status?",
+          "branches": [
+            {
+              "label": "R0",
+              "to": "n-acc-stage"
+            },
+            {
+              "label": "R1 or Rx",
+              "outcome": "Mitotane (target 14 to 20 mg/L); consider tumour-bed radiation case by case (8e: 45 to 54 Gy; ESE-ENSAT: 50 to 60 Gy), started once healed and within about 12 weeks. After widespread spill, ESE-ENSAT advises against bed radiation."
+            },
+            {
+              "label": "R2 or unresectable",
+              "outcome": "Mitotane with or without EDP; definitive radiation 50 to 60 Gy, or SBRT in selected small tumours."
+            }
+          ]
+        },
+        {
+          "id": "n-acc-stage",
+          "text": "After R0: stage and Ki-67?",
+          "branches": [
+            {
+              "label": "Stage I-II and Ki-67 10% or less",
+              "outcome": "Observation, or mitotane after discussion; no radiation."
+            },
+            {
+              "label": "Stage III or Ki-67 over 10%",
+              "outcome": "Adjuvant mitotane; stage III: consider tumour-bed radiation case by case at a specialist board. Ki-67 over 10% alone: radiation is not routine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-acc-summary",
+      "points": [
+        {
+          "id": "p-acc-1",
+          "text": [
+            {
+              "text": "The right adrenal vein is short and enters the IVC; lymph goes to para-aortic and aortocaval nodes, and some to retrocrural nodes."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-2",
+          "text": [
+            {
+              "text": "Childhood ACC: test for germline TP53 (Li-Fraumeni). Genetic counselling for every patient."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-3",
+          "text": [
+            {
+              "text": "Never biopsy before excluding phaeochromocytoma, and never biopsy a resectable-looking ACC."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-4",
+          "text": [
+            {
+              "text": "ENSAT/AJCC 8th: T4 includes renal vein or IVC thrombus; stage III is T1-2 N1 or T3-4; stage IV is M1 only."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-5",
+          "text": [
+            {
+              "text": "Weiss score 3 or more = carcinoma; Ki-67 over 10% marks high risk after R0 surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-6",
+          "text": [
+            {
+              "text": "Open en bloc R0 resection with intact capsule is the only cure."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-7",
+          "text": [
+            {
+              "text": "Mitotane for high risk (target 14 to 20 mg/L, at least 2 years, with hydrocortisone); ADIUVO showed no benefit in low-intermediate risk."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-8",
+          "text": [
+            {
+              "text": "FIRM-ACT: EDP-M is first line for advanced ACC (better response and PFS, no significant OS gain)."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-9",
+          "text": [
+            {
+              "text": "Radiation lowers local recurrence (Fassnacht 2006: 14% vs 79%); ESE-ENSAT: consider it case by case for R1, Rx and stage III, not for R0 stage I-II or widespread spill."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-10",
+          "text": [
+            {
+              "text": "Doses: adjuvant 45 to 54 Gy (8e) or 50 to 60 Gy (ESE-ENSAT); gross disease 50 to 60 Gy; elective nodes 45 Gy; IMRT or VMAT."
+            }
+          ]
+        },
+        {
+          "id": "p-acc-11",
+          "text": [
+            {
+              "text": "Kidneys: mean under 15 to 18 Gy for both; a single kidney gets as little as possible. Normal liver mean under about 30 Gy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-acc-genetics",
+      "stem": "A 3-year-old girl has a 7 cm left adrenal mass, pubic hair and clitoromegaly. Her mother had breast cancer at 31 and an uncle had an osteosarcoma. Which germline test matters most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RET"
+        },
+        {
+          "key": "B",
+          "text": "TP53"
+        },
+        {
+          "key": "C",
+          "text": "VHL"
+        },
+        {
+          "key": "D",
+          "text": "SDHB"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RET is the MEN2 gene, which comes to mind for any adrenal tumour, but it causes phaeochromocytoma, not a virilising cortical carcinoma.",
+          "C": "VHL is a familiar adrenal syndrome, but again it gives phaeochromocytoma.",
+          "D": "SDHB is linked to metastatic phaeochromocytoma and paraganglioma, not cortical tumours."
+        },
+        "whyRight": "A virilising adrenal mass in a small child is **adrenocortical carcinoma** until proven otherwise, and with early breast cancer and sarcoma in the family this is **Li-Fraumeni syndrome (germline TP53)**. Every child with ACC should be tested for TP53, which also changes how freely you use radiation, since carriers are prone to radiation-induced cancers.",
+        "memoryCues": [
+          "Child + virilising adrenal tumour = ACC; test TP53.",
+          "Medullary tumours: RET, VHL, SDHx."
+        ],
+        "allOptions": {
+          "A": "Phaeochromocytoma gene.",
+          "B": "Correct.",
+          "C": "Phaeochromocytoma gene.",
+          "D": "Phaeochromocytoma and paraganglioma gene."
+        },
+        "references": [
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 83: Adrenal Cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "genetics"
+      ],
+      "teaches": [
+        "b-acc-epi"
+      ]
+    },
+    {
+      "id": "q-acc-biopsy",
+      "stem": "A 52-year-old woman has a 7 cm heterogeneous right adrenal mass, unenhanced 38 HU, with no other lesions on CT of the chest and abdomen and no known cancer. Blood pressure is 150/95. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT-guided core biopsy to confirm carcinoma before surgery"
+        },
+        {
+          "key": "B",
+          "text": "Hormone workup including plasma metanephrines, dexamethasone suppression test and sex steroids"
+        },
+        {
+          "key": "C",
+          "text": "Repeat CT in 6 months to assess growth"
+        },
+        {
+          "key": "D",
+          "text": "FDG PET-CT followed by biopsy of the most avid area"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tissue before surgery feels like good practice, but a needle cannot reliably tell adenoma from carcinoma, may seed the track, and is dangerous if this is a phaeochromocytoma.",
+          "C": "Repeat imaging is right for small indeterminate lesions; a 7 cm heterogeneous mass is suspicious and needs workup now.",
+          "D": "PET helps characterise and stage, but it does not replace the hormone screen, and biopsy is still not indicated."
+        },
+        "whyRight": "Every adrenal mass needs a **hormone workup first**: metanephrines to exclude **phaeochromocytoma** (she is hypertensive), cortisol tests and sex steroids. If this looks like a resectable ACC, she goes to **open en bloc adrenalectomy without a biopsy**.",
+        "memoryCues": [
+          "Metanephrines before any needle.",
+          "Resectable-looking ACC: operate, do not biopsy."
+        ],
+        "allOptions": {
+          "A": "Unsafe and unhelpful.",
+          "B": "Correct.",
+          "C": "Wrong for a large suspicious mass.",
+          "D": "Optional imaging; biopsy still wrong."
+        },
+        "references": [
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          },
+          {
+            "source": "ESE-ENSAT guideline: adrenal incidentalomas (Eur J Endocrinol 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "workup"
+      ],
+      "teaches": [
+        "b-acc-biopsy",
+        "b-acc-hormones"
+      ]
+    },
+    {
+      "id": "q-acc-stage",
+      "stem": "A resected left ACC measured 9 cm, invaded periadrenal fat but no organ, had 2 of 6 positive regional nodes, and CT shows no distant disease. What is the stage by the current AJCC 8th (ENSAT) system?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage II"
+        },
+        {
+          "key": "B",
+          "text": "Stage III"
+        },
+        {
+          "key": "C",
+          "text": "Stage IV"
+        },
+        {
+          "key": "D",
+          "text": "Stage IIIB"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Size alone (over 5 cm, T2) would be stage II, but fat invasion makes it T3 and nodes are positive.",
+          "C": "The older grouping printed in the 8e chapter calls T3 N1 stage IV, which is why this feels right; current AJCC 8th keeps stage IV for distant metastases.",
+          "D": "ACC stage groups have no A or B substages."
+        },
+        "whyRight": "This is **T3 N1 M0**. In ENSAT and AJCC 8th, **stage III is T1-2 N1 or T3-4 with any N**; **stage IV needs distant metastasis**. Stage III after R0 surgery is high risk: adjuvant mitotane, and tumour-bed radiation is considered.",
+        "memoryCues": [
+          "Stage IV = M1 only (ENSAT).",
+          "Fat invasion = T3; organ invasion or venous thrombus = T4."
+        ],
+        "allOptions": {
+          "A": "Ignores T3 and N1.",
+          "B": "Correct.",
+          "C": "Old scheme.",
+          "D": "No such substage."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual 8th edition (2017): adrenal cortical carcinoma"
+          },
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-acc-tnm",
+        "b-acc-tnm-old"
+      ]
+    },
+    {
+      "id": "q-acc-adiuvo",
+      "stem": "A 45-year-old man has an R0 open adrenalectomy for a 7 cm ACC confined to the gland (stage II), Ki-67 6%, capsule intact. What adjuvant plan does current evidence support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mitotane for 2 years, as shown by Terzolo 2007"
+        },
+        {
+          "key": "B",
+          "text": "Tumour-bed radiation 50 Gy"
+        },
+        {
+          "key": "C",
+          "text": "Observation with CT every 3 months, or mitotane only after a shared discussion"
+        },
+        {
+          "key": "D",
+          "text": "EDP-M chemotherapy for 4 cycles"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Terzolo 2007 did favour mitotane, but it was retrospective and mixed risks; the randomised ADIUVO trial in exactly this low-risk group found no benefit.",
+          "B": "Radiation lowers local recurrence in high-risk patients, which makes it tempting, but stage I-II after R0 resection is the group where guidelines advise against it.",
+          "D": "EDP-M is first-line treatment for advanced disease, not adjuvant therapy for low-risk resected tumours."
+        },
+        "whyRight": "Stage II, R0, Ki-67 10% or less is **low to intermediate risk**. **ADIUVO (2023)** showed no recurrence-free survival gain with mitotane in this group, so **observation with close imaging** is reasonable; mitotane can still be discussed. Radiation is not indicated.",
+        "memoryCues": [
+          "ADIUVO: low-risk R0 ACC does not need mitotane.",
+          "R0 stage I-II: no radiation."
+        ],
+        "allOptions": {
+          "A": "Outdated for low risk.",
+          "B": "Not indicated.",
+          "C": "Correct.",
+          "D": "Advanced-disease regimen."
+        },
+        "references": [
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          },
+          {
+            "source": "ESMO-EURACAN guideline: adrenocortical carcinoma and phaeochromocytoma (Ann Oncol 2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic"
+      ],
+      "teaches": [
+        "b-acc-risk",
+        "b-acc-mitotane"
+      ],
+      "concepts": [
+        "ro-mitotane"
+      ]
+    },
+    {
+      "id": "q-acc-mitolevel",
+      "stem": "A patient on adjuvant mitotane has a plasma level of 9 mg/L after 3 months and feels tired, nauseated and dizzy on standing. His dose of hydrocortisone is 20 mg a day. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The level is toxic; stop mitotane"
+        },
+        {
+          "key": "B",
+          "text": "The level is below target, and his symptoms suggest inadequate glucocorticoid replacement"
+        },
+        {
+          "key": "C",
+          "text": "Fatigue proves the tumour has recurred"
+        },
+        {
+          "key": "D",
+          "text": "He should stop hydrocortisone because mitotane already controls cortisol"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "GI and CNS side effects are common with mitotane, but toxicity clusters above 20 mg/L; 9 mg/L is below the 14 to 20 mg/L target.",
+          "C": "Fatigue is non-specific; adrenal insufficiency is far more likely at this stage.",
+          "D": "Mitotane destroys the remaining cortex, so replacement is essential, not optional."
+        },
+        "whyRight": "The target is **14 to 20 mg/L**, which often takes months to reach. Nausea, fatigue and postural dizziness on a usual replacement dose point to **adrenal insufficiency**: mitotane speeds cortisol breakdown and raises cortisol-binding globulin, so patients need **higher than usual hydrocortisone**, often with fludrocortisone.",
+        "memoryCues": [
+          "Mitotane target 14 to 20 mg/L.",
+          "Mitotane means steroid replacement, at higher doses."
+        ],
+        "allOptions": {
+          "A": "Level not toxic.",
+          "B": "Correct.",
+          "C": "Unlikely.",
+          "D": "Dangerous."
+        },
+        "references": [
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "systemic"
+      ],
+      "teaches": [
+        "b-acc-mitotane"
+      ],
+      "concepts": [
+        "ro-mitotane"
+      ]
+    },
+    {
+      "id": "q-acc-r1",
+      "stem": "A 50-year-old woman has a right ACC (8 cm, invading periadrenal fat) removed en bloc with the right kidney. Pathology shows a microscopically positive margin against the liver, Ki-67 15%, no nodes involved. What adjuvant treatment is recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation, since the operation was macroscopically complete"
+        },
+        {
+          "key": "B",
+          "text": "Mitotane and tumour-bed radiation"
+        },
+        {
+          "key": "C",
+          "text": "Mitotane alone, because ACC is radioresistant"
+        },
+        {
+          "key": "D",
+          "text": "Whole-abdomen radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A macroscopically complete operation feels like the end of local treatment, but an R1 margin with Ki-67 over 10% is high risk for bed recurrence.",
+          "C": "The radioresistance idea is old; modern series show lower local recurrence with tumour-bed radiation.",
+          "D": "Spill raises peritoneal risk, but whole-abdomen radiation is not used for ACC: it is toxic and unsupported (ESE-ENSAT even advises against bed radiation after widespread spill)."
+        },
+        "whyRight": "**R1 with Ki-67 over 10%** is high risk. ESE-ENSAT 2018 advises **adjuvant mitotane** and suggests considering **tumour-bed radiation** on an individual basis for R1, Rx and stage III; the 8e text gives 45 to 54 Gy and ESE-ENSAT 50 to 60 Gy where organs allow, started once she has recovered from surgery. With the right kidney gone, the **left kidney is her only kidney** and must be spared.",
+        "memoryCues": [
+          "R1, Rx or stage III = mitotane, and consider bed radiation.",
+          "Old radioresistance claims came from old techniques."
+        ],
+        "allOptions": {
+          "A": "Undertreats.",
+          "B": "Correct.",
+          "C": "Myth.",
+          "D": "Not used."
+        },
+        "references": [
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          },
+          {
+            "source": "ESMO-EURACAN guideline: adrenocortical carcinoma and phaeochromocytoma (Ann Oncol 2020)"
+          },
+          {
+            "source": "NCCN Guidelines: Neuroendocrine and Adrenal Tumors (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "radiotherapy"
+      ],
+      "teaches": [
+        "b-acc-rt-ind"
+      ]
+    },
+    {
+      "id": "q-acc-kidney",
+      "stem": "Planning adjuvant radiation for the patient above (right adrenal bed, right kidney removed en bloc). Which planning priority is most important?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep the combined kidney mean dose under 18 Gy, as for two kidneys"
+        },
+        {
+          "key": "B",
+          "text": "Keep the remaining left kidney dose as low as achievable after checking its function"
+        },
+        {
+          "key": "C",
+          "text": "Keep the liver mean under 40 Gy"
+        },
+        {
+          "key": "D",
+          "text": "Keep the spinal cord under 60 Gy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The QUANTEC combined-kidney limit is the number most people remember, but it assumes two working kidneys; with one left, no validated limit applies and the aim is as low as achievable.",
+          "C": "The liver matters most on the right, but the normal-liver mean should be under about 30 to 32 Gy, not 40 Gy.",
+          "D": "The cord limit for conventional fractions is a 50 Gy maximum."
+        },
+        "whyRight": "After en bloc nephrectomy the **left kidney is the only kidney**. QUANTEC's bilateral mean of 15 to 18 Gy does not apply; **keep its dose as low as achievable**, with a split-function renogram first. On the right side the **liver** is the next limit (normal-liver mean under about 30 to 32 Gy).",
+        "memoryCues": [
+          "One kidney left: protect it, no fixed number.",
+          "Right bed: liver limits; left bed: stomach and bowel."
+        ],
+        "allOptions": {
+          "A": "Wrong model.",
+          "B": "Correct.",
+          "C": "Limit too high.",
+          "D": "Limit too high."
+        },
+        "references": [
+          {
+            "source": "QUANTEC normal tissue reviews (IJROBP 2010)"
+          },
+          {
+            "source": "Perez & Brady 8e, chapter 83: Adrenal Cancer"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "organs at risk"
+      ],
+      "teaches": [
+        "b-acc-oar",
+        "b-acc-kidney"
+      ]
+    },
+    {
+      "id": "q-acc-dose",
+      "stem": "A 74-year-old man with heart failure has a 6 cm unresectable left ACC with no distant disease. He is starting mitotane. What external beam dose does the 8e chapter advise for gross disease treated conventionally?",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 Gy in 5 fractions"
+        },
+        {
+          "key": "B",
+          "text": "30 Gy in 10 fractions"
+        },
+        {
+          "key": "C",
+          "text": "45 Gy in 25 fractions"
+        },
+        {
+          "key": "D",
+          "text": "50 to 60 Gy over 5 to 6 weeks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "20 Gy in 5 is a palliative bone schedule; it is not enough for durable control of a primary.",
+          "B": "30 Gy in 10 is a palliative schedule for symptoms, not for control of an unresectable primary in a patient without metastases.",
+          "C": "45 Gy is the elective nodal dose, which makes it feel familiar, but gross disease needs more."
+        },
+        "whyRight": "For **macroscopic or unresectable ACC**, the 8e chapter advises **50 to 60 Gy over 5 to 6 weeks** with IMRT or VMAT, limited by the kidneys, liver, bowel and cord. SBRT (30 Gy in 3 to 50 Gy in 5) is an option for a small tumour away from bowel.",
+        "memoryCues": [
+          "Gross ACC: 50 to 60 Gy.",
+          "Adjuvant: 45 to 54 Gy; nodes 45 Gy."
+        ],
+        "allOptions": {
+          "A": "Palliative.",
+          "B": "Palliative.",
+          "C": "Nodal dose.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, chapter 83: Adrenal Cancer"
+          },
+          {
+            "source": "ESE-ENSAT guideline: adrenocortical carcinoma in adults (Eur J Endocrinol 2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiotherapy"
+      ],
+      "teaches": [
+        "b-acc-rt-dose"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-acc-vein",
+      "front": "Where does each adrenal vein drain?",
+      "back": "Right: short vein straight into the IVC. Left: into the left renal vein.",
+      "sourceBlockId": "b-acc-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-lymph",
+      "front": "Adrenal lymph drainage?",
+      "back": "Para-aortic and aortocaval nodes; some through the diaphragm to retrocrural and posterior mediastinal nodes.",
+      "sourceBlockId": "b-acc-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-lfs",
+      "front": "Child with adrenocortical carcinoma: which germline test?",
+      "back": "TP53 (Li-Fraumeni).",
+      "sourceBlockId": "b-acc-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-mixed",
+      "front": "Adrenal tumour secreting cortisol and androgens together in an adult suggests?",
+      "back": "Adrenocortical carcinoma.",
+      "sourceBlockId": "b-acc-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-hu",
+      "front": "Unenhanced CT attenuation that means a lipid-rich adenoma?",
+      "back": "10 HU or less.",
+      "sourceBlockId": "b-acc-imaging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-noprobe",
+      "front": "Two rules before biopsying an adrenal mass?",
+      "back": "Exclude phaeochromocytoma biochemically; do not biopsy a resectable-looking ACC.",
+      "sourceBlockId": "b-acc-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-stage3",
+      "front": "ENSAT/AJCC 8th stage III ACC?",
+      "back": "T1-2 N1, or T3-4 with any N, M0 (T4 includes renal vein or IVC thrombus). Stage IV is M1 only.",
+      "sourceBlockId": "b-acc-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-weiss",
+      "front": "Weiss score threshold for carcinoma?",
+      "back": "3 or more of 9 features.",
+      "sourceBlockId": "b-acc-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-ki67",
+      "front": "Ki-67 cut-off for high risk after R0 resection?",
+      "back": "Over 10%.",
+      "sourceBlockId": "b-acc-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-r0",
+      "front": "Strongest modifiable prognostic factor in ACC?",
+      "back": "Complete (R0) resection with an intact capsule.",
+      "sourceBlockId": "b-acc-surg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-adiuvo",
+      "front": "ADIUVO trial result?",
+      "back": "No recurrence-free survival gain from adjuvant mitotane in low-intermediate risk (R0, Ki-67 10% or less).",
+      "sourceBlockId": "b-acc-mitotane",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-mitorange",
+      "front": "Target plasma mitotane level?",
+      "back": "14 to 20 mg/L.",
+      "sourceBlockId": "b-acc-mitotane",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-hc",
+      "front": "Why do patients on mitotane need higher hydrocortisone doses?",
+      "back": "Mitotane induces CYP3A4 and raises cortisol-binding globulin.",
+      "sourceBlockId": "b-acc-mitotane",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-firmact",
+      "front": "FIRM-ACT result?",
+      "back": "EDP-M beat streptozotocin-mitotane for response (23% vs 9%) and PFS (5.0 vs 2.1 months); OS not significantly different.",
+      "sourceBlockId": "b-acc-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-fass",
+      "front": "Local recurrence with vs without adjuvant RT in Fassnacht 2006?",
+      "back": "About 14% vs 79% (2 of 14 vs 11 of 14).",
+      "sourceBlockId": "b-acc-rt-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-ind",
+      "front": "When should adjuvant tumour-bed radiation be considered in ACC (ESE-ENSAT 2018)?",
+      "back": "Case by case, with mitotane, after R1 or Rx resection or for stage III; not routinely for R0 stage I-II, and not after widespread spill.",
+      "sourceBlockId": "b-acc-rt-ind",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-postop",
+      "front": "ACC doses: adjuvant (high risk or microscopic residue) vs gross disease?",
+      "back": "Adjuvant 45 to 54 Gy (8e) or 50 to 60 Gy to the bed (ESE-ENSAT) in about 2 Gy fractions; gross or unresectable 50 to 60 Gy.",
+      "sourceBlockId": "b-acc-rt-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-kidmean",
+      "front": "QUANTEC limit for both kidneys, conventional fractionation?",
+      "back": "Mean under 15 to 18 Gy (V20 under 32%).",
+      "sourceBlockId": "b-acc-oar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acc-liver",
+      "front": "Normal-liver mean dose limit for conventional fractions?",
+      "back": "Under about 30 to 32 Gy (QUANTEC: 32 Gy metastases, 28 Gy primary liver cancer).",
+      "sourceBlockId": "b-acc-oar",
+      "kind": "manual"
+    }
+  ]
+}

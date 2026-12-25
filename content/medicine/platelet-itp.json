@@ -53,6 +53,28 @@
     "q-pla-pseudo",
     "q-pla-itp-treat"
   ],
+  "concepts": [
+    {
+      "slug": "immune-thrombocytopenia",
+      "name": "Immune thrombocytopenia (ITP)",
+      "definition": [
+        {
+          "text": "Isolated platelets below 100 x 10⁹/L from autoantibodies; a diagnosis of exclusion. Treat adults below 30 x 10⁹/L or with bleeding, first with a short course of steroid."
+        }
+      ],
+      "block": "b-pla-itp-what"
+    },
+    {
+      "slug": "pseudothrombocytopenia",
+      "name": "Pseudothrombocytopenia",
+      "definition": [
+        {
+          "text": "Falsely low platelet count because EDTA makes platelets clump, in about 1 in 1,000 samples. Look at the film for clumps or repeat in a citrate tube before treating."
+        }
+      ],
+      "block": "b-pla-pseudo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -117,7 +139,14 @@
           "bold": true
         },
         {
-          "text": ", and the analyser counts the clumps as nothing. Look at the film for clumps, or repeat in a citrate or heparin tube, before any marrow, steroid or transfusion. Giant platelets (as in Bernard-Soulier syndrome) can also be missed by the counter."
+          "text": ", and the analyser counts the clumps as nothing. Look at the film for clumps, or repeat in a citrate or heparin tube, before any marrow, steroid or transfusion. Giant platelets (as in "
+        },
+        {
+          "text": "Bernard-Soulier syndrome",
+          "concept": "bernard-soulier-syndrome"
+        },
+        {
+          "text": ") can also be missed by the counter."
         }
       ]
     },
@@ -191,7 +220,15 @@
           "id": "r-dil",
           "cells": [
             "Diluted",
-            "Massive transfusion or fluids"
+            [
+              {
+                "text": "Massive transfusion",
+                "concept": "massive-transfusion"
+              },
+              {
+                "text": " or fluids"
+              }
+            ]
           ]
         }
       ]
@@ -205,7 +242,14 @@
           "bold": true
         },
         {
-          "text": " Clumps mean a false count; schistocytes mean TTP, HUS or DIC; blasts mean leukaemia; large platelets with normal everything else fit ITP; malaria parasites change everything in a monsoon fever."
+          "text": " Clumps mean a false count; "
+        },
+        {
+          "text": "schistocytes",
+          "concept": "schistocytes"
+        },
+        {
+          "text": " mean TTP, HUS or DIC; blasts mean leukaemia; large platelets with normal everything else fit ITP; malaria parasites change everything in a monsoon fever."
         }
       ]
     },
@@ -260,7 +304,21 @@
           "bold": true
         },
         {
-          "text": ". The blood count is normal apart from the platelets (or an iron deficiency anaemia from bleeding), the film shows large platelets and no other abnormality, and the spleen is not felt. ICR 2019 asks for HIV, hepatitis C and B tests, a blood group, and a direct antiglobulin test and immunoglobulins in adults; H. pylori testing where it is common. A marrow is not needed for typical ITP; it is for atypical features, failure to respond, or an older patient, where myelodysplasia is the alternative."
+          "text": ". The blood count is normal apart from the platelets (or an iron deficiency anaemia from bleeding), the film shows large platelets and no other abnormality, and the spleen is not felt. ICR 2019 asks for HIV, hepatitis C and B tests, a blood group, and a "
+        },
+        {
+          "text": "direct antiglobulin test",
+          "concept": "direct-antiglobulin-test"
+        },
+        {
+          "text": " and immunoglobulins in adults; H. pylori testing where it is common. A marrow is not needed for typical ITP; it is for atypical features, failure to respond, or an older patient, where "
+        },
+        {
+          "text": "myelodysplasia",
+          "concept": "myelodysplastic-neoplasms"
+        },
+        {
+          "text": " is the alternative."
         }
       ]
     },
@@ -300,7 +358,8 @@
         },
         {
           "text": "platelet transfusion",
-          "bold": true
+          "bold": true,
+          "concept": "platelet-transfusion"
         },
         {
           "text": " (which works briefly even in ITP) and tranexamic acid together."
@@ -432,7 +491,21 @@
           "bold": true
         },
         {
-          "text": ": harmless to mother and baby, and it recovers after delivery. ITP is likelier if the count is low early or below about 50. Pre-eclampsia and HELLP must always be excluded (blood pressure, urine protein, liver enzymes, film). ITP in pregnancy is treated with prednisolone or IVIG; most anaesthetists accept neuraxial anaesthesia at about 70 x 10^9/L or more. The baby's count is checked after birth, since maternal antibody crosses the placenta."
+          "text": ": harmless to mother and baby, and it recovers after delivery. ITP is likelier if the count is low early or below about 50. "
+        },
+        {
+          "text": "Pre-eclampsia",
+          "concept": "pre-eclampsia"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "HELLP",
+          "concept": "hellp-syndrome"
+        },
+        {
+          "text": " must always be excluded (blood pressure, urine protein, liver enzymes, film). ITP in pregnancy is treated with prednisolone or IVIG; most anaesthetists accept neuraxial anaesthesia at about 70 x 10^9/L or more. The baby's count is checked after birth, since maternal antibody crosses the placenta."
         }
       ]
     },
@@ -674,6 +747,9 @@
       ],
       "teaches": [
         "b-pla-pseudo"
+      ],
+      "concepts": [
+        "pseudothrombocytopenia"
       ]
     },
     {

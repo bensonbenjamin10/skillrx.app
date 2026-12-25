@@ -1,0 +1,3032 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "dcis-omission-boost",
+  "title": "DCIS after breast conservation: omitting radiation, risk scores and assays, the boost and endocrine therapy",
+  "book": "perez-brady-8e",
+  "chapter": 61,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 36
+   },
+   {
+    "segment": "practice",
+    "minutes": 19
+   }
+  ],
+  "aliases": [
+   "RTOG 9804",
+   "Van Nuys Prognostic Index",
+   "DCISionRT",
+   "Oncotype DX DCIS Score",
+   "BIG 3-07 boost trial"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 3884,
+   "to": 3925
+  },
+  "guidelines": [
+   "NCCN Guidelines: Breast Cancer (current version)",
+   "ASTRO whole-breast radiation guideline (Smith 2018)",
+   "ASTRO partial-breast irradiation guideline (Shaitelman 2024)",
+   "SSO-ASTRO-ASCO margin guideline for DCIS (Morrow 2016)",
+   "ESMO early breast cancer guideline (2024)",
+   "ICMR Consensus Document for Management of Breast Cancer (2016)",
+   "Tata Memorial Centre evidence-based management guidelines: breast cancer"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-21T12:00:00Z"
+ },
+ "warmup": [
+  "q-dcis-9804",
+  "q-dcis-boost"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-dcisionrt",
+   "name": "DCISionRT",
+   "definition": [
+    {
+     "text": "Score from 0 to 10 for DCIS, built from seven biomarkers and four clinical factors. Over 3 is elevated: radiation cut 10-year breast events from about 24% to 8%. At 3 or less the gain is small."
+    }
+   ],
+   "block": "b-dcis-dcisionrt"
+  },
+  {
+   "slug": "ro-oncotype-dcis",
+   "name": "Oncotype DX DCIS Score",
+   "definition": [
+    {
+     "text": "12-gene test on excised DCIS: low under 39, intermediate 39 to 54, high 55 or more. Prognostic only: it gives the risk without radiation, not who benefits from it."
+    }
+   ],
+   "block": "b-dcis-oncotype"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-dcis-omit",
+   "level": 1,
+   "text": "Can radiation be left out? Clinical selection and the trials of excision alone",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-omit-frame",
+   "content": [
+    {
+     "text": "The randomised trials (in the note \"Breast carcinoma in situ: LCIS, Paget disease, DCIS biology and the trials of radiation after excision\") settled that radiation "
+    },
+    {
+     "text": "halves",
+     "bold": true
+    },
+    {
+     "text": " ipsilateral recurrence in every kind of "
+    },
+    {
+     "text": "DCIS",
+     "concept": "ro-dcis"
+    },
+    {
+     "text": ". The live question is whether the "
+    },
+    {
+     "text": "absolute",
+     "bold": true
+    },
+    {
+     "text": " gain is worth a course of radiation for a woman whose risk without it is already low. Three lines of work tried to find such women: "
+    },
+    {
+     "text": "clinicopathological scores",
+     "bold": true
+    },
+    {
+     "text": " (the Van Nuys index), "
+    },
+    {
+     "text": "prospective cohorts of excision alone",
+     "bold": true
+    },
+    {
+     "text": " (Dana-Farber, ECOG-ACRIN E5194) and a "
+    },
+    {
+     "text": "randomised trial in good-risk DCIS",
+     "bold": true
+    },
+    {
+     "text": " (RTOG 9804). A fourth, the genomic and biomarker assays, follows in the next section."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-vnpi",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Van Nuys Prognostic Index",
+     "bold": true
+    },
+    {
+     "text": " (Silverstein, 1996; age added as the "
+    },
+    {
+     "text": "USC/VNPI",
+     "bold": true
+    },
+    {
+     "text": " in 2003) scores four features from 1 to 3 each: "
+    },
+    {
+     "text": "size, margin width, pathology class (grade and necrosis) and age",
+     "bold": true
+    },
+    {
+     "text": ". The total runs from 4 to 12. Its authors proposed "
+    },
+    {
+     "text": "excision alone for 4 to 6",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "excision with radiation for 7 to 9",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "mastectomy for 10 to 12",
+     "bold": true
+    },
+    {
+     "text": ", and later tied the low-risk group to a goal margin. It is simple and still widely quoted, but it came from "
+    },
+    {
+     "text": "one institution's retrospective, non-randomised series",
+     "bold": true
+    },
+    {
+     "text": ", other groups found substantial recurrence in low scorers treated without radiation, and the randomised trials showed radiation helps across all such subgroups. Use it to "
+    },
+    {
+     "text": "describe risk in a conversation, not as a licence to omit radiation.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-dcis-vnpi-table",
+   "caption": "USC/Van Nuys Prognostic Index: each feature scores 1 to 3; the total is 4 to 12",
+   "rowHeaders": true,
+   "columns": [
+    "Score",
+    "Size",
+    "Margin width",
+    "Pathology class",
+    "Age"
+   ],
+   "rows": [
+    {
+     "id": "r-v-1",
+     "cells": [
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "15 mm or less"
+       }
+      ],
+      [
+       {
+        "text": "10 mm or more"
+       }
+      ],
+      [
+       {
+        "text": "Not high grade, no necrosis"
+       }
+      ],
+      [
+       {
+        "text": "Over 60"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-v-2",
+     "cells": [
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "16 to 40 mm"
+       }
+      ],
+      [
+       {
+        "text": "1 to 9 mm"
+       }
+      ],
+      [
+       {
+        "text": "Not high grade, with necrosis"
+       }
+      ],
+      [
+       {
+        "text": "40 to 60"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-v-3",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "41 mm or more"
+       }
+      ],
+      [
+       {
+        "text": "Under 1 mm"
+       }
+      ],
+      [
+       {
+        "text": "High grade, with or without necrosis"
+       }
+      ],
+      [
+       {
+        "text": "Under 40"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-wong",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Dana-Farber single-arm trial",
+     "bold": true
+    },
+    {
+     "text": " (Wong, JCO 2006; long-term update 2014) treated 158 women with "
+    },
+    {
+     "text": "grade 1 or 2 DCIS of 2.5 cm or less",
+     "bold": true
+    },
+    {
+     "text": " by wide excision with "
+    },
+    {
+     "text": "margins of 1 cm or more",
+     "bold": true
+    },
+    {
+     "text": " (or a re-excision with no residual DCIS), "
+    },
+    {
+     "text": "without tamoxifen",
+     "bold": true
+    },
+    {
+     "text": ". It closed early because recurrences crossed its stopping rule: the rate was about "
+    },
+    {
+     "text": "1.9% a year",
+     "bold": true
+    },
+    {
+     "text": ", roughly "
+    },
+    {
+     "text": "15% at 10 years",
+     "bold": true
+    },
+    {
+     "text": ", and about a third of recurrences were invasive. The 8e text attributes this study to McCormick and colleagues; the published reports are by Wong and colleagues. Its lesson: "
+    },
+    {
+     "text": "wide margins alone do not make low-grade DCIS safe to leave unirradiated.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-e5194",
+   "content": [
+    {
+     "text": "ECOG-ACRIN E5194",
+     "bold": true
+    },
+    {
+     "text": " (Hughes, JCO 2009; 12-year report Solin, JCO 2015) enrolled two prospective cohorts for "
+    },
+    {
+     "text": "excision alone",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "low or intermediate grade, 2.5 cm or less",
+     "bold": true
+    },
+    {
+     "text": " (561 women) and "
+    },
+    {
+     "text": "high grade, 1 cm or less",
+     "bold": true
+    },
+    {
+     "text": " (104 women), all with "
+    },
+    {
+     "text": "margins of 3 mm or more",
+     "bold": true
+    },
+    {
+     "text": " and no residual calcifications; tamoxifen was optional. The lesions were tiny (median 6 to 7 mm). At "
+    },
+    {
+     "text": "12 years",
+     "bold": true
+    },
+    {
+     "text": ", ipsilateral events were "
+    },
+    {
+     "text": "14.4%",
+     "bold": true
+    },
+    {
+     "text": " in the low/intermediate cohort (invasive "
+    },
+    {
+     "text": "7.5%",
+     "bold": true
+    },
+    {
+     "text": ") and "
+    },
+    {
+     "text": "24.6%",
+     "bold": true
+    },
+    {
+     "text": " in the high-grade cohort (invasive "
+    },
+    {
+     "text": "13.4%",
+     "bold": true
+    },
+    {
+     "text": "). The curves "
+    },
+    {
+     "text": "did not flatten",
+     "bold": true
+    },
+    {
+     "text": ": events kept accruing year after year."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-9804",
+   "content": [
+    {
+     "text": "RTOG 9804",
+     "bold": true
+    },
+    {
+     "text": " (McCormick, JCO 2015; long-term update JCO 2021) is the only randomised trial limited to "
+    },
+    {
+     "text": "good-risk DCIS",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "screen-detected, low or intermediate grade, 2.5 cm or less, margins of 3 mm or more",
+     "bold": true
+    },
+    {
+     "text": ". Women were randomised to observation or whole-breast radiation (50 Gy in 25, 50.4 Gy in 28 or 42.5 Gy in 16, no boost); "
+    },
+    {
+     "text": "tamoxifen was optional",
+     "bold": true
+    },
+    {
+     "text": " and taken by about 60%. It closed early after "
+    },
+    {
+     "text": "636 women",
+     "bold": true
+    },
+    {
+     "text": " had entered (585 eligible in the first report; target 1,790). At "
+    },
+    {
+     "text": "7 years",
+     "bold": true
+    },
+    {
+     "text": " local recurrence was "
+    },
+    {
+     "text": "6.7% vs 0.9%",
+     "bold": true
+    },
+    {
+     "text": ". At "
+    },
+    {
+     "text": "15 years",
+     "bold": true
+    },
+    {
+     "text": " it was about "
+    },
+    {
+     "text": "15% vs 7%",
+     "bold": true
+    },
+    {
+     "text": ", with "
+    },
+    {
+     "text": "invasive recurrence about 9.5% vs 5.4%",
+     "bold": true
+    },
+    {
+     "text": ". Radiation caused more grade 1 to 2 acute skin reactions but little grade 3 toxicity. So even in good-risk DCIS the risk without radiation "
+    },
+    {
+     "text": "keeps climbing",
+     "bold": true
+    },
+    {
+     "text": ", and radiation still "
+    },
+    {
+     "text": "halves",
+     "bold": true
+    },
+    {
+     "text": " it; what is low is the absolute number."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dcis-9804-trap",
+   "title": "Where people go wrong: quoting the 7-year RTOG 9804 result",
+   "content": [
+    {
+     "text": "A 7-year recurrence of 6.7% without radiation sounds negligible. At "
+    },
+    {
+     "text": "15 years it had roughly doubled to about 15%",
+     "bold": true
+    },
+    {
+     "text": ", and over half of it was invasive. Low-grade DCIS recurs "
+    },
+    {
+     "text": "late",
+     "bold": true
+    },
+    {
+     "text": ", so short follow-up flatters omission. Quote the long-term figure when counselling."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-omit-now",
+   "content": [
+    {
+     "text": "Current practice.",
+     "bold": true
+    },
+    {
+     "text": " NCCN lists "
+    },
+    {
+     "text": "excision alone",
+     "bold": true
+    },
+    {
+     "text": " as an option for selected low-risk DCIS after a discussion of the trade-off, noting radiation lowers recurrence but not mortality; ESMO takes a similar line. Women who fit the "
+    },
+    {
+     "text": "RTOG 9804 profile",
+     "bold": true
+    },
+    {
+     "text": ", especially those "
+    },
+    {
+     "text": "older",
+     "bold": true
+    },
+    {
+     "text": ", with "
+    },
+    {
+     "text": "shorter life expectancy",
+     "bold": true
+    },
+    {
+     "text": ", willing to take "
+    },
+    {
+     "text": "endocrine therapy",
+     "bold": true
+    },
+    {
+     "text": ", or who value avoiding radiation, can reasonably choose omission, knowing that "
+    },
+    {
+     "text": "10 to 15 years later about 1 in 7 will have a recurrence",
+     "bold": true
+    },
+    {
+     "text": " and around half of those will be invasive. Young age, high grade, comedonecrosis, larger size and close margins argue for radiation. Partial-breast radiation (section 3) is a middle path. The same thinking for invasive cancer in older women ("
+    },
+    {
+     "text": "PRIME II",
+     "concept": "ro-prime-ii"
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "CALGB 9343",
+     "concept": "ro-calgb-9343"
+    },
+    {
+     "text": ", LUMINA) is in the note \"Early breast cancer: breast conservation, local recurrence risk and when radiation can be omitted\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-9804",
+   "questionId": "q-dcis-9804"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-vnpi",
+   "questionId": "q-dcis-vnpi"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-e5194",
+   "questionId": "q-dcis-e5194"
+  },
+  {
+   "type": "heading",
+   "id": "h-dcis-assays",
+   "level": 1,
+   "text": "Genomic and biomarker assays: Oncotype DCIS and DCISionRT",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-oncotype",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Oncotype DX DCIS Score",
+     "bold": true
+    },
+    {
+     "text": " uses "
+    },
+    {
+     "text": "12 of the 21 genes",
+     "bold": true
+    },
+    {
+     "text": " of the invasive "
+    },
+    {
+     "text": "Recurrence Score",
+     "concept": "ro-recurrence-score"
+    },
+    {
+     "text": " (7 cancer-related, 5 reference) on the excision specimen. It was validated on the "
+    },
+    {
+     "text": "E5194",
+     "bold": true
+    },
+    {
+     "text": " cohort (Solin, JNCI 2013) and then in a population cohort from "
+    },
+    {
+     "text": "Ontario",
+     "bold": true
+    },
+    {
+     "text": " (Rakovitch, 2015). Groups: "
+    },
+    {
+     "text": "low under 39, intermediate 39 to 54, high 55 or more",
+     "bold": true
+    },
+    {
+     "text": ". In E5194, 10-year ipsilateral events without radiation were about "
+    },
+    {
+     "text": "11%, 27% and 26%",
+     "bold": true
+    },
+    {
+     "text": ", and invasive events about "
+    },
+    {
+     "text": "4%, 12% and 19%",
+     "bold": true
+    },
+    {
+     "text": ". It is "
+    },
+    {
+     "text": "prognostic",
+     "bold": true
+    },
+    {
+     "text": ": it tells the risk "
+    },
+    {
+     "text": "without",
+     "bold": true
+    },
+    {
+     "text": " radiation. It was not designed to show who benefits from radiation, and even a low score leaves a 10-year risk of around 10%."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-dcisionrt",
+   "content": [
+    {
+     "text": "DCISionRT",
+     "bold": true
+    },
+    {
+     "text": " combines "
+    },
+    {
+     "text": "seven immunohistochemical biomarkers",
+     "bold": true
+    },
+    {
+     "text": " (PR, HER2, Ki-67, COX-2, p16, FOXA1, SIAH2) with "
+    },
+    {
+     "text": "four clinicopathological factors",
+     "bold": true
+    },
+    {
+     "text": " (age, size, margin status, palpability) into a "
+    },
+    {
+     "text": "Decision Score from 0 to 10",
+     "bold": true
+    },
+    {
+     "text": ". A score of "
+    },
+    {
+     "text": "3 or less is low risk",
+     "bold": true
+    },
+    {
+     "text": "; "
+    },
+    {
+     "text": "over 3 is elevated",
+     "bold": true
+    },
+    {
+     "text": ". It was tested in "
+    },
+    {
+     "text": "SweDCIS",
+     "bold": true
+    },
+    {
+     "text": " (Wärnberg, Cancers 2021: 504 randomised women with clear margins). With an "
+    },
+    {
+     "text": "elevated score",
+     "bold": true
+    },
+    {
+     "text": ", radiation lowered 10-year ipsilateral events from about "
+    },
+    {
+     "text": "24% to 8%",
+     "bold": true
+    },
+    {
+     "text": "; with a "
+    },
+    {
+     "text": "low score",
+     "bold": true
+    },
+    {
+     "text": ", from about 13% to 7%, a difference that was not significant. Pooled US, Australian and Swedish cohorts gave the same pattern. In these analyses women with an "
+    },
+    {
+     "text": "elevated score had a clear absolute benefit from radiation",
+     "bold": true
+    },
+    {
+     "text": ", while those with a "
+    },
+    {
+     "text": "low score had a low risk and a small absolute benefit",
+     "bold": true
+    },
+    {
+     "text": "; the makers therefore present it as "
+    },
+    {
+     "text": "predictive of radiation benefit",
+     "bold": true
+    },
+    {
+     "text": ", not just prognostic. A 2023 pooled analysis of 926 women (Vicini, IJROBP) also described a "
+    },
+    {
+     "text": "Residual Risk",
+     "bold": true
+    },
+    {
+     "text": " subtype whose 10-year recurrence stayed near 15% even after radiation; it used a slightly lower cut-off (2.8)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-dcis-assay-table",
+   "caption": "The two DCIS assays compared",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Oncotype DX DCIS Score",
+    "DCISionRT"
+   ],
+   "rows": [
+    {
+     "id": "r-a-input",
+     "cells": [
+      [
+       {
+        "text": "What it measures"
+       }
+      ],
+      [
+       {
+        "text": "Expression of 12 genes (RT-PCR)"
+       }
+      ],
+      [
+       {
+        "text": "7 protein biomarkers plus age, size, margin, palpability"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-a-cut",
+     "cells": [
+      [
+       {
+        "text": "Groups"
+       }
+      ],
+      [
+       {
+        "text": "Low under 39; intermediate 39 to 54; high 55 or more"
+       }
+      ],
+      [
+       {
+        "text": "Decision Score 3 or less low; over 3 elevated"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-a-valid",
+     "cells": [
+      [
+       {
+        "text": "Validated in"
+       }
+      ],
+      [
+       {
+        "text": "E5194 excision-alone cohort; Ontario population cohort"
+       }
+      ],
+      [
+       {
+        "text": "Cohorts including SweDCIS randomised patients; US and Australian series"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-a-tells",
+     "cells": [
+      [
+       {
+        "text": "What it tells you"
+       }
+      ],
+      [
+       {
+        "text": "Risk without radiation (prognostic)"
+       }
+      ],
+      [
+       {
+        "text": "Risk and the expected size of the radiation benefit (claimed predictive)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-a-gap",
+     "cells": [
+      [
+       {
+        "text": "Main gap"
+       }
+      ],
+      [
+       {
+        "text": "Does not show who benefits from radiation"
+       }
+      ],
+      [
+       {
+        "text": "No prospective randomised trial of omission by score yet"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-dcis-prog-pred",
+   "content": [
+    {
+     "text": "Prognostic is not predictive.",
+     "bold": true
+    },
+    {
+     "text": " A low-risk score tells you the recurrence is unlikely; only a test validated against randomised radiation data can tell you radiation will add little. Ask which question the assay answers."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-assay-use",
+   "content": [
+    {
+     "text": "Neither assay is required by NCCN or ESMO, and neither has been tested by randomising women to omission on the strength of their score. They can "
+    },
+    {
+     "text": "refine a conversation",
+     "bold": true
+    },
+    {
+     "text": " when clinical features already put a woman near the omission threshold; they add little when grade, age or margins already decide. Their cost puts them out of reach for most patients in India."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-dcis-india-rt",
+   "content": [
+    {
+     "text": "In Indian practice the decision usually rests on "
+    },
+    {
+     "text": "clinicopathological features",
+     "bold": true
+    },
+    {
+     "text": ": genomic and biomarker assays are costly and rarely used, and most Indian DCIS is symptomatic and higher grade, so radiation after "
+    },
+    {
+     "text": "breast conservation",
+     "concept": "ro-breast-conservation"
+    },
+    {
+     "text": " is the norm. "
+    },
+    {
+     "text": "Moderate hypofractionation (40 Gy in 15)",
+     "bold": true
+    },
+    {
+     "text": " is the standard whole-breast schedule in most Indian centres and suits busy machines; the Kolkata "
+    },
+    {
+     "text": "HYPORT-Adjuvant",
+     "bold": true
+    },
+    {
+     "text": " trial is testing "
+    },
+    {
+     "text": "26 Gy in 5",
+     "bold": true
+    },
+    {
+     "text": " against 40 Gy in 15 in invasive cancer (quality of life equal; recurrence results awaited), and some centres extend one-week schedules to DCIS following the UK consensus. The "
+    },
+    {
+     "text": "ICMR consensus document",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "TMC guidelines",
+     "bold": true
+    },
+    {
+     "text": " advise radiation after breast-conserving surgery for DCIS, with omission only for carefully selected low-risk disease."
+    }
+   ],
+   "sources": [
+    "ICMR Consensus Document for Management of Breast Cancer (2016)",
+    "Tata Memorial Centre evidence-based management guidelines: breast cancer",
+    "Chatterjee S et al. HYPORT-Adjuvant protocol, Trials 2020"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-oncotype",
+   "questionId": "q-dcis-oncotype"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-assay-pred",
+   "questionId": "q-dcis-assay-pred"
+  },
+  {
+   "type": "heading",
+   "id": "h-dcis-rt",
+   "level": 1,
+   "text": "Delivering the radiation: dose, the boost and partial breast",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-dose",
+   "content": [
+    {
+     "text": "The target is the "
+    },
+    {
+     "text": "whole breast",
+     "bold": true
+    },
+    {
+     "text": ", planned and contoured as for early invasive cancer (ESTRO or RTOG breast CTV, tangents or IMRT, "
+    },
+    {
+     "text": "breath-hold",
+     "concept": "ro-breath-hold"
+    },
+    {
+     "text": " for left-sided cases); planning detail and heart and lung limits are in the note \"Whole-breast radiation: hypofractionation, the tumour-bed boost and planning\". "
+    },
+    {
+     "text": "No nodal fields and no chest wall radiation",
+     "bold": true
+    },
+    {
+     "text": " after mastectomy. The trials used "
+    },
+    {
+     "text": "50 Gy in 25",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "ASTRO whole-breast guideline (2018)",
+     "bold": true
+    },
+    {
+     "text": " recommends "
+    },
+    {
+     "text": "moderate hypofractionation (40 Gy in 15 or 42.5 Gy in 16)",
+     "bold": true
+    },
+    {
+     "text": " for DCIS as for invasive cancer, and BIG 3-07 found 42.5 Gy in 16 as effective as 50 Gy in 25 for DCIS. "
+    },
+    {
+     "text": "FAST-Forward",
+     "bold": true,
+     "concept": "ro-fast-forward"
+    },
+    {
+     "text": " (26 Gy in 5)",
+     "bold": true
+    },
+    {
+     "text": " enrolled invasive cancer only; the UK Royal College of Radiologists consensus (May 2021) accepts it for DCIS where whole-breast radiation is indicated."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-big307",
+   "content": [
+    {
+     "text": "BIG 3-07/TROG 07.01",
+     "bold": true
+    },
+    {
+     "text": " (Chua, Lancet 2022) asked whether a "
+    },
+    {
+     "text": "tumour-bed boost",
+     "bold": true
+    },
+    {
+     "text": " helps DCIS. It enrolled "
+    },
+    {
+     "text": "1,608 women with non-low-risk DCIS",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "under 50",
+     "bold": true
+    },
+    {
+     "text": ", or 50 or over with at least one of symptomatic presentation, palpable lesion, size "
+    },
+    {
+     "text": "15 mm or more",
+     "bold": true
+    },
+    {
+     "text": ", multifocality, "
+    },
+    {
+     "text": "grade 2 or 3",
+     "bold": true
+    },
+    {
+     "text": ", central necrosis, comedo histology, or a radial margin "
+    },
+    {
+     "text": "under 10 mm",
+     "bold": true
+    },
+    {
+     "text": ". All had excision with a margin of at least "
+    },
+    {
+     "text": "1 mm",
+     "bold": true
+    },
+    {
+     "text": ", then whole-breast radiation ("
+    },
+    {
+     "text": "50 Gy in 25 or 42.5 Gy in 16",
+     "bold": true
+    },
+    {
+     "text": "), randomised to "
+    },
+    {
+     "text": "no boost or a 16 Gy in 8 fraction boost",
+     "bold": true
+    },
+    {
+     "text": ". At 5 years, local recurrence-free survival was "
+    },
+    {
+     "text": "97.1% with the boost vs 92.7% without",
+     "bold": true
+    },
+    {
+     "text": " (HR about "
+    },
+    {
+     "text": "0.47",
+     "bold": true
+    },
+    {
+     "text": "), and the gain was mostly in invasive recurrence. The cost was more "
+    },
+    {
+     "text": "grade 2 or worse breast induration (about 14% vs 6%)",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "pain (about 14% vs 10%)",
+     "bold": true
+    },
+    {
+     "text": ". The fractionation comparison found no difference."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-boost-who",
+   "content": [
+    {
+     "text": "Who gets a boost now?",
+     "bold": true
+    },
+    {
+     "text": " Before BIG 3-07, the "
+    },
+    {
+     "text": "ASTRO 2018",
+     "bold": true
+    },
+    {
+     "text": " guideline already called a boost reasonable for DCIS in women "
+    },
+    {
+     "text": "50 or under",
+     "bold": true
+    },
+    {
+     "text": ", with "
+    },
+    {
+     "text": "high grade",
+     "bold": true
+    },
+    {
+     "text": ", or with "
+    },
+    {
+     "text": "close or positive margins",
+     "bold": true
+    },
+    {
+     "text": ", and suggested omitting it for older women with low or intermediate grade and widely clear margins. BIG 3-07 added level 1 evidence for boosting "
+    },
+    {
+     "text": "non-low-risk DCIS",
+     "bold": true
+    },
+    {
+     "text": ". A practical rule: "
+    },
+    {
+     "text": "boost the young, the high grade and the close margin; skip it for older women with low-risk features and wide margins",
+     "bold": true
+    },
+    {
+     "text": ", weighing the extra firmness and pain. Typical doses are "
+    },
+    {
+     "text": "10 to 16 Gy in 2 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": ", or a simultaneous integrated boost with hypofractionation; surgical "
+    },
+    {
+     "text": "clips",
+     "bold": true
+    },
+    {
+     "text": " mark the bed. Boost techniques are in the note \"Whole-breast radiation: hypofractionation, the tumour-bed boost and planning\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-pbi",
+   "content": [
+    {
+     "text": "Partial-breast irradiation",
+     "bold": true
+    },
+    {
+     "text": " is an option for "
+    },
+    {
+     "text": "low-risk DCIS",
+     "bold": true
+    },
+    {
+     "text": ". In "
+    },
+    {
+     "text": "NSABP B-39/RTOG 0413",
+     "bold": true
+    },
+    {
+     "text": ", about a quarter of the 4,216 women had DCIS, and their 10-year ipsilateral recurrence was similar with partial or whole-breast radiation (about "
+    },
+    {
+     "text": "6% in each arm",
+     "bold": true
+    },
+    {
+     "text": "). The "
+    },
+    {
+     "text": "ASTRO PBI guideline (2024)",
+     "bold": true
+    },
+    {
+     "text": " and GEC-ESTRO accept DCIS that is "
+    },
+    {
+     "text": "screen-detected, low or intermediate grade, 2.5 cm or less, with margins of 3 mm or more",
+     "bold": true
+    },
+    {
+     "text": ": the RTOG 9804 profile. Schedules and selection are in the note \"Breast radiation: the axilla, regional nodal irradiation and partial-breast irradiation\"."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dcis-nodes-trap",
+   "title": "Where people go wrong: treating DCIS like node-positive cancer",
+   "content": [
+    {
+     "text": "DCIS cannot reach the nodes without invading, so there are "
+    },
+    {
+     "text": "no supraclavicular, axillary or internal mammary fields",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "no postmastectomy chest wall radiation",
+     "bold": true
+    },
+    {
+     "text": ". If a sentinel node is positive, the diagnosis is no longer DCIS: an invasive focus was missed, and the case is managed as invasive cancer."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-boost",
+   "questionId": "q-dcis-boost"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-hypo",
+   "questionId": "q-dcis-hypo"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-pbi",
+   "questionId": "q-dcis-pbi"
+  },
+  {
+   "type": "heading",
+   "id": "h-dcis-endo",
+   "level": 1,
+   "text": "Endocrine and targeted therapy after excision",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-b24",
+   "content": [
+    {
+     "text": "NSABP B-24",
+     "bold": true
+    },
+    {
+     "text": " (Fisher, Lancet 1999; Wapnir, JNCI 2011) randomised "
+    },
+    {
+     "text": "1,804 women",
+     "bold": true
+    },
+    {
+     "text": " after lumpectomy and radiation to "
+    },
+    {
+     "text": "tamoxifen 20 mg daily for 5 years",
+     "bold": true
+    },
+    {
+     "text": " or placebo. Positive or unknown margins were allowed (about a quarter). Tamoxifen cut "
+    },
+    {
+     "text": "invasive ipsilateral recurrence by about a third",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "contralateral cancers by about a third",
+     "bold": true
+    },
+    {
+     "text": ", with no survival difference. At 15 years (Wapnir 2011) invasive in-breast recurrence was "
+    },
+    {
+     "text": "10.0% with placebo vs 8.5% with tamoxifen",
+     "bold": true
+    },
+    {
+     "text": ", and contralateral cancer 10.8% vs 7.3%; the 8e text quotes different, earlier figures (9.0% vs 6.6%), so use the published 15-year report. The effect on in-breast recurrence was clearest where margins were involved; with clear margins the in-breast gain was small. A later receptor analysis ("
+    },
+    {
+     "text": "Allred, JCO 2012",
+     "bold": true
+    },
+    {
+     "text": ") found the benefit was in "
+    },
+    {
+     "text": "ER-positive DCIS",
+     "bold": true
+    },
+    {
+     "text": " and absent in ER-negative."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-ukanz-tam",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "UK/ANZ DCIS",
+     "bold": true
+    },
+    {
+     "text": " factorial trial (Cuzick, Lancet Oncol 2011) disagreed in part. "
+    },
+    {
+     "text": "With radiation",
+     "bold": true
+    },
+    {
+     "text": ", tamoxifen added little to in-breast control. "
+    },
+    {
+     "text": "Without radiation",
+     "bold": true
+    },
+    {
+     "text": ", tamoxifen reduced "
+    },
+    {
+     "text": "recurrent DCIS",
+     "bold": true
+    },
+    {
+     "text": " in the same breast but "
+    },
+    {
+     "text": "not invasive",
+     "bold": true
+    },
+    {
+     "text": " recurrence, and it reduced contralateral tumours. ER status was not tested. So "
+    },
+    {
+     "text": "tamoxifen is not a substitute for radiation",
+     "bold": true
+    },
+    {
+     "text": ": it is prevention, mainly of new cancers."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-ai",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "postmenopausal",
+     "bold": true
+    },
+    {
+     "text": " women, "
+    },
+    {
+     "text": "NSABP B-35",
+     "bold": true
+    },
+    {
+     "text": " (Margolese, Lancet 2016; 3,104 women with HR-positive DCIS after lumpectomy and radiation) found "
+    },
+    {
+     "text": "anastrozole",
+     "bold": true
+    },
+    {
+     "text": " gave a modestly better "
+    },
+    {
+     "text": "breast cancer-free interval",
+     "bold": true
+    },
+    {
+     "text": " than tamoxifen (HR about 0.73), the gain confined to women "
+    },
+    {
+     "text": "under 60",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "IBIS-II DCIS",
+     "bold": true
+    },
+    {
+     "text": " (Forbes, Lancet 2016; 2,980 women) found anastrozole "
+    },
+    {
+     "text": "non-inferior",
+     "bold": true
+    },
+    {
+     "text": " to tamoxifen. The side effects differ: tamoxifen brings thrombosis and endometrial cancer, aromatase inhibitors bring joint pain and bone loss. "
+    },
+    {
+     "text": "Low-dose tamoxifen, 5 mg daily for 3 years",
+     "bold": true
+    },
+    {
+     "text": " (TAM-01, DeCensi, JCO 2019), roughly halved recurrence in women with DCIS, LCIS or atypical hyperplasia with few side effects, and is an option for women who would not take the full dose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-b43",
+   "content": [
+    {
+     "text": "NSABP B-43",
+     "bold": true
+    },
+    {
+     "text": " (Cobleigh, JCO 2021) asked whether "
+    },
+    {
+     "text": "trastuzumab",
+     "bold": true
+    },
+    {
+     "text": " with radiation helps "
+    },
+    {
+     "text": "HER2-positive DCIS",
+     "bold": true
+    },
+    {
+     "text": ". In 2,014 women, two doses given during radiation reduced in-breast recurrence by about "
+    },
+    {
+     "text": "a fifth, which was not significant",
+     "bold": true
+    },
+    {
+     "text": " (HR about 0.81). "
+    },
+    {
+     "text": "Trastuzumab is not used for DCIS.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-dcis-endo-table",
+   "caption": "Systemic therapy trials in DCIS",
+   "rowHeaders": true,
+   "columns": [
+    "Trial",
+    "Who",
+    "Comparison",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-e-b24",
+     "cells": [
+      [
+       {
+        "text": "NSABP B-24"
+       }
+      ],
+      [
+       {
+        "text": "After lumpectomy and RT"
+       }
+      ],
+      [
+       {
+        "text": "Tamoxifen vs placebo"
+       }
+      ],
+      [
+       {
+        "text": "Invasive ipsilateral and contralateral cancers down about a third; ER-positive only; no survival change"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-ukanz",
+     "cells": [
+      [
+       {
+        "text": "UK/ANZ DCIS"
+       }
+      ],
+      [
+       {
+        "text": "After excision, with or without RT"
+       }
+      ],
+      [
+       {
+        "text": "Tamoxifen vs none"
+       }
+      ],
+      [
+       {
+        "text": "Fewer DCIS recurrences and contralateral cancers; no effect on invasive ipsilateral; little with RT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-b35",
+     "cells": [
+      [
+       {
+        "text": "NSABP B-35"
+       }
+      ],
+      [
+       {
+        "text": "Postmenopausal, HR-positive, after RT"
+       }
+      ],
+      [
+       {
+        "text": "Anastrozole vs tamoxifen"
+       }
+      ],
+      [
+       {
+        "text": "Anastrozole better breast cancer-free interval, under 60 only"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-ibis",
+     "cells": [
+      [
+       {
+        "text": "IBIS-II DCIS"
+       }
+      ],
+      [
+       {
+        "text": "Postmenopausal, HR-positive"
+       }
+      ],
+      [
+       {
+        "text": "Anastrozole vs tamoxifen"
+       }
+      ],
+      [
+       {
+        "text": "Non-inferior; different side effects"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-tam01",
+     "cells": [
+      [
+       {
+        "text": "TAM-01"
+       }
+      ],
+      [
+       {
+        "text": "DCIS, LCIS, atypia"
+       }
+      ],
+      [
+       {
+        "text": "Tamoxifen 5 mg for 3 years vs placebo"
+       }
+      ],
+      [
+       {
+        "text": "Recurrence roughly halved; few side effects"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-e-b43",
+     "cells": [
+      [
+       {
+        "text": "NSABP B-43"
+       }
+      ],
+      [
+       {
+        "text": "HER2-positive, with RT"
+       }
+      ],
+      [
+       {
+        "text": "Trastuzumab vs none"
+       }
+      ],
+      [
+       {
+        "text": "Not significant"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-b24",
+   "questionId": "q-dcis-b24"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-b35",
+   "questionId": "q-dcis-b35"
+  },
+  {
+   "type": "heading",
+   "id": "h-dcis-decide",
+   "level": 1,
+   "text": "Putting it together: the decision, follow-up and recurrence",
+   "minutes": 8
+  },
+  {
+   "type": "algorithm",
+   "id": "b-dcis-alg",
+   "title": "Local treatment of DCIS",
+   "nodes": [
+    {
+     "id": "n-extent",
+     "text": "Can the DCIS be excised with acceptable cosmesis (one segment, no diffuse calcifications)?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Mastectomy with sentinel node biopsy; no postmastectomy or nodal radiation; reconstruction as wished."
+      },
+      {
+       "label": "Yes",
+       "to": "n-margin"
+      }
+     ]
+    },
+    {
+     "id": "n-margin",
+     "text": "After excision: margin 2 mm or more, no residual calcifications on the post-excision mammogram?",
+     "branches": [
+      {
+       "label": "No",
+       "outcome": "Re-excise (or accept under 2 mm at fascia or skin by judgement); mastectomy if margins stay positive."
+      },
+      {
+       "label": "Yes",
+       "to": "n-risk"
+      }
+     ]
+    },
+    {
+     "id": "n-risk",
+     "text": "Good-risk profile (screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more) and the woman prefers to avoid radiation after hearing the 15-year figures?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Excision alone is reasonable, with endocrine therapy if ER positive; or partial-breast or whole-breast radiation if she prefers the lower risk."
+      },
+      {
+       "label": "No",
+       "to": "n-boost"
+      }
+     ]
+    },
+    {
+     "id": "n-boost",
+     "text": "Whole-breast radiation, 40 Gy in 15 (or 42.5 Gy in 16, 26 Gy in 5). Under 50, high grade, or close margin?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "Add a tumour-bed boost (16 Gy in 8 as in BIG 3-07, or 10 to 16 Gy, or a simultaneous boost)."
+      },
+      {
+       "label": "No",
+       "outcome": "No boost. Discuss endocrine therapy if ER positive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-recur",
+   "content": [
+    {
+     "text": "Recurrence",
+     "bold": true
+    },
+    {
+     "text": " after breast conservation for DCIS is about "
+    },
+    {
+     "text": "half DCIS and half invasive",
+     "bold": true
+    },
+    {
+     "text": ", usually at or near the original site. "
+    },
+    {
+     "text": "After excision and radiation",
+     "bold": true
+    },
+    {
+     "text": ", the usual salvage is "
+    },
+    {
+     "text": "mastectomy",
+     "bold": true
+    },
+    {
+     "text": " (with a sentinel node biopsy if the recurrence is invasive); a second lumpectomy with "
+    },
+    {
+     "text": "partial-breast re-irradiation",
+     "bold": true
+    },
+    {
+     "text": " is an option in selected women (as tested for invasive recurrence in RTOG 1014). "
+    },
+    {
+     "text": "After excision alone",
+     "bold": true
+    },
+    {
+     "text": ", re-excision followed by radiation keeps the breast. A "
+    },
+    {
+     "text": "DCIS recurrence",
+     "bold": true
+    },
+    {
+     "text": " has an excellent outlook after salvage. An "
+    },
+    {
+     "text": "invasive recurrence",
+     "bold": true
+    },
+    {
+     "text": " behaves like a new early cancer, with roughly a "
+    },
+    {
+     "text": "15% to 20% risk of distant spread at 8 years",
+     "bold": true
+    },
+    {
+     "text": ", so it needs full staging and systemic treatment by its biology."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dcis-fu",
+   "content": [
+    {
+     "text": "Follow-up",
+     "bold": true
+    },
+    {
+     "text": ": history and examination every 6 to 12 months for 5 years, then yearly; a "
+    },
+    {
+     "text": "mammogram 6 to 12 months after radiation",
+     "bold": true
+    },
+    {
+     "text": ", then "
+    },
+    {
+     "text": "yearly",
+     "bold": true
+    },
+    {
+     "text": " (NCCN). Most recurrences are found on the mammogram, but about a quarter are found by examination. Women on endocrine therapy need its side effects watched. General follow-up after breast radiation is in the note \"Breast radiation: toxicity, special situations and follow-up\"."
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "id": "b-dcis-summary2",
+   "points": [
+    {
+     "id": "p2-vnpi",
+     "text": [
+      {
+       "text": "Van Nuys: size, margin, class, age; 4 to 12; retrospective and not a licence to omit."
+      }
+     ]
+    },
+    {
+     "id": "p2-e5194",
+     "text": [
+      {
+       "text": "E5194 excision alone, 12 years: 14.4% low/intermediate, 24.6% high grade; no plateau."
+      }
+     ]
+    },
+    {
+     "id": "p2-9804",
+     "text": [
+      {
+       "text": "RTOG 9804 good-risk: 15-year about 15% vs 7%; radiation still halves the risk."
+      }
+     ]
+    },
+    {
+     "id": "p2-assay",
+     "text": [
+      {
+       "text": "Oncotype DCIS is prognostic (39/55 cut-offs); DCISionRT (score over 3) claims to predict RT benefit."
+      }
+     ]
+    },
+    {
+     "id": "p2-dose",
+     "text": [
+      {
+       "text": "Whole breast 40/15 or 42.5/16 (26/5 by UK consensus); no nodes, no PMRT."
+      }
+     ]
+    },
+    {
+     "id": "p2-boost",
+     "text": [
+      {
+       "text": "BIG 3-07: 16 Gy boost for non-low-risk DCIS, 5-year LRFS 97.1% vs 92.7%; more induration."
+      }
+     ]
+    },
+    {
+     "id": "p2-pbi",
+     "text": [
+      {
+       "text": "PBI for screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more."
+      }
+     ]
+    },
+    {
+     "id": "p2-endo",
+     "text": [
+      {
+       "text": "B-24 tamoxifen: invasive and contralateral down a third, ER-positive only; B-35 anastrozole better under 60."
+      }
+     ]
+    },
+    {
+     "id": "p2-recur",
+     "text": [
+      {
+       "text": "Recurrence: half invasive; salvage mastectomy; invasive recurrence carries systemic risk."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-dcis-lesson",
+   "title": "A 66-year-old with screen-detected DCIS who asks to skip radiation",
+   "minutes": 6,
+   "reason": "Omission is a sequence of calls: clear the margin, check the risk profile against the trials, then frame the absolute numbers. Making each call shows how the trial data turn into advice better than reading the trials does.",
+   "intro": "Take one woman with good-risk DCIS from the pathology report to a decision about radiation.",
+   "case": [
+    {
+     "text": "A 66-year-old has "
+    },
+    {
+     "text": "12 mm of grade 2 DCIS",
+     "bold": true
+    },
+    {
+     "text": ", ER positive, without comedonecrosis, found on "
+    },
+    {
+     "text": "screening",
+     "bold": true
+    },
+    {
+     "text": ". Wire-guided lumpectomy shows a closest margin of "
+    },
+    {
+     "text": "1 mm",
+     "bold": true
+    },
+    {
+     "text": " (superior). The post-excision mammogram shows "
+    },
+    {
+     "text": "a few residual calcifications",
+     "bold": true
+    },
+    {
+     "text": " near the cavity."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-margin",
+     "prompt": "What is the next step?",
+     "hint": "Think about the margin and what the mammogram shows.",
+     "why": [
+      {
+       "text": "A margin under 2 mm calls for judgement, and "
+      },
+      {
+       "text": "residual calcifications",
+       "bold": true
+      },
+      {
+       "text": " tip it: "
+      },
+      {
+       "text": "re-excise",
+       "bold": true
+      },
+      {
+       "text": " before any decision about radiation. Clear margins come first; radiation does not make up for disease left behind (EORTC 10853)."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-reexcise",
+       "text": "Re-excise the superior margin",
+       "right": true
+      },
+      {
+       "id": "op-rt-boost",
+       "text": "Proceed to whole-breast radiation with a boost",
+       "why": "A boost does not replace removing calcifications that may be residual DCIS."
+      },
+      {
+       "id": "op-mast",
+       "text": "Mastectomy",
+       "why": "One close margin in a 12 mm lesion is easily re-excised; mastectomy is overtreatment."
+      },
+      {
+       "id": "op-observe",
+       "text": "Observe; 1 mm is 'not on ink'",
+       "why": "No ink is the invasive cancer rule; DCIS uses 2 mm, and there are residual calcifications."
+      }
+     ]
+    },
+    {
+     "kind": "sort",
+     "id": "st-profile",
+     "prompt": "Re-excision shows no residual DCIS; the new margin is 6 mm. Sort each feature: does it fit the RTOG 9804 good-risk profile?",
+     "adds": [
+      {
+       "text": "Re-excision: no residual DCIS; final margin 6 mm."
+      }
+     ],
+     "why": [
+      {
+       "text": "RTOG 9804 took "
+      },
+      {
+       "text": "screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more",
+       "bold": true
+      },
+      {
+       "text": ". Her lesion fits. High grade, a palpable lesion or a margin under 3 mm would not."
+      }
+     ],
+     "bins": [
+      {
+       "id": "bin-fits",
+       "label": "Fits good-risk"
+      },
+      {
+       "id": "bin-not",
+       "label": "Outside good-risk"
+      }
+     ],
+     "items": [
+      {
+       "id": "it-screen",
+       "text": "Found on screening",
+       "bin": "bin-fits",
+       "why": "Screen detection was required."
+      },
+      {
+       "id": "it-grade2",
+       "text": "Grade 2",
+       "bin": "bin-fits",
+       "why": "Low or intermediate grade was allowed."
+      },
+      {
+       "id": "it-12mm",
+       "text": "12 mm",
+       "bin": "bin-fits",
+       "why": "2.5 cm or less was allowed."
+      },
+      {
+       "id": "it-6mm",
+       "text": "Final margin 6 mm",
+       "bin": "bin-fits",
+       "why": "3 mm or more was required."
+      },
+      {
+       "id": "it-hg",
+       "text": "High grade with comedonecrosis",
+       "bin": "bin-not",
+       "why": "High grade was excluded."
+      },
+      {
+       "id": "it-palp",
+       "text": "Palpable lesion",
+       "bin": "bin-not",
+       "why": "Only screen-detected DCIS was eligible."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-counsel",
+     "prompt": "She asks what she risks by skipping radiation. Which figure is the honest one?",
+     "why": [
+      {
+       "text": "Quote the "
+      },
+      {
+       "text": "long-term",
+       "bold": true
+      },
+      {
+       "text": " RTOG 9804 result: about "
+      },
+      {
+       "text": "15% vs 7% at 15 years",
+       "bold": true
+      },
+      {
+       "text": ", more than half of them invasive (about 9.5% vs 5.4%), with no survival difference. The 7-year figure (6.7% vs 0.9%) understates a risk that keeps rising."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-15y",
+       "text": "About 15% at 15 years without radiation, about 7% with; no survival difference",
+       "right": true
+      },
+      {
+       "id": "op-7y",
+       "text": "About 7% at 7 years without, under 1% with",
+       "why": "True at 7 years, but low-grade DCIS recurs late; at 15 years the risk had doubled."
+      },
+      {
+       "id": "op-zero",
+       "text": "Close to zero, because her margins are wide",
+       "why": "The Dana-Farber trial had 1 cm margins and still saw about 1.9% a year."
+      },
+      {
+       "id": "op-surv",
+       "text": "Radiation would improve her survival by about 3%",
+       "why": "No DCIS trial showed a survival difference."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-plan",
+     "prompt": "She chooses to have radiation, but wants it short. What do you offer?",
+     "why": [
+      {
+       "text": "She is over 50, grade 2, widely clear and fits the PBI profile, so a boost adds little and a shorter, smaller course is reasonable."
+      }
+     ],
+     "answer": [
+      {
+       "text": "Partial-breast irradiation",
+       "bold": true
+      },
+      {
+       "text": " (for example 30 Gy in 5 on alternate days, or 26 Gy in 5) or "
+      },
+      {
+       "text": "whole-breast 40 Gy in 15 (or 26 Gy in 5) without a boost",
+       "bold": true
+      },
+      {
+       "text": ", plus a discussion of "
+      },
+      {
+       "text": "endocrine therapy",
+       "bold": true
+      },
+      {
+       "text": " (an aromatase inhibitor, tamoxifen, or low-dose tamoxifen). No nodal fields. If she had declined radiation, endocrine therapy would lower but not replace its effect."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Re-excise a DCIS margin under 2 mm when residual calcifications remain; radiation does not make up for disease left behind. After re-excision to 6 mm, her 12 mm screen-detected grade 2 DCIS fits the RTOG 9804 good-risk profile (screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more). Counsel with the 15-year figures: about 15% recurrence without radiation vs 7% with, more than half of them invasive, no survival difference. If she chooses radiation, partial-breast irradiation or hypofractionated whole-breast radiation without a boost suits her, and endocrine therapy is discussed. No nodal fields."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dcis-recur",
+   "questionId": "q-dcis-recur"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-dcis-9804",
+   "stem": "A 64-year-old has 1.4 cm of screen-detected grade 1 DCIS excised with 5 mm margins. She has read that 'radiation barely helps in low-risk DCIS'. According to the long-term RTOG 9804 results, what is the best summary?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Radiation roughly halves a 15-year risk of about 15%, with no survival difference"
+    },
+    {
+     "key": "B",
+     "text": "Radiation makes no difference to recurrence in this group"
+    },
+    {
+     "key": "C",
+     "text": "Recurrence without radiation is under 1% at 15 years"
+    },
+    {
+     "key": "D",
+     "text": "Radiation improves overall survival by about 5%"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The 7-year absolute numbers look small, which makes radiation seem pointless, but recurrence was reduced at every time point.",
+     "C": "Under 1% was the rate with radiation at 7 years, not without it at 15.",
+     "D": "No DCIS trial has shown a survival benefit."
+    },
+    "whyRight": "**RTOG 9804** (screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more): **7 years 6.7% vs 0.9%; 15 years about 15% vs 7%**, invasive about 9.5% vs 5.4%. Radiation still **halves** the risk; it does not change survival. Omission is a reasonable choice, but not a risk-free one.",
+    "memoryCues": [
+     "Good risk still recurs late.",
+     "Half of the risk, none of the survival."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Untrue.",
+     "C": "Confuses arms and times.",
+     "D": "No survival effect."
+    },
+    "references": [
+     {
+      "source": "McCormick B et al. (RTOG 9804) J Clin Oncol 2015 and 2021"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "omission"
+   ],
+   "teaches": [
+    "b-dcis-9804"
+   ]
+  },
+  {
+   "id": "q-dcis-vnpi",
+   "stem": "A 45-year-old has 25 mm of non-high-grade DCIS with necrosis, excised with a 4 mm margin. What is her USC/Van Nuys Prognostic Index score?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6"
+    },
+    {
+     "key": "B",
+     "text": "8"
+    },
+    {
+     "key": "C",
+     "text": "10"
+    },
+    {
+     "key": "D",
+     "text": "7"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "6 would need two of her features in the lowest band; in fact each of her four features scores 2.",
+     "C": "10 would need high-grade disease or a margin under 1 mm.",
+     "D": "7 misses one point; check age 40 to 60, which scores 2."
+    },
+    "whyRight": "Size 16 to 40 mm = **2**; margin 1 to 9 mm = **2**; non-high grade with necrosis = **2**; age 40 to 60 = **2**. Total **8**, in the 7 to 9 band where the authors advised excision with radiation.",
+    "memoryCues": [
+     "Four features, 1 to 3 each.",
+     "4 to 6 alone, 7 to 9 radiation, 10 to 12 mastectomy (as proposed)."
+    ],
+    "allOptions": {
+     "A": "Too low.",
+     "B": "Correct.",
+     "C": "Too high.",
+     "D": "One short."
+    },
+    "references": [
+     {
+      "source": "Silverstein MJ. Am J Surg 2003 (USC/VNPI)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "scores"
+   ],
+   "teaches": [
+    "b-dcis-vnpi"
+   ]
+  },
+  {
+   "id": "q-dcis-e5194",
+   "stem": "In ECOG-ACRIN E5194, women with small low or intermediate-grade DCIS and margins of 3 mm or more were treated by excision alone. What did 12-year follow-up show?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ipsilateral events of about 14%, half of them invasive, still rising"
+    },
+    {
+     "key": "B",
+     "text": "Ipsilateral events plateaued at about 5% after year 5"
+    },
+    {
+     "key": "C",
+     "text": "No invasive recurrences at all"
+    },
+    {
+     "key": "D",
+     "text": "The high-grade cohort did better than the low-grade cohort"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Early reports looked low and flat, which is why omission seemed safe, but events kept accumulating.",
+     "C": "Invasive events were 7.5% at 12 years.",
+     "D": "The high-grade cohort (1 cm or less) did worse: 24.6%."
+    },
+    "whyRight": "E5194 at 12 years: **14.4%** ipsilateral events (**7.5% invasive**) for low/intermediate grade 2.5 cm or less; **24.6%** (13.4% invasive) for high grade 1 cm or less. **No plateau.**",
+    "memoryCues": [
+     "Excision alone: about 1% a year, no plateau.",
+     "Half the recurrences are invasive."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No plateau.",
+     "C": "Untrue.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "Solin LJ et al. (E5194) J Clin Oncol 2015"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "omission"
+   ],
+   "teaches": [
+    "b-dcis-e5194"
+   ]
+  },
+  {
+   "id": "q-dcis-oncotype",
+   "stem": "A woman with excised low-grade DCIS has an Oncotype DX DCIS Score of 25. What does this tell you?",
+   "options": [
+    {
+     "key": "A",
+     "text": "She is in the low-risk group; her recurrence risk without radiation is lower, though still around 10% at 10 years"
+    },
+    {
+     "key": "B",
+     "text": "Radiation will not benefit her"
+    },
+    {
+     "key": "C",
+     "text": "She is in the high-risk group and needs mastectomy"
+    },
+    {
+     "key": "D",
+     "text": "She should receive trastuzumab"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "It feels as if low risk means no benefit, but the score was validated for prognosis without radiation, not for predicting radiation benefit.",
+     "C": "High risk is 55 or more; 25 is low.",
+     "D": "Trastuzumab has no role in DCIS (B-43)."
+    },
+    "whyRight": "Oncotype DCIS groups: **low under 39**, intermediate 39 to 54, high 55 or more. In E5194 the low group had about **11% ipsilateral events at 10 years** without radiation (about 4% invasive). It is **prognostic**: it does not show radiation is useless.",
+    "memoryCues": [
+     "Under 39 low, 55 high.",
+     "Prognostic, not predictive."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Over-reads the test.",
+     "C": "Wrong group.",
+     "D": "No role."
+    },
+    "references": [
+     {
+      "source": "Solin LJ et al. J Natl Cancer Inst 2013"
+     },
+     {
+      "source": "Rakovitch E et al. Breast Cancer Res Treat 2015"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "assays"
+   ],
+   "teaches": [
+    "b-dcis-oncotype"
+   ],
+   "concepts": [
+    "ro-oncotype-dcis"
+   ]
+  },
+  {
+   "id": "q-dcis-assay-pred",
+   "stem": "What chiefly separates DCISionRT from the Oncotype DX DCIS Score?",
+   "options": [
+    {
+     "key": "A",
+     "text": "DCISionRT adds clinical factors to protein biomarkers and was tested in cohorts with randomised radiation, so it claims to predict radiation benefit"
+    },
+    {
+     "key": "B",
+     "text": "DCISionRT is a 21-gene RT-PCR assay"
+    },
+    {
+     "key": "C",
+     "text": "DCISionRT has been proven in a prospective randomised omission trial"
+    },
+    {
+     "key": "D",
+     "text": "DCISionRT is used to choose endocrine therapy"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "That describes the invasive Recurrence Score, from which the 12-gene Oncotype DCIS was drawn.",
+     "C": "It sounds established, but no randomised trial has yet omitted radiation on the strength of the score.",
+     "D": "Neither DCIS assay guides endocrine therapy."
+    },
+    "whyRight": "**DCISionRT** combines **7 IHC biomarkers with age, size, margin and palpability** into a 0 to 10 Decision Score (**over 3 elevated**). Validation in cohorts that included **SweDCIS randomised patients** supports its claim to predict who gains from radiation. Oncotype DCIS is prognostic only.",
+    "memoryCues": [
+     "DCISionRT: proteins plus clinic; cut-off 3.",
+     "Still no prospective omission trial."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong assay.",
+     "C": "Not yet.",
+     "D": "Not its use."
+    },
+    "references": [
+     {
+      "source": "Bremer T et al. Clin Cancer Res 2018"
+     },
+     {
+      "source": "Wärnberg F et al. (SweDCIS) Cancers 2021"
+     },
+     {
+      "source": "Vicini FA et al. Int J Radiat Oncol Biol Phys 2023"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "assays"
+   ],
+   "teaches": [
+    "b-dcis-dcisionrt"
+   ],
+   "concepts": [
+    "ro-dcisionrt"
+   ]
+  },
+  {
+   "id": "q-dcis-boost",
+   "stem": "A 46-year-old has 18 mm of grade 3 DCIS excised with 2 mm margins. Whole-breast radiation, 40 Gy in 15, is planned. What does the evidence say about a boost?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A boost lowered local recurrence in non-low-risk DCIS (BIG 3-07) and is reasonable for her"
+    },
+    {
+     "key": "B",
+     "text": "A boost has never been tested in DCIS, so it should be avoided"
+    },
+    {
+     "key": "C",
+     "text": "A boost is mandatory for all DCIS"
+    },
+    {
+     "key": "D",
+     "text": "A boost lowers recurrence and also improves survival in DCIS"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Older guidance extrapolated from invasive cancer, but BIG 3-07 now tests it directly.",
+     "C": "Older women with low-risk features and wide margins gain little and get more induration.",
+     "D": "No survival difference was shown."
+    },
+    "whyRight": "**BIG 3-07/TROG 07.01**: 1,608 women with non-low-risk DCIS (she qualifies by age, grade, size and margin under 10 mm); **16 Gy in 8** boost gave 5-year local recurrence-free survival **97.1% vs 92.7%**, with more grade 2 induration (about 14% vs 6%).",
+    "memoryCues": [
+     "Young, high grade, close margin: boost.",
+     "Pay with firmness and pain."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Tested.",
+     "C": "Not for all.",
+     "D": "No survival gain."
+    },
+    "references": [
+     {
+      "source": "Chua BH et al. (BIG 3-07/TROG 07.01) Lancet 2022"
+     },
+     {
+      "source": "ASTRO whole-breast guideline (Smith, Pract Radiat Oncol 2018)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "boost",
+    "technique"
+   ],
+   "teaches": [
+    "b-dcis-big307",
+    "b-dcis-boost-who"
+   ]
+  },
+  {
+   "id": "q-dcis-hypo",
+   "stem": "Which whole-breast schedule after lumpectomy for DCIS is best supported by guidelines and trial data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "40 Gy in 15 fractions (or 42.5 Gy in 16), as for invasive cancer"
+    },
+    {
+     "key": "B",
+     "text": "50 Gy in 25 only, because hypofractionation was never tested in DCIS"
+    },
+    {
+     "key": "C",
+     "text": "60 Gy in 30, because DCIS is radioresistant"
+    },
+    {
+     "key": "D",
+     "text": "Whole breast plus supraclavicular fossa, 40 Gy in 15"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The old DCIS trials used 50 Gy in 25, but ASTRO 2018 endorses hypofractionation for DCIS and BIG 3-07 compared the two directly.",
+     "C": "DCIS is not radioresistant; standard breast doses halve recurrence.",
+     "D": "Nodal fields have no role in DCIS."
+    },
+    "whyRight": "**ASTRO 2018** recommends **moderate hypofractionation** for DCIS, and **BIG 3-07** found 42.5 Gy in 16 equivalent to 50 Gy in 25. 26 Gy in 5 is accepted by UK consensus although FAST-Forward enrolled invasive cancer only.",
+    "memoryCues": [
+     "DCIS: same hypofractionation as invasive.",
+     "Breast only, never nodes."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Outdated.",
+     "C": "Wrong biology.",
+     "D": "No nodal RT."
+    },
+    "references": [
+     {
+      "source": "ASTRO whole-breast guideline (Smith, Pract Radiat Oncol 2018)"
+     },
+     {
+      "source": "Chua BH et al. Lancet 2022"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dose"
+   ],
+   "teaches": [
+    "b-dcis-dose"
+   ]
+  },
+  {
+   "id": "q-dcis-pbi",
+   "stem": "Which woman with DCIS is the best candidate for partial-breast irradiation under the ASTRO 2024 PBI guideline?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A 62-year-old with 15 mm screen-detected grade 2 DCIS, margins 5 mm"
+    },
+    {
+     "key": "B",
+     "text": "A 42-year-old with 35 mm grade 3 DCIS, margins 2 mm"
+    },
+    {
+     "key": "C",
+     "text": "A 55-year-old with palpable 30 mm DCIS and comedonecrosis"
+    },
+    {
+     "key": "D",
+     "text": "A 50-year-old with multifocal DCIS in two quadrants"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "PBI appeals for a young woman, but size over 2.5 cm, high grade and a 2 mm margin put her outside the profile.",
+     "C": "A palpable lesion over 2.5 cm is not low risk.",
+     "D": "Two quadrants needs mastectomy, not PBI."
+    },
+    "whyRight": "ASTRO PBI 2024 accepts DCIS that is **screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more**: the RTOG 9804 profile.",
+    "memoryCues": [
+     "PBI for DCIS = the 9804 profile.",
+     "Grade 1 to 2, 2.5 cm, 3 mm."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too big, high grade.",
+     "C": "Palpable, large.",
+     "D": "Multicentric."
+    },
+    "references": [
+     {
+      "source": "ASTRO PBI guideline (Shaitelman, Pract Radiat Oncol 2024)"
+     },
+     {
+      "source": "Vicini FA et al. (NSABP B-39/RTOG 0413) Lancet 2019"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "pbi"
+   ],
+   "teaches": [
+    "b-dcis-pbi"
+   ]
+  },
+  {
+   "id": "q-dcis-b24",
+   "stem": "In NSABP B-24, tamoxifen after lumpectomy and radiation for DCIS mainly did what?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lowered invasive ipsilateral and contralateral cancers by about a third, in ER-positive DCIS"
+    },
+    {
+     "key": "B",
+     "text": "Improved overall survival"
+    },
+    {
+     "key": "C",
+     "text": "Made radiation unnecessary"
+    },
+    {
+     "key": "D",
+     "text": "Benefited ER-negative DCIS most"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Fewer cancers suggest fewer deaths, but no survival difference was found.",
+     "C": "Every woman in B-24 had radiation; UK/ANZ showed tamoxifen alone does not stop invasive recurrence.",
+     "D": "Allred's analysis found the benefit only in ER-positive DCIS."
+    },
+    "whyRight": "**B-24**: tamoxifen cut invasive in-breast recurrence and contralateral cancer by about **a third**, with **no survival change**; the benefit was in **ER-positive** DCIS (Allred 2012).",
+    "memoryCues": [
+     "Tamoxifen: prevention, not survival.",
+     "ER-positive only."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No OS gain.",
+     "C": "Not a substitute.",
+     "D": "Reversed."
+    },
+    "references": [
+     {
+      "source": "Wapnir IL et al. J Natl Cancer Inst 2011"
+     },
+     {
+      "source": "Allred DC et al. J Clin Oncol 2012"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "endocrine"
+   ],
+   "teaches": [
+    "b-dcis-b24"
+   ]
+  },
+  {
+   "id": "q-dcis-b35",
+   "stem": "A 54-year-old postmenopausal woman with ER-positive DCIS has had lumpectomy and radiation. Which endocrine choice has the best trial support for her?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Anastrozole for 5 years, which gave a better breast cancer-free interval than tamoxifen in women under 60 (NSABP B-35)"
+    },
+    {
+     "key": "B",
+     "text": "Trastuzumab for one year"
+    },
+    {
+     "key": "C",
+     "text": "No endocrine therapy is ever advised after DCIS"
+    },
+    {
+     "key": "D",
+     "text": "Tamoxifen 20 mg for 10 years"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Trastuzumab failed to reach significance in B-43 and is not used for DCIS.",
+     "C": "Endocrine therapy is optional, but it is discussed with every woman with ER-positive DCIS.",
+     "D": "Tamoxifen is a valid option, but for 5 years, and in women under 60 anastrozole did better in B-35."
+    },
+    "whyRight": "**NSABP B-35**: anastrozole vs tamoxifen after lumpectomy and RT in postmenopausal HR-positive DCIS; better breast cancer-free interval with anastrozole (HR about 0.73), confined to women **under 60**. IBIS-II DCIS found them equivalent. Choose by side effects.",
+    "memoryCues": [
+     "Under 60, postmenopausal: anastrozole edge.",
+     "Over 60: either, by side effects."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No role.",
+     "C": "Untrue.",
+     "D": "Wrong duration."
+    },
+    "references": [
+     {
+      "source": "Margolese RG et al. (NSABP B-35) Lancet 2016"
+     },
+     {
+      "source": "Forbes JF et al. (IBIS-II DCIS) Lancet 2016"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "endocrine"
+   ],
+   "teaches": [
+    "b-dcis-ai"
+   ]
+  },
+  {
+   "id": "q-dcis-recur",
+   "stem": "Six years after lumpectomy and whole-breast radiation for DCIS, a 58-year-old has a 9 mm invasive ductal cancer at the old scar. What is the usual management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mastectomy with sentinel node biopsy, and systemic therapy by the tumour's biology"
+    },
+    {
+     "key": "B",
+     "text": "Wide excision and a second full course of whole-breast radiation"
+    },
+    {
+     "key": "C",
+     "text": "Tamoxifen alone"
+    },
+    {
+     "key": "D",
+     "text": "Observation, because recurrences after DCIS are not dangerous"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Breast-conserving salvage exists, but with partial-breast re-irradiation in selected women, not a second whole-breast course.",
+     "C": "Endocrine therapy alone is not local treatment.",
+     "D": "DCIS recurrences do well, but an invasive recurrence carries a real risk of distant spread."
+    },
+    "whyRight": "After excision and radiation, an invasive recurrence is usually treated by **mastectomy** with **sentinel node biopsy** (or repeat lumpectomy with partial-breast re-irradiation in selected women), then **systemic therapy** as for a new early cancer. Invasive recurrence carries roughly a **15% to 20%** risk of distant spread.",
+    "memoryCues": [
+     "Recurrence after RT: mastectomy usually.",
+     "Invasive recurrence: treat as a new cancer."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not a full second course.",
+     "C": "Not enough.",
+     "D": "Dangerous."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Breast Cancer (current version)"
+     },
+     {
+      "source": "Arthur DW et al. (RTOG 1014) JAMA Oncol 2020"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "recurrence"
+   ],
+   "teaches": [
+    "b-dcis-recur"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-dcis-vnpi-factors",
+   "front": "The four USC/VNPI factors?",
+   "back": "Size, margin width, pathology class (grade, necrosis), age; each 1 to 3.",
+   "sourceBlockId": "b-dcis-vnpi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-vnpi-groups",
+   "front": "VNPI groups as proposed?",
+   "back": "4 to 6 excision alone; 7 to 9 add RT; 10 to 12 mastectomy. Retrospective, not validated independently.",
+   "sourceBlockId": "b-dcis-vnpi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-e5194",
+   "front": "E5194 12-year ipsilateral events?",
+   "back": "14.4% (low/intermediate) and 24.6% (high grade); no plateau.",
+   "sourceBlockId": "b-dcis-e5194",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-9804",
+   "front": "RTOG 9804 eligibility?",
+   "back": "Screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more.",
+   "sourceBlockId": "b-dcis-9804",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-9804-15",
+   "front": "RTOG 9804 15-year recurrence?",
+   "back": "About 15% observation vs 7% radiation.",
+   "sourceBlockId": "b-dcis-9804",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-onco-cut",
+   "front": "Oncotype DCIS cut-offs?",
+   "back": "Low under 39; intermediate 39 to 54; high 55 or more.",
+   "sourceBlockId": "b-dcis-oncotype",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-onco-what",
+   "front": "Oncotype DCIS: prognostic or predictive?",
+   "back": "Prognostic: risk without radiation.",
+   "sourceBlockId": "b-dcis-oncotype",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-dcisionrt",
+   "front": "DCISionRT inputs and cut-off?",
+   "back": "7 IHC biomarkers plus age, size, margin, palpability; score over 3 elevated.",
+   "sourceBlockId": "b-dcis-dcisionrt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-dose",
+   "front": "Whole-breast dose for DCIS?",
+   "back": "40 Gy/15 or 42.5 Gy/16 (ASTRO 2018); 26 Gy/5 by UK consensus.",
+   "sourceBlockId": "b-dcis-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-big307",
+   "front": "BIG 3-07 boost result?",
+   "back": "16 Gy/8 boost: 5-year LRFS 97.1% vs 92.7% (HR about 0.47).",
+   "sourceBlockId": "b-dcis-big307",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-boost-tox",
+   "front": "BIG 3-07 cost of the boost?",
+   "back": "Grade 2+ induration about 14% vs 6%; pain about 14% vs 10%.",
+   "sourceBlockId": "b-dcis-big307",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-boost-who",
+   "front": "Which DCIS gets a boost?",
+   "back": "Age 50 or under, high grade, close or positive margin (non-low-risk).",
+   "sourceBlockId": "b-dcis-boost-who",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-pbi",
+   "front": "DCIS suitable for PBI (ASTRO 2024)?",
+   "back": "Screen-detected, low or intermediate grade, 2.5 cm or less, margins 3 mm or more.",
+   "sourceBlockId": "b-dcis-pbi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-b24",
+   "front": "NSABP B-24 tamoxifen effect?",
+   "back": "Invasive ipsilateral and contralateral cancers down about a third; ER-positive only; no OS change.",
+   "sourceBlockId": "b-dcis-b24",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-ukanz-tam",
+   "front": "UK/ANZ: tamoxifen without RT?",
+   "back": "Fewer DCIS recurrences, not fewer invasive ones.",
+   "sourceBlockId": "b-dcis-ukanz-tam",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-b35",
+   "front": "NSABP B-35 result?",
+   "back": "Anastrozole better breast cancer-free interval than tamoxifen, under 60 only.",
+   "sourceBlockId": "b-dcis-ai",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-tam01",
+   "front": "Low-dose tamoxifen schedule (TAM-01)?",
+   "back": "5 mg daily for 3 years; recurrence roughly halved.",
+   "sourceBlockId": "b-dcis-ai",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-b43",
+   "front": "Trastuzumab for HER2-positive DCIS (B-43)?",
+   "back": "No significant benefit (HR about 0.81); not used.",
+   "sourceBlockId": "b-dcis-b43",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-fu",
+   "front": "Mammography after breast conservation for DCIS?",
+   "back": "6 to 12 months after RT, then yearly.",
+   "sourceBlockId": "b-dcis-fu",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-recur",
+   "front": "Usual salvage for recurrence after lumpectomy and RT?",
+   "back": "Mastectomy (sentinel node if invasive); selected repeat lumpectomy with PBI re-irradiation.",
+   "sourceBlockId": "b-dcis-recur",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dcis-recur-type",
+   "front": "What share of recurrences after DCIS are invasive?",
+   "back": "About half.",
+   "sourceBlockId": "b-dcis-recur",
+   "kind": "manual"
+  }
+ ]
+}

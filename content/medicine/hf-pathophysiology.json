@@ -53,6 +53,38 @@
     "q-hfp-classes",
     "q-hfp-np"
   ],
+  "concepts": [
+    {
+      "slug": "hfref",
+      "name": "Ejection fraction classes: HFrEF, HFmrEF",
+      "definition": [
+        {
+          "text": "Heart failure by LVEF: HFrEF 40% or less, HFmrEF 41 to 49%, HFpEF 50% or more, HFimpEF once 40% or less, now up by at least 10 points and above 40%."
+        }
+      ],
+      "block": "b-hfp-ef-classes"
+    },
+    {
+      "slug": "hfpef",
+      "name": "Heart failure with preserved EF (HFpEF)",
+      "definition": [
+        {
+          "text": "LVEF is normal at rest, but the ventricle is stiff and relaxes slowly, so it needs a high filling pressure, most of all on exercise. Obesity, diabetes, hypertension and CKD drive it."
+        }
+      ],
+      "block": "b-hfp-hfpef"
+    },
+    {
+      "slug": "heart-failure",
+      "name": "Heart failure",
+      "definition": [
+        {
+          "text": "Clinical syndrome: symptoms or signs, caused by a cardiac abnormality, with a raised natriuretic peptide or objective congestion. A raised BNP alone is not enough. Always name the cause."
+        }
+      ],
+      "block": "b-hfp-define"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -73,7 +105,21 @@
           "bold": true
         },
         {
-          "text": ". The 2021 universal definition needs three things: symptoms or signs (breathlessness, fatigue, oedema, a raised JVP), caused by a structural or functional abnormality of the heart, and backed by either a raised natriuretic peptide or objective evidence of congestion in the lungs or the body (on X-ray, echo or catheter). A raised BNP alone is not heart failure, and nor is a low EF in a patient who has no symptoms. Every diagnosis of heart failure should go on to name its cause."
+          "text": ". The 2021 universal definition needs three things: symptoms or signs (breathlessness, fatigue, oedema, a "
+        },
+        {
+          "text": "raised JVP",
+          "concept": "jugular-venous-pressure"
+        },
+        {
+          "text": "), caused by a structural or functional abnormality of the heart, and backed by either a raised "
+        },
+        {
+          "text": "natriuretic peptide",
+          "concept": "natriuretic-peptides"
+        },
+        {
+          "text": " or objective evidence of congestion in the lungs or the body (on X-ray, echo or catheter). A raised BNP alone is not heart failure, and nor is a low EF in a patient who has no symptoms. Every diagnosis of heart failure should go on to name its cause."
         }
       ]
     },
@@ -438,7 +484,11 @@
             ],
             [
               {
-                "text": "Raised JVP with a clear chest; Kussmaul sign"
+                "text": "Raised JVP with a clear chest; "
+              },
+              {
+                "text": "Kussmaul sign",
+                "concept": "kussmaul-sign"
               }
             ]
           ]
@@ -547,7 +597,8 @@
       "content": [
         {
           "text": "Peripartum cardiomyopathy",
-          "bold": true
+          "bold": true,
+          "concept": "peripartum-cardiomyopathy"
         },
         {
           "text": " is heart failure from LV systolic dysfunction (LVEF below 45%) that appears towards the end of pregnancy or in the months after delivery, mostly in the first month postpartum, with no other cause found. Risks include pre-eclampsia and hypertension, twin pregnancy, older maternal age and multiparity. One proposed mechanism is a cleaved 16-kDa fragment of prolactin that damages the endothelium and myocytes. About half recover their EF; "
@@ -577,7 +628,8 @@
         },
         {
           "text": "Endomyocardial fibrosis",
-          "bold": true
+          "bold": true,
+          "concept": "endomyocardial-fibrosis"
         },
         {
           "text": " was once common in Kerala and coastal South India, though it is now seen far less. "
@@ -834,7 +886,14 @@
           "bold": true
         },
         {
-          "text": ": wall stress rises (Laplace), the papillary muscles are pulled apart and the mitral valve leaks (functional mitral regurgitation), which adds more volume load. Remodelling usually starts before symptoms and predicts outcome; drugs that reverse it improve survival."
+          "text": ": wall stress rises (Laplace), the papillary muscles are pulled apart and the mitral valve leaks ("
+        },
+        {
+          "text": "functional mitral regurgitation",
+          "concept": "secondary-mitral-regurgitation"
+        },
+        {
+          "text": "), which adds more volume load. Remodelling usually starts before symptoms and predicts outcome; drugs that reverse it improve survival."
         }
       ]
     },
@@ -878,7 +937,12 @@
           "text": "On the "
         },
         {
-          "text": "Frank-Starling curve",
+          "text": "Frank-Starling",
+          "bold": true,
+          "concept": "frank-starling-law"
+        },
+        {
+          "text": " curve",
           "bold": true
         },
         {
@@ -913,7 +977,14 @@
           "bold": true
         },
         {
-          "text": ", which then stiffens the myocytes. Left atrial dysfunction, AF, pulmonary hypertension, chronotropic incompetence and skeletal muscle disease add to exercise intolerance."
+          "text": ", which then stiffens the myocytes. Left atrial dysfunction, AF, pulmonary hypertension, "
+        },
+        {
+          "text": "chronotropic incompetence",
+          "concept": "chronotropic-incompetence"
+        },
+        {
+          "text": " and skeletal muscle disease add to exercise intolerance."
         }
       ]
     },
@@ -1128,6 +1199,9 @@
       "teaches": [
         "b-hfp-ef-classes",
         "b-hfp-impef-trap"
+      ],
+      "concepts": [
+        "hfref"
       ]
     },
     {
@@ -1184,6 +1258,9 @@
       ],
       "teaches": [
         "b-hfp-define"
+      ],
+      "concepts": [
+        "heart-failure"
       ]
     },
     {
@@ -1414,6 +1491,9 @@
       ],
       "teaches": [
         "b-hfp-hfpef"
+      ],
+      "concepts": [
+        "hfpef"
       ]
     }
   ],

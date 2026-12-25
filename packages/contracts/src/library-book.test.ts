@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalLibraryContents, LibraryHome, LibraryNoteRow, LibraryPart, LibraryPartParams, LibraryStates, libraryBookRoutes } from './library-book';
+import { canonicalLibraryContents, isShortNote, LibraryCounts, LibraryHome, LibraryNoteRow, LibraryPart, LibraryPartParams, LibraryStates, libraryBookRoutes } from './library-book';
 import { contents21e, contentsOf, NOTES, type RawContents } from './fixtures/library-21e';
 import { fillPath } from './route';
 import { routes } from './index';
 
 const subject = { id: 'medicine', name: 'Medicine', textbook: "Harrison's" };
 const book = contents21e.book;
-const counts = (notes: number, read: number, chapters: number, withNotes: number) => ({ notes, read, highYield: notes, highYieldRead: read, chapters, chaptersWithNotes: withNotes });
+const counts = (notes: number, read: number, chapters: number, withNotes: number) => ({ notes, read, highYield: notes, highYieldRead: read, short: notes, shortRead: read, shortHighYield: notes, shortHighYieldRead: read, chapters, chaptersWithNotes: withNotes });
 
 /** A note row as a part lists it (the boards' "Acute kidney injury", part-read). */
 const row = (over: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
@@ -28,6 +28,7 @@ const row = (over: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
   part: 9,
   section: null,
   metered: true,
+  stoppedAt: 'Causes',
   ...over,
 });
 
@@ -40,7 +41,7 @@ describe('the four answers of the full-book Library', () => {
       elsewhere: null,
       contentsHash: 'a'.repeat(64),
       counts: counts(11, 2, 492, 10),
-      continue: row(),
+      continue: { ...row(), progress: [{ title: 'Definition', minutes: 4, read: 1 }, { title: 'Causes', minutes: 7, read: 0 }] },
       today: { slug: 'infective-endocarditis', title: 'Infective endocarditis', part: 5 },
       parts: [
         { number: 5, title: 'Infectious Diseases', counts: counts(7, 1, 117, 6), today: true },
@@ -97,6 +98,19 @@ describe('the four answers of the full-book Library', () => {
   it('the doctor’s states carry the score a read note shows in Find', () => {
     LibraryStates.parse({ notes: [{ slug: 'acute-kidney-injury', state: 'read', minutes: 11, minutesLeft: null, checksAnswered: 5, checksRight: 4 }] });
     expect(LibraryStates.safeParse({ notes: [{ slug: 'x', state: 'read', minutes: 11, minutesLeft: null }] }).success).toBe(false);
+  });
+});
+
+describe('what ADR-0035 adds to a row and the counts', () => {
+  it('"Up to 15 min" goes by the time left in a note begun, else its length', () => {
+    expect(isShortNote({ minutes: 28, minutesLeft: 15 })).toBe(true);
+    expect(isShortNote({ minutes: 15, minutesLeft: null })).toBe(true);
+    expect(isShortNote({ minutes: 16, minutesLeft: null })).toBe(false);
+  });
+  it('an older server’s answer still parses: no short counts, no section stopped at', () => {
+    const { stoppedAt: _s, ...older } = row();
+    expect(LibraryNoteRow.parse(older).stoppedAt).toBeNull();
+    expect(LibraryCounts.parse({ notes: 1, read: 0, highYield: 1, highYieldRead: 0, chapters: 1, chaptersWithNotes: 1 }).short).toBe(0);
   });
 });
 

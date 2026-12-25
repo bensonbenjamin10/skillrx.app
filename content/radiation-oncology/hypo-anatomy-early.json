@@ -1,0 +1,2804 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hypo-anatomy-early",
+    "title": "Hypopharyngeal cancer: subsites, spread, workup, staging and early disease",
+    "book": "perez-brady-8e",
+    "chapter": 52,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Pyriform sinus cancer",
+      "Piriform fossa carcinoma",
+      "Postcricoid carcinoma",
+      "Posterior pharyngeal wall cancer",
+      "Carcinoma hypopharynx",
+      "Plummer-Vinson syndrome",
+      "Hypopharynx staging"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3269,
+      "to": 3321
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition (2017)",
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "Biau J et al. elective nodal volumes, Radiother Oncol 2019",
+      "TMC evidence-based management guidelines: head and neck cancers",
+      "AROI/ICMR consensus document for head and neck cancers",
+      "GLOBOCAN 2022 (IARC)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-hx1-nodes",
+    "q-hx1-tstage"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-pyriform-sinus",
+      "name": "Pyriform sinus",
+      "definition": [
+        {
+          "text": "Inverted pyramid on each side of the larynx, site of about 65% to 85% of hypopharyngeal cancers. Medial wall tumours reach the paraglottic space and fix the cord."
+        }
+      ],
+      "block": "b-hx1-subsites"
+    },
+    {
+      "slug": "ro-plummer-vinson-syndrome",
+      "name": "Plummer-Vinson syndrome",
+      "definition": [
+        {
+          "text": "Triad of iron-deficiency anaemia, a postcricoid web and dysphagia, mostly in middle-aged women. It predisposes to postcricoid cancer. Also called Paterson-Brown-Kelly syndrome."
+        }
+      ],
+      "block": "b-hx1-risk"
+    },
+    {
+      "slug": "ro-referred-otalgia",
+      "name": "Referred otalgia",
+      "definition": [
+        {
+          "text": "Ear pain with a normal ear. In a smoker it points to the pyriform sinus: the vagus supplies both the sinus mucosa and part of the ear canal."
+        }
+      ],
+      "block": "b-hx1-otalgia-pearl"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hx1-anatomy",
+      "level": 1,
+      "text": "Anatomy, subsites and how hypopharyngeal cancer spreads",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-borders",
+      "content": [
+        {
+          "text": "The hypopharynx is the lowest part of the pharynx. It runs from the level of the "
+        },
+        {
+          "text": "hyoid bone",
+          "bold": true
+        },
+        {
+          "text": " (the floor of the vallecula) down to the "
+        },
+        {
+          "text": "lower border of the cricoid cartilage",
+          "bold": true
+        },
+        {
+          "text": ", where it becomes the cervical oesophagus. It wraps around the back and sides of the larynx, so a hypopharyngeal cancer is never far from the arytenoids, the "
+        },
+        {
+          "text": "paraglottic space",
+          "concept": "ro-paraglottic-pre-epiglottic-space"
+        },
+        {
+          "text": " and the thyroid cartilage. For staging there are "
+        },
+        {
+          "text": "three subsites",
+          "bold": true
+        },
+        {
+          "text": ": the two "
+        },
+        {
+          "text": "pyriform sinuses",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "postcricoid area",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "posterior pharyngeal wall",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx1-subsites",
+      "caption": "The three subsites compared (our synthesis of the 8e chapter, AJCC 8th and published series)",
+      "rowHeaders": true,
+      "columns": [
+        "Subsite",
+        "Where it is",
+        "How it typically spreads",
+        "Share of cases (Western series)"
+      ],
+      "rows": [
+        {
+          "id": "r-sub-ps",
+          "cells": [
+            [
+              {
+                "text": "Pyriform sinus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "An inverted pyramid on each side of the larynx, open behind, narrowing to an apex at about the upper cricoid"
+              }
+            ],
+            [
+              {
+                "text": "Medial wall into the aryepiglottic fold, arytenoid and paraglottic space (cord fixation); lateral wall through thyroid cartilage into the neck; apex down to the thyroid gland"
+              }
+            ],
+            [
+              {
+                "text": "About 65% to 85%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sub-pc",
+          "cells": [
+            [
+              {
+                "text": "Postcricoid area",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mucosa over the back of the cricoid, from the arytenoids to the lower cricoid border"
+              }
+            ],
+            [
+              {
+                "text": "Around the cricoid, forwards into the larynx, down into the oesophagus and trachea; nodes in level VI (paratracheal) and low IV"
+              }
+            ],
+            [
+              {
+                "text": "About 5% (more in Plummer-Vinson regions)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sub-pw",
+          "cells": [
+            [
+              {
+                "text": "Posterior pharyngeal wall",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mucosa over the middle and inferior "
+              },
+              {
+                "text": "constrictors",
+                "concept": "ro-pharyngeal-constrictors"
+              },
+              {
+                "text": ", in front of the retropharyngeal space and prevertebral fascia"
+              }
+            ],
+            [
+              {
+                "text": "Up into the oropharyngeal wall, down into the oesophagus, back to the prevertebral fascia; retropharyngeal nodes"
+              }
+            ],
+            [
+              {
+                "text": "About 10% to 20%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hx1-endo-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f4dab1b366f4d0f0eb81d40002bec73b2db9547b1b1fe9ffc381927f7dbdf179",
+        "width": 788,
+        "height": 679
+      },
+      "alt": "Nine normal endoscopic photographs in a 3 by 3 grid. Top row: palate and uvula. Middle row: epiglottis, then a view from above the larynx with both pyriform sinuses (PS) and the posterior hypopharyngeal wall (PWH) labelled. Bottom row: a dotted outline of the superior laryngeal nerve branch under the sinus mucosa, the postcricoid area (PCA), and the aryepiglottic fold (AEF) beside the vocal cords (VC).",
+      "caption": "Normal endoscopic landmarks from the oropharynx down to the larynx. Panel F shows the two pyriform sinuses (PS) and the posterior hypopharyngeal wall (PWH); panel H the postcricoid area (PCA) behind the arytenoids; panel I the aryepiglottic fold (AEF), the boundary between a pyriform sinus and the larynx, beside the vocal cords (VC). Panel G marks where the internal branch of the superior laryngeal nerve runs under the pyriform sinus mucosa, the route of referred ear pain.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Endoscopic landmarks of the oropharynx, hypopharynx and larynx (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324217/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: IGIE 2026;5(2):270-81, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-submucosal",
+      "content": [
+        {
+          "text": "The pharyngeal wall is thin and has no real barrier to deep or sideways growth, so these cancers "
+        },
+        {
+          "text": "spread under intact mucosa",
+          "bold": true
+        },
+        {
+          "text": ". In serial sections of resected specimens about "
+        },
+        {
+          "text": "60%",
+          "bold": true
+        },
+        {
+          "text": " showed tumour beyond the visible edge, by up to about "
+        },
+        {
+          "text": "1 cm upwards, 2 cm downwards and 2 to 2.5 cm sideways",
+          "bold": true
+        },
+        {
+          "text": " (Ho, Head Neck 1993). The practical results: surgical margins are hard to clear, endoscopy underestimates extent, and radiation volumes need "
+        },
+        {
+          "text": "generous margins",
+          "bold": true
+        },
+        {
+          "text": ", longer in the craniocaudal direction for posterior wall and postcricoid tumours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-nodes",
+      "content": [
+        {
+          "text": "Lymph drains through the "
+        },
+        {
+          "text": "thyrohyoid membrane",
+          "bold": true
+        },
+        {
+          "text": " to the upper and middle jugular nodes ("
+        },
+        {
+          "text": "levels II and III",
+          "bold": true
+        },
+        {
+          "text": ", classically the subdigastric node), and also to the spinal accessory chain. "
+        },
+        {
+          "text": "Posterior wall",
+          "bold": true
+        },
+        {
+          "text": " tumours drain to the "
+        },
+        {
+          "text": "retropharyngeal nodes",
+          "bold": true,
+          "concept": "ro-retropharyngeal-nodes"
+        },
+        {
+          "text": " up to the node of Rouvière. "
+        },
+        {
+          "text": "Postcricoid and apex",
+          "bold": true
+        },
+        {
+          "text": " tumours drain down to the "
+        },
+        {
+          "text": "paratracheal (level VI)",
+          "bold": true
+        },
+        {
+          "text": " and low jugular nodes. More than "
+        },
+        {
+          "text": "half",
+          "bold": true
+        },
+        {
+          "text": " of patients have palpable nodes at diagnosis, "
+        },
+        {
+          "text": "30% to 40%",
+          "bold": true
+        },
+        {
+          "text": " of clinically node-negative necks hold occult disease when dissected, and in the end about two thirds to four fifths have nodal involvement. Midline structures and crossing lymphatics make "
+        },
+        {
+          "text": "contralateral",
+          "bold": true
+        },
+        {
+          "text": " spread common, so both sides of the neck are treated in almost every case."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx1-otalgia-pearl",
+      "content": [
+        {
+          "text": "Ear pain with a normal ear",
+          "bold": true
+        },
+        {
+          "text": " in a smoker points to the pyriform sinus. The internal branch of the superior laryngeal nerve (a branch of the vagus) supplies the sinus mucosa; the vagus also supplies part of the ear canal through Arnold's nerve, so the brain reads pharyngeal pain as ear pain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-nodes",
+      "questionId": "q-hx1-nodes"
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-dm-field",
+      "content": [
+        {
+          "text": "Distant metastases",
+          "bold": true
+        },
+        {
+          "text": " are commoner from the hypopharynx than from any other head and neck site apart from the nasopharynx. The "
+        },
+        {
+          "text": "lung",
+          "bold": true
+        },
+        {
+          "text": " is the usual site. Older series found them at presentation in up to a quarter of patients; modern staging with PET-CT finds fewer, but up to a quarter or more develop them during the illness, and the risk climbs when locoregional disease is not controlled. "
+        },
+        {
+          "text": "Field cancerization",
+          "bold": true
+        },
+        {
+          "text": " adds a second threat: about "
+        },
+        {
+          "text": "7%",
+          "bold": true
+        },
+        {
+          "text": " have a synchronous second primary at diagnosis and "
+        },
+        {
+          "text": "10% to 20%",
+          "bold": true
+        },
+        {
+          "text": " develop a metachronous one, mostly in the lung, oesophagus and other head and neck sites. In patients who live beyond about two years, second cancers become a leading cause of death."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hx1-epi",
+      "level": 1,
+      "text": "Who gets it, and the outlook",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-risk",
+      "content": [
+        {
+          "text": "Hypopharyngeal cancer is a "
+        },
+        {
+          "text": "tobacco",
+          "bold": true
+        },
+        {
+          "text": " cancer: more than 90% of patients have smoked, and "
+        },
+        {
+          "text": "alcohol",
+          "bold": true
+        },
+        {
+          "text": " multiplies the risk; heavy long-term drinking raises risk even in non-smokers. Occupational exposure to coal and steel dust and metal fumes adds a little. "
+        },
+        {
+          "text": "Plummer-Vinson (Paterson-Brown-Kelly) syndrome",
+          "bold": true
+        },
+        {
+          "text": ", the triad of "
+        },
+        {
+          "text": "iron-deficiency anaemia, a postcricoid web and dysphagia",
+          "bold": true
+        },
+        {
+          "text": ", mostly in middle-aged women, predisposes to "
+        },
+        {
+          "text": "postcricoid",
+          "bold": true
+        },
+        {
+          "text": " cancer; iron fortification of flour made both the syndrome and postcricoid cancer rare in Scandinavia. "
+        },
+        {
+          "text": "HPV",
+          "bold": true
+        },
+        {
+          "text": " DNA is found in a minority of hypopharyngeal cancers, but it does not carry the good prognosis it carries in the oropharynx and does not change staging or treatment."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx1-india-burden",
+      "content": [
+        {
+          "text": "India carries one of the largest burdens of hypopharyngeal cancer in the world: IARC estimates put its yearly new cases at roughly 35,000, about the same as laryngeal cancer. "
+        },
+        {
+          "text": "Bidi smoking and smokeless tobacco",
+          "bold": true
+        },
+        {
+          "text": " both raise the risk: a multicentre Indian case-control study found chewing tobacco linked to hypopharyngeal cancer even in non-smokers (Sapkota, Int J Cancer 2007). The highest rates are in the "
+        },
+        {
+          "text": "north-eastern states",
+          "bold": true
+        },
+        {
+          "text": ", where raw areca nut chewing (kwai), tobacco chewing and smoking are all widespread. Most patients reach a radiation oncologist with "
+        },
+        {
+          "text": "stage III-IV disease",
+          "bold": true
+        },
+        {
+          "text": ", weight loss and dysphagia, often after months of treatment for 'reflux' or 'pharyngitis'. Iron-deficiency anaemia is common in Indian women, so think of a postcricoid web and cancer in a woman with long-standing dysphagia and anaemia."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN (IARC), India fact sheet",
+        "ICMR-NCDIR National Cancer Registry Programme reports",
+        "Sapkota A et al. Int J Cancer 2007",
+        "TMC evidence-based management guidelines: head and neck cancers"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hx1-prognosis",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pr-overall",
+          "text": [
+            {
+              "text": "Overall outlook is the worst of the common head and neck sites.",
+              "bold": true
+            },
+            {
+              "text": " In US National Cancer Database data, 5-year observed survival for stage IV disease, the majority, was only about 20%; across all stages it is about 30% to 35%."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-subsite",
+          "text": [
+            {
+              "text": "Subsite:",
+              "bold": true
+            },
+            {
+              "text": " pyriform sinus does better than postcricoid and posterior wall cancers, which present larger and spread further under the mucosa."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-host",
+          "text": [
+            {
+              "text": "Patient:",
+              "bold": true
+            },
+            {
+              "text": " age over 70, male sex (partly later stage), comorbidity (Charlson index), continued smoking and drinking, and poor nutrition all predict worse survival."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-tumour",
+          "text": [
+            {
+              "text": "Tumour:",
+              "bold": true
+            },
+            {
+              "text": " T and N category, cartilage invasion, extranodal extension and high primary FDG uptake ("
+            },
+            {
+              "text": "SUV",
+              "concept": "ro-suv"
+            },
+            {
+              "text": ") predict failure; EGFR overexpression may predict poorer response to radiation, but data conflict."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hx1-hpv-trap",
+      "title": "Where people go wrong: using p16 outside the oropharynx",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "p16-positive",
+          "concept": "ro-p16-immunohistochemistry"
+        },
+        {
+          "text": " hypopharyngeal cancer is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " staged with the HPV-associated oropharynx system and is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " a candidate for de-escalation. AJCC 8th applies the p16 system only to the oropharynx; elsewhere p16 positivity has no proven prognostic meaning, and these patients get standard-intensity treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-pvs",
+      "questionId": "q-hx1-pvs"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-hpv",
+      "questionId": "q-hx1-hpv"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx1-workup",
+      "level": 1,
+      "text": "Presentation, workup and AJCC 8th edition staging",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-symptoms",
+      "content": [
+        {
+          "text": "Early disease is silent or causes vague throat discomfort, a feeling of a lump, or symptoms taken for "
+        },
+        {
+          "text": "reflux",
+          "bold": true
+        },
+        {
+          "text": ", so diagnosis is often delayed by months. Patients usually present with "
+        },
+        {
+          "text": "dysphagia and odynophagia, weight loss, a neck mass, referred otalgia",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "hoarseness",
+          "bold": true
+        },
+        {
+          "text": ". Hoarseness means the larynx is involved: the arytenoid or paraglottic space has been invaded, or the recurrent laryngeal nerve has been caught. About "
+        },
+        {
+          "text": "three quarters",
+          "bold": true
+        },
+        {
+          "text": " present with stage III or IV disease; a neck node is often the first sign."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hx1-workup-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-w-scope",
+          "text": [
+            {
+              "text": "Flexible endoscopy",
+              "bold": true
+            },
+            {
+              "text": " in clinic: extent across subsites, apex and postcricoid involvement, pooling of saliva, and "
+            },
+            {
+              "text": "vocal cord mobility",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-w-img",
+          "text": [
+            {
+              "text": "Contrast CT or MRI from skull base to below the clavicles",
+              "bold": true
+            },
+            {
+              "text": ": cartilage invasion, paraglottic and prevertebral spread, retropharyngeal and paratracheal nodes."
+            }
+          ]
+        },
+        {
+          "id": "i-w-pet",
+          "text": [
+            {
+              "text": "FDG PET-CT",
+              "bold": true
+            },
+            {
+              "text": " for stage III-IV: in a prospective study of 233 patients (Lonneux, JCO 2010) PET disagreed with conventional staging in over 40%, correctly restaged about one in five and changed management in about one in seven; it also helps contouring."
+            }
+          ]
+        },
+        {
+          "id": "i-w-eua",
+          "text": [
+            {
+              "text": "Examination under anaesthesia with oesophagoscopy",
+              "bold": true
+            },
+            {
+              "text": " (panendoscopy): maps the tumour, takes the biopsy and looks for a "
+            },
+            {
+              "text": "synchronous second primary",
+              "bold": true
+            },
+            {
+              "text": ", especially in the oesophagus. Narrow-band imaging or Lugol staining finds superficial oesophageal cancers that white light misses."
+            }
+          ]
+        },
+        {
+          "id": "i-w-fna",
+          "text": [
+            {
+              "text": "Neck node FNA",
+              "bold": true
+            },
+            {
+              "text": " is needed only if the primary cannot be biopsied or another cause (lymphoma, tuberculosis) is possible."
+            }
+          ]
+        },
+        {
+          "id": "i-w-baseline",
+          "text": [
+            {
+              "text": "Before treatment:",
+              "bold": true
+            },
+            {
+              "text": " weight and nutrition with a plan for tube feeding, a "
+            },
+            {
+              "text": "swallowing assessment",
+              "bold": true
+            },
+            {
+              "text": " (videofluoroscopy or FEES) with a speech and swallow therapist, "
+            },
+            {
+              "text": "dental assessment",
+              "bold": true
+            },
+            {
+              "text": " (extractions 10 to 14 days before radiation, fluoride trays), renal function and audiometry before cisplatin, baseline TSH, airway review (tracheostomy before treatment if stridor), and smoking and alcohol cessation support."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx1-t-table",
+      "caption": "AJCC 8th edition T categories for the hypopharynx (restated in our words)",
+      "rowHeaders": true,
+      "columns": [
+        "T",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "T1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One subsite only and 2 cm or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            [
+              {
+                "text": "T2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More than one subsite, or an adjacent site, or more than 2 cm up to 4 cm, "
+              },
+              {
+                "text": "without",
+                "bold": true
+              },
+              {
+                "text": " fixation of the hemilarynx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            [
+              {
+                "text": "T3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "More than 4 cm, "
+              },
+              {
+                "text": "or fixation of the hemilarynx",
+                "bold": true
+              },
+              {
+                "text": ", or extension into the oesophageal mucosa"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4a",
+          "cells": [
+            [
+              {
+                "text": "T4a",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Moderately advanced: thyroid or cricoid cartilage, hyoid bone, thyroid gland, oesophageal muscle or "
+              },
+              {
+                "text": "central compartment soft tissue",
+                "bold": true
+              },
+              {
+                "text": " (prelaryngeal strap muscles and subcutaneous fat)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4b",
+          "cells": [
+            [
+              {
+                "text": "T4b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Very advanced: "
+              },
+              {
+                "text": "prevertebral fascia",
+                "bold": true
+              },
+              {
+                "text": ", carotid artery encasement, or mediastinal structures"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx1-n-table",
+      "caption": "Clinical N categories (non-HPV head and neck, AJCC 8th) and stage groups",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-n1",
+          "cells": [
+            [
+              {
+                "text": "cN1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One ipsilateral node 3 cm or less, no extranodal extension (ENE)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n2",
+          "cells": [
+            [
+              {
+                "text": "cN2a / 2b / 2c",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One ipsilateral node over 3 to 6 cm / several ipsilateral nodes up to 6 cm / bilateral or contralateral nodes up to 6 cm; all ENE-negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n3",
+          "cells": [
+            [
+              {
+                "text": "cN3a / 3b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any node over 6 cm without ENE / "
+              },
+              {
+                "text": "any node with clinically obvious ENE",
+                "bold": true
+              },
+              {
+                "text": " (skin invasion, fixation to muscle or nerve)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stage",
+          "cells": [
+            [
+              {
+                "text": "Stage groups",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "I = T1N0; II = T2N0; III = T3N0 or T1-T3 N1; IVA = T4a N0-N1 or any T up to T4a with N2; IVB = any N3 or T4b; IVC = M1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-staging-notes",
+      "content": [
+        {
+          "text": "Three staging points need care. First, "
+        },
+        {
+          "text": "cord fixation",
+          "bold": true
+        },
+        {
+          "text": " from a pyriform sinus tumour makes it "
+        },
+        {
+          "text": "T3",
+          "bold": true
+        },
+        {
+          "text": ", not T4; the T4a step needs cartilage, bone, thyroid gland or central-compartment soft tissue. Second, the "
+        },
+        {
+          "text": "pathological",
+          "bold": true
+        },
+        {
+          "text": " N category differs from the clinical one: after neck dissection, a single ipsilateral node of 3 cm or less with ENE is pN2a, and ENE in a larger node, in several nodes or in a contralateral node is pN3b. Third, AJCC version 9 has revised only some head and neck chapters, and the "
+        },
+        {
+          "text": "8th edition remains current",
+          "bold": true
+        },
+        {
+          "text": " for the hypopharynx. The 8e chapter prints the 2010 (7th edition) T table. The 8th edition only sharpened the oesophageal wording (mucosa is T3, muscle is T4a, as in our table); its real change was ENE in the N category."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hx1-ct-trap",
+      "title": "Where people go wrong: staging from the endoscopy alone",
+      "content": [
+        {
+          "text": "A pyriform sinus tumour that looks small from inside can already be through the thyroid cartilage or into the thyroid gland on CT, which makes it T4a and changes the choice between preservation and laryngectomy. Stage from endoscopy and imaging together and take the higher category."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-tstage",
+      "questionId": "q-hx1-tstage"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-eua",
+      "questionId": "q-hx1-eua"
+    },
+    {
+      "type": "heading",
+      "id": "h-hx1-early",
+      "level": 1,
+      "text": "Early disease (T1-T2): radiation or transoral surgery",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-early-choice",
+      "content": [
+        {
+          "text": "Only a small minority present with T1-T2 disease, and many of them already have nodes. For "
+        },
+        {
+          "text": "T1N0 and selected T2N0",
+          "bold": true
+        },
+        {
+          "text": " tumours that would not need a total laryngectomy, NCCN offers two equally valid routes: "
+        },
+        {
+          "text": "definitive radiation",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "larynx-sparing surgery",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "transoral laser microsurgery",
+          "concept": "ro-transoral-laser-microsurgery"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "transoral robotic surgery",
+          "concept": "ro-transoral-robotic-surgery"
+        },
+        {
+          "text": " or open partial pharyngectomy) with neck dissection. Surgery first suits patients with "
+        },
+        {
+          "text": "previous head and neck radiation",
+          "bold": true
+        },
+        {
+          "text": ", those who decline radiation, and small tumours of the "
+        },
+        {
+          "text": "upper pyriform sinus",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "posterior wall",
+          "bold": true
+        },
+        {
+          "text": ". Whatever treats the primary, the neck must be treated too, usually on both sides."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hx1-surgery-limits",
+      "caption": "When larynx-sparing surgery is unsuitable (8e chapter, NCCN)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-sl-cart",
+          "cells": [
+            [
+              {
+                "text": "Thyroid or cricoid cartilage invasion, or extension outside the larynx"
+              }
+            ],
+            [
+              {
+                "text": "Cannot be removed with the larynx left in place"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sl-fix",
+          "cells": [
+            [
+              {
+                "text": "Fixed vocal cord (paraglottic space invasion)"
+              }
+            ],
+            [
+              {
+                "text": "Deep spread into the larynx needs laryngectomy for clear margins"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sl-apex",
+          "cells": [
+            [
+              {
+                "text": "Postcricoid involvement or tumour deep in the pyriform apex"
+              }
+            ],
+            [
+              {
+                "text": "Margins below cannot be cleared without removing the larynx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sl-pes",
+          "cells": [
+            [
+              {
+                "text": "Pre-epiglottic space involvement"
+              }
+            ],
+            [
+              {
+                "text": "Partial procedures cannot clear it reliably"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sl-tors",
+          "cells": [
+            [
+              {
+                "text": "For transoral robotic surgery: carotid running behind the pharynx, invasion of the inner thyroid cartilage perichondrium, poor exposure (trismus, mandibular tori, retrognathia)"
+              }
+            ],
+            [
+              {
+                "text": "Risk of major bleeding or an incomplete resection"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-transoral",
+      "content": [
+        {
+          "text": "Transoral surgery has largely replaced open partial pharyngolaryngectomy. "
+        },
+        {
+          "text": "Transoral laser microsurgery",
+          "bold": true
+        },
+        {
+          "text": " (Steiner, Martin, Karatzanis) controls about 80% to 90% of pT1-pT2 tumours locally at 5 years, with permanent tracheostomy or gastrostomy in only a few per cent. "
+        },
+        {
+          "text": "Transoral robotic surgery",
+          "bold": true
+        },
+        {
+          "text": " gives a better view of the sinus and postcricoid area, especially with the single-port robot; in a US database study it had fewer positive margins than laser surgery (about 13% vs 32%) and was associated with better survival (Finegersh, Oral Oncol 2021). The catch is the neck: most patients have nodal disease or adverse features and need "
+        },
+        {
+          "text": "adjuvant radiation or chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " to the primary bed, both necks and the supraclavicular fossae. If the pathology will almost certainly demand adjuvant treatment, giving "
+        },
+        {
+          "text": "two modalities",
+          "bold": true
+        },
+        {
+          "text": " worsens swallowing, and primary radiation is usually the better choice."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-early-rt",
+      "content": [
+        {
+          "text": "Definitive radiation",
+          "bold": true
+        },
+        {
+          "text": " treats the primary and both necks at once and keeps the larynx in most patients. The dose is "
+        },
+        {
+          "text": "66 to 70 Gy in 2 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " for T1 and "
+        },
+        {
+          "text": "70 Gy in 35 fractions",
+          "bold": true
+        },
+        {
+          "text": " for T2, with the elective neck (bilateral levels II to IV, plus retropharyngeal nodes for posterior wall tumours) at about 50 to 56 Gy equivalent. For T2 treated with radiation alone, "
+        },
+        {
+          "text": "altered fractionation",
+          "bold": true
+        },
+        {
+          "text": " is preferred: six fractions a week (DAHANCA 6 and 7), a concomitant boost, or hyperfractionation, which in the "
+        },
+        {
+          "text": "MARCH meta-analysis",
+          "concept": "ro-march"
+        },
+        {
+          "text": " gave an absolute 5-year survival gain of 3.4% overall and 8% with hyperfractionation. Add "
+        },
+        {
+          "text": "concurrent cisplatin",
+          "bold": true
+        },
+        {
+          "text": " for T2 with N1 or bulky disease. Avoid gaps: each day by which overall treatment time is prolonged costs roughly 1% or more of local control in squamous cancers of the head and neck. The prescription and constraints are set out in \"Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hx1-early-results",
+      "content": [
+        {
+          "text": "Results with radiation alone (Florida series, condensed): "
+        },
+        {
+          "text": "posterior pharyngeal wall",
+          "bold": true
+        },
+        {
+          "text": " local control at 5 years was about "
+        },
+        {
+          "text": "100% for T1, 75% for T2, 50% for T3 and 35% for T4",
+          "bold": true
+        },
+        {
+          "text": " (Fein, IJROBP 1993). For "
+        },
+        {
+          "text": "T1-T2 pyriform sinus",
+          "bold": true
+        },
+        {
+          "text": " cancer (Amdur, Head Neck 2001) 5-year cause-specific survival was about "
+        },
+        {
+          "text": "96% for stage I",
+          "bold": true
+        },
+        {
+          "text": ", falling to about 60% for stage III and 33% for stage IVB, and most survivors kept a working larynx. Japanese multi-institution series of T1-T2 hypopharyngeal cancer treated with radiation report similar local control and larynx preservation."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hx1-os-pearl",
+      "content": [
+        {
+          "text": "In early hypopharyngeal cancer "
+        },
+        {
+          "text": "overall survival is far below cause-specific survival",
+          "bold": true
+        },
+        {
+          "text": " (about 57% vs 96% for stage I in the Florida pyriform series). Patients die of second cancers, heart and lung disease, not of the index tumour. Stopping smoking and watching for second primaries saves more lives at this stage than intensifying treatment."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hx1-india-early",
+      "content": [
+        {
+          "text": "Where IMRT is not available, a "
+        },
+        {
+          "text": "conventional three-field technique",
+          "bold": true
+        },
+        {
+          "text": " on cobalt-60 or a linear accelerator is acceptable for early disease: opposed lateral fields from the skull base down to below the cricoid (posterior border behind the spinous processes to cover level V, anterior border open to the skin at the thyroid cartilage), matched to an anterior low-neck field to the clavicles. Take the cord out of the lateral fields at about 44 to 45 Gy and boost the posterior neck with electrons, then reduce to the primary after 54 to 60 Gy. Bolus is not needed unless the skin is involved. Because most Indian patients present late, early cases are often found during panendoscopy for another head and neck cancer; this is one reason to look carefully at the whole hypopharynx and oesophagus at every staging endoscopy."
+        }
+      ],
+      "sources": [
+        "Perez & Brady 8e, ch. 52 (field borders)",
+        "TMC evidence-based management guidelines: head and neck cancers",
+        "AROI/ICMR consensus document for head and neck cancers"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-early",
+      "questionId": "q-hx1-early"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-tors",
+      "questionId": "q-hx1-tors"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hx1-os",
+      "questionId": "q-hx1-os"
+    },
+    {
+      "type": "summary",
+      "id": "b-hx1-summary",
+      "points": [
+        {
+          "id": "p-sub",
+          "text": [
+            {
+              "text": "Three subsites: pyriform sinus (most), posterior wall, postcricoid (Plummer-Vinson, women)."
+            }
+          ]
+        },
+        {
+          "id": "p-spread",
+          "text": [
+            {
+              "text": "Submucosal spread is the rule: generous margins, longer up and down for posterior wall and postcricoid."
+            }
+          ]
+        },
+        {
+          "id": "p-nodes",
+          "text": [
+            {
+              "text": "Over half node-positive at diagnosis; 30% to 40% occult; treat both necks; retropharyngeal for posterior wall; level VI for postcricoid and apex."
+            }
+          ]
+        },
+        {
+          "id": "p-dm",
+          "text": [
+            {
+              "text": "Highest distant metastasis rate after nasopharynx; lungs. Second primaries 10% to 20%."
+            }
+          ]
+        },
+        {
+          "id": "p-stage",
+          "text": [
+            {
+              "text": "Cord fixation = T3; cartilage, thyroid gland, strap muscles = T4a; prevertebral, carotid, mediastinum = T4b. AJCC 8th still current."
+            }
+          ]
+        },
+        {
+          "id": "p-workup",
+          "text": [
+            {
+              "text": "Endoscopy, CT or MRI, PET-CT, panendoscopy with oesophagoscopy, swallow, dental and nutrition review."
+            }
+          ]
+        },
+        {
+          "id": "p-early",
+          "text": [
+            {
+              "text": "T1-T2: radiation (70 Gy, altered fractionation if alone) or transoral surgery; avoid two modalities when possible."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: large burden, bidi and smokeless tobacco, north-east hot spot, mostly stage III-IV."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hx1-nodes",
+      "stem": [
+        {
+          "text": "A 58-year-old man has a T2N0 squamous cell carcinoma of the "
+        },
+        {
+          "text": "posterior pharyngeal wall",
+          "bold": true
+        },
+        {
+          "text": ". Which nodal group is specifically at risk because of the subsite and must be in the elective target?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Retropharyngeal nodes up to the node of Rouvière"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Level IA (submental) nodes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Parotid nodes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Occipital nodes"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Level IA drains the lip, chin and floor of mouth, which feels relevant because the oral cavity is nearby; the hypopharynx does not drain there."
+            }
+          ],
+          "C": [
+            {
+              "text": "Parotid nodes come into play for skin and parotid primaries, and sometimes nasopharynx; not the pharyngeal wall."
+            }
+          ],
+          "D": [
+            {
+              "text": "Occipital nodes drain the scalp; they are named in neck atlases, which makes them feel plausible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The posterior pharyngeal wall drains to the "
+          },
+          {
+            "text": "retropharyngeal nodes",
+            "bold": true
+          },
+          {
+            "text": ", up to the "
+          },
+          {
+            "text": "node of Rouvière",
+            "bold": true
+          },
+          {
+            "text": " at the skull base, as well as to levels II and III. These nodes are not palpable and are easy to leave out of a field designed around the jugular chain. They belong in the elective target for posterior wall tumours and for any node-positive pharyngeal cancer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Posterior wall: look behind the pharynx (Rouvière)."
+            }
+          ],
+          [
+            {
+              "text": "Postcricoid and apex: look down (level VI)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Oral cavity basin."
+            }
+          ],
+          "C": [
+            {
+              "text": "Skin and parotid basin."
+            }
+          ],
+          "D": [
+            {
+              "text": "Scalp basin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "Biau J et al. Radiother Oncol 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anatomy",
+        "nodes"
+      ],
+      "teaches": [
+        "b-hx1-nodes"
+      ]
+    },
+    {
+      "id": "q-hx1-pvs",
+      "stem": [
+        {
+          "text": "A 46-year-old woman has had slowly increasing dysphagia for solids for years, with koilonychia and a haemoglobin of 8.4 g/dL with low ferritin. Barium swallow shows a thin web. Which cancer is she at increased risk of?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Postcricoid carcinoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Adenocarcinoma of the gastro-oesophageal junction"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Glottic carcinoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Nasopharyngeal carcinoma"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Dysphagia and an oesophageal abnormality suggest the lower oesophagus, but junctional adenocarcinoma is linked to reflux and Barrett oesophagus, not to webs."
+            }
+          ],
+          "C": [
+            {
+              "text": "The larynx is next door, but Plummer-Vinson is not a risk factor for glottic cancer."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nasopharyngeal cancer is linked to EBV and salted fish, not iron deficiency."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "Plummer-Vinson (Paterson-Brown-Kelly) syndrome",
+            "bold": true
+          },
+          {
+            "text": ": iron-deficiency anaemia, a postcricoid web and dysphagia, mostly in women. It predisposes to "
+          },
+          {
+            "text": "postcricoid",
+            "bold": true
+          },
+          {
+            "text": " squamous carcinoma. Correcting iron deficiency treats the syndrome, and fortification of flour has made both rarer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Plummer-Vinson: woman, web, anaemia, postcricoid cancer."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Reflux and Barrett."
+            }
+          ],
+          "C": [
+            {
+              "text": "No link."
+            }
+          ],
+          "D": [
+            {
+              "text": "EBV."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "Novacek G. Orphanet J Rare Dis 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "epidemiology"
+      ],
+      "teaches": [
+        "b-hx1-risk"
+      ],
+      "concepts": [
+        "ro-plummer-vinson-syndrome"
+      ]
+    },
+    {
+      "id": "q-hx1-hpv",
+      "stem": [
+        {
+          "text": "A 52-year-old non-smoker has a T2N1 pyriform sinus squamous cell carcinoma that is "
+        },
+        {
+          "text": "p16-positive",
+          "bold": true
+        },
+        {
+          "text": " on immunohistochemistry. How should this change staging and treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Not at all: stage with the standard AJCC 8th hypopharynx system and treat with standard-intensity therapy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stage with the HPV-associated oropharynx system, which makes it stage I"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Reduce the radiation dose to 60 Gy as in de-escalation trials"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Replace cisplatin with cetuximab because HPV-positive tumours respond well"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The p16 system feels like it should apply to any p16-positive tumour, but AJCC limits it to the oropharynx."
+            }
+          ],
+          "C": [
+            {
+              "text": "De-escalation trials enrolled only HPV-positive oropharyngeal cancers; even there, dose reduction is not standard outside trials."
+            }
+          ],
+          "D": [
+            {
+              "text": "Swapping cisplatin for cetuximab was tested in HPV-positive oropharynx (RTOG 1016, De-ESCALaTE) and was worse."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Outside the oropharynx, "
+          },
+          {
+            "text": "p16 positivity has no proven prognostic meaning",
+            "bold": true
+          },
+          {
+            "text": " and does not change AJCC staging. A p16-positive hypopharyngeal cancer is staged and treated like any other: here a T2N1 (stage III) tumour, usually treated with concurrent chemoradiation or larynx-sparing surgery plus adjuvant treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "p16 staging is for the oropharynx only."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong system."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not proven."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inferior even in oropharynx."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "HPV"
+      ],
+      "teaches": [
+        "b-hx1-hpv-trap"
+      ]
+    },
+    {
+      "id": "q-hx1-tstage",
+      "stem": [
+        {
+          "text": "A 3.5 cm tumour of the right pyriform sinus extends onto the aryepiglottic fold. The "
+        },
+        {
+          "text": "right vocal cord is fixed",
+          "bold": true
+        },
+        {
+          "text": ". CT shows no cartilage invasion and the thyroid gland is clear. What is the T category?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "T3"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "T2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "T4a"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "T4b"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Size (over 2 to 4 cm) and spread to more than one subsite fit T2, but T2 requires no fixation of the hemilarynx."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cord fixation feels advanced, but T4a needs cartilage, bone, thyroid gland or central-compartment soft tissue."
+            }
+          ],
+          "D": [
+            {
+              "text": "T4b is prevertebral fascia, carotid encasement or mediastinum."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Fixation of the hemilarynx",
+            "bold": true
+          },
+          {
+            "text": " makes a hypopharyngeal tumour "
+          },
+          {
+            "text": "T3",
+            "bold": true
+          },
+          {
+            "text": ", whatever its size. The same tumour with a mobile cord would be T2. T4a needs invasion of the thyroid or cricoid cartilage, hyoid, thyroid gland, oesophageal muscle or central compartment soft tissue."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fixed cord = T3. Through cartilage = T4a."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Fixation upstages."
+            }
+          ],
+          "C": [
+            {
+              "text": "No cartilage or gland."
+            }
+          ],
+          "D": [
+            {
+              "text": "No prevertebral, carotid or mediastinal spread."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging"
+      ],
+      "teaches": [
+        "b-hx1-t-table",
+        "b-hx1-staging-notes"
+      ]
+    },
+    {
+      "id": "q-hx1-eua",
+      "stem": [
+        {
+          "text": "Why is "
+        },
+        {
+          "text": "oesophagoscopy",
+          "bold": true
+        },
+        {
+          "text": " part of the staging examination under anaesthesia for every hypopharyngeal cancer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Synchronous second primaries, especially in the oesophagus, are common, and the inferior extent of the tumour must be mapped"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It is needed to place a nasogastric tube before radiation"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It replaces CT for assessing cartilage invasion"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It is the only way to biopsy the neck nodes"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Feeding is planned at this time, but a tube does not need oesophagoscopy and is not the reason for it."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cartilage invasion is judged on CT or MRI; endoscopy sees only the mucosal surface."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nodes are sampled with ultrasound-guided FNA, not through the oesophagus."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Field cancerization",
+            "bold": true
+          },
+          {
+            "text": " gives a high rate of "
+          },
+          {
+            "text": "synchronous second primaries",
+            "bold": true
+          },
+          {
+            "text": " (about 7% overall, and superficial oesophageal cancers are particularly common in Asian series), and hypopharyngeal tumours often extend into the cervical oesophagus. Panendoscopy with oesophagoscopy maps the lower extent and finds second cancers; narrow-band imaging or Lugol staining improves detection."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Every hypopharynx scope goes down the oesophagus."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not the reason."
+            }
+          ],
+          "C": [
+            {
+              "text": "CT or MRI does this."
+            }
+          ],
+          "D": [
+            {
+              "text": "FNA does this."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "workup"
+      ],
+      "teaches": [
+        "b-hx1-workup-list"
+      ]
+    },
+    {
+      "id": "q-hx1-early",
+      "stem": [
+        {
+          "text": "A 64-year-old has a T1N0 squamous cell carcinoma of the "
+        },
+        {
+          "text": "posterior pharyngeal wall",
+          "bold": true
+        },
+        {
+          "text": ", 1.5 cm. He is fit and keen to keep his voice and swallowing. Which radiation plan is appropriate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 66 to 70 Gy to the primary with elective treatment of both necks including the retropharyngeal nodes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "70 Gy to the primary only, with no elective nodal treatment because the neck is N0"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Ipsilateral neck only, because the tumour is lateralised"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "50 Gy to the primary followed by observation"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Small field treatment works for T1 glottic cancer because the cords have almost no lymphatics; the pharyngeal wall drains richly."
+            }
+          ],
+          "C": [
+            {
+              "text": "A posterior wall tumour is a midline structure with bilateral drainage; lateralised treatment suits some tonsil cancers, not this."
+            }
+          ],
+          "D": [
+            {
+              "text": "50 Gy is an elective dose; gross tumour needs about 66 to 70 Gy."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Even a T1N0 hypopharyngeal cancer carries a "
+          },
+          {
+            "text": "30% to 40% risk of occult nodes",
+            "bold": true
+          },
+          {
+            "text": ", often "
+          },
+          {
+            "text": "bilateral",
+            "bold": true
+          },
+          {
+            "text": " and, for the posterior wall, "
+          },
+          {
+            "text": "retropharyngeal",
+            "bold": true
+          },
+          {
+            "text": ". Treat the primary to "
+          },
+          {
+            "text": "66 to 70 Gy",
+            "bold": true
+          },
+          {
+            "text": " and both necks electively (levels II to IV plus retropharyngeal nodes). Local control for T1 posterior wall tumours treated this way approaches 100%."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Hypopharynx: even T1N0 gets both necks."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Leaves occult nodes untreated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Midline tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too low."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "Fein DA et al. IJROBP 1993"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "early disease",
+        "radiation"
+      ],
+      "teaches": [
+        "b-hx1-early-rt",
+        "b-hx1-nodes"
+      ]
+    },
+    {
+      "id": "q-hx1-tors",
+      "stem": [
+        {
+          "text": "Which finding makes a T2 pyriform sinus cancer "
+        },
+        {
+          "text": "unsuitable",
+          "bold": true
+        },
+        {
+          "text": " for transoral robotic resection with larynx preservation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tumour extending into the pyriform sinus apex with a fixed vocal cord"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tumour on the upper lateral wall of the sinus"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 2.5 cm exophytic tumour with a mobile cord"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A single 2 cm ipsilateral level II node"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The upper sinus is the most favourable place for transoral surgery."
+            }
+          ],
+          "C": [
+            {
+              "text": "Size alone up to T2 does not rule out transoral surgery if exposure is good."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nodes are handled by neck dissection, done at the same time or staged; a single node does not forbid transoral resection of the primary."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Apex invasion",
+            "bold": true
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "vocal cord fixation",
+            "bold": true
+          },
+          {
+            "text": " (paraglottic space invasion) mean the tumour cannot be removed with clear margins while keeping the larynx; both are contraindications to transoral and open partial surgery. A fixed cord also makes the tumour T3. Other contraindications to robotic resection include a retropharyngeal carotid, invasion of the inner thyroid cartilage perichondrium and poor transoral exposure."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Apex, fixed cord, cartilage, postcricoid: no partial surgery."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Favourable site."
+            }
+          ],
+          "C": [
+            {
+              "text": "Suitable if exposed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Neck dissection handles it."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          },
+          {
+            "source": "Mendelsohn AH, Lawson G. Head Neck 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-hx1-surgery-limits"
+      ]
+    },
+    {
+      "id": "q-hx1-os",
+      "stem": [
+        {
+          "text": "Five years after radiation for stage I pyriform sinus cancer, cause-specific survival in the Florida series was about 96% but overall survival only about 57%. What best explains the gap?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Deaths from second primary cancers and smoking-related comorbidity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Late local recurrences recorded as other causes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Deaths from radiation-induced carotid rupture"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Distant metastases appearing after 5 years"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Misclassification happens in any series, but cannot account for a gap of nearly 40 percentage points."
+            }
+          ],
+          "C": [
+            {
+              "text": "Carotid rupture is a rare complication, mainly after reirradiation or salvage surgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "Distant metastases are mostly a problem of advanced disease and appear within the first few years."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Patients with hypopharyngeal cancer are heavy smokers and drinkers with "
+          },
+          {
+            "text": "heart and lung disease",
+            "bold": true
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "10% to 20% develop a second primary",
+            "bold": true
+          },
+          {
+            "text": ", mostly in the lung, oesophagus and head and neck. After early-stage treatment these, not the index cancer, are the main causes of death. Smoking cessation and surveillance for second primaries are part of treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early hypopharynx: second cancers and heart and lung disease, not the first cancer, cause most deaths."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too small an effect."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rare."
+            }
+          ],
+          "D": [
+            {
+              "text": "Uncommon in stage I."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Amdur RJ et al. Head Neck 2001"
+          },
+          {
+            "source": "Perez & Brady 8e, ch. 52"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prognosis",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-hx1-os-pearl",
+        "b-hx1-dm-field"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hx1-subsites",
+      "front": [
+        {
+          "text": "Three subsites of the hypopharynx?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pyriform sinuses, postcricoid area, posterior pharyngeal wall."
+        }
+      ],
+      "sourceBlockId": "b-hx1-borders",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-pc-nodes",
+      "front": [
+        {
+          "text": "Nodes at special risk from postcricoid and apex tumours?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Paratracheal (level VI) and low jugular nodes."
+        }
+      ],
+      "sourceBlockId": "b-hx1-subsites",
+      "kind": "manual",
+      "sourcePart": "r-sub-pc"
+    },
+    {
+      "id": "c-hx1-submucosal",
+      "front": [
+        {
+          "text": "Subclinical spread beyond the visible edge in resected hypopharyngeal cancers (Ho 1993)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 60% of specimens; up to about 1 cm up, 2 cm down, 2 to 2.5 cm sideways."
+        }
+      ],
+      "sourceBlockId": "b-hx1-submucosal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-occult",
+      "front": [
+        {
+          "text": "Occult nodal rate in the clinically N0 neck?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30% to 40%; more than half are node-positive at presentation."
+        }
+      ],
+      "sourceBlockId": "b-hx1-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-otalgia",
+      "front": [
+        {
+          "text": "Nerve that carries referred otalgia from the pyriform sinus?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Internal branch of the superior laryngeal nerve (vagus), referring to the ear via Arnold's nerve."
+        }
+      ],
+      "sourceBlockId": "b-hx1-otalgia-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-pvs",
+      "front": [
+        {
+          "text": "Plummer-Vinson syndrome triad and the cancer it predisposes to?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Iron-deficiency anaemia, postcricoid web, dysphagia; postcricoid carcinoma."
+        }
+      ],
+      "sourceBlockId": "b-hx1-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-india-tob",
+      "front": [
+        {
+          "text": "Indian tobacco habits linked to hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bidi smoking and smokeless (chewed) tobacco; highest rates in the north-east."
+        }
+      ],
+      "sourceBlockId": "b-hx1-india-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-subsite-prog",
+      "front": [
+        {
+          "text": "Which hypopharyngeal subsite has the best prognosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Pyriform sinus (postcricoid and posterior wall do worse)."
+        }
+      ],
+      "sourceBlockId": "b-hx1-prognosis",
+      "kind": "manual",
+      "sourcePart": "i-pr-subsite"
+    },
+    {
+      "id": "c-hx1-p16",
+      "front": [
+        {
+          "text": "Does p16 positivity change staging of a hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. The p16 system applies only to the oropharynx."
+        }
+      ],
+      "sourceBlockId": "b-hx1-hpv-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-pet",
+      "front": [
+        {
+          "text": "Effect of PET-CT on staging in head and neck cancer (Lonneux 2010)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Correctly restaged about 1 in 5 and changed management in about 1 in 7."
+        }
+      ],
+      "sourceBlockId": "b-hx1-workup-list",
+      "kind": "manual",
+      "sourcePart": "i-w-pet"
+    },
+    {
+      "id": "c-hx1-t3",
+      "front": [
+        {
+          "text": "What makes a hypopharyngeal cancer T3?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Over 4 cm, fixation of the hemilarynx, or extension into the oesophageal mucosa."
+        }
+      ],
+      "sourceBlockId": "b-hx1-t-table",
+      "kind": "manual",
+      "sourcePart": "r-t3"
+    },
+    {
+      "id": "c-hx1-t4a",
+      "front": [
+        {
+          "text": "Hypopharynx T4a structures?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Thyroid or cricoid cartilage, hyoid, thyroid gland, oesophageal muscle, central compartment soft tissue."
+        }
+      ],
+      "sourceBlockId": "b-hx1-t-table",
+      "kind": "manual",
+      "sourcePart": "r-t4a"
+    },
+    {
+      "id": "c-hx1-t4b",
+      "front": [
+        {
+          "text": "Hypopharynx T4b?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prevertebral fascia, carotid encasement, mediastinal structures."
+        }
+      ],
+      "sourceBlockId": "b-hx1-t-table",
+      "kind": "manual",
+      "sourcePart": "r-t4b"
+    },
+    {
+      "id": "c-hx1-n3b",
+      "front": [
+        {
+          "text": "Clinical N3b in non-HPV head and neck cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Any node with clinically obvious extranodal extension."
+        }
+      ],
+      "sourceBlockId": "b-hx1-n-table",
+      "kind": "manual",
+      "sourcePart": "r-n3"
+    },
+    {
+      "id": "c-hx1-early-opts",
+      "front": [
+        {
+          "text": "Treatment options for T1N0 or selected T2N0 hypopharyngeal cancer (NCCN)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Definitive radiation, or larynx-sparing surgery (TLM, TORS, open partial) with neck dissection."
+        }
+      ],
+      "sourceBlockId": "b-hx1-early-choice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-tors-margins",
+      "front": [
+        {
+          "text": "TORS vs TLM positive margin rate in hypopharynx (Finegersh 2021)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 13% vs 32%."
+        }
+      ],
+      "sourceBlockId": "b-hx1-transoral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-early-dose",
+      "front": [
+        {
+          "text": "Radiation dose for T1 and T2 hypopharyngeal cancer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "66 to 70 Gy (T1) and 70 Gy in 35 (T2), both necks elective; altered fractionation if radiation alone."
+        }
+      ],
+      "sourceBlockId": "b-hx1-early-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-pw-lc",
+      "front": [
+        {
+          "text": "Posterior wall cancer: 5-year local control with radiation by T (Fein 1993)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 100% T1, 75% T2, 50% T3, 35% T4."
+        }
+      ],
+      "sourceBlockId": "b-hx1-early-results",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hx1-cord-off",
+      "front": [
+        {
+          "text": "Conventional technique: when is the cord taken out of the lateral fields?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At about 44 to 45 Gy, with electrons to the posterior neck."
+        }
+      ],
+      "sourceBlockId": "b-hx1-india-early",
+      "kind": "manual"
+    }
+  ]
+}

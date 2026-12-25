@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countdown, dayName, examPhrase, greeting, longDate, lastWordsTogether, pathCount, pathLine, topicLine } from './labels';
+import { beganLine, countdown, dayName, examPhrase, greeting, longDate, lastWordsTogether, topicLine } from './labels';
 
 describe('Today labels', () => {
   it('greets by the time of day', () => {
@@ -21,18 +21,18 @@ describe('Today labels', () => {
     expect(dayName('2026-12-10')).toBe('Thu');
     expect(longDate('2026-12-10')).toBe('Thursday, 10 December');
   });
-  it('says where the plan stands under the path bar, with its first mock, or that the path is finished', () => {
-    expect(pathLine('ready', 2, '2027-01-03')).toBe('Week 2 of your plan\u00A0· first\u00A0mock\u00A0Sun\u00A03\u00A0Jan');
-    expect(pathLine('doneToday', 1, null)).toBe('Week 1 of your plan');
-    expect(pathLine('pathDone', 9, '2027-01-03')).toBe('Path complete');
-  });
-  it('counts the path’s topics read', () => {
-    expect(pathCount(2, 5)).toBe('2 of 5 read');
-  });
-  it('keeps the mock’s date whole and a sentence’s last two words together when a line wraps', () => {
-    // No-break spaces inside "first mock Wed 30 Sep": the only place the line may break is at the dot.
-    expect(pathLine('ready', 12, '2026-09-30').split(' ')).toEqual(['Week', '12', 'of', 'your', 'plan\u00A0·', 'first\u00A0mock\u00A0Wed\u00A030\u00A0Sep']);
+  it('keeps a sentence’s last two words together when a line wraps', () => {
     expect(lastWordsTogether('High-yield for your exit exam, so it comes first.')).toBe('High-yield for your exit exam, so it comes\u00A0first.');
     expect(lastWordsTogether('Read.')).toBe('Read.');
+  });
+
+  it('the day the path began (premium pass, R1-253)', () => {
+    const day = (date: string, before: boolean) => ({ date, active: false, before });
+    const week = ['14', '15', '16', '17', '18', '19', '20'].map((d, i) => day(`2026-12-${d}`, i < 4));
+    expect(beganLine(week, '2026-12-20')).toBe('Your path began on Friday.');
+    expect(beganLine(week, '2026-12-18')).toBe('Your path begins today.');
+    expect(beganLine(week.map((d, i) => ({ ...d, active: i === 1 })), '2026-12-20')).toBe('Your new path began on Friday.');
+    expect(beganLine(week.map((d) => ({ ...d, before: false })), '2026-12-20')).toBeNull();
+    expect(beganLine(week.map(({ date, active }) => ({ date, active })), '2026-12-20')).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { blockFor, minutesLeft, newAttemptId, pageLabel, sectionMisses, sectionsOf, visibleBlocks } from './model';
+import { barWords, blockFor, lineOf, minutesHere, minutesLeft, missedAt, newAttemptId, nextMissed, openBlocks, pageLabel, placeShown, reachedShown, sectionMisses, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -61,9 +61,9 @@ describe('the reader model', () => {
     const blocks = visibleBlocks(topic, 'pg');
     const ids = blocks.map((b) => b.id);
     const sections = sectionsOf(blocks);
-    expect(sectionMisses(sections, ids, new Map())).toEqual([0, 0]);
-    expect(sectionMisses(sections, ids, new Map([['b1', 'missed'], ['b2', 'missed'], ['h2', 'knew']] as const))).toEqual([2, 0]);
-    expect(sectionMisses(sections, ids, new Map([['b1', 'knew'], ['h2', 'missed']] as const))).toEqual([0, 1]);
+    expect(sectionMisses(sections, ids, [])).toEqual([0, 0]);
+    expect(sectionMisses(sections, ids, ['b1', 'b2'])).toEqual([2, 0]);
+    expect(sectionMisses(sections, ids, ['h2'])).toEqual([0, 1]);
   });
   it('answer ids are uuids', () => {
     expect(newAttemptId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
@@ -107,5 +107,90 @@ describe('opening a note at a recall card (R1-07 "Open in note")', () => {
   it('nothing shown at the doctor’s depth, or an unknown source: null (the saved place)', () => {
     expect(blockFor(t, 'c1', ['h1', 'b1'])).toBeNull();
     expect(blockFor(t, 'nope', shown)).toBeNull();
+  });
+});
+
+describe('where the note opens, on a block she sees (R1-266)', () => {
+  const all = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id }));
+  const seen = ['a', 'c', 'd'];
+  it('a place her depth hides opens at the next block she sees, or the last', () => {
+    expect(placeShown(all, seen, 'c')).toBe('c');
+    expect(placeShown(all, seen, 'b')).toBe('c');
+    expect(placeShown(all, seen, 'e')).toBe('d');
+    expect(placeShown(all, seen, null)).toBeNull();
+    expect(placeShown(all, seen, 'gone')).toBeNull();
+  });
+  it('the furthest she reached is never past where she was', () => {
+    expect(reachedShown(all, seen, 'b')).toBe('a');
+    expect(reachedShown(all, seen, 'e')).toBe('d');
+    expect(reachedShown(all, ['c'], 'b')).toBeNull();
+    expect(reachedShown(all, seen, 'gone')).toBe('gone');
+  });
+});
+
+describe('the reader’s bar and its line (R1-266)', () => {
+  const s = [
+    { blockId: 'h1', title: 'What it is', minutes: 3, start: 0 },
+    { blockId: 'h2', title: 'How it forms', minutes: 4, start: 5 },
+    { blockId: 'h3', title: 'The picture', minutes: 3, start: 10 },
+  ];
+  const words = (at: number, reading = true) => {
+    const line = lineOf(s, at, 15, 10);
+    return barWords({ title: 'Endocarditis', sections: s, line, at, reading, left: minutesLeft(s, at, 15, 10), total: 10 });
+  };
+  it('names the note as it opens, and the section once she reads', () => {
+    expect(words(0, false)).toEqual({ title: 'Endocarditis', sub: '10 min' });
+    expect(words(7, false)).toEqual({ title: 'Endocarditis', sub: '5 min left' });
+    expect(words(7)).toEqual({ title: 'How it forms', sub: '2 min here, 5 in the note' });
+    // Back at the top, it is the note again.
+    expect(words(0)).toEqual({ title: 'Endocarditis', sub: '10 min' });
+  });
+  it('adds up: here, and the sections after it, are what the note has left', () => {
+    for (let at = 0; at < 15; at++) {
+      const line = lineOf(s, at, 15, 10);
+      const i = at < 5 ? 0 : at < 10 ? 1 : 2;
+      const left = minutesLeft(s, at, 15, 10);
+      const after = line.slice(i + 1).reduce((n, x) => n + x.minutes, 0);
+      const here = minutesHere(line, i, left);
+      expect(here + after).toBe(Math.max(left, after));
+      // Under a minute here: only the note's number, never "0 min here".
+      expect(words(at).sub).not.toMatch(/^0 /);
+    }
+    expect(words(9)).toEqual({ title: 'How it forms', sub: '3 min left' });
+  });
+  it('says one number in the last section', () => {
+    expect(words(12)).toEqual({ title: 'The picture', sub: '2 min left' });
+  });
+  it('is one piece in a note with no sections', () => {
+    expect(lineOf([], 5, 11, 8)).toEqual([{ minutes: 8, read: 0.5 }]);
+  });
+  it('counts a missed check once, where it is asked, however many blocks teach it', () => {
+    const asks = [
+      { id: 'a', type: 'question', questionId: 'q1' },
+      { id: 'b', type: 'case', steps: [{ questionId: 'q2' }, { questionId: 'q3' }] },
+    ] as never;
+    const said = (questionId: string, correct: boolean) => ({ questionId, status: 'done', correct });
+    expect(missedAt(asks, [said('q3', false), said('q2', false), said('q1', false)])).toEqual(['a', 'b', 'b']);
+    expect(missedAt(asks, [said('q1', true), said('hidden', false), { questionId: 'q2', status: 'sending' }])).toEqual([]);
+  });
+  it('goes to the next check she missed, then round again', () => {
+    const ids = ['a', 'b', 'c', 'd'];
+    expect([0, 1, 3].map((at) => nextMissed(ids, ['b', 'd'], at))).toEqual(['b', 'd', 'b']);
+    expect(nextMissed(ids, [], 0)).toBeNull();
+  });
+});
+
+describe('the note cut at the daily limit', () => {
+  const bs = ['heading', 'text', 'heading', 'heading', 'text'].map((type, i) => ({ id: `b${i}`, type }));
+  const drawn = (upTo: number | null, current: string | null = 'b1') => openBlocks(bs, upTo, current).map((b) => b.id);
+  it('never ends on a bare heading, unless she is on it', () => {
+    expect(drawn(3)).toEqual(['b0', 'b1']);
+    expect(drawn(1)).toEqual(['b0', 'b1']);
+    expect(drawn(2, 'b2')).toEqual(['b0', 'b1', 'b2']);
+    expect(drawn(0, null)).toEqual(['b0']);
+  });
+  it('is the whole note with no limit, and nothing where nothing is open', () => {
+    expect(drawn(null)).toHaveLength(5);
+    expect(drawn(-1)).toEqual([]);
   });
 });

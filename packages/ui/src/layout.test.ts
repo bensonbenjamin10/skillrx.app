@@ -12,8 +12,8 @@ describe('layout seam', () => {
     expect(layoutFor(390, 'reader')).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0 });
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
-    expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
-    expect(layoutFor(1440, 'reader').contentWidth).toBe(680);
+    expect(layoutFor(1194, 'reader').contentWidth).toBe(672);
+    expect(layoutFor(1440, 'reader').contentWidth).toBe(672);
   });
   it('never exceeds the window in a narrow split view', () => {
     expect(layoutFor(620, 'feed').contentWidth).toBe(620 - 64);

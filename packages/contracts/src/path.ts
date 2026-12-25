@@ -5,6 +5,7 @@ import { ListeningResume } from './learning-listen';
 import { libraryRoutes } from './library';
 import { libraryBookRoutes } from './library-book';
 import { pathPlanRoutes } from './path-plan';
+import { ThisWeek } from './path-this-week';
 import { pathWeeksRoutes } from './path-weeks';
 import { pathWeeksPreviewRoutes } from './path-weeks-preview';
 import { pathWeeksSayRoutes } from './path-weeks-say';
@@ -193,7 +194,18 @@ export const Today = z.object({
    * and shows its tick. The streak passes over a day off that was not read on, and counts one that was. (`off` is
    * always sent; it is optional here only until the app's own fixtures carry it.)
    */
-  week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean(), off: z.boolean().optional() })).length(7), streak: z.number().int().nonnegative() }),
+  /** `before`: the day comes before the path began (no ring, not a missed day; premium pass, ADR-0033 boards). Always sent; optional for older fixtures. */
+  week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean(), off: z.boolean().optional(), before: z.boolean().optional() })).length(7), streak: z.number().int().nonnegative() }),
+  /**
+   * The day the path's last unread topic is laid on, the same date the Path shows (`PathPlan.finishBy`), so one finish
+   * date shows everywhere (premium pass, R1-252). Null with nothing left. Always sent; optional for older fixtures.
+   */
+  finishBy: z.iso.date().nullable().optional(),
+  /**
+   * The first unread topic laid on a day after today, with that day ("Next, on Monday"; R1-252). Null when none is.
+   * Always sent; optional for older fixtures.
+   */
+  later: z.object({ topic: TodayTopic, on: z.iso.date() }).nullable().optional(),
   /**
    * Today's reading time (Your weeks). `set`: the doctor set this day and it differs from the daily time (`minutes`
    * below `dailyMinutes` is a short day, above a long one, 0 a day off). On a day off `resumes` is the next day with
@@ -205,6 +217,11 @@ export const Today = z.object({
   readAhead: z.boolean().optional(),
   /** "Resume listening from <section>" (R1-25 P7), or null. Always sent; optional here only until the app's own fixtures carry it. */
   listening: TodayListening.nullable().optional(),
+  /**
+   * The week's notes and the plan's one line, for Today's week card (ADR-0036). Null while nothing is published for the
+   * doctor's textbook. Always sent; optional here for an API a version behind the app, and for older fixtures.
+   */
+  thisWeek: ThisWeek.nullable().optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),

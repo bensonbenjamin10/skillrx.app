@@ -37,6 +37,14 @@ export const LibraryCounts = z.object({
   read: Count,
   highYield: Count,
   highYieldRead: Count,
+  /**
+   * The same four for "Up to 15 min" (ADR-0035 §3, {@link isShortNote}), so the filter combines with To read, Read and
+   * High yield from the server's numbers. 0 from a server older than the filter.
+   */
+  short: Count.default(0),
+  shortRead: Count.default(0),
+  shortHighYield: Count.default(0),
+  shortHighYieldRead: Count.default(0),
   chapters: Count,
   chaptersWithNotes: Count,
 });
@@ -69,8 +77,19 @@ export const LibraryNoteRow = LibraryNote.extend({
    * server's rows all read true, a plan holder's too).
    */
   metered: z.boolean().default(true),
+  /** The section the doctor stopped in, for a note they are part-way through (`minutesLeft` is set); else null. */
+  stoppedAt: z.string().nullable().default(null),
 });
 export type LibraryNoteRow = z.infer<typeof LibraryNoteRow>;
+
+/** "Up to 15 min" (ADR-0035 §3): the note fits in a break of this length. */
+export const SHORT_NOTE_MINUTES = 15;
+/** By the time LEFT in a note begun, else by its whole length (a read note too: that is what reading it again takes). */
+export const isShortNote = (n: { minutes: number; minutesLeft: number | null }): boolean => (n.minutesLeft ?? n.minutes) <= SHORT_NOTE_MINUTES;
+
+/** One of a note's sections with its minutes at the doctor's depth and how much of it is behind them, 0 to 1. */
+export const SectionProgress = z.object({ title: z.string(), minutes: Count, read: z.number().min(0).max(1) });
+export type SectionProgress = z.infer<typeof SectionProgress>;
 
 const SubjectRef = Library.shape.subject;
 const BookRef = Library.shape.book.unwrap();
@@ -103,7 +122,10 @@ export const LibraryHome = z.object({
   contentsHash: z.string().nullable(),
   counts: LibraryCounts,
   /** The note to carry on with: the unfinished note the doctor read in most recently. Null when there is none. */
-  continue: LibraryNoteRow.nullable(),
+  continue: LibraryNoteRow.extend({
+    /** Its sections in order, their minutes adding up to the note's; empty when the note has none. */
+    progress: z.array(SectionProgress).default([]),
+  }).nullable(),
   /** Today's topic and the part that holds it. Null in another subject's book, and when Today offers no topic. */
   today: z.object({ slug: Slug, title: z.string(), part: PartNumber }).nullable(),
   /** Every part in book order, even one with no notes yet. */

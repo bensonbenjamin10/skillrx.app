@@ -55,6 +55,48 @@
     "q-hct-auto",
     "q-hct-grade"
   ],
+  "concepts": [
+    {
+      "slug": "haematopoietic-stem-cell-transplant",
+      "name": "Haematopoietic stem cell transplant",
+      "definition": [
+        {
+          "text": "Blood stem cells given after conditioning. Autologous (own cells) allows high-dose chemotherapy; allogeneic (donor cells) also attacks the cancer, at the price of graft-versus-host disease."
+        }
+      ],
+      "block": "b-hct-types"
+    },
+    {
+      "slug": "graft-versus-host-disease",
+      "name": "Graft-versus-host disease (GVHD)",
+      "definition": [
+        {
+          "text": "Donor T cells attack the skin (rash), liver (cholestatic jaundice) and gut (diarrhoea), usually in the first 100 days. Grade II to IV needs steroids; exclude infection first."
+        }
+      ],
+      "block": "b-hct-agvhd"
+    },
+    {
+      "slug": "chronic-gvhd",
+      "name": "Chronic graft-versus-host disease",
+      "definition": [
+        {
+          "text": "Late transplant complication that mimics autoimmune disease: lichenoid or sclerotic skin, dry eyes and mouth, bronchiolitis obliterans. Steroids first; ruxolitinib if they fail."
+        }
+      ],
+      "block": "b-hct-cgvhd"
+    },
+    {
+      "slug": "sinusoidal-obstruction-syndrome",
+      "name": "Sinusoidal obstruction syndrome",
+      "definition": [
+        {
+          "text": "Injury to the liver sinusoids by transplant conditioning, also called veno-occlusive disease: weight gain, painful big liver, ascites and jaundice in the first 3 weeks. Give defibrotide early."
+        }
+      ],
+      "block": "b-hct-early-probs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -142,7 +184,12 @@
                 "text": " (the commonest indication), relapsed chemosensitive "
               },
               {
-                "text": "DLBCL and Hodgkin lymphoma",
+                "text": "DLBCL",
+                "bold": true,
+                "concept": "diffuse-large-b-cell-lymphoma"
+              },
+              {
+                "text": " and Hodgkin lymphoma",
                 "bold": true
               },
               {
@@ -207,7 +254,18 @@
                 "bold": true
               },
               {
-                "text": ", sickle cell disease, severe combined immunodeficiency, Fanconi anaemia"
+                "text": ", sickle cell disease, "
+              },
+              {
+                "text": "severe combined immunodeficiency",
+                "concept": "scid"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "Fanconi anaemia",
+                "concept": "fanconi-anaemia"
               }
             ]
           ]
@@ -394,7 +452,8 @@
         },
         {
           "text": "transfusion-associated GVHD",
-          "bold": true
+          "bold": true,
+          "concept": "transfusion-associated-gvhd"
         },
         {
           "text": ", which is almost always fatal. Patients on fludarabine or with Hodgkin lymphoma need irradiated products too."
@@ -457,7 +516,14 @@
           "bold": true
         },
         {
-          "text": ", or post-transplant cyclophosphamide, sometimes with antithymocyte globulin."
+          "text": ", or post-transplant cyclophosphamide, sometimes with "
+        },
+        {
+          "text": "antithymocyte globulin",
+          "concept": "antithymocyte-globulin"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -649,7 +715,16 @@
           "text": "Diarrhoea after transplant can be "
         },
         {
-          "text": "Clostridioides difficile, CMV colitis, norovirus or drug-related",
+          "text": "Clostridioides difficile, ",
+          "bold": true
+        },
+        {
+          "text": "CMV colitis",
+          "bold": true,
+          "concept": "cmv-colitis"
+        },
+        {
+          "text": ", norovirus or drug-related",
           "bold": true
         },
         {
@@ -713,7 +788,14 @@
           "bold": true
         },
         {
-          "text": " (a ROCK2 inhibitor), axatilimab (an anti-CSF1R antibody) or ibrutinib."
+          "text": " (a ROCK2 inhibitor), axatilimab (an anti-CSF1R antibody) or "
+        },
+        {
+          "text": "ibrutinib",
+          "concept": "btk-inhibitors"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -742,7 +824,14 @@
               "bold": true
             },
             {
-              "text": ": the transplant erases vaccine memory. Inactivated vaccines (pneumococcal conjugate, tetanus-diphtheria, Hib, hepatitis B, inactivated influenza, polio) start "
+              "text": ": the transplant erases vaccine memory. Inactivated vaccines (pneumococcal conjugate, tetanus-diphtheria, "
+            },
+            {
+              "text": "Hib",
+              "concept": "hib"
+            },
+            {
+              "text": ", hepatitis B, inactivated influenza, polio) start "
             },
             {
               "text": "3 to 6 months",
@@ -969,6 +1058,9 @@
       "teaches": [
         "b-hct-types",
         "b-hct-indications"
+      ],
+      "concepts": [
+        "haematopoietic-stem-cell-transplant"
       ]
     },
     {
@@ -1078,6 +1170,9 @@
       ],
       "teaches": [
         "b-hct-early-probs"
+      ],
+      "concepts": [
+        "sinusoidal-obstruction-syndrome"
       ]
     },
     {

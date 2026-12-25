@@ -51,6 +51,28 @@
     "q-cmt-3month",
     "q-cmt-t315i"
   ],
+  "concepts": [
+    {
+      "slug": "imatinib",
+      "name": "Imatinib",
+      "definition": [
+        {
+          "text": "First BCR::ABL1 tyrosine kinase inhibitor (2001): 400 mg once daily in chronic-phase CML. Watch for periorbital oedema, muscle cramps, diarrhoea, rash and cytopenias."
+        }
+      ],
+      "block": "b-cmt-drugs"
+    },
+    {
+      "slug": "treatment-free-remission",
+      "name": "Treatment-free remission in CML",
+      "definition": [
+        {
+          "text": "Stopping the tyrosine kinase inhibitor after a sustained deep molecular response. About half stay in remission; most relapses come in the first 6 months and respond when the drug is restarted."
+        }
+      ],
+      "block": "b-cmt-tfr"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -124,7 +146,18 @@
           "cells": [
             "**Dasatinib** 100 mg once daily",
             "Second. Faster, deeper responses",
-            "**Pleural effusion**, **pulmonary arterial hypertension**, bleeding (platelet dysfunction), cytopenias"
+            [
+              {
+                "text": "**Pleural effusion**, **"
+              },
+              {
+                "text": "pulmonary arterial hypertension",
+                "concept": "pulmonary-arterial-hypertension"
+              },
+              {
+                "text": "**, bleeding (platelet dysfunction), cytopenias"
+              }
+            ]
           ]
         },
         {
@@ -194,7 +227,14 @@
           "bold": true
         },
         {
-          "text": " with lung disease or pleural effusion; avoid "
+          "text": " with lung disease or "
+        },
+        {
+          "text": "pleural effusion",
+          "concept": "pleural-effusion"
+        },
+        {
+          "text": "; avoid "
         },
         {
           "text": "nilotinib",
@@ -215,7 +255,14 @@
           "bold": true
         },
         {
-          "text": " (strong CYP3A4 inhibitors and inducers, proton pump inhibitors with dasatinib and bosutinib)."
+          "text": " (strong "
+        },
+        {
+          "text": "CYP3A4 inhibitors",
+          "concept": "cyp3a4-interactions"
+        },
+        {
+          "text": " and inducers, proton pump inhibitors with dasatinib and bosutinib)."
         }
       ]
     },
@@ -257,7 +304,16 @@
           "text": "Response is measured by "
         },
         {
-          "text": "quantitative RT-PCR of BCR::ABL1 transcripts in blood",
+          "text": "quantitative RT-PCR of ",
+          "bold": true
+        },
+        {
+          "text": "BCR::ABL1",
+          "bold": true,
+          "concept": "bcr-abl1-philadelphia-chromosome"
+        },
+        {
+          "text": " transcripts in blood",
           "bold": true
         },
         {
@@ -482,8 +538,13 @@
           "text": " argue against nilotinib. After failure of two or more TKIs, or with T315I, an "
         },
         {
-          "text": "allogeneic stem cell transplant",
+          "text": "allogeneic ",
           "bold": true
+        },
+        {
+          "text": "stem cell transplant",
+          "bold": true,
+          "concept": "haematopoietic-stem-cell-transplant"
         },
         {
           "text": " is discussed with fit patients."
@@ -1049,7 +1110,14 @@
       "id": "b-cmt-india",
       "content": [
         {
-          "text": "India's CML story is a lesson in access. "
+          "text": "India's "
+        },
+        {
+          "text": "CML",
+          "concept": "chronic-myeloid-leukaemia"
+        },
+        {
+          "text": " story is a lesson in access. "
         },
         {
           "text": "Imatinib",
@@ -1279,6 +1347,9 @@
       "teaches": [
         "b-cmt-drugs",
         "b-cmt-choice"
+      ],
+      "concepts": [
+        "imatinib"
       ]
     },
     {
@@ -1335,6 +1406,9 @@
       ],
       "teaches": [
         "b-cmt-drugs"
+      ],
+      "concepts": [
+        "imatinib"
       ]
     },
     {
@@ -1504,6 +1578,9 @@
       "teaches": [
         "b-cmt-tfr-table",
         "b-cmt-tfr"
+      ],
+      "concepts": [
+        "treatment-free-remission"
       ]
     },
     {

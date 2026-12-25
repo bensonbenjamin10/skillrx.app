@@ -53,6 +53,58 @@
     "q-hbt-trait",
     "q-hbt-methb"
   ],
+  "concepts": [
+    {
+      "slug": "beta-thalassaemia-trait",
+      "name": "Beta-thalassaemia trait",
+      "definition": [
+        {
+          "text": "Well carrier with a low MCV (often 60 to 70 fL), a normal or high red cell count and normal ferritin. HbA2 above 3.5% on HPLC confirms it. Iron does not help."
+        }
+      ],
+      "block": "b-hbt-trait"
+    },
+    {
+      "slug": "thalassaemia-major",
+      "name": "Beta-thalassaemia major",
+      "definition": [
+        {
+          "text": "Severe beta-chain lack presenting at 6 months to 2 years with pallor, poor growth and a large liver and spleen. HPLC shows mostly HbF. It needs regular transfusion for life, with iron chelation."
+        }
+      ],
+      "block": "b-hbt-major"
+    },
+    {
+      "slug": "hbe",
+      "name": "Haemoglobin E",
+      "definition": [
+        {
+          "text": "Beta-chain variant common in eastern and north-eastern India. Trait and HbEE are mild, with microcytosis and target cells; HbE/beta-thalassaemia ranges from mild to transfusion-dependent."
+        }
+      ],
+      "block": "b-hbt-hbe"
+    },
+    {
+      "slug": "iron-chelation",
+      "name": "Iron chelation",
+      "definition": [
+        {
+          "text": "Drugs that remove transfused iron, which damages the heart, liver and endocrine glands. In thalassaemia, start after about 10 to 20 transfusions or when ferritin rises above 1,000 µg/L."
+        }
+      ],
+      "block": "b-hbt-iron"
+    },
+    {
+      "slug": "methaemoglobinaemia",
+      "name": "Methaemoglobinaemia",
+      "definition": [
+        {
+          "text": "Ferric haemoglobin cannot carry oxygen: cyanosis that oxygen does not improve, chocolate blood, normal PO2, oximeter near 85%. Co-oximetry confirms; methylene blue treats, but not in G6PD deficiency."
+        }
+      ],
+      "block": "b-hbt-methb-clues"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -80,7 +132,14 @@
           "bold": true
         },
         {
-          "text": "), and the few cells that escape are destroyed early in the spleen. The marrow expands in response, deforming the skull and face and widening the bones, and the anaemia switches off hepcidin, so the gut absorbs too much iron even without transfusion."
+          "text": "), and the few cells that escape are destroyed early in the spleen. The marrow expands in response, deforming the skull and face and widening the bones, and the anaemia switches off "
+        },
+        {
+          "text": "hepcidin",
+          "concept": "hepcidin"
+        },
+        {
+          "text": ", so the gut absorbs too much iron even without transfusion."
         }
       ]
     },
@@ -257,7 +316,14 @@
           "bold": true
         },
         {
-          "text": ", often above 5 million/µL. The smear shows microcytes, target cells and basophilic stippling. "
+          "text": ", often above 5 million/µL. The smear shows microcytes, "
+        },
+        {
+          "text": "target cells",
+          "concept": "target-cells"
+        },
+        {
+          "text": " and basophilic stippling. "
         },
         {
           "text": "HbA2 above 3.5% on HPLC confirms the trait.",
@@ -277,7 +343,8 @@
         },
         {
           "text": "Mentzer index",
-          "bold": true
+          "bold": true,
+          "concept": "mentzer-index"
         },
         {
           "text": " (MCV divided by red cell count in millions/µL) is a quick bedside sort: "
@@ -417,7 +484,8 @@
       ],
       "sources": [
         "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016",
-        "ICMR six-city study: Mohanty D et al., J Community Genet 2013;4:33-42", "Colah R et al., Burden of thalassemia in India, Pediatr Hematol Oncol J 2017",
+        "ICMR six-city study: Mohanty D et al., J Community Genet 2013;4:33-42",
+        "Colah R et al., Burden of thalassemia in India, Pediatr Hematol Oncol J 2017",
         "Ministry of Health and Family Welfare: Thalassemia Bal Sewa Yojana"
       ]
     },
@@ -515,7 +583,12 @@
             ],
             [
               {
-                "text": "Agranulocytosis: weekly neutrophil count",
+                "text": "Agranulocytosis",
+                "bold": true,
+                "concept": "agranulocytosis"
+              },
+              {
+                "text": ": weekly neutrophil count",
                 "bold": true
               },
               {
@@ -578,10 +651,18 @@
         },
         {
           "text": "Luspatercept",
-          "bold": true
+          "bold": true,
+          "concept": "luspatercept"
         },
         {
-          "text": ", an injection given every 3 weeks that traps ligands of the TGF-beta family and lets red cell precursors mature, cut transfusion needs by a third or more in about 70% of adults with TDT over some 12-week period, against about 30% on placebo (BELIEVE, 2020), and raised haemoglobin by 1 g/dL or more in most adults with NTDT (BEYOND). Hydroxyurea raises HbF in some NTDT patients, especially with HbE/beta-thalassaemia."
+          "text": ", an injection given every 3 weeks that traps ligands of the TGF-beta family and lets red cell precursors mature, cut transfusion needs by a third or more in about 70% of adults with TDT over some 12-week period, against about 30% on placebo (BELIEVE, 2020), and raised haemoglobin by 1 g/dL or more in most adults with NTDT (BEYOND). "
+        },
+        {
+          "text": "Hydroxyurea",
+          "concept": "hydroxyurea"
+        },
+        {
+          "text": " raises HbF in some NTDT patients, especially with HbE/beta-thalassaemia."
         }
       ],
       "segments": [
@@ -702,7 +783,14 @@
           "bold": true
         },
         {
-          "text": ": use exchange transfusion, high-dose ascorbic acid or hyperbaric oxygen. It is also a monoamine oxidase inhibitor and can cause serotonin syndrome in patients on SSRIs."
+          "text": ": use exchange transfusion, high-dose ascorbic acid or "
+        },
+        {
+          "text": "hyperbaric oxygen",
+          "concept": "hyperbaric-oxygen-therapy"
+        },
+        {
+          "text": ". It is also a monoamine oxidase inhibitor and can cause serotonin syndrome in patients on SSRIs."
         }
       ]
     },
@@ -718,7 +806,14 @@
           "bold": true
         },
         {
-          "text": ", used in multidrug therapy for leprosy and for skin disease, and with "
+          "text": ", used in "
+        },
+        {
+          "text": "multidrug therapy",
+          "concept": "leprosy-mdt"
+        },
+        {
+          "text": " for leprosy and for skin disease, and with "
         },
         {
           "text": "primaquine",
@@ -976,6 +1071,9 @@
       "teaches": [
         "b-hbt-trait",
         "b-hbt-mentzer"
+      ],
+      "concepts": [
+        "beta-thalassaemia-trait"
       ]
     },
     {
@@ -1030,6 +1128,9 @@
       "teaches": [
         "b-hbt-iron",
         "b-hbt-chelators"
+      ],
+      "concepts": [
+        "iron-chelation"
       ]
     },
     {
@@ -1137,6 +1238,9 @@
       "teaches": [
         "b-hbt-methb",
         "b-hbt-methb-clues"
+      ],
+      "concepts": [
+        "methaemoglobinaemia"
       ]
     },
     {

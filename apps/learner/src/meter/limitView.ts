@@ -41,13 +41,13 @@ export function reopenLine(resetsAt: string | null): string {
 /** The note row's chip (rule 2): the reset time alone ("4 am"); null leaves the row's chevron. */
 export const chipLabel = (l: LibraryLimit | null): string | null => (l ? (resetClock(l.resetsAt) ?? 'Later') : null);
 
-/** The preview's line where Open was (rule 4): "Opens at 4 am. Today’s 15 free minutes are used." */
-export function previewLine(l: LibraryLimit): string {
-  const at = resetClock(l.resetsAt);
-  return `${at ? `Opens at ${at}` : 'Opens when your free time resets'}. ${usedLine(l.minutes)}.`;
+/** The open note's line where Resume was (rule 4): "Opens at 4 am". */
+export function opensLine(resetsAt: string | null): string {
+  const at = resetClock(resetsAt);
+  return at ? `Opens at ${at}` : 'Opens when your free time resets';
 }
 
-/** The note's top bar at the limit (rule 9): "Back at 4 am" in the time slot. */
+/** The note's top bar at the limit (rule 9): "Back at 4 am" in place of the minutes. */
 export function backAtLabel(resetsAt: string | null): string {
   const at = resetClock(resetsAt);
   return at ? `Back at ${at}` : 'Back later';
@@ -112,12 +112,12 @@ export function backLine(resetsAt: string | null): string {
 }
 
 /**
- * Where the note stops at the limit (rule 11): "You finished this section. Free reading is back at 4 am." A note with
- * nothing open says when it opens.
+ * Where the note stops at the limit (rule 11; board ReaderPhoneLimit): "You finished this section", over "Free reading is
+ * back at 4 am. Your place is saved." A note with nothing open says when it opens.
  */
-export function stopLine(nothingOpen: boolean, resetsAt: string | null): string {
+export function stopWords(nothingOpen: boolean, resetsAt: string | null): { title: string; line: string } {
   const back = backLine(resetsAt);
-  return nothingOpen ? `${back}. This note opens then.` : `You finished this section. ${back}.`;
+  return nothingOpen ? { title: opensLine(resetsAt), line: `${back}.` } : { title: 'You finished this section', line: `${back}. Your place is saved.` };
 }
 
 /**
@@ -168,13 +168,4 @@ export function nextReadIn(resetsAt: string, now: number, tries: number): number
  */
 export function stopButtons(due: number | null): { recall: boolean; plans: true } | null {
   return due === null ? null : { recall: due > 0, plans: true };
-}
-
-/** The top bar's time slot: "14 min left" in 76 (A21); at the limit "Back at 4 am" with a clock in one fixed width (L5). */
-export const TIME_SLOT = 76;
-export const BACK_SLOT = 112;
-export function barSlot(o: { listening: boolean; paused: boolean; backAt: string | null; minutesLeft: number }): { text: string; clock: boolean; width: number; lit: boolean } {
-  if (o.listening) return { text: o.paused ? 'Paused' : 'Listening', clock: false, width: TIME_SLOT, lit: true };
-  if (o.backAt) return { text: o.backAt, clock: true, width: BACK_SLOT, lit: false };
-  return { text: `${o.minutesLeft} min left`, clock: false, width: TIME_SLOT, lit: false };
 }

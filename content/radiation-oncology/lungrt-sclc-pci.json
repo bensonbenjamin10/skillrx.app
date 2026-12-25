@@ -1,0 +1,1949 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lungrt-sclc-pci",
+    "title": "Small cell lung cancer: thoracic radiation, PCI and palliative lung radiation",
+    "book": "perez-brady-8e",
+    "chapter": 57,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Small cell lung cancer radiotherapy",
+      "Prophylactic cranial irradiation",
+      "CONVERT trial",
+      "CREST trial",
+      "Turrisi twice daily",
+      "ADRIATIC trial",
+      "SVC obstruction radiotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3577,
+      "to": 3623
+    },
+    "guidelines": [
+      "NCCN Guidelines: Small Cell Lung Cancer (current version)",
+      "ESMO clinical practice guideline: small cell lung cancer (2021)",
+      "ASTRO guideline: palliative thoracic radiotherapy for lung cancer (Moeller, PRO 2018)",
+      "NRG/RTOG hippocampal contouring atlas (RTOG 0933)",
+      "CTCAE v5.0",
+      "ICMR consensus document for management of lung cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-lsc-convert",
+    "q-lsc-pci-dose"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-limited-stage-sclc",
+      "name": "Limited-stage small cell lung cancer",
+      "definition": [
+        {
+          "text": "Small cell lung cancer confined to one hemithorax that fits safely in one radiation field; anything beyond is extensive stage. About two thirds present with extensive disease."
+        }
+      ],
+      "block": "b-lsc-basics"
+    },
+    {
+      "slug": "ro-turrisi-convert",
+      "name": "Twice-daily radiation in limited-stage SCLC",
+      "definition": [
+        {
+          "text": "INT 0096 (Turrisi): 45 Gy twice daily over 3 weeks beat 45 Gy once daily, 5-year survival 26% vs 16%. In CONVERT, 66 Gy once daily gave survival not significantly different from 45 Gy twice daily."
+        }
+      ],
+      "block": "b-lsc-turrisi"
+    },
+    {
+      "slug": "ro-prophylactic-cranial-irradiation",
+      "name": "Prophylactic cranial irradiation (PCI)",
+      "definition": [
+        {
+          "text": "Brain radiation to prevent metastases in small cell lung cancer that has responded. 25 Gy in 10 fractions; 36 Gy was no better and more toxic. MRI surveillance is the alternative."
+        }
+      ],
+      "block": "b-lsc-pci-ls"
+    },
+    {
+      "slug": "ro-svc-obstruction",
+      "name": "Superior vena cava obstruction",
+      "definition": [
+        {
+          "text": "Swollen face and arms, distended chest veins, breathlessness. Rarely an emergency: get tissue first. Stridor, cerebral oedema or haemodynamic compromise need a stent at once."
+        }
+      ],
+      "block": "b-lsc-svc"
+    },
+    {
+      "slug": "ro-endobronchial-brachytherapy",
+      "name": "Endobronchial brachytherapy",
+      "definition": [
+        {
+          "text": "HDR iridium-192 through a bronchoscopically placed catheter for a visible endoluminal tumour causing obstruction or haemoptysis. External beam comes first; fatal haemoptysis is a known risk."
+        }
+      ],
+      "block": "b-lsc-ebb"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lsc-ls",
+      "level": 1,
+      "text": "Limited-stage SCLC: chemoradiation",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-basics",
+      "content": [
+        {
+          "text": "SCLC is about "
+        },
+        {
+          "text": "13 to 15% of lung cancers",
+          "bold": true
+        },
+        {
+          "text": ", almost all in heavy smokers. It grows fast, spreads early and responds dramatically to first treatment, then relapses. About "
+        },
+        {
+          "text": "two thirds present with extensive disease",
+          "bold": true
+        },
+        {
+          "text": ". Staging uses "
+        },
+        {
+          "text": "TNM",
+          "bold": true
+        },
+        {
+          "text": " plus the older "
+        },
+        {
+          "text": "VA scheme",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "limited stage (LS)",
+          "bold": true
+        },
+        {
+          "text": " is disease confined to one hemithorax that "
+        },
+        {
+          "text": "fits safely in one radiation field",
+          "bold": true
+        },
+        {
+          "text": " (in TNM terms, stage I to III that can be treated with definitive radiation); "
+        },
+        {
+          "text": "extensive stage (ES)",
+          "bold": true
+        },
+        {
+          "text": " is anything beyond. Workup: CT chest and abdomen, "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": " if LS is suspected, and "
+        },
+        {
+          "text": "brain MRI",
+          "bold": true
+        },
+        {
+          "text": " for all. Watch for "
+        },
+        {
+          "text": "SIADH",
+          "bold": true
+        },
+        {
+          "text": " (hyponatraemia), "
+        },
+        {
+          "text": "ectopic ACTH",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "Lambert-Eaton syndrome",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-early",
+      "content": [
+        {
+          "text": "The rare "
+        },
+        {
+          "text": "T1 to T2 N0",
+          "bold": true
+        },
+        {
+          "text": " patient (under 5%) can have "
+        },
+        {
+          "text": "lobectomy after invasive mediastinal staging",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "SBRT",
+          "bold": true
+        },
+        {
+          "text": " if inoperable, followed by "
+        },
+        {
+          "text": "adjuvant chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " in all; postoperative radiation is added for nodal involvement or positive margins. Everyone else with LS disease gets "
+        },
+        {
+          "text": "concurrent chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "cisplatin (or carboplatin) with etoposide for four cycles",
+          "bold": true
+        },
+        {
+          "text": ", and thoracic radiation starting with "
+        },
+        {
+          "text": "cycle 1 or 2",
+          "bold": true
+        },
+        {
+          "text": ". Thoracic radiation improves survival in LS disease by about 5% at 3 years (Pignon, NEJM 1992; Warde, JCO 1992)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-timing",
+      "content": [
+        {
+          "text": "Earlier is better.",
+          "bold": true
+        },
+        {
+          "text": " The "
+        },
+        {
+          "text": "JCOG 9104",
+          "bold": true
+        },
+        {
+          "text": " trial found concurrent better than sequential radiation (median survival about 27 vs 20 months). Meta-analyses (Fried, JCO 2004; De Ruysscher) favour "
+        },
+        {
+          "text": "starting radiation early",
+          "bold": true
+        },
+        {
+          "text": ", especially when chemotherapy is delivered fully, and a short interval from the start of any treatment to the end of radiation ("
+        },
+        {
+          "text": "SER",
+          "bold": true
+        },
+        {
+          "text": ") predicts survival. Start radiation with "
+        },
+        {
+          "text": "cycle 1 or 2",
+          "bold": true
+        },
+        {
+          "text": "; delay to cycle 2 only when the field is very large."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-turrisi",
+      "content": [
+        {
+          "text": "INT 0096 (Turrisi, NEJM 1999)",
+          "bold": true
+        },
+        {
+          "text": " compared "
+        },
+        {
+          "text": "45 Gy in 30 fractions twice daily (1.5 Gy BID over 3 weeks)",
+          "bold": true
+        },
+        {
+          "text": " with 45 Gy in 25 once-daily fractions over 5 weeks. Twice-daily treatment raised "
+        },
+        {
+          "text": "5-year survival from 16% to 26%",
+          "bold": true
+        },
+        {
+          "text": " and cut local failure, at the cost of more "
+        },
+        {
+          "text": "grade 3 ",
+          "bold": true
+        },
+        {
+          "text": "oesophagitis",
+          "bold": true,
+          "concept": "ro-radiation-oesophagitis"
+        },
+        {
+          "text": " (about 27% vs 11%)",
+          "bold": true
+        },
+        {
+          "text": ". Critics noted the once-daily arm was biologically weaker. "
+        },
+        {
+          "text": "CONVERT (Faivre-Finn, Lancet Oncol 2017)",
+          "bold": true
+        },
+        {
+          "text": ", 547 patients, compared 45 Gy BID with "
+        },
+        {
+          "text": "66 Gy in 33 once daily",
+          "bold": true
+        },
+        {
+          "text": ": 2-year survival was "
+        },
+        {
+          "text": "56% vs 51%",
+          "bold": true
+        },
+        {
+          "text": ", not significantly different, with similar oesophagitis. "
+        },
+        {
+          "text": "CALGB 30610 / RTOG 0538 (Bogart, JCO 2023)",
+          "bold": true
+        },
+        {
+          "text": " compared 45 Gy BID with "
+        },
+        {
+          "text": "70 Gy in 35 once daily",
+          "bold": true
+        },
+        {
+          "text": ": median survival about "
+        },
+        {
+          "text": "28.5 vs 30.1 months",
+          "bold": true
+        },
+        {
+          "text": ", again no difference."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-dose-now",
+      "content": [
+        {
+          "text": "So the standards are "
+        },
+        {
+          "text": "45 Gy in 30 twice daily",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "60 to 70 Gy in 30 to 35 once daily",
+          "bold": true
+        },
+        {
+          "text": " (NCCN). BID needs a 6-hour gap between fractions, which is hard for patients who travel far. A Scandinavian phase II trial ("
+        },
+        {
+          "text": "Grønberg, Lancet Oncol 2021",
+          "bold": true
+        },
+        {
+          "text": ") found "
+        },
+        {
+          "text": "60 Gy in 40 twice-daily fractions",
+          "bold": true
+        },
+        {
+          "text": " gave clearly better 2-year survival than 45 Gy in 30 without more toxicity; it awaits phase III confirmation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lsc-trials",
+      "caption": "Thoracic radiation trials in limited-stage SCLC",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Arms",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-s-turrisi",
+          "cells": [
+            [
+              {
+                "text": "INT 0096 (NEJM 1999)"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy BID vs 45 Gy daily"
+              }
+            ],
+            [
+              {
+                "text": "5-year OS 26% vs 16%",
+                "bold": true
+              },
+              {
+                "text": "; more oesophagitis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-convert",
+          "cells": [
+            [
+              {
+                "text": "CONVERT (Lancet Oncol 2017)"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy BID vs 66 Gy daily"
+              }
+            ],
+            [
+              {
+                "text": "2-year OS 56% vs 51%, not significant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-calgb",
+          "cells": [
+            [
+              {
+                "text": "CALGB 30610 (JCO 2023)"
+              }
+            ],
+            [
+              {
+                "text": "45 Gy BID vs 70 Gy daily"
+              }
+            ],
+            [
+              {
+                "text": "Median OS about 28.5 vs 30.1 months, not significant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-gron",
+          "cells": [
+            [
+              {
+                "text": "Grønberg (Lancet Oncol 2021)"
+              }
+            ],
+            [
+              {
+                "text": "60 Gy BID vs 45 Gy BID"
+              }
+            ],
+            [
+              {
+                "text": "Better 2-year OS with 60 Gy; phase II"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-adriatic",
+          "cells": [
+            [
+              {
+                "text": "ADRIATIC (NEJM 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Durvalumab vs placebo after CRT"
+              }
+            ],
+            [
+              {
+                "text": "Median OS about 56 vs 33 months",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-volume",
+      "content": [
+        {
+          "text": "Target volumes: treat the "
+        },
+        {
+          "text": "post-chemotherapy primary",
+          "bold": true
+        },
+        {
+          "text": " if chemotherapy came first (SWOG showed no more failures with the smaller post-induction volume) but "
+        },
+        {
+          "text": "all initially involved nodal stations",
+          "bold": true
+        },
+        {
+          "text": ", even if they have shrunk. Elective nodal irradiation is not used; some protocols include the ipsilateral hilum. Use 4D CT, IMRT or VMAT, and the same lung, oesophagus and heart limits as NSCLC chemoradiation ("
+        },
+        {
+          "text": "lung V20",
+          "concept": "ro-lung-v20"
+        },
+        {
+          "text": " under about 35 to 40%, mean lung dose under 20 Gy)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-adriatic",
+      "content": [
+        {
+          "text": "ADRIATIC (Cheng, NEJM 2024)",
+          "bold": true
+        },
+        {
+          "text": " is the newest change. Patients with LS-SCLC "
+        },
+        {
+          "text": "without progression after concurrent chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " (once or twice daily, with or without PCI) were randomised to "
+        },
+        {
+          "text": "durvalumab for up to 24 months",
+          "bold": true
+        },
+        {
+          "text": " or placebo. Median overall survival rose from about "
+        },
+        {
+          "text": "33 to 56 months",
+          "bold": true
+        },
+        {
+          "text": " and PFS also improved; pneumonitis was a little more common. "
+        },
+        {
+          "text": "Consolidation durvalumab",
+          "bold": true
+        },
+        {
+          "text": " is now standard after chemoradiation for LS-SCLC (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-convert",
+      "questionId": "q-lsc-convert"
+    },
+    {
+      "type": "india",
+      "id": "b-lsc-india",
+      "content": [
+        {
+          "text": "SCLC in India usually arrives late. Heavy bidi or cigarette smokers with cough and weight loss are often "
+        },
+        {
+          "text": "started on anti-TB treatment first",
+          "bold": true
+        },
+        {
+          "text": ", and SCLC can double in size within weeks, so a limited-stage patient may become extensive-stage during that delay. Any smoker with a "
+        },
+        {
+          "text": "central mass, mediastinal widening, SVC obstruction or hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": " needs a CT and bronchoscopic or "
+        },
+        {
+          "text": "EBUS",
+          "concept": "ro-ebus-tbna"
+        },
+        {
+          "text": " biopsy, not empirical ATT. Access shapes treatment: "
+        },
+        {
+          "text": "twice-daily radiation",
+          "bold": true
+        },
+        {
+          "text": " is hard for patients who travel far or stay in dharamshalas, so many Indian centres use "
+        },
+        {
+          "text": "once-daily 60 to 66 Gy",
+          "bold": true
+        },
+        {
+          "text": " (CONVERT). Durvalumab and atezolizumab are expensive; "
+        },
+        {
+          "text": "cisplatin or carboplatin with etoposide",
+          "bold": true
+        },
+        {
+          "text": " remains the backbone in most public hospitals, and "
+        },
+        {
+          "text": "brain MRI",
+          "bold": true
+        },
+        {
+          "text": " for staging or surveillance may involve long queues."
+        }
+      ],
+      "sources": [
+        "Noronha V et al. South Asian J Cancer 2016",
+        "ICMR consensus document for management of lung cancer (2017)",
+        "NTEP Technical Guidelines for TB, MoHFW India",
+        "TMC evidence-based management guidelines: thoracic oncology"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-turrisi",
+      "questionId": "q-lsc-turrisi"
+    },
+    {
+      "type": "heading",
+      "id": "h-lsc-pci",
+      "level": 1,
+      "text": "Prophylactic cranial irradiation",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-pci-ls",
+      "content": [
+        {
+          "text": "The brain is a sanctuary site: without PCI, more than half of SCLC patients who respond to treatment develop brain metastases. The "
+        },
+        {
+          "text": "Aupérin meta-analysis (NEJM 1999)",
+          "bold": true
+        },
+        {
+          "text": ", mostly LS patients in complete response, found PCI cut 3-year brain metastases from about "
+        },
+        {
+          "text": "59% to 33%",
+          "bold": true
+        },
+        {
+          "text": " and raised "
+        },
+        {
+          "text": "3-year survival from about 15% to 21%",
+          "bold": true
+        },
+        {
+          "text": ". Those trials did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " use MRI before PCI. Dose: "
+        },
+        {
+          "text": "25 Gy in 10 fractions",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Le Péchoux (Lancet Oncol 2009)",
+          "bold": true
+        },
+        {
+          "text": " compared 25 Gy with 36 Gy: the higher dose gave no fewer brain metastases, "
+        },
+        {
+          "text": "worse survival",
+          "bold": true
+        },
+        {
+          "text": ", and more chronic neurotoxicity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-pci-es",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "extensive stage",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "EORTC trial (Slotman, NEJM 2007)",
+          "bold": true
+        },
+        {
+          "text": " found PCI reduced symptomatic brain metastases at 1 year (about 15% vs 40%) and improved 1-year survival (27% vs 13%), but patients had no brain imaging beforehand. The "
+        },
+        {
+          "text": "Japanese trial (Takahashi, Lancet Oncol 2017)",
+          "bold": true
+        },
+        {
+          "text": ", which "
+        },
+        {
+          "text": "required a clear MRI",
+          "bold": true
+        },
+        {
+          "text": " and used "
+        },
+        {
+          "text": "MRI surveillance",
+          "bold": true
+        },
+        {
+          "text": " in the control arm, found "
+        },
+        {
+          "text": "no survival benefit",
+          "bold": true
+        },
+        {
+          "text": " (median about 11.6 vs 13.7 months, slightly favouring observation). So, for ES-SCLC, "
+        },
+        {
+          "text": "MRI surveillance every 3 months",
+          "bold": true
+        },
+        {
+          "text": " is now common, with PCI an alternative (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-pci-now",
+      "content": [
+        {
+          "text": "Current practice (NCCN, ESMO): in "
+        },
+        {
+          "text": "LS-SCLC with a good response",
+          "bold": true
+        },
+        {
+          "text": ", offer "
+        },
+        {
+          "text": "PCI 25 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "MRI surveillance",
+          "bold": true
+        },
+        {
+          "text": ", after discussing cognitive risk; trials ("
+        },
+        {
+          "text": "SWOG S1827 MAVERICK",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "EORTC PRIMALung",
+          "bold": true
+        },
+        {
+          "text": ") are testing MRI surveillance alone. PCI is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " advised for resected "
+        },
+        {
+          "text": "pT1 to T2a N0",
+          "bold": true
+        },
+        {
+          "text": " disease, poor performance status, or pre-existing cognitive impairment, and is used with caution over about 70 years. Start it "
+        },
+        {
+          "text": "after chemoradiation, once acute toxicity settles",
+          "bold": true
+        },
+        {
+          "text": ", and never at the same time as chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-ha",
+      "content": [
+        {
+          "text": "Can the cognitive cost be reduced? "
+        },
+        {
+          "text": "Memantine",
+          "bold": true,
+          "concept": "ro-memantine"
+        },
+        {
+          "text": " during whole-brain radiation (RTOG 0614) and "
+        },
+        {
+          "text": "hippocampal avoidance",
+          "bold": true,
+          "concept": "ro-hippocampal-avoidance"
+        },
+        {
+          "text": " (NRG CC001, in brain metastases from other cancers) both slowed cognitive decline. For PCI the trials disagree: "
+        },
+        {
+          "text": "PREMER",
+          "bold": true
+        },
+        {
+          "text": " (Rodríguez de Dios, JCO 2021) found better delayed recall with "
+        },
+        {
+          "text": "hippocampal-avoidance PCI",
+          "bold": true
+        },
+        {
+          "text": ", while "
+        },
+        {
+          "text": "NVALT-16",
+          "bold": true
+        },
+        {
+          "text": " (Belderbos, JTO 2021) found no clear cognitive gain, and "
+        },
+        {
+          "text": "NRG CC003",
+          "bold": true
+        },
+        {
+          "text": " (final report, JCO 2025) missed its primary end point (6-month delayed-recall failure 25.5% with avoidance vs 30.0% without, P = .28) but lowered failure on any cognitive test (HR 0.78), with the same 12-month intracranial relapse (14.7% vs 14.8%) and survival. HA-PCI keeps the hippocampal maximum dose low (RTOG 0933 used a maximum of 16 Gy and D100% 9 Gy for 30 Gy in 10) without more brain metastases in the hippocampal zone."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lsc-hapci-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "108dfea98e6d5cf20dac17a94cc7c50d8e0476c5695e16f86ce5375dc58c4d26",
+        "width": 757,
+        "height": 447
+      },
+      "alt": "Two rows of brain CT images in transverse, coronal and sagittal planes, with a green colour wash of dose covering the whole brain and two small oval regions in the medial temporal lobes, outlined in purple, left at low dose.",
+      "caption": "Hippocampal-avoidance PCI, 25 Gy in 10 fractions, planned with two different techniques. The whole brain is covered while both hippocampi (purple outlines) are kept at low dose. Trials disagree on whether this protects memory after PCI.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hippocampal-avoidance PCI dose distributions with two planning techniques (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13050688/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Front Oncol 2026;16:1790929, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-pci-dose",
+      "questionId": "q-lsc-pci-dose"
+    },
+    {
+      "type": "trap",
+      "id": "b-lsc-pci-trap",
+      "title": "Where people go wrong: quoting the EORTC trial for PCI in extensive stage",
+      "content": [
+        {
+          "text": "The EORTC trial gave PCI to patients "
+        },
+        {
+          "text": "without brain imaging",
+          "bold": true
+        },
+        {
+          "text": ", so some had brain metastases already. When the Japanese trial "
+        },
+        {
+          "text": "excluded metastases on MRI and followed the control arm with MRI",
+          "bold": true
+        },
+        {
+          "text": ", PCI gave "
+        },
+        {
+          "text": "no survival gain",
+          "bold": true
+        },
+        {
+          "text": ". In ES-SCLC today, "
+        },
+        {
+          "text": "MRI surveillance",
+          "bold": true
+        },
+        {
+          "text": " is a fully acceptable alternative, and many prefer it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-es-pci",
+      "questionId": "q-lsc-es-pci"
+    },
+    {
+      "type": "heading",
+      "id": "h-lsc-es",
+      "level": 1,
+      "text": "Extensive-stage SCLC: thoracic radiation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-es-systemic",
+      "content": [
+        {
+          "text": "Systemic therapy leads in extensive stage. "
+        },
+        {
+          "text": "IMpower133 (Horn, NEJM 2018)",
+          "bold": true
+        },
+        {
+          "text": ", adding "
+        },
+        {
+          "text": "atezolizumab",
+          "bold": true
+        },
+        {
+          "text": " to carboplatin-etoposide, and "
+        },
+        {
+          "text": "CASPIAN (Paz-Ares, Lancet 2019)",
+          "bold": true
+        },
+        {
+          "text": ", adding "
+        },
+        {
+          "text": "durvalumab",
+          "bold": true
+        },
+        {
+          "text": " to platinum-etoposide, both improved survival by a few months, and "
+        },
+        {
+          "text": "chemo-immunotherapy",
+          "bold": true
+        },
+        {
+          "text": " is now first-line, followed by maintenance immunotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-crest",
+      "content": [
+        {
+          "text": "Thoracic radiation helps selected patients. "
+        },
+        {
+          "text": "Jeremic (JCO 1999)",
+          "bold": true
+        },
+        {
+          "text": " gave accelerated chemoradiation (54 Gy in 36 twice-daily fractions) to patients with a complete response outside the chest and found better survival. "
+        },
+        {
+          "text": "CREST (Slotman, Lancet 2015)",
+          "bold": true
+        },
+        {
+          "text": " randomised 495 patients with any response to chemotherapy to "
+        },
+        {
+          "text": "thoracic radiation 30 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": " (all also had PCI) or none. One-year survival, the primary end point, was "
+        },
+        {
+          "text": "not significantly different (33% vs 28%)",
+          "bold": true
+        },
+        {
+          "text": ", but "
+        },
+        {
+          "text": "2-year survival was 13% vs 3%",
+          "bold": true
+        },
+        {
+          "text": " and intrathoracic progression nearly halved. Benefit was greatest with "
+        },
+        {
+          "text": "residual thoracic disease",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "RTOG 0937",
+          "bold": true
+        },
+        {
+          "text": ", which added radiation to extracranial metastases too, closed for futility."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-es-now",
+      "content": [
+        {
+          "text": "Both trials came "
+        },
+        {
+          "text": "before immunotherapy",
+          "bold": true
+        },
+        {
+          "text": ". Current practice (NCCN): consider "
+        },
+        {
+          "text": "consolidative thoracic radiation",
+          "bold": true
+        },
+        {
+          "text": " (for example 30 Gy in 10, or up to 45 to 54 Gy in selected patients) for "
+        },
+        {
+          "text": "responders with residual thoracic disease and limited metastatic burden",
+          "bold": true
+        },
+        {
+          "text": ", during maintenance immunotherapy; trials such as "
+        },
+        {
+          "text": "RAPTOR (NRG LU007)",
+          "bold": true
+        },
+        {
+          "text": " are testing this with atezolizumab."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-crest",
+      "questionId": "q-lsc-crest"
+    },
+    {
+      "type": "heading",
+      "id": "h-lsc-pall",
+      "level": 1,
+      "text": "Palliative and oligometastatic radiation, SVC obstruction",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-pall",
+      "content": [
+        {
+          "text": "Many patients with lung cancer need radiation for "
+        },
+        {
+          "text": "cough, haemoptysis, chest pain, breathlessness from airway obstruction, or hoarseness",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "ASTRO guideline (Moeller, PRO 2018)",
+          "bold": true
+        },
+        {
+          "text": " and meta-analyses advise: for "
+        },
+        {
+          "text": "good performance status",
+          "bold": true
+        },
+        {
+          "text": ", higher doses such as "
+        },
+        {
+          "text": "30 Gy in 10 fractions",
+          "bold": true
+        },
+        {
+          "text": " (BED10 over 35 Gy) give slightly longer symptom control and a small survival gain; for "
+        },
+        {
+          "text": "poor performance status",
+          "bold": true
+        },
+        {
+          "text": ", short courses such as "
+        },
+        {
+          "text": "17 Gy in 2 fractions a week apart, 20 Gy in 5, or 10 Gy in 1",
+          "bold": true
+        },
+        {
+          "text": " palliate as well with fewer visits. Patients with stage III disease not fit for radical treatment but with "
+        },
+        {
+          "text": "ECOG 0 to 2 and life expectancy over 3 months",
+          "bold": true
+        },
+        {
+          "text": " may receive "
+        },
+        {
+          "text": "concurrent chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " with palliative radiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-ebb",
+      "content": [
+        {
+          "text": "Endobronchial brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " ("
+        },
+        {
+          "text": "HDR",
+          "concept": "ro-hdr-brachytherapy"
+        },
+        {
+          "text": " iridium-192 through a catheter placed at bronchoscopy) relieves obstruction or haemoptysis from a visible endoluminal tumour. External beam is preferred first; brachytherapy is useful when external beam has failed or the airway has already been irradiated, with care because "
+        },
+        {
+          "text": "fatal haemoptysis",
+          "bold": true
+        },
+        {
+          "text": " is a known risk."
+        }
+      ]
+    },
+    {
+      "id": "b-lsc-oligo",
+      "type": "text",
+      "content": [
+        {
+          "text": "Not every patient with metastatic NSCLC is purely palliative. With "
+        },
+        {
+          "text": "oligometastatic disease",
+          "bold": true
+        },
+        {
+          "text": " (usually up to 3 to 5 metastases, primary controlled), local treatment to every site after first-line systemic therapy helps. "
+        },
+        {
+          "text": "Gomez (JCO 2019)",
+          "bold": true
+        },
+        {
+          "text": ", a randomised phase II trial stopped early, found local consolidative therapy raised median PFS from about 4.4 to 14.2 months and median OS from about 17 to 41 months; a UT Southwestern trial (Iyengar, JAMA Oncol 2018) agreed. "
+        },
+        {
+          "text": "SABR-COMET",
+          "bold": true,
+          "concept": "ro-sabr-comet"
+        },
+        {
+          "text": " (Palma, Lancet 2019; JCO 2020)",
+          "bold": true
+        },
+        {
+          "text": ", mixed primaries, improved overall survival (5-year about 42% vs 18%) at the cost of a few treatment deaths. In EGFR-mutant disease, "
+        },
+        {
+          "text": "SINDAS",
+          "bold": true
+        },
+        {
+          "text": " found radiation to all sites with a TKI longer survival than the TKI alone. For "
+        },
+        {
+          "text": "oligoprogression",
+          "bold": true,
+          "concept": "ro-oligoprogression"
+        },
+        {
+          "text": " (a few growing sites while the rest respond), SBRT lets the patient stay on the same drug: in "
+        },
+        {
+          "text": "CURB (Tsai, Lancet 2024)",
+          "bold": true
+        },
+        {
+          "text": " median PFS in NSCLC rose from about 2.2 to 10 months. Phase III trials are under way; select patients in a tumour board."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lsc-svc",
+      "content": [
+        {
+          "text": "Superior vena cava obstruction",
+          "bold": true
+        },
+        {
+          "text": " is caused by lung cancer in most malignant cases. Face and arm swelling, distended neck and chest veins and breathlessness develop as collaterals open. It is "
+        },
+        {
+          "text": "rarely an emergency",
+          "bold": true
+        },
+        {
+          "text": ": get "
+        },
+        {
+          "text": "tissue first",
+          "bold": true
+        },
+        {
+          "text": ", because SCLC and lymphoma respond to chemotherapy and radiation before diagnosis can spoil the histology. "
+        },
+        {
+          "text": "Stridor, cerebral oedema or haemodynamic compromise",
+          "bold": true
+        },
+        {
+          "text": " need immediate "
+        },
+        {
+          "text": "endovascular stenting",
+          "bold": true
+        },
+        {
+          "text": ", which relieves symptoms within a day or two. "
+        },
+        {
+          "text": "SCLC",
+          "bold": true
+        },
+        {
+          "text": " with SVC obstruction starts chemotherapy at once; "
+        },
+        {
+          "text": "NSCLC",
+          "bold": true
+        },
+        {
+          "text": " is treated with radiation (or stent), with steroids for oedema."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lsc-svc-pearl",
+      "content": [
+        {
+          "text": "Biopsy before you irradiate SVC obstruction.",
+          "bold": true
+        },
+        {
+          "text": " A stent buys time when needed; radiation before a diagnosis can leave a lymphoma or SCLC unclassified and the patient on the wrong treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lsc-svc",
+      "questionId": "q-lsc-svc"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-lsc-alg",
+      "title": "SCLC: where radiation fits",
+      "nodes": [
+        {
+          "id": "n-stage-s",
+          "text": "Stage after CT, PET-CT and brain MRI?",
+          "branches": [
+            {
+              "label": "T1 to T2 N0 (mediastinum sampled)",
+              "outcome": "Lobectomy or SBRT, then chemotherapy; PCI or MRI surveillance."
+            },
+            {
+              "label": "Limited stage (fits one field)",
+              "to": "n-ls"
+            },
+            {
+              "label": "Extensive stage",
+              "to": "n-es"
+            }
+          ]
+        },
+        {
+          "id": "n-ls",
+          "text": "Limited stage: concurrent platinum-etoposide with thoracic RT from cycle 1 or 2.",
+          "branches": [
+            {
+              "label": "Schedule",
+              "outcome": "45 Gy in 30 BID, or 60 to 70 Gy once daily (CONVERT, CALGB 30610); then durvalumab (ADRIATIC); PCI 25 Gy in 10 or MRI surveillance."
+            }
+          ]
+        },
+        {
+          "id": "n-es",
+          "text": "Extensive stage: chemo-immunotherapy (IMpower133, CASPIAN). Response with residual chest disease?",
+          "branches": [
+            {
+              "label": "Yes, limited metastatic burden",
+              "outcome": "Consider thoracic RT 30 Gy in 10 (CREST); MRI surveillance or PCI."
+            },
+            {
+              "label": "No",
+              "outcome": "Maintenance immunotherapy; MRI surveillance or PCI; palliative RT for symptoms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-lsc-summary",
+      "points": [
+        {
+          "id": "p-ls",
+          "text": [
+            {
+              "text": "LS-SCLC: concurrent platinum-etoposide with thoracic RT from cycle 1 or 2."
+            }
+          ]
+        },
+        {
+          "id": "p-dose",
+          "text": [
+            {
+              "text": "45 Gy in 30 BID (Turrisi: 5-year OS 26% vs 16%) or 60 to 70 Gy once daily (66 Gy in CONVERT, 70 Gy in CALGB 30610)."
+            }
+          ]
+        },
+        {
+          "id": "p-adr",
+          "text": [
+            {
+              "text": "Durvalumab after LS chemoradiation (ADRIATIC: median OS about 56 vs 33 months)."
+            }
+          ]
+        },
+        {
+          "id": "p-pci",
+          "text": [
+            {
+              "text": "PCI 25 Gy in 10; 36 Gy is worse. MRI surveillance acceptable, especially in ES (Takahashi)."
+            }
+          ]
+        },
+        {
+          "id": "p-crest",
+          "text": [
+            {
+              "text": "ES: thoracic RT 30 Gy in 10 for residual chest disease (CREST: 2-year OS 13% vs 3%)."
+            }
+          ]
+        },
+        {
+          "id": "p-pall",
+          "text": [
+            {
+              "text": "Palliation: 30 Gy in 10 if fit; 17 Gy in 2, 20 Gy in 5 or 10 Gy in 1 if frail."
+            }
+          ]
+        },
+        {
+          "id": "p-svc",
+          "text": [
+            {
+              "text": "SVC obstruction: tissue first; stent for stridor or cerebral oedema."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lsc-convert",
+      "stem": "A 60-year-old with limited-stage SCLC lives 4 hours from your centre and cannot stay nearby. Which thoracic radiation schedule, given with cisplatin-etoposide from cycle 1 or 2, is evidence-based and practical?",
+      "options": [
+        {
+          "key": "A",
+          "text": "45 Gy in 30 fractions twice daily"
+        },
+        {
+          "key": "B",
+          "text": "66 Gy in 33 fractions once daily"
+        },
+        {
+          "key": "C",
+          "text": "30 Gy in 10 fractions once daily"
+        },
+        {
+          "key": "D",
+          "text": "40 Gy in 15 fractions after chemotherapy ends"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Twice-daily 45 Gy is the Turrisi standard and still preferred by many, but two visits 6 hours apart are hard for someone 4 hours away.",
+          "C": "30 Gy in 10 is the CREST dose for extensive-stage consolidation, far too low for curative treatment of LS disease.",
+          "D": "Waiting until chemotherapy ends loses the benefit of early concurrent radiation, and the dose is too low."
+        },
+        "whyRight": "**CONVERT** found **66 Gy in 33 once daily** gave survival and toxicity similar to 45 Gy BID, and **CALGB 30610** found the same for 70 Gy in 35. Once-daily 60 to 70 Gy is an accepted standard (NCCN) when BID is impractical.",
+        "memoryCues": [
+          "CONVERT: 66 once daily matches 45 BID."
+        ],
+        "allOptions": {
+          "A": "Standard but impractical here.",
+          "B": "Correct.",
+          "C": "Extensive-stage consolidation dose.",
+          "D": "Late and too low."
+        },
+        "references": [
+          {
+            "source": "Faivre-Finn C et al. (CONVERT) Lancet Oncol 2017"
+          },
+          {
+            "source": "Bogart J et al. (CALGB 30610) J Clin Oncol 2023"
+          },
+          {
+            "source": "Turrisi AT et al. NEJM 1999"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sclc",
+        "dose"
+      ],
+      "teaches": [
+        "b-lsc-turrisi",
+        "b-lsc-dose-now"
+      ],
+      "concepts": [
+        "ro-turrisi-convert"
+      ]
+    },
+    {
+      "id": "q-lsc-turrisi",
+      "stem": "In INT 0096, what did twice-daily 45 Gy achieve compared with once-daily 45 Gy in limited-stage SCLC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same survival, less oesophagitis"
+        },
+        {
+          "key": "B",
+          "text": "Better 5-year survival (about 26% vs 16%) with more acute oesophagitis"
+        },
+        {
+          "key": "C",
+          "text": "Better survival only in patients over 70"
+        },
+        {
+          "key": "D",
+          "text": "Fewer brain metastases"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hyperfractionation is designed to spare late-responding tissue, which makes less toxicity sound plausible, but acute oesophagitis is driven by the accelerated schedule and was worse.",
+          "C": "Age subgroups were not the message; the benefit was in the whole trial population.",
+          "D": "Brain metastases are prevented by PCI, not by the thoracic schedule."
+        },
+        "whyRight": "**Accelerated hyperfractionation** (1.5 Gy BID to 45 Gy over 3 weeks) beat the same dose over 5 weeks: **5-year OS about 26% vs 16%**, better local control, but **grade 3 oesophagitis about 27% vs 11%**. Fast-growing SCLC repopulates, so shorter overall time helps.",
+        "memoryCues": [
+          "Turrisi: faster wins, oesophagus pays."
+        ],
+        "allOptions": {
+          "A": "More oesophagitis.",
+          "B": "Correct.",
+          "C": "Not the finding.",
+          "D": "PCI does that."
+        },
+        "references": [
+          {
+            "source": "Turrisi AT et al. (INT 0096) NEJM 1999"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sclc",
+        "evidence"
+      ],
+      "teaches": [
+        "b-lsc-turrisi"
+      ],
+      "concepts": [
+        "ro-turrisi-convert"
+      ]
+    },
+    {
+      "id": "q-lsc-pci-dose",
+      "stem": "A patient with limited-stage SCLC has a complete response to chemoradiation. Brain MRI is clear. You plan PCI. What dose is standard?",
+      "options": [
+        {
+          "key": "A",
+          "text": "36 Gy in 18 fractions"
+        },
+        {
+          "key": "B",
+          "text": "25 Gy in 10 fractions"
+        },
+        {
+          "key": "C",
+          "text": "30 Gy in 10 fractions with SRS boost"
+        },
+        {
+          "key": "D",
+          "text": "20 Gy in 5 fractions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A higher dose sounds more protective, but Le Péchoux found 36 Gy gave no fewer brain metastases, worse survival and more neurotoxicity.",
+          "C": "30 Gy in 10 is a whole-brain dose for established metastases, and SRS treats visible lesions; neither applies to prophylaxis with a clear MRI.",
+          "D": "20 Gy in 5 is a palliative whole-brain schedule for metastases, not a tested PCI regimen."
+        },
+        "whyRight": "**25 Gy in 10 fractions** is the standard PCI dose. **Le Péchoux 2009** showed **36 Gy** was **no better and more harmful**. PCI or MRI surveillance are both acceptable after a good response in LS disease.",
+        "memoryCues": [
+          "PCI: 25 in 10. More is worse."
+        ],
+        "allOptions": {
+          "A": "Worse survival, more neurotoxicity.",
+          "B": "Correct.",
+          "C": "Treatment, not prophylaxis.",
+          "D": "Not a PCI schedule."
+        },
+        "references": [
+          {
+            "source": "Le Péchoux C et al. Lancet Oncol 2009"
+          },
+          {
+            "source": "Aupérin A et al. NEJM 1999"
+          },
+          {
+            "source": "NCCN Guidelines: Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pci"
+      ],
+      "teaches": [
+        "b-lsc-pci-ls"
+      ],
+      "concepts": [
+        "ro-prophylactic-cranial-irradiation"
+      ]
+    },
+    {
+      "id": "q-lsc-es-pci",
+      "stem": "A 64-year-old with extensive-stage SCLC responds well to carboplatin-etoposide with atezolizumab. Brain MRI is clear. He asks if he needs brain radiation. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PCI is mandatory because EORTC showed a doubling of 1-year survival"
+        },
+        {
+          "key": "B",
+          "text": "Either PCI or MRI surveillance every 3 months is reasonable; the Japanese MRI-based trial found no survival benefit from PCI"
+        },
+        {
+          "key": "C",
+          "text": "Whole-brain radiation 30 Gy in 10"
+        },
+        {
+          "key": "D",
+          "text": "No brain imaging is needed after a response"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The EORTC result is striking, but its patients had no brain imaging, and the MRI-based Japanese trial did not confirm a survival gain.",
+          "C": "30 Gy in 10 treats established brain metastases; his MRI is clear.",
+          "D": "The brain is the commonest site of relapse in SCLC; skipping both PCI and surveillance leaves metastases to be found only when symptomatic."
+        },
+        "whyRight": "In **ES-SCLC** with a clear MRI, **Takahashi 2017** found **no survival benefit** from PCI over **MRI surveillance**. NCCN accepts either; discuss cognitive cost and the patient's wishes.",
+        "memoryCues": [
+          "ES-SCLC: PCI or MRI surveillance."
+        ],
+        "allOptions": {
+          "A": "Imaging-free trial.",
+          "B": "Correct.",
+          "C": "For metastases.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "Takahashi T et al. Lancet Oncol 2017"
+          },
+          {
+            "source": "Slotman B et al. NEJM 2007"
+          },
+          {
+            "source": "NCCN Guidelines: Small Cell Lung Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pci",
+        "extensive stage"
+      ],
+      "teaches": [
+        "b-lsc-pci-es"
+      ]
+    },
+    {
+      "id": "q-lsc-crest",
+      "stem": "In CREST, what was the effect of thoracic radiation 30 Gy in 10 after chemotherapy in extensive-stage SCLC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Better 1-year survival, the primary end point"
+        },
+        {
+          "key": "B",
+          "text": "No significant 1-year gain, but better 2-year survival and fewer chest recurrences"
+        },
+        {
+          "key": "C",
+          "text": "No benefit at any time point"
+        },
+        {
+          "key": "D",
+          "text": "Benefit only in patients with no residual thoracic disease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CREST is often quoted as positive, but its primary end point, 1-year survival, was not met.",
+          "C": "The secondary end points were clearly positive: 2-year survival and intrathoracic control.",
+          "D": "The opposite: the benefit concentrated in patients with residual thoracic disease after chemotherapy."
+        },
+        "whyRight": "**CREST**: 1-year OS 33% vs 28% (not significant), **2-year OS 13% vs 3%**, about half the intrathoracic progression. Best in patients with **residual chest disease**.",
+        "memoryCues": [
+          "CREST: missed year one, won year two."
+        ],
+        "allOptions": {
+          "A": "Primary end point missed.",
+          "B": "Correct.",
+          "C": "Secondary end points positive.",
+          "D": "Opposite."
+        },
+        "references": [
+          {
+            "source": "Slotman BJ et al. (CREST) Lancet 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "extensive stage"
+      ],
+      "teaches": [
+        "b-lsc-crest"
+      ]
+    },
+    {
+      "id": "q-lsc-svc",
+      "stem": "A 50-year-old smoker has 10 days of facial swelling and distended neck veins. CT shows a right paratracheal mass compressing the SVC. He is comfortable at rest, with no stridor or confusion. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Emergency radiation 8 Gy in 1 fraction tonight"
+        },
+        {
+          "key": "B",
+          "text": "Obtain tissue (EBUS or mediastinoscopy) and stage, then treat by histology"
+        },
+        {
+          "key": "C",
+          "text": "High-dose steroids and observe"
+        },
+        {
+          "key": "D",
+          "text": "Start empirical anti-TB treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "SVC obstruction was once treated as an emergency, but without stridor or cerebral oedema there is time for a diagnosis, and radiation first can spoil the histology.",
+          "C": "Steroids may ease oedema, but they do not treat the cause and can blur a lymphoma diagnosis.",
+          "D": "TB can cause mediastinal nodes in India, but a smoker with SVC obstruction from a paratracheal mass needs tissue, not empirical treatment."
+        },
+        "whyRight": "Without **stridor, cerebral oedema or haemodynamic compromise**, SVC obstruction is **not an emergency**: obtain **tissue and stage**, then treat by histology (chemotherapy for SCLC or lymphoma, radiation or stent for NSCLC). Severe symptoms call for an **endovascular stent**.",
+        "memoryCues": [
+          "SVC: tissue first; stent if life-threatening."
+        ],
+        "allOptions": {
+          "A": "Spoils histology; not needed.",
+          "B": "Correct.",
+          "C": "Does not treat cause.",
+          "D": "Delays diagnosis."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Small Cell Lung Cancer (current version)"
+          },
+          {
+            "source": "Wilson LD et al. NEJM 2007"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "palliation",
+        "emergency"
+      ],
+      "teaches": [
+        "b-lsc-svc"
+      ],
+      "concepts": [
+        "ro-svc-obstruction"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lsc-ls",
+      "front": "Definition of limited-stage SCLC?",
+      "back": "Disease confined to one hemithorax that fits safely in one radiation field.",
+      "sourceBlockId": "b-lsc-basics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-timing",
+      "front": "When should thoracic RT start in LS-SCLC?",
+      "back": "With cycle 1 or 2 of chemotherapy (JCOG 9104; early RT meta-analyses).",
+      "sourceBlockId": "b-lsc-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-turrisi",
+      "front": "Turrisi INT 0096 schedule and result?",
+      "back": "45 Gy in 30 twice daily over 3 weeks vs 45 Gy daily: 5-year OS 26% vs 16%; oesophagitis 27% vs 11%.",
+      "sourceBlockId": "b-lsc-turrisi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-convert",
+      "front": "CONVERT result?",
+      "back": "66 Gy in 33 once daily vs 45 Gy BID: 2-year OS 51% vs 56%, not significant; similar toxicity.",
+      "sourceBlockId": "b-lsc-turrisi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-adriatic",
+      "front": "ADRIATIC?",
+      "back": "Durvalumab up to 24 months after LS-SCLC chemoradiation: median OS about 56 vs 33 months.",
+      "sourceBlockId": "b-lsc-adriatic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-aup",
+      "front": "PCI meta-analysis (Aupérin 1999)?",
+      "back": "Brain metastases 59% to 33%; 3-year OS 15% to 21%.",
+      "sourceBlockId": "b-lsc-pci-ls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-pcidose",
+      "front": "Standard PCI dose?",
+      "back": "25 Gy in 10 fractions; 36 Gy worse survival and more neurotoxicity (Le Péchoux 2009).",
+      "sourceBlockId": "b-lsc-pci-ls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-taka",
+      "front": "Takahashi 2017 PCI trial?",
+      "back": "ES-SCLC with clear MRI: PCI no better than MRI surveillance for survival.",
+      "sourceBlockId": "b-lsc-pci-es",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-ha",
+      "front": "RTOG 0933 hippocampal limits?",
+      "back": "Maximum 16 Gy and D100% 9 Gy (for 30 Gy in 10 whole-brain RT).",
+      "sourceBlockId": "b-lsc-ha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-nopci",
+      "front": "When is PCI not advised in SCLC?",
+      "back": "Resected pT1 to T2a N0, poor PS, cognitive impairment; caution over about 70.",
+      "sourceBlockId": "b-lsc-pci-now",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-crest",
+      "front": "CREST?",
+      "back": "ES-SCLC responders: thoracic RT 30 Gy in 10; 2-year OS 13% vs 3%; 1-year end point missed.",
+      "sourceBlockId": "b-lsc-crest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-io",
+      "front": "First-line ES-SCLC systemic therapy?",
+      "back": "Platinum-etoposide with atezolizumab (IMpower133) or durvalumab (CASPIAN).",
+      "sourceBlockId": "b-lsc-es-systemic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-pall",
+      "front": "Palliative thoracic RT for poor PS?",
+      "back": "17 Gy in 2 (a week apart), 20 Gy in 5, or 10 Gy in 1.",
+      "sourceBlockId": "b-lsc-pall",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-svc",
+      "front": "First step in SVC obstruction without stridor?",
+      "back": "Tissue diagnosis and staging; stent if life-threatening.",
+      "sourceBlockId": "b-lsc-svc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lsc-oligo",
+      "front": "Evidence for SBRT in oligometastatic or oligoprogressive NSCLC?",
+      "back": "Gomez 2019 (PFS 4.4 to 14.2 months), SABR-COMET (5-year OS about 42% vs 18%), SINDAS (EGFR), CURB (oligoprogression PFS 2.2 to 10 months).",
+      "sourceBlockId": "b-lsc-oligo",
+      "kind": "manual"
+    }
+  ]
+}

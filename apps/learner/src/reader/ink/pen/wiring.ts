@@ -53,8 +53,6 @@ export interface PenWiring {
    */
   margin?: MarginSeen & {
     writing: Signal<MarginWriting | null>;
-    /** The note's scroll offset and its view's height (`useReaderPen`'s `scrolled`): the margins are ruled only round what is on screen (H1). */
-    scroll: Signal<{ y: number; height: number }>;
     /** A pen tap at `at` (the surface's px) on a folded note's tab opens the note (`InkProvider`): true when it did (L2). */
     tabAt: { current: ((at: InkPoint, surface: unknown) => Promise<boolean>) | null };
   };

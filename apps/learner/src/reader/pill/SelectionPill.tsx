@@ -1,5 +1,5 @@
 import { radius } from '@skillrx/tokens';
-import { READER_PILL, useFontScale, useReaderLayout, useReducedMotion } from '@skillrx/ui';
+import { READER_PILL, useFontScale, useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react';
 import { AccessibilityInfo, Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -54,8 +54,6 @@ export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, isSave
   /** The note's view in the window, as last laid out. */
   const [view, setView] = useState<Span | null>(null);
   const [slot, setSlot] = useState(0);
-  // A phone's slot starts after the mark lane; the pill is centred on the column's box, which is the screen (board AskRxSelectPhone).
-  const { markLane } = useReaderLayout();
   const fontScale = useFontScale();
   const [dragging, setDragging] = useState(false);
   const still = useReducedMotion();
@@ -82,7 +80,7 @@ export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, isSave
       ref={layer}
       collapsable={false}
       pointerEvents="box-none"
-      style={[styles.layer, { marginLeft: -markLane }]}
+      style={styles.layer}
       onLayout={(e) => {
         setSlot(e.nativeEvent.layout.width);
         layer.current?.measureInWindow((_x, y, _width, height) => setView({ top: y, bottom: y + height }));

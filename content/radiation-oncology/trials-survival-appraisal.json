@@ -1,0 +1,3250 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "trials-survival-appraisal",
+  "title": "Survival analysis, hazard ratios and reading a radiation trial critically",
+  "book": "perez-brady-8e",
+  "chapter": 14,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 40
+   },
+   {
+    "segment": "practice",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Kaplan-Meier curve",
+   "Hazard ratio",
+   "Log-rank test",
+   "Cox proportional hazards",
+   "Restricted mean survival time",
+   "Competing risks",
+   "Subgroup analysis",
+   "Critical appraisal of a trial",
+   "Radiotherapy quality assurance in trials"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1200,
+   "to": 1294
+  },
+  "guidelines": [
+   "CONSORT 2025 statement (Hopewell, 2025) and SPIRIT 2025",
+   "ESMO Magnitude of Clinical Benefit Scale v1.1 (Cherny, Ann Oncol 2017)",
+   "ICH E9(R1) addendum on estimands (2019)",
+   "Cochrane Handbook for Systematic Reviews of Interventions (current version)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-ts-hrabs",
+  "q-ts-subgroup"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-hazard-ratio",
+   "name": "Hazard ratio (HR)",
+   "definition": [
+    {
+     "text": "Event rate at any moment in the new arm divided by that in the control arm. HR 0.75 means events occur at three quarters the control rate. The usual model assumes the ratio stays constant."
+    }
+   ],
+   "block": "b-ts-hazard"
+  },
+  {
+   "slug": "ro-trog-02-02",
+   "name": "TROG 02.02 (HeadSTART)",
+   "definition": [
+    {
+     "text": "Head and neck trial that showed plan quality matters: major deviations went with 2-year overall survival of about 50% against 70%, an effect larger than the drug being tested."
+    }
+   ],
+   "block": "b-ts-rtqa"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-ts-km",
+   "level": 1,
+   "text": "Censoring and the Kaplan-Meier curve",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-ts-tte",
+   "content": [
+    {
+     "text": "A time-to-event outcome has two parts for each patient: "
+    },
+    {
+     "text": "how long they were followed, and whether the event happened",
+     "bold": true
+    },
+    {
+     "text": ". Patients still event-free at their last contact are "
+    },
+    {
+     "text": "censored",
+     "bold": true
+    },
+    {
+     "text": ": we know they survived at least that long, but not what came after. Censoring comes from the data cut-off (patients who entered late have short follow-up), loss to follow-up and withdrawal. Censored patients count as at risk up to the time they are censored, so their information is used, not thrown away. The methods assume censoring is "
+    },
+    {
+     "text": "non-informative",
+     "bold": true
+    },
+    {
+     "text": ": a patient lost to follow-up has the same outlook as those still followed. If sicker patients stop attending, the curve looks better than the truth."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-km",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Kaplan-Meier (product-limit) method",
+     "bold": true
+    },
+    {
+     "text": " estimates the survival curve. At each time an event occurs, the fraction surviving that moment is (number at risk minus number of events) divided by the number at risk. The cumulative survival is the "
+    },
+    {
+     "text": "product of all these fractions so far",
+     "bold": true
+    },
+    {
+     "text": ". A censored patient does not make the curve step down; they simply leave the number at risk. So the curve "
+    },
+    {
+     "text": "steps down only at events",
+     "bold": true
+    },
+    {
+     "text": ", and small tick marks show censoring."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ts-km-table",
+   "caption": "A worked Kaplan-Meier calculation: 8 patients, times in months (+ means censored): 3, 5+, 6, 9+, 12, 15, 18+, 22",
+   "rowHeaders": true,
+   "columns": [
+    "Month",
+    "What happened",
+    "At risk just before",
+    "Fraction surviving this step",
+    "Cumulative survival"
+   ],
+   "rows": [
+    {
+     "id": "r-km-3",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "Death"
+       }
+      ],
+      [
+       {
+        "text": "8"
+       }
+      ],
+      [
+       {
+        "text": "7/8"
+       }
+      ],
+      [
+       {
+        "text": "0.875"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-5",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Censored"
+       }
+      ],
+      [
+       {
+        "text": "7"
+       }
+      ],
+      [
+       {
+        "text": "No step"
+       }
+      ],
+      [
+       {
+        "text": "0.875"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-6",
+     "cells": [
+      [
+       {
+        "text": "6"
+       }
+      ],
+      [
+       {
+        "text": "Death"
+       }
+      ],
+      [
+       {
+        "text": "6"
+       }
+      ],
+      [
+       {
+        "text": "5/6"
+       }
+      ],
+      [
+       {
+        "text": "0.875 x 0.833 = 0.729"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-9",
+     "cells": [
+      [
+       {
+        "text": "9"
+       }
+      ],
+      [
+       {
+        "text": "Censored"
+       }
+      ],
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "No step"
+       }
+      ],
+      [
+       {
+        "text": "0.729"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-12",
+     "cells": [
+      [
+       {
+        "text": "12"
+       }
+      ],
+      [
+       {
+        "text": "Death"
+       }
+      ],
+      [
+       {
+        "text": "4"
+       }
+      ],
+      [
+       {
+        "text": "3/4"
+       }
+      ],
+      [
+       {
+        "text": "0.729 x 0.75 = 0.547"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-15",
+     "cells": [
+      [
+       {
+        "text": "15"
+       }
+      ],
+      [
+       {
+        "text": "Death"
+       }
+      ],
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "2/3"
+       }
+      ],
+      [
+       {
+        "text": "0.547 x 0.667 = 0.365"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-18",
+     "cells": [
+      [
+       {
+        "text": "18"
+       }
+      ],
+      [
+       {
+        "text": "Censored"
+       }
+      ],
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "No step"
+       }
+      ],
+      [
+       {
+        "text": "0.365"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-km-22",
+     "cells": [
+      [
+       {
+        "text": "22"
+       }
+      ],
+      [
+       {
+        "text": "Death"
+       }
+      ],
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "0/1"
+       }
+      ],
+      [
+       {
+        "text": "0"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-median",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "median survival",
+     "bold": true
+    },
+    {
+     "text": " is the first time the curve falls to 50% or below: in the table, "
+    },
+    {
+     "text": "15 months",
+     "bold": true
+    },
+    {
+     "text": ". If the curve never reaches 50%, the median is \"not reached\". A median, like a 2-year rate, is a single point on the curve and can be unstable; the whole curve carries more information. The "
+    },
+    {
+     "text": "right-hand end rests on few patients",
+     "bold": true
+    },
+    {
+     "text": ", which is why a good figure prints the "
+    },
+    {
+     "text": "numbers at risk",
+     "bold": true
+    },
+    {
+     "text": " under the time axis: a late plateau or a late drop based on a dozen patients means little, however dramatic it looks."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-followup",
+   "content": [
+    {
+     "text": "Always check "
+    },
+    {
+     "text": "how long patients were followed",
+     "bold": true
+    },
+    {
+     "text": ". The best estimate of median follow-up is the "
+    },
+    {
+     "text": "reverse Kaplan-Meier",
+     "bold": true
+    },
+    {
+     "text": " method (death is treated as censoring and censoring as the event), because a simple median of everyone's follow-up is pulled down by early deaths. Curative radiation trials often need long follow-up: prostate, low-grade and hormone-sensitive breast cancers recur late, and late toxicity takes years to appear. A trial reported at a median of 2 years may change its answer at 10."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-logrank",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "log-rank test",
+     "bold": true
+    },
+    {
+     "text": " compares two whole curves: at each event time it compares the events observed in each arm with those expected if the arms were the same, and adds up the differences. It is most powerful when the hazard ratio is roughly constant. It answers only "
+    },
+    {
+     "text": "whether",
+     "bold": true
+    },
+    {
+     "text": " the curves differ, not by how much, and it does not adjust for other factors. Weighted versions (such as Gehan-Breslow-Wilcoxon) give more weight to early differences."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-censor",
+   "questionId": "q-ts-censor"
+  },
+  {
+   "type": "image",
+   "id": "b-ts-km-img",
+   "kind": "diagram",
+   "asset": {
+    "sha256": "4c8b07da54cc380e58d4003e2e3e4aba287cb6dfd121668c90e7ca6dbe5e3634",
+    "width": 1600,
+    "height": 1452
+   },
+   "alt": "Six Kaplan-Meier panels, A to F: blue line radiotherapy, red line radiotherapy plus hormone therapy, over 12 years. A to E show overall survival (all patients, then four PSA groups); F shows metastasis-free survival. Each panel prints a hazard ratio with 95% CI and 10-year estimates; under each is a numbers-at-risk table.",
+   "longDescription": "Panel A, overall survival in all patients: the curves stay close, both near 84% at 10 years; hazard ratio 0.87, 95% CI 0.76 to 1.01, P 0.06. Numbers at risk fall from 2,216 and 2,810 at the start to 273 and 291 at 12 years, with censored counts in brackets rising each year. Panels B to E split overall survival by pre-radiotherapy PSA: at 0.20 or less the hazard ratio is 1.14; 0.21 to 0.50, 0.94; 0.51 to 1.00, 0.72; over 1.0, 0.69, the red curve sitting above the blue in the two highest bands. Panel F, metastasis-free survival: the red curve stays above the blue; hazard ratio 0.79, 95% CI 0.70 to 0.89, P under 0.001.",
+   "caption": [
+    {
+     "text": "Reading a published Kaplan-Meier figure. Panel A: the two overall survival curves almost overlap; the hazard ratio is "
+    },
+    {
+     "text": "0.87 (95% CI 0.76 to 1.01, P = 0.06)",
+     "bold": true
+    },
+    {
+     "text": ", so no significant difference. Under each panel, the numbers at risk fall from over 2,000 per arm to a few hundred by 12 years, and the bracketed numbers censored rise: the right end of each curve rests on far fewer patients. Panel F shows a significant gain in metastasis-free survival (HR 0.79) while overall survival in panel A is not significant: a surrogate can move without survival moving with it."
+    }
+   ],
+   "source": {
+    "origin": "open-licence",
+    "title": "Overall and metastasis-free survival with postoperative radiotherapy with or without hormone therapy, by pre-radiotherapy PSA, individual patient data meta-analysis (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13637963/",
+    "licence": "cc-by-4.0",
+    "credit": "Survival curves: Lancet 2026;407(10533):1059-1071, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-median",
+   "questionId": "q-ts-median"
+  },
+  {
+   "type": "heading",
+   "id": "h-ts-hr",
+   "level": 1,
+   "text": "Hazard ratios, Cox models and absolute benefit",
+   "minutes": 11
+  },
+  {
+   "type": "text",
+   "id": "b-ts-hazard",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "hazard",
+     "bold": true
+    },
+    {
+     "text": " is the event rate at a moment among patients still event-free at that moment: loosely, the chance of the event in the next short interval for someone who has made it this far. The "
+    },
+    {
+     "text": "hazard ratio (HR)",
+     "bold": true
+    },
+    {
+     "text": " divides the hazard in the new arm by the hazard in the control arm. HR 0.75 means that, at any time point, patients on the new treatment are having events at "
+    },
+    {
+     "text": "three quarters the rate",
+     "bold": true
+    },
+    {
+     "text": " of control patients. The usual model assumes this ratio is "
+    },
+    {
+     "text": "the same throughout follow-up",
+     "bold": true
+    },
+    {
+     "text": " (proportional hazards)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-cox",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Cox proportional hazards model",
+     "bold": true
+    },
+    {
+     "text": " estimates the HR while adjusting for other factors (age, stage, stratification variables). It does not assume any shape for the baseline survival curve, only that the ratio between groups is constant over time. That assumption should be checked, by looking at whether the curves separate steadily or cross, or with formal tests on the model's residuals. For a "
+    },
+    {
+     "text": "binary outcome",
+     "bold": true
+    },
+    {
+     "text": " (local control yes or no at 2 years), the equivalent tools are the chi-square test (Fisher's exact test when numbers are small) and "
+    },
+    {
+     "text": "logistic regression",
+     "bold": true
+    },
+    {
+     "text": ", which gives an adjusted odds ratio; when the outcome is common, an odds ratio exaggerates the relative risk."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-ts-hr-trap",
+   "title": "Where people go wrong: \"HR 0.75 means 25% fewer deaths\"",
+   "content": [
+    {
+     "text": "A hazard ratio is a ratio of "
+    },
+    {
+     "text": "rates",
+     "bold": true
+    },
+    {
+     "text": ", not of the proportion who die by a given time. How much it changes the proportion depends on how many control patients have the event. If survival follows the proportional hazards model, survival in the new arm is the control survival raised to the power of the HR. The same HR therefore gives "
+    },
+    {
+     "text": "a large absolute gain when the control prognosis is poor and a small one when it is good",
+     "bold": true
+    },
+    {
+     "text": ", as the next table shows."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-ts-hr-abs",
+   "caption": "The same HR of 0.75, three different control prognoses (survival at 5 years)",
+   "rowHeaders": true,
+   "columns": [
+    "Control survival",
+    "New-arm survival (control to the power 0.75)",
+    "Deaths: control vs new",
+    "Absolute gain",
+    "Number needed to treat"
+   ],
+   "rows": [
+    {
+     "id": "r-ha-90",
+     "cells": [
+      [
+       {
+        "text": "90%"
+       }
+      ],
+      [
+       {
+        "text": "92.4%"
+       }
+      ],
+      [
+       {
+        "text": "10% vs 7.6%"
+       }
+      ],
+      [
+       {
+        "text": "2.4 points"
+       }
+      ],
+      [
+       {
+        "text": "about 42"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ha-70",
+     "cells": [
+      [
+       {
+        "text": "70%"
+       }
+      ],
+      [
+       {
+        "text": "76.5%"
+       }
+      ],
+      [
+       {
+        "text": "30% vs 23.5%"
+       }
+      ],
+      [
+       {
+        "text": "6.5 points"
+       }
+      ],
+      [
+       {
+        "text": "about 16"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ha-50",
+     "cells": [
+      [
+       {
+        "text": "50%"
+       }
+      ],
+      [
+       {
+        "text": "59.5%"
+       }
+      ],
+      [
+       {
+        "text": "50% vs 40.5%"
+       }
+      ],
+      [
+       {
+        "text": "9.5 points"
+       }
+      ],
+      [
+       {
+        "text": "about 11"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-nnt",
+   "content": [
+    {
+     "text": "For a patient, "
+    },
+    {
+     "text": "absolute",
+     "bold": true
+    },
+    {
+     "text": " numbers decide. The "
+    },
+    {
+     "text": "absolute difference",
+     "bold": true
+    },
+    {
+     "text": " at a stated time (for example, 5-year survival 70% vs 76.5%) and the "
+    },
+    {
+     "text": "number needed to treat",
+     "bold": true
+    },
+    {
+     "text": " (1 divided by that difference: about 16 patients treated for one extra survivor at 5 years) mean more than the HR alone. Relative effects tend to carry over between populations; absolute effects depend on the patient's own baseline risk, which is why the same trial supports treatment for a high-risk patient and not for a low-risk one. Always ask for the number needed to harm as well."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-hrabs",
+   "questionId": "q-ts-hrabs"
+  },
+  {
+   "type": "text",
+   "id": "b-ts-ph",
+   "content": [
+    {
+     "text": "When hazards are "
+    },
+    {
+     "text": "not proportional",
+     "bold": true
+    },
+    {
+     "text": ", a single HR averages an effect that changes over time and can mislead. Curves that "
+    },
+    {
+     "text": "cross",
+     "bold": true
+    },
+    {
+     "text": " (an operation with early deaths but better long-term control; chemotherapy beating immunotherapy early and losing later) or that "
+    },
+    {
+     "text": "separate only late",
+     "bold": true
+    },
+    {
+     "text": " are typical. Better summaries then are the "
+    },
+    {
+     "text": "restricted mean survival time (RMST)",
+     "bold": true
+    },
+    {
+     "text": ", the area under each curve up to a chosen time, whose difference reads as \"months of event-free life gained over 5 years\"; survival at named milestones; or separate HRs for early and late periods."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-competing",
+   "content": [
+    {
+     "text": "Many radiation endpoints face "
+    },
+    {
+     "text": "competing risks",
+     "bold": true
+    },
+    {
+     "text": ": a patient who dies of heart disease can never have a local recurrence. Treating such deaths as censored and plotting 1 minus Kaplan-Meier "
+    },
+    {
+     "text": "overestimates",
+     "bold": true
+    },
+    {
+     "text": " the cumulative incidence of the event of interest, sometimes badly in older populations (prostate, elderly head and neck). The correct estimate is the "
+    },
+    {
+     "text": "cumulative incidence function",
+     "bold": true
+    },
+    {
+     "text": " (Aalen-Johansen), compared between arms with "
+    },
+    {
+     "text": "Gray's test",
+     "bold": true
+    },
+    {
+     "text": "; regression uses the cause-specific hazard (for biological questions) or the "
+    },
+    {
+     "text": "Fine-Gray",
+     "bold": true
+    },
+    {
+     "text": " subdistribution hazard (for predicting how many patients will have the event). Late toxicity has the same problem, because patients who die early cannot develop it."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ts-rmst-pearl",
+   "content": [
+    {
+     "text": "Crossing or late-separating curves: do not trust one HR.",
+     "bold": true
+    },
+    {
+     "text": " Ask for RMST differences and milestone survival, and look at the curves themselves."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-ph",
+   "questionId": "q-ts-ph"
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-competing",
+   "questionId": "q-ts-competing"
+  },
+  {
+   "type": "heading",
+   "id": "h-ts-evidence",
+   "level": 1,
+   "text": "Subgroups, meta-analyses and real-world data",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-ts-subgroup",
+   "content": [
+    {
+     "text": "Subgroup analyses ask whether the effect differs between groups of patients. They are credible only when "
+    },
+    {
+     "text": "few, prespecified, biologically plausible",
+     "bold": true
+    },
+    {
+     "text": " and tested with a "
+    },
+    {
+     "text": "test for interaction",
+     "bold": true
+    },
+    {
+     "text": ", which asks whether the effect in one subgroup really differs from the effect in another. Separate P values in each subgroup are not that test: with 20 subgroups, about one will look significant by chance. In ISIS-2, aspirin after myocardial infarction appeared useless for patients born under Gemini or Libra, a deliberately absurd example of chance. Subgroup findings from a trial that is negative overall are hypotheses for the next trial."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-ts-forest-img",
+   "kind": "diagram",
+   "asset": {
+    "sha256": "83a7f7e7b29fbb33c0016029ee7099bf1dab5e4b147a1714483deec03ae947f9",
+    "width": 1600,
+    "height": 1397
+   },
+   "alt": "A forest plot: subgroup rows (hormone therapy duration, age, Gleason score, PSA, margin, seminal vesicle invasion, extracapsular extension) with event counts, 10-year absolute benefit, RMST benefit, a square and confidence line for each hazard ratio around a vertical line at 1, and interaction P values.",
+   "longDescription": "Rows list subgroups with events over patients in each arm. Most squares sit slightly left of the line at 1 with confidence lines crossing it. Short-term hormone therapy: HR 0.93 (0.77 to 1.11); long-term: 0.79 (0.63 to 1.00); interaction P 0.17. PSA bands: 0.20 or less, 1.14 (0.83 to 1.57); 0.21 to 0.50, 0.94; 0.51 to 1, 0.72 (0.54 to 0.96), P 0.02; over 1, 0.69 (0.48 to 0.98), P 0.03; interaction P 0.08. Age, Gleason, margin and extracapsular extension rows all have interaction P values above 0.5; seminal vesicle invasion has 0.20. The 10-year absolute benefits range from minus 2.5 to plus 8.1 points, most with intervals including zero, and RMST benefits are 0.0 to 0.3 years.",
+   "caption": [
+    {
+     "text": "Reading a forest plot. Each square is a subgroup's hazard ratio (left of the line at 1 favours adding hormone therapy); the horizontal line is its 95% CI. Most lines cross 1. For PSA, the two highest bands have P values of 0.02 and 0.03 on their own, but the "
+    },
+    {
+     "text": "interaction P value for PSA across its four bands is 0.08",
+     "bold": true
+    },
+    {
+     "text": ": the right test does not confirm a difference between bands. The absolute 10-year benefits mostly have intervals that include zero, and the RMST column shows gains of a few tenths of a year at most."
+    }
+   ],
+   "source": {
+    "origin": "open-licence",
+    "title": "Forest plot of overall survival with hormone therapy added to postoperative radiotherapy, by subgroup, individual patient data meta-analysis (Figure 3)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13637963/",
+    "licence": "cc-by-4.0",
+    "credit": "Forest plot: Lancet 2026;407(10533):1059-1071, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "text",
+   "id": "b-ts-multiplicity",
+   "content": [
+    {
+     "text": "Multiplicity",
+     "bold": true
+    },
+    {
+     "text": " goes beyond subgroups: many secondary endpoints, many time points and many analyses all add chances of a false positive. Good trials test secondary endpoints in a "
+    },
+    {
+     "text": "fixed hierarchy",
+     "bold": true
+    },
+    {
+     "text": " (the next is tested only if the previous one was positive) or adjust alpha. When the primary endpoint fails, a significant secondary endpoint is a lead, not a result."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-subgroup",
+   "questionId": "q-ts-subgroup"
+  },
+  {
+   "type": "text",
+   "id": "b-ts-meta",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "meta-analysis",
+     "bold": true
+    },
+    {
+     "text": " pools trials that asked the same question to estimate an effect too small for any single trial to detect reliably. Its quality rests on a "
+    },
+    {
+     "text": "systematic search, including unpublished trials",
+     "bold": true
+    },
+    {
+     "text": " (published trials over-represent positive results), on the quality of the trials, and on how alike they are. "
+    },
+    {
+     "text": "Individual patient data (IPD)",
+     "bold": true
+    },
+    {
+     "text": " meta-analyses, which re-analyse every patient's record, allow time-to-event analysis, consistent definitions and credible subgroup tests. "
+    },
+    {
+     "text": "Heterogeneity",
+     "bold": true
+    },
+    {
+     "text": " is measured by I² (roughly 25% low, 50% moderate, 75% high); a random-effects model allows for it but does not explain it. Radiation examples: the "
+    },
+    {
+     "text": "EBCTCG",
+     "bold": true
+    },
+    {
+     "text": " overview of radiation after breast-conserving surgery and "
+    },
+    {
+     "text": "MACH-NC",
+     "bold": true,
+     "concept": "ro-mach-nc"
+    },
+    {
+     "text": " for chemotherapy with head and neck radiation (about 6.5% absolute survival gain at 5 years with concurrent chemotherapy; see "
+    },
+    {
+     "text": "Locally advanced head and neck cancer: the case for concurrent chemoradiation and the definitive prescription",
+     "bold": true
+    },
+    {
+     "text": ")."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ts-ebctcg-pearl",
+   "content": [
+    {
+     "text": "EBCTCG 2011:",
+     "bold": true
+    },
+    {
+     "text": " radiation after breast-conserving surgery halved the 10-year risk of any first recurrence (about 35% to 19%) and cut 15-year breast cancer death (about 25% to 21%): roughly "
+    },
+    {
+     "text": "one death avoided for every four recurrences avoided",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-rwd",
+   "content": [
+    {
+     "text": "Large databases such as "
+    },
+    {
+     "text": "SEER",
+     "bold": true
+    },
+    {
+     "text": " (population-based; good for incidence, thin on treatment detail) and the "
+    },
+    {
+     "text": "National Cancer Database",
+     "bold": true
+    },
+    {
+     "text": " (hospital-based, most US cancer cases, more treatment detail but no recurrence or cause of death) describe patterns of care and patients that trials exclude. They are poor at measuring "
+    },
+    {
+     "text": "efficacy",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Confounding by indication",
+     "bold": true,
+     "concept": "ro-confounding-by-indication"
+    },
+    {
+     "text": ": fitter patients are chosen for radiation or surgery, and performance status and comorbidity are often missing. "
+    },
+    {
+     "text": "Immortal time bias",
+     "bold": true
+    },
+    {
+     "text": ": a patient must survive long enough to receive adjuvant radiation, so if the clock starts at diagnosis the treated group has a built-in survival advantage. Propensity scores balance only what was measured. When database studies have been compared with randomised trials of the same question, agreement on the hazard ratio was "
+    },
+    {
+     "text": "little better than chance",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-ts-india-rwd",
+   "content": [
+    {
+     "text": "India's population-based cancer registries under the "
+    },
+    {
+     "text": "ICMR-NCDIR National Cancer Registry Programme",
+     "bold": true
+    },
+    {
+     "text": " describe incidence and mortality well but record little about radiation dose, technique or recurrence. Most Indian radiation outcome data are "
+    },
+    {
+     "text": "single-institution retrospective series",
+     "bold": true
+    },
+    {
+     "text": ", open to the same selection and immortal time biases. They are valuable for showing what is feasible and how patients fare in Indian practice, but treatment choices should rest on randomised evidence, including the growing number of "
+    },
+    {
+     "text": "Indian randomised trials registered on CTRI",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "sources": [
+    "ICMR-NCDIR National Cancer Registry Programme",
+    "CTRI (ctri.nic.in), ICMR"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-immortal",
+   "questionId": "q-ts-immortal"
+  },
+  {
+   "type": "heading",
+   "id": "h-ts-appraise",
+   "level": 1,
+   "text": "Reading a radiation trial critically",
+   "minutes": 12
+  },
+  {
+   "type": "table",
+   "id": "b-ts-checklist",
+   "caption": "Questions to ask of any radiation trial report",
+   "rowHeaders": true,
+   "columns": [
+    "Area",
+    "Ask"
+   ],
+   "rows": [
+    {
+     "id": "r-cl-q",
+     "cells": [
+      [
+       {
+        "text": "Question and patients"
+       }
+      ],
+      [
+       {
+        "text": "Does the population match yours (stage system, imaging used for staging, performance status, age)? Who was excluded?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-ctrl",
+     "cells": [
+      [
+       {
+        "text": "Control arm"
+       }
+      ],
+      [
+       {
+        "text": "Was it the current standard, and was it delivered well (dose, technique, concurrent drug)?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-qa",
+     "cells": [
+      [
+       {
+        "text": "Radiation quality"
+       }
+      ],
+      [
+       {
+        "text": "Were contours and plans reviewed centrally? How many protocol deviations, and were outcomes worse with them?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-rand",
+     "cells": [
+      [
+       {
+        "text": "Randomisation and blinding"
+       }
+      ],
+      [
+       {
+        "text": "Was allocation concealed? Were outcome assessors blinded, or the endpoint objective?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-ep",
+     "cells": [
+      [
+       {
+        "text": "Endpoint"
+       }
+      ],
+      [
+       {
+        "text": "Is the primary endpoint the one the treatment should change? Is a surrogate validated? Does it match the registry entry?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-size",
+     "cells": [
+      [
+       {
+        "text": "Size and follow-up"
+       }
+      ],
+      [
+       {
+        "text": "Were the sample size assumptions met? Was accrual complete? Is follow-up long enough for late events and late toxicity?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-an",
+     "cells": [
+      [
+       {
+        "text": "Analysis"
+       }
+      ],
+      [
+       {
+        "text": "ITT",
+        "concept": "ro-intention-to-treat"
+       },
+       {
+        "text": " for superiority; ITT and per-protocol for non-inferiority; how were crossover and missing data handled?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-eff",
+     "cells": [
+      [
+       {
+        "text": "Effect size"
+       }
+      ],
+      [
+       {
+        "text": "HR with its CI, absolute difference at a stated time, NNT, RMST; is the gain worth the toxicity and cost?"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-harm",
+     "cells": [
+      [
+       {
+        "text": "Harms and quality of life"
+       }
+      ],
+      [
+       {
+        "text": "Acute and late toxicity with the scale named; "
+       },
+       {
+        "text": "patient-reported outcomes",
+        "concept": "ro-patient-reported-outcomes"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cl-coi",
+     "cells": [
+      [
+       {
+        "text": "Reporting"
+       }
+      ],
+      [
+       {
+        "text": "Registered in advance? Outcomes switched? Funded by whom? Is the abstract's conclusion supported by the primary result?"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-rtqa",
+   "content": [
+    {
+     "text": "In a radiation trial, "
+    },
+    {
+     "text": "the radiation is the intervention",
+     "bold": true
+    },
+    {
+     "text": ", and how well it is delivered changes the result. In the "
+    },
+    {
+     "text": "TROG 02.02 (HeadSTART)",
+     "bold": true
+    },
+    {
+     "text": " head and neck trial, patients whose plans had major deviations had about "
+    },
+    {
+     "text": "20 percentage points lower 2-year overall survival",
+     "bold": true
+    },
+    {
+     "text": " (about 50% vs 70%) and worse 2-year freedom from locoregional failure (54% vs 78%), an effect larger than the drug being tested. In "
+    },
+    {
+     "text": "RTOG 97-04",
+     "bold": true
+    },
+    {
+     "text": " (adjuvant chemoradiation for pancreatic cancer), protocol deviations were linked to worse survival. Centres that enrol few patients have more deviations, and "
+    },
+    {
+     "text": "contouring errors are a large share",
+     "bold": true
+    },
+    {
+     "text": " of them. Trial groups respond with credentialing, contouring atlases (an anorectal atlas built for "
+    },
+    {
+     "text": "RTOG 0529",
+     "concept": "ro-rtog-0529"
+    },
+    {
+     "text": " reduced variation) and prospective central review of contours before treatment, which an atlas alone did not achieve in lung cancer (RTOG 1106)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-ts-qa-pearl",
+   "content": [
+    {
+     "text": "A negative radiation trial may reflect poor delivery, not a poor idea; a positive one achieved under tight quality assurance may not repeat in a centre without it.",
+     "bold": true
+    },
+    {
+     "text": " Read the QA section."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-control",
+   "content": [
+    {
+     "text": "Check the "
+    },
+    {
+     "text": "control arm",
+     "bold": true
+    },
+    {
+     "text": " as hard as the experimental one. A control that is under-dosed, outdated or given without the standard concurrent drug makes any new treatment look good. "
+    },
+    {
+     "text": "Crossover",
+     "bold": true
+    },
+    {
+     "text": " at progression is fair to patients but blurs overall survival; then PFS and post-progression treatment become important, and the treatments patients received after the trial should be ones available in your setting. A drug that wins against a control arm that did not receive the standard later-line therapy may add less in practice."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-qa",
+   "questionId": "q-ts-qa"
+  },
+  {
+   "type": "text",
+   "id": "b-ts-magnitude",
+   "content": [
+    {
+     "text": "Statistically significant is not the same as worthwhile.",
+     "bold": true
+    },
+    {
+     "text": " A large trial can make a gain of a few weeks highly significant. The "
+    },
+    {
+     "text": "ESMO Magnitude of Clinical Benefit Scale (v1.1)",
+     "bold": true
+    },
+    {
+     "text": " grades benefit using the HR's confidence interval, absolute gains, toxicity and quality of life: A, B or C in the curative setting and 5 to 1 in the non-curative setting, with A or B and 5 or 4 meaning substantial benefit. The "
+    },
+    {
+     "text": "fragility index",
+     "bold": true
+    },
+    {
+     "text": ", the number of patients whose outcome would have to change to lose significance, is small for many oncology trials. Weigh the gain against toxicity, time spent travelling for treatment and cost to the patient."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-ts-reporting",
+   "content": [
+    {
+     "text": "Reports should follow "
+    },
+    {
+     "text": "CONSORT",
+     "bold": true
+    },
+    {
+     "text": ": a flow diagram accounting for every randomised patient and a checklist of design, conduct and analysis items (the 2010 version had 25 items; "
+    },
+    {
+     "text": "CONSORT 2025",
+     "bold": true
+    },
+    {
+     "text": " expanded it to 30 and added open-science items such as data sharing and protocol access). "
+    },
+    {
+     "text": "SPIRIT",
+     "bold": true
+    },
+    {
+     "text": " does the same for protocols. Compare the paper with its "
+    },
+    {
+     "text": "registry entry and protocol",
+     "bold": true
+    },
+    {
+     "text": ": a primary outcome that has quietly changed (outcome switching) is a warning. Watch for "
+    },
+    {
+     "text": "spin",
+     "bold": true
+    },
+    {
+     "text": ": an abstract that leads with a significant secondary endpoint or subgroup when the primary endpoint failed. Note who funded the trial and the authors' conflicts of interest."
+    }
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-ts-lesson",
+   "title": "Read one non-inferiority radiation trial, step by step",
+   "minutes": 7,
+   "reason": "Appraisal is a chain of judgements: find the margin, read the interval, weigh threats to validity, translate to absolute terms, then decide. Doing each step on one report teaches the order and the traps better than a checklist read once.",
+   "intro": "One constructed trial report, five decisions, from the abstract's claim to what you tell a patient.",
+   "case": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "constructed teaching example",
+     "bold": true
+    },
+    {
+     "text": ", not a real trial: 620 patients with resectable soft tissue sarcoma of the limb were randomised to preoperative radiation of "
+    },
+    {
+     "text": "25 Gy in 5 fractions",
+     "bold": true
+    },
+    {
+     "text": " or the standard "
+    },
+    {
+     "text": "50 Gy in 25",
+     "bold": true
+    },
+    {
+     "text": ". Primary endpoint: local recurrence. The abstract concludes: \""
+    },
+    {
+     "text": "The 5-fraction schedule was non-inferior",
+     "bold": true
+    },
+    {
+     "text": ", with fewer wound complications.\""
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-l-margin",
+     "prompt": "Before looking at the result, what do you find first in the methods?",
+     "hint": "A non-inferiority claim means nothing without one number.",
+     "why": [
+      {
+       "text": "Non-inferiority is defined by the "
+      },
+      {
+       "text": "prespecified margin",
+       "bold": true
+      },
+      {
+       "text": ". Find it, check that it was set before the trial (protocol or registry) and ask whether you would accept a loss of that size."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-l-margin",
+       "text": "The non-inferiority margin and when it was set",
+       "right": true
+      },
+      {
+       "id": "op-l-logrank",
+       "text": "The log-rank P value",
+       "why": "A P value for difference does not test non-inferiority."
+      },
+      {
+       "id": "op-l-forest",
+       "text": "The subgroup forest plot",
+       "why": "Subgroups come last, and only with interaction tests."
+      },
+      {
+       "id": "op-l-median",
+       "text": "The median overall survival in each arm",
+       "why": "Survival is not the primary endpoint here."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-l-ci",
+     "prompt": "The margin was an HR of 1.25 for local recurrence, set in the registered protocol. The result: HR 1.10 (95% CI 0.88 to 1.37). What does it show?",
+     "adds": [
+      {
+       "text": "Margin HR 1.25 (prespecified). Result HR 1.10, 95% CI 0.88 to 1.37."
+      }
+     ],
+     "hint": "Compare the upper bound with the margin.",
+     "why": [
+      {
+       "text": "The upper bound (1.37) is above the margin (1.25), so "
+      },
+      {
+       "text": "non-inferiority is not shown",
+       "bold": true
+      },
+      {
+       "text": "; the trial is inconclusive. The abstract's claim is not supported by its own primary result."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-l-incon",
+       "text": "Non-inferiority not shown: the result is inconclusive",
+       "right": true
+      },
+      {
+       "id": "op-l-ni",
+       "text": "Non-inferior, because 1.10 is below 1.25",
+       "why": "Judged on the upper confidence bound, not the point estimate."
+      },
+      {
+       "id": "op-l-inf",
+       "text": "Inferior, because the HR is above 1",
+       "why": "The interval includes 1; inferiority is not shown either."
+      },
+      {
+       "id": "op-l-eq",
+       "text": "Equivalent, because the interval includes 1",
+       "why": "Including 1 never proves equivalence."
+      }
+     ]
+    },
+    {
+     "kind": "sort",
+     "id": "st-l-threats",
+     "prompt": "Sort each feature of the report: a threat to the validity of a non-inferiority conclusion, or reassuring?",
+     "why": [
+      {
+       "text": "In a non-inferiority trial, anything that makes the arms look alike (crossover, losses), an immature endpoint and a margin chosen after the fact all "
+      },
+      {
+       "text": "favour a false non-inferior claim",
+       "bold": true
+      },
+      {
+       "text": ". Concealed allocation, central QA and small equal losses are reassuring."
+      }
+     ],
+     "bins": [
+      {
+       "id": "bin-l-threat",
+       "label": "Threat"
+      },
+      {
+       "id": "bin-l-ok",
+       "label": "Reassuring"
+      }
+     ],
+     "items": [
+      {
+       "id": "it-l-cross",
+       "text": "14% of the 5-fraction arm received 25 fractions",
+       "bin": "bin-l-threat",
+       "why": "Crossover dilutes differences toward non-inferiority."
+      },
+      {
+       "id": "it-l-fu",
+       "text": "Median follow-up 18 months for local recurrence",
+       "bin": "bin-l-threat",
+       "why": "Sarcoma recurrences continue beyond 18 months; the result is immature."
+      },
+      {
+       "id": "it-l-pp",
+       "text": "Per-protocol analysis not reported",
+       "bin": "bin-l-threat",
+       "why": "NI needs ITT and per-protocol to agree."
+      },
+      {
+       "id": "it-l-qa",
+       "text": "Central review of every plan before treatment",
+       "bin": "bin-l-ok",
+       "why": "Both arms were delivered as intended."
+      },
+      {
+       "id": "it-l-alloc",
+       "text": "Allocation by a central web system",
+       "bin": "bin-l-ok",
+       "why": "Concealed allocation protects randomisation."
+      },
+      {
+       "id": "it-l-loss",
+       "text": "Loss to follow-up 3% in each arm",
+       "bin": "bin-l-ok",
+       "why": "Small and equal losses."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-l-abs",
+     "prompt": "Control-arm local control at 3 years was 85%. Using new = control to the power of the HR, what local control would you expect with 5 fractions at the point estimate (HR 1.10) and at the upper bound (HR 1.37)?",
+     "hint": "Raise 0.85 to the power 1.10, then to the power 1.37.",
+     "why": [
+      {
+       "text": "Turning HRs into absolute numbers is what lets you explain uncertainty to a patient: probably about 1 point worse, possibly up to 5 points worse."
+      }
+     ],
+     "answer": [
+      {
+       "text": "0.85 to the power 1.10 is about "
+      },
+      {
+       "text": "0.836",
+       "bold": true
+      },
+      {
+       "text": ", so about "
+      },
+      {
+       "text": "83.6%",
+       "bold": true
+      },
+      {
+       "text": " (1.4 points worse). 0.85 to the power 1.37 is about "
+      },
+      {
+       "text": "0.800",
+       "bold": true
+      },
+      {
+       "text": ", so "
+      },
+      {
+       "text": "80%",
+       "bold": true
+      },
+      {
+       "text": " (5 points worse) at the upper bound."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-l-decide",
+     "prompt": "How do you use this trial for a patient who lives far from the centre and asks for the 1-week course?",
+     "why": [
+      {
+       "text": "The honest summary: "
+      },
+      {
+       "text": "non-inferiority was not shown",
+       "bold": true
+      },
+      {
+       "text": "; the short course may cost up to about 5 points of local control, in exchange for fewer wound complications and less travel. That is a shared decision, or a reason to treat within a trial, not a new standard."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-l-share",
+       "text": "Explain that it may be up to about 5 points worse for local control, weigh that against wound healing and travel, and decide together",
+       "right": true
+      },
+      {
+       "id": "op-l-std",
+       "text": "Offer it as the new standard, as the abstract says",
+       "why": "The primary result does not support the abstract's claim."
+      },
+      {
+       "id": "op-l-never",
+       "text": "Refuse: the trial proved it inferior",
+       "why": "Inferiority was not shown either."
+      },
+      {
+       "id": "op-l-sub",
+       "text": "Decide by the subgroup in the forest plot that matches her",
+       "why": "Subgroups in an inconclusive trial are hypotheses."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Appraising a non-inferiority radiation trial in five steps. "
+    },
+    {
+     "text": "First, find the prespecified margin",
+     "bold": true
+    },
+    {
+     "text": " and check it was set in advance. "
+    },
+    {
+     "text": "Second, read the upper bound of the confidence interval",
+     "bold": true
+    },
+    {
+     "text": " against it: in the example, HR 1.10 (95% CI 0.88 to 1.37) with a margin of 1.25 means non-inferiority is "
+    },
+    {
+     "text": "not shown",
+     "bold": true
+    },
+    {
+     "text": ", whatever the abstract says. "
+    },
+    {
+     "text": "Third, look for threats",
+     "bold": true
+    },
+    {
+     "text": " that make arms look alike and favour a false non-inferior claim: crossover, losses, short follow-up, a missing per-protocol analysis; concealed allocation, central QA and small equal losses are reassuring. "
+    },
+    {
+     "text": "Fourth, convert to absolute terms",
+     "bold": true
+    },
+    {
+     "text": ": with 85% control at 3 years, the new arm is about 83.6% at the point estimate and 80% at the upper bound. "
+    },
+    {
+     "text": "Fifth, decide with the patient",
+     "bold": true
+    },
+    {
+     "text": ": an inconclusive result supports a shared decision or treatment within a trial, not a new standard."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-ts-q-switch",
+   "questionId": "q-ts-switch"
+  },
+  {
+   "type": "summary",
+   "id": "b-ts-summary",
+   "points": [
+    {
+     "id": "p-ts-cens",
+     "text": [
+      {
+       "text": "Censored patients count as at risk until censored; censoring must be non-informative."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-km",
+     "text": [
+      {
+       "text": "Kaplan-Meier steps down only at events: multiply (at risk minus events)/at risk. Median: first time at or below 50%. Check numbers at risk."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-fu",
+     "text": [
+      {
+       "text": "Median follow-up by reverse Kaplan-Meier; late recurrences and late toxicity need long follow-up."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-hr",
+     "text": [
+      {
+       "text": "HR is a ratio of rates assuming proportional hazards; HR 0.75 is not 25% fewer deaths; absolute gain depends on baseline risk."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-nnt",
+     "text": [
+      {
+       "text": "NNT = 1 / absolute difference at a stated time; report harms too."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-ph",
+     "text": [
+      {
+       "text": "Crossing curves: use RMST and milestones. Competing risks: cumulative incidence, Gray's test, Fine-Gray."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-sub",
+     "text": [
+      {
+       "text": "Subgroups need prespecification and an interaction test; meta-analyses need a full search, IPD where possible and an I²."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-rwd",
+     "text": [
+      {
+       "text": "Databases: confounding by indication and immortal time bias; agreement with trials little better than chance."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-qa",
+     "text": [
+      {
+       "text": "RT quality is part of the intervention: deviations cost survival (TROG 02.02, RTOG 97-04)."
+      }
+     ]
+    },
+    {
+     "id": "p-ts-mag",
+     "text": [
+      {
+       "text": "Significant is not worthwhile: absolute gain, ESMO-MCBS, toxicity; check registry vs paper for outcome switching and spin."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-ts-censor",
+   "stem": [
+    {
+     "text": "In a Kaplan-Meier analysis, a patient is alive and disease-free at 14 months when the data are cut off. How is she handled?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Excluded, because her outcome is unknown"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Counted as an event at 14 months"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Counted as at risk until 14 months, then censored, without a step in the curve"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Assigned the median survival of the other patients"
+      }
+     ]
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Her final outcome is unknown, which makes exclusion tempting, but that throws away 14 months of event-free information and biases the curve downward."
+      }
+     ],
+     "B": [
+      {
+       "text": "She has not had the event; counting her would make the treatment look worse."
+      }
+     ],
+     "D": [
+      {
+       "text": "Imputing a value invents data; Kaplan-Meier needs no imputation."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A censored patient "
+     },
+     {
+      "text": "contributes to the number at risk until her censoring time",
+      "bold": true
+     },
+     {
+      "text": " and then leaves it; the curve does not step down. This uses everything known about her."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Censored: counted, then gone, no step."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Wastes information."
+      }
+     ],
+     "B": [
+      {
+       "text": "She had no event."
+      }
+     ],
+     "C": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "D": [
+      {
+       "text": "Invents data."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Kaplan EL, Meier P. J Am Stat Assoc 1958"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "survival analysis"
+   ],
+   "teaches": [
+    "b-ts-tte",
+    "b-ts-km"
+   ]
+  },
+  {
+   "id": "q-ts-median",
+   "stem": [
+    {
+     "text": "A trial reports a median overall survival \"not reached\" in the new arm and 41 months in the control arm, with numbers at risk of 12 and 9 patients at 60 months. What is the best reading?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The new arm cures most patients"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Fewer than half the new-arm patients have died so far; the right-hand ends of both curves rest on few patients and are uncertain"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The new arm's median survival is over 60 months"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The median cannot be compared, so the trial is uninformative"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "\"Not reached\" sounds like cure, but it only means the curve has not yet fallen to 50%."
+      }
+     ],
+     "C": [
+      {
+       "text": "The median could be reached at any time after the last event; it is not known to exceed 60 months."
+      }
+     ],
+     "D": [
+      {
+       "text": "The HR and milestone survival can still be compared."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Not reached",
+      "bold": true
+     },
+     {
+      "text": " means the curve has not fallen to 50% during follow-up. With only 9 to 12 patients at risk at 5 years, the late parts of both curves are "
+     },
+     {
+      "text": "imprecise",
+      "bold": true
+     },
+     {
+      "text": "; use the HR, milestone rates with CIs and the numbers at risk."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Read the numbers at risk before the tail."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Overstates."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Unknown."
+      }
+     ],
+     "D": [
+      {
+       "text": "Other measures remain."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "survival analysis"
+   ],
+   "teaches": [
+    "b-ts-median"
+   ]
+  },
+  {
+   "id": "q-ts-hrabs",
+   "stem": [
+    {
+     "text": "Two trials of the same added treatment both report HR 0.75 for death. In trial X the control 5-year survival is 90%; in trial Y it is 50%. Assuming proportional hazards, which statement is correct?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Both trials show 25% fewer deaths at 5 years"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The absolute 5-year survival gain is about 2.4 points in X and about 9.5 points in Y"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The absolute gain is the same in both, because the HR is the same"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Trial X shows the larger benefit, because survival is higher"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "HR 0.75 is often read as 25% fewer deaths, but it is a ratio of rates; the proportion who die changes by a different amount."
+      }
+     ],
+     "C": [
+      {
+       "text": "The same relative effect gives different absolute effects at different baseline risks."
+      }
+     ],
+     "D": [
+      {
+       "text": "Higher baseline survival leaves fewer deaths to prevent, so the absolute gain is smaller."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "New-arm survival is control survival to the power of the HR: 0.90^0.75 is about 0.924 (gain 2.4 points, NNT about 42) and 0.50^0.75 is about 0.595 (gain 9.5 points, NNT about 11). "
+     },
+     {
+      "text": "Same HR, different absolute benefit.",
+      "bold": true
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Relative effect travels; absolute effect depends on risk."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "HR is not a risk ratio."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Ignores baseline risk."
+      }
+     ],
+     "D": [
+      {
+       "text": "Reversed."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     },
+     {
+      "source": "Spruance SL et al. Antimicrob Agents Chemother 2004 (hazard ratio interpretation)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "hazard ratio"
+   ],
+   "teaches": [
+    "b-ts-hr-trap",
+    "b-ts-hr-abs"
+   ]
+  },
+  {
+   "id": "q-ts-ph",
+   "stem": [
+    {
+     "text": "In a trial of radiation with immunotherapy against radiation with chemotherapy, the survival curves cross at 8 months: chemotherapy is ahead early, immunotherapy later. The reported HR is 0.92 (95% CI 0.78 to 1.09). What is the best summary?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "No difference, because the HR crosses 1"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The single HR averages a changing effect; RMST differences and milestone survival describe the result better"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Immunotherapy is better, because it wins later"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Ignore the curves and use the median survival"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A non-significant HR feels like a clear answer, but with crossing curves the proportional hazards assumption fails and one HR hides an early harm and a later benefit."
+      }
+     ],
+     "C": [
+      {
+       "text": "The late advantage is real only if the tail is robust; and the early deficit matters to patients too."
+      }
+     ],
+     "D": [
+      {
+       "text": "The median is a single point and can fall at the crossing, hiding both effects."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Crossing curves violate "
+     },
+     {
+      "text": "proportional hazards",
+      "bold": true
+     },
+     {
+      "text": ". Report the "
+     },
+     {
+      "text": "restricted mean survival time",
+      "bold": true
+     },
+     {
+      "text": " difference (area between curves to a set time), survival at milestones, or separate early and late HRs."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Curves cross: one HR misleads; use RMST."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Ignores non-proportionality."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Ignores the early deficit."
+      }
+     ],
+     "D": [
+      {
+       "text": "Single point."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Royston P, Parmar MKB. BMC Med Res Methodol 2013 (RMST)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "hazard ratio",
+    "proportional hazards"
+   ],
+   "teaches": [
+    "b-ts-ph"
+   ]
+  },
+  {
+   "id": "q-ts-competing",
+   "stem": [
+    {
+     "text": "In a cohort of 78-year-old men treated for prostate cancer, one in five dies of other causes within 10 years. The authors estimate the cumulative incidence of late rectal toxicity as 1 minus Kaplan-Meier, censoring the deaths. What is the effect?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "No effect, because deaths are censored"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The toxicity incidence is overestimated; a cumulative incidence function treating death as a competing risk is correct"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The toxicity incidence is underestimated"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Kaplan-Meier cannot be used for toxicity at all"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Censoring feels neutral, but it assumes dead patients could still develop toxicity later, which they cannot."
+      }
+     ],
+     "C": [
+      {
+       "text": "The bias goes the other way: censored deaths are treated as if still at risk."
+      }
+     ],
+     "D": [
+      {
+       "text": "Kaplan-Meier works when there are no competing events; the problem here is the competing deaths."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "When a competing event (death) prevents the event of interest, "
+     },
+     {
+      "text": "1 minus Kaplan-Meier overestimates",
+      "bold": true
+     },
+     {
+      "text": " its incidence. Use the "
+     },
+     {
+      "text": "cumulative incidence function",
+      "bold": true
+     },
+     {
+      "text": " (Aalen-Johansen), Gray's test and, for regression, the Fine-Gray model."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Competing death: cumulative incidence, not 1 minus KM."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Biased."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong direction."
+      }
+     ],
+     "D": [
+      {
+       "text": "Too strong."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Fine JP, Gray RJ. J Am Stat Assoc 1999"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "competing risks"
+   ],
+   "teaches": [
+    "b-ts-competing"
+   ]
+  },
+  {
+   "id": "q-ts-subgroup",
+   "stem": [
+    {
+     "text": "A trial of adding a drug to radiation is negative overall (HR 0.97). Its forest plot shows HR 0.62 (P = 0.03) in women and 1.15 (P = 0.30) in men; the interaction P value is 0.12. Twelve subgroups were examined. What do you conclude?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The drug works in women and should be used for them"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "There is no convincing evidence that the effect differs by sex; the finding is a hypothesis"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The drug harms men"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The trial was underpowered, so subgroups are the main result"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "P = 0.03 in women looks convincing, but a subgroup P value is not a test of difference between subgroups, and with twelve subgroups the chance of at least one such result by chance alone is about 46%."
+      }
+     ],
+     "C": [
+      {
+       "text": "HR 1.15 with P = 0.30 shows no harm."
+      }
+     ],
+     "D": [
+      {
+       "text": "Subgroups in an underpowered trial are even less reliable than the overall result."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "The right test is the "
+     },
+     {
+      "text": "interaction test",
+      "bold": true
+     },
+     {
+      "text": " (P = 0.12, not significant). With many subgroups and a negative overall result, the female subgroup finding is "
+     },
+     {
+      "text": "hypothesis-generating",
+      "bold": true
+     },
+     {
+      "text": " only."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Subgroups: interaction P, not subgroup P."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Wrong test."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "D": [
+      {
+       "text": "Reversed logic."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ISIS-2 Collaborative Group. Lancet 1988"
+     },
+     {
+      "source": "Schandelmaier S et al. (ICEMAN) CMAJ 2020"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "subgroups"
+   ],
+   "teaches": [
+    "b-ts-subgroup"
+   ]
+  },
+  {
+   "id": "q-ts-immortal",
+   "stem": [
+    {
+     "text": "A National Cancer Database study finds that patients who received adjuvant radiation after surgery lived longer than those who did not (HR 0.70). Survival was measured from diagnosis. Which bias most directly favours the radiation group?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Publication bias"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Immortal time bias: patients had to survive long enough after surgery to start radiation"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Lead-time bias from screening"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Recall bias"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Publication bias affects which studies are seen, not the comparison inside this one."
+      }
+     ],
+     "C": [
+      {
+       "text": "Lead-time bias concerns earlier diagnosis by screening, not post-surgical treatment."
+      }
+     ],
+     "D": [
+      {
+       "text": "Recall bias affects questionnaires about past exposures."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Patients who died or progressed soon after surgery never got radiation, so the treated group has a built-in survival period. "
+     },
+     {
+      "text": "Immortal time bias",
+      "bold": true
+     },
+     {
+      "text": ", with "
+     },
+     {
+      "text": "confounding by indication",
+      "bold": true
+     },
+     {
+      "text": " (fitter patients chosen for radiation), makes database studies favour the treated group. Landmark analysis or time-dependent modelling reduces it; randomisation removes it."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Treatment you must survive to receive: immortal time."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Different level."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Screening issue."
+      }
+     ],
+     "D": [
+      {
+       "text": "Questionnaire issue."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Soni PD et al. J Clin Oncol 2019"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "real-world data",
+    "bias"
+   ],
+   "teaches": [
+    "b-ts-rwd"
+   ]
+  },
+  {
+   "id": "q-ts-qa",
+   "stem": [
+    {
+     "text": "A multicentre trial adding a drug to head and neck chemoradiation is negative. A QA analysis shows that 12% of plans had major deviations, mostly under-contoured nodal volumes, and those patients had much worse locoregional control. What is the most important implication?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The drug is proven ineffective"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Radiation quality varied enough to obscure or distort the drug comparison; QA is part of the intervention"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "QA findings are irrelevant once a trial is randomised"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The deviated patients should be dropped and the trial re-analysed as the main result"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A negative primary result feels final, but the comparison was carried out against a background of poor radiation in some patients."
+      }
+     ],
+     "C": [
+      {
+       "text": "Randomisation balances deviations between arms on average, but it does not restore the lost power or the outcomes of those patients."
+      }
+     ],
+     "D": [
+      {
+       "text": "Dropping patients after randomisation breaks it; such analyses are exploratory only."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Radiation deviations, often in contouring, "
+     },
+     {
+      "text": "cost patients control and survival",
+      "bold": true
+     },
+     {
+      "text": " (TROG 02.02) and add noise that can hide a true effect. Credentialing and central review are part of a valid radiation trial."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "In RT trials, quality is part of the treatment."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Overstates."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Wrong."
+      }
+     ],
+     "D": [
+      {
+       "text": "Breaks randomisation."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Peters LJ et al. (TROG 02.02) J Clin Oncol 2010"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "quality assurance"
+   ],
+   "teaches": [
+    "b-ts-rtqa",
+    "b-ts-qa-pearl"
+   ],
+   "concepts": [
+    "ro-trog-02-02"
+   ]
+  },
+  {
+   "id": "q-ts-switch",
+   "stem": [
+    {
+     "text": "The registry entry for a radiation trial lists overall survival as the primary endpoint. The published paper names PFS as primary, reports a significant PFS gain, and mentions OS as \"immature\". What should you suspect first?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Nothing; endpoints are often refined"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Outcome switching: the reported primary endpoint differs from the registered one"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "A CONSORT-compliant report"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Immortal time bias"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Endpoints can legitimately change before unblinding with a documented amendment, which is why this can feel normal, but an undeclared change is a warning sign."
+      }
+     ],
+     "C": [
+      {
+       "text": "CONSORT asks authors to report and explain any change to the primary outcome."
+      }
+     ],
+     "D": [
+      {
+       "text": "Immortal time bias is a problem of observational studies."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Comparing the paper with the "
+     },
+     {
+      "text": "registry entry and protocol",
+      "bold": true
+     },
+     {
+      "text": " reveals "
+     },
+     {
+      "text": "outcome switching",
+      "bold": true
+     },
+     {
+      "text": ", which inflates false-positive findings. Look for a dated amendment made before unblinding; otherwise treat the result with caution."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Paper vs registry: same primary endpoint?"
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Needs explanation."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "CONSORT requires disclosure."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not relevant."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "CONSORT 2025 statement"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "reporting"
+   ],
+   "teaches": [
+    "b-ts-reporting"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-ts-censor",
+   "front": [
+    {
+     "text": "What is a censored observation?"
+    }
+   ],
+   "back": [
+    {
+     "text": "A patient event-free at last contact: counted at risk until then, without a step in the curve."
+    }
+   ],
+   "sourceBlockId": "b-ts-tte",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-km",
+   "front": [
+    {
+     "text": "How is the Kaplan-Meier estimate built?"
+    }
+   ],
+   "back": [
+    {
+     "text": "At each event time multiply by (at risk minus events)/at risk; censoring only lowers the number at risk."
+    }
+   ],
+   "sourceBlockId": "b-ts-km",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-median",
+   "front": [
+    {
+     "text": "Median survival from a Kaplan-Meier curve?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The first time the curve falls to 50% or below; \"not reached\" if it never does."
+    }
+   ],
+   "sourceBlockId": "b-ts-median",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-revkm",
+   "front": [
+    {
+     "text": "Best way to estimate median follow-up?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Reverse Kaplan-Meier (death censored, censoring as the event)."
+    }
+   ],
+   "sourceBlockId": "b-ts-followup",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-logrank",
+   "front": [
+    {
+     "text": "What does the log-rank test tell you?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Whether two whole curves differ (most powerful under proportional hazards), not by how much."
+    }
+   ],
+   "sourceBlockId": "b-ts-logrank",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-hazard",
+   "front": [
+    {
+     "text": "What does HR 0.75 mean?"
+    }
+   ],
+   "back": [
+    {
+     "text": "At any time, events occur at three quarters the rate in the new arm (assuming proportional hazards)."
+    }
+   ],
+   "sourceBlockId": "b-ts-hazard",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-hrabs",
+   "front": [
+    {
+     "text": "New-arm survival from control survival and HR (proportional hazards)?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Control survival raised to the power of the HR."
+    }
+   ],
+   "sourceBlockId": "b-ts-hr-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-nnt",
+   "front": [
+    {
+     "text": "Number needed to treat?"
+    }
+   ],
+   "back": [
+    {
+     "text": "1 divided by the absolute difference at a stated time."
+    }
+   ],
+   "sourceBlockId": "b-ts-nnt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-rmst",
+   "front": [
+    {
+     "text": "What is RMST and when is it useful?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Area under the survival curve to a set time; summarises benefit when hazards are not proportional."
+    }
+   ],
+   "sourceBlockId": "b-ts-ph",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-cif",
+   "front": [
+    {
+     "text": "Event of interest with competing deaths: how to estimate incidence?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Cumulative incidence function (Aalen-Johansen), Gray's test, Fine-Gray model; not 1 minus Kaplan-Meier."
+    }
+   ],
+   "sourceBlockId": "b-ts-competing",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-interaction",
+   "front": [
+    {
+     "text": "Correct test for a subgroup difference?"
+    }
+   ],
+   "back": [
+    {
+     "text": "A test for interaction, not separate P values in each subgroup."
+    }
+   ],
+   "sourceBlockId": "b-ts-subgroup",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-isis",
+   "front": [
+    {
+     "text": "ISIS-2 astrological subgroup lesson?"
+    }
+   ],
+   "back": [
+    {
+     "text": "With many subgroups, chance produces convincing-looking but false differences."
+    }
+   ],
+   "sourceBlockId": "b-ts-subgroup",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-i2",
+   "front": [
+    {
+     "text": "I² thresholds for heterogeneity?"
+    }
+   ],
+   "back": [
+    {
+     "text": "About 25% low, 50% moderate, 75% high."
+    }
+   ],
+   "sourceBlockId": "b-ts-meta",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-immortal",
+   "front": [
+    {
+     "text": "What is immortal time bias?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Treated patients had to survive long enough to receive treatment, giving them built-in survival."
+    }
+   ],
+   "sourceBlockId": "b-ts-rwd",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-trog",
+   "front": [
+    {
+     "text": "TROG 02.02 radiation QA finding?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Major plan deviations: about 20 points lower 2-year overall survival (about 50% vs 70%)."
+    }
+   ],
+   "sourceBlockId": "b-ts-rtqa",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-mcbs",
+   "front": [
+    {
+     "text": "What does ESMO-MCBS grade?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Magnitude of clinical benefit: A to C curative, 5 to 1 non-curative."
+    }
+   ],
+   "sourceBlockId": "b-ts-magnitude",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-consort",
+   "front": [
+    {
+     "text": "CONSORT 2025 vs 2010?"
+    }
+   ],
+   "back": [
+    {
+     "text": "30 items vs 25, adding open-science items; flow diagram for every randomised patient."
+    }
+   ],
+   "sourceBlockId": "b-ts-reporting",
+   "kind": "manual"
+  },
+  {
+   "id": "c-ts-switch",
+   "front": [
+    {
+     "text": "How do you detect outcome switching?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Compare the paper's primary endpoint with the registry entry and protocol."
+    }
+   ],
+   "sourceBlockId": "b-ts-reporting",
+   "kind": "manual"
+  }
+ ]
+}

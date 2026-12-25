@@ -53,6 +53,38 @@
     "q-cpo-scape",
     "q-cpo-hape"
   ],
+  "concepts": [
+    {
+      "slug": "flash-pulmonary-oedema",
+      "name": "Flash pulmonary oedema",
+      "definition": [
+        {
+          "text": "Pulmonary oedema that comes on in minutes. If it recurs, often with a near-normal ejection fraction, image the renal arteries for bilateral stenosis. Other causes: ischaemia and mitral regurgitation."
+        }
+      ],
+      "block": "b-cpo-flash"
+    },
+    {
+      "slug": "b-lines",
+      "name": "B-lines on lung ultrasound",
+      "definition": [
+        {
+          "text": "Vertical, laser-like streaks from the pleural line to the bottom of the screen that move with breathing. Three or more in a space on both sides mean interstitial oedema; patchy B-lines suggest ARDS."
+        }
+      ],
+      "block": "b-cpo-lus"
+    },
+    {
+      "slug": "non-cardiogenic-pulmonary-oedema",
+      "name": "Non-cardiogenic pulmonary oedema",
+      "definition": [
+        {
+          "text": "Lung oedema from leaking capillaries, with protein-rich fluid, not from a failing left heart. ARDS is the main cause; others are high altitude, brain insults, opioids, transfusion and re-expansion."
+        }
+      ],
+      "block": "b-cpo-causes-table"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -450,7 +482,21 @@
           "bold": true
         },
         {
-          "text": ". A wedge pressure is no longer required, and a raised one does not exclude ARDS if a lung injury is also present. Severity is graded by the PaO2/FiO2 ratio on PEEP of at least 5: mild 201 to 300, moderate 101 to 200, severe 100 or below. Its management (low tidal volume ventilation, prone position) belongs to the respiratory failure chapters."
+          "text": ". A wedge pressure is no longer required, and a raised one does not exclude ARDS if a lung injury is also present. Severity is graded by the PaO2/FiO2 ratio on "
+        },
+        {
+          "text": "PEEP",
+          "concept": "peep"
+        },
+        {
+          "text": " of at least 5: mild 201 to 300, moderate 101 to 200, severe 100 or below. Its management ("
+        },
+        {
+          "text": "low tidal volume",
+          "concept": "lung-protective-ventilation"
+        },
+        {
+          "text": " ventilation, prone position) belongs to the respiratory failure chapters."
         }
       ]
     },
@@ -490,7 +536,14 @@
           "bold": true
         },
         {
-          "text": " (papillary muscle rupture, endocarditis). Find the trigger in the first minutes, because treatment hangs on it. The full stepwise care of acute heart failure, including diuretic dosing and its monitoring, is in the acute heart failure note."
+          "text": " ("
+        },
+        {
+          "text": "papillary muscle rupture",
+          "concept": "papillary-muscle-rupture"
+        },
+        {
+          "text": ", endocarditis). Find the trigger in the first minutes, because treatment hangs on it. The full stepwise care of acute heart failure, including diuretic dosing and its monitoring, is in the acute heart failure note."
         }
       ]
     },
@@ -540,7 +593,8 @@
           "text": [
             {
               "text": "IV loop diuretic",
-              "bold": true
+              "bold": true,
+              "concept": "iv-loop-diuretic"
             },
             {
               "text": " (furosemide at least equal to the home oral dose, or 20 to 40 mg if new) for congestion; less central when the problem was redistribution."
@@ -606,7 +660,14 @@
           "bold": true
         },
         {
-          "text": " (or stenosis to a single kidney): the kidney retains salt and water and drives angiotensin up, and the pressure spikes. Recurrent flash oedema with resistant hypertension and kidney function that worsens on an ACE inhibitor should prompt renal artery imaging. Other causes are transient ischaemia, severe diastolic dysfunction, and dynamic mitral regurgitation."
+          "text": " (or stenosis to a single kidney): the kidney retains salt and water and drives angiotensin up, and the pressure spikes. Recurrent flash oedema with "
+        },
+        {
+          "text": "resistant hypertension",
+          "concept": "resistant-hypertension"
+        },
+        {
+          "text": " and kidney function that worsens on an ACE inhibitor should prompt renal artery imaging. Other causes are transient ischaemia, severe diastolic dysfunction, and dynamic mitral regurgitation."
         }
       ]
     },
@@ -765,7 +826,12 @@
           "cells": [
             [
               {
-                "text": "Transfusion-related acute lung injury (TRALI)",
+                "text": "Transfusion-related acute lung injury",
+                "bold": true,
+                "concept": "trali"
+              },
+              {
+                "text": " (TRALI)",
                 "bold": true
               }
             ],
@@ -837,7 +903,25 @@
           "text": " (modified release) to lower pulmonary pressure. Prevention is slow ascent; people with a past episode can take nifedipine, or tadalafil or sildenafil, during ascent. "
         },
         {
-          "text": "Acetazolamide prevents acute mountain sickness, and dexamethasone treats high-altitude cerebral oedema; neither is the treatment for HAPE.",
+          "text": "Acetazolamide prevents ",
+          "bold": true
+        },
+        {
+          "text": "acute mountain sickness",
+          "bold": true,
+          "concept": "acute-mountain-sickness"
+        },
+        {
+          "text": ", and dexamethasone treats ",
+          "bold": true
+        },
+        {
+          "text": "high-altitude cerebral oedema",
+          "bold": true,
+          "concept": "high-altitude-cerebral-oedema"
+        },
+        {
+          "text": "; neither is the treatment for HAPE.",
           "bold": true
         }
       ]
@@ -1231,6 +1315,9 @@
       ],
       "teaches": [
         "b-cpo-lus"
+      ],
+      "concepts": [
+        "b-lines"
       ]
     },
     {
@@ -1401,6 +1488,9 @@
       ],
       "teaches": [
         "b-cpo-flash"
+      ],
+      "concepts": [
+        "flash-pulmonary-oedema"
       ]
     },
     {
@@ -1454,6 +1544,9 @@
       ],
       "teaches": [
         "b-cpo-causes-table"
+      ],
+      "concepts": [
+        "non-cardiogenic-pulmonary-oedema"
       ]
     },
     {
@@ -1512,6 +1605,9 @@
       "teaches": [
         "b-cpo-hape",
         "b-cpo-causes-table"
+      ],
+      "concepts": [
+        "non-cardiogenic-pulmonary-oedema"
       ]
     },
     {

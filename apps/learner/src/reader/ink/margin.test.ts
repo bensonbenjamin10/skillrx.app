@@ -1,7 +1,7 @@
 import { encodeInkPoints, inkMarginBounds } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { decodeInk, placeLine, placeMargin, showAs, sortInk } from './engine';
-import { blockWords, boxOf, foldedBlocks, foldedLine, foldedWhereOf, foldMargin, marginInPlace, marginReach, marginsToWrite, nextFolded, reachOf, ruledWindow, ruleStrip, ruleYs, unfoldMargin, writtenAt } from './margin';
+import { blockWords, boxOf, foldedBlocks, foldedLine, foldedWhereOf, foldMargin, marginInPlace, marginReach, nextFolded, reachOf, unfoldMargin, writtenAt } from './margin';
 import { tapsTab } from './pen/margin';
 import { planInk } from './plan';
 import { shownKey } from './settle';
@@ -79,19 +79,10 @@ describe('reading a margin note (R1-174)', () => {
     expect(blockWords({ type: 'text', id: 'x', content: [{ text: 'Diagnosis rests on the modified Duke criteria: definite endocarditis needs two major criteria' }] } as never)).toBe('“Diagnosis rests on the modified Duke criteria…”');
   });
 
-  it('draws in its own box, and rules the margins only where there is room to write', () => {
+  it('draws in its own box', () => {
     const box = boxOf([placeMargin(R, 600)])!;
     expect(box.left).toBe(639);
     expect(box.lines[0]!.points[0]!.x).toBe(1);
-    expect(ruleStrip('left', { left: 545, right: 545 }, 600)).toEqual({ left: -505, width: 481 });
-    expect(ruleStrip('right', { left: 545, right: 545 }, 600)).toEqual({ left: 624, width: 481 });
-    expect(ruleStrip('right', { left: 100, right: 100 }, 600)).toBeNull();
-    expect(ruleYs(0, 60)).toEqual([27, 54]);
-    // A window part-way down the note draws the note's own rules, from its top: a line never moves with the window.
-    expect(ruleYs(540, 60)).toEqual([0, 27, 54]);
-    expect(marginsToWrite({ left: 545, right: 545 }, 600)).toBe(true);
-    // A narrow split window has no margin to write in: the hint does not promise one (L12).
-    expect(marginsToWrite({ left: 100, right: 100 }, 600)).toBe(false);
   });
 
   it('a side changes what is on screen (the reading place is held)', () => {
@@ -136,19 +127,6 @@ describe('reading a margin note (R1-174)', () => {
     expect(foldedWhereOf('upright', [R], TABLET.platform)).toBe('upright');
     expect(foldedWhereOf('upright', [{ ...R, frame: { ...R.frame, platform: TABLET.platform === 'ios' ? 'android' : 'ios' } }], TABLET.platform)).toBe('tablet');
     expect(foldedWhereOf('web', [R], 'web')).toBe('web');
-  });
-
-  it('rules only round the screen, on whole rules, in steps of half a view (H1)', () => {
-    const w = ruledWindow(0, 1058)!;
-    expect(w.top).toBe(0);
-    expect(w.height % 27).toBe(0);
-    const far = ruledWindow(15_000, 1058)!;
-    expect(far.top % 27).toBe(0);
-    expect(far.top).toBeLessThanOrEqual(15_000 - 529);
-    expect(far.top + far.height).toBeGreaterThanOrEqual(15_000 + 1058 + 529);
-    // A small scroll inside the step keeps the window (nothing redraws).
-    expect(ruledWindow(15_010, 1058)).toEqual(far);
-    expect(ruledWindow(0, 0)).toBeNull();
   });
 
   it('a pen tap on a tab opens it; a stroke or a slow touch is ink (L2)', async () => {

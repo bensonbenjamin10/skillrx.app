@@ -5,7 +5,9 @@
     "title": "A heart murmur and palpitations: who needs an echo, and catching the rhythm",
     "book": "harrisons-21e",
     "chapter": 42,
-    "alsoCovers": [43],
+    "alsoCovers": [
+      43
+    ],
     "order": 1,
     "highYield": true,
     "segments": [
@@ -50,6 +52,18 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T19:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "flow-murmur",
+      "name": "Innocent (flow) murmur",
+      "definition": [
+        {
+          "text": "Soft (grade 1 to 2) early to mid-systolic murmur at the left sternal edge or base, with a normal second sound, no thrill, no symptoms and a normal ECG. Common in pregnancy, anaemia and fever."
+        }
+      ],
+      "block": "b-mp-case"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -132,7 +146,15 @@
           "id": "r4",
           "cells": [
             "Early systolic, short",
-            "Acute severe MR, small muscular VSD"
+            [
+              {
+                "text": "Acute severe MR",
+                "concept": "acute-mitral-regurgitation"
+              },
+              {
+                "text": ", small muscular VSD"
+              }
+            ]
           ]
         },
         {
@@ -160,7 +182,21 @@
                 "bold": true
               },
               {
-                "text": " (loud S1, opening snap), Austin Flint in severe AR, flow across the mitral or tricuspid valve in large shunts"
+                "text": " (loud S1, "
+              },
+              {
+                "text": "opening snap",
+                "concept": "opening-snap"
+              },
+              {
+                "text": "), "
+              },
+              {
+                "text": "Austin Flint",
+                "concept": "austin-flint-murmur"
+              },
+              {
+                "text": " in severe AR, flow across the mitral or tricuspid valve in large shunts"
               }
             ]
           ]
@@ -228,7 +264,21 @@
           "bold": true
         },
         {
-          "text": ". Echo screening of school children finds far more rheumatic valve disease than a stethoscope does, and much of it is silent mitral regurgitation. Mitral stenosis often first shows in a young woman in pregnancy, as breathlessness, atrial fibrillation or haemoptysis. Every patient with rheumatic valve disease needs secondary prophylaxis with benzathine penicillin, and a woman of child-bearing age needs counselling before pregnancy."
+          "text": ". Echo screening of school children finds far more rheumatic valve disease than a stethoscope does, and much of it is silent "
+        },
+        {
+          "text": "mitral regurgitation",
+          "concept": "mitral-regurgitation"
+        },
+        {
+          "text": ". Mitral stenosis often first shows in a young woman in pregnancy, as breathlessness, atrial fibrillation or haemoptysis. Every patient with rheumatic valve disease needs "
+        },
+        {
+          "text": "secondary prophylaxis with benzathine penicillin",
+          "concept": "rheumatic-fever-prophylaxis"
+        },
+        {
+          "text": ", and a woman of child-bearing age needs counselling before pregnancy."
         }
       ],
       "sources": [
@@ -289,7 +339,21 @@
           "bold": true
         },
         {
-          "text": ", even when the symptom has passed. Look for a short PR with a delta wave (WPW), a long QT, a Brugada pattern, LVH or deep Q waves of HCM, heart block, and ectopics. Check haemoglobin, TSH, electrolytes and glucose, and echo if there is a murmur, an abnormal ECG or heart failure. Red flags (syncope, exertion, structural disease, a family history of sudden death, or a broad-complex tachycardia) need urgent cardiology review, not reassurance."
+          "text": ", even when the symptom has passed. Look for a short PR with a delta wave (WPW), a long QT, a "
+        },
+        {
+          "text": "Brugada pattern",
+          "concept": "brugada-syndrome"
+        },
+        {
+          "text": ", LVH or deep Q waves of HCM, heart block, and ectopics. Check haemoglobin, TSH, electrolytes and glucose, and echo if there is a murmur, an abnormal ECG or heart failure. Red flags (syncope, exertion, structural disease, a family history of sudden death, or a "
+        },
+        {
+          "text": "broad-complex tachycardia",
+          "concept": "wide-complex-tachycardia"
+        },
+        {
+          "text": ") need urgent cardiology review, not reassurance."
         }
       ]
     },
@@ -327,7 +391,8 @@
               },
               {
                 "text": "implantable loop recorder",
-                "bold": true
+                "bold": true,
+                "concept": "implantable-loop-recorder"
               },
               {
                 "text": " if rare and serious (for example with syncope)"

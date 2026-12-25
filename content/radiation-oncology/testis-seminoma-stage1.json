@@ -1,0 +1,2360 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "testis-seminoma-stage1",
+    "title": "Testicular seminoma stage I: spread, risk, surveillance, carboplatin and 20 Gy",
+    "book": "perez-brady-8e",
+    "chapter": 74,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 37
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Stage I seminoma",
+      "Seminoma surveillance",
+      "Adjuvant carboplatin seminoma",
+      "MRC TE19",
+      "MRC TE18",
+      "Para-aortic radiotherapy seminoma",
+      "Seminoma radiotherapy dose",
+      "TRISST trial"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4820,
+      "to": 4859
+    },
+    "guidelines": [
+      "NCCN Guidelines: Testicular Cancer (current version)",
+      "ESMO Clinical Practice Guideline: testicular seminoma and non-seminoma (Oldenburg, Ann Oncol 2022)",
+      "EAU Guidelines on Testicular Cancer (2024/2025 update)",
+      "AJCC Cancer Staging Manual 8th edition (2017): testis",
+      "IGCCCG classification (1997) and its 2021 seminoma update (Beyer, J Clin Oncol 2021)",
+      "Royal College of Radiologists: Radiotherapy dose fractionation, 4th edition, testicular cancer",
+      "QUANTEC (kidney)",
+      "CTCAE v5.0",
+      "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T09:00:00Z"
+  },
+  "warmup": [
+    "q-ts1-surv",
+    "q-ts1-te19"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-seminoma",
+      "name": "Seminoma",
+      "definition": [
+        {
+          "text": "Radiosensitive germ cell tumour. About 80% are stage I; without adjuvant treatment 15 to 20% of these relapse, mostly in the retroperitoneum. Size over 4 cm and rete testis invasion raise risk."
+        }
+      ],
+      "block": "b-ts1-risk"
+    },
+    {
+      "slug": "ro-igcccg-classification",
+      "name": "IGCCCG classification",
+      "definition": [
+        {
+          "text": "Risk grouping that guides chemotherapy for metastatic germ cell tumours. Seminoma is never poor risk: it is good risk unless there are non-pulmonary visceral metastases, which make it intermediate."
+        }
+      ],
+      "block": "b-ts1-igcccg"
+    },
+    {
+      "slug": "ro-calvert-formula",
+      "name": "Calvert formula",
+      "definition": [
+        {
+          "text": "Carboplatin dosing by kidney function. For AUC 7 the dose in mg is 7 x (GFR + 25). Use a measured GFR where you can, since an estimated clearance can under-dose."
+        }
+      ],
+      "block": "b-ts1-carbo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ts1-bio",
+      "level": 1,
+      "text": "Germ cell tumours for the radiation oncologist: biology, spread and work-up",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-epi",
+      "content": [
+        {
+          "text": "Germ cell tumours make up only about "
+        },
+        {
+          "text": "1% of cancers in men",
+          "bold": true
+        },
+        {
+          "text": ", but in Europe and North America no other cancer is as frequent between roughly 15 and 40 years. Seminoma peaks in the early 30s; nonseminoma arrives about a decade earlier. Risk rises with "
+        },
+        {
+          "text": "cryptorchidism",
+          "bold": true
+        },
+        {
+          "text": " (about six-fold on the undescended side and about two-fold on the descended side; orchidopexy lowers but does not remove the excess), a "
+        },
+        {
+          "text": "previous testicular cancer",
+          "bold": true
+        },
+        {
+          "text": ", a brother or father with the disease, and "
+        },
+        {
+          "text": "infertility with abnormal semen",
+          "bold": true
+        },
+        {
+          "text": ". Poor semen quality, maldescent, hypospadias and cancer are thought to share one cause in fetal life (testicular dysgenesis). Over 60, a testicular mass is more often "
+        },
+        {
+          "text": "lymphoma",
+          "bold": true
+        },
+        {
+          "text": " than a germ cell tumour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-path",
+      "caption": "Germ cell tumours by origin (WHO 2022), and what each means for treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Members",
+        "Points that change management"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-path-r1",
+          "cells": [
+            [
+              {
+                "text": "From GCNIS",
+                "bold": true
+              },
+              {
+                "text": " (chromosome 12p gain)"
+              }
+            ],
+            [
+              {
+                "text": "Seminoma; embryonal carcinoma, postpubertal yolk sac tumour, choriocarcinoma, postpubertal teratoma; mixed tumours"
+              }
+            ],
+            [
+              {
+                "text": "Seminoma is very radiosensitive and chemosensitive. Any nonseminoma element makes the whole tumour a nonseminoma for treatment."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-path-r2",
+          "cells": [
+            [
+              {
+                "text": "Not from GCNIS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Spermatocytic tumour; prepubertal yolk sac tumour and teratoma"
+              }
+            ],
+            [
+              {
+                "text": "Spermatocytic tumour: older men (mean late 50s), almost always cured by orchiectomy; no adjuvant treatment. The sarcomatous variant spreads and resists chemotherapy."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-path-r3",
+          "cells": [
+            [
+              {
+                "text": "Precursor: GCNIS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Atypical germ cells lining seminiferous tubules (PLAP positive)"
+              }
+            ],
+            [
+              {
+                "text": "Seen beside over 95% of invasive tumours; about half progress to invasion within 5 years. Low-dose testicular RT (18 to 20 Gy) eradicates it."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-path-r4",
+          "cells": [
+            [
+              {
+                "text": "Sex cord-stromal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Leydig, Sertoli, granulosa cell tumours"
+              }
+            ],
+            [
+              {
+                "text": "3 to 4% of testis tumours, mostly benign; no routine role for RT."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-spread",
+      "content": [
+        {
+          "text": "The testis develops near "
+        },
+        {
+          "text": "L1 to L2",
+          "bold": true
+        },
+        {
+          "text": " and carries its lymphatics down with it, so the "
+        },
+        {
+          "text": "first-echelon nodes are retroperitoneal",
+          "bold": true
+        },
+        {
+          "text": ", not inguinal. The "
+        },
+        {
+          "text": "left testis",
+          "bold": true
+        },
+        {
+          "text": " drains along the testicular vein to "
+        },
+        {
+          "text": "left para-aortic nodes just below the left renal vein",
+          "bold": true
+        },
+        {
+          "text": "; the "
+        },
+        {
+          "text": "right testis",
+          "bold": true
+        },
+        {
+          "text": " drains first to "
+        },
+        {
+          "text": "precaval and interaortocaval nodes",
+          "bold": true
+        },
+        {
+          "text": ". Crossover goes mainly from right to left. From the retroperitoneum, seminoma climbs in order: cisterna chyli, mediastinum, then the "
+        },
+        {
+          "text": "left supraclavicular fossa",
+          "bold": true
+        },
+        {
+          "text": "; blood-borne spread (lung first) is uncommon in pure seminoma. "
+        },
+        {
+          "text": "Previous inguinal or scrotal surgery",
+          "bold": true
+        },
+        {
+          "text": " (orchidopexy, hernia repair, scrotal orchiectomy) can divert drainage to "
+        },
+        {
+          "text": "ipsilateral iliac and inguinal nodes",
+          "bold": true
+        },
+        {
+          "text": ", and tumour reaching the scrotum drains to inguinal nodes."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ts1-scrotal-trap",
+      "title": "Where people go wrong: treating the scrotum after scrotal violation",
+      "content": [
+        {
+          "text": "Cutting through the scrotum (a transscrotal orchiectomy, open biopsy or needle aspiration) buys a small excess of "
+        },
+        {
+          "text": "scrotal",
+          "bold": true
+        },
+        {
+          "text": " recurrence, roughly 3% against well under 1% in a pooled review, and nothing else: "
+        },
+        {
+          "text": "distant relapse and survival are unchanged",
+          "bold": true
+        },
+        {
+          "text": ". So it is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " a reason to irradiate the hemiscrotum or groin in stage I. If RT is chosen anyway, the altered lymph drainage is a reason to add the "
+        },
+        {
+          "text": "ipsilateral pelvic nodes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ts1-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "b-ts1-workup-i1",
+          "text": [
+            {
+              "text": "History",
+              "bold": true
+            },
+            {
+              "text": ": undescended testis, orchidopexy, hernia or scrotal surgery, fertility plans."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-workup-i2",
+          "text": [
+            {
+              "text": "Scrotal ultrasound of both testes",
+              "bold": true
+            },
+            {
+              "text": ": a solid, vascular intratesticular mass is cancer until proven otherwise; look for microlithiasis and an atrophic opposite testis (under 30 years with atrophy: roughly one in three has GCNIS, so a biopsy is discussed)."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-workup-i3",
+          "text": [
+            {
+              "text": "Markers before and after orchiectomy",
+              "bold": true
+            },
+            {
+              "text": ": AFP, beta-hCG, LDH. Read the post-orchiectomy value against half-lives: "
+            },
+            {
+              "text": "AFP about 5 to 7 days, hCG about 1 to 3 days",
+              "bold": true
+            },
+            {
+              "text": " (EAU). The 8e text quotes a shorter hCG half-life of 18 to 24 hours; either way, a level that plateaus instead of falling means residual disease."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-workup-i4",
+          "text": [
+            {
+              "text": "Radical inguinal orchiectomy",
+              "bold": true
+            },
+            {
+              "text": " with high ligation of the cord at the internal ring; never a scrotal approach."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-workup-i5",
+          "text": [
+            {
+              "text": "CT abdomen and pelvis",
+              "bold": true
+            },
+            {
+              "text": " (MRI is an accepted alternative); "
+            },
+            {
+              "text": "chest CT",
+              "bold": true
+            },
+            {
+              "text": " for nonseminoma and for seminoma with an abnormal abdomen or chest film. Brain MRI for choriocarcinoma, very high hCG, or symptoms."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-workup-i6",
+          "text": [
+            {
+              "text": "Offer sperm banking before any treatment",
+              "bold": true
+            },
+            {
+              "text": ", including before para-aortic RT and carboplatin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ts1-markers",
+      "content": [
+        {
+          "text": "A raised AFP excludes pure seminoma.",
+          "bold": true
+        },
+        {
+          "text": " When the report reads seminoma and the AFP is truly up, the lab has missed a nonseminoma component somewhere in the specimen: manage the man as nonseminoma. hCG is different: a modest rise is seen in about 15 to 30% of seminomas, comes from syncytiotrophoblast cells and carries no prognostic weight. Before acting on any marker, exclude false positives: liver disease for AFP; hypogonadism (LH cross-reaction) and cannabis use for hCG."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-imaging",
+      "content": [
+        {
+          "text": "CT reads nodes by size: a short axis "
+        },
+        {
+          "text": "over about 1 cm",
+          "bold": true
+        },
+        {
+          "text": " in the landing zone is suspicious, and smaller nodes in the expected drainage site deserve a short-interval rescan rather than treatment. "
+        },
+        {
+          "text": "FDG-PET has no place in first staging",
+          "bold": true
+        },
+        {
+          "text": ": small deposits (below about 5 mm) and teratoma are invisible to it. Its real job in seminoma is the "
+        },
+        {
+          "text": "post-chemotherapy residual mass",
+          "bold": true
+        },
+        {
+          "text": " (see the companion note *Testicular seminoma stage II, nonseminoma and late effects*)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-afp",
+      "questionId": "q-ts1-afp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-drain",
+      "questionId": "q-ts1-drain"
+    },
+    {
+      "type": "heading",
+      "id": "h-ts1-stage",
+      "level": 1,
+      "text": "Staging and the risk of relapse in stage I seminoma",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-tnm",
+      "caption": "AJCC 8th edition (2017) testis: the parts that decide treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition (own summary)"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-tnm-r1",
+          "cells": [
+            [
+              {
+                "text": "pT1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Confined to testis (may involve rete testis), no LVI. "
+              },
+              {
+                "text": "For pure seminoma only",
+                "bold": true
+              },
+              {
+                "text": ": pT1a under 3 cm, pT1b 3 cm or more."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r2",
+          "cells": [
+            [
+              {
+                "text": "pT2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "LVI, or invasion of hilar soft tissue or epididymis, or through the tunica albuginea into the tunica vaginalis."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r3",
+          "cells": [
+            [
+              {
+                "text": "pT3 / pT4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Spermatic cord / scrotum."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r4",
+          "cells": [
+            [
+              {
+                "text": "N1 / N2 / N3",
+                "bold": true
+              },
+              {
+                "text": " (clinical)"
+              }
+            ],
+            [
+              {
+                "text": "Nodes up to 2 cm / over 2 to 5 cm / over 5 cm."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r5",
+          "cells": [
+            [
+              {
+                "text": "M1a / M1b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Non-regional nodes or lung / other viscera (liver, bone, brain)."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r6",
+          "cells": [
+            [
+              {
+                "text": "S0 to S3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Post-orchiectomy markers. S1: LDH under 1.5 times normal, hCG under 5,000, AFP under 1,000. S3: LDH over 10 times, hCG over 50,000 or AFP over 10,000."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-tnm-r7",
+          "cells": [
+            [
+              {
+                "text": "Stage groups",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "I: N0 M0 (IS: markers stay raised). "
+              },
+              {
+                "text": "IIA N1, IIB N2, IIC N3",
+                "bold": true
+              },
+              {
+                "text": " (S0 to S1). III: M1, or any N with S2 to S3."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-igcccg",
+      "content": [
+        {
+          "text": "For metastatic disease the "
+        },
+        {
+          "text": "IGCCCG classification",
+          "bold": true
+        },
+        {
+          "text": " (1997, updated 2021) replaces the anatomy as the guide to chemotherapy. "
+        },
+        {
+          "text": "Seminoma has no poor-risk group",
+          "bold": true
+        },
+        {
+          "text": ": it is good risk unless there are "
+        },
+        {
+          "text": "non-pulmonary visceral metastases",
+          "bold": true
+        },
+        {
+          "text": " (intermediate). AFP must be normal for seminoma, and hCG and LDH do not move it between groups in the 1997 system. The 2021 seminoma update added that "
+        },
+        {
+          "text": "LDH above 2.5 times normal",
+          "bold": true
+        },
+        {
+          "text": " marks a worse subgroup within good risk. About 90% of metastatic seminomas are good risk, with 5-year survival around 95%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-risk",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "80% of seminomas are stage I",
+          "bold": true
+        },
+        {
+          "text": ", and about "
+        },
+        {
+          "text": "15 to 20% of these relapse",
+          "bold": true
+        },
+        {
+          "text": " without adjuvant treatment, almost always in the retroperitoneum. The classic pooled analysis of four centres (Warde, JCO 2002; 638 men) named two independent factors: "
+        },
+        {
+          "text": "primary over 4 cm",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "rete testis invasion",
+          "bold": true
+        },
+        {
+          "text": "; relapse ran from about 12% with neither to about 32% with both. Later work added "
+        },
+        {
+          "text": "LVI",
+          "bold": true
+        },
+        {
+          "text": ", hilar soft-tissue invasion and a raised pre-orchiectomy hCG or LDH (Danish national data). The "
+        },
+        {
+          "text": "EAU guideline panel's individual-patient analysis",
+          "bold": true
+        },
+        {
+          "text": " (1,016 men on surveillance) built three groups:"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-eau-risk",
+      "caption": "EAU individual-patient risk groups for stage I seminoma on surveillance (5-year relapse)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Who (size; RTI; LVI)",
+        "Share",
+        "Relapse"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-eau-risk-r1",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Up to 5 cm with neither RTI nor LVI, or up to 2 cm with one of them"
+              }
+            ],
+            [
+              {
+                "text": "About 56%"
+              }
+            ],
+            [
+              {
+                "text": "About 8%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-eau-risk-r2",
+          "cells": [
+            [
+              {
+                "text": "Intermediate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Everyone not low or high"
+              }
+            ],
+            [
+              {
+                "text": "About 41%"
+              }
+            ],
+            [
+              {
+                "text": "About 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-eau-risk-r3",
+          "cells": [
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over 5 cm with both RTI and LVI"
+              }
+            ],
+            [
+              {
+                "text": "Under 3%"
+              }
+            ],
+            [
+              {
+                "text": "About 44%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ts1-risk-pearl",
+      "content": [
+        {
+          "text": "Risk factors tell you who relapses, not who dies.",
+          "bold": true
+        },
+        {
+          "text": " Cause-specific survival is close to 100% whatever you choose, because relapse is caught small and salvaged. Even in a Danish cohort of tumours 6 cm or more, adjuvant RT cut 10-year recurrence from about 32% to 3% with "
+        },
+        {
+          "text": "no difference in overall survival",
+          "bold": true
+        },
+        {
+          "text": ". So risk factors guide the conversation about adjuvant treatment, not a mandate for it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-risk",
+      "questionId": "q-ts1-risk"
+    },
+    {
+      "type": "heading",
+      "id": "h-ts1-surv",
+      "level": 1,
+      "text": "Surveillance: the default for stage I seminoma",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-surv-why",
+      "content": [
+        {
+          "text": "Practice has swung from routine adjuvant RT to surveillance. In British Columbia and Oregon, surveillance rose from under half to almost nine in ten patients across 1999 to 2008, and in Australia and New Zealand adjuvant RT has almost disappeared. The case is simple: "
+        },
+        {
+          "text": "over 80% of men are cured by orchiectomy alone",
+          "bold": true
+        },
+        {
+          "text": ", a relapse is found early on scans and cured by RT or chemotherapy, and Danish population data show "
+        },
+        {
+          "text": "no excess deaths or second cancers",
+          "bold": true
+        },
+        {
+          "text": " from surveillance out to 20 years. NCCN, ESMO and EAU all make surveillance the "
+        },
+        {
+          "text": "preferred",
+          "bold": true
+        },
+        {
+          "text": " option for stage I seminoma, including most higher-risk men."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-surv-facts",
+      "caption": "What surveillance series show (pooled from the large series)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-surv-facts-r1",
+          "cells": [
+            [
+              {
+                "text": "Relapse rate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 13 to 20% (higher with risk factors)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-surv-facts-r2",
+          "cells": [
+            [
+              {
+                "text": "Timing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Median about 14 months; over 90% within 3 years; a small tail (a few percent) after 5 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-surv-facts-r3",
+          "cells": [
+            [
+              {
+                "text": "Site",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Retroperitoneum in about 85 to 95%; mediastinum or lung uncommon; inguinal mainly after scrotal surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-surv-facts-r4",
+          "cells": [
+            [
+              {
+                "text": "Stage at relapse",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Almost all IGCCCG good risk and small (IIA to IIB)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-surv-facts-r5",
+          "cells": [
+            [
+              {
+                "text": "Salvage",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "RT or chemotherapy (now often BEP or EP); second relapse is rare and itself salvageable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-surv-facts-r6",
+          "cells": [
+            [
+              {
+                "text": "Survival",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cause-specific about 99 to 100%; outcomes after relapse match those of men who present with stage II"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-trisst",
+      "content": [
+        {
+          "text": "How to follow.",
+          "bold": true
+        },
+        {
+          "text": " The "
+        },
+        {
+          "text": "TRISST",
+          "bold": true
+        },
+        {
+          "text": " trial (Joffe, JCO 2022; 669 men) randomised imaging schedules of "
+        },
+        {
+          "text": "seven vs three scans",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "CT vs MRI",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "MRI was ",
+          "bold": true
+        },
+        {
+          "text": "non-inferior",
+          "bold": true,
+          "concept": "ro-non-inferiority"
+        },
+        {
+          "text": " to CT",
+          "bold": true
+        },
+        {
+          "text": ", and the three-scan schedule met its non-inferiority margin for relapse over 5 cm at 6 years, although such bulky relapses were commoner with three scans (2.8% against 0.3%). A consensus schedule drawn from the guidelines (Chavarriaga, BJU Int 2023) is: "
+        },
+        {
+          "text": "CT or MRI of abdomen and pelvis every 6 months for 2 years, then yearly to year 5",
+          "bold": true
+        },
+        {
+          "text": ", with optional scans at years 7 and 9. "
+        },
+        {
+          "text": "Routine chest X-ray and tumour markers add nothing",
+          "bold": true
+        },
+        {
+          "text": " in stage I seminoma surveillance and can be dropped. Use "
+        },
+        {
+          "text": "MRI or low-dose CT",
+          "bold": true
+        },
+        {
+          "text": " where you can, since these are young men facing many scans."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ts1-surv-trap",
+      "title": "Where people go wrong: surveillance for a man who will not come back",
+      "content": [
+        {
+          "text": "Surveillance only works with "
+        },
+        {
+          "text": "reliable follow-up",
+          "bold": true
+        },
+        {
+          "text": ". A man who lives far away, cannot afford scans, or has missed appointments may present with a "
+        },
+        {
+          "text": "bulky relapse",
+          "bold": true
+        },
+        {
+          "text": " that needs BEP instead of a small one cured more gently. For him, a single dose of "
+        },
+        {
+          "text": "carboplatin",
+          "bold": true
+        },
+        {
+          "text": " (or RT) after orchiectomy is the safer plan. Ask about travel, cost and phone contact before you offer surveillance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-surv",
+      "questionId": "q-ts1-surv"
+    },
+    {
+      "type": "list",
+      "id": "b-ts1-surv-salvage",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "b-ts1-surv-salvage-i1",
+          "text": [
+            {
+              "text": "Small retroperitoneal relapse (IIA, or small IIB)",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "dog-leg",
+              "concept": "ro-dog-leg-field"
+            },
+            {
+              "text": " RT, chemotherapy (3 BEP or 4 EP), or a trial approach such as carboplatin plus RT (SAKK 01/10)."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-surv-salvage-i2",
+          "text": [
+            {
+              "text": "Larger or multiple nodes, or outside the abdomen",
+              "bold": true
+            },
+            {
+              "text": ": cisplatin chemotherapy."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-surv-salvage-i3",
+          "text": [
+            {
+              "text": "Outcome",
+              "bold": true
+            },
+            {
+              "text": ": long-term cause-specific survival close to 100%. In a combined IGCCCG analysis, men relapsing on surveillance did at least as well as men presenting with de novo metastatic seminoma."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ts1-adj",
+      "level": 1,
+      "text": "Adjuvant options: carboplatin and 20 Gy, and how to plan the field",
+      "minutes": 12
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-mrc",
+      "caption": "The three MRC trials that set stage I seminoma adjuvant practice",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Question",
+        "Result that changed practice"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-mrc-r1",
+          "cells": [
+            [
+              {
+                "text": "MRC TE10",
+                "bold": true
+              },
+              {
+                "text": " (Fosså, JCO 1999; 478 men)"
+              }
+            ],
+            [
+              {
+                "text": "Para-aortic (PA) vs dog-leg (DL), 30 Gy in 15"
+              }
+            ],
+            [
+              {
+                "text": "Same 3-year relapse-free survival (about 96%) and survival; PA had "
+              },
+              {
+                "text": "less nausea and less marrow suppression",
+                "bold": true
+              },
+              {
+                "text": " and better sperm counts. Pelvic relapses occurred only in the PA arm (about 2%). Men with previous inguinal or scrotal surgery were excluded."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-mrc-r2",
+          "cells": [
+            [
+              {
+                "text": "MRC TE18",
+                "bold": true
+              },
+              {
+                "text": " (Jones, JCO 2005; 625 men)"
+              }
+            ],
+            [
+              {
+                "text": "30 Gy in 15 vs "
+              },
+              {
+                "text": "20 Gy in 10",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Relapse-free survival the same (about 97%); "
+              },
+              {
+                "text": "more lethargy and time off work at 30 Gy",
+                "bold": true
+              },
+              {
+                "text": " in the first weeks. 20 Gy in 10 became the standard dose."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-mrc-r3",
+          "cells": [
+            [
+              {
+                "text": "MRC TE19 / EORTC 30982",
+                "bold": true
+              },
+              {
+                "text": " (Oliver, Lancet 2005; JCO 2011; 1,477 men)"
+              }
+            ],
+            [
+              {
+                "text": "One dose of "
+              },
+              {
+                "text": "carboplatin AUC 7",
+                "bold": true
+              },
+              {
+                "text": " vs RT (mostly PA, 20 or 30 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "5-year relapse-free survival "
+              },
+              {
+                "text": "94.7% carboplatin vs 96.0% RT",
+                "bold": true
+              },
+              {
+                "text": ", non-inferior. Relapses after carboplatin were mostly "
+              },
+              {
+                "text": "para-aortic",
+                "bold": true
+              },
+              {
+                "text": "; after RT mostly pelvic or distant. "
+              },
+              {
+                "text": "Fewer new contralateral germ cell tumours with carboplatin",
+                "bold": true
+              },
+              {
+                "text": " (2 vs 15). Mild acute toxicity."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-carbo",
+      "content": [
+        {
+          "text": "Carboplatin dose.",
+          "bold": true
+        },
+        {
+          "text": " One cycle at "
+        },
+        {
+          "text": "AUC 7",
+          "bold": true
+        },
+        {
+          "text": ", with the dose from the Calvert formula: "
+        },
+        {
+          "text": "dose (mg) = 7 x (GFR + 25)",
+          "bold": true
+        },
+        {
+          "text": ". TE19 used a "
+        },
+        {
+          "text": "measured GFR",
+          "bold": true
+        },
+        {
+          "text": " (isotope clearance); an estimated creatinine clearance can under-dose, and under-dosing was linked to more relapses, so measure it where you can. Some centres give two cycles to higher-risk men (Spanish risk-adapted series: relapse about 3%), though one cycle is the trial-tested standard. Relapse after carboplatin is mostly retroperitoneal and is cured with cisplatin combination chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ts1-compare",
+      "caption": "Stage I seminoma: the three choices side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Surveillance",
+        "Carboplatin AUC 7 x 1",
+        "Para-aortic RT 20 Gy in 10"
+      ],
+      "rows": [
+        {
+          "id": "b-ts1-compare-r1",
+          "cells": [
+            [
+              {
+                "text": "5-year relapse",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 15 to 20% (8% low risk, up to 44% high risk)"
+              }
+            ],
+            [
+              {
+                "text": "About 4 to 5%"
+              }
+            ],
+            [
+              {
+                "text": "About 3 to 4%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-compare-r2",
+          "cells": [
+            [
+              {
+                "text": "Where it relapses",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Retroperitoneum"
+              }
+            ],
+            [
+              {
+                "text": "Retroperitoneum"
+              }
+            ],
+            [
+              {
+                "text": "Pelvis, mediastinum, distant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-compare-r3",
+          "cells": [
+            [
+              {
+                "text": "Follow-up imaging",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Most intensive"
+              }
+            ],
+            [
+              {
+                "text": "Abdominal scans still needed"
+              }
+            ],
+            [
+              {
+                "text": "Pelvic imaging needed after PA-only fields"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-compare-r4",
+          "cells": [
+            [
+              {
+                "text": "Main late concern",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Scan radiation dose (use MRI)"
+              }
+            ],
+            [
+              {
+                "text": "Long-term effects not fully known; one German series suggested more second cancers (small numbers)"
+              }
+            ],
+            [
+              {
+                "text": "Second solid cancers",
+                "bold": true
+              },
+              {
+                "text": " (stomach, pancreas, bladder) and cardiovascular risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "b-ts1-compare-r5",
+          "cells": [
+            [
+              {
+                "text": "Current guideline position",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Preferred (NCCN, ESMO, EAU)"
+              }
+            ],
+            [
+              {
+                "text": "Accepted alternative when surveillance is unsuitable"
+              }
+            ],
+            [
+              {
+                "text": "NCCN: less preferred option; ESMO 2022 and EAU: generally not recommended as adjuvant therapy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ts1-rt-trap",
+      "title": "Where people go wrong: the 8e-era default",
+      "content": [
+        {
+          "text": "Older texts (and many exam answers) still name adjuvant RT as the standard after orchiectomy. That is out of date. "
+        },
+        {
+          "text": "Surveillance is the default",
+          "bold": true
+        },
+        {
+          "text": "; carboplatin is the usual alternative; adjuvant RT is kept for a man who is unsuitable for both (for example, cannot attend surveillance and has a contraindication to carboplatin). The 8e chapter itself describes this shift; ESMO 2022 and EAU go further and advise against routine adjuvant RT because of "
+        },
+        {
+          "text": "second cancers",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-te19",
+      "questionId": "q-ts1-te19"
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-fields",
+      "content": [
+        {
+          "text": "The para-aortic field.",
+          "bold": true
+        },
+        {
+          "text": " If RT is used for stage I, treat the "
+        },
+        {
+          "text": "para-aortic and paracaval nodes only",
+          "bold": true
+        },
+        {
+          "text": " unless the pelvic drainage may have been changed. Conventional landmark borders (AP-PA): "
+        },
+        {
+          "text": "superior at the T10/T11 interspace",
+          "bold": true
+        },
+        {
+          "text": " (older fields used T9/T10, and some centres use T11/T12), "
+        },
+        {
+          "text": "inferior at the L5/S1 interspace",
+          "bold": true
+        },
+        {
+          "text": ", width about "
+        },
+        {
+          "text": "9 to 11 cm covering the transverse processes",
+          "bold": true
+        },
+        {
+          "text": ". For a "
+        },
+        {
+          "text": "left-sided",
+          "bold": true
+        },
+        {
+          "text": " tumour, widen the left border to cover the "
+        },
+        {
+          "text": "left renal hilum",
+          "bold": true
+        },
+        {
+          "text": ", shaping a block over the kidney. Add the "
+        },
+        {
+          "text": "ipsilateral common and external iliac nodes (a dog-leg)",
+          "bold": true
+        },
+        {
+          "text": " when there was "
+        },
+        {
+          "text": "previous inguinal, scrotal or pelvic surgery",
+          "bold": true
+        },
+        {
+          "text": ". The inguinal scar, inguinal nodes and hemiscrotum are not treated. In the German single-arm para-aortic trial (Classen, Br J Cancer 2004; about 700 men) 8-year disease-free survival was about 95%; there were no in-field relapses, and most failures were in the ipsilateral pelvic nodes just below the field."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-ctv",
+      "content": [
+        {
+          "text": "CT-based volumes.",
+          "bold": true
+        },
+        {
+          "text": " Plan on CT, supine, arms by the sides. Contour the "
+        },
+        {
+          "text": "IVC and aorta",
+          "bold": true
+        },
+        {
+          "text": " from about the T11/T12 level to the aortic bifurcation and grow a vessel-based CTV: in a mapping study of 90 men with nodal disease (Paly, Radiother Oncol 2013), nearly all nodes lay within about "
+        },
+        {
+          "text": "2.5 cm lateral and posterior and about 2 cm anterior",
+          "bold": true
+        },
+        {
+          "text": " of the great vessels, and none above L1. Include the left renal hilum on the left. Add about "
+        },
+        {
+          "text": "0.5 to 1 cm for PTV",
+          "bold": true
+        },
+        {
+          "text": " (local IGRT practice decides). Check on beam's-eye view that the kidneys are spared as far as the target allows."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ts1-dose",
+      "content": [
+        {
+          "text": "Dose and delivery.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "20 Gy in 10 fractions over 2 weeks",
+          "bold": true
+        },
+        {
+          "text": " (MRC TE18; NCCN preferred; RCR UK schedule). NCCN also lists "
+        },
+        {
+          "text": "25.5 Gy in 17",
+          "bold": true
+        },
+        {
+          "text": "; many North American centres used "
+        },
+        {
+          "text": "25 Gy in 20",
+          "bold": true
+        },
+        {
+          "text": " historically. Use "
+        },
+        {
+          "text": "parallel-opposed",
+          "bold": true,
+          "concept": "ro-parallel-opposed-fields"
+        },
+        {
+          "text": " AP-PA photons",
+          "bold": true
+        },
+        {
+          "text": " (6 to 18 MV by separation); IMRT does not help much at this dose and spreads low dose to more tissue, which matters for second cancers. Protons are being studied for the same reason. Prescribe to midplane and keep kidney dose low (QUANTEC: mean kidney dose under about 15 to 18 Gy for both kidneys; here it is usually far lower). "
+        },
+        {
+          "text": "Give an antiemetic (",
+          "bold": true
+        },
+        {
+          "text": "5-HT3 antagonist",
+          "bold": true,
+          "concept": "ro-radiation-nausea-vomiting"
+        },
+        {
+          "text": ") before each fraction",
+          "bold": true
+        },
+        {
+          "text": "; nausea and dyspepsia are the main acute effects (CTCAE v5)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ts1-shield",
+      "content": [
+        {
+          "text": "Protect the remaining testis.",
+          "bold": true
+        },
+        {
+          "text": " Over a full course the testis left behind picks up scatter of roughly "
+        },
+        {
+          "text": "0.3 to 1.5 Gy",
+          "bold": true
+        },
+        {
+          "text": "; the closer it sits to the field edge, the higher the figure. A 1 cm lead "
+        },
+        {
+          "text": "clamshell",
+          "bold": true,
+          "concept": "ro-testicular-shield"
+        },
+        {
+          "text": " cup around it lowers that about four-fold. Sperm counts can fall from about 0.5 Gy, and above about 2 Gy the damage may be permanent. Field choice matters too: in a Norwegian series the testis received a median of about 0.1 Gy with a para-aortic field against about 0.3 Gy with a dog-leg."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-field",
+      "questionId": "q-ts1-field"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ts1-dose",
+      "questionId": "q-ts1-dose"
+    },
+    {
+      "type": "india",
+      "id": "b-ts1-india",
+      "content": [
+        {
+          "text": "Testicular cancer is uncommon in India (age-standardised incidence about "
+        },
+        {
+          "text": "0.5 per 100,000",
+          "bold": true
+        },
+        {
+          "text": ", among the lowest worldwide), so most centres see a few cases a year. Indian series report "
+        },
+        {
+          "text": "later presentation",
+          "bold": true
+        },
+        {
+          "text": ", more scrotal violation and outcomes below Western figures; a Chandigarh series (ecancermedicalscience 2025, 44 men) reported 5-year overall survival of about 88% for seminoma and noted fewer stage I cases than in the West. "
+        },
+        {
+          "text": "Surveillance needs reliable follow-up and affordable scans",
+          "bold": true
+        },
+        {
+          "text": "; where travel, cost or contact is a problem, a single dose of "
+        },
+        {
+          "text": "carboplatin AUC 7",
+          "bold": true
+        },
+        {
+          "text": " is cheap, quick and avoids the risk of a missed bulky relapse. If RT is given, "
+        },
+        {
+          "text": "20 Gy in 10",
+          "bold": true
+        },
+        {
+          "text": " AP-PA is deliverable on a linear accelerator or cobalt-60 unit. Offer "
+        },
+        {
+          "text": "sperm banking",
+          "bold": true
+        },
+        {
+          "text": " before treatment; it is available in most metro centres but needs to be arranged before the first dose."
+        }
+      ],
+      "sources": [
+        "Gupta N et al. Testicular germ cell tumours, 10-year survival, India. ecancermedicalscience 2025;19:2003",
+        "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers",
+        "GLOBOCAN 2022 (IARC Global Cancer Observatory)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ts1-summary",
+      "points": [
+        {
+          "id": "b-ts1-summary-p1",
+          "text": [
+            {
+              "text": "Left testis drains to left para-aortic nodes below the renal vein; right to precaval and interaortocaval nodes; previous scrotal or inguinal surgery can divert drainage to iliac and inguinal nodes."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-summary-p2",
+          "text": [
+            {
+              "text": "A genuinely raised AFP means nonseminoma; modest hCG is common in seminoma."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-summary-p3",
+          "text": [
+            {
+              "text": "Stage I seminoma relapses in 15 to 20% without treatment; size over 4 cm, rete testis invasion and LVI raise the risk; survival is about 100% regardless."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-summary-p4",
+          "text": [
+            {
+              "text": "Surveillance is preferred: CT or MRI 6-monthly for 2 years then yearly to 5 years; MRI is non-inferior (TRISST); no routine chest X-ray or markers."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-summary-p5",
+          "text": [
+            {
+              "text": "Carboplatin AUC 7 once (TE19) is non-inferior to RT and lowers contralateral tumours; dose = 7 x (GFR + 25) with measured GFR."
+            }
+          ]
+        },
+        {
+          "id": "b-ts1-summary-p6",
+          "text": [
+            {
+              "text": "If RT: para-aortic only (TE10), 20 Gy in 10 (TE18); dog-leg only after previous inguinal or scrotal surgery; shield the other testis."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ts1-afp",
+      "stem": "A 29-year-old has a right orchiectomy showing pure classic seminoma, 3 cm, no LVI. Pre-orchiectomy AFP was 85 ng/mL and is 60 ng/mL 2 weeks later; hCG is normal; liver tests are normal. CT abdomen and chest are clear. What is the right management frame?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage I seminoma: offer surveillance"
+        },
+        {
+          "key": "B",
+          "text": "Stage I seminoma: give carboplatin AUC 7 once because a marker is raised"
+        },
+        {
+          "key": "C",
+          "text": "Treat as a nonseminoma, because a raised AFP means a nonseminoma element"
+        },
+        {
+          "key": "D",
+          "text": "Para-aortic RT 20 Gy in 10, since seminoma is radiosensitive"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The pathology report says seminoma and the scan is clean, so seminoma surveillance looks right.",
+          "B": "A raised marker feels like a reason for adjuvant therapy, and carboplatin is the seminoma adjuvant.",
+          "D": "Seminoma is radiosensitive, but the diagnosis here is no longer pure seminoma."
+        },
+        "whyRight": "**Pure seminoma does not make AFP.** A true AFP rise (liver causes excluded) means an unsampled **nonseminoma** element, so the man is managed on the **nonseminoma** pathway. AFP falling slowly in keeping with its 5 to 7 day half-life also needs to be followed to normal; a plateau would mean stage IS.",
+        "memoryCues": [
+          "AFP up = not pure seminoma.",
+          "Check liver causes before you act on AFP."
+        ],
+        "allOptions": {
+          "A": "Wrong pathway.",
+          "B": "Wrong pathway.",
+          "C": "Correct.",
+          "D": "Wrong pathway."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          },
+          {
+            "source": "EAU Guidelines on Testicular Cancer (2024/2025 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "markers",
+        "pathology"
+      ],
+      "teaches": [
+        "b-ts1-markers"
+      ]
+    },
+    {
+      "id": "q-ts1-drain",
+      "stem": "A 34-year-old had a left inguinal hernia repair at age 10. He now has stage I seminoma of the left testis and, after discussion, is unsuitable for surveillance or carboplatin. Which RT volume is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Para-aortic nodes only, with the left renal hilum"
+        },
+        {
+          "key": "B",
+          "text": "Para-aortic and left renal hilar nodes plus left common and external iliac nodes (dog-leg)"
+        },
+        {
+          "key": "C",
+          "text": "Dog-leg plus the left hemiscrotum and inguinal scar"
+        },
+        {
+          "key": "D",
+          "text": "Para-aortic, pelvic and mediastinal nodes"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PA-only is the standard stage I field after TE10, and the left hilum is correctly included.",
+          "C": "Altered drainage sounds like a reason to cover everything below the field, including the scar.",
+          "D": "Seminoma climbs in order to the mediastinum, so prophylactic mediastinal RT once seemed logical."
+        },
+        "whyRight": "Previous **inguinal surgery can reroute testicular lymph to the iliac (and inguinal) nodes**, so the field is extended to the **ipsilateral iliac nodes: a dog-leg**. TE10 excluded such men. Scar, inguinal nodes and hemiscrotum are not routinely irradiated, and mediastinal RT is obsolete (toxic, and relapses are salvaged by chemotherapy).",
+        "memoryCues": [
+          "Previous groin surgery: dog-leg.",
+          "Left tumour: include left renal hilum."
+        ],
+        "allOptions": {
+          "A": "Misses iliac nodes.",
+          "B": "Correct.",
+          "C": "Overtreatment.",
+          "D": "Obsolete."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          },
+          {
+            "source": "ESMO Clinical Practice Guideline: testicular seminoma and non-seminoma (Oldenburg, Ann Oncol 2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique",
+        "anatomy"
+      ],
+      "teaches": [
+        "b-ts1-spread",
+        "b-ts1-fields"
+      ]
+    },
+    {
+      "id": "q-ts1-risk",
+      "stem": "A 31-year-old has stage I seminoma: 6.5 cm primary with rete testis invasion and LVI. Markers are normal after surgery. He lives near the hospital and wants the least treatment that is safe. What should you tell him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He must have adjuvant treatment because his relapse risk is over 40%"
+        },
+        {
+          "key": "B",
+          "text": "Surveillance is still reasonable: his relapse risk is high, but cure after relapse is near certain"
+        },
+        {
+          "key": "C",
+          "text": "Surveillance is reasonable only with monthly CT for the first year"
+        },
+        {
+          "key": "D",
+          "text": "He needs BEP for 1 cycle like a high-risk nonseminoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A relapse risk above 40% sounds too high to leave untreated.",
+          "C": "High risk feels like it needs more frequent scans.",
+          "D": "One cycle of BEP is the adjuvant for high-risk stage I nonseminoma, so it can seem to fit high-risk seminoma too."
+        },
+        "whyRight": "He is in the **EAU high-risk group (about 44% relapse)**, but **overall survival does not differ** between surveillance and adjuvant treatment because relapses are found early and cured. Guidelines let a reliable man choose surveillance; carboplatin AUC 7 once is the reasonable alternative if he prefers fewer relapses. Monthly CT adds radiation without benefit; BEP is not a seminoma adjuvant.",
+        "memoryCues": [
+          "Risk factors predict relapse, not death.",
+          "Seminoma adjuvant = carboplatin, not BEP."
+        ],
+        "allOptions": {
+          "A": "Overstates.",
+          "B": "Correct.",
+          "C": "Excess imaging.",
+          "D": "Wrong histology."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Testicular Cancer (2024/2025 update)"
+          },
+          {
+            "source": "ESMO Clinical Practice Guideline: testicular seminoma and non-seminoma (Oldenburg, Ann Oncol 2022)"
+          },
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "risk",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-ts1-risk",
+        "b-ts1-eau-risk"
+      ],
+      "concepts": [
+        "ro-seminoma"
+      ]
+    },
+    {
+      "id": "q-ts1-surv",
+      "stem": "Which follow-up plan for a man on surveillance for stage I seminoma best matches current evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT chest, abdomen and pelvis every 3 months for 2 years, with AFP, hCG and LDH at every visit"
+        },
+        {
+          "key": "B",
+          "text": "CT or MRI abdomen and pelvis every 6 months for 2 years then yearly to 5 years; no routine chest X-ray or markers"
+        },
+        {
+          "key": "C",
+          "text": "Chest X-ray and markers every 3 months; abdominal imaging only if markers rise"
+        },
+        {
+          "key": "D",
+          "text": "FDG-PET-CT every 6 months for 3 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More intensive follow-up feels safer for a young man.",
+          "C": "Markers are central in nonseminoma follow-up, so they seem a cheap screening test.",
+          "D": "PET is sensitive for seminoma after chemotherapy, so it sounds attractive here."
+        },
+        "whyRight": "Relapse is **retroperitoneal in most** men, so **abdominopelvic CT or MRI** is the test. **TRISST** found MRI non-inferior to CT, and a consensus of guidelines gives **6-monthly for 2 years, then yearly to 5**. Chest X-ray picked up no relapses on its own and markers add little in seminoma surveillance; PET has no role in routine surveillance.",
+        "memoryCues": [
+          "Seminoma relapses where the nodes are: scan the abdomen.",
+          "MRI is as good as CT (TRISST)."
+        ],
+        "allOptions": {
+          "A": "Excess radiation.",
+          "B": "Correct.",
+          "C": "Misses most relapses.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Testicular Cancer (2024/2025 update)"
+          },
+          {
+            "source": "ESMO Clinical Practice Guideline: testicular seminoma and non-seminoma (Oldenburg, Ann Oncol 2022)"
+          },
+          {
+            "source": "Joffe JK et al. TRISST. J Clin Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "surveillance",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-ts1-trisst"
+      ]
+    },
+    {
+      "id": "q-ts1-te19",
+      "stem": "In MRC TE19, how did one dose of carboplatin AUC 7 compare with adjuvant RT for stage I seminoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carboplatin had fewer relapses and better overall survival"
+        },
+        {
+          "key": "B",
+          "text": "Carboplatin was non-inferior for relapse, relapses were mostly para-aortic, and new contralateral tumours were fewer"
+        },
+        {
+          "key": "C",
+          "text": "Carboplatin was inferior and is no longer used"
+        },
+        {
+          "key": "D",
+          "text": "Carboplatin relapses were mostly in the mediastinum"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chemotherapy treats the whole body, so it feels like it should beat local RT.",
+          "C": "Single-agent carboplatin did badly in earlier stage II studies, which colours its reputation.",
+          "D": "RT relapses are often above the field, so one may assume the same for chemotherapy."
+        },
+        "whyRight": "TE19 (1,477 men): 5-year relapse-free survival **94.7% vs 96.0%**, non-inferior; relapses after carboplatin were mainly **para-aortic** (so abdominal imaging still matters); **contralateral germ cell tumours** were fewer (2 vs 15). Overall survival was the same, as in every stage I seminoma comparison.",
+        "memoryCues": [
+          "TE19: carbo = RT; relapses in the PA nodes.",
+          "Bonus: fewer new tumours in the other testis."
+        ],
+        "allOptions": {
+          "A": "No survival difference.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong site."
+        },
+        "references": [
+          {
+            "source": "Oliver RT et al. Lancet 2005;366:293-300; J Clin Oncol 2011;29:957-962"
+          },
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials"
+      ],
+      "teaches": [
+        "b-ts1-mrc"
+      ]
+    },
+    {
+      "id": "q-ts1-field",
+      "stem": "A right-sided stage I seminoma is to be treated with adjuvant RT (no previous groin surgery). Which plan fits the evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dog-leg field to 30 Gy in 15"
+        },
+        {
+          "key": "B",
+          "text": "Para-aortic field, T10/T11 to L5/S1, 20 Gy in 10, with a clamshell shield"
+        },
+        {
+          "key": "C",
+          "text": "Para-aortic field including the right renal hilum, 25 Gy in 20, with the right hemiscrotum"
+        },
+        {
+          "key": "D",
+          "text": "Para-aortic and mediastinal fields, 25 Gy in 20"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dog-leg to 30 Gy was the classic standard taught for decades.",
+          "C": "Covering the hilum on the side of the tumour sounds symmetrical with the left-sided rule.",
+          "D": "Seminoma spreads stepwise to the mediastinum."
+        },
+        "whyRight": "TE10 showed **PA-only** is as effective as dog-leg with less toxicity; TE18 showed **20 Gy in 10** equals 30 Gy in 15 with less fatigue. The **renal hilum is added only for left tumours** (left testicular vein drains to the left renal vein). Shield the remaining testis.",
+        "memoryCues": [
+          "Stage I RT: PA, 20 Gy in 10.",
+          "Hilum: left only."
+        ],
+        "allOptions": {
+          "A": "Outdated.",
+          "B": "Correct.",
+          "C": "Wrong side rule and scrotum not treated.",
+          "D": "Obsolete."
+        },
+        "references": [
+          {
+            "source": "Fosså SD et al. J Clin Oncol 1999;17:1146"
+          },
+          {
+            "source": "Jones WG et al. J Clin Oncol 2005;23:1200-1208"
+          },
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "technique",
+        "trials"
+      ],
+      "teaches": [
+        "b-ts1-fields",
+        "b-ts1-dose"
+      ]
+    },
+    {
+      "id": "q-ts1-dose",
+      "stem": "A man with stage I seminoma is given one dose of carboplatin calculated from an estimated creatinine clearance of 80 mL/min. His isotope-measured GFR, found later, was 120 mL/min. What is the concern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excess myelosuppression from overdosing"
+        },
+        {
+          "key": "B",
+          "text": "Under-dosing, which in TE19-era data was linked to more relapses"
+        },
+        {
+          "key": "C",
+          "text": "Nephrotoxicity from overdosing"
+        },
+        {
+          "key": "D",
+          "text": "None: carboplatin is dosed by body surface area"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Marrow suppression is carboplatin's main toxicity, so any dosing error brings it to mind first.",
+          "C": "Platinum drugs are linked with kidney damage, so a dosing error feels like a kidney problem.",
+          "D": "Many cytotoxic drugs are dosed by surface area, which makes this sound plausible."
+        },
+        "whyRight": "Carboplatin is dosed by the Calvert formula: **dose = AUC x (GFR + 25)**. Using 80 instead of 120 gives 7 x 105 = 735 mg instead of 7 x 145 = 1,015 mg, about **28% too little**. Under-dosing was associated with more relapses, which is why a **measured GFR** is preferred.",
+        "memoryCues": [
+          "Carbo dose = 7 x (GFR + 25).",
+          "Low GFR estimate = low dose = more relapse."
+        ],
+        "allOptions": {
+          "A": "Opposite error.",
+          "B": "Correct.",
+          "C": "Not the issue.",
+          "D": "Wrong formula."
+        },
+        "references": [
+          {
+            "source": "Oliver RT et al. J Clin Oncol 2011;29:957-962"
+          },
+          {
+            "source": "NCCN Guidelines: Testicular Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "chemotherapy",
+        "calculation"
+      ],
+      "teaches": [
+        "b-ts1-carbo"
+      ],
+      "concepts": [
+        "ro-calvert-formula"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ts1-drain-l",
+      "front": "First nodes for a left testicular tumour?",
+      "back": "Left para-aortic nodes just below the left renal vein (renal hilar region).",
+      "sourceBlockId": "b-ts1-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-drain-r",
+      "front": "First nodes for a right testicular tumour?",
+      "back": "Precaval and interaortocaval nodes.",
+      "sourceBlockId": "b-ts1-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-scrotal",
+      "front": "What does previous inguinal or scrotal surgery change?",
+      "back": "Drainage may go to ipsilateral iliac and inguinal nodes; if RT is used, treat a dog-leg rather than para-aortic only.",
+      "sourceBlockId": "b-ts1-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-halflife",
+      "front": "Half-lives of AFP and hCG?",
+      "back": "AFP about 5 to 7 days; hCG about 1 to 3 days (EAU; the 8e text gives 18 to 24 hours).",
+      "sourceBlockId": "b-ts1-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-afp",
+      "front": "Raised AFP with a pure seminoma report?",
+      "back": "Treat as nonseminoma (after excluding liver disease and other false positives).",
+      "sourceBlockId": "b-ts1-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-pt1",
+      "front": "AJCC 8th pT1a vs pT1b?",
+      "back": "Pure seminoma only: under 3 cm vs 3 cm or more.",
+      "sourceBlockId": "b-ts1-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-n",
+      "front": "AJCC N1, N2, N3 by size?",
+      "back": "Up to 2 cm; over 2 to 5 cm; over 5 cm (IIA, IIB, IIC).",
+      "sourceBlockId": "b-ts1-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-igcccg",
+      "front": "What makes metastatic seminoma intermediate risk (IGCCCG)?",
+      "back": "Non-pulmonary visceral metastases. Seminoma has no poor-risk group.",
+      "sourceBlockId": "b-ts1-igcccg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-warde",
+      "front": "Classic risk factors for relapse on surveillance in stage I seminoma (Warde 2002)?",
+      "back": "Tumour over 4 cm and rete testis invasion (LVI added later).",
+      "sourceBlockId": "b-ts1-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-eau",
+      "front": "EAU high-risk stage I seminoma and its relapse risk?",
+      "back": "Over 5 cm with both RTI and LVI: about 44% at 5 years (under 3% of men).",
+      "sourceBlockId": "b-ts1-eau-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-relapse",
+      "front": "Relapse rate, timing and site on surveillance for stage I seminoma?",
+      "back": "About 15 to 20%; median about 14 months; mostly retroperitoneal.",
+      "sourceBlockId": "b-ts1-surv-facts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-trisst",
+      "front": "TRISST result?",
+      "back": "MRI non-inferior to CT; 3 scans statistically non-inferior to 7 but slightly more large relapses.",
+      "sourceBlockId": "b-ts1-trisst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-schedule",
+      "front": "Consensus imaging schedule for stage I seminoma surveillance?",
+      "back": "CT or MRI abdomen and pelvis 6-monthly for 2 years, then yearly to 5 years; no routine chest X-ray or markers.",
+      "sourceBlockId": "b-ts1-trisst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-te10",
+      "front": "MRC TE10 question and answer?",
+      "back": "Para-aortic vs dog-leg, 30 Gy: same relapse-free survival, less toxicity with PA; pelvic relapses only in the PA arm.",
+      "sourceBlockId": "b-ts1-mrc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-te18",
+      "front": "MRC TE18 question and answer?",
+      "back": "30 Gy in 15 vs 20 Gy in 10: equal control, less fatigue with 20 Gy.",
+      "sourceBlockId": "b-ts1-mrc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-te19",
+      "front": "MRC TE19 result?",
+      "back": "Carboplatin AUC 7 x 1 non-inferior to RT (5-year RFS 94.7 vs 96.0%); fewer contralateral tumours (2 vs 15).",
+      "sourceBlockId": "b-ts1-mrc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-calvert",
+      "front": "Calvert formula for adjuvant carboplatin in seminoma?",
+      "back": "Dose (mg) = 7 x (GFR + 25), ideally with measured GFR.",
+      "sourceBlockId": "b-ts1-carbo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ts1-borders",
+      "front": "Para-aortic field borders for stage I seminoma?",
+      "back": "T10/T11 to L5/S1, about 9 to 11 cm wide over the transverse processes; add left renal hilum for left tumours.",
+      "sourceBlockId": "b-ts1-fields",
+      "kind": "manual"
+    }
+  ]
+}

@@ -14,11 +14,11 @@ interface Chapter {
  * A video's chapters under it (boards "Reader with media: video"): its start time and title; a tap plays the video from
  * there. A clip's are headed "In this clip" (R1-159); the one playing now is lit teal (board ClipStates "Chapters"). Offline they stay as the video's outline, greyed, and do nothing.
  */
-export function VideoChapters({ chapters, inset, disabled, onPlay, heading = 'Chapters', current = null }: { chapters: readonly Chapter[]; inset: number; disabled: boolean; onPlay: (c: Chapter) => void; heading?: string; current?: string | null }) {
+export function VideoChapters({ chapters, disabled, onPlay, heading = 'Chapters', current = null }: { chapters: readonly Chapter[]; disabled: boolean; onPlay: (c: Chapter) => void; heading?: string; current?: string | null }) {
   const t = useReaderTheme();
   if (!chapters.length) return null;
   return (
-    <View style={[styles.wrap, { paddingHorizontal: inset }]}>
+    <View style={styles.wrap}>
       <Text accessibilityRole="header" style={[styles.label, { color: t.muted }]}>{heading}</Text>
       {chapters.map((c) => (
         <Pressable

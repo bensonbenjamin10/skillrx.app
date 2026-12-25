@@ -56,6 +56,58 @@
   "q-cmv-donor",
   "q-cmv-roseola"
  ],
+ "concepts": [
+  {
+   "slug": "cytomegalovirus",
+   "name": "Cytomegalovirus (CMV)",
+   "definition": [
+    {
+     "text": "Herpesvirus that stays latent for life. After transplant it causes fever with low counts, colitis, hepatitis and pneumonitis. In organ transplant, risk is highest if only the donor is CMV positive."
+    }
+   ],
+   "block": "b-cmv-risk"
+  },
+  {
+   "slug": "cmv-retinitis",
+   "name": "CMV retinitis",
+   "definition": [
+    {
+     "text": "Late AIDS infection at CD4 below 50/microL. Painless floaters, flashes or blurred vision in a white eye; fluffy white retinitis with haemorrhages along vessels. Untreated, it destroys the retina."
+    }
+   ],
+   "block": "b-cmv-retinitis"
+  },
+  {
+   "slug": "cmv-colitis",
+   "name": "CMV colitis",
+   "definition": [
+    {
+     "text": "Gut CMV in steroid-refractory ulcerative colitis or after transplant, with bloody diarrhoea. Blood PCR can be negative or low; biopsy at endoscopy with immunohistochemistry makes the diagnosis."
+    }
+   ],
+   "block": "b-cmv-colitis-trap"
+  },
+  {
+   "slug": "kaposi-sarcoma",
+   "name": "Kaposi sarcoma",
+   "definition": [
+    {
+     "text": "HHV-8 tumour: purple, red or brown macules, plaques or nodules on the legs, face and hard palate, sometimes gut and lung. In AIDS give ART to all; after transplant reduce immunosuppression."
+    }
+   ],
+   "block": "b-cmv-ks"
+  },
+  {
+   "slug": "hhv-6",
+   "name": "HHV-6 reactivation",
+   "definition": [
+    {
+     "text": "Human herpesvirus 6 reactivates after stem-cell transplant and can cause limbic encephalitis within 2 to 6 weeks: confusion, memory loss, seizures, SIADH. It also accompanies DRESS."
+    }
+   ],
+   "block": "b-cmv-hhv6"
+  }
+ ],
  "blocks": [
   {
    "type": "heading",
@@ -127,7 +179,16 @@
      "text": ", but a "
     },
     {
-     "text": "negative heterophile (Monospot) test",
+     "text": "negative heterophile (",
+     "bold": true
+    },
+    {
+     "text": "Monospot",
+     "bold": true,
+     "concept": "monospot-test"
+    },
+    {
+     "text": ") test",
      "bold": true
     },
     {
@@ -140,7 +201,16 @@
    "id": "b-cmv-hetneg-pearl",
    "content": [
     {
-     "text": "Heterophile-negative mononucleosis: CMV, acute HIV, toxoplasmosis, HHV-6.",
+     "text": "Heterophile-negative mononucleosis: CMV, ",
+     "bold": true
+    },
+    {
+     "text": "acute HIV",
+     "bold": true,
+     "concept": "acute-hiv-infection"
+    },
+    {
+     "text": ", toxoplasmosis, HHV-6.",
      "bold": true
     },
     {
@@ -333,7 +403,14 @@
      "bold": true
     },
     {
-     "text": ": graft rejection, more bacterial and fungal infection, and graft-versus-host disease. Risk is set by serostatus. In "
+     "text": ": graft rejection, more bacterial and fungal infection, and "
+    },
+    {
+     "text": "graft-versus-host disease",
+     "concept": "graft-versus-host-disease"
+    },
+    {
+     "text": ". Risk is set by serostatus. In "
     },
     {
      "text": "solid-organ transplant",
@@ -361,7 +438,14 @@
      "bold": true
     },
     {
-     "text": ", whose own latent virus reactivates while the new immune system is not yet working. Antithymocyte globulin and alemtuzumab raise the risk further."
+     "text": ", whose own latent virus reactivates while the new immune system is not yet working. "
+    },
+    {
+     "text": "Antithymocyte globulin",
+     "concept": "antithymocyte-globulin"
+    },
+    {
+     "text": " and alemtuzumab raise the risk further."
     }
    ]
   },
@@ -697,7 +781,14 @@
      "bold": true
     },
     {
-     "text": " (polymerase) mutations can cross-resist with foscarnet and cidofovir. "
+     "text": " (polymerase) mutations can cross-resist with "
+    },
+    {
+     "text": "foscarnet",
+     "concept": "foscarnet"
+    },
+    {
+     "text": " and cidofovir. "
     },
     {
      "text": "Maribavir",
@@ -975,7 +1066,8 @@
     },
     {
      "text": "IgG avidity",
-     "bold": true
+     "bold": true,
+     "concept": "igg-avidity"
     },
     {
      "text": ": low avidity points to a primary infection in the last few months. When a "
@@ -1361,7 +1453,14 @@
      "bold": true
     },
     {
-     "text": " (part of newborn screening under the Rashtriya Bal Swasthya Karyakram) is the way to find affected children. "
+     "text": " (part of "
+    },
+    {
+     "text": "newborn screening",
+     "concept": "newborn-screening"
+    },
+    {
+     "text": " under the Rashtriya Bal Swasthya Karyakram) is the way to find affected children. "
     },
     {
      "text": "CMV retinitis",
@@ -1382,7 +1481,14 @@
      "bold": true
     },
     {
-     "text": ", even in advanced HIV, in keeping with low HHV-8 seroprevalence; a purple nodule in an Indian patient with HIV more often turns out to be bacillary angiomatosis, a fungal infection or another tumour, so biopsy before treating."
+     "text": ", even in advanced HIV, in keeping with low HHV-8 seroprevalence; a purple nodule in an Indian patient with HIV more often turns out to be "
+    },
+    {
+     "text": "bacillary angiomatosis",
+     "concept": "bacillary-angiomatosis"
+    },
+    {
+     "text": ", a fungal infection or another tumour, so biopsy before treating."
     }
    ],
    "sources": [
@@ -1586,6 +1692,9 @@
    ],
    "teaches": [
     "b-cmv-risk"
+   ],
+   "concepts": [
+    "cytomegalovirus"
    ]
   },
   {
@@ -1750,6 +1859,9 @@
    "teaches": [
     "b-cmv-retinitis",
     "b-cmv-retinitis-rx"
+   ],
+   "concepts": [
+    "cmv-retinitis"
    ]
   },
   {
@@ -1961,6 +2073,9 @@
    ],
    "teaches": [
     "b-cmv-ks"
+   ],
+   "concepts": [
+    "kaposi-sarcoma"
    ]
   }
  ],

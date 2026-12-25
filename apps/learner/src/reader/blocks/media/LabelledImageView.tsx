@@ -31,7 +31,7 @@ const CHECK = Platform.OS === 'web' ? 'Select a pin or a row to check yourself.'
  */
 export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pageRef: string | null }) {
   const t = useReaderTheme();
-  const { width, shift, inset, maxHeight } = usePictureWidth();
+  const { width, maxHeight } = usePictureWidth();
   const [testing, setTesting] = useState(block.selfTest);
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const [zoomed, setZoomed] = useState(false);
@@ -49,9 +49,9 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
   // A label Rx lit is shown, not named: the count is the doctor's own.
   const named = block.labels.filter((l) => !testing || revealed.has(l.id)).length;
   return (
-    <View style={[styles.figure, { marginLeft: shift }]}>
+    <View style={styles.figure}>
       {block.title || block.selfTest ? (
-        <View style={[styles.head, { paddingHorizontal: inset }]}>
+        <View style={styles.head}>
           <Text style={[styles.title, { color: t.ink }]} accessibilityRole="header">
             {block.title ?? ''}
           </Text>
@@ -76,12 +76,12 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         around={<><RxRing marks={rings} shape={ringOfBox(radius.lg)} /><PictureInk block={block.id} /></>}
       />
       {testing ? (
-        <Text style={[styles.progress, { color: t.muted, paddingHorizontal: inset }]} accessibilityLiveRegion="polite">
+        <Text style={[styles.progress, { color: t.muted }]} accessibilityLiveRegion="polite">
           {named === block.labels.length ? `All ${named} named.` : `${named} of ${block.labels.length} named. ${CHECK}`}
         </Text>
       ) : null}
       <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} lit={lit} kept={kept} />
-      <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
+      <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} />
       <ZoomViewer
         open={zoomed}
         onClose={() => setZoomed(false)}

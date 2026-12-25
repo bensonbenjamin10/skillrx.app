@@ -7,7 +7,7 @@ import type { Span } from '@skillrx/contracts';
  * the font size per character on average, even for a run of "m"s.
  */
 export const EM_PER_CHAR = 0.62;
-/** A cell's side padding (12 + 12) and its border. */
+/** The clear space after a cell (`TableView`), and a little for a word wider than the estimate. */
 export const CELL_CHROME = 26;
 /** No column is narrower than this, however short its words. */
 export const MIN_COLUMN = 96;
@@ -64,11 +64,11 @@ export function tableColumns(
 }
 
 /**
- * Whether a table is drawn as row cards (round 4, R4-01): only on a phone, and only when the content says its first
+ * Whether a table is drawn as rows of lines (round 4, R4-01): only on a phone, and only when the content says its first
  * column names the row (`rowHeaders`) and the grid would not fit (three or more columns, or words wider than the
  * column). A table of independent columns (major and minor criteria) stays a grid and scrolls sideways with its fade:
- * a card titled by one column would pair cells that are not a pair.
+ * a row titled by one column would pair cells that are not a pair.
  */
-export function tableAsCards(t: { rowHeaders: boolean | undefined; columns: number; natural: number; contentWidth: number; phone: boolean; cardsFrom: number }): boolean {
-  return t.phone && t.rowHeaders === true && t.columns >= 2 && (t.columns >= t.cardsFrom || t.natural > t.contentWidth);
+export function tableAsRows(t: { rowHeaders: boolean | undefined; columns: number; natural: number; contentWidth: number; phone: boolean; rowsFrom: number }): boolean {
+  return t.phone && t.rowHeaders === true && t.columns >= 2 && (t.columns >= t.rowsFrom || t.natural > t.contentWidth);
 }

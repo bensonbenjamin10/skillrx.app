@@ -46,6 +46,18 @@
     "model": "claude-opus-5-5",
     "draftedAt": "2026-12-17T19:00:00Z"
   },
+  "concepts": [
+    {
+      "slug": "amlodipine-oedema",
+      "name": "Amlodipine oedema",
+      "definition": [
+        {
+          "text": "Dose-related ankle swelling because amlodipine and nifedipine dilate arterioles but not venules. Diuretics barely help: lower the dose, add an ACE inhibitor or ARB, or switch."
+        }
+      ],
+      "block": "b-oe-drugs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -66,7 +78,14 @@
           "bold": true
         },
         {
-          "text": " No. Oedema is excess fluid between cells, and the question is which force moved it there. Capillary pressure rises in heart failure, venous obstruction and with drugs that dilate arterioles. Oncotic pressure falls when albumin drops (usually below about 2.5 g/dL) in nephrotic syndrome, cirrhosis and malnutrition. Capillaries leak in sepsis, burns and angioedema. Lymph cannot drain in filariasis, after node dissection or with pelvic tumours. The kidney then holds on to salt and water to defend the circulation, which keeps the oedema going."
+          "text": " No. Oedema is excess fluid between cells, and the question is which force moved it there. Capillary pressure rises in heart failure, venous obstruction and with drugs that dilate arterioles. Oncotic pressure falls when albumin drops (usually below about 2.5 g/dL) in nephrotic syndrome, cirrhosis and malnutrition. Capillaries leak in sepsis, burns and angioedema. Lymph cannot drain in "
+        },
+        {
+          "text": "filariasis",
+          "concept": "lymphatic-filariasis"
+        },
+        {
+          "text": ", after node dissection or with pelvic tumours. The kidney then holds on to salt and water to defend the circulation, which keeps the oedema going."
         }
       ]
     },
@@ -114,7 +133,15 @@
           "id": "r4",
           "cells": [
             "Venous insufficiency",
-            "Varicose veins, brown staining, ankle ulcer, worse at day's end",
+            [
+              {
+                "text": "Varicose veins",
+                "concept": "chronic-venous-disease"
+              },
+              {
+                "text": ", brown staining, ankle ulcer, worse at day's end"
+              }
+            ],
             "Venous duplex"
           ]
         },
@@ -131,7 +158,12 @@
           "cells": [
             "Snake bite",
             "Fang marks, rapidly spreading painful swelling, bleeding",
-            "20-minute whole blood clotting test"
+            [
+              {
+                "text": "20-minute whole blood clotting test",
+                "concept": "20-minute-whole-blood-clotting-test"
+              }
+            ]
           ]
         }
       ]
@@ -221,7 +253,15 @@
               }
             ],
             "Albumin normal; little protein",
-            "Orthopnoea, crackles, S3, high NT-proBNP"
+            [
+              {
+                "text": "Orthopnoea, crackles, S3, high "
+              },
+              {
+                "text": "NT-proBNP",
+                "concept": "natriuretic-peptides"
+              }
+            ]
           ]
         },
         {
@@ -360,7 +400,8 @@
         },
         {
           "text": "Wet beriberi",
-          "bold": true
+          "bold": true,
+          "concept": "beriberi"
         },
         {
           "text": " (thiamine deficiency) gives high-output heart failure with oedema in heavy drinkers and in people living on polished rice; it often responds within hours to a day or two of IV thiamine. "
@@ -383,7 +424,21 @@
       "id": "b-oe-india-more",
       "content": [
         {
-          "text": "Filarial lymphoedema is staged by skin folds and thickening; early limb care (washing, drying between toes, treating fungal infection, raising the leg, exercise) prevents attacks and progression, and DEC, ivermectin and albendazole are given to the community rather than to cure the swollen leg. The diagnosis and drugs are in \"Lymphatic filariasis, tropical pulmonary eosinophilia and other filariae\"; thiamine in \"Vitamins and trace minerals: deficiency, excess and India's hidden hunger\"."
+          "text": "Filarial lymphoedema is staged by skin folds and thickening; early limb care (washing, drying between toes, treating fungal infection, raising the leg, exercise) prevents attacks and progression, and DEC, "
+        },
+        {
+          "text": "ivermectin",
+          "concept": "ivermectin"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "albendazole",
+          "concept": "albendazole"
+        },
+        {
+          "text": " are given to the community rather than to cure the swollen leg. The diagnosis and drugs are in \"Lymphatic filariasis, tropical pulmonary eosinophilia and other filariae\"; thiamine in \"Vitamins and trace minerals: deficiency, excess and India's hidden hunger\"."
         }
       ]
     },
@@ -556,6 +611,9 @@
       ],
       "teaches": [
         "b-oe-drugs"
+      ],
+      "concepts": [
+        "amlodipine-oedema"
       ]
     },
     {

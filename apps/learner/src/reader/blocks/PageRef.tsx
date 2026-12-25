@@ -1,4 +1,5 @@
 import { Text } from 'react-native';
+import { useGrown } from '../textSize';
 import { useReaderTheme } from '../theme';
 import { PAGE_REF_FACE, pageRefText } from './runText';
 
@@ -8,6 +9,7 @@ import { PAGE_REF_FACE, pageRefText } from './runText';
  */
 export function PageRef({ label }: { label: string | null }) {
   const t = useReaderTheme();
+  const grow = useGrown();
   if (!label) return null;
-  return <Text style={{ ...PAGE_REF_FACE, color: t.muted }}>{pageRefText(label)}</Text>;
+  return <Text style={grow({ ...PAGE_REF_FACE, color: t.muted })}>{pageRefText(label)}</Text>;
 }

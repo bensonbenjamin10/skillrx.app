@@ -1,6 +1,7 @@
 import { router, useNavigation } from 'expo-router';
 import { useCallback } from 'react';
 import { Platform } from 'react-native';
+import { tabMove } from './tabMove';
 
 /** What a click on a link carries, as far as this needs it. */
 interface LinkClick {
@@ -13,7 +14,7 @@ interface LinkClick {
 }
 
 /** The tabs that are pages. */
-export type TabHref = '/today' | '/path' | '/library';
+export type TabHref = '/today' | '/library' | '/search';
 
 /**
  * How a tab's link moves on the web. The tabs are pages of the root stack, so a plain link would either replace the
@@ -41,10 +42,21 @@ export function useTabLink(): (tab: string, href: TabHref, e: LinkClick) => void
 }
 
 /**
- * Opens a tab from a button on a page ("Open the Library"): in the apps the tab replaces the page, as the tab bar
- * does; on the web it moves as the tab's own link would.
+ * Opens a tab, from the tab bar or a button on a page ("Open the Library"). On the web it moves as the tab's own link
+ * would. In the apps the tab replaces the page and whatever is behind it, unless it is itself behind (`tabMove`).
  */
 export function useOpenTab(): (tab: string, href: TabHref) => void {
   const toTab = useTabLink();
-  return useCallback((tab, href) => (Platform.OS === 'web' ? toTab(tab, href, { preventDefault: () => undefined }) : router.replace(href)), [toTab]);
+  const navigation = useNavigation();
+  return useCallback(
+    (tab, href) => {
+      if (Platform.OS === 'web') return toTab(tab, href, { preventDefault: () => undefined });
+      const move = tabMove((navigation.getState()?.routes ?? []).map((r) => r.name), tab);
+      if (move === 'stay') return;
+      if (move === 'back') return router.dismissTo(href);
+      if (move === 'clear') router.dismissAll();
+      router.replace(href);
+    },
+    [toTab, navigation],
+  );
 }

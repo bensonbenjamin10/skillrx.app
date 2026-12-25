@@ -1,0 +1,3259 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "trials-endpoints-power",
+  "title": "Clinical trials: endpoints, randomisation, sample size and non-inferiority",
+  "book": "perez-brady-8e",
+  "chapter": 14,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 38
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "Non-inferiority trial",
+   "Non-inferiority margin",
+   "Sample size calculation",
+   "Statistical power",
+   "Type I and type II error",
+   "Intention to treat",
+   "Surrogate endpoints",
+   "RECIST 1.1",
+   "Interim analysis and stopping rules"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 1200,
+   "to": 1294
+  },
+  "guidelines": [
+   "ICH E9 (1998) and E9(R1) addendum on estimands (2019)",
+   "RECIST 1.1 (Eisenhauer, Eur J Cancer 2009) and iRECIST (Seymour, Lancet Oncol 2017)",
+   "CONSORT extension for non-inferiority and equivalence trials (Piaggio, JAMA 2012)",
+   "FDA guidance: Non-inferiority clinical trials to establish effectiveness (2016)",
+   "CTCAE version 5.0 and PRO-CTCAE (NCI)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-te-events",
+  "q-te-ni-ci"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-non-inferiority",
+   "name": "Non-inferiority trial",
+   "definition": [
+    {
+     "text": "Tests whether a shorter, gentler or cheaper treatment is not worse than standard by more than a preset margin. Read the upper bound of the 95% CI for harm against the margin."
+    }
+   ],
+   "block": "b-te-ni-def"
+  },
+  {
+   "slug": "ro-intention-to-treat",
+   "name": "Intention to treat (ITT)",
+   "definition": [
+    {
+     "text": "Everyone randomised is analysed in the arm assigned, whatever they received, which keeps the balance of randomisation. Per-protocol counts only those treated as planned and breaks it."
+    }
+   ],
+   "block": "b-te-itt"
+  },
+  {
+   "slug": "ro-recist",
+   "name": "RECIST 1.1",
+   "definition": [
+    {
+     "text": "Measures tumour response by the sum of diameters. Partial response: fall of 30% or more. Progression: rise of 20% or more from the smallest value and at least 5 mm, or a new lesion."
+    }
+   ],
+   "block": "b-te-recist"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-te-endpoints",
+   "level": 1,
+   "text": "Endpoints: what a trial measures",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-te-rules",
+   "content": [
+    {
+     "text": "Every trial has "
+    },
+    {
+     "text": "one primary endpoint",
+     "bold": true
+    },
+    {
+     "text": ", fixed in the protocol before the first patient, which drives the sample size and decides whether the trial is positive. A good endpoint is "
+    },
+    {
+     "text": "clearly defined, measurable the same way in every arm, reproducible and relevant",
+     "bold": true
+    },
+    {
+     "text": " to what the treatment is meant to change. Secondary endpoints support it; a trial that misses its primary endpoint cannot be rescued by a secondary one. Time-to-event endpoints are counted "
+    },
+    {
+     "text": "from randomisation",
+     "bold": true
+    },
+    {
+     "text": ", not from the start of treatment, so delays in one arm are not hidden."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-table",
+   "caption": "Common endpoints in radiation oncology trials",
+   "rowHeaders": true,
+   "columns": [
+    "Endpoint",
+    "Event counted",
+    "Strength",
+    "Weakness"
+   ],
+   "rows": [
+    {
+     "id": "r-ep-os",
+     "cells": [
+      [
+       {
+        "text": "Overall survival (OS)"
+       }
+      ],
+      [
+       {
+        "text": "Death from any cause"
+       }
+      ],
+      [
+       {
+        "text": "Objective, needs no adjudication, captures harm from treatment"
+       }
+      ],
+      [
+       {
+        "text": "Slow; diluted by later treatments and crossover"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-css",
+     "cells": [
+      [
+       {
+        "text": "Cause-specific survival"
+       }
+      ],
+      [
+       {
+        "text": "Death from the cancer"
+       }
+      ],
+      [
+       {
+        "text": "Focuses on the disease treated"
+       }
+      ],
+      [
+       {
+        "text": "Cause of death is often misattributed; misses deaths caused by treatment"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-dfs",
+     "cells": [
+      [
+       {
+        "text": "Disease-free survival (DFS)"
+       }
+      ],
+      [
+       {
+        "text": "Recurrence or death, after curative treatment"
+       }
+      ],
+      [
+       {
+        "text": "Faster than OS; accepted in adjuvant settings"
+       }
+      ],
+      [
+       {
+        "text": "Depends on how hard and how often recurrence is looked for"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-pfs",
+     "cells": [
+      [
+       {
+        "text": "Progression-free survival (PFS)"
+       }
+      ],
+      [
+       {
+        "text": "Progression or death, with disease present"
+       }
+      ],
+      [
+       {
+        "text": "Faster; not diluted by later therapy"
+       }
+      ],
+      [
+       {
+        "text": "Scan schedule and reader bias; may not mean longer or better life"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-lrc",
+     "cells": [
+      [
+       {
+        "text": "Local or locoregional control"
+       }
+      ],
+      [
+       {
+        "text": "Failure in the treated region"
+       }
+      ],
+      [
+       {
+        "text": "The direct measure of what radiation does"
+       }
+      ],
+      [
+       {
+        "text": "Deaths before failure must be handled as a competing risk"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-mfs",
+     "cells": [
+      [
+       {
+        "text": "Metastasis-free survival"
+       }
+      ],
+      [
+       {
+        "text": "Distant metastasis or death"
+       }
+      ],
+      [
+       {
+        "text": "A validated surrogate for OS in localised prostate cancer"
+       }
+      ],
+      [
+       {
+        "text": "Depends on imaging ("
+       },
+       {
+        "text": "PSMA PET",
+        "concept": "ro-psma-pet"
+       },
+       {
+        "text": " finds metastases earlier)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ep-pro",
+     "cells": [
+      [
+       {
+        "text": "Patient-reported outcomes and toxicity"
+       }
+      ],
+      [
+       {
+        "text": "Symptoms, function, quality of life; CTCAE grades"
+       }
+      ],
+      [
+       {
+        "text": "What patients feel; essential in de-escalation trials"
+       }
+      ],
+      [
+       {
+        "text": "Missing questionnaires; needs validated instruments"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-recist",
+   "content": [
+    {
+     "text": "RECIST 1.1",
+     "bold": true
+    },
+    {
+     "text": " standardises tumour response. Up to 5 target lesions (at most 2 per organ) are measured by longest diameter; a lymph node is a target if its short axis is 15 mm or more. "
+    },
+    {
+     "text": "Complete response",
+     "bold": true
+    },
+    {
+     "text": ": all lesions gone and nodes under 10 mm short axis. "
+    },
+    {
+     "text": "Partial response",
+     "bold": true
+    },
+    {
+     "text": ": the sum of diameters falls by "
+    },
+    {
+     "text": "30% or more",
+     "bold": true
+    },
+    {
+     "text": " from baseline. "
+    },
+    {
+     "text": "Progressive disease",
+     "bold": true
+    },
+    {
+     "text": ": the sum rises by "
+    },
+    {
+     "text": "20% or more from its smallest value and by at least 5 mm",
+     "bold": true
+    },
+    {
+     "text": ", or a new lesion appears. Anything between is stable disease. Objective response rate is CR plus PR. After immunotherapy or radiation, tumours can swell before they shrink ("
+    },
+    {
+     "text": "pseudoprogression",
+     "bold": true,
+     "concept": "ro-pseudoprogression"
+    },
+    {
+     "text": "); iRECIST asks for a confirmatory scan before calling progression, and brain tumours use RANO criteria."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-bias",
+   "content": [
+    {
+     "text": "PFS and response are read by people, so they can be biased when the arms are known, as in most radiation trials. Defences: "
+    },
+    {
+     "text": "scans at the same times in both arms",
+     "bold": true
+    },
+    {
+     "text": " (an arm scanned more often finds progression sooner), "
+    },
+    {
+     "text": "objective definitions",
+     "bold": true
+    },
+    {
+     "text": " written in advance, and "
+    },
+    {
+     "text": "blinded independent central review",
+     "bold": true
+    },
+    {
+     "text": " of the images. OS needs none of these, which is why it remains the reference endpoint."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-surrogate",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "surrogate endpoint",
+     "bold": true
+    },
+    {
+     "text": " stands in for the outcome that matters (usually OS) and is reached sooner. "
+    },
+    {
+     "text": "Prentice's criteria",
+     "bold": true
+    },
+    {
+     "text": ": the treatment must affect both the surrogate and the true endpoint, the two must be associated, and the treatment's effect on the true endpoint must run through the surrogate. In practice a surrogate is validated at "
+    },
+    {
+     "text": "two levels",
+     "bold": true
+    },
+    {
+     "text": ": patients who reach it do better (individual level), and "
+    },
+    {
+     "text": "trials that improve it also improve survival",
+     "bold": true
+    },
+    {
+     "text": " (trial level). Metastasis-free survival meets both levels for localised prostate cancer (ICECaP meta-analysis), and DFS for adjuvant colon cancer. "
+    },
+    {
+     "text": "Pathological complete response",
+     "bold": true
+    },
+    {
+     "text": " in breast cancer predicts survival for the individual woman, yet trials that raised pCR rates did not reliably raise survival. PFS is a weak surrogate in many settings, even though regulators often accept it."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-pfs",
+   "questionId": "q-te-pfs"
+  },
+  {
+   "type": "trap",
+   "id": "b-te-surr-trap",
+   "title": "Where people go wrong: reading a better surrogate as a longer life",
+   "content": [
+    {
+     "text": "\"The new arm doubled the pCR rate, so it will improve survival.\" A strong association in individuals does "
+    },
+    {
+     "text": "not",
+     "bold": true
+    },
+    {
+     "text": " prove that changing the surrogate changes survival. Ask whether the surrogate has been "
+    },
+    {
+     "text": "validated at trial level for this disease and this class of treatment",
+     "bold": true
+    },
+    {
+     "text": "; if not, treat the result as promising, not proven."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-pro",
+   "content": [
+    {
+     "text": "Toxicity is graded by clinicians with "
+    },
+    {
+     "text": "CTCAE v5.0",
+     "bold": true
+    },
+    {
+     "text": ", but clinicians miss and under-grade symptoms that patients report, so trials now add "
+    },
+    {
+     "text": "PRO-CTCAE",
+     "bold": true,
+     "concept": "ro-patient-reported-outcomes"
+    },
+    {
+     "text": " and validated quality-of-life instruments (for example EORTC QLQ-C30 with its disease module). Radiation trials must also plan "
+    },
+    {
+     "text": "long follow-up for late toxicity",
+     "bold": true
+    },
+    {
+     "text": ", report it as cumulative incidence over time rather than a single crude percentage, and say which scale was used. In a de-escalation trial, reduced toxicity or better quality of life is the reason for the trial and should be a formal, powered endpoint."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-surrogate",
+   "questionId": "q-te-surrogate"
+  },
+  {
+   "type": "heading",
+   "id": "h-te-random",
+   "level": 1,
+   "text": "Randomisation, blinding and who is analysed",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-te-why",
+   "content": [
+    {
+     "text": "Randomisation makes the arms comparable for "
+    },
+    {
+     "text": "known and unknown prognostic factors",
+     "bold": true
+    },
+    {
+     "text": ", so a difference in outcome can be attributed to the treatment. It works only if the next allocation cannot be foreseen: "
+    },
+    {
+     "text": "allocation concealment",
+     "bold": true
+    },
+    {
+     "text": " (a central web or phone system, not envelopes at the bedside) stops an investigator steering a sicker patient away from the new arm. Concealment is not the same as blinding; it protects the moment of entry, blinding protects everything after."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-methods",
+   "caption": "Ways to randomise",
+   "rowHeaders": true,
+   "columns": [
+    "Method",
+    "How it works",
+    "Use and limits"
+   ],
+   "rows": [
+    {
+     "id": "r-rm-simple",
+     "cells": [
+      [
+       {
+        "text": "Simple"
+       }
+      ],
+      [
+       {
+        "text": "Each patient by a fair coin"
+       }
+      ],
+      [
+       {
+        "text": "Balanced only in large trials; small trials and interim looks can be lopsided"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rm-block",
+     "cells": [
+      [
+       {
+        "text": "Permuted blocks"
+       }
+      ],
+      [
+       {
+        "text": "Balance enforced in each block (block of 4: two per arm in a random order)"
+       }
+      ],
+      [
+       {
+        "text": "Fixed small blocks let staff guess the last allocation; use varying block sizes (2, 4 and 6 at random)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rm-strat",
+     "cells": [
+      [
+       {
+        "text": "Stratified"
+       }
+      ],
+      [
+       {
+        "text": "Separate blocks within each combination of key prognostic factors"
+       }
+      ],
+      [
+       {
+        "text": "Strata multiply (2 x 3 x 2 = 12); keep to two or three factors and few levels"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rm-min",
+     "cells": [
+      [
+       {
+        "text": "Minimisation (Pocock-Simon)"
+       }
+      ],
+      [
+       {
+        "text": "Each new patient goes, with high probability, to the arm that reduces imbalance across several factors"
+       }
+      ],
+      [
+       {
+        "text": "Balances many factors and centres; widely used in cooperative group trials"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-rm-adapt",
+     "cells": [
+      [
+       {
+        "text": "Response-adaptive"
+       }
+      ],
+      [
+       {
+        "text": "Allocation shifts toward the arm doing better as data accrue"
+       }
+      ],
+      [
+       {
+        "text": "Ethically attractive; complex, sensitive to drift over time, can cost power"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-blind",
+   "content": [
+    {
+     "text": "Blinding",
+     "bold": true
+    },
+    {
+     "text": " stops knowledge of the arm from changing care, reporting and assessment. Drug trials can use a placebo and blind patients and investigators (double-blind). Radiation trials usually "
+    },
+    {
+     "text": "cannot blind patients or treating doctors",
+     "bold": true
+    },
+    {
+     "text": "; a sham course of radiation is rarely possible. They compensate with "
+    },
+    {
+     "text": "hard, objective endpoints",
+     "bold": true
+    },
+    {
+     "text": ", assessors who do not know the arm, and central review. When a trial is open, be most cautious with endpoints that depend on judgement: response, progression, and clinician-graded symptoms."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-table1",
+   "content": [
+    {
+     "text": "A trial report's "
+    },
+    {
+     "text": "Table 1",
+     "bold": true
+    },
+    {
+     "text": " shows the baseline characteristics by arm. Putting P values on them is a fallacy: in a properly randomised trial every baseline difference is due to chance "
+    },
+    {
+     "text": "by definition",
+     "bold": true
+    },
+    {
+     "text": ", so the test answers a question nobody asked. Instead look at whether an imbalance in a "
+    },
+    {
+     "text": "strong prognostic factor",
+     "bold": true
+    },
+    {
+     "text": " is big enough to matter, and whether the analysis adjusted for the stratification factors named in advance."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-itt",
+   "content": [
+    {
+     "text": "Who is analysed decides what the result means. "
+    },
+    {
+     "text": "Intention to treat (ITT)",
+     "bold": true
+    },
+    {
+     "text": ": everyone randomised, in the arm they were assigned, whatever they actually received; it keeps the balance randomisation created and answers the policy question \"what happens if we offer this treatment?\" "
+    },
+    {
+     "text": "Modified ITT",
+     "bold": true
+    },
+    {
+     "text": " removes a defined group, such as patients found ineligible on central review or never treated; acceptable only if the decision is blind to arm and made by rule. "
+    },
+    {
+     "text": "Per-protocol",
+     "bold": true
+    },
+    {
+     "text": ": only patients who received treatment as planned; it estimates the effect of receiving the full treatment but "
+    },
+    {
+     "text": "breaks randomisation",
+     "bold": true
+    },
+    {
+     "text": ", because those who complete treatment are usually fitter. "
+    },
+    {
+     "text": "As-treated",
+     "bold": true
+    },
+    {
+     "text": " analyses by what was received and has the same problem. The "
+    },
+    {
+     "text": "estimand",
+     "bold": true
+    },
+    {
+     "text": " framework (ICH E9(R1), 2019) asks trials to say in advance how events such as crossover, stopping treatment or death will be handled."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-te-itt-pearl",
+   "content": [
+    {
+     "text": "Superiority: trust the ITT result",
+     "bold": true
+    },
+    {
+     "text": " (sloppiness makes the arms look alike, so ITT errs toward no difference). "
+    },
+    {
+     "text": "Non-inferiority: ITT and per-protocol must both show it",
+     "bold": true
+    },
+    {
+     "text": ", because the same sloppiness now errs toward the conclusion the trial wants."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-itt",
+   "questionId": "q-te-itt"
+  },
+  {
+   "type": "text",
+   "id": "b-te-loss",
+   "content": [
+    {
+     "text": "Randomisation is also undone after entry. "
+    },
+    {
+     "text": "Many withdrawals, unequal follow-up between arms, or censoring linked to prognosis",
+     "bold": true
+    },
+    {
+     "text": " (for example, patients who feel worse stop attending) bias the comparison. A trial report should show a CONSORT flow diagram accounting for every randomised patient, and losses should be small and similar in each arm."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-table1",
+   "questionId": "q-te-table1"
+  },
+  {
+   "type": "heading",
+   "id": "h-te-power",
+   "level": 1,
+   "text": "Power and sample size",
+   "minutes": 10
+  },
+  {
+   "type": "table",
+   "id": "b-te-errors",
+   "caption": "The two errors a trial can make",
+   "rowHeaders": true,
+   "columns": [
+    "Trial result",
+    "Truly no difference",
+    "Truly a difference"
+   ],
+   "rows": [
+    {
+     "id": "r-er-pos",
+     "cells": [
+      [
+       {
+        "text": "Trial says \"difference\""
+       }
+      ],
+      [
+       {
+        "text": "Type I error (alpha)",
+        "bold": true
+       },
+       {
+        "text": ": false positive; usually 5% two-sided"
+       }
+      ],
+      [
+       {
+        "text": "Correct: this probability is the "
+       },
+       {
+        "text": "power",
+        "bold": true
+       },
+       {
+        "text": " (1 minus beta)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-er-neg",
+     "cells": [
+      [
+       {
+        "text": "Trial says \"no difference\""
+       }
+      ],
+      [
+       {
+        "text": "Correct"
+       }
+      ],
+      [
+       {
+        "text": "Type II error (beta)",
+        "bold": true
+       },
+       {
+        "text": ": false negative; usually 10 to 20%, so power 80 to 90%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-drivers",
+   "content": [
+    {
+     "text": "The sample size follows from five choices: "
+    },
+    {
+     "text": "alpha, power, the effect size, the event rate or variability in the control arm, and the allocation ratio",
+     "bold": true
+    },
+    {
+     "text": ". The effect size should be the "
+    },
+    {
+     "text": "smallest difference that would change practice and that is realistic",
+     "bold": true
+    },
+    {
+     "text": "; picking a large effect because it fits the patients available produces an underpowered trial. Because the required number rises with the inverse square of the difference, "
+    },
+    {
+     "text": "halving the difference to be detected roughly quadruples the sample size",
+     "bold": true
+    },
+    {
+     "text": ". Unequal allocation (2:1) costs about 12% more patients for the same power."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-binary",
+   "content": [
+    {
+     "text": "For a "
+    },
+    {
+     "text": "binary endpoint",
+     "bold": true
+    },
+    {
+     "text": " (local control at 2 years, say), the calculation compares two proportions. With two-sided alpha 5% and 80% power, detecting an improvement from "
+    },
+    {
+     "text": "50% to 60% needs about 390 patients per arm",
+     "bold": true
+    },
+    {
+     "text": "; detecting 50% to 55% needs about "
+    },
+    {
+     "text": "1,570 per arm",
+     "bold": true
+    },
+    {
+     "text": ". Single-arm phase II trials need far fewer because they compare with a fixed number, which is exactly why they are less reliable (see "
+    },
+    {
+     "text": "Clinical trials in radiation oncology: ethics, phases, dose finding and trial designs",
+     "bold": true
+    },
+    {
+     "text": ")."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-events",
+   "content": [
+    {
+     "text": "For "
+    },
+    {
+     "text": "time-to-event endpoints",
+     "bold": true
+    },
+    {
+     "text": ", power depends on the "
+    },
+    {
+     "text": "number of events, not the number of patients",
+     "bold": true
+    },
+    {
+     "text": ". With 1:1 allocation, the events needed are about 4 x (z for alpha + z for power)² divided by (ln HR)² (Schoenfeld's formula). The number of patients then follows from how many will have the event during the trial, which depends on the control-arm event rate, accrual speed and follow-up. Good-prognosis populations have few events, so they need "
+    },
+    {
+     "text": "thousands of patients or many years",
+     "bold": true
+    },
+    {
+     "text": " of follow-up: this is why trials of early-stage prostate and breast radiation are so large."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-events-table",
+   "caption": "Events needed for a two-arm trial (1:1, two-sided alpha 5%)",
+   "rowHeaders": true,
+   "columns": [
+    "Hazard ratio to detect",
+    "Events for 80% power",
+    "Events for 90% power"
+   ],
+   "rows": [
+    {
+     "id": "r-ev-50",
+     "cells": [
+      [
+       {
+        "text": "0.50"
+       }
+      ],
+      [
+       {
+        "text": "about 66"
+       }
+      ],
+      [
+       {
+        "text": "about 88"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ev-67",
+     "cells": [
+      [
+       {
+        "text": "0.67"
+       }
+      ],
+      [
+       {
+        "text": "about 196"
+       }
+      ],
+      [
+       {
+        "text": "about 262"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ev-75",
+     "cells": [
+      [
+       {
+        "text": "0.75"
+       }
+      ],
+      [
+       {
+        "text": "about 380"
+       }
+      ],
+      [
+       {
+        "text": "about 508"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ev-80",
+     "cells": [
+      [
+       {
+        "text": "0.80"
+       }
+      ],
+      [
+       {
+        "text": "about 631"
+       }
+      ],
+      [
+       {
+        "text": "about 844"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-inflate",
+   "content": [
+    {
+     "text": "The calculated number is for "
+    },
+    {
+     "text": "evaluable",
+     "bold": true
+    },
+    {
+     "text": " patients, so the target is inflated for drop-out. "
+    },
+    {
+     "text": "Crossover and non-compliance",
+     "bold": true
+    },
+    {
+     "text": " dilute the observed effect toward the null and need a larger inflation: divide the sample size by the square of (1 minus the fraction who cross over), so 10% crossover needs about 23% more patients. The commonest reason a radiation trial is uninformative is "
+    },
+    {
+     "text": "incomplete accrual",
+     "bold": true
+    },
+    {
+     "text": ": a trial closed at half its target has far less power than planned, and its \"no difference\" means little."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-events",
+   "questionId": "q-te-events"
+  },
+  {
+   "type": "trap",
+   "id": "b-te-neg-trap",
+   "title": "Where people go wrong: reading \"not significant\" as \"no difference\"",
+   "content": [
+    {
+     "text": "An underpowered trial that finds P = 0.20 has "
+    },
+    {
+     "text": "not shown the treatments are equal",
+     "bold": true
+    },
+    {
+     "text": ". Look at the "
+    },
+    {
+     "text": "confidence interval",
+     "bold": true
+    },
+    {
+     "text": ": if it runs from a large benefit to a small harm, the trial is "
+    },
+    {
+     "text": "inconclusive",
+     "bold": true
+    },
+    {
+     "text": ". Only a non-inferiority or equivalence design, with a margin set in advance, can support \"no worse\" or \"the same\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-precision",
+   "content": [
+    {
+     "text": "Some early trials aim to "
+    },
+    {
+     "text": "estimate",
+     "bold": true
+    },
+    {
+     "text": ", not test. Their size is set by the "
+    },
+    {
+     "text": "precision",
+     "bold": true
+    },
+    {
+     "text": " wanted: for a proportion, n is about 1.96² x p(1 - p) / E², where E is the half-width of the 95% confidence interval. For an expected rate near 50%, a half-width of 10 percentage points needs about 96 patients; 15 points needs about 43. Intervals are widest when the rate is near 50% and narrower toward 0% or 100%."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-negative",
+   "questionId": "q-te-negative"
+  },
+  {
+   "type": "heading",
+   "id": "h-te-interim",
+   "level": 1,
+   "text": "Interim analyses and stopping early",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-te-interim",
+   "content": [
+    {
+     "text": "Phase III trials look at their data before the end, so that patients are not kept on a clearly worse arm and resources are not wasted. But every look is another chance of a false positive: "
+    },
+    {
+     "text": "five uncorrected looks at P < 0.05 push the overall false-positive rate to about 14%",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Group sequential designs",
+     "bold": true
+    },
+    {
+     "text": " fix the number and timing of looks (usually at set fractions of the expected events) and "
+    },
+    {
+     "text": "spend",
+     "bold": true
+    },
+    {
+     "text": " the 5% alpha across them (the Lan-DeMets alpha-spending approach), so the overall error stays at 5%."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-boundaries",
+   "caption": "Common efficacy stopping boundaries",
+   "rowHeaders": true,
+   "columns": [
+    "Boundary",
+    "Rule",
+    "Effect"
+   ],
+   "rows": [
+    {
+     "id": "r-bd-hp",
+     "cells": [
+      [
+       {
+        "text": "Haybittle-Peto"
+       }
+      ],
+      [
+       {
+        "text": "A very strict fixed threshold at every interim look (for example P < 0.001)"
+       }
+      ],
+      [
+       {
+        "text": "Final analysis keeps almost the full 5%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bd-obf",
+     "cells": [
+      [
+       {
+        "text": "O'Brien-Fleming"
+       }
+      ],
+      [
+       {
+        "text": "Extremely strict at early looks, relaxing toward the end"
+       }
+      ],
+      [
+       {
+        "text": "Rarely stops very early; final threshold close to 0.05; the most used"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bd-poc",
+     "cells": [
+      [
+       {
+        "text": "Pocock"
+       }
+      ],
+      [
+       {
+        "text": "The same threshold at every look (about 0.016 each for five looks)"
+       }
+      ],
+      [
+       {
+        "text": "Stops early more easily, but the final test is much stricter than 0.05"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-futility",
+   "content": [
+    {
+     "text": "Futility",
+     "bold": true
+    },
+    {
+     "text": " rules stop a trial that is unlikely to succeed. The usual measure is "
+    },
+    {
+     "text": "conditional power",
+     "bold": true
+    },
+    {
+     "text": ": the chance of a significant final result given the data so far and an assumed effect from here on. Futility boundaries are usually non-binding. All boundaries are "
+    },
+    {
+     "text": "guides for the DSMB",
+     "bold": true
+    },
+    {
+     "text": ", which also weighs toxicity, secondary endpoints and evidence from outside the trial. Unplanned interim looks are not allowed except at the DSMB's request, with the boundaries adjusted."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-early",
+   "questionId": "q-te-early"
+  },
+  {
+   "type": "trap",
+   "id": "b-te-early-trap",
+   "title": "Where people go wrong: trusting the size of an early stop",
+   "content": [
+    {
+     "text": "A trial stopped early for benefit has, by design, stopped at a "
+    },
+    {
+     "text": "random high point",
+     "bold": true
+    },
+    {
+     "text": ". Truncated trials "
+    },
+    {
+     "text": "overestimate the treatment effect",
+     "bold": true
+    },
+    {
+     "text": ", more so when few events have occurred (Bassler, JAMA 2010). Early stopping also leaves secondary endpoints and, in radiation trials, "
+    },
+    {
+     "text": "late toxicity",
+     "bold": true
+    },
+    {
+     "text": " unmeasured. Accept the direction of the result; be wary of its size."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "id": "h-te-ni",
+   "level": 1,
+   "text": "Superiority, non-inferiority and equivalence",
+   "minutes": 10
+  },
+  {
+   "type": "text",
+   "id": "b-te-ni-def",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "non-inferiority (NI)",
+     "bold": true
+    },
+    {
+     "text": " trial asks whether a new treatment, chosen because it is shorter, gentler or cheaper, is "
+    },
+    {
+     "text": "not worse than the standard by more than a margin (delta)",
+     "bold": true
+    },
+    {
+     "text": " set in advance. The hypotheses are turned around: the null is that the new treatment is worse by delta or more, and the trial must reject it. The test is one-sided, usually at 2.5%, which in practice means reading the "
+    },
+    {
+     "text": "upper bound of the two-sided 95% confidence interval",
+     "bold": true
+    },
+    {
+     "text": " for the harm (for a hazard ratio of failure, new over standard) against the margin. Some trials prespecify a one-sided 5% (a 90% interval); the report must say which."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-margin",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "margin",
+     "bold": true
+    },
+    {
+     "text": " is the heart of the trial. It should be "
+    },
+    {
+     "text": "smaller than the proven benefit of the standard over no treatment",
+     "bold": true
+    },
+    {
+     "text": " (so the new treatment keeps most of that benefit; regulators often ask it to keep at least half), and small enough that clinicians and patients would accept the loss in exchange for the gain. It may be stated as a hazard ratio or an absolute difference at a fixed time. A generous margin makes non-inferiority easy to claim and is the commonest criticism of NI trials. NI trials usually need "
+    },
+    {
+     "text": "more patients",
+     "bold": true
+    },
+    {
+     "text": " than superiority trials."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-ci",
+   "caption": "Reading a hazard ratio for failure (new vs standard) against a non-inferiority margin",
+   "rowHeaders": true,
+   "columns": [
+    "Where the 95% CI lies",
+    "Conclusion"
+   ],
+   "rows": [
+    {
+     "id": "r-ci-sup",
+     "cells": [
+      [
+       {
+        "text": "Entirely below 1"
+       }
+      ],
+      [
+       {
+        "text": "Non-inferior and superior"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ci-ni",
+     "cells": [
+      [
+       {
+        "text": "Crosses 1, upper bound below the margin"
+       }
+      ],
+      [
+       {
+        "text": "Non-inferior; superiority not shown"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ci-inc",
+     "cells": [
+      [
+       {
+        "text": "Crosses 1 and the margin"
+       }
+      ],
+      [
+       {
+        "text": "Inconclusive: non-inferiority not shown"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ci-worse",
+     "cells": [
+      [
+       {
+        "text": "Above 1 but entirely below the margin"
+       }
+      ],
+      [
+       {
+        "text": "Non-inferior by the rule, yet statistically worse: judge whether the loss is acceptable"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ci-inf",
+     "cells": [
+      [
+       {
+        "text": "Entirely above the margin"
+       }
+      ],
+      [
+       {
+        "text": "Inferior"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-te-ni-trials",
+   "caption": "Non-inferiority in radiation oncology: how the margins played out",
+   "rowHeaders": true,
+   "columns": [
+    "Trial",
+    "Comparison",
+    "Margin",
+    "Result"
+   ],
+   "rows": [
+    {
+     "id": "r-ni-chhip",
+     "cells": [
+      [
+       {
+        "text": "CHHiP",
+        "concept": "ro-chhip-trial"
+       },
+       {
+        "text": " (Dearnaley, Lancet Oncol 2016), prostate"
+       }
+      ],
+      [
+       {
+        "text": "60 Gy/20 and 57 Gy/19 vs 74 Gy/37"
+       }
+      ],
+      [
+       {
+        "text": "HR 1.208 for biochemical or clinical failure"
+       }
+      ],
+      [
+       {
+        "text": "60 Gy: HR 0.84, 90% CI 0.68 to 1.03, non-inferior. 57 Gy: HR 1.20, upper bound 1.46, not shown"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ni-0415",
+     "cells": [
+      [
+       {
+        "text": "RTOG 0415 (Lee, JCO 2016), low-risk prostate"
+       }
+      ],
+      [
+       {
+        "text": "70 Gy/28 vs 73.8 Gy/41"
+       }
+      ],
+      [
+       {
+        "text": "HR 1.52 for DFS"
+       }
+      ],
+      [
+       {
+        "text": "HR 0.85, 95% CI 0.64 to 1.14: non-inferior"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ni-ff",
+     "cells": [
+      [
+       {
+        "text": "FAST-Forward",
+        "concept": "ro-fast-forward"
+       },
+       {
+        "text": " (Murray Brunt, Lancet 2020), breast"
+       }
+      ],
+      [
+       {
+        "text": "26 Gy/5 and 27 Gy/5 vs 40 Gy/15"
+       }
+      ],
+      [
+       {
+        "text": "1.6 percentage points more ipsilateral breast recurrence at 5 years"
+       }
+      ],
+      [
+       {
+        "text": "Both non-inferior: 5-year recurrence 2.1% with 40 Gy, 1.4% with 26 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ni-prospect",
+     "cells": [
+      [
+       {
+        "text": "PROSPECT",
+        "concept": "ro-prospect-trial"
+       },
+       {
+        "text": " (Schrag, NEJM 2023), rectum"
+       }
+      ],
+      [
+       {
+        "text": "FOLFOX with selective chemoradiation vs chemoradiation for all"
+       }
+      ],
+      [
+       {
+        "text": "HR 1.29 for DFS"
+       }
+      ],
+      [
+       {
+        "text": "HR 0.92, 90.2% CI 0.74 to 1.14: non-inferior"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-ni-ci",
+   "questionId": "q-te-ni-ci"
+  },
+  {
+   "type": "text",
+   "id": "b-te-ni-pitfalls",
+   "content": [
+    {
+     "text": "Non-inferiority has traps that superiority trials do not. "
+    },
+    {
+     "text": "Poor conduct favours a false NI claim",
+     "bold": true
+    },
+    {
+     "text": ": missed doses, crossover and losses make the arms look alike, so check that ITT and per-protocol results agree. The "
+    },
+    {
+     "text": "constancy assumption",
+     "bold": true
+    },
+    {
+     "text": ": the standard must work as well in this trial as it did in the trials that proved it (a control arm given badly makes anything look non-inferior). "
+    },
+    {
+     "text": "Biocreep",
+     "bold": true
+    },
+    {
+     "text": ": if each new treatment is shown non-inferior to the last, slightly worse, one, standards drift downward. And the trade must be shown: if the reason for the trial is less toxicity, that should be measured and reported as a "
+    },
+    {
+     "text": "superiority",
+     "bold": true
+    },
+    {
+     "text": " endpoint."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-switch",
+   "content": [
+    {
+     "text": "A trial designed and powered for non-inferiority may go on to "
+    },
+    {
+     "text": "test superiority",
+     "bold": true
+    },
+    {
+     "text": " without penalty if this is prespecified and NI is tested first (the closed testing principle). The reverse is not allowed: a failed superiority trial cannot be relabelled non-inferior afterwards, because no margin was set in advance."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-te-equiv",
+   "content": [
+    {
+     "text": "An "
+    },
+    {
+     "text": "equivalence",
+     "bold": true
+    },
+    {
+     "text": " trial needs the whole confidence interval to sit "
+    },
+    {
+     "text": "between minus delta and plus delta",
+     "bold": true
+    },
+    {
+     "text": ", two one-sided tests. A non-significant superiority test never proves equivalence. "
+    },
+    {
+     "text": "RTOG 87-04",
+     "bold": true
+    },
+    {
+     "text": " shows why the question must be framed honestly: it tested whether mitomycin could be dropped from 5-FU chemoradiation for anal cancer with equal results and less toxicity, and found the opposite: mitomycin halved colostomy and local failure (see "
+    },
+    {
+     "text": "Anal cancer: anatomy, HIV, AJCC 9th staging and the chemoradiation trials",
+     "bold": true
+    },
+    {
+     "text": ")."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-te-india-ni",
+   "content": [
+    {
+     "text": "Non-inferiority is the natural design for Indian radiotherapy questions: "
+    },
+    {
+     "text": "shorter schedules",
+     "bold": true
+    },
+    {
+     "text": " cut travel, lodging and lost wages for patients who come from far away and shorten the queue for machines. "
+    },
+    {
+     "text": "HYPORT-Adjuvant",
+     "bold": true
+    },
+    {
+     "text": " (Tata Memorial Centre) randomised breast patients, nodal irradiation included, between 40 Gy in 15 and 26 Gy in 5 fractions. The same distances make "
+    },
+    {
+     "text": "loss to follow-up",
+     "bold": true
+    },
+    {
+     "text": " a real threat, and in an NI trial losses bias the result toward a false \"non-inferior\". Indian NI protocols therefore need active tracing (telephone and messaging follow-up), similar losses in both arms, and both ITT and per-protocol analyses, as the CONSORT extension for NI trials asks."
+    }
+   ],
+   "sources": [
+    "HYPORT-Adjuvant (Tata Memorial Centre), CTRI registered",
+    "Piaggio G et al. (CONSORT NI extension) JAMA 2012"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-te-q-ni-pp",
+   "questionId": "q-te-ni-pp"
+  },
+  {
+   "type": "summary",
+   "id": "b-te-summary",
+   "points": [
+    {
+     "id": "p-te-ep",
+     "text": [
+      {
+       "text": "One prespecified primary endpoint; time counted from randomisation. OS is objective but slow; PFS, DFS and local control are faster but open to assessment bias."
+      }
+     ]
+    },
+    {
+     "id": "p-te-recist",
+     "text": [
+      {
+       "text": "RECIST 1.1: PR 30% fall; PD 20% rise from nadir and 5 mm, or a new lesion; iRECIST confirms progression after immunotherapy."
+      }
+     ]
+    },
+    {
+     "id": "p-te-surr",
+     "text": [
+      {
+       "text": "A surrogate needs trial-level validation: MFS in localised prostate yes; pCR in breast and PFS in many settings no."
+      }
+     ]
+    },
+    {
+     "id": "p-te-rand",
+     "text": [
+      {
+       "text": "Concealed allocation; blocks of varying size; stratify on two or three factors or use minimisation. No P values in Table 1."
+      }
+     ]
+    },
+    {
+     "id": "p-te-itt",
+     "text": [
+      {
+       "text": "ITT for superiority; ITT and per-protocol must agree for non-inferiority."
+      }
+     ]
+    },
+    {
+     "id": "p-te-power",
+     "text": [
+      {
+       "text": "Alpha 5%, power 80 to 90%; halving the difference quadruples the sample; survival trials need events (HR 0.75: about 380 for 80% power)."
+      }
+     ]
+    },
+    {
+     "id": "p-te-interim",
+     "text": [
+      {
+       "text": "Group sequential designs spend alpha across looks; O'Brien-Fleming is strict early. Early stops overestimate the effect."
+      }
+     ]
+    },
+    {
+     "id": "p-te-ni",
+     "text": [
+      {
+       "text": "NI: read the CI upper bound against a prespecified margin; poor conduct favours NI; CHHiP 60/20, RTOG 0415, FAST-Forward, PROSPECT."
+      }
+     ]
+    },
+    {
+     "id": "p-te-eq",
+     "text": [
+      {
+       "text": "Not significant is not equivalent; RTOG 87-04 set out to drop mitomycin and proved it necessary."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-te-pfs",
+   "stem": [
+    {
+     "text": "An open-label trial compares SBRT to all metastases plus standard care against standard care alone, with PFS as the primary endpoint. Patients in the SBRT arm get scans every 2 months and those in the control arm every 4 months. What is the main problem?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "PFS is never acceptable as a primary endpoint"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Progression will be found earlier in the more often scanned arm, biasing PFS"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The trial should have used response rate instead"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Open-label trials cannot measure PFS"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "PFS has real weaknesses, but it is an accepted primary endpoint when it is measured fairly."
+      }
+     ],
+     "C": [
+      {
+       "text": "Response rate is even less useful with radiation, which shrinks lesions on its own."
+      }
+     ],
+     "D": [
+      {
+       "text": "Open trials can use PFS if the scan schedule is equal and reading is blinded or central."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Progression can only be dated when a scan is done. Scanning one arm more often "
+     },
+     {
+      "text": "finds its progressions earlier",
+      "bold": true
+     },
+     {
+      "text": ", so that arm's PFS looks worse (or the comparison is distorted). Scan "
+     },
+     {
+      "text": "both arms on the same schedule",
+      "bold": true
+     },
+     {
+      "text": " and use blinded central review."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Same scan calendar in both arms."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Accepted if measured fairly."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Worse for radiation."
+      }
+     ],
+     "D": [
+      {
+       "text": "Possible with safeguards."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     },
+     {
+      "source": "Eisenhauer EA et al. (RECIST 1.1) Eur J Cancer 2009"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "endpoints",
+    "bias"
+   ],
+   "teaches": [
+    "b-te-bias",
+    "b-te-table"
+   ]
+  },
+  {
+   "id": "q-te-surrogate",
+   "stem": [
+    {
+     "text": "A neoadjuvant breast cancer trial shows that adding a new drug raises the pathological complete response (pCR) rate from 30% to 45%. What can you conclude about survival?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Survival will improve, because women with pCR live longer"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Survival benefit is not established; pCR is prognostic for individuals but has not been validated as a trial-level surrogate"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Survival will be worse, because the drug adds toxicity"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "pCR is the same as cure, so survival is irrelevant"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "Women who reach pCR do live longer, which makes the step feel safe, but trials that raised pCR rates did not consistently raise survival."
+      }
+     ],
+     "C": [
+      {
+       "text": "Toxicity matters, but nothing here shows worse survival."
+      }
+     ],
+     "D": [
+      {
+       "text": "pCR lowers the risk of relapse but is not cure."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A surrogate must be validated at "
+     },
+     {
+      "text": "trial level",
+      "bold": true
+     },
+     {
+      "text": ": treatments that improve it must also improve survival. For pCR in breast cancer that link is weak (CTNeoBC pooled analysis), so a higher pCR rate is "
+     },
+     {
+      "text": "promising but not proof",
+      "bold": true
+     },
+     {
+      "text": " of longer life."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Individual-level association is not trial-level validation."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Individual-level reasoning."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not cure."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Cortazar P et al. (CTNeoBC) Lancet 2014"
+     },
+     {
+      "source": "Prentice RL. Stat Med 1989"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "endpoints",
+    "surrogate"
+   ],
+   "teaches": [
+    "b-te-surrogate"
+   ]
+  },
+  {
+   "id": "q-te-itt",
+   "stem": [
+    {
+     "text": "In a superiority trial of postoperative radiation, 15% of patients randomised to radiation never received it, mostly because of slow wound healing. The authors' main analysis includes only patients who completed treatment as assigned. What is the problem?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "None: only treated patients can show a radiation effect"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The analysis breaks randomisation, because patients who complete treatment tend to be fitter"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The trial should be analysed as non-inferiority"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "ITT would exaggerate the benefit of radiation"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "It feels logical to count only those who got the treatment, but excluding them leaves a fitter radiation arm compared with an unselected control arm."
+      }
+     ],
+     "C": [
+      {
+       "text": "The design is set in advance; changing it after seeing the data is not allowed."
+      }
+     ],
+     "D": [
+      {
+       "text": "ITT dilutes, not exaggerates, the difference in a superiority trial."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "A per-protocol analysis drops patients for reasons linked to prognosis (here, poor healing), so the arms are "
+     },
+     {
+      "text": "no longer comparable",
+      "bold": true
+     },
+     {
+      "text": ". In a superiority trial the "
+     },
+     {
+      "text": "ITT analysis",
+      "bold": true
+     },
+     {
+      "text": " is primary; per-protocol is a sensitivity analysis."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Superiority: ITT first."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Selection bias."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Design fixed in advance."
+      }
+     ],
+     "D": [
+      {
+       "text": "ITT is conservative here."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "ICH E9(R1) estimands addendum (2019)"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "analysis"
+   ],
+   "teaches": [
+    "b-te-itt"
+   ],
+   "concepts": [
+    "ro-intention-to-treat"
+   ]
+  },
+  {
+   "id": "q-te-table1",
+   "stem": [
+    {
+     "text": "A trial report's Table 1 shows that 58% of the experimental arm and 49% of the control arm had T3 tumours, P = 0.04. The reviewer says the randomisation failed. What is the best response?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Agree: P < 0.05 proves the randomisation was broken"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The P value is meaningless here; judge whether the imbalance in a prognostic factor is large enough to matter and check for a prespecified adjusted analysis"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Re-randomise the patients"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Exclude the T3 patients"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A small P value feels like proof, but in a randomised trial baseline differences are chance by definition; one in twenty such tests will be \"significant\"."
+      }
+     ],
+     "C": [
+      {
+       "text": "Patients cannot be re-randomised after treatment."
+      }
+     ],
+     "D": [
+      {
+       "text": "Excluding patients after randomisation breaks it."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Testing baseline differences in a randomised trial is the "
+     },
+     {
+      "text": "Table 1 fallacy",
+      "bold": true
+     },
+     {
+      "text": ". Assess whether the imbalance is "
+     },
+     {
+      "text": "clinically important",
+      "bold": true
+     },
+     {
+      "text": " in a strong prognostic factor, and whether an analysis adjusted for stratification or key factors gives the same answer."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Randomised baseline: judge size, not P."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Fallacy."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Impossible."
+      }
+     ],
+     "D": [
+      {
+       "text": "Breaks randomisation."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Altman DG. The Statistician 1985"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "randomisation"
+   ],
+   "teaches": [
+    "b-te-table1"
+   ]
+  },
+  {
+   "id": "q-te-events",
+   "stem": [
+    {
+     "text": "A phase III trial of an added drug in early-stage disease needs about 380 deaths to detect a hazard ratio of 0.75. After 4 years, accrual is complete but only 150 deaths have occurred because the prognosis is better than expected. What should happen?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Analyse now; the planned number of patients has been reached"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Continue follow-up until the required number of events has accrued (or enlarge the trial)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Change the primary endpoint to response rate"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Switch to a non-inferiority analysis"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The patient target being met feels like the finish line, but in a survival trial power comes from events; 150 deaths give far less power than planned."
+      }
+     ],
+     "C": [
+      {
+       "text": "Changing the primary endpoint after the fact destroys the trial's credibility."
+      }
+     ],
+     "D": [
+      {
+       "text": "A non-inferiority claim needs a margin set before the trial."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Survival trials are "
+     },
+     {
+      "text": "event-driven",
+      "bold": true
+     },
+     {
+      "text": ": the analysis waits until the planned number of events. With fewer events than expected, extend follow-up or increase accrual; analysing early leaves the trial underpowered."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Time-to-event power = events, not patients."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Underpowered."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Post hoc change."
+      }
+     ],
+     "D": [
+      {
+       "text": "No prespecified margin."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Schoenfeld D. Biometrika 1981"
+     },
+     {
+      "source": "Perez & Brady 8e, chapter 14"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "sample size"
+   ],
+   "teaches": [
+    "b-te-events",
+    "b-te-events-table"
+   ]
+  },
+  {
+   "id": "q-te-negative",
+   "stem": [
+    {
+     "text": "A trial of elective nodal radiation closed after accruing half its target. The HR for overall survival is 0.85 (95% CI 0.62 to 1.17), P = 0.32. How should it be reported?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Nodal radiation does not improve survival"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The trial is inconclusive: the interval includes a worthwhile benefit and a small harm"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Nodal radiation is equivalent to no nodal radiation"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Nodal radiation improves survival by 15%"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "A non-significant P value feels like a negative answer, but with half the planned patients the trial could not detect the effect it was designed to find."
+      }
+     ],
+     "C": [
+      {
+       "text": "Equivalence needs a prespecified margin and an interval inside it; this interval is wide."
+      }
+     ],
+     "D": [
+      {
+       "text": "The point estimate is 0.85, but the interval includes 1, so no benefit is shown."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "An underpowered trial with a "
+     },
+     {
+      "text": "wide confidence interval",
+      "bold": true
+     },
+     {
+      "text": " spanning benefit and harm is "
+     },
+     {
+      "text": "inconclusive",
+      "bold": true
+     },
+     {
+      "text": ". Absence of evidence is not evidence of absence."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Wide CI across 1: inconclusive, not negative."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Overstates."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "No margin."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not significant."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Altman DG, Bland JM. BMJ 1995 (absence of evidence)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "power"
+   ],
+   "teaches": [
+    "b-te-neg-trap",
+    "b-te-inflate"
+   ]
+  },
+  {
+   "id": "q-te-early",
+   "stem": [
+    {
+     "text": "A phase III trial stops at its first interim analysis (25% of planned events) because the O'Brien-Fleming boundary is crossed, with a hazard ratio of 0.50. What is the most appropriate interpretation?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "The true effect is a 50% hazard reduction"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "The benefit is probably real, but its size is likely overestimated"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "The result is a false positive, because it was early"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The trial should be restarted"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The estimate looks precise, but a trial that stops at a random high point overstates the effect."
+      }
+     ],
+     "C": [
+      {
+       "text": "Crossing a strict O'Brien-Fleming boundary makes a false positive unlikely; the direction is credible."
+      }
+     ],
+     "D": [
+      {
+       "text": "There is no reason to restart a trial that met a prespecified boundary."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Strict early boundaries protect against false positives, but "
+     },
+     {
+      "text": "truncated trials overestimate the size of the effect",
+      "bold": true
+     },
+     {
+      "text": ", especially with few events. Accept the direction; expect a smaller true effect, and note that late outcomes are unmeasured."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "Stopped early: direction yes, size no."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Overestimate."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Boundary was strict."
+      }
+     ],
+     "D": [
+      {
+       "text": "No basis."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Bassler D et al. JAMA 2010"
+     },
+     {
+      "source": "O'Brien PC, Fleming TR. Biometrics 1979"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "interim analysis"
+   ],
+   "teaches": [
+    "b-te-interim",
+    "b-te-boundaries"
+   ]
+  },
+  {
+   "id": "q-te-ni-ci",
+   "stem": [
+    {
+     "text": "A non-inferiority trial compares a 1-week with a 3-week radiation schedule. The prespecified margin is an HR of 1.30 for local recurrence. The result is HR 1.08 (95% CI 0.86 to 1.36). What is the conclusion?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "Non-inferior, because the point estimate is below 1.30"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Non-inferiority not shown, because the upper bound exceeds the margin"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Inferior, because the HR is above 1"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "Equivalent, because the CI includes 1"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "The point estimate is reassuring, but NI is judged on the upper confidence bound, which here passes 1.30."
+      }
+     ],
+     "C": [
+      {
+       "text": "An HR above 1 with an interval including 1 does not show inferiority."
+      }
+     ],
+     "D": [
+      {
+       "text": "Including 1 does not prove equivalence; the interval is wider than the margin."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "Non-inferiority needs the "
+     },
+     {
+      "text": "whole confidence interval below the margin",
+      "bold": true
+     },
+     {
+      "text": ". The upper bound (1.36) is above 1.30, so non-inferiority is "
+     },
+     {
+      "text": "not shown",
+      "bold": true
+     },
+     {
+      "text": "; the result is inconclusive."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "NI lives or dies by the upper bound."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Point estimate is not enough."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Not shown."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not shown."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Piaggio G et al. (CONSORT NI extension) JAMA 2012"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "non-inferiority"
+   ],
+   "teaches": [
+    "b-te-ci",
+    "b-te-ni-def"
+   ],
+   "concepts": [
+    "ro-non-inferiority"
+   ]
+  },
+  {
+   "id": "q-te-ni-pp",
+   "stem": [
+    {
+     "text": "In a non-inferiority trial of a shorter radiation schedule, 12% of patients in each arm were lost to follow-up and 10% crossed over. The ITT analysis shows non-inferiority; the per-protocol analysis does not. What does this mean?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": [
+      {
+       "text": "ITT is primary, so non-inferiority is proven"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": [
+      {
+       "text": "Non-inferiority is doubtful, because losses and crossover push NI trials toward a false claim of no difference"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": [
+      {
+       "text": "Per-protocol is always wrong, so ignore it"
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": [
+      {
+       "text": "The trial has shown superiority of the shorter schedule"
+      }
+     ]
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": [
+      {
+       "text": "ITT is primary in superiority trials, which is why it feels decisive, but in NI trials dilution works in favour of the claim being tested."
+      }
+     ],
+     "C": [
+      {
+       "text": "Per-protocol is biased in its own way, which is why both analyses must agree in NI trials."
+      }
+     ],
+     "D": [
+      {
+       "text": "Nothing here shows superiority."
+      }
+     ]
+    },
+    "whyRight": [
+     {
+      "text": "In a non-inferiority trial, poor conduct makes the arms look alike and "
+     },
+     {
+      "text": "favours a false NI conclusion",
+      "bold": true
+     },
+     {
+      "text": ". The CONSORT NI extension asks for "
+     },
+     {
+      "text": "both ITT and per-protocol",
+      "bold": true
+     },
+     {
+      "text": " analyses; when they disagree, non-inferiority is not convincingly shown."
+     }
+    ],
+    "memoryCues": [
+     [
+      {
+       "text": "NI: ITT and per-protocol must agree."
+      }
+     ]
+    ],
+    "allOptions": {
+     "A": [
+      {
+       "text": "Not in NI."
+      }
+     ],
+     "B": [
+      {
+       "text": "Correct."
+      }
+     ],
+     "C": [
+      {
+       "text": "Needed for NI."
+      }
+     ],
+     "D": [
+      {
+       "text": "Not shown."
+      }
+     ]
+    },
+    "references": [
+     {
+      "source": "Piaggio G et al. (CONSORT NI extension) JAMA 2012"
+     },
+     {
+      "source": "FDA guidance: Non-inferiority clinical trials (2016)"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "non-inferiority"
+   ],
+   "teaches": [
+    "b-te-ni-pitfalls",
+    "b-te-itt-pearl"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-te-time0",
+   "front": [
+    {
+     "text": "From when are time-to-event endpoints counted in a trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "From randomisation."
+    }
+   ],
+   "sourceBlockId": "b-te-rules",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-recist",
+   "front": [
+    {
+     "text": "RECIST 1.1 partial response and progression thresholds?"
+    }
+   ],
+   "back": [
+    {
+     "text": "PR: 30% or more fall in the sum of diameters. PD: 20% or more rise from nadir and at least 5 mm, or a new lesion."
+    }
+   ],
+   "sourceBlockId": "b-te-recist",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-prentice",
+   "front": [
+    {
+     "text": "Prentice criteria for a surrogate?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Treatment affects surrogate and true endpoint; the two are associated; the effect on the true endpoint runs through the surrogate."
+    }
+   ],
+   "sourceBlockId": "b-te-surrogate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-mfs",
+   "front": [
+    {
+     "text": "Which surrogate is validated for OS in localised prostate cancer?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Metastasis-free survival (ICECaP)."
+    }
+   ],
+   "sourceBlockId": "b-te-surrogate",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-conceal",
+   "front": [
+    {
+     "text": "Allocation concealment vs blinding?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Concealment hides the next allocation at entry; blinding hides the arm after allocation."
+    }
+   ],
+   "sourceBlockId": "b-te-why",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-blocks",
+   "front": [
+    {
+     "text": "Weakness of fixed small permuted blocks, and the fix?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Staff can guess the last allocation; use randomly varying block sizes."
+    }
+   ],
+   "sourceBlockId": "b-te-methods",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-table1",
+   "front": [
+    {
+     "text": "What is the Table 1 fallacy?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Testing baseline differences in a randomised trial; they are chance by definition."
+    }
+   ],
+   "sourceBlockId": "b-te-table1",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-itt",
+   "front": [
+    {
+     "text": "Which analysis is primary in a superiority trial, and why?"
+    }
+   ],
+   "back": [
+    {
+     "text": "ITT: it keeps the balance created by randomisation and is conservative."
+    }
+   ],
+   "sourceBlockId": "b-te-itt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-power",
+   "front": [
+    {
+     "text": "Usual alpha and power for phase III?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Alpha 5% two-sided; power 80 to 90% (beta 10 to 20%)."
+    }
+   ],
+   "sourceBlockId": "b-te-errors",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-halve",
+   "front": [
+    {
+     "text": "Effect of halving the difference to detect?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Roughly quadruples the sample size."
+    }
+   ],
+   "sourceBlockId": "b-te-drivers",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-events",
+   "front": [
+    {
+     "text": "What drives power in a survival trial?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The number of events, not patients (HR 0.75 needs about 380 events for 80% power)."
+    }
+   ],
+   "sourceBlockId": "b-te-events",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-incon",
+   "front": [
+    {
+     "text": "Non-significant result with a wide CI spanning benefit and harm?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Inconclusive, not negative."
+    }
+   ],
+   "sourceBlockId": "b-te-neg-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-looks",
+   "front": [
+    {
+     "text": "Why are interim analyses adjusted?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Repeated looks inflate the false-positive rate (five looks at 0.05 give about 14%); alpha is spent across looks."
+    }
+   ],
+   "sourceBlockId": "b-te-interim",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-obf",
+   "front": [
+    {
+     "text": "O'Brien-Fleming boundary in one line?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Very strict early, relaxing to near 0.05 at the final analysis."
+    }
+   ],
+   "sourceBlockId": "b-te-boundaries",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-trunc",
+   "front": [
+    {
+     "text": "Bias of trials stopped early for benefit?"
+    }
+   ],
+   "back": [
+    {
+     "text": "They overestimate the size of the effect."
+    }
+   ],
+   "sourceBlockId": "b-te-early-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-ni",
+   "front": [
+    {
+     "text": "How is non-inferiority judged?"
+    }
+   ],
+   "back": [
+    {
+     "text": "The upper bound of the CI for harm must lie below the prespecified margin."
+    }
+   ],
+   "sourceBlockId": "b-te-ni-def",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-margin",
+   "front": [
+    {
+     "text": "How should an NI margin be set?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Smaller than the standard's proven benefit over no treatment, and clinically acceptable for the gain."
+    }
+   ],
+   "sourceBlockId": "b-te-margin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-chhip",
+   "front": [
+    {
+     "text": "CHHiP non-inferiority result?"
+    }
+   ],
+   "back": [
+    {
+     "text": "60 Gy/20 non-inferior to 74 Gy/37 (HR 0.84, upper bound below 1.208); 57 Gy/19 not shown."
+    }
+   ],
+   "sourceBlockId": "b-te-ni-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-switch",
+   "front": [
+    {
+     "text": "Can an NI trial claim superiority, and vice versa?"
+    }
+   ],
+   "back": [
+    {
+     "text": "NI to superiority yes, if prespecified and NI tested first; superiority to NI no."
+    }
+   ],
+   "sourceBlockId": "b-te-switch",
+   "kind": "manual"
+  },
+  {
+   "id": "c-te-8704",
+   "front": [
+    {
+     "text": "What did RTOG 87-04 show about mitomycin?"
+    }
+   ],
+   "back": [
+    {
+     "text": "Designed to drop it; mitomycin proved necessary (less colostomy and local failure)."
+    }
+   ],
+   "sourceBlockId": "b-te-equiv",
+   "kind": "manual"
+  }
+ ]
+}

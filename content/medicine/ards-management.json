@@ -53,6 +53,58 @@
     "q-ardsm-pbw",
     "q-ardsm-prone"
   ],
+  "concepts": [
+    {
+      "slug": "lung-protective-ventilation",
+      "name": "Lung-protective ventilation",
+      "definition": [
+        {
+          "text": "Ventilator settings that spare the ARDS lung: tidal volume 6 mL/kg of predicted body weight, plateau 30 cmH2O or less, driving pressure below about 15. Accept a high PaCO2 if pH is above 7.20."
+        }
+      ],
+      "block": "b-ardsm-targets"
+    },
+    {
+      "slug": "prone-position",
+      "name": "Prone position",
+      "definition": [
+        {
+          "text": "Turning a ventilated ARDS patient face down when PaO2/FiO2 stays below 150, for 16 hours or more a day. It evens out lung stress and halved 28-day deaths in PROSEVA (16% against 33%)."
+        }
+      ],
+      "block": "b-ardsm-prone"
+    },
+    {
+      "slug": "driving-pressure",
+      "name": "Driving pressure",
+      "definition": [
+        {
+          "text": "Plateau pressure minus PEEP: how hard each breath stretches the lung that is still open. Aim below about 15 cmH2O; lower values were the setting most strongly linked with survival in ARDS."
+        }
+      ],
+      "block": "b-ardsm-driving"
+    },
+    {
+      "slug": "predicted-body-weight",
+      "name": "Predicted body weight",
+      "definition": [
+        {
+          "text": "Body weight worked out from height, used to set tidal volume. Men: 50 + 0.91 x (height in cm minus 152.4). Women: 45.5 + the same. Never use the weight on the scale."
+        }
+      ],
+      "block": "b-ardsm-pbw-pearl"
+    },
+    {
+      "slug": "peep",
+      "name": "PEEP",
+      "definition": [
+        {
+          "text": "Pressure left in the lung at the end of each breath. It keeps alveoli open and cuts shunt. At least 5 cmH2O in ARDS, higher if moderate to severe, without prolonged recruitment manoeuvres."
+        }
+      ],
+      "block": "b-ardsm-peep"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -66,7 +118,14 @@
       "id": "b-ardsm-vili",
       "content": [
         {
-          "text": "A ventilator can save the ARDS lung or finish it off. "
+          "text": "A ventilator can save the "
+        },
+        {
+          "text": "ARDS",
+          "concept": "ards"
+        },
+        {
+          "text": " lung or finish it off. "
         },
         {
           "text": "Ventilator-induced lung injury",
@@ -173,7 +232,8 @@
             [
               {
                 "text": "Plateau pressure",
-                "bold": true
+                "bold": true,
+                "concept": "plateau-pressure"
               }
             ],
             [
@@ -394,10 +454,18 @@
         },
         {
           "text": "High-flow nasal oxygen",
-          "bold": true
+          "bold": true,
+          "concept": "high-flow-nasal-oxygen"
         },
         {
-          "text": " is preferred over standard oxygen for hypoxaemic respiratory failure, and NIV or CPAP are options. Watch closely: a patient breathing very hard can injure his own lung with huge swings in pressure ("
+          "text": " is preferred over standard oxygen for hypoxaemic respiratory failure, and "
+        },
+        {
+          "text": "NIV",
+          "concept": "non-invasive-ventilation"
+        },
+        {
+          "text": " or CPAP are options. Watch closely: a patient breathing very hard can injure his own lung with huge swings in pressure ("
         },
         {
           "text": "patient self-inflicted lung injury",
@@ -555,7 +623,14 @@
               "bold": true
             },
             {
-              "text": " with an unstable spine, an open chest or abdomen, raised intracranial pressure or massive haemoptysis; pregnancy needs care, not refusal."
+              "text": " with an unstable spine, an open chest or abdomen, raised intracranial pressure or "
+            },
+            {
+              "text": "massive haemoptysis",
+              "concept": "massive-haemoptysis"
+            },
+            {
+              "text": "; pregnancy needs care, not refusal."
             }
           ]
         }
@@ -1208,7 +1283,14 @@
           "bold": true
         },
         {
-          "text": ", and the 2023 definition lets a district hospital diagnose ARDS with a pulse oximeter and an ultrasound probe. "
+          "text": ", and the 2023 definition lets a district hospital diagnose ARDS with a "
+        },
+        {
+          "text": "pulse oximeter",
+          "concept": "pulse-oximetry"
+        },
+        {
+          "text": " and an ultrasound probe. "
         },
         {
           "text": "ECMO",
@@ -1226,7 +1308,8 @@
         },
         {
           "text": "strongyloidiasis",
-          "bold": true
+          "bold": true,
+          "concept": "strongyloides-hyperinfection"
         },
         {
           "text": " is common, consider empirical ivermectin, because steroids can trigger fatal hyperinfection; and keep looking for "
@@ -1276,7 +1359,14 @@
           "bold": true
         },
         {
-          "text": ", together called the post-intensive care syndrome. Survivors and their families need a follow-up plan, not just a discharge letter."
+          "text": ", together called the "
+        },
+        {
+          "text": "post-intensive care syndrome",
+          "concept": "post-intensive-care-syndrome"
+        },
+        {
+          "text": ". Survivors and their families need a follow-up plan, not just a discharge letter."
         }
       ]
     },
@@ -1434,6 +1524,9 @@
       ],
       "teaches": [
         "b-ardsm-pbw-pearl"
+      ],
+      "concepts": [
+        "predicted-body-weight"
       ]
     },
     {
@@ -1492,6 +1585,9 @@
       ],
       "teaches": [
         "b-ardsm-targets"
+      ],
+      "concepts": [
+        "lung-protective-ventilation"
       ]
     },
     {
@@ -1550,6 +1646,9 @@
       ],
       "teaches": [
         "b-ardsm-peep"
+      ],
+      "concepts": [
+        "peep"
       ]
     },
     {
@@ -1668,6 +1767,9 @@
       ],
       "teaches": [
         "b-ardsm-prone"
+      ],
+      "concepts": [
+        "prone-position"
       ]
     },
     {

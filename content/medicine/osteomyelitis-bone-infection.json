@@ -52,6 +52,38 @@
     "q-om-mri",
     "q-om-biopsy"
   ],
+  "concepts": [
+    {
+      "slug": "osteomyelitis",
+      "name": "Osteomyelitis",
+      "definition": [
+        {
+          "text": "Bone infection, most often S. aureus. X-rays stay normal for the first 10 to 14 days, so MRI is the test. A bone sample, not a sinus swab, guides the antibiotic."
+        }
+      ],
+      "block": "b-om-pearl"
+    },
+    {
+      "slug": "vertebral-osteomyelitis",
+      "name": "Vertebral osteomyelitis",
+      "definition": [
+        {
+          "text": "Infection of vertebrae and disc: back pain, often worse at night, with no fever in about half. S. aureus leads pyogenic cases; TB is commonest in India. Weak legs suggest an epidural abscess."
+        }
+      ],
+      "block": "b-om-vert"
+    },
+    {
+      "slug": "probe-to-bone-test",
+      "name": "Probe-to-bone test",
+      "definition": [
+        {
+          "text": "Probing a diabetic foot ulcer to feel for bone. A positive probe with a suggestive X-ray makes osteomyelitis likely; ESR above about 70 mm/h supports it, and MRI settles doubt."
+        }
+      ],
+      "block": "b-om-dfo"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -93,7 +125,14 @@
           "bold": true
         },
         {
-          "text": " spread comes from an open fracture, surgery, an implant, a pressure ulcer or a soft-tissue infection. "
+          "text": " spread comes from an open fracture, surgery, an implant, a "
+        },
+        {
+          "text": "pressure ulcer",
+          "concept": "pressure-injury"
+        },
+        {
+          "text": " or a soft-tissue infection. "
         },
         {
           "text": "Vascular insufficiency with neuropathy",
@@ -151,7 +190,14 @@
           "bold": true
         },
         {
-          "text": " in the sinus tract (Marjolin ulcer)."
+          "text": " in the sinus tract ("
+        },
+        {
+          "text": "Marjolin ulcer",
+          "concept": "marjolin-ulcer"
+        },
+        {
+          "text": ")."
         }
       ]
     },
@@ -235,7 +281,11 @@
             ],
             [
               {
-                "text": "Kingella kingae, S. aureus"
+                "text": "Kingella kingae",
+                "concept": "kingella-kingae"
+              },
+              {
+                "text": ", S. aureus"
               }
             ]
           ]
@@ -492,11 +542,19 @@
           "bold": true
         },
         {
-          "text": " between two vertebrae, then spreads to an epidural or psoas abscess. "
+          "text": " between two vertebrae, then spreads to an epidural or "
+        },
+        {
+          "text": "psoas abscess",
+          "concept": "psoas-abscess"
+        },
+        {
+          "text": ". "
         },
         {
           "text": "Epidural abscess with cord compression",
-          "bold": true
+          "bold": true,
+          "concept": "spinal-epidural-abscess"
         },
         {
           "text": " is the emergency: weakness, sensory level, sphincter loss."
@@ -786,7 +844,14 @@
           "bold": true
         },
         {
-          "text": " wherever it can be done, so drug resistance is not missed. Treatment runs longer than for lung TB, about 9 to 12 months in all for spinal TB, 12 commonly in India (see the TB treatment note), and most patients need no surgery; operate for neurological deficit that does not recover, instability or severe kyphosis. "
+          "text": " wherever it can be done, so drug resistance is not missed. Treatment runs longer than for lung TB, about 9 to 12 months in all for "
+        },
+        {
+          "text": "spinal TB",
+          "concept": "spinal-tuberculosis"
+        },
+        {
+          "text": ", 12 commonly in India (see the TB treatment note), and most patients need no surgery; operate for neurological deficit that does not recover, instability or severe kyphosis. "
         },
         {
           "text": "Brucellosis",
@@ -958,7 +1023,16 @@
           "text": "Suspect bone infection under "
         },
         {
-          "text": "any diabetic foot ulcer that is deep, larger than 2 cm², present for weeks, over a bony prominence, or with visible bone",
+          "text": "any ",
+          "bold": true
+        },
+        {
+          "text": "diabetic foot ulcer",
+          "bold": true,
+          "concept": "diabetic-foot"
+        },
+        {
+          "text": " that is deep, larger than 2 cm², present for weeks, over a bony prominence, or with visible bone",
           "bold": true
         },
         {
@@ -1386,6 +1460,9 @@
       ],
       "teaches": [
         "b-om-pearl"
+      ],
+      "concepts": [
+        "osteomyelitis"
       ]
     },
     {
@@ -1599,6 +1676,9 @@
       "teaches": [
         "b-om-dfo",
         "b-om-dfo-rx"
+      ],
+      "concepts": [
+        "probe-to-bone-test"
       ]
     },
     {

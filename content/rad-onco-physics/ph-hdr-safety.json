@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ph-hdr-safety",
+    "title": "HDR afterloading: quality assurance, radiation protection and emergencies",
+    "book": "khan-physics-6e",
+    "chapter": 900,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Remote afterloading",
+      "HDR quality assurance",
+      "Stuck source emergency",
+      "AAPM TG-59",
+      "AAPM TG-56",
+      "AERB brachytherapy licence"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AAPM TG-40 (Kutcher 1994)",
+      "AAPM TG-56 (Nath 1997)",
+      "AAPM TG-59 (Kubo 1998)",
+      "AAPM TG-100 (Huq 2016)",
+      "ICRP Publication 103 (2007)",
+      "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011",
+      "Atomic Energy (Radiation Protection) Rules, 2004"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-19T12:00:00Z"
+  },
+  "warmup": [
+    "q-hs-dummy",
+    "q-hs-stuck"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hs-afterloader",
+      "level": 1,
+      "text": "How a remote afterloader works",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hs-afterload",
+      "content": [
+        {
+          "text": "Afterloading",
+          "bold": true
+        },
+        {
+          "text": " means placing empty applicators first, checking their position, and loading the sources only afterwards. "
+        },
+        {
+          "text": "Manual afterloading",
+          "bold": true
+        },
+        {
+          "text": " (caesium tubes, iridium wires) took the operating-room exposure away; "
+        },
+        {
+          "text": "remote afterloading",
+          "bold": true
+        },
+        {
+          "text": " took the rest away, because the source travels from a shielded safe to the patient by machine while staff are outside a shielded room. Every HDR and PDR treatment today is remote afterloading."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-path",
+      "content": [
+        {
+          "text": "An HDR unit holds one source on a drive cable in a "
+        },
+        {
+          "text": "tungsten-shielded safe",
+          "bold": true
+        },
+        {
+          "text": ". Each applicator channel is joined to the unit by a "
+        },
+        {
+          "text": "transfer tube",
+          "bold": true
+        },
+        {
+          "text": " at a numbered "
+        },
+        {
+          "text": "indexer",
+          "bold": true
+        },
+        {
+          "text": " port. Before the active source moves, a "
+        },
+        {
+          "text": "dummy (check) cable",
+          "bold": true
+        },
+        {
+          "text": " runs out to the programmed length and back, confirming the path is clear and the channel connected; only then does the active source step through its "
+        },
+        {
+          "text": "dwell positions",
+          "bold": true
+        },
+        {
+          "text": ", channel by channel, staying at each for its planned time. The "
+        },
+        {
+          "text": "distance to the first dwell position",
+          "bold": true
+        },
+        {
+          "text": " is set by the transfer tube and applicator length, which is why lengths and offsets are part of every QA check."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-interlocks",
+      "content": [
+        {
+          "text": "Safety rests on layers that do not depend on one another. The "
+        },
+        {
+          "text": "door interlock",
+          "bold": true
+        },
+        {
+          "text": " retracts the source if the door opens; "
+        },
+        {
+          "text": "emergency stop",
+          "bold": true
+        },
+        {
+          "text": " buttons are at the console and inside the room; a "
+        },
+        {
+          "text": "battery",
+          "bold": true
+        },
+        {
+          "text": " retracts the source if mains power fails, and a "
+        },
+        {
+          "text": "hand crank",
+          "bold": true
+        },
+        {
+          "text": " retracts it if the motor fails. The unit checks the channel connection and senses obstruction. A "
+        },
+        {
+          "text": "room radiation monitor",
+          "bold": true
+        },
+        {
+          "text": ", independent of the afterloader, shows whether the source is out; "
+        },
+        {
+          "text": "CCTV and an intercom",
+          "bold": true
+        },
+        {
+          "text": " let the operator watch and talk to the patient throughout."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-pdr",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "PDR",
+          "bold": true
+        },
+        {
+          "text": " unit uses a single iridium-192 source of about 37 GBq (1 Ci) that gives a short pulse, usually "
+        },
+        {
+          "text": "once an hour",
+          "bold": true
+        },
+        {
+          "text": ", over one or more days, imitating the radiobiology of continuous low dose rate. The patient stays in a shielded room; when a nurse enters, the door interlock pauses the treatment and the unit resumes afterwards. Because treatment runs through the night, the unit, monitors and emergency kit must work without a physicist standing at the console."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hs-dummy-pearl",
+      "content": [
+        {
+          "text": "Dummy first, active second.",
+          "bold": true
+        },
+        {
+          "text": " The check cable proves the path; the room monitor, not the console, proves where the source is."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-dummy",
+      "questionId": "q-hs-dummy"
+    },
+    {
+      "type": "heading",
+      "id": "h-hs-qa",
+      "level": 1,
+      "text": "Quality assurance: daily, at each source change, and for each treatment",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hs-reports",
+      "content": [
+        {
+          "text": "Four AAPM reports frame HDR quality assurance. "
+        },
+        {
+          "text": "TG-40",
+          "bold": true
+        },
+        {
+          "text": " (Kutcher, 1994) set out comprehensive radiotherapy QA including brachytherapy. "
+        },
+        {
+          "text": "TG-56",
+          "bold": true
+        },
+        {
+          "text": " (Nath, 1997) is the code of practice for brachytherapy physics: source calibration, commissioning, the physicist's role. "
+        },
+        {
+          "text": "TG-59",
+          "bold": true
+        },
+        {
+          "text": " (Kubo, 1998) is specifically about "
+        },
+        {
+          "text": "HDR treatment delivery",
+          "bold": true
+        },
+        {
+          "text": ": who must be present, what is checked before each treatment, and the emergency procedures. "
+        },
+        {
+          "text": "TG-100",
+          "bold": true
+        },
+        {
+          "text": " (Huq, 2016) changed the approach from fixed lists to "
+        },
+        {
+          "text": "risk-based QA",
+          "bold": true
+        },
+        {
+          "text": ": map the process, run a failure mode and effects analysis (FMEA) and put checks where failures are most likely, most severe and least detectable."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hs-qa-table",
+      "caption": "HDR quality assurance (AAPM TG-40, TG-56, TG-59)",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "What is checked",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-hs-daily",
+          "cells": [
+            [
+              {
+                "text": "Each treatment day, before the first patient"
+              }
+            ],
+            [
+              {
+                "text": "Door interlock, warning lights, room monitor, emergency stops, CCTV and intercom, emergency kit in place, source position check, date and time, decayed source strength in the console"
+              }
+            ],
+            [
+              {
+                "text": "A failed safety device is found before a patient is on the couch"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hs-source",
+          "cells": [
+            [
+              {
+                "text": "At each source change (about quarterly for Ir-192)"
+              }
+            ],
+            [
+              {
+                "text": "Independent S_K measurement in the well chamber against the certificate; source position and dwell time accuracy; planning system source data updated; wipe test and survey"
+              }
+            ],
+            [
+              {
+                "text": "The new source is the right strength, in the right place, for the right time"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hs-treat",
+          "cells": [
+            [
+              {
+                "text": "Each treatment"
+              }
+            ],
+            [
+              {
+                "text": "Patient identity, independent check of dwell times and total time, channel-to-transfer-tube connections and lengths, applicator position imaged, survey of patient and room after treatment"
+              }
+            ],
+            [
+              {
+                "text": "Catches the plan, connection and source-left-behind errors"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-position",
+      "content": [
+        {
+          "text": "Source position accuracy",
+          "bold": true
+        },
+        {
+          "text": " is checked with an autoradiograph on film or with a ruler and camera system, comparing where the source actually dwells with where the console says it is; a tolerance of "
+        },
+        {
+          "text": "within 1 mm",
+          "bold": true
+        },
+        {
+          "text": " is the usual expectation. "
+        },
+        {
+          "text": "Dwell time accuracy",
+          "bold": true
+        },
+        {
+          "text": " is checked against a stopwatch or electrometer. Because one source at about 10 Ci gives several Gy per minute at 1 cm, a few millimetres or seconds matter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-errors",
+      "content": [
+        {
+          "text": "Reported HDR incidents cluster in a few places: a "
+        },
+        {
+          "text": "wrong transfer tube length or offset",
+          "bold": true
+        },
+        {
+          "text": ", so the source dwells centimetres from where it was planned; "
+        },
+        {
+          "text": "channels connected to the wrong ports",
+          "bold": true
+        },
+        {
+          "text": "; a "
+        },
+        {
+          "text": "wrong source strength or calibration date",
+          "bold": true
+        },
+        {
+          "text": " in the planning system; "
+        },
+        {
+          "text": "reconstruction errors",
+          "bold": true
+        },
+        {
+          "text": " (catheter tip and first dwell position misidentified on CT); and a plan made for one patient delivered to another. Each is caught by an "
+        },
+        {
+          "text": "independent check",
+          "bold": true
+        },
+        {
+          "text": " made by a second person or second method before treatment."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hs-offset-trap",
+      "title": "Where people go wrong: the first dwell position on a new applicator",
+      "content": [
+        {
+          "text": "A new applicator has its own tip-to-first-dwell offset. Using the offset of the old one shifts every dwell position by the difference, and the plan still looks perfect. "
+        },
+        {
+          "text": "Commission each applicator's offset with an autoradiograph or imaging before first clinical use.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hs-tg100-pearl",
+      "content": [
+        {
+          "text": "TG-100: put checks where failures are likely, severe and hard to detect,",
+          "bold": true
+        },
+        {
+          "text": " not only where a list says."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-position",
+      "questionId": "q-hs-position"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-independent",
+      "questionId": "q-hs-independent"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-tg100",
+      "questionId": "q-hs-tg100"
+    },
+    {
+      "type": "heading",
+      "id": "h-hs-protection",
+      "level": 1,
+      "text": "Radiation protection and the stuck source",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hs-tds",
+      "content": [
+        {
+          "text": "Protection rests on "
+        },
+        {
+          "text": "time, distance and shielding",
+          "bold": true
+        },
+        {
+          "text": ". An HDR room is shielded like a small bunker, because the source can point in any direction; cobalt-60 needs thicker walls than iridium-192. The design follows national rules and reports such as IAEA Safety Reports Series 47. Dose limits follow ICRP 103: for workers an "
+        },
+        {
+          "text": "effective dose of 20 mSv a year averaged over five years",
+          "bold": true
+        },
+        {
+          "text": " (no more than 50 mSv in any single year), for the public "
+        },
+        {
+          "text": "1 mSv a year",
+          "bold": true
+        },
+        {
+          "text": "; each country writes its own (India's are below)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-ldr",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "temporary LDR implants",
+          "bold": true
+        },
+        {
+          "text": " the patient stays in a shielded room; nursing time and visitors are limited and recorded, and mobile lead shields are used at the bedside. After a temporary implant is removed, "
+        },
+        {
+          "text": "survey the patient",
+          "bold": true
+        },
+        {
+          "text": " to prove every source is out and count the sources back into the safe. "
+        },
+        {
+          "text": "Permanent seed",
+          "bold": true
+        },
+        {
+          "text": " patients go home with the seeds: the release rule in the United States is that no one else is likely to receive more than "
+        },
+        {
+          "text": "5 mSv",
+          "bold": true
+        },
+        {
+          "text": " (NRC 10 CFR 35.75), they are advised to avoid prolonged close contact with small children and pregnant women for the first weeks, and a seed passed in the urine is picked up with a spoon or forceps, never by hand, and returned."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-emergency",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "stuck source",
+          "bold": true
+        },
+        {
+          "text": " is the HDR emergency every team rehearses. The aim is to get the source into shielding within minutes, while keeping staff dose low. At 1 cm from a 40,000 U Ir-192 source the dose rate is about "
+        },
+        {
+          "text": "7.4 Gy per minute",
+          "bold": true
+        },
+        {
+          "text": " (S_K × Λ, worked in \"The TG-43 dose formalism, dose-rate classes and implant systems\"), so seconds count for the patient's tissues near the applicator, and distance protects the staff."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hs-emergency-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "b-hs-emergency-steps-i1",
+          "text": [
+            {
+              "text": "At the console: "
+            },
+            {
+              "text": "press interrupt or emergency stop",
+              "bold": true
+            },
+            {
+              "text": "; watch the room monitor and console. If the source retracts, the emergency is over."
+            }
+          ]
+        },
+        {
+          "id": "b-hs-emergency-steps-i2",
+          "text": [
+            {
+              "text": "If the monitor still shows radiation: enter with a "
+            },
+            {
+              "text": "survey meter",
+              "bold": true
+            },
+            {
+              "text": ", press the "
+            },
+            {
+              "text": "in-room emergency stop",
+              "bold": true
+            },
+            {
+              "text": ", and confirm the source is out."
+            }
+          ]
+        },
+        {
+          "id": "b-hs-emergency-steps-i3",
+          "text": [
+            {
+              "text": "Turn the "
+            },
+            {
+              "text": "hand crank",
+              "bold": true
+            },
+            {
+              "text": " to retract the source manually; confirm with the survey meter."
+            }
+          ]
+        },
+        {
+          "id": "b-hs-emergency-steps-i4",
+          "text": [
+            {
+              "text": "If it still will not retract: "
+            },
+            {
+              "text": "remove the applicator with the source in it",
+              "bold": true
+            },
+            {
+              "text": " from the patient and place it in the "
+            },
+            {
+              "text": "emergency shielded container",
+              "bold": true
+            },
+            {
+              "text": " kept by the couch, using long forceps; never handle the source."
+            }
+          ]
+        },
+        {
+          "id": "b-hs-emergency-steps-i5",
+          "text": [
+            {
+              "text": "Take the patient out",
+              "bold": true
+            },
+            {
+              "text": " of the room and survey them; close the room; post a warning."
+            }
+          ]
+        },
+        {
+          "id": "b-hs-emergency-steps-i6",
+          "text": [
+            {
+              "text": "Record times and positions, "
+            },
+            {
+              "text": "estimate patient and staff doses",
+              "bold": true
+            },
+            {
+              "text": ", inform the radiation safety officer and the regulator."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hs-monitor-trap",
+      "title": "Where people go wrong: believing the console",
+      "content": [
+        {
+          "text": "A console can say \"source home\" when it is not. "
+        },
+        {
+          "text": "Trust the independent room monitor and your survey meter",
+          "bold": true
+        },
+        {
+          "text": ", and survey the patient after every HDR treatment before they leave the room."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-stuck",
+      "questionId": "q-hs-stuck"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-survey",
+      "questionId": "q-hs-survey"
+    },
+    {
+      "type": "heading",
+      "id": "h-hs-india",
+      "level": 1,
+      "text": "India: AERB licensing, source supply and cobalt HDR",
+      "minutes": 6
+    },
+    {
+      "type": "india",
+      "id": "b-hs-india-aerb",
+      "content": [
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " regulates every brachytherapy source and installation in India under the "
+        },
+        {
+          "text": "Atomic Energy Act, 1962",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "Atomic Energy (Radiation Protection) Rules, 2004",
+          "bold": true
+        },
+        {
+          "text": ", with the requirements set out in the safety code for radiation therapy sources, equipment and installations. Applications go through AERB's online system, "
+        },
+        {
+          "text": "e-LORA",
+          "bold": true
+        },
+        {
+          "text": ". In order: the afterloader model must have "
+        },
+        {
+          "text": "type approval",
+          "bold": true
+        },
+        {
+          "text": "; the "
+        },
+        {
+          "text": "room layout",
+          "bold": true
+        },
+        {
+          "text": " is approved before construction; after installation and a commissioning survey, a "
+        },
+        {
+          "text": "licence for operation",
+          "bold": true
+        },
+        {
+          "text": " is issued. The centre needs a radiation oncologist, a medical physicist approved as "
+        },
+        {
+          "text": "Radiological Safety Officer",
+          "bold": true
+        },
+        {
+          "text": " and trained technologists. Every new source needs "
+        },
+        {
+          "text": "permission to procure",
+          "bold": true
+        },
+        {
+          "text": " it, and the decayed source is "
+        },
+        {
+          "text": "returned to the supplier",
+          "bold": true
+        },
+        {
+          "text": " or disposed of as AERB directs. Incidents, including a stuck source, are reported to AERB."
+        }
+      ],
+      "sources": [
+        "Atomic Energy (Radiation Protection) Rules, 2004",
+        "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011: radiation therapy sources, equipment and installations",
+        "AERB e-LORA (e-Licensing of Radiation Applications) portal"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hs-india-limits",
+      "content": [
+        {
+          "text": "AERB's occupational dose limits are "
+        },
+        {
+          "text": "20 mSv a year averaged over five years, with no more than 30 mSv in any single year",
+          "bold": true
+        },
+        {
+          "text": "; the public limit is "
+        },
+        {
+          "text": "1 mSv a year",
+          "bold": true
+        },
+        {
+          "text": ". Every radiation worker wears a personal monitoring badge (TLD) from an accredited service, and records are kept for the worker's career. Emergency drills for a stuck source are expected as part of the centre's emergency plan."
+        }
+      ],
+      "sources": [
+        "AERB directive on dose limits for exposures from ionising radiations",
+        "Atomic Energy (Radiation Protection) Rules, 2004"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hs-co60-india",
+      "content": [
+        {
+          "text": "Cobalt-60 HDR",
+          "bold": true
+        },
+        {
+          "text": " suits Indian practice for logistic reasons. An Ir-192 source has to be imported, cleared, approved and paid for about four times a year; a Co-60 source about once in five years, so a centre avoids breaks in treatment while waiting for a source. Dosimetric comparisons show "
+        },
+        {
+          "text": "similar target coverage and organ doses",
+          "bold": true
+        },
+        {
+          "text": " at clinical distances, with somewhat more dose far from the implant and "
+        },
+        {
+          "text": "thicker room shielding",
+          "bold": true
+        },
+        {
+          "text": " for cobalt. The clinical side, including Indian cervix schedules, is in \"Cervical cancer: image-guided adaptive brachytherapy\"; how each source is measured is in \"Brachytherapy sources, source strength and calibration\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hs-india-pearl",
+      "content": [
+        {
+          "text": "In India: type approval, layout approval, licence, RSO, procurement permission, return of the decayed source, report every incident.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-aerb",
+      "questionId": "q-hs-aerb"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hs-co60",
+      "questionId": "q-hs-co60"
+    },
+    {
+      "type": "summary",
+      "id": "b-hs-summary",
+      "points": [
+        {
+          "id": "p-hs-afterload",
+          "text": [
+            {
+              "text": "Remote afterloading: empty applicators first, source by machine from a shielded safe; dummy cable before active source."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-interlocks",
+          "text": [
+            {
+              "text": "Door interlock, emergency stops, battery, hand crank, independent room monitor, CCTV and intercom."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-reports",
+          "text": [
+            {
+              "text": "TG-40 comprehensive QA; TG-56 brachytherapy physics; TG-59 HDR delivery; TG-100 risk-based QA with FMEA."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-checks",
+          "text": [
+            {
+              "text": "Daily safety checks; independent S_K at every source change; position within about 1 mm; independent dwell-time check every treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-errors",
+          "text": [
+            {
+              "text": "Common errors: transfer tube length or offset, wrong channel, wrong strength or date, reconstruction, wrong patient."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-stuck",
+          "text": [
+            {
+              "text": "Stuck source: console stop, enter with survey meter, in-room stop, hand crank, applicator into emergency container, patient out, survey, report."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-limits",
+          "text": [
+            {
+              "text": "ICRP: 20 mSv a year averaged over five years (workers), 1 mSv (public); AERB caps any single year at 30 mSv (ICRP: 50 mSv)."
+            }
+          ]
+        },
+        {
+          "id": "p-hs-india",
+          "text": [
+            {
+              "text": "AERB via e-LORA: type approval, layout, licence, RSO, procurement permission, source return; Co-60 HDR changes source about once in five years."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hs-dummy",
+      "stem": "Why does an HDR afterloader send a dummy cable out before the active source?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To confirm the channel is connected and the path is clear to the programmed length"
+        },
+        {
+          "key": "B",
+          "text": "To calibrate the source strength"
+        },
+        {
+          "key": "C",
+          "text": "To warm the drive motor"
+        },
+        {
+          "key": "D",
+          "text": "To measure the patient's dose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Source strength is measured in a well chamber at each source change, not by the check cable.",
+          "C": "The check cable has a safety role, not a mechanical warm-up role.",
+          "D": "The dummy carries no activity and measures no dose."
+        },
+        "whyRight": "The **check cable** travels the same path to the programmed length. If it meets a kink, an obstruction or an unconnected channel, the unit stops **before** the active source leaves the safe, where it could otherwise jam outside.",
+        "memoryCues": [
+          "Prove the road before sending the source."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Well chamber.",
+          "C": "No such role.",
+          "D": "No activity."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo 1998)"
+          },
+          {
+            "source": "Khan's The Physics of Radiation Therapy 6e: remote afterloading"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "hdr"
+      ],
+      "teaches": [
+        "b-hs-path"
+      ]
+    },
+    {
+      "id": "q-hs-position",
+      "stem": "At a quarterly source change, an autoradiograph shows the source dwelling 3 mm beyond the programmed position in a test catheter. What is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept it: 3 mm is within tolerance"
+        },
+        {
+          "key": "B",
+          "text": "Do not treat until the cause is found and corrected; tolerance is about 1 mm"
+        },
+        {
+          "key": "C",
+          "text": "Correct each patient's plan by 3 mm by hand"
+        },
+        {
+          "key": "D",
+          "text": "Increase the dwell times to compensate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "3 mm feels small, but at brachytherapy dose gradients it changes organ doses noticeably; the usual tolerance is about 1 mm.",
+          "C": "Hand corrections spread an unexplained fault through every plan and invite new errors.",
+          "D": "Longer dwells increase the dose without moving it to the right place."
+        },
+        "whyRight": "Source position accuracy is expected **within about 1 mm**. A 3 mm error means the afterloader's position calibration, the transfer tube or cable length, or the test set-up is wrong; find and fix it, then re-check before any treatment.",
+        "memoryCues": [
+          "One millimetre, then treat."
+        ],
+        "allOptions": {
+          "A": "Outside tolerance.",
+          "B": "Correct.",
+          "C": "Hides the fault.",
+          "D": "Wrong place still."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-56 (Nath 1997)"
+          },
+          {
+            "source": "AAPM TG-40 (Kutcher 1994)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "qa"
+      ],
+      "teaches": [
+        "b-hs-position"
+      ]
+    },
+    {
+      "id": "q-hs-independent",
+      "stem": "Which error is an independent second check of an HDR plan most likely to catch?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A source strength entered with the wrong calibration date"
+        },
+        {
+          "key": "B",
+          "text": "A random 0.1 s timer jitter"
+        },
+        {
+          "key": "C",
+          "text": "Day-to-day changes in bladder filling"
+        },
+        {
+          "key": "D",
+          "text": "The patient moving during treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tiny timer variations are covered by the machine's dwell time QA, not by a plan check.",
+          "C": "Bladder filling changes are managed by imaging and protocol, not by recalculating the plan.",
+          "D": "Movement during delivery is caught by watching the patient on CCTV and imaging, not by a plan check."
+        },
+        "whyRight": "An independent check, by hand or with second software, recomputes dose or total time from S_K and the dwell pattern. A **wrong source strength or date**, a wrong prescription or a gross dwell-time error all show up as a mismatch. This is one of the commonest reported HDR errors.",
+        "memoryCues": [
+          "Check the inputs, not just the picture."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Machine QA.",
+          "C": "Imaging and protocol.",
+          "D": "CCTV and imaging."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo 1998)"
+          },
+          {
+            "source": "AAPM TG-56 (Nath 1997)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "qa"
+      ],
+      "teaches": [
+        "b-hs-errors",
+        "b-hs-qa-table"
+      ]
+    },
+    {
+      "id": "q-hs-tg100",
+      "stem": "What did AAPM TG-100 change about how QA is designed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It replaced fixed checklists with risk-based QA using process maps and FMEA"
+        },
+        {
+          "key": "B",
+          "text": "It set new dose limits for staff"
+        },
+        {
+          "key": "C",
+          "text": "It introduced the TG-43 formalism"
+        },
+        {
+          "key": "D",
+          "text": "It required MRI for every brachytherapy plan"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dose limits come from ICRP and national regulators, not AAPM task groups.",
+          "C": "TG-43 is the dose calculation formalism, from a different task group.",
+          "D": "Imaging choice is a clinical recommendation (for cervix, GEC-ESTRO and ABS), not part of TG-100."
+        },
+        "whyRight": "**TG-100** (2016) asks each department to map its process, score each failure mode for **occurrence, severity and detectability**, and place checks where the risk is highest, instead of applying the same list to everything.",
+        "memoryCues": [
+          "Risk decides where the checks go."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "ICRP, regulators.",
+          "C": "TG-43.",
+          "D": "Clinical guidelines."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-100 (Huq 2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "qa"
+      ],
+      "teaches": [
+        "b-hs-reports"
+      ]
+    },
+    {
+      "id": "q-hs-stuck",
+      "stem": "During HDR treatment the console stop has been pressed but the room monitor still shows radiation. The physicist enters with a survey meter and presses the in-room emergency stop; the reading does not fall. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turn the hand crank to retract the source manually"
+        },
+        {
+          "key": "B",
+          "text": "Leave and call the vendor"
+        },
+        {
+          "key": "C",
+          "text": "Pull the transfer tube out of the unit"
+        },
+        {
+          "key": "D",
+          "text": "Pick the source up with gloved hands"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for the vendor leaves the source in the patient; the manual retraction must be tried first.",
+          "C": "Pulling at the transfer tube may leave the source in the patient without shielding; the applicator with the source goes into the emergency container only if cranking fails.",
+          "D": "A source is never handled directly; long forceps and the emergency container are used."
+        },
+        "whyRight": "The order is **console stop → enter with survey meter → in-room stop → hand crank → if still out, remove the applicator with the source into the emergency container → patient out → survey → report**.",
+        "memoryCues": [
+          "Stop, stop, crank, container, out."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Wrong order.",
+          "D": "Never by hand."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo 1998)"
+          },
+          {
+            "source": "Vendor and regulator emergency procedures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physics",
+        "safety"
+      ],
+      "teaches": [
+        "b-hs-emergency-steps"
+      ]
+    },
+    {
+      "id": "q-hs-survey",
+      "stem": "Why is the patient surveyed with a meter after every HDR treatment, even when the console shows the source home?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To prove independently that the source has not been left in the patient"
+        },
+        {
+          "key": "B",
+          "text": "To measure the dose the patient received"
+        },
+        {
+          "key": "C",
+          "text": "To check the well chamber"
+        },
+        {
+          "key": "D",
+          "text": "Because the room monitor cannot detect Ir-192"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A survey meter reading at the patient's surface cannot reconstruct the treatment dose.",
+          "C": "The well chamber is checked at source change, not on the patient.",
+          "D": "Room monitors do detect Ir-192; the survey adds a second, independent check at the patient."
+        },
+        "whyRight": "A console can be wrong. A **survey meter at the patient** is an independent proof that no source has been left behind, which matters most after a fault or an unusual stop.",
+        "memoryCues": [
+          "Never let the console have the last word."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cannot.",
+          "C": "Wrong time.",
+          "D": "They do detect it."
+        },
+        "references": [
+          {
+            "source": "AAPM TG-59 (Kubo 1998)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "physics",
+        "safety"
+      ],
+      "teaches": [
+        "b-hs-monitor-trap"
+      ]
+    },
+    {
+      "id": "q-hs-aerb",
+      "stem": "An Indian hospital plans a new HDR suite. What does AERB need before construction of the room begins?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Approval of the room layout"
+        },
+        {
+          "key": "B",
+          "text": "The licence for operation"
+        },
+        {
+          "key": "C",
+          "text": "The source's calibration certificate"
+        },
+        {
+          "key": "D",
+          "text": "A completed commissioning survey"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The licence for operation comes last, after installation and commissioning.",
+          "C": "The certificate comes with the source, long after construction.",
+          "D": "A commissioning survey needs a built room and an installed source."
+        },
+        "whyRight": "AERB's sequence: **type-approved equipment → layout approval before construction → installation and commissioning survey → licence for operation**, with an approved RSO, all through **e-LORA**. Each new source then needs procurement permission.",
+        "memoryCues": [
+          "Layout before bricks, licence before patients."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Comes last.",
+          "C": "Comes with the source.",
+          "D": "Needs a built room."
+        },
+        "references": [
+          {
+            "source": "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1), 2011"
+          },
+          {
+            "source": "AERB e-LORA portal"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india",
+        "regulation"
+      ],
+      "teaches": [
+        "b-hs-india-aerb"
+      ]
+    },
+    {
+      "id": "q-hs-co60",
+      "stem": "A district cancer centre in India chooses cobalt-60 rather than iridium-192 for its HDR unit. Which is a real cost of that choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thicker room shielding"
+        },
+        {
+          "key": "B",
+          "text": "Worse target coverage at point A"
+        },
+        {
+          "key": "C",
+          "text": "More source changes each year"
+        },
+        {
+          "key": "D",
+          "text": "No TG-43 data exist for Co-60"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "At clinical distances coverage and organ doses are similar to Ir-192.",
+          "C": "Cobalt-60 needs a new source only about once in five years; iridium-192 needs about four a year.",
+          "D": "The AAPM/ESTRO HEBD report gives consensus TG-43 data for the common Co-60 models."
+        },
+        "whyRight": "Cobalt-60's higher energy (mean **1.25 MeV** against about 0.38 MeV for Ir-192) means **thicker walls** and a heavier safe. In return the centre gets one source change in about five years and similar dose distributions at clinical distances.",
+        "memoryCues": [
+          "Cobalt: fewer sources, thicker walls."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Similar coverage.",
+          "C": "Fewer changes.",
+          "D": "Data exist."
+        },
+        "references": [
+          {
+            "source": "Strohmaier S, Zwierzchowski G. J Contemp Brachytherapy 2011 (Co-60 versus Ir-192 HDR)"
+          },
+          {
+            "source": "AAPM/ESTRO HEBD report (Perez-Calatayud 2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "sources"
+      ],
+      "teaches": [
+        "b-hs-co60-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hs-afterload",
+      "front": "What is afterloading?",
+      "back": "Applicators placed and checked empty; sources loaded afterwards. Remote afterloading moves the source by machine from a shielded safe.",
+      "sourceBlockId": "b-hs-afterload",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-dummy",
+      "front": "What does the check (dummy) cable do?",
+      "back": "Runs the programmed path first to confirm connection and no obstruction before the active source leaves the safe.",
+      "sourceBlockId": "b-hs-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-interlocks",
+      "front": "HDR safety layers?",
+      "back": "Door interlock, emergency stops (console and room), battery, hand crank, independent room monitor, CCTV and intercom.",
+      "sourceBlockId": "b-hs-interlocks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-pdr",
+      "front": "PDR in one line?",
+      "back": "One Ir-192 source of about 1 Ci giving pulses, usually hourly, over days to imitate LDR.",
+      "sourceBlockId": "b-hs-pdr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-reports",
+      "front": "TG-40, TG-56, TG-59, TG-100?",
+      "back": "Comprehensive QA; brachytherapy physics code of practice; HDR treatment delivery; risk-based QA (FMEA).",
+      "sourceBlockId": "b-hs-reports",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-source-change",
+      "front": "Checks at an HDR source change?",
+      "back": "Independent S_K vs certificate, source position and dwell time accuracy, planning system data update, wipe test and survey.",
+      "sourceBlockId": "b-hs-qa-table",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hs-position",
+      "front": "Source position tolerance?",
+      "back": "Within about 1 mm, checked by autoradiograph or ruler and camera.",
+      "sourceBlockId": "b-hs-position",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-errors",
+      "front": "Commonest HDR delivery errors?",
+      "back": "Wrong transfer tube length or offset, wrong channel, wrong strength or date, reconstruction errors, wrong patient.",
+      "sourceBlockId": "b-hs-errors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-limits",
+      "front": "ICRP 103 dose limits?",
+      "back": "Workers 20 mSv a year averaged over five years, no more than 50 mSv in any one year; public 1 mSv a year.",
+      "sourceBlockId": "b-hs-tds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-seed-release",
+      "front": "Releasing a permanent seed patient (US rule)?",
+      "back": "Others unlikely to receive more than 5 mSv (NRC 10 CFR 35.75); passed seeds picked up with forceps or spoon.",
+      "sourceBlockId": "b-hs-ldr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-stuck",
+      "front": "Stuck source steps?",
+      "back": "Console stop; enter with survey meter; in-room stop; hand crank; applicator with source into emergency container; patient out; survey; report.",
+      "sourceBlockId": "b-hs-emergency-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-rate",
+      "front": "Dose rate 1 cm from a 40,000 U Ir-192 source?",
+      "back": "About 7.4 Gy per minute (S_K × Λ = 44,360 cGy per hour).",
+      "sourceBlockId": "b-hs-emergency",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-aerb",
+      "front": "AERB steps for an HDR suite?",
+      "back": "Type approval, layout approval before construction, commissioning, licence for operation, RSO; e-LORA; procurement permission for each source.",
+      "sourceBlockId": "b-hs-india-aerb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-aerb-limits",
+      "front": "AERB occupational dose limits?",
+      "back": "20 mSv a year averaged over five years, no more than 30 mSv in any one year; public 1 mSv a year.",
+      "sourceBlockId": "b-hs-india-limits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hs-co60",
+      "front": "Co-60 HDR trade-off?",
+      "back": "One source change in about five years and similar clinical dose distributions; thicker shielding and heavier safe.",
+      "sourceBlockId": "b-hs-co60-india",
+      "kind": "manual"
+    }
+  ]
+}

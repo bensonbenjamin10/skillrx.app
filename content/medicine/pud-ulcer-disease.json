@@ -51,6 +51,28 @@
     "q-pu-mech",
     "q-pu-proph"
   ],
+  "concepts": [
+    {
+      "slug": "peptic-ulcer",
+      "name": "Peptic ulcer",
+      "definition": [
+        {
+          "text": "Break in the gastric or duodenal lining through the muscularis mucosae, mostly from H. pylori or NSAIDs. Duodenal ulcers are almost never malignant; every gastric ulcer is biopsied."
+        }
+      ],
+      "block": "b-pu-def"
+    },
+    {
+      "slug": "proton-pump-inhibitor",
+      "name": "Proton pump inhibitor (PPI)",
+      "definition": [
+        {
+          "text": "Irreversibly blocks active gastric acid pumps, so give it 30 to 60 minutes before breakfast. Long use can lower magnesium, B12 and iron and raise C. difficile risk; stop when the reason ends."
+        }
+      ],
+      "block": "b-pu-drugs"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -168,12 +190,23 @@
           "cells": [
             [
               {
-                "text": "Acid hypersecretion (gastrinoma, systemic mastocytosis)"
+                "text": "Acid hypersecretion (gastrinoma, "
+              },
+              {
+                "text": "systemic mastocytosis",
+                "concept": "systemic-mastocytosis"
+              },
+              {
+                "text": ")"
               }
             ],
             [
               {
-                "text": "Multiple or distal ulcers, diarrhoea, refractory ulcers, MEN1"
+                "text": "Multiple or distal ulcers, diarrhoea, refractory ulcers, "
+              },
+              {
+                "text": "MEN1",
+                "concept": "men1"
               }
             ],
             [
@@ -489,7 +522,8 @@
           "id": "i-wt",
           "text": [
             {
-              "text": "Unintended weight loss"
+              "text": "Unintended weight loss",
+              "concept": "unintended-weight-loss"
             }
           ]
         },
@@ -558,7 +592,8 @@
         },
         {
           "text": "gastric outlet obstruction",
-          "bold": true
+          "bold": true,
+          "concept": "gastric-outlet-obstruction"
         },
         {
           "text": ". Each of these is a complication, covered in the next note of this chapter."
@@ -886,7 +921,21 @@
           "bold": true
         },
         {
-          "text": ". Clopidogrel does not damage the mucosa itself, but it makes any ulcer bleed; anyone on dual antiplatelet therapy, or on an antiplatelet with an anticoagulant, should take a PPI. Omeprazole and esomeprazole inhibit CYP2C19 and so reduce the activation of clopidogrel; "
+          "text": ". Clopidogrel does not damage the mucosa itself, but it makes any ulcer bleed; anyone on "
+        },
+        {
+          "text": "dual antiplatelet therapy",
+          "concept": "dual-antiplatelet-therapy"
+        },
+        {
+          "text": ", or on an antiplatelet with an anticoagulant, should take a PPI. Omeprazole and esomeprazole inhibit "
+        },
+        {
+          "text": "CYP2C19",
+          "concept": "cyp2c19"
+        },
+        {
+          "text": " and so reduce the activation of clopidogrel; "
         },
         {
           "text": "pantoprazole",
@@ -1128,7 +1177,11 @@
           "id": "i-mg",
           "text": [
             {
-              "text": "Hypomagnesaemia, which can cause hypocalcaemia and arrhythmia"
+              "text": "Hypomagnesaemia",
+              "concept": "hypomagnesaemia"
+            },
+            {
+              "text": ", which can cause hypocalcaemia and arrhythmia"
             }
           ]
         },
@@ -1190,7 +1243,14 @@
           "bold": true
         },
         {
-          "text": " (a false-negative test taken on a PPI is common); hidden NSAID or aspirin use; smoking; acid hypersecretion from a gastrinoma; and a non-peptic ulcer, which means cancer, lymphoma, Crohn disease, tuberculosis or CMV. Re-scope with fresh biopsies, re-test for H. pylori off PPI, and check a fasting gastrin."
+          "text": " (a false-negative test taken on a PPI is common); hidden NSAID or aspirin use; smoking; acid hypersecretion from a "
+        },
+        {
+          "text": "gastrinoma",
+          "concept": "gastrinoma"
+        },
+        {
+          "text": "; and a non-peptic ulcer, which means cancer, lymphoma, Crohn disease, tuberculosis or CMV. Re-scope with fresh biopsies, re-test for H. pylori off PPI, and check a fasting gastrin."
         }
       ]
     },
@@ -1985,6 +2045,9 @@
       "teaches": [
         "b-pu-drugs",
         "b-pu-ppi-pearl"
+      ],
+      "concepts": [
+        "proton-pump-inhibitor"
       ]
     },
     {

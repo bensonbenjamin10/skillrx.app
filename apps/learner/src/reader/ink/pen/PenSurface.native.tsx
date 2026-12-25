@@ -14,7 +14,6 @@ import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
 import { nearHover, penHovering, restsAt, type HoverMark, type Pointer } from './input';
 import { inkHitLines, measureOrigins, originsNear } from './measure';
 import { marginOf, tapsTab } from './margin';
-import { MarginRules } from './MarginRules';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
 import { eraseChange } from './steps';
@@ -45,7 +44,7 @@ const afterFrames = (n: number, run: () => void): void => void requestAnimationF
 /**
  * The pen's input adapter (R1-167, iOS and Android): with `GestureRoot`, the only code that loads Gesture Handler, and
  * only with the pen on (`PenArea.native.tsx`). It lies over the whole of the note's scroll content (the column, its
- * margins and the mark lane: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
+ * margins: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
  * touch, give it to the page, draw. Each pointer's tool comes from the device where it can say (`toolAdapter`: Android's
  * per-pointer tool type). A hovering pen shows a dot where it will land, and, where the device cannot say, tells a pen
  * that lands next to a resting finger from the finger (H1).
@@ -106,7 +105,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
     const draw = (from: Touch) => {
       const { pen: p, t: theme } = now.current;
       if (!p.mode.open) {
-        p.act({ kind: 'penTouched', at: from.at.y });
+        p.act({ kind: 'penTouched' });
         announce('Pen tools open');
       }
       const tool = p.mode.tool;
@@ -285,7 +284,6 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   return (
     <GestureDetector gesture={both}>
       <View ref={surface} collapsable={false} style={styles.surface} onLayout={() => (origins.clear(), rows.clear())} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
-        <MarginRules pen={pen} />
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

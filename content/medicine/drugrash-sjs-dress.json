@@ -53,6 +53,48 @@
     "q-dre-fde",
     "q-dre-hla"
   ],
+  "concepts": [
+    {
+      "slug": "sjs-ten",
+      "name": "Stevens-Johnson syndrome and TEN",
+      "definition": [
+        {
+          "text": "Dusky, peeling skin with erosions of two or more mucosae, usually 4 to 28 days after a new drug. SJS under 10% of skin, TEN over 30%. Stop every suspect drug at once."
+        }
+      ],
+      "block": "b-dre-sjs"
+    },
+    {
+      "slug": "dress",
+      "name": "DRESS",
+      "definition": [
+        {
+          "text": "Drug reaction 2 to 8 weeks after starting: fever, widespread rash, facial swelling, nodes, eosinophilia and organ injury, most often liver. Stop the drug; taper steroids over 6 to 8 weeks."
+        }
+      ],
+      "block": "b-dre-dress"
+    },
+    {
+      "slug": "hla-b-15-02",
+      "name": "HLA-B*15:02",
+      "definition": [
+        {
+          "text": "Gene variant that predicts SJS/TEN with carbamazepine (also oxcarbazepine and phenytoin). Test people of Asian ancestry, including Indians: rarer in India, but strongly linked where present."
+        }
+      ],
+      "block": "b-dre-hla"
+    },
+    {
+      "slug": "hla-b-58-01",
+      "name": "HLA-B*58:01",
+      "definition": [
+        {
+          "text": "Gene variant that predicts SJS/TEN and DRESS with allopurinol. Tested in Han Chinese, Korean, Thai and African ancestry; not routine in India, so start allopurinol low in everyone."
+        }
+      ],
+      "block": "b-dre-hla"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -83,15 +125,25 @@
           "text": ", with no fever or mucosal change. Antibiotics (beta-lactams, sulfonamides), anticonvulsants and allopurinol are the usual causes. "
         },
         {
-          "text": "Amoxicillin given in infectious mononucleosis",
+          "text": "Amoxicillin given in ",
           "bold": true
+        },
+        {
+          "text": "infectious mononucleosis",
+          "bold": true,
+          "concept": "infectious-mononucleosis"
         },
         {
           "text": " often causes it, and this does not mean a lifelong allergy. It fades over 1 to 2 weeks after the drug is stopped, with emollients and a topical steroid. "
         },
         {
-          "text": "Urticaria and angioedema",
+          "text": "Urticaria and ",
           "bold": true
+        },
+        {
+          "text": "angioedema",
+          "bold": true,
+          "concept": "angioedema"
         },
         {
           "text": " come within minutes to hours (see 'Anaphylaxis: recognition, IM adrenaline and what comes after')."
@@ -172,7 +224,8 @@
               },
               {
                 "text": "Nikolsky sign",
-                "bold": true
+                "bold": true,
+                "concept": "nikolsky-sign"
               }
             ],
             "SJS/TEN"
@@ -327,7 +380,16 @@
           "text": ". Skin biopsy shows full-thickness epidermal necrosis. The main culprits: "
         },
         {
-          "text": "allopurinol, carbamazepine, phenytoin, lamotrigine, phenobarbital, sulfonamides (cotrimoxazole), nevirapine and oxicam NSAIDs",
+          "text": "allopurinol, carbamazepine, ",
+          "bold": true
+        },
+        {
+          "text": "phenytoin",
+          "bold": true,
+          "concept": "phenytoin"
+        },
+        {
+          "text": ", lamotrigine, phenobarbital, sulfonamides (cotrimoxazole), nevirapine and oxicam NSAIDs",
           "bold": true
         },
         {
@@ -493,8 +555,13 @@
           "text": ", give a warning card, and never rechallenge. Safer anticonvulsants afterwards are "
         },
         {
-          "text": "levetiracetam or valproate",
+          "text": "levetiracetam or ",
           "bold": true
+        },
+        {
+          "text": "valproate",
+          "bold": true,
+          "concept": "valproate"
         },
         {
           "text": " (see 'Treating epilepsy: which drug, women and pregnancy, and beyond drugs')."
@@ -554,7 +621,8 @@
         },
         {
           "text": "HHV-6",
-          "bold": true
+          "bold": true,
+          "concept": "hhv-6"
         },
         {
           "text": " is part of the illness. The "
@@ -624,7 +692,12 @@
         {
           "id": "r-b5701",
           "cells": [
-            "HLA-B*57:01",
+            [
+              {
+                "text": "HLA-B*57:01",
+                "concept": "hla-b-57-01"
+              }
+            ],
             "Abacavir hypersensitivity (not SJS)",
             "Everyone before abacavir"
           ]
@@ -967,6 +1040,10 @@
       ],
       "teaches": [
         "b-dre-hla"
+      ],
+      "concepts": [
+        "hla-b-15-02",
+        "hla-b-58-01"
       ]
     },
     {
@@ -1024,6 +1101,9 @@
       "teaches": [
         "b-dre-dress",
         "b-dre-dress-rx"
+      ],
+      "concepts": [
+        "dress"
       ]
     }
   ],

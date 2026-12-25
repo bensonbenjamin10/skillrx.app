@@ -53,6 +53,48 @@
     "q-immun-egg",
     "q-immun-wound"
   ],
+  "concepts": [
+    {
+      "slug": "live-vaccines",
+      "name": "Live vaccines",
+      "definition": [
+        {
+          "text": "Weakened live organisms: MMR, varicella, BCG, oral polio, rotavirus, yellow fever. Avoid in pregnancy and severe immune deficiency. Give two injected ones on the same day or 4 weeks apart."
+        }
+      ],
+      "block": "b-immun-types"
+    },
+    {
+      "slug": "conjugate-vaccines",
+      "name": "Conjugate vaccines",
+      "definition": [
+        {
+          "text": "Polysaccharide linked to a protein carrier, which brings T-cell help: memory, works in infants and cuts carriage. Examples: PCV, Hib, typhoid conjugate. Plain polysaccharide does none of these."
+        }
+      ],
+      "block": "b-immun-types"
+    },
+    {
+      "slug": "universal-immunization-programme",
+      "name": "Universal Immunization Programme",
+      "definition": [
+        {
+          "text": "India's national vaccine programme for about 2.6 crore newborns and 2.9 crore pregnant women a year. Covers 12 diseases, with Japanese encephalitis vaccine in endemic districts."
+        }
+      ],
+      "block": "b-immun-uip"
+    },
+    {
+      "slug": "aefi",
+      "name": "Adverse event following immunization (AEFI)",
+      "definition": [
+        {
+          "text": "Any untoward event after a vaccine, whether or not the vaccine caused it. Report a serious one (death, admission, disability, cluster) at once to the district immunisation officer."
+        }
+      ],
+      "block": "b-immun-aefi"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -128,7 +170,18 @@
           "id": "r-immun-inact",
           "cells": [
             "Inactivated whole organism",
-            "IPV, hepatitis A, rabies, inactivated JE, whole-cell pertussis",
+            [
+              {
+                "text": "IPV, hepatitis A, "
+              },
+              {
+                "text": "rabies",
+                "concept": "rabies"
+              },
+              {
+                "text": ", inactivated JE, whole-cell pertussis"
+              }
+            ],
             "Needs several doses and boosters; safe in immune deficiency"
           ]
         },
@@ -168,7 +221,18 @@
           "id": "r-immun-mrna",
           "cells": [
             "mRNA and viral vector",
-            "COVID-19 (mRNA, ChAdOx1), RSV (mRNA), Ebola (rVSV)",
+            [
+              {
+                "text": "COVID-19 (mRNA, ChAdOx1), RSV (mRNA), "
+              },
+              {
+                "text": "Ebola",
+                "concept": "ebola-marburg"
+              },
+              {
+                "text": " (rVSV)"
+              }
+            ],
             "Antigen made in the body's own cells; vectors that replicate count as live"
           ]
         }
@@ -190,7 +254,14 @@
           "bold": true
         },
         {
-          "text": " (a liposome with MPL and QS-21) in recombinant zoster vaccine and one of the RSV vaccines, which gives older people responses close to those of the young. Reactogenicity (a sore arm, fever, malaise for a day) is the price."
+          "text": " (a liposome with MPL and QS-21) in "
+        },
+        {
+          "text": "recombinant zoster vaccine",
+          "concept": "recombinant-zoster-vaccine"
+        },
+        {
+          "text": " and one of the RSV vaccines, which gives older people responses close to those of the young. Reactogenicity (a sore arm, fever, malaise for a day) is the price."
         }
       ]
     },
@@ -281,7 +352,14 @@
           "bold": true
         },
         {
-          "text": ", with no other cause, rules out further pertussis vaccine (give DT or Td). "
+          "text": ", with no other cause, rules out further "
+        },
+        {
+          "text": "pertussis",
+          "concept": "pertussis"
+        },
+        {
+          "text": " vaccine (give DT or Td). "
         },
         {
           "text": "Precautions",
@@ -379,7 +457,14 @@
           "bold": true
         },
         {
-          "text": " (15 minutes in many other countries) and give IM adrenaline 0.5 mg (0.01 mg/kg in children) at the first sign."
+          "text": " (15 minutes in many other countries) and give "
+        },
+        {
+          "text": "IM adrenaline",
+          "concept": "im-adrenaline"
+        },
+        {
+          "text": " 0.5 mg (0.01 mg/kg in children) at the first sign."
         }
       ]
     },
@@ -629,7 +714,14 @@
           "bold": true
         },
         {
-          "text": ": tuberculosis, diphtheria, pertussis, tetanus, polio, measles, rubella, hepatitis B, Hib, rotavirus, pneumococcal disease and, in endemic districts, Japanese encephalitis. Since February 2026 girls aged 14 also get a single dose of HPV vaccine. "
+          "text": ": tuberculosis, diphtheria, pertussis, tetanus, polio, measles, "
+        },
+        {
+          "text": "rubella",
+          "concept": "rubella"
+        },
+        {
+          "text": ", hepatitis B, Hib, rotavirus, pneumococcal disease and, in endemic districts, Japanese encephalitis. Since February 2026 girls aged 14 also get a single dose of HPV vaccine. "
         },
         {
           "text": "Mission Indradhanush",
@@ -755,7 +847,16 @@
           "text": " and vaccine carriers with conditioned ice packs. "
         },
         {
-          "text": "Heat damages OPV most",
+          "text": "Heat damages ",
+          "bold": true
+        },
+        {
+          "text": "OPV",
+          "bold": true,
+          "concept": "oral-polio-vaccine"
+        },
+        {
+          "text": " most",
           "bold": true
         },
         {
@@ -882,7 +983,8 @@
         },
         {
           "text": "toxic shock syndrome",
-          "bold": true
+          "bold": true,
+          "concept": "toxic-shock-syndrome"
         },
         {
           "text": "; insulin or a muscle relaxant mistaken for diluent has killed children."
@@ -1267,6 +1369,10 @@
       ],
       "teaches": [
         "b-immun-types"
+      ],
+      "concepts": [
+        "live-vaccines",
+        "conjugate-vaccines"
       ]
     },
     {
@@ -1652,6 +1758,9 @@
       ],
       "teaches": [
         "b-immun-aefi"
+      ],
+      "concepts": [
+        "aefi"
       ]
     },
     {

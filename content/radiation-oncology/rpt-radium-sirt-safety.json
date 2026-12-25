@@ -1,0 +1,2946 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "rpt-radium-sirt-safety",
+    "title": "Radium-223, iodine-131, yttrium-90 radioembolisation and radiation safety in radiopharmaceutical therapy",
+    "book": "perez-brady-8e",
+    "chapter": 25,
+    "order": 3,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 46
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Radium-223",
+      "Xofigo",
+      "ALSYMPCA trial",
+      "Yttrium-90 radioembolisation",
+      "SIRT",
+      "TARE",
+      "Selective internal radiation therapy",
+      "Lung shunt fraction",
+      "Radiation safety in nuclear medicine",
+      "Patient release after radionuclide therapy",
+      "Samarium-153 EDTMP",
+      "Zevalin and Bexxar"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1822,
+      "to": 1868
+    },
+    "guidelines": [
+      "Perez and Brady 8e, chapter 25",
+      "EANM procedure guideline for 223Ra therapy",
+      "EANM procedure guideline for intra-arterial liver therapy (2022)",
+      "ATA 2025 differentiated thyroid cancer guideline",
+      "BCLC 2022 and AASLD 2023 HCC guidance",
+      "IAEA Safety Reports Series No. 63 (2009)",
+      "AERB Safety Code for Nuclear Medicine Facilities",
+      "US NRC 10 CFR Part 35",
+      "CTCAE v5"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-22T12:00:00Z"
+  },
+  "warmup": [
+    "q-rs-alsympca",
+    "q-rs-lsf"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-radium-223",
+      "name": "Radium-223",
+      "definition": [
+        {
+          "text": "Alpha emitter that behaves like calcium and settles around osteoblastic metastases: 55 kBq/kg IV every 4 weeks for 6 injections. It treats bone only, not nodes or viscera."
+        }
+      ],
+      "block": "b-rs-ra-how"
+    },
+    {
+      "slug": "ro-alsympca",
+      "name": "ALSYMPCA trial",
+      "definition": [
+        {
+          "text": "921 men with castration-resistant prostate cancer, symptomatic bone metastases and no visceral disease: radium-223 lengthened survival, 14.9 vs 11.3 months (HR 0.70)."
+        }
+      ],
+      "block": "b-rs-alsympca"
+    },
+    {
+      "slug": "ro-samarium-strontium",
+      "name": "Samarium-153 and strontium-89",
+      "definition": [
+        {
+          "text": "Bone-seeking beta emitters that relieve pain from multiple osteoblastic metastases in about 60 to 80%, without lengthening life. Avoid with poor marrow or renal function or impending cord compression."
+        }
+      ],
+      "block": "b-rs-older"
+    },
+    {
+      "slug": "ro-radioembolisation",
+      "name": "Radioembolisation (SIRT, TARE)",
+      "definition": [
+        {
+          "text": "Yttrium-90 microspheres injected into the hepatic artery branch feeding a liver tumour. They lodge in its capillaries and give very high local dose; normal liver is fed mainly by the portal vein."
+        }
+      ],
+      "block": "b-rs-sirt-why"
+    },
+    {
+      "slug": "ro-lung-shunt-fraction",
+      "name": "Lung shunt fraction",
+      "definition": [
+        {
+          "text": "Share of technetium-99m MAA reaching the lungs before radioembolisation. Lung dose limit 30 Gy per treatment, 50 Gy cumulative; resin spheres are not given if it exceeds 20%."
+        }
+      ],
+      "block": "b-rs-workup"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rs-bone",
+      "level": 1,
+      "text": "Bone-seeking agents: radium-223 and the older beta emitters",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rs-ra-how",
+      "content": [
+        {
+          "text": "Radium-223 dichloride",
+          "bold": true
+        },
+        {
+          "text": " (Xofigo) behaves like calcium and is laid into bone where osteoblasts are active, which is around "
+        },
+        {
+          "text": "osteoblastic metastases",
+          "bold": true
+        },
+        {
+          "text": ". It is an "
+        },
+        {
+          "text": "alpha emitter",
+          "bold": true
+        },
+        {
+          "text": " (half-life 11.4 days, four alphas along its decay chain) with a range under 100 µm, so it kills tumour cells on the bone surface while largely sparing marrow a few millimetres away. Unbound radium leaves mainly through the "
+        },
+        {
+          "text": "gut, in the faeces",
+          "bold": true
+        },
+        {
+          "text": ", with little in the urine. It is given as a slow intravenous injection of "
+        },
+        {
+          "text": "55 kBq per kg every 4 weeks for 6 injections",
+          "bold": true
+        },
+        {
+          "text": ", as an outpatient, with almost no external dose to others. It treats bone only: it has no carrier that could reach nodes or viscera, and chemists have not yet found a cage that holds radium firmly enough to attach it to a targeting molecule."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rs-alsympca",
+      "content": [
+        {
+          "text": "ALSYMPCA",
+          "bold": true
+        },
+        {
+          "text": " (Parker, NEJM 2013) randomised "
+        },
+        {
+          "text": "921 men",
+          "bold": true
+        },
+        {
+          "text": " with castration-resistant prostate cancer, "
+        },
+        {
+          "text": "two or more symptomatic bone metastases and no visceral metastases",
+          "bold": true
+        },
+        {
+          "text": " (nodes under 3 cm allowed), 2:1 to six injections of radium-223 or placebo, each with best standard care. It was the "
+        },
+        {
+          "text": "first bone-targeted agent to lengthen life",
+          "bold": true
+        },
+        {
+          "text": ": in the updated analysis median overall survival was "
+        },
+        {
+          "text": "14.9 vs 11.3 months (HR 0.70)",
+          "bold": true
+        },
+        {
+          "text": ", and time to the first symptomatic skeletal event (fracture, cord compression, surgery or external beam for bone pain) was "
+        },
+        {
+          "text": "15.6 vs 9.8 months",
+          "bold": true
+        },
+        {
+          "text": ". Marrow toxicity was modest (grade 3 or more anaemia about 13%, thrombocytopenia about 6%), with mild diarrhoea and nausea. The 8e text quotes the interim figures (14.0 vs 11.2 months, HR 0.70); the updated ones are the ones usually cited."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rs-ra-rules",
+      "caption": "Using radium-223 well: the rules that came after ALSYMPCA",
+      "rowHeaders": true,
+      "columns": [
+        "Rule",
+        "What to do",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-rs-ra-rules-1",
+          "cells": [
+            [
+              {
+                "text": "Select",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Symptomatic bone-predominant mCRPC, no visceral metastases, nodes under about 3 cm"
+              }
+            ],
+            [
+              {
+                "text": "The ALSYMPCA population; radium cannot treat soft tissue"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-ra-rules-2",
+          "cells": [
+            [
+              {
+                "text": "Blood counts",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Before the first injection: neutrophils 1.5 x 10^9/L or more, platelets 100 x 10^9/L or more, haemoglobin 10 g/dL or more. Before later injections: neutrophils 1.0 or more, platelets 50 or more"
+              }
+            ],
+            [
+              {
+                "text": "Marrow reserve, especially after docetaxel or with extensive marrow disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-ra-rules-3",
+          "cells": [
+            [
+              {
+                "text": "Never with abiraterone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Do not combine with abiraterone and prednisone"
+              }
+            ],
+            [
+              {
+                "text": "ERA 223",
+                "bold": true
+              },
+              {
+                "text": " (Smith, Lancet Oncol 2019): more fractures (about 29% vs 11%) and no survival gain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-ra-rules-4",
+          "cells": [
+            [
+              {
+                "text": "Protect the bone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Give denosumab or zoledronic acid with it"
+              }
+            ],
+            [
+              {
+                "text": "Fractures in ERA 223 were mostly in men without a bone agent; "
+              },
+              {
+                "text": "PEACE III",
+                "bold": true
+              },
+              {
+                "text": " (enzalutamide with or without radium, bone protection made mandatory) improved radiographic PFS (19.4 vs 16.4 months, HR 0.69) and, in the final analysis (2026), overall survival (38.2 vs 32.6 months, HR 0.76)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-ra-rules-5",
+          "cells": [
+            [
+              {
+                "text": "Line of therapy (Europe)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "EMA (2018): after two or more lines, or when no other treatment suits"
+              }
+            ],
+            [
+              {
+                "text": "Restriction after ERA 223"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-ra-rules-6",
+          "cells": [
+            [
+              {
+                "text": "Pain",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not a quick analgesic; give external beam for a painful site"
+              }
+            ],
+            [
+              {
+                "text": "Pain flare can occur in the first days"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rs-trap-visceral",
+      "title": "Where people go wrong: using radium for every bone metastasis",
+      "content": [
+        {
+          "text": "Radium-223 is a bone treatment for one disease. It does nothing for "
+        },
+        {
+          "text": "visceral or bulky nodal",
+          "bold": true
+        },
+        {
+          "text": " disease, and in metastatic "
+        },
+        {
+          "text": "breast cancer",
+          "bold": true
+        },
+        {
+          "text": " two randomised phase 2 trials (pooled, Rugo 2024) showed no gain in skeletal-event-free survival or radiographic PFS. Before radium, check for visceral disease on CT (and PSMA PET where available); a man with PSMA-avid soft tissue disease may be better served by "
+        },
+        {
+          "text": "lutetium-177 PSMA",
+          "concept": "ro-lutetium-psma"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-alsympca",
+      "questionId": "q-rs-alsympca"
+    },
+    {
+      "type": "text",
+      "id": "b-rs-older",
+      "content": [
+        {
+          "text": "Strontium-89 chloride",
+          "bold": true
+        },
+        {
+          "text": " (a calcium analogue, pure beta, 50.5 days; about 150 MBq once) and "
+        },
+        {
+          "text": "samarium-153 EDTMP",
+          "bold": true
+        },
+        {
+          "text": " (lexidronam, beta plus an imageable 103 keV gamma, 46 hours; 37 MBq per kg) relieve pain from "
+        },
+        {
+          "text": "multiple osteoblastic",
+          "bold": true
+        },
+        {
+          "text": " metastases in about 60 to 80% of patients, samarium within about a week and strontium over 2 to 4 weeks, lasting a few months, but they "
+        },
+        {
+          "text": "do not lengthen life",
+          "bold": true
+        },
+        {
+          "text": " and lower platelets and white cells (nadir roughly 4 to 6 weeks, slow recovery). A pain flare in the first days is common. They are contraindicated with poor marrow reserve, poor renal function or impending cord compression, and are less useful for lytic lesions with little uptake on bone scan. Neither is now supplied in the US, but "
+        },
+        {
+          "text": "samarium-153 EDTMP is made in India",
+          "bold": true
+        },
+        {
+          "text": " and remains a low-cost option. Fractionation and "
+        },
+        {
+          "text": "hemibody irradiation",
+          "concept": "ro-hemibody-irradiation"
+        },
+        {
+          "text": " alternatives are taught in *Bone metastases beyond a single field: SBRT, prophylactic radiation, hemibody irradiation and radiopharmaceuticals*."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-era",
+      "questionId": "q-rs-era"
+    },
+    {
+      "type": "heading",
+      "id": "h-rs-iodine",
+      "level": 1,
+      "text": "Iodine-131 agents: radioiodine, MIBG and the radioimmunotherapy story",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rs-rai",
+      "content": [
+        {
+          "text": "Sodium iodide I-131",
+          "bold": true
+        },
+        {
+          "text": " is the oldest radiopharmaceutical still in wide use, for hyperthyroidism and differentiated thyroid cancer; a radiation oncologist should know its rules even though a nuclear medicine physician gives it. The 8e text quotes the old US label activities (3.7 to 5.55 GBq for residual thyroid cancer, about 1.85 GBq after surgery); "
+        },
+        {
+          "text": "current practice (ATA 2025, after ",
+          "bold": true
+        },
+        {
+          "text": "HiLo",
+          "bold": true,
+          "concept": "ro-hilo-estimabl"
+        },
+        {
+          "text": " and ESTIMABL) uses about 1.1 GBq (30 mCi) for remnant ablation",
+          "bold": true
+        },
+        {
+          "text": " in lower-risk disease and higher activities, or dosimetry, for metastatic disease. A tracer dose of iodine-123 or iodine-131 confirms uptake beforehand. "
+        },
+        {
+          "text": "Absolute contraindications are pregnancy and breastfeeding",
+          "bold": true
+        },
+        {
+          "text": " (stop breastfeeding at least 6 weeks, ideally 3 months, before). Early effects are sialadenitis and dry mouth, nausea, transient marrow suppression, neck swelling and, for a large remnant, radiation thyroiditis; later come nasolacrimal duct blockage, permanent marrow damage, "
+        },
+        {
+          "text": "pulmonary fibrosis",
+          "bold": true
+        },
+        {
+          "text": " after repeated treatment of diffuse lung metastases, and a small excess of "
+        },
+        {
+          "text": "second cancers",
+          "bold": true
+        },
+        {
+          "text": " that rises with cumulative activity. All of this is taught in depth in *Thyroid cancer: radioiodine therapy for differentiated disease (ATA 2025, HiLo, ESTIMABL)*."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rs-rit",
+      "content": [
+        {
+          "text": "The radioimmunotherapy story is a lesson in workflow.",
+          "bold": true
+        },
+        {
+          "text": " Two anti-CD20 antibodies were approved for relapsed or refractory low-grade, follicular or transformed B-cell lymphoma: "
+        },
+        {
+          "text": "yttrium-90 ibritumomab tiuxetan",
+          "bold": true
+        },
+        {
+          "text": " (Zevalin, 2002; chelated yttrium; rituximab first, then about 15 MBq per kg up to about 1.2 GBq) and "
+        },
+        {
+          "text": "iodine-131 tositumomab",
+          "bold": true
+        },
+        {
+          "text": " (Bexxar, 2003; iodine bonded directly). Bexxar was the most personalised RPT ever marketed: a "
+        },
+        {
+          "text": "dosimetric dose",
+          "bold": true
+        },
+        {
+          "text": " (about 185 MBq on 35 mg of antibody) was imaged three times over a week to compute the activity giving a "
+        },
+        {
+          "text": "total body dose of 75 cGy",
+          "bold": true
+        },
+        {
+          "text": ". Both worked, and lymphoma is very radiosensitive, but they needed coordination between haematology and nuclear medicine, were hard to schedule, and competed with rituximab and newer drugs that fitted oncology clinics easily. Use collapsed; Bexxar was withdrawn in 2014 and Zevalin is now rarely used. Exclusions explain their marrow risk: 25% or more marrow involvement, low platelets, prior stem cell transplant and anti-mouse antibodies. A newer anti-CD45 iodine-131 antibody (Iomab-B, apamistamab) has been tested as "
+        },
+        {
+          "text": "conditioning",
+          "bold": true
+        },
+        {
+          "text": " before stem cell transplant (SIERRA trial); it is not approved."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rs-pearl-rit",
+      "content": [
+        {
+          "text": "A good drug with a bad workflow fails.",
+          "bold": true
+        },
+        {
+          "text": " Bexxar and Zevalin did not fail on efficacy; they failed on logistics, referral and payment. Lutetium-177 PSMA succeeded partly because a fixed activity every 6 weeks fits an oncology day unit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-rai",
+      "questionId": "q-rs-rai"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-rit",
+      "questionId": "q-rs-rit"
+    },
+    {
+      "type": "heading",
+      "id": "h-rs-sirt",
+      "level": 1,
+      "text": "Yttrium-90 radioembolisation (SIRT, TARE)",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-rs-sirt-why",
+      "content": [
+        {
+          "text": "Radioembolisation (selective internal radiation therapy, SIRT; transarterial radioembolisation, TARE) is brachytherapy delivered by catheter. Liver tumours draw most of their blood from the "
+        },
+        {
+          "text": "hepatic artery",
+          "bold": true
+        },
+        {
+          "text": ", while normal liver is fed mainly by the "
+        },
+        {
+          "text": "portal vein",
+          "bold": true
+        },
+        {
+          "text": ". Microspheres carrying "
+        },
+        {
+          "text": "yttrium-90",
+          "bold": true
+        },
+        {
+          "text": " (pure beta, half-life 64 hours, mean tissue range about 2.5 mm, maximum about 11 mm) are injected into the hepatic artery branch feeding the tumour, lodge in its capillaries, and give "
+        },
+        {
+          "text": "very high local doses",
+          "bold": true
+        },
+        {
+          "text": " (often more than 100 to 400 Gy) to the tumour while the surrounding liver receives much less. Unlike systemic RPT the spheres "
+        },
+        {
+          "text": "stay where they lodge",
+          "bold": true
+        },
+        {
+          "text": ", so dose can be planned and checked, and dose-response is proven. Liver-directed treatment of HCC in context is taught in *Hepatocellular carcinoma for the radiation oncologist: liver function, "
+        },
+        {
+          "text": "BCLC",
+          "concept": "ro-bclc-stage"
+        },
+        {
+          "text": ", TACE, radioembolisation and "
+        },
+        {
+          "text": "portal vein thrombus",
+          "concept": "ro-portal-vein-tumour-thrombus"
+        },
+        {
+          "text": "*."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rs-spheres",
+      "caption": "Glass and resin microspheres compared (approximate)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Glass (TheraSphere)",
+        "Resin (SIR-Spheres)"
+      ],
+      "rows": [
+        {
+          "id": "r-rs-spheres-1",
+          "cells": [
+            [
+              {
+                "text": "Sphere size",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 20 to 30 µm"
+              }
+            ],
+            [
+              {
+                "text": "About 20 to 60 µm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-spheres-2",
+          "cells": [
+            [
+              {
+                "text": "Activity per sphere",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High (about 2,500 Bq)"
+              }
+            ],
+            [
+              {
+                "text": "Low (about 50 Bq), so many more spheres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-spheres-3",
+          "cells": [
+            [
+              {
+                "text": "Embolic effect",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Minimal; usable with portal vein thrombus"
+              }
+            ],
+            [
+              {
+                "text": "More; risk of stasis and reflux; slower injection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-spheres-4",
+          "cells": [
+            [
+              {
+                "text": "US labelled use",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "HCC (single tumour 1 to 8 cm, Child-Pugh A, approved 2021); historically under a device exemption"
+              }
+            ],
+            [
+              {
+                "text": "Colorectal liver metastases with intra-arterial floxuridine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-spheres-5",
+          "cells": [
+            [
+              {
+                "text": "Activity planning",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Single-compartment MIRD, or partition / voxel dosimetry"
+              }
+            ],
+            [
+              {
+                "text": "Body surface area method historically; now partition or voxel dosimetry"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rs-workup",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rs-workup-1",
+          "text": [
+            {
+              "text": "Mapping angiogram",
+              "bold": true
+            },
+            {
+              "text": ": show the arterial anatomy; coil or avoid vessels to the stomach, duodenum and pancreas (gastroduodenal, right gastric) so spheres cannot reach the gut."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-2",
+          "text": [
+            {
+              "text": "Technetium-99m MAA",
+              "bold": true
+            },
+            {
+              "text": " injected at the planned site, then planar and SPECT/CT: tumour uptake, "
+            },
+            {
+              "text": "lung shunt fraction (LSF)",
+              "bold": true
+            },
+            {
+              "text": " and any "
+            },
+            {
+              "text": "extrahepatic deposition",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-3",
+          "text": [
+            {
+              "text": "Lung dose limit: 30 Gy per treatment and 50 Gy cumulative",
+              "bold": true
+            },
+            {
+              "text": "; resin spheres are not given when LSF exceeds 20%, and the activity is cut when it is 10 to 20%."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-4",
+          "text": [
+            {
+              "text": "Activity",
+              "bold": true
+            },
+            {
+              "text": ": the single-compartment MIRD rule is "
+            },
+            {
+              "text": "dose (Gy) = 50 x activity (GBq) x (1 minus LSF) / mass (kg)",
+              "bold": true
+            },
+            {
+              "text": "; the partition model splits tumour, normal liver and lung; voxel dosimetry on MAA SPECT/CT is the newest step."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-5",
+          "text": [
+            {
+              "text": "Targets (glass, HCC)",
+              "bold": true
+            },
+            {
+              "text": ": 205 Gy or more to the index tumour (DOSISPHERE-01); "
+            },
+            {
+              "text": "radiation segmentectomy",
+              "bold": true
+            },
+            {
+              "text": " gives 190 Gy or more (often 400 Gy or more) to one or two segments; "
+            },
+            {
+              "text": "radiation lobectomy",
+              "bold": true
+            },
+            {
+              "text": " treats a lobe to shrink tumour and grow the other lobe before resection."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-6",
+          "text": [
+            {
+              "text": "Check fitness",
+              "bold": true
+            },
+            {
+              "text": ": bilirubin under about 2 mg/dL (unless a small segment), no clinical ascites or encephalopathy, adequate lung function; pregnancy excluded."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-workup-7",
+          "text": [
+            {
+              "text": "After treatment",
+              "bold": true
+            },
+            {
+              "text": ": yttrium-90 bremsstrahlung SPECT or PET/CT confirms where the spheres went and the delivered dose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rs-sirt-evidence",
+      "content": [
+        {
+          "text": "The evidence splits into two stories. "
+        },
+        {
+          "text": "Against sorafenib in advanced HCC",
+          "bold": true
+        },
+        {
+          "text": ", resin SIRT did not improve survival: "
+        },
+        {
+          "text": "SARAH",
+          "bold": true,
+          "concept": "ro-sarah-sirvenib"
+        },
+        {
+          "text": " (459 patients, France) and "
+        },
+        {
+          "text": "SIRveNIB",
+          "bold": true
+        },
+        {
+          "text": " (360, Asia-Pacific), and adding SIRT to sorafenib ("
+        },
+        {
+          "text": "SORAMIC",
+          "bold": true
+        },
+        {
+          "text": ") did not help either. Those trials used standard activity, mostly advanced disease, and many patients randomised to SIRT never received it. "
+        },
+        {
+          "text": "With good selection and personalised dose",
+          "bold": true
+        },
+        {
+          "text": ", results are strong: "
+        },
+        {
+          "text": "LEGACY",
+          "bold": true
+        },
+        {
+          "text": " (glass, single HCC up to 8 cm) reported an objective response of about 88%, 76% lasting 6 months or more, and 3-year survival of about 86%; the randomised phase 2 "
+        },
+        {
+          "text": "DOSISPHERE-01",
+          "bold": true
+        },
+        {
+          "text": " compared personalised dosimetry (205 Gy or more to the tumour) with standard dosimetry and found response "
+        },
+        {
+          "text": "71% vs 36%",
+          "bold": true
+        },
+        {
+          "text": " and median survival "
+        },
+        {
+          "text": "26.6 vs 10.7 months",
+          "bold": true
+        },
+        {
+          "text": ". BCLC 2022 and AASLD 2023 place radioembolisation as an option for localised HCC that cannot be resected or ablated, alongside SBRT. In "
+        },
+        {
+          "text": "colorectal liver metastases",
+          "bold": true
+        },
+        {
+          "text": ", adding SIRT to first-line chemotherapy (SIRFLOX, FOXFIRE, FOXFIRE-Global) improved liver control but not survival; in second line, "
+        },
+        {
+          "text": "EPOCH",
+          "bold": true
+        },
+        {
+          "text": " (glass plus chemotherapy) lengthened PFS without a survival gain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-lsf",
+      "questionId": "q-rs-lsf"
+    },
+    {
+      "type": "text",
+      "id": "b-rs-sirt-tox",
+      "content": [
+        {
+          "text": "Most patients have only fatigue, mild pain and nausea for a few days; post-embolisation syndrome is milder than after TACE, especially with glass. The serious problems follow misplaced dose: "
+        },
+        {
+          "text": "gastroduodenal ulcer",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " from spheres in the gut arteries, "
+        },
+        {
+          "text": "radiation pneumonitis",
+          "bold": true
+        },
+        {
+          "text": " from a high lung shunt, "
+        },
+        {
+          "text": "cholecystitis",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "radioembolisation-induced liver disease (REILD)",
+          "bold": true
+        },
+        {
+          "text": ": jaundice and ascites 4 to 8 weeks later, more likely after whole-liver treatment in cirrhosis or after heavy chemotherapy. Resin labelling warns against capecitabine within 2 months before or any time after, and against prior liver external beam. For any later external beam to the liver, add the yttrium-90 dose map to the plan, because the liver has already received a dose that EBRT tables do not account for."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rs-trap-sirt",
+      "title": "Where people go wrong: \"SARAH and SIRveNIB showed SIRT does not work\"",
+      "content": [
+        {
+          "text": "Those trials asked whether SIRT could "
+        },
+        {
+          "text": "replace a systemic drug",
+          "bold": true
+        },
+        {
+          "text": " in mostly advanced HCC, with standard rather than personalised activity and many patients untreated in the SIRT arm. They did not test SIRT in "
+        },
+        {
+          "text": "localised disease with tumour-dose planning",
+          "bold": true
+        },
+        {
+          "text": ", where LEGACY and DOSISPHERE-01 are strongly positive. Read negative trials for the question they asked."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-dosisphere",
+      "questionId": "q-rs-dosisphere"
+    },
+    {
+      "type": "heading",
+      "id": "h-rs-safety",
+      "level": 1,
+      "text": "Radiation safety for patients, staff and the public",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-rs-alara",
+      "content": [
+        {
+          "text": "Therapy activities are "
+        },
+        {
+          "text": "tens to hundreds of times higher",
+          "bold": true
+        },
+        {
+          "text": " than diagnostic ones (usually over 3.7 GBq against under 0.37 GBq), so the familiar rules of "
+        },
+        {
+          "text": "time, distance and shielding",
+          "bold": true
+        },
+        {
+          "text": ", under ALARA, apply to every step, plus a fourth that external beam lacks: "
+        },
+        {
+          "text": "contamination",
+          "bold": true
+        },
+        {
+          "text": ", because the source is inside a person who sweats, urinates and vomits. Each emission sets its own hazard. "
+        },
+        {
+          "text": "Beta",
+          "bold": true
+        },
+        {
+          "text": " emitters are shielded first with a low atomic number material (acrylic or perspex), then lead, because lead alone turns betas into penetrating "
+        },
+        {
+          "text": "bremsstrahlung",
+          "bold": true
+        },
+        {
+          "text": " x-rays. "
+        },
+        {
+          "text": "Gamma",
+          "bold": true
+        },
+        {
+          "text": " emitters need lead and distance: iodine-131's "
+        },
+        {
+          "text": "364 keV",
+          "bold": true
+        },
+        {
+          "text": " gamma is why high-activity patients are isolated, while lutetium-177's weak 113 and 208 keV photons usually allow outpatient or short-stay treatment. "
+        },
+        {
+          "text": "Alpha",
+          "bold": true
+        },
+        {
+          "text": " emitters are almost no external hazard but a serious internal one if spilled and swallowed or inhaled, so contamination control is what matters with radium-223 and actinium-225."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rs-safety-table",
+      "caption": "Agent by agent: where the activity goes and what the patient is told (typical advice; local rules decide)",
+      "rowHeaders": true,
+      "columns": [
+        "Agent",
+        "Main exit route",
+        "External dose to others",
+        "Usual setting",
+        "Typical precautions"
+      ],
+      "rows": [
+        {
+          "id": "r-rs-safety-table-1",
+          "cells": [
+            [
+              {
+                "text": "Iodine-131 (thyroid)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Urine; also saliva, sweat, breast milk"
+              }
+            ],
+            [
+              {
+                "text": "High (364 keV gamma)"
+              }
+            ],
+            [
+              {
+                "text": "Isolation ward above the release limit"
+              }
+            ],
+            [
+              {
+                "text": "Distance and separate sleeping for about 1 to 3 weeks; no breastfeeding; avoid pregnancy for about 6 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-safety-table-2",
+          "cells": [
+            [
+              {
+                "text": "Lutetium-177 PSMA-617 or DOTATATE",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Urine (first 1 to 2 days)"
+              }
+            ],
+            [
+              {
+                "text": "Low to moderate"
+              }
+            ],
+            [
+              {
+                "text": "Outpatient or 1-night stay"
+              }
+            ],
+            [
+              {
+                "text": "Limit close contact for a few days, longer with children and pregnant women; sit to void, flush twice; contraception for months (PSMA: men 14 weeks; DOTATATE: women 7, men 4 months)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-safety-table-3",
+          "cells": [
+            [
+              {
+                "text": "Radium-223",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Faeces",
+                "bold": true
+              },
+              {
+                "text": ", little urine"
+              }
+            ],
+            [
+              {
+                "text": "Very low"
+              }
+            ],
+            [
+              {
+                "text": "Outpatient"
+              }
+            ],
+            [
+              {
+                "text": "Hygiene with stool, vomit and soiled linen for about a week; men use condoms and contraception for 6 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rs-safety-table-4",
+          "cells": [
+            [
+              {
+                "text": "Yttrium-90 microspheres",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "None of note (spheres stay in the liver)"
+              }
+            ],
+            [
+              {
+                "text": "Very low (bremsstrahlung)"
+              }
+            ],
+            [
+              {
+                "text": "Day case or overnight"
+              }
+            ],
+            [
+              {
+                "text": "Brief distance advice; record the implant for any later surgery, transplant or post-mortem"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rs-release",
+      "content": [
+        {
+          "text": "Releasing a patient",
+          "bold": true
+        },
+        {
+          "text": " is a dose decision. The international basis (ICRP, IAEA Basic Safety Standards) caps dose to "
+        },
+        {
+          "text": "carers and comforters at about 5 mSv per treatment episode",
+          "bold": true
+        },
+        {
+          "text": ", and to members of the public, including children and pregnant women, at "
+        },
+        {
+          "text": "1 mSv per year",
+          "bold": true
+        },
+        {
+          "text": ". The US rule (10 CFR 35.75) allows release when no one else is likely to receive more than 5 mSv, with written instructions if more than 1 mSv is possible. In India the "
+        },
+        {
+          "text": "AERB",
+          "bold": true
+        },
+        {
+          "text": " nuclear medicine code uses the same 5 mSv and 1 mSv constraints and lets a therapy patient go home only when the "
+        },
+        {
+          "text": "dose rate at 1 m is no more than 50 µSv/h",
+          "bold": true
+        },
+        {
+          "text": "; for pure beta emitters it sets discharge activities instead (for example 4,000 MBq for yttrium-90 and samarium-153, 300 MBq for strontium-89). Iodine-131 up to about "
+        },
+        {
+          "text": "1.1 GBq (30 mCi)",
+          "bold": true
+        },
+        {
+          "text": " usually meets the dose-rate limit within hours, so it can be given as an outpatient; higher activities mean an isolation ward, with toilets draining to "
+        },
+        {
+          "text": "delay tanks",
+          "bold": true
+        },
+        {
+          "text": " so urine decays before it reaches the sewer, until the reading falls. Written advice tailored to the home (children, a pregnant partner, a shared bed, public transport) completes the release."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-shield",
+      "questionId": "q-rs-shield"
+    },
+    {
+      "type": "list",
+      "id": "b-rs-program",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rs-program-1",
+          "text": [
+            {
+              "text": "Licence and people",
+              "bold": true
+            },
+            {
+              "text": ": a licensed facility, a named radiological safety officer, an authorised physician, trained technologists, nurses and a medical physicist."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-2",
+          "text": [
+            {
+              "text": "Written procedures",
+              "bold": true
+            },
+            {
+              "text": " for ordering, receipt and survey of packages, assay in a "
+            },
+            {
+              "text": "dose calibrator",
+              "bold": true
+            },
+            {
+              "text": " checked daily for constancy (with periodic linearity and accuracy tests), preparation behind shielding, administration and waste."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-3",
+          "text": [
+            {
+              "text": "Written directive",
+              "bold": true,
+              "concept": "ro-written-directive"
+            },
+            {
+              "text": " and checks",
+              "bold": true
+            },
+            {
+              "text": ": right patient, drug, activity and route, verified by two people; a delivered activity that differs markedly from the prescription (in the US, by 20% or more) is a reportable "
+            },
+            {
+              "text": "medical event",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-4",
+          "text": [
+            {
+              "text": "Rooms",
+              "bold": true
+            },
+            {
+              "text": ": a shielded administration area, a dedicated toilet for therapy patients, and isolation rooms with delay tanks where iodine-131 is given."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-5",
+          "text": [
+            {
+              "text": "Spills and emergencies",
+              "bold": true
+            },
+            {
+              "text": ": a spill kit, a contamination survey meter, and a plan for a patient who vomits, is incontinent or needs urgent care, surgery or resuscitation soon after treatment."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-6",
+          "text": [
+            {
+              "text": "Waste",
+              "bold": true
+            },
+            {
+              "text": ": decay-in-storage. Lutetium-177 made by the direct route carries "
+            },
+            {
+              "text": "lutetium-177m (half-life about 160 days)",
+              "bold": true
+            },
+            {
+              "text": ", so its waste must be stored for months to years before release, unlike no-carrier-added lutetium-177."
+            }
+          ]
+        },
+        {
+          "id": "i-rs-program-7",
+          "text": [
+            {
+              "text": "Pregnancy and breastfeeding",
+              "bold": true
+            },
+            {
+              "text": " screened before every treatment; staff wear personal dosimeters, including ring badges for those who handle syringes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rs-workforce",
+      "content": [
+        {
+          "text": "Who may give RPT",
+          "bold": true
+        },
+        {
+          "text": " depends on the country. In the US, an "
+        },
+        {
+          "text": "authorised user",
+          "bold": true
+        },
+        {
+          "text": " under NRC rules (10 CFR 35.390) needs "
+        },
+        {
+          "text": "700 hours of training and experience, 200 of them classroom and laboratory",
+          "bold": true
+        },
+        {
+          "text": ", plus supervised cases (at least three each of oral iodine-131 up to 1.22 GBq, oral iodine-131 above 1.22 GBq, and parenteral therapy) and a preceptor's attestation, all within 7 years. A radiation oncologist already authorised for brachytherapy or teletherapy can add RPT under 10 CFR 35.396 with "
+        },
+        {
+          "text": "80 classroom hours",
+          "bold": true
+        },
+        {
+          "text": " and supervised cases. ASTRO has proposed an RPT curriculum for residents, and many programmes argue for joint nuclear medicine and radiation oncology training and "
+        },
+        {
+          "text": "multidisciplinary ",
+          "bold": true
+        },
+        {
+          "text": "theranostics",
+          "bold": true,
+          "concept": "ro-radiopharmaceutical-therapy"
+        },
+        {
+          "text": " centres",
+          "bold": true
+        },
+        {
+          "text": ". Radiation oncologists bring dose thinking, brachytherapy physics and long experience of combining treatments; nuclear medicine brings radiochemistry, imaging and unsealed-source handling."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rs-india",
+      "content": [
+        {
+          "text": "In India, therapy with unsealed sources happens in "
+        },
+        {
+          "text": "AERB-licensed nuclear medicine facilities",
+          "bold": true
+        },
+        {
+          "text": " (licensing through the AERB e-LORA system), each with a radiological safety officer; the treating physician is normally a "
+        },
+        {
+          "text": "nuclear medicine specialist",
+          "bold": true
+        },
+        {
+          "text": " (MBBS with a postgraduate degree or diploma in nuclear medicine, as the AERB code requires), and AERB sets room design, delay tanks, waste and discharge rules. "
+        },
+        {
+          "text": "Isolation beds for iodine-131 are scarce",
+          "bold": true
+        },
+        {
+          "text": " and concentrated in large cities, so lutetium-177 therapies that can be given as day cases spread faster. Many patients travel long distances by bus or train after treatment, so discharge advice must cover the journey and crowded homes; a short stay until the dose rate falls is often the safer choice. Radiation oncology departments that want to offer RPT jointly need a nuclear medicine partner, an AERB licence for the facility and trained staff, not just a radiation oncologist's interest."
+        }
+      ],
+      "sources": [
+        "AERB Safety Code for Nuclear Medicine Facilities (AERB/RF-MED/SC-2, Rev. 2, 2011)",
+        "AERB Safety Code: Radiation Sources, Equipment and Installations (AERB/RF/SC, 2025)",
+        "AERB e-LORA licensing system (Atomic Energy Regulatory Board)",
+        "IAEA Safety Reports Series No. 63: release of patients after radionuclide therapy (2009)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rs-release",
+      "questionId": "q-rs-release"
+    },
+    {
+      "type": "summary",
+      "id": "b-rs-summary",
+      "points": [
+        {
+          "id": "p-rs-summary-1",
+          "text": [
+            {
+              "text": "Radium-223: alpha, 11.4 days, calcium mimic, faecal excretion; 55 kBq/kg every 4 weeks x 6."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-2",
+          "text": [
+            {
+              "text": "ALSYMPCA: 921 men, bone-only symptomatic mCRPC; OS 14.9 vs 11.3 months (HR 0.70); SSE 15.6 vs 9.8 months."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-3",
+          "text": [
+            {
+              "text": "Not with abiraterone (ERA 223 fractures); always with bone protection (PEACE III); no visceral disease; no benefit in breast cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-4",
+          "text": [
+            {
+              "text": "Strontium-89 and samarium-153: pain relief in about 60 to 80% (samarium faster) for months, no survival gain, marrow nadir about 4 to 6 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-5",
+          "text": [
+            {
+              "text": "Radioiodine: ATA 2025 about 1.1 GBq for ablation; pregnancy and breastfeeding absolute contraindications."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-6",
+          "text": [
+            {
+              "text": "Bexxar and Zevalin worked but failed on workflow; Bexxar dosimetry aimed at 75 cGy total body."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-7",
+          "text": [
+            {
+              "text": "SIRT: hepatic arterial supply; MAA for lung shunt and gut deposition; lung 30 Gy per treatment, 50 Gy cumulative; dose = 50 x GBq x (1 - LSF) / kg."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-8",
+          "text": [
+            {
+              "text": "SARAH and SIRveNIB negative vs sorafenib; LEGACY and DOSISPHERE-01 (71% vs 36% response, OS 26.6 vs 10.7 months) positive with dosimetry."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-9",
+          "text": [
+            {
+              "text": "Safety: time, distance, shielding and contamination; perspex then lead for betas; isolation for high-activity iodine-131."
+            }
+          ]
+        },
+        {
+          "id": "p-rs-summary-10",
+          "text": [
+            {
+              "text": "Release: carers 5 mSv per episode, public 1 mSv/year; AERB discharge at 50 µSv/h or less at 1 m, so iodine-131 above about 1.1 GBq means isolation with delay tanks."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rs-alsympca",
+      "stem": [
+        {
+          "text": "Which patient most closely matches the ALSYMPCA population for radium-223?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "mCRPC with painful bone metastases, nodes under 3 cm and no visceral disease"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "mCRPC with liver metastases and few bone lesions"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Hormone-sensitive prostate cancer starting ADT"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Metastatic breast cancer with bone-only disease"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Liver disease would progress untreated: radium only treats bone."
+            }
+          ],
+          "C": [
+            {
+              "text": "ALSYMPCA was castration-resistant disease."
+            }
+          ],
+          "D": [
+            {
+              "text": "Breast cancer trials of radium were negative."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ALSYMPCA enrolled men with "
+          },
+          {
+            "text": "castration-resistant",
+            "bold": true
+          },
+          {
+            "text": " disease, "
+          },
+          {
+            "text": "two or more symptomatic bone metastases",
+            "bold": true
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "no visceral metastases",
+            "bold": true
+          },
+          {
+            "text": " and nodes under 3 cm. OS 14.9 vs 11.3 months (HR 0.70)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radium: bone-only CRPC"
+            }
+          ],
+          [
+            {
+              "text": "No viscera, nodes under 3 cm"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Visceral disease excludes."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong setting."
+            }
+          ],
+          "D": [
+            {
+              "text": "No benefit shown."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Parker C et al. N Engl J Med 2013;369:213-223 (ALSYMPCA)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "trials",
+        "bone"
+      ],
+      "teaches": [
+        "b-rs-alsympca"
+      ],
+      "concepts": [
+        "ro-alsympca"
+      ]
+    },
+    {
+      "id": "q-rs-era",
+      "stem": [
+        {
+          "text": "A man on abiraterone and prednisone for mCRPC develops new painful bone metastases. Why should radium-223 not be added now?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It interacts with prednisone metabolism"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "ERA 223 showed more fractures and no survival gain with this combination"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Abiraterone blocks radium uptake into bone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It is only licensed after cabazitaxel"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "There is no metabolic interaction; the problem was clinical."
+            }
+          ],
+          "C": [
+            {
+              "text": "Uptake is not blocked; the harm was fracture."
+            }
+          ],
+          "D": [
+            {
+              "text": "The EMA restricts it to later lines, but not specifically after cabazitaxel."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "ERA 223",
+            "bold": true
+          },
+          {
+            "text": " the combination raised fractures (about "
+          },
+          {
+            "text": "29% vs 11%",
+            "bold": true
+          },
+          {
+            "text": ") without improving symptomatic skeletal events or survival, largely in men not on a bone-protecting drug. Do not combine; if radium is used later, give "
+          },
+          {
+            "text": "denosumab or zoledronic acid",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Radium plus abiraterone = fractures"
+            }
+          ],
+          [
+            {
+              "text": "Always add bone protection"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No such interaction."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the mechanism."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the rule."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Smith M et al. Lancet Oncol 2019;20:408-419 (ERA 223)"
+          },
+          {
+            "source": "EMA PRAC review of Xofigo (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "bone"
+      ],
+      "teaches": [
+        "b-rs-ra-rules"
+      ]
+    },
+    {
+      "id": "q-rs-rai",
+      "stem": [
+        {
+          "text": "A 30-year-old woman with low-intermediate risk papillary thyroid cancer is planned for radioiodine remnant ablation. Which is an absolute contraindication?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A thyroglobulin of 2 ng/mL"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Breastfeeding"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A prior iodinated contrast CT 6 months ago"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Mild dry mouth"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Thyroglobulin guides the need for treatment; it is not a contraindication."
+            }
+          ],
+          "C": [
+            {
+              "text": "Recent contrast reduces uptake, but 6 months is long enough, and it is never absolute."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dry mouth is a side effect to watch, not a contraindication."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Pregnancy and breastfeeding",
+            "bold": true
+          },
+          {
+            "text": " are absolute contraindications: iodine-131 concentrates in the lactating breast and crosses to the fetus. Breastfeeding should stop weeks to months before treatment; pregnancy is avoided for about 6 months after."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Iodine-131: never in pregnancy or breastfeeding"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a contraindication."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not absolute."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a contraindication."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA 2025 differentiated thyroid cancer guideline"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "iodine",
+        "safety"
+      ],
+      "teaches": [
+        "b-rs-rai"
+      ]
+    },
+    {
+      "id": "q-rs-rit",
+      "stem": [
+        {
+          "text": "Why did yttrium-90 ibritumomab and iodine-131 tositumomab fall out of use despite activity in follicular lymphoma?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "They caused unacceptable kidney failure"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Complex multi-specialty logistics and dosimetry competed with easier drugs such as rituximab"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Follicular lymphoma is radioresistant"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "They were never shown to cause responses"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Antibodies are not filtered by the kidney; marrow was the dose-limiting organ."
+            }
+          ],
+          "C": [
+            {
+              "text": "Low-grade lymphoma is among the most radiosensitive cancers."
+            }
+          ],
+          "D": [
+            {
+              "text": "Both produced high response rates."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The failure was practical: coordination between haematology and nuclear medicine, "
+          },
+          {
+            "text": "dosimetric imaging over a week",
+            "bold": true
+          },
+          {
+            "text": " (Bexxar), scheduling and payment, against drugs that fit oncology clinics. The lesson shapes how new RPT programmes are built."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Good drug, bad workflow"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Marrow, not kidney."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is radiosensitive."
+            }
+          ],
+          "D": [
+            {
+              "text": "They worked."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "history",
+        "lymphoma"
+      ],
+      "teaches": [
+        "b-rs-rit"
+      ]
+    },
+    {
+      "id": "q-rs-lsf",
+      "stem": [
+        {
+          "text": "A patient planned for resin yttrium-90 radioembolisation has a lung shunt fraction of 24% on MAA. What follows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Proceed with full activity"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Resin spheres are not given, because predicted lung dose risks radiation pneumonitis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Reduce activity by 10% and proceed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Give the treatment through the portal vein"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The tumour dose is the goal, but lung dose is the limit."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reductions apply between 10 and 20%; above 20% resin is contraindicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Tumours are fed by the hepatic artery; portal delivery makes no sense."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With resin spheres an LSF "
+          },
+          {
+            "text": "over 20%",
+            "bold": true
+          },
+          {
+            "text": " is a contraindication; between 10 and 20% the activity is cut. Lung dose must stay under "
+          },
+          {
+            "text": "30 Gy per treatment and 50 Gy cumulative",
+            "bold": true
+          },
+          {
+            "text": ", or "
+          },
+          {
+            "text": "radiation pneumonitis",
+            "bold": true
+          },
+          {
+            "text": " may follow."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "LSF over 20%: no resin"
+            }
+          ],
+          [
+            {
+              "text": "Lung 30 Gy once, 50 Gy total"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong band."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong route."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "SIR-Spheres instructions for use"
+          },
+          {
+            "source": "Weber M et al. EANM procedure guideline for intra-arterial radioactive compounds in the liver, Eur J Nucl Med Mol Imaging 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "liver",
+        "dosimetry"
+      ],
+      "teaches": [
+        "b-rs-workup"
+      ],
+      "concepts": [
+        "ro-lung-shunt-fraction"
+      ]
+    },
+    {
+      "id": "q-rs-dosisphere",
+      "stem": [
+        {
+          "text": "What did DOSISPHERE-01 show?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Resin SIRT is equal to sorafenib"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Personalised dosimetry for glass SIRT improved response and survival compared with standard dosimetry"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Adding SIRT to sorafenib improves survival"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "SIRT improves survival in first-line colorectal liver metastases"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That is SARAH and SIRveNIB, which compared SIRT with sorafenib."
+            }
+          ],
+          "C": [
+            {
+              "text": "That was SORAMIC, which was negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "SIRFLOX and FOXFIRE showed no survival gain."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "DOSISPHERE-01",
+            "bold": true
+          },
+          {
+            "text": " (randomised phase 2, locally advanced HCC), aiming 205 Gy or more at the index tumour gave response "
+          },
+          {
+            "text": "71% vs 36%",
+            "bold": true
+          },
+          {
+            "text": " and median OS "
+          },
+          {
+            "text": "26.6 vs 10.7 months",
+            "bold": true
+          },
+          {
+            "text": ": dose matters in SIRT."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "DOSISPHERE: dose matters"
+            }
+          ],
+          [
+            {
+              "text": "SARAH and SIRveNIB: vs sorafenib, negative"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "SARAH/SIRveNIB."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "SORAMIC, negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Negative trials."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Garin E et al. Lancet Gastroenterol Hepatol 2021;6:17-29 (DOSISPHERE-01)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trials",
+        "liver"
+      ],
+      "teaches": [
+        "b-rs-sirt-evidence"
+      ]
+    },
+    {
+      "id": "q-rs-shield",
+      "stem": [
+        {
+          "text": "A technologist draws up yttrium-90 in a syringe. What is the best shield?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Thin lead alone"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Acrylic (low atomic number) inner layer, with lead outside if needed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No shield, because betas do not penetrate skin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Concrete"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Lead stops betas but turns their energy into bremsstrahlung x-rays."
+            }
+          ],
+          "C": [
+            {
+              "text": "Yttrium-90 betas travel up to about 11 mm in tissue and dose the fingers heavily."
+            }
+          ],
+          "D": [
+            {
+              "text": "Concrete is for room shielding of high-energy photons."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "High-energy betas are stopped by a "
+          },
+          {
+            "text": "low atomic number",
+            "bold": true
+          },
+          {
+            "text": " material (acrylic, perspex) that makes little "
+          },
+          {
+            "text": "bremsstrahlung",
+            "bold": true
+          },
+          {
+            "text": "; a lead layer outside catches what x-rays remain."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Beta: plastic first, lead second"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Makes bremsstrahlung."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Unsafe."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong scale."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IAEA Safety Reports Series No. 63 (2009)"
+          },
+          {
+            "source": "Perez and Brady 8e, chapter 25"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "safety",
+        "physics"
+      ],
+      "teaches": [
+        "b-rs-alara"
+      ]
+    },
+    {
+      "id": "q-rs-release",
+      "stem": [
+        {
+          "text": "In India, a woman given 3.7 GBq of iodine-131 for metastatic thyroid cancer asks when she may go home. What decides it?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A fixed stay of 24 hours for everyone"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A measured dose rate at 1 m of no more than 50 µSv/h under the AERB code, which at this activity means an isolation ward stay first"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Her thyroglobulin result"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Whether her husband agrees to sleep apart"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A fixed time ignores how fast each patient clears iodine."
+            }
+          ],
+          "C": [
+            {
+              "text": "Thyroglobulin guides disease follow-up, not radiation safety."
+            }
+          ],
+          "D": [
+            {
+              "text": "Home advice matters, but it does not replace the release limit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "AERB",
+            "bold": true
+          },
+          {
+            "text": " nuclear medicine code releases a therapy patient when the "
+          },
+          {
+            "text": "dose rate at 1 m is 50 µSv/h or less",
+            "bold": true
+          },
+          {
+            "text": ", with carers kept under 5 mSv and other family under 1 mSv a year. Up to about "
+          },
+          {
+            "text": "1.1 GBq (30 mCi)",
+            "bold": true
+          },
+          {
+            "text": " of iodine-131 usually meets that within hours; at "
+          },
+          {
+            "text": "3.7 GBq",
+            "bold": true
+          },
+          {
+            "text": " she stays in an isolation ward with delay-tank drainage until the reading falls, then goes home with written precautions."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "AERB: 50 µSv/h at 1 m to go home"
+            }
+          ],
+          [
+            {
+              "text": "About 1.1 GBq (30 mCi) iodine-131 is the usual outpatient ceiling"
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not the rule."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Irrelevant to safety."
+            }
+          ],
+          "D": [
+            {
+              "text": "Advice, not the criterion."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "AERB Safety Code for Nuclear Medicine Facilities (AERB/RF-MED/SC-2, Rev. 2, 2011), section 3.5.5"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "safety",
+        "India"
+      ],
+      "teaches": [
+        "b-rs-release"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rs-ra",
+      "front": [
+        {
+          "text": "Radium-223: emission, half-life, excretion, dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Alpha; 11.4 days; mainly faeces; 55 kBq/kg every 4 weeks x 6."
+        }
+      ],
+      "sourceBlockId": "b-rs-ra-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-alsympca",
+      "front": [
+        {
+          "text": "ALSYMPCA result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "921 men, bone-only symptomatic mCRPC: OS 14.9 vs 11.3 months (HR 0.70); time to SSE 15.6 vs 9.8 months."
+        }
+      ],
+      "sourceBlockId": "b-rs-alsympca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-ra-counts",
+      "front": [
+        {
+          "text": "Blood counts before the first radium-223 injection?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Neutrophils 1.5 or more, platelets 100 or more (x 10^9/L), haemoglobin 10 g/dL or more."
+        }
+      ],
+      "sourceBlockId": "b-rs-ra-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-era",
+      "front": [
+        {
+          "text": "ERA 223 lesson?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Radium-223 plus abiraterone: more fractures (29% vs 11%), no benefit; never combine; always give a bone agent."
+        }
+      ],
+      "sourceBlockId": "b-rs-ra-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-srsm",
+      "front": [
+        {
+          "text": "Strontium-89 and samarium-153: what they do and do not do?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Relieve pain from osteoblastic metastases in about 60 to 80% (samarium within a week, strontium 2 to 4 weeks) for months; no survival gain; marrow nadir about 4 to 6 weeks."
+        }
+      ],
+      "sourceBlockId": "b-rs-older",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-rai",
+      "front": [
+        {
+          "text": "Current radioiodine ablation activity (ATA 2025)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.1 GBq (30 mCi) for remnant ablation in lower-risk disease (HiLo, ESTIMABL)."
+        }
+      ],
+      "sourceBlockId": "b-rs-rai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-rai-late",
+      "front": [
+        {
+          "text": "Late effects of repeated iodine-131?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Nasolacrimal duct blockage, permanent marrow damage, pulmonary fibrosis (diffuse lung metastases), second cancers."
+        }
+      ],
+      "sourceBlockId": "b-rs-rai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-bexxar",
+      "front": [
+        {
+          "text": "How was the Bexxar activity chosen?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dosimetric dose (about 185 MBq on 35 mg) imaged 3 times over a week; activity set for 75 cGy total body dose."
+        }
+      ],
+      "sourceBlockId": "b-rs-rit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-sirt",
+      "front": [
+        {
+          "text": "Why does SIRT spare normal liver?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Tumours are fed by the hepatic artery; normal liver mostly by the portal vein."
+        }
+      ],
+      "sourceBlockId": "b-rs-sirt-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-spheres",
+      "front": [
+        {
+          "text": "Glass vs resin microspheres?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Glass: 20-30 µm, high activity per sphere, little embolic effect. Resin: 20-60 µm, low activity per sphere, more embolic."
+        }
+      ],
+      "sourceBlockId": "b-rs-spheres",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-lung",
+      "front": [
+        {
+          "text": "Lung dose limits and LSF rule for SIRT?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lung 30 Gy per treatment, 50 Gy cumulative; resin not given if LSF over 20%."
+        }
+      ],
+      "sourceBlockId": "b-rs-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-formula",
+      "front": [
+        {
+          "text": "Single-compartment yttrium-90 dose formula?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dose (Gy) = 50 x A (GBq) x (1 - LSF) / mass (kg)."
+        }
+      ],
+      "sourceBlockId": "b-rs-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-dosisphere",
+      "front": [
+        {
+          "text": "DOSISPHERE-01 result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Personalised (205 Gy or more) vs standard dosimetry: response 71% vs 36%, OS 26.6 vs 10.7 months."
+        }
+      ],
+      "sourceBlockId": "b-rs-sirt-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-beta-shield",
+      "front": [
+        {
+          "text": "How are beta emitters shielded?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Low atomic number material (acrylic) first to limit bremsstrahlung, then lead."
+        }
+      ],
+      "sourceBlockId": "b-rs-alara",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-release",
+      "front": [
+        {
+          "text": "Dose constraints used for releasing RPT patients?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Carers about 5 mSv per episode; public (incl. children, pregnant women) 1 mSv per year."
+        }
+      ],
+      "sourceBlockId": "b-rs-release",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-aerb",
+      "front": [
+        {
+          "text": "AERB rule for sending a patient home after iodine-131 therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dose rate at 1 m 50 µSv/h or less (carers under 5 mSv, family under 1 mSv/year); above about 1.1 GBq (30 mCi) this means an isolation ward with delay tanks first."
+        }
+      ],
+      "sourceBlockId": "b-rs-release",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-lu177m",
+      "front": [
+        {
+          "text": "Why does some lutetium-177 waste need months of storage?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Direct-route lutetium-177 contains lutetium-177m (half-life about 160 days)."
+        }
+      ],
+      "sourceBlockId": "b-rs-program",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rs-au",
+      "front": [
+        {
+          "text": "US authorised user training for RPT (10 CFR 35.390)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "700 hours incl. 200 classroom and lab, supervised cases, preceptor attestation, within 7 years; 35.396 route for radiation oncologists: 80 hours."
+        }
+      ],
+      "sourceBlockId": "b-rs-workforce",
+      "kind": "manual"
+    }
+  ]
+}

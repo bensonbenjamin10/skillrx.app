@@ -1,0 +1,2493 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "skinrt-technique-merkel-melanoma",
+  "title": "Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma",
+  "book": "perez-brady-8e",
+  "chapter": 39,
+  "order": 2,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 35
+   },
+   {
+    "segment": "practice",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Orthovoltage skin radiotherapy",
+   "Electron energy and bolus",
+   "Skin brachytherapy mould",
+   "Merkel cell carcinoma radiotherapy",
+   "ANZMTG 01.02 TROG 02.01"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 2488,
+   "to": 2516
+  },
+  "guidelines": [
+   "ASTRO guideline: definitive and postoperative RT for BCC and cSCC (Likhacheva, Pract Radiat Oncol 2020)",
+   "NCCN Guidelines: Squamous Cell Skin Cancer (current version)",
+   "NCCN Guidelines: Merkel Cell Carcinoma (current version)",
+   "NCCN Guidelines: Cutaneous Melanoma (current version)",
+   "GEC-ESTRO ACROP recommendations in skin brachytherapy (Guinot, Radiother Oncol 2018)",
+   "ESMO cutaneous melanoma guideline (current)",
+   "AJCC Cancer Staging Manual, 8th edition (2017)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T09:00:00Z"
+ },
+ "warmup": [
+  "q-skt-energy",
+  "q-skt-anzmtg"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-merkel-cell-carcinoma",
+   "name": "Merkel cell carcinoma",
+   "definition": [
+    {
+     "text": "Neuroendocrine skin cancer of older or immunosuppressed people: a painless, fast-growing red-violet nodule. CK20 dot positive, TTF-1 negative. About a third have nodal disease at diagnosis."
+    }
+   ],
+   "block": "b-skt-mcc-bio"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-skt-beam",
+   "level": 1,
+   "text": "Choosing the beam: kilovoltage x-rays, electrons, photons and bolus",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-skt-kv",
+   "content": [
+    {
+     "text": "Kilovoltage x-rays",
+     "bold": true
+    },
+    {
+     "text": " are the classic skin beam: "
+    },
+    {
+     "text": "superficial",
+     "bold": true
+    },
+    {
+     "text": " units run at about 50 to 150 kV and "
+    },
+    {
+     "text": "orthovoltage",
+     "bold": true
+    },
+    {
+     "text": " units at about 150 to 300 kV, with beam quality stated as the "
+    },
+    {
+     "text": "half-value layer",
+     "bold": true,
+     "concept": "ro-half-value-layer"
+    },
+    {
+     "text": " (mm of aluminium or copper). Their dose is "
+    },
+    {
+     "text": "highest at the skin surface",
+     "bold": true
+    },
+    {
+     "text": ", so no bolus is needed, and a lead cut-out laid on the skin gives a "
+    },
+    {
+     "text": "sharp field edge",
+     "bold": true
+    },
+    {
+     "text": " with almost no shrinkage of the high-dose region at depth. They are easy to shield near the eye and cheap to run. Their drawbacks are a dose that falls steadily with depth (fine for tumours a few millimetres thick, poor for thick ones) and "
+    },
+    {
+     "text": "higher absorption in bone and cartilage",
+     "bold": true
+    },
+    {
+     "text": ", because the "
+    },
+    {
+     "text": "photoelectric effect",
+     "concept": "ro-photoelectric-effect"
+    },
+    {
+     "text": " rises with atomic number at low energies; harder filtration reduces this. Few departments, and few Indian centres, still own a kilovoltage unit."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-elec",
+   "content": [
+    {
+     "text": "Electrons",
+     "bold": true
+    },
+    {
+     "text": " from a linac give a near-flat dose to a chosen depth and then fall off sharply, protecting brain, eye and bone behind the target, which is why they are used for the "
+    },
+    {
+     "text": "scalp",
+     "bold": true
+    },
+    {
+     "text": " and other thick or large lesions. Three rules of thumb guide the choice of energy (E in MeV): the "
+    },
+    {
+     "text": "90% isodose lies at about E/4 cm",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "80% at about E/3 cm",
+     "bold": true
+    },
+    {
+     "text": ", and the practical range is about "
+    },
+    {
+     "text": "E/2 cm",
+     "bold": true
+    },
+    {
+     "text": ". Two problems need care. The "
+    },
+    {
+     "text": "surface dose is only about 75 to 85%",
+     "bold": true
+    },
+    {
+     "text": " at 6 MeV (rising with energy), so "
+    },
+    {
+     "text": "bolus",
+     "bold": true
+    },
+    {
+     "text": " is needed to bring full dose to the skin. And the high isodoses "
+    },
+    {
+     "text": "pull inward at depth",
+     "bold": true
+    },
+    {
+     "text": ", so the field edge must be drawn wider than for kilovoltage x-rays, by about 1 cm more, or a skin-level lead cut-out used to sharpen the edge."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-skt-beams",
+   "caption": "Kilovoltage x-rays, electrons and megavoltage photons for skin cancer",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Kilovoltage (50 to 300 kV)",
+    "Electrons (6 to 20 MeV)",
+    "Megavoltage photons (IMRT or VMAT)"
+   ],
+   "rows": [
+    {
+     "id": "r-beams-1",
+     "cells": [
+      [
+       {
+        "text": "Surface dose"
+       }
+      ],
+      [
+       {
+        "text": "Maximum at the surface"
+       }
+      ],
+      [
+       {
+        "text": "About 75 to 95%; bolus usually needed"
+       }
+      ],
+      [
+       {
+        "text": "Low (skin sparing); bolus essential"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-beams-2",
+     "cells": [
+      [
+       {
+        "text": "Depth reach"
+       }
+      ],
+      [
+       {
+        "text": "A few mm to about 1 cm with useful dose"
+       }
+      ],
+      [
+       {
+        "text": "Set by energy: 90% at about E/4 cm"
+       }
+      ],
+      [
+       {
+        "text": "Any depth"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-beams-3",
+     "cells": [
+      [
+       {
+        "text": "Field edge at depth"
+       }
+      ],
+      [
+       {
+        "text": "Sharp; little shrinkage"
+       }
+      ],
+      [
+       {
+        "text": "High isodoses constrict: add about 1 cm, or cut-out on skin"
+       }
+      ],
+      [
+       {
+        "text": "Shaped by MLC; conformal"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-beams-4",
+     "cells": [
+      [
+       {
+        "text": "Bone and cartilage dose"
+       }
+      ],
+      [
+       {
+        "text": "Higher (photoelectric absorption)"
+       }
+      ],
+      [
+       {
+        "text": "Similar to soft tissue"
+       }
+      ],
+      [
+       {
+        "text": "Similar to soft tissue"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-beams-5",
+     "cells": [
+      [
+       {
+        "text": "Eye shielding"
+       }
+      ],
+      [
+       {
+        "text": "Easy with a thin internal lead shield"
+       }
+      ],
+      [
+       {
+        "text": "Poor above about 9 to 10 MeV; scatter off the shield"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable; spare by planning"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-beams-6",
+     "cells": [
+      [
+       {
+        "text": "Best use"
+       }
+      ],
+      [
+       {
+        "text": "Small, thin facial lesions, eyelid, nose, ear"
+       }
+      ],
+      [
+       {
+        "text": "Scalp, large or thicker lesions, nodal boosts"
+       }
+      ],
+      [
+       {
+        "text": "Deep tumours, PNI to skull base, nodal fields"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-margin",
+   "content": [
+    {
+     "text": "Margins are drawn on the skin around everything you can see and feel. Start from the beam: "
+    },
+    {
+     "text": "kilovoltage x-rays",
+     "bold": true
+    },
+    {
+     "text": " keep their edge, so the margin reflects only tumour biology. A sharp-edged small BCC needs about "
+    },
+    {
+     "text": "1 to 1.5 cm",
+     "bold": true
+    },
+    {
+     "text": "; a tumour that is large, poorly demarcated, morphoeic, recurrent or squamous needs closer to "
+    },
+    {
+     "text": "2 cm",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Electrons",
+     "bold": true
+    },
+    {
+     "text": " lose coverage at the edge as depth increases, so widen the same field by about "
+    },
+    {
+     "text": "1 cm",
+     "bold": true
+    },
+    {
+     "text": " (less if the lead cut-out lies on the skin). In depth, the 90% isodose should reach a few millimetres beyond the deepest point found on palpation or imaging. Either beam is shaped by a "
+    },
+    {
+     "text": "custom lead mask",
+     "bold": true
+    },
+    {
+     "text": " on the skin; for electrons, a common rule for lead thickness is about "
+    },
+    {
+     "text": "1 mm per 2 MeV",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-eye",
+   "content": [
+    {
+     "text": "Near the eye, an "
+    },
+    {
+     "text": "internal eye shield",
+     "bold": true,
+     "concept": "ro-eye-shield"
+    },
+    {
+     "text": " (lead or tungsten, placed on the anaesthetised cornea) protects the lens and cornea. With kilovoltage x-rays, dose under the shield is only a few to about 10% of the prescription. Electrons are harder: at 6 MeV the shield works, but at "
+    },
+    {
+     "text": "9 to 10 MeV and above",
+     "bold": true
+    },
+    {
+     "text": " a large fraction of the dose reaches the lens and cornea, and electrons scattering back off the metal overdose the lid's inner surface, so the shield is "
+    },
+    {
+     "text": "coated with wax or dental acrylic",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Lesions of the eyelid and inner canthus are the classic indication for kilovoltage x-rays.",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-bolus",
+   "content": [
+    {
+     "text": "Bolus",
+     "bold": true
+    },
+    {
+     "text": " is tissue-equivalent material placed on the skin. It brings the maximum dose up to the surface (for electrons and photons), fills irregular surfaces such as the nose, ear or a surgical cavity so the dose is even, and pulls the dose distribution toward the skin to protect deeper structures. Options include commercial gel sheets, "
+    },
+    {
+     "text": "wax",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "wet gauze or petrolatum-coated gauze over scars",
+     "bold": true
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "3D-printed bolus",
+     "bold": true
+    },
+    {
+     "text": " fitted to the face. Typical thickness is "
+    },
+    {
+     "text": "0.5 to 1 cm",
+     "bold": true
+    },
+    {
+     "text": ". Air gaps under bolus reduce the surface dose, so fit matters. Check skin dose with "
+    },
+    {
+     "text": "in vivo dosimetry",
+     "bold": true
+    },
+    {
+     "text": " (diodes, TLD or OSLD) on the first fraction for unusual set-ups."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-skt-energy-trap",
+   "title": "Where people go wrong: forgetting the bolus when choosing electron energy",
+   "content": [
+    {
+     "text": "Bolus moves the whole depth-dose curve toward the surface. If you add "
+    },
+    {
+     "text": "1 cm of bolus",
+     "bold": true
+    },
+    {
+     "text": ", the beam reaches "
+    },
+    {
+     "text": "1 cm less deep into the patient",
+     "bold": true
+    },
+    {
+     "text": ". Choose the energy so that the 90% isodose covers the tumour depth "
+    },
+    {
+     "text": "plus",
+     "bold": true
+    },
+    {
+     "text": " the bolus thickness, or the deep edge is underdosed."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-energy",
+   "questionId": "q-skt-energy"
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-eye",
+   "questionId": "q-skt-eye"
+  },
+  {
+   "type": "heading",
+   "id": "h-skt-dose",
+   "level": 1,
+   "text": "Dose fractionation and skin brachytherapy moulds",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-skt-principle",
+   "content": [
+    {
+     "text": "Skin schedules trade "
+    },
+    {
+     "text": "convenience against late appearance",
+     "bold": true
+    },
+    {
+     "text": ". Fewer, larger fractions are curative and save travel, but they increase late atrophy, telangiectasia and pigment change, and the risk of cartilage necrosis. Use "
+    },
+    {
+     "text": "conventional or modest hypofractionation",
+     "bold": true
+    },
+    {
+     "text": " for younger patients, large fields, cartilage-bearing sites (ear, nose) and postoperative beds; use "
+    },
+    {
+     "text": "larger fractions",
+     "bold": true
+    },
+    {
+     "text": " for older or frail patients and small lesions. "
+    },
+    {
+     "text": "Field area matters",
+     "bold": true
+    },
+    {
+     "text": ": the bigger the field, the lower the dose per fraction the skin tolerates. Kilovoltage doses are often raised by about 10% when the same schedule is given with megavoltage beams, to allow for the slightly lower biological effect."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-skt-dose-table",
+   "caption": "Representative schedules for BCC and cSCC (NCCN cSCC v2.2026 examples, which follow ASTRO 2020)",
+   "rowHeaders": true,
+   "columns": [
+    "Setting",
+    "Conventional",
+    "Hypofractionated"
+   ],
+   "rows": [
+    {
+     "id": "r-dose-1",
+     "cells": [
+      [
+       {
+        "text": "Definitive, small tumour in a cosmetically sensitive site"
+       }
+      ],
+      [
+       {
+        "text": "60 Gy in 30 fractions"
+       }
+      ],
+      [
+       {
+        "text": "50 Gy in 20 (2.5 Gy); 51 to 54 Gy in 17 to 18 (3 Gy); 44 Gy in 10 (4.4 Gy, 4 per week)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-2",
+     "cells": [
+      [
+       {
+        "text": "Definitive, 2 cm or more, or locally advanced with bone or cartilage"
+       }
+      ],
+      [
+       {
+        "text": "66 to 70 Gy in 33 to 35 fractions"
+       }
+      ],
+      [
+       {
+        "text": "2.5 to 3 Gy x 20 to 22 fractions"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-3",
+     "cells": [
+      [
+       {
+        "text": "Postoperative bed"
+       }
+      ],
+      [
+       {
+        "text": "60 to 66 Gy (1.8 Gy fractions where healing is poor, such as the lower leg)"
+       }
+      ],
+      [
+       {
+        "text": "50 Gy in 20; 45 to 51 Gy in 15 to 17 (3 Gy); 30 Gy in 5 (6 Gy, non-consecutive days)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-4",
+     "cells": [
+      [
+       {
+        "text": "Dissected node-positive basin"
+       }
+      ],
+      [
+       {
+        "text": "About 60 Gy; many centres give about 66 Gy for extranodal extension or a positive margin"
+       }
+      ],
+      [
+       {
+        "text": "Not usually"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-5",
+     "cells": [
+      [
+       {
+        "text": "Gross residual or unresected nodes"
+       }
+      ],
+      [
+       {
+        "text": "66 to 70 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Not usually"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-6",
+     "cells": [
+      [
+       {
+        "text": "Undissected basin at risk; perineural tumour spread"
+       }
+      ],
+      [
+       {
+        "text": "1.8 to 2 Gy x 25 to 30 (commonly 50 to 54 Gy); nerve path 50 to 66 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Not usually"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dose-7",
+     "cells": [
+      [
+       {
+        "text": "Older or frail, cannot attend a long course"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable"
+       }
+      ],
+      [
+       {
+        "text": "6 to 7 Gy x 5, twice a week (30 to 35 Gy); poorer late cosmesis accepted. The 8e also lists a single 20 Gy fraction for small lesions"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-skt-young-pearl",
+   "content": [
+    {
+     "text": "Large fractions buy convenience now and pay in cosmesis later.",
+     "bold": true
+    },
+    {
+     "text": " Changes keep evolving for 5 to 10 years after treatment. For a 55-year-old with a nasal tip BCC, a 2 to 2.5 Gy schedule is kinder in the long term than 35 Gy in 5."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-frac",
+   "questionId": "q-skt-frac"
+  },
+  {
+   "type": "text",
+   "id": "b-skt-bt",
+   "content": [
+    {
+     "text": "Brachytherapy",
+     "bold": true
+    },
+    {
+     "text": " suits skin cancers on "
+    },
+    {
+     "text": "curved surfaces",
+     "bold": true
+    },
+    {
+     "text": " (nose, ear, scalp, dorsum of hand) and centres without kilovoltage units. The GEC-ESTRO ACROP 2018 recommendations describe four approaches. "
+    },
+    {
+     "text": "Surface moulds",
+     "bold": true,
+     "concept": "ro-surface-mould"
+    },
+    {
+     "text": " and flaps",
+     "bold": true
+    },
+    {
+     "text": ": catheters run in a custom mould (thermoplastic, silicone or 3D printed) that holds the HDR source a fixed distance, about "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": ", from the skin; dose is prescribed about "
+    },
+    {
+     "text": "3 to 5 mm",
+     "bold": true
+    },
+    {
+     "text": " below the surface. "
+    },
+    {
+     "text": "Cone applicators",
+     "bold": true
+    },
+    {
+     "text": " (Leipzig, Valencia, and electronic kilovoltage sources): small, flat lesions only, treating to about "
+    },
+    {
+     "text": "3 to 4 mm",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "Interstitial implants",
+     "bold": true
+    },
+    {
+     "text": ": tumours "
+    },
+    {
+     "text": "5 mm or more thick",
+     "bold": true
+    },
+    {
+     "text": " or on irregular surfaces, such as the lip or nasal vestibule. Surface methods suit tumours "
+    },
+    {
+     "text": "under about 5 mm thick",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-skt-bt-table",
+   "caption": "Skin brachytherapy at a glance (GEC-ESTRO ACROP 2018)",
+   "rowHeaders": true,
+   "columns": [
+    "Method",
+    "Use",
+    "Example schedules"
+   ],
+   "rows": [
+    {
+     "id": "r-bt-1",
+     "cells": [
+      [
+       {
+        "text": "Surface mould or flap (HDR)"
+       }
+      ],
+      [
+       {
+        "text": "Tumour under 5 mm thick; flat or curved surfaces; also postoperative beds"
+       }
+      ],
+      [
+       {
+        "text": "40 to 48 Gy in 10 to 12 (4 Gy, 3 per week); 51 to 54 Gy in 17 to 18 (3 Gy)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bt-2",
+     "cells": [
+      [
+       {
+        "text": "Cone applicators: Leipzig, Valencia, electronic"
+       }
+      ],
+      [
+       {
+        "text": "Small lesions on flat skin; Valencia up to about 1.5 to 2 cm across; depth 3 to 4 mm"
+       }
+      ],
+      [
+       {
+        "text": "42 Gy in 6 (7 Gy, twice weekly); 40 Gy in 8 (5 Gy)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-bt-3",
+     "cells": [
+      [
+       {
+        "text": "Interstitial (HDR or PDR)"
+       }
+      ],
+      [
+       {
+        "text": "Tumour 5 mm or more thick; lip, nasal vestibule, eyelid, ear"
+       }
+      ],
+      [
+       {
+        "text": "2.5 to 4 Gy per fraction, twice daily, finished in 1 to 2 weeks"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-bt-ctv",
+   "content": [
+    {
+     "text": "Margins",
+     "bold": true
+    },
+    {
+     "text": " in the GEC-ESTRO ACROP recommendations depend on histology: BCC about "
+    },
+    {
+     "text": "5 mm",
+     "bold": true
+    },
+    {
+     "text": " if well defined and "
+    },
+    {
+     "text": "7 to 10 mm",
+     "bold": true
+    },
+    {
+     "text": " if infiltrative; SCC at least "
+    },
+    {
+     "text": "10 mm",
+     "bold": true
+    },
+    {
+     "text": " (15 to 20 mm for lesions over 2 cm); Merkel cell carcinoma "
+    },
+    {
+     "text": "20 to 30 mm",
+     "bold": true
+    },
+    {
+     "text": " around and 5 to 10 mm deep. Surface applicators need at least 5 mm GTV to CTV and a further 1 to 2 mm for set-up. Dose calculation with the "
+    },
+    {
+     "text": "TG-43",
+     "bold": true,
+     "concept": "ro-tg-43"
+    },
+    {
+     "text": " formalism",
+     "bold": true
+    },
+    {
+     "text": " assumes full scatter all round the source, which is not true at the skin-air boundary, so the skin dose is "
+    },
+    {
+     "text": "slightly overestimated",
+     "bold": true
+    },
+    {
+     "text": "; model-based ("
+    },
+    {
+     "text": "TG-186",
+     "concept": "ro-tg-186"
+    },
+    {
+     "text": ") calculation corrects this. See \"The TG-43 dose formalism, dose-rate classes and implant systems\"."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-skt-mould-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "3030a61efbf42c2390def81d8ca20e323af6084ea211a2294121a2ef57a9308a",
+    "width": 663,
+    "height": 740
+   },
+   "alt": "Five panels. A and B: axial CT slices of the skull with a curved mould on the scalp holding five catheters, shown as dots, with coloured isodose lines hugging the scalp surface above the brain. C and D: 3D reconstructions of the curved mould in blue with five parallel catheters running across it. E: the top of a bald scalp seen from above, covered by a purple putty mould held with clear tape, with five thin catheters leaving it at one edge.",
+   "caption": "HDR surface mould (plesiotherapy) for a scalp tumour bed: a putty mould carries five parallel catheters about 12 mm apart, is CT-planned with the mould in place, and the isodoses follow the curved scalp while falling off before the brain. This case was an atypical fibroxanthoma treated after its third excision with 40 Gy in 10 daily fractions; the same set-up serves BCC and cSCC on curved skin.",
+   "source": {
+    "origin": "open-licence",
+    "title": "HDR surface mould brachytherapy on the scalp: CT plan, catheter reconstruction and mould in place (Figure 2)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12665901/",
+    "licence": "cc-by-4.0",
+    "credit": "Case report: Ecancermedicalscience 2025;19:1968, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "india",
+   "id": "b-skt-india",
+   "content": [
+    {
+     "text": "Most Indian radiation departments have "
+    },
+    {
+     "text": "linacs with electrons",
+     "bold": true
+    },
+    {
+     "text": " and an "
+    },
+    {
+     "text": "HDR afterloader",
+     "bold": true
+    },
+    {
+     "text": " (Ir-192 or Co-60, bought for cervical brachytherapy), but few have a working "
+    },
+    {
+     "text": "kilovoltage unit",
+     "bold": true
+    },
+    {
+     "text": ". That makes "
+    },
+    {
+     "text": "electrons with bolus",
+     "bold": true
+    },
+    {
+     "text": " and "
+    },
+    {
+     "text": "HDR surface moulds",
+     "bold": true
+    },
+    {
+     "text": " the usual tools for skin cancer. A mould can be made from thermoplastic mask material or dental wax with catheters about 5 mm from the skin, planned on CT, and treated on the cervix afterloader. Where only a cobalt unit exists, small skin lesions can be treated with tangential or en face fields with "
+    },
+    {
+     "text": "bolus",
+     "bold": true
+    },
+    {
+     "text": " (cobalt is skin sparing), accepting a wider penumbra. AERB rules for HDR use apply."
+    }
+   ],
+   "sources": [
+    "GEC-ESTRO ACROP recommendations in skin brachytherapy (Guinot, Radiother Oncol 2018)",
+    "AERB safety code for brachytherapy facilities",
+    "TMC evidence-based management guidelines"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-mould",
+   "questionId": "q-skt-mould"
+  },
+  {
+   "type": "heading",
+   "id": "h-skt-mcc",
+   "level": 1,
+   "text": "Merkel cell carcinoma",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mcc-bio",
+   "content": [
+    {
+     "text": "Merkel cell carcinoma (MCC)",
+     "bold": true
+    },
+    {
+     "text": " is a neuroendocrine carcinoma of the skin, usually in "
+    },
+    {
+     "text": "older fair-skinned people",
+     "bold": true
+    },
+    {
+     "text": ", on sun-exposed head and neck or limb skin, and much more often in the "
+    },
+    {
+     "text": "immunosuppressed",
+     "bold": true
+    },
+    {
+     "text": " (transplant, CLL, HIV). Most tumours carry the "
+    },
+    {
+     "text": "Merkel cell polyomavirus",
+     "bold": true
+    },
+    {
+     "text": "; the rest are UV-driven with a high mutation load. It presents as a painless, rapidly growing, red-violet nodule with intact skin, usually under 2 cm. Pathology shows small round blue cells with "
+    },
+    {
+     "text": "paranuclear dot CK20",
+     "bold": true
+    },
+    {
+     "text": " staining and negative "
+    },
+    {
+     "text": "TTF-1",
+     "bold": true
+    },
+    {
+     "text": ", which separates it from metastatic small cell lung cancer. MCC spreads early: in a large SEER series about "
+    },
+    {
+     "text": "a third had nodal disease",
+     "bold": true
+    },
+    {
+     "text": " at diagnosis and about 6% distant spread."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mcc-stage",
+   "content": [
+    {
+     "text": "Use the "
+    },
+    {
+     "text": "AJCC 8th edition",
+     "bold": true
+    },
+    {
+     "text": " stage, which is clinical-pathological and current (the simpler local, regional, distant grouping preferred in the 8e text maps onto it). T1 is 2 cm or less, T2 over 2 to 5 cm, T3 over 5 cm, and T4 invades fascia, muscle, cartilage or bone. Stage I is T1 N0, stage II T2 to T4 N0, stage III any nodal or in-transit disease, stage IV distant. Work-up: "
+    },
+    {
+     "text": "sentinel node biopsy",
+     "bold": true
+    },
+    {
+     "text": " for every clinically node-negative patient fit for it, and "
+    },
+    {
+     "text": "PET-CT or CT",
+     "bold": true
+    },
+    {
+     "text": " imaging for staging, because hidden nodal and distant disease is common."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mcc-rx",
+   "content": [
+    {
+     "text": "Treatment of the primary",
+     "bold": true
+    },
+    {
+     "text": ": excision with "
+    },
+    {
+     "text": "1 to 2 cm margins",
+     "bold": true
+    },
+    {
+     "text": " (or "
+    },
+    {
+     "text": "Mohs",
+     "concept": "ro-mohs-surgery"
+    },
+    {
+     "text": ") and "
+    },
+    {
+     "text": "sentinel node biopsy at the same time",
+     "bold": true
+    },
+    {
+     "text": ", keeping the wound simple so radiation is not delayed. MCC is very "
+    },
+    {
+     "text": "radiosensitive",
+     "bold": true
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "adjuvant radiation to the primary bed",
+     "bold": true
+    },
+    {
+     "text": " lowers local recurrence; large database analyses link it to better survival in stage I and II. It may be omitted for a small tumour (about 1 cm or less) with wide clear margins, no lymphovascular invasion, a negative sentinel node and a normal immune system. Fields are generous: about "
+    },
+    {
+     "text": "5 cm around the primary site where anatomy allows (NCCN), with bolus",
+     "bold": true
+    },
+    {
+     "text": "; near the eye and other critical structures the margin is narrowed. "
+    },
+    {
+     "text": "Nodal basin",
+     "bold": true
+    },
+    {
+     "text": ": after a negative sentinel node, observe unless the sentinel result is unreliable (head and neck, prior wide excision) or the patient is immunosuppressed. A positive sentinel node is treated with "
+    },
+    {
+     "text": "radiation to the basin",
+     "bold": true
+    },
+    {
+     "text": ", node dissection, or both. A small French randomised trial (Jouary, Ann Oncol 2012) of elective regional radiation in stage I MCC closed early: regional recurrences fell, survival did not change."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-skt-mcc-dose",
+   "caption": "Merkel cell carcinoma: NCCN dose ranges (2 Gy fractions)",
+   "rowHeaders": true,
+   "columns": [
+    "Site and situation",
+    "Dose"
+   ],
+   "rows": [
+    {
+     "id": "r-mcc-1",
+     "cells": [
+      [
+       {
+        "text": "Primary bed, clear margins"
+       }
+      ],
+      [
+       {
+        "text": "50 to 56 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-2",
+     "cells": [
+      [
+       {
+        "text": "Primary bed, microscopically positive margin"
+       }
+      ],
+      [
+       {
+        "text": "56 to 60 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-3",
+     "cells": [
+      [
+       {
+        "text": "Gross disease, unresectable or inoperable primary"
+       }
+      ],
+      [
+       {
+        "text": "60 to 66 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-4",
+     "cells": [
+      [
+       {
+        "text": "Basin with clinically negative nodes, no sentinel node done or unreliable"
+       }
+      ],
+      [
+       {
+        "text": "46 to 50 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-5",
+     "cells": [
+      [
+       {
+        "text": "Positive sentinel node, no dissection"
+       }
+      ],
+      [
+       {
+        "text": "50 to 56 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-6",
+     "cells": [
+      [
+       {
+        "text": "After dissection, multiple nodes or extranodal extension"
+       }
+      ],
+      [
+       {
+        "text": "50 to 60 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-7",
+     "cells": [
+      [
+       {
+        "text": "Clinically involved nodes, not dissected"
+       }
+      ],
+      [
+       {
+        "text": "60 to 66 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mcc-8",
+     "cells": [
+      [
+       {
+        "text": "Palliation of metastases"
+       }
+      ],
+      [
+       {
+        "text": "Single 8 Gy is often enough"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mcc-io",
+   "content": [
+    {
+     "text": "Systemic therapy",
+     "bold": true
+    },
+    {
+     "text": " for advanced MCC is now "
+    },
+    {
+     "text": "immunotherapy",
+     "bold": true
+    },
+    {
+     "text": ": "
+    },
+    {
+     "text": "avelumab",
+     "bold": true
+    },
+    {
+     "text": " (JAVELIN Merkel 200), "
+    },
+    {
+     "text": "pembrolizumab",
+     "bold": true
+    },
+    {
+     "text": " (KEYNOTE-017) and "
+    },
+    {
+     "text": "retifanlimab",
+     "bold": true
+    },
+    {
+     "text": " give durable responses in roughly 40 to 60% of untreated patients. Etoposide with a platinum drug gives quick but short responses and is a second choice. The 8e text mentions adjuvant chemotherapy for node-positive disease; current guidelines do not recommend it. Adjuvant immunotherapy after surgery and radiation remains investigational, with mixed trial results, and is given in a trial or after discussion of individual risk."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-skt-mcc-pearl",
+   "content": [
+    {
+     "text": "MCC behaves more like small cell lung cancer than like BCC.",
+     "bold": true
+    },
+    {
+     "text": " Stage it fully, treat both the primary bed and the nodal basin wisely, start radiation promptly after surgery, and remember that a "
+    },
+    {
+     "text": "single 8 Gy fraction",
+     "bold": true
+    },
+    {
+     "text": " palliates most metastases."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-mcc",
+   "questionId": "q-skt-mcc"
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-mcc-ihc",
+   "questionId": "q-skt-mcc-ihc"
+  },
+  {
+   "type": "heading",
+   "id": "h-skt-mel",
+   "level": 1,
+   "text": "Melanoma: where radiation still helps",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mel-shift",
+   "content": [
+    {
+     "text": "Melanoma is treated "
+    },
+    {
+     "text": "surgically",
+     "bold": true
+    },
+    {
+     "text": " first: wide excision with margins set by thickness and "
+    },
+    {
+     "text": "sentinel node biopsy",
+     "bold": true
+    },
+    {
+     "text": " for tumours over 0.8 mm or ulcerated (T1b and above), and for selected thinner ones with risk features. The chance of a positive sentinel node rises with Breslow thickness: roughly under 5% at 1 mm or less, about 10 to 20% at 1 to 2 mm, about 20 to 30% at 2 to 4 mm and 30 to 45% above 4 mm. Two trials then changed nodal care: "
+    },
+    {
+     "text": "MSLT-II",
+     "bold": true
+    },
+    {
+     "text": " (2017) and "
+    },
+    {
+     "text": "DeCOG-SLT",
+     "bold": true
+    },
+    {
+     "text": " showed that "
+    },
+    {
+     "text": "completion dissection",
+     "bold": true
+    },
+    {
+     "text": " after a positive sentinel node does not improve melanoma-specific survival, so it was dropped. Adjuvant "
+    },
+    {
+     "text": "anti-PD-1",
+     "bold": true
+    },
+    {
+     "text": " (KEYNOTE-054, CheckMate 238) and "
+    },
+    {
+     "text": "dabrafenib with trametinib",
+     "bold": true
+    },
+    {
+     "text": " for BRAF V600 tumours (COMBI-AD) became standard for stage III, and "
+    },
+    {
+     "text": "neoadjuvant",
+     "bold": true
+    },
+    {
+     "text": " immunotherapy (SWOG S1801, NADINA) for clinically involved nodes. Adjuvant radiation is therefore now "
+    },
+    {
+     "text": "selective",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-anzmtg",
+   "content": [
+    {
+     "text": "ANZMTG 01.02/TROG 02.01",
+     "bold": true
+    },
+    {
+     "text": " is the one randomised trial of adjuvant nodal radiation. It randomised "
+    },
+    {
+     "text": "250 patients",
+     "bold": true
+    },
+    {
+     "text": " after lymphadenectomy for palpable nodal relapse at high risk of further relapse in that field to "
+    },
+    {
+     "text": "48 Gy in 20 fractions",
+     "bold": true
+    },
+    {
+     "text": " or observation. Radiation "
+    },
+    {
+     "text": "cut lymph-node field relapse",
+     "bold": true
+    },
+    {
+     "text": " (HR 0.56, P = .041; Burmeister, Lancet Oncol 2012), and the effect held at 6 years (HR 0.52; 21% versus 36% relapsed; Henderson, Lancet Oncol 2015). It did "
+    },
+    {
+     "text": "not improve relapse-free or overall survival",
+     "bold": true
+    },
+    {
+     "text": " (OS HR 1.27, not significant), and "
+    },
+    {
+     "text": "lower-limb volume",
+     "bold": true
+    },
+    {
+     "text": " rose more after groin radiation (about 15% versus 8%). The trial predates effective adjuvant drugs, so its control arm no longer reflects practice."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-skt-anzmtg-elig",
+   "caption": "Who counted as high risk in ANZMTG 01.02/TROG 02.01 (any one feature)",
+   "rowHeaders": true,
+   "columns": [
+    "Feature",
+    "Threshold"
+   ],
+   "rows": [
+    {
+     "id": "r-anz-1",
+     "cells": [
+      [
+       {
+        "text": "Number of involved nodes"
+       }
+      ],
+      [
+       {
+        "text": "Parotid: 1 or more; neck or axilla: 2 or more; groin: 3 or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-anz-2",
+     "cells": [
+      [
+       {
+        "text": "Extranodal spread"
+       }
+      ],
+      [
+       {
+        "text": "Present"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-anz-3",
+     "cells": [
+      [
+       {
+        "text": "Largest node"
+       }
+      ],
+      [
+       {
+        "text": "Neck: 3 cm or more; axilla or groin: 4 cm or more"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mel-now",
+   "content": [
+    {
+     "text": "When to consider radiation for melanoma now",
+     "bold": true
+    },
+    {
+     "text": " (NCCN, ESMO): after dissection of "
+    },
+    {
+     "text": "clinically detected nodes with high-risk features",
+     "bold": true
+    },
+    {
+     "text": " (above) when the patient cannot have, or relapses despite, adjuvant systemic therapy, weighing regional control against lymphoedema; unresectable nodal or in-transit disease; "
+    },
+    {
+     "text": "desmoplastic or neurotropic",
+     "bold": true
+    },
+    {
+     "text": " melanoma with narrow margins that cannot be widened; "
+    },
+    {
+     "text": "lentigo maligna",
+     "bold": true
+    },
+    {
+     "text": " in older patients when excision would be disfiguring (kilovoltage or Grenz rays; local control about 85 to 95% in series); "
+    },
+    {
+     "text": "mucosal",
+     "bold": true
+    },
+    {
+     "text": " melanoma of the head and neck after surgery; and "
+    },
+    {
+     "text": "palliation",
+     "bold": true
+    },
+    {
+     "text": " and stereotactic treatment of brain metastases. The randomised "
+    },
+    {
+     "text": "RTN2",
+     "bold": true
+    },
+    {
+     "text": " trial (ANZMTG 01.09/TROG 08.09) of adjuvant radiation for neurotropic head and neck melanoma with margins of 5 mm or more closed early with 50 patients: local relapse was 4% versus 13%, not significant, so routine use is not supported, but radiation stays reasonable when margins are under 5 mm and re-excision is not possible."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-skt-mel-sched",
+   "content": [
+    {
+     "text": "Schedules: "
+    },
+    {
+     "text": "48 Gy in 20 fractions",
+     "bold": true
+    },
+    {
+     "text": " (ANZMTG), the MD Anderson "
+    },
+    {
+     "text": "30 Gy in 5 fractions of 6 Gy, twice weekly over 2.5 weeks",
+     "bold": true
+    },
+    {
+     "text": " (keep the spinal cord and brain below about 24 Gy in this schedule), or conventional "
+    },
+    {
+     "text": "50 to 66 Gy in 2 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": " when late effects matter more. Melanoma was once thought to need large fractions because of its broad shoulder, but randomised data (RTOG 83-05) found no difference between 4 x 8 Gy and 20 x 2.5 Gy. Axillary fields use opposed or IMRT beams including the supraclavicular fossa; "
+    },
+    {
+     "text": "ilioinguinal",
+     "bold": true
+    },
+    {
+     "text": " fields are planned with "
+    },
+    {
+     "text": "IMRT",
+     "bold": true
+    },
+    {
+     "text": ", contouring the femoral and external iliac vessels with a 1.5 to 2 cm margin to spare bowel. The radiobiology is in \"Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology\"."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-skt-mel-trap",
+   "title": "Where people go wrong: irradiating the axilla after a positive sentinel node",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "sentinel node micrometastasis",
+     "bold": true
+    },
+    {
+     "text": " with no dissection is not the ANZMTG population. Current care is "
+    },
+    {
+     "text": "observation of the basin with ultrasound",
+     "bold": true
+    },
+    {
+     "text": " plus "
+    },
+    {
+     "text": "adjuvant systemic therapy",
+     "bold": true
+    },
+    {
+     "text": ", not completion dissection and not routine radiation. Radiation belongs to patients with "
+    },
+    {
+     "text": "clinically detected, dissected nodes and high-risk features",
+     "bold": true
+    },
+    {
+     "text": ", or unresectable disease."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-anzmtg",
+   "questionId": "q-skt-anzmtg"
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-mel-now",
+   "questionId": "q-skt-mel-now"
+  },
+  {
+   "type": "question",
+   "id": "b-q-skt-lm",
+   "questionId": "q-skt-lm"
+  },
+  {
+   "type": "summary",
+   "id": "b-skt-summary",
+   "points": [
+    {
+     "id": "p-1",
+     "text": [
+      {
+       "text": "Kilovoltage x-rays: maximum dose at the surface, sharp edge, easy eye shielding; more dose to bone and cartilage."
+      }
+     ]
+    },
+    {
+     "id": "p-2",
+     "text": [
+      {
+       "text": "Electrons: 90% at E/4 cm, 80% at E/3, range E/2; bolus for surface dose; add about 1 cm margin for constriction."
+      }
+     ]
+    },
+    {
+     "id": "p-3",
+     "text": [
+      {
+       "text": "Bolus shifts the curve toward the skin: choose energy for tumour depth plus bolus thickness."
+      }
+     ]
+    },
+    {
+     "id": "p-4",
+     "text": [
+      {
+       "text": "BCC/cSCC (NCCN 2026): definitive 60 Gy in 30 (66 to 70 Gy if advanced) or 50 Gy in 20, 44 Gy in 10, 6 to 7 Gy x 5 for the frail; postoperative 60 to 66 Gy or 50 Gy in 20."
+      }
+     ]
+    },
+    {
+     "id": "p-5",
+     "text": [
+      {
+       "text": "Moulds: catheters about 5 mm from skin, prescribe at 3 to 5 mm, tumours under 5 mm thick; thicker tumours need interstitial implants."
+      }
+     ]
+    },
+    {
+     "id": "p-6",
+     "text": [
+      {
+       "text": "MCC: excision plus SLNB, then RT to bed (50 to 56 Gy) and to a positive basin; immunotherapy for advanced disease; 8 Gy single fraction palliates."
+      }
+     ]
+    },
+    {
+     "id": "p-7",
+     "text": [
+      {
+       "text": "ANZMTG 01.02: 48 Gy in 20 cut nodal-field relapse (HR 0.52 to 0.56), no survival gain, more leg swelling."
+      }
+     ]
+    },
+    {
+     "id": "p-8",
+     "text": [
+      {
+       "text": "After MSLT-II, a positive sentinel node means adjuvant drugs and ultrasound, not dissection or RT."
+      }
+     ]
+    },
+    {
+     "id": "p-9",
+     "text": [
+      {
+       "text": "RT still for high-risk dissected or unresectable nodes, narrow-margin desmoplastic or neurotropic melanoma, lentigo maligna and mucosal melanoma."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-skt-energy",
+   "stem": "A 2 cm SCC on the scalp is 1 cm thick on ultrasound. You plan electrons, and want the 90% isodose at least 1.5 cm deep in the patient and full dose at the skin. Using the E/4 rule, which choice fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 MeV, no bolus"
+    },
+    {
+     "key": "B",
+     "text": "9 MeV with 0.5 cm bolus"
+    },
+    {
+     "key": "C",
+     "text": "12 MeV, no bolus"
+    },
+    {
+     "key": "D",
+     "text": "100 kV superficial x-rays"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "6 MeV puts the 90% isodose at about 1.5 cm, which seems exact, but the skin would get only about 80% without bolus.",
+     "C": "12 MeV reaches deep enough, but the 90% depth (about 3 cm) overshoots into skull and the surface still needs bolus.",
+     "D": "Superficial x-rays give full surface dose, but at 100 kV the dose falls too fast to cover a 1 cm thick tumour."
+    },
+    "whyRight": "With **9 MeV** the 90% isodose sits at about **2.25 cm**. **0.5 cm of bolus** brings the surface to full dose and moves the curve up by 0.5 cm, leaving the 90% line at about **1.75 cm in the patient**, which covers 1.5 cm with a little to spare and stops short of the skull.",
+    "memoryCues": [
+     "90% at E/4 cm; subtract the bolus.",
+     "Low-energy electrons need bolus at the skin."
+    ],
+    "allOptions": {
+     "A": "Skin underdosed.",
+     "B": "Correct.",
+     "C": "Too deep.",
+     "D": "Too shallow."
+    },
+    "references": [
+     {
+      "source": "Khan's The Physics of Radiation Therapy, 6th ed.: electron beam chapter"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "physics",
+    "electrons"
+   ],
+   "teaches": [
+    "b-skt-elec"
+   ]
+  },
+  {
+   "id": "q-skt-eye",
+   "stem": "A 1 cm BCC of the lower eyelid is to be treated with radiation and an internal eye shield. Which beam best protects the lens?",
+   "options": [
+    {
+     "key": "A",
+     "text": "12 MeV electrons"
+    },
+    {
+     "key": "B",
+     "text": "9 MeV electrons with a wax-coated shield"
+    },
+    {
+     "key": "C",
+     "text": "Kilovoltage x-rays (about 100 to 250 kV)"
+    },
+    {
+     "key": "D",
+     "text": "6 MV photons with bolus"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Electrons spare deep tissues in general, but at 12 MeV much of the dose passes through a thin eye shield.",
+     "B": "Coating cuts backscatter to the lid, but transmission through the shield at 9 MeV is still substantial.",
+     "D": "Photons can be shaped, but an internal shield cannot stop a megavoltage beam and bolus does not help the lens."
+    },
+    "whyRight": "A thin lead or tungsten eye shield stops **kilovoltage x-rays** almost completely, so lens and cornea receive only a small percentage of the dose. Electrons transmit far more through the shield as energy rises. Eyelid and canthal lesions are the classic use of kilovoltage x-rays.",
+    "memoryCues": [
+     "Eyelid: kilovoltage and an eye shield.",
+     "Electrons above about 9 MeV leak through shields."
+    ],
+    "allOptions": {
+     "A": "Large leakage.",
+     "B": "Still leaks.",
+     "C": "Correct.",
+     "D": "Shield useless."
+    },
+    "references": [
+     {
+      "source": "Amdur RJ et al. IJROBP 1992 (kilovoltage vs electrons near the eye)"
+     },
+     {
+      "source": "ASTRO guideline: definitive and postoperative RT for BCC and cSCC (Likhacheva, Pract Radiat Oncol 2020)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "physics",
+    "eye"
+   ],
+   "teaches": [
+    "b-skt-eye",
+    "b-skt-beams"
+   ]
+  },
+  {
+   "id": "q-skt-frac",
+   "stem": "An 88-year-old with dementia lives 200 km from the centre and has a 1.5 cm nodular BCC of the cheek. Surgery is declined by the family. Which radiation schedule is most suitable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "66 Gy in 33 fractions"
+    },
+    {
+     "key": "B",
+     "text": "35 Gy in 5 fractions over 2 to 3 weeks"
+    },
+    {
+     "key": "C",
+     "text": "No treatment; BCC never kills"
+    },
+    {
+     "key": "D",
+     "text": "Vismodegib for 12 months"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Conventional fractions give the best late cosmesis, which matters less than the burden of 33 visits for this patient.",
+     "C": "BCC rarely kills, but untreated tumours erode the face and become painful and bleeding; a short course cures most.",
+     "D": "Hedgehog inhibitors cause muscle cramps, taste loss and weight loss, and rarely cure; they are for disease beyond surgery and radiation."
+    },
+    "whyRight": "For an older, frail patient with a small lesion, a **short hypofractionated** schedule such as **6 to 7 Gy x 5 given twice a week** (30 to 35 Gy; NCCN v2.2026) or 44 Gy in 10 fractions cures most small BCCs. Late cosmesis is slightly worse, which matters little here.",
+    "memoryCues": [
+     "Frail and far away: few large fractions.",
+     "Young and cosmetic: many small fractions."
+    ],
+    "allOptions": {
+     "A": "Too many visits.",
+     "B": "Correct.",
+     "C": "Undertreatment.",
+     "D": "Not first line."
+    },
+    "references": [
+     {
+      "source": "ASTRO guideline: definitive and postoperative RT for BCC and cSCC (Likhacheva, Pract Radiat Oncol 2020)"
+     },
+     {
+      "source": "NCCN Guidelines: Squamous Cell Skin Cancer (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "fractionation"
+   ],
+   "teaches": [
+    "b-skt-principle",
+    "b-skt-dose-table"
+   ]
+  },
+  {
+   "id": "q-skt-mould",
+   "stem": "A 1.8 cm BCC sits on the curved nasal ala of a 76-year-old. It is 3 mm thick on ultrasound. There is no kilovoltage unit; there is an HDR afterloader. Which approach fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "HDR surface mould with catheters about 5 mm from the skin, prescribed at about 3 to 5 mm depth"
+    },
+    {
+     "key": "B",
+     "text": "Single-plane interstitial implant through the ala"
+    },
+    {
+     "key": "C",
+     "text": "Valencia cone applicator"
+    },
+    {
+     "key": "D",
+     "text": "6 MV photons without bolus"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Interstitial implants suit lesions 5 mm or thicker; a 3 mm lesion does not need needles through cartilage.",
+     "C": "Cone applicators need a flat surface and small lesions (Valencia about 1.5 to 2 cm at most), not a curved ala.",
+     "D": "Megavoltage photons spare the skin, so without bolus the tumour at the surface would be underdosed."
+    },
+    "whyRight": "A **surface mould** follows a curved surface, and a tumour **under 5 mm thick** is covered by prescribing at about 3 to 5 mm depth. Catheters held about **5 mm from the skin** keep surface hot spots acceptable.",
+    "memoryCues": [
+     "Thin and curved: mould.",
+     "Thick (5 mm or more): interstitial."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too invasive for a thin tumour.",
+     "C": "Surface not flat.",
+     "D": "Skin sparing."
+    },
+    "references": [
+     {
+      "source": "GEC-ESTRO ACROP recommendations in skin brachytherapy (Guinot, Radiother Oncol 2018)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "brachytherapy"
+   ],
+   "teaches": [
+    "b-skt-bt",
+    "b-skt-bt-table"
+   ]
+  },
+  {
+   "id": "q-skt-mcc",
+   "stem": "A 74-year-old has a 2.5 cm MCC of the forearm excised with 1 cm clear margins. The axillary sentinel node contains a micrometastasis. PET-CT shows no other disease. What adjuvant treatment fits current guidance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Observation, since margins are clear"
+    },
+    {
+     "key": "B",
+     "text": "Radiation to the primary bed (about 50 to 56 Gy) and to the axilla (about 50 to 56 Gy), or axillary dissection then radiation as indicated"
+    },
+    {
+     "key": "C",
+     "text": "Six cycles of carboplatin and etoposide"
+    },
+    {
+     "key": "D",
+     "text": "Radiation to the primary bed only"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Clear margins sound reassuring, but MCC over 2 cm with a positive node has a high risk of local and regional relapse.",
+     "C": "Chemotherapy responses in MCC are short and it has no proven adjuvant benefit.",
+     "D": "The primary bed does need treatment, but a positive sentinel node leaves the basin untreated."
+    },
+    "whyRight": "With a **positive sentinel node**, the **nodal basin** needs treatment by radiation (about **50 to 56 Gy**) or dissection, and the **primary bed** of a tumour over 2 cm gets about **50 to 56 Gy**. Adjuvant chemotherapy is not recommended.",
+    "memoryCues": [
+     "MCC: treat the bed and the basin.",
+     "SLNB positive: RT or dissection."
+    ],
+    "allOptions": {
+     "A": "Undertreatment.",
+     "B": "Correct.",
+     "C": "No adjuvant role.",
+     "D": "Misses the basin."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Merkel Cell Carcinoma (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "Merkel",
+    "adjuvant"
+   ],
+   "teaches": [
+    "b-skt-mcc-rx",
+    "b-skt-mcc-dose"
+   ]
+  },
+  {
+   "id": "q-skt-mcc-ihc",
+   "stem": "A small round blue cell tumour in the skin of the cheek is CK20 positive in a paranuclear dot pattern and TTF-1 negative. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Metastatic small cell lung cancer"
+    },
+    {
+     "key": "B",
+     "text": "Merkel cell carcinoma"
+    },
+    {
+     "key": "C",
+     "text": "Cutaneous lymphoma"
+    },
+    {
+     "key": "D",
+     "text": "Basal cell carcinoma"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Small cell lung cancer looks the same on routine staining but is usually TTF-1 positive and CK20 negative.",
+     "C": "Lymphoma is a small round blue cell tumour too, but it is cytokeratin negative and expresses CD45.",
+     "D": "BCC has basaloid nests with palisading and is not CK20 dot positive."
+    },
+    "whyRight": "**Paranuclear dot CK20 with TTF-1 negative** is the signature of **Merkel cell carcinoma**. Confirm with neuroendocrine markers and stage fully.",
+    "memoryCues": [
+     "MCC: CK20 dot positive, TTF-1 negative."
+    ],
+    "allOptions": {
+     "A": "Wrong pattern.",
+     "B": "Correct.",
+     "C": "Cytokeratin negative.",
+     "D": "Wrong pattern."
+    },
+    "references": [
+     {
+      "source": "NCCN Guidelines: Merkel Cell Carcinoma (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "Merkel",
+    "pathology"
+   ],
+   "teaches": [
+    "b-skt-mcc-bio"
+   ],
+   "concepts": [
+    "ro-merkel-cell-carcinoma"
+   ]
+  },
+  {
+   "id": "q-skt-anzmtg",
+   "stem": "In ANZMTG 01.02/TROG 02.01, what did 48 Gy in 20 fractions after lymphadenectomy achieve compared with observation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Better overall survival"
+    },
+    {
+     "key": "B",
+     "text": "Fewer lymph-node field relapses, with no survival gain and more leg lymphoedema"
+    },
+    {
+     "key": "C",
+     "text": "No difference in any outcome"
+    },
+    {
+     "key": "D",
+     "text": "Fewer distant metastases"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Better regional control is often assumed to improve survival, but survival did not differ.",
+     "C": "Nodal-field relapse was clearly reduced, so this undersells the trial.",
+     "D": "Radiation is local; distant metastasis rates were not reduced."
+    },
+    "whyRight": "Adjuvant radiation **roughly halved nodal-field relapse** but did **not improve relapse-free or overall survival**, and increased **lower-limb lymphoedema**. Use it selectively, mainly when systemic therapy is not possible.",
+    "memoryCues": [
+     "ANZMTG: regional control yes, survival no.",
+     "Groin RT: watch lymphoedema."
+    ],
+    "allOptions": {
+     "A": "Not shown.",
+     "B": "Correct.",
+     "C": "Regional benefit missed.",
+     "D": "Local treatment."
+    },
+    "references": [
+     {
+      "source": "Burmeister BH et al. Lancet Oncol 2012"
+     },
+     {
+      "source": "Henderson MA et al. Lancet Oncol 2015"
+     },
+     {
+      "source": "NCCN Guidelines: Cutaneous Melanoma (current version)"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "melanoma",
+    "trials"
+   ],
+   "teaches": [
+    "b-skt-anzmtg"
+   ]
+  },
+  {
+   "id": "q-skt-mel-now",
+   "stem": "A 48-year-old has a 2.3 mm non-ulcerated trunk melanoma. A single axillary sentinel node has a 0.5 mm deposit; there is no extranodal spread. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Completion axillary dissection then radiation, 48 Gy in 20"
+    },
+    {
+     "key": "B",
+     "text": "Axillary radiation 30 Gy in 5 fractions without dissection"
+    },
+    {
+     "key": "C",
+     "text": "Adjuvant anti-PD-1 (or BRAF-MEK if BRAF V600) with ultrasound surveillance of the axilla"
+    },
+    {
+     "key": "D",
+     "text": "No further treatment or follow-up imaging"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Dissection then radiation was the old reflex, but MSLT-II showed no survival gain from dissection, and the patient does not meet ANZMTG criteria.",
+     "B": "Hypofractionated radiation is a real melanoma schedule, but it is for high-risk dissected or unresectable nodes, not a single sentinel micrometastasis.",
+     "D": "Stage III disease carries real relapse risk; adjuvant therapy and surveillance are both indicated."
+    },
+    "whyRight": "After a **positive sentinel node**, completion dissection is no longer standard (**MSLT-II**, **DeCOG-SLT**). Offer **adjuvant systemic therapy** and **nodal ultrasound surveillance**. Radiation is reserved for dissected clinical nodes with high-risk features or unresectable disease.",
+    "memoryCues": [
+     "SLNB positive: drugs and ultrasound, not dissection.",
+     "RT: high-risk dissected or unresectable nodes."
+    ],
+    "allOptions": {
+     "A": "Outdated.",
+     "B": "Wrong population.",
+     "C": "Correct.",
+     "D": "Undertreatment."
+    },
+    "references": [
+     {
+      "source": "Faries MB et al. (MSLT-II) N Engl J Med 2017"
+     },
+     {
+      "source": "Eggermont AMM et al. (KEYNOTE-054) N Engl J Med 2018"
+     },
+     {
+      "source": "NCCN Guidelines: Cutaneous Melanoma (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "melanoma",
+    "adjuvant"
+   ],
+   "teaches": [
+    "b-skt-mel-shift",
+    "b-skt-mel-trap"
+   ]
+  },
+  {
+   "id": "q-skt-lm",
+   "stem": "An 86-year-old has a 4 cm lentigo maligna on the cheek. Excision would need a large flap under general anaesthesia, which she refuses. What is the best option?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Definitive radiation with kilovoltage x-rays or electrons with bolus, margins of about 1 to 2 cm"
+    },
+    {
+     "key": "B",
+     "text": "Ipilimumab and nivolumab"
+    },
+    {
+     "key": "C",
+     "text": "Sentinel node biopsy then observation"
+    },
+    {
+     "key": "D",
+     "text": "Cryotherapy once"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Checkpoint inhibitors treat advanced melanoma, not in situ disease, and carry serious toxicity.",
+     "C": "Lentigo maligna is in situ; nodes are not at risk, so sentinel biopsy adds nothing.",
+     "D": "Cryotherapy leaves follicular extension untreated and recurrence is common."
+    },
+    "whyRight": "For **lentigo maligna** in older patients when surgery is not acceptable, **definitive radiation** (kilovoltage, Grenz rays or electrons with bolus, generous margins) gives local control of about **85 to 95%** in series.",
+    "memoryCues": [
+     "Lentigo maligna, elderly, large face lesion: radiation works."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Wrong stage.",
+     "C": "In situ disease.",
+     "D": "High recurrence."
+    },
+    "references": [
+     {
+      "source": "Farshad A et al. Br J Dermatol 2002"
+     },
+     {
+      "source": "NCCN Guidelines: Cutaneous Melanoma (current version)"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "melanoma",
+    "definitive"
+   ],
+   "teaches": [
+    "b-skt-mel-now"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-skt-e4",
+   "front": "Electron rule of thumb for the depth of the 90% isodose?",
+   "back": "About E/4 cm (E in MeV); 80% at about E/3; practical range about E/2.",
+   "sourceBlockId": "b-skt-elec",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-kvsurface",
+   "front": "Why do kilovoltage beams need no bolus for skin cancer?",
+   "back": "Their maximum dose is at the skin surface.",
+   "sourceBlockId": "b-skt-kv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-margin",
+   "front": "Extra field margin needed with electrons compared with kilovoltage x-rays?",
+   "back": "About 1 cm more, for constriction of high isodoses at depth.",
+   "sourceBlockId": "b-skt-margin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-bolus",
+   "front": "What does 1 cm of bolus do to electron depth coverage in the patient?",
+   "back": "Brings full dose to the skin and reduces the depth reached in the patient by 1 cm.",
+   "sourceBlockId": "b-skt-energy-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-bone",
+   "front": "Why do kilovoltage x-rays give more dose to bone and cartilage?",
+   "back": "The photoelectric effect rises steeply with atomic number at low energies.",
+   "sourceBlockId": "b-skt-kv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-field",
+   "front": "How does field size affect skin tolerance?",
+   "back": "Larger fields tolerate a lower dose per fraction and total dose.",
+   "sourceBlockId": "b-skt-principle",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-def-small",
+   "front": "Name two hypofractionated definitive schedules for a small BCC or cSCC (NCCN 2026).",
+   "back": "50 Gy in 20 fractions (2.5 Gy); 6 to 7 Gy x 5 twice weekly for older patients (also 51 to 54 Gy in 17 to 18, 44 Gy in 10).",
+   "sourceBlockId": "b-skt-dose-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mould",
+   "front": "Mould brachytherapy: source-to-skin distance and prescription depth?",
+   "back": "About 5 mm from the skin; prescribe at 3 to 5 mm depth.",
+   "sourceBlockId": "b-skt-bt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-thick",
+   "front": "Thickness above which skin brachytherapy should be interstitial rather than surface?",
+   "back": "5 mm or more.",
+   "sourceBlockId": "b-skt-bt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-bt-margin",
+   "front": "GEC-ESTRO ACROP CTV margins for well-defined BCC and for SCC?",
+   "back": "BCC about 5 mm; SCC at least 10 mm.",
+   "sourceBlockId": "b-skt-bt-ctv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mcc-ihc",
+   "front": "Immunohistochemistry of MCC?",
+   "back": "CK20 paranuclear dot positive, TTF-1 negative.",
+   "sourceBlockId": "b-skt-mcc-bio",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mcc-node",
+   "front": "Proportion of MCC with nodal disease at diagnosis (SEER)?",
+   "back": "About one third.",
+   "sourceBlockId": "b-skt-mcc-bio",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mcc-dose",
+   "front": "NCCN adjuvant dose for an MCC primary bed with clear margins?",
+   "back": "50 to 56 Gy.",
+   "sourceBlockId": "b-skt-mcc-dose",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mcc-io",
+   "front": "First-line systemic therapy for advanced MCC?",
+   "back": "Anti-PD-1 or PD-L1: avelumab, pembrolizumab or retifanlimab.",
+   "sourceBlockId": "b-skt-mcc-io",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mcc-palli",
+   "front": "Palliative dose that controls most MCC metastases?",
+   "back": "A single 8 Gy fraction.",
+   "sourceBlockId": "b-skt-mcc-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-anzmtg",
+   "front": "ANZMTG 01.02/TROG 02.01 dose and result?",
+   "back": "48 Gy in 20; nodal-field relapse cut (HR 0.56 at 2012, 0.52 at 6 years); no RFS or OS gain; more leg swelling.",
+   "sourceBlockId": "b-skt-anzmtg",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-anz-elig",
+   "front": "ANZMTG high-risk node criteria by basin?",
+   "back": "Parotid 1 or more, neck or axilla 2 or more, groin 3 or more; ENE; node 3 cm or more (neck) or 4 cm or more (axilla, groin).",
+   "sourceBlockId": "b-skt-anzmtg-elig",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mdacc",
+   "front": "The MD Anderson hypofractionated adjuvant melanoma schedule?",
+   "back": "30 Gy in 5 fractions of 6 Gy, twice weekly over 2.5 weeks.",
+   "sourceBlockId": "b-skt-mel-sched",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-mslt2",
+   "front": "What did MSLT-II show?",
+   "back": "Completion dissection after a positive sentinel node does not improve melanoma-specific survival.",
+   "sourceBlockId": "b-skt-mel-shift",
+   "kind": "manual"
+  },
+  {
+   "id": "c-skt-rtn2",
+   "front": "RTN2 trial result?",
+   "back": "Adjuvant 48 Gy in 20 for neurotropic head and neck melanoma: local relapse 4% vs 13%, not significant; closed early with 50 patients.",
+   "sourceBlockId": "b-skt-mel-now",
+   "kind": "manual"
+  }
+ ]
+}

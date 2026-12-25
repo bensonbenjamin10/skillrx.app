@@ -55,6 +55,38 @@
     "q-htn-arr",
     "q-htn-dissection"
   ],
+  "concepts": [
+    {
+      "slug": "hypertensive-emergency",
+      "name": "Hypertensive emergency",
+      "definition": [
+        {
+          "text": "Severe hypertension, usually 180/120 or more, with acute organ damage. The damage, not the number, defines it. Admit for controlled IV lowering. Without organ damage, use oral drugs and review."
+        }
+      ],
+      "block": "b-htn-crisis-def"
+    },
+    {
+      "slug": "malignant-hypertension",
+      "name": "Malignant hypertension",
+      "definition": [
+        {
+          "text": "Severe BP with retinal haemorrhages, exudates or papilloedema, often with acute kidney injury and thrombotic microangiopathy. A hypertensive emergency, even if the patient feels well."
+        }
+      ],
+      "block": "b-htn-crisis-def"
+    },
+    {
+      "slug": "resistant-hypertension",
+      "name": "Resistant hypertension",
+      "definition": [
+        {
+          "text": "BP above target despite lifestyle measures and three drugs at full or maximally tolerated doses, one a diuretic. First confirm adherence and out-of-office BP."
+        }
+      ],
+      "block": "b-htn-resistant-def"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -138,7 +170,18 @@
           "cells": [
             "Renal parenchymal disease (the commonest)",
             "Oedema, abnormal urine, raised creatinine, polycystic kidneys in the family",
-            "Creatinine, urinalysis, UACR, renal ultrasound",
+            [
+              {
+                "text": "Creatinine, urinalysis, "
+              },
+              {
+                "text": "UACR",
+                "concept": "urine-albumin-creatinine-ratio"
+              },
+              {
+                "text": ", renal ultrasound"
+              }
+            ],
             "Treat the kidney disease; ACE inhibitor or ARB"
           ]
         },
@@ -225,7 +268,14 @@
           "bold": true
         },
         {
-          "text": " About one in five resistant patients has primary aldosteronism, and many have sleep apnoea. Before adding a fifth drug, look for the cause."
+          "text": " About one in five resistant patients has "
+        },
+        {
+          "text": "primary aldosteronism",
+          "concept": "primary-aldosteronism"
+        },
+        {
+          "text": ", and many have sleep apnoea. Before adding a fifth drug, look for the cause."
         }
       ]
     },
@@ -301,7 +351,16 @@
       "id": "b-htn-pa-tests",
       "content": [
         {
-          "text": "Screen with the aldosterone-to-renin ratio (ARR)",
+          "text": "Screen with the ",
+          "bold": true
+        },
+        {
+          "text": "aldosterone-to-renin ratio",
+          "bold": true,
+          "concept": "aldosterone-renin-ratio"
+        },
+        {
+          "text": " (ARR)",
           "bold": true
         },
         {
@@ -344,7 +403,8 @@
         },
         {
           "text": "adrenal venous sampling",
-          "bold": true
+          "bold": true,
+          "concept": "adrenal-venous-sampling"
         },
         {
           "text": " before any surgery, to prove which side makes the hormone."
@@ -450,7 +510,8 @@
         },
         {
           "text": "paragangliomas",
-          "bold": true
+          "bold": true,
+          "concept": "paraganglioma"
         },
         {
           "text": " (sympathetic or parasympathetic ganglia) secrete catecholamines. The classic picture is "
@@ -644,7 +705,12 @@
           "text": " of the artery. "
         },
         {
-          "text": "Fibromuscular dysplasia (FMD)",
+          "text": "Fibromuscular dysplasia",
+          "bold": true,
+          "concept": "fibromuscular-dysplasia"
+        },
+        {
+          "text": " (FMD)",
           "bold": true
         },
         {
@@ -915,7 +981,8 @@
         },
         {
           "text": "STOP-BANG",
-          "bold": true
+          "bold": true,
+          "concept": "stop-bang"
         },
         {
           "text": ", and confirm with a sleep study. "
@@ -1292,7 +1359,18 @@
           "id": "r-kidney",
           "cells": [
             "Kidney and blood",
-            "Acute kidney injury, haematuria; microangiopathic haemolysis with low platelets"
+            [
+              {
+                "text": "Acute kidney injury, haematuria; "
+              },
+              {
+                "text": "microangiopathic haemolysis",
+                "concept": "microangiopathic-haemolytic-anaemia"
+              },
+              {
+                "text": " with low platelets"
+              }
+            ]
           ]
         },
         {
@@ -2250,6 +2328,9 @@
       "teaches": [
         "b-htn-pseudo",
         "b-htn-resistant-def"
+      ],
+      "concepts": [
+        "resistant-hypertension"
       ]
     },
     {
@@ -2364,6 +2445,10 @@
       ],
       "teaches": [
         "b-htn-crisis-def"
+      ],
+      "concepts": [
+        "hypertensive-emergency",
+        "malignant-hypertension"
       ]
     },
     {

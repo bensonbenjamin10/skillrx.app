@@ -18,7 +18,7 @@ interface Props {
   nodeRef?: Ref<ViewNode>;
   /** Not in a line of text (on a ring, beside the note): it sits where it is put, with no nudge onto the words' line. */
   still?: boolean;
-  /** 16 across: a number in the note's mark lane. */
+  /** 16 across: a number beside the note's words. */
   small?: boolean;
 }
 
@@ -48,6 +48,6 @@ export function RxNumber({ n, hollow, onPress, label, nodeRef, still, small }: P
 const styles = StyleSheet.create({
   dot: { width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   small: { width: 16, height: 16, borderRadius: 8 },
-  n: { fontFamily: font.headingBold, fontSize: type.small.size, lineHeight: 14 },
+  n: { fontFamily: font.headingBold, fontSize: type.mark.size, lineHeight: type.mark.line },
   pressed: { opacity: 0.7 },
 });

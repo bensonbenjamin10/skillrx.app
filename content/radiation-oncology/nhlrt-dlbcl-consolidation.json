@@ -1,0 +1,2853 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "nhlrt-dlbcl-consolidation",
+  "title": "Diffuse large B-cell lymphoma: staging, PET response and consolidation radiation from FLYER to UNFOLDER",
+  "book": "perez-brady-8e",
+  "chapter": 85,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 31
+   },
+   {
+    "segment": "practice",
+    "minutes": 18
+   }
+  ],
+  "aliases": [
+   "DLBCL radiotherapy",
+   "Consolidation RT lymphoma",
+   "Deauville score",
+   "ISRT lymphoma dose",
+   "Bulky DLBCL",
+   "CAR-T bridging radiation"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 5560,
+   "to": 5638
+  },
+  "guidelines": [
+   "NCCN Guidelines: B-Cell Lymphomas (current version)",
+   "ILROG guidelines for nodal non-Hodgkin lymphoma (Illidge, IJROBP 2014)",
+   "ILROG guidelines for extranodal lymphoma (Yahalom, IJROBP 2015)",
+   "Lugano classification for staging and response (Cheson, JCO 2014)",
+   "ESMO Clinical Practice Guidelines: diffuse large B-cell lymphoma",
+   "Tata Memorial Centre evidence-based management guidelines: lymphoma"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T09:00:00Z"
+ },
+ "warmup": [
+  "q-nd-deauville",
+  "q-nd-flyer"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-dlbcl",
+   "name": "Diffuse large B-cell lymphoma (DLBCL)",
+   "definition": [
+    {
+     "text": "Aggressive B-cell lymphoma. Stage III to IV disease is treated with six cycles of R-CHOP, with about 60% long-term survival. It tends to relapse in its original, especially bulky, sites."
+    }
+   ],
+   "block": "b-nd-adv-intro"
+  },
+  {
+   "slug": "ro-primary-mediastinal-lymphoma",
+   "name": "Primary mediastinal B-cell lymphoma",
+   "definition": [
+    {
+     "text": "Thymic B-cell lymphoma of young women with an anterior mediastinal mass. In IELSG-37, radiation could be omitted after a complete metabolic response (Deauville 1 to 3)."
+    }
+   ],
+   "block": "b-nd-pmbcl"
+  },
+  {
+   "slug": "ro-car-t-bridging-radiation",
+   "name": "Bridging radiation before CAR-T",
+   "definition": [
+    {
+     "text": "Radiation to control lymphoma while CAR-T cells are made. Irradiate after apheresis where possible; about 36 to 40 Gy if all disease fits in a field, otherwise 20 to 30 Gy to bulky or dangerous sites."
+    }
+   ],
+   "block": "b-nd-bridge"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-nd-workup",
+   "level": 1,
+   "text": "Staging, response and prognosis: what the radiation oncologist needs",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-nd-entities",
+   "content": [
+    {
+     "text": "Non-Hodgkin lymphoma (NHL) is not one disease. The "
+    },
+    {
+     "text": "WHO 5th edition (2022)",
+     "bold": true
+    },
+    {
+     "text": " lists roughly 80 mature B, T and NK entities, and the parallel "
+    },
+    {
+     "text": "International Consensus Classification (ICC 2022)",
+     "bold": true
+    },
+    {
+     "text": " differs from it only in detail. The radiation oncologist meets a short list again and again: "
+    },
+    {
+     "text": "DLBCL",
+     "bold": true
+    },
+    {
+     "text": " and its relatives (primary mediastinal, testicular, high-grade B-cell), "
+    },
+    {
+     "text": "follicular lymphoma",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "marginal zone (MALT) lymphoma",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "mantle cell lymphoma",
+     "bold": true,
+     "concept": "ro-mantle-cell-lymphoma"
+    },
+    {
+     "text": ", and the "
+    },
+    {
+     "text": "T and ",
+     "bold": true
+    },
+    {
+     "text": "NK/T-cell lymphomas",
+     "bold": true,
+     "concept": "ro-nk-t-cell-lymphoma"
+    },
+    {
+     "text": ". This topic covers the large B-cell group; the indolent B-cell lymphomas and the T/NK lymphomas have their own topics. Risk factors worth knowing: HIV and solid organ transplantation (aggressive B-cell lymphomas), Sjögren syndrome (MZL), hepatitis C (MZL, DLBCL), "
+    },
+    {
+     "text": "H. pylori",
+     "bold": true
+    },
+    {
+     "text": " (gastric MALT) and "
+    },
+    {
+     "text": "EBV",
+     "bold": true
+    },
+    {
+     "text": " (Burkitt, NK/T, post-transplant disease)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-workup",
+   "content": [
+    {
+     "text": "Tissue first.",
+     "bold": true
+    },
+    {
+     "text": " An excisional or incisional biopsy is preferred; a core needle is acceptable for deep sites; a fine-needle aspirate is almost never enough to classify a lymphoma. Send blood count, metabolic panel, "
+    },
+    {
+     "text": "LDH",
+     "bold": true
+    },
+    {
+     "text": ", beta-2 microglobulin, and "
+    },
+    {
+     "text": "hepatitis B, hepatitis C and HIV",
+     "bold": true
+    },
+    {
+     "text": " serology (hepatitis B reactivation with rituximab is a real risk). "
+    },
+    {
+     "text": "PET-CT is the staging scan",
+     "bold": true
+    },
+    {
+     "text": " because almost all NHL is FDG avid. In DLBCL a negative PET-CT has a high negative predictive value for marrow disease, so "
+    },
+    {
+     "text": "bone marrow biopsy can be skipped",
+     "bold": true
+    },
+    {
+     "text": "; a PET showing marrow uptake also makes it unnecessary. In "
+    },
+    {
+     "text": "follicular lymphoma",
+     "bold": true
+    },
+    {
+     "text": " PET misses marrow disease more often, so a marrow biopsy stays mandatory before calling a patient stage I-II and offering curative radiation."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-nd-lugano",
+   "caption": "Lugano staging (2014) in practice: what each stage means for a radiation decision",
+   "rowHeaders": true,
+   "columns": [
+    "Stage",
+    "What is involved",
+    "Extranodal (E) rule",
+    "Radiation relevance"
+   ],
+   "rows": [
+    {
+     "id": "r-lu-1",
+     "cells": [
+      [
+       {
+        "text": "I"
+       }
+      ],
+      [
+       {
+        "text": "One node or one group of adjacent nodes"
+       }
+      ],
+      [
+       {
+        "text": "A single extranodal lesion with no nodes is IE"
+       }
+      ],
+      [
+       {
+        "text": "Limited: RT can be part of curative therapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lu-2",
+     "cells": [
+      [
+       {
+        "text": "II"
+       }
+      ],
+      [
+       {
+        "text": "Two or more nodal groups on one side of the diaphragm"
+       }
+      ],
+      [
+       {
+        "text": "Nodal stage I-II with limited contiguous extranodal spread is IIE"
+       }
+      ],
+      [
+       {
+        "text": "Limited; 'II bulky' is handled as limited or advanced depending on histology and protocol"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lu-3",
+     "cells": [
+      [
+       {
+        "text": "III"
+       }
+      ],
+      [
+       {
+        "text": "Nodes on both sides of the diaphragm, or nodes above it plus spleen"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable"
+       }
+      ],
+      [
+       {
+        "text": "Advanced: RT only to selected sites"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lu-4",
+     "cells": [
+      [
+       {
+        "text": "IV"
+       }
+      ],
+      [
+       {
+        "text": "Non-contiguous extralymphatic organ involvement (marrow, liver, lung)"
+       }
+      ],
+      [
+       {
+        "text": "Not applicable"
+       }
+      ],
+      [
+       {
+        "text": "Advanced"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-lugano-notes",
+   "content": [
+    {
+     "text": "Three Lugano habits catch people out. "
+    },
+    {
+     "text": "A and B suffixes are dropped for NHL",
+     "bold": true
+    },
+    {
+     "text": ": symptoms are less common than in Hodgkin lymphoma and do not change treatment. "
+    },
+    {
+     "text": "Tonsils, Waldeyer ring and spleen count as nodal tissue.",
+     "bold": true
+    },
+    {
+     "text": " And "
+    },
+    {
+     "text": "bulk has no fixed size",
+     "bold": true
+    },
+    {
+     "text": ": the trials used anything from 6 to 10 cm, most often "
+    },
+    {
+     "text": "7 to 7.5 cm",
+     "bold": true
+    },
+    {
+     "text": " in modern DLBCL studies, so always ask which definition a trial used before applying its result."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-nd-deauville",
+   "caption": "The Deauville five-point scale and how Lugano reads it",
+   "rowHeaders": true,
+   "columns": [
+    "Score",
+    "Uptake in the residual mass",
+    "Lugano response reading"
+   ],
+   "rows": [
+    {
+     "id": "r-dv-1",
+     "cells": [
+      [
+       {
+        "text": "1"
+       }
+      ],
+      [
+       {
+        "text": "None above background"
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dv-2",
+     "cells": [
+      [
+       {
+        "text": "2"
+       }
+      ],
+      [
+       {
+        "text": "At or below the mediastinal blood pool"
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dv-3",
+     "cells": [
+      [
+       {
+        "text": "3"
+       }
+      ],
+      [
+       {
+        "text": "Above blood pool but at or below liver"
+       }
+      ],
+      [
+       {
+        "text": "Complete metabolic response (in most NHL settings)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dv-4",
+     "cells": [
+      [
+       {
+        "text": "4"
+       }
+      ],
+      [
+       {
+        "text": "Moderately above liver"
+       }
+      ],
+      [
+       {
+        "text": "Partial response if lower than baseline; no change if similar"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dv-5",
+     "cells": [
+      [
+       {
+        "text": "5"
+       }
+      ],
+      [
+       {
+        "text": "Markedly above liver, or new lesions"
+       }
+      ],
+      [
+       {
+        "text": "Partial, stable or progressive depending on the change from baseline and new sites"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-ipi",
+   "content": [
+    {
+     "text": "The International Prognostic Index (IPI)",
+     "bold": true
+    },
+    {
+     "text": " came from 2,031 patients with aggressive NHL treated before rituximab. It scores one point each for "
+    },
+    {
+     "text": "age over 60, ECOG 2 or more, stage III-IV, raised LDH and more than one extranodal site",
+     "bold": true
+    },
+    {
+     "text": ". Five-year survival fell from about 73% (0-1 points) through about 51% and 43% to 26% (4-5 points). The "
+    },
+    {
+     "text": "age-adjusted IPI",
+     "bold": true
+    },
+    {
+     "text": " (patients 60 or under) keeps only stage, LDH and performance status. The IPI still separates patients after rituximab, with every group doing roughly 10% better. Biology adds to it: "
+    },
+    {
+     "text": "germinal-centre (GCB)",
+     "bold": true
+    },
+    {
+     "text": " DLBCL does better than "
+    },
+    {
+     "text": "activated B-cell (ABC/non-GCB)",
+     "bold": true
+    },
+    {
+     "text": " DLBCL, and "
+    },
+    {
+     "text": "double-expressor",
+     "bold": true
+    },
+    {
+     "text": " (MYC and BCL2 protein) tumours do worse, though not as badly as true double-hit rearrangements."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-pet-timing",
+   "content": [
+    {
+     "text": "When the PET is done matters.",
+     "bold": true
+    },
+    {
+     "text": " An interim PET after 2 to 3 cycles has a high negative predictive value (a negative scan is reassuring) but a modest positive predictive value. The "
+    },
+    {
+     "text": "end-of-chemotherapy PET",
+     "bold": true
+    },
+    {
+     "text": " predicts better, and it is the scan that decides consolidation radiation. Residual "
+    },
+    {
+     "text": "Deauville",
+     "concept": "ro-deauville-score"
+    },
+    {
+     "text": " 4-5 after chemotherapy alone carries a high progression risk, and series from Duke, Dana-Farber and British Columbia show that "
+    },
+    {
+     "text": "radiation to a PET-positive residual mass recovers much of that risk",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-nd-dv4-trap",
+   "title": "Where people go wrong: reading every Deauville 4 as failure",
+   "content": [
+    {
+     "text": "A Deauville 4 can mean a 12 cm mass that shrank to a 2 cm scar with a faint spot just above liver, or a mass that barely moved and still glows. The first is a good partial response that "
+    },
+    {
+     "text": "consolidation radiation to a higher dose",
+     "bold": true
+    },
+    {
+     "text": " often turns into a cure; the second may be refractory disease. "
+    },
+    {
+     "text": "Use judgement, compare with baseline, and biopsy before a major change",
+     "bold": true
+    },
+    {
+     "text": " such as moving to CAR-T or transplant. Residual anterior mediastinal uptake after PMBCL treatment is a common false alarm (thymic rebound)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-ipi",
+   "questionId": "q-nd-ipi"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-deauville",
+   "questionId": "q-nd-deauville"
+  },
+  {
+   "type": "heading",
+   "id": "h-nd-early",
+   "level": 1,
+   "text": "Early-stage DLBCL: the consolidation trials",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-nd-early-history",
+   "content": [
+    {
+     "text": "Radiation alone cured only about "
+    },
+    {
+     "text": "40 to 45%",
+     "bold": true
+    },
+    {
+     "text": " of stage I-II DLBCL, because occult distant disease was common. Randomised trials in the 1980s showed chemotherapy plus radiation beat radiation alone, and "
+    },
+    {
+     "text": "chemotherapy became the foundation",
+     "bold": true
+    },
+    {
+     "text": ", with radiation moving to "
+    },
+    {
+     "text": "consolidation",
+     "bold": true
+    },
+    {
+     "text": ". Once rituximab improved systemic control, the question changed: "
+    },
+    {
+     "text": "which patients still need consolidation radiation, and which can be cured with chemoimmunotherapy alone?",
+     "bold": true
+    },
+    {
+     "text": " Radiation alone (about 40 Gy, involved site, no elective nodes) remains a valid choice for a patient who cannot have or refuses systemic therapy."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-nd-early-trials",
+   "caption": "Early-stage DLBCL: the trials that shaped consolidation radiation (our summary)",
+   "rowHeaders": true,
+   "columns": [
+    "Trial",
+    "Who",
+    "Question",
+    "Answer",
+    "Lesson for RT"
+   ],
+   "rows": [
+    {
+     "id": "r-et-swog",
+     "cells": [
+      [
+       {
+        "text": "SWOG S8736 (Miller, NEJM 1998; Stephens, JCO 2016)"
+       }
+      ],
+      [
+       {
+        "text": "Stage I-II non-bulky, pre-rituximab"
+       }
+      ],
+      [
+       {
+        "text": "CHOP x3 + RT (40-55 Gy) vs CHOP x8"
+       }
+      ],
+      [
+       {
+        "text": "At 5 years CMT better (PFS 77% vs 64%, OS 82% vs 72%); with about 18 years' follow-up the curves met"
+       }
+      ],
+      [
+       {
+        "text": "Three cycles may be too little systemic therapy; late distant relapses continue"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-ecog",
+     "cells": [
+      [
+       {
+        "text": "ECOG 1484 (Horning, JCO 2004)"
+       }
+      ],
+      [
+       {
+        "text": "Stage I bulky or II, CR after CHOP x8"
+       }
+      ],
+      [
+       {
+        "text": "30 Gy vs observation"
+       }
+      ],
+      [
+       {
+        "text": "6-year DFS 73% vs 56% with RT; no OS difference"
+       }
+      ],
+      [
+       {
+        "text": "RT adds even after full chemotherapy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-gela",
+     "cells": [
+      [
+       {
+        "text": "GELA LNH 93-4 (Bonnet, JCO 2007)"
+       }
+      ],
+      [
+       {
+        "text": "Over 60, no adverse factors"
+       }
+      ],
+      [
+       {
+        "text": "CHOP x4 ± 40 Gy"
+       }
+      ],
+      [
+       {
+        "text": "No gain in EFS or OS; local failure lower with RT"
+       }
+      ],
+      [
+       {
+        "text": "Older, favourable patients gain least"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-lysa",
+     "cells": [
+      [
+       {
+        "text": "LYSA/GOELAMS 02-03 (Lamy, Blood 2018)"
+       }
+      ],
+      [
+       {
+        "text": "Non-bulky (under 7 cm), stage I-II, PET-negative after 4 cycles"
+       }
+      ],
+      [
+       {
+        "text": "R-CHOP-14 x4-6 ± 40 Gy"
+       }
+      ],
+      [
+       {
+        "text": "5-year EFS 89% vs 92%, not significant; local relapse 4% vs 0%"
+       }
+      ],
+      [
+       {
+        "text": "In PET-negative non-bulky disease, RT can be omitted"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-flyer",
+     "cells": [
+      [
+       {
+        "text": "FLYER (Poeschel, Lancet 2019)"
+       }
+      ],
+      [
+       {
+        "text": "Age 18-60, aaIPI 0, non-bulky (under 7.5 cm)"
+       }
+      ],
+      [
+       {
+        "text": "R-CHOP x4 + R x2 vs R-CHOP x6; no RT in either arm"
+       }
+      ],
+      [
+       {
+        "text": "3-year PFS 96% vs 94%; non-inferior"
+       }
+      ],
+      [
+       {
+        "text": "Very favourable young patients need only 4 cycles and no RT"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-s1001",
+     "cells": [
+      [
+       {
+        "text": "SWOG S1001 (Persky, JCO 2020)"
+       }
+      ],
+      [
+       {
+        "text": "Stage I-II non-bulky (under 10 cm)"
+       }
+      ],
+      [
+       {
+        "text": "R-CHOP x3, then interim PET: negative gets 1 more cycle; positive gets RT 36-45 Gy + ibritumomab"
+       }
+      ],
+      [
+       {
+        "text": "PET-negative (86%): 5-year PFS 89%; PET-positive with RT: 86%"
+       }
+      ],
+      [
+       {
+        "text": "Interim PET selects RT; RT rescues the PET-positive minority"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-et-optimal",
+     "cells": [
+      [
+       {
+        "text": "OPTIMAL>60 (DSHNHL; interim report 2017, final analysis presented 2025; full paper awaited)"
+       }
+      ],
+      [
+       {
+        "text": "Age 61-80, aggressive B-cell lymphoma"
+       }
+      ],
+      [
+       {
+        "text": "RT only to bulky sites still PET-positive after chemoimmunotherapy; PET-negative bulk observed. Compared with the irradiated bulky patients of RICOVER-60"
+       }
+      ],
+      [
+       {
+        "text": "Bulky patients spared RT after a negative PET did about as well as the irradiated RICOVER-60 bulky group"
+       }
+      ],
+      [
+       {
+        "text": "Supports PET-guided rather than routine RT to bulk; historical comparison only"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-swog",
+   "content": [
+    {
+     "text": "SWOG S8736",
+     "bold": true
+    },
+    {
+     "text": " asked whether radiation could replace five cycles of chemotherapy. Early on, three cycles of CHOP plus involved-field radiation looked better than eight cycles of CHOP alone, with less toxicity. With very long follow-up the advantage vanished because the short-chemotherapy arm kept relapsing distantly. The rituximab version ("
+    },
+    {
+     "text": "SWOG S0014",
+     "bold": true
+    },
+    {
+     "text": ", R-CHOP x3 plus RT) gave 4-year PFS of about 88% but showed the same steady late relapse. The lesson: "
+    },
+    {
+     "text": "radiation controls the site; it cannot make up for too little systemic therapy",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-lysa",
+   "content": [
+    {
+     "text": "LYSA/GOELAMS 02-03",
+     "bold": true
+    },
+    {
+     "text": " is the trial most quoted for omitting radiation. Only patients in PET complete response after four cycles of R-CHOP-14 were treated per randomisation, and EFS was similar with or without 40 Gy. Read the fine print before applying it: about "
+    },
+    {
+     "text": "one in five had no disease left on PET after the excisional biopsy",
+     "bold": true
+    },
+    {
+     "text": " (diluting any RT effect), a few randomised to RT declined it, "
+    },
+    {
+     "text": "no per-protocol analysis",
+     "bold": true
+    },
+    {
+     "text": " was published for a non-inferiority design, and almost all patients had a very favourable risk score. Crude local relapse was still higher without radiation (4% vs 0%)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-flyer-s1001",
+   "content": [
+    {
+     "text": "FLYER",
+     "bold": true
+    },
+    {
+     "text": " did not test radiation at all: it showed that young patients with no risk factors and no bulk are cured as often with four cycles of R-CHOP (plus two rituximab doses) as with six. "
+    },
+    {
+     "text": "S1001",
+     "bold": true
+    },
+    {
+     "text": " used the "
+    },
+    {
+     "text": "interim PET after three cycles",
+     "bold": true
+    },
+    {
+     "text": " to choose: PET-negative patients had one more cycle and no radiation; the PET-positive minority (14 patients, about 11%) received 36-45 Gy and did almost as well as the PET-negative group. Both trials support a "
+    },
+    {
+     "text": "response-adapted",
+     "bold": true
+    },
+    {
+     "text": " approach rather than radiation for everyone."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-optimal",
+   "content": [
+    {
+     "text": "OPTIMAL>60",
+     "bold": true
+    },
+    {
+     "text": ", the German high-grade lymphoma group's successor to RICOVER-60 in patients aged 61 to 80, carried the PET-guided idea into older patients with "
+    },
+    {
+     "text": "bulky disease",
+     "bold": true
+    },
+    {
+     "text": ". Radiation was limited to bulky sites still PET-positive after chemoimmunotherapy, and PET-negative patients with bulk were observed. Their outcome matched that of the irradiated bulky patients in RICOVER-60. The interim result was reported in 2017 and the final analysis presented in 2025; a full paper is awaited. It strengthens the case for "
+    },
+    {
+     "text": "PET-guided omission",
+     "bold": true
+    },
+    {
+     "text": ", but the control is a historical cohort, not a randomised RT arm, so it carries less weight than a randomised trial."
+    }
+   ]
+  },
+  {
+   "type": "algorithm",
+   "id": "b-nd-early-alg",
+   "title": "Stage I-II DLBCL: choosing chemoimmunotherapy alone or with radiation",
+   "nodes": [
+    {
+     "id": "n-et-bulk",
+     "text": "Bulky disease (about 7.5 cm or more) or a site where relapse would be dangerous (epidural, orbit, bone)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "R-CHOP x6 (or x4 in selected) then consolidation ISRT 30-36 Gy; 36-50 Gy if residual Deauville 4."
+      },
+      {
+       "label": "No",
+       "to": "n-et-risk"
+      }
+     ]
+    },
+    {
+     "id": "n-et-risk",
+     "text": "Age 60 or under with no IPI risk factors (FLYER-like)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "outcome": "R-CHOP x4 plus rituximab x2; no RT if end-of-treatment PET negative."
+      },
+      {
+       "label": "No",
+       "to": "n-et-pet"
+      }
+     ]
+    },
+    {
+     "id": "n-et-pet",
+     "text": "PET after 3-4 cycles",
+     "branches": [
+      {
+       "label": "Deauville 1-3",
+       "outcome": "Complete R-CHOP (4 to 6 cycles); RT optional (3 cycles + RT is an alternative); consider RT if IPI 2-3 or extranodal site."
+      },
+      {
+       "label": "Deauville 4-5",
+       "outcome": "Consolidation RT 36-50 Gy to the residual site (S1001), after biopsy if response is doubtful."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-nd-early-pearl",
+   "content": [
+    {
+     "text": "Bulk, poor response and a dangerous site",
+     "bold": true
+    },
+    {
+     "text": " are the three reasons to keep consolidation radiation in early-stage DLBCL today. A small, non-bulky, PET-negative lymphoma in a fit young patient can usually be cured without it."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-flyer",
+   "questionId": "q-nd-flyer"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-s1001",
+   "questionId": "q-nd-s1001"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-lysa",
+   "questionId": "q-nd-lysa"
+  },
+  {
+   "type": "heading",
+   "id": "h-nd-advanced",
+   "level": 1,
+   "text": "Advanced stage, bulky disease and the PET-positive residual",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-nd-adv-intro",
+   "content": [
+    {
+     "text": "Stage III-IV DLBCL is treated with "
+    },
+    {
+     "text": "six cycles of R-CHOP",
+     "bold": true
+    },
+    {
+     "text": " (or pola-R-CHP for higher-IPI patients, per POLARIX), with about "
+    },
+    {
+     "text": "60% long-term survival",
+     "bold": true
+    },
+    {
+     "text": ". More cycles, dose-dense schedules, DA-EPOCH-R (CALGB 50303), maintenance rituximab and up-front transplant have not beaten R-CHOP. Radiation has no routine role, but advanced DLBCL tends to "
+    },
+    {
+     "text": "relapse in its original sites, especially the bulky ones",
+     "bold": true
+    },
+    {
+     "text": ", which is the rationale for selective consolidation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-ricover",
+   "content": [
+    {
+     "text": "RICOVER-60 and RICOVER-noRTh",
+     "bold": true
+    },
+    {
+     "text": " (German, patients 61-80, about half to 60% advanced). In RICOVER-60, sites of bulk (7.5 cm or more) or extranodal disease received radiation after a CR or PR on CT. A later amendment (noRTh) gave the same R-CHOP-14 but "
+    },
+    {
+     "text": "no radiation",
+     "bold": true
+    },
+    {
+     "text": ". Among patients with bulky disease, relapse after CR rose from about 4% with radiation to 22% without, and per-protocol PFS in bulky disease was about 88% vs 62%. Not randomised, and no PET, but a strong signal that "
+    },
+    {
+     "text": "bulk benefits from radiation",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-unfolder",
+   "content": [
+    {
+     "text": "UNFOLDER",
+     "bold": true
+    },
+    {
+     "text": " (German, age 18-60, aaIPI 1, or aaIPI 0 with bulk of 7.5 cm or more; full report Thurner, HemaSphere 2023) randomised R-CHOP-14 vs R-CHOP-21 and, as a second randomisation, "
+    },
+    {
+     "text": "radiation vs observation to bulky and extranodal sites",
+     "bold": true
+    },
+    {
+     "text": " (467 of 695 patients). At the planned interim analysis 3-year EFS was "
+    },
+    {
+     "text": "84% with radiation vs 68% without",
+     "bold": true
+    },
+    {
+     "text": ", and the observation arms were closed. But the gap came mostly from CT-defined partial responders in the observation arm, who were then irradiated and counted as events. "
+    },
+    {
+     "text": "PFS (89% vs 81%) and overall survival (93% in both arms) did not differ significantly",
+     "bold": true
+    },
+    {
+     "text": ", and response was judged without PET. It is the only randomised rituximab-era trial of radiation to bulk; it shows radiation prevents events, not that it saves lives, and the authors call for a PET-guided trial."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-bc",
+   "content": [
+    {
+     "text": "British Columbia PET-guided programme (Freeman, Blood 2021).",
+     "bold": true
+    },
+    {
+     "text": " Advanced DLBCL received at least six cycles of R-CHOP; only patients still "
+    },
+    {
+     "text": "PET-positive at the end",
+     "bold": true
+    },
+    {
+     "text": " were irradiated. PET-negative patients had 3-year time to progression of about 83% with no radiation, and the "
+    },
+    {
+     "text": "PET-positive patients who were irradiated did as well as the PET-negative group",
+     "bold": true
+    },
+    {
+     "text": ", far better than PET-positive patients not irradiated. This is the model most centres now follow: "
+    },
+    {
+     "text": "end-of-treatment PET decides",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-nd-adv-indications",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-ai-bulk",
+     "text": [
+      {
+       "text": "Initial bulk",
+       "bold": true
+      },
+      {
+       "text": " (commonly 7.5 cm or more), especially if the residual is PET-positive."
+      }
+     ]
+    },
+    {
+     "id": "i-ai-pr",
+     "text": [
+      {
+       "text": "Residual Deauville 4-5",
+       "bold": true
+      },
+      {
+       "text": " in a limited number of sites after full chemoimmunotherapy."
+      }
+     ]
+    },
+    {
+     "id": "i-ai-bone",
+     "text": [
+      {
+       "text": "Limited skeletal disease",
+       "bold": true
+      },
+      {
+       "text": ", which relapses locally more often."
+      }
+     ]
+    },
+    {
+     "id": "i-ai-site",
+     "text": [
+      {
+       "text": "Sites where local failure would be disastrous",
+       "bold": true
+      },
+      {
+       "text": ": epidural space, cavernous sinus, orbit, airway."
+      }
+     ]
+    },
+    {
+     "id": "i-ai-unfit",
+     "text": [
+      {
+       "text": "Patients who could not complete",
+       "bold": true
+      },
+      {
+       "text": " planned chemotherapy because of toxicity or frailty."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-unfolder",
+   "questionId": "q-nd-unfolder"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-pr",
+   "questionId": "q-nd-pr"
+  },
+  {
+   "type": "heading",
+   "id": "h-nd-dose",
+   "level": 1,
+   "text": "Involved-site volumes and ILROG doses",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-nd-isrt",
+   "content": [
+    {
+     "text": "Involved-site radiation",
+     "bold": true,
+     "concept": "ro-involved-site-radiotherapy"
+    },
+    {
+     "text": " (ISRT)",
+     "bold": true
+    },
+    {
+     "text": " replaced involved-field and extended-field radiation (ILROG, Illidge 2014). Steps: fuse the "
+    },
+    {
+     "text": "pre-chemotherapy PET-CT",
+     "bold": true
+    },
+    {
+     "text": " (ideally acquired in the treatment position) with the planning CT; contour the "
+    },
+    {
+     "text": "pre-chemotherapy gross disease",
+     "bold": true
+    },
+    {
+     "text": "; build the "
+    },
+    {
+     "text": "CTV from that extent, edited back from tissues that were only displaced",
+     "bold": true
+    },
+    {
+     "text": " (lung, bowel, muscle that the mass pushed aside and that have now returned); add margin for uncertainty in recreating the old volume; then an "
+    },
+    {
+     "text": "ITV",
+     "bold": true
+    },
+    {
+     "text": " for breathing where needed and a "
+    },
+    {
+     "text": "PTV",
+     "bold": true
+    },
+    {
+     "text": " for set-up. Uninvolved neighbouring nodes are not treated: after chemotherapy, relapse in adjacent untreated nodes is uncommon, and most failures are distant. When radiation is the only treatment (no chemotherapy), the CTV is larger and includes nearby nodes at risk."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-nd-isrt-img",
+   "kind": "scan",
+   "asset": {
+    "sha256": "413c4e3d398c423c8a66ac961a5c9f86db344dc7c0ff7241afcbce3f313610b0",
+    "width": 750,
+    "height": 678
+   },
+   "alt": "Sagittal planning CT of the lower spine and sacrum with four outlines: a red pre-chemotherapy gross tumour outline around a presacral and sacral mass, a smaller blue post-chemotherapy gross tumour outline inside it, a cyan clinical target volume drawn around both and along the sacrum, and a green planning target volume a uniform margin outside the cyan line.",
+   "caption": "Involved-site radiation after chemotherapy for a primary sacral DLBCL. The pre-chemotherapy tumour (red) is larger than what remains (blue); the CTV (cyan) is built from the pre-chemotherapy extent and taken to 36 Gy, and the PTV (green) adds a set-up margin. No neighbouring uninvolved nodal region is included.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Involved-site radiotherapy volumes before and after chemotherapy in primary sacral DLBCL (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13157823/",
+    "licence": "cc-by-4.0",
+    "credit": "Scan: Cureus 2026;18(4):e106791, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-22"
+   }
+  },
+  {
+   "type": "table",
+   "id": "b-nd-dose-table",
+   "caption": "Radiation doses for NHL by setting (NCCN B-cell and T-cell guidelines and ILROG; the 8e chapter's preferences noted)",
+   "rowHeaders": true,
+   "columns": [
+    "Setting",
+    "Dose",
+    "Note"
+   ],
+   "rows": [
+    {
+     "id": "r-ds-cr",
+     "cells": [
+      [
+       {
+        "text": "DLBCL, consolidation after complete metabolic response (Deauville 1-3)"
+       }
+      ],
+      [
+       {
+        "text": "30-36 Gy (30 Gy usual; 20 Gy under study)"
+       }
+      ],
+      [
+       {
+        "text": "Chapter prefers 20 Gy after 6 cycles in advanced stage; BNLI showed 30 Gy = 40-45 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-pr",
+     "cells": [
+      [
+       {
+        "text": "DLBCL, residual Deauville 4 after chemoimmunotherapy"
+       }
+      ],
+      [
+       {
+        "text": "36-50 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Chapter: 40-44 Gy or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-alone",
+     "cells": [
+      [
+       {
+        "text": "DLBCL, radiation as the only treatment, or refractory localized disease"
+       }
+      ],
+      [
+       {
+        "text": "40-55 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Little evidence for above 40-45 Gy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-asct",
+     "cells": [
+      [
+       {
+        "text": "Around autologous transplant"
+       }
+      ],
+      [
+       {
+        "text": "20-36 Gy (higher for residual disease)"
+       }
+      ],
+      [
+       {
+        "text": "Often hyperfractionated in older protocols"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-bridge",
+     "cells": [
+      [
+       {
+        "text": "Bridging before CAR-T"
+       }
+      ],
+      [
+       {
+        "text": "20-30 Gy palliative; about 36-40 Gy in 3 Gy fractions if all disease can be covered"
+       }
+      ],
+      [
+       {
+        "text": "Start after apheresis when possible"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-fl",
+     "cells": [
+      [
+       {
+        "text": "Follicular and marginal zone, curative"
+       }
+      ],
+      [
+       {
+        "text": "24 Gy in 12 fractions"
+       }
+      ],
+      [
+       {
+        "text": "See the indolent lymphoma topic"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-low",
+     "cells": [
+      [
+       {
+        "text": "Indolent palliation"
+       }
+      ],
+      [
+       {
+        "text": "4 Gy in 2 fractions",
+        "concept": "ro-low-dose-2x2-gy"
+       }
+      ],
+      [
+       {
+        "text": "FoRT trial"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-mcl",
+     "cells": [
+      [
+       {
+        "text": "Mantle cell, consolidation of stage I-II"
+       }
+      ],
+      [
+       {
+        "text": "24-36 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Chapter: 30 Gy after complete metabolic response; palliation 4 Gy or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-nk",
+     "cells": [
+      [
+       {
+        "text": "Extranodal NK/T-cell, nasal type"
+       }
+      ],
+      [
+       {
+        "text": "50-55 Gy RT alone; 45-56 Gy with chemotherapy depending on schedule (about 50 Gy usual)"
+       }
+      ],
+      [
+       {
+        "text": "ILROG 2021; see the T and NK/T-cell topic"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ds-pal",
+     "cells": [
+      [
+       {
+        "text": "Palliation, aggressive histology"
+       }
+      ],
+      [
+       {
+        "text": "2 Gy x 2 to 30 Gy"
+       }
+      ],
+      [
+       {
+        "text": "Choose by life expectancy and site"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-dose-evidence",
+   "content": [
+    {
+     "text": "Two studies anchor the low doses. The "
+    },
+    {
+     "text": "British National Lymphoma Investigation (BNLI) dose trial (Lowry, Radiother Oncol 2011)",
+     "bold": true
+    },
+    {
+     "text": " randomised aggressive lymphoma sites to "
+    },
+    {
+     "text": "30 Gy in 15 fractions or 40-45 Gy",
+     "bold": true
+    },
+    {
+     "text": " and found no difference in local progression, PFS or OS; the indolent arm compared "
+    },
+    {
+     "text": "24 Gy in 12 vs 40-45 Gy",
+     "bold": true
+    },
+    {
+     "text": " with the same answer. A "
+    },
+    {
+     "text": "Duke phase II study (Kelsey, IJROBP 2019)",
+     "bold": true
+    },
+    {
+     "text": " of "
+    },
+    {
+     "text": "20 Gy after R-CHOP or R-EPOCH in complete response",
+     "bold": true
+    },
+    {
+     "text": " gave about 98% freedom from local recurrence, and an ILROG prospective trial of 20 Gy in PET complete response has completed accrual. Local control after 30 Gy in complete response is about 95%. "
+    },
+    {
+     "text": "The dose follows the response, not the histology alone:",
+     "bold": true
+    },
+    {
+     "text": " about 30 Gy after a complete metabolic response, about 40 Gy or more for a residual Deauville 4 or for radiation without chemotherapy."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-nd-technique",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-tq-3d",
+     "text": [
+      {
+       "text": "3D conformal",
+       "bold": true
+      },
+      {
+       "text": " suffices for many sites: an axillary CTV with "
+      },
+      {
+       "text": "AP/PA",
+       "concept": "ro-parallel-opposed-fields"
+      },
+      {
+       "text": " fields shaped off the lung, an inguinal node with an anterior field."
+      }
+     ]
+    },
+    {
+     "id": "i-tq-imrt",
+     "text": [
+      {
+       "text": "IMRT or VMAT",
+       "bold": true
+      },
+      {
+       "text": " when the CTV wraps around parotids, submandibular glands, heart, kidneys or spinal cord. Butterfly VMAT arrangements keep the low-dose bath off the lungs and breasts in the mediastinum."
+      }
+     ]
+    },
+    {
+     "id": "i-tq-dibh",
+     "text": [
+      {
+       "text": "Deep-inspiration breath hold",
+       "bold": true
+      },
+      {
+       "text": " for mediastinal and upper abdominal targets: it moves the heart away and shrinks the lung dose."
+      }
+     ]
+    },
+    {
+     "id": "i-tq-proton",
+     "text": [
+      {
+       "text": "Protons",
+       "bold": true
+      },
+      {
+       "text": " may help young patients with mediastinal disease, where heart, breast and lung dose drive late harm."
+      }
+     ]
+    },
+    {
+     "id": "i-tq-pal",
+     "text": [
+      {
+       "text": "Simple fields",
+       "bold": true
+      },
+      {
+       "text": " for palliation: speed matters more than conformality."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-dose",
+   "questionId": "q-nd-dose"
+  },
+  {
+   "type": "heading",
+   "id": "h-nd-special",
+   "level": 1,
+   "text": "Primary mediastinal, testicular, double-hit, relapse and CAR-T bridging",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-nd-pmbcl",
+   "content": [
+    {
+     "text": "Primary mediastinal B-cell lymphoma (PMBCL)",
+     "bold": true
+    },
+    {
+     "text": " is about 10% of large B-cell lymphomas, arises from thymic B cells, and affects "
+    },
+    {
+     "text": "young women",
+     "bold": true
+    },
+    {
+     "text": " (median age in the late 30s) with an anterior mediastinal mass, often sclerotic, and a gene signature close to classic Hodgkin lymphoma (CD30 weakly positive). US practice often uses "
+    },
+    {
+     "text": "DA-EPOCH-R without radiation",
+     "bold": true
+    },
+    {
+     "text": " (NCI phase II and retrospective data); elsewhere "
+    },
+    {
+     "text": "R-CHOP-type therapy with or without 30 Gy",
+     "bold": true
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "IELSG-37 (Martelli, J Clin Oncol 2024)",
+     "bold": true
+    },
+    {
+     "text": " enrolled 545 patients; about half (268) reached a complete metabolic response (Deauville 1-3) and were randomised to "
+    },
+    {
+     "text": "observation or 30 Gy",
+     "bold": true
+    },
+    {
+     "text": ". 30-month PFS was 96.2% vs 98.5%, within the non-inferiority margin, and 5-year OS was 99% in both arms, so "
+    },
+    {
+     "text": "radiation can be omitted after a complete metabolic response",
+     "bold": true
+    },
+    {
+     "text": ". The 8e text had only the preliminary 2023 abstract. Residual Deauville 4 is common and is often thymic rebound or fibrosis: serial PET is reasonable for faint uptake, and in IELSG-37 most non-randomised Deauville 4 patients were irradiated, with 5-year PFS about 96%; Deauville 5 did far worse (about 60%) and needs biopsy and salvage planning."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-testis",
+   "content": [
+    {
+     "text": "Primary testicular DLBCL",
+     "bold": true
+    },
+    {
+     "text": " presents as a painless testicular mass in an older man, diagnosed at orchidectomy; about 80% are stage I-II. Without treatment to the other testis, about "
+    },
+    {
+     "text": "40% relapse there",
+     "bold": true
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "CNS relapse",
+     "bold": true
+    },
+    {
+     "text": " (mostly parenchymal) is a constant risk. The "
+    },
+    {
+     "text": "IELSG-10",
+     "bold": true
+    },
+    {
+     "text": " phase II regimen remains the template: "
+    },
+    {
+     "text": "R-CHOP x6, CNS prophylaxis (intrathecal methotrexate; many now use intravenous high-dose methotrexate), contralateral testis (scrotal) radiation about 25-30 Gy, and nodal radiation (30-36 Gy) for stage II",
+     "bold": true
+    },
+    {
+     "text": ". Scrotal radiation cuts contralateral relapse to under 10%. Technique: one anterior or oblique photon or "
+    },
+    {
+     "text": "electron field",
+     "concept": "ro-electron-beam"
+    },
+    {
+     "text": " with bolus covering the whole scrotum; shield the penis."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-dh",
+   "content": [
+    {
+     "text": "High-grade B-cell lymphoma with MYC and BCL2 rearrangement",
+     "bold": true
+    },
+    {
+     "text": " (double-hit, about 5-10% of large B-cell lymphomas) usually presents advanced with high IPI and higher CNS risk. Many centres use DA-EPOCH-R; R-CHOP suits low-risk early-stage cases. "
+    },
+    {
+     "text": "Consolidation radiation is advised for early-stage double-hit disease",
+     "bold": true
+    },
+    {
+     "text": " whatever the chemotherapy. "
+    },
+    {
+     "text": "Mediastinal grey-zone lymphoma",
+     "bold": true
+    },
+    {
+     "text": " (features between PMBCL and classic Hodgkin) does worse than either; combined modality is usual for stage I-II or bulky disease. "
+    },
+    {
+     "text": "T-cell/histiocyte-rich large B-cell lymphoma",
+     "bold": true
+    },
+    {
+     "text": " is treated like DLBCL."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-relapse",
+   "content": [
+    {
+     "text": "Relapse and the place of radiation.",
+     "bold": true
+    },
+    {
+     "text": " The "
+    },
+    {
+     "text": "Parma trial",
+     "bold": true
+    },
+    {
+     "text": " set autologous transplant as standard for chemosensitive relapse (PFS 46% vs 12% with more DHAP); both arms irradiated sites of bulk of 5 cm or more. Today, "
+    },
+    {
+     "text": "CAR-T cells beat transplant",
+     "bold": true
+    },
+    {
+     "text": " for refractory disease or relapse within 12 months (ZUMA-7, axicabtagene ciloleucel; TRANSFORM, lisocabtagene maraleucel), so transplant is kept for late chemosensitive relapse. ILROG advises radiation around transplant for "
+    },
+    {
+     "text": "bulky or localized relapse",
+     "bold": true
+    },
+    {
+     "text": ": about 30 Gy after a complete response, more for a partial one. For a "
+    },
+    {
+     "text": "refractory, truly localized",
+     "bold": true
+    },
+    {
+     "text": " DLBCL (often stage I), salvage radiation of "
+    },
+    {
+     "text": "40 Gy or more",
+     "bold": true
+    },
+    {
+     "text": " can cure, keeping CAR-T in reserve."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-bridge",
+   "content": [
+    {
+     "text": "Bridging radiation before CAR-T.",
+     "bold": true
+    },
+    {
+     "text": " Manufacturing takes weeks after apheresis, and rapidly growing or symptomatic disease can make the patient too ill for infusion. Radiation bridges that gap. Practical rules from the chapter and ILROG experience: "
+    },
+    {
+     "text": "irradiate after apheresis",
+     "bold": true
+    },
+    {
+     "text": " where possible (circulating lymphocytes are radiosensitive even at low doses); if all disease fits in a field, aim for a "
+    },
+    {
+     "text": "near-definitive dose, about 36-40 Gy in 3 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": " (one series found local control approached 100% above an EQD2 of about 39 Gy); if not, give "
+    },
+    {
+     "text": "20-30 Gy in 2-4 Gy fractions",
+     "bold": true
+    },
+    {
+     "text": " to bulky, symptomatic or dangerous sites (cord, airway). Radiation can also prime the CAR-T response by lowering tumour burden."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-nd-palliation",
+   "content": [
+    {
+     "text": "Palliation.",
+     "bold": true
+    },
+    {
+     "text": " For relapsed aggressive lymphoma, "
+    },
+    {
+     "text": "20-30 Gy in hypofractionated courses",
+     "bold": true
+    },
+    {
+     "text": " is common and durable. Even "
+    },
+    {
+     "text": "2 Gy x 2",
+     "bold": true
+    },
+    {
+     "text": " gives responses in about half to 80% of aggressive lymphoma sites, lasting about a year: useful for frail patients or when marrow reserve is poor."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-nd-india",
+   "content": [
+    {
+     "text": "In Indian lymphoma series, "
+    },
+    {
+     "text": "DLBCL is the commonest NHL",
+     "bold": true
+    },
+    {
+     "text": " and patients are younger, more often bulky and later to present, often after weeks of empirical anti-TB treatment. "
+    },
+    {
+     "text": "PET-CT",
+     "bold": true
+    },
+    {
+     "text": " is available in most cities but costly, so some centres stage with contrast CT and keep PET for the end-of-treatment scan that decides radiation. Rituximab "
+    },
+    {
+     "text": "biosimilars",
+     "bold": true
+    },
+    {
+     "text": " brought R-CHOP within reach, and it is covered under "
+    },
+    {
+     "text": "Ayushman Bharat PM-JAY",
+     "bold": true,
+     "concept": "ro-pm-jay"
+    },
+    {
+     "text": ". "
+    },
+    {
+     "text": "NexCAR19",
+     "bold": true
+    },
+    {
+     "text": ", the Indian CD19 CAR-T developed by IIT Bombay and Tata Memorial Centre, approved by CDSCO in 2023, means "
+    },
+    {
+     "text": "bridging radiation",
+     "bold": true
+    },
+    {
+     "text": " is now part of Indian practice too. Where only cobalt-60 or 2D planning is available, an involved-field style margin is safer than a tight ISRT CTV drawn without image fusion."
+    }
+   ],
+   "sources": [
+    "Naresh KN et al. Ann Oncol 2000;11(suppl 1):63-7",
+    "CDSCO approval of NexCAR19 (talicabtagene autoleucel), October 2023",
+    "Ayushman Bharat PM-JAY health benefit packages (oncology)",
+    "Tata Memorial Centre evidence-based management guidelines: lymphoma"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-testis",
+   "questionId": "q-nd-testis"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-bridge",
+   "questionId": "q-nd-bridge"
+  },
+  {
+   "type": "question",
+   "id": "b-q-nd-pmbcl",
+   "questionId": "q-nd-pmbcl"
+  },
+  {
+   "type": "summary",
+   "id": "b-nd-summary",
+   "points": [
+    {
+     "id": "p-nd-1",
+     "text": [
+      {
+       "text": "PET-CT stages and decides; marrow biopsy can be skipped in DLBCL with a clear PET but not in early FL."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-2",
+     "text": [
+      {
+       "text": "Deauville 1-3 = complete metabolic response; Deauville 4 needs judgement and a higher RT dose."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-3",
+     "text": [
+      {
+       "text": "Early DLBCL: FLYER (young, aaIPI 0, non-bulky: 4 cycles, no RT); LYSA (PET CR non-bulky: RT omitted); S1001 (interim PET-positive: RT rescues)."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-4",
+     "text": [
+      {
+       "text": "Bulk: UNFOLDER (EFS 84% vs 68% with RT, no PFS or OS difference) and RICOVER-noRTh favour RT; OPTIMAL>60 supports PET-guided omission."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-5",
+     "text": [
+      {
+       "text": "Doses: CR 30 Gy (20 Gy under study), PR 36-50 Gy, RT alone 40-55 Gy; ISRT volumes."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-6",
+     "text": [
+      {
+       "text": "Testis: R-CHOP, CNS prophylaxis, scrotal RT. PMBCL in CMR: RT can be omitted (IELSG-37)."
+      }
+     ]
+    },
+    {
+     "id": "p-nd-7",
+     "text": [
+      {
+       "text": "Bridging before CAR-T: after apheresis; near-definitive dose if all disease is coverable."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-nd-ipi",
+   "stem": "A 66-year-old has stage II DLBCL of the neck and mediastinum, ECOG 1, LDH above normal, one extranodal site (the thyroid). How many IPI points does he have?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "2"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "4"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Stage II is limited, so it scores nothing, but age over 60 still scores.",
+     "C": "One extranodal site does not score; the IPI point needs more than one.",
+     "D": "ECOG 1 is not a risk factor; the cut-off is ECOG 2 or more."
+    },
+    "whyRight": "IPI points: **age over 60 (yes), ECOG 2 or more (no), stage III-IV (no), raised LDH (yes), more than one extranodal site (no)**. Total 2, low-intermediate risk.",
+    "memoryCues": [
+     "IPI: age, PS, stage, LDH, extranodal sites (more than one)."
+    ],
+    "allOptions": {
+     "A": "Misses the age point.",
+     "B": "Correct.",
+     "C": "Counts a single extranodal site.",
+     "D": "Counts ECOG 1 and a single extranodal site."
+    },
+    "references": [
+     {
+      "source": "International NHL Prognostic Factors Project. N Engl J Med 1993"
+     },
+     {
+      "source": "Ziepert M et al. J Clin Oncol 2010"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "prognosis"
+   ],
+   "teaches": [
+    "b-nd-ipi"
+   ]
+  },
+  {
+   "id": "q-nd-deauville",
+   "stem": "After six cycles of R-CHOP, a bulky mediastinal DLBCL has shrunk from 11 cm to 3 cm. The residual mass has uptake moderately above liver. What is the most appropriate next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Observe; any shrinkage of more than half is a complete response"
+    },
+    {
+     "key": "B",
+     "text": "Consolidation radiation to the residual site to a higher dose (about 40 Gy or more), after considering a biopsy"
+    },
+    {
+     "key": "C",
+     "text": "Start second-line chemotherapy and CAR-T without further assessment"
+    },
+    {
+     "key": "D",
+     "text": "Repeat PET-CT in 12 months"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Shrinkage feels like success, but uptake above liver is Deauville 4, which Lugano reads as a partial response, not a complete one.",
+     "C": "Escalating sounds safe, but a localized Deauville 4 after a good response is often cured by radiation; a major change needs biopsy proof first.",
+     "D": "Waiting a year leaves active disease untreated; residual Deauville 4 after chemotherapy alone carries a high risk of progression."
+    },
+    "whyRight": "Uptake moderately above liver is **Deauville 4: a partial metabolic response**. For a localized residual after a good response, **consolidation radiation to a higher dose (40 Gy or more by the chapter; 36-50 Gy by NCCN)** gives outcomes close to those of PET-negative patients (British Columbia PET-guided series). Biopsy if the picture suggests true refractory disease.",
+    "memoryCues": [
+     "Deauville 4-5 after chemo: treat the residual, higher dose."
+    ],
+    "allOptions": {
+     "A": "Deauville 4 is not complete response.",
+     "B": "Correct.",
+     "C": "Escalation without biopsy proof.",
+     "D": "Leaves active disease."
+    },
+    "references": [
+     {
+      "source": "Cheson BD et al. J Clin Oncol 2014"
+     },
+     {
+      "source": "Freeman CL et al. Blood 2021"
+     },
+     {
+      "source": "NCCN Guidelines: B-Cell Lymphomas"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "response",
+    "pet"
+   ],
+   "teaches": [
+    "b-nd-deauville",
+    "b-nd-pet-timing",
+    "b-nd-dv4-trap"
+   ]
+  },
+  {
+   "id": "q-nd-flyer",
+   "stem": "A 45-year-old has stage IA DLBCL of a 4 cm cervical node, normal LDH, ECOG 0. Which treatment matches the FLYER trial?",
+   "options": [
+    {
+     "key": "A",
+     "text": "R-CHOP x6 then 30 Gy ISRT"
+    },
+    {
+     "key": "B",
+     "text": "R-CHOP x4 plus 2 further doses of rituximab, no radiation"
+    },
+    {
+     "key": "C",
+     "text": "R-CHOP x3 then 40 Gy"
+    },
+    {
+     "key": "D",
+     "text": "Radiation alone, 40 Gy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Six cycles plus radiation is safe, but FLYER showed this group needs neither the extra two cycles nor radiation.",
+     "C": "Three cycles plus RT is the SWOG S0014 approach; it is an option, but it is not what FLYER tested.",
+     "D": "Radiation alone cured fewer than half of early DLBCL; it is for patients who cannot have chemotherapy."
+    },
+    "whyRight": "FLYER randomised patients aged 18-60 with **aaIPI 0 and non-bulky disease (under 7.5 cm)** to R-CHOP x4 + R x2 or R-CHOP x6. **3-year PFS was 96% vs 94%**, non-inferior, with no radiation in either arm.",
+    "memoryCues": [
+     "FLYER: young, no risk, not bulky: 4 + 2, no RT."
+    ],
+    "allOptions": {
+     "A": "Overtreatment for this group.",
+     "B": "Correct.",
+     "C": "S0014 strategy, not FLYER.",
+     "D": "Too little systemic therapy."
+    },
+    "references": [
+     {
+      "source": "Poeschel V et al. (FLYER) Lancet 2019"
+     },
+     {
+      "source": "NCCN Guidelines: B-Cell Lymphomas"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "trials"
+   ],
+   "teaches": [
+    "b-nd-flyer-s1001"
+   ]
+  },
+  {
+   "id": "q-nd-s1001",
+   "stem": "In SWOG S1001, what happened to patients whose PET was positive (Deauville 4-5) after three cycles of R-CHOP?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They went to autologous transplant"
+    },
+    {
+     "key": "B",
+     "text": "They received consolidation radiation (36-45 Gy) and radioimmunotherapy, and did nearly as well as PET-negative patients"
+    },
+    {
+     "key": "C",
+     "text": "They received three more cycles of R-CHOP"
+    },
+    {
+     "key": "D",
+     "text": "They were observed"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Transplant is for chemosensitive relapse, not for an interim PET-positive limited stage.",
+     "C": "More of the same chemotherapy was not the trial's plan for PET-positive patients.",
+     "D": "Observation of a PET-positive residual would waste the chance of local cure."
+    },
+    "whyRight": "S1001: PET-negative after 3 cycles got one more R-CHOP (5-year PFS 89%). PET-positive got **36-45 Gy plus ibritumomab tiuxetan**, with 5-year PFS about **86%**: radiation rescued the poor responders.",
+    "memoryCues": [
+     "S1001: interim PET picks who needs RT."
+    ],
+    "allOptions": {
+     "A": "Not the protocol.",
+     "B": "Correct.",
+     "C": "Not the protocol.",
+     "D": "Not the protocol."
+    },
+    "references": [
+     {
+      "source": "Persky DO et al. (S1001) J Clin Oncol 2020"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "pet"
+   ],
+   "teaches": [
+    "b-nd-flyer-s1001",
+    "b-nd-early-trials"
+   ]
+  },
+  {
+   "id": "q-nd-lysa",
+   "stem": "Which point most limits applying LYSA/GOELAMS 02-03 to all early-stage DLBCL?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It used CHOP without rituximab"
+    },
+    {
+     "key": "B",
+     "text": "It excluded bulky disease, about a fifth had no PET-visible disease after biopsy, and no per-protocol analysis was reported"
+    },
+    {
+     "key": "C",
+     "text": "It used 20 Gy, a dose too low to judge"
+    },
+    {
+     "key": "D",
+     "text": "It enrolled only patients over 80"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "It was a rituximab-era trial (R-CHOP-14).",
+     "C": "The RT dose was 40 Gy.",
+     "D": "There was no such age restriction; most patients were younger and very favourable."
+    },
+    "whyRight": "LYSA/GOELAMS enrolled **non-bulky (under 7 cm)** stage I-II patients in PET complete response. About 20% had **no residual disease after excisional biopsy**, a non-inferiority design lacked a **per-protocol** analysis, and risk scores were very favourable. It supports omission in that group, not in bulky or higher-risk disease.",
+    "memoryCues": [
+     "LYSA: non-bulky, PET CR, favourable: RT omitted safely."
+    ],
+    "allOptions": {
+     "A": "It used rituximab.",
+     "B": "Correct.",
+     "C": "Dose was 40 Gy.",
+     "D": "Wrong population."
+    },
+    "references": [
+     {
+      "source": "Lamy T et al. Blood 2018"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "trials",
+    "critical-appraisal"
+   ],
+   "teaches": [
+    "b-nd-lysa"
+   ]
+  },
+  {
+   "id": "q-nd-unfolder",
+   "stem": "In UNFOLDER, why was the observation arm for bulky disease closed early?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Excess cardiac deaths with radiation"
+    },
+    {
+     "key": "B",
+     "text": "At interim analysis EFS was clearly worse without radiation (about 68% vs 84%)"
+    },
+    {
+     "key": "C",
+     "text": "Poor accrual"
+    },
+    {
+     "key": "D",
+     "text": "Radiation caused excess second cancers"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Cardiac toxicity is a real concern with mediastinal RT, but it did not stop the trial.",
+     "C": "UNFOLDER accrued; the decision came from efficacy.",
+     "D": "Second cancers need years to appear and were not the reason."
+    },
+    "whyRight": "UNFOLDER randomised young patients with bulky or extranodal disease to RT or observation after R-CHOP. **3-year EFS was 84% with RT vs 68% without**, so the observation arms closed at the planned interim analysis. The full report (2023) shows much of the gap came from CT partial responders in the observation arm being irradiated and counted as events, and **PFS and OS did not differ significantly**.",
+    "memoryCues": [
+     "UNFOLDER: only randomised R-era trial of RT to bulk; RT improved EFS, but not PFS or OS."
+    ],
+    "allOptions": {
+     "A": "Not the reason.",
+     "B": "Correct.",
+     "C": "Not the reason.",
+     "D": "Not the reason."
+    },
+    "references": [
+     {
+      "source": "Thurner L et al. (UNFOLDER) HemaSphere 2023;7(7):e904"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "trials",
+    "bulky"
+   ],
+   "teaches": [
+    "b-nd-unfolder"
+   ]
+  },
+  {
+   "id": "q-nd-pr",
+   "stem": "A 58-year-old with stage IV DLBCL (marrow, nodes on both sides of the diaphragm, a 9 cm retroperitoneal mass) finishes six cycles of R-CHOP. End-of-treatment PET is negative everywhere except the retroperitoneal residual, which is Deauville 4. Best plan?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Radiation to every site of initial disease, 30 Gy"
+    },
+    {
+     "key": "B",
+     "text": "Consolidation ISRT to the retroperitoneal residual, about 40 Gy or more"
+    },
+    {
+     "key": "C",
+     "text": "Observe; Deauville 4 is a complete response"
+    },
+    {
+     "key": "D",
+     "text": "Two more cycles of R-CHOP"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Treating every original site in stage IV means huge fields and marrow toxicity for little gain; target the site likely to fail.",
+     "C": "Deauville 4 is not complete response in Lugano terms.",
+     "D": "More of the same chemotherapy rarely clears a residual; radiation does it better."
+    },
+    "whyRight": "The British Columbia approach: in advanced DLBCL **irradiate only the PET-positive residual**, to a higher dose (**40 Gy or more**, NCCN 36-50 Gy). Irradiated PET-positive patients did as well as PET-negative ones.",
+    "memoryCues": [
+     "Advanced DLBCL: RT the PET-positive site, not the map."
+    ],
+    "allOptions": {
+     "A": "Unnecessary fields.",
+     "B": "Correct.",
+     "C": "Misreads Deauville 4.",
+     "D": "Less effective than RT."
+    },
+    "references": [
+     {
+      "source": "Freeman CL et al. Blood 2021"
+     },
+     {
+      "source": "NCCN Guidelines: B-Cell Lymphomas"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "advanced",
+    "pet"
+   ],
+   "teaches": [
+    "b-nd-bc",
+    "b-nd-adv-indications"
+   ]
+  },
+  {
+   "id": "q-nd-dose",
+   "stem": "A 38-year-old with stage II DLBCL (axilla and supraclavicular nodes, 8 cm axillary mass) is in complete metabolic response after six cycles of R-CHOP. What consolidation dose fits current guidelines?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 Gy in 2 fractions"
+    },
+    {
+     "key": "B",
+     "text": "30 Gy in 15 fractions to the involved site"
+    },
+    {
+     "key": "C",
+     "text": "45 Gy in 25 fractions to the whole ipsilateral axilla and neck"
+    },
+    {
+     "key": "D",
+     "text": "54 Gy in 30 fractions"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "2 x 2 Gy is for palliation of indolent lymphoma, not consolidation of aggressive disease.",
+     "C": "BNLI showed 40-45 Gy is no better than 30 Gy, and ISRT treats only the involved site, not whole nodal regions.",
+     "D": "Doses above 40-45 Gy have no evidence in lymphoma and add toxicity."
+    },
+    "whyRight": "After a **complete metabolic response**, consolidation of DLBCL is **30-36 Gy** (NCCN; 30 Gy usual) to an **involved-site CTV**. The BNLI trial found 30 Gy equal to 40-45 Gy.",
+    "memoryCues": [
+     "DLBCL CR: 30 Gy ISRT."
+    ],
+    "allOptions": {
+     "A": "Palliative indolent dose.",
+     "B": "Correct.",
+     "C": "Too high and too wide.",
+     "D": "No evidence."
+    },
+    "references": [
+     {
+      "source": "Lowry L et al. Radiother Oncol 2011"
+     },
+     {
+      "source": "Illidge T et al. (ILROG) Int J Radiat Oncol Biol Phys 2014"
+     },
+     {
+      "source": "NCCN Guidelines: B-Cell Lymphomas"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dose",
+    "isrt"
+   ],
+   "teaches": [
+    "b-nd-dose-table",
+    "b-nd-dose-evidence",
+    "b-nd-isrt"
+   ]
+  },
+  {
+   "id": "q-nd-testis",
+   "stem": "A 68-year-old has orchidectomy for stage IE DLBCL of the right testis. Which plan follows IELSG-10?",
+   "options": [
+    {
+     "key": "A",
+     "text": "R-CHOP x3 alone"
+    },
+    {
+     "key": "B",
+     "text": "R-CHOP x6 with CNS prophylaxis and radiation to the contralateral testis (scrotum)"
+    },
+    {
+     "key": "C",
+     "text": "Para-aortic radiation alone"
+    },
+    {
+     "key": "D",
+     "text": "Observation after orchidectomy"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Short chemotherapy alone ignores the high contralateral testis and CNS relapse risk.",
+     "C": "Nodal radiation alone was the old seminoma-like approach and leaves systemic, CNS and testis risk untreated.",
+     "D": "Orchidectomy alone is followed by high relapse rates."
+    },
+    "whyRight": "IELSG-10: **R-CHOP x6, CNS prophylaxis, scrotal radiation (about 25-30 Gy)**, plus nodal RT for stage II. Contralateral testis relapse falls from about 40% to under 10%.",
+    "memoryCues": [
+     "Testis DLBCL: R-CHOP, CNS, scrotum."
+    ],
+    "allOptions": {
+     "A": "Incomplete.",
+     "B": "Correct.",
+     "C": "Incomplete.",
+     "D": "Inadequate."
+    },
+    "references": [
+     {
+      "source": "Vitolo U et al. (IELSG-10) J Clin Oncol 2011"
+     },
+     {
+      "source": "NCCN Guidelines: B-Cell Lymphomas"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "testis"
+   ],
+   "teaches": [
+    "b-nd-testis"
+   ]
+  },
+  {
+   "id": "q-nd-bridge",
+   "stem": "A patient with refractory DLBCL is awaiting CAR-T. Disease is a single 7 cm painful paraspinal mass. When and how is bridging radiation best given?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Before apheresis, 8 Gy single fraction"
+    },
+    {
+     "key": "B",
+     "text": "After apheresis, a near-definitive course such as about 36-40 Gy in 3 Gy fractions to the whole mass"
+    },
+    {
+     "key": "C",
+     "text": "After CAR-T infusion only"
+    },
+    {
+     "key": "D",
+     "text": "Not at all: radiation harms CAR-T expansion"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radiation before apheresis can damage the circulating T cells needed for manufacture; one 8 Gy fraction also gives poorer durable control.",
+     "C": "Waiting risks progression and performance status loss before infusion, the very thing bridging prevents.",
+     "D": "Bridging RT is widely used and does not appear to harm CAR-T outcomes."
+    },
+    "whyRight": "Give bridging RT **after apheresis**. When all disease fits in one field, aim for a **near-definitive dose** (about 36-40 Gy, 3 Gy per fraction); local control approaches 100% above an EQD2 of about 39 Gy in one series.",
+    "memoryCues": [
+     "Bridge after apheresis; cover it all if you can."
+    ],
+    "allOptions": {
+     "A": "Wrong timing.",
+     "B": "Correct.",
+     "C": "Too late.",
+     "D": "Not true."
+    },
+    "references": [
+     {
+      "source": "Sim AJ et al. Int J Radiat Oncol Biol Phys 2019;105(5):1012-21"
+     },
+     {
+      "source": "Sim AJ et al. Int J Radiat Oncol Biol Phys 2021;111(3 suppl):S13 (abstract)"
+     },
+     {
+      "source": "Pinnix CC et al. Blood Adv 2020"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "car-t",
+    "relapse"
+   ],
+   "teaches": [
+    "b-nd-bridge"
+   ],
+   "concepts": [
+    "ro-car-t-bridging-radiation"
+   ]
+  },
+  {
+   "id": "q-nd-pmbcl",
+   "stem": "A 30-year-old woman with stage II bulky PMBCL is in complete metabolic response (Deauville 2) after R-CHOP-type therapy. What does IELSG-37 support?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mandatory 36 Gy mediastinal radiation"
+    },
+    {
+     "key": "B",
+     "text": "Observation without radiation"
+    },
+    {
+     "key": "C",
+     "text": "Autologous transplant"
+    },
+    {
+     "key": "D",
+     "text": "Radiation to the whole mediastinum and both necks"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Radiation was standard for years, but IELSG-37 showed it can be omitted after a complete metabolic response.",
+     "C": "Transplant is not first-line consolidation in PMBCL.",
+     "D": "Extended fields are obsolete and add breast, heart and lung dose in a young woman."
+    },
+    "whyRight": "IELSG-37 randomised PMBCL patients in **complete metabolic response (Deauville 1-3)** after chemoimmunotherapy to 30 Gy or observation: 30-month PFS 98.5% vs 96.2%, non-inferior, and 5-year OS 99% in both arms. **Radiation can be omitted after CMR**; it remains for residual Deauville 4-5, after excluding thymic rebound.",
+    "memoryCues": [
+     "PMBCL in CMR: no RT (IELSG-37)."
+    ],
+    "allOptions": {
+     "A": "Not needed after CMR.",
+     "B": "Correct.",
+     "C": "Not indicated.",
+     "D": "Obsolete."
+    },
+    "references": [
+     {
+      "source": "Martelli M et al. (IELSG-37) J Clin Oncol 2024;42(34):4071-83"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "pmbcl",
+    "trials"
+   ],
+   "teaches": [
+    "b-nd-pmbcl"
+   ],
+   "concepts": [
+    "ro-primary-mediastinal-lymphoma"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-nd-bm",
+   "front": "When can bone marrow biopsy be skipped in DLBCL?",
+   "back": "When PET-CT is negative for marrow (high NPV) or clearly shows marrow involvement; it stays mandatory in early follicular lymphoma.",
+   "sourceBlockId": "b-nd-workup",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-deauville",
+   "front": "Deauville scores read as complete metabolic response?",
+   "back": "1, 2 and 3 (uptake at or below liver).",
+   "sourceBlockId": "b-nd-deauville",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-ipi",
+   "front": "The five IPI factors?",
+   "back": "Age over 60, ECOG 2 or more, stage III-IV, raised LDH, more than one extranodal site.",
+   "sourceBlockId": "b-nd-ipi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-bulk",
+   "front": "Bulk definition in modern DLBCL trials?",
+   "back": "No single value; most often 7 to 7.5 cm (range 6 to 10 cm). Check each trial's definition.",
+   "sourceBlockId": "b-nd-lugano-notes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-swog",
+   "front": "SWOG S8736 long-term lesson?",
+   "back": "CHOP x3 + RT beat CHOP x8 at 5 years, but the curves met with long follow-up: too little chemo leads to late distant relapse.",
+   "sourceBlockId": "b-nd-swog",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-ecog",
+   "front": "ECOG 1484 result?",
+   "back": "After CR to CHOP x8, 30 Gy improved 6-year DFS (73% vs 56%); no OS difference.",
+   "sourceBlockId": "b-nd-early-trials",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-flyer",
+   "front": "FLYER result?",
+   "back": "Age 18-60, aaIPI 0, under 7.5 cm: R-CHOP x4 + R x2 equal to R-CHOP x6 (3-year PFS 96% vs 94%); no RT.",
+   "sourceBlockId": "b-nd-flyer-s1001",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-s1001",
+   "front": "S1001 design?",
+   "back": "R-CHOP x3, interim PET: negative gets 1 more cycle, positive gets 36-45 Gy + ibritumomab; PFS 89% vs 86%.",
+   "sourceBlockId": "b-nd-flyer-s1001",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-lysa",
+   "front": "LYSA/GOELAMS 02-03 result?",
+   "back": "Non-bulky, PET CR after R-CHOP-14: EFS 89% without vs 92% with 40 Gy (not significant).",
+   "sourceBlockId": "b-nd-lysa",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-ricover",
+   "front": "RICOVER-noRTh lesson?",
+   "back": "Without RT to bulky sites, relapse after CR rose from about 4% to 22% in older patients (non-randomised comparison).",
+   "sourceBlockId": "b-nd-ricover",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-unfolder",
+   "front": "UNFOLDER result?",
+   "back": "Young bulky or extranodal DLBCL: RT improved 3-year EFS (84% vs 68%) and the observation arms closed, but PFS and OS did not differ significantly (full report 2023).",
+   "sourceBlockId": "b-nd-unfolder",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-bc",
+   "front": "British Columbia PET-guided rule for advanced DLBCL?",
+   "back": "Only end-of-R-CHOP PET-positive sites get RT; they then do as well as PET-negative patients.",
+   "sourceBlockId": "b-nd-bc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-adv-ind",
+   "front": "Reasons to consider RT in advanced DLBCL?",
+   "back": "Initial bulk, residual Deauville 4-5 in few sites, skeletal disease, dangerous sites (epidural, orbit), incomplete chemo.",
+   "sourceBlockId": "b-nd-adv-indications",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-isrt",
+   "front": "ISRT CTV for DLBCL after chemo?",
+   "back": "The pre-chemotherapy disease extent, edited off normal tissue that was displaced, plus margin for uncertainty; no adjacent uninvolved nodes.",
+   "sourceBlockId": "b-nd-isrt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-bnli",
+   "front": "BNLI dose trial result?",
+   "back": "Aggressive NHL: 30 Gy/15 = 40-45 Gy. Indolent: 24 Gy/12 = 40-45 Gy.",
+   "sourceBlockId": "b-nd-dose-evidence",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-dose-pr",
+   "front": "Dose for a residual Deauville 4 after R-CHOP?",
+   "back": "36-50 Gy (NCCN); about 40 Gy or more (8e chapter).",
+   "sourceBlockId": "b-nd-dose-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-dose-alone",
+   "front": "Dose for DLBCL treated with radiation alone?",
+   "back": "40-55 Gy to the involved site (about 40 Gy usual).",
+   "sourceBlockId": "b-nd-dose-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-pmbcl",
+   "front": "IELSG-37 result?",
+   "back": "PMBCL in complete metabolic response: 30 Gy vs observation, 30-month PFS 98.5% vs 96.2% (non-inferior), 5-year OS 99% both; RT can be omitted after CMR (Martelli, JCO 2024).",
+   "sourceBlockId": "b-nd-pmbcl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-testis",
+   "front": "Testicular DLBCL treatment (IELSG-10)?",
+   "back": "R-CHOP x6, CNS prophylaxis, scrotal RT about 25-30 Gy, nodal RT for stage II.",
+   "sourceBlockId": "b-nd-testis",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-bridge",
+   "front": "Bridging RT before CAR-T: timing and dose?",
+   "back": "After apheresis; about 36-40 Gy in 3 Gy fractions if all disease is coverable, else 20-30 Gy to key sites.",
+   "sourceBlockId": "b-nd-bridge",
+   "kind": "manual"
+  },
+  {
+   "id": "c-nd-parma",
+   "front": "Parma trial?",
+   "back": "Chemosensitive relapsed DLBCL: ASCT beat DHAP (PFS 46% vs 12%); bulky sites irradiated in both arms.",
+   "sourceBlockId": "b-nd-relapse",
+   "kind": "manual"
+  }
+ ]
+}

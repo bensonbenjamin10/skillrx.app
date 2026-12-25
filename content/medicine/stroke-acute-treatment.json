@@ -51,6 +51,28 @@
     "q-sact-dose",
     "q-sact-largecore"
   ],
+  "concepts": [
+    {
+      "slug": "stroke-thrombolysis",
+      "name": "Thrombolysis in stroke",
+      "definition": [
+        {
+          "text": "For a disabling deficit within 4.5 hours of last known well, with no blood or large established infarct on CT. A mild, non-disabling deficit does better on dual antiplatelets."
+        }
+      ],
+      "block": "b-sact-ivt-who"
+    },
+    {
+      "slug": "mechanical-thrombectomy",
+      "name": "Mechanical thrombectomy",
+      "definition": [
+        {
+          "text": "Clot removal by catheter for occlusion of the internal carotid or first part of the middle cerebral artery. For about every three patients treated, one ends up less disabled."
+        }
+      ],
+      "block": "b-sact-evt-what"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -85,7 +107,21 @@
           "bold": true
         },
         {
-          "text": " and no large established infarct. A disabling deficit is one that would stop the patient doing their daily life: aphasia, a useless hand, a hemianopia, inability to walk. It counts whatever the NIHSS. A "
+          "text": " and no large established infarct. A disabling deficit is one that would stop the patient doing their daily life: "
+        },
+        {
+          "text": "aphasia",
+          "concept": "aphasia"
+        },
+        {
+          "text": ", a useless hand, a hemianopia, inability to walk. It counts whatever the "
+        },
+        {
+          "text": "NIHSS",
+          "concept": "nihss"
+        },
+        {
+          "text": ". A "
         },
         {
           "text": "mild, non-disabling",
@@ -371,7 +407,14 @@
           "bold": true
         },
         {
-          "text": " may be treated. A large-vessel occlusion "
+          "text": " may be treated. A "
+        },
+        {
+          "text": "large-vessel occlusion",
+          "concept": "large-vessel-occlusion"
+        },
+        {
+          "text": " "
         },
         {
           "text": "4.5 to 24 hours",
@@ -1148,7 +1191,14 @@
                 "bold": true
               },
               {
-                "text": ", or another reason to lower it (heart failure, dissection, ACS, eclampsia); restart usual drugs when stable"
+                "text": ", or another reason to lower it (heart failure, dissection, ACS, "
+              },
+              {
+                "text": "eclampsia",
+                "concept": "eclampsia"
+              },
+              {
+                "text": "); restart usual drugs when stable"
               }
             ]
           ]
@@ -1213,7 +1263,14 @@
               "bold": true
             },
             {
-              "text": ". Tight control to 80 to 130 adds hypoglycaemia without benefit."
+              "text": ". Tight control to 80 to 130 adds "
+            },
+            {
+              "text": "hypoglycaemia",
+              "concept": "hypoglycaemia"
+            },
+            {
+              "text": " without benefit."
             }
           ]
         },
@@ -1241,7 +1298,14 @@
           "id": "i-statin",
           "text": [
             {
-              "text": "Start a high-intensity statin."
+              "text": "Start a "
+            },
+            {
+              "text": "high-intensity statin",
+              "concept": "high-intensity-statin"
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1341,7 +1405,8 @@
         },
         {
           "text": "cryoprecipitate",
-          "bold": true
+          "bold": true,
+          "concept": "cryoprecipitate"
         },
         {
           "text": " (10 units, repeated if fibrinogen stays below 150 mg/dL) or "
@@ -1360,8 +1425,13 @@
       "id": "b-sact-angioedema",
       "content": [
         {
-          "text": "Orolingual angioedema",
+          "text": "Orolingual ",
           "bold": true
+        },
+        {
+          "text": "angioedema",
+          "bold": true,
+          "concept": "angioedema"
         },
         {
           "text": " complicates thrombolysis in a small number, more often in patients on an "
@@ -1971,6 +2041,9 @@
       ],
       "teaches": [
         "b-sact-ivt-who"
+      ],
+      "concepts": [
+        "stroke-thrombolysis"
       ]
     },
     {

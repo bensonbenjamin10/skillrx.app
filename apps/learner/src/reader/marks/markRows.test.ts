@@ -1,7 +1,7 @@
 import type { Block, Highlight } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { sectionsOf } from '../model';
-import { bodyLine, countLine, doorLabel, firstWords, markRows, LIT_FADE, LIT_MS, nudge, partText, spokenRow, tabName } from './markRows';
+import { bodyLine, countLine, firstWords, markRows, LIT_FADE, LIT_MS, nudge, partText, spokenRow, tabName } from './markRows';
 
 const t = (text: string) => [{ text }];
 const BLOCKS = [
@@ -107,11 +107,9 @@ describe('My marks: the list is in the note’s order', () => {
 });
 
 describe('My marks: its words', () => {
-  it('counts, the door and the tab’s name', () => {
+  it('counts, and the tab’s name', () => {
     expect(countLine(1)).toBe('1 mark');
     expect(countLine(5)).toBe('5 marks, in reading order');
-    expect(doorLabel(0)).toBe('My marks');
-    expect(doorLabel(5)).toBe('My marks (5)');
     expect(tabName(one(hl({ block: 'b-table', part: 'r2' })), true)).toBe('Kept from Rx: Row, Inflammatory. Opens in My marks');
     expect(tabName(undefined, false)).toBe('Your highlight. Opens in My marks');
   });

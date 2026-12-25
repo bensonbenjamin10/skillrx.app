@@ -1,0 +1,2541 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "physdos-machines-beam-data",
+  "title": "Treatment machines and photon beam data: kV units, cobalt, linacs and newer platforms, PDD, TAR and TMR, output factors, wedges and monitor units",
+  "book": "perez-brady-8e",
+  "chapter": 6,
+  "order": 3,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 36
+   },
+   {
+    "segment": "practice",
+    "minutes": 17
+   }
+  ],
+  "aliases": [
+   "Linear accelerator components",
+   "Cobalt-60 teletherapy",
+   "Percentage depth dose",
+   "Tissue-maximum ratio",
+   "Mayneord F factor",
+   "Output factor Sc and Sp",
+   "Wedge angle and hinge angle",
+   "Monitor unit calculation",
+   "Helical tomotherapy",
+   "MR-linac",
+   "CT simulator",
+   "Geometric penumbra"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 601,
+   "to": 705
+  },
+  "guidelines": [
+   "AAPM TG-71: monitor unit calculations for photon and electron beams (Gibbons, Med Phys 2014)",
+   "AAPM TG-114: verification of monitor unit calculations (Stern, Med Phys 2011)",
+   "AAPM TG-74: in-air output ratio Sc (Zhu, Med Phys 2009)",
+   "AAPM TG-142 (Klein 2009) and TG-198 (Hanley 2021) linac QA",
+   "AAPM TG-306: tomotherapy QA (Chen, Med Phys 2023)",
+   "AAPM TG-180: image guidance dose (Ding, Med Phys 2018)",
+   "AAPM TG-66: CT simulator QA (Mutic, Med Phys 2003)",
+   "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-22T12:00:00Z"
+ },
+ "warmup": [
+  "q-pm-cobalt",
+  "q-pm-tmr"
+ ],
+ "concepts": [
+  {
+   "slug": "ro-cobalt-60-unit",
+   "name": "Cobalt-60 teletherapy unit",
+   "definition": [
+    {
+     "text": "Gamma-ray machine (mean 1.25 MeV, dmax 0.5 cm). Half-life is 5.27 years, so output falls about 1% a month. Simple and cheap to run, but with a wide penumbra."
+    }
+   ],
+   "block": "b-pm-cobalt"
+  },
+  {
+   "slug": "ro-penumbra",
+   "name": "Penumbra",
+   "definition": [
+    {
+     "text": "The blurred edge of a radiation field, from source size, transmission through the collimator edge and scatter in the patient. Wide on cobalt units, small on linacs."
+    }
+   ],
+   "block": "b-pm-penumbra"
+  },
+  {
+   "slug": "ro-orthovoltage",
+   "name": "Orthovoltage and kilovoltage x-rays",
+   "definition": [
+    {
+     "text": "X-ray beams of 150 to 500 kV (superficial: 50 to 150 kVp). Maximum dose is at the surface with quick fall-off, and bone absorbs more. Now used for skin and superficial bone."
+    }
+   ],
+   "block": "b-pm-kv"
+  },
+  {
+   "slug": "ro-flattening-filter-free",
+   "name": "Flattening-filter-free (FFF) beams",
+   "definition": [
+    {
+     "text": "Linac beams without the flattening filter: dose rate two to four times higher and less out-of-field dose, but a cone-shaped profile. They suit SBRT and small fields."
+    }
+   ],
+   "block": "b-pm-head"
+  },
+  {
+   "slug": "ro-mr-linac",
+   "name": "MR-linac",
+   "definition": [
+    {
+     "text": "Linac built with an MRI scanner (0.35 T or 1.5 T) for soft-tissue imaging during treatment and online replanning. The field bends secondary electrons, so dose calculation must include it."
+    }
+   ],
+   "block": "b-pm-platforms"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-pm-kv-cobalt",
+   "level": 1,
+   "text": "Kilovoltage units, cobalt-60 and the Gamma Knife",
+   "minutes": 7
+  },
+  {
+   "type": "table",
+   "id": "b-pm-kv",
+   "caption": "Kilovoltage x-ray units by penetration",
+   "rowHeaders": true,
+   "columns": [
+    "Unit",
+    "Tube voltage",
+    "Typical HVL",
+    "Distance and collimation",
+    "Use today"
+   ],
+   "rows": [
+    {
+     "id": "r-kv-c",
+     "cells": [
+      [
+       {
+        "text": "Contact",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "40 to 50 kVp"
+       }
+      ],
+      [
+       {
+        "text": "About 0.6 mm Al"
+       }
+      ],
+      [
+       {
+        "text": "SSD 2 cm or less; axial rod tube"
+       }
+      ],
+      [
+       {
+        "text": "Endocavitary ("
+       },
+       {
+        "text": "Papillon",
+        "concept": "ro-contact-x-ray-brachytherapy"
+       },
+       {
+        "text": ") treatment of selected small rectal cancers"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-kv-s",
+     "cells": [
+      [
+       {
+        "text": "Superficial",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "50 to 150 kVp"
+       }
+      ],
+      [
+       {
+        "text": "1 to 8 mm Al"
+       }
+      ],
+      [
+       {
+        "text": "SSD 15 to 20 cm; cones, lead cut-outs"
+       }
+      ],
+      [
+       {
+        "text": "Skin cancers"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-kv-o",
+     "cells": [
+      [
+       {
+        "text": "Orthovoltage (deep therapy)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "150 to 500 kV (mostly 200 to 300)"
+       }
+      ],
+      [
+       {
+        "text": "1 to 4 mm Cu"
+       }
+      ],
+      [
+       {
+        "text": "SSD about 50 cm; cones; Thoraeus filter"
+       }
+      ],
+      [
+       {
+        "text": "Few remain; skin and superficial bone"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-kv-text",
+   "content": [
+    {
+     "text": "A kilovoltage tube accelerates electrons from a heated filament straight onto a tungsten anode with the full tube voltage; added filters set the HVL. Kilovoltage beams give their "
+    },
+    {
+     "text": "maximum dose at the surface",
+     "bold": true
+    },
+    {
+     "text": " with no buildup, fall off quickly with depth, and spread sideways, so isodoses bulge. Bone absorbs much more than soft tissue at these energies. They remain useful for skin cancer and are the basis of "
+    },
+    {
+     "text": "electronic brachytherapy",
+     "concept": "ro-electronic-brachytherapy"
+    },
+    {
+     "text": " and some intraoperative units. Technique (cones, lead, HVL choice, bolus) is in \"Skin radiation technique (kilovoltage, electrons, bolus, moulds), Merkel cell carcinoma and melanoma\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-cobalt",
+   "content": [
+    {
+     "text": "Cobalt-60",
+     "bold": true
+    },
+    {
+     "text": " is made in a reactor by neutron capture in Co-59. It decays by beta emission to nickel-60, which releases two gamma-rays of "
+    },
+    {
+     "text": "1.17 and 1.33 MeV",
+     "bold": true
+    },
+    {
+     "text": " (mean 1.25 MeV). The half-life is "
+    },
+    {
+     "text": "5.27 years",
+     "bold": true
+    },
+    {
+     "text": ", so output falls by about 1% a month and treatment times are recalculated monthly; sources are replaced about every 5 years. Teletherapy sources hold about 5,000 to 15,000 Ci in a cylinder "
+    },
+    {
+     "text": "1.5 to 2 cm across",
+     "bold": true
+    },
+    {
+     "text": ", which is the root of cobalt's weaknesses: a "
+    },
+    {
+     "text": "wide geometric penumbra",
+     "bold": true
+    },
+    {
+     "text": " and poor flatness for large fields. dmax is "
+    },
+    {
+     "text": "0.5 cm",
+     "bold": true
+    },
+    {
+     "text": " and the 50% depth a little beyond 10 cm for a 10 × 10 cm field at SSD 80 cm. Its strengths are a constant, predictable output, simple mechanics, low running cost and tolerance of unstable power. In most high-income countries cobalt units have been replaced by linacs, but they remain an important part of radiotherapy in low- and middle-income settings."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-penumbra",
+   "content": [
+    {
+     "text": "Geometric penumbra",
+     "bold": true
+    },
+    {
+     "text": " is the blurred field edge caused by a source of finite size. By similar triangles, its width at depth d is "
+    },
+    {
+     "text": "P = s × (SSD + d − SDD) / SDD",
+     "bold": true
+    },
+    {
+     "text": ", where s is the source diameter and SDD the source-to-diaphragm distance. A 2 cm source at SSD 80 cm with the collimator 45 cm from the source gives about 1.6 cm at the surface. Penumbra shrinks with a "
+    },
+    {
+     "text": "smaller source",
+     "bold": true
+    },
+    {
+     "text": ", a "
+    },
+    {
+     "text": "longer SDD",
+     "bold": true
+    },
+    {
+     "text": " (the reason for "
+    },
+    {
+     "text": "penumbra trimmers",
+     "bold": true
+    },
+    {
+     "text": " close to the skin) and a "
+    },
+    {
+     "text": "shorter SSD",
+     "bold": true
+    },
+    {
+     "text": ". The total penumbra also includes transmission through the collimator edge and scatter in the patient. A linac's focal spot is only a few millimetres, so its geometric penumbra is small."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-pm-india",
+   "content": [
+    {
+     "text": "India builds its own cobalt units. The "
+    },
+    {
+     "text": "Bhabhatron",
+     "bold": true,
+     "concept": "ro-bhabhatron"
+    },
+    {
+     "text": " teletherapy machine, developed by "
+    },
+    {
+     "text": "BARC",
+     "bold": true
+    },
+    {
+     "text": " and manufactured by Panacea Medical Technologies, is installed across India and has been donated to other countries through the IAEA; its lower capital and running costs make it valuable where power and engineering support are uneven. Indian centres now also install domestically made linacs. Whatever the machine, AERB licensing covers its type approval, room layout, commissioning and periodic QA, and cobalt source loading, transport and return to the supplier need AERB authorisation."
+    }
+   ],
+   "sources": [
+    "BARC: Bhabhatron teletherapy unit",
+    "IAEA: Setting up a radiotherapy programme (2008)",
+    "AERB Safety Code AERB/RF-MED/SC-1 (Rev. 1)"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-pen",
+   "questionId": "q-pm-pen"
+  },
+  {
+   "type": "text",
+   "id": "b-pm-gk",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "Gamma Knife",
+     "bold": true
+    },
+    {
+     "text": " is a dedicated cranial radiosurgery unit that focuses many cobalt sources on one point. Models U, B and C carry "
+    },
+    {
+     "text": "201 sources",
+     "bold": true
+    },
+    {
+     "text": " about 40 cm from the focus and use one of four external collimator helmets (4, 8, 14 or 18 mm). The "
+    },
+    {
+     "text": "Perfexion",
+     "bold": true
+    },
+    {
+     "text": " (2006) and "
+    },
+    {
+     "text": "Icon",
+     "bold": true
+    },
+    {
+     "text": " (2015) carry "
+    },
+    {
+     "text": "192 sources in 8 movable sectors of 24",
+     "bold": true
+    },
+    {
+     "text": ", with internal tungsten collimators of 4, 8 and 16 mm and a couch that moves the patient to each shot. Each \"shot\" combines a collimator size, any blocked sectors, a time and a position. The Icon adds "
+    },
+    {
+     "text": "cone-beam CT",
+     "bold": true
+    },
+    {
+     "text": " and infrared tracking of a nose marker, so treatments can be frameless with a thermoplastic mask and fractionated; the Esprit (2022) refines planning and positioning. Platform choice and dosing are in \"Stereotactic radiosurgery of the CNS: radiobiology, platforms, plan quality, dose by size and normal-tissue risk\"."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-cobalt",
+   "questionId": "q-pm-cobalt"
+  },
+  {
+   "type": "heading",
+   "id": "h-pm-linac",
+   "level": 1,
+   "text": "The linear accelerator and the newer delivery machines",
+   "minutes": 10
+  },
+  {
+   "type": "list",
+   "id": "b-pm-chain",
+   "style": "number",
+   "items": [
+    {
+     "id": "i-ch-mod",
+     "text": [
+      {
+       "text": "Modulator",
+       "bold": true
+      },
+      {
+       "text": ": pulsed high-voltage DC to the microwave source and the electron gun"
+      }
+     ]
+    },
+    {
+     "id": "i-ch-rf",
+     "text": [
+      {
+       "text": "Magnetron",
+       "bold": true
+      },
+      {
+       "text": " (an oscillator, common at lower energies) or "
+      },
+      {
+       "text": "klystron",
+       "bold": true
+      },
+      {
+       "text": " (an amplifier fed by a small RF driver, for high power) makes S-band microwaves at about 3 GHz (2,856 MHz)"
+      }
+     ]
+    },
+    {
+     "id": "i-ch-wg",
+     "text": [
+      {
+       "text": "Waveguide",
+       "bold": true
+      },
+      {
+       "text": " carries the microwaves; a "
+      },
+      {
+       "text": "circulator",
+       "bold": true
+      },
+      {
+       "text": " stops reflected power returning to the source"
+      }
+     ]
+    },
+    {
+     "id": "i-ch-gun",
+     "text": [
+      {
+       "text": "Electron gun",
+       "bold": true
+      },
+      {
+       "text": " (heated filament) injects electrons into the "
+      },
+      {
+       "text": "accelerating structure",
+       "bold": true
+      },
+      {
+       "text": ", a stack of cavities in which the microwave field drives them in bunches: travelling-wave (electrons ride the wave) or standing-wave (shorter, with side-coupled cavities)"
+      }
+     ]
+    },
+    {
+     "id": "i-ch-bend",
+     "text": [
+      {
+       "text": "Bending magnet",
+       "bold": true
+      },
+      {
+       "text": " (usually 270°, achromatic) turns the beam of a long horizontal structure towards the patient; low-energy straight-through machines (4 to 6 MV) need none"
+      }
+     ]
+    },
+    {
+     "id": "i-ch-head",
+     "text": [
+      {
+       "text": "Treatment head",
+       "bold": true
+      },
+      {
+       "text": ": target (photons) or scattering foils (electrons), primary collimator, flattening filter, two independent "
+      },
+      {
+       "text": "monitor chambers",
+       "bold": true
+      },
+      {
+       "text": ", jaws and "
+      },
+      {
+       "text": "MLC",
+       "bold": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-head",
+   "content": [
+    {
+     "text": "Megavoltage bremsstrahlung is forward-peaked, so a conical "
+    },
+    {
+     "text": "flattening filter",
+     "bold": true
+    },
+    {
+     "text": " makes the profile flat at about 10 cm depth (with \"horns\" near dmax and a softer beam off axis). "
+    },
+    {
+     "text": "Flattening-filter-free (FFF)",
+     "bold": true
+    },
+    {
+     "text": " beams leave it out: dose rates two to four times higher, less head scatter, leakage and out-of-field dose, but a cone-shaped profile; they suit SBRT and small fields. Two independent sealed "
+    },
+    {
+     "text": "transmission ion chambers",
+     "bold": true
+    },
+    {
+     "text": " measure the delivered dose in monitor units, the dose rate and the field symmetry, and either can stop the beam; most centres calibrate so that "
+    },
+    {
+     "text": "1 MU = 1 cGy at dmax",
+     "bold": true
+    },
+    {
+     "text": " for a 10 × 10 cm field at the reference distance. In "
+    },
+    {
+     "text": "electron mode",
+     "bold": true
+    },
+    {
+     "text": " the target is withdrawn, the beam current is cut about a thousandfold, and "
+    },
+    {
+     "text": "dual scattering foils",
+     "bold": true
+    },
+    {
+     "text": " spread the pencil beam; an applicator collimates it near the skin, and bremsstrahlung from foils and collimators contaminates the beam with x-rays, a few per cent of the maximum dose. Shaping comes from the "
+    },
+    {
+     "text": "MLC",
+     "bold": true
+    },
+    {
+     "text": ": tungsten leaves of 5 mm (2.5 mm on high-definition designs) at isocentre, moved step-and-shoot, as a sliding window, or with gantry rotation in "
+    },
+    {
+     "text": "VMAT",
+     "bold": true
+    },
+    {
+     "text": "; non-coplanar \"4π\" plans add couch and collimator motion. Kilovoltage "
+    },
+    {
+     "text": "cone-beam CT",
+     "bold": true
+    },
+    {
+     "text": " on the gantry makes the machine an IGRT linac; its imaging dose is reviewed in AAPM TG-180."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pm-platforms",
+   "caption": "Newer delivery machines",
+   "rowHeaders": true,
+   "columns": [
+    "Machine",
+    "Beam and collimation",
+    "Imaging and special points"
+   ],
+   "rows": [
+    {
+     "id": "r-pl-tomo",
+     "cells": [
+      [
+       {
+        "text": "Helical tomotherapy",
+        "bold": true
+       },
+       {
+        "text": " (ring, 85 cm SAD)"
+       }
+      ],
+      [
+       {
+        "text": "6 MV, no flattening filter; fan beam with jaws of 1, 2.5 or 5 cm; "
+       },
+       {
+        "text": "64-leaf binary MLC",
+        "bold": true
+       },
+       {
+        "text": " (6.25 mm leaves); couch moves through the bore while the gantry turns"
+       }
+      ],
+      [
+       {
+        "text": "MVCT with the beam detuned (about 3.5 MV); plan parameters "
+       },
+       {
+        "text": "pitch",
+        "bold": true
+       },
+       {
+        "text": " (couch travel per turn / field width, usually 0.2 to 0.5) and "
+       },
+       {
+        "text": "modulation factor",
+        "bold": true
+       },
+       {
+        "text": "; long fields for craniospinal and TBI-like targets (QA: TG-306)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pl-hal",
+     "cells": [
+      [
+       {
+        "text": "Halcyon / Ethos",
+        "bold": true
+       },
+       {
+        "text": " (O-ring)"
+       }
+      ],
+      [
+       {
+        "text": "6 MV FFF only; "
+       },
+       {
+        "text": "dual-layer MLC",
+        "bold": true
+       },
+       {
+        "text": " of 1 cm leaves offset by half a leaf (5 mm effective) and no jaws; "
+       },
+       {
+        "text": "no electrons",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Image-guided every fraction; designed for throughput and simple service, including low-resource settings; Ethos adds online adaptive planning"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pl-mr",
+     "cells": [
+      [
+       {
+        "text": "MR-linacs",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "MRIdian: 0.35 T, first with three Co-60 heads, from 2017 a 6 MV linac. "
+       },
+       {
+        "text": "Unity",
+        "bold": true
+       },
+       {
+        "text": ": 1.5 T with 7 MV, MLC leaves about 7 mm"
+       }
+      ],
+      [
+       {
+        "text": "Soft-tissue imaging during treatment and "
+       },
+       {
+        "text": "online adaptive",
+        "bold": true
+       },
+       {
+        "text": " replanning; the magnetic field bends secondary electrons, so dose calculation includes the field, chambers need field corrections, and implants must be screened"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pl-ck",
+     "cells": [
+      [
+       {
+        "text": "CyberKnife",
+        "bold": true
+       },
+       {
+        "text": " (robotic, non-isocentric)"
+       }
+      ],
+      [
+       {
+        "text": "Compact X-band (about 9 GHz) 6 MV linac on an industrial robot; fixed cones, a variable Iris, or an MLC"
+       }
+      ],
+      [
+       {
+        "text": "Paired ceiling-mounted kV sources and floor detectors track the target during treatment; Synchrony follows breathing motion"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pl-bgrt",
+     "cells": [
+      [
+       {
+        "text": "Biology-guided RT",
+        "bold": true
+       },
+       {
+        "text": " (RefleXion X1)"
+       }
+      ],
+      [
+       {
+        "text": "6 MV on a fast ring with a binary MLC"
+       }
+      ],
+      [
+       {
+        "text": "PET detectors on the ring use the tumour's own emissions to steer the beam (biology-guided radiotherapy)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-fff",
+   "questionId": "q-pm-fff"
+  },
+  {
+   "type": "trap",
+   "id": "b-pm-mr-trap",
+   "title": "Where people go wrong: planning an MR-linac case like a C-arm case",
+   "content": [
+    {
+     "text": "In a 1.5 T field, electrons leaving tissue into air are curled back by the Lorentz force (the "
+    },
+    {
+     "text": "electron return effect",
+     "bold": true,
+     "concept": "ro-electron-return-effect"
+    },
+    {
+     "text": "), raising dose at tissue-air surfaces such as the skin of the exit side, the rectum next to gas or a lung cavity. Plans must be calculated with the field included (Monte Carlo), and gas or air changes between fractions are one reason to adapt online."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-particles",
+   "content": [
+    {
+     "text": "Protons need 70 to 250 MeV to reach all clinical depths, from one of three machines. A "
+    },
+    {
+     "text": "cyclotron",
+     "bold": true
+    },
+    {
+     "text": " (Lawrence, 1929) gives a continuous beam at a fixed energy, which a degrader then lowers (making neutrons and activation in the process). A "
+    },
+    {
+     "text": "synchrotron",
+     "bold": true
+    },
+    {
+     "text": " ramps the magnetic field and frequency together, so it can change energy directly, at the cost of size. A "
+    },
+    {
+     "text": "synchrocyclotron",
+     "bold": true
+    },
+    {
+     "text": " with superconducting magnets is compact enough for single-room systems and can even be gantry-mounted. Beams are spread by "
+    },
+    {
+     "text": "passive scattering",
+     "bold": true
+    },
+    {
+     "text": " or, now mostly, "
+    },
+    {
+     "text": "pencil-beam scanning",
+     "bold": true
+    },
+    {
+     "text": ", which also cuts the neutron dose. Carbon ions need about 400 MeV per nucleon for 25 to 30 cm depth and therefore a synchrotron. Fast neutrons came from cyclotron protons or deuterons on beryllium. Very-high-energy electrons (150 to 250 MeV) and ultra-high dose-rate FLASH beams (40 Gy/s or more) are under development; see \"Delivering particle therapy: accelerators, pencil-beam scanning and IMPT, carbon and helium ions, neutrons, BNCT and FLASH\" and \"FLASH and spatially fractionated radiotherapy: the FLASH effect, FAST-01, GRID and lattice\"."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-sim",
+   "content": [
+    {
+     "text": "Simulators",
+     "bold": true
+    },
+    {
+     "text": " fix the beam arrangement before treatment. The "
+    },
+    {
+     "text": "conventional simulator",
+     "bold": true
+    },
+    {
+     "text": ", a diagnostic tube and imager on a gantry that copies the treatment machine's movements, has been almost entirely replaced by the "
+    },
+    {
+     "text": "CT simulator",
+     "bold": true
+    },
+    {
+     "text": ": a CT scanner with a wide bore (80 to 90 cm instead of the diagnostic 70 cm, so breast boards and immobilisation fit), a flat couch top, movable external lasers for marking, and a DICOM link to virtual simulation (beam's-eye views and digitally reconstructed radiographs). 4D-CT, iterative reconstruction, metal-artefact reduction and "
+    },
+    {
+     "text": "dual-energy CT",
+     "concept": "ro-dual-energy-ct"
+    },
+    {
+     "text": " have come over from diagnostic radiology. PET/CT and MR simulators are spreading, but most centres borrow these scans from radiology; MR used for planning needs distortion checks (AAPM TG-284 covers MR simulation QA; CT simulator QA is AAPM TG-66)."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-mr",
+   "questionId": "q-pm-mr"
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-tomo",
+   "questionId": "q-pm-tomo"
+  },
+  {
+   "type": "heading",
+   "id": "h-pm-cax",
+   "level": 1,
+   "text": "Central-axis dose: PDD, TAR, TMR and the scatter factors",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-pm-pdd",
+   "content": [
+    {
+     "text": "Percentage depth dose",
+     "bold": true,
+     "concept": "ro-percentage-depth-dose"
+    },
+    {
+     "text": " (PDD)",
+     "bold": true
+    },
+    {
+     "text": " is the dose at depth d on the central axis as a percentage of the dose at a reference depth, usually dmax, with the "
+    },
+    {
+     "text": "SSD fixed",
+     "bold": true
+    },
+    {
+     "text": ". It rises with "
+    },
+    {
+     "text": "beam energy",
+     "bold": true
+    },
+    {
+     "text": " (more penetration), "
+    },
+    {
+     "text": "field size",
+     "bold": true
+    },
+    {
+     "text": " (more phantom scatter reaching the axis) and "
+    },
+    {
+     "text": "SSD",
+     "bold": true
+    },
+    {
+     "text": " (inverse square flattens with distance), and it falls with depth beyond dmax. For a rectangle, the "
+    },
+    {
+     "text": "equivalent square",
+     "bold": true
+    },
+    {
+     "text": " (side ≈ 4 × area / perimeter) gives the square field with the same central-axis scatter. Depth of dmax grows with energy because the secondary electrons travel further: from 0.5 cm for Co-60 to about 1 cm at 4 MV and over 3.5 cm at 25 MV (8e values)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pm-pdd-table",
+   "caption": "Typical central-axis data, 10 × 10 cm field (each machine has its own commissioned values)",
+   "rowHeaders": true,
+   "columns": [
+    "Beam",
+    "dmax",
+    "PDD at 10 cm depth"
+   ],
+   "rows": [
+    {
+     "id": "r-pd-co",
+     "cells": [
+      [
+       {
+        "text": "Co-60",
+        "bold": true
+       },
+       {
+        "text": " (SSD 80 cm)"
+       }
+      ],
+      [
+       {
+        "text": "0.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "About 55%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pd-6",
+     "cells": [
+      [
+       {
+        "text": "6 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "About 1.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "About 67%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pd-10",
+     "cells": [
+      [
+       {
+        "text": "10 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "About 2.4 cm"
+       }
+      ],
+      [
+       {
+        "text": "About 73%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-pd-18",
+     "cells": [
+      [
+       {
+        "text": "18 MV",
+        "bold": true
+       },
+       {
+        "text": " (SSD 100 cm)"
+       }
+      ],
+      [
+       {
+        "text": "About 3 to 3.5 cm"
+       }
+      ],
+      [
+       {
+        "text": "About 79 to 80%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-mayneord",
+   "content": [
+    {
+     "text": "PDD tables are measured at one SSD. To use them at another SSD, the "
+    },
+    {
+     "text": "Mayneord F factor",
+     "bold": true
+    },
+    {
+     "text": " corrects only the inverse-square part: "
+    },
+    {
+     "text": "F = [(f₂ + dm)/(f₁ + dm)]² × [(f₁ + d)/(f₂ + d)]²",
+     "bold": true
+    },
+    {
+     "text": ", where f₁ is the table SSD, f₂ the new SSD, dm the depth of maximum dose and d the depth. Extending the SSD raises the PDD (about 2.6% relative at 10 cm when a 6 MV beam goes from 100 to 120 cm). Because it ignores the change in scatter, the F factor slightly "
+    },
+    {
+     "text": "overestimates",
+     "bold": true
+    },
+    {
+     "text": " the gain for large fields at depth, which matters at the extended distances of TBI."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-pm-dose-table",
+   "caption": "The central-axis dose ratios compared",
+   "rowHeaders": true,
+   "columns": [
+    "Quantity",
+    "Reference dose",
+    "Depends on SSD?",
+    "Where it is used"
+   ],
+   "rows": [
+    {
+     "id": "r-dq-pdd",
+     "cells": [
+      [
+       {
+        "text": "PDD",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at dmax on the same beam (SSD fixed)"
+       }
+      ],
+      [
+       {
+        "text": "Yes",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Fixed-SSD set-ups; electron beams"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dq-tar",
+     "cells": [
+      [
+       {
+        "text": "TAR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose in free space (in air, small mass of phantom) at the same point"
+       }
+      ],
+      [
+       {
+        "text": "Essentially no"
+       }
+      ],
+      [
+       {
+        "text": "Co-60 and kV; rotation therapy historically. The value at dmax is the "
+       },
+       {
+        "text": "backscatter (peak scatter) factor",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dq-tpr",
+     "cells": [
+      [
+       {
+        "text": "TPR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at the same point with a fixed reference depth of phantom above it"
+       }
+      ],
+      [
+       {
+        "text": "Essentially no"
+       }
+      ],
+      [
+       {
+        "text": "Isocentric calculations; TPR20,10 for beam quality"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dq-tmr",
+     "cells": [
+      [
+       {
+        "text": "TMR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Dose at the same point with dmax (or a fixed depth at least as deep as the largest dmax) above it"
+       }
+      ],
+      [
+       {
+        "text": "Essentially no"
+       }
+      ],
+      [
+       {
+        "text": "Isocentric (SAD) MU calculations",
+        "bold": true
+       },
+       {
+        "text": " on linacs"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-dq-sar",
+     "cells": [
+      [
+       {
+        "text": "SAR and SMR",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "TAR (or TMR) of the field minus that of a zero-area field"
+       }
+      ],
+      [
+       {
+        "text": "Essentially no"
+       }
+      ],
+      [
+       {
+        "text": "Scatter part for irregular fields (Clarkson integration)"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-mayneord",
+   "questionId": "q-pm-mayneord"
+  },
+  {
+   "type": "text",
+   "id": "b-pm-tar",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "tissue-air ratio",
+     "bold": true
+    },
+    {
+     "text": " divides the dose at a point in phantom by the dose at the same point in free space; since both are at the same distance from the source, the inverse square cancels and TAR depends only on depth, field size at that depth and energy. Its value at dmax is the "
+    },
+    {
+     "text": "backscatter or peak scatter factor",
+     "bold": true
+    },
+    {
+     "text": ": about 1.04 for Co-60 with a 10 × 10 cm field, but up to about 1.5 for orthovoltage beams with an HVL near 1 mm Cu, where scatter is large. Free-space dose needs an in-air reading with a buildup cap, impractical above about 3 MeV, so linacs use "
+    },
+    {
+     "text": "TPR and ",
+     "bold": true
+    },
+    {
+     "text": "TMR",
+     "bold": true,
+     "concept": "ro-tissue-maximum-ratio"
+    },
+    {
+     "text": ", which refer to a dose measured in phantom. "
+    },
+    {
+     "text": "Scatter-air ratios",
+     "bold": true
+    },
+    {
+     "text": " (SAR = TAR of the field minus TAR at zero field size; the 8e text prints an equals sign where a minus is meant) separate primary from scatter, so the scatter of an irregular field can be summed sector by sector (Clarkson's method)."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-output",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "output factor",
+     "bold": true
+    },
+    {
+     "text": " (total scatter factor, Sc,p) is the dose rate at dmax for a given field relative to that for 10 × 10 cm. It rises with field size for two separate reasons, and Khan's method splits them: "
+    },
+    {
+     "text": "Sc",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "collimator (head) scatter factor",
+     "bold": true
+    },
+    {
+     "text": ", from photons scattered in the flattening filter and collimators, depends only on the "
+    },
+    {
+     "text": "jaw opening",
+     "bold": true
+    },
+    {
+     "text": " and is measured "
+    },
+    {
+     "text": "in air",
+     "bold": true
+    },
+    {
+     "text": " with a buildup cap or mini-phantom (AAPM TG-74); "
+    },
+    {
+     "text": "Sp",
+     "bold": true
+    },
+    {
+     "text": ", the "
+    },
+    {
+     "text": "phantom scatter factor",
+     "bold": true
+    },
+    {
+     "text": ", depends only on the "
+    },
+    {
+     "text": "field actually irradiated in the patient",
+     "bold": true
+    },
+    {
+     "text": ", and is found as Sc,p / Sc. Keeping them apart matters whenever blocks or MLC shape the field inside the jaws, or the treatment distance differs from the reference. In very small fields both factors behave differently (source occlusion, lateral electron disequilibrium, detector volume averaging), which is the domain of TRS-483 and the SBRT note."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-pm-sc-trap",
+   "title": "Where people go wrong: taking Sc and Sp from the same field size",
+   "content": [
+    {
+     "text": "For a field set with "
+    },
+    {
+     "text": "20 × 20 cm jaws",
+     "bold": true
+    },
+    {
+     "text": " and shaped by the MLC to an effective 10 × 10 cm, head scatter comes from the open jaws but phantom scatter from the shaped field: use "
+    },
+    {
+     "text": "Sc(20 × 20) and Sp(10 × 10)",
+     "bold": true
+    },
+    {
+     "text": ". Taking both from the jaw setting overestimates the output and gives too few MU."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pm-tmr-pearl",
+   "content": [
+    {
+     "text": "PDD for fixed-SSD set-ups, TMR for isocentric set-ups.",
+     "bold": true
+    },
+    {
+     "text": " In an isocentric plan the SSD changes with every gantry angle and every patient, but TMR does not depend on SSD, so one table serves every beam."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-scsp",
+   "questionId": "q-pm-scsp"
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-tmr",
+   "questionId": "q-pm-tmr"
+  },
+  {
+   "type": "heading",
+   "id": "h-pm-offaxis",
+   "level": 1,
+   "text": "Isodoses, profiles, wedges and the monitor-unit calculation",
+   "minutes": 8
+  },
+  {
+   "type": "text",
+   "id": "b-pm-iso",
+   "content": [
+    {
+     "text": "An "
+    },
+    {
+     "text": "isodose chart",
+     "bold": true
+    },
+    {
+     "text": " joins points of equal dose, usually in 10% steps, normalised to dmax for a fixed-SSD beam or to the isocentre for an SAD beam. Its shape is set by energy (kilovoltage isodoses bulge sideways with scatter; megavoltage isodoses are flatter and more forward), source size (cobalt's wide penumbra), the flattening filter, field size and SSD. A "
+    },
+    {
+     "text": "dose profile",
+     "bold": true
+    },
+    {
+     "text": " samples the dose along one line across the beam, normalised to the central axis: "
+    },
+    {
+     "text": "flatness",
+     "bold": true
+    },
+    {
+     "text": " (variation over the central 80% of the field), "
+    },
+    {
+     "text": "symmetry",
+     "bold": true
+    },
+    {
+     "text": " (matching points either side) and "
+    },
+    {
+     "text": "penumbra",
+     "bold": true
+    },
+    {
+     "text": " (usually the 80% to 20% distance) are read from it. An in-air profile shows only the primary beam; an in-phantom profile adds scatter. Acceptance figures are typically flatness within about 3% and symmetry within about 2%, after which "
+    },
+    {
+     "text": "TG-142",
+     "concept": "ro-tg-142"
+    },
+    {
+     "text": " checks constancy against the commissioned baseline."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-wedge",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "wedge",
+     "bold": true
+    },
+    {
+     "text": " tilts the isodoses on purpose: to compensate for a sloping surface (breast tangents) or to even out dose where two beams cross. Physical wedges are metal (brass, steel or lead). The "
+    },
+    {
+     "text": "wedge angle",
+     "bold": true
+    },
+    {
+     "text": " is the angle between an isodose and the perpendicular to the central axis at a defined depth, now "
+    },
+    {
+     "text": "10 cm",
+     "bold": true
+    },
+    {
+     "text": " (older definitions used the 50% or 80% isodose). For two beams meeting at a "
+    },
+    {
+     "text": "hinge angle φ",
+     "bold": true
+    },
+    {
+     "text": ", the right wedge is "
+    },
+    {
+     "text": "θ = 90° − φ/2",
+     "bold": true
+    },
+    {
+     "text": ". The "
+    },
+    {
+     "text": "wedge factor",
+     "bold": true
+    },
+    {
+     "text": " is the ratio of central-axis dose with and without the wedge at a reference depth; check how a chart was normalised before using it, because isodoses drawn \"with the wedge factor included\" and \"without\" differ by that factor. A physical wedge "
+    },
+    {
+     "text": "hardens",
+     "bold": true
+    },
+    {
+     "text": " the beam, raising PDD at depth (nearly 7% at 12 cm for 4 MV with a 60° wedge in the 8e data). Most linacs now use a "
+    },
+    {
+     "text": "dynamic (enhanced) or virtual wedge",
+     "bold": true
+    },
+    {
+     "text": ", a jaw sweeping across the field while the beam is on, or a "
+    },
+    {
+     "text": "motorised universal 60° wedge",
+     "bold": true
+    },
+    {
+     "text": " mixed with open beam to give any angle up to 60°; these avoid hardening and lifting heavy wedges."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-pm-mu",
+   "content": [
+    {
+     "text": "The monitor units for a beam follow from the calibration (here 1 cGy/MU at dmax for 10 × 10 cm) divided by every factor that changes the dose at the prescription point (formalism of AAPM TG-71). For a "
+    },
+    {
+     "text": "fixed-SSD",
+     "bold": true
+    },
+    {
+     "text": " beam: "
+    },
+    {
+     "text": "MU = D / (k × Sc × Sp × PDD/100 × WF × TF × SSD factor)",
+     "bold": true
+    },
+    {
+     "text": ". For an "
+    },
+    {
+     "text": "isocentric",
+     "bold": true
+    },
+    {
+     "text": " beam: "
+    },
+    {
+     "text": "MU = D / (k × Sc × Sp × TMR × WF × TF × ISF)",
+     "bold": true
+    },
+    {
+     "text": ", where ISF is the inverse-square correction from the calibration point to the isocentre (1 if calibrated at the isocentre), WF the wedge factor and TF the tray factor. Every factor below 1 increases the MU."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-hinge",
+   "questionId": "q-pm-hinge"
+  },
+  {
+   "type": "table",
+   "id": "b-pm-mu-table",
+   "caption": "A worked isocentric MU calculation (6 MV, calibrated 1 cGy/MU at dmax for 10 × 10 cm at 100 cm from the source)",
+   "rowHeaders": false,
+   "columns": [
+    "Step",
+    "Value",
+    "Running result"
+   ],
+   "rows": [
+    {
+     "id": "r-mu-d",
+     "cells": [
+      [
+       {
+        "text": "Prescription at isocentre, 10 cm deep"
+       }
+      ],
+      [
+       {
+        "text": "200 cGy"
+       }
+      ],
+      [
+       {
+        "text": "200 cGy"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mu-sc",
+     "cells": [
+      [
+       {
+        "text": "Sc for jaws 12 × 12 cm"
+       }
+      ],
+      [
+       {
+        "text": "1.010"
+       }
+      ],
+      [
+       {
+        "text": "× 1.010"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mu-sp",
+     "cells": [
+      [
+       {
+        "text": "Sp for the 12 × 12 cm field"
+       }
+      ],
+      [
+       {
+        "text": "1.008"
+       }
+      ],
+      [
+       {
+        "text": "× 1.008"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mu-tmr",
+     "cells": [
+      [
+       {
+        "text": "TMR(10 cm, 12 × 12 cm)"
+       }
+      ],
+      [
+       {
+        "text": "0.800"
+       }
+      ],
+      [
+       {
+        "text": "Dose per MU = 1 × 1.010 × 1.008 × 0.800 = 0.814 cGy/MU"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mu-open",
+     "cells": [
+      [
+       {
+        "text": "Open-field MU"
+       }
+      ],
+      [
+       {
+        "text": "200 / 0.814"
+       }
+      ],
+      [
+       {
+        "text": "246 MU",
+        "bold": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mu-wf",
+     "cells": [
+      [
+       {
+        "text": "Add a 45° wedge, wedge factor 0.70"
+       }
+      ],
+      [
+       {
+        "text": "246 / 0.70"
+       }
+      ],
+      [
+       {
+        "text": "351 MU",
+        "bold": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-pm-mu-pearl",
+   "content": [
+    {
+     "text": "Check every MU independently.",
+     "bold": true
+    },
+    {
+     "text": " A second calculation, by hand or by separate software, should agree with the planning system within a few per cent (action levels by situation in AAPM TG-114). Gross MU errors from a wrong wedge, tray, SSD or table entry have caused some of radiotherapy's worst accidents."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-pm-q-mu",
+   "questionId": "q-pm-mu"
+  },
+  {
+   "type": "summary",
+   "id": "b-pm-summary",
+   "points": [
+    {
+     "id": "p-pm-1",
+     "text": [
+      {
+       "text": "kV units: contact 40 to 50 kVp, superficial 50 to 150 kVp (HVL mm Al), orthovoltage 150 to 500 kV (HVL mm Cu); maximum dose at the surface."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-2",
+     "text": [
+      {
+       "text": "Co-60: 1.17 and 1.33 MeV, T½ 5.27 years (about 1% a month), dmax 0.5 cm, wide penumbra from a 1.5 to 2 cm source; P = s(SSD + d − SDD)/SDD."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-3",
+     "text": [
+      {
+       "text": "Gamma Knife: 201 sources (U to C) or 192 in 8 sectors (Perfexion, Icon); Icon adds CBCT and masks."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-4",
+     "text": [
+      {
+       "text": "Linac: modulator, magnetron or klystron, S-band waveguide, gun, accelerating structure, 270° bending magnet, target or foils, flattening filter, dual monitor chambers, jaws, MLC."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-5",
+     "text": [
+      {
+       "text": "FFF: higher dose rate, less head scatter; tomotherapy: pitch, modulation factor, binary MLC; Halcyon: dual-layer MLC, no electrons; MR-linacs: online adaptation, electron return effect; CyberKnife: robotic X-band."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-6",
+     "text": [
+      {
+       "text": "CT simulator bore 80 to 90 cm, lasers, DRRs; QA by TG-66."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-7",
+     "text": [
+      {
+       "text": "PDD rises with energy, field size and SSD (Mayneord F for SSD change); TAR, TPR and TMR are essentially SSD-independent; backscatter factor = TAR at dmax."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-8",
+     "text": [
+      {
+       "text": "Sc,p = Sc (jaws, in air) × Sp (irradiated field); wedge angle at 10 cm; θ = 90° − hinge/2."
+      }
+     ]
+    },
+    {
+     "id": "p-pm-9",
+     "text": [
+      {
+       "text": "MU = D / (k × Sc × Sp × TMR or PDD × WF × TF × distance factor); check every plan independently (TG-114)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-pm-pen",
+   "stem": "A cobalt unit has a 2 cm source and a collimator 45 cm from it. Which change reduces the geometric penumbra at the skin the most practically?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase the SSD from 80 to 100 cm"
+    },
+    {
+     "key": "B",
+     "text": "Add penumbra trimmers that extend the collimation closer to the patient"
+    },
+    {
+     "key": "C",
+     "text": "Use a source of higher activity in the same 2 cm capsule"
+    },
+    {
+     "key": "D",
+     "text": "Open the field wider"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "A longer SSD with the same collimator increases (SSD − SDD) and so widens the penumbra.",
+     "C": "Activity changes the dose rate, not the source diameter, so the penumbra is unchanged.",
+     "D": "Field size does not enter the geometric penumbra formula."
+    },
+    "whyRight": "With P = s × (SSD + d − SDD)/SDD, moving the last collimating edge **closer to the patient** (larger SDD) shrinks the ratio. Penumbra trimmers do exactly that; a smaller source would also help, but means a weaker source.",
+    "memoryCues": [
+     "Penumbra: small source, collimator near the skin."
+    ],
+    "allOptions": {
+     "A": "Widens it.",
+     "B": "Correct.",
+     "C": "No effect.",
+     "D": "No effect."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "machines",
+    "cobalt"
+   ],
+   "teaches": [
+    "b-pm-penumbra"
+   ],
+   "concepts": [
+    "ro-penumbra"
+   ]
+  },
+  {
+   "id": "q-pm-cobalt",
+   "stem": "A cobalt unit's output was 1.50 Gy/min at dmax on its calibration date. If no decay correction is applied, about how large is the dosing error after 6 months?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 0.5% overdose"
+    },
+    {
+     "key": "B",
+     "text": "About 6% underdose"
+    },
+    {
+     "key": "C",
+     "text": "About 12% underdose"
+    },
+    {
+     "key": "D",
+     "text": "No error: cobalt output is constant"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "An uncorrected decay makes the true output lower than assumed, so the error is an underdose, and it is much larger than 0.5%.",
+     "C": "12% is roughly the loss over 1 year, not 6 months.",
+     "D": "Cobalt output is stable from day to day, but it decays predictably at about 1% a month."
+    },
+    "whyRight": "Co-60 loses about **1.1% a month** (half-life 5.27 years: e^(−0.693 × 0.5/5.27) ≈ 0.936). After 6 months the output is about 1.40 Gy/min; treating with times worked out from 1.50 Gy/min gives about **6% less dose** than prescribed. Hence monthly decay tables.",
+    "memoryCues": [
+     "Cobalt: about 1% a month; correct monthly."
+    ],
+    "allOptions": {
+     "A": "Wrong size and direction.",
+     "B": "Correct.",
+     "C": "One year.",
+     "D": "Ignores decay."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "machines",
+    "cobalt",
+    "radioactivity"
+   ],
+   "teaches": [
+    "b-pm-cobalt"
+   ],
+   "concepts": [
+    "ro-cobalt-60-unit"
+   ]
+  },
+  {
+   "id": "q-pm-fff",
+   "stem": "Why are flattening-filter-free beams popular for lung and liver SBRT?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They give a flatter profile across large fields"
+    },
+    {
+     "key": "B",
+     "text": "Their higher dose rate shortens long high-dose fractions, and they have less head scatter and out-of-field dose; the cone-shaped profile matters little in small fields"
+    },
+    {
+     "key": "C",
+     "text": "They remove the need for patient-specific QA"
+    },
+    {
+     "key": "D",
+     "text": "They have a deeper dmax and more skin sparing"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Without the filter the profile is cone-shaped, peaked on the axis: the opposite of flat.",
+     "C": "Any modulated SBRT plan still needs patient-specific QA.",
+     "D": "The FFF spectrum is softer, so dmax is a little shallower, not deeper."
+    },
+    "whyRight": "Removing the filter raises the **dose rate two to four times**, which shortens 10 to 20 Gy fractions and so intrafraction motion, and it lowers **head scatter, leakage and peripheral dose**. In a field a few centimetres across the forward peak hardly matters, and modulation shapes the dose anyway.",
+    "memoryCues": [
+     "FFF: fast, clean, peaked."
+    ],
+    "allOptions": {
+     "A": "Reversed.",
+     "B": "Correct.",
+     "C": "QA still needed.",
+     "D": "Softer beam."
+    },
+    "references": [
+     {
+      "source": "Xiao Y et al. Flattening filter-free accelerators: a report from the AAPM Therapy Emerging Technology Assessment Work Group. J Appl Clin Med Phys 2015"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "machines",
+    "linac"
+   ],
+   "teaches": [
+    "b-pm-head"
+   ],
+   "concepts": [
+    "ro-flattening-filter-free"
+   ]
+  },
+  {
+   "id": "q-pm-mr",
+   "stem": "A pancreatic SBRT patient is treated on a 1.5 T MR-linac. Gas appears in the duodenum next to the target on today's MRI. Why does this matter more than on a conventional linac?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gas blocks the MRI signal so the target cannot be seen"
+    },
+    {
+     "key": "B",
+     "text": "In the magnetic field, electrons crossing into gas are curled back, so dose at the bowel wall next to the gas changes; the plan should be adapted to today's anatomy"
+    },
+    {
+     "key": "C",
+     "text": "Gas absorbs photons strongly at 7 MV"
+    },
+    {
+     "key": "D",
+     "text": "It does not matter; the magnetic field has no dosimetric effect"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Gas gives no signal itself, but the bowel wall and target are still well seen; imaging is not the issue.",
+     "C": "Gas has very low density and absorbs almost nothing.",
+     "D": "The Lorentz force on secondary electrons is a real dosimetric effect at 1.5 T."
+    },
+    "whyRight": "The **electron return effect** raises dose at tissue-gas boundaries in a strong magnetic field. Changing bowel gas therefore changes the dose to the bowel wall, one of the reasons MR-guided SBRT is **adapted online** each fraction with a field-aware (Monte Carlo) dose calculation.",
+    "memoryCues": [
+     "MR-linac: the field bends electrons back at air."
+    ],
+    "allOptions": {
+     "A": "Not the problem.",
+     "B": "Correct.",
+     "C": "Gas is near vacuum for photons.",
+     "D": "Wrong."
+    },
+    "references": [
+     {
+      "source": "Raaijmakers AJE et al. Phys Med Biol 2005 (electron return effect)"
+     },
+     {
+      "source": "Hall WA et al. Eur J Cancer 2019"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "machines",
+    "MR-linac"
+   ],
+   "teaches": [
+    "b-pm-platforms",
+    "b-pm-mr-trap"
+   ],
+   "concepts": [
+    "ro-mr-linac"
+   ]
+  },
+  {
+   "id": "q-pm-tomo",
+   "stem": "A helical tomotherapy plan is being prepared. Which pair of parameters does the planner set that a C-arm VMAT planner does not?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gantry speed and collimator angle"
+    },
+    {
+     "key": "B",
+     "text": "Pitch and modulation factor (with the jaw width)"
+    },
+    {
+     "key": "C",
+     "text": "Wedge angle and SSD"
+    },
+    {
+     "key": "D",
+     "text": "Electron energy and applicator size"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "In tomotherapy the gantry rotates at a constant speed and there is no collimator rotation.",
+     "C": "Tomotherapy has no wedges and treats isocentrically through the bore.",
+     "D": "Tomotherapy has no electron mode."
+    },
+    "whyRight": "Tomotherapy delivers a fan beam while the couch moves through the bore. The planner chooses the **jaw width** (1, 2.5 or 5 cm), the **pitch** (couch travel per gantry turn divided by the field width) and the maximum **modulation factor** (longest leaf-open time over the mean). Higher modulation gives more conformal dose but longer treatment.",
+    "memoryCues": [
+     "Tomo: field width, pitch, modulation factor."
+    ],
+    "allOptions": {
+     "A": "Not variable.",
+     "B": "Correct.",
+     "C": "Not available.",
+     "D": "No electrons."
+    },
+    "references": [
+     {
+      "source": "Chen Q et al. AAPM TG-306. Med Phys 2023"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "machines",
+    "tomotherapy"
+   ],
+   "teaches": [
+    "b-pm-platforms"
+   ],
+   "concepts": [
+    "ro-mr-linac"
+   ]
+  },
+  {
+   "id": "q-pm-mayneord",
+   "stem": "A 6 MV beam has a PDD of 66.8% at 10 cm depth for SSD 100 cm (dmax 1.5 cm). Using the Mayneord F factor, what is the approximate PDD at 10 cm for SSD 120 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "55.7%"
+    },
+    {
+     "key": "B",
+     "text": "66.8%"
+    },
+    {
+     "key": "C",
+     "text": "68.5%"
+    },
+    {
+     "key": "D",
+     "text": "80.2%"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This divides by the SSD ratio; PDD rises, not falls, with SSD.",
+     "B": "PDD does depend on SSD; only TAR and TMR are nearly SSD-independent.",
+     "D": "This multiplies by the SSD ratio (1.2), far more than the inverse-square effect allows."
+    },
+    "whyRight": "F = (121.5/101.5)² × (110/130)² ≈ 1.433 × 0.716 ≈ **1.026**, so PDD ≈ 66.8 × 1.026 ≈ **68.5%**. A longer SSD makes the inverse-square fall-off between dmax and depth gentler.",
+    "memoryCues": [
+     "Further away, flatter inverse square, higher PDD."
+    ],
+    "allOptions": {
+     "A": "Wrong direction.",
+     "B": "Ignores SSD.",
+     "C": "Correct.",
+     "D": "Overcorrected."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pm-mayneord"
+   ]
+  },
+  {
+   "id": "q-pm-scsp",
+   "stem": "A 6 MV field is set with jaws at 20 × 20 cm and shaped by the MLC to an equivalent square of 10 × 10 cm. Which output factors belong in the MU calculation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sc and Sp both for 20 × 20 cm"
+    },
+    {
+     "key": "B",
+     "text": "Sc for 20 × 20 cm and Sp for 10 × 10 cm"
+    },
+    {
+     "key": "C",
+     "text": "Sc and Sp both for 10 × 10 cm"
+    },
+    {
+     "key": "D",
+     "text": "Sc for 10 × 10 cm and Sp for 20 × 20 cm"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "Phantom scatter comes only from tissue that is irradiated, which is the shaped 10 × 10 cm field; using 20 × 20 cm overstates scatter and gives too few MU.",
+     "C": "Head scatter comes from the flattening filter and jaws as opened, so it follows the 20 × 20 cm setting (for MLCs below the jaws, as on most linacs).",
+     "D": "This swaps the two sources of scatter."
+    },
+    "whyRight": "**Sc follows the jaws** (head scatter, measured in air); **Sp follows the irradiated field** (phantom scatter). With MLC shaping inside larger jaws, the two must be taken from different field sizes.",
+    "memoryCues": [
+     "Sc: jaws. Sp: what reaches the patient."
+    ],
+    "allOptions": {
+     "A": "Too few MU.",
+     "B": "Correct.",
+     "C": "Wrong Sc.",
+     "D": "Swapped."
+    },
+    "references": [
+     {
+      "source": "Zhu TC et al. AAPM TG-74. Med Phys 2009"
+     },
+     {
+      "source": "Gibbons JP et al. AAPM TG-71. Med Phys 2014"
+     }
+    ]
+   },
+   "difficulty": "hard",
+   "tags": [
+    "dosimetry",
+    "output factors"
+   ],
+   "teaches": [
+    "b-pm-output",
+    "b-pm-sc-trap"
+   ]
+  },
+  {
+   "id": "q-pm-tmr",
+   "stem": "Why is TMR, rather than PDD, used for isocentric (SAD) monitor-unit calculations?",
+   "options": [
+    {
+     "key": "A",
+     "text": "TMR includes the inverse-square effect of the patient's SSD"
+    },
+    {
+     "key": "B",
+     "text": "TMR is essentially independent of SSD, so one table serves every gantry angle and patient thickness"
+    },
+    {
+     "key": "C",
+     "text": "TMR is measured in air"
+    },
+    {
+     "key": "D",
+     "text": "TMR is always larger than PDD and so gives fewer MU"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "The point of TMR is that both doses in the ratio are at the same distance from the source, so the inverse square cancels.",
+     "C": "TMR is a ratio of two doses in phantom; TAR is the one that refers to free space.",
+     "D": "Whether TMR exceeds PDD is beside the point; the right quantity is the one that matches the set-up."
+    },
+    "whyRight": "TMR compares doses **at the same point**, so the distance from the source cancels and only depth, field size at that depth and energy remain. In an isocentric plan the SSD changes with every beam; TMR (with Sc, Sp and an inverse-square factor for the calibration point) handles them all.",
+    "memoryCues": [
+     "Isocentric: TMR. Fixed SSD: PDD."
+    ],
+    "allOptions": {
+     "A": "Cancels it.",
+     "B": "Correct.",
+     "C": "In phantom.",
+     "D": "Irrelevant."
+    },
+    "references": [
+     {
+      "source": "Khan FM et al. Med Phys 1980 (TMR and SMR revision)"
+     },
+     {
+      "source": "Gibbons JP et al. AAPM TG-71. Med Phys 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dosimetry",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pm-dose-table",
+    "b-pm-tar"
+   ]
+  },
+  {
+   "id": "q-pm-hinge",
+   "stem": "Two wedged fields meet at a hinge angle of 120° to treat a lateral tumour. Which nominal wedge angle gives the most uniform dose where they cross?",
+   "options": [
+    {
+     "key": "A",
+     "text": "15°"
+    },
+    {
+     "key": "B",
+     "text": "30°"
+    },
+    {
+     "key": "C",
+     "text": "45°"
+    },
+    {
+     "key": "D",
+     "text": "60°"
+    }
+   ],
+   "correct": "B",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "15° would suit a hinge angle of 150°, nearly parallel opposed beams.",
+     "C": "45° wedges suit beams at right angles (hinge 90°).",
+     "D": "60° wedges suit a narrow hinge of 60°."
+    },
+    "whyRight": "Use **θ = 90° − φ/2**: 90° − 120°/2 = **30°**. The wider the hinge, the less each beam's isodoses must be tilted to lie parallel to the bisector.",
+    "memoryCues": [
+     "Wedge = 90 minus half the hinge."
+    ],
+    "allOptions": {
+     "A": "Hinge 150°.",
+     "B": "Correct.",
+     "C": "Hinge 90°.",
+     "D": "Hinge 60°."
+    },
+    "references": [
+     {
+      "source": "Khan FM, Gibbons JP. Khan's The Physics of Radiation Therapy, 5th ed. 2014"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "planning",
+    "wedges"
+   ],
+   "teaches": [
+    "b-pm-wedge"
+   ]
+  },
+  {
+   "id": "q-pm-mu",
+   "stem": "A 6 MV isocentric beam must give 180 cGy at the isocentre. The machine gives 1 cGy/MU at dmax for 10 × 10 cm at the isocentre distance. Sc = 0.990, Sp = 0.995, TMR = 0.750 and a wedge factor of 0.72 applies. How many MU?",
+   "options": [
+    {
+     "key": "A",
+     "text": "About 175 MU"
+    },
+    {
+     "key": "B",
+     "text": "About 244 MU"
+    },
+    {
+     "key": "C",
+     "text": "About 338 MU"
+    },
+    {
+     "key": "D",
+     "text": "About 470 MU"
+    }
+   ],
+   "correct": "C",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "A": "This multiplies by the wedge factor instead of dividing: a wedge removes dose, so it must add MU.",
+     "B": "This is the open-field MU; the wedge factor has been left out.",
+     "D": "This divides by the wedge factor twice."
+    },
+    "whyRight": "Dose per MU = 1 × 0.990 × 0.995 × 0.750 × 0.72 ≈ 0.532 cGy/MU, so **MU = 180 / 0.532 ≈ 338**. Every factor under 1 sits in the denominator and raises the MU.",
+    "memoryCues": [
+     "MU = dose ÷ (every factor)."
+    ],
+    "allOptions": {
+     "A": "Wedge multiplied.",
+     "B": "Wedge forgotten.",
+     "C": "Correct.",
+     "D": "Wedge twice."
+    },
+    "references": [
+     {
+      "source": "Gibbons JP et al. AAPM TG-71. Med Phys 2014"
+     },
+     {
+      "source": "Stern RL et al. AAPM TG-114. Med Phys 2011"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "dosimetry",
+    "calculation"
+   ],
+   "teaches": [
+    "b-pm-mu",
+    "b-pm-mu-table"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-pm-co",
+   "front": "Co-60 gamma energies, mean energy and half-life?",
+   "back": "1.17 and 1.33 MeV (mean 1.25 MeV); half-life 5.27 years.",
+   "sourceBlockId": "b-pm-cobalt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-co-dmax",
+   "front": "dmax of Co-60?",
+   "back": "0.5 cm.",
+   "sourceBlockId": "b-pm-cobalt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-pen",
+   "front": "Geometric penumbra formula?",
+   "back": "P = s × (SSD + d − SDD) / SDD (s = source diameter, SDD = source-diaphragm distance).",
+   "sourceBlockId": "b-pm-penumbra",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-gk",
+   "front": "Gamma Knife Perfexion/Icon: sources and collimators?",
+   "back": "192 Co-60 sources in 8 sectors of 24; collimators 4, 8 and 16 mm (older models: 201 sources, helmets 4 to 18 mm).",
+   "sourceBlockId": "b-pm-gk",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-ortho",
+   "front": "Orthovoltage kV, HVL and SSD?",
+   "back": "150 to 500 kV (mostly 200 to 300); HVL 1 to 4 mm Cu; SSD about 50 cm.",
+   "sourceBlockId": "b-pm-kv",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-sband",
+   "front": "Linac microwave frequency band, and CyberKnife's?",
+   "back": "S-band, about 3 GHz (2,856 MHz); CyberKnife uses X-band, about 9 GHz.",
+   "sourceBlockId": "b-pm-chain",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-mag",
+   "front": "Magnetron vs klystron?",
+   "back": "Magnetron: microwave oscillator (lower energies). Klystron: microwave amplifier fed by an RF driver (high power).",
+   "sourceBlockId": "b-pm-chain",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-fff",
+   "front": "Advantages of FFF beams?",
+   "back": "Higher dose rate; less head scatter, leakage and out-of-field dose; cone-shaped profile suited to small fields.",
+   "sourceBlockId": "b-pm-head",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-halcyon",
+   "front": "Halcyon MLC and its main limitation?",
+   "back": "Dual-layer 1 cm leaves offset by half a leaf (5 mm effective), no jaws; no electron beams.",
+   "sourceBlockId": "b-pm-platforms",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-ctbore",
+   "front": "CT simulator bore vs diagnostic CT?",
+   "back": "80 to 90 cm vs about 70 cm, to fit immobilisation and arm positions.",
+   "sourceBlockId": "b-pm-sim",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-pdd",
+   "front": "PDD increases with which three factors?",
+   "back": "Beam energy, field size and SSD.",
+   "sourceBlockId": "b-pm-pdd",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-may",
+   "front": "Mayneord F factor?",
+   "back": "[(f₂ + dm)/(f₁ + dm)]² × [(f₁ + d)/(f₂ + d)]²; corrects PDD for a new SSD, ignoring scatter change.",
+   "sourceBlockId": "b-pm-mayneord",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-bsf",
+   "front": "Backscatter (peak scatter) factor: definition and Co-60 value?",
+   "back": "TAR at dmax; about 1.04 for Co-60, 10 × 10 cm.",
+   "sourceBlockId": "b-pm-tar",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-tmr",
+   "front": "Why TMR for isocentric MU calculations?",
+   "back": "It is essentially independent of SSD; it refers to a phantom dose at dmax at the same point.",
+   "sourceBlockId": "b-pm-dose-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-scsp",
+   "front": "Sc and Sp: each depends on what?",
+   "back": "Sc: jaw (collimator) opening, measured in air. Sp: the field irradiated in phantom. Sc,p = Sc × Sp.",
+   "sourceBlockId": "b-pm-output",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-flat",
+   "front": "Flatness, symmetry and penumbra from a profile?",
+   "back": "Flatness: variation over the central 80%; symmetry: matching off-axis points; penumbra: 80% to 20% distance.",
+   "sourceBlockId": "b-pm-iso",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-wangle",
+   "front": "How is the wedge angle defined today?",
+   "back": "Angle between an isodose and the perpendicular to the central axis at 10 cm depth.",
+   "sourceBlockId": "b-pm-wedge",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-hinge",
+   "front": "Wedge angle for a hinge angle φ?",
+   "back": "θ = 90° − φ/2.",
+   "sourceBlockId": "b-pm-wedge",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-mu-sad",
+   "front": "Isocentric MU formula?",
+   "back": "MU = D / (k × Sc × Sp × TMR × WF × TF × ISF).",
+   "sourceBlockId": "b-pm-mu",
+   "kind": "manual"
+  },
+  {
+   "id": "c-pm-check",
+   "front": "Why an independent MU check?",
+   "back": "To catch gross errors (wrong wedge, tray, SSD, data entry) before treatment; AAPM TG-114.",
+   "sourceBlockId": "b-pm-mu-pearl",
+   "kind": "manual"
+  }
+ ]
+}

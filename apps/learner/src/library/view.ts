@@ -10,20 +10,6 @@ const indiaDay = (iso: string): string => formatDayMonth(new Date(new Date(iso).
 
 const pages = (p: LibraryNote['chapter']['pages']): string => (p.to === undefined || p.to === p.from ? `p ${p.from}` : `pp ${p.from}–${p.to}`);
 
-/**
- * "Harrison's 21e · your Medicine textbook · 5 notes"; another subject's book drops "your". `short` (a phone): the
- * book and the count alone, so the line stays one line.
- */
-export function headerLine(l: Library, short = false): string {
-  const notes = `${l.notes} ${l.notes === 1 ? 'note' : 'notes'}`;
-  if (!l.book) return l.subject.textbook;
-  if (short) return `${l.subject.textbook} · ${notes}`;
-  return `${l.subject.textbook} · ${l.own ? `your ${l.subject.name} textbook` : l.subject.name} · ${notes}`;
-}
-
-/** "· 1 of 2 read" beside a part's name. */
-export const partCount = (p: Library['parts'][number]): string => `${p.read} of ${p.notes.length} read`;
-
 /** Where the doctor stands in a note, as the Library and the Path both carry it (the plan's week only in the Library). */
 export type Standing = Pick<LibraryNote, 'state' | 'minutes' | 'minutesLeft' | 'checks' | 'checksAnswered' | 'checksRight'> & { planWeek?: number | null };
 
@@ -42,53 +28,12 @@ export function statusLine(n: Standing, withWeek = true): { lead: string | null;
   return { lead: null, rest: `About ${n.minutes} min${n.checks ? ` · ${checks}` : ''}${week}` };
 }
 
-/** "Ch 126 · pp 1008–1020". */
-export const chapterLine = (n: LibraryNote): string => `Ch ${n.chapter.number} · ${pages(n.chapter.pages)}`;
-
 /** A subject opened while the doctor's own has no notes yet: the line that says so, beside the way back. */
 export const meanwhileLine = (subject: string): string => `You’re in ${subject} while your own subject’s notes are written.`;
 export const BACK_TO_OWN = 'Back to your subject';
 
-/** What a screen reader hears for a row: the title, where the doctor stands, the chapter. */
-export function rowLabel(n: LibraryNote): string {
-  const s = statusLine(n);
-  return `${n.title}. ${s.lead ? `${s.lead}, ` : ''}${s.rest.replace(/ · /g, ', ')}. Chapter ${n.chapter.number}.`;
-}
-
-/** The Continue card's second line: "7 min left · Harrison's 21e, ch 310". */
-export function continueLine(n: LibraryNote, l: Library): string {
-  const where = `${l.subject.textbook}, ch ${n.chapter.number}`;
-  return n.minutesLeft !== null ? `${n.minutesLeft} min left · ${where}` : where;
-}
-
-export const findNote = (l: Library, slug: string | null): LibraryNote | null =>
-  slug === null ? null : (l.parts.flatMap((p) => p.notes).find((n) => n.slug === slug) ?? null);
-
-/** The part a note sits in (null when its chapter has none). */
-export const partOf = (l: Library, slug: string): string | null => l.parts.find((p) => p.notes.some((n) => n.slug === slug))?.title ?? null;
-
-/**
- * The note the preview pane opens on (two columns): today's topic, else the one to carry on with, else the first not
- * yet read, else the first.
- */
-export function firstPreview(l: Library): string | null {
-  const all = l.parts.flatMap((p) => p.notes);
-  return (all.find((n) => n.state === 'today') ?? all.find((n) => n.slug === l.continue) ?? all.find((n) => n.state !== 'read') ?? all[0])?.slug ?? null;
-}
-
-/** The preview pane's lines for one note (board "Library, tablet"). */
-export function previewOf(n: LibraryNote, part: string | null): { kicker: string; meta: string; reviewed: string | null; rx: string | null; action: string } {
-  // The week of the plan is the list's to say; the pane is about the note.
-  const s = statusLine(n, false);
-  const reviewed = n.reviewedBy ? `Reviewed by ${n.reviewedBy}${n.reviewedAt ? ` · ${indiaDay(n.reviewedAt)}` : ''}` : null;
-  return {
-    kicker: `${part ? `${part} · ` : ''}${chapterLine(n)}`,
-    meta: `Note · ${s.rest.charAt(0).toLowerCase()}${s.rest.slice(1)}`,
-    reviewed,
-    rx: n.state === 'today' ? 'Today’s topic in your path, so reading it counts for today.' : null,
-    action: n.state === 'read' ? 'Read again' : n.minutesLeft !== null ? 'Continue reading' : 'Start the topic',
-  };
-}
+/** "Reviewed by Dr K · 12 Dec 2026"; null for a note with no named reviewer yet. */
+export const reviewedLine = (n: Pick<LibraryNote, 'reviewedBy' | 'reviewedAt'>): string | null => (n.reviewedBy ? `Reviewed by ${n.reviewedBy}${n.reviewedAt ? ` · ${indiaDay(n.reviewedAt)}` : ''}` : null);
 
 /** No notes are published for the doctor's subject yet (board "No notes in your subject yet"). */
 export function comingCopy(l: Pick<Library, 'subject' | 'elsewhere'>): { title: string; body: string; action: string | null } {

@@ -47,7 +47,7 @@ const HELD = { check: 'Paused for a quick check. Answer it, or press play to go 
  */
 export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate, say, undo = null, talking = false }: Props) {
   const t = useReaderTheme();
-  const { layoutClass, contentWidth } = useReaderLayout();
+  const { layoutClass, contentWidth, marginLeft } = useReaderLayout();
   const phone = layoutClass === 'phone';
   useSyncExternalStore(engine.subscribeClock, engine.clockKey, engine.clockKey);
   const clock = engine.clock();
@@ -144,7 +144,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       </View>
     );
   return (
-    <View style={styles.wideSlot}>
+    <View style={[styles.wideSlot, { marginLeft }]}>
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.wide, LISTEN_CHROME.shadow, { width: contentWidth, backgroundColor: t.float, shadowColor: t.floatShadow }]}>
         {held}
         {line}
@@ -169,7 +169,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
 
 const styles = StyleSheet.create({
   phone: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.lg, gap: space.md, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
-  wideSlot: { alignItems: 'center', paddingBottom: space.lg },
+  wideSlot: { alignItems: 'flex-start', paddingBottom: space.lg },
   wide: { padding: space.md, gap: space.md, borderRadius: radius.xl },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   flex: { flex: 1, minWidth: 0 },

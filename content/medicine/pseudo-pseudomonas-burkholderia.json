@@ -50,6 +50,38 @@
     "q-ps-drugs",
     "q-ps-melioid-lab"
   ],
+  "concepts": [
+    {
+      "slug": "pseudomonas-aeruginosa",
+      "name": "Pseudomonas aeruginosa",
+      "definition": [
+        {
+          "text": "Gram-negative rod that infects people with burns, lines, ventilators or neutropenia. Few drugs cover it: piperacillin-tazobactam, ceftazidime, meropenem, ciprofloxacin and a few more; not ceftriaxone."
+        }
+      ],
+      "block": "b-ps-drugs"
+    },
+    {
+      "slug": "ecthyma-gangrenosum",
+      "name": "Ecthyma gangrenosum",
+      "definition": [
+        {
+          "text": "A painless red macule that turns into a black necrotic ulcer, a sign of Pseudomonas bacteraemia in neutropenia, burns, lines or the ICU."
+        }
+      ],
+      "block": "b-ps-syndromes"
+    },
+    {
+      "slug": "stenotrophomonas-maltophilia",
+      "name": "Stenotrophomonas maltophilia",
+      "definition": [
+        {
+          "text": "Water-loving gram-negative of very sick patients, resistant to carbapenems from birth, so using one selects it. Most sputum isolates are colonisation."
+        }
+      ],
+      "block": "b-ps-steno"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -121,8 +153,13 @@
           "text": ". On top of these it can acquire carbapenemases; in India these are mostly the metallo-enzymes "
         },
         {
-          "text": "VIM and NDM",
+          "text": "VIM and ",
           "bold": true
+        },
+        {
+          "text": "NDM",
+          "bold": true,
+          "concept": "ndm-carbapenemase"
         },
         {
           "text": ". It also forms "
@@ -158,7 +195,15 @@
         {
           "id": "r-vap",
           "cells": [
-            "Hospital and ventilator pneumonia",
+            [
+              {
+                "text": "Hospital and "
+              },
+              {
+                "text": "ventilator pneumonia",
+                "concept": "ventilator-associated-pneumonia"
+              }
+            ],
             "Ventilated, bronchiectasis, CF",
             "Covered in the hospital infections note"
           ]
@@ -206,7 +251,12 @@
         {
           "id": "r-uti",
           "cells": [
-            "Complicated UTI",
+            [
+              {
+                "text": "Complicated UTI",
+                "concept": "complicated-uti"
+              }
+            ],
             "Catheters, instrumentation, obstruction",
             "See the UTI notes"
           ]
@@ -316,7 +366,14 @@
           "bold": true
         },
         {
-          "text": ", and the polymyxins. Ceftriaxone, cefotaxime, ertapenem and tigecycline do not cover it. Beta-lactams kill best when the level stays above the MIC for long, so give them at high dose as "
+          "text": ", and the "
+        },
+        {
+          "text": "polymyxins",
+          "concept": "polymyxins"
+        },
+        {
+          "text": ". Ceftriaxone, cefotaxime, ertapenem and tigecycline do not cover it. Beta-lactams kill best when the level stays above the MIC for long, so give them at high dose as "
         },
         {
           "text": "extended or continuous infusions",
@@ -491,7 +548,8 @@
       "content": [
         {
           "text": "Melioidosis",
-          "bold": true
+          "bold": true,
+          "concept": "melioidosis"
         },
         {
           "text": " is infection with "
@@ -552,7 +610,21 @@
           "bold": true
         },
         {
-          "text": "; multiple small splenic abscesses on ultrasound in a febrile diabetic farmer are a strong clue. Septic arthritis and osteomyelitis are common in Indian series; parotid abscess occurs in children; encephalomyelitis is rare. Mortality is 10 to 40%, highest with septic shock and delayed treatment."
+          "text": "; multiple small splenic abscesses on ultrasound in a febrile diabetic farmer are a strong clue. "
+        },
+        {
+          "text": "Septic arthritis",
+          "concept": "septic-arthritis"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "osteomyelitis",
+          "concept": "osteomyelitis"
+        },
+        {
+          "text": " are common in Indian series; parotid abscess occurs in children; encephalomyelitis is rare. Mortality is 10 to 40%, highest with septic shock and delayed treatment."
         }
       ]
     },
@@ -997,7 +1069,8 @@
         },
         {
           "text": "chronic granulomatous disease",
-          "bold": true
+          "bold": true,
+          "concept": "chronic-granulomatous-disease"
         },
         {
           "text": ". It is born resistant to aminoglycosides and polymyxins; TMP-SMX, meropenem, ceftazidime and minocycline are the usual choices, by susceptibility. "
@@ -1237,6 +1310,9 @@
       ],
       "teaches": [
         "b-ps-syndromes"
+      ],
+      "concepts": [
+        "ecthyma-gangrenosum"
       ]
     },
     {
@@ -1292,6 +1368,9 @@
       "teaches": [
         "b-ps-syndromes",
         "b-ps-eg-pearl"
+      ],
+      "concepts": [
+        "ecthyma-gangrenosum"
       ]
     },
     {
@@ -1456,6 +1535,9 @@
       "teaches": [
         "b-ps-drugs",
         "b-ps-ceftriaxone-trap"
+      ],
+      "concepts": [
+        "pseudomonas-aeruginosa"
       ]
     },
     {
@@ -1619,6 +1701,9 @@
       "teaches": [
         "b-ps-steno",
         "b-ps-steno-rx"
+      ],
+      "concepts": [
+        "stenotrophomonas-maltophilia"
       ]
     }
   ],

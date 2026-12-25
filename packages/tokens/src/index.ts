@@ -49,6 +49,10 @@ export const color = {
   onAccentSoft: '#E6F6F3', // the quiet part of a label on teal ("· 3 min", "in 3 days"): AA on teal at 12 px
   scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
   meterTint: '#EEF0F3', // the reading meter's pill and the plan sheet's neutral surfaces (board "Last 5 free minutes")
+  // Her plan before sign-up when she would finish after her exam (board OP4b, ADR-0034): an amber box on the ink card.
+  lateTint: '#3D2A0B',
+  lateEdge: '#93370D',
+  lateText: '#FEDF89', // 11.9:1 on lateTint
 } as const;
 
 /**
@@ -63,7 +67,7 @@ const paper = {
   ink: '#0F1B2D', // headings, option text
   body: '#1D2939', // note prose
   secondary: '#344054',
-  muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick-check card
+  muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick check
   bar: '#F1ECE5', // the line under the top bar, panel edges
   track: '#E6DFD6', // progress track, unanswered warm-up dots
   ring: '#8A8275', // a section still ahead on the list's rail: a mark that carries meaning, 3:1 on the page
@@ -72,9 +76,10 @@ const paper = {
   teal: '#0B7A6B',
   tealText: '#075E52',
   tealTint: '#E7F3F1', // a chosen option, the current section
-  tealLine: '#9FD3CA', // concept underline, the quick-check outline
+  tealLine: '#9FD3CA', // concept underline
   selection: '#CDEBE5', // text the doctor is selecting for Ask Rx (the web's ::selection)
-  check: '#F3FAF8', // the quick-check card
+  tealRule: '#BFDFD9', // the lines between a quick check's options
+  pick: '#CFE9E4', // the option picked, and the right one
   amber: '#B45309',
   amberText: '#9A4508',
   amberTint: '#FFF7ED',
@@ -135,7 +140,8 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     tealTint: '#18302C',
     tealLine: '#2F5A53',
     selection: '#2F5A53',
-    check: '#1A2725',
+    tealRule: '#2F5A53',
+    pick: '#25483F',
     amber: '#E3A55E',
     amberText: '#E3A55E',
     amberTint: '#2E2418',
@@ -207,6 +213,19 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 }
 /** Corner radii. `xs`: a line of text's loading shape; `card`: a quiet card (Today's week); `xxl`: a hero card (Today's session); `sheet`: a card over the screen. */
 export const radius = { xs: 7, sm: 8, md: 12, lg: 14, card: 16, xl: 18, xxl: 20, sheet: 24, pill: 999 } as const;
 
+/**
+ * Depth (premium pass SH2): the page has none; a card (level 1) is white with a hairline and a 1-point shadow; what
+ * floats above the page (level 2: the island, a sheet, a menu, a toast) adds a soft 24-point shadow. Today's session
+ * is the one hero (ink, no shadow). Spread one whole level into a style; never split its parts across two styles.
+ */
+export const level = {
+  card: { shadowColor: color.ink, shadowOpacity: 0.06, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  float: { shadowColor: color.ink, shadowOpacity: 0.12, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
+} as const;
+
+/** Digits of one width (premium pass SH1): every count, time and date, so a number never shifts its line as it changes. */
+export const numerals = { fontVariant: ['tabular-nums'] } as const;
+
 /** Minimum touch target on every platform. */
 export const touchTarget = 44;
 
@@ -215,10 +234,20 @@ export const touchTarget = 44;
  * screen). Section headings use `title` on every layout class; a big number uses `display`.
  */
 export const type = {
+  /** The one big number of her plan before sign-up ("512 days", board OP4). */
+  hero: { size: 44, line: 50 },
   display: { size: 30, line: 36 },
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },
+  /** The open note's title beside the Library's list (board LibrarySide). */
+  openTitle: { size: 38, line: 44 },
+  /** The part's name over its notes, where the parts stand beside it (boards LibraryUpright, LibrarySide). */
+  paneTitle: { size: 24, line: 30 },
   title: { size: 22, line: 28 },
+  /** The open note's own title and its sections' headings: on a phone (boards ReaderPhoneOpen, ReaderPhoneBar), then on tablet and web. */
+  noteTitle: { size: 32, line: 38 },
+  noteHeading: { size: 28, line: 34 },
+  noteHeadingWide: { size: 32, line: 38 },
   /** A sheet's name in the display face on a phone (the concept peek, board LinkPeekPhone). */
   headline: { size: 20, line: 26 },
   /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */
@@ -226,12 +255,21 @@ export const type = {
   body: { size: 16, line: 23 },
   /** UI labels: the medium button, list rows, option text. */
   label: { size: 15, line: 21 },
-  note: { size: 17, line: 27 }, // phone; tablet and web 18/29
+  /** The open note's prose at the middle text size (boards ReaderPhone, ReaderSide): on a phone, then on tablet and web. */
+  read: { size: 18, line: 28 },
+  readWide: { size: 20, line: 32 },
+  /** A pearl or a mnemonic in the open note, and a question there on tablet and web (boards ReaderPhone, ReaderSideAnswered). */
+  aside: { size: 17, line: 25 },
+  asideWide: { size: 18, line: 27 },
+  /** The note face outside the open note: recall, an explanation, a saved passage. */
+  note: { size: 17, line: 27 },
   noteLarge: { size: 18, line: 29 },
   /** Secondary lines: hints, meta, page refs on the app frame. */
   caption: { size: 13, line: 18 },
-  /** The smallest text: tab labels, kicker labels, a rating's hint line. */
-  small: { size: 12, line: 16 },
+  /** A number inside a 16-point mark (Rx's numbered marks): a glyph, not reading text, so it may sit under 13. */
+  mark: { size: 12, line: 14 },
+  /** The smallest text: tab labels, kicker labels, a rating's hint line. 13, as `caption` (premium pass SH1: nothing smaller). */
+  small: { size: 13, line: 18 },
 } as const;
 
 export { siteColor, siteBreakpoint, siteLayout, siteShadow } from './site';

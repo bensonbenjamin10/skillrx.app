@@ -1,0 +1,2406 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "renal-rcc-sabr",
+    "title": "Renal cell carcinoma: staging, the radioresistance myth and SABR for the primary tumour",
+    "book": "perez-brady-8e",
+    "chapter": 69,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Kidney SABR",
+      "SBRT renal cell carcinoma",
+      "FASTRACK II",
+      "Renal cell carcinoma radiotherapy",
+      "IMDC risk score",
+      "Is RCC radioresistant"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 4498,
+      "to": 4538
+    },
+    "guidelines": [
+      "NCCN Guidelines: Kidney Cancer (current version)",
+      "AJCC Cancer Staging Manual 8th edition (2017): kidney",
+      "ISRS practice guideline: SBRT for primary renal cell carcinoma (Siva, Lancet Oncol 2024)",
+      "Royal College of Radiologists: Radiotherapy dose fractionation, 4th edition, renal cancer",
+      "AAPM TG-101 (SBRT)",
+      "WHO Classification of Tumours of the Urinary System, 5th edition (2022)",
+      "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-rk-myth",
+    "q-rk-fastrack"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-fastrack-ii",
+      "name": "FASTRACK II",
+      "definition": [
+        {
+          "text": "Kidney SABR trial in 70 patients with primary renal cell carcinoma: 26 Gy in 1 fraction if 4 cm or less, 42 Gy in 3 if larger. Local control was 100% at 1 year; grade 3 toxicity 10%, none grade 4-5."
+        }
+      ],
+      "block": "b-rk-sabr-trials"
+    },
+    {
+      "slug": "ro-renal-cell-carcinoma",
+      "name": "Renal cell carcinoma",
+      "definition": [
+        {
+          "text": "The commonest adult kidney cancer. Called radioresistant because 2 Gy fractions did poorly, but it is dose-hungry: a single 24 Gy to metastases gave 88% local control at 3 years."
+        }
+      ],
+      "block": "b-rk-myth"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rk-basics",
+      "level": 1,
+      "text": "Kidney cancer for the radiation oncologist: anatomy, causes and pathology",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rk-anat",
+      "content": [
+        {
+          "text": "The kidneys lie in the retroperitoneum from about "
+        },
+        {
+          "text": "T12 to L3",
+          "bold": true
+        },
+        {
+          "text": ", the right a little lower than the left because the liver sits above it. Each sits in perirenal fat inside "
+        },
+        {
+          "text": "Gerota fascia",
+          "bold": true
+        },
+        {
+          "text": ", and each moves with breathing: on average about "
+        },
+        {
+          "text": "1 cm",
+          "bold": true
+        },
+        {
+          "text": ", sometimes up to 4 cm in the cranio-caudal axis. Neighbours decide every plan: liver, duodenum and colon on the right; spleen, stomach, pancreas tail and colon on the left; bowel in front and the spinal cord behind. Lymph drains with the renal vessels: the "
+        },
+        {
+          "text": "right kidney to paracaval and interaortocaval nodes",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "left kidney to para-aortic nodes",
+          "bold": true
+        },
+        {
+          "text": ". AJCC counts hilar, caval and aortic nodes as regional."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-epi",
+      "content": [
+        {
+          "text": "Renal cell carcinoma (RCC) is about "
+        },
+        {
+          "text": "nine in ten kidney cancers",
+          "bold": true
+        },
+        {
+          "text": " in adults; "
+        },
+        {
+          "text": "urothelial cancer of the renal pelvis",
+          "concept": "ro-upper-tract-urothelial-cancer"
+        },
+        {
+          "text": " makes up most of the rest. Median age at diagnosis is about 65, and men are affected more often. Risk rises with "
+        },
+        {
+          "text": "smoking, obesity and hypertension",
+          "bold": true
+        },
+        {
+          "text": ", with long-term dialysis (acquired cystic kidney disease, often bilateral and multifocal tumours) and with solvent exposure such as trichloroethylene. Most tumours are now "
+        },
+        {
+          "text": "found by chance",
+          "bold": true
+        },
+        {
+          "text": " on imaging done for something else; the classic triad of flank pain, mass and haematuria appears in only about 5 to 10%, and usually means advanced disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-hered",
+      "caption": "Hereditary kidney cancer syndromes a radiation oncologist should recognise",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome (gene)",
+        "Kidney tumour",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-hered-1",
+          "cells": [
+            [
+              {
+                "text": "Von Hippel-Lindau (VHL, 3p25)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Multiple bilateral clear cell RCC and cysts, often in the 30s"
+              }
+            ],
+            [
+              {
+                "text": "Nephron-sparing treatment of each tumour; lifelong surveillance; HIF pathway (belzutifan)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hered-2",
+          "cells": [
+            [
+              {
+                "text": "Hereditary papillary RCC (MET, 7q)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Multiple bilateral papillary tumours, late onset"
+              }
+            ],
+            [
+              {
+                "text": "Watch, and treat when the largest reaches about 3 cm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hered-3",
+          "cells": [
+            [
+              {
+                "text": "HLRCC (fumarate hydratase)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Solitary, aggressive FH-deficient RCC; skin and uterine leiomyomas"
+              }
+            ],
+            [
+              {
+                "text": "Do not watch: early nodal and distant spread; wide surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hered-4",
+          "cells": [
+            [
+              {
+                "text": "Birt-Hogg-Dubé (FLCN)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Chromophobe, oncocytic hybrid and other tumours; lung cysts"
+              }
+            ],
+            [
+              {
+                "text": "Multifocal; nephron-sparing approach"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hered-5",
+          "cells": [
+            [
+              {
+                "text": "SDH-deficient RCC (",
+                "bold": true
+              },
+              {
+                "text": "SDHB",
+                "bold": true,
+                "concept": "ro-sdhb-paraganglioma"
+              },
+              {
+                "text": " and others)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Young adults; sometimes bilateral"
+              }
+            ],
+            [
+              {
+                "text": "Also paraganglioma and GIST risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hered-6",
+          "cells": [
+            [
+              {
+                "text": "BAP1 tumour predisposition",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Clear cell RCC"
+              }
+            ],
+            [
+              {
+                "text": "Also "
+              },
+              {
+                "text": "uveal melanoma",
+                "concept": "ro-uveal-melanoma"
+              },
+              {
+                "text": " and mesothelioma risk"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-path",
+      "content": [
+        {
+          "text": "The WHO 2022 classification sorts renal tumours by morphology and, increasingly, by molecular change. "
+        },
+        {
+          "text": "Clear cell RCC",
+          "bold": true
+        },
+        {
+          "text": " is by far the commonest (about three quarters or more), then "
+        },
+        {
+          "text": "papillary",
+          "bold": true
+        },
+        {
+          "text": " (about 10 to 15%) and "
+        },
+        {
+          "text": "chromophobe",
+          "bold": true
+        },
+        {
+          "text": " (about 5%). Clear cell tumours carry VHL loss and a hypoxia-like signalling state, which is why anti-VEGF drugs work. Molecularly defined types include TFE3 and TFEB translocation RCC (some after childhood chemotherapy), FH-deficient and SDH-deficient RCC. "
+        },
+        {
+          "text": "Renal medullary carcinoma",
+          "bold": true
+        },
+        {
+          "text": " strikes young people with sickle cell trait and is very aggressive. "
+        },
+        {
+          "text": "Sarcomatoid or rhabdoid change",
+          "bold": true
+        },
+        {
+          "text": " can occur in any type and marks a poor prognosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-hered",
+      "questionId": "q-rk-hered"
+    },
+    {
+      "type": "text",
+      "id": "b-rk-present",
+      "content": [
+        {
+          "text": "Paraneoplastic effects are common and worth knowing because they reverse after treatment of the primary: "
+        },
+        {
+          "text": "hypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": " (PTH-related peptide), "
+        },
+        {
+          "text": "erythrocytosis",
+          "bold": true
+        },
+        {
+          "text": " (erythropoietin), hypertension (renin), fever, anaemia, weight loss and "
+        },
+        {
+          "text": "Stauffer syndrome",
+          "bold": true
+        },
+        {
+          "text": " (raised liver enzymes and alkaline phosphatase without liver metastases). A new "
+        },
+        {
+          "text": "left varicocele that does not empty on lying down",
+          "bold": true
+        },
+        {
+          "text": " suggests tumour in the left renal vein."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-stage",
+      "level": 1,
+      "text": "Workup, AJCC staging and prognosis",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rk-workup",
+      "content": [
+        {
+          "text": "Image the kidney with "
+        },
+        {
+          "text": "multiphase contrast CT",
+          "bold": true
+        },
+        {
+          "text": " (or MRI if contrast is unsafe); "
+        },
+        {
+          "text": "MRI",
+          "bold": true
+        },
+        {
+          "text": " shows the upper extent of a venous thrombus best. Stage the chest with "
+        },
+        {
+          "text": "CT",
+          "bold": true
+        },
+        {
+          "text": ". Add a bone scan for bone pain or a raised alkaline phosphatase, and brain MRI for neurological symptoms. Check blood counts, calcium, LDH and creatinine with eGFR; a "
+        },
+        {
+          "text": "split-function renal scan",
+          "bold": true
+        },
+        {
+          "text": " helps when one kidney will be treated and function is borderline. A "
+        },
+        {
+          "text": "core biopsy",
+          "bold": true
+        },
+        {
+          "text": " (fine-needle aspiration is not enough) is needed "
+        },
+        {
+          "text": "before SABR, ablation or surveillance",
+          "bold": true
+        },
+        {
+          "text": "; before planned surgery it is usually skipped. Refer for genetics if the patient is "
+        },
+        {
+          "text": "46 or younger",
+          "bold": true
+        },
+        {
+          "text": ", has bilateral or multiple tumours, or a family history (NCCN)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-tnm",
+      "caption": "AJCC 8th edition RCC staging, reorganised by what a planner needs",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Extent",
+        "Stage group (if N0 M0 unless stated)"
+      ],
+      "rows": [
+        {
+          "id": "r-tnm-1",
+          "cells": [
+            [
+              {
+                "text": "T1a / T1b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Confined to the kidney: 4 cm or less / over 4 to 7 cm"
+              }
+            ],
+            [
+              {
+                "text": "I"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-2",
+          "cells": [
+            [
+              {
+                "text": "T2a / T2b",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Confined to the kidney: over 7 to 10 cm / over 10 cm"
+              }
+            ],
+            [
+              {
+                "text": "II"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-3",
+          "cells": [
+            [
+              {
+                "text": "T3a",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Renal vein or its segmental branches, perirenal or sinus fat, or the pelvicalyceal system; still inside Gerota fascia"
+              }
+            ],
+            [
+              {
+                "text": "III"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-4",
+          "cells": [
+            [
+              {
+                "text": "T3b / T3c",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Vena cava below the diaphragm / above the diaphragm or invading the caval wall"
+              }
+            ],
+            [
+              {
+                "text": "III"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-5",
+          "cells": [
+            [
+              {
+                "text": "T4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Through Gerota fascia, including direct spread into the adrenal on the same side"
+              }
+            ],
+            [
+              {
+                "text": "IV (any N)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-6",
+          "cells": [
+            [
+              {
+                "text": "N1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any regional node (hilar, caval, aortic)"
+              }
+            ],
+            [
+              {
+                "text": "III with T1 to T3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnm-7",
+          "cells": [
+            [
+              {
+                "text": "M1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Distant metastasis, including a separate (non-contiguous) adrenal deposit"
+              }
+            ],
+            [
+              {
+                "text": "IV"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-prog",
+      "content": [
+        {
+          "text": "After stage, "
+        },
+        {
+          "text": "grade",
+          "bold": true
+        },
+        {
+          "text": " matters most. The "
+        },
+        {
+          "text": "WHO/ISUP grade",
+          "bold": true
+        },
+        {
+          "text": " (nucleolar prominence for grades 1 to 3; marked pleomorphism, sarcomatoid or rhabdoid change for grade 4) has replaced the older Fuhrman grade. Necrosis, sarcomatoid change, large size and nodal disease predict relapse; in nephrectomy series, "
+        },
+        {
+          "text": "node-positive patients failed locally about five times as often",
+          "bold": true
+        },
+        {
+          "text": " as node-negative ones. About "
+        },
+        {
+          "text": "20 to 30% of patients with localised disease relapse after surgery",
+          "bold": true
+        },
+        {
+          "text": ", mostly within 3 years but sometimes a decade later. Postoperative nomograms (Leibovich, UCLA integrated staging) estimate that risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-imdc",
+      "caption": "IMDC (Heng) risk model for metastatic RCC: one point each",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Adverse value"
+      ],
+      "rows": [
+        {
+          "id": "r-imdc-1",
+          "cells": [
+            [
+              {
+                "text": "Performance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Karnofsky below 80%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-2",
+          "cells": [
+            [
+              {
+                "text": "Time",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Less than 1 year from diagnosis to starting systemic therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-3",
+          "cells": [
+            [
+              {
+                "text": "Haemoglobin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Below the lower limit of normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-4",
+          "cells": [
+            [
+              {
+                "text": "Corrected calcium",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Above the upper limit of normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-5",
+          "cells": [
+            [
+              {
+                "text": "Neutrophils",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Above the upper limit of normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-6",
+          "cells": [
+            [
+              {
+                "text": "Platelets",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Above the upper limit of normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imdc-7",
+          "cells": [
+            [
+              {
+                "text": "Risk group",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0 favourable; 1 to 2 intermediate; 3 or more poor"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rk-imdc-pearl",
+      "content": [
+        {
+          "text": "IMDC replaced the older MSKCC (Motzer) model",
+          "bold": true
+        },
+        {
+          "text": " in the targeted-therapy era. MSKCC used LDH and prior nephrectomy; IMDC uses neutrophils, platelets and time to treatment. Trials of cytoreduction and of first-line drugs select by these groups, so know which model a trial used before you apply it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-imdc",
+      "questionId": "q-rk-imdc"
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-surg",
+      "level": 1,
+      "text": "Surgery, ablation and why adjuvant radiation failed",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rk-stage-mgmt",
+      "content": [
+        {
+          "text": "Surgery remains the standard for operable disease. For "
+        },
+        {
+          "text": "T1a",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "partial nephrectomy",
+          "bold": true
+        },
+        {
+          "text": " is preferred; active surveillance and thermal ablation are options for small tumours, older patients and those with comorbidity. For "
+        },
+        {
+          "text": "T1b",
+          "bold": true
+        },
+        {
+          "text": ", partial nephrectomy where feasible, otherwise radical. Partial nephrectomy controls cancer as well as radical nephrectomy and protects kidney function, and lost function brings more cardiovascular death. "
+        },
+        {
+          "text": "T2 and T3",
+          "bold": true
+        },
+        {
+          "text": " tumours usually need radical nephrectomy (kidney, perirenal fat inside Gerota fascia, with the adrenal only if it looks involved). A "
+        },
+        {
+          "text": "caval thrombus",
+          "bold": true
+        },
+        {
+          "text": " is removed with the kidney by an experienced team. Routine lymph node dissection did not improve survival in EORTC 30881, but it adds staging information."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-adjuvant-drug",
+      "content": [
+        {
+          "text": "Adjuvant systemic therapy has changed since the older texts.",
+          "bold": true
+        },
+        {
+          "text": " In "
+        },
+        {
+          "text": "KEYNOTE-564",
+          "bold": true
+        },
+        {
+          "text": ", one year of pembrolizumab after nephrectomy for clear cell RCC at intermediate-high or high risk (or after complete resection of metastases) improved disease-free survival (HR 0.72) and then "
+        },
+        {
+          "text": "overall survival",
+          "bold": true
+        },
+        {
+          "text": " (HR 0.62; 48-month OS 91.2% vs 86.0%, NEJM 2024). It is now a standard option (NCCN). The 8e text, written before the survival result, says adjuvant therapy has no role; use the newer evidence."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-ablation",
+      "content": [
+        {
+          "text": "Cryoablation and radiofrequency ablation",
+          "bold": true
+        },
+        {
+          "text": " suit small ("
+        },
+        {
+          "text": "about 3 to 4 cm or less",
+          "bold": true
+        },
+        {
+          "text": "), "
+        },
+        {
+          "text": "peripheral, posterior or lateral",
+          "bold": true
+        },
+        {
+          "text": " tumours. They work less well and are riskier for tumours over 4 to 5 cm and for "
+        },
+        {
+          "text": "central or hilar tumours",
+          "bold": true
+        },
+        {
+          "text": " near the collecting system, where heat or freezing can injure the pelvis and ureter or be cooled away by large vessels. That gap (large, central or inoperable) is where "
+        },
+        {
+          "text": "SABR",
+          "bold": true
+        },
+        {
+          "text": " fits."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-old-trials",
+      "caption": "The randomised trials of conventional radiation with nephrectomy, and what they taught",
+      "rowHeaders": true,
+      "columns": [
+        "Trial",
+        "Design",
+        "Result",
+        "Lesson"
+      ],
+      "rows": [
+        {
+          "id": "r-old-1",
+          "cells": [
+            [
+              {
+                "text": "Rotterdam (van der Werf-Messing, 1970s)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Preoperative 30 Gy in 15, later 40 Gy in 20, then nephrectomy"
+              }
+            ],
+            [
+              {
+                "text": "No gain in survival or distant control; more locally advanced tumours became resectable"
+              }
+            ],
+            [
+              {
+                "text": "Preoperative RT can shrink, not cure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old-2",
+          "cells": [
+            [
+              {
+                "text": "Swedish trial (Juusela, 1977)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Preoperative 33 Gy in 15 (betatron), then nephrectomy"
+              }
+            ],
+            [
+              {
+                "text": "5-year survival 47% with RT vs 63% without (not significant)"
+              }
+            ],
+            [
+              {
+                "text": "No benefit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old-3",
+          "cells": [
+            [
+              {
+                "text": "Newcastle trial (Finney, 1973)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Postoperative 55 Gy, large fields"
+              }
+            ],
+            [
+              {
+                "text": "Survival worse with RT; no fewer local recurrences; 4 deaths from liver damage after right-sided RT"
+              }
+            ],
+            [
+              {
+                "text": "Field size and liver dose kill"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old-4",
+          "cells": [
+            [
+              {
+                "text": "Copenhagen (Kjaer, 1987)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Stage II-III; postoperative 50 Gy in 20 (2.5 Gy fractions) to bed and both nodal chains"
+              }
+            ],
+            [
+              {
+                "text": "No fewer relapses; serious stomach, duodenum or liver injury in 44% of irradiated patients; 5 of 27 died of treatment complications"
+              }
+            ],
+            [
+              {
+                "text": "Big fractions to the upper abdomen are dangerous"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-postop-now",
+      "content": [
+        {
+          "text": "Today there is no routine neoadjuvant or adjuvant radiation for RCC",
+          "bold": true
+        },
+        {
+          "text": " (NCCN; RCR dose-fractionation 4th edition). After partial nephrectomy, even a "
+        },
+        {
+          "text": "positive margin",
+          "bold": true
+        },
+        {
+          "text": " did not raise local recurrence or metastasis in a series of about 1,300 patients, so it is not an indication. Radiation is considered case by case for "
+        },
+        {
+          "text": "gross residual disease",
+          "bold": true
+        },
+        {
+          "text": " after an incomplete resection, an "
+        },
+        {
+          "text": "unresectable renal fossa recurrence",
+          "bold": true
+        },
+        {
+          "text": " or before surgery for a tumour that cannot be removed. Conventional doses for that rare case are "
+        },
+        {
+          "text": "45 to 50 Gy in 1.8 to 2 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " to the bed and adjacent nodes, with a "
+        },
+        {
+          "text": "10 to 15 Gy boost",
+          "bold": true
+        },
+        {
+          "text": " to residual disease, using multiple beams or IMRT with motion management; SABR is now often preferred for a small recurrence. "
+        },
+        {
+          "text": "Intraoperative radiation (",
+          "bold": true
+        },
+        {
+          "text": "IORT",
+          "bold": true,
+          "concept": "ro-iort"
+        },
+        {
+          "text": ")",
+          "bold": true
+        },
+        {
+          "text": " with resection of a renal fossa recurrence gave 5-year survival of about 55% in a 98-patient multi-institution series."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rk-old-trap",
+      "title": "Where people go wrong: reading the old trials as proof that RCC ignores radiation",
+      "content": [
+        {
+          "text": "These trials used "
+        },
+        {
+          "text": "two-dimensional, opposed or large fields",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "2.5 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": " to the upper abdomen and "
+        },
+        {
+          "text": "no image guidance",
+          "bold": true
+        },
+        {
+          "text": ". They proved that "
+        },
+        {
+          "text": "careless volumes and doses hurt the duodenum and liver",
+          "bold": true
+        },
+        {
+          "text": ", not that RCC cannot be controlled by radiation. A 2010 meta-analysis (Tunio, 735 patients, 7 studies) found "
+        },
+        {
+          "text": "fewer locoregional failures",
+          "bold": true
+        },
+        {
+          "text": " with adjuvant radiation but no survival gain, because most relapses are distant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-adjrt",
+      "questionId": "q-rk-adjrt"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-postop-margin",
+      "questionId": "q-rk-postop-margin"
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-myth",
+      "level": 1,
+      "text": "Radioresistance: a myth of dose, not biology",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rk-myth",
+      "content": [
+        {
+          "text": "RCC earned its "
+        },
+        {
+          "text": "radioresistant",
+          "bold": true
+        },
+        {
+          "text": " label from cell survival curves with a wide shoulder and from poor responses to "
+        },
+        {
+          "text": "conventional 2 Gy fractions",
+          "bold": true
+        },
+        {
+          "text": ". Clinical data show a clear "
+        },
+        {
+          "text": "dose response",
+          "bold": true
+        },
+        {
+          "text": ". In palliation, a BED above "
+        },
+        {
+          "text": "50 Gy10",
+          "bold": true
+        },
+        {
+          "text": " raised the complete response rate from 39% to 59% (DiBiase, 1997). In single-fraction image-guided treatment of metastases, "
+        },
+        {
+          "text": "24 Gy",
+          "bold": true
+        },
+        {
+          "text": " gave 3-year local control of "
+        },
+        {
+          "text": "88%",
+          "bold": true
+        },
+        {
+          "text": ", against about 20% for lower single doses or older 3 to 5 fraction schedules of 20 to 30 Gy (Zelefsky, 2012). High doses per fraction may act through "
+        },
+        {
+          "text": "endothelial cell death",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "immune priming",
+          "bold": true
+        },
+        {
+          "text": " as well as direct DNA damage. The lesson: "
+        },
+        {
+          "text": "RCC is dose-hungry, not radiation-proof.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-mech",
+      "content": [
+        {
+          "text": "Why might ablative doses work where 2 Gy fractions failed? The linear-quadratic model alone predicts part of it: a high dose per fraction gives a much higher BED for a tumour with a broad shoulder. Laboratory work adds "
+        },
+        {
+          "text": "endothelial apoptosis",
+          "bold": true
+        },
+        {
+          "text": " through the acid sphingomyelinase and ceramide pathway at roughly 10 Gy or more per fraction, and "
+        },
+        {
+          "text": "release of tumour antigens",
+          "bold": true
+        },
+        {
+          "text": " that can prime T cells. That immune effect is behind the rare "
+        },
+        {
+          "text": "abscopal responses",
+          "bold": true,
+          "concept": "ro-abscopal-effect"
+        },
+        {
+          "text": " reported after SABR for RCC and behind trials that combine SABR with "
+        },
+        {
+          "text": "checkpoint inhibitors",
+          "concept": "ro-immune-checkpoint-inhibitors"
+        },
+        {
+          "text": ". These mechanisms are still debated; the clinical dose response is not. For the arithmetic of BED and the LQ model, see the radiobiology notes 'BED, EQD2 and overall treatment time: calculations and treatment gaps' and 'Altered fractionation: hyperfractionation, hypofractionation and SBRT radiobiology'."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-myth",
+      "questionId": "q-rk-myth"
+    },
+    {
+      "type": "heading",
+      "id": "h-rk-sabr",
+      "level": 1,
+      "text": "SABR for the primary tumour",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-rk-sabr-who",
+      "content": [
+        {
+          "text": "SABR (also called SBRT) for a primary RCC suits a patient who "
+        },
+        {
+          "text": "cannot have or refuses surgery",
+          "bold": true
+        },
+        {
+          "text": ": older or frail patients, those with heart or lung disease, a "
+        },
+        {
+          "text": "solitary kidney",
+          "bold": true
+        },
+        {
+          "text": " or poor kidney function, and tumours that are "
+        },
+        {
+          "text": "too large or too central for ablation",
+          "bold": true
+        },
+        {
+          "text": ". Confirm histology with a "
+        },
+        {
+          "text": "core biopsy",
+          "bold": true
+        },
+        {
+          "text": " first; a 'kidney mass' that is an oncocytoma or a urothelial cancer needs different care. NCCN lists SBRT as an option for selected non-surgical candidates; the ISRS practice guideline (Siva, Lancet Oncol 2024) supports it for primary RCC, including in a solitary kidney."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-sabr-trials",
+      "caption": "The evidence for SABR to a primary RCC",
+      "rowHeaders": true,
+      "columns": [
+        "Study",
+        "Patients",
+        "Dose",
+        "Result"
+      ],
+      "rows": [
+        {
+          "id": "r-sabrtr-1",
+          "cells": [
+            [
+              {
+                "text": "IROCK pooled IPD analysis (Siva, Lancet Oncol 2022)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "190, 12 centres, median tumour 4 cm, median follow-up 5 years"
+              }
+            ],
+            [
+              {
+                "text": "Single fraction (mostly 25 to 26 Gy) in 43%; multifraction in 57%"
+              }
+            ],
+            [
+              {
+                "text": "5-year local failure 5.5%, fewer with single fractions; eGFR fell 14.2 mL/min by 5 years; 4% needed dialysis; no grade 3 events, one grade 4 duodenal ulcer and gastritis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrtr-2",
+          "cells": [
+            [
+              {
+                "text": "Systematic review (Correa, Eur Urol Focus 2019)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "372 patients, 383 tumours, mean 4.6 cm, mostly inoperable"
+              }
+            ],
+            [
+              {
+                "text": "Commonly 26 Gy in 1 or 40 Gy in 5"
+              }
+            ],
+            [
+              {
+                "text": "Local control about 97%; grade 3-4 toxicity 1.5%; eGFR fall about 8 mL/min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrtr-3",
+          "cells": [
+            [
+              {
+                "text": "UT Southwestern phase 2 (Hannan, Eur Urol 2023)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Biopsy-proven, growing RCC of 5 cm or less"
+              }
+            ],
+            [
+              {
+                "text": "36 Gy in 3 or 40 Gy in 5"
+              }
+            ],
+            [
+              {
+                "text": "1-year local control 94% (the primary end point), with pathological response on repeat biopsy; no grade 2 or worse toxicity; eGFR about 66 to 55 mL/min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrtr-4",
+          "cells": [
+            [
+              {
+                "text": "FASTRACK II (TROG 15.03; Siva, Lancet Oncol 2024)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "70, median age 77, median tumour 4.6 cm (up to 10 cm)"
+              }
+            ],
+            [
+              {
+                "text": "26 Gy in 1 if 4 cm or less; 42 Gy in 3 if over 4 cm"
+              }
+            ],
+            [
+              {
+                "text": "Local control 100% at 1 year and still 100% with median follow-up over 5 years; no cancer deaths; grade 3 toxicity 10%, no grade 4-5; eGFR fell about 11 mL/min at 1 year and 15 at 2 years, then plateaued"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rk-sabr-dose",
+      "caption": "Choosing a SABR schedule for a primary RCC",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Schedule",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-sabrdose-1",
+          "cells": [
+            [
+              {
+                "text": "Tumour 4 cm or less, bowel clear",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "26 Gy in 1 fraction (25 to 26 Gy)"
+              }
+            ],
+            [
+              {
+                "text": "FASTRACK II; ISRS 2024; RCR 4th edition"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrdose-2",
+          "cells": [
+            [
+              {
+                "text": "Tumour over 4 cm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "42 Gy in 3 fractions (ISRS range 42 to 48 Gy in 3), fractions about 48 hours apart"
+              }
+            ],
+            [
+              {
+                "text": "FASTRACK II; ISRS 2024"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrdose-3",
+          "cells": [
+            [
+              {
+                "text": "Bowel or duodenum close, or a larger target",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "40 Gy in 5 fractions"
+              }
+            ],
+            [
+              {
+                "text": "RCR 4th edition; Correa review"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sabrdose-4",
+          "cells": [
+            [
+              {
+                "text": "Single-centre alternative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "36 to 42 Gy in 3 fractions"
+              }
+            ],
+            [
+              {
+                "text": "UT Southwestern practice"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rk-sabr-tech",
+      "content": [
+        {
+          "text": "Plan with a "
+        },
+        {
+          "text": "4D CT",
+          "bold": true
+        },
+        {
+          "text": " (or breath-hold CT) from the diaphragm through the pelvis, slices "
+        },
+        {
+          "text": "2 mm or thinner",
+          "bold": true
+        },
+        {
+          "text": " across the target, and registered contrast CT or MRI. No food or drink for "
+        },
+        {
+          "text": "2 hours",
+          "bold": true
+        },
+        {
+          "text": " means the stomach is about as full at every fraction as at planning, and oral contrast shows bowel. Build an "
+        },
+        {
+          "text": "ITV",
+          "bold": true
+        },
+        {
+          "text": " from the motion, or reduce motion with "
+        },
+        {
+          "text": "abdominal compression",
+          "bold": true,
+          "concept": "ro-abdominal-compression"
+        },
+        {
+          "text": ", breath-hold or gating",
+          "bold": true
+        },
+        {
+          "text": " (fiducials help tracking); add a small PTV margin. Treat with "
+        },
+        {
+          "text": "daily cone-beam CT",
+          "bold": true
+        },
+        {
+          "text": ". Organs at risk are the "
+        },
+        {
+          "text": "duodenum, stomach, small and large bowel",
+          "bold": true
+        },
+        {
+          "text": ", spinal cord, liver, skin, ribs and the rest of the kidney; use the SBRT limits of AAPM "
+        },
+        {
+          "text": "TG-101",
+          "concept": "ro-tg-101"
+        },
+        {
+          "text": " or the UK SABR Consortium. A kidney-function analysis found function loss in the treated kidney rose steeply with dose and levelled off at very high doses, so "
+        },
+        {
+          "text": "keep the high-dose region (above about 50% of prescription) off functioning kidney",
+          "bold": true
+        },
+        {
+          "text": " where you can."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rk-sabr-plan",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a9a25ae90ffd021db2754c7f59366112a4b38275c0fa1955be26834622bb3677",
+        "width": 1770,
+        "height": 661
+      },
+      "alt": "Two axial abdominal CT images side by side. Left, planning CT: a right renal tumour outlined in cyan as the PTV sits in a red high-dose colour wash fading to green and blue, scale 20 to 60 Gy; a small bowel loop outlined in yellow lies just in front, large bowel in green at the edge. Right, pre-treatment cone-beam CT: same PTV, but the outlined bowel loops sit in different places.",
+      "caption": "Kidney SABR for a right renal tumour. On the planning CT (left) the steep dose fall-off keeps the nearby small bowel out of the high-dose region. On the pre-treatment cone-beam CT (right) the bowel loops have moved. Bowel is the dose-limiting organ in kidney SABR, which is why daily CBCT, a check of bowel position and 3 fractions rather than 1 for tumours close to bowel are used.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Kidney SABR dose wash on planning CT and bowel position on pre-treatment CBCT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9235197/",
+        "licence": "cc-by-4.0",
+        "credit": "Plan: Radiat Oncol 2022;17:112, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-fastrack",
+      "questionId": "q-rk-fastrack"
+    },
+    {
+      "type": "pearl",
+      "id": "b-rk-response",
+      "content": [
+        {
+          "text": "A treated kidney tumour shrinks slowly and may keep enhancing.",
+          "bold": true
+        },
+        {
+          "text": " On scans it can look 'stable' for a year or more. Judge failure by "
+        },
+        {
+          "text": "continued growth",
+          "bold": true
+        },
+        {
+          "text": ", not by persistent enhancement or a slow fall in size. The ISRS guideline does "
+        },
+        {
+          "text": "not recommend routine biopsy after SABR",
+          "bold": true
+        },
+        {
+          "text": ", because residual cells on biopsy do not predict outcome. Image the abdomen and chest about every 6 months at first."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rk-alg",
+      "title": "A small or moderate renal mass in a patient not having surgery",
+      "nodes": [
+        {
+          "id": "n-biopsy",
+          "text": "Has a core biopsy confirmed RCC?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Biopsy first. Benign oncocytic lesions can be watched; urothelial cancer follows a different pathway."
+            },
+            {
+              "label": "Yes",
+              "to": "n-size"
+            }
+          ]
+        },
+        {
+          "id": "n-size",
+          "text": "Size, site and life expectancy?",
+          "branches": [
+            {
+              "label": "Small (2 cm or less), slow-growing, short life expectancy",
+              "outcome": "Active surveillance with imaging; treat if it grows."
+            },
+            {
+              "label": "About 3 to 4 cm or less, peripheral",
+              "outcome": "Thermal ablation or SABR (26 Gy in 1)."
+            },
+            {
+              "label": "Over 4 cm, central or hilar, or solitary kidney",
+              "outcome": "SABR: 42 Gy in 3, or 40 Gy in 5 when bowel is close."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-response",
+      "questionId": "q-rk-response"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rk-gfr",
+      "questionId": "q-rk-gfr"
+    },
+    {
+      "type": "india",
+      "id": "b-rk-india",
+      "content": [
+        {
+          "text": "Kidney cancer is far less common in India than in Western countries (GLOBOCAN puts its age-standardised rate at a fraction of the North American rate), so most radiation oncologists see few primary renal tumours. Many Indian patients still present with "
+        },
+        {
+          "text": "large symptomatic tumours or venous thrombi",
+          "bold": true
+        },
+        {
+          "text": " rather than small incidental masses. SABR for a primary needs "
+        },
+        {
+          "text": "4D CT or breath-hold, daily CBCT and careful bowel limits",
+          "bold": true
+        },
+        {
+          "text": ", which are now available in many tertiary and private centres; where they are not, refer rather than treat a kidney with large conventional fields. Generic sunitinib, pazopanib and axitinib have made targeted therapy more affordable, while checkpoint inhibitors remain costly for most patients."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN 2022 (IARC Global Cancer Observatory): India fact sheet",
+        "Tata Memorial Centre evidence-based management guidelines: genitourinary cancers",
+        "NCCN Guidelines: Kidney Cancer (current version)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-rk-summary",
+      "points": [
+        {
+          "id": "p-rk-1",
+          "text": [
+            {
+              "text": "Right kidney drains to paracaval and interaortocaval nodes; left to para-aortic; kidneys move about 1 cm (up to 4 cm) with breathing."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-2",
+          "text": [
+            {
+              "text": "AJCC 8th: T1a 4 cm or less, T1b over 4 to 7, T2 over 7 (T2b over 10), T3a renal vein or fat, T3b cava below diaphragm, T3c above, T4 beyond Gerota or contiguous adrenal."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-3",
+          "text": [
+            {
+              "text": "IMDC: KPS below 80, under 1 year to therapy, low Hb, high calcium, neutrophils, platelets; 0 favourable, 1-2 intermediate, 3+ poor."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-4",
+          "text": [
+            {
+              "text": "Adjuvant pembrolizumab (KEYNOTE-564) improves overall survival; adjuvant conventional RT does not and was toxic in the old trials."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-5",
+          "text": [
+            {
+              "text": "RCC is dose-hungry: BED over 50 Gy10 in palliation and 24 Gy single fraction for metastases give far better control."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-6",
+          "text": [
+            {
+              "text": "Primary SABR: 26 Gy in 1 for 4 cm or less, 42 Gy in 3 for larger (FASTRACK II local control 100%)."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-7",
+          "text": [
+            {
+              "text": "Expect eGFR to fall by about 10 to 15 mL/min; spare functioning kidney from the high-dose region."
+            }
+          ]
+        },
+        {
+          "id": "p-rk-8",
+          "text": [
+            {
+              "text": "After SABR, judge failure by growth; no routine biopsy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rk-hered",
+      "stem": "A 34-year-old woman has a solitary 3 cm FH-deficient renal tumour on biopsy and multiple cutaneous leiomyomas. Her father had the same skin lesions. What is the right approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Active surveillance until it reaches 3 cm, as for hereditary papillary RCC"
+        },
+        {
+          "key": "B",
+          "text": "Prompt surgery with a wide margin, as these tumours spread early"
+        },
+        {
+          "key": "C",
+          "text": "SABR 26 Gy in 1 fraction because she is young"
+        },
+        {
+          "key": "D",
+          "text": "Repeat imaging in 6 months, since hereditary tumours are low grade"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 3 cm rule is real, but it belongs to hereditary papillary RCC and VHL, where tumours are slow.",
+          "C": "SABR is an option for non-surgical candidates; a fit young woman should have the operation with the best long-term evidence.",
+          "D": "Many hereditary tumours are indolent, which makes waiting feel safe, but HLRCC is the exception."
+        },
+        "whyRight": "This is **HLRCC** (fumarate hydratase). Its kidney cancers are usually **solitary and aggressive** and can spread to nodes early even when small, so the usual watch-until-3-cm rule does **not** apply. Treat promptly with surgery.",
+        "memoryCues": [
+          "HLRCC: solitary, aggressive, do not watch.",
+          "3 cm rule: VHL and hereditary papillary RCC."
+        ],
+        "allOptions": {
+          "A": "Wrong syndrome rule.",
+          "B": "Correct.",
+          "C": "Not first choice in a fit patient.",
+          "D": "Unsafe delay."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Kidney Cancer (current version)"
+          },
+          {
+            "source": "WHO Classification of Tumours of the Urinary System, 5th edition (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "genetics"
+      ],
+      "teaches": [
+        "b-rk-hered"
+      ]
+    },
+    {
+      "id": "q-rk-imdc",
+      "stem": "A man with metastatic clear cell RCC starts systemic therapy 8 months after diagnosis. KPS is 90%, haemoglobin is below normal, corrected calcium, neutrophils and platelets are normal. What is his IMDC risk group?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Favourable (0 factors)"
+        },
+        {
+          "key": "B",
+          "text": "Intermediate (2 factors)"
+        },
+        {
+          "key": "C",
+          "text": "Poor (3 factors)"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be scored without LDH"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "His performance status is excellent, which feels favourable, but performance is only one of six factors.",
+          "C": "Three factors would be poor; he has two.",
+          "D": "LDH belongs to the older MSKCC model, not IMDC."
+        },
+        "whyRight": "He has **two IMDC factors**: under 1 year from diagnosis to treatment and low haemoglobin. One or two factors is **intermediate** risk.",
+        "memoryCues": [
+          "IMDC: 0 favourable, 1-2 intermediate, 3+ poor.",
+          "LDH is MSKCC, not IMDC."
+        ],
+        "allOptions": {
+          "A": "He has two factors.",
+          "B": "Correct.",
+          "C": "Needs three.",
+          "D": "LDH is not an IMDC factor."
+        },
+        "references": [
+          {
+            "source": "Heng DY et al. J Clin Oncol 2009"
+          },
+          {
+            "source": "NCCN Guidelines: Kidney Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prognosis"
+      ],
+      "teaches": [
+        "b-rk-imdc"
+      ]
+    },
+    {
+      "id": "q-rk-adjrt",
+      "stem": "After radical nephrectomy for a right-sided pT3a N0 clear cell RCC with negative margins, a surgeon asks for adjuvant radiation to the renal bed. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "50 Gy in 25 fractions to the bed and para-aortic nodes"
+        },
+        {
+          "key": "B",
+          "text": "No adjuvant radiation; discuss adjuvant pembrolizumab with medical oncology"
+        },
+        {
+          "key": "C",
+          "text": "SABR 26 Gy in 1 fraction to the renal bed"
+        },
+        {
+          "key": "D",
+          "text": "Radiation only if the tumour was over 7 cm"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A meta-analysis did show fewer local failures, which makes this tempting, but no survival gain, and the randomised trials caused serious liver and bowel toxicity.",
+          "C": "SABR treats a visible target; an empty renal bed with negative margins has nothing to ablate.",
+          "D": "Size alone is not an indication; pT3a is already a higher-risk tumour and still has no radiation indication."
+        },
+        "whyRight": "Adjuvant conventional radiation did not improve survival in the **Newcastle and Copenhagen trials** and caused serious **duodenal and liver injury**; most relapses are distant. Current guidelines (NCCN, RCR) give **no routine role**. A pT3a clear cell RCC is in KEYNOTE-564's risk group, so **adjuvant pembrolizumab** is the evidence-based option.",
+        "memoryCues": [
+          "Adjuvant RT for RCC: no survival gain, real toxicity.",
+          "Adjuvant drug: pembrolizumab, 1 year."
+        ],
+        "allOptions": {
+          "A": "No survival benefit; toxic.",
+          "B": "Correct.",
+          "C": "No target.",
+          "D": "Not an indication."
+        },
+        "references": [
+          {
+            "source": "Kjaer M et al. Int J Radiat Oncol Biol Phys 1987"
+          },
+          {
+            "source": "Tunio MA et al. Ann Oncol 2010"
+          },
+          {
+            "source": "Choueiri TK et al. (KEYNOTE-564) N Engl J Med 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-rk-old-trials",
+        "b-rk-adjuvant-drug"
+      ]
+    },
+    {
+      "id": "q-rk-postop-margin",
+      "stem": "A partial nephrectomy for a 3 cm clear cell RCC shows a focally positive margin. Scans after surgery show no residual mass. What is the usual next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adjuvant SABR to the resection bed"
+        },
+        {
+          "key": "B",
+          "text": "Conventional radiation 50 Gy to the kidney"
+        },
+        {
+          "key": "C",
+          "text": "Surveillance imaging, without radiation"
+        },
+        {
+          "key": "D",
+          "text": "Completion radical nephrectomy in every case"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive margin sounds like an indication for local treatment, as it is in many other cancers.",
+          "B": "Same reasoning, but kidney radiation would also cost function in the kidney that was spared.",
+          "D": "Completion surgery is sometimes chosen, but it is not needed in every case, and it throws away the point of partial nephrectomy."
+        },
+        "whyRight": "In a large series of about **1,300 partial nephrectomies**, a positive margin was **not linked to more local recurrence or metastasis**. Most such patients are followed with imaging; radiation is not indicated.",
+        "memoryCues": [
+          "Positive margin after partial nephrectomy: watch."
+        ],
+        "allOptions": {
+          "A": "No evidence.",
+          "B": "No evidence; harms the kidney.",
+          "C": "Correct.",
+          "D": "Not routine."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Kidney Cancer (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-rk-postop-now"
+      ]
+    },
+    {
+      "id": "q-rk-myth",
+      "stem": "Which observation best shows that RCC is not truly radioresistant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Most RCC cell lines have a narrow shoulder on survival curves"
+        },
+        {
+          "key": "B",
+          "text": "Response and local control rise steeply with dose per fraction and BED"
+        },
+        {
+          "key": "C",
+          "text": "RCC responds well to 20 Gy in 5 fractions"
+        },
+        {
+          "key": "D",
+          "text": "Adjuvant radiation improved survival in the Copenhagen trial"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the opposite: the wide shoulder is what gave RCC its resistant reputation.",
+          "C": "20 Gy in 5 can palliate, but it gives poorer, shorter control in RCC than higher-BED schedules.",
+          "D": "The Copenhagen trial showed no benefit and significant toxicity."
+        },
+        "whyRight": "RCC shows a **clear dose response**: BED of **50 Gy10** or more raised complete palliative response from 39% to 59% (DiBiase) and **24 Gy single fraction** gave 88% 3-year local control versus about 20% with lower doses (Zelefsky). It is **dose-hungry**, so ablative doses overcome the reputation.",
+        "memoryCues": [
+          "RCC: dose-hungry, not radiation-proof."
+        ],
+        "allOptions": {
+          "A": "Wrong way round.",
+          "B": "Correct.",
+          "C": "Low BED; poorer control.",
+          "D": "No benefit."
+        },
+        "references": [
+          {
+            "source": "DiBiase SJ et al. J Urol 1997"
+          },
+          {
+            "source": "Zelefsky MJ et al. Int J Radiat Oncol Biol Phys 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "radiobiology"
+      ],
+      "teaches": [
+        "b-rk-myth"
+      ],
+      "concepts": [
+        "ro-renal-cell-carcinoma"
+      ]
+    },
+    {
+      "id": "q-rk-fastrack",
+      "stem": "An 80-year-old with heart failure has a biopsy-proven 5.5 cm central clear cell RCC. Which treatment has the strongest prospective evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiofrequency ablation"
+        },
+        {
+          "key": "B",
+          "text": "SABR 42 Gy in 3 fractions"
+        },
+        {
+          "key": "C",
+          "text": "Conventional radiation 50 Gy in 25 fractions"
+        },
+        {
+          "key": "D",
+          "text": "Cryoablation followed by adjuvant radiation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ablation is the usual non-surgical choice for small tumours, but it works poorly over 4 cm and near the hilum.",
+          "C": "Conventional fractions are gentle, but RCC needs ablative doses for durable control.",
+          "D": "Combining two local treatments adds risk without evidence."
+        },
+        "whyRight": "**FASTRACK II** treated tumours **over 4 cm with 42 Gy in 3 fractions** (4 cm or less with 26 Gy in 1) in inoperable patients: **local control 100%**, no cancer deaths, grade 3 toxicity 10%. A central 5.5 cm tumour is poorly suited to ablation.",
+        "memoryCues": [
+          "Over 4 cm: 42 Gy in 3.",
+          "4 cm or less: 26 Gy in 1."
+        ],
+        "allOptions": {
+          "A": "Too large and central.",
+          "B": "Correct.",
+          "C": "Too low a dose.",
+          "D": "No evidence."
+        },
+        "references": [
+          {
+            "source": "Siva S et al. (FASTRACK II) Lancet Oncol 2024"
+          },
+          {
+            "source": "Siva S et al. ISRS practice guideline, Lancet Oncol 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sabr"
+      ],
+      "teaches": [
+        "b-rk-sabr-trials",
+        "b-rk-sabr-dose"
+      ],
+      "concepts": [
+        "ro-fastrack-ii"
+      ]
+    },
+    {
+      "id": "q-rk-response",
+      "stem": "Nine months after 26 Gy in 1 fraction to a 3.5 cm RCC, CT shows the tumour at 3.3 cm and still enhancing. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Biopsy to prove there are no viable cells"
+        },
+        {
+          "key": "B",
+          "text": "Re-treat with a second SABR course"
+        },
+        {
+          "key": "C",
+          "text": "Continue imaging surveillance"
+        },
+        {
+          "key": "D",
+          "text": "Refer for salvage nephrectomy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy seems definitive, but residual cells after SABR do not predict failure, and ISRS advises against routine biopsy.",
+          "B": "Enhancement looks like live tumour, but treated tumours often keep enhancing.",
+          "D": "Salvage surgery is for proven growth, not slow shrinkage."
+        },
+        "whyRight": "Treated RCC **shrinks slowly and may keep enhancing**. Failure means **continued growth**. The ISRS guideline does **not** recommend routine post-SABR biopsy. Keep imaging.",
+        "memoryCues": [
+          "After kidney SABR: failure equals growth."
+        ],
+        "allOptions": {
+          "A": "Not routine.",
+          "B": "No failure yet.",
+          "C": "Correct.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "Siva S et al. ISRS practice guideline, Lancet Oncol 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up"
+      ],
+      "teaches": [
+        "b-rk-response"
+      ]
+    },
+    {
+      "id": "q-rk-gfr",
+      "stem": "A patient with a solitary kidney (eGFR 45) and a 3 cm RCC asks if SABR will put him on dialysis. What is the most accurate answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dialysis is almost certain after kidney SABR"
+        },
+        {
+          "key": "B",
+          "text": "Expect a fall of roughly 10 to 15 mL/min; dialysis is uncommon and mostly in those with poor function before"
+        },
+        {
+          "key": "C",
+          "text": "Kidney function never changes after SABR"
+        },
+        {
+          "key": "D",
+          "text": "SABR is contraindicated in a solitary kidney"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ablative doses sound destructive, but pooled data show modest average loss.",
+          "C": "Function does fall, and the fall is measurable.",
+          "D": "ISRS judged SABR safe and effective in a solitary kidney."
+        },
+        "whyRight": "In **IROCK** pooled data eGFR fell about **14 mL/min by 5 years** and **4% needed dialysis**; in the Correa review the few who needed dialysis already had poor kidney function. FASTRACK II saw about 11 mL/min at 1 year and 15 at 2 years, then a plateau. **ISRS** supports SABR in a **solitary kidney**. Keep the high-dose region off functioning parenchyma.",
+        "memoryCues": [
+          "eGFR loss: about 10 to 15 mL/min.",
+          "Solitary kidney: SABR allowed."
+        ],
+        "allOptions": {
+          "A": "Overstated.",
+          "B": "Correct.",
+          "C": "Understated.",
+          "D": "Not a contraindication."
+        },
+        "references": [
+          {
+            "source": "Siva S et al. (IROCK) Lancet Oncol 2022"
+          },
+          {
+            "source": "Siva S et al. ISRS practice guideline, Lancet Oncol 2024"
+          },
+          {
+            "source": "Correa RJM et al. Eur Urol Focus 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sabr",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-rk-sabr-trials"
+      ],
+      "concepts": [
+        "ro-fastrack-ii"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rk-nodes",
+      "front": "Lymph drainage of right vs left kidney?",
+      "back": "Right: paracaval and interaortocaval. Left: para-aortic.",
+      "sourceBlockId": "b-rk-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-motion",
+      "front": "How far do kidneys move with breathing?",
+      "back": "About 1 cm on average, up to about 4 cm.",
+      "sourceBlockId": "b-rk-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-hlrcc",
+      "front": "Which hereditary kidney cancer must not be watched?",
+      "back": "HLRCC (fumarate hydratase): solitary, aggressive, early spread.",
+      "sourceBlockId": "b-rk-hered",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-3cm",
+      "front": "Hereditary papillary RCC and VHL: when to treat?",
+      "back": "When the largest tumour reaches about 3 cm.",
+      "sourceBlockId": "b-rk-hered",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-stauffer",
+      "front": "Stauffer syndrome?",
+      "back": "Raised liver enzymes and ALP from RCC without liver metastases; reverses after nephrectomy.",
+      "sourceBlockId": "b-rk-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-t3",
+      "front": "AJCC 8th T3a vs T3b vs T3c?",
+      "back": "T3a renal vein, sinus or perirenal fat, pelvicalyceal system; T3b cava below diaphragm; T3c above diaphragm or caval wall.",
+      "sourceBlockId": "b-rk-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-t4",
+      "front": "What makes an RCC T4?",
+      "back": "Spread through Gerota fascia, including contiguous ipsilateral adrenal.",
+      "sourceBlockId": "b-rk-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-imdc",
+      "front": "Six IMDC factors?",
+      "back": "KPS under 80, under 1 year to therapy, low Hb, high calcium, high neutrophils, high platelets.",
+      "sourceBlockId": "b-rk-imdc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-biopsy",
+      "front": "Biopsy before kidney SABR?",
+      "back": "Yes, core biopsy (FNA is not enough).",
+      "sourceBlockId": "b-rk-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-k564",
+      "front": "KEYNOTE-564 overall survival result?",
+      "back": "HR 0.62; 48-month OS 91.2% vs 86.0% with 1 year of adjuvant pembrolizumab.",
+      "sourceBlockId": "b-rk-adjuvant-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-copen",
+      "front": "Copenhagen adjuvant RT trial toxicity?",
+      "back": "Serious stomach, duodenal or liver injury in 44% at 50 Gy in 2.5 Gy fractions; no fewer relapses.",
+      "sourceBlockId": "b-rk-old-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-ablation",
+      "front": "Best tumours for thermal ablation?",
+      "back": "About 3 to 4 cm or less, peripheral; avoid central or hilar.",
+      "sourceBlockId": "b-rk-ablation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-margin",
+      "front": "Positive margin after partial nephrectomy: radiate?",
+      "back": "No; not linked to more recurrence. Image and watch.",
+      "sourceBlockId": "b-rk-postop-now",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-zelefsky",
+      "front": "Zelefsky 2012: 3-year local control with 24 Gy single fraction?",
+      "back": "88%, vs about 20% with lower doses.",
+      "sourceBlockId": "b-rk-myth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-dibiase",
+      "front": "Palliative RCC dose response (DiBiase)?",
+      "back": "BED over 50 Gy10: complete response 59% vs 39%.",
+      "sourceBlockId": "b-rk-myth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-fastrack",
+      "front": "FASTRACK II doses and local control?",
+      "back": "26 Gy in 1 (4 cm or less), 42 Gy in 3 (over 4 cm); local control 100%.",
+      "sourceBlockId": "b-rk-sabr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-irock",
+      "front": "IROCK 5-year local failure and dialysis rate?",
+      "back": "5.5% local failure; 4% dialysis.",
+      "sourceBlockId": "b-rk-sabr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rk-noexbiopsy",
+      "front": "Routine biopsy after kidney SABR?",
+      "back": "No (ISRS); judge by growth on imaging.",
+      "sourceBlockId": "b-rk-response",
+      "kind": "manual"
+    }
+  ]
+}

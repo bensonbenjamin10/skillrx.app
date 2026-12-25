@@ -1,14 +1,14 @@
-import { usePageFocus } from '@skillrx/ui';
+import { hasFinePointer, usePageFocus } from '@skillrx/ui';
 import { useNavigation } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { shortcutsOn } from './shortcutPref';
 import { type TabHref, useOpenTab } from './useTabLink';
 
-/** The second key of each tab's shortcut: "g" then this letter. */
-export const TAB_KEYS = { today: 't', path: 'p', library: 'l', me: 'm' } as const;
+/** The second key of each tab's shortcut: "g" then this letter (Search's, the island's door: ADR-0032). */
+export const TAB_KEYS = { today: 't', library: 'l', me: 'm', search: 's' } as const;
 
-const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, p: { tab: 'path', href: '/path' }, l: { tab: 'library', href: '/library' } };
+const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today', href: '/today' }, l: { tab: 'library', href: '/library' }, s: { tab: 'search', href: '/search' } };
 /** How long "g" waits for its letter. */
 export const CHORD_MS = 1500;
 
@@ -66,8 +66,8 @@ function typing(target: EventTarget | null): boolean {
 }
 
 /**
- * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "p", "l" or "m" opens
- * Today, the Path, the Library or Me's menu, so a keyboard is never far from the island at the window's foot. Off
+ * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "l", "m" or "s" opens
+ * Today, the Library, Me's menu or Search (ADR-0032), so a keyboard is never far from the island at the window's foot. Off
  * when the doctor switched them off in Me (`shortcutPref`), while the doctor is typing, while a key is held with
  * Ctrl, Alt or ⌘, and while a sheet is open over the page (its own keys come first). Only the page in front answers: the tabs behind it stay mounted, and each has this navigation.
  * In the apps there is nothing to listen to.
@@ -82,7 +82,8 @@ export function useTabShortcuts(onMe?: () => void): void {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     let armed = 0;
     const onKey = (e: KeyboardEvent) => {
-      if (!shortcutsOn() || !navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
+      // Only where Me offers their switch (a mouse or trackpad): a touch-only browser has no way to turn them off.
+      if (!shortcutsOn() || !hasFinePointer(true) || !navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
         armed = 0;
         return;
       }

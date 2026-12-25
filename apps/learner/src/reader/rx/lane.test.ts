@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EDGE_NUMBER, LANE_NUMBER, laneNumbers, lineOf, markDrop, ringFoot, sameNumbers } from './lane';
+import { besideWords, LANE_NUMBER, laneNumbers, lineOf, markDrop, ringFoot, sameNumbers } from './lane';
 
 const at = (n: number, mid: number) => ({ n, words: `w${n}`, mid });
 const drawn = (n: number, top: number) => ({ n, top, words: `w${n}` });
@@ -69,13 +69,23 @@ describe('sameNumbers', () => {
   });
 });
 
+describe('besideWords', () => {
+  it('stands a mark clear of the words where the gutter has the room, and in the middle of a phone’s gutter', () => {
+    expect(besideWords(32, LANE_NUMBER, 21)).toBe(-21);
+    expect(besideWords(40, 9, 21)).toBe(-21);
+    // A phone: 2 px of the 20 either side of a number, so none of it is off the screen.
+    expect(besideWords(20, LANE_NUMBER, 21)).toBe(-18);
+    expect(besideWords(20, 12, 24)).toBe(-16);
+  });
+});
+
 describe('ringFoot', () => {
   it('starts a box’s word marks under the numbers of its ring', () => {
     // A trap's ring: its outer top 5 above the block, its number's centre 25 under that; the number is 22 with its halo.
     const ring = { box: { top: -5 }, numberY: 25 };
-    expect(ringFoot(ring, 1, 2)).toBe(-5 + 25 + EDGE_NUMBER / 2 + 2);
-    expect(ringFoot(ring, 2, 2)).toBe(-5 + 25 + EDGE_NUMBER / 2 + EDGE_NUMBER + 2);
-    expect(laneNumbers([at(3, 30)], EDGE_NUMBER, ringFoot(ring, 1, 2))[0]!.top).toBe(33);
+    expect(ringFoot(ring, 1, 2)).toBe(-5 + 25 + 11 + 2);
+    expect(ringFoot(ring, 2, 2)).toBe(-5 + 25 + 11 + 22 + 2);
+    expect(laneNumbers([at(3, 30)], LANE_NUMBER, ringFoot(ring, 1, 2))[0]!.top).toBe(33);
   });
 
   it('is no floor where there is no ring, or its number is in the corner', () => {

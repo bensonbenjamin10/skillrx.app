@@ -1,6 +1,6 @@
-import { Controller, Get, Header, Inject, Param } from '@nestjs/common';
+import { Controller, Get, Header, Inject, Param, Query } from '@nestjs/common';
 import { routes, type PublicPathPreview } from '@skillrx/contracts';
-import { parseParams } from '../../../platform/contract';
+import { parseBody, parseParams } from '../../../platform/contract';
 import { DEFAULT_CHOICE } from '../domain/public-preview';
 import { PublicPreviewService } from '../service/public-preview.service';
 
@@ -22,7 +22,9 @@ export class PublicPreviewController {
 
   @Get(r.pathPreviewFor.path)
   @Header('cache-control', 'public, max-age=300')
-  async chosen(@Param() params: unknown): Promise<PublicPathPreview> {
-    return r.pathPreviewFor.response.parse(await this.previews.preview(parseParams(r.pathPreviewFor.params, params)));
+  async chosen(@Param() params: unknown, @Query() query: unknown): Promise<PublicPathPreview> {
+    // A malformed date is a refusal in words (VALIDATION_FAILED), as a date onboarding refuses is.
+    const { date } = parseBody(r.pathPreviewFor.query, query ?? {});
+    return r.pathPreviewFor.response.parse(await this.previews.preview(parseParams(r.pathPreviewFor.params, params), new Date(), date));
   }
 }

@@ -57,6 +57,38 @@
     "q-eptx-focal",
     "q-eptx-vpa"
   ],
+  "concepts": [
+    {
+      "slug": "drug-resistant-epilepsy",
+      "name": "Drug-resistant epilepsy",
+      "definition": [
+        {
+          "text": "Failure of two tolerated, well-chosen and properly used antiseizure regimens to stop seizures; about a third of patients. Refer for surgical evaluation rather than trying a fifth drug."
+        }
+      ],
+      "block": "b-eptx-dre"
+    },
+    {
+      "slug": "valproate",
+      "name": "Valproate",
+      "definition": [
+        {
+          "text": "Antiseizure medicine. In pregnancy it causes major malformations in about 1 in 10 babies and neurodevelopmental disorders in up to 30 to 40%. No dose is safe: avoid if pregnancy is possible."
+        }
+      ],
+      "block": "b-eptx-vpa-risk"
+    },
+    {
+      "slug": "phenytoin",
+      "name": "Phenytoin",
+      "definition": [
+        {
+          "text": "Antiseizure medicine with zero-order kinetics near the usual dose: going from 300 to 400 mg a day can triple the level. Raise it in 25 to 50 mg steps and watch for nystagmus and ataxia."
+        }
+      ],
+      "block": "b-eptx-pheny-pearl"
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -77,7 +109,14 @@
           "bold": true
         },
         {
-          "text": ", or after one when the recurrence risk is high (a lesion on MRI, epileptiform discharges, a syndrome). Do not start one for a provoked seizure, and do not start one 'to be safe' when the diagnosis is doubtful: a wrong label of epilepsy costs a driving licence, a job, a marriage prospect in many Indian families, and exposes the person to drugs that can harm a pregnancy."
+          "text": ", or after one when the recurrence risk is high (a lesion on MRI, epileptiform discharges, a syndrome). Do not start one for a "
+        },
+        {
+          "text": "provoked seizure",
+          "concept": "provoked-seizure"
+        },
+        {
+          "text": ", and do not start one 'to be safe' when the diagnosis is doubtful: a wrong label of epilepsy costs a driving licence, a job, a marriage prospect in many Indian families, and exposes the person to drugs that can harm a pregnancy."
         }
       ]
     },
@@ -308,7 +347,18 @@
           "cells": [
             "Phenytoin",
             "Sodium channel",
-            "**Zero-order (saturable) kinetics**: small dose rises give big level rises; gum hypertrophy, hirsutism, coarse face, ataxia and nystagmus in toxicity, osteomalacia, folate deficiency; enzyme inducer; IV: hypotension, arrhythmia, purple glove"
+            [
+              {
+                "text": "**Zero-order (saturable) kinetics**: small dose rises give big level rises; gum hypertrophy, hirsutism, coarse face, ataxia and nystagmus in toxicity, osteomalacia, "
+              },
+              {
+                "text": "folate deficiency",
+                "concept": "folate-deficiency"
+              },
+              {
+                "text": "; enzyme inducer; IV: hypotension, arrhythmia, purple glove"
+              }
+            ]
           ]
         },
         {
@@ -316,7 +366,18 @@
           "cells": [
             "Sodium valproate",
             "Several (sodium channel, GABA, T-type calcium)",
-            "**Most teratogenic ASM**; weight gain, tremor, hair loss, hepatotoxicity (children under 2, mitochondrial disease such as POLG), pancreatitis, thrombocytopenia, hyperammonaemia, PCOS; enzyme **inhibitor**: doubles lamotrigine levels"
+            [
+              {
+                "text": "**Most teratogenic ASM**; weight gain, tremor, hair loss, hepatotoxicity (children under 2, "
+              },
+              {
+                "text": "mitochondrial disease",
+                "concept": "mitochondrial-disease"
+              },
+              {
+                "text": " such as POLG), pancreatitis, thrombocytopenia, hyperammonaemia, PCOS; enzyme **inhibitor**: doubles lamotrigine levels"
+              }
+            ]
           ]
         },
         {
@@ -367,7 +428,8 @@
       "content": [
         {
           "text": "HLA-B*15:02",
-          "bold": true
+          "bold": true,
+          "concept": "hla-b-15-02"
         },
         {
           "text": " links carbamazepine (and to a lesser extent oxcarbazepine and phenytoin) to Stevens-Johnson syndrome and toxic epidermal necrolysis. The allele is common in Han Chinese and South-East Asians, and present at lower and variable rates in Indian populations; Indian studies have found it in carbamazepine-induced SJS/TEN patients. Testing is available but not routine in most Indian clinics, so the practical rule is: "
@@ -447,7 +509,14 @@
           "bold": true
         },
         {
-          "text": " babies (neural tube defects, cleft palate, heart and limb defects) and "
+          "text": " babies ("
+        },
+        {
+          "text": "neural tube defects",
+          "concept": "neural-tube-defects"
+        },
+        {
+          "text": ", cleft palate, heart and limb defects) and "
         },
         {
           "text": "neurodevelopmental disorders",
@@ -610,7 +679,14 @@
           "bold": true
         },
         {
-          "text": " (copper IUD or levonorgestrel IUS) or depot medroxyprogesterone, and a copper IUD for emergency contraception. The reverse also matters: "
+          "text": " (copper IUD or levonorgestrel IUS) or depot medroxyprogesterone, and a copper IUD for "
+        },
+        {
+          "text": "emergency contraception",
+          "concept": "emergency-contraception"
+        },
+        {
+          "text": ". The reverse also matters: "
         },
         {
           "text": "oestrogen-containing pills lower lamotrigine levels",
@@ -713,10 +789,18 @@
         },
         {
           "text": "vagus nerve stimulation",
-          "bold": true
+          "bold": true,
+          "concept": "vagus-nerve-stimulation"
         },
         {
-          "text": ", responsive neurostimulation and deep brain stimulation, the "
+          "text": ", responsive neurostimulation and "
+        },
+        {
+          "text": "deep brain stimulation",
+          "concept": "deep-brain-stimulation"
+        },
+        {
+          "text": ", the "
         },
         {
           "text": "ketogenic diet",
@@ -942,6 +1026,9 @@
       ],
       "teaches": [
         "b-eptx-dre"
+      ],
+      "concepts": [
+        "drug-resistant-epilepsy"
       ]
     },
     {

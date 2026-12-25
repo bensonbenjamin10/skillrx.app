@@ -1,0 +1,1694 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hnla-hpv-deescalation",
+    "title": "Locally advanced head and neck cancer: HPV-positive oropharynx, de-escalation, immunotherapy and toxicity",
+    "book": "perez-brady-8e",
+    "chapter": 46,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "HPV-positive oropharyngeal cancer",
+      "De-escalation trials oropharynx",
+      "Immunotherapy with chemoradiation head and neck",
+      "Oral mucositis grading",
+      "PET-NECK trial"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2838,
+      "to": 2894
+    },
+    "guidelines": [
+      "NCCN Guidelines: Head and Neck Cancers (current version)",
+      "AJCC Cancer Staging Manual, 8th edition",
+      "CAP HPV testing in head and neck carcinomas guideline (2018)",
+      "NCI CTCAE version 5.0",
+      "MASCC/ISOO mucositis guidelines (2020)",
+      "TMC evidence-based management guidelines: head and neck cancers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-21T12:00:00Z"
+  },
+  "warmup": [
+    "q-hnla3-rpa",
+    "q-hnla3-mucositis"
+  ],
+  "concepts": [
+    {
+      "slug": "ro-pet-neck",
+      "name": "PET-CT at 12 weeks (PET-NECK)",
+      "definition": [
+        {
+          "text": "Assess head and neck response with PET-CT about 12 weeks after chemoradiation. Neck dissection only for incomplete response gave the same survival as planned dissection."
+        }
+      ],
+      "block": "b-hnla3-response"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hnla3-hpv",
+      "level": 1,
+      "text": "HPV-positive oropharyngeal cancer is a different disease",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-ang",
+      "content": [
+        {
+          "text": "A retrospective analysis of "
+        },
+        {
+          "text": "RTOG 0129",
+          "bold": true
+        },
+        {
+          "text": " (Ang, NEJM 2010) established "
+        },
+        {
+          "text": "HPV-positive oropharyngeal cancer",
+          "concept": "ro-hpv-positive-oropharyngeal-cancer"
+        },
+        {
+          "text": " as a separate entity. Among 323 patients, tumours positive for HPV or p16 had "
+        },
+        {
+          "text": "3-year overall survival of 82.4% vs 57.1%",
+          "bold": true
+        },
+        {
+          "text": " and progression-free survival of 73.7% vs 43.4%. Recursive partitioning ranked "
+        },
+        {
+          "text": "HPV status first",
+          "bold": true
+        },
+        {
+          "text": ", then "
+        },
+        {
+          "text": "smoking (10 pack-years or less vs more)",
+          "bold": true
+        },
+        {
+          "text": ", then nodal or T stage."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla3-rpa-table",
+      "caption": "RTOG 0129 risk groups for oropharyngeal cancer (Ang 2010)",
+      "rowHeaders": false,
+      "columns": [
+        "Risk group",
+        "Definition",
+        "3-year OS"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "HPV-positive, 10 pack-years or less; or HPV-positive, more than 10 pack-years and N0 to N2a"
+              }
+            ],
+            [
+              {
+                "text": "93%",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Intermediate"
+              }
+            ],
+            [
+              {
+                "text": "HPV-positive, more than 10 pack-years and N2b to N3; or HPV-negative, 10 pack-years or less and T2 to T3"
+              }
+            ],
+            [
+              {
+                "text": "About 71%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "HPV-negative, more than 10 pack-years; or HPV-negative, 10 pack-years or less and T4"
+              }
+            ],
+            [
+              {
+                "text": "About 46%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-ajcc",
+      "content": [
+        {
+          "text": "AJCC 8th edition",
+          "bold": true
+        },
+        {
+          "text": " stages p16-positive oropharyngeal cancer separately. "
+        },
+        {
+          "text": "p16 immunohistochemistry",
+          "concept": "ro-p16-immunohistochemistry"
+        },
+        {
+          "text": " is the surrogate (strong nuclear and cytoplasmic staining in more than 70% of tumour cells, per CAP). Clinical N1 is "
+        },
+        {
+          "text": "one or more ipsilateral nodes, none over 6 cm",
+          "bold": true
+        },
+        {
+          "text": "; N2 is contralateral or bilateral nodes up to 6 cm; N3 is any node over 6 cm. Stage I is T1 to T2 with N0 to N1, stage II is T1 to T2 N2 or T3 N0 to N2, stage III is T4 or N3, and stage IV is M1. Pathological N counts nodes: "
+        },
+        {
+          "text": "pN1 is 4 or fewer",
+          "bold": true
+        },
+        {
+          "text": ", pN2 more than 4."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hnla3-prognosis-pearl",
+      "content": [
+        {
+          "text": "HPV changes the prognosis, not yet the treatment.",
+          "bold": true
+        },
+        {
+          "text": " Even after progression, HPV-positive patients live longer (2-year survival after progression about 55% vs 28%). But outside a trial, a fit HPV-positive patient still gets the same 70 Gy with cisplatin as an HPV-negative one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-rpa",
+      "questionId": "q-hnla3-rpa"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-ajcc",
+      "questionId": "q-hnla3-ajcc"
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla3-deesc",
+      "level": 1,
+      "text": "De-escalation: what has and has not worked",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-replace",
+      "content": [
+        {
+          "text": "Because HPV-positive patients live long with late toxicity, many trials have tried to reduce treatment. The first lesson is negative: "
+        },
+        {
+          "text": "replacing cisplatin with ",
+          "bold": true
+        },
+        {
+          "text": "cetuximab",
+          "bold": true,
+          "concept": "ro-cetuximab-with-radiation"
+        },
+        {
+          "text": " lowered survival ("
+        },
+        {
+          "text": "RTOG 1016",
+          "concept": "ro-cetuximab-replacing-cisplatin"
+        },
+        {
+          "text": ", De-ESCALaTE). Removing cytotoxic chemotherapy is the riskiest form of de-escalation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-hn002",
+      "content": [
+        {
+          "text": "NRG HN002",
+          "bold": true
+        },
+        {
+          "text": " (Yom, JCO 2021) took 306 low-risk patients (p16-positive, 10 pack-years or less, AJCC 7th T1 to T2 N1 to N2b or T3 N0 to N2b) and gave either "
+        },
+        {
+          "text": "60 Gy in 6 weeks with weekly cisplatin 40 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "60 Gy in 5 weeks without chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ". Only the chemoradiation arm met the 2-year progression-free survival target ("
+        },
+        {
+          "text": "90.5%",
+          "bold": true
+        },
+        {
+          "text": "; radiation alone 87.6% did not). "
+        },
+        {
+          "text": "NRG HN005",
+          "bold": true
+        },
+        {
+          "text": " then tested two de-escalated arms, 60 Gy with cisplatin and 60 Gy with nivolumab, against 70 Gy with cisplatin in 382 patients. The 8e text reports only that the 60 Gy cisplatin arm closed at an interim futility analysis; the full interim report (ASTRO 2024) showed that neither de-escalated arm was non-inferior (2-year progression-free survival 88.6% and 90.3% against 98.1% with 70 Gy and cisplatin)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-e3311",
+      "content": [
+        {
+          "text": "In the postoperative setting, "
+        },
+        {
+          "text": "ECOG-ACRIN E3311",
+          "bold": true
+        },
+        {
+          "text": " (Ferris, JCO 2022) treated 495 HPV-positive patients with "
+        },
+        {
+          "text": "transoral surgery",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "neck dissection",
+          "concept": "ro-neck-dissection"
+        },
+        {
+          "text": ", then assigned therapy by pathology. Intermediate-risk patients (close margins under 3 mm, extranodal extension 1 mm or less, 2 to 4 nodes, perineural or vascular invasion) randomised to "
+        },
+        {
+          "text": "50 Gy or 60 Gy",
+          "bold": true
+        },
+        {
+          "text": " had similar 2-year progression-free survival ("
+        },
+        {
+          "text": "94.9% vs 96.0%",
+          "bold": true
+        },
+        {
+          "text": "). High-risk patients (positive margin, extranodal extension over 1 mm, 5 or more nodes) got 66 Gy with weekly cisplatin. About one third of patients still needed all three modalities."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-others",
+      "content": [
+        {
+          "text": "Other approaches remain experimental. "
+        },
+        {
+          "text": "E1308",
+          "bold": true
+        },
+        {
+          "text": " gave induction chemotherapy and then "
+        },
+        {
+          "text": "54 Gy",
+          "bold": true
+        },
+        {
+          "text": " with cetuximab to complete responders. The Mayo "
+        },
+        {
+          "text": "MC1273",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "MC1675",
+          "bold": true
+        },
+        {
+          "text": " trials gave about "
+        },
+        {
+          "text": "30 to 36 Gy twice daily",
+          "bold": true
+        },
+        {
+          "text": " with docetaxel after surgery; locoregional control was similar overall in MC1675 (95.5% vs 97.9% at 2 years) but progression-free survival was lower (86.5% vs 95.1%), and patients with "
+        },
+        {
+          "text": "pN2 and extranodal extension did worse",
+          "bold": true
+        },
+        {
+          "text": ". The University of North Carolina trials used "
+        },
+        {
+          "text": "60 Gy with weekly cisplatin 30 mg/m²",
+          "bold": true
+        },
+        {
+          "text": " with excellent early control. "
+        },
+        {
+          "text": "PATHOS",
+          "bold": true
+        },
+        {
+          "text": " is testing risk-adapted postoperative treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla3-deesc-table",
+      "caption": "HPV-positive de-escalation trials at a glance",
+      "rowHeaders": false,
+      "columns": [
+        "Approach",
+        "Trial",
+        "Message"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Replace cisplatin with cetuximab"
+              }
+            ],
+            [
+              {
+                "text": "RTOG 1016, De-ESCALaTE"
+              }
+            ],
+            [
+              {
+                "text": "Worse survival",
+                "bold": true
+              },
+              {
+                "text": "; do not do it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Lower RT dose, keep cisplatin"
+              }
+            ],
+            [
+              {
+                "text": "NRG HN002, HN005"
+              }
+            ],
+            [
+              {
+                "text": "Not non-inferior in HN005",
+                "bold": true
+              },
+              {
+                "text": " (60 Gy with cisplatin or nivolumab); not standard"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Surgery then reduced RT"
+              }
+            ],
+            [
+              {
+                "text": "E3311"
+              }
+            ],
+            [
+              {
+                "text": "50 Gy enough for intermediate risk in a trial"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Very low dose postoperative RT"
+              }
+            ],
+            [
+              {
+                "text": "MC1273, MC1675"
+              }
+            ],
+            [
+              {
+                "text": "Worse in pN2 with extranodal extension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Response-adapted after induction"
+              }
+            ],
+            [
+              {
+                "text": "E1308"
+              }
+            ],
+            [
+              {
+                "text": "Feasible; selection, not proven de-intensification"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hnla3-trial-trap",
+      "title": "Where people go wrong: de-escalating outside a trial",
+      "content": [
+        {
+          "text": "None of these regimens has level 1 evidence of equal survival against 70 Gy with cisplatin. NCCN keeps "
+        },
+        {
+          "text": "70 Gy with cisplatin",
+          "bold": true
+        },
+        {
+          "text": " as standard for HPV-positive disease. Offer de-escalation "
+        },
+        {
+          "text": "only within a trial",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-hn002",
+      "questionId": "q-hnla3-hn002"
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-ctdna",
+      "content": [
+        {
+          "text": "Biomarkers may pick the patients who can safely have less. "
+        },
+        {
+          "text": "Circulating tumour HPV DNA",
+          "bold": true
+        },
+        {
+          "text": " is sensitive and specific at diagnosis and during surveillance, and clearance by about "
+        },
+        {
+          "text": "week 4",
+          "bold": true
+        },
+        {
+          "text": " of radiation is being tested to select patients for de-escalation. Intra-treatment FDG-PET and hypoxia imaging with FMISO-PET are under trial for the same purpose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-e3311",
+      "questionId": "q-hnla3-e3311"
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla3-io",
+      "level": 1,
+      "text": "Immunotherapy and radiation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-io-rm",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "recurrent or metastatic",
+          "bold": true
+        },
+        {
+          "text": " disease, checkpoint inhibitors improve survival. "
+        },
+        {
+          "text": "KEYNOTE-048",
+          "bold": true
+        },
+        {
+          "text": " made pembrolizumab, alone (PD-L1 combined positive score of 1 or more) or with platinum and 5-FU, the first-line standard, and "
+        },
+        {
+          "text": "CheckMate 141",
+          "bold": true
+        },
+        {
+          "text": " showed benefit from nivolumab after platinum failure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-io-crt",
+      "content": [
+        {
+          "text": "Adding a checkpoint inhibitor "
+        },
+        {
+          "text": "to definitive chemoradiation",
+          "bold": true
+        },
+        {
+          "text": " has failed so far. "
+        },
+        {
+          "text": "JAVELIN Head and Neck 100",
+          "bold": true
+        },
+        {
+          "text": " (avelumab, 697 patients) was negative and trended worse. "
+        },
+        {
+          "text": "GORTEC-REACH",
+          "bold": true
+        },
+        {
+          "text": " (avelumab with cetuximab-radiation, against cisplatin-radiation) crossed its futility boundary in cisplatin-fit patients. "
+        },
+        {
+          "text": "KEYNOTE-412",
+          "bold": true
+        },
+        {
+          "text": " (pembrolizumab, 804 patients) did not significantly improve event-free survival (hazard ratio 0.83). Adjuvant atezolizumab after definitive treatment (IMvoke010) was also negative."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-k689",
+      "content": [
+        {
+          "text": "Newer than the textbook, "
+        },
+        {
+          "text": "KEYNOTE-689",
+          "bold": true
+        },
+        {
+          "text": " (Uppaluri, NEJM 2025) changed practice for "
+        },
+        {
+          "text": "resectable",
+          "bold": true
+        },
+        {
+          "text": " stage III to IVA disease. Two doses of "
+        },
+        {
+          "text": "neoadjuvant pembrolizumab",
+          "bold": true
+        },
+        {
+          "text": ", then surgery, then standard postoperative radiation (with cisplatin when indicated) plus pembrolizumab, then maintenance pembrolizumab improved event-free survival in patients with PD-L1 CPS of 1 or more. The FDA approved it in June 2025, and NCCN now lists it."
+        },
+        {
+          "text": " Also newer than the textbook, NIVOPOSTOP added nivolumab to postoperative cisplatin-radiation in high-risk resected disease and improved disease-free survival (see the postoperative topic). Both trials put the checkpoint drug around surgery, not with definitive chemoradiation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-why-io",
+      "content": [
+        {
+          "text": "Why might checkpoint drugs fail with chemoradiation? Locoregional failure dominates in head and neck cancer, while checkpoint drugs mainly act on distant disease. "
+        },
+        {
+          "text": "Elective nodal irradiation",
+          "bold": true
+        },
+        {
+          "text": " may kill the lymph node T cells that the drug needs, and high-dose cisplatin causes lymphopenia. The same pattern was seen in cervix cancer (CALLA negative), while in lung cancer, without elective nodal irradiation, consolidation durvalumab helped."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hnla3-india-io",
+      "content": [
+        {
+          "text": "Full-dose checkpoint inhibitors cost more than most Indian patients can pay. A "
+        },
+        {
+          "text": "Tata Memorial Centre",
+          "bold": true
+        },
+        {
+          "text": " randomised trial (Patil VM et al., JCO 2023) added "
+        },
+        {
+          "text": "low-dose nivolumab (20 mg every 3 weeks)",
+          "bold": true
+        },
+        {
+          "text": " to oral metronomic chemotherapy in palliative head and neck cancer and improved "
+        },
+        {
+          "text": "1-year overall survival (about 43% vs 16%)",
+          "bold": true
+        },
+        {
+          "text": ". This is a palliative setting, not curative chemoradiation, but it shows how dose and cost can be adapted for Indian practice."
+        }
+      ],
+      "sources": [
+        "Patil VM et al. J Clin Oncol 2023",
+        "TMC evidence-based management guidelines: head and neck cancers"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-io",
+      "questionId": "q-hnla3-io"
+    },
+    {
+      "type": "heading",
+      "id": "h-hnla3-tox",
+      "level": 1,
+      "text": "Toxicity, supportive care and follow-up",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-acute",
+      "content": [
+        {
+          "text": "Acute effects build from week 2 and peak around "
+        },
+        {
+          "text": "weeks 4 to 6",
+          "bold": true
+        },
+        {
+          "text": ": mucositis, dermatitis, taste loss, thick saliva, pain and weight loss. Up to about one third of patients on chemoradiation need a feeding tube. Grade with "
+        },
+        {
+          "text": "CTCAE version 5",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hnla3-ctcae",
+      "caption": "Oral mucositis grading (CTCAE v5)",
+      "rowHeaders": false,
+      "columns": [
+        "Grade",
+        "Description"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Asymptomatic or mild symptoms; no intervention needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "Moderate pain or ulcer that does not interfere with oral intake; modified diet"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Severe pain interfering with oral intake",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Life-threatening; urgent intervention needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Death"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-supportive",
+      "content": [
+        {
+          "text": "Before radiation: a "
+        },
+        {
+          "text": "dental assessment",
+          "bold": true
+        },
+        {
+          "text": ", with extraction of teeth that cannot be saved about 2 weeks before starting, and daily "
+        },
+        {
+          "text": "fluoride",
+          "bold": true
+        },
+        {
+          "text": ". During radiation: a dietitian and a "
+        },
+        {
+          "text": "speech and swallowing therapist",
+          "bold": true
+        },
+        {
+          "text": " from the start, swallowing exercises, salt-and-soda rinses, "
+        },
+        {
+          "text": "benzydamine mouthwash",
+          "bold": true
+        },
+        {
+          "text": " (MASCC/ISOO guideline), analgesia stepped up to opioids, and skin care. "
+        },
+        {
+          "text": "Do not interrupt radiation",
+          "bold": true
+        },
+        {
+          "text": " for mucositis if it can be managed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-xero",
+      "content": [
+        {
+          "text": "Xerostomia",
+          "bold": true
+        },
+        {
+          "text": " is the commonest permanent effect. "
+        },
+        {
+          "text": "PARSPORT",
+          "bold": true
+        },
+        {
+          "text": " (Nutting, Lancet Oncol 2011) showed that parotid-sparing IMRT cut grade 2 or worse xerostomia at 12 months from "
+        },
+        {
+          "text": "74% to 38%",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Amifostine",
+          "concept": "ro-amifostine"
+        },
+        {
+          "text": " reduces xerostomia (Brizel, JCO 2000) but is rarely used. Proton therapy spares more normal tissue on dosimetry; randomised trials against IMRT are under way."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-late",
+      "content": [
+        {
+          "text": "Other late effects: "
+        },
+        {
+          "text": "dysphagia and aspiration",
+          "bold": true
+        },
+        {
+          "text": " (constrictor dose), "
+        },
+        {
+          "text": "osteoradionecrosis",
+          "bold": true
+        },
+        {
+          "text": " of the mandible, "
+        },
+        {
+          "text": "trismus",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "hearing loss",
+          "bold": true
+        },
+        {
+          "text": " (cisplatin plus cochlear dose), "
+        },
+        {
+          "text": "hypothyroidism",
+          "bold": true
+        },
+        {
+          "text": " after neck irradiation, "
+        },
+        {
+          "text": "carotid stenosis",
+          "bold": true
+        },
+        {
+          "text": ", fibrosis and lymphoedema. Check "
+        },
+        {
+          "text": "TSH every 6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": " (NCCN). Osteoradionecrosis is most likely where bone received over about 60 Gy and in teeth extracted after radiation."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hnla3-orn-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "b96fe147c003f814ebcb4dc15dd61ac7c6a8c7660e3896bfcd03b5f35e4d27a3",
+        "width": 1416,
+        "height": 615
+      },
+      "alt": "Two panels. Left: inside the mouth, behind a lower molar with a dark filling, a patch of yellow-white exposed bone sits in a gap in the pink gum. Right: a panoramic radiograph section of the left mandible showing an irregular, poorly defined area of lucent bone in the body of the mandible.",
+      "caption": "Osteoradionecrosis of the left mandible at the site of a tooth extracted before radiation. Exposed, dead bone in the mouth (left) matches a ragged lucent area in the mandible on the radiograph (right).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Osteoradionecrosis of the left mandibular body: clinical photograph and sectional panoramic radiograph (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13569415/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo and radiograph: Br Dent J 2026;241(5):306-12, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-21"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-orn-rx",
+      "content": [
+        {
+          "text": "Early osteoradionecrosis is managed conservatively: hygiene, antiseptic rinses, antibiotics for infection and "
+        },
+        {
+          "text": "pentoxifylline",
+          "bold": true,
+          "concept": "ro-pentoxifylline-vitamin-e"
+        },
+        {
+          "text": " with tocopherol",
+          "bold": true
+        },
+        {
+          "text": ". Advanced disease (fracture, fistula, extensive necrosis) needs resection and free-flap reconstruction. "
+        },
+        {
+          "text": "Hyperbaric oxygen",
+          "bold": true
+        },
+        {
+          "text": " did not prevent osteoradionecrosis after dental extraction in the HOPON trial (Shaw, IJROBP 2019)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-mucositis",
+      "questionId": "q-hnla3-mucositis"
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-response",
+      "content": [
+        {
+          "text": "Assess response with "
+        },
+        {
+          "text": "PET-CT about 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " after chemoradiation. In "
+        },
+        {
+          "text": "PET-NECK",
+          "bold": true
+        },
+        {
+          "text": " (Mehanna, NEJM 2016), PET-CT surveillance with neck dissection only for incomplete response gave the same survival as planned neck dissection and spared most patients an operation. A negative PET-CT at 12 weeks needs no neck dissection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hnla3-followup",
+      "content": [
+        {
+          "text": "NCCN follow-up: history and examination every "
+        },
+        {
+          "text": "1 to 3 months in year 1",
+          "bold": true
+        },
+        {
+          "text": ", 2 to 6 months in year 2, 4 to 8 months in years 3 to 5, then yearly. Add TSH every 6 to 12 months, dental review, swallowing and speech review, smoking and alcohol cessation, and imaging of the primary and neck within 6 months of treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hnla3-petneck",
+      "questionId": "q-hnla3-petneck"
+    },
+    {
+      "type": "summary",
+      "id": "b-hnla3-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "HPV-positive oropharynx: 3-year OS 82% vs 57% (Ang 2010); HPV first, smoking second."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "AJCC 8th stages p16-positive oropharynx separately: N1 is ipsilateral nodes up to 6 cm; pN1 is 4 or fewer nodes."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Replacing cisplatin with cetuximab is worse; 60 Gy de-escalation failed non-inferiority in HN005; reduced postoperative doses remain trial-only."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Standard for HPV-positive disease outside trials: 70 Gy with cisplatin."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Checkpoint inhibitors with definitive CRT failed (JAVELIN, REACH, KEYNOTE-412); around surgery they help (KEYNOTE-689, NIVOPOSTOP)."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Grade mucositis by CTCAE v5: grade 3 interferes with oral intake."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "PARSPORT: parotid-sparing IMRT halves severe xerostomia."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "PET-CT at 12 weeks; no neck dissection if negative (PET-NECK)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hnla3-rpa",
+      "stem": "A 55-year-old with p16-positive T2N1 (AJCC 7th N2a) tonsil cancer has smoked 25 pack-years. In the RTOG 0129 risk model, which group is he in?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low risk"
+        },
+        {
+          "key": "B",
+          "text": "Intermediate risk"
+        },
+        {
+          "key": "C",
+          "text": "High risk"
+        },
+        {
+          "key": "D",
+          "text": "The model does not apply to smokers"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Heavy smoking moves many HPV-positive patients to intermediate risk, but only with N2b to N3 disease.",
+          "C": "High risk in this model is reserved for HPV-negative tumours.",
+          "D": "Smoking is part of the model; it does not exclude anyone."
+        },
+        "whyRight": "HPV-positive with **more than 10 pack-years** stays **low risk** if the nodes are **N0 to N2a** (AJCC 7th). With N2b to N3 he would be intermediate.",
+        "memoryCues": [
+          "HPV first, smoking second, nodes third."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs N2b to N3.",
+          "C": "HPV-negative only.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Ang KK et al. N Engl J Med 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HPV",
+        "prognosis"
+      ],
+      "teaches": [
+        "b-hnla3-rpa-table",
+        "b-hnla3-ang"
+      ]
+    },
+    {
+      "id": "q-hnla3-ajcc",
+      "stem": "A p16-positive base-of-tongue tumour measures 3 cm (T2) with two ipsilateral nodes of 2 and 4 cm on CT. What is the AJCC 8th clinical stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage I"
+        },
+        {
+          "key": "B",
+          "text": "Stage II"
+        },
+        {
+          "key": "C",
+          "text": "Stage III"
+        },
+        {
+          "key": "D",
+          "text": "Stage IVA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two nodes sound like N2, but in p16-positive clinical staging multiple ipsilateral nodes up to 6 cm are still N1.",
+          "C": "Stage III needs T4 or N3 in p16-positive disease.",
+          "D": "This would be correct under the old AJCC 7th edition, which is why it feels right."
+        },
+        "whyRight": "In AJCC 8th p16-positive staging, ipsilateral nodes none over 6 cm are **cN1**, so **T2 N1 M0 is stage I**.",
+        "memoryCues": [
+          "p16-positive: ipsilateral up to 6 cm is N1."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs N2 or T3.",
+          "C": "Needs T4 or N3.",
+          "D": "Old staging."
+        },
+        "references": [
+          {
+            "source": "AJCC Cancer Staging Manual, 8th edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staging",
+        "HPV"
+      ],
+      "teaches": [
+        "b-hnla3-ajcc"
+      ]
+    },
+    {
+      "id": "q-hnla3-hn002",
+      "stem": "A fit, never-smoking patient with p16-positive T2N1 tonsil cancer asks for \"the lighter 60 Gy treatment without chemotherapy\" that he read about. What did NRG HN002 show for 60 Gy radiation alone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It met the 2-year progression-free survival target and is now standard"
+        },
+        {
+          "key": "B",
+          "text": "It did not meet the target; only 60 Gy with weekly cisplatin did"
+        },
+        {
+          "key": "C",
+          "text": "It was better than 70 Gy with cisplatin"
+        },
+        {
+          "key": "D",
+          "text": "It was stopped for excess toxicity"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Its 2-year PFS of 87.6% looks high, but it missed the prespecified bar of 85% with statistical confidence.",
+          "C": "HN002 had no 70 Gy comparison arm.",
+          "D": "Radiation alone was the less toxic arm, not the more toxic."
+        },
+        "whyRight": "In **NRG HN002**, only **60 Gy with weekly cisplatin** met the progression-free survival target (90.5%); **60 Gy alone did not** (87.6%). Its successor, **NRG HN005**, found neither 60 Gy arm non-inferior to 70 Gy with cisplatin. Outside a trial, he should have **70 Gy with cisplatin**.",
+        "memoryCues": [
+          "Drop dose, keep cisplatin, and only in trials."
+        ],
+        "allOptions": {
+          "A": "Missed target.",
+          "B": "Correct.",
+          "C": "Not compared.",
+          "D": "Not stopped."
+        },
+        "references": [
+          {
+            "source": "Yom SS et al. (NRG HN002) J Clin Oncol 2021"
+          },
+          {
+            "source": "NCCN Guidelines: Head and Neck Cancers (current version)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HPV",
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-hnla3-hn002",
+        "b-hnla3-deesc-table"
+      ]
+    },
+    {
+      "id": "q-hnla3-e3311",
+      "stem": "In ECOG-ACRIN E3311, what postoperative dose was tested against 60 Gy for intermediate-risk HPV-positive oropharyngeal cancer after transoral surgery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 Gy twice daily"
+        },
+        {
+          "key": "B",
+          "text": "50 Gy"
+        },
+        {
+          "key": "C",
+          "text": "54 Gy with cetuximab"
+        },
+        {
+          "key": "D",
+          "text": "66 Gy with cisplatin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the Mayo MC1273 approach, a different trial.",
+          "C": "54 Gy with cetuximab was the E1308 induction approach.",
+          "D": "66 Gy with cisplatin was the treatment for E3311 high-risk patients, not a de-escalation arm."
+        },
+        "whyRight": "E3311 randomised intermediate-risk patients to **50 Gy vs 60 Gy**, with similar 2-year progression-free survival (94.9% vs 96.0%).",
+        "memoryCues": [
+          "E3311: 50 vs 60."
+        ],
+        "allOptions": {
+          "A": "Mayo.",
+          "B": "Correct.",
+          "C": "E1308.",
+          "D": "High-risk arm."
+        },
+        "references": [
+          {
+            "source": "Ferris RL et al. (E3311) J Clin Oncol 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "HPV",
+        "de-escalation",
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-hnla3-e3311"
+      ]
+    },
+    {
+      "id": "q-hnla3-io",
+      "stem": "A fit patient with HPV-negative T4aN2c laryngeal cancer is starting 70 Gy with cisplatin. A relative asks whether adding pembrolizumab during and after chemoradiation would improve his cure rate. What does the evidence show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KEYNOTE-412 showed a significant event-free survival benefit"
+        },
+        {
+          "key": "B",
+          "text": "No phase III trial has shown a benefit from adding a checkpoint inhibitor to definitive chemoradiation"
+        },
+        {
+          "key": "C",
+          "text": "Benefit is proven when PD-L1 CPS is 1 or more"
+        },
+        {
+          "key": "D",
+          "text": "JAVELIN showed avelumab improved overall survival"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "KEYNOTE-412 showed a trend (hazard ratio 0.83) but did not meet its significance threshold.",
+          "C": "CPS of 1 or more guides pembrolizumab in metastatic disease and in perioperative use (KEYNOTE-689), not with definitive chemoradiation.",
+          "D": "JAVELIN Head and Neck 100 was negative and trended against avelumab."
+        },
+        "whyRight": "JAVELIN, GORTEC-REACH and KEYNOTE-412 were all **negative** with definitive chemoradiation. Pembrolizumab has a proven role in **recurrent or metastatic** disease and, since KEYNOTE-689, **around surgery** for resectable disease.",
+        "memoryCues": [
+          "IO plus definitive CRT: no proven benefit yet."
+        ],
+        "allOptions": {
+          "A": "Not significant.",
+          "B": "Correct.",
+          "C": "Other settings.",
+          "D": "Negative."
+        },
+        "references": [
+          {
+            "source": "Machiels JP et al. (KEYNOTE-412) Lancet Oncol 2024"
+          },
+          {
+            "source": "Lee NY et al. (JAVELIN Head and Neck 100) Lancet Oncol 2021"
+          },
+          {
+            "source": "Uppaluri R et al. (KEYNOTE-689) N Engl J Med 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-hnla3-io-crt",
+        "b-hnla3-k689"
+      ]
+    },
+    {
+      "id": "q-hnla3-mucositis",
+      "stem": "In week 5 of chemoradiation, a patient has confluent ulcers on the soft palate and can manage only sips of liquid because of pain. What is the CTCAE v5 grade of oral mucositis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade 1"
+        },
+        {
+          "key": "B",
+          "text": "Grade 2"
+        },
+        {
+          "key": "C",
+          "text": "Grade 3"
+        },
+        {
+          "key": "D",
+          "text": "Grade 4"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Grade 1 is mild or asymptomatic, far short of this.",
+          "B": "Grade 2 is moderate pain that still allows oral intake with a modified diet; he cannot eat.",
+          "D": "Grade 4 is life-threatening and needs urgent intervention, such as airway compromise or bleeding."
+        },
+        "whyRight": "Severe pain that **interferes with oral intake** is **grade 3**. He needs stronger analgesia, nutrition support (a feeding tube if intake stays poor) and, if possible, no break in radiation.",
+        "memoryCues": [
+          "Grade 3: cannot eat because of pain."
+        ],
+        "allOptions": {
+          "A": "Too low.",
+          "B": "Intake still possible.",
+          "C": "Correct.",
+          "D": "Life-threatening."
+        },
+        "references": [
+          {
+            "source": "NCI CTCAE version 5.0 (2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxicity"
+      ],
+      "teaches": [
+        "b-hnla3-ctcae",
+        "b-hnla3-acute"
+      ]
+    },
+    {
+      "id": "q-hnla3-petneck",
+      "stem": "Twelve weeks after chemoradiation for T2N2 oropharyngeal cancer, PET-CT shows complete metabolic response in the primary and neck, though a 1.2 cm node remains on CT. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Planned neck dissection"
+        },
+        {
+          "key": "B",
+          "text": "Surveillance"
+        },
+        {
+          "key": "C",
+          "text": "Neck re-irradiation boost"
+        },
+        {
+          "key": "D",
+          "text": "Fine-needle aspiration of the node and dissection whatever the result"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Residual nodes on CT used to prompt dissection, but PET-NECK showed PET-guided surveillance is non-inferior.",
+          "C": "There is no metabolic disease to boost, and re-irradiation carries serious toxicity.",
+          "D": "Sampling is reasonable if PET is equivocal, but dissecting regardless defeats the purpose."
+        },
+        "whyRight": "In **PET-NECK**, PET-CT at 12 weeks with dissection only for incomplete or equivocal response gave **equal survival** to planned neck dissection, with far fewer operations. A complete metabolic response means **surveillance**.",
+        "memoryCues": [
+          "PET negative at 12 weeks: watch."
+        ],
+        "allOptions": {
+          "A": "Unnecessary.",
+          "B": "Correct.",
+          "C": "No target.",
+          "D": "Overtreatment."
+        },
+        "references": [
+          {
+            "source": "Mehanna H et al. (PET-NECK) N Engl J Med 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "follow-up",
+        "response"
+      ],
+      "teaches": [
+        "b-hnla3-response"
+      ],
+      "concepts": [
+        "ro-pet-neck"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hnla3-ang",
+      "front": "3-year OS for HPV-positive vs HPV-negative oropharynx in RTOG 0129?",
+      "back": "82.4% vs 57.1%.",
+      "sourceBlockId": "b-hnla3-ang",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-rpa",
+      "front": "Order of factors in the Ang 2010 risk model?",
+      "back": "HPV status, then pack-years (10 or less), then N or T stage.",
+      "sourceBlockId": "b-hnla3-rpa-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-p16",
+      "front": "p16 positivity cut-off for HPV surrogate (CAP)?",
+      "back": "Strong nuclear and cytoplasmic staining in more than 70% of tumour cells.",
+      "sourceBlockId": "b-hnla3-ajcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-cn1",
+      "front": "Clinical N1 in p16-positive oropharynx (AJCC 8th)?",
+      "back": "One or more ipsilateral nodes, none over 6 cm.",
+      "sourceBlockId": "b-hnla3-ajcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-pn",
+      "front": "Pathological N1 vs N2 in p16-positive oropharynx?",
+      "back": "pN1: 4 or fewer nodes; pN2: more than 4.",
+      "sourceBlockId": "b-hnla3-ajcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-hn002",
+      "front": "NRG HN002 winning arm?",
+      "back": "60 Gy in 6 weeks with weekly cisplatin 40 mg/m² (2-year PFS 90.5%).",
+      "sourceBlockId": "b-hnla3-hn002",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-e3311",
+      "front": "E3311 intermediate-risk result?",
+      "back": "50 Gy and 60 Gy gave similar 2-year PFS (94.9% vs 96.0%).",
+      "sourceBlockId": "b-hnla3-e3311",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-mc",
+      "front": "Which group did worse with very low-dose postoperative RT (MC1675)?",
+      "back": "pN2 with extranodal extension.",
+      "sourceBlockId": "b-hnla3-others",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-standard",
+      "front": "Standard for HPV-positive oropharynx outside a trial?",
+      "back": "70 Gy with concurrent cisplatin; in HN005 the 60 Gy arms (with cisplatin or nivolumab) were not non-inferior.",
+      "sourceBlockId": "b-hnla3-trial-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-ctdna",
+      "front": "Biomarker under test for de-escalation during RT?",
+      "back": "Circulating tumour HPV DNA clearance by about week 4.",
+      "sourceBlockId": "b-hnla3-ctdna",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-io-crt",
+      "front": "Checkpoint inhibitor trials with definitive CRT?",
+      "back": "JAVELIN, GORTEC-REACH, KEYNOTE-412: all negative.",
+      "sourceBlockId": "b-hnla3-io-crt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-k689",
+      "front": "KEYNOTE-689 regimen?",
+      "back": "Neoadjuvant pembrolizumab, surgery, adjuvant RT ± cisplatin with pembrolizumab, then maintenance; better EFS (CPS 1 or more).",
+      "sourceBlockId": "b-hnla3-k689",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-ctcae3",
+      "front": "CTCAE v5 grade 3 oral mucositis?",
+      "back": "Severe pain interfering with oral intake.",
+      "sourceBlockId": "b-hnla3-ctcae",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-parsport",
+      "front": "PARSPORT result?",
+      "back": "Grade 2 or worse xerostomia at 12 months 74% (conventional) vs 38% (IMRT).",
+      "sourceBlockId": "b-hnla3-xero",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-tsh",
+      "front": "Thyroid follow-up after neck irradiation?",
+      "back": "TSH every 6 to 12 months.",
+      "sourceBlockId": "b-hnla3-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hnla3-petneck",
+      "front": "When is response PET-CT done, and what did PET-NECK show?",
+      "back": "About 12 weeks; PET-guided surveillance equals planned neck dissection.",
+      "sourceBlockId": "b-hnla3-response",
+      "kind": "manual"
+    }
+  ]
+}

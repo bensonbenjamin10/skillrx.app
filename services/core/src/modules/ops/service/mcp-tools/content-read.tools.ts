@@ -1,4 +1,4 @@
-import { type AuditEntry, type BookList, type CardReportList, mediaNotLiveYet, type TopicRead, type ValidateResponse } from '@skillrx/contracts';
+import { type AuditEntry, type BookList, type CardReportList, mediaNotLiveYet, type NoteReportList, type TopicRead, type ValidateResponse } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, readTool } from '../mcp-tool-types';
@@ -216,4 +216,29 @@ const listCardReports = readTool({
   },
 });
 
-export const CONTENT_READ_TOOLS: AdminTool[] = [listBooks, listTopicsTool, getTopicDraft, getTopicLive, validateTopic, listAudit, listCardReports];
+const listNoteReports = readTool({
+  name: 'list_note_reports',
+  title: 'Show errors reported in notes',
+  description: 'Errors doctors reported in a note or one of its questions, grouped by topic, the version they read and the question or block, newest first: how many reports and doctors, what looked wrong, and their own words. Names no doctor.',
+  capability: 'content.read',
+  tier: 'read',
+  input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
+  async run({ api }, { limit }) {
+    const { groups } = await callJson<NoteReportList>(api, { method: 'GET', path: '/v1/admin/note-reports', query: { limit: limit ?? 30 } });
+    const rows = groups;
+    return {
+      summary: rows.length ? `${rows.length} reported place${rows.length === 1 ? '' : 's'}, newest first.` : 'No error has been reported.',
+      view: {
+        kind: 'card',
+        title: 'Errors reported in notes',
+        table: {
+          columns: ['Latest', 'Topic', 'Version', 'Where', 'Reports', 'Doctors', 'What', 'Their words'],
+          rows: rows.map((g) => [when(g.latestAt), g.topicSlug, `v${g.topicVersion}`, `${g.kind} ${g.targetId}`, String(g.reports), String(g.doctors), g.what.join(', '), g.words.join(' | ') || '—']),
+        },
+      },
+      data: rows,
+    };
+  },
+});
+
+export const CONTENT_READ_TOOLS: AdminTool[] = [listBooks, listTopicsTool, getTopicDraft, getTopicLive, validateTopic, listAudit, listCardReports, listNoteReports];
