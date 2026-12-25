@@ -10,9 +10,10 @@
 - **Brief, plan and tools:** project shared files, `content/chapter-maps/surg-obgyn-run/` (`BRIEF.md`, `PLAN.md`, `epmc.py`).
   `PLAN.md` lists all waves by chapter.
 - **Pages:** every page is the placeholder 1. Chapter lists are from public listings, not the print.
-- **On staging (25 Dec 2026):** the three books are added, `pagesVerified: false`, Obstetrics before Gynecology, and the 113 pictures of
-  the first 138 notes are imported. Next: import the three contents files (needs Benson's yes), import the wave 6 pictures, load the
-  drafts with `load_topic_drafts`.
+- **On staging (25 Dec 2026, 21:17 IST):** the three books (`pagesVerified: false`, Obstetrics before Gynecology), all 139 pictures, the
+  three contents (68, 46 and 92 chapters) and all 181 notes as drafts (obstetrics 57, gynaecology 36, surgery 88). None is live; Benson
+  signs off. The contents went in by SQL on Benson's instruction ("Use sql if needed"), not through the connector card: one transaction,
+  checked against the reviewed files, one audit row per book with `via` and trace id `sql-contents-import-20261225`. Production was not touched.
 - **Before publishing:** Benson reads the notes; items marked UNCHECKED in each `.media.md` are still open.
 - **Medicine notes our reviewers think are out of date (not edited):** `cestode-cysticercosis-hydatid` (WHO 2025: albendazole alone for
   CE2/CE3b cysts of 5 cm or less), `amoeba-amoebiasis` (cites an ICMR title not on ICMR's list), `net-gep-neuroendocrine` (carcinoid
