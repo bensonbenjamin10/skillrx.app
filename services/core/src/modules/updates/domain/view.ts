@@ -1,4 +1,4 @@
-import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateLines, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
+import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
 import { waiting } from './claims';
 import { standingOf } from './reading';
 import type { ReadableUpdate, StoredQuestion, StoredUpdate } from './model';

@@ -167,10 +167,10 @@ const TABLES: Record<string, Entry> = {
   'updates.saves': erased('the updates they saved', (d) => ({ doctor_id: d.id, article_id: randomUUID() })),
   'updates.asks': erased("how many answers of Rx about updates they had in a day; the question's words are not kept", (d) => ({ id: randomUUID(), doctor_id: d.id, article_id: randomUUID(), day: '2026-12-13' })),
   'updates.questions': erased('what they asked a reviewing doctor about an update, with its answer', (d) => ({ id: randomUUID(), doctor_id: d.id, article_id: randomUUID(), words: 'Does this hold in dengue? Dr Asha' })),
-  'updates.articles': stays('staff', "daily updates (ADR-0038): who signed one off (`reviewer_id`), and the signer's public name as learners saw it (`checked_by`)", 'id slug origin find_id draft draft_hash draft_claims draft_at sent_back_for live live_hash live_version specialties published_at checked_at checked_by reviewer_id withdrawn_at withdrawn_for created_at'),
+  'updates.articles': stays('staff', "daily updates (ADR-0038): who signed one off (`reviewer_id`), and the signer's public name as learners saw it (`checked_by`)", 'id slug origin find_id draft draft_hash draft_claims draft_reading draft_at sent_back_for live live_hash live_version specialties published_at checked_at checked_by reviewer_id withdrawn_at withdrawn_for created_at'),
   'updates.events': stays('staff', "an admin's acts on an update (`actor_id`)", 'id article_id what actor_id detail trace_id at'),
   'updates.finds': stays('none', 'what the content engine found at public sources', 'id specialty_id source_name url text_url title snippet published_on india state why tries text found_at'),
-  'updates.engine_days': stays('none', "the content engine's days", 'specialty_id day state claimed_at found written note'),
+  'updates.engine_days': stays('none', "the content engine's days", 'specialty_id day state run_id claimed_at found written note'),
 };
 
 let app: NestFastifyApplication;

@@ -17,7 +17,7 @@ const squash = (s: string): string =>
     .toLowerCase()
     .replace(/(\d),(?=\d{3}\b)/g, '$1')
     .replace(/(\d)\s*[·]\s*(\d)/g, '$1.$2')
-    .replace(/(^|[\s(\[,;:=])[-−–‐‑](?=\.?\d)/g, '$1~')
+    .replace(/(^|[\s([,;:=])[-−–‐‑](?=\.?\d)/g, '$1~')
     .replace(/[^\p{L}\p{N}.%<>≥≤~]/gu, '')
     .replace(/\.(?!\d)/g, '');
 

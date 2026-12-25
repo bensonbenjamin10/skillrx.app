@@ -27,7 +27,8 @@ start from new medical sources, where a wrong number harms a patient.
    `UPDATES_ENGINE_ENABLED` is set. NICE and CDSCO have no feed a machine may read, so a person sends those in.
 4. **Nothing goes out without its original and a doctor's name.** Every fact is a claim with the original's own words.
    Code looks for those words in the original and for every number in the claims; a second reader then reads each line
-   against the original. A claim with nothing behind it cannot be published at all. One the check is unsure of must be
+   against the original, and no sign-off is taken while it reads; when it could not, the page says so and the doctor
+   vouches for every line. A claim with nothing behind it cannot be published at all. One the check is unsure of must be
    ticked by the doctor who read it in the original. The sign-off is for the exact words read (a hash).
    It is done in the learner app, on pages only an admin account opens, or in the admin connector: the same routes.
 5. **Drawings, animations and films are data.** Shapes on layers, coloured by name from one palette, moved by steps. One

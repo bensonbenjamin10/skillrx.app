@@ -29,15 +29,22 @@ discard, publish, send back, withdraw, questions, answer, run the engine.
 - **Who sees what.** The feed is the specialty the doctor is learning, published in the last 90 days, and what they
   saved, newest first, at most 60. The meter is never asked. An article leaves out its claims.
 - **Sign-off.** `publish` takes the hash read and the `look` claims the doctor says they read. It refuses a changed
-  draft, one sent back, any `unsourced` claim, a `look` claim not ticked, and an admin with no public name.
+  draft, one sent back, one whose second reading is still under way, any `unsourced` claim, a `look` claim not ticked,
+  and an admin with no public name. A second reading that could not be made (or was cut off for ten minutes) adds a check of its own, `second-reading`:
+  the doctor ticks that they read every line. The review lists the words the page does not show: what a screen reader
+  says for each drawing, and lines on notes that are not live. A live update can be withdrawn while a new draft waits.
 - **The check.** `domain/claims.ts`: each quote is looked for in the original (spaces, dashes and quote marks evened
-  out); each number the update states is looked for in its claims; then the second reader's doubts turn a claim to `look`.
+  out, a minus sign kept); each number the update states, in digits or as a word from three up, is looked for in its
+  claims; then the second reader's doubts turn a claim to `look`. Both read `updateLines` (contracts): every line, the drawings' words too. No list is cut short.
   An original that cannot be opened turns its claims to `look`, never to `supported`.
 - **The engine.** `service/engine.service.ts`, once an India day after 5 am a specialty, under a claim on the day so
-  two servers never both run it. At most two drafts a day, none while six wait. A draft sent back is written again with
+  two servers never both run it: the run holds the day by an id, says it is still at work before each slow step, and stops if another took over.
+  A document that failed is offered again, three times at most. A draft is saved only over the very draft the run read. At most two drafts a day, none while six wait. A draft sent back is written again with
   the reason. It has no path to `publish`. Env: `UPDATES_ENGINE_ENABLED` (off), `UPDATES_SPECIALTIES`.
-- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. Only
-  named hosts are read.
+- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A new
+  source is code. An original a person cites may be at any public https address: private addresses are refused, a page is
+  at most 8 MB and a PDF 30 MB. A PDF is parsed in the server's own process, which can hold other requests for a second or two; that is
+  why only admins and the named sources can start one.
 - **Asking.** Rx (`ai`'s grounded ask) answers from the update's words alone; 15 an India day, six a minute; a failure is
   given back. A question to a reviewing doctor: five waiting at most; only its asker sees it until it is answered.
 - **Deleting an account** removes its saves, asks and questions (`UpdatesEraser`).

@@ -8,6 +8,7 @@
   open it. The generator is in the shared files folder, `skillrx/design/daily-updates/gen.py`.
 - **Drafts ready for sign-off:** three in `content/updates/`: WHO's sepsis guideline, the FDA's teclistamab approval and
   the PEITHO-3 trial. Each quote was found word for word in the original on 25 Dec 2026. None is published.
+- **Review:** done by a different agent on 25 Dec 2026; what it found is fixed and listed in the LEDGER row.
 
 ## Needs Benson
 
