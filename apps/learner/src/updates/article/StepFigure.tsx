@@ -13,10 +13,10 @@ const EVERY_MS = 2200;
 /** An animation in the update (board ArticlePhone): the drawing, the step's words, Play and a button for each step. */
 export function StepFigure({ block, width }: { block: Extract<UpdateBlock, { type: 'animation' }>; width: number }) {
   const { scene, steps } = block;
-  const play = useSteps(steps.length, EVERY_MS);
+  const play = useSteps(steps.length, EVERY_MS, true);
   const now = steps[play.step]!;
   // The first step is read with the page; from then on, each as it comes.
-  useSpoken(play.playing || play.step > 0 ? `${now.title}. ${now.line}` : null);
+  useSpoken(play.step > 0 ? `${now.title}. ${now.line}` : null);
   const inner = width - 2;
   const label = play.playing ? 'Pause' : play.last ? 'Play again' : 'Play';
   return (
