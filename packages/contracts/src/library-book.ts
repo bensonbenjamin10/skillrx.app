@@ -119,9 +119,10 @@ export const LibraryHome = z.object({
   book: BookRef.nullable(),
   /**
    * Every book of the subject with live notes, `book` among them, in the order the plan reads them (ADR-0040): its
-   * counts, and whether it holds today's topic. Empty when `book` is null, and from a server older than this field.
+   * counts, whether it holds today's topic, and `left`: the minutes left of the note the doctor last left open in it (null
+   * when there is none). Empty when `book` is null, and from a server older than this field.
    */
-  books: z.array(BookRef.extend({ notes: Count, read: Count, today: z.boolean() })).default([]),
+  books: z.array(BookRef.extend({ notes: Count, read: Count, today: z.boolean(), left: Count.nullable().default(null) })).default([]),
   elsewhere: Library.shape.elsewhere,
   /**
    * The `hash` of this book's {@link LibraryContents} now; null exactly when `book` is. The app fetches the contents

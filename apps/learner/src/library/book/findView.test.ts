@@ -1,7 +1,7 @@
 import { findInLibrary } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { contents21e } from '@skillrx/contracts/fixtures/library-21e';
-import { chapterOf, findBlocks, statesOf, type FindBlock } from './findView';
+import { chapterOf, findBlocks, foundCount, partsIn, statesOf, type FindBlock } from './findView';
 
 const st = statesOf({ notes: [{ slug: 'acute-kidney-injury', state: 'continue', minutes: 12, minutesLeft: 7, checksAnswered: 0, checksRight: 0 }] });
 const blocks = (q: string, open: string[] = [], part: number | null = null) => findBlocks(contents21e, findInLibrary(contents21e, q, part === null ? {} : { part }), q, st, new Set(open), part);
@@ -59,5 +59,21 @@ describe('Find’s results', () => {
     const c = chapterOf(contents21e, 139, st);
     expect(c?.part).toBe(5);
     expect(c?.chapter.nearest?.slug).toBe('acute-meningitis');
+  });
+  it('counts what another book of the subject holds', () => {
+    const count = (q: string) => foundCount(findInLibrary(contents21e, q));
+    expect(count('AKI')).toEqual({ n: 1, text: '1 note' });
+    expect(count('139')).toEqual({ n: 1, text: '1 result' });
+    expect(count('part 5')).toEqual({ n: 1, text: '1 result' });
+    expect(count('zzzz')).toEqual({ n: 0, text: '0 notes' });
+    expect(count('a')).toBeNull();
+  });
+  it('counts a book’s parts from its contents, when its Home is not on the page', () => {
+    const read = statesOf({ notes: [{ slug: 'acute-kidney-injury', state: 'read', minutes: 12, minutesLeft: null, checksAnswered: 0, checksRight: 0 }] });
+    const parts = partsIn(contents21e, read);
+    expect(parts.map((p) => p.number)).toEqual(contents21e.parts.map((p) => p.number));
+    expect(parts.reduce((n, p) => n + p.counts.read, 0)).toBe(1);
+    expect(parts.find((p) => p.number === 9)!.counts.read).toBe(1);
+    expect(parts.reduce((n, p) => n + p.counts.notes, 0)).toBe(contents21e.notes.length);
   });
 });

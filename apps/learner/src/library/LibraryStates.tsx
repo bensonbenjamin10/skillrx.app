@@ -13,16 +13,16 @@ export function failureWords(failure: LoadFailure, what: string): { title: strin
 
 /**
  * The Library with no list: a failure with Try again (her place in each note is on the server, and the words say it is
- * safe), or a subject whose notes are still being written, with the subject that has some to open meanwhile.
+ * safe; with several books, it names the one that did not load), or a subject whose notes are still being written, with the subject that has some to open meanwhile.
  */
-export function LibraryStates({ page }: { page: Pick<HomePage, 'load' | 'coming' | 'retry' | 'setSubject'> }) {
+export function LibraryStates({ page, gutter }: { gutter?: number; page: Pick<HomePage, 'load' | 'coming' | 'retry' | 'setSubject' | 'name'> }) {
   const { load, coming } = page;
   if (coming) {
     const c = comingCopy(coming);
     const to = coming.elsewhere;
-    return <LibraryMessage announce="status" level={2} title={c.title} body={c.body} action={c.action && to ? { label: c.action, onPress: () => page.setSubject({ id: to.id, name: to.name }) } : undefined} />;
+    return <LibraryMessage announce="status" level={2} gutter={gutter} title={c.title} body={c.body} action={c.action && to ? { label: c.action, onPress: () => page.setSubject({ id: to.id, name: to.name }) } : undefined} />;
   }
   if (load.state !== 'failed') return null;
-  const w = failureWords(load.failure, 'the Library');
-  return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} level={2} title={w.title} body={w.body} action={{ label: w.action, onPress: page.retry }} />;
+  const w = failureWords(load.failure, page.name ?? 'the Library');
+  return <LibraryMessage announce={w.quiet ? 'status' : 'alert'} level={2} gutter={gutter} title={w.title} body={w.body} action={{ label: w.action, onPress: page.retry }} />;
 }

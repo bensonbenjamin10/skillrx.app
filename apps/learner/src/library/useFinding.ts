@@ -12,6 +12,8 @@ export function useFinding(initial = '') {
   const [query, setQuery] = useState(initial);
   const [finding, setFinding] = useState(false);
   const [chapter, setChapter] = useState<number | null>(null);
+  // What Enter opens when the chosen book has nothing: the first result of each other book, by its slug.
+  const others = useRef(new Map<string, () => void>());
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const cancel = () => {
     setQuery('');
@@ -26,6 +28,6 @@ export function useFinding(initial = '') {
   };
   useSlashFind(open);
   useBackCloses(finding || query.trim().length > 0, cancel);
-  return { query, setQuery, finding, start: () => setFinding(true), searching: query.trim().length > 0, open, cancel, chapter, setChapter, field };
+  return { query, setQuery, finding, start: () => setFinding(true), searching: query.trim().length > 0, open, cancel, chapter, setChapter, field, others };
 }
 export type Finding = ReturnType<typeof useFinding>;

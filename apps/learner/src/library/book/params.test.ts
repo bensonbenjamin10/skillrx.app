@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { partFrom, showFrom, showParams } from './params';
+import { bookFrom, bookParam, partFrom, showFrom, showParams } from './params';
 
 describe('the Library URL', () => {
   it('reads and writes the filter', () => {
@@ -20,5 +20,11 @@ describe('the Library URL', () => {
     expect(partFrom('1234')).toBeNull();
     // As the server reads it: a leading zero is no part.
     expect(partFrom('05')).toBeNull();
+  });
+  it('names a book in a subject with several, and nothing that could not be one', () => {
+    expect(bookFrom('williams-gynecology-4e')).toBe('williams-gynecology-4e');
+    expect(bookFrom(['a-book', 'b'])).toBe('a-book');
+    expect([bookFrom(undefined), bookFrom(''), bookFrom('../me'), bookFrom('A Book')]).toEqual([null, null, null, null]);
+    expect([bookParam(null), bookParam('a-book')]).toEqual([{}, { book: 'a-book' }]);
   });
 });

@@ -22,7 +22,10 @@ interface Place {
 interface Books {
   book: BookMap;
   all: BookMap[];
+  /** The plan, when choosing the book already laid it. */
+  laid?: Laid;
 }
+type Laid = Awaited<ReturnType<LaidPlanService['lay']>>;
 
 /** Every note metered: the contract's default, for the states route and when billing cannot answer. */
 const everyNote = (): boolean => true;
@@ -47,7 +50,7 @@ export class LibraryBookService {
   async home(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryHomeResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { home: null };
-    const shelf = await this.booksAt(at);
+    const shelf = await this.booksAt(doctorId, at);
     if (!shelf) return { home: emptyHome(at.subject, at.own, await this.elsewhere(at.subject.id)) };
     return { home: homeFrom(await this.input(doctorId, at, shelf, true), hash(contentsFrom(shelf.book))) };
   }
@@ -55,16 +58,16 @@ export class LibraryBookService {
   async part(doctorId: string, subjectParam: string, number: number, now = new Date()): Promise<LibraryPartResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { part: null };
-    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at), true), number);
+    const part = partFrom(await this.input(doctorId, at, await this.bookOf(doctorId, at), true), number);
     if (!part) throw new AppError('NOT_FOUND', 'No such part in this book.');
     return { part };
   }
 
-  /** The same for every doctor: nothing of theirs is read once the subject is known. */
+  /** The same for every doctor: once the book is known (their own plan may choose it, `booksAt`) nothing of theirs is read. */
   async contents(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryContentsResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { contents: null };
-    const contents = contentsFrom((await this.bookOf(at)).book);
+    const contents = contentsFrom((await this.bookOf(doctorId, at)).book);
     return { contents: { hash: hash(contents), ...contents } };
   }
 
@@ -72,7 +75,7 @@ export class LibraryBookService {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { states: null };
     // States rows carry no `metered`, so billing is not asked (review m2).
-    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at), false)) };
+    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(doctorId, at), false)) };
   }
 
   /**
@@ -89,15 +92,28 @@ export class LibraryBookService {
     return { mine, subject: { id: subject.id, name: subject.name, textbook: subject.textbook }, own: subject.id === ownId, slug: named ? null : asked };
   }
 
-  /** The subject's books with live notes, and the one asked for (the first, when none is named). Null: nothing is published. */
-  private async booksAt(at: Place): Promise<Books | null> {
+  /**
+   * The subject's books with live notes, and the one asked for. When none is named: the one that holds today's topic,
+   * or the next one the plan reaches, else the first (ADR-0040), the same on all four routes. Null: nothing is published.
+   */
+  private async booksAt(doctorId: string, at: Place): Promise<Books | null> {
     const all = await this.sources.books(at.subject.id);
+    if (at.slug === null && at.own && all.length > 1) {
+      const laid = await this.lay(doctorId, at, all);
+      // With today's reading done or a day off there is no today's topic; the next one keeps the book from changing.
+      const next = laid.plan.current?.slug;
+      return { book: all.find((b) => b.chapters.some((c) => c.topics.some((t) => t.slug === next))) ?? all[0]!, all, laid };
+    }
     const book = at.slug === null ? all[0] : all.find((b) => b.book.slug === at.slug);
     return book ? { book, all } : null;
   }
 
-  private async bookOf(at: Place): Promise<Books> {
-    const books = await this.booksAt(at);
+  private lay(doctorId: string, at: Place, all: BookMap[]): Promise<Laid> {
+    return this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: joinBooks(all.map(tocOfBook)) });
+  }
+
+  private async bookOf(doctorId: string, at: Place): Promise<Books> {
+    const books = await this.booksAt(doctorId, at);
     if (!books) throw new AppError('NOT_FOUND', 'Nothing is published for this subject yet.');
     return books;
   }
@@ -107,8 +123,8 @@ export class LibraryBookService {
    * and a part, whose rows carry `metered`), which notes billing meters for them now (asked once, beside the shelf,
    * whatever the number of rows: R1-186). Otherwise every note reads as metered, the contract's safe default.
    */
-  private async input(doctorId: string, at: Place, { book, all }: Books, metering: boolean): Promise<BookInput> {
-    const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: joinBooks(all.map(tocOfBook)) });
+  private async input(doctorId: string, at: Place, { book, all, laid: done }: Books, metering: boolean): Promise<BookInput> {
+    const laid = done ?? (await this.lay(doctorId, at, all));
     const [shelf, metered] = await Promise.all([
       this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished, segment: at.mine.goal.segment }),
       metering ? this.metering(doctorId, at.mine.when.at) : everyNote,
