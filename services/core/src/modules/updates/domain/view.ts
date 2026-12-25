@@ -51,6 +51,7 @@ export const toQuestion = (q: StoredQuestion, doctorId: string): UpdateQuestion 
   askedAt: q.askedAt.toISOString(),
   mine: q.doctorId === doctorId,
   answer: q.answer ? { words: q.answer.words, by: q.answer.by, at: q.answer.at.toISOString() } : null,
+  closed: q.closed,
 });
 
 /** What the review page must list beside the update, because the page does not show it. */

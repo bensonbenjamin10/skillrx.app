@@ -141,11 +141,19 @@ export const questions = updates.table(
     answeredBy: text('answered_by'),
     answererId: uuid('answerer_id'),
     answeredAt: timestamp('answered_at', { withTimezone: true }),
+    /** Rx had no answer and passed it on; false: the doctor sent it. */
+    byRx: boolean('by_rx').notNull().default(false),
+    /** When the reviewing doctors were told that it waits. */
+    toldAt: timestamp('told_at', { withTimezone: true }),
+    /** Left without an answer by a reviewing doctor. */
+    closedAt: timestamp('closed_at', { withTimezone: true }),
+    closerId: uuid('closer_id'),
   },
   (t) => [
     index('questions_article_idx').on(t.articleId, t.askedAt),
     index('questions_doctor_idx').on(t.doctorId),
     check('questions_words_ck', sql`char_length(${t.words}) between 5 and 300`),
     check('questions_answer_ck', sql`(${t.answer} is null) = (${t.answeredAt} is null) and (${t.answer} is null) = (${t.answeredBy} is null)`),
+    check('questions_closed_ck', sql`${t.closedAt} is null or ${t.answer} is null`),
   ],
 );

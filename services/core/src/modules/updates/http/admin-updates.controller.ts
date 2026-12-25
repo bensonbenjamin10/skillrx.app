@@ -7,7 +7,7 @@ import { UpdatesReviewService } from '../service/review.service';
 
 const r = routes.updatesAdmin;
 
-/** Admin: check, publish, send back and withdraw updates, answer doctors' questions, run the engine (ADR-0038 §4). */
+/** Admin: check, publish, send back and withdraw updates, run the engine (ADR-0038 §4). */
 @Controller()
 @UseGuards(AdminGuard)
 export class AdminUpdatesController {
@@ -55,17 +55,6 @@ export class AdminUpdatesController {
   @HttpCode(200)
   async withdraw(@CurrentDoctor() adminId: string, @Param() params: unknown, @Body() body: unknown) {
     return r.withdraw.response.parse(await this.review.withdraw(parseParams(r.withdraw.params, params).id, parseBody(r.withdraw.body, body).reason, adminId));
-  }
-
-  @Get(r.questions.path)
-  async questions() {
-    return r.questions.response.parse(await this.review.questions());
-  }
-
-  @Post(r.answer.path)
-  @HttpCode(200)
-  async answer(@CurrentDoctor() adminId: string, @Param() params: unknown, @Body() body: unknown) {
-    return r.answer.response.parse(await this.review.answer(parseParams(r.answer.params, params).id, parseBody(r.answer.body, body).words, adminId));
   }
 
   @Post(r.run.path)

@@ -202,6 +202,12 @@ const withdraw = writeTool({
   },
 });
 
+async function waitingQuestion(api: ApiCaller, id: string) {
+  const q = (await callJson<AdminUpdateQuestions>(api, { method: 'GET', path: '/v1/admin/update-questions' })).questions.find((x) => x.id === id);
+  if (!q) throw new ToolRefusal('MCP_NO_QUESTION', 'That question is not waiting. It may be answered, closed or taken back.');
+  return q;
+}
+
 const answer = writeTool({
   name: 'answer_update_question',
   title: 'Answer a doctor’s question about an update',
@@ -210,8 +216,7 @@ const answer = writeTool({
   tier: 'live',
   input: z.object({ id: z.uuid(), words: z.string().trim().min(5).max(1200) }),
   async prepare({ api }, { id, words }): Promise<PreparedChange> {
-    const q = (await callJson<AdminUpdateQuestions>(api, { method: 'GET', path: '/v1/admin/update-questions' })).questions.find((x) => x.id === id);
-    if (!q) throw new ToolRefusal('MCP_NO_QUESTION', 'That question is not waiting. It may be answered, or taken back.');
+    const q = await waitingQuestion(api, id);
     return {
       headline: 'Answer a question',
       facts: [{ label: 'Question', value: q.words }, { label: 'About', value: q.title }, { label: 'Answer', value: words }],
@@ -219,6 +224,27 @@ const answer = writeTool({
       warnings: [],
       undo: null,
       steps: [{ method: 'POST', path: `/v1/admin/update-questions/${seg(id)}/answer`, body: { words }, label: 'Post the answer' }],
+      after: { tool: 'list_update_questions', args: {} },
+    };
+  },
+});
+
+const closeQuestion = writeTool({
+  name: 'close_update_question',
+  title: 'Leave a doctor’s question without an answer',
+  description: 'For a question from list_update_questions that is not about the update, or cannot be answered here. It stops waiting; only the doctor who asked sees that.',
+  capability: 'content.write',
+  tier: 'live',
+  input: z.object({ id: z.uuid() }),
+  async prepare({ api }, { id }): Promise<PreparedChange> {
+    const q = await waitingQuestion(api, id);
+    return {
+      headline: 'Leave a question without an answer',
+      facts: [{ label: 'Question', value: q.words }, { label: 'About', value: q.title }],
+      impact: 'It stops waiting. The doctor who asked sees that it was read and not answered.',
+      warnings: [],
+      undo: 'Answer it with answer_update_question and this id.',
+      steps: [{ method: 'POST', path: `/v1/admin/update-questions/${seg(id)}/close`, label: 'Close the question' }],
       after: { tool: 'list_update_questions', args: {} },
     };
   },
@@ -244,4 +270,4 @@ const runEngine = writeTool({
   },
 });
 
-export const UPDATE_TOOLS: readonly AdminTool[] = [list, get, questions, importDraft, publish, sendBack, withdraw, answer, runEngine];
+export const UPDATE_TOOLS: readonly AdminTool[] = [list, get, questions, importDraft, publish, sendBack, withdraw, answer, closeQuestion, runEngine];

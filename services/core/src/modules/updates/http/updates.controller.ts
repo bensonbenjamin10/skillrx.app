@@ -3,6 +3,7 @@ import { routes } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { UpdatesAskingService } from '../service/asking.service';
+import { UpdatesQuestionsService } from '../service/questions.service';
 import { UpdatesReadingService } from '../service/reading.service';
 
 const r = routes.updates;
@@ -14,6 +15,7 @@ export class UpdatesController {
   constructor(
     @Inject(UpdatesReadingService) private readonly reading: UpdatesReadingService,
     @Inject(UpdatesAskingService) private readonly asking: UpdatesAskingService,
+    @Inject(UpdatesQuestionsService) private readonly questions: UpdatesQuestionsService,
   ) {}
 
   @Get(r.feed.path)
@@ -40,11 +42,11 @@ export class UpdatesController {
   @Post(r.question.path)
   @HttpCode(200)
   async question(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
-    return r.question.response.parse(await this.asking.question(doctorId, parseParams(r.question.params, params).slug, parseBody(r.question.body, body)));
+    return r.question.response.parse(await this.questions.send(doctorId, parseParams(r.question.params, params).slug, parseBody(r.question.body, body)));
   }
 
   @Delete(r.takeBack.path)
   async takeBack(@CurrentDoctor() doctorId: string, @Param() params: unknown) {
-    return r.takeBack.response.parse(await this.asking.takeBack(doctorId, parseParams(r.takeBack.params, params).id));
+    return r.takeBack.response.parse(await this.questions.takeBack(doctorId, parseParams(r.takeBack.params, params).id));
   }
 }

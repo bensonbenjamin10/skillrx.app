@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
-import type { AdminUpdateDetail, AdminUpdateList, AdminUpdateQuestions, PublishUpdateBody, UpdateDocument } from '@skillrx/contracts';
+import type { AdminUpdateDetail, AdminUpdateList, PublishUpdateBody, UpdateDocument } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
@@ -117,25 +117,6 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const u = this.settled(await this.articles.withdraw(id, mayWithdraw, reason, actorId, now));
     log.warn('UPDATE_WITHDRAWN', `update ${u.slug}`, { reason });
     return this.view(u);
-  }
-
-  async questions(): Promise<AdminUpdateQuestions> {
-    const rows = await this.doctors.waiting(LISTED);
-    const about = new Map(await Promise.all([...new Set(rows.map((q) => q.articleId))].map(async (id) => [id, await this.articles.byId(id)] as const)));
-    return {
-      questions: rows.flatMap((q) => {
-        const u = about.get(q.articleId);
-        return u?.live ? [{ id: q.id, slug: u.slug, title: u.live.document.title, words: q.words, askedAt: q.askedAt.toISOString() }] : [];
-      }),
-    };
-  }
-
-  async answer(id: string, words: string, adminId: string, now = new Date()): Promise<{ id: string; by: string }> {
-    const by = await this.directory.publicName(adminId);
-    if (!by) throw new AppError('VALIDATION_FAILED', NAME_FIRST, [{ path: 'reviewer', message: NAME_FIRST }]);
-    if (!(await this.doctors.answer(id, { words, by, adminId }, now))) throw new AppError('NOT_FOUND', 'That question was not found. The doctor may have taken it back.');
-    log.info('UPDATE_QUESTION_ANSWERED', 'a reviewing doctor answered', { questionId: id });
-    return { id, by };
   }
 
   /** Waits for the second readings under way (tests, and a shutdown). */

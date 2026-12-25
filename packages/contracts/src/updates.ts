@@ -15,7 +15,7 @@ export const UPDATES_LIST_MAX = 60;
 /** Answers of Rx about updates in an India day, a doctor. */
 export const UPDATE_ASKS_PER_DAY = 15;
 export const UPDATE_QUESTION_MAX = 300;
-/** Questions waiting for a reviewing doctor, a doctor. */
+/** Questions waiting for a reviewing doctor, a doctor: those Rx passed on and those they sent themselves. */
 export const UPDATE_QUESTIONS_OPEN_MAX = 5;
 
 const UpdateQuestionWords = z.string().trim().min(5).max(UPDATE_QUESTION_MAX);
@@ -50,6 +50,8 @@ export const UpdateQuestion = z.object({
   askedAt: z.iso.datetime(),
   mine: z.boolean(),
   answer: z.object({ words: z.string(), by: z.string(), at: z.iso.datetime() }).nullable(),
+  /** A reviewing doctor read it and leaves it without an answer. Only its asker is told. */
+  closed: z.boolean().default(false),
 });
 export type UpdateQuestion = z.infer<typeof UpdateQuestion>;
 
@@ -80,15 +82,19 @@ export type SaveUpdateResponse = z.infer<typeof SaveUpdateResponse>;
 export const AskUpdateBody = z.object({ id: z.uuid(), question: UpdateQuestionWords }).strict();
 export type AskUpdateBody = z.infer<typeof AskUpdateBody>;
 export const AskUpdateResponse = z.object({
-  /** `notInUpdate`: the update does not say; the app offers a reviewing doctor. */
+  /** `notInUpdate`: neither the update nor its original says, or the answer could not be kept as grounded. */
   state: z.enum(['answer', 'notInUpdate']),
+  /** What an answer rests on: the update a doctor signed off, or (also) the original document, which no doctor of ours checked for this answer. */
+  from: z.enum(['update', 'original']).default('update'),
+  /** `notInUpdate` only: the question now waits for a reviewing doctor under the ask's own id. False: too many of theirs wait already. */
+  passedOn: z.boolean().default(false),
   lead: z.string(),
   points: z.array(z.string()),
   left: z.number().int().nonnegative(),
 });
 export type AskUpdateResponse = z.infer<typeof AskUpdateResponse>;
 
-/** Sent to a reviewing doctor. Sent again with the same id, it is the same question. */
+/** Sent to a reviewing doctor by the asker: Rx's answer did not help, or Rx could not be asked. Sent again with the same id, it is the same question. */
 export const PostUpdateQuestionBody = z.object({ id: z.uuid(), words: UpdateQuestionWords }).strict();
 export type PostUpdateQuestionBody = z.infer<typeof PostUpdateQuestionBody>;
 export const UpdateQuestionParams = z.object({ id: z.uuid() }).strict();

@@ -54,11 +54,12 @@ describe('get_update', () => {
 describe('the other writes', () => {
   it('sign-off, withdrawal and an answer are live; a draft, a send-back and an engine run are not', () => {
     const tier = Object.fromEntries(UPDATE_TOOLS.map((t) => [t.name, t.tier]));
-    expect(tier).toMatchObject({ publish_update: 'live', withdraw_update: 'live', answer_update_question: 'live', import_update_draft: 'draft', send_back_update: 'draft', run_update_engine: 'draft', list_updates: 'read' });
+    expect(tier).toMatchObject({ publish_update: 'live', withdraw_update: 'live', answer_update_question: 'live', close_update_question: 'live', import_update_draft: 'draft', send_back_update: 'draft', run_update_engine: 'draft', list_updates: 'read' });
   });
   it('refuse what cannot be done: not an update, not live, a question no longer waiting', async () => {
     await expect(prepare('import_update_draft', detail([]), { document: { slug: 'x' } })).rejects.toMatchObject({ code: 'MCP_NOT_AN_UPDATE' });
     await expect(prepare('withdraw_update', detail([]), { id: ID, reason: 'Wrong dose' })).rejects.toMatchObject({ code: 'MCP_NOT_LIVE' });
     await expect(prepare('answer_update_question', detail([]), { id: ID, words: 'An answer' })).rejects.toMatchObject({ code: 'MCP_NO_QUESTION' });
+    await expect(prepare('close_update_question', detail([]), { id: ID })).rejects.toMatchObject({ code: 'MCP_NO_QUESTION' });
   });
 });

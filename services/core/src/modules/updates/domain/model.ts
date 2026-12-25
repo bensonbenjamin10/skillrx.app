@@ -34,6 +34,8 @@ export interface StoredQuestion {
   words: string;
   askedAt: Date;
   answer: { words: string; by: string; at: Date } | null;
+  byRx: boolean;
+  closed: boolean;
 }
 
 /** Something new at a source, before anyone decided about it. */

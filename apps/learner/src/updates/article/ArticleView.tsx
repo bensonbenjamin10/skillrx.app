@@ -47,6 +47,7 @@ export function ArticleView({ slug, update, layout, onNext, onAll }: { slug: str
         open={asking}
         slug={slug}
         onClose={() => setAsking(false)}
+        onPassedOn={update.reload}
         onSent={() => {
           setAsking(false);
           update.setToast('Sent to a reviewing doctor. The answer will be here.');

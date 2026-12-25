@@ -28,24 +28,27 @@ export function ReviewListPage() {
   const [toast, setToast] = useState<string | null>(null);
   usePageTitle('Updates to check');
   const open = (u: AdminUpdateSummary) => router.push({ pathname: '/updates/review/[id]', params: { id: u.id } });
-  const answer = (q: AdminUpdateQuestions['questions'][number]) =>
+  const answer = (q: AdminUpdateQuestions['questions'][number]) => {
+    const done = async (act: () => Promise<unknown>, said: string) => {
+      try {
+        await act();
+        setToast(said);
+        reload();
+        return null;
+      } catch (e) {
+        return whyNot(e);
+      }
+    };
     setAsk({
       title: 'Answer this question',
       body: q.words,
       label: 'Your answer',
       action: 'Answer for everyone',
       max: ANSWER_MAX,
-      send: async (words) => {
-        try {
-          await client.updatesAdmin.answer({ id: q.id }, { words });
-          setToast('Answered. It stands under the update for everyone.');
-          reload();
-          return null;
-        } catch (e) {
-          return whyNot(e);
-        }
-      },
+      send: (words) => done(() => client.updatesAdmin.answer({ id: q.id }, { words }), 'Answered. It stands under the update for everyone.'),
+      instead: { action: 'Leave it without an answer', send: () => done(() => client.updatesAdmin.close({ id: q.id }), 'Closed. Only the doctor who asked is told.') },
     });
+  };
   const data = load.state === 'ready' ? load.data : null;
   const waiting = data?.list.updates.filter((u) => u.draft?.state === 'ready') ?? [];
   const rest = data?.list.updates.filter((u) => u.draft?.state !== 'ready') ?? [];
@@ -65,7 +68,7 @@ export function ReviewListPage() {
             </Box>
             <Box title="Questions from doctors">
               {data.asked.map((q) => (
-                <GoRow key={q.id} title={q.words} line={`About: ${q.title}`} onPress={() => answer(q)} />
+                <GoRow key={q.id} title={q.words} line={`${q.byRx ? 'Rx had no answer. ' : ''}About: ${q.title}`} onPress={() => answer(q)} />
               ))}
               {data.asked.length ? null : <Text style={styles.none}>No question waits for an answer.</Text>}
             </Box>

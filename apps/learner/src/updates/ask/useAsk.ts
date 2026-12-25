@@ -6,10 +6,10 @@ import { newId } from '../newId';
 import { askFailed } from './failed';
 
 /**
- * Asking about an update: Rx first, from the update's own words; then, if the doctor is still stuck, a reviewing
+ * Asking about an update: Rx first, which passes on what it cannot answer; or, if its answer did not help, a reviewing
  * doctor. A question sent again after a lost reply keeps its id, so it counts once.
  */
-export function useAsk(slug: string, onSent: () => void) {
+export function useAsk(slug: string, onSent: () => void, onPassedOn: () => void) {
   const { client } = useSession();
   const [words, setWords] = useState('');
   const [busy, setBusy] = useState<'rx' | 'doctor' | null>(null);
@@ -43,6 +43,7 @@ export function useAsk(slug: string, onSent: () => void) {
       // The same words asked again are a new ask.
       delete ids.current[`rx:${question}`];
       setAnswer({ ...reply, to: question });
+      if (reply.passedOn) onPassedOn();
     });
   const send = () =>
     run('doctor', async () => {
@@ -53,5 +54,11 @@ export function useAsk(slug: string, onSent: () => void) {
       ids.current = {};
       onSent();
     });
-  return { words, setWords, question, busy, answer, problem, ask, send };
+  /** Opened again after a question Rx had no answer to: an empty page, for the next one. */
+  const startAgain = () => {
+    if (answer?.state !== 'notInUpdate') return;
+    setWords('');
+    setAnswer(null);
+  };
+  return { startAgain, words, setWords, question, busy, answer, problem, ask, send };
 }
