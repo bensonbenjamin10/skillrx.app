@@ -35,3 +35,7 @@ export { Sheet, type SheetColors, type SheetProps } from './Sheet';
 export { ButtonRow, type ButtonRowProps } from './ButtonRow';
 export { APP_PANEL_WIDTH, besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 export { useBesidePanel, usePanelFits, usePanelPlace } from './useLayout';
+export * from './updatesLayout';
+export { useUpdatesLayout } from './useLayout';
+export { BarScreen, type BarScreenProps } from './BarScreen';
+export { SideBySide, type SideBySideProps } from './SideBySide';
