@@ -135,6 +135,17 @@ export const TodayListening = ListeningResume.extend({ slug: Slug, title: z.stri
 export type TodayListening = z.infer<typeof TodayListening>;
 
 /**
+ * The session's note as it lies open on Today (ADR-0045): its first words, with the ones the note itself sets in bold,
+ * and, for a note she is part-way through, the minutes left and the section she stopped in.
+ */
+export const TodayPage = z.object({
+  slug: Slug,
+  lead: z.array(z.object({ text: z.string().min(1), key: z.boolean() })),
+  left: z.object({ minutes: z.number().int().positive(), section: z.string().nullable() }).nullable(),
+});
+export type TodayPage = z.infer<typeof TodayPage>;
+
+/**
  * Today (spine step 10): one ordered session (recall, then the topic, then questions) planned to the daily time, with
  * Rx's one-line reason, the exam countdown and the doctor's progress. Every number is the server's.
  *
@@ -217,6 +228,11 @@ export const Today = z.object({
   readAhead: z.boolean().optional(),
   /** "Resume listening from <section>" (R1-25 P7), or null. Always sent; optional here only until the app's own fixtures carry it. */
   listening: TodayListening.nullable().optional(),
+  /**
+   * The open page of the session's note, or null: no session, a goal-switch preview, or it could not be read (Today
+   * never waits on it). Always sent; optional for older fixtures and an API a version behind.
+   */
+  page: TodayPage.nullable().optional(),
   /**
    * The week's notes and the plan's one line, for Today's week card (ADR-0036). Null while nothing is published for the
    * doctor's textbook. Always sent; optional here for an API a version behind the app, and for older fixtures.

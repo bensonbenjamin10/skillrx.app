@@ -62,10 +62,10 @@ describe('Today on a day off (D-53)', () => {
 
 describe('the session kicker on a set day', () => {
   it('short, long, equal and unset', () => {
-    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 15, set: true, resumes: null } })).toEqual({ text: 'Today’s session · a short day', spoken: 'Today’s session, a short day: you set 15 minutes.' });
-    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 60, set: true, resumes: null } }).text).toBe('Today’s session · a long day');
-    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 30, set: true, resumes: null } }).text).toBe('Today’s session');
-    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 15, set: false, resumes: null } }).text).toBe('Today’s session');
-    expect(sessionKicker({ dailyMinutes: 30 }).text).toBe('Today’s session');
+    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 15, set: true, resumes: null } })).toEqual({ text: 'Today’s note · a short day', spoken: 'Today’s note, a short day: you set 15 minutes.' });
+    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 60, set: true, resumes: null } }).text).toBe('Today’s note · a long day');
+    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 30, set: true, resumes: null } }).text).toBe('Today’s note');
+    expect(sessionKicker({ dailyMinutes: 30, day: { minutes: 15, set: false, resumes: null } }).text).toBe('Today’s note');
+    expect(sessionKicker({ dailyMinutes: 30 }).text).toBe('Today’s note');
   });
 });

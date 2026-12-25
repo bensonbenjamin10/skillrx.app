@@ -15,6 +15,7 @@ import { LaidPlanService, type GoalPreview } from './laid-plan.service';
 import { laidWeeksOf } from './laid-weeks';
 import { PlanSources } from './plan-sources.service';
 import { TasterService } from './taster.service';
+import { TodayPageService } from './today-page.service';
 
 /** Look this far back for the streak: the week card shows a run, and a longer one reads the same. */
 const STREAK_DAYS = 120;
@@ -32,6 +33,7 @@ export class TodayService {
     @Inject(RecallService) private readonly recall: RecallService,
     @Inject(ListeningTodayService) private readonly listening: ListeningTodayService,
     @Inject(PlanSources) private readonly sources: PlanSources,
+    @Inject(TodayPageService) private readonly pages: TodayPageService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -106,7 +108,14 @@ export class TodayService {
     // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
     const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
     const won = win ? winOf({ books: win.books, finished: laid.finished, tz: when.tz, day: win.day, active: new Set(active), off }) : null;
-    return { today: { ...today, thisWeek, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win: won };
+    // Neither is shown in a goal-switch preview, nor read for a nudge.
+    const [listening, page] = preview
+      ? [null, null]
+      : await Promise.all([
+          this.listeningLine(doctorId, offered, now, laid.finished),
+          win ? null : this.pages.page(doctorId, today.session?.topic ?? null, { segment: goal.segment, finished: laid.finished }),
+        ]);
+    return { today: { ...today, thisWeek, listening, page }, win: won };
   }
 
   /** The line only offers to resume: any failure in it is null, never a failed Today (PR 199 review M2). */

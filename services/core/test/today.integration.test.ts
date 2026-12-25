@@ -128,6 +128,10 @@ describe('a resident goes from onboarding through the taster and the first win t
     });
     expect(t.session.topic.sections).toEqual(['What counts as FUO', 'The four causes', 'India vs the textbook', 'The work-up, step by step', 'When to treat blind']);
     expect(t.session.reason).toMatch(/^Your taster first/);
+    // The note lies open (ADR-0045): its own first words, with the bold run to mark; not begun, so no place in it.
+    expect(t.page).toMatchObject({ slug: 'fever-of-unknown-origin', left: null });
+    expect(t.page.lead.map((r: Json) => r.text).join('')).toMatch(/^Classic FUO is fever above 38\.3/);
+    expect(t.page.lead.some((r: Json) => r.key)).toBe(true);
     expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 2, percent: 0, week: 1 });
     expect(t.onPace).toBeNull();
     expect(t.exam.daysLeft).toBeGreaterThan(300);
@@ -224,6 +228,8 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.next).toMatchObject({ slug: 'infective-endocarditis', taster: false, noteMinutes: 14 });
     expect(t.next.minutes).toBe(18); // 15 minutes on a 12-minute note: a 1.25 pace
     expect(t.firstDay).toBe(false);
+    expect(t.page ?? null).toBeNull();
+    expect(t.thisWeek.done).toMatchObject([{ on: t.date, notes: [{ slug: 'fever-of-unknown-origin' }] }]);
     expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 2, percent: 50 });
     expect(t.progress.chapters.map((c: Json) => [c.number, c.done, c.total])).toEqual([[20, 1, 1], [128, 0, 1]]);
     expect(t.week.days.find((d: Json) => d.date === t.date).active).toBe(true);
