@@ -1,4 +1,4 @@
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, openNotes, space, type } from '@skillrx/tokens';
 import { useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
@@ -17,7 +17,7 @@ export function YoureIn({ title, line }: { title: string; line: string }) {
     <View style={styles.box} accessibilityLiveRegion="polite">
       <Animated.View style={[styles.tick, { transform: [{ scale: pop }] }]}>
         <Svg width={40} height={40} viewBox="0 0 24 24" fill="none" aria-hidden>
-          <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={color.teal} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+          <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={color.ink} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
         </Svg>
       </Animated.View>
       <Text accessibilityRole="header" aria-level={1} style={styles.title}>{title}</Text>
@@ -28,7 +28,7 @@ export function YoureIn({ title, line }: { title: string; line: string }) {
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', paddingVertical: space.xl, gap: space.xs },
-  tick: { width: 84, height: 84, borderRadius: 42, marginBottom: space.md, alignItems: 'center', justifyContent: 'center', backgroundColor: color.tealTint },
+  tick: { width: 84, height: 84, borderRadius: 42, marginBottom: space.md, alignItems: 'center', justifyContent: 'center', backgroundColor: openNotes.tileDeep },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, textAlign: 'center' },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary, textAlign: 'center' },
 });

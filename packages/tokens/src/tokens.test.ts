@@ -32,7 +32,7 @@ describe('tokens', () => {
     for (const bg of [...openNotes.night, ...openNotes.dawn, openNotes.tile, openNotes.tileDeep]) expect(contrast(color.ink, bg)).toBeGreaterThanOrEqual(7);
     expect(contrast(color.textSecondary, openNotes.tile)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(openNotes.late, openNotes.lateTint)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(color.sessionMark, color.ink)).toBeGreaterThanOrEqual(4.5);
+    for (const on of [color.sessionMark, color.sessionReason, openNotes.sun]) expect(contrast(on, color.ink)).toBeGreaterThanOrEqual(4.5);
   });
   it.each([
     ['muted on frame', color.muted, color.frame],

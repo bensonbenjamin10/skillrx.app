@@ -1,7 +1,6 @@
 import type { Block, Question, RxAnchor } from '@skillrx/contracts';
 import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout, type ReaderScroll } from '@skillrx/ui';
-import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { View } from 'react-native';
@@ -28,6 +27,7 @@ import { useNoteToasts } from './noteToasts';
 import { NoteTop } from './NoteTop';
 import { openingHidden, useOpeningCover } from './OpeningCover';
 import { ReaderStrip } from './ReaderStrip';
+import { ReaderStatusBar } from './ReaderStatusBar';
 import { ReportSheet } from './report/ReportSheet';
 import { useReport } from './report/useReport';
 import { useTextSize } from './textSize';
@@ -260,7 +260,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       surface={pen.surface}
       overlay={
         <>
-          <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
+          <ReaderStatusBar night={t === readerTheme.night} />
           <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)} report={report}>
             {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
           </ExplanationSheet>

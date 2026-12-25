@@ -38,7 +38,7 @@ export default function RootLayout() {
   const searchTab = useAppLayout().nav === 'bar';
   const [loaded, error] = useFonts(FONTS);
   // Render with system fonts if a font file fails, rather than a blank app. Until the fonts arrive, one calm
-  // colour: the opening's teal where the splash comes next (as the native splash and public/index.html), else the frame.
+  // colour: the opening's paper where the splash comes next (as the native splash and public/index.html), else the frame.
   if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: opensOnScene() ? openNotes.night[1] : color.frame }} />;
   return (
     <GestureRoot>

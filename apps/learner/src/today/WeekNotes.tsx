@@ -7,7 +7,7 @@ import { titleParts } from './week';
 interface Props {
   /** "Later today", "Tomorrow", "Saturday". */
   head: string;
-  /** Today's own notes: the heading is teal. */
+  /** Today's own notes: the heading is ink. */
   now?: boolean;
   notes: readonly WeekNote[];
   onOpen: (slug: string) => void;
@@ -40,7 +40,7 @@ export const WeekNotes = forwardRef<ComponentRef<typeof Pressable>, Props>(funct
 
 const styles = StyleSheet.create({
   head: { paddingTop: 14, paddingBottom: 6, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
-  headNow: { color: color.tealText },
+  headNow: { color: color.ink },
   row: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 7, borderTopWidth: 1, borderTopColor: color.border },
   pressed: { opacity: 0.7 },
   words: { flex: 1, minWidth: 0 },
