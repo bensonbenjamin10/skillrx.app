@@ -10,6 +10,9 @@ import { NEUTRAL, STOCK_HEROES } from '../domain/stock';
 import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, mendPrompt, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
 
 const TIMEOUT_MS = 120_000;
+/** The words are written with care: the stronger model where there is one, which thinks for longer.
+ * Under five minutes: a fetch gives up on its own there. */
+const WORDS = { careful: true, maxOutputTokens: 60_000, timeoutMs: 290_000 } as const;
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
 const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
   worth: z.boolean(),
@@ -98,7 +101,7 @@ export class UpdatesWriterService {
     /** An update is not lost for its film: right in all but that, it goes without one. */
     let bare: Words | null = null;
     for (let go = 0; go < 2; go++) {
-      const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
+      const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, ...WORDS });
       if (!reply.ok) {
         issues = ['it was cut short or not in the asked form'];
         continue;
@@ -132,7 +135,7 @@ export class UpdatesWriterService {
   private async mended(first: Words, w: WriteFrom, slug: string | null, reader: Reader): Promise<Words | null> {
     const doubts = await reader.doubts(this.toRead(first, w, slug));
     if (!doubts.length) return null;
-    const reply = await this.ai.structured({ purpose: 'updates.mend', system: WRITE_SYSTEM, prompt: mendPrompt(w, doubts, first.u), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
+    const reply = await this.ai.structured({ purpose: 'updates.mend', system: WRITE_SYSTEM, prompt: mendPrompt(w, doubts, first.u), schema: FlatUpdateSchema, ...WORDS });
     const next = reply.ok && (reply.value.worth || w.sentBack) ? this.wordsOf(reply.value, w, slug) : null;
     // No better: more is unproven, sourced claims went that nobody doubted, or a good film is lost to one long line.
     const worse = (n: Words) => n.document.claims.length < first.document.claims.length - doubts.length || (first.film && !n.film) || reader.unproven(this.toRead(n, w, slug)) > reader.unproven(this.toRead(first, w, slug));
