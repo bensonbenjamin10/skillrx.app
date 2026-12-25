@@ -39,6 +39,8 @@ Reviewed 25 Dec 2026 (second agent):
 
 UNCHECKED: half strength at 6 weeks; suture removal days; dermatome setting; donor healing time; the 0.6 index limit itself (recalled from ESVS 2022); systolic above 100 mmHg; Mathes types for soleus, trapezius, sartorius, tibialis anterior; the two history facts.
 
+- Fact check 25 Dec 2026: confirmed no compression below an index of 0.6 (PMC7383414); systolic above 100 mmHg after a free flap (PMC8370926, PMC10743382). Corrected suture removal for limbs, was 14 days: arm 7 to 10, leg 10 to 14 (AAFP 2017, aafp.org/afp/2017/0515/p628.html); over joints 14 (Queen's University basic suturing module); face, scalp and trunk confirmed.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

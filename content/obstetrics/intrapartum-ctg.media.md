@@ -18,6 +18,7 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed contraindications to scalp sampling (bradycardia over 3 minutes, under 34 weeks, face, HIV, hepatitis, herpes, bleeding disorder) and lactate 4.1, 4.2 to 4.8, 4.9 mmol/L (Milton Keynes NHS guideline, mkuh.nhs.uk; NHS Greater Glasgow fetal blood sampling guideline 627, rightdecisions.scot.nhs.uk).
 - Read at source on 25 Dec 2026: ACOG CPG 10, October 2025 (categories, definitions, oxygen, amnioinfusion, scalp stimulation, Cochrane figures); NICE NG229 current text, amended to 2026 (features, classes, 3 and 9 minutes, terbutaline 0.25 mg, no oxygen or amnioinfusion, auscultation); FIGO 2015 CTG table.
 - From memory: scalp pH 7.25, 7.21 to 7.24, 7.20; caesarean category timings (NICE NG192); FIGO auscultation every 15 minutes; MoHFW 2010 fetal heart every 30 minutes.
 - From memory: cord pH under 7.0 with base deficit 12 mmol/L or more; cooling within 6 hours.

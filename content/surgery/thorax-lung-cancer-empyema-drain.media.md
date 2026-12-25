@@ -30,6 +30,8 @@ Review, 25 Dec 2026 (separate agent):
 7. Picture: sha256 matches, CC BY, panels match the caption, no names in the margins.
 8. UNCHECKED: empyema stage times; suction after 48 hours; thymoma follow-up of 10 years.
 
+- Fact check 25 Dec 2026: confirmed suction after 48 hours (NHS Scotland chest drain guide; BTS 2023 sees no proof of benefit); corrected empyema stage times to about 5 to 14 days and from about 2 to 4 weeks (PMC12755960, PMC12468689, Medscape 298485; sources vary).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

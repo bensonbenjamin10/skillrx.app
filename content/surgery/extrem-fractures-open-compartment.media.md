@@ -33,6 +33,8 @@ Review, 25 Dec 2026 (second agent):
 - Added: block `b-fx-late`, late complications.
 - UNCHECKED: petechiae in under half, union times, femoral blood loss up to 1.5 litres, exchange to a nail within 2 weeks (standard teaching).
 
+- Fact check 25 Dec 2026: confirmed femoral shaft blood loss up to 1.5 litres (Merck Manual, femoral shaft fractures); exchange from fixator to nail within 2 weeks (PMC12116692, PMC6723720).
+
 ## Pictures to import
 
 None.

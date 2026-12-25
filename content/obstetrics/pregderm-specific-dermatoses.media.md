@@ -35,6 +35,8 @@ Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder li
 - Pictures: sha256 match, CC BY 4.0 in the article XML, captions right, no faces or names.
 - UNCHECKED: acitretin 3-year gap, permethrin contact time, calcium gluconate dose (reviewer knowledge agrees, no page opened).
 
+Fact check 25 Dec 2026: confirmed acitretin 3 years (US label; PMC12975931), 10 to 20 mL of 10% calcium gluconate over 10 minutes with ECG (Society for Endocrinology guidance, gloshospitals.nhs.uk; the note gives the lower dose), permethrin 8 to 14 hours (US label), ciclosporin 3 to 5 mg/kg a day (PMC11905204).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

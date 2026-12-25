@@ -46,3 +46,5 @@ Reviewer's check, 25 Dec 2026 (a different agent). This list wins where it diffe
 - Confirmed: dilators first, 90 to 96% (ACOG 728 summary page); cabergoline starts at 0.25 mg twice a week or 0.5 mg once a week (PMC13582103); echocardiogram above 2 mg a week (PMC13248255, PMC10118988); stalk effect mostly under 100 to 200 ng/mL (PMC12985765).
 - Confirmed: POI estradiol doses and DXA intervals (PMC11631070). Added: a combined pill in POI is taken continuously or extended. Added: first-year patch dose of about 7 micrograms a day in Turner syndrome (PMC11759048).
 - UNCHECKED: cabergoline increase "about monthly"; dilator minutes (sources give 15 to 30 minutes, ACOG's own figure not opened); second hysteroscopy at 2 to 8 weeks (sources say "the first weeks"); progesterone 200 mg for 12 days in POI (it matches the Turner guideline, not seen in the POI text).
+
+Fact check 25 Dec 2026: confirmed cabergoline raised at intervals of at least 4 weeks (US label; UK SmPC, monthly); progesterone 200 mg for 12 days a cycle in ovarian insufficiency (PMC12609317).

@@ -41,6 +41,8 @@ Corrected:
 
 UNCHECKED: "time is short" as a reason for IV iron and admission beyond 34 weeks are clinical advice, not on the flowchart; pregnancy iron need 1,000 mg; Mentzer index 13; transferrin saturation 20%; alternate-day iron; Ganzoni sum in pregnancy; baby's lowest count days 2 to 5; UK units' 75 to 80; platelets 50 for preventive heparin; repeat count within 6 hours of the needle; Form F wording; factor XI statement.
 
+Fact check 25 Dec 2026: confirmed platelets 75 (PMC11744413) and 80 (PMC11885198) in UK practice, 50 for preventive heparin (Royal Hospital for Women CLIN193), repeat count within 6 hours (SOAP 2021, soap.org: reasonable in HELLP or a fast fall), factor XI bleeding does not follow the level (PMC13830290, PMC12782208), alternate-day iron (Haematologica 2020, doi 10.3324/haematol.2019.220830).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

@@ -48,6 +48,8 @@ Second correction, 25 Dec 2026 (reviewer of the obstetric cancer note).
 - Corrected: mammography no longer "with shielding"; SMFM Consult 76 (PMC13344446) and FIGO 2025 (PMC12447680) advise against a shield.
 - Corrected: chemotherapy in pregnancy from 12 to 14 weeks and stopped by about 34, not 35; weekly paclitaxel may run to 35 or 36 weeks (SMFM 2026). FIGO 2025 says 34 to 35. Text, question `q-bc-preg` and summary changed.
 
+- Fact check 25 Dec 2026: confirmed doxorubicin cap (PMC13176006), radiotherapy fractions (PMC13875195) and the trastuzumab rule, now from a label (Herceptin Hylecta: hold at least 4 weeks; stop for good if low for over 8 weeks). Pregnancy limits: PMC13344446 (SMFM 2026).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

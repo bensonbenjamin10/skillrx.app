@@ -15,6 +15,8 @@
 - Sterilisation (39): `b-pn-ster`, `b-pn-ster-india`. Interval and laparoscopic methods, vasectomy: the gynaecology note.
 
 ## Verify
+- Fact check 25 Dec 2026: confirmed milk 4 hours at 25 °C or cooler and 4 days in a refrigerator (CDC page); breastfeeding gaps of 4 hours by day and 6 by night (University Hospitals Bristol); sterilisation delayed after 24 hours or more of ruptured membranes (WHO medical eligibility criteria, 2015, PDF read).
+
 Read by the builder:
 - WHO categories, PPIUCD windows, CREST figures, MoHFW sterilisation ages: copied from the reviewed gynaecology note so that the two agree.
 - PPIUCD: 10 minutes, caesarean, 48 hours, wait to 6 weeks; ruptured membranes over 18 hours, chorioamnionitis, sepsis, unresolved bleeding, extensive trauma; expulsion under 3% with good technique, 8 to 10% otherwise (MoHFW PPIUCD Reference Manual, nhm.gov.in).

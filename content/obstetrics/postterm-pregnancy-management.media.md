@@ -26,3 +26,5 @@ Reviewer (25 Dec 2026):
 - Corrected: meconium 16.5% at term, 27.1% post-term (499,096 births) and 31.3% at 42 weeks or more (PMC13508583); was "1 in 7" and "a third or more". Aspiration 3 to 12% of stained births (PMC8255513), so 1 in 20 stands.
 - Corrected: placental sulphatase deficiency is a placental fault, not a lack of fetal steroid.
 - UNCHECKED (believed right): ACOG suboptimal dating (Committee Opinion 688); induction at 39 to 40 weeks at age 40 (RCOG scientific paper); 12 hours of newborn observation after significant meconium (NICE); sweeping and caesareans; Indian newborn suction trials; liquor peak at 36 to 38 weeks.
+
+- Fact check 25 Dec 2026: confirmed induction at 39 to 40 weeks at age 40 or more (RCOG Scientific Impact Paper 34; Royal Hospital for Women, Sydney); risk at 38 weeks at age 40 already above a younger woman's at 41 (O&G Magazine 15(4), ogmagazine.org.au); observations at 1 and 2 hours, then 2-hourly to 12 hours, after significant meconium (NICE NG235).

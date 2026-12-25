@@ -38,6 +38,8 @@ Checked by the reviewer (Claude, 25 Dec 2026):
 - Duodenum about 60% of small bowel adenocarcinoma: confirmed (PMC8870676).
 - UNCHECKED: chronic radiation enteritis (added), no open source found for its operative advice; wall death in 6 to 12 hours and death in about half in arterial ischaemia; ESVS 2025 wording on lactate; Rome IV wording; 2025 national advice on ciprofloxacin and the NSSEFI figures (both match the medical notes); PDGFRA D842V resistance (added, well established).
 
+- Fact check 25 Dec 2026: confirmed 2025 national advice on ciprofloxacin: "Empirical use of fluoroquinolones should be avoided" in enteric fever (NCDC guideline 2025 https://ncdc.mohfw.gov.in/wp-content/uploads/2025/08/NTG-Version-31st-July-final.pdf); softened wall death in 6 to 12 hours: "the full wall in about 6 to 12" -> "the full wall can follow from about 6". Necrosis can start at 6 hours; no source seen for 12 (MSD Manual https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-mesenteric-ischemia; PMC12233094).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

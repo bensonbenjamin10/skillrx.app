@@ -36,3 +36,5 @@ Reviewer (25 Dec 2026), note read whole:
 10. WHO solution sodium 75 confirmed (PMC13363002). 15% potassium chloride 10 mL is 20 mmol: confirmed by calculation (1.5 g at 74.5 g/mol).
 11. Added: short bowel (100 cm with a jejunostomy, 50 to 60 cm with colon: PMC13634944, PMC10820062). Its B12, bile salt, stone and 1 to 2 year adaptation lines: UNCHECKED (standard teaching).
 12. India block opening line: general teaching, no source.
+
+- Fact check 25 Dec 2026: confirmed Hourly glucose checks after insulin for high potassium (UK Kidney Association algorithm (from 30 minutes, then to 6 hours and beyond), https://www.ukkidney.org/sites/default/files/APPENDIX%206%20-%20HYPERKALAEMIA%20ALGORITHM%20-%20HOSPITAL%20-%20REVISED%20-%20JULY%202022%20-%20V2.pdf; PMC8802856); Cut calories by about half in refeeding (ASPEN 2020 wording as reproduced at https://wikem.org/wiki/Refeeding_syndrome; the paper was not opened).

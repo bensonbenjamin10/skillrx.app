@@ -34,6 +34,8 @@ Review, 25 Dec 2026 (second agent):
 - Confirmed: clindamycin 600 mg IV every 8 hours is a labelled adult dose (FDA label, api.fda.gov).
 - UNCHECKED: facial nerve repair within 72 hours, midface repair within 1 to 2 weeks (one review uses a 2-week limit: PMC12929254).
 
+- Fact check 25 Dec 2026: confirmed facial nerve repair within 72 hours (PMC9340172); midface repair delayed for swelling, up to about 14 days (PMC12929254, which finds early fixation no worse).
+
 ## Pictures to import
 
 None.

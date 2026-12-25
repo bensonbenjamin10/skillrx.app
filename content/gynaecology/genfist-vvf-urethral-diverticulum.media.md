@@ -44,6 +44,8 @@ Review, 25 Dec 2026 (a different agent; every block, question and card read; thr
 4. Added: vesicouterine fistula and Youssef syndrome (PMC5650966).
 5. UNCHECKED: leak 3 to 10 days after obstructed labour; preventive catheter 10 to 14 days (follows the obstructed labour note); bladder repair catheter 7 to 14 days; ASCRS 2022 text itself not opened; hormones for a vesicouterine fistula; JSSK and LaQshya wording.
 
+Fact check 25 Dec 2026: confirmed catheter for at least 10 to 14 days after caesarean for prolonged obstructed labour (UNFPA obstetric fistula manual, eeca.unfpa.org), and 5 to 14 days after bladder injury repair, 14 in that series (PMC13427158), which covers the 7 to 14 in the note.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

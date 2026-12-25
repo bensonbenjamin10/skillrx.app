@@ -17,6 +17,7 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: corrected trunk stitches out at 10 to 14 days, was 7 to 10 (AAFP 2017, https://aafp.org/afp/2017/0515/p628.html), to agree with `plast-wounds-grafts-flaps`.
 - Checked while building: tourniquet pressures and 120 minutes (PMC11352021); 2021 BOAST (PMC13846439); polydioxanone absorbed by 183 to 238 days, polyglactin 56 to 70 days with strength gone by 28 days (PMC13486146); slowly absorbed small-bite closure, EHS and AHS 2022 (PMC11100179); electrosurgery hazards and burns presenting on days 4 to 10 (PMC11819786); device vessel sizes (PMC13700768, PMC12972124); blunt needles (PMC6924871); National Guidelines for Stem Cell Research 2017 (PMC11759228).
 - Polyglactin: PMC13486146 has no strength left by 28 days; maker data as recalled say about 5 weeks, so the note says 4 to 5.
 - Reviewed 25 Dec 2026. Corrected: polydioxanone at 4 weeks is 70% in 3-0 and thicker and 40% in 4-0 and finer (maker data sheet), not "half"; poliglecaprone 25% undyed to 30 to 40% dyed at 2 weeks, none by week 3 in the review, week 4 in maker data as recalled (PMC12467860); hair clipped, not shaved, for the plate.

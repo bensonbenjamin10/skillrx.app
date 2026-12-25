@@ -51,6 +51,8 @@ Not opened, from memory:
 - UNCHECKED: the WHO 2019 thermal ablation guideline itself (would not open); imiquimod 3 times a week for 16 weeks in vulvar HSIL (found only for anal HSIL, PMC12328541).
 - Picture: sha256, licence and margins checked.
 
+Fact check 25 Dec 2026: confirmed imiquimod 5% up to 3 times a week for at most 16 weeks in vulvar HSIL (PMC12255928; also PMC13706486; 16 weeks is the common course in PMC9232287).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

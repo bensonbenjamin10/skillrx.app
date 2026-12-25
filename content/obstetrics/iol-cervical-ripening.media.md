@@ -18,6 +18,8 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: corrected the oxytocin restart: half the last rate if off for under 30 minutes, starting rate after that (NHS Lanarkshire 2026; Baylor College of Medicine and IWK Health 2025 agree on half under 30 minutes and want a fresh order after that), was "wait at least 30 minutes, then half". Could not confirm the present Indian licence of misoprostol for induction: an Indian drug site lists it, the CDSCO pages would not open. The text already says to check the label.
+
 Checked while building, 25 Dec 2026:
 - ACOG Clinical Practice Guideline 9, full text: Bishop table, doses, limits, balloon, traction, outpatient, scar contraindication, tachysystole definition.
 - NICE NG207 web page: 41 weeks, ruptured membranes, sweep from 39 weeks, score of 6, hyperstimulation, one cycle.

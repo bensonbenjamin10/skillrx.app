@@ -40,5 +40,7 @@ Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder li
 - Removed: the 4-hour limit for caesarean in herpes after membranes rupture; no source found.
 - UNCHECKED: anti-HBs test at 9 to 12 months and herpes swab advice (reviewer knowledge agrees).
 
+Fact check 25 Dec 2026: confirmed UK limits of 50 to 399 and 400 copies/mL (PMC7659513; BHIVA 2025 read by the reviewer) and US limit above 1,000 with caesarean at 38 weeks (University of Washington summary of the federal perinatal guideline, hiv.uw.edu); baby's hepatitis B test at 9 to 12 months (PMC12075494). The 4-hour window is no longer in the note; BASHH and RCOG 2024 aim for birth within 4 hours of the waters breaking but see some benefit later, which agrees with "Caesarean still helps. Do not wait".
+
 ## Pictures to import
 None.

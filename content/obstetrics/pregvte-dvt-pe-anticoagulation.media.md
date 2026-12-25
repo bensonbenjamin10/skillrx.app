@@ -31,6 +31,8 @@ Picture: downloaded, hash, licence and caption match; no names on it.
 
 UNCHECKED (memory): ACOG class of protein C and S deficiency, and watch-only after a surgical clot; 12-hour pause in breastfeeding after a perfusion scan; IV heparin bolus and infusion; low-cost heparin 5,000 units twice daily.
 
+Fact check 25 Dec 2026: confirmed IV heparin 80 units/kg then 18 units/kg an hour (PMC13023786), heparin 5,000 units twice a day (PMC13023786, PMC13859737), 12-hour breastfeeding pause after a standard 80 MBq perfusion scan, none below 40 MBq (NHS WWL breastfeeding policy 2025, wwl.nhs.uk).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -51,3 +51,5 @@ Builder's check, 25 Dec 2026. "Read" means the source, its abstract or a passage
 - Corrected: Devika Biswas. Directions 8 and 9 read in the judgment (indiankanoon 28938556): persuade states to halt camps; three years was the Union's own plan. The petition itself was about a 2012 camp in Bihar.
 - Picture: downloaded, sha256 matches, all six panels match the caption, no patient or maker name. Licence CC BY confirmed in the PMC open-access record.
 - UNCHECKED: mannitol limit, atropine and furosemide doses, vessel sealer 7 mm, gas embolism steps, timing of thermal bowel injury. All are standard teaching.
+
+Fact check 25 Dec 2026: confirmed mannitol 1,000 mL (ACOG 2020, in PMC11460107), atropine to a maximum of 3 mg (Resuscitation Council UK 2025, in 0.5 mg steps; 0.6 mg itself was not seen in a source), furosemide 20 mg (PMC12825701) and 40 mg for lung oedema (PMC11506787), gas embolism steps (PMC12210366), late burns: found at a mean of 4.8 days in small and 10.4 in large bowel (PMC5870274).

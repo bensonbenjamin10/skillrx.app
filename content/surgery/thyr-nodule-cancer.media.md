@@ -51,6 +51,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - Confirmed: SELECT 18.3 and 3.6 months (PMC13568781); medullary cut-offs 500 pg/mL (PMC13226635), 200 pg/mL (PMC13574233), 150 pg/mL and doubling time under 6 months (PMC13407698); anaplastic IVA to IVC (PMC13858159); FDG focal uptake, up to 35% malignant (PMC13407842); Bethesda 13% for I and 22% for III (PMC13299025).
 - UNCHECKED: Bethesda averages for II, IV, V and VI (builder read them in PMC11756370); AJCC 8 stage groups for differentiated and medullary cancer; Panato registry figures; timing of RET surgery; breastfeeding and conception intervals around radioiodine.
 
+- Fact check 25 Dec 2026: confirmed stop breastfeeding at least 3 months before radioiodine and avoid pregnancy for 6 months after (PMC13705834); RET timing, M918T in the first year, C634 at or before 5 years (PMC13574233, PMC7531599).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

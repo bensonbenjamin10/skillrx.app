@@ -24,5 +24,7 @@ Checked by the builder on 25 Dec 2026.
 6. Removed: "ICMR consensus document: management of prostate cancer" (could not be found). Replaced by the Urological Society of India guideline 2022 (PMC9787438), which is also the source for abiraterone 250 mg with a fatty meal (weak).
 7. UNCHECKED: NCCN's current very-high-risk definition (left out of the table); bicalutamide 50 mg for 3 to 4 weeks (EAU says only "short-term"); catheter for 1 to 2 weeks; PSA 2 months after TURP.
 
+- Fact check 25 Dec 2026: confirmed bicalutamide 50 mg for 3 to 4 weeks: four weeks in all, across the first injection; the Casodex label says start at least 3 days before (https://www.cuh.nhs.uk/patient-information/starting-hormonal-treatment-for-prostate-cancer/; PMC9193224 (AUA, 4 weeks); https://www.medicines.org.uk/emc/product/5491/smpc).
+
 ## Pictures to import
 None new. `b-pcs-pirads` uses the library entry already imported for prostate-bph-cancer.

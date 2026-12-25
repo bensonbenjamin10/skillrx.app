@@ -46,6 +46,8 @@ Added: `b-en-nodule`, thyroid nodule and cancer (ATA 2026).
 UNCHECKED:
 - Carbimazole 10 to 40 mg range; neonatal onset at 3 to 10 days; dates of the older TSH cut-offs (ATA 2011); thyroiditis in a quarter of type 1 diabetes.
 
+Fact check 25 Dec 2026: confirmed carbimazole 10 to 40 mg a day in pregnancy (ATA 2017, recommendation text read), newborn onset from birth up to 10 days, delayed by the mother's drugs (Western Australia CAHS guideline; PMC12952108: drug clears in 7 to 10 days). Most appear within 2 weeks and one case at day 14, so day 10 is not a cut-off.
+
 ## Pictures to import
 | Library id | File URL | Title | Credit | Licence | sha256 |
 | --- | --- | --- | --- | --- | --- |

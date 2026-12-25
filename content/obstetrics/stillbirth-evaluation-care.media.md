@@ -19,6 +19,8 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed no contraception needed before 21 days, earliest ovulation about day 27 (NHS Lanarkshire 2025; patient.info professional page).
+
 Confirmed 25 Dec 2026:
 - RCOG Green-top 55 (accepted manuscript): misoprostol doses, scarred uterus, DIC 10% in 4 weeks, test yields (probable cause 60.9%, probable or possible 76.2%), Kleihauer, cabergoline, aspirin 150 mg, 4.8-fold odds, scans from 26 to 28 weeks, birth by 39, Swedish study of anxiety after a 24-hour delay.
 - MoHFW sentinel surveillance guideline, June 2016 (PDF read): definitions, review form, national target.

@@ -29,6 +29,8 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 - Picture: sha256, CC BY 4.0, panels and caption checked against the paper; no names or numbers in the margins.
 - UNCHECKED: HEALTH figures (abstract not available; direction of effect recalled); AAOS preference for a nail in unstable patterns; superior gluteal nerve 5 cm; precautions 6 to 12 weeks; dislocation mostly in the first 3 months; tip-apex 25 mm (paper exists, number recalled); clopidogrel and haemoglobin statements; CT if no MRI within 24 hours; Ficat's own placing of the crescent between II and III.
 
+- Fact check 25 Dec 2026: confirmed CT if no MRI within 24 hours (NICE CG124, 1.1.1); proceed with surgery on clopidogrel, no wait for an echo, haemoglobin kept above about 9 g/dL, or 10 g/dL with ischaemic heart disease (Association of Anaesthetists 2020, anaesthetists.org PDF); superior gluteal nerve at risk beyond 3 to 5 cm above the trochanter (PMC12291611, PMC13374122); tip-apex distance 25 mm (PMC13557062).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |

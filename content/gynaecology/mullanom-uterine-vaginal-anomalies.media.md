@@ -53,6 +53,8 @@ This list replaces the unchecked list above.
 - UNCHECKED: advice on Gartner cysts and tuberculosis as a cause of a T-shaped cavity; operative steps for the hymen and septa. No source sets a progestogen dose for a transverse septum itself: the dose is from menstrual suppression in another obstructive uterine anomaly.
 - Pictures: sha256, captions, CC BY 4.0 and margins checked.
 
+Fact check 25 Dec 2026: confirmed holding the periods back until she can use dilators (PMC9634117, PMC11968043); could not confirm a progestogen dose set for a transverse septum (the dose stays borrowed from another blocked anomaly, PMC11973823).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

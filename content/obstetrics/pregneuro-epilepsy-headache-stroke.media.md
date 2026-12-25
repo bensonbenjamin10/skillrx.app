@@ -37,6 +37,8 @@ UNCHECKED (memory):
 - Hindu Marriage Act change in 1999. MBRRACE 82% (2023 report, quoted in the RCOG draft).
 - Thrombolysis dose is given for alteplase only; tenecteplase left out.
 
+Fact check 25 Dec 2026: confirmed levetiracetam 60 mg/kg, 4,500 mg at most (PMC7576920), phenytoin 20 mg/kg (MSF Essential Drugs; the US label gives adults 10 to 15 mg/kg), immunoglobulin 0.4 g/kg for 5 days (PMC12550455), ibuprofen in the second trimester only (European Headache Federation 2026, PMC13126917) and not from 20 weeks (NHS Scotland pathway), T6 and early epidural (ACOG 808 summary, PMC5612564), amitriptyline 10 to 25 mg (within the NHS Scotland pregnancy maximum of 50 mg). Softened propranolol from "20 to 40 mg twice a day" to "20 mg twice a day, the lowest dose that works": the NHS Scotland headache pathway sets 20 mg twice a day as the maximum in pregnancy.
+
 ## Pictures to import
 The same file as in the eclampsia note (one library entry); title and credit are identical.
 

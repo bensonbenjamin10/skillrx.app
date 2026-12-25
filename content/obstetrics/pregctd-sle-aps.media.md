@@ -34,3 +34,5 @@ UNCHECKED (memory):
 - Heparin for 10 days or longer in antibody carriers. Birth at about 39 weeks if quiet.
 - Up to a fifth of babies with heart block die.
 - False positive VDRL and treponemal confirmation (standard teaching).
+
+Fact check 25 Dec 2026: confirmed heparin for at least 10 days after birth at a score of 2 or more (RCOG position statement 2026; NHS Greater Glasgow guideline scores antibodies under GTG 37a). Could not confirm "about 39 weeks" for quiet lupus: the Greater Manchester guideline 2021 lets obstetric factors decide, says early induction is not usually needed, and offers birth by 39 weeks only with hypertension.

@@ -31,6 +31,8 @@ Picture: downloaded, hash, licence and caption match; no names on it.
 
 UNCHECKED (memory): pneumonia antibiotic doses and admission triggers in pregnancy; vitamin K with rifampicin near term; COVID-19 steroid choice.
 
+- Fact check 25 Dec 2026: confirmed amoxicillin 1 g three times daily (PMC9724804, PMC10649000), azithromycin 500 mg then 250 mg (PMC9724804), ceftriaxone 2 g daily (PMC10649000); COVID-19 steroids: prednisolone 40 mg, or dexamethasone 6 mg every 12 hours for 4 doses first (RCOG, quoted by Swansea Bay NHS). Corrected: vitamin K goes to mother and baby after rifampicin in late pregnancy (MSF Essential drugs). Could not confirm the admission triggers as a set or the 1 g ceftriaxone dose.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
