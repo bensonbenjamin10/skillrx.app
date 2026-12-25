@@ -31,3 +31,11 @@
 
 Camera video, sound, generated photographs, NICE and CDSCO (no feed a machine may read), a daily notification.
 Next, as Benson set out: live and recorded classes, then topic discussions.
+
+## 25 Dec, 16:10 IST: "the updates are not showing"
+
+Nothing was published yet, and the account signed in on the web was not an admin, so `/updates/review` sent it to Today
+without a word. That page now says it is for reviewing doctors, which number (last four digits) is signed in, and offers
+Sign out. The role is read again each time the page or the Me menu opens. Benson chose to review with the admin number,
+so `ADMIN_PHONES` is unchanged. The three drafts are for General Medicine (one also General Surgery): once published
+they show on Today only to doctors who study those, so not on the admin account, which is set to Radiation Oncology.
