@@ -4,6 +4,7 @@ import { Slug } from './content-blocks';
 import { ListeningResume } from './learning-listen';
 import { libraryRoutes } from './library';
 import { libraryBookRoutes } from './library-book';
+import { pathFinishesRoutes } from './path-finishes';
 import { pathPlanRoutes } from './path-plan';
 import { ThisWeek } from './path-this-week';
 import { pathWeeksRoutes } from './path-weeks';
@@ -300,6 +301,7 @@ export const pathRoutes = {
   ...libraryRoutes,
   ...libraryBookRoutes,
   ...pathPlanRoutes,
+  ...pathFinishesRoutes,
   ...pathWeeksRoutes,
   ...pathWeeksPreviewRoutes,
   ...pathWeeksSayRoutes,
