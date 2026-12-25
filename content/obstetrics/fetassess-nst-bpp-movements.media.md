@@ -39,3 +39,5 @@ UNCHECKED:
 - Steroid effect on the trace for about 2 to 4 days. Oxytocin steps of the contraction test.
 
 No pictures to import.
+
+- Fact check 25 Dec 2026: confirmed oxytocin from 0.5 to 1 mU a minute, doubled every 15 to 20 minutes, for 3 contractions over 40 seconds in 10 minutes (UCSF protocol); steroids and longer monitoring before 32 weeks for a low score (Contemporary OB/GYN summary of the ACOG bulletin); birth at 36 to 37+6 weeks for isolated low liquor (ACOG 831, as quoted by the MSD Manual).

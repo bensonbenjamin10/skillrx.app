@@ -34,6 +34,8 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
 
+- Fact check 25 Dec 2026: confirmed 6 to 8 weeks after chemoradiotherapy as usual practice (PMC9628481; many trials used 4 to 6).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

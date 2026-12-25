@@ -50,3 +50,5 @@ Builder's check, 25 Dec 2026. "Read" means an open-access text, abstract or a pa
 - Added from general teaching: pudendal neuralgia, ovarian remnant, adhesions, hernia and scar nerve (`b-pelvpain-rare`); ICD-11 three-month definition of chronic pain.
 - Picture: downloaded, sha256 matches, 13 mm and age 42 are in the source, CC BY 4.0, no names on it.
 - UNCHECKED: duloxetine and amitriptyline steps; mebeverine 135 mg; vaginal estradiol schedule; Rome IV wording; age 50 for cystoscopy.
+
+Fact check 25 Dec 2026: confirmed duloxetine 30 mg for a week then 60 mg, and amitriptyline 10 mg up to 75 mg in bladder pain (PMC12885674; it caps amitriptyline at 50 mg for pelvic floor pain); mebeverine 135 mg three times a day before meals (PMC8265406); vaginal estradiol 10 micrograms daily for 2 weeks then twice a week (PMC13026044, PMC13345798). Corrected the naproxen maximum: 1,250 mg a day, not 1,000 mg after day 1 (five US labels on DailyMed and FDA; the stepped limit belongs to naproxen sodium, 1,375 then 1,100 mg).

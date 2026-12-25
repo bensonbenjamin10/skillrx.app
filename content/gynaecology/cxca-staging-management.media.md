@@ -69,6 +69,8 @@ This section gives the current state of every item marked "open at that review" 
 7. Confirmed: WHO vaccine schedules (PMC13030634); HPV test every 5 to 10 years (PMC11256609), from 25 years and every 3 to 5 years with HIV (PMC11842523, PMC13290717); ASCCP test at 6 months and 25 years of follow-up (PMC11953588). WHO test of cure at 12 months is UNCHECKED.
 8. Second-line drugs confirmed (PMC13591626). Approval in India UNCHECKED.
 
+Fact check 25 Dec 2026: confirmed WHO retest at 12 months after treatment (PMC13898249). India: pembrolizumab approved for persistent, recurrent or metastatic disease with PD-L1 score 1 or more (medicaldialogues.in, January 2023); chemoradiation use, FIGO 2014 stage III to IVA, passed the CDSCO expert panel (medicaldialogues.in 156297); trastuzumab deruxtecan approved for HER2 3+ solid tumours after earlier treatment (biospectrumindia.com, October 2025). Could not confirm any Indian approval of cemiplimab or tisotumab vedotin. The note makes no claim on Indian approval.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

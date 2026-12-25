@@ -39,6 +39,8 @@ These lines replace the builder lines above where they differ. A PMCID is an ope
 - Picture: sha256 and CC BY licence confirmed, looked at, caption matches.
 - UNCHECKED: AJCC Version 9 stage group table; 6 months of capecitabine in stage II, and the added line to discuss T4 mismatch repair deficient stage II; ileostomy closure at 8 to 12 weeks.
 
+- Fact check 25 Dec 2026: confirmed loperamide steps: 4 mg before meals and at bedtime; stepwise increase (PMC12990150; PMC12851287), urine targets, 800 mL a day and sodium above 20 mmol/L (PMC12912077), caecum 12 cm (ACPGBI consensus PMC9291558 (9 to 12 cm is concerning; under 12 cm can be watched)), 6 months of capecitabine in stage II: "6 months fluoropyrimidines" for intermediate risk; oxaliplatin may be added in high risk such as T4 (ESMO 2020 https://discovery.ucl.ac.uk/10106865/1/1-s2.0-S0923753420399324-main.pdf).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

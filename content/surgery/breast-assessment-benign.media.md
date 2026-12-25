@@ -45,6 +45,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - Confirmed: NCCN has traditionally asked for 1 cm in phyllodes tumour and the width is disputed (PMC12891737, PMC13207521). UNCHECKED: current NCCN wording; watching a benign tumour with an involved margin.
 - UNCHECKED: BI-RADS 3 follow-up schedule and category bands in v2025.
 
+- Fact check 25 Dec 2026: confirmed benign phyllodes with an involved margin is watched, no routine re-excision (NCCN 2026 conference slides, citing 1,908 Dutch patients); seen again: tamoxifen 10 mg for breast pain (PMC10643197) and 20 mg for gynaecomastia (PMC13627163), 2HRZE/4HRE (PMC13602463), methotrexate after steroids (PMC13706980).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

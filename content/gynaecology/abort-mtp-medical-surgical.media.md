@@ -17,6 +17,7 @@
 
 ## Verify
 
+- Settled 25 Dec 2026 by Benson: plain lignocaine 3 mg/kg, at most 200 mg.
 Checked against a source:
 
 - Rules 2021 in the gazette, GSR 730(E): Rule 3A (3 and 5 days), 3B groups, Rule 4 training, place categories, 9 weeks, Forms D and E.
@@ -51,6 +52,8 @@ Added: MoHFW anti-D of 50 micrograms; haemoglobin below 8 g/dL; consent in intel
 UNCHECKED: never formalin (standard forensic teaching); two pads an hour (agrees with the miscarriage note); fetal heart stopped from about 22 weeks; cabergoline 1 mg; hand syringe 60 cmHg; lidocaine 4.5 mg/kg; suction over 98%; whether Parliament has changed the Act since the Court's request of April 2026 (none found in search). WHO 2022 doses rest on the builder's reading.
 
 Where sources differ: anti-D before 12 weeks (WHO and NICE no; FOGSI 150 micrograms; MoHFW 50); routine visits (WHO none; India usually three); first misoprostol dose after 12 weeks (NICE 800, WHO 400).
+
+Fact check 25 Dec 2026: confirmed WHO 2022 doses against the guideline text (mifepristone 200 mg, misoprostol 800 and 400 micrograms, letrozole 10 mg for 3 days, priming, incomplete abortion); two pads an hour for 2 hours (PMC9683756); feticide after 21 weeks 6 days (PMC12274698, PMC10827943); cabergoline 1 mg once on day 1, also after abortion (UK SmPC; the US label advises against it for lactation). Lidocaine stays at 3 mg/kg (settled). MTP Act: no amendment since April 2026 found; the Delhi High Court still applied the 24-week limit in September and October 2026.
 
 ## Pictures to import
 

@@ -16,3 +16,4 @@ Folic acid, weight, vaccines, spacing, targets by illness, HIV couples, men, car
 - Corrected: HIV, two undetectable results at least 3 months apart (US perinatal guideline, clinicalinfo.hiv.gov node 9166). The 6-month wait is custom, not that guideline's rule.
 - Added: table of teratogenic medicines, since the drugs in pregnancy note is not being written. Methotrexate and mycophenolate times agree with the lupus note.
 - UNCHECKED (recalled): varicella doses 4 to 8 weeks apart; weekly IFA dose; leflunomide wash-out; warfarin change before 6 weeks; ATA 2026 section on radioiodine (not reached).
+- Fact check 25 Dec 2026: confirmed leflunomide wash-out (BSR, PMC10070073; PMC12855366); warfarin changed before 6 weeks (PMC11678094); varicella 4 to 8 weeks apart (CDC); weekly iron 60 mg with folic acid 500 micrograms (PMC7007687, PMC9876813).

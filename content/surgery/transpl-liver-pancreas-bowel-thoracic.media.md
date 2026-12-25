@@ -36,6 +36,8 @@ From memory, please check:
 - Neostigmine and asystole confirmed (PMC13523365, PMC10156568); warning added. N-acetylcysteine added. AASLD title corrected from memory.
 - UNCHECKED: methylprednisolone dose in rejection; bowel cold time; donor complications 1 in 5; EASL 2024 and AASLD titles and dates.
 
+- Fact check 25 Dec 2026: confirmed methylprednisolone 500 to 1,000 mg a day for 3 days (PMC10344430; PMC7123053).
+
 ## Pictures to import
 
 None.

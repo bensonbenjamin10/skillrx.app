@@ -29,3 +29,5 @@ Reviewer (25 Dec 2026):
 - PaCO2: below 45 to 50 (PMC12941451), below 50 (PMC9108786, PMC9732490), 50 to 60 "may be safe" (PMC9097928). Wording changed; agrees with "Asthma, pneumonia and tuberculosis" note, which tolerates up to about 60 with a normal CTG.
 - Ultrasound finds 25 to 60% of abruptions (PMC12896437, PMC12265295): "misses at least half" kept.
 - UNCHECKED (believed right): vancomycin 25 to 30 mg/kg; artesunate in all trimesters; prone below 150; NSAID limit at 20 weeks (FDA, 2020); fibrinogen under 2 g/L after trauma.
+
+- Fact check 25 Dec 2026: confirmed vancomycin 25 to 30 mg/kg load, usual ceiling 3 g (PMC13700665, PMC13589384); artesunate in all trimesters (ISCCM, PMC11369926); NSAIDs avoided from 20 weeks (FDA 2020); fibrinogen under 2 g/L as low in pregnancy and tied to severe haemorrhage in abruption (PMC11168278). No trauma guideline giving the 2 g/L figure was opened.

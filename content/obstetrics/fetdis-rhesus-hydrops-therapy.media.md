@@ -39,6 +39,7 @@ Reviewed 25 Dec 2026 (different agent):
 UNCHECKED (from memory):
 - ACOG critical titre range 1:8 to 1:32. About 1 in 20 Indians RhD-negative.
 - TOTAL balloon out at 34 weeks. Betamethasone dose for lung malformation.
+- Fact check 25 Dec 2026: confirmed betamethasone 12 mg IM, 2 doses 24 hours apart, for a lung malformation (PMC13427251, PMC12122531); critical titre 1:8 to 1:32, most often 1:16 (Akron Children's MFM guideline 2024; Loyola teaching sheet). The ACOG bulletin itself was not opened.
 
 ## Pictures to import
 

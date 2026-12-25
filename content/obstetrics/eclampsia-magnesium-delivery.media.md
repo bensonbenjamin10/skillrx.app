@@ -40,6 +40,8 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: Collaborative Eclampsia Trial 52% and 67% (PMC4455821); Magpie 0.8% v 1.9% (PMC11655109); Wu 2017 risks 4.19, 2.5, 1.81 (PMC12477522); 72 hours and 7 to 10 days (PMC9493139, PMC12888967); ANM dose of 5 g in each buttock (MoHFW 2010); enalapril first and methyldopa stopped within 2 days (NICE NG133).
 - UNCHECKED: a full load in renal failure is principle plus the 4 g protocol above, and toxicity after a full Pritchard regimen with kidney injury is reported (PMC12905730); amlodipine 5 mg start as postnatal guideline advice; eclampsia recurrence 1 to 2%; WHO 2011 wording; contraception wording; what a PHC doctor may give.
 
+- Fact check 25 Dec 2026: confirmed 4 g IV load whatever the creatinine or urine output (Royal Hospital for Women, Sydney, seslhd.health.nsw.gov.au); SOMANZ says halve the dose in renal impairment without saying which part; amlodipine 5 mg start after birth (ACC review 2026, acc.org); PHC doctor gives 4 g IV plus 10 g IM, then refers (MoHFW trainees' handbook for medical officers, nhm.gov.in). Corrected: kidney failure now means the 4 g IV load alone, with no routine IM doses; the reported toxicity followed 34 g in 24 hours, not the load alone (PMC12905730).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

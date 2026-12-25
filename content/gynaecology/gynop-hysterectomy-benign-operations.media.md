@@ -46,3 +46,5 @@ Builder's check, 25 Dec 2026. "Read" means the source, its abstract or a passage
 - HOPPSA: only the hormone substudy (PMID 42157582) was found; no main results.
 - Picture: downloaded, sha256 matches, labels match the caption. Licence CC BY confirmed in the PMC open-access record.
 - UNCHECKED: 12-week size guide, 6 weeks without intercourse, HRT to 51 years, 1 cm vault bites, no gain from subtotal. All are standard teaching.
+
+Fact check 25 Dec 2026: confirmed HRT to the average age of menopause, about 51 (PMC13781154, PMC13695439), and no intercourse for at least 6 weeks (PMC13158053; some advise 8 to 12, PMC5702862).

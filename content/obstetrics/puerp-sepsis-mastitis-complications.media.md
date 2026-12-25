@@ -15,6 +15,8 @@
 - Symphysis separation, postpartum thyroiditis, dural puncture headache: left out except a line on headache in the normal puerperium note.
 
 ## Verify
+- Fact check 25 Dec 2026: confirmed immunoglobulin 1 to 2 g/kg with expert advice (Safer Care Victoria, December 2024; PMC13036273); isolation for at least 24 hours of treatment (UK group A streptococcus guideline, J Infect 2012, his.org.uk); aspiration again at 2 to 3 days until dry (Hosp Med 2007;68(11)); doxycycline 100 mg twice a day for 7 days for chlamydia (CDC), chlamydia linked with late endometritis (NBK553124). Could not confirm this doxycycline add-on in a guideline for endometritis after birth; the HSE page does not mention it.
+
 Read by the builder:
 - APT-Sepsis: 59 hospitals, 431,394 births, 1.4% v 1.9%, risk ratio 0.68 (PMC7618407, the paper).
 - NICE NG255 high-risk table and 1-hour antibiotics (nice.org.uk, published 19 Nov 2025).

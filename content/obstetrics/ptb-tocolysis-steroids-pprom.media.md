@@ -17,6 +17,7 @@
 
 ## Verify
 
+- Settled 25 Dec 2026 by Benson: indomethacin for preterm labour up to 32 weeks, 48 hours at most, as the exception to no NSAIDs after 28 weeks.
 Checked 25 Dec 2026:
 - NICE NG25, page read in full: progesterone and cerclage criteria, IGFBP-1/PAMG-1, erythromycin 10 days, 15 mm and 50 ng/mL, nifedipine weeks, steroid weeks and repeat, magnesium 4 g then 1 g/h. NICE NG207: PPROM 34 to 37 weeks.
 - WHO tocolytic PDF 2022: nifedipine 20 mg then 10 mg every 6 h for 3 to 7 days; COX inhibitors before 28 weeks; no betamimetics. WHO steroid PDF 2022: all recommendations quoted.

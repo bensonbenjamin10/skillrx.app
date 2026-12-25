@@ -33,6 +33,8 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
 
+- Fact check 25 Dec 2026: confirmed 40 mg IV twice a day after an 80 mg bolus (PMC13666069, PMC11099229).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

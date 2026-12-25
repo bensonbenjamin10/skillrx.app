@@ -15,6 +15,8 @@ No active lesson: the chapter is mostly thresholds and drug choices, which table
 - Left out: reflux nephropathy, polycystic kidneys, urethral diverticulum and fistula (rare, or gynaecology); lupus nephritis detail (the lupus note's topic, chapter 62); a single kidney.
 
 ## Verify
+
+- Fact check 25 Dec 2026: "full loading dose" of magnesium now says 4 g IV, to agree with `eclampsia-magnesium-delivery`.
 Checked by the builder, 25 Dec 2026.
 
 Confirmed:
@@ -37,6 +39,8 @@ Corrected: co-trimoxazole 3 to 5 days is now 5 to 7. Test of cure after bacteriu
 UNCHECKED:
 - Aztreonam 1 g 8-hourly in pregnancy (2 g is used for resistant infection); paracetamol advice under 50 kg; 50 mGy threshold (ACOG CO 723).
 - Creatinine bands 1.4 and 2.5 mg/dL for CKD outcome; platelets below 30,000 in TTP; mycophenolate at least 6 weeks (US practice).
+
+Fact check 25 Dec 2026: confirmed aztreonam 1 g 8-hourly for urinary infection (FDA label; PMC9740524 gives 1 to 2 g every 8 to 12 hours), lower paracetamol dose under 50 kg (15 mg/kg, at most 75 mg/kg a day, PMC13885157), platelets below 30,000 in TTP (PMC13706482, PMC13358782), mycophenolate stopped 6 weeks before (PMC13175228).
 
 ## Pictures to import
 | Library id | File URL | Title | Credit | Licence | sha256 |

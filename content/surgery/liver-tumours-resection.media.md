@@ -27,3 +27,5 @@ Reviewed 25 Dec 2026 (a different agent):
 - CORRECTED: EASL HCC guideline is J Hepatol 2025 (PMID 39690085). INASL titles are Puri II (2019, PMC6995891) and Puri III (2023 update, PMC10724697).
 - CONFIRMED: ICG retention of 10% or less for right hepatectomy (PMC8484520). HCC follow-up every 3 to 4 months, then 6-monthly (PMC12457795, PMC12661841; AASLD says 3 to 6 months). Metastasis follow-up 3 to 6 months, then 6 to 12-monthly to 5 years (PMC13474717).
 - UNCHECKED: adenoma rules (EASL 2016 not opened); growth times after embolisation and ALPPS; THOTA wording; HCC recurrence and transplant survival of about 70%.
+
+- Fact check 25 Dec 2026: confirmed adenoma rules in EASL 2016 itself: men at any size, beta-catenin type, women at 5 cm or growing after 6 months, embolise a bleed.

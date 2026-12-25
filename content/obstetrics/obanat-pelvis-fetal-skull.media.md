@@ -9,6 +9,8 @@
 Pelvis, skull, vessels, nerves, pelvic floor, lower segment, pregnancy with a uterine anomaly -> this note. Classification, septum surgery, blocked tract -> gynaecology anomalies note. Mechanism of labour -> normal labour note. Left out: abdominal wall layers (caesarean note).
 
 ## Verify
+
+- Settled 25 Dec 2026 by Benson: plain lignocaine 3 mg/kg, at most 200 mg.
 - Agrees with the normal labour, abnormal labour, caesarean and uterine anomalies notes (skull diameters, conjugate limits, moulding, ureter 1.5 to 2 cm).
 - Ureter distance: PMC8491787, PMC11693842.
 - Review 25 Dec 2026: the classic diameters are kept as teaching figures (books differ by 0.5 to 1 cm). Measured averages are larger: conjugate 12.3 to 13.1 cm, spines 10.5 to 11.0 cm (PMC9862888, PMC13112859); now said in the note.
@@ -16,6 +18,7 @@ Pelvis, skull, vessels, nerves, pelvic floor, lower segment, pregnancy with a ut
 - UNCHECKED (recalled): share of gynaecoid pelves, fontanelle closing ages, lidocaine 4.5 mg/kg and 300 mg.
 - Removed: the four-shapes drawing (PMC11673148, Figure 4). It is a signed older drawing, "modified from Betti, 2021", with no permission stated, so the article's CC BY does not clearly cover it.
 - MRI model picture: hash matches, article CC BY 4.0, no third-party credit, labels match the caption.
+- Fact check 25 Dec 2026: settled at lidocaine 3 mg/kg, 200 mg at most; the note already says this everywhere. No change.
 
 ## Pictures to import
 | Library id | S3 file URL | Title | Credit | sha256 |

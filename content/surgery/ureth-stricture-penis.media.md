@@ -27,6 +27,8 @@ Checked by the builder on 25 Dec 2026.
 7. Added: Peyronie's disease (EAU penile curvature page).
 8. UNCHECKED: urethrotomy recurrence of "roughly half" (EAU patency range is 8 to 77%); AUA rest of 4 to 6 weeks; Fournier index above 9; 3 cm stump.
 
+- Fact check 25 Dec 2026: confirmed Fournier index above 9: about 75% mortality above 9 in the original work (PMC12082380; PMC13202853), rest of 4 to 6 weeks before repair: the AUA guideline PDF itself could not be opened (PMC12779435; PMC12603845).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

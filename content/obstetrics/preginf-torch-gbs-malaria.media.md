@@ -41,6 +41,8 @@ Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder li
 - Picture: sha256 match. The case had microcephaly, so the caption now says so. The article XML says CC BY without a version number; 4.0 is UNCHECKED.
 - UNCHECKED: whether India has moved to artemether-lumefantrine in the first trimester since the 2025 module; RSV vaccine licence in India; Zika outbreak years.
 
+Fact check 25 Dec 2026: confirmed vancomycin 20 mg/kg every 8 hours, 2 g at most (PMC12792747); no dengue platelet limit for a spinal, standard obstetric limits apply and general anaesthesia is preferred (PMC11369917). India: the 2025 national module still says no artemisinin combination in the first 3 months; no later change found. WHO (10 September 2026) still advises artemether-lumefantrine.
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

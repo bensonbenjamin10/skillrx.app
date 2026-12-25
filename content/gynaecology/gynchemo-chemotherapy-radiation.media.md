@@ -52,6 +52,8 @@ Reviewer, 25 Dec 2026 (claude-opus-5-6). Replaces the UNCHECKED marks above wher
 - UNCHECKED: olanzapine as routine for cisplatin, and three drugs for carboplatin AUC 4 or more, against the MASCC/ESMO text itself. ICMR 2019 adds amikacin to piperacillin-tazobactam in its transplant table; local antibiogram decides.
 - Pictures: files downloaded, sha256 match, CC BY 4.0 in the article, looked at against caption and alt text; no names or numbers in the margins.
 
+Fact check 25 Dec 2026: confirmed four drugs with olanzapine for highly emetogenic treatment (Indian consensus PMC12163358; Japanese guideline PMC11196343), three drugs with an NK1 blocker for carboplatin AUC 4 or more (PMC11196343), beta-lactam with an aminoglycoside in selected high-risk febrile neutropenia (PMC13461475, PMC11487387: no survival gain as routine). The note says aminoglycoside, not amikacin by name.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

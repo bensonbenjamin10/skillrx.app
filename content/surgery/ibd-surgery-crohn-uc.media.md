@@ -47,6 +47,8 @@ Reviewed 25 Dec 2026 by a different agent (source: Europe PMC):
 - Added: two 2026 tofacitinib trials that temper TACOS (PMID 42909466, PMID 42880720); harm from long ATT in Crohn's (PMID 32369567).
 - Picture: sha256, licence and content checked, no names.
 
+- Fact check 25 Dec 2026: confirmed TB regimen, 2HRZE and 4HRE, 6 months (ICMR workflow on adult abdominal TB https://icmr.gov.in/icmrobject/uploads/STWs/1725964690_1_adult_abdominal_tb_18032022.pdf), B12 when more than 20 cm of ileum is removed (PMC10489664; PMC7071234 (British Society of Gastroenterology)).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

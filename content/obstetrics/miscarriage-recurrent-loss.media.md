@@ -17,6 +17,7 @@
 
 ## Verify
 
+- Settled 25 Dec 2026 by Benson: plain lignocaine 3 mg/kg, at most 200 mg.
 Checked while building, 25 Dec 2026:
 - NICE NG126 web pages: scan rules, progesterone, 7 to 14 days, mifepristone and misoprostol, 600 or 800 micrograms, no mifepristone for incomplete, urine test at 3 weeks, anti-D 2026.
 - WHO 2022 doses (second-hand, PMC10226434); MifeMiso 17% v 24% (PMC7493715); 91% and 76% completion (PMC11610012); perforation 0.1 to 1.5% (PMC13125355); septic abortion antibiotics (PMC9683598); 2024 radiology lexicon (radiol.240122).
@@ -29,6 +30,7 @@ Review, 25 Dec 2026 (second agent):
 - Confirmed: MTP Rules text on mohfw-dohfw.gov.in: tablets to 9 weeks (rules 4(ca) and 4A), Form C consent. NICE NG126 web pages: progesterone, 7 to 14 days, test at 3 weeks, anti-D 2026. ESHRE (PMC9982362): definition, levothyroxine, septum, immunoglobulin, male partner, sperm DNA. Sac rules of 2 weeks and 11 days (PMC9361553). Doxycycline 200 mg (PMC9511119). RCOG three or more for a history-indicated stitch (PMC9842428). MifeMiso 17% v 24% (abstract).
 - Picture: file downloaded, sha256 matches, CC BY 4.0, alt and caption fit, no names on it.
 - UNCHECKED: ESHRE wording on 6 weeks after the loss, 3D scan and parental karyotype; lidocaine 4.5 mg/kg; "two pads an hour for two hours"; MIST infection 2 to 3%; LMWH for 6 weeks after birth (ACOG).
+- Fact check 25 Dec 2026: confirmed the bleeding limit of 2 pads an hour for 2 hours (PMC10611991); heparin for 6 weeks after birth (ACOG Practice Bulletin 132, as quoted by Contemporary OB/GYN). Lidocaine settled at 3 mg/kg; the note already says this.
 
 ## Pictures to import
 

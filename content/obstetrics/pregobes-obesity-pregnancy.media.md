@@ -30,3 +30,5 @@ Reviewer (25 Dec 2026):
 - Added: Wernicke dose 500 mg IV three times a day (PMC13489584; agrees with the hyperemesis note); twin weight gain (Institute of Medicine 2009, from memory).
 - UNCHECKED (believed right): gestational diabetes about 3 times; negative pressure trial of about 1,600 women (JAMA 2020); planned caesarean weights (ACOG); vitamin D above 20 ng/mL; contraceptive categories.
 - Practice, not a guideline: treating BMI 25 or more as the 5 to 9 kg group.
+
+- Fact check 25 Dec 2026: confirmed caesarean discussion at 5,000 g without and 4,500 g with diabetes (ACOG, AAFP summary); combined pill UKMEC 2025 category 3 at BMI 35 and US MEC category 2 at BMI 30 (PMC13859475, PMC11315372). Could not confirm the WHO category 2 at source.

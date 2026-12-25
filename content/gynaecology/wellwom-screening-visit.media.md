@@ -42,3 +42,5 @@ Builder's check, 25 Dec 2026. "Read" means the source or a summary of it was rea
 - Confirmed: Indian Menopause Society, DXA for all women more than 5 years after menopause (PMC7688018, 2020 text; the 2026 edition was not opened). VIA 30 to 65 and free HPV vaccine for girls of 14 agree with `cinprev-screening-colposcopy-hpv`.
 - Corrected: family breast cancer limit is "50 or under", as in the breast note; HPV programme wording says girls.
 - UNCHECKED (read and judged right, no source opened): USPSTF, ADA, vaccine intervals and pneumococcal age, lipid age, NFHS-6 obesity figure (press release only), no Indian rule cited for the female attendant.
+
+Fact check 25 Dec 2026: confirmed MMR 4 weeks apart, varicella 4 to 8 weeks apart, zoster 2 to 6 months apart from 50, pneumococcal from 50 (US adult schedule 2026, Washington State health department copy); PCV20 single dose (PMC13709873).

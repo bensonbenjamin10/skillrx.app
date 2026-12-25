@@ -41,6 +41,8 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: fluid 80 mL an hour (NICE NG133 1.8.12); platelets 50,000 caesarean, 20,000 vaginal, 70,000 neuraxial (PMC13117982, PMC13730001); up to half of gestational hypertension progressing (PMC11761212 gives 10 to 50%); about 30% of HELLP after birth (PMC13588326); chronic hypertension 38+0 to 39+6 without drugs, 37+0 to 39+6 with (PMC12013344).
 - UNCHECKED: labetalol push over 2 minutes; half of white-coat hypertension progressing; whether Practice Bulletin 222 has been replaced.
 
+- Fact check 25 Dec 2026: confirmed labetalol 20 mg IV over 2 minutes, then 40 and 80 mg at 10-minute intervals (PMC5936619, PMC5074706).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

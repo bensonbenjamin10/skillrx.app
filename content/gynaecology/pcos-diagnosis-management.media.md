@@ -63,6 +63,8 @@ This section gives the current state of every item marked "open at that review" 
 8. Confirmed: haematocrit over 45% marks severe disease (PMC13514558, PMC13544262).
 9. Confirmed: ICMR-PCOS figures (PMC11581580).
 
+Fact check 25 Dec 2026: confirmed gonadotrophin start of 37.5 to 75 IU (ASRM 2020); medroxyprogesterone 10 mg for 10 to 14 days (NHS Borders) and every 3 months at the longest (patient.info professional page); letrozole allowed in India for ovulation induction since the 2011 ban was rescinded in 2017 (Pharmabiz, quoting the gazette).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

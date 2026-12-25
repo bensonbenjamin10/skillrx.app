@@ -36,6 +36,8 @@ Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on the
 - Confirmed: accreta risk 3, 11, 40, 61, 67% (PMC13241786, PMC13466914); FIGO grades (PMC13706691); vasa praevia survival 97% and 44% (PMC12537338, PMC9856204); clotting failure in a third of severe abruptions (PMC10696460); at least 4 hours of monitoring after trauma, SOGC (PMC13059638; EAST says 6).
 - UNCHECKED: 2 cm definition of vasa praevia; fetal blood volume 250 to 300 mL; one in five abruptions concealed; PMSMA flags; Form F wording. Recurrence of abruption is quoted as 3 to 15% (PMC13878489).
 
+- Fact check 25 Dec 2026: confirmed vasa praevia within 2 cm of the internal os (PMC12085837, PMC11719757; some authors use 5 cm, PMC11818259); fetal blood volume about 300 mL at term (PMC10424826), and 72 mL/kg (PMC11818259) gives about 250 mL at 3.5 kg.
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|

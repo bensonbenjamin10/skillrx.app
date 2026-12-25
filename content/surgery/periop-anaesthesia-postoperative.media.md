@@ -25,6 +25,7 @@ The chapter's one active lesson is `b-anp-lesson` (day 4 after a bowel resection
 
 ## Verify
 
+- Settled 25 Dec 2026 by Benson: plain lignocaine 3 mg/kg, at most 200 mg.
 - Confirmed at building: lignocaine 3 and 7 mg/kg, bupivacaine 2, ropivacaine 3 (Austin Health 2023 and NHS Highland pages; US 4.5 in PMC9094416); lipid 1.5 mL/kg over 1 minute, 15 mL/kg/h, maximum 12 mL/kg (PMC13409353); dantrolene 2 to 2.5 mg/kg every 10 minutes, sometimes over 10 mg/kg (PMC10990017, PMC12860801); aspirin alone no bar to a block (PMC13771850); ESAIC delirium 2024 (PMC10763721); anticoagulation in new atrial fibrillation is weighed, not automatic (PMC12525464); naloxone 0.1 mg steps (PMC13846617); picture licence CC BY, looked at, no names on it.
 - Agreed with existing notes: 12 and 24 hours for LMWH and blocks, 4AT, haloperidol cautions, burns and suxamethonium, dexamethasone, CRP pattern, rocuronium 1.2 mg/kg.
 - At building, not checked (see the review lines below): prilocaine 6 and 8 mg/kg (Austin gives 7); absolute maxima in mg; ASRA 2025 intervals for heparin 5,000 units, clopidogrel and DOAC 72 hours, and 4 hours after catheter removal; MRI at 4 hours (a 4-hour limit for no straight leg raise is confirmed as the trigger for review, SALG 2025, citing the Association of Anaesthetists) and 8 to 12 hours to decompression; anaphylaxis tryptase times; sugammadex doses; Apfel percentages; Mavros 2011 review (not opened); morphine pump settings; chronic pain 1 in 10; dantrolene stock in Indian hospitals.
@@ -33,3 +34,5 @@ The chapter's one active lesson is `b-anp-lesson` (day 4 after a bowel resection
 - Added: no epidural catheter on treatment or twice-daily LMWH (PMC13200797); position, pressure and burst abdomen list.
 - Picture: downloaded, sha256 matches, CC BY 4.0, 66-year-old woman, onset 5 minutes after removal, recovered in an hour without surgery (PMC12353422). No names on it.
 - UNCHECKED: absolute maximum of 150 mg for bupivacaine with adrenaline; morphine pump settings; chronic pain 1 in 10 (reported 10 to 60%); early tryptase times.
+
+- Fact check 25 Dec 2026: confirmed Bupivacaine at most 150 mg, 2 mg/kg (bupivacaine SmPC, https://www.medicines.org.uk/emc/product/11612/smpc (150 mg and 2 mg/kg in 4 hours); higher limits with adrenaline, 3 mg/kg, in PMC13725902); Morphine pump 1 mg, 5-minute lockout (PMC13521682 (trial setting)); Tryptase when stable, at 1 to 2 hours, after 24 hours (NHS Lothian anaesthetic emergencies, https://www.rightdecisions.scot.nhs.uk/sjh-theatres-and-anaesthetics/anaesthetic-emergencies/3-1-anaphylaxis/; PMC13635569).
