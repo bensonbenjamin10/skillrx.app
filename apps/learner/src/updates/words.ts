@@ -21,8 +21,12 @@ export const kickerOf = (u: Pick<UpdateCard, 'kind' | 'india'>): string => (u.in
 export const cardMeta = (u: Pick<UpdateCard, 'source' | 'minutes'>): string => `${u.source.name}, ${dayWords(u.source.publishedOn)}. ${u.minutes} min`;
 
 /** "WHO, 11 Dec 2026. 3 min read. Checked by A. Rao, MD, 25 Dec 2026": under the open update's title. */
-export const articleMeta = (u: { source: { name: string; publishedOn: string }; minutes: number; checkedBy: string; checkedAt: string; corrected: boolean }): string =>
-  `${cardMeta(u)} read. ${u.corrected ? 'Corrected and checked' : 'Checked'} by ${u.checkedBy}, ${momentWords(u.checkedAt)}`;
+export const articleMeta = (u: { source: { name: string; publishedOn: string }; minutes: number; checkedBy: string; checkedAt: string }): string =>
+  `${cardMeta(u)} read. Checked by ${u.checkedBy}, ${momentWords(u.checkedAt)}`;
+
+export const CORRECTED_SINCE = 'Corrected since you read it';
+/** What a card says first to a screen reader when it is so. */
+export const correctedSaid = (u: Pick<UpdateCard, 'correctedSinceRead'>): string => (u.correctedSinceRead ? `${CORRECTED_SINCE}. ` : '');
 
 export const MEDIA_WORDS = { film: 'Video', animation: 'Animation' } as const;
 

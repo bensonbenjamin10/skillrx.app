@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { articles, asks, questions, saves } from '@skillrx/db/schema/updates';
+import { articles, asks, opens, questions, saves } from '@skillrx/db/schema/updates';
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { LOCKS } from '../../../platform/locks';
@@ -47,6 +47,22 @@ export class DrizzleUpdateDoctors implements UpdateDoctors {
       await lockDoctor(tx, doctorId);
       if (saved) await tx.insert(saves).values({ doctorId, articleId, savedAt: now }).onConflictDoNothing();
       else await tx.delete(saves).where(and(eq(saves.doctorId, doctorId), eq(saves.articleId, articleId)));
+    });
+  }
+
+  async opened(doctorId: string, articleIds: readonly string[]): Promise<Map<string, number>> {
+    if (!articleIds.length) return new Map();
+    const rows = await this.handle.db.select({ id: opens.articleId, version: opens.version }).from(opens).where(and(eq(opens.doctorId, doctorId), inArray(opens.articleId, [...articleIds])));
+    return new Map(rows.map((r) => [r.id, r.version]));
+  }
+
+  async setOpened(doctorId: string, articleId: string, version: number, now: Date): Promise<void> {
+    await this.handle.db.transaction(async (tx) => {
+      await lockDoctor(tx, doctorId);
+      await tx
+        .insert(opens)
+        .values({ doctorId, articleId, version, at: now })
+        .onConflictDoUpdate({ target: [opens.doctorId, opens.articleId], set: { version, at: now }, setWhere: sql`${opens.version} < ${version}` });
     });
   }
 

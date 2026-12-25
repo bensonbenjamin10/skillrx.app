@@ -11,9 +11,8 @@ describe('an update’s words', () => {
   });
   it('says where it is from, how long it takes and who checked it', () => {
     expect(cardMeta(card)).toBe('WHO, 11 Dec 2026. 3 min');
-    const open = { ...card, checkedBy: 'A. Rao, MD', checkedAt: '2026-12-25T06:00:00.000Z', corrected: false };
+    const open = { ...card, checkedBy: 'A. Rao, MD', checkedAt: '2026-12-25T06:00:00.000Z' };
     expect(articleMeta(open)).toBe('WHO, 11 Dec 2026. 3 min read. Checked by A. Rao, MD, 25 Dec 2026');
-    expect(articleMeta({ ...open, corrected: true })).toContain('Corrected and checked by A. Rao, MD');
   });
   it('puts India over what it is', () => {
     expect(kickerOf(card)).toBe('New approval');

@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { asks, questions, saves } from '@skillrx/db/schema/updates';
+import { asks, opens, questions, saves } from '@skillrx/db/schema/updates';
 import { eq } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { DoctorEraser } from '../../../platform/erasure';
 import { lockDoctor } from './doctors.repository';
 
-/** Account deletion (platform/erasure.ts): her saves, asks and questions (with their answers). A sign-off and an answer she gave as an admin stay. */
-const TABLES = [saves, asks, questions] as const;
+/** Account deletion (platform/erasure.ts): her saves, asks, questions and what she opened (with their answers). A sign-off and an answer she gave as an admin stay. */
+const TABLES = [saves, asks, opens, questions] as const;
 
 @Injectable()
 export class UpdatesEraser implements DoctorEraser {

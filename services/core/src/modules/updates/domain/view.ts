@@ -1,10 +1,10 @@
-import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
+import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, updatePlaces, type UpdateQuestion } from '@skillrx/contracts';
 import { waiting } from './claims';
 import { standingOf } from './reading';
-import type { ReadableUpdate, StoredQuestion, StoredUpdate } from './model';
+import type { Correction, ReadableUpdate, StoredQuestion, StoredUpdate } from './model';
 
 /** Stored updates as the wire shows them. A learner's copy never carries the claims or who wrote it. */
-export const toCard = (d: UpdateDocument, publishedAt: Date, saved: boolean): UpdateCard => ({
+export const toCard = (d: UpdateDocument, publishedAt: Date, saved: boolean, correctedSinceRead = false): UpdateCard => ({
   slug: d.slug,
   kind: d.kind,
   india: d.india,
@@ -16,7 +16,11 @@ export const toCard = (d: UpdateDocument, publishedAt: Date, saved: boolean): Up
   media: updateMedia(d),
   publishedAt: publishedAt.toISOString(),
   saved,
+  correctedSinceRead,
 });
+
+/** Whether it was put right after the version this doctor opened last. Never opened: there is nothing to unlearn. */
+export const correctedSince = (u: ReadableUpdate, opened: number | undefined): boolean => opened !== undefined && u.live.corrections.some((c) => c.version > opened);
 
 export interface ArticleParts {
   document: UpdateDocument;
@@ -24,11 +28,19 @@ export interface ArticleParts {
   publishedAt: Date;
   checkedAt: Date;
   checkedBy: string;
+  corrections: readonly Correction[];
   saved: boolean;
   /** Live notes' titles, by slug. */
   titles: ReadonlyMap<string, string>;
   questions: UpdateQuestion[];
   next: ReadableUpdate | null;
+}
+
+/** Each correction with those of its changes that still stand: words changed again since are never shown as what it says now. */
+function correctionsShown(d: UpdateDocument, corrections: readonly Correction[]): UpdateArticle['corrections'] {
+  if (!corrections.length) return [];
+  const said = new Set(updatePlaces(d).map((p) => p.words));
+  return corrections.map((c) => ({ at: c.at.toISOString(), note: c.note, changes: c.changes.filter((x) => (x.now ? said.has(x.now) : !said.has(x.was))) }));
 }
 
 export const toArticle = (p: ArticleParts): UpdateArticle => ({
@@ -38,7 +50,8 @@ export const toArticle = (p: ArticleParts): UpdateArticle => ({
   source: p.document.source,
   checkedBy: p.checkedBy,
   checkedAt: p.checkedAt.toISOString(),
-  corrected: p.version > 1,
+  corrected: p.corrections.length > 0,
+  corrections: correctionsShown(p.document, p.corrections),
   film: p.document.film ? { ...p.document.film, voice: null } : null,
   blocks: p.document.blocks,
   notes: p.document.notes.flatMap((n) => (p.titles.has(n.slug) ? [{ ...n, title: p.titles.get(n.slug)! }] : [])),

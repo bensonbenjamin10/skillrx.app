@@ -44,6 +44,12 @@ export class AdminUpdatesController {
     return r.publish.response.parse(await this.review.publish(parseParams(r.publish.params, params).id, parseBody(r.publish.body, body), adminId));
   }
 
+  @Post(r.reword.path)
+  @HttpCode(200)
+  async reword(@CurrentDoctor() adminId: string, @Param() params: unknown, @Body() body: unknown) {
+    return r.reword.response.parse(await this.review.reword(parseParams(r.reword.params, params).id, parseBody(r.reword.body, body), adminId));
+  }
+
   @Post(r.sendBack.path)
   @HttpCode(200)
   async sendBack(@CurrentDoctor() adminId: string, @Param() params: unknown, @Body() body: unknown) {
