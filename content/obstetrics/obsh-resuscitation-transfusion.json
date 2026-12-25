@@ -44,7 +44,7 @@
       "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)",
       "RCOG Green-top Guideline 47: blood transfusion in obstetrics (2015)",
       "ACOG Practice Bulletin 183: postpartum hemorrhage (2017)",
-      "ACOG Practice Bulletin 181: prevention of Rh D alloimmunization (2017)",
+      "ACOG Practice Bulletin 181: prevention of Rh D alloimmunization (2017), with the 2024 update on loss before 12 weeks",
       "BSH guideline: anti-D immunoglobulin for haemolytic disease of the newborn (2014)",
       "FOGSI guidance: anti-D immunoglobulin (2022)",
       "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)",
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-25T14:00:00+05:30"
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-obsh-fib",
@@ -254,7 +255,7 @@
           "bold": true
         },
         {
-          "text": ". RCOG allows up to 3.5 L of clear fluid while waiting for blood; many units now stop earlier. Avoid starches and dextrose. Until the bleeding is controlled a systolic of about 90 mmHg with a clear head is enough."
+          "text": ". RCOG allows up to 3.5 L of clear fluid while waiting for blood; many units now stop earlier. Avoid starches and dextrose. Once the baby is born, and until the bleeding is controlled, a systolic of about 90 mmHg with a clear head is enough. Before birth aim higher, because the placenta depends on her pressure."
         }
       ]
     },
@@ -673,7 +674,7 @@
           "bold": true
         },
         {
-          "text": ", and lines above the diaphragm. If there is no pulse after about 4 minutes, "
+          "text": ", and lines above the diaphragm. Call for the scalpel and the neonatal team at the start. If there is no pulse after about 4 minutes, "
         },
         {
           "text": "start the caesarean where she lies and have the baby out by 5",
@@ -765,7 +766,7 @@
           "cells": [
             "Early event",
             "150 micrograms before 20 weeks (300 if that is what is stocked)",
-            "50 micrograms is enough before 12 weeks; 300 is usual",
+            "50 micrograms is enough before 12 weeks; 300 is usual. A 2024 ACOG update suggests that testing and anti-D can be left out after an abortion or pregnancy loss before 12 weeks",
             "250 IU before 12 weeks, only for ectopic, molar or surgical care, or heavy repeated bleeding"
           ]
         },
@@ -837,7 +838,7 @@
     {
       "type": "text",
       "id": "b-obsh-debrief",
-      "content": "Talk to her and her family the same day and again before she goes home: what happened, what was done, what it means for the next pregnancy. Write a timed record from the scribe’s notes. Screen for low mood and post-traumatic stress at the postnatal visit. Then hold a short team debrief: most reviews of maternal death find delay in recognising, calling or moving, not a missing drug."
+      "content": "Talk to her and her family the same day and again before she goes home: what happened, what was done, what it means for the next pregnancy (a bleed is more likely again, so she should book early and give birth where there is blood and a theatre). Write a timed record from the scribe’s notes. Screen for low mood and post-traumatic stress at the postnatal visit. Then hold a short team debrief: most reviews of maternal death find delay in recognising, calling or moving, not a missing drug."
     },
     {
       "type": "text",
@@ -1278,7 +1279,7 @@
     },
     {
       "id": "q-obsh-antid",
-      "stem": "An RhD-negative woman (no antibodies) had 300 micrograms of anti-D at 28 weeks. At 36 weeks she has a stillbirth from abruption. The baby is RhD positive, and the fetal red cell bleed is measured at 26 mL. How much anti-D does she need now (300 microgram vials)?",
+      "stem": "An RhD-negative woman (no antibodies) had 300 micrograms of anti-D at 28 weeks. At 36 weeks she has a stillbirth from abruption. The baby is RhD positive, and the fetal red cell bleed is measured at 20 mL. How much anti-D does she need now (300 microgram vials)?",
       "options": [
         {
           "key": "A",
@@ -1310,7 +1311,7 @@
             "bold": true
           },
           {
-            "text": " (30 mL of whole blood). For 26 mL give two, within 72 hours, and check that the fetal cells have cleared."
+            "text": " (30 mL of whole blood). For 20 mL give two, within 72 hours, and check that the fetal cells have cleared."
           }
         ],
         "memoryCues": [
@@ -1318,8 +1319,8 @@
         ],
         "allOptions": {
           "A": "Eight weeks old, and the bleed is large.",
-          "B": "Correct: one vial per 15 mL of fetal red cells, so 26 mL needs two.",
-          "C": "Leaves 11 mL uncovered.",
+          "B": "Correct: one vial per 15 mL of fetal red cells, so 20 mL needs two.",
+          "C": "Leaves 5 mL uncovered.",
           "D": "She still needs it."
         },
         "references": [

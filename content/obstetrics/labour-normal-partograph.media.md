@@ -23,3 +23,17 @@
 - From memory: WHO 2018 lines on fundal pressure, antispasmodics, delayed pushing with an epidural, cord clamping, oxytocin 10 IU, routine IV fluids, episiotomy.
 - From memory: RCOG GTG 26, no more than one fifth palpable before instrumental birth.
 - From memory: head diameters (mentovertical 13 cm or more; books differ, 13 to 14), breech 3 to 4% at term, third stage 5 to 10 minutes.
+
+### Independent review, 25 Dec 2026
+
+Page fetching was refused throughout (shared budget used up) and search returned titles only, so nothing below was re-read at source by the reviewer. "Agrees" means it matches the reviewer's own knowledge.
+
+- Agrees: alert times and values, moulding grades, 12 and 10 hour limits, oxytocin 10 IU, cord 1 to 3 minutes, head diameters, RCOG one fifth rule, NQAS badges. No clinical correction needed.
+
+### Source pass, 25 Dec 2026 (third agent)
+
+Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on their own sites. Reviews quoting a guideline are secondary sources. This section replaces the UNCHECKED and REMOVED lines above it.
+
+- Confirmed at source: MoHFW 2010 starts the partograph at 4 cm with two good contractions in 10 minutes, fetal heart every half hour, 10 IU oxytocin IM.
+- Confirmed: India pilot trial 39.7% v 45.2%, RR 0.85, CI 0.54 to 1.33 (PMC10878967, the paper itself).
+- UNCHECKED: national adoption status of the Labour Care Guide; RCOG one fifth rule; WHO 2018 lines on fundal pressure, antispasmodics and delayed pushing. None changes a dose.

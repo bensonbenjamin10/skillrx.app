@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-25T14:00:00+05:30"
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-em-first",
@@ -302,7 +303,7 @@
                 "bold": true
               },
               {
-                "text": " of 20% solution over 3 to 5 minutes, then "
+                "text": " of 20% solution over 5 minutes, then "
               },
               {
                 "text": "10 g deep IM",
@@ -318,7 +319,7 @@
                 "bold": true
               },
               {
-                "text": " over 5 to 15 minutes (ACOG: 4 to 6 g over 20 to 30 minutes)"
+                "text": " over 5 to 15 minutes (US protocols: 4 to 6 g over 20 to 30 minutes)"
               }
             ]
           ]
@@ -342,7 +343,7 @@
                 "bold": true
               },
               {
-                "text": " by infusion (ACOG: 1 to 2 g an hour), checks every hour"
+                "text": " by infusion (US protocols: 1 to 2 g an hour), checks every hour"
               }
             ]
           ]
@@ -352,7 +353,7 @@
           "cells": [
             "Fit again",
             "2 g IV slowly, if at least 15 minutes after the load",
-            "2 to 4 g IV over 5 minutes"
+            "2 to 4 g IV over 5 to 15 minutes"
           ]
         },
         {
@@ -435,7 +436,7 @@
           "text": "Before each IM dose, and every hour on an infusion, check three things. "
         },
         {
-          "text": "Knee jerks present. Respiratory rate above 16 a minute (many protocols accept 12 or more). Urine at least 100 mL in 4 hours, or 25 to 30 mL an hour.",
+          "text": "Knee jerks present. Respiratory rate above 16 a minute. Urine at least 100 mL in 4 hours, or 25 to 30 mL an hour.",
           "bold": true
         },
         {
@@ -458,7 +459,7 @@
           "id": "r-ther",
           "cells": [
             "4 to 7",
-            "5 to 8",
+            "5 to 8.5",
             "Therapeutic"
           ]
         },
@@ -466,7 +467,7 @@
           "id": "r-reflex",
           "cells": [
             "Above 7 to 10",
-            "Above 9",
+            "Above 8.5",
             [
               {
                 "text": "Knee jerks lost",
@@ -479,7 +480,7 @@
           "id": "r-resp",
           "cells": [
             "Above 10 to 12",
-            "Above 12",
+            "Above 12 to 15",
             "Respiratory depression, then arrest"
           ]
         },
@@ -487,7 +488,7 @@
           "id": "r-card",
           "cells": [
             "Above 20 to 25",
-            "Above 25 to 30",
+            "Above 24 to 30",
             "Cardiac arrest"
           ]
         }
@@ -500,19 +501,19 @@
       "nodes": [
         {
           "id": "n-resp",
-          "text": "Is she breathing at 16 a minute or more, with normal saturation?",
+          "text": "Is she breathing at more than 16 a minute, with normal saturation?",
           "branches": [
             {
               "label": "Yes",
               "to": "n-knee"
             },
             {
-              "label": "No, slow or shallow",
-              "outcome": "Stop magnesium. Oxygen, support breathing. Calcium gluconate 1 g (10 mL of 10%) IV over 10 minutes. Send a level."
+              "label": "No: slow, shallow, or low saturation",
+              "outcome": "Stop magnesium and send a level. If the rate is only a little low, saturation is normal and she is alert, watch her and recheck. If breathing is depressed: oxygen, support breathing, and calcium gluconate 1 g (10 mL of 10%) IV over 10 minutes."
             },
             {
               "label": "Not breathing",
-              "outcome": "Call the arrest team. Bag and intubate, ventilate. Calcium gluconate 1 g IV over 3 minutes or faster. Stop magnesium."
+              "outcome": "Call the arrest team. Bag and intubate, ventilate. Stop magnesium and give calcium gluconate 1 g (10 mL of 10%) IV without delay."
             }
           ]
         },
@@ -526,7 +527,7 @@
             },
             {
               "label": "No",
-              "outcome": "Withhold. Recheck often. Restart at half dose when they return; send a level."
+              "outcome": "Withhold. Recheck often. Send a level. Restart at a lower dose when they return."
             }
           ]
         },
@@ -565,7 +566,7 @@
           "bold": true
         },
         {
-          "text": " It fills the body’s pool and does not depend on the kidney. Only the maintenance changes. With creatinine above 1.0 to 1.5 mg/dL, give no more than 1 g an hour and follow levels every 4 to 6 hours. With creatinine above 2.5 or anuria, give the load alone and let levels guide any more."
+          "text": " It fills the body’s pool and does not depend on the kidney. Only the maintenance changes. With creatinine above 1.1 mg/dL, US protocols give at most 1 g an hour and check levels every 4 to 6 hours. Low urine needs a lower dose whatever the creatinine. With creatinine above 1.5 mg/dL, or almost no urine, give the 4 g load without an infusion and let levels guide any more. Cut-offs differ between units."
         }
       ]
     },
@@ -583,7 +584,7 @@
           "bold": true
         },
         {
-          "text": " give 2 g IV slowly (up to 4 g if she is over 70 kg and passing urine). If fits go on after two such doses, call the anaesthetist: levetiracetam, lorazepam or midazolam, or intubation with thiopentone or propofol. Then scan the head, because refractory fits often mean haemorrhage or venous thrombosis."
+          "text": " give a further 2 g IV slowly; NICE allows 2 to 4 g over 5 to 15 minutes. Check breathing and knee jerks first. If fits go on after two such doses, call the anaesthetist: levetiracetam, lorazepam or midazolam, or intubation with thiopentone or propofol. Then scan the head, because refractory fits often mean haemorrhage or venous thrombosis."
         }
       ]
     },
@@ -763,7 +764,7 @@
           "options": [
             {
               "id": "op-nif",
-              "text": "Nifedipine 10 mg by mouth now, repeat in 20 minutes if still high",
+              "text": "Nifedipine 10 mg immediate release by mouth now, repeated in 20 minutes if still 160/110 or more",
               "right": true
             },
             {
@@ -778,7 +779,7 @@
             },
             {
               "id": "op-frus",
-              "text": "Furosemide 40 mg IV",
+              "text": "Furosemide IV",
               "why": "She is volume-contracted and has no pulmonary oedema."
             }
           ]
@@ -834,7 +835,7 @@
           ]
         }
       ],
-      "fallback": "In an eclamptic fit, first turn her to the left, call for help and protect her. Clear the airway and give oxygen. Then give the magnesium load: without a pump, 4 g IV as 20% solution slowly plus 5 g deep IM in each buttock. If BP stays at 160/110 or more for 15 minutes, give nifedipine 10 mg by mouth, never under the tongue; magnesium does not control BP. Then transfer with an escort and a written note. Four hours later, give the next 5 g IM only if breathing is above 16 a minute, knee jerks are present and urine is at least 100 mL in 4 hours. Absent jerks: withhold. Low urine: halve the dose and send a level. Slow breathing: stop, support her and give calcium gluconate 1 g IV. Flushing alone is not toxicity."
+      "fallback": "In an eclamptic fit, first turn her to the left, call for help and protect her. Clear the airway and give oxygen. Then give the magnesium load: without a pump, 4 g IV as 20% solution slowly plus 5 g deep IM in each buttock. If BP stays at 160/110 or more for 15 minutes, give nifedipine 10 mg immediate release by mouth, never under the tongue; magnesium does not control BP. Then transfer with an escort and a written note. Four hours later, give the next 5 g IM only if breathing is above 16 a minute, knee jerks are present and urine is at least 100 mL in 4 hours. Absent jerks: withhold. Low urine: halve the dose and send a level. Slow breathing: stop, support her and give calcium gluconate 1 g IV. Flushing alone is not toxicity."
     },
     {
       "type": "heading",
@@ -869,7 +870,7 @@
     {
       "type": "table",
       "id": "b-em-postdrugs",
-      "caption": "Oral drugs after birth, all compatible with breastfeeding",
+      "caption": "Oral drugs after birth",
       "rowHeaders": true,
       "columns": [
         "Drug",
@@ -880,9 +881,9 @@
         {
           "id": "r-nif",
           "cells": [
-            "Nifedipine slow or extended release",
-            "30 to 60 mg a day (10 to 20 mg twice daily of slow release)",
-            "Good first choice; once a day helps adherence"
+            "Nifedipine extended release",
+            "30 mg once daily, up to 120 mg a day",
+            "Good first choice; once a day helps adherence; headache, ankle swelling"
           ]
         },
         {
@@ -890,14 +891,14 @@
           "cells": [
             "Amlodipine",
             "5 to 10 mg once daily",
-            "Cheap and widely stocked"
+            "Alternative to nifedipine; cheap and widely stocked"
           ]
         },
         {
           "id": "r-ena",
           "cells": [
             "Enalapril",
-            "5 to 20 mg once or twice daily",
+            "5 mg once daily, raised to 10 and then 20 mg",
             "NICE first choice for most; check creatinine and potassium. Needs contraception: harmful in the next pregnancy"
           ]
         },
@@ -905,16 +906,16 @@
           "id": "r-lab",
           "cells": [
             "Labetalol",
-            "100 to 200 mg two or three times daily, raised as needed",
-            "Not in asthma"
+            "200 mg twice daily, raised as needed; at most 2,400 mg a day",
+            "Add-on or alternative; not in asthma"
           ]
         },
         {
           "id": "r-fur",
           "cells": [
             "Furosemide",
-            "20 mg a day for about 5 days",
-            "A short add-on for marked oedema; helps BP fall sooner"
+            "20 mg a day by mouth for 5 days",
+            "Short add-on for marked oedema. Trials disagree on the benefit, and NICE avoids diuretics in breastfeeding women where possible"
           ]
         },
         {

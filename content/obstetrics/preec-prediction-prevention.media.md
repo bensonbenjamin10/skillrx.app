@@ -19,12 +19,22 @@
 ## Verify
 
 - Checked online 25 Dec 2026 (fetched summaries, not the full print): NICE NG133 aspirin criteria, dose and recurrence figures; NICE DG49 cut-offs; ISSHP 2021 aspirin, calcium and exercise; FOGSI GCPR 3rd edition 2026; HDP-Gestosis factors (2019 edition); StopPRE; NEJM 2024 calcium trials.
-- UNCHECKED: the 2025 Cochrane calcium review (CD001059.pub6) was seen in search results and headlines only; read its conclusion and the critiques, and check whether WHO or FOGSI has changed its advice since.
-- UNCHECKED: Bartsch 2016 relative risks (previous pre-eclampsia about 8, chronic hypertension about 5, diabetes about 3.7, obesity and multiples about 3, nulliparity about 2).
-- UNCHECKED: FMF detection rates (about 90, 75 and under 50% at 10% false positives); ASPRE 4.3% and 1.6%; PROGNOSIS negative predictive value about 99%; CHAP result.
-- UNCHECKED: Kryptor ratio 40, window 23 to 34+6 weeks, 2 weeks (US clearance 2023); ACOG aspirin window 12 to 28 weeks; ACOG position on routine biochemical screening; WHO aspirin timing.
-- UNCHECKED: MoHFW calcium dose and vitamin D 250 IU per tablet (known from the 2014 guideline; the PDF was found, not read). ICMR 2025 workflow confirms calcium with vitamin D, away from iron.
 - FOGSI 2026 Gestosis factor points taken from the 2019 table; the threshold of 3 is confirmed in the 2026 edition.
+
+### Review (reviewer agent, 25 Dec 2026)
+
+The shared page-fetch budget was spent for the whole review, and WebSearch returned titles only. No guideline was opened by the reviewer. "Confirmed" below means the builder's fetch on 25 Dec 2026, or the sourced review of `pregmed-medical-disorders` (17 Dec 2026).
+
+- Confirmed (pregmed review): ASPRE 150 mg and 62%; PROGNOSIS ratio 38; CHAP 2022. Picture: sha256 matches, CC BY 4.0 in the article record, waveforms match the caption.
+- No magnesium or antihypertensive dose in this note. No text changed.
+
+### Source pass, 25 Dec 2026 (third agent)
+
+Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on their own sites. Reviews quoting a guideline are secondary sources. This section replaces the UNCHECKED and REMOVED lines above it.
+
+- Confirmed: Bartsch 2016 risks 8.4, 5.1 and 3.7 (PMC4837230, the paper itself); ASPRE 4.3% and 1.6% (PMC13763515, PMC12411660); PROGNOSIS 99.3% (PMC13663932); Kryptor ratio 40 and 2 weeks (PMC11328568, PMC11493996); ACOG aspirin window 12 to 28 weeks (PMC13763515); 500 mg calcium with 250 IU vitamin D in India (PMC12633990).
+- Confirmed: the 2025 Cochrane review found little or no reduction in pre-eclampsia with calcium; its exclusion of trials is disputed (PMC13312738).
+- UNCHECKED: FMF detection rates by gestation; Bartsch figures for obesity, multiples and nulliparity; whether WHO or FOGSI has changed calcium advice since; WHO aspirin timing; Kryptor window 23 to 34+6; ACOG position on biochemical screening; MoHFW twice-daily schedule at source.
 
 ## Pictures to import
 

@@ -2,7 +2,7 @@
 
 - `h-tps-x`: none. The steps are hand skills; a list teaches the order and no open picture of a tourniquet adds to it.
 - `h-tps-ab`: none. The airway plan is an algorithm; the threats compare best in a table.
-- `h-tps-c`: picture `b-tps-fast-image`, a positive pelvic FAST view.
+- `h-tps-c`: none. No open FAST picture without a maker's name was found; the views compare best in a table.
 - `h-tps-de`: active lesson `b-tps-lesson` (order, pick, sort, reveal; 5 minutes), the only one in chapter 27.
 
 ## Coverage map
@@ -21,13 +21,21 @@
 - ATLS 11 (2025). Checked 25 Dec 2026 against the "ATLS 11 Overview and Compendium of Changes" PDF (machaonas.org), Mayo Clinic, JournalFeed and SGEM summaries: xABCDE, shock table without percentages, level of consciousness in place of GCS, blood first, RSI with video laryngoscope, jaw thrust only, at most three attempts, axillary needle site, children 10 mL/kg, anti-D for all Rh-negative within 72 h. The manual itself was not seen.
 - "Up to 1 L of warm crystalloid" as the 10th edition rule: recalled.
 - SWiFT (NEJM, Mar 2026) and TOWAR (NEJM, May 2026): no advantage of prehospital whole blood; read from ETM Course and AABB pages, not the papers.
-- UNCHECKED, recalled: tourniquet 2 h and 6 h limits; European guideline 2023 targets (systolic 80 to 90, fibrinogen 1.5 g/L, ionised calcium, platelets 50 and 100); ABC score; drug doses for RSI; tube 5.5 or 6.0 mm for cricothyroidotomy; REACT-2 result.
+- open at that review, recalled: tourniquet 2 h and 6 h limits; European guideline 2023 targets (systolic 80 to 90, fibrinogen 1.5 g/L, ionised calcium, platelets 50 and 100); ABC score; drug doses for RSI; tube 5.5 or 6.0 mm for cricothyroidotomy; REACT-2 result.
 - India: 1.68 lakh deaths in 2022, the cashless scheme 2025 and section 134A agree with the reviewed medicine note `tbi-head-injury`; not looked up again. A newer national road report may exist.
 
-## Pictures to import
+### Review, 25 Dec 2026 (second agent)
 
-| Library id | S3 file | Title | Credit | sha256 |
-|---|---|---|---|---|
-| trauma-fast-pelvis-free-fluid | https://pmc-oa-opendata.s3.amazonaws.com/PMC12716369.1/cureus-0017-00000099632-i04.jpg | Pelvic FAST view with free fluid beside the bladder (Figure 4) | Ultrasound: Cureus 2025;17(12):e99632, CC BY 4.0, via PMC | 86433d13db72afc380f340d40308996e11224251daa75ec9daeaaf50c3a8d18a |
+- No ATLS 11 page could be opened (page-fetch budget ran out). The ATLS 11 rows were judged against memory only and agree with it; the builder's sources above were not re-read. Whether ATLS 11 changes the tranexamic acid dose, and how it words the 2nd-space site, stay open at that review.
+- Tranexamic acid 1 g over 10 minutes, then 1 g over 8 hours, within 3 hours: the CRASH-2 regimen, agreed from memory; the paper was not opened.
+- Corrected: tourniquet beyond 6 hours now "often cannot be saved" (was "usually lost").
+- Everything listed as open at that review above stays open at that review; the reviewer recalls the same figures.
 
-The picture is of a child (ultrasound only, no identity). Machine name is printed small at the top of the image.
+### Source check, 25 Dec 2026 (open-access full text through Europe PMC)
+
+This section gives the current state of every item marked "open at that review" above. "Confirmed" means the cited paper, often a review quoting the guideline, states the figure.
+
+- REMOVED: picture `b-tps-fast-image` (PMC12716369), machine brand name visible. Two CC BY replacements were looked at (PMC13661852, PMC12706502): both show a maker's logo, so the note ships without a picture. `b-q-tps-fast` moved below `b-tps-dcr` so that it does not sit under the block it tests.
+- Confirmed, European guideline 2023 (PMC9977110): systolic 80 to 90 mmHg without brain injury, fibrinogen 1.5 g/L, platelets 50 and 100, ionised calcium kept normal (from 1.1 mmol/L), tranexamic acid 1 g over 10 minutes then 1 g over 8 hours within 3 hours.
+- Confirmed: ABC score items and cut of 2 (PMC13513371); REACT-2 mortality 16% in both arms (PMC13691803); ATLS 11 uses xABCDE (PMC13093120), a systolic near 90 mmHg until control (PMC12989944) and early blood with little crystalloid (PMC12961166).
+- UNCHECKED: whether ATLS 11 changes the tranexamic acid dose (the note names the dose from CRASH-2, not ATLS); ATLS 11 on the needle site in children, video laryngoscope and collar (builder's secondary sources only). Tourniquet 2 h and 6 h, RSI doses and tube size: standard teaching, UNCHECKED.

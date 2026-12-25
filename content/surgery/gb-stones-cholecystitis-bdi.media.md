@@ -4,7 +4,7 @@
 - `h-gb-acute`: none. Criteria, grades and an algorithm; an ultrasound still would add little.
 - `h-gb-safe`: `b-gb-cvs-image`, cystic duct and artery dissected apart in four patients. Also the lesson `b-gb-lesson` (judge the view, bail out, order the response to an injury).
 - `h-gb-cbd`: none. Risk groups and criteria are tables.
-- `h-gb-bdi`: `b-gb-bdi-image`, six panels showing what ERCP, MRCP, CT and PTC each show in Strasberg A, E2 and E3.
+- `h-gb-bdi`: none. The six-panel cholangiogram figure was removed at review (scanner text, see Verify); the Strasberg table and the algorithm carry the section.
 
 ## Coverage map
 - Anatomy and variants; gallstone presentations; investigation; silent stones; colic: `h-gb-stones`
@@ -32,11 +32,31 @@ From memory, please check:
 9. Whether a newer Tokyo Guidelines edition than 2018 has been published: one search found none.
 10. North-south gradient in gallstones and gall bladder cancer: general statement, no figure given.
 
+### Review (25 Dec 2026, claude-opus-5-6)
+The shared page-fetch budget refused every fetch, so no guideline page was opened in this review. "Recall" means the reviewer agrees from knowledge only.
+- REMOVED: picture `gb-bdi-ercp-mrcp-ptc` (PMC10598674). No patient name is legible, but panels A and D show the hospital name, part of a date or time line and the tail of an examination or patient number. Do not import it.
+- Picture `gb-lapchole-cystic-duct-artery`: downloaded, sha256, size and CC BY match; caption matches; no identifiers.
+- Item 9, Tokyo Guidelines: two searches (25 Dec 2026) returned no edition after TG18; 2025 to 2026 papers in the results still discuss TG18. Not proof that none exists.
+- TG18 criteria, grades, flowchart, antibiotic durations; ASGE 2019; ESGE 2019 times: consistent with the reviewed medicine biliary notes.
+- ADDED: polyp 6 to 9 mm with risk factors (European joint guideline 2022, as confirmed in the medicine gallstone note).
+- ADDED from recall: stone types, Mirizzi and gallstone ileus operations, cholecystectomy in pregnancy.
+- Items 1, 2, 4, 5, 6, 7, 8, 10: recall, no change; source not opened.
+- open at that review: item 3 (WSES 7 days / 10 days); a newer SAGES guideline on managing bile duct injury after cholecystectomy was found by search but could not be read. Compare its advice on timing of repair with the WSES 2020 algorithm.
+
+### Source check, 25 Dec 2026 (open-access full text through Europe PMC)
+
+This section gives the current state of every item marked "open at that review" above. "Confirmed" means the cited paper, often a review quoting the guideline, states the figure.
+
+- Confirmed: WSES 2020, surgery within 7 days of admission and 10 days of onset (PMC13391543, PMC11513689).
+- Confirmed: WSES 2020 bile duct injury, repair within 72 hours with expertise, else after at least 3 weeks (PMC8190978).
+- CORRECTED: repair timing. A 2024 meta-analysis found more complications and strictures at 2 to 6 weeks than after 6 weeks (PMC10911473; a 2025 review agrees, PMC12734171). Added to `b-gb-bdi-algo`, `b-gb-bdi-follow` and `q-gb-timing`, whose key no longer rests on 3 weeks.
+- CORRECTED: pregnancy, SAGES 2024 (PMC11133165): laparoscopic cholecystectomy in cholecystitis; either course for third-trimester colic.
+- UNCHECKED: the newer SAGES guideline on managing bile duct injury (no open copy found).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
 | gb-lapchole-cystic-duct-artery | https://pmc-oa-opendata.s3.amazonaws.com/PMC12162114.1/cureus-0017-00000085159-i02.jpg | Laparoscopic views of the cystic artery lying posteromedial to the cystic duct (Figure 2) | Photo: Cureus 2025;17(5):e85159, CC BY 4.0, via PMC | f46562803f14c88228ee4117169d75bc15e9d5c7307932b4ebb0c533aaa1741e |
-| gb-bdi-ercp-mrcp-ptc | https://pmc-oa-opendata.s3.amazonaws.com/PMC10598674.1/fsurg-10-1280383-g002.jpg | Bile duct injuries on ERCP, MRCP, CT and percutaneous cholangiography (Figure 2) | Scan: Front Surg 2023;10:1280383, CC BY 4.0, via PMC | aec918a70e7e688659003858bf8474e958172a83d491c046a81d81fc34ef43fd |
 
-All: `license_code` "CC BY" in the PMC open-data JSON, looked at by eye, no face. The injury figure keeps cropped scanner text (hospital name, fragments of numbers) at the edges of panels A and D; the reviewer should confirm that no patient identifier can be read. It is 760 x 428, small for six panels.
+All: `license_code` "CC BY" in the PMC open-data JSON, looked at by eye, no face.

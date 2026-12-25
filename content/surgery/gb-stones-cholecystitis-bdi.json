@@ -49,16 +49,17 @@
       "WSES guidelines on bile duct injury during cholecystectomy (2020)",
       "SAGES Safe Cholecystectomy Program and multi-society consensus on prevention of bile duct injury (2020)",
       "ASGE guideline on choledocholithiasis (2019)",
-      "ESGE guideline: endoscopic management of common bile duct stones (2019)",
-      "ESGE guideline: ERCP-related adverse events (2020)",
+      "ESGE guidelines: common bile duct stones (2019) and ERCP-related adverse events (2020)",
       "CHOCOLATE trial (BMJ 2018)",
+      "ESGAR/EAES/EFISDS/ESGE joint guideline: gall bladder polyps (2022)",
       "ICMR Standard Treatment Workflow: Gall stone disease",
       "ICMR consensus document on gall bladder cancer"
     ]
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-25T14:00:00+05:30"
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-gb-grade",
@@ -106,6 +107,33 @@
         },
         {
           "text": ", a cleft in the liver to the right of the hilum, marks the plane of the right portal pedicle: stay above it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-types",
+      "content": [
+        {
+          "text": "Cholesterol stones",
+          "bold": true
+        },
+        {
+          "text": " form when bile holds more cholesterol than it can dissolve and the gall bladder empties poorly: obesity, rapid weight loss, pregnancy, oestrogen, ileal disease or long parenteral nutrition. "
+        },
+        {
+          "text": "Black pigment stones",
+          "bold": true
+        },
+        {
+          "text": " come from haemolysis and cirrhosis. "
+        },
+        {
+          "text": "Brown pigment stones",
+          "bold": true
+        },
+        {
+          "text": " form in infected, stagnant bile, so they are often made in the duct itself."
         }
       ]
     },
@@ -165,7 +193,7 @@
           "cells": [
             "Gallstone ileus",
             "A large stone erodes into the duodenum and lodges, usually in the terminal ileum",
-            "Small bowel obstruction in an older patient; air in the biliary tree and an ectopic stone on CT (Rigler's triad)"
+            "Small bowel obstruction in an older patient; air in the biliary tree and an ectopic stone on CT (Rigler's triad). Remove the stone through an enterotomy; the fistula is usually left alone at that operation"
           ]
         }
       ]
@@ -192,7 +220,7 @@
           "bold": true
         },
         {
-          "text": ": only about 1 to 2% a year start to cause trouble. Offer cholecystectomy without symptoms for a polyp of 10 mm or more, a gall bladder wall suspicious for cancer or a porcelain gall bladder, and consider it for a stone over 3 cm, chronic haemolysis such as sickle cell disease, or an anomalous pancreaticobiliary junction. Diabetes alone is not a reason in most guidelines."
+          "text": ": only about 1 to 2% a year start to cause trouble. Offer cholecystectomy without symptoms for a polyp of 10 mm or more, a polyp of 6 to 9 mm with a risk factor (age over 60, primary sclerosing cholangitis, Asian ethnicity, or a sessile shape; European joint guideline 2022), a gall bladder wall suspicious for cancer or a porcelain gall bladder, and consider it for a stone over 3 cm, chronic haemolysis such as sickle cell disease, or an anomalous pancreaticobiliary junction. Diabetes alone is not a reason in most guidelines."
         }
       ]
     },
@@ -407,7 +435,7 @@
           "bold": true
         },
         {
-          "text": " It shortens the total hospital stay and does not raise bile duct injury in trials; many patients sent home come back first. WSES advises operating as soon as possible, within 7 days of admission and 10 days of the first symptom. The first 72 hours are easiest, before oedema turns to fibrosis, but 72 hours is not a cliff."
+          "text": " It shortens the total hospital stay and does not raise bile duct injury in trials; many patients sent home come back first. WSES advises operating as soon as possible, within 7 days of admission and 10 days of the first symptom. The first 72 hours are easiest, before oedema turns to fibrosis, but 72 hours is not a cliff. Pregnancy is not a reason to wait either: for cholecystitis, SAGES (2024) prefers laparoscopic cholecystectomy to waiting. For biliary colic alone in the third trimester, either course is reasonable."
         }
       ]
     },
@@ -609,7 +637,7 @@
           "bold": true
         },
         {
-          "text": " is the main bailout: open the gall bladder, remove the stones, leave the back wall and the part near the hilum, and either leave the stump open with a drain (fenestrating: more bile leaks, most settle or need a stent) or close it (reconstituting: a new small pouch that can form stones again). A cholecystostomy tube, or simply closing and referring, is also a good operation on a bad day. Converting to open does not make the anatomy clearer by itself, so do not convert just to persist with the same dissection."
+          "text": " is the main bailout: open the gall bladder, remove the stones, leave the back wall and the part near the hilum, and either leave the stump open with a drain (fenestrating: more bile leaks, most settle or need a stent) or close it (reconstituting: a new small pouch that can form stones again). In Mirizzi syndrome open the gall bladder, take the stone out and do a subtotal operation; a fistula into the hepatic duct may need a hepaticojejunostomy. A cholecystostomy tube, or simply closing and referring, is also a good operation on a bad day. Converting to open does not make the anatomy clearer by itself, so do not convert just to persist with the same dissection."
         }
       ]
     },
@@ -963,7 +991,7 @@
       "id": "b-gb-bdi-recog",
       "content": [
         {
-          "text": "Injury to a major duct happens in about 0.1 to 0.3% of cholecystectomies (WSES), more often in acute cholecystitis. Fewer than half are seen at the operation. Afterwards the rule is simple: "
+          "text": "Injury to a major duct happens in about 0.1 to 0.3% of cholecystectomies (WSES), more often in acute cholecystitis; minor leaks are commoner. Fewer than half are seen at the operation. Afterwards the rule is simple: "
         },
         {
           "text": "a patient who is not well enough to go home the next day has a bile leak until shown otherwise",
@@ -1036,26 +1064,6 @@
       ]
     },
     {
-      "type": "image",
-      "id": "b-gb-bdi-image",
-      "kind": "scan",
-      "asset": {
-        "sha256": "aec918a70e7e688659003858bf8474e958172a83d491c046a81d81fc34ef43fd",
-        "width": 760,
-        "height": 428
-      },
-      "alt": "Six panels of bile duct injuries, each with an orange arrow. A: endoscopic cholangiogram, contrast leaking from the cystic duct. B: MRCP, dilated ducts above that stop at the common hepatic duct. C: coronal CT, dilated ducts above a blockage. D: endoscopic cholangiogram, common bile duct ending at a metal clip. E: MRCP, ducts cut off just below the confluence. F: percutaneous cholangiogram, very dilated ducts ending at the hilum.",
-      "caption": "What each test shows. A: cystic duct leak (Strasberg A) at ERCP. B, C: E2 injury on MRCP and CT. D: the duct ends at a clip, so ERCP cannot show the ducts above. E, F: E3 injury on MRCP and percutaneous cholangiogram.",
-      "source": {
-        "origin": "open-licence",
-        "title": "Bile duct injuries on ERCP, MRCP, CT and percutaneous cholangiography (Figure 2)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10598674/",
-        "licence": "cc-by-4.0",
-        "credit": "Scan: Front Surg 2023;10:1280383, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-25"
-      }
-    },
-    {
       "type": "algorithm",
       "id": "b-gb-bdi-algo",
       "title": "A major duct injury (Strasberg E): when to repair?",
@@ -1074,7 +1082,7 @@
             },
             {
               "label": "Between 72 hours and 3 weeks",
-              "outcome": "Drain bile, treat sepsis, feed, map the ducts and arteries, relieve jaundice (stent or percutaneous drain). Hepaticojejunostomy after at least 3 weeks."
+              "outcome": "Drain bile, treat sepsis, feed, map the ducts and arteries, relieve jaundice (stent or percutaneous drain). Hepaticojejunostomy after at least 3 weeks (WSES 2020); many wait 6 weeks or more."
             },
             {
               "label": "Late, as a stricture",
@@ -1164,7 +1172,7 @@
       "id": "b-gb-bdi-follow",
       "content": [
         {
-          "text": "The first repair has the best chance, and repairs by hepatobiliary surgeons do better than those by the surgeon who caused the injury. The main late problem is an "
+          "text": "The first repair has the best chance, and repairs by hepatobiliary surgeons do better than those by the surgeon who caused the injury. Timing is still debated: WSES sets a minimum of 3 weeks once 72 hours have passed, but a 2024 meta-analysis found more complications and strictures with repair at 2 to 6 weeks than after 6 weeks. The main late problem is an "
         },
         {
           "text": "anastomotic stricture",
@@ -1667,7 +1675,7 @@
         },
         {
           "key": "B",
-          "text": "Drainage, antibiotics and nutrition now; hepaticojejunostomy after at least 3 weeks"
+          "text": "Drainage, antibiotics and nutrition now; hepaticojejunostomy weeks later, once sepsis has gone"
         },
         {
           "key": "C",
@@ -1685,7 +1693,7 @@
           "C": "Stents work well for leaks. Here the duct is divided and there is no continuity to cross.",
           "D": "Rejoining the ends looks natural. Tension, lost length and poor blood supply make it stricture."
         },
-        "whyRight": "This is Strasberg E2, found between 72 hours and 3 weeks, with sepsis. WSES advises draining, treating infection, feeding and relieving obstruction first, with Roux-en-Y hepaticojejunostomy after at least 3 weeks. CT of the arteries is part of the plan.",
+        "whyRight": "This is Strasberg E2, found between 72 hours and 3 weeks, with sepsis. WSES advises draining, treating infection, feeding and relieving obstruction first, with Roux-en-Y hepaticojejunostomy after at least 3 weeks. Pooled series since then favour 6 weeks or more once the early chance has passed. CT of the arteries is part of the plan.",
         "memoryCues": [
           "Early and clean: repair. Late or dirty: drain, feed, wait.",
           "The first repair is the best repair, so do it in good tissue."
@@ -1722,6 +1730,13 @@
       "kind": "manual"
     },
     {
+      "id": "c-gb-types",
+      "front": "Black against brown pigment stones: the cause of each?",
+      "back": "Black: haemolysis and cirrhosis. Brown: infected, stagnant bile, often formed in the duct.",
+      "sourceBlockId": "b-gb-types",
+      "kind": "manual"
+    },
+    {
       "id": "c-gb-mirizzi",
       "front": "Jaundice, neck stone, wide duct above and normal duct below?",
       "back": "Mirizzi syndrome. MRCP before surgery; high risk of duct injury.",
@@ -1740,7 +1755,7 @@
     {
       "id": "c-gb-silent",
       "front": "Which silent gallstones deserve surgery?",
-      "back": "Suspicious or porcelain wall, polyp 10 mm or more. Consider for stone over 3 cm, haemolysis, anomalous pancreaticobiliary junction.",
+      "back": "Suspicious or porcelain wall; polyp 10 mm or more, or 6 to 9 mm with a risk factor. Consider for stone over 3 cm, haemolysis, anomalous pancreaticobiliary junction.",
       "sourceBlockId": "b-gb-silent",
       "kind": "manual"
     },

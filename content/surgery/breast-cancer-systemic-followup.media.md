@@ -24,9 +24,29 @@ No active lesson: the chapter's one lesson is in `breast-cancer-staging-surgery`
 - UNCHECKED: pregnancy, chemotherapy from about 14 weeks and not after 35; POSITIVE pause details; ESMO pregnancy consensus year.
 - UNCHECKED: PM-JAY cover for trastuzumab; PERSEPHONE and PHARE reading.
 
+Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder lines above where they differ.
+- Corrected: radiotherapy after mastectomy now follows ASTRO-ASCO-SSO 2025, recommended for most node-positive women including 1 to 3 nodes (ASTRO release).
+- Corrected: endocrine drugs start after chemotherapy (the old wording could be read as continue them during it).
+- Corrected: first-line metastatic HER2 option is trastuzumab deruxtecan with pertuzumab (FDA approval, December 2025; search result titles only).
+- Corrected: ESMO consensus title (PubMed 37572987). HER2-ultralow added from reviewer knowledge, UNCHECKED.
+- Corrected: male cancer picture is CC BY 3.0 in the article XML, not 4.0; note and image register changed. Both pictures: sha256 and captions confirmed, no faces.
+- From the reviewer's own knowledge, no page opened, so still UNCHECKED against source: monarchE criteria; KEYNOTE-522 86.6% and 81.7%; doxorubicin cap; trastuzumab stopping rule; PRIME II; radiotherapy fractions; chemotherapy from 14 weeks and not after 35; POSITIVE; PM-JAY cover; PERSEPHONE and PHARE; giredestrant and early T-DXd in NCCN or ESMO text.
+
+### Source check, 25 Dec 2026 (Europe PMC open-access full text)
+
+These lines replace the UNCHECKED lines above where they differ. A PMCID is the paper whose text was read; most are reviews or later papers that restate the guideline, not the guideline itself.
+
+- Confirmed: monarchE criteria, cohort 1 (PMC13863785, PMC12465954); KEYNOTE-522 86.6% and 81.7% at 5 years (PMC13597290) and entry T1c N1-2 or T2-4 (PMC11475936).
+- Confirmed: pregnancy, chemotherapy after the first trimester, generally none after 35 weeks, about 3 weeks between the last cycle and delivery (PMC13805380). "About 14 weeks" as the start is standard teaching.
+- Corrected: trastuzumab is held for a fall of 16 points, or 10 points to below the lower limit of normal, not strictly 50% (Canadian working group rule in PMC10485282; trial definitions in PMC13814143). The drug label itself was not opened.
+- Confirmed: doxorubicin cap, most units 550, others 450 to 550 mg/m2 (PMC13176006); PRIME II 9.5% and 0.9% at 10 years (PMC12605746); 40 Gy in 15 and 26 Gy in 5 (PMC13875195); POSITIVE (PMC13510966).
+- Corrected: 6 months of trastuzumab. A 2025 meta-analysis of PERSEPHONE, PHARE and HORG confirmed non-inferiority to 12 months (PMC12184350); 12 months stays as the standard.
+- Confirmed: PM-JAY pays for trastuzumab (PMC12926028); package details UNCHECKED. HER2-ultralow (PMC13783907).
+- UNCHECKED: giredestrant and early trastuzumab deruxtecan in current NCCN or ESMO text; the postmastectomy list against the full 2025 guideline (release only).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | breast-ibc-presentation-photos (already in labc-nact-ibc-recon; reuse) | https://pmc-oa-opendata.s3.amazonaws.com/PMC8446552.1/CAM4-10-6261-g002.jpg | Clinical photographs of inflammatory breast cancer with non-classic and classic presentations (Figure 1) | Photo: Cancer Med 2021;10(18):6261-72, CC BY 4.0, via PMC | 2dd462dfae49b0483d016248575c257d49bba41f03b6872ece58275df9d4881d |
-| breast-male-cancer-mammogram | https://pmc-oa-opendata.s3.amazonaws.com/PMC9851653.1/cureus-0014-00000032752-i03.jpg | Mammogram and ultrasound of male breast cancer with multicentric spiculate masses (Figure 3) | Mammogram and ultrasound: Cureus 2022;14(12):e32752, CC BY 4.0, via PMC | 3876b2d6eb2f5a70a25ef4677a3020c47d946d59f57c039312f9e2241b99cf46 |
+| breast-male-cancer-mammogram | https://pmc-oa-opendata.s3.amazonaws.com/PMC9851653.1/cureus-0014-00000032752-i03.jpg | Mammogram and ultrasound of male breast cancer with multicentric spiculate masses (Figure 3) | Mammogram and ultrasound: Cureus 2022;14(12):e32752, CC BY 3.0, via PMC | 3876b2d6eb2f5a70a25ef4677a3020c47d946d59f57c039312f9e2241b99cf46 |

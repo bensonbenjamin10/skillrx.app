@@ -25,6 +25,26 @@ No active lesson: the chapter's one lesson is in `breast-cancer-staging-surgery`
 - UNCHECKED: BI-RADS 3 follow-up to 2 years; under 25 with a classic fibroadenoma, imaging alone (UK practice).
 - UNCHECKED: extrapulmonary TB regimen 2HRZE/4HRE and rapid test names under current NTEP; methotrexate and steroid use in granulomatous mastitis.
 
+Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder lines above where they differ.
+- Corrected: algorithm sent a simple cyst at 40 or over to core biopsy; it now stops at imaging.
+- Corrected: phyllodes margin for borderline and malignant now says clear margins, 1 cm traditional and unproven (MD Anderson phyllodes algorithm: no high-level evidence for 10 mm). Current NCCN wording UNCHECKED.
+- Removed: fibroadenoma regression of 1 in 10.
+- Confirmed: both pictures (sha256, looked at, CC BY 4.0 in the article XML, captions match).
+- From the reviewer's own knowledge, no page opened, so still UNCHECKED against source: benign phyllodes with an involved margin watched; ADH 4 times; LCIS 1% a year; tamoxifen doses for mastalgia and gynaecomastia; BI-RADS 3 follow-up and category bands in v2025; imaging alone under 25; 2HRZE/4HRE for breast TB; methotrexate and steroids in granulomatous mastitis.
+
+### Source check, 25 Dec 2026 (Europe PMC open-access full text)
+
+These lines replace the UNCHECKED lines above where they differ. A PMCID is the paper whose text was read; most are reviews or later papers that restate the guideline, not the guideline itself.
+
+- Confirmed: tamoxifen for mastalgia, 5 to 10 mg (PMC13838312) and 10 mg a day (PMC10643197).
+- Confirmed: tamoxifen for gynaecomastia, 20 mg for 3 to 6 months when under 6 months old (PMC13627163), 10 mg in cohorts (PMC13763199). Corrected: "in the first year" is now "recent, best within 6 months", and off label.
+- Confirmed: breast TB 2HRZE then 4HRE under the national programme (PMC13602463). Some papers still print 4HR; the note keeps HRE.
+- Corrected: imaging alone for a classic fibroadenoma. UK radiology guidance moved from under 25 to under 30 in 2025 (PMC13761791).
+- Corrected: LCIS risk is 1 to 2% a year (PMC6854630, PMC10854570). Confirmed: ADH about 4 times (PMC11655829).
+- Confirmed: Mumbai trial, 15% overall and nearly 30% at 50 and over (PMC7903383); methotrexate after steroids in granulomatous mastitis (PMC13706980).
+- Confirmed: NCCN has traditionally asked for 1 cm in phyllodes tumour and the width is disputed (PMC12891737, PMC13207521). UNCHECKED: current NCCN wording; watching a benign tumour with an involved margin.
+- UNCHECKED: BI-RADS 3 follow-up schedule and category bands in v2025.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

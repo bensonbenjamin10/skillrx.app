@@ -51,14 +51,15 @@
       "PERFECT and APPIC trials (Lancet 2023)",
       "APPY trial in children (Lancet 2025)",
       "Peri-APPAC trial (JAMA Surgery 2019)",
-      "SAGES guideline: laparoscopy during pregnancy",
+      "SAGES guideline: laparoscopy during pregnancy (2024)",
       "ENETS guidance paper: appendiceal neuroendocrine tumours (2023)",
       "ICMR Standard Treatment Workflow: Appendicitis"
     ]
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-25T14:00:00+05:30"
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ap-score",
@@ -448,7 +449,7 @@
         },
         {
           "id": "n-img",
-          "text": "Image: ultrasound first, then CT if unclear (CT may be omitted in a high-risk patient under 40). Result?",
+          "text": "Image: low-dose CT for most adults, or ultrasound first where CT is hard to get. Ultrasound first in children and pregnancy. Result?",
           "branches": [
             {
               "label": "Normal",
@@ -460,11 +461,11 @@
             },
             {
               "label": "Phlegmon or abscess, stable",
-              "outcome": "Antibiotics, with drainage of a sizeable abscess. Surgery first in skilled laparoscopic hands."
+              "outcome": "From 35 years: antibiotics, and drain a sizeable abscess. Under 35, or a child, with an abscess: early laparoscopic surgery if the skill is there; if not, the same as above."
             },
             {
               "label": "Free perforation",
-              "outcome": "Urgent appendicectomy and lavage."
+              "outcome": "Urgent appendicectomy; suck out the pus, no routine lavage."
             }
           ]
         },
@@ -615,7 +616,7 @@
           "bold": true
         },
         {
-          "text": " Antibiotics suit an adult with CT-proven uncomplicated disease, no appendicolith and easy access to care, who accepts that about 4 in 10 will eventually lose the appendix. A usual course is 1 to 3 days IV, then oral, for 7 to 10 days in all. No improvement by 24 to 48 hours means surgery."
+          "text": " Antibiotics suit an adult with CT-proven uncomplicated disease, no appendicolith and easy access to care, who accepts that about 4 in 10 will eventually lose the appendix. A usual course is 1 to 3 days IV, then oral, for 7 to 10 days in all: for example ceftriaxone 2 g IV once a day with metronidazole 500 mg IV every 8 hours, then an oral agent that covers Gram-negatives and anaerobes, by the local antibiogram. No improvement by 24 to 48 hours means surgery."
         }
       ]
     },
@@ -791,7 +792,7 @@
           "bold": true
         },
         {
-          "text": ". In a stable patient, start without surgery: fluids, IV antibiotics, mark the edge of the mass, chart pulse and temperature, and allow diet as tolerated (the Ochsner-Sherren approach). Get a CT: it tells a mass from an abscess and may show a tumour. Drain an accessible abscess of about 3 to 4 cm or more through the skin. Early surgery through a mass risks a bowel resection, but skilled laparoscopic surgeons may operate first (WSES 2020)."
+          "text": ". In a stable patient the usual start is without surgery: fluids, IV antibiotics, mark the edge of the mass, chart pulse and temperature, and allow diet as tolerated (the Ochsner-Sherren approach). Get a CT: it tells a mass from an abscess and may show a tumour. Drain an accessible abscess of about 3 to 4 cm or more through the skin. Early surgery through a mass risks a bowel resection. For an abscess, WSES 2025 now suggests early laparoscopic appendicectomy in children and in adults under 35 where the skill exists, and advises against it from 35 years because a tumour may be hidden there."
         }
       ]
     },
@@ -827,10 +828,10 @@
           "bold": true
         },
         {
-          "text": " is not routine in the young: most never have another attack, and those who do can be treated then. In older patients the reason to act is cancer. A randomised trial (Peri-APPAC, JAMA Surgery 2019) stopped early because about 1 in 5 of those treated for a periappendicular abscess had an appendiceal tumour, nearly all over 40. WSES 2020 advises colonoscopy and a repeat CT over the age of 40. WSES 2025 again stresses tumour follow-up after an abscess, and a later series of 370 such patients (JAMA Surgery 2025: tumour in 14%, almost none under 35) supports offering interval surgery from "
+          "text": " is not routine in children or after uncomplicated disease: most never have another attack, and those who do can be treated then. In an adult under 35 whose abscess was treated without surgery, WSES 2025 gives it as an option. In older patients the reason to act is cancer. A randomised trial (Peri-APPAC, JAMA Surgery 2019) stopped early because about 1 in 5 of those treated for a periappendicular abscess had an appendiceal tumour, nearly all over 40. WSES 2020 advises colonoscopy and a repeat CT over the age of 40. In a later series of 370 such patients (JAMA Surgery 2025) 14% had a tumour, almost none of them under 35. WSES 2025 therefore recommends interval appendicectomy, 6 to 12 weeks after an abscess treated without surgery, in every adult of "
         },
         {
-          "text": "about 35 years",
+          "text": "35 years or more",
           "bold": true
         },
         {
@@ -904,7 +905,7 @@
           "bold": true
         },
         {
-          "text": ": fetal loss is a few per cent in simple disease and rises several-fold with perforation. Laparoscopy is acceptable in any trimester (SAGES): open entry with ports set to the height of the fundus, left lateral tilt after 20 weeks, pressure 10 to 15 mmHg, and fetal heart check before and after. Give VTE prophylaxis. Do not give tocolytics routinely. Antibiotics alone are not advised."
+          "text": ": fetal loss is a few per cent in simple disease and rises several-fold with perforation. Laparoscopy is possible in any trimester. SAGES (2024) prefers it while the fundus is below the umbilicus; above that, laparoscopic or open is the surgeon's choice. Use open entry, not a Veress needle, with ports set to the height of the fundus, left lateral tilt once the uterus is large (from about 20 weeks at the latest), pressure 10 to 15 mmHg, and fetal heart check before and after. Give VTE prophylaxis. Do not give tocolytics routinely. Antibiotics alone are only a fallback, when surgery is unavailable or too risky (WSES 2025)."
         }
       ]
     },
@@ -1107,11 +1108,11 @@
         },
         {
           "id": "p5",
-          "text": "Mass or abscess in a stable patient: antibiotics and drainage first. Over 35 to 40, look for a tumour."
+          "text": "Mass or abscess in a stable patient: antibiotics and drainage first, though early laparoscopic surgery is an option for an abscess under 35. From 35, interval appendicectomy at 6 to 12 weeks."
         },
         {
           "id": "p6",
-          "text": "Pregnancy: prompt surgery, laparoscopy in any trimester. Perforation is what harms the fetus."
+          "text": "Pregnancy: prompt surgery, laparoscopic if the fundus allows. Perforation is what harms the fetus."
         },
         {
           "id": "p7",
@@ -1364,7 +1365,7 @@
         },
         {
           "key": "C",
-          "text": "Colonoscopy and repeat CT, and discussion of interval appendicectomy"
+          "text": "Interval appendicectomy, with colonoscopy and a repeat CT"
         },
         {
           "key": "D",
@@ -1378,7 +1379,7 @@
           "B": "It was once the way to look at the caecum. It misses small caecal lesions and cannot biopsy.",
           "D": "The infection has gone. More antibiotics treat nothing."
         },
-        "whyRight": "After a periappendicular abscess, tumours are much more common in people over 40: in Peri-APPAC about 1 in 5 overall had one, nearly all in that age group. Look at the colon and re-image, and offer interval appendicectomy.",
+        "whyRight": "After a periappendicular abscess, tumours are much more common in people over 40: in Peri-APPAC about 1 in 5 overall had one, nearly all in that age group. WSES 2025 recommends interval appendicectomy at 6 to 12 weeks from the age of 35. Look at the colon and re-image too.",
         "memoryCues": [
           "Over 40 with a mass: the appendix must explain itself.",
           "Young: leave it. Older: look for cancer."
@@ -1439,20 +1440,20 @@
           "C": "Gestation matters for many decisions. An inflamed appendix will not wait four weeks.",
           "D": "It joins two operations. At 24 weeks there is no obstetric reason to deliver."
         },
-        "whyRight": "Appendicitis in pregnancy is treated by prompt appendicectomy. Laparoscopy is acceptable in any trimester, with open entry, ports adjusted to the fundus, left tilt and pressure of 10 to 15 mmHg. Fetal loss rises several-fold after perforation.",
+        "whyRight": "Appendicitis in pregnancy is treated by prompt appendicectomy. With the fundus near the umbilicus, laparoscopic or open surgery is the surgeon's choice (SAGES 2024). For laparoscopy use open entry, ports adjusted to the fundus, left tilt and pressure of 10 to 15 mmHg. Fetal loss rises several-fold after perforation.",
         "memoryCues": [
           "Treat the mother and you protect the baby.",
           "Tilt left, enter open, port high."
         ],
         "allOptions": {
           "A": "Correct.",
-          "B": "Not advised in pregnancy.",
+          "B": "Only a fallback when surgery is not possible.",
           "C": "Delay risks perforation.",
           "D": "No reason to deliver a 24-week fetus."
         },
         "references": [
           {
-            "source": "SAGES guideline: laparoscopy during pregnancy"
+            "source": "SAGES guideline: laparoscopy during pregnancy (2024)"
           },
           {
             "source": "WSES Jerusalem guidelines on acute appendicitis (2020)"
@@ -1618,15 +1619,15 @@
     },
     {
       "id": "c-ap-forty",
-      "front": "Appendix abscess settled, age over 40: what next?",
-      "back": "Colonoscopy and CT, and consider interval appendicectomy: high rate of tumour.",
+      "front": "Appendix abscess settled without surgery, age 35 or more: what next?",
+      "back": "Interval appendicectomy at 6 to 12 weeks (WSES 2025), because of hidden tumour. Over 40, add colonoscopy and CT.",
       "sourceBlockId": "b-ap-interval",
       "kind": "manual"
     },
     {
       "id": "c-ap-preg",
       "front": "Imaging and approach in pregnancy?",
-      "back": "Ultrasound, then MRI without gadolinium. Prompt laparoscopic appendicectomy in any trimester.",
+      "back": "Ultrasound, then MRI without gadolinium. Prompt appendicectomy: laparoscopic while the fundus is below the umbilicus, either route above it.",
       "sourceBlockId": "b-ap-preg",
       "kind": "manual"
     },

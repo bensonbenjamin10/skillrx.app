@@ -12,13 +12,25 @@
 - Septic abortion and sepsis care: named as a trigger only; left for their own chapters.
 
 ## Verify
-Confirmed while drafting (25 Dec 2026): FOGSI 2022 anti-D doses and timing; ICMR referral signs.
+Reviewed 25 Dec 2026 by a second agent.
 
-UNCHECKED:
-- Shock index normal 0.7 to 0.9, above 1 abnormal (2025 guideline), 1.7 or more high risk. The loss-and-signs table is the classic RCOG-type table.
-- Fluid switch at 1.5 to 2 L; RCOG ceiling 3.5 L. ICMR still teaches 3 mL of crystalloid per mL lost; the note does not repeat it (dilution). Reviewer to decide whether to say so.
-- Charbit 2007: fibrinogen 2 g/L or less always followed by severe PPH. FIBTEM A5 12 mm (OBS2).
-- Protocol triggers, plasma 12 to 15 mL/kg after 4 units, platelets 75 and 50, haemoglobin 8, calcium doses.
-- Cryoprecipitate 10 units: units vary in fibrinogen content between Indian blood banks.
-- ACOG and BSH anti-D doses (50 micrograms before 12 weeks; 125 IU per mL). Heparin start 6 to 12 hours, platelets 50 or 75.
-- Samira Kohli (2008) reading and the husband's consent point; First Referral Unit blood storage; LaQshya and MDSR wording.
+Confirmed:
+- Shock index above 1 is an abnormal sign in the 2025 guideline (WHO PPH guideline navigator; secondary).
+- Tranexamic acid 1 g within 3 hours (summary citing the WHO guideline; secondary).
+- Read by the builder: FOGSI 2022 anti-D doses and timing; ICMR referral signs.
+- ACOG published a 2024 update on Rh D immune globulin after abortion or pregnancy loss before 12 weeks (PubMed 39255498; title only seen).
+
+Corrected:
+- Anti-D question: 20 mL replaces 26 mL. Some laboratories round up and add a vial, which made three vials arguable at 26 mL; at 20 mL both methods give two.
+- Systolic of about 90 mmHg now applies only after the baby is born.
+
+Added: 2024 ACOG change before 12 weeks; early call for the scalpel in arrest; next pregnancy after a haemorrhage.
+
+### Source pass, 25 Dec 2026 (third agent)
+
+Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on their own sites. Reviews quoting a guideline are secondary sources. This section replaces the UNCHECKED and REMOVED lines above it.
+
+- Confirmed: haemoglobin above 8, platelets above 75 as the aim or trigger, PT below 1.5 times (PMC6144554); platelets given at 75 to stay above 50, fibrinogen above 2 g/L or FIBTEM A5 above 12 mm, plasma 12 to 15 mL/kg after 4 units (PMC13264899).
+- Confirmed: Charbit, fibrinogen 2 g/L (PMC10192949); shock index above 0.9 as a warning (FIGO, PMC9313855), above 1.7 severe (PMC13399376); RCOG 2 L then up to 3.5 L of clear fluid (PMC6180574, PMC13827082).
+- Confirmed: calcium chloride 10 mL of 10% after every 4 units (PMC6144554); 1 g chloride equals about 3 g gluconate (PMC12565076); anti-D 125 IU per mL (PMC3024894); birth within 4 to 5 minutes of arrest (PMC13889476).
+- UNCHECKED: what the 2024 ACOG update on anti-D before 12 weeks recommends; ACOG 50 micrograms; heparin start at 6 to 12 hours and its platelet cut-off; haemoglobin 7 once bleeding stops; cryoprecipitate 10 units as an obstetric dose; the loss-and-signs table; the 2025 AHA text; Samira Kohli reading; First Referral Unit, LaQshya and MDSR wording.

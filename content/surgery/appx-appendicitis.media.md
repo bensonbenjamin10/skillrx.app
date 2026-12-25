@@ -34,6 +34,24 @@ From memory, please check:
 7. Abscess drainage threshold about 3 to 4 cm; stump under 5 mm.
 8. WSES 2025 advice on CT in high-risk patients under 40 is taken from the 2020 edition.
 
+### Review (25 Dec 2026, claude-opus-5-6)
+The shared page-fetch budget refused every fetch, so no guideline page was opened in this review. "Recall" means the reviewer agrees from knowledge only.
+- Picture: downloaded; sha256, size and CC BY match; caption matches; no identifiers.
+- ADDED from recall: example antibiotic-first regimen (ceftriaxone 2 g once a day with metronidazole 500 mg 8-hourly).
+- CORRECTED: pregnancy tilt now "once the uterus is large (from about 20 weeks at the latest)", as practice varies on when to start.
+- Items 1 to 3 and 5 to 7: recall, no change; source not opened. AIR arithmetic in `q-ap-score` rechecked: total 5.
+- open at that review: item 4, SAGES 2024 pregnancy guideline text (pressure, tilt, tocolytics); item 8, WSES 2025 full text on CT under 40 and on tumour follow-up.
+
+### Source check, 25 Dec 2026 (open-access full text through Europe PMC)
+
+This section gives the current state of every item marked "open at that review" above. "Confirmed" means the cited paper, often a review quoting the guideline, states the figure.
+
+- WSES 2025: the recommendations are printed word for word in the appendix of PMC13860966. Confirmed: surgery within 24 hours, one dose of antibiotics before, none after simple disease, 2 to 3 days after complicated disease, removing a normal-looking appendix, antibiotics as an option in adults and children.
+- CORRECTED from it: early laparoscopic surgery for an abscess under 35 and in children, and advice against it from 35 years; interval appendicectomy at 6 to 12 weeks recommended from 35 years, not routine in children; suction alone, not lavage; low-dose CT first for most adults, ultrasound where CT is hard to get. The 2020 rule on leaving out CT under 40 was removed. Question `q-ap-interval` and two cards follow.
+- SAGES 2024 pregnancy (PMC11133165). CORRECTED: laparoscopic while the fundus is below the umbilicus, either route above it, open entry and no Veress needle. WSES 2025: antibiotics alone only as a fallback.
+- Confirmed: CODA 29% and 41% (PMC13754370); no survival gain from hemicolectomy at 1 to 2 cm (PMC10583003, PMC12650395).
+- UNCHECKED: pressure of 10 to 15 mmHg, tilt and no routine tocolytics (older SAGES edition, standard teaching; not found in the 2024 text); antibiotic doses; abscess size for drainage.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

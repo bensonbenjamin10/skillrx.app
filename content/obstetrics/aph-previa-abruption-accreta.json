@@ -53,7 +53,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-25T14:00:00+05:30"
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-aph-migrate",
@@ -197,7 +198,7 @@
         },
         {
           "id": "i-d",
-          "text": "Anti-D for every RhD-negative woman, with a test for the size of the fetomaternal bleed."
+          "text": "Anti-D for every RhD-negative woman who is not already sensitised, with a test for the size of the fetomaternal bleed after 20 weeks."
         }
       ]
     },
@@ -212,7 +213,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Deliver now, usually by caesarean, whatever the gestation, while giving blood."
+              "outcome": "Deliver now, whatever the gestation, while giving blood. Usually caesarean; if the fetus has died from abruption and she can be stabilised, vaginal birth."
             },
             {
               "label": "No",
@@ -250,7 +251,7 @@
         },
         {
           "id": "n-pain",
-          "text": "Tender, tense uterus or an abnormal heartbeat?",
+          "text": "Constant pain with a tender, tense uterus?",
           "branches": [
             {
               "label": "Yes, fetus alive",
@@ -318,6 +319,56 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-aph-types",
+      "segments": [
+        "pg",
+        "mbbs",
+        "resident"
+      ],
+      "caption": "The old types, still asked in Indian examinations",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Where the placenta lies",
+        "Term used now"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            "1, lateral",
+            "Dips into the lower segment, short of the os",
+            "Low-lying if under 20 mm"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "2, marginal",
+            "Edge reaches the os but does not cover it. Type 2 posterior is the “dangerous” type: it blocks the head and is squeezed by it",
+            "Praevia"
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "3, partial",
+            "Covers the os when closed, not when fully dilated",
+            "Praevia"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "4, central",
+            "Covers the os even at full dilatation",
+            "Praevia"
+          ]
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-aph-migration",
       "content": [
@@ -366,7 +417,7 @@
     {
       "type": "text",
       "id": "b-aph-expect",
-      "content": "A preterm woman whose bleeding has stopped is watched, not delivered. Admit after a bleed; how long she stays depends on the bleeding, her distance from hospital and transport. A woman who has never bled can stay at home if she can reach the hospital quickly and is never alone. Advise no intercourse, treat anaemia hard, keep cross-matched blood available. Tocolysis for up to 48 hours may be used for steroid cover if mother and baby are stable. Cervical cerclage is not a treatment."
+      "content": "A preterm woman whose bleeding has stopped is watched, not delivered, if the baby is alive, the trace is normal and she is not in labour. This is the Macafee regimen of older books, which ended at 37 weeks. Admit after a bleed; how long she stays depends on the bleeding, her distance from hospital and transport. A woman who has never bled can stay at home if she can reach the hospital quickly and is never alone. Advise no intercourse, treat anaemia hard, keep cross-matched blood available. Tocolysis for up to 48 hours may be used for steroid cover if mother and baby are stable. Cervical cerclage is not a treatment."
     },
     {
       "type": "question",
@@ -405,7 +456,7 @@
           "cells": [
             "Accreta spectrum, stable",
             "34+0 to 35+6 weeks",
-            "About 35 to 37 weeks if no risk of preterm birth"
+            "36+1 to 37+0 weeks if there is no bleeding or risk of preterm birth (2026, good practice point)"
           ]
         },
         {
@@ -577,9 +628,9 @@
           "id": "r-1",
           "cells": [
             "1, mild",
-            "Little bleeding, slight tenderness, mother well",
+            "Little bleeding, slight tenderness, mother well, fibrinogen normal",
             "Alive, trace normal",
-            "Often seen only when the placenta is inspected"
+            "Can worsen: keep watching. (Grade 0 is a clot found only on the delivered placenta)"
           ]
         },
         {
@@ -892,7 +943,7 @@
         "width": 781,
         "height": 834
       },
-      "alt": "Six ultrasound panels: a, placenta full of irregular dark spaces; b, placenta against the bladder with almost no muscle between; c and d, dense colour flow at the uterus and bladder border; e and f, three-dimensional colour views of vessels running from placenta towards the bladder.",
+      "alt": "Six ultrasound panels: a, placenta full of irregular dark spaces; b, placenta against the bladder with almost no muscle between; c and d, dense flow at the uterus and bladder border, d as a three-dimensional view; e and f, three-dimensional colour views of vessels running from placenta towards the bladder.",
       "caption": "Ultrasound signs of accreta spectrum: lacunae (a), thinned myometrium (b), interrupted bladder line with heavy flow (c, d) and bridging vessels (e, f).",
       "source": {
         "origin": "open-licence",
@@ -1032,7 +1083,7 @@
         },
         {
           "id": "p-when",
-          "text": "Praevia without bleeding: about 36 to 37 weeks. Vasa praevia: 34 to 36. Accreta: 34 to 36 (ACOG), about 35 to 37 (RCOG)."
+          "text": "Praevia without bleeding: about 36 to 37 weeks. Vasa praevia: 34 to 36. Accreta: 34 to 36 (ACOG), 36 to 37 (RCOG 2026)."
         },
         {
           "id": "p-abr",
@@ -1281,7 +1332,7 @@
             "text": "A dead fetus means a "
           },
           {
-            "text": "severe abruption with at least a litre or two behind the placenta",
+            "text": "severe abruption: assume 2 L or more is lost, most of it behind the placenta",
             "bold": true
           },
           {
@@ -1666,7 +1717,7 @@
             "source": "RCOG Green-top Guideline 27a: placenta praevia and accreta spectrum (2026)"
           },
           {
-            "source": "FIGO classification of placenta accreta spectrum disorders (2019)"
+            "source": "FIGO consensus guidelines on placenta accreta spectrum disorders: conservative management (2018)"
           }
         ]
       },

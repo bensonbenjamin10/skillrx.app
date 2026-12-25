@@ -16,7 +16,27 @@
 ## Verify
 
 - Read by the builder: DAS/BAETS/ENT UK 2022 (hourly for 6 hours, DESATS, SCOOP, drugs "should be considered", incidence and timing); Society for Endocrinology hypocalcaemia doses (2013 text, check for a newer edition); Second International Workshop abstract (12 months, PTH above 10 pg/mL); ATA 2025 laryngoscopy, PTH-guided supplements, autotransplant, no routine drain.
-- From memory, check: loss of signal below 100 microvolts and a wait of about 20 minutes (INMSG 2018); external branch and non-recurrent nerve frequencies; transient hypocalcaemia "about a quarter"; hypothyroidism after hemithyroidectomy "one in four or five" (note 1 says a third to a half need thyroxine after cancer lobectomy, where the TSH goal is tighter).
+- From memory, check: loss of signal below 100 microvolts and a wait of about 20 minutes (INMSG 2018); external branch and non-recurrent nerve frequencies; transient hypocalcaemia "about a quarter"; hypothyroidism after hemithyroidectomy "one in four or five" (note 1 now gives no figure).
 - Oral elemental calcium 1 to 3 g a day and calcitriol 0.25 to 0.5 micrograms once or twice a day: usual ranges.
 - Vitamin D deficiency in India 40 to 99% (Aparna 2018).
 - Permanent nerve palsy about 1% or less and permanent hypoparathyroidism under 2% are high-volume figures (ATA 2016).
+
+### Reviewer, 25 Dec 2026
+
+The page-fetch budget was used up and searches returned titles only, so no guideline text was opened in this review. "UNCHECKED" means consistent with the reviewer's own knowledge but not seen in the source.
+
+- Agrees with reviewer's knowledge, source not opened: DESATS, SCOOP and hourly observation; calcium gluconate bolus, infusion and the 1.9 mmol/L threshold; loss of signal below 100 microvolts and the 20-minute wait; 12 months for permanent hypoparathyroidism; nerve and parathyroid anatomy.
+- Added: Joll's and Beahrs' triangles and the Cernea types, from knowledge, UNCHECKED.
+- Corrected: the clash with note 1 on thyroxine after lobectomy. First lesson step: the right answer is no longer always listed first.
+- UNCHECKED: whether the Society for Endocrinology hypocalcaemia guidance has a newer edition; PTH above 10 pg/mL rule (Second International Workshop); haematoma incidence range; hypothyroidism "one in four or five"; Aparna 40 to 99%.
+
+### Source check, 25 Dec 2026 (Europe PMC open-access full text)
+
+These lines replace the UNCHECKED lines above where they differ. A PMCID is the paper whose text was read; most are reviews or later papers that restate the guideline, not the guideline itself.
+
+- Confirmed: IV calcium gluconate bolus and infusion, and the 1.9 mmol/L threshold; the Society for Endocrinology text was restated in its 2019 update (PMC8117371, PMC5314808).
+- Confirmed: PTH above 10 pg/mL at 12 to 24 hours, and permanent after 12 months (PMC13834011); haematoma 0.45 to 4.2%, about half within 6 hours, hourly checks, DESATS and SCOOP (PMC9291554); loss of signal below 100 microvolts (PMC13526971) and the 20-minute wait (PMC13653289); Cernea types (PMC13478780); transient low calcium 21% and permanent 1.8% after total thyroidectomy (PMC13777357); vitamin D deficiency 40 to 99% (PMC6060930).
+- Corrected: hypothyroidism after hemithyroidectomy is now "roughly one in four"; pooled 29%, one series 27% (PMC13112180).
+- Corrected: calcitriol starts at 0.25 to 0.5 micrograms a day, not once or twice a day (PMC5314808). Added that UK guidance starts oral calcium with two 1000 mg tablets twice a day, about 4 g (PMC5314808).
+- UNCHECKED: "usually 1 to 3 g" of oral elemental calcium, kept as standard teaching; regimens in studies run from 1 to 8.4 g a day (PMC13830340).
+- UNCHECKED: permanent nerve palsy about 1 in 100; non-recurrent nerve frequency.

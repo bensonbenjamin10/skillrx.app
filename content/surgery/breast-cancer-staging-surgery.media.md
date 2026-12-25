@@ -26,6 +26,25 @@ The chapter's one active lesson is `b-bs-lesson` (stage, breast operation, axill
 - UNCHECKED: low axillary sampling as a Tata Memorial technique for the clinically negative axilla; NCG guideline wording.
 - After 1 January 2027 decide whether the staging tables move to Version 9.
 
+Reviewer pass, 25 Dec 2026 (different agent). These lines replace the builder lines above where they differ.
+- Confirmed: AJCC Version 9 breast applies to diagnoses on or after 1 January 2027; pN3 by node count, level III out of cN3, IVA to IVD, three post-neoadjuvant schemas (AJCC summary PDF, facs.org).
+- Confirmed: ASCO-SSO 2024 testing by age and the over-65 list (ASCO Post); founder population not listed there, UNCHECKED.
+- Added: POSNOC (HMP Global report, SABCS 2026) and NEONOD2 (AACR release, SABCS 2026). Conference data, not yet seen as full papers.
+- Corrected: Oncotype staging rule limited to HER2-negative disease.
+- Confirmed: picture (sha256, looked at, CC BY 4.0, caption matches).
+- From the reviewer's own knowledge, no page opened, so still UNCHECKED against source: COMET 5.9% and 4.2%; gene risk ranges; MRI from 25, mammography from 30, RRSO ages; Oncotype below 11; pT2 N1 grade 2 ER-positive, PR-positive, HER2-negative as pathological prognostic IB (lesson); lymphoedema and false-negative rates; low axillary sampling at Tata Memorial (a trial against sentinel biopsy exists, PubMed 23948301, not opened); NCG wording; A011202 still unreported (no result found by search).
+
+### Source check, 25 Dec 2026 (Europe PMC open-access full text)
+
+These lines replace the UNCHECKED lines above where they differ. A PMCID is the paper whose text was read; most are reviews or later papers that restate the guideline, not the guideline itself.
+
+- Confirmed: COMET 5.9% and 4.2% at 2 years (PMC13524850, PMC13356645).
+- Confirmed: BRCA1/2 MRI from 25 and mammography from 30 (PMC13723018); tubes and ovaries out at 35 to 40 for BRCA1 and 40 to 45 for BRCA2 (PMC13838372).
+- Corrected: BRCA1 breast risk is now 60 to 72%. Lifetime risks 72% and 69% breast, 44% and 17% ovary (PMC13872698); PALB2 48% by 80 (PMC13835186).
+- Confirmed: Oncotype below 11 gives pathological prognostic stage IA in T1-2 N0 (PMC6315072); lymphoedema 19.9% and 5.6% (PMC12678132); sentinel false-negative 5 to 6% pooled, up to 10% (PMC13452871, PMC13706729).
+- Confirmed: low axillary sampling, Tata Memorial authors (PMC7605370), and accepted as an alternative in an Indian consensus (PMC9131758).
+- UNCHECKED: CDH1 about 40%; the lesson's line that her prognostic stage is below IIB (no paper read gives the exact table row); NCG wording; POSNOC and NEONOD2 full papers.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

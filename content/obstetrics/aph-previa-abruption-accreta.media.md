@@ -13,16 +13,28 @@
 - DIC and transfusion: chapter 44 note. Caesarean scar pregnancy: named only; left for the ectopic chapter.
 
 ## Verify
-Confirmed while drafting (25 Dec 2026), RCOG 27a 2026 accepted manuscript (UCL repository, read through a page summariser, first 100,000 characters only):
-- Low-lying under 20 mm after 16 weeks; rescans at 32 and 36 weeks; asymptomatic birth by 37+6; about 85% vaginal birth at 11 to 20 mm and 43% at 1 to 10 mm; steroids 24+0 to 34+6; no routine MRI, stents or interventional radiology; cell salvage; no methotrexate.
+Reviewed 25 Dec 2026 by a second agent.
 
-UNCHECKED:
-- RCOG 2026 accreta timing: the manuscript says 36+1 to 37+0 in one place and 35+0 to 36+6 in another. The note says "about 35 to 37 weeks". Check the published version.
-- ACOG 831 timings (praevia 36+0 to 37+6, accreta 34+0 to 35+6, vasa praevia 34+0 to 37+0) and whether ACOG or SMFM changed them in 2025 or 2026.
-- RCOG 27b (2018) vasa praevia 34 to 36 weeks; 97% and 44% survival; 2 cm definition; term blood volume 250 to 300 mL.
-- Accreta risk 3, 11, 40, 61, 67%; FIGO 2019 grades.
-- Abruption: one in five concealed; clotting failure in about a third of grade 3; recurrence about 1 in 20; monitoring 4 hours after trauma.
-- PMSMA flags for APH and previous caesarean; Form F wording.
+Confirmed:
+- RCOG 27a 2026, accepted manuscript (UCL repository): praevia without bleeding by 37+6; trial of labour at 11 to 20 mm after 36 weeks; steroids 24+0 to 34+6; tocolysis 48 hours. Builder read the rest there: under 20 mm, rescans at 32 and 36 weeks, 85% and 43%, no routine MRI or stents, no methotrexate.
+- ACOG and SMFM: praevia 36+0 to 37+6, accreta 34+0 to 35+6, vasa praevia 34+0 to 37+0 (delivery timing table citing ACOG 831, Consensus 7 and SMFM 37; secondary, the ACOG PDF would not open). The accreta range is also quoted in RCOG 27a 2026.
+- Vasa praevia caesarean at 34 to 36 weeks in UK practice (NHS Scotland guideline).
+- Pictures: both downloaded, viewed, sha256 match, CC BY 4.0 in the article XML.
+
+Corrected:
+- Algorithm: bradycardia alone led to "abruption" before vasa praevia was asked; the question is now pain and a tense uterus. An unstable mother with a dead fetus is no longer sent to caesarean by default.
+- Grade 1 abruption (retroplacental clot seen only after birth is grade 0). Reference for conservative management. Alt text for panel d of the accreta picture.
+
+Added: old praevia types 1 to 4 with the "dangerous" posterior type 2; conditions for expectant care (Macafee).
+
+### Source pass, 25 Dec 2026 (third agent)
+
+Open-access full texts on Europe PMC, NICE pages and the MoHFW 2010 guide on their own sites. Reviews quoting a guideline are secondary sources. This section replaces the UNCHECKED and REMOVED lines above it.
+
+- Corrected: RCOG 2026 accreta timing is 36+1 to 37+0 weeks, a good practice point for highly probable accreta with no bleeding or preterm risk (PMC13763515, quoting the published guideline; it matches the manuscript's key recommendations). The note said "about 35 to 37".
+- Confirmed: praevia 36+0 to 37+6 (ACOG) and by 37+6 (RCOG 2026); accreta 34+0 to 35+6 (ACOG and SMFM) (PMC13763515). 2018 RCOG 36+0 to 37+0, or 34+0 to 36+6 with bleeding risk (PMC12862152 and PMC11458411, both writing about praevia with accreta).
+- Confirmed: accreta risk 3, 11, 40, 61, 67% (PMC13241786, PMC13466914); FIGO grades (PMC13706691); vasa praevia survival 97% and 44% (PMC12537338, PMC9856204); clotting failure in a third of severe abruptions (PMC10696460); at least 4 hours of monitoring after trauma, SOGC (PMC13059638; EAST says 6).
+- UNCHECKED: 2 cm definition of vasa praevia; fetal blood volume 250 to 300 mL; one in five abruptions concealed; PMSMA flags; Form F wording. Recurrence of abruption is quoted as 3 to 15% (PMC13878489).
 
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
