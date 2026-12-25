@@ -42,7 +42,7 @@ export function WeekCard({ today, large, two, landing, todayRef, onOpen, onLibra
         <Text accessibilityRole="header" aria-level={2} style={styles.title}>This week</Text>
         {count ? <Text style={styles.count}>{count}</Text> : null}
       </View>
-      <WeekPages days={dayPages(today)} open={done ? null : (picked ?? openingDay(today))} large={large} landing={landing} todayRef={todayRef} onPick={setPicked} />
+      <WeekPages days={dayPages(today)} open={done ? null : (picked ?? openingDay(today))} large={large} landing={landing} todayRef={todayRef} onPick={done || !week ? null : setPicked} />
       {began ? <Text style={styles.began}>{began}</Text> : null}
     </>
   );

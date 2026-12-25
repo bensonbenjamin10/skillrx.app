@@ -41,6 +41,7 @@ export function PageStack({ note, before, after, at, arrival, pageRef, onOpen }:
         }
       : null;
   const size = { width: at.page.width, height: at.page.height };
+  const words = note.page?.lead.map((r) => r.text).join('').trim();
   const fan = (side: -1 | 1) => ({
     transform: [
       { translateX: arrival.fan.interpolate({ inputRange: [0, 1], outputRange: [0, side * at.page.width * 0.13] }) },
@@ -63,7 +64,7 @@ export function PageStack({ note, before, after, at, arrival, pageRef, onOpen }:
         </View>
         <Animated.View style={[size, { transform: [{ translateY: arrival.lift.interpolate({ inputRange: [0, 1], outputRange: [at.page.height * 0.4, 0] }) }, { rotate: arrival.lift.interpolate({ inputRange: [0, 1], outputRange: ['3deg', '0deg'] }) }] }]}>
           <View ref={pageRef} collapsable={false} style={styles.fill}>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Open ${note.title}`} onPress={onOpen} style={({ pressed }) => [styles.front, pressed && styles.pressed]}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Open ${note.title}${words ? `. ${words}` : ''}`} onPress={onOpen} style={({ pressed }) => [styles.front, pressed && styles.pressed]}>
               <FrontPage note={note} at={at} arrival={arrival} />
             </Pressable>
           </View>

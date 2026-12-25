@@ -18,7 +18,7 @@ describe('the week as pages (ADR-0045)', () => {
     const d = dayPages(today());
     expect(d.map((x) => [x.read.length, x.left.length])).toEqual([[1, 0], [0, 0], [0, 0], [0, 0], [0, 1], [0, 2], [0, 0]]);
     expect(d.map(daySaid)).toEqual([
-      'Monday: studied, 1 note read', 'Tuesday: studied', 'Wednesday: day off', 'Thursday: not yet', 'Friday: today, 1 note to read', 'Saturday: not yet, 2 notes to read', 'Sunday: not yet',
+      'Monday: studied, 1 note read', 'Tuesday: studied', 'Wednesday: day off', 'Thursday: nothing read', 'Friday: today, 1 note to read', 'Saturday: not yet, 2 notes to read', 'Sunday: not yet',
     ]);
   });
   it('opens on what is left today, else on the next day that holds something, even next week', () => {
@@ -32,7 +32,7 @@ describe('the week as pages (ADR-0045)', () => {
     const t = today();
     expect(dayList(t, '2026-12-21')).toMatchObject({ head: 'Monday', read: [n('a')], none: null });
     expect(dayList(t, '2026-12-25')).toMatchObject({ head: 'Today', left: [n('s')] });
-    expect(['22', '23', '24', '27'].map((d) => dayList(t, `2026-12-${d}`)?.none)).toEqual(['You studied, and finished no note.', 'A day off, as you planned.', 'Nothing was read.', 'No note is set for this day.']);
+    expect(['22', '23', '24', '27'].map((d) => dayList(t, `2026-12-${d}`)?.none)).toEqual(['You studied this day.', 'A day off, as you planned.', 'Nothing was read.', 'No note is set for this day.']);
   });
   it('an API a version behind sends no read notes: the days still show', () => {
     expect(dayPages(today({}, { done: undefined }))[0]!.read).toEqual([]);

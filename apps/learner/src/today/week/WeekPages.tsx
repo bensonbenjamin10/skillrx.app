@@ -1,5 +1,5 @@
 import { color, font, openNotes, type } from '@skillrx/tokens';
-import type { ComponentRef, RefObject } from 'react';
+import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { JoinPulse } from '../JoinPulse';
@@ -14,7 +14,8 @@ interface Props {
   landing: boolean;
   /** Today's page, for the page that lands on it. */
   todayRef: RefObject<ComponentRef<typeof View> | null>;
-  onPick: (date: string) => void;
+  /** Null where no list stands under the week (the whole path read, nothing published): the days are then not buttons. */
+  onPick: ((date: string) => void) | null;
 }
 
 const LINES = [0, 1, 2, 3] as const;
@@ -30,7 +31,7 @@ export function WeekPages({ days, open, large, landing, todayRef, onPick }: Prop
       {days.map((d) => {
         const studied = d.studied && !(d.today && landing);
         return (
-          <Pressable key={d.date} accessibilityRole="button" accessibilityLabel={daySaid(d)} accessibilityHint="Lists its notes below" accessibilityState={{ selected: d.date === open }} aria-pressed={d.date === open} onPress={() => onPick(d.date)} style={({ pressed }) => [styles.day, pressed && styles.pressed]}>
+          <Day key={d.date} said={daySaid(d)} open={d.date === open} onPick={onPick ? () => onPick(d.date) : null}>
             <Text numberOfLines={1} style={[styles.name, d.today && styles.nameToday]}>{d.name}</Text>
             <JoinPulse active={d.today && studied}>
               {(tick) => (
@@ -46,10 +47,19 @@ export function WeekPages({ days, open, large, landing, todayRef, onPick }: Prop
                 </View>
               )}
             </JoinPulse>
-          </Pressable>
+          </Day>
         );
       })}
     </View>
+  );
+}
+
+function Day({ said, open, onPick, children }: { said: string; open: boolean; onPick: (() => void) | null; children: ReactNode }) {
+  if (!onPick) return <View accessible role="img" accessibilityLabel={said} style={styles.day}>{children}</View>;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={said} accessibilityHint="Lists its notes below" accessibilityState={{ selected: open }} aria-pressed={open} onPress={onPick} style={({ pressed }) => [styles.day, pressed && styles.pressed]}>
+      {children}
+    </Pressable>
   );
 }
 

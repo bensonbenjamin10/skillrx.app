@@ -93,7 +93,7 @@ export function TodayScreen() {
   // Beside Plan with Rx the page is one column (board PlanSide).
   const two = layout.columns === 2 && !plan.panel;
   const at = useTodayLayout(layout, two);
-  const moves = usePageMoves(loaded ? (loaded.thisWeek?.done?.find((d) => d.on === loaded.date)?.notes.map((n) => n.slug) ?? []) : null);
+  const moves = usePageMoves(loaded ? (loaded.thisWeek?.done?.find((d) => d.on === loaded.date)?.notes.map((n) => n.slug) ?? []) : null, load, !updates.waiting);
   const overlay = (
     <>
       <Toast text={flash} onDone={hideFlash} />

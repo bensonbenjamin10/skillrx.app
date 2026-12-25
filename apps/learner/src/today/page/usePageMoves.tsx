@@ -10,17 +10,21 @@ import { OpeningPage } from './OpeningPage';
 type Scroller = NonNullable<ComponentProps<typeof AppScreen>['scrollRef']>;
 
 /** Today is not kept behind the page longer than this while the new day is read. */
-const WAIT_MS = 1500;
+const WAIT_MS = 1000;
 /** The navigation's room at the window's foot: a day behind it is not in view. */
 const FOOT = 120;
 const STAYS_MS = 900;
+/** The grown page stays under the reader while a phone fades it in, so Today never shows through. */
+const FADED_MS = 450;
 
 /**
  * The two moves between Today and its note (ADR-0045): the page grows into the note, and a note just finished shrinks
  * into today's place in the week. `finished` are the notes the server says were read today. With reduced motion the
- * note simply opens, and the day is simply ticked.
+ * note simply opens, and the day is simply ticked. `answer` is Today's load, a new object for each
+ * answer, and `shown` whether it is on screen: when one asked after the finish does not hold the note (it is outside her plan, the day turned, the load
+ * failed), there is nowhere to land and the page goes at once.
  */
-export function usePageMoves(finished: readonly string[] | null) {
+export function usePageMoves(finished: readonly string[] | null, answer: { state: string }, shown: boolean) {
   const still = useReducedMotion();
   const foot = useWindowFoot();
   const over = useRef<ComponentRef<typeof View>>(null);
@@ -31,13 +35,24 @@ export function usePageMoves(finished: readonly string[] | null) {
   const [grows, setGrows] = useState<{ slug: string; from: Box; to: Box } | null>(null);
   const [lands, setLands] = useState<string | null>(() => (still ? null : landingNote()));
   const [target, setTarget] = useState<{ box: Box; over: Box } | null>(null);
+  const fades = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latest = useRef(answer);
+  latest.current = answer;
+  /** The answer on screen when she came back: the one from before the note was finished. */
+  const asked = useRef(answer);
 
   // Back on Today the grown page is gone; and a Today that was kept behind the note takes the landing up here.
   useFocusEffect(
     useCallback(() => {
+      if (fades.current) clearTimeout(fades.current);
+      setGrows(null);
       if (still) landed();
-      else setLands(landingNote());
-      return () => setGrows(null);
+      asked.current = latest.current;
+      setLands(still ? null : landingNote());
+      setTarget(null);
+      return () => {
+        fades.current = setTimeout(() => setGrows(null), FADED_MS);
+      };
     }, [still]),
   );
 
@@ -55,7 +70,11 @@ export function usePageMoves(finished: readonly string[] | null) {
     setLands(null);
     setTarget(null);
   }, []);
-  const ready = !!lands && !!finished?.includes(lands);
+  const ready = !!lands && shown && !!finished?.includes(lands);
+  const nowhere = !!lands && !ready && shown && answer.state !== 'loading' && answer !== asked.current;
+  useEffect(() => {
+    if (nowhere) end();
+  }, [nowhere, end]);
   useEffect(() => {
     if (!lands || ready) return;
     const t = setTimeout(end, WAIT_MS);
@@ -98,7 +117,7 @@ export function usePageMoves(finished: readonly string[] | null) {
     if (grows) router.push({ pathname: '/topic/[slug]', params: Platform.OS === 'web' ? { slug: grows.slug } : { slug: grows.slug, grown: '1' } });
   }, [grows]);
   const layer = (
-    <View ref={over} collapsable={false} pointerEvents={grows || lands ? 'auto' : 'none'} style={styles.layer}>
+    <View ref={over} collapsable={false} pointerEvents={grows || (lands && !target) ? 'auto' : 'none'} style={styles.layer}>
       {grows ? <OpeningPage from={grows.from} to={grows.to} onOpen={go} /> : null}
       {lands ? <LandingPage over={target?.over ?? null} to={target?.box ?? null} onLanded={down} /> : null}
     </View>

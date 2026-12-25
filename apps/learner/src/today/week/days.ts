@@ -7,6 +7,7 @@ export interface DayPage {
   date: string;
   name: string;
   today: boolean;
+  past: boolean;
   /** She read or answered something that day. */
   studied: boolean;
   /** Set off, or before the path began, with nothing read on it: a page that was never there. */
@@ -26,6 +27,7 @@ export function dayPages(t: Today): DayPage[] {
       date: d.date,
       name: dayName(d.date),
       today,
+      past: d.date < t.date,
       studied: d.active,
       empty: d.active ? null : d.before ? 'before' : d.off ? 'off' : null,
       read: w?.done?.find((x) => x.on === d.date)?.notes ?? [],
@@ -37,7 +39,7 @@ export function dayPages(t: Today): DayPage[] {
 /** What the day's page says to a screen reader. */
 export function daySaid(d: DayPage): string {
   const count = d.read.length ? `, ${d.read.length} ${d.read.length === 1 ? 'note' : 'notes'} read` : d.left.length ? `, ${d.left.length} ${d.left.length === 1 ? 'note' : 'notes'} to read` : '';
-  const state = d.studied ? 'studied' : d.empty === 'before' ? 'before your path began' : d.empty === 'off' ? 'day off' : d.today ? 'today' : 'not yet';
+  const state = d.studied ? 'studied' : d.empty === 'before' ? 'before your path began' : d.empty === 'off' ? 'day off' : d.today ? 'today' : d.past ? 'nothing read' : 'not yet';
   return `${fullDay(d.date)}: ${state}${count}`;
 }
 
@@ -68,8 +70,8 @@ export function dayList(t: Today, picked: string | null): DayList | null {
   const none = d.read.length || d.left.length ? null
     : d.empty === 'before' ? 'Before your path began.'
     : d.empty === 'off' ? 'A day off, as you planned.'
-    : d.studied ? 'You studied, and finished no note.'
-    : d.date < t.date ? 'Nothing was read.'
+    : d.studied ? 'You studied this day.'
+    : d.past ? 'Nothing was read.'
     : 'No note is set for this day.';
   return { head: d.today ? 'Today' : d.date > t.date ? dayHead(d.date, t.date) : fullDay(d.date), read: d.read, left: d.left, none };
 }
