@@ -1,6 +1,6 @@
 # ADR-0001 — Foundational decisions
 
-- **Status:** Accepted (Benson, 10 Dec 2026). §2's pilot specialties amended by ADR-0031 (Radiation Oncology)
+- **Status:** Accepted (Benson, 10 Dec 2026). §2's pilot specialties amended by ADR-0031 (Radiation Oncology) and ADR-0045 (Anaesthesiology, Paediatrics, Orthopaedics)
 - **Date:** 2026-12-10
 - **Deciders:** Benson (product owner); Claude (product head seat, architecture)
 - **Source:** SkillRx Decision Log D-01 to D-18, D-23, D-24 (Drive, 01 Plan & Decisions)

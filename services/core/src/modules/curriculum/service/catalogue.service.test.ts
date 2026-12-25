@@ -23,3 +23,17 @@ describe('CatalogueService for Radiation Oncology (ADR-0031)', () => {
     expect(c.plannedPassMinutes('radiation-oncology')).toBe(5100);
   });
 });
+
+describe('CatalogueService for the three largest departments added by ADR-0045', () => {
+  const c = new CatalogueService();
+  it.each([
+    ['anaesthesiology', 'Anaesthesiology', 'MD', 'Morgan & Mikhail 7e'],
+    ['paediatrics', 'Paediatrics', 'MD', 'Nelson 22e'],
+    ['orthopaedics', 'Orthopaedics', 'MS', 'Apley & Solomon 10e'],
+  ])('offers %s with its textbook, and a resident in it learns on it, not on Medicine', (id, name, degree, textbook) => {
+    expect(c.options().specialties).toContainEqual({ id, name, degree, textbook });
+    expect(c.learningSpecialtyId(id)).toBe(id);
+    expect(c.subject(id)).toBe(name);
+    expect(c.plannedPassMinutes(id)).toBe(5100);
+  });
+});

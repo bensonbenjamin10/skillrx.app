@@ -54,7 +54,8 @@ export const SEGMENTS: readonly SegmentDef[] = [
 ];
 
 /**
- * The release-1 pilot specialties (ADR-0001 §2, Radiation Oncology added by ADR-0031). Textbooks are reasonable
+ * The pilot specialties (ADR-0001 §2; Radiation Oncology added by ADR-0031; Anaesthesiology, Paediatrics and
+ * Orthopaedics, the largest departments not yet covered, by ADR-0045). Textbooks are reasonable
  * defaults, set by Rx, until licensing confirms editions.
  */
 export const SPECIALTIES: readonly SpecialtyDef[] = [
@@ -62,6 +63,9 @@ export const SPECIALTIES: readonly SpecialtyDef[] = [
   { id: 'general-surgery', name: 'General Surgery', degree: 'MS', group: 'surgical', names: ['Gen Surg'], textbook: 'Bailey & Love 28e', plannedPassMinutes: 5100 },
   { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', group: 'surgical', names: ['OBG', 'OBGYN', 'Gynecology', 'Gynae'], textbook: 'Williams Obstetrics 26e', plannedPassMinutes: 5100 },
   { id: 'radiation-oncology', name: 'Radiation Oncology', degree: 'MD', group: 'medical', names: ['Radiotherapy', 'RT', 'Cancer'], textbook: 'Perez & Brady 8e', plannedPassMinutes: 5100 },
+  { id: 'anaesthesiology', name: 'Anaesthesiology', degree: 'MD', group: 'medical', names: ['Anaesthesia', 'Anesthesiology', 'Anesthesia', 'Anaes'], textbook: 'Morgan & Mikhail 7e', plannedPassMinutes: 5100 },
+  { id: 'paediatrics', name: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Peds', 'Child health'], textbook: 'Nelson 22e', plannedPassMinutes: 5100 },
+  { id: 'orthopaedics', name: 'Orthopaedics', degree: 'MS', group: 'surgical', names: ['Ortho', 'Orthopedics', 'Trauma and orthopaedics'], textbook: 'Apley & Solomon 10e', plannedPassMinutes: 5100 },
 ];
 
 /** Stages without a specialty learn on the pilot subject: Medicine. */
