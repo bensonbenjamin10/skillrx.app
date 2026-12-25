@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (Benson, 25 Dec 2026, 5:12 pm IST: the *Open notes* boards for splash, sign-in, sign-up,
   onboarding, the pickers, Change my goal and Me, on phone, tablet and web, third round)
+- **Amended by:** ADR-0044 (the colours: paper and ink in place of teal)
 - **Date:** 2026-12-25
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Amends:** ADR-0034 points 1 and 2 (the steps and how they look; what is asked, stored and sent does not change),

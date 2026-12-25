@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
   tall: { minHeight: touchTarget, marginTop: -space.sm, marginBottom: 2 },
   steps: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   bar: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.line },
-  on: { backgroundColor: color.teal },
+  on: { backgroundColor: color.ink },
   count: { marginLeft: space.xs, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, ...numerals },
 });

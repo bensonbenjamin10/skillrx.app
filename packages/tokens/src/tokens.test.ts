@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PEN_HIGHLIGHTER_OPACITY, color, readerTheme, siteColor } from './index';
+import { PEN_HIGHLIGHTER_OPACITY, color, openNotes, readerTheme, siteColor } from './index';
 
 // WCAG relative luminance contrast, to keep text tokens AA on the surfaces they sit on.
 const lum = (hex: string) => {
@@ -28,6 +28,12 @@ const hueSat = (hex: string) => {
 };
 
 describe('tokens', () => {
+  it('keeps words readable on the notes’ paper and on ink (ADR-0044)', () => {
+    for (const bg of [...openNotes.night, ...openNotes.dawn, openNotes.tile, openNotes.tileDeep]) expect(contrast(color.ink, bg)).toBeGreaterThanOrEqual(7);
+    expect(contrast(color.textSecondary, openNotes.tile)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(openNotes.late, openNotes.lateTint)).toBeGreaterThanOrEqual(4.5);
+    for (const on of [color.sessionMark, color.sessionReason, openNotes.sun]) expect(contrast(on, color.ink)).toBeGreaterThanOrEqual(4.5);
+  });
   it.each([
     ['muted on frame', color.muted, color.frame],
     ['muted on page', color.muted, color.page],

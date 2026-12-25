@@ -13,7 +13,7 @@ const DRAWN: Record<SegmentId, string> = {
 export function StageIcon({ stage, size = 30 }: { stage: SegmentId; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <Path d={DRAWN[stage]} stroke={color.tealText} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" />
+      <Path d={DRAWN[stage]} stroke={color.ink} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
 }

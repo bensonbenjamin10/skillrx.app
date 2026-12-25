@@ -25,5 +25,5 @@ const styles = StyleSheet.create({
   name: { flex: 1, fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   count: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, ...numerals },
   bar: { height: 8, borderRadius: 4, overflow: 'hidden', backgroundColor: color.line },
-  fill: { height: 8, borderRadius: 4, backgroundColor: color.teal },
+  fill: { height: 8, borderRadius: 4, backgroundColor: color.ink },
 });

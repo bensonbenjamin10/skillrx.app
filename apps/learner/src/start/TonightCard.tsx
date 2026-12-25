@@ -3,7 +3,7 @@ import { color, font, numerals, openNotes, radius, space, type } from '@skillrx/
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-/** Tonight's free note, on teal: what she reads as soon as she is in. */
+/** Tonight's free note, on ink: what she reads as soon as she is in. */
 export function TonightCard({ note }: { note: NonNullable<PublicPathPreview['tonight']> }) {
   return (
     <View style={styles.card}>
@@ -19,8 +19,8 @@ export function TonightCard({ note }: { note: NonNullable<PublicPathPreview['ton
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: space.md, paddingVertical: space.md, paddingHorizontal: space.lg, borderRadius: radius.lg, backgroundColor: color.teal },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: space.md, paddingVertical: space.md, paddingHorizontal: space.lg, borderRadius: radius.lg, backgroundColor: color.ink },
   text: { flex: 1 },
-  small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.onAccentSoft, ...numerals },
+  small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.sessionReason, ...numerals },
   title: { fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line, color: color.onAccent },
 });

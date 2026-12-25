@@ -39,7 +39,7 @@ export function WinStats({ summary, cards }: { summary: TopicSummary; cards: num
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm },
   tile: { flex: 1, alignItems: 'center' },
-  value: { fontFamily: font.headingBold, fontSize: type.noteTitle.size, lineHeight: type.noteTitle.line, color: color.tealText, textAlign: 'center', ...numerals },
+  value: { fontFamily: font.headingBold, fontSize: type.noteTitle.size, lineHeight: type.noteTitle.line, color: color.ink, textAlign: 'center', ...numerals },
   label: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textAlign: 'center' },
   next: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   end: { height: space.lg },

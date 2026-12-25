@@ -1,7 +1,6 @@
 import { color, openNotes, space } from '@skillrx/tokens';
 import { AppScreen, StatePanel, StatusStrip, useMeLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTabBack } from '../../library/useTabBack';
@@ -56,7 +55,6 @@ export function MeScreen() {
   const none = failure ? noAnswerCopy(failure) : null;
   return (
     <>
-      {front ? <StatusBar style="light" /> : null}
       <AppScreen edge sky={openNotes.night[0]} nav={nav} overlay={banner} refreshing={refreshing} onRefresh={refresh}>
         <MeBand front={front && !covered && !open} />
         <View style={[styles.panel, { marginTop: -l.overlap, borderTopLeftRadius: l.overlap, borderTopRightRadius: l.overlap, paddingTop: l.panel.padTop }]}>

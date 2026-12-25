@@ -12,7 +12,7 @@ const HOLD_MS = 620;
 const FLY_MS = 460;
 
 /**
- * The first second (ADR-0042): the mark beats on the scene's teal while the app finds out who is here, then flies to
+ * The first second (ADR-0042): the mark beats on the scene's paper while the app finds out who is here, then flies to
  * its place at the top as the notes rise and the first question arrives. It waits for nothing but the answer itself,
  * and with reduced motion it simply gives way.
  */

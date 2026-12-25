@@ -38,5 +38,5 @@ const styles = StyleSheet.create({
   above: { position: 'absolute', left: 0, right: 0, bottom: '100%', height: ABOVE, backgroundColor: openNotes.night[0] },
   scene: { flex: 1, overflow: 'hidden' },
   brand: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: space.sm + 2 },
-  name: { fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: OPEN_MARK, color: color.onAccent },
+  name: { fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: OPEN_MARK, color: color.ink },
 });

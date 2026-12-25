@@ -1,4 +1,4 @@
-import { color, font, radius, type } from '@skillrx/tokens';
+import { color, font, openNotes, radius, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -12,8 +12,8 @@ export function PickBadge({ children, quiet }: { children: ReactNode; quiet?: bo
 }
 
 const styles = StyleSheet.create({
-  box: { width: 40, height: 40, borderRadius: radius.sm + 2, alignItems: 'center', justifyContent: 'center', backgroundColor: color.tealTint },
+  box: { width: 40, height: 40, borderRadius: radius.sm + 2, alignItems: 'center', justifyContent: 'center', backgroundColor: openNotes.tileDeep },
   quiet: { backgroundColor: color.stateChip },
-  text: { fontFamily: font.headingBold, fontSize: type.caption.size, color: color.tealText },
+  text: { fontFamily: font.headingBold, fontSize: type.caption.size, color: color.ink },
   quietText: { color: color.muted },
 });

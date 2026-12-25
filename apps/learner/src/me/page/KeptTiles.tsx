@@ -37,7 +37,7 @@ export function KeptTiles({ kept, cardsDue, onList, onRetry }: Props) {
               onPress={t.onPress}
               style={({ pressed }) => [styles.tile, off && styles.off, pressed && styles.pressed]}
             >
-              <MeIcon name={t.icon} tint={off ? color.muted : color.tealText} />
+              <MeIcon name={t.icon} tint={off ? color.muted : color.ink} />
               <Text style={[styles.count, off && styles.quiet]} maxFontSizeMultiplier={1.4}>{t.n ?? '–'}</Text>
               <Text style={styles.label} maxFontSizeMultiplier={1.4}>{t.label}</Text>
             </Pressable>
@@ -56,7 +56,7 @@ export function KeptTiles({ kept, cardsDue, onList, onRetry }: Props) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm },
-  tile: { flex: 1, minWidth: 0, alignItems: 'center', gap: 1, paddingVertical: 10, paddingHorizontal: 2, borderRadius: radius.lg, backgroundColor: openNotes.chartTint },
+  tile: { flex: 1, minWidth: 0, alignItems: 'center', gap: 1, paddingVertical: 10, paddingHorizontal: 2, borderRadius: radius.lg, backgroundColor: openNotes.tile },
   off: { backgroundColor: color.frame },
   quiet: { color: color.muted },
   again: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },

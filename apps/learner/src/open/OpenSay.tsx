@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.surface, boxShadow: `0px 6px 18px ${openNotes.shadow}`, transformOrigin: 'left top',
   },
   roomy: { paddingVertical: space.md, paddingHorizontal: space.lg, borderRadius: 18, borderTopLeftRadius: 6 },
-  warn: { backgroundColor: openNotes.lateTint },
+  warn: { backgroundColor: openNotes.lateTint, boxShadow: `inset 0px 0px 0px 1.5px ${openNotes.roadLate}, 0px 6px 18px ${openNotes.shadow}` },
   text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   textRoomy: { fontSize: type.lead.size, lineHeight: type.lead.line },
   quiet: { opacity: 0.4 },

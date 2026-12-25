@@ -1,5 +1,4 @@
 import { openNotes } from '@skillrx/tokens';
-import { StatusBar } from 'expo-status-bar';
 import { Modal, StyleSheet, View } from 'react-native';
 import { useHistoryCloses } from '../../nav/useHistoryCloses';
 import { OpenFrame } from '../../open/OpenFrame';
@@ -26,7 +25,6 @@ export function ListOver({ name, open, onClose, children }: Props) {
   return (
     <Modal visible={open} animationType="fade" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'landscape']} {...({ 'aria-label': name } as object)}>
       <View style={styles.fill} accessibilityViewIsModal accessibilityLabel={name}>
-        {open ? <StatusBar style="light" /> : null}
         <NotesScene />
         <OpenFrame held mood={MOOD} over={children(leave)}>{null}</OpenFrame>
       </View>

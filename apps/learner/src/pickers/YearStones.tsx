@@ -1,4 +1,4 @@
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, openNotes, space, type } from '@skillrx/tokens';
 import { radioKeys } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -37,11 +37,11 @@ export function YearStones({ value, onChange }: { value: number | null; onChange
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
-  line: { position: 'absolute', left: '16%', right: '16%', top: STONE / 2 - 3, height: 6, borderRadius: 3, backgroundColor: color.tealLine, opacity: 0.6 },
+  line: { position: 'absolute', left: '16%', right: '16%', top: STONE / 2 - 3, height: 6, borderRadius: 3, backgroundColor: openNotes.sand, opacity: 0.6 },
   stop: { flex: 1, alignItems: 'center', gap: 2, paddingBottom: space.xs },
   pressed: { transform: [{ scale: 0.96 }] },
-  stone: { width: STONE, height: STONE, borderRadius: STONE / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 2.5, borderColor: color.tealLine, backgroundColor: color.surface },
-  past: { backgroundColor: color.tealTint },
+  stone: { width: STONE, height: STONE, borderRadius: STONE / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 2.5, borderColor: openNotes.sand, backgroundColor: color.surface },
+  past: { backgroundColor: openNotes.tileDeep },
   on: { backgroundColor: color.teal, borderColor: color.teal, transform: [{ scale: 1.08 }] },
   number: { fontFamily: font.headingBold, fontSize: type.lead.size, color: color.ink },
   onText: { color: color.onAccent },

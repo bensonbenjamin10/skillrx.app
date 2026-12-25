@@ -6,7 +6,7 @@ import { OPEN_MARK, OpenMark } from './OpenMark';
 import { OpenSay, type Say } from './OpenSay';
 import { useMood } from './scene/moods';
 
-const OVER_SKY = { accent: openNotes.outline, surface: openNotes.outlineFill, text: color.onAccent } as const;
+const OVER_SKY = { accent: openNotes.outline, surface: openNotes.outlineFill, text: color.ink } as const;
 
 export interface OpenAccount {
   label: string;
@@ -39,6 +39,6 @@ const styles = StyleSheet.create({
   box: { position: 'absolute', gap: space.sm },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm + 2, minHeight: OPEN_MARK },
   beside: { flex: 1, marginTop: 2 },
-  name: { flex: 1, fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: OPEN_MARK, color: color.onAccent },
+  name: { flex: 1, fontFamily: font.headingBold, fontSize: type.title.size, lineHeight: OPEN_MARK, color: color.ink },
   account: { borderRadius: 22 },
 });

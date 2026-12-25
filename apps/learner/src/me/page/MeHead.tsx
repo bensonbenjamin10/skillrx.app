@@ -22,7 +22,7 @@ export function MeHead({ name, role, onName }: { name: string | null; role: stri
           <Text accessibilityRole="header" aria-level={1} style={[styles.name, wide && styles.wideName, long && styles.longName]}>{name ?? 'Your page'}</Text>
           <Pressable accessibilityRole="button" accessibilityLabel={name ? 'Change your name' : 'Add your name'} onPress={onName} style={({ pressed }) => [styles.edit, pressed && styles.pressed]}>
             {name ? null : <Text style={styles.add}>Add your name</Text>}
-            <MeIcon name="pencil" tint={color.tealText} />
+            <MeIcon name="pencil" tint={color.ink} />
           </Pressable>
         </View>
         {role ? <Text style={styles.role}>{role}</Text> : null}
@@ -33,7 +33,7 @@ export function MeHead({ name, role, onName }: { name: string | null; role: stri
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
-  badge: { width: 60, height: 60, borderRadius: radius.xxl, alignItems: 'center', justifyContent: 'center', backgroundColor: color.teal },
+  badge: { width: 60, height: 60, borderRadius: radius.xxl, alignItems: 'center', justifyContent: 'center', backgroundColor: color.ink },
   wideBadge: { width: 68, height: 68 },
   letters: { fontFamily: font.headingBold, fontSize: type.paneTitle.size, lineHeight: type.paneTitle.line, color: color.onAccent },
   words: { flex: 1, minWidth: 0 },
