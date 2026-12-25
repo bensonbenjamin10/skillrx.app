@@ -91,3 +91,6 @@ pages:
 
 The PDF read was a copy on a legal-updates site, not the ministry's own host. Changed: the physiology table, the India block (now
 two), one key point, two cards and the guideline list.
+
+Reviewed by a separate agent against the PDF, 25 Dec 2026: no wrong number; four wording fixes applied (moderate defined,
+IV iron on specialist advice, step-down to one tablet, card sources).
