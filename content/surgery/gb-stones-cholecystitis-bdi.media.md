@@ -53,6 +53,8 @@ This section gives the current state of every item marked "open at that review" 
 - CORRECTED: pregnancy, SAGES 2024 (PMC11133165): laparoscopic cholecystectomy in cholecystitis; either course for third-trimester colic.
 - UNCHECKED: the newer SAGES guideline on managing bile duct injury (no open copy found).
 
+- Fact check 25 Dec 2026: corrected newer SAGES guideline on bile duct injury: delayed repair "after at least 3 weeks (WSES 2020); many wait 6 weeks or more" -> "SAGES-AHPBA 2025 suggests after more than 6 weeks; WSES 2020 set at least 3"; same in the follow-up text, the timing question and the guideline list. Its advice is conditional, very low certainty. It leaves room for early repair when the injury is found at operation or within a week and an expert is there (https://www.sages.org/publications/guidelines/guideline-for-the-management-of-bdi-following-cholecystectomy/).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

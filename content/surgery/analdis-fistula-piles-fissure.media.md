@@ -39,6 +39,8 @@ These lines replace the builder lines above where they differ. A PMCID is an ope
 - Picture: sha256 and CC BY licence confirmed, looked at, caption matches.
 - UNCHECKED: T-category detail and node N1a list of Version 9 anus against the protocol itself.
 
+- Fact check 25 Dec 2026: confirmed mitomycin at most 20 mg (PMC8026912), capecitabine 825 mg/m2 with radiotherapy (PMC8026912; PMC7473616), phenol volume, 3 to 5 mL a pile: median 3 mL, middle range 3 to 4.5 (PMC10806988).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

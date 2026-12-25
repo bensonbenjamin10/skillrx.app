@@ -1,0 +1,1689 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "shock-sepsis-arrest-pals",
+    "title": "The collapsing child: triage, shock, sepsis and cardiac arrest",
+    "chapter": 85,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "PALS",
+      "Paediatric shock",
+      "Septic shock in children",
+      "Phoenix sepsis score",
+      "Paediatric cardiac arrest",
+      "CPR in children",
+      "SVT in infants",
+      "Paediatric triage",
+      "Intraosseous access",
+      "Fluid bolus",
+      "Vasoactive drugs",
+      "ETAT"
+    ],
+    "alsoCovers": [
+      78,
+      79
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Surviving Sepsis Campaign: children (2026)",
+      "AHA: paediatric advanced life support (2025)",
+      "Phoenix sepsis criteria (JAMA 2024)",
+      "WHO: emergency triage assessment and treatment (2016)",
+      "FEAST trial (NEJM 2011)",
+      "ICMR Standard Treatment Workflow: dengue fever in children"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sh-bolus",
+    "q-sh-arrest"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sh-look",
+      "level": 1,
+      "text": "See it before the arrest",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sh-why",
+      "content": [
+        {
+          "text": "Children seldom arrest from a sudden heart rhythm. They slide there, from "
+        },
+        {
+          "text": "failing breathing or failing circulation",
+          "bold": true
+        },
+        {
+          "text": ", over minutes to hours. After a breathing arrest with a pulse most survive. After the heart stops, most do not. So the skill that saves lives is noticing early."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-tri",
+      "caption": "Thirty seconds from the door: the assessment triangle",
+      "rowHeaders": true,
+      "columns": [
+        "Look at",
+        "Worry if"
+      ],
+      "rows": [
+        {
+          "id": "r-app",
+          "cells": [
+            [
+              {
+                "text": "Appearance",
+                "bold": true
+              }
+            ],
+            "Limp, no eye contact, weak cry, cannot be consoled"
+          ]
+        },
+        {
+          "id": "r-work",
+          "cells": [
+            [
+              {
+                "text": "Work of breathing",
+                "bold": true
+              }
+            ],
+            "Grunting, nasal flaring, indrawing, sitting forward, or slow tired breaths"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            [
+              {
+                "text": "Circulation to skin",
+                "bold": true
+              }
+            ],
+            "Pale, mottled, blue"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-vitals",
+      "caption": "Awake child: rough normal values",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Heart rate",
+        "Breaths a minute",
+        "Lowest systolic BP"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            "100 to 205",
+            "30 to 60",
+            "60"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            "100 to 180",
+            "30 to 53",
+            "70"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            "1 to 3 years",
+            "98 to 140",
+            "22 to 37",
+            "70 + 2 x age"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "4 to 5 years",
+            "80 to 120",
+            "20 to 28",
+            "70 + 2 x age"
+          ]
+        },
+        {
+          "id": "r-sch",
+          "cells": [
+            "6 to 11 years",
+            "75 to 118",
+            "18 to 25",
+            "70 + 2 x age; 90 from 10 years"
+          ]
+        },
+        {
+          "id": "r-ado",
+          "cells": [
+            "12 years and over",
+            "60 to 100",
+            "12 to 20",
+            "90"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sh-etat",
+      "content": [
+        {
+          "text": "In a crowded outpatient hall use the WHO sort: "
+        },
+        {
+          "text": "emergency",
+          "bold": true
+        },
+        {
+          "text": " signs (blocked airway, severe breathing distress, blue, shock, coma, convulsion, severe dehydration) are treated on the spot. "
+        },
+        {
+          "text": "Priority",
+          "bold": true
+        },
+        {
+          "text": " signs go to the front of the queue: the tiny baby, high fever, trauma, severe pallor, poisoning, severe wasting, burns, oedema of both feet, a child who is restless, in pain or breathing hard, or an urgent referral. The rest wait their turn."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sh-slow",
+      "content": [
+        {
+          "text": "A slowing heart or slowing breaths in a sick child is not improvement.",
+          "bold": true
+        },
+        {
+          "text": " It is the last stage before arrest. A low blood pressure is late too: a child keeps it up by squeezing the vessels until about a third of the blood volume has gone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-late",
+      "questionId": "q-sh-late"
+    },
+    {
+      "type": "heading",
+      "id": "h-sh-shock",
+      "level": 1,
+      "text": "Shock: name it, fill it, support it",
+      "minutes": 11
+    },
+    {
+      "type": "table",
+      "id": "b-sh-types",
+      "caption": "Four kinds, told apart at the bedside",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Causes",
+        "Clue",
+        "First treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Low volume",
+                "bold": true
+              }
+            ],
+            "Diarrhoea, bleeding, burns, ketoacidosis",
+            "Cold, clear chest, small liver",
+            "Fluid or blood"
+          ]
+        },
+        {
+          "id": "r-dist",
+          "cells": [
+            [
+              {
+                "text": "Vessels too wide",
+                "bold": true
+              }
+            ],
+            "Sepsis, anaphylaxis, spinal injury",
+            "Can be warm, with bounding pulse and wide pulse pressure",
+            "Fluid, then vasoactive drug; adrenaline IM in anaphylaxis"
+          ]
+        },
+        {
+          "id": "r-card",
+          "cells": [
+            [
+              {
+                "text": "Weak heart",
+                "bold": true
+              }
+            ],
+            "Myocarditis, SVT, duct-dependent heart disease",
+            [
+              {
+                "text": "Large liver",
+                "bold": true
+              },
+              {
+                "text": ", crackles, gallop; worse with fluid"
+              }
+            ],
+            "Small volume, inotrope; prostaglandin in a newborn"
+          ]
+        },
+        {
+          "id": "r-obs",
+          "cells": [
+            [
+              {
+                "text": "Blocked flow",
+                "bold": true
+              }
+            ],
+            "Tension pneumothorax, tamponade",
+            "Silent side, or distended neck veins",
+            "Release it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-phoenix",
+      "caption": "What \"sepsis\" now means",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Definition (Phoenix, 2024)"
+      ],
+      "rows": [
+        {
+          "id": "r-s",
+          "cells": [
+            [
+              {
+                "text": "Sepsis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Suspected infection with a Phoenix score of "
+              },
+              {
+                "text": "2 or more",
+                "bold": true
+              },
+              {
+                "text": ": lungs, heart and vessels, clotting, brain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss",
+          "cells": [
+            [
+              {
+                "text": "Septic shock",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sepsis with "
+              },
+              {
+                "text": "1 or more cardiovascular point",
+                "bold": true
+              },
+              {
+                "text": ": low mean pressure, lactate above 5 mmol/L, or on a vasoactive drug"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Dropped",
+            "SIRS and \"severe sepsis\""
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "Warning",
+            [
+              {
+                "text": "The score names and compares cases. "
+              },
+              {
+                "text": "Do not wait for it to treat.",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sh-act",
+      "title": "Suspected septic shock: the first hour",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Oxygen. Vein within 5 minutes, or a needle in the bone. Glucose, lactate, blood culture. Antibiotic now, within 1 hour. Is there an ICU, or can you support breathing and the heart?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Balanced crystalloid 10 to 20 mL/kg, then look again: pulse, refill, liver, chest",
+          "branches": [
+            {
+              "label": "Better",
+              "outcome": "Maintenance, and look again often"
+            },
+            {
+              "label": "Still shocked, no overload",
+              "outcome": "Repeat, up to 40 to 60 mL/kg in the first hour. Start a vasoactive drug if shock goes on"
+            },
+            {
+              "label": "Liver larger, crackles, more breathing effort",
+              "outcome": "Stop fluid. Start a vasoactive drug"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is the blood pressure low?",
+          "branches": [
+            {
+              "label": "Low",
+              "outcome": "10 to 20 mL/kg at a time, up to 40 mL/kg in the first hour. Stop at overload. Arrange transfer"
+            },
+            {
+              "label": "Normal",
+              "outcome": "**No bolus.** Maintenance fluid, antibiotic, treat the cause, transfer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sh-feast",
+      "content": [
+        {
+          "text": "Why no bolus? The "
+        },
+        {
+          "text": "FEAST trial",
+          "bold": true
+        },
+        {
+          "text": " in East Africa gave febrile children with poor circulation 20 to 40 mL/kg or no bolus. More of those given a bolus died: "
+        },
+        {
+          "text": "10.6% against 7.3% at 48 hours",
+          "bold": true
+        },
+        {
+          "text": ". There was no intensive care, and many had malaria or severe anaemia. Fluid is a drug: it has a dose, an effect to look for, and a harm."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-drugs",
+      "caption": "After the fluid",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Drug and dose"
+      ],
+      "rows": [
+        {
+          "id": "r-cold",
+          "cells": [
+            "Cold skin, weak pulse, poor heart function",
+            [
+              {
+                "text": "Adrenaline",
+                "bold": true
+              },
+              {
+                "text": " from 0.05 to 0.1 microgram/kg/min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-warm",
+          "cells": [
+            "Warm skin, wide pulse pressure, low diastolic",
+            [
+              {
+                "text": "Noradrenaline",
+                "bold": true
+              },
+              {
+                "text": " from 0.05 to 0.1 microgram/kg/min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vein",
+          "cells": [
+            "No central line",
+            "Start in a good peripheral vein or the bone, and watch the site. Do not wait"
+          ]
+        },
+        {
+          "id": "r-vaso",
+          "cells": [
+            "High doses needed",
+            "Add vasopressin, or go on raising the first drug"
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Hydrocortisone",
+            "Not if fluid and vasoactive drugs work. If they fail, the evidence is unsettled: either choice is reasonable (2026). Always for known or suspected adrenal failure. Usual stress dose 50 to 100 mg/m2/day"
+          ]
+        },
+        {
+          "id": "r-tube",
+          "cells": [
+            "Intubation",
+            [
+              {
+                "text": "Give fluid and start the drug first. Ketamine. "
+              },
+              {
+                "text": "Not etomidate",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose",
+            "Below 60 mg/dL: 10% dextrose 2 mL/kg"
+          ]
+        },
+        {
+          "id": "r-ox",
+          "cells": [
+            "Oxygen, once stable",
+            "SpO2 88 to 92% is enough after resuscitation (2026). Not after a cardiac arrest: 94 to 99%"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-bolus",
+      "questionId": "q-sh-bolus"
+    },
+    {
+      "type": "table",
+      "id": "b-sh-abx",
+      "caption": "First antibiotic, by likely source",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Drug"
+      ],
+      "rows": [
+        {
+          "id": "r-com",
+          "cells": [
+            "Community, over 1 month",
+            "Ceftriaxone 100 mg/kg/day, at most 4 g. Add vancomycin or clindamycin if staphylococcus is likely"
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Under 1 month",
+            "Ampicillin with gentamicin or with cefotaxime; follow your unit's data. No ceftriaxone in a yellow newborn or with calcium infusions"
+          ]
+        },
+        {
+          "id": "r-trop",
+          "cells": [
+            "Fever in the tropics, eschar, low platelets",
+            [
+              {
+                "text": "Add "
+              },
+              {
+                "text": "doxycycline 2.2 mg/kg twice a day",
+                "bold": true
+              },
+              {
+                "text": ", at most 100 mg a dose, at any age. Test for malaria and dengue"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hosp",
+          "cells": [
+            "Hospital, or low neutrophils",
+            "An antipseudomonal drug by local pattern"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sh-dengue",
+      "title": "Where people go wrong: the septic bolus in dengue or a failing heart",
+      "content": [
+        {
+          "text": "Dengue shock has its own plan. BP still normal: 10 mL/kg over 1 hour. BP low: 20 mL/kg over 15 minutes (ICMR). Then step the rate down by haematocrit and pulse pressure. A breathless infant with a large liver and a heart rate of 240 has SVT, not sepsis. A newborn who collapses in the first 2 weeks may have a closing duct. "
+        },
+        {
+          "text": "Feel for the liver before and after every bolus.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-liver",
+      "questionId": "q-sh-liver"
+    },
+    {
+      "type": "heading",
+      "id": "h-sh-cpr",
+      "level": 1,
+      "text": "No pulse",
+      "minutes": 10
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sh-arr",
+      "title": "Cardiac arrest",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Not responding, no normal breathing, no sure pulse within 10 seconds. Start CPR, give oxygen, attach the monitor. Rhythm?",
+          "branches": [
+            {
+              "label": "VF or pulseless VT",
+              "to": "n-n2"
+            },
+            {
+              "label": "Asystole or PEA",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Shock **2 J/kg**, CPR for 2 minutes, shock **4 J/kg**, CPR for 2 minutes with adrenaline",
+          "branches": [
+            {
+              "label": "Still VF",
+              "outcome": "Shock 4 J/kg or more (never above 10 J/kg or the adult dose). Amiodarone 5 mg/kg or lidocaine 1 mg/kg. Adrenaline every 3 to 5 minutes"
+            },
+            {
+              "label": "Pulse returns",
+              "outcome": "Post-arrest care"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "**Adrenaline as early as possible**, then every 3 to 5 minutes. CPR in 2-minute blocks. Find the cause",
+          "branches": [
+            {
+              "label": "Rhythm changes to VF",
+              "to": "n-n2"
+            },
+            {
+              "label": "Pulse returns",
+              "outcome": "Post-arrest care"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-cprq",
+      "caption": "High-quality CPR",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Infant",
+        "Child"
+      ],
+      "rows": [
+        {
+          "id": "r-where",
+          "cells": [
+            "Where",
+            "Just below the nipple line",
+            "Lower half of the sternum"
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "How",
+            "Two thumbs circling the chest, or one hand",
+            "One or two hands"
+          ]
+        },
+        {
+          "id": "r-deep",
+          "cells": [
+            "Depth",
+            "About 4 cm: a third of the chest",
+            "About 5 cm"
+          ]
+        },
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "100 to 120 a minute, full recoil",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-ratio",
+          "cells": [
+            "Ratio",
+            [
+              {
+                "text": "30 to 2 alone; "
+              },
+              {
+                "text": "15 to 2 with two rescuers",
+                "bold": true
+              }
+            ],
+            "Same until puberty, then 30 to 2"
+          ]
+        },
+        {
+          "id": "r-tube",
+          "cells": [
+            "With a tube",
+            "1 breath every 2 to 3 seconds, compressions without a pause",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-dbp",
+          "cells": [
+            "If an arterial line is in",
+            "Diastolic 25 mmHg or more",
+            "30 mmHg or more from 1 year"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-doses",
+      "caption": "Arrest doses you must not have to look up",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "10 kg child"
+      ],
+      "rows": [
+        {
+          "id": "r-adr",
+          "cells": [
+            [
+              {
+                "text": "Adrenaline 1 in 10,000",
+                "bold": true
+              },
+              {
+                "text": ", IV or IO"
+              }
+            ],
+            [
+              {
+                "text": "0.01 mg/kg = "
+              },
+              {
+                "text": "0.1 mL/kg",
+                "bold": true
+              },
+              {
+                "text": ", at most 1 mg"
+              }
+            ],
+            "1 mL"
+          ]
+        },
+        {
+          "id": "r-amio",
+          "cells": [
+            "Amiodarone",
+            "5 mg/kg, at most 300 mg; up to 3 doses, the later ones at most 150 mg",
+            "50 mg"
+          ]
+        },
+        {
+          "id": "r-lido",
+          "cells": [
+            "Lidocaine",
+            "1 mg/kg",
+            "10 mg"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "10% dextrose, if glucose is low",
+            "2 mL/kg",
+            "20 mL"
+          ]
+        },
+        {
+          "id": "r-cal",
+          "cells": [
+            "10% calcium gluconate",
+            [
+              {
+                "text": "0.5 mL/kg, at most 20 mL. "
+              },
+              {
+                "text": "Only",
+                "bold": true
+              },
+              {
+                "text": " for low calcium, high potassium or calcium-channel blocker poisoning"
+              }
+            ],
+            "5 mL"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sh-ht",
+      "mnemonic": "6 H and 5 T",
+      "expansion": [
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ypovolaemia, "
+        },
+        {
+          "text": "h",
+          "bold": true
+        },
+        {
+          "text": "ypoxia, "
+        },
+        {
+          "text": "h",
+          "bold": true
+        },
+        {
+          "text": "ydrogen ion, "
+        },
+        {
+          "text": "h",
+          "bold": true
+        },
+        {
+          "text": "ypoglycaemia, "
+        },
+        {
+          "text": "h",
+          "bold": true
+        },
+        {
+          "text": "ypo- or hyperkalaemia, "
+        },
+        {
+          "text": "h",
+          "bold": true
+        },
+        {
+          "text": "ypothermia. "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "ension pneumothorax, "
+        },
+        {
+          "text": "t",
+          "bold": true
+        },
+        {
+          "text": "amponade, "
+        },
+        {
+          "text": "t",
+          "bold": true
+        },
+        {
+          "text": "oxins, "
+        },
+        {
+          "text": "t",
+          "bold": true
+        },
+        {
+          "text": "hrombosis in the lung, "
+        },
+        {
+          "text": "t",
+          "bold": true
+        },
+        {
+          "text": "hrombosis in the coronaries"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-arrest",
+      "questionId": "q-sh-arrest"
+    },
+    {
+      "type": "table",
+      "id": "b-sh-post",
+      "caption": "The pulse is back",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Target (2025)"
+      ],
+      "rows": [
+        {
+          "id": "r-ox",
+          "cells": [
+            "Oxygen, CO2",
+            "SpO2 94 to 99%; PaCO2 35 to 45 mmHg"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Pressure",
+            "Systolic and mean above the 10th centile for age"
+          ]
+        },
+        {
+          "id": "r-temp",
+          "cells": [
+            "Temperature",
+            [
+              {
+                "text": "No fever",
+                "bold": true
+              },
+              {
+                "text": ": keep at or below 37.5 C"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            "Fits",
+            "EEG if you have it; treat them"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose",
+            "Treat if low; avoid swings"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-vf",
+      "questionId": "q-sh-vf"
+    },
+    {
+      "type": "heading",
+      "id": "h-sh-fast",
+      "level": 1,
+      "text": "Too fast, or too slow, with a pulse",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-sh-svt",
+      "caption": "Sinus tachycardia or SVT?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Sinus",
+        "SVT"
+      ],
+      "rows": [
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "Infant below 220, child below 180",
+            [
+              {
+                "text": "Infant "
+              },
+              {
+                "text": "220 or more",
+                "bold": true
+              },
+              {
+                "text": ", child "
+              },
+              {
+                "text": "180 or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-start",
+          "cells": [
+            "Start",
+            "Gradual, with a cause",
+            "Sudden, vague history"
+          ]
+        },
+        {
+          "id": "r-vary",
+          "cells": [
+            "Beat to beat",
+            "Varies with crying",
+            [
+              {
+                "text": "Fixed",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            "P waves",
+            "Present, normal",
+            "Absent or odd"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sh-svtrx",
+      "caption": "Treating it",
+      "rowHeaders": true,
+      "columns": [
+        "State",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-ok",
+          "cells": [
+            "SVT, stable",
+            [
+              {
+                "text": "Ice in a bag on the forehead and upper face for 15 seconds in an infant; blowing out against resistance in a child. Then "
+              },
+              {
+                "text": "adenosine 0.1 mg/kg, at most 6 mg",
+                "bold": true
+              },
+              {
+                "text": ", fast, with a quick flush. Then 0.2 mg/kg, at most 12 mg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bad",
+          "cells": [
+            "SVT in shock",
+            [
+              {
+                "text": "Synchronised shock 0.5 to 1 J/kg",
+                "bold": true
+              },
+              {
+                "text": ", then 2 J/kg. Adenosine first only if the vein is already in"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brady",
+          "cells": [
+            "Slow, below 60, with poor circulation",
+            [
+              {
+                "text": "Oxygen and ventilation. "
+              },
+              {
+                "text": "Still below 60: compressions.",
+                "bold": true
+              },
+              {
+                "text": " Adrenaline 0.01 mg/kg, at most 1 mg. Atropine 0.02 mg/kg (least 0.1 mg, at most 0.5 mg) for vagal causes or heart block"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-sh-svtcase",
+      "title": "The baby who will not feed",
+      "presentation": "A 2-month-old has fed poorly since yesterday. She is pale and breathes fast. Pulse is 260 and does not change when she cries. Refill is 3 seconds, BP normal, liver 4 cm.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is the rhythm?",
+          "reveal": "SVT. The rate is over 220 and fixed. The liver is large because the heart is failing."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you try first?",
+          "reveal": "Ice over the forehead and upper face for 15 seconds, with the ECG running. Do not block the nose. Do not press the eyes."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "She weighs 5 kg. Adenosine dose?",
+          "reveal": "0.5 mg (0.1 mg/kg) by a large vein near the elbow, with 5 mL saline pushed at once behind it. Then 1 mg."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Which drug do you avoid at this age?",
+          "reveal": "Verapamil. It can stop an infant's heart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sh-svtq",
+      "questionId": "q-sh-svtq"
+    },
+    {
+      "type": "india",
+      "id": "b-sh-india",
+      "content": [
+        {
+          "text": "Diarrhoea, dengue, malaria, scrub typhus and scorpion sting fill Indian emergency rooms alongside bacterial sepsis, and each changes the fluid plan. MoHFW trains staff in "
+        },
+        {
+          "text": "facility-based care of newborn and childhood illness (F-IMNCI)",
+          "bold": true
+        },
+        {
+          "text": ", built on the WHO triage scheme. Call "
+        },
+        {
+          "text": "108",
+          "bold": true
+        },
+        {
+          "text": " for an ambulance, and stabilise before you send: airway, glucose, first antibiotic, a working vein, a written note, and a phone call to the receiving doctor."
+        }
+      ],
+      "sources": [
+        "MoHFW: F-IMNCI training package",
+        "WHO: emergency triage assessment and treatment (2016)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sh-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Look, breathing, skin. A normal BP does not rule out shock."
+        },
+        {
+          "id": "p-b",
+          "text": "Septic shock: antibiotic within 1 hour. With ICU, 10 to 20 mL/kg steps to 40 to 60. Without ICU and with normal pressure, no bolus."
+        },
+        {
+          "id": "p-c",
+          "text": "Feel the liver before and after each bolus."
+        },
+        {
+          "id": "p-d",
+          "text": "Adrenaline or noradrenaline through a peripheral vein beats waiting for a central line."
+        },
+        {
+          "id": "p-e",
+          "text": "Arrest: adrenaline 0.1 mL/kg of 1 in 10,000. Shock 2, then 4 J/kg."
+        },
+        {
+          "id": "p-f",
+          "text": "SVT: adenosine 0.1 then 0.2 mg/kg. In shock: 0.5 to 1 J/kg, synchronised."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sh-late",
+      "stem": "A 3-year-old with 2 days of vomiting is quiet and mottled. Pulse is 168, capillary refill 5 seconds, BP 92/60. How do you read this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not in shock, as BP is normal"
+        },
+        {
+          "key": "B",
+          "text": "Anxiety from the hospital"
+        },
+        {
+          "key": "C",
+          "text": "Compensated shock, needing treatment now"
+        },
+        {
+          "key": "D",
+          "text": "Hypotensive shock"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "BP is what we trust in adults",
+          "B": "Crying raises the pulse",
+          "D": "He looks very ill"
+        },
+        "whyRight": "Shock means too little oxygen reaches the tissues. The skin and brain show it before the cuff does.",
+        "memoryCues": [
+          "Shock is seen and felt before it is measured."
+        ],
+        "allOptions": {
+          "A": "His lowest acceptable systolic is 76, and it stays above that until late",
+          "B": "He is quiet and mottled, not upset",
+          "C": "Fast pulse, slow refill, dull child, normal BP",
+          "D": "That needs a systolic below 76"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "triage",
+        "shock"
+      ],
+      "teaches": [
+        "b-sh-tri",
+        "b-sh-vitals"
+      ]
+    },
+    {
+      "id": "q-sh-bolus",
+      "stem": "At a district hospital with no ventilator, a 5-year-old with fever has a pulse of 150, refill of 4 seconds and BP 98/60. Chest is clear, haemoglobin 10. There is no diarrhoea. What does the 2026 guideline advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "60 mL/kg of saline in the first hour"
+        },
+        {
+          "key": "B",
+          "text": "Antibiotics within the hour, maintenance fluid with no bolus, and transfer"
+        },
+        {
+          "key": "C",
+          "text": "5% albumin 20 mL/kg"
+        },
+        {
+          "key": "D",
+          "text": "Hold the antibiotic until the culture result"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Large early volumes were taught for years",
+          "C": "Albumin stays in the vessels longer",
+          "D": "Cultures guide the drug"
+        },
+        "whyRight": "Septic vessels leak. Without a ventilator or vasoactive drugs, extra fluid in the lungs and brain cannot be rescued. If the pressure falls, the advice changes: 10 to 20 mL/kg at a time.",
+        "memoryCues": [
+          "No ICU, no low pressure: no bolus."
+        ],
+        "allOptions": {
+          "A": "That range is for places with intensive care, and even there it is given in steps",
+          "B": "With no ICU and normal pressure, boluses do more harm than good",
+          "C": "It gives no benefit over crystalloid as first fluid",
+          "D": "Take the culture, but do not wait for it"
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: children (2026)"
+          },
+          {
+            "source": "FEAST trial (NEJM 2011)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "sepsis",
+        "fluids"
+      ],
+      "teaches": [
+        "b-sh-act",
+        "b-sh-feast",
+        "b-sh-phoenix"
+      ]
+    },
+    {
+      "id": "q-sh-liver",
+      "stem": "A 9-month-old with a week of cough is grey, with a pulse of 190. After 20 mL/kg of saline he breathes faster, has new crackles, and the liver is now 5 cm. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Another 20 mL/kg"
+        },
+        {
+          "key": "B",
+          "text": "Nebulised salbutamol"
+        },
+        {
+          "key": "C",
+          "text": "Furosemide alone, and send him to the ward"
+        },
+        {
+          "key": "D",
+          "text": "Stop fluid, start adrenaline, and ask for an echocardiogram: probably myocarditis"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Guidelines allow more than one bolus",
+          "B": "Cough and fast breathing suggest wheeze",
+          "C": "He is overloaded"
+        },
+        "whyRight": "Viral myocarditis looks like sepsis or bronchiolitis. The pulse is faster than the fever explains, and fluid makes the child worse.",
+        "memoryCues": [
+          "Worse after a bolus: think heart."
+        ],
+        "allOptions": {
+          "A": "New crackles and a larger liver mean stop",
+          "B": "It speeds a failing heart",
+          "C": "He is still in shock, and it does nothing for the pump",
+          "D": "The heart is the problem, and fluid has shown it"
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: children (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiogenic shock"
+      ],
+      "teaches": [
+        "b-sh-types",
+        "b-sh-drugs"
+      ]
+    },
+    {
+      "id": "q-sh-arrest",
+      "stem": "A 10 kg child with pneumonia becomes pulseless. The monitor shows a slow wide rhythm. CPR and bag ventilation with oxygen have begun, and there is a needle in the bone. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline 1 in 10,000, 1 mL by the needle, now"
+        },
+        {
+          "key": "B",
+          "text": "Shock at 2 J/kg"
+        },
+        {
+          "key": "C",
+          "text": "Atropine 0.2 mg"
+        },
+        {
+          "key": "D",
+          "text": "Intubate first, then adrenaline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A shock is the picture of resuscitation",
+          "C": "The rhythm is slow",
+          "D": "Lack of oxygen caused this"
+        },
+        "whyRight": "In arrest without a shockable rhythm, early adrenaline raises the diastolic pressure that feeds the coronary arteries. Ventilation matters as much, since the cause is lack of oxygen.",
+        "memoryCues": [
+          "Flat or slow: adrenaline first. VF: shock first."
+        ],
+        "allOptions": {
+          "A": "PEA: 0.01 mg/kg, as early as possible",
+          "B": "PEA is not shockable",
+          "C": "Atropine is not used in arrest",
+          "D": "Bag and mask is enough for now. Each minute without adrenaline lowers survival"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiac arrest"
+      ],
+      "teaches": [
+        "b-sh-arr",
+        "b-sh-doses"
+      ]
+    },
+    {
+      "id": "q-sh-vf",
+      "stem": "A 20 kg girl collapses while running. Two rescuers give CPR. The monitor shows VF, and a first shock of 40 J has just been given. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Feel for a pulse for 10 seconds"
+        },
+        {
+          "key": "B",
+          "text": "CPR at once, 15 to 2, for 2 minutes, then shock with 80 J if still in VF"
+        },
+        {
+          "key": "C",
+          "text": "Two more shocks at once"
+        },
+        {
+          "key": "D",
+          "text": "Amiodarone 100 mg now"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "You want to know if the shock worked",
+          "C": "Stacked shocks were once taught",
+          "D": "It treats VF"
+        },
+        "whyRight": "Even when a shock ends VF, the heart pumps poorly for the first minute, so compressions go on. Collapse during exercise also suggests long QT or heart muscle disease: ask about sudden deaths in the family.",
+        "memoryCues": [
+          "Shock, then straight back on the chest."
+        ],
+        "allOptions": {
+          "A": "Pausing stops the coronary flow. Check at 2 minutes",
+          "B": "No pause after the shock, and 4 J/kg next",
+          "C": "One shock at a time, with CPR between",
+          "D": "It comes after the shocks and adrenaline have failed"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiac arrest",
+        "VF"
+      ],
+      "teaches": [
+        "b-sh-arr",
+        "b-sh-cprq"
+      ]
+    },
+    {
+      "id": "q-sh-svtq",
+      "stem": "A 6-year-old has a heart rate of 230, a narrow QRS, cold mottled skin, drowsiness and BP 60/40. A drip has just failed. What is the best step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for a vein, then adenosine"
+        },
+        {
+          "key": "B",
+          "text": "Verapamil by mouth"
+        },
+        {
+          "key": "C",
+          "text": "Synchronised shock, 0.5 to 1 J/kg"
+        },
+        {
+          "key": "D",
+          "text": "Unsynchronised shock at 4 J/kg"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adenosine is the usual drug",
+          "B": "It is used in adults with SVT",
+          "D": "It is the arrest dose"
+        },
+        "whyRight": "Sedate if it causes no delay. If the first shock fails, go to 2 J/kg.",
+        "memoryCues": [
+          "Pulse there but shocked: synchronise, and start at half to one."
+        ],
+        "allOptions": {
+          "A": "He is in shock. Do not lose time over a vein",
+          "B": "It is slow and lowers pressure more",
+          "C": "SVT with shock needs electricity",
+          "D": "He has a pulse. A shock on the T wave can cause VF"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SVT"
+      ],
+      "teaches": [
+        "b-sh-svt",
+        "b-sh-svtrx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sh-1",
+      "front": "Three sides of the assessment triangle?",
+      "back": "Appearance, work of breathing, circulation to the skin.",
+      "sourceBlockId": "b-sh-tri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-2",
+      "front": "Lowest acceptable systolic BP from 1 to 10 years?",
+      "back": "70 + 2 x age in years.",
+      "sourceBlockId": "b-sh-vitals",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-3",
+      "front": "A tiring child's pulse falls from 170 to 70. Meaning?",
+      "back": "Arrest is near. Ventilate now.",
+      "sourceBlockId": "b-sh-slow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-4",
+      "front": "Septic shock in the Phoenix criteria?",
+      "back": "Sepsis with at least 1 cardiovascular point.",
+      "sourceBlockId": "b-sh-phoenix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-5",
+      "front": "Septic shock, no ICU, normal BP: bolus?",
+      "back": "No. Maintenance, antibiotic, transfer.",
+      "sourceBlockId": "b-sh-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-6",
+      "front": "Most fluid in the first hour with an ICU?",
+      "back": "40 to 60 mL/kg, in steps of 10 to 20.",
+      "sourceBlockId": "b-sh-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-7",
+      "front": "Cold shock or warm shock: which drug?",
+      "back": "Cold: adrenaline. Warm: noradrenaline.",
+      "sourceBlockId": "b-sh-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-8",
+      "front": "Sign that tells heart failure from low volume?",
+      "back": "A large liver.",
+      "sourceBlockId": "b-sh-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-9",
+      "front": "Arrest dose of adrenaline?",
+      "back": "0.1 mL/kg of 1 in 10,000 (0.01 mg/kg, at most 1 mg), every 3 to 5 minutes.",
+      "sourceBlockId": "b-sh-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-10",
+      "front": "Shock energies in VF?",
+      "back": "2 J/kg, 4 J/kg, then 4 or more, never above 10 J/kg or the adult dose.",
+      "sourceBlockId": "b-sh-arr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-11",
+      "front": "CPR ratio with two rescuers before puberty?",
+      "back": "15 to 2.",
+      "sourceBlockId": "b-sh-cprq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-12",
+      "front": "Rate that suggests SVT?",
+      "back": "220 or more in an infant, 180 or more in a child, and fixed.",
+      "sourceBlockId": "b-sh-svt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sh-13",
+      "front": "Adenosine doses?",
+      "back": "0.1 mg/kg (at most 6 mg), then 0.2 mg/kg (at most 12 mg).",
+      "sourceBlockId": "b-sh-svtrx",
+      "kind": "manual"
+    }
+  ]
+}

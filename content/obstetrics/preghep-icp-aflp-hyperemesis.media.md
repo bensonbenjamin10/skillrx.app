@@ -41,6 +41,8 @@ UNCHECKED:
 - Rifampicin 300 mg once or twice daily (reviews give 150 to 600 mg a day, PMC11505983); recheck of liver tests at 4 weeks.
 - Fibrinogen above 200 mg/dL in fatty liver; two in three with active bowel disease at conception stay active.
 
+Fact check 25 Dec 2026: confirmed thiamine 100 mg or more a day by vein as prevention (PMC13286617), domperidone usually at most one week and 30 mg a day (MHRA, gov.uk), rifampicin 300 mg twice a day (TURRIFIC trial, PMC7802989; a 2026 review gives 150 to 300 mg a day, PMC13287952), fibrinogen above 2 g/L in obstetric bleeding (Association of Anaesthetists 2025, PMC11885198; general obstetric target, not specific to fatty liver).
+
 ## Pictures to import
 | Library id | File URL | Title | Credit | Licence | sha256 |
 | --- | --- | --- | --- | --- | --- |

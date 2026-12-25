@@ -29,3 +29,5 @@ Reviewer (different agent, 25 Dec 2026):
 - Added: maximum lignocaine and paracetamol doses, as in the perioperative anaesthesia note.
 - Confirmed: PADSS dressing changes, none, up to 2, 3 or more (PMC10729443).
 - UNCHECKED: secondary haemorrhage at 7 to 10 days; 8 hours without urine as a warning sign; infant ages were read by the builder only (guideline page would not open again).
+
+- Fact check 25 Dec 2026: confirmed Infants: 60 weeks if born before 37 weeks, 44 weeks at term (Association of Anaesthetists and BADS 2019, https://core.ac.uk/download/199214128.pdf; same limits at Le Bonheur Children's Hospital 2023); corrected No urine for 8 hours as a warning sign (8 hours -> 6 hours) (post-operative advice sheets say seek care at 6 hours; no source found for 8: https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.Urinary-Retention-After-Surgery-Care-Instructions.acm0566, https://www.commonspirit.org/conditions-treatments/postoperative-urinary-retention).

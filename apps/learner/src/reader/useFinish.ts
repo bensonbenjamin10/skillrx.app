@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { rememberCompletion } from '../first-win/completion';
 import { skipSplash } from '../open/scene/moods';
 import { meetTitles } from '../open/useTitleFocus';
+import { finishedNote } from '../today/page/landed';
 import { useSession } from '../session/context';
 
 export type FinishState = { state: 'idle' } | { state: 'sending' } | { state: 'failed'; offline: boolean } | { state: 'done'; result: CompletionResponse };
@@ -14,8 +15,12 @@ export const finishFailedLine = (offline: boolean): string =>
     ? 'Couldn’t reach SkillRx to mark this topic done. Check your connection and try again. Nothing you’ve done is lost.'
     : 'Couldn’t mark this topic done. Your place and answers are saved.';
 
-/** Out of the note: to the first win after the doctor's first finish ever (spine step 9), otherwise to Today. */
-export function leaveNote(slug: string, first: boolean): void {
+/**
+ * Out of the note: to the first win after the doctor's first finish ever (spine step 9), otherwise to Today, where a note
+ * finished in this sitting (`finished`) lands in the week (ADR-0045).
+ */
+export function leaveNote(slug: string, first: boolean, finished = false): void {
+  if (finished && !first) finishedNote(slug);
   if (router.canDismiss()) router.dismissAll();
   if (first) {
     skipSplash();
@@ -63,8 +68,8 @@ export function useFinish(o: { slug: string; alreadyFinished: boolean; saveEnd: 
   const finishAndLeave = useCallback(async () => {
     const r = await record();
     // The first win follows only the finish that recorded the doctor's first topic, never a repeat or a re-read.
-    if (r) leaveNote(slug, r.firstFinish);
-  }, [record, slug]);
+    if (r) leaveNote(slug, r.firstFinish, !alreadyFinished);
+  }, [record, slug, alreadyFinished]);
 
   /** The finish as the server counts it now (a check answered after it). A failure keeps the count shown. */
   const recount = useCallback(async () => {

@@ -42,6 +42,8 @@ Reviewed 25 Dec 2026 by a second agent (claude-opus-5-6). "Primary" means the gu
 14. UNCHECKED: chlamydia test of cure at about 4 weeks in pregnancy, retest at 3 months, and clindamycin 2% cream weakening condoms (CDC pages refused; the table confirms the condom warning for ovules only). INDEX-TB text was not opened.
 15. Confirmed: genital tuberculosis regimen, 2 months HRZE then 4 months HRE, daily by weight band (PMC8402974).
 
+Fact check 25 Dec 2026: confirmed test of cure 4 weeks after treatment in pregnancy, retest at 3 months, and clindamycin cream weakening latex for 5 days (CDC 2021, PMC8344968). This closes item 14 except INDEX-TB.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

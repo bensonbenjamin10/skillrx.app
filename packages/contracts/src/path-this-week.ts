@@ -10,7 +10,7 @@ export const WeekNote = z.object({
 });
 export type WeekNote = z.infer<typeof WeekNote>;
 
-/** The notes the plan lays on one day ahead. */
+/** The notes of one day: laid on it ahead, or read on it. */
 export const WeekDay = z.object({ on: z.iso.date(), notes: z.array(WeekNote).min(1) });
 export type WeekDay = z.infer<typeof WeekDay>;
 
@@ -22,6 +22,11 @@ export const ThisWeek = z.object({
   /** Notes read since Monday on this plan, of those and the ones laid from today to Sunday (the session's own included). */
   read: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
+  /**
+   * The days of this week (Monday on) with something read on this plan, in order, today's included, for the week's pages
+   * (ADR-0045): {@link read} of them in all. Always sent; optional for older fixtures and an API a version behind.
+   */
+  done: z.array(WeekDay).optional(),
   /** Laid on today, after the session's own note. */
   today: z.array(WeekNote),
   /** The next day after today with something laid on it, in this week or a later one. Null when nothing is. */

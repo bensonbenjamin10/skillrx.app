@@ -13,6 +13,7 @@
 - Left out: invasive haemodynamic values (rarely used now); envenomation and poisoning (medicine).
 
 ## Verify
+- Corrected 25 Dec 2026: 20% lipid bolus over 2 to 3 minutes, was 1 minute (Association of Anaesthetists Quick Reference Handbook 3-10, v2, June 2023, read direct).
 Confirmed by the builder:
 - SMFM 67 read in full text: 1 to 2 L in 3 hours, noradrenaline first, antibiotics within 1 hour, insulin above 180, steroid 200 mg a day, delivery if uterine source, creatinine 1.2.
 - NICE NG255 (Nov 2025) read on nice.org.uk: 500 mL in under 15 minutes, 1 hour, oxygen 94 to 98%. Surviving Sepsis 2026: mean 65, 1 hour or 3 hours (University of Maryland summary; secondary).
@@ -29,3 +30,5 @@ Reviewer (25 Dec 2026):
 - PaCO2: below 45 to 50 (PMC12941451), below 50 (PMC9108786, PMC9732490), 50 to 60 "may be safe" (PMC9097928). Wording changed; agrees with "Asthma, pneumonia and tuberculosis" note, which tolerates up to about 60 with a normal CTG.
 - Ultrasound finds 25 to 60% of abruptions (PMC12896437, PMC12265295): "misses at least half" kept.
 - UNCHECKED (believed right): vancomycin 25 to 30 mg/kg; artesunate in all trimesters; prone below 150; NSAID limit at 20 weeks (FDA, 2020); fibrinogen under 2 g/L after trauma.
+
+- Fact check 25 Dec 2026: confirmed vancomycin 25 to 30 mg/kg load, usual ceiling 3 g (PMC13700665, PMC13589384); artesunate in all trimesters (ISCCM, PMC11369926); NSAIDs avoided from 20 weeks (FDA 2020); fibrinogen under 2 g/L as low in pregnancy and tied to severe haemorrhage in abruption (PMC11168278). No trauma guideline giving the 2 g/L figure was opened.

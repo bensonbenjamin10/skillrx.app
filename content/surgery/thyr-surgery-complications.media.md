@@ -40,3 +40,5 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - Corrected: calcitriol starts at 0.25 to 0.5 micrograms a day, not once or twice a day (PMC5314808). Added that UK guidance starts oral calcium with two 1000 mg tablets twice a day, about 4 g (PMC5314808).
 - UNCHECKED: "usually 1 to 3 g" of oral elemental calcium, kept as standard teaching; regimens in studies run from 1 to 8.4 g a day (PMC13830340).
 - UNCHECKED: permanent nerve palsy about 1 in 100; non-recurrent nerve frequency.
+
+- Fact check 25 Dec 2026: confirmed PTH above 10 pg/mL at 12 to 24 hours virtually excludes long-term hypoparathyroidism (PMC13834011); the note does not use it as a discharge rule. Oral elemental calcium of 1 to 3 g a day: no source seen gives this exact range; the Merck Manual gives 1 to 2 g and studies 1 to 8.4 g (PMC13830340), so it stands.

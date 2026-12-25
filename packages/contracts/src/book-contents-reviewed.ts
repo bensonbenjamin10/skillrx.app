@@ -17,4 +17,6 @@ export const REVIEWED_CONTENTS: Readonly<Record<string, string>> = {
   'williams-gynecology-4e': 'f0a0335bd89c7b5fe654a0f89c930ec4f46136f3d1431647e7f466e49f418f64',
   /** Orthopaedics: chapter list from the publisher's listing, pages not verified (`pagesVerified` false). */
   'apley-solomon-10e': 'dc9ce87faaae53ee157e9cc0adfdbcc462659ea0f34f505c35b02923d60b8c8b',
+  /** Paediatrics: the chapter list from the publisher's page, pages not verified. */
+  'nelson-pediatrics-22e': 'c5a06a31c70c5e814a898b0a6e6c4e553678d825f8c4f25bbd52c9545cff64eb',
 };

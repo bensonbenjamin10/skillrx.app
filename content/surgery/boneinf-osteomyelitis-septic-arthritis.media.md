@@ -33,6 +33,8 @@ Review (different agent, 25 Dec 2026):
 - Removed: the shoulder film, and its row in the image register.
 - UNCHECKED: cloxacillin being weak for Kingella.
 
+- Fact check 25 Dec 2026: confirmed Kingella has reduced susceptibility to oxacillin, the same class as cloxacillin, and to clindamycin, and is resistant to vancomycin (PMC8778174).
+
 ## Pictures to import
 
 None.

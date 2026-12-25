@@ -1,0 +1,1445 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "fluid-maintenance-electrolytes",
+    "title": "Fluids and electrolytes: what to hang, how fast, and how to correct the salts",
+    "chapter": 74,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Holliday-Segar",
+      "4-2-1 rule",
+      "Maintenance fluids",
+      "Isolyte P",
+      "Hyponatraemia",
+      "Hypernatraemia",
+      "Hyperkalaemia",
+      "Hypokalaemia",
+      "Metabolic acidosis",
+      "Anion gap",
+      "Hypocalcaemia",
+      "Fluid bolus"
+    ],
+    "alsoCovers": [
+      73,
+      75,
+      76
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AAP: maintenance intravenous fluids in children (2018)",
+      "NICE NG29: intravenous fluid therapy in children",
+      "Royal Children's Hospital Melbourne: hypernatraemia guideline",
+      "Electrolyte disorders related emergencies in children (BMC Nephrology, 2024)",
+      "Royal Children's Hospital Melbourne: hypokalaemia and hypocalcaemia guidelines",
+      "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-fl-maint",
+    "q-fl-hyperk"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fl-body",
+      "level": 1,
+      "text": "Where the water is, and what the child needs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fl-comp",
+      "content": [
+        {
+          "text": "Water makes up about "
+        },
+        {
+          "text": "75% of a term baby's weight",
+          "bold": true
+        },
+        {
+          "text": ", 60% after the first year. A baby carries more of it outside the cells, turns it over faster, loses more through the skin, and has kidneys that concentrate poorly. A day of poor drinking that an adult shrugs off can put an infant in shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-tonic",
+      "content": [
+        {
+          "text": "Sodium decides where water goes.",
+          "bold": true
+        },
+        {
+          "text": " A sodium level tells you about water, not about how much salt the body holds. Isotonic fluid stays outside the cells and fills the circulation. Dextrose is burnt within minutes, so 5% dextrose alone acts as plain water, and most of it ends up in cells, the brain included."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-hs",
+      "caption": "Maintenance, 28 days to 18 years (Holliday-Segar)",
+      "rowHeaders": true,
+      "columns": [
+        "Weight",
+        "In a day",
+        "In an hour"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "First 10 kg",
+            "100 mL/kg",
+            "4 mL/kg"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Next 10 kg (11 to 20)",
+            "Add 50 mL/kg",
+            "Add 2 mL/kg"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Each kg above 20",
+            "Add 20 mL/kg",
+            "Add 1 mL/kg"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Example, 24 kg",
+            [
+              {
+                "text": "1000 + 500 + 80 = "
+              },
+              {
+                "text": "1,580 mL",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "40 + 20 + 4 = "
+              },
+              {
+                "text": "64 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "Ceiling",
+            "About 2,400 mL",
+            "About 100 mL"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-which",
+      "content": [
+        {
+          "text": "Which bag?",
+          "bold": true
+        },
+        {
+          "text": " Isotonic, with 5% dextrose and potassium chloride 20 mmol/L once the child passes urine. Normal saline (sodium 154) or a balanced fluid such as Plasma-Lyte (140) both count. The AAP made this its advice in 2018 because isotonic fluid lowers hospital hyponatraemia without raising the risk of high sodium."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fl-isop",
+      "title": "Where people go wrong: Isolyte P by habit",
+      "content": [
+        {
+          "text": "Isolyte P holds about 25 mmol/L of sodium.",
+          "bold": true
+        },
+        {
+          "text": " It was built on the needs of a healthy child. A sick child has high ADH from pain, fever, vomiting, pneumonia or surgery, and cannot pass free water. The water stays, sodium falls, and the brain swells. Do not use it as routine maintenance beyond the newborn period, and never as a bolus or to replace losses."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-adjust",
+      "caption": "Change the rate",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Rate"
+      ],
+      "rows": [
+        {
+          "id": "r-adh",
+          "cells": [
+            "Meningitis, pneumonia, bronchiolitis, after surgery",
+            [
+              {
+                "text": "50 to 80%",
+                "bold": true
+              },
+              {
+                "text": " of maintenance, isotonic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fev",
+          "cells": [
+            "Lasting fever",
+            "Add about 12% for each degree above 38 C"
+          ]
+        },
+        {
+          "id": "r-aki",
+          "cells": [
+            "No urine from kidney failure",
+            "Insensible loss, about 400 mL/m2/day (300 to 400), plus urine"
+          ]
+        },
+        {
+          "id": "r-gi",
+          "cells": [
+            "Stomach tube or stoma losses",
+            "Replace mL for mL with normal saline and potassium 10 to 20 mmol/L"
+          ]
+        },
+        {
+          "id": "r-eat",
+          "cells": [
+            "Taking half the feeds by mouth",
+            "Halve the drip. Stop as soon as the gut works"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-maint",
+      "questionId": "q-fl-maint"
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-na",
+      "level": 1,
+      "text": "Sodium: the brain is the patient",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-fl-hypo",
+      "caption": "Low sodium (below 135): sort by volume",
+      "rowHeaders": true,
+      "columns": [
+        "Volume",
+        "Causes",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-dry",
+          "cells": [
+            [
+              {
+                "text": "Dry",
+                "bold": true
+              }
+            ],
+            "Diarrhoea, vomiting, diuretics, adrenal crisis, salt-losing kidney",
+            "Isotonic fluid; hydrocortisone if adrenal"
+          ]
+        },
+        {
+          "id": "r-norm",
+          "cells": [
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            "High ADH (SIADH), hypotonic drip, too much plain water",
+            "Restrict fluid; remove the cause"
+          ]
+        },
+        {
+          "id": "r-wet",
+          "cells": [
+            [
+              {
+                "text": "Swollen",
+                "bold": true
+              }
+            ],
+            "Nephrotic syndrome, heart or liver failure",
+            "Restrict water; treat the disease"
+          ]
+        },
+        {
+          "id": "r-false",
+          "cells": [
+            [
+              {
+                "text": "Not real",
+                "bold": true
+              }
+            ],
+            "High glucose, very high lipids",
+            "Correct for glucose: add 1.6 for each 100 mg/dL above 100"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-siadh",
+      "content": [
+        {
+          "text": "SIADH",
+          "bold": true
+        },
+        {
+          "text": " needs all of these: dilute blood (below 275 mOsm/kg), urine not dilute (above 100), urine sodium above 30 mmol/L, a normal volume, and normal thyroid, adrenal and kidney. "
+        },
+        {
+          "text": "Cerebral salt wasting",
+          "bold": true
+        },
+        {
+          "text": " looks the same on paper, but the child is "
+        },
+        {
+          "text": "dry with a large urine output",
+          "bold": true
+        },
+        {
+          "text": ". Restricting fluid there does harm."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fl-hypoact",
+      "title": "Sodium below 135",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Fit, drowsiness, vomiting with headache, or stopped breathing?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "3% saline 2 mL/kg, at most 100 mL, over 10 minutes by any vein",
+          "branches": [
+            {
+              "label": "Still fitting",
+              "outcome": "Repeat, up to 3 doses in all. A rise of 4 to 6 mmol/L is usually enough. Then slow down"
+            },
+            {
+              "label": "Stopped",
+              "outcome": "No more 3% saline. Check sodium every hour until steady, then every 4 to 6 hours"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Treat by volume state",
+          "branches": [
+            {
+              "label": "Dry",
+              "outcome": "Isotonic fluid, and watch for a sudden flood of urine"
+            },
+            {
+              "label": "Not dry",
+              "outcome": "Restrict fluid to 50 to 80% of maintenance, isotonic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fl-limit",
+      "content": [
+        {
+          "text": "Raise sodium by "
+        },
+        {
+          "text": "no more than 8 to 10 mmol/L in 24 hours",
+          "bold": true
+        },
+        {
+          "text": " once the emergency is over. A faster rise strips the myelin of the pons: days later the child cannot speak, swallow or move. A low potassium, liver disease and malnutrition raise the risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-fit",
+      "questionId": "q-fl-fit"
+    },
+    {
+      "type": "table",
+      "id": "b-fl-hyper",
+      "caption": "High sodium (above 145)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Why",
+            "Water lost (diarrhoea, poor breast milk in the first 2 weeks, diabetes insipidus), or salt gained (strong ORS, wrong formula)"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Look",
+            "Doughy skin, irritability, high cry, fits. The pulse stays good until late"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Shock",
+            "Isotonic bolus 10 mL/kg, repeated by response"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Then",
+            [
+              {
+                "text": "Deficit over "
+              },
+              {
+                "text": "48 hours",
+                "bold": true
+              },
+              {
+                "text": ", plus maintenance, with isotonic fluid and dextrose; ORS by tube is as good if the gut works"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "Speed",
+            [
+              {
+                "text": "Fall of "
+              },
+              {
+                "text": "no more than 0.5 mmol/L an hour",
+                "bold": true
+              },
+              {
+                "text": ", 10 to 12 a day. At 170 or more, take several days, with expert help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            "Fits while correcting",
+            "Often too fast: brain swelling. Stop the drip, call the ICU, and give 3% saline 2 mL/kg (at most 100 mL) if sodium fell fast. If it did not, image for a clot or bleed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-fl-breast",
+      "title": "The sleepy baby at 9 days",
+      "presentation": "A first baby, exclusively breastfed, was born at 3.0 kg and now weighs 2.4 kg. She is sleepy, jaundiced and has had one wet nappy today. Sodium is 163 mmol/L.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "How much weight has she lost?",
+          "reveal": "20%. Over 10% is abnormal at any time in the first days."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What is the cause?",
+          "reveal": "Too little milk taken. The milk itself then becomes high in sodium."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How do you treat her?",
+          "reveal": "Restore the pulse if needed. Then feed by tube with measured milk, with the deficit over 48 hours. Check sodium every 4 to 6 hours and glucose with it."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "How do you prevent the next one?",
+          "reveal": "Watch a full feed before discharge, and weigh at 3 to 5 days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-siadhq",
+      "questionId": "q-fl-siadhq"
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-k",
+      "level": 1,
+      "text": "Potassium: the heart is the patient",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-fl-klow",
+      "caption": "Low potassium (below 3.5)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Picture",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "3.0 to 3.5",
+            "None",
+            "More potassium by mouth, 2 to 4 mmol/kg/day in divided doses, at most 20 mmol a dose"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "2.5 to 3.0",
+            "Weak legs, swollen belly",
+            "By mouth if the gut works; otherwise 20 to 40 mmol/L in the drip"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Below 2.5, paralysis or ECG change",
+            "Flat T, U wave, ectopics",
+            [
+              {
+                "text": "KCl "
+              },
+              {
+                "text": "0.5 to 1 mmol/kg over 1 to 2 hours",
+                "bold": true
+              },
+              {
+                "text": ", never above "
+              },
+              {
+                "text": "0.5 mmol/kg an hour",
+                "bold": true
+              },
+              {
+                "text": " or 20 mmol an hour. In normal saline, not dextrose, by pump, in ICU with ECG monitoring; then recheck. On a ward: 0.2 mmol/kg an hour, at most 10 mmol an hour"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fl-kpush",
+      "title": "Where people go wrong: potassium by push",
+      "content": [
+        {
+          "text": "Potassium chloride is never pushed.",
+          "bold": true
+        },
+        {
+          "text": " It stops the heart. A peripheral vein takes at most "
+        },
+        {
+          "text": "40 mmol/L",
+          "bold": true
+        },
+        {
+          "text": ". A stronger mix needs a central line. Label the bag and mix it well. If potassium will not rise, check magnesium."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-ecg",
+      "caption": "High potassium: what the ECG shows as it climbs",
+      "rowHeaders": true,
+      "columns": [
+        "Level (rough guide)",
+        "ECG"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Above 6",
+            "Tall, narrow, peaked T waves"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Above 7",
+            "Long PR, flat P"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Above 8",
+            "Wide QRS, sine wave, then arrest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-klowq",
+      "questionId": "q-fl-klowq"
+    },
+    {
+      "type": "table",
+      "id": "b-fl-khigh",
+      "caption": "Treat at 6.5 or above, or at any level with ECG change",
+      "rowHeaders": true,
+      "columns": [
+        "Aim",
+        "Drug",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Protect the heart",
+                "bold": true
+              }
+            ],
+            "10% calcium gluconate",
+            [
+              {
+                "text": "0.5 mL/kg, at most 20 mL",
+                "bold": true
+              },
+              {
+                "text": ", over 5 to 10 minutes, on ECG. Repeat if the ECG has not improved"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shift",
+          "cells": [
+            [
+              {
+                "text": "Shift into cells",
+                "bold": true
+              }
+            ],
+            "Insulin with dextrose",
+            [
+              {
+                "text": "Regular insulin "
+              },
+              {
+                "text": "0.1 unit/kg with 10% dextrose 5 mL/kg",
+                "bold": true
+              },
+              {
+                "text": " over 30 minutes, at most 10 units. Glucose every 30 minutes, then hourly, for 6 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-salb",
+          "cells": [
+            "Shift",
+            "Salbutamol nebuliser",
+            "2.5 mg under 25 kg, 5 mg above"
+          ]
+        },
+        {
+          "id": "r-bic",
+          "cells": [
+            "Shift, if acidotic",
+            "Sodium bicarbonate",
+            "1 mmol/kg over 30 to 60 minutes, not in the same line as calcium"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            [
+              {
+                "text": "Remove",
+                "bold": true
+              }
+            ],
+            "Furosemide 1 mg/kg if urine passes; a binder",
+            "Dialysis if there is no urine or it keeps rising"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fl-kfalse",
+      "content": [
+        {
+          "text": "A squeezed heel or a slow difficult draw breaks red cells and gives a "
+        },
+        {
+          "text": "falsely high potassium",
+          "bold": true
+        },
+        {
+          "text": ". Repeat from a free-flowing vein, but do an ECG first. If the ECG is abnormal, treat now and argue later. And stop all potassium, in the drip, in drugs and in stored blood."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-hyperk",
+      "questionId": "q-fl-hyperk"
+    },
+    {
+      "type": "table",
+      "id": "b-fl-ca",
+      "caption": "Calcium and magnesium",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clues",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Low calcium",
+                "bold": true
+              }
+            ],
+            "Jitteriness, spasm of the hands, stridor, fits, long QT",
+            [
+              {
+                "text": "10% calcium gluconate "
+              },
+              {
+                "text": "2 mL/kg, at most 20 mL, over 10 to 20 minutes",
+                "bold": true
+              },
+              {
+                "text": ", diluted, with ECG and a good vein. Stop if the pulse slows. Some units start with 0.5 mL/kg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            [
+              {
+                "text": "Low magnesium",
+                "bold": true
+              }
+            ],
+            "Low calcium or potassium that will not correct",
+            "Magnesium sulphate 25 to 50 mg/kg, at most 2 g, over 2 to 4 hours; over 10 minutes for torsades"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fl-acid",
+      "level": 1,
+      "text": "Acid and base, in five questions",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-fl-five",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "pH",
+              "bold": true
+            },
+            {
+              "text": ": below 7.35 acidosis, above 7.45 alkalosis."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Which one fits the pH?",
+              "bold": true
+            },
+            {
+              "text": " Low bicarbonate is metabolic; high PaCO2 is respiratory."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Is the other side answering?",
+              "bold": true
+            },
+            {
+              "text": " In metabolic acidosis, expected PaCO2 = 1.5 x bicarbonate + 8, give or take 2. Higher means the child is tiring."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Anion gap",
+              "bold": true
+            },
+            {
+              "text": " = sodium - (chloride + bicarbonate). Normal is about 8 to 16."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "What does the child look like?",
+              "bold": true
+            },
+            {
+              "text": " Treat the child, not the print-out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fl-gap",
+      "caption": "Metabolic acidosis",
+      "rowHeaders": true,
+      "columns": [
+        "Gap",
+        "Causes",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High gap",
+                "bold": true
+              }
+            ],
+            "Shock (lactate), ketoacidosis, kidney failure, poisoning (salicylate, methanol, iron), inborn error of metabolism",
+            "An acid has been added"
+          ]
+        },
+        {
+          "id": "r-norm",
+          "cells": [
+            [
+              {
+                "text": "Normal gap",
+                "bold": true
+              }
+            ],
+            "Diarrhoea, renal tubular acidosis, a lot of normal saline",
+            "Bicarbonate lost, chloride up"
+          ]
+        },
+        {
+          "id": "r-alk",
+          "cells": [
+            [
+              {
+                "text": "Metabolic "
+              },
+              {
+                "text": "alkalosis",
+                "bold": true
+              }
+            ],
+            "Vomiting from pyloric stenosis, diuretics, nasogastric loss",
+            "Low chloride, low potassium. Give normal saline with potassium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fl-bicarb",
+      "content": [
+        {
+          "text": "Bicarbonate is rarely the answer.",
+          "bold": true
+        },
+        {
+          "text": " Fluids mend the acidosis of shock and diarrhoea, and insulin mends ketoacidosis. Bicarbonate can lower potassium and calcium, load sodium, and slow recovery. Keep it for renal tubular acidosis, dangerous hyperkalaemia, and some poisonings and metabolic crises."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fl-india",
+      "content": [
+        {
+          "text": "Many Indian wards still stock "
+        },
+        {
+          "text": "Isolyte P",
+          "bold": true
+        },
+        {
+          "text": " as \"the children's drip\". Use ready-made 5% dextrose in normal saline (DNS, sodium 154) instead. If there is none, take 50 mL out of a 500 mL bottle of normal saline and add 50 mL of 50% dextrose: 5% dextrose, with sodium about 139 mmol/L. Write the fluid by its sodium content, not its brand."
+        }
+      ],
+      "sources": [
+        "AAP: maintenance intravenous fluids in children (2018)",
+        "NICE NG29: intravenous fluid therapy in children"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fl-gapq",
+      "questionId": "q-fl-gapq"
+    },
+    {
+      "type": "summary",
+      "id": "b-fl-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Maintenance 100, 50, 20 mL/kg a day. Isotonic, with dextrose, and potassium once urine passes."
+        },
+        {
+          "id": "p-b",
+          "text": "Chest, brain or surgical illness: 50 to 80%."
+        },
+        {
+          "id": "p-c",
+          "text": "Low sodium with a fit: 3% saline 2 mL/kg. After that, at most 8 to 10 mmol/L a day."
+        },
+        {
+          "id": "p-d",
+          "text": "High sodium: over 48 hours, at most 0.5 mmol/L an hour."
+        },
+        {
+          "id": "p-e",
+          "text": "High potassium: calcium, then insulin with dextrose, then remove it."
+        },
+        {
+          "id": "p-f",
+          "text": "Normal-gap acidosis is from stool or kidney tubule. High gap means acid was added."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fl-maint",
+      "stem": "A 4-year-old, 16 kg, has pneumonia and cannot drink. Sodium is 134 mmol/L and she has passed urine. Which order is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isolyte P, 1,300 mL a day"
+        },
+        {
+          "key": "B",
+          "text": "5% dextrose, 1,300 mL a day"
+        },
+        {
+          "key": "C",
+          "text": "Normal saline with 5% dextrose and KCl 20 mmol/L, 650 to 1,000 mL a day"
+        },
+        {
+          "key": "D",
+          "text": "Normal saline with 5% dextrose, 2,600 mL a day"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is labelled for paediatric maintenance",
+          "B": "It gives energy and water",
+          "D": "More fluid seems kind in fever"
+        },
+        "whyRight": "Full maintenance is 1,000 + 6 x 50 = 1,300 mL. Lung disease raises ADH, so give less, and keep it isotonic. Check sodium and glucose daily.",
+        "memoryCues": [
+          "Sick child: salt in the bag, and less of it."
+        ],
+        "allOptions": {
+          "A": "Its low sodium, with high ADH in pneumonia, can cause a dangerous fall",
+          "B": "It is free water, the worst choice here",
+          "C": "Isotonic, at 50 to 80% of 1,300 mL",
+          "D": "Twice maintenance adds water that ADH will not let her pass"
+        },
+        "references": [
+          {
+            "source": "AAP: maintenance intravenous fluids in children (2018)"
+          },
+          {
+            "source": "NICE NG29: intravenous fluid therapy in children"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "maintenance fluid"
+      ],
+      "teaches": [
+        "b-fl-which",
+        "b-fl-hs"
+      ]
+    },
+    {
+      "id": "q-fl-fit",
+      "stem": "Eight hours after appendicectomy, a 20 kg boy on 0.18% saline with dextrose has a headache, vomits, then fits. Sodium is 118 mmol/L. After airway and oxygen, what is next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3% saline 40 mL over 10 minutes"
+        },
+        {
+          "key": "B",
+          "text": "Lorazepam, then a second-line anticonvulsant"
+        },
+        {
+          "key": "C",
+          "text": "Restrict fluid to half and recheck in 6 hours"
+        },
+        {
+          "key": "D",
+          "text": "Normal saline 400 mL as a bolus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the routine for any seizure",
+          "C": "It is right for a quiet child with high ADH",
+          "D": "Normal saline has more sodium than his drip"
+        },
+        "whyRight": "Hypotonic fluid with the ADH of surgery and pain has swollen his brain. A quick rise of 4 to 6 mmol/L stops the fit and brings the pressure down.",
+        "memoryCues": [
+          "Low sodium and fitting: 2 of the 3."
+        ],
+        "allOptions": {
+          "A": "2 mL/kg, repeated if he is still fitting",
+          "B": "He may get one dose, but the fit will not stop until the sodium rises",
+          "C": "He is fitting now. His brain can herniate in that time",
+          "D": "With high ADH he passes the salt and keeps the water"
+        },
+        "references": [
+          {
+            "source": "NICE NG29: intravenous fluid therapy in children"
+          },
+          {
+            "source": "Electrolyte disorders related emergencies in children (BMC Nephrology, 2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-fl-hypoact",
+        "b-fl-hypo"
+      ]
+    },
+    {
+      "id": "q-fl-siadhq",
+      "stem": "Four days after surgery for a brain tumour, a girl has sodium 122 mmol/L. Pulse is 140, she has lost 1 kg, and she passes 5 mL/kg of urine an hour. Urine sodium is 140 mmol/L. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Restrict fluid to half, as in SIADH"
+        },
+        {
+          "key": "B",
+          "text": "Desmopressin"
+        },
+        {
+          "key": "C",
+          "text": "Furosemide"
+        },
+        {
+          "key": "D",
+          "text": "Replace the urine losses with normal saline, adding 3% saline if she has symptoms"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low sodium after brain surgery suggests SIADH",
+          "B": "A large urine output suggests diabetes insipidus",
+          "C": "Urine should fall if salt is controlled"
+        },
+        "whyRight": "In SIADH the volume is normal or a little high. In salt wasting the child is dry, light and passes a lot of urine.",
+        "memoryCues": [
+          "SIADH keeps water. Salt wasting loses both."
+        ],
+        "allOptions": {
+          "A": "She is dry. Restriction can cause shock and stroke",
+          "B": "Diabetes insipidus raises sodium, and hers is low. Desmopressin would hold water and lower it further",
+          "C": "It loses more salt",
+          "D": "Dry with salty urine is cerebral salt wasting"
+        },
+        "references": [
+          {
+            "source": "Electrolyte disorders related emergencies in children (BMC Nephrology, 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SIADH",
+        "salt wasting"
+      ],
+      "teaches": [
+        "b-fl-siadh",
+        "b-fl-limit"
+      ]
+    },
+    {
+      "id": "q-fl-klowq",
+      "stem": "A 12 kg child with a week of diarrhoea cannot lift his legs. Potassium is 2.1 mmol/L with U waves on the ECG. He is passing urine. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KCl 12 mmol as a slow push over 5 minutes"
+        },
+        {
+          "key": "B",
+          "text": "More potassium by mouth, and see him tomorrow"
+        },
+        {
+          "key": "C",
+          "text": "Sodium bicarbonate first, as he will be acidotic"
+        },
+        {
+          "key": "D",
+          "text": "KCl 6 mmol in normal saline by pump over 1 hour, with ECG monitoring"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He is close to an arrhythmia, so speed seems right",
+          "B": "The oral route is safest for most",
+          "C": "Diarrhoea causes acidosis"
+        },
+        "whyRight": "Potassium below 2.5 with weakness or ECG change threatens breathing and rhythm. Correct it before you treat acidosis.",
+        "memoryCues": [
+          "Half a mmol per kg, over an hour, on the monitor."
+        ],
+        "allOptions": {
+          "A": "A push stops the heart",
+          "B": "Paralysis and ECG change need a vein and a monitor",
+          "C": "Bicarbonate pushes potassium into cells, and the level falls further",
+          "D": "0.5 mmol/kg in an hour, then measure again and repeat if needed"
+        },
+        "references": [
+          {
+            "source": "Electrolyte disorders related emergencies in children (BMC Nephrology, 2024)"
+          },
+          {
+            "source": "Royal Children's Hospital Melbourne: hypokalaemia guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypokalaemia"
+      ],
+      "teaches": [
+        "b-fl-klow",
+        "b-fl-kpush"
+      ]
+    },
+    {
+      "id": "q-fl-hyperk",
+      "stem": "A 7-year-old with kidney failure, 20 kg, has potassium 7.6 mmol/L. The ECG shows wide QRS complexes and no P waves. What is given first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Insulin with dextrose"
+        },
+        {
+          "key": "B",
+          "text": "10% calcium gluconate 10 mL over 5 to 10 minutes"
+        },
+        {
+          "key": "C",
+          "text": "A potassium binder by mouth"
+        },
+        {
+          "key": "D",
+          "text": "Furosemide 1 mg/kg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers potassium the most reliably",
+          "C": "It removes potassium from the body",
+          "D": "It is quick to give"
+        },
+        "whyRight": "Calcium restores the gap between the resting and firing levels of heart muscle. It lasts 30 to 60 minutes and does not lower potassium, so insulin follows at once, and dialysis is arranged.",
+        "memoryCues": [
+          "Calcium first, for the heart. Then shift, then remove."
+        ],
+        "allOptions": {
+          "A": "It takes 10 to 20 minutes to work. His heart may stop before that",
+          "B": "It steadies the heart within minutes, before the level changes",
+          "C": "It takes hours",
+          "D": "It needs a working kidney, and does not protect the heart"
+        },
+        "references": [
+          {
+            "source": "Electrolyte disorders related emergencies in children (BMC Nephrology, 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hyperkalaemia"
+      ],
+      "teaches": [
+        "b-fl-khigh",
+        "b-fl-ecg"
+      ]
+    },
+    {
+      "id": "q-fl-gapq",
+      "stem": "A 2-year-old with 3 days of watery stools has pH 7.28, bicarbonate 12, PaCO2 26 mmHg, sodium 138 and chloride 116. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-gap acidosis from shock"
+        },
+        {
+          "key": "B",
+          "text": "Respiratory acidosis"
+        },
+        {
+          "key": "C",
+          "text": "Normal-gap acidosis from bicarbonate lost in stool, with normal compensation"
+        },
+        {
+          "key": "D",
+          "text": "Mixed acidosis: he is tiring"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A sick child with diarrhoea often has high lactate",
+          "B": "The pH is low",
+          "D": "Fast breathing can fail"
+        },
+        "whyRight": "Stool carries away bicarbonate, and the kidney keeps chloride in its place. ORS or Ringer lactate corrects it.",
+        "memoryCues": [
+          "Gap normal: lost from the gut or the kidney tubule."
+        ],
+        "allOptions": {
+          "A": "The gap is 138 - (116 + 12) = 10, which is normal",
+          "B": "PaCO2 is low, not high",
+          "C": "Expected PaCO2 is 1.5 x 12 + 8 = 26",
+          "D": "His PaCO2 is exactly as expected"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acid-base"
+      ],
+      "teaches": [
+        "b-fl-gap",
+        "b-fl-five"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fl-1",
+      "front": "Daily maintenance for 24 kg?",
+      "back": "1,000 + 500 + 80 = 1,580 mL.",
+      "sourceBlockId": "b-fl-hs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-2",
+      "front": "Best maintenance bag for a sick child?",
+      "back": "Isotonic fluid with 5% dextrose, and KCl 20 mmol/L once urine passes.",
+      "sourceBlockId": "b-fl-which",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-3",
+      "front": "Sodium in Isolyte P?",
+      "back": "About 25 mmol/L. Not for routine maintenance.",
+      "sourceBlockId": "b-fl-isop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-4",
+      "front": "Fit from low sodium: drug and dose?",
+      "back": "3% saline 2 mL/kg, at most 100 mL, over 10 minutes.",
+      "sourceBlockId": "b-fl-hypoact",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-5",
+      "front": "Why not correct low sodium fast?",
+      "back": "Osmotic demyelination. Keep to 8 to 10 mmol/L in 24 hours.",
+      "sourceBlockId": "b-fl-limit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-6",
+      "front": "SIADH or cerebral salt wasting?",
+      "back": "Salt wasting: dry, light, large urine output. SIADH: volume normal, little urine.",
+      "sourceBlockId": "b-fl-siadh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-7",
+      "front": "Fit while correcting high sodium?",
+      "back": "Often too fast: brain swelling. Stop the drip, call the ICU, and give 3% saline 2 mL/kg if sodium fell fast.",
+      "sourceBlockId": "b-fl-hyper",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-8",
+      "front": "First drug in high potassium with ECG change?",
+      "back": "10% calcium gluconate 0.5 mL/kg, at most 20 mL.",
+      "sourceBlockId": "b-fl-khigh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-9",
+      "front": "Insulin and dextrose for high potassium?",
+      "back": "0.1 unit/kg (at most 10 units) with 10% dextrose 5 mL/kg.",
+      "sourceBlockId": "b-fl-khigh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-10",
+      "front": "Most potassium allowed in a peripheral drip?",
+      "back": "40 mmol/L. Never by push.",
+      "sourceBlockId": "b-fl-kpush",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-11",
+      "front": "Low calcium with a fit?",
+      "back": "10% calcium gluconate 2 mL/kg, at most 20 mL, over 10 to 20 minutes, with ECG.",
+      "sourceBlockId": "b-fl-ca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-12",
+      "front": "Expected PaCO2 in metabolic acidosis?",
+      "back": "1.5 x bicarbonate + 8, give or take 2.",
+      "sourceBlockId": "b-fl-five",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fl-13",
+      "front": "Vomiting baby with low chloride and high bicarbonate?",
+      "back": "Pyloric stenosis. Correct with saline and potassium before surgery.",
+      "sourceBlockId": "b-fl-gap",
+      "kind": "manual"
+    }
+  ]
+}

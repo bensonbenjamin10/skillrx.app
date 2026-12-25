@@ -48,6 +48,8 @@ Reviewed 25 Dec 2026 by a different agent (source: Europe PMC):
 - Corrected: sigmoid volvulus was called painless-looking. Added: internal hernia after gastric bypass, normal CT does not exclude it (PMC13076145).
 - Pictures: both sha256, licences and content checked, no names.
 
+- Fact check 25 Dec 2026: confirmed albendazole only after a worm block settles (PMC11361875; PMC13471436); could not confirm atropine 0.6 to 1 mg beside neostigmine: as a range; UK 2025 algorithm gives 500 micrograms, repeated to 3 mg; 0.5 mg used after neostigmine in a series; safe, left (https://www.resus.org.uk/sites/default/files/2025-10/Adult%20bradyarrhythmia%202025.pdf; PMC8490912), contrast 50 to 150 mL, clamp 2 to 4 hours: as ranges; 100 mL and 90 mL doses and clamping for 2 hours seen, 1 to 3 hours across trials; left (PMC12062880; PMC12297560; PMC12450429).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

@@ -37,6 +37,8 @@ UNCHECKED, standard teaching:
 - Node watch of 4 to 6 weeks; sternomastoid surgery after about a year; no nuts before about 5 years.
 - RBSK ages and free surgery; NTEP molecular testing of nodes.
 
+- Fact check 25 Dec 2026: confirmed No codeine under 12, none after tonsil surgery under 18 (PMC8705209 (FDA warnings), PMC9492592 (EMA)); Less bupivacaine in infants under 6 months (principle only: clearance low in young infants, adult level at about 8 months, bupivacaine SmPC https://www.medicines.org.uk/emc/product/5763/smpc; South African EML 2023 caps at 2 mg/kg under 12 months. No source gives a set figure under 6 months, and the note gives none); Clear fluid until 1 hour (ESAIC) or 2 (ASA) (PMC10947285, PMC12016447); Battery burn within 15 minutes (PMC13539702 (ESPGHAN 2026), PMC12350048); Coin out of the gullet within 24 hours (PMC13510863, PMC9911172, PMC12264791).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

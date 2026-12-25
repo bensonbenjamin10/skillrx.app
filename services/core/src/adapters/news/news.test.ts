@@ -31,6 +31,23 @@ describe('the public sources', () => {
     ]);
     expect(items[1]).toMatchObject({ textUrl: 'https://iris.who.int/x', snippet: 'Fluids' });
   });
+  it('asks PubMed for each specialty in its own journals and words', async () => {
+    const asked = async (id: string) => {
+      let term = '';
+      const spy = async (url: string) => {
+        if (url.includes('esearch')) term = new URL(url).searchParams.get('term')!;
+        return get()(url);
+      };
+      await new PublicFeeds(spy).latest(id, since);
+      return term;
+    };
+    for (const [id, journal, word] of [['anaesthesiology', '"Br J Anaesth"[ta]', 'anaesthe*[tiab]'], ['paediatrics', '"Indian Pediatr"[ta]', 'neonat*[tiab]'], ['orthopaedics', '"Spine (Phila Pa 1976)"[ta]', 'fracture*[tiab]']] as const) {
+      const term = await asked(id);
+      expect(term).toContain(journal);
+      expect(term).toContain(word);
+    }
+    expect(await asked('a-new-one')).not.toContain('[tiab] OR neonat');
+  });
   it('marks an Indian body, and goes on when a source is down', async () => {
     const { items, silent } = await new PublicFeeds(get(/rss|who/)).latest('general-medicine', new Date('2025-12-01T00:00:00Z'));
     expect(silent.sort()).toEqual(['FDA', 'WHO']);

@@ -345,7 +345,18 @@ a doctor acts on. `Today.thisWeek`, from the same plan as the session:
   weeks" and no pace word; a finish after the exam is never "On pace". "The book" is said from 100 notes on the path
   (`BOOK_FROM`); fewer are counted.
 - `weeksLine` and `weeksVersion`: the set days in words, and the version a Clear sends (sent whether or not a day is set).
+- `done`: the notes finished on each day since Monday, on this plan, oldest day first, days with none left out. An API
+  before ADR-0045 does not send it; the app then draws the days without their notes.
 - Null while nothing is published. The app then draws the seven days alone.
+
+**The open note (ADR-0045, R1-298; `service/today-page.service.ts`).** `Today.page` dresses the session's note as an open
+page: `lead`, its first words for the doctor's stage with the runs the note itself sets in bold (`content`'s
+`LeadReadService`, whole sentences, at most about 280 characters), and `left`, the minutes left and the section she
+stopped in, once she has begun (learning's shelf, counted as the Library counts it). Null without a session, in previews
+and nudges, and when it cannot be read (`PATH_TODAY_PAGE_FAILED`, Today is still sent). The app marks the bold runs in
+highlighter as the page arrives. On the FUO note it draws the fever chart; every other note shows its next section's
+name. Read, the page grows into the note (`usePageMoves`); a note finished today comes back as a page and drops into
+today's place in the week, once, and not with reduced motion.
 
 The app opens Plan with Rx over Today (`?plan=1`), and `/path` goes to Today with that query kept. `GET /v1/path/plan` is
 still read by Plan with Rx (its weeks) and by installed apps that have the tab.

@@ -42,6 +42,8 @@ From memory, please check:
 - UNCHECKED: fluid volumes by day, glucose of 47 mg/dL, tube stopping at 10 cm, repair of the atresia after 4 to 6 weeks, incidence of diaphragmatic hernia, vitamin K 0.5 mg under 1 kg. The 6-week stool check is advice, not a programme rule.
 - Pictures: both downloaded, sha256 match, CC BY, films only, no names.
 
+- Fact check 25 Dec 2026: confirmed Fluid 60 mL/kg on day 1 rising to about 150 (PMC7007668); Glucose above 47 mg/dL (2.6 mmol/L) (PMC13207171, PMC10285477, PMC12521713; thresholds vary, 40 to 47); Vitamin K 0.5 mg under 1 kg (Government of India guideline as reported at https://speciality.medicaldialogues.in/vitamin-k-deficiency-hemorrhagic-disease-government-of-india-guidelines).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

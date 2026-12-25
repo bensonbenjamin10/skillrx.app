@@ -2,6 +2,7 @@
 export { ContentModule } from './content.module';
 export { AnswerKeyService, type LiveAnswerKey, type NoteFacts } from './service/answer-key.service';
 export { type ListenOutline, ListenOutlineService } from './service/listen-outline.service';
+export { type LeadRun, LeadReadService } from './service/lead-read.service';
 export { TopicMapService } from './service/topic-map.service';
 // The updates context pins library pictures too (ADR-0038): it asks here whether they are held.
 export { MediaService } from './service/media.service';

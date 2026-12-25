@@ -31,6 +31,8 @@
 - UNCHECKED: accessory nerve 1 cm above Erb's point; first tube change at day 7; the NTEP document itself was not opened.
 - Picture: downloaded, sha256 and CC BY 4.0 match; caption agrees with the paper. No names or maker marks.
 
+- Fact check 25 Dec 2026: confirmed first tracheostomy tube change at about day 7 (PMC8411191, PMC10966685; AAO-HNS 5 to 7 days in PMC11226274); accessory nerve about 1 cm above Erb's point (PMC3250340).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

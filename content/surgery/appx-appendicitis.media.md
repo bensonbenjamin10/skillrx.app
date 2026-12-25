@@ -52,6 +52,8 @@ This section gives the current state of every item marked "open at that review" 
 - Confirmed: CODA 29% and 41% (PMC13754370); no survival gain from hemicolectomy at 1 to 2 cm (PMC10583003, PMC12650395).
 - UNCHECKED: pressure of 10 to 15 mmHg, tilt and no routine tocolytics (older SAGES edition, standard teaching; not found in the 2024 text); antibiotic doses; abscess size for drainage.
 
+- Fact check 25 Dec 2026: confirmed ceftriaxone 2 g once a day with metronidazole 500 mg every 8 hours: same regimen seen for jejunal diverticulitis; in appendicitis the same daily dose was seen as 1 g twice a day; UCLA uses 1 g once a day (PMC13283734; PMC13321721; https://asp.mednet.ucla.edu/asp/files/view/guidebook/Abdominal_Infections.pdf), no routine tocolytics in pregnancy (review of BSGE, SAGES and SOGC guidelines PMC10257531); could not confirm abscess of about 3 to 4 cm or more to drain: for the appendix itself; bowel abscess reviews use 3 to 5 cm; left (PMC12658405; PMC13465370).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

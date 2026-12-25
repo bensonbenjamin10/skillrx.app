@@ -65,3 +65,7 @@ they show on Today only to doctors who study those, so not on the admin account,
 - The first of the three is R1-292. The boards for the other two (Fix the words; Corrected on, and "Corrected since you read it") are at the foot of
   the updates canvas, https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7 (private: Benson must set its sharing), and were
   approved by Benson at 8:06 pm IST. Built as R1-293 (ADR-0043).
+- 26 Dec, 12:20 am IST: Benson wants the three new specialties (Anaesthesiology, Paediatrics, Orthopaedics) written with the suggested model,
+  gemini-4-neon, to see how it feels before the others move to it. R1-300: `GEMINI_CAREFUL_MODEL` on the server is used for the words, their
+  mending and their check; films and drawings stay on gemini-3.8-flash. As the setting is one for all specialties, the morning runs use it too
+  until it is unset. The specialties themselves come with R1-299 (another thread).

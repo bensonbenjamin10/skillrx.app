@@ -46,6 +46,8 @@ UNCHECKED: flushes cut by three quarters with oestrogen; gabapentin, oxybutynin 
 
 Where sources differ: ovarian insufficiency needs one FSH above 25 (ESHRE 2024) or two raised values (NICE). The Menopause Society recommends SSRIs and SNRIs for flushes; NICE does not want them first. Fezolinetant in India: press report and trial record disagree.
 
+Fact check 25 Dec 2026: confirmed gabapentin 300 to 900 mg and oxybutynin 2.5 to 5 mg twice a day (PMC13663626, PMC11879400), clonidine 50 then 75 micrograms twice a day (UK label, emc 6538), 35 mL/min for alendronate and zoledronic acid (PMC13607700), spine fractures after stopping denosumab (PMC13894853), more recurrence with tibolone, 15.2 against 10.7% (LIBERATE, PMC12438153).
+
 ## Pictures to import
 
 None. `b-me-kndy` reuses the library picture kndy-pathway-nk3-antagonists, already in the register.

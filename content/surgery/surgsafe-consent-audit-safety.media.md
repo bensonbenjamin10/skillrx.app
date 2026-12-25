@@ -35,6 +35,8 @@ Reviewer (different agent, 25 Dec 2026):
 - Confirmed: 2002 code, 3 years and 72 hours (PMC3970394), written consent (PMC2779959); BNSS 397 text (writinglaw.com); POCSO section 19 (PMC6829770); consumer limits (PIB 1786342); DPDP main duties from May 2027 (azbpartners.com), wording corrected.
 - UNCHECKED: V.P. Shantha; Bolam, Bolitho, Montgomery; dying declaration practice; Lancet indicator wording.
 
+- Fact check 25 Dec 2026: confirmed V.P. Shantha: paid care counts, care free to everyone does not (PMC11066725); Bolam, Bolitho, Montgomery (PMC13291786, PMC13256225); Dying declaration: magistrate, fitness certificate, doctor may record if no time (Delhi High Court Rules, https://delhihighcourt.nic.in/files/2024-04/courtrulefile_p9s0nl6u.pdf).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

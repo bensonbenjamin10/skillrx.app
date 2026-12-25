@@ -36,6 +36,8 @@ From memory, please check:
 - Picture confirmed: sha256, CC BY, caption, no names.
 - UNCHECKED: blowout repair at 1 to 2 weeks; amphotericin 5 to 10 mg/kg in the ECMM and ICMR texts themselves; sebaceous carcinoma frequency in India.
 
+- Fact check 25 Dec 2026: confirmed liposomal amphotericin B 5 to 10 mg/kg a day, 10 if the brain is involved (PMC12987872, PMC12664602); blowout repair within 2 weeks, after swelling settles (PMC7783186).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

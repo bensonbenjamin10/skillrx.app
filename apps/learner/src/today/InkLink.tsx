@@ -8,20 +8,18 @@ const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unkn
 
 interface Props {
   onPress: () => void;
-  /** Another house link on the ink card (D-53: "Your weeks ›" on a day off); default "Skip to the note". */
-  label?: string;
-  hint?: string;
-  /** Start was pressed and recall is loading: the same words, muted, and no tap. */
+  label: string;
+  hint: string;
+  /** The same words, muted, and no tap. */
   disabled: boolean;
 }
 
 /**
- * Today's quiet way past recall (boards TodaySkip*, D-52): the house link on the ink card, "Skip to the note", under
- * "Start with recall". It opens today's note as "Start the topic" does; nothing is sent and the cards stay due. The
- * link's default teal is close to invisible on the ink, so the card's own quiet teal is passed. From the keyboard on
+ * A quiet house link on Today's ink card: "Read instead" under a note she was listening to, "Your weeks ›" on a day off.
+ * The link's default teal is close to invisible on the ink, so the card's own quiet teal is passed. From the keyboard on
  * the web its box shows the 2-point ring in the same teal (the pattern `ShortcutsRow` has).
  */
-export function SkipToNoteLink({ onPress, disabled, label = 'Skip to the note', hint = 'Opens today’s note. Your recall cards stay due.' }: Props) {
+export function InkLink({ onPress, disabled, label, hint }: Props) {
   const [ring, setRing] = useState(false);
   // Focus on the link reaches its box on the web; a tap or a click is not a reason for a ring.
   const focus = {
@@ -45,7 +43,7 @@ export function SkipToNoteLink({ onPress, disabled, label = 'Skip to the note', 
 }
 
 const styles = StyleSheet.create({
-  // The box hugs the link, centred under Start, so the ring is the link's own size.
+  // The box hugs the link, centred on the card, so the ring is the link's own size.
   // At least 44 points tall (premium pass SH4), the link centred in it.
   box: { alignSelf: 'center', borderRadius: radius.sm, minHeight: touchTarget, justifyContent: 'center' },
   ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.asideActive } as ViewStyle,

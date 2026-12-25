@@ -26,3 +26,5 @@
 - Added: airway examination; pacemaker and ICD row.
 - Ferritin: a consensus used in surgery takes below 100 as deficient even without inflammation (PMC12771078); the note keeps 30, and 100 with inflammation.
 - UNCHECKED: Caprini bands (0 to 2, 3 to 4, 5 or more are the ACCP 2012 bands from memory; PMC12842806 cites an older grouping); HbA1c 8 to 8.5%; prothrombin complex dose; New Delhi as a checklist site.
+
+- Fact check 25 Dec 2026: confirmed Prothrombin complex 25 to 50 units/kg by INR (PMC13110298, PMC12283145); HbA1c limit 8 to 8.5% (PMC13074134 and PMC13803906 (UK 8.5%), PMC13607630; the 8% end was not seen in a guideline); Caprini 0 to 2, 3 to 4, 5 or more (PMC12553562, PMC13607630).

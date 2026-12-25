@@ -20,8 +20,10 @@ const words = (say: string) => ({
 /** A model that gives these answers to the call for the words, in order, and draws nothing. */
 const writer = (...answers: unknown[]) => {
   const asked: string[] = [];
-  const structured = async (r: { purpose: string }) => {
+  const structured = async (r: { purpose: string; careful?: boolean }) => {
     asked.push(r.purpose);
+    // Words are written with care; choosing and drawing are not.
+    expect(!!r.careful).toBe(r.purpose === 'updates.write' || r.purpose === 'updates.mend');
     const value = r.purpose === 'updates.write' || r.purpose === 'updates.mend' ? answers.shift() : undefined;
     return value ? { ok: true, value } : { ok: false, code: 'AI_UNAVAILABLE' };
   };

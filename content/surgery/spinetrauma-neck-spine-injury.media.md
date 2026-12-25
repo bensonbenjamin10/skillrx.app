@@ -33,6 +33,8 @@ Review, 25 Dec 2026 (second agent):
 - Picture: file downloaded, sha256 and CC BY licence match, no names or numbers on the film.
 - UNCHECKED: ASIA C and D cut-off, facet slip 25% and 50%, disability law and card (standard teaching, no page opened).
 
+- Fact check 25 Dec 2026: confirmed ASIA C and D cut-off, at least half of key muscles at grade 3 (PMC13779153, PMC12384871); facet slip about 25% one side, 50% both (orthobullets.com/spine/2064, a secondary source).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

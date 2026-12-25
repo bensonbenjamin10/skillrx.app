@@ -29,3 +29,5 @@ Review, 25 Dec 2026 (separate agent):
 6. UNCHECKED: exact ESC/EACTS mitral tissue-valve age (recommendation table is an image); arterial switch window of 2 to 3 weeks; septal defect timings; aspirin within 6 hours; cannula and suture details; PM-JAY and RBSK cover.
 
 No pictures to import.
+
+- Fact check 25 Dec 2026: confirmed aspirin within 6 hours (PMC13654880) and arterial switch at 7 days to 3 weeks (Indian consensus, indianpediatrics.net Feb 2020); corrected atrial septal defect to 2 to 4 years, and large ventricular septal defect to by 6 months, at once if failure is not controlled (Indian consensus, PMC6716301).

@@ -50,6 +50,8 @@ Reviewer, 25 Dec 2026 (claude-opus-5-6). Replaces the UNCHECKED marks above wher
 - UNCHECKED: FOGSI-ICOG review at 6 to 12 weeks; bowel preparation and antibiotic choice for sphincter repair (unit policy).
 - Pictures: files downloaded, sha256 match, CC BY 4.0 in the article, looked at against caption and alt text; no names or numbers in the margins.
 
+Fact check 25 Dec 2026: confirmed bowel preparation, IV antibiotic, lithotomy and catheter as used in a repair series (PMC9267180), and delayed repair typically more than 3 months after birth (PMC13447328; the note gives no interval); could not confirm cefazolin with metronidazole as the named choice for this operation.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

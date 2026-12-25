@@ -22,6 +22,8 @@ export interface AiRequest {
   timeoutMs?: number;
   /** `low`: think little and answer fast (grading, short rewrites). Unset: the model's default. */
   effort?: 'low';
+  /** Where a wrong word costs most and nobody waits at a screen: the vendor's stronger model, if one is set up. Slower and dearer. */
+  careful?: boolean;
 }
 
 export interface AiUsage {

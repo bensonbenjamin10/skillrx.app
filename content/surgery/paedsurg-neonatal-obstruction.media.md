@@ -36,6 +36,8 @@ From memory, please check:
 - UNCHECKED, standard teaching: three quarters of Hirschsprung's disease in the rectosigmoid; boys to girls 4 to 1 in pyloric stenosis; bolus volumes; Ringer's lactate as a wrong option.
 - Pictures: both downloaded, sha256 match, CC BY, films only, no names.
 
+- Fact check 25 Dec 2026: confirmed Vitamin K 0.5 mg under 1 kg (Government of India guideline as reported at https://speciality.medicaldialogues.in/vitamin-k-deficiency-hemorrhagic-disease-government-of-india-guidelines); Ampicillin, gentamicin and metronidazole for NEC (PMC9304938 (quoting IDSA), PMC13414674, PMC12376101); Bolus 10 mL/kg in the newborn; 10 to 20 mL/kg in pyloric stenosis (PMC13100290 (10, may repeat); PMC13130513 (20, pyloric stenosis)).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

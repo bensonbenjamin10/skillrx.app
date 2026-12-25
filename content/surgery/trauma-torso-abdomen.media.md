@@ -38,6 +38,8 @@ This section gives the current state of every item marked "open at that review" 
 - CORRECTED: blunt aortic injury target now systolic about 100 to 110 mmHg and pulse below 80 (PMC6434345, PMC11329201). The mean pressure of 60 to 70 mmHg was removed: not confirmed. What ATLS 11 says is UNCHECKED.
 - UNCHECKED: aortic grades; 14 Fr drain; arterial share of pelvic bleeding; damage control triggers; stab wound pathway; small pneumothorax seen only on CT; bladder tear repair; AAST pancreas 2024 (builder's reading).
 
+- Fact check 25 Dec 2026: confirmed damage control triggers pH under 7.2, temperature under 35 °C and over 10 units of red cells (PMC5877893); stab wound pathway, fascia intact means safe to discharge, repeated examination to 24 hours (PMC4727469); 14 Fr pigtail against 28 to 32 Fr tube, similar failure (PMC11029362). Could not confirm the base deficit figure of 8 to 10, or what ATLS 11 says on aortic targets (book not open; other published targets are systolic 100 to 120 mmHg, surgicalcriticalcare.net 2021, so the note stands).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

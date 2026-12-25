@@ -66,3 +66,17 @@ numbers and names come from public contents listings, not the print. **Every pag
 requires; no block, question or card names a page. Before any of them is published the Library must stop showing the
 placeholder page, and must show both OBGYN books (it shows one book for a specialty today). Facts not yet confirmed
 against a source are marked UNCHECKED in each note's `.media.md`.
+
+## Paediatrics (25 Dec 2026)
+
+`paediatrics/` (`nelson-pediatrics-22e`) is written the same way: without the book, from the drafting model's own knowledge,
+with every dose checked against a current guideline before review and again by a second agent. The chapter list (770 short
+chapters) is from the publisher's page, not the print, so one note teaches several chapters (`alsoCovers`). Every page is the
+placeholder 1. Facts not confirmed against a source are marked UNCHECKED in each note's `.media.md`. Shared doses are kept in
+one sheet so that notes agree: `content/chapter-maps/paediatrics-run/DOSES.md` in the project's shared files.
+
+## Orthopaedics (25 Dec 2026)
+
+`orthopaedics/` (`apley-solomon-10e`) is written the same way, without the book. Its 32 chapter names and three parts are from the
+publisher's listing, which prints no numbers; every page is the placeholder 1. A dose, limit or angle that changes care was confirmed
+in a source or left out of the note; what is standard teaching is listed in each `.media.md`. Status: `docs/handoff/2026-12-25-orthopaedics-notes.md`.

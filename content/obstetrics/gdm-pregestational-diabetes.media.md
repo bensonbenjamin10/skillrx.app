@@ -55,3 +55,5 @@ UNCHECKED:
 2. No late preterm steroids in pregestational diabetes (SMFM). Not found in open access.
 3. ACOG window for poorly controlled GDM (37 weeks to 38 weeks 6 days): the ACOG table asks for an individual decision, as the note says.
 4. Blood pressure below 130/80 before pregnancy.
+
+Fact check 25 Dec 2026: confirmed no late preterm steroids in pregestational diabetes (SMFM, in PMC13709877); 37 weeks to 38 weeks 6 days in poorly controlled GDM is usual practice after individual assessment (maternal-fetal medicine teaching deck only; the ACOG table says "individualized"). Below 130/80 mmHg is the general adult diabetes target (ADA/EASD 2026, PMC13830583); could not confirm a separate target before pregnancy.

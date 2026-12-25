@@ -28,3 +28,5 @@
 - Corrected: carcinoid block now says adrenaline is safe and that octreotide in the days before surgery is left to the team (the panel made no recommendation); 10 HU or less is "benign, nearly always an adenoma"; higher steroid dose with mitotane.
 - Added: sporadic non-functioning pancreatic NET (PMC12509299, PMC12130066), paraganglioma and functional imaging, myelolipoma, rectal NET 1 to 2 cm.
 - UNCHECKED: beta-blocker after "3 to 4 days" of alpha-blockade (sources only say after alpha-blockade works); fludrocortisone upper limit 200 micrograms; resection of insulinoma over about 4 cm (some centres use 2 to 3 cm).
+
+- Fact check 25 Dec 2026: confirmed beta-blocker not before 3 to 4 days of alpha-blockade (PMC10374018); fludrocortisone 50 to 200 micrograms lies inside the label range of 50 to 300 (emc SmPC 15664).

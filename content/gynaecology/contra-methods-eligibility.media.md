@@ -50,6 +50,8 @@ Not opened, from memory:
 - UNCHECKED: the 3-hour vomiting rule (FSRH); centchroman avoided with polycystic ovaries; LNG 52 mg for 5 years in heavy bleeding.
 - Picture: sha256, licence and margins checked.
 
+Fact check 25 Dec 2026: confirmed the 3-hour vomiting rule for the pill (FSRH 2023, NHS); centchroman not for polycystic ovarian disease (MoHFW Reference Manual for Oral Contraceptive Pills, nhm.gov.in). Could not confirm the 3 hours for emergency pills (source not opened; standard, left).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

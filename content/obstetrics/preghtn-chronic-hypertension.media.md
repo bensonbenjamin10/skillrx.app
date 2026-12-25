@@ -31,6 +31,8 @@ Picture: downloaded, hash, licence and caption match; no names on it.
 
 UNCHECKED: Giant PANDA full paper (not published when checked); advice on renin and salivary cortisol in pregnancy; ACOG on NSAIDs after birth (memory).
 
+- Fact check 25 Dec 2026: confirmed ACOG allows NSAIDs after birth with hypertension (PMC10941709, PMC13863911).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
