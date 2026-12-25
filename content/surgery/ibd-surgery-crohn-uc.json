@@ -1,0 +1,1890 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ibd-surgery-crohn-uc",
+    "title": "Surgery for Crohn's disease and ulcerative colitis, with intestinal tuberculosis as the mimic",
+    "book": "bailey-love-28e",
+    "chapter": 75,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "IBD surgery",
+      "Strictureplasty",
+      "Toxic megacolon",
+      "Acute severe ulcerative colitis",
+      "ASUC",
+      "Pouchitis",
+      "IPAA",
+      "J pouch",
+      "Ileocaecal tuberculosis",
+      "Abdominal TB",
+      "Abdominal cocoon",
+      "Truelove and Witts"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ECCO guidelines: surgical treatment of Crohn's disease (2024)",
+      "ECCO guidelines: ulcerative colitis, surgical treatment (2022)",
+      "WSES-AAST guidelines: IBD in the emergency setting (2021)",
+      "AGA guideline: pouchitis (2024)",
+      "LIR!C trial (2017) and 5-year follow-up (2020)",
+      "EARNEST trial (NEJM 2023)",
+      "TACOS trial (2024)",
+      "INDEX-TB guidelines (India)",
+      "NTEP (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ib-asuc",
+    "q-ib-tb"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ib-tell",
+      "level": 1,
+      "text": "Crohn's disease, ulcerative colitis or intestinal tuberculosis?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ib-why",
+      "content": [
+        {
+          "text": "The surgeon's plan depends on the name. "
+        },
+        {
+          "text": "Ulcerative colitis",
+          "bold": true
+        },
+        {
+          "text": " is mucosal, starts at the rectum and spreads up without gaps: removing the colon and rectum removes the bowel disease. "
+        },
+        {
+          "text": "Crohn's disease",
+          "bold": true
+        },
+        {
+          "text": " is through the whole wall, in patches from mouth to anus: surgery treats a complication, never the disease, so every centimetre of bowel counts. "
+        },
+        {
+          "text": "Intestinal tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " looks like Crohn's and is cured by drugs; giving it a biologic can kill."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ib-compare",
+      "caption": "Three diseases side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Ulcerative colitis",
+        "Crohn's disease",
+        "Intestinal tuberculosis"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Site",
+            "Rectum upwards, continuous",
+            [
+              {
+                "text": "Terminal ileum commonest; skip lesions; "
+              },
+              {
+                "text": "perianal disease",
+                "bold": true
+              }
+            ],
+            "Ileocaecal region; often one short segment"
+          ]
+        },
+        {
+          "id": "r-ulc",
+          "cells": [
+            "Ulcers",
+            "Shallow, friable mucosa, pseudopolyps",
+            "Long, along the bowel; aphthous; cobblestones",
+            [
+              {
+                "text": "Across",
+                "bold": true
+              },
+              {
+                "text": " the bowel, with a gaping ileocaecal valve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hist",
+          "cells": [
+            "Biopsy",
+            "Crypt abscesses, mucosal only",
+            "Small, few granulomas",
+            [
+              {
+                "text": "Large, "
+              },
+              {
+                "text": "caseating",
+                "bold": true
+              },
+              {
+                "text": ", joined granulomas; acid-fast bacilli in few"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ct",
+          "cells": [
+            "CT",
+            "Lead-pipe colon",
+            "Comb sign, creeping fat, fistula, abscess",
+            "Necrotic nodes, ascites, short thick segment"
+          ]
+        },
+        {
+          "id": "r-clue",
+          "cells": [
+            "Other clues",
+            "Bloody diarrhoea, urgency",
+            "Long course, relapses, smoking makes it worse",
+            "Fever, ascites, chest film changes, shorter history"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgery",
+            "Curative for the bowel disease",
+            "For complications; spare bowel",
+            "For complications; most heal on drugs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ib-tb-work",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-col",
+          "text": [
+            {
+              "text": "Ileocolonoscopy with many biopsies",
+              "bold": true
+            },
+            {
+              "text": ", from the ulcer edge and base: histology, acid-fast stain, culture (liquid medium) and Xpert MTB/RIF Ultra. Each test misses many cases, so send all."
+            }
+          ]
+        },
+        {
+          "id": "i-cte",
+          "text": [
+            {
+              "text": "CT or MR enterography",
+              "bold": true
+            },
+            {
+              "text": " for length, strictures, nodes and abscess."
+            }
+          ]
+        },
+        {
+          "id": "i-asc",
+          "text": [
+            {
+              "text": "Ascites:",
+              "bold": true
+            },
+            {
+              "text": " tap it. High protein, low serum-ascites albumin gradient (under 1.1), lymphocytes and adenosine deaminase above about 39 U/L point to tuberculosis."
+            }
+          ]
+        },
+        {
+          "id": "i-lap",
+          "text": [
+            {
+              "text": "Laparoscopy",
+              "bold": true
+            },
+            {
+              "text": " with peritoneal biopsy when doubt remains; do not give steroids to find out."
+            }
+          ]
+        },
+        {
+          "id": "i-not",
+          "text": "A positive Mantoux or interferon-gamma test shows infection at some time, not that the bowel disease is tuberculosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-tb",
+      "questionId": "q-ib-tb"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ib-att-algo",
+      "title": "Ileocaecal ulcers and you cannot tell tuberculosis from Crohn's",
+      "nodes": [
+        {
+          "id": "n-proof",
+          "text": "Caseating granuloma, acid-fast bacilli, culture or Xpert positive?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Tuberculosis. Full course of antitubercular treatment (ATT)."
+            },
+            {
+              "label": "No",
+              "to": "n-cd"
+            }
+          ]
+        },
+        {
+          "id": "n-cd",
+          "text": "Clear Crohn's: long history, perianal fistula, long ulcers, comb sign, no TB clue?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as Crohn's, with TB screening before any biologic."
+            },
+            {
+              "label": "No, still unsure",
+              "to": "n-att"
+            }
+          ]
+        },
+        {
+          "id": "n-att",
+          "text": "Start ATT and avoid steroids. Repeat colonoscopy at about 2 to 3 months. Ulcers healed?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Tuberculosis. Finish 6 months; scope again at the end."
+            },
+            {
+              "label": "No",
+              "to": "n-res"
+            }
+          ]
+        },
+        {
+          "id": "n-res",
+          "text": "Was he taking the drugs, and is resistance excluded?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Correct this first: culture, drug susceptibility, adherence."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Rebiopsy. Crohn's is now likely: change treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ib-tb-trap",
+      "title": "Where people go wrong: feeling better is not healing",
+      "content": [
+        {
+          "text": "A patient with Crohn's may feel better on ATT for a while, and a tubercular stricture may still block after cure. Judge by "
+        },
+        {
+          "text": "ulcer healing on colonoscopy",
+          "bold": true
+        },
+        {
+          "text": ", not by symptoms alone. A stricture that persists after healed ulcers is a scar, not failed treatment. Do not drift on with ATT when the ulcers have not healed: in an Indian series, Crohn's patients given a long course went on to more strictures."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ib-asuc",
+      "level": 1,
+      "text": "Acute severe colitis and toxic megacolon",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ib-asuc",
+      "content": [
+        {
+          "text": "Truelove and Witts:",
+          "bold": true
+        },
+        {
+          "text": " 6 or more bloody stools a day "
+        },
+        {
+          "text": "with any one",
+          "bold": true
+        },
+        {
+          "text": " of temperature above 37.8 °C, pulse above 90, haemoglobin below 10.5 g/dL, or ESR above 30 mm/h (or CRP above 30 mg/L). Admit. A surgeon and a stoma nurse meet the patient on day 1, not day 7."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ib-asuc-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ster",
+          "text": [
+            {
+              "text": "IV hydrocortisone 100 mg four times a day",
+              "bold": true
+            },
+            {
+              "text": ", or methylprednisolone 60 mg a day."
+            }
+          ]
+        },
+        {
+          "id": "i-test",
+          "text": "Stool for C. difficile and culture; plain film; unprepared flexible sigmoidoscopy with biopsies for cytomegalovirus."
+        },
+        {
+          "id": "i-lmwh",
+          "text": [
+            {
+              "text": "Low molecular weight heparin",
+              "bold": true
+            },
+            {
+              "text": ", even with bloody stool: clots kill these patients."
+            }
+          ]
+        },
+        {
+          "id": "i-fl",
+          "text": [
+            {
+              "text": "Fluids, "
+            },
+            {
+              "text": "potassium",
+              "bold": true
+            },
+            {
+              "text": ", blood if needed, and normal food if tolerated."
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": "Stop opioids, loperamide, anticholinergics and NSAIDs. No full colonoscopy."
+        },
+        {
+          "id": "i-scr",
+          "text": "Screen on day 1 for tuberculosis and hepatitis B, so rescue is not delayed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-day3",
+      "content": [
+        {
+          "text": "Day 3 decides.",
+          "bold": true
+        },
+        {
+          "text": " More than 8 stools a day, or 3 to 8 with CRP above 45 mg/L, predicts colectomy in about 85% (Oxford criteria). Start one rescue drug: "
+        },
+        {
+          "text": "infliximab 5 mg/kg IV",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "ciclosporin 2 mg/kg a day IV",
+          "bold": true
+        },
+        {
+          "text": ". If there is no clear response within 4 to 7 days of rescue, operate. Trying one rescue after another while the patient wastes is the usual road to death after colectomy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-tmc",
+      "content": [
+        {
+          "text": "Toxic megacolon",
+          "bold": true
+        },
+        {
+          "text": " is a colon of "
+        },
+        {
+          "text": "6 cm or more",
+          "bold": true
+        },
+        {
+          "text": " (usually the transverse) without mechanical block, in a toxic patient. Toxic means at least three of fever, pulse above 120, high white count and anaemia, plus one of dehydration, confusion, low pressure or electrolyte loss. Causes: ulcerative colitis, Crohn's, C. difficile, cytomegalovirus and other infections. Pain may fall as steroids hide peritonitis. Give broad-spectrum antibiotics, nasogastric drainage, potassium and magnesium, and examine and film the patient at least daily."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-asuc",
+      "questionId": "q-ib-asuc"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ib-tmc-pearl",
+      "content": [
+        {
+          "text": "Operate at once for "
+        },
+        {
+          "text": "perforation, massive bleeding, peritonitis or rising organ failure",
+          "bold": true
+        },
+        {
+          "text": ", and after 24 to 48 hours of full medical care if the patient is not improving (WSES-AAST 2021). Death rises several-fold once the colon has perforated."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ib-tmc-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1f2cd8b7989c91087b4a40754f82ca1c3afdafac16a97a51d7e92e5ece2bdf76",
+        "width": 750,
+        "height": 1091
+      },
+      "alt": "Plain abdominal radiograph. The transverse colon is very wide, crosses the upper abdomen and has lost its normal folds; yellow arrows mark its upper and lower walls. The descending colon is also gas-filled.",
+      "caption": "Toxic megacolon: a very wide transverse colon with lost haustra (arrows). This patient's colitis followed immune checkpoint treatment for melanoma; the film looks the same in ulcerative colitis. Measure the width and look for free gas.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Abdominal radiograph showing toxic megacolon with loss of haustra (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12302296/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2025;17(6):e86902, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-tmc",
+      "questionId": "q-ib-tmc"
+    },
+    {
+      "type": "list",
+      "id": "b-ib-stc",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-c1",
+          "text": [
+            {
+              "text": "Subtotal colectomy with end ileostomy.",
+              "bold": true
+            },
+            {
+              "text": " Never a pouch, and never a rectal dissection, in the emergency."
+            }
+          ]
+        },
+        {
+          "id": "i-c2",
+          "text": "Handle the colon as if it were wet paper. Free the splenic flexure gently; the omentum may be sealing a hole."
+        },
+        {
+          "id": "i-c3",
+          "text": [
+            {
+              "text": "Divide the ileum close to the caecum and "
+            },
+            {
+              "text": "keep the ileocolic vessels",
+              "bold": true
+            },
+            {
+              "text": ": a later pouch needs them."
+            }
+          ]
+        },
+        {
+          "id": "i-c4",
+          "text": "Divide the bowel at the lower sigmoid. Leave the superior rectal vessels and the pelvis untouched."
+        },
+        {
+          "id": "i-c5",
+          "text": "Rectal stump: close and leave long, bring under the skin or out as a mucous fistula if the wall is poor; a rectal catheter for some days lowers the risk of a blow-out."
+        },
+        {
+          "id": "i-c6",
+          "text": "Spout the ileostomy by about 2.5 cm at the marked site."
+        },
+        {
+          "id": "i-c7",
+          "text": "Continue heparin for about 4 weeks, and taper the steroids."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ib-uc",
+      "level": 1,
+      "text": "Planned surgery for ulcerative colitis: the pouch",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-ib-uc-ind",
+      "caption": "Why operate when it is not an emergency",
+      "rowHeaders": true,
+      "columns": [
+        "Reason",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-med",
+          "cells": [
+            "Drugs fail or harm",
+            "Steroid dependence, poor quality of life, growth failure in a child"
+          ]
+        },
+        {
+          "id": "r-dys",
+          "cells": [
+            "Dysplasia",
+            "A visible lesion removed completely: careful surveillance. Invisible high-grade, multifocal or unremovable dysplasia: colectomy, after a second expert pathologist agrees"
+          ]
+        },
+        {
+          "id": "r-can",
+          "cells": [
+            "Cancer",
+            "Proctocolectomy with cancer-level lymph node clearance"
+          ]
+        },
+        {
+          "id": "r-str",
+          "cells": [
+            "Stricture",
+            "Treat as cancer until proved otherwise"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-surv",
+      "content": [
+        {
+          "text": "Surveillance.",
+          "bold": true
+        },
+        {
+          "text": " Start colonoscopy at 8 years from the first symptoms, then every 1 to 5 years by risk. With "
+        },
+        {
+          "text": "primary sclerosing cholangitis",
+          "bold": true
+        },
+        {
+          "text": " start at diagnosis and repeat every year. Use high definition with dye or virtual chromoendoscopy, and scope when the colitis is quiet."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ib-uc-ops",
+      "caption": "Choices",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Good",
+        "Bad"
+      ],
+      "rows": [
+        {
+          "id": "r-ipaa",
+          "cells": [
+            [
+              {
+                "text": "Proctocolectomy with ileal pouch-anal anastomosis",
+                "bold": true
+              }
+            ],
+            "No permanent stoma. The standard for fit patients",
+            "About 5 to 6 stools a day and one at night; pouchitis; lower fertility in women"
+          ]
+        },
+        {
+          "id": "r-tpc",
+          "cells": [
+            "Proctocolectomy with end ileostomy",
+            "One operation, no pouch problems",
+            "Permanent stoma. Best for a weak sphincter, low rectal cancer, or by choice"
+          ]
+        },
+        {
+          "id": "r-ira",
+          "cells": [
+            "Colectomy with ileorectal anastomosis",
+            "No pelvic dissection",
+            "Needs a quiet, stretchy rectum and lifelong scopes; the disease and the cancer risk stay"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-pouch-tech",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "J pouch.",
+          "bold": true
+        },
+        {
+          "text": " The last 15 to 20 cm of ileum is folded and stapled into a J, then joined to the anal canal just above the dentate line, leaving a cuff of 2 cm or less. The join must reach without tension: free the small-bowel mesentery up to the duodenum. A covering loop ileostomy limits the harm of a leak. "
+        },
+        {
+          "text": "Three stages",
+          "bold": true
+        },
+        {
+          "text": " (colectomy; pouch with ileostomy; closure) suit an emergency, high-dose steroids, recent biologics or malnutrition. Two stages suit the well patient. In the pelvis, protect the "
+        },
+        {
+          "text": "hypogastric nerves",
+          "bold": true
+        },
+        {
+          "text": " (ejaculation, bladder) at the brim and the "
+        },
+        {
+          "text": "pelvic plexus",
+          "bold": true
+        },
+        {
+          "text": " (erection) at the sides."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ib-pouch-comp",
+      "caption": "After a pouch",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-leak",
+          "cells": [
+            "Pelvic sepsis or leak",
+            "Early fever, pelvic pain, urgency",
+            "CT, drain, keep the ileostomy. Untreated, it is the main cause of pouch failure"
+          ]
+        },
+        {
+          "id": "r-itis",
+          "cells": [
+            [
+              {
+                "text": "Pouchitis",
+                "bold": true
+              }
+            ],
+            "Frequency, urgency, cramps, low fever; up to half of patients at some time",
+            "Pouchoscopy and biopsy, then antibiotics"
+          ]
+        },
+        {
+          "id": "r-cuff",
+          "cells": [
+            "Cuffitis",
+            "Bleeding and urgency from the retained cuff",
+            "Mesalazine or steroid suppository"
+          ]
+        },
+        {
+          "id": "r-sten",
+          "cells": [
+            "Narrow join",
+            "Straining, thin stool",
+            "Dilate; feel it before closing the ileostomy"
+          ]
+        },
+        {
+          "id": "r-fert",
+          "cells": [
+            "Lower fertility in women",
+            "Tubes caught in pelvic scar; roughly a three-fold rise in infertility after open surgery",
+            "Discuss family plans first; laparoscopy seems better; IVF works"
+          ]
+        },
+        {
+          "id": "r-cdp",
+          "cells": [
+            "Crohn's of the pouch",
+            "Fistula late after surgery, ulcers above the pouch",
+            "Anti-TNF or another biologic; diversion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-pouchitis",
+      "content": [
+        {
+          "text": "Treat acute pouchitis",
+          "bold": true
+        },
+        {
+          "text": " with ciprofloxacin 500 mg twice a day for 2 weeks, or metronidazole 500 mg three times a day. Most settle. If it does not, check for C. difficile, cytomegalovirus, NSAID use, ischaemia and Crohn's before calling it refractory. Repeated relapse may need a longer antibiotic course. For chronic pouchitis, vedolizumab is the drug with a placebo-controlled trial behind it (EARNEST: remission 31% against 10% at week 14)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ib-pouch-pearl",
+      "content": [
+        {
+          "text": "A pouch is wrong for a patient with "
+        },
+        {
+          "text": "Crohn's perianal or small-bowel disease or a weak sphincter",
+          "bold": true
+        },
+        {
+          "text": ". Look again at the old biopsies and at the anus before you offer one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-pouch",
+      "questionId": "q-ib-pouch"
+    },
+    {
+      "type": "heading",
+      "id": "h-ib-cd",
+      "level": 1,
+      "text": "Surgery for Crohn's disease: spare the bowel",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ib-cd-ind",
+      "content": [
+        {
+          "text": "Operate for "
+        },
+        {
+          "text": "obstruction from a scarred stricture, abscess or fistula, perforation, bleeding, cancer, growth failure, or failed drugs",
+          "bold": true
+        },
+        {
+          "text": ". Surgery can also be the first choice: in short, inflamed ileocaecal disease without a stricture, laparoscopic resection matched infliximab for quality of life (LIR!C), and after 5 years most operated patients were still free of anti-TNF drugs. An inflamed stricture may open with drugs. A scarred one with a dilated bowel above it will not."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ib-cd-prep",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-p1",
+          "text": [
+            {
+              "text": "Drain first.",
+              "bold": true
+            },
+            {
+              "text": " An abscess that can be reached (about 3 cm or more) gets a percutaneous drain and antibiotics; operate later in a clean field."
+            }
+          ]
+        },
+        {
+          "id": "i-p2",
+          "text": [
+            {
+              "text": "Steroids down",
+              "bold": true
+            },
+            {
+              "text": ", to below 20 mg of prednisolone a day if possible. High-dose steroids raise septic complications more clearly than anti-TNF drugs do."
+            }
+          ]
+        },
+        {
+          "id": "i-p3",
+          "text": [
+            {
+              "text": "Feed",
+              "bold": true
+            },
+            {
+              "text": ", by mouth or tube, for some weeks if weight loss is over 10% or albumin is low. Correct iron and B12."
+            }
+          ]
+        },
+        {
+          "id": "i-p4",
+          "text": [
+            {
+              "text": "Stop smoking.",
+              "bold": true
+            },
+            {
+              "text": " It is the one recurrence risk the patient controls."
+            }
+          ]
+        },
+        {
+          "id": "i-p5",
+          "text": "Heparin prophylaxis, stoma marking, and a map of the whole bowel by MR or CT enterography."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ib-strict",
+      "caption": "Resect or widen?",
+      "rowHeaders": true,
+      "columns": [
+        "Option",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-res",
+          "cells": [
+            "Limited resection",
+            [
+              {
+                "text": "First ileocaecal disease, fistula, abscess, perforation or suspected cancer. "
+              },
+              {
+                "text": "About 2 cm of normal-looking bowel",
+                "bold": true
+              },
+              {
+                "text": " each side is enough; microscopic disease at the margin does not matter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hm",
+          "cells": [
+            "Heineke-Mikulicz strictureplasty",
+            "Stricture up to about 10 cm: cut along, close across"
+          ]
+        },
+        {
+          "id": "r-fin",
+          "cells": [
+            "Finney",
+            "About 10 to 25 cm: fold into a U"
+          ]
+        },
+        {
+          "id": "r-mich",
+          "cells": [
+            "Side-to-side isoperistaltic (Michelassi)",
+            "Longer, or many close together"
+          ]
+        },
+        {
+          "id": "r-ebd",
+          "cells": [
+            "Endoscopic balloon",
+            "Short (up to about 5 cm), straight, reachable, no abscess or fistula"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ib-strict-trap",
+      "title": "Where people go wrong: strictureplasty in the wrong bowel",
+      "content": [
+        {
+          "text": "Do not do it where there is "
+        },
+        {
+          "text": "perforation, abscess, a fistula at that site or possible cancer",
+          "bold": true
+        },
+        {
+          "text": ", in a very ill patient, or in a colonic stricture. Take a biopsy of any doubtful ulcer. Measure and write down the length of bowel left behind: the next surgeon needs it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-cd-tech",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Ileocaecal resection.",
+          "bold": true
+        },
+        {
+          "text": " Start laparoscopically. Run the whole small bowel and mark each stricture. The mesentery is thick and bleeds: use suture-ligation or a sealer, and do not trust clips. Protect the right ureter and duodenum. If a fistula runs into a healthy sigmoid or bladder, resect the diseased ileum and simply close the other side. Join with a wide side-to-side anastomosis. Kono-S joins and wide mesenteric excision aim to cut recurrence, but trials disagree (SPICY found no gain from taking more mesentery; MESOCOLIC did), so neither is routine. Avoid a join, and bring out a stoma, when two or more of these are present: sepsis, high-dose steroids, malnutrition, shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ib-recur",
+      "content": [
+        {
+          "text": "After resection.",
+          "bold": true
+        },
+        {
+          "text": " Recurrence usually starts just above the join. Colonoscopy at "
+        },
+        {
+          "text": "6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": " shows it before symptoms: grade it by the Rutgeerts score, and step up treatment at i2 or more. Smokers, repeat operations, penetrating or perianal disease: start prophylaxis with an anti-TNF or similar drug soon after surgery. Check "
+        },
+        {
+          "text": "B12",
+          "bold": true
+        },
+        {
+          "text": " when more than about 20 cm of terminal ileum has gone. Watery diarrhoea after eating may be bile acids: try cholestyramine. Fat malabsorption brings oxalate kidney stones."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-strict",
+      "questionId": "q-ib-strict"
+    },
+    {
+      "type": "table",
+      "id": "b-ib-cd-other",
+      "caption": "Other sites",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Surgery"
+      ],
+      "rows": [
+        {
+          "id": "r-colon",
+          "cells": [
+            "Colon",
+            "One segment: segmental resection. Many segments: subtotal colectomy with ileorectal join if the rectum is spared. Rectum and anus destroyed: proctocolectomy with ileostomy"
+          ]
+        },
+        {
+          "id": "r-peri",
+          "cells": [
+            "Perianal fistula",
+            [
+              {
+                "text": "MRI and examination under anaesthesia; drain pus, "
+              },
+              {
+                "text": "loose seton",
+                "bold": true
+              },
+              {
+                "text": ", then anti-TNF. Do not lay open a complex fistula. Flap or LIFT repair only when the rectum is quiet"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-duo",
+          "cells": [
+            "Duodenum",
+            "Balloon, strictureplasty or gastrojejunostomy; not resection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-recur",
+      "questionId": "q-ib-recur"
+    },
+    {
+      "type": "heading",
+      "id": "h-ib-tb",
+      "level": 1,
+      "text": "Abdominal tuberculosis in the surgeon's hands",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ib-tb-types",
+      "content": [
+        {
+          "text": "Four forms: "
+        },
+        {
+          "text": "luminal",
+          "bold": true
+        },
+        {
+          "text": " (ulcers, a thick mass, strictures), "
+        },
+        {
+          "text": "peritoneal",
+          "bold": true
+        },
+        {
+          "text": " (ascites, or dry and matted), "
+        },
+        {
+          "text": "nodal",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "solid organ",
+          "bold": true
+        },
+        {
+          "text": ". The patient comes with months of colicky pain, evening fever, weight loss and a right iliac fossa mass, or as an emergency with obstruction or perforation. Test for HIV and diabetes in all, and film the chest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ib-tb-surg",
+      "caption": "ATT first; surgery for complications",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Surgery"
+      ],
+      "rows": [
+        {
+          "id": "r-str",
+          "cells": [
+            "Stricture without complete block",
+            "ATT and a soft diet. In pooled studies about 3 in 4 improve and about 1 in 5 need surgery"
+          ]
+        },
+        {
+          "id": "r-short",
+          "cells": [
+            "One short stricture that still blocks",
+            "Strictureplasty or balloon dilatation"
+          ]
+        },
+        {
+          "id": "r-many",
+          "cells": [
+            "Several strictures close together",
+            "One limited resection"
+          ]
+        },
+        {
+          "id": "r-mass",
+          "cells": [
+            "Ileocaecal mass that blocks",
+            [
+              {
+                "text": "Limited ileocaecal resection",
+                "bold": true
+              },
+              {
+                "text": "; an extensive hemicolectomy is not needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-perf",
+          "cells": [
+            "Perforation",
+            "Resect the segment, usually with a stoma if there is sepsis or malnutrition. Simple closure leaks"
+          ]
+        },
+        {
+          "id": "r-coc",
+          "cells": [
+            "Cocoon (bowel wrapped in a membrane)",
+            "ATT; careful release only if obstructed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ib-bypass",
+      "content": [
+        {
+          "text": "Do not bypass",
+          "bold": true
+        },
+        {
+          "text": " a tubercular segment. A blind loop brings bacterial overgrowth, malabsorption and fistula, and later drugs still have to treat the diseased bowel."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ib-india",
+      "content": [
+        {
+          "text": "India has a rising load of inflammatory bowel disease on top of endemic tuberculosis. Notify every tuberculosis case (Nikshay) and use the national regimen: isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months, then isoniazid, rifampicin and ethambutol for 4, in weight-band tablets each day. "
+        },
+        {
+          "text": "INDEX-TB",
+          "bold": true
+        },
+        {
+          "text": " advises 6 months for abdominal disease. Tuberculosis can reactivate on anti-TNF even after a negative screen, so ask about fever and weight at every visit. In an Indian single-centre trial (TACOS), adding tofacitinib 10 mg three times a day to steroids raised day-7 response in acute severe colitis to 83% against 59%. A second placebo trial (2026), stopped early, showed no clear fall in treatment failure, and in another 10 mg twice a day did as well as three times. It remains off-label, with a clot and infection risk."
+        }
+      ],
+      "sources": [
+        "INDEX-TB guidelines (India) for extrapulmonary tuberculosis",
+        "National TB Elimination Programme (NTEP)",
+        "TACOS trial, Am J Gastroenterol 2024; two later tofacitinib trials, J Crohns Colitis 2026"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ib-tbsurg",
+      "questionId": "q-ib-tbsurg"
+    },
+    {
+      "type": "summary",
+      "id": "b-ib-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Ulcers across the bowel, gaping valve, necrotic nodes and ascites: tuberculosis. Long ulcers, cobblestones, perianal fistula: Crohn's."
+        },
+        {
+          "id": "p2",
+          "text": "In doubt: ATT without steroids, and repeat colonoscopy at 2 to 3 months for ulcer healing."
+        },
+        {
+          "id": "p3",
+          "text": "Acute severe colitis: IV steroids, heparin, infection tests. Day 3 rule, one rescue drug, then colectomy."
+        },
+        {
+          "id": "p4",
+          "text": "Colon of 6 cm or more with toxicity: toxic megacolon. Subtotal colectomy and end ileostomy; leave the pelvis alone."
+        },
+        {
+          "id": "p5",
+          "text": "Pouch: never in the emergency, never with Crohn's perianal disease. Pouchitis: ciprofloxacin for 2 weeks."
+        },
+        {
+          "id": "p6",
+          "text": "Crohn's: drain sepsis, cut steroids, feed, then resect with 2 cm margins or widen the stricture."
+        },
+        {
+          "id": "p7",
+          "text": "Scope 6 to 12 months after a Crohn's resection."
+        },
+        {
+          "id": "p8",
+          "text": "Tubercular bowel: drugs first, limited resection for complications, no bypass."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ib-tb",
+      "stem": "A 29-year-old woman has 4 months of right iliac fossa pain, evening fever and weight loss. Colonoscopy shows ulcers running across the caecum and a gaping ileocaecal valve. CT shows nodes with dark centres and some ascites. Which diagnosis fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Crohn's disease"
+        },
+        {
+          "key": "B",
+          "text": "Ulcerative colitis"
+        },
+        {
+          "key": "C",
+          "text": "Intestinal tuberculosis"
+        },
+        {
+          "key": "D",
+          "text": "Caecal cancer"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The terminal ileum and a young patient say Crohn's. Its ulcers run along the bowel and its nodes are not necrotic.",
+          "B": "Ulcers in the colon suggest it. It starts in the rectum and spares nodes.",
+          "D": "A mass with weight loss needs biopsy. Fever, ascites with necrotic nodes and age point elsewhere."
+        },
+        "whyRight": [
+          {
+            "text": "Ulcers across the bowel follow the lymphatics that circle it. With a gaping valve, necrotic nodes, ascites and fever, "
+          },
+          {
+            "text": "tuberculosis",
+            "bold": true
+          },
+          {
+            "text": " leads. Take many biopsies for histology, stain, culture and Xpert before starting drugs."
+          }
+        ],
+        "memoryCues": [
+          "Tuberculosis goes across; Crohn's goes along."
+        ],
+        "allOptions": {
+          "A": "Long ulcers, skip areas, perianal disease.",
+          "B": "Rectum upwards, continuous.",
+          "C": "Correct: transverse ulcers, gaping valve, necrotic nodes, ascites, fever.",
+          "D": "Always biopsy; less likely here."
+        },
+        "references": [
+          {
+            "source": "INDEX-TB guidelines (India)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Look at the direction",
+          "body": "Ulcers across the bowel, or along it?"
+        },
+        {
+          "kind": "compare",
+          "title": "Two lists",
+          "body": "Tuberculosis: across, gaping valve, necrotic nodes, ascites, caseation. Crohn's: along, cobblestones, perianal fistula, comb sign."
+        },
+        {
+          "kind": "concept",
+          "title": "When you cannot tell",
+          "body": "Give ATT without steroids and look again at 2 to 3 months."
+        },
+        {
+          "kind": "recap",
+          "title": "Cost of a mistake",
+          "body": "A biologic given to missed tuberculosis can kill."
+        }
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "Crohn's"
+      ],
+      "teaches": [
+        "b-ib-compare"
+      ]
+    },
+    {
+      "id": "q-ib-asuc",
+      "stem": "A 31-year-old man with ulcerative colitis has had IV hydrocortisone for 3 days. He passes 6 bloody stools a day and the CRP is 68 mg/L. The abdomen is soft and the film shows no dilatation. Infection tests are negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue steroids for 7 more days"
+        },
+        {
+          "key": "B",
+          "text": "Start infliximab or ciclosporin and plan for colectomy if it fails"
+        },
+        {
+          "key": "C",
+          "text": "Emergency proctocolectomy with a pouch"
+        },
+        {
+          "key": "D",
+          "text": "Add oral mesalazine and loperamide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids sometimes take time. By day 3 this combination predicts failure, and delay makes surgery more dangerous.",
+          "C": "The risk of colectomy is high, so going early seems wise. He can still have rescue, and a pouch is never made in this state.",
+          "D": "It treats the diarrhoea. Loperamide can bring on toxic megacolon."
+        },
+        "whyRight": [
+          {
+            "text": "He has 3 to 8 stools with CRP above 45 mg/L on day 3: about an 85% chance of colectomy without rescue. Give "
+          },
+          {
+            "text": "infliximab or ciclosporin",
+            "bold": true
+          },
+          {
+            "text": " now, with the surgeon already involved, and set the date for the decision."
+          }
+        ],
+        "memoryCues": [
+          "8 stools, or 3 and 45."
+        ],
+        "allOptions": {
+          "A": "Prolonged failing steroids raise mortality.",
+          "B": "Correct: he meets the Oxford criteria.",
+          "C": "If surgery is needed: subtotal colectomy and ileostomy.",
+          "D": "Contraindicated in acute severe colitis."
+        },
+        "references": [
+          {
+            "source": "ECCO guidelines: ulcerative colitis"
+          },
+          {
+            "source": "ACG guideline: ulcerative colitis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute severe colitis",
+        "Oxford criteria"
+      ],
+      "teaches": [
+        "b-ib-asuc",
+        "b-ib-day3"
+      ]
+    },
+    {
+      "id": "q-ib-tmc",
+      "stem": "A woman with acute severe colitis on day 4 of steroids has a pulse of 128, is confused, and her transverse colon measures 8 cm. After 48 hours of full support and antibiotics the width is 9 cm. There is no free gas. Which operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Subtotal colectomy with end ileostomy"
+        },
+        {
+          "key": "B",
+          "text": "Proctocolectomy with ileal pouch"
+        },
+        {
+          "key": "C",
+          "text": "Colonoscopic decompression"
+        },
+        {
+          "key": "D",
+          "text": "Loop ileostomy alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It cures the disease in one step. In a toxic patient on steroids the pouch would leak.",
+          "C": "It works in pseudo-obstruction and looks gentler. This wall is inflamed through and will perforate.",
+          "D": "A smaller operation seems safer. It leaves the toxic colon in place."
+        },
+        "whyRight": [
+          {
+            "text": "She is toxic and not improving after 48 hours. Waiting for free gas means waiting for a much higher death rate. "
+          },
+          {
+            "text": "Subtotal colectomy with end ileostomy",
+            "bold": true
+          },
+          {
+            "text": " is the safe operation; the rectum is dealt with months later."
+          }
+        ],
+        "memoryCues": [
+          "Sick colon out, pelvis untouched."
+        ],
+        "allOptions": {
+          "A": "Correct: removes the sick colon and leaves the pelvis for later.",
+          "B": "An elective, staged operation.",
+          "C": "Not for toxic megacolon.",
+          "D": "Does not remove the source."
+        },
+        "references": [
+          {
+            "source": "ECCO guidelines: surgical treatment of ulcerative colitis"
+          },
+          {
+            "source": "WSES-AAST guidelines: inflammatory bowel disease in the emergency setting (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxic megacolon"
+      ],
+      "teaches": [
+        "b-ib-tmc",
+        "b-ib-tmc-pearl"
+      ]
+    },
+    {
+      "id": "q-ib-pouch",
+      "stem": "Three years after a pouch for ulcerative colitis, a man has 12 loose stools a day with urgency and cramps for a week. He takes no NSAIDs. Pouchoscopy shows an inflamed pouch with normal bowel above it; the stool test for C. difficile is negative. First treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pouch excision"
+        },
+        {
+          "key": "B",
+          "text": "Vedolizumab"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone 40 mg"
+        },
+        {
+          "key": "D",
+          "text": "Ciprofloxacin 500 mg twice a day for 2 weeks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He feels the pouch has failed. This is a common, treatable problem.",
+          "B": "It has trial evidence in the pouch. That was for chronic disease after antibiotics.",
+          "C": "Steroids calmed his colitis before. Pouchitis is driven by bacteria and answers to antibiotics."
+        },
+        "whyRight": [
+          {
+            "text": "This is a first attack of acute pouchitis. "
+          },
+          {
+            "text": "Ciprofloxacin",
+            "bold": true
+          },
+          {
+            "text": " for 2 weeks, or metronidazole, settles most. Look for a cause and consider other drugs only if it persists or keeps returning."
+          }
+        ],
+        "memoryCues": [
+          "Pouchitis: bacteria, so antibiotics."
+        ],
+        "allOptions": {
+          "A": "For a failed pouch after all else.",
+          "B": "For chronic pouchitis.",
+          "C": "Not first line.",
+          "D": "Correct: first-line for acute pouchitis."
+        },
+        "references": [
+          {
+            "source": "AGA guideline: pouchitis (2024)"
+          },
+          {
+            "source": "EARNEST trial (NEJM 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pouchitis"
+      ],
+      "teaches": [
+        "b-ib-pouch-comp",
+        "b-ib-pouchitis"
+      ]
+    },
+    {
+      "id": "q-ib-strict",
+      "stem": "A 40-year-old man with Crohn's disease has had two ileal resections and has 170 cm of small bowel left. He has three scarred jejunal strictures of 4 cm each, well apart, with dilated bowel between. There is no abscess or fistula. Best operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resect the whole segment holding all three"
+        },
+        {
+          "key": "B",
+          "text": "Three Heineke-Mikulicz strictureplasties"
+        },
+        {
+          "key": "C",
+          "text": "Bypass from the first loop to the ileum"
+        },
+        {
+          "key": "D",
+          "text": "Infliximab and wait"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One join feels safer than three repairs. He would be left close to intestinal failure.",
+          "C": "It avoids touching diseased bowel. The blind loop grows bacteria and may hide a cancer.",
+          "D": "It heals inflamed strictures. These are scarred, with dilated bowel above."
+        },
+        "whyRight": [
+          {
+            "text": "Each stricture is under 10 cm, scarred and free of sepsis, and he is at risk of short bowel. Cut along each stricture and close across it: the "
+          },
+          {
+            "text": "Heineke-Mikulicz",
+            "bold": true
+          },
+          {
+            "text": " strictureplasty keeps all his bowel. Biopsy any suspicious ulcer."
+          }
+        ],
+        "memoryCues": [
+          "Cut long, close wide.",
+          "10, 25, beyond: Heineke-Mikulicz, Finney, Michelassi."
+        ],
+        "allOptions": {
+          "A": "Costs bowel he cannot spare.",
+          "B": "Correct: short strictures, no sepsis, little bowel to spare.",
+          "C": "Abandoned except in the duodenum.",
+          "D": "Works for inflammation, not scar."
+        },
+        "references": [
+          {
+            "source": "ECCO guidelines on therapeutics in Crohn's disease: surgical treatment (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Crohn's",
+        "strictureplasty"
+      ],
+      "teaches": [
+        "b-ib-strict",
+        "b-ib-strict-trap"
+      ]
+    },
+    {
+      "id": "q-ib-recur",
+      "stem": "A smoker has an ileocaecal resection for penetrating Crohn's disease. He feels well at 6 months. What does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing until symptoms return"
+        },
+        {
+          "key": "B",
+          "text": "Lifelong prednisolone"
+        },
+        {
+          "key": "C",
+          "text": "Help to stop smoking, drug prophylaxis and a colonoscopy at 6 to 12 months"
+        },
+        {
+          "key": "D",
+          "text": "A yearly barium study only"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He is well, and scopes are unpleasant. Ulcers appear many months before symptoms.",
+          "B": "Steroids worked before. They do not prevent recurrence and cause harm.",
+          "D": "Imaging the small bowel seems complete. It misses early ulcers at the join."
+        },
+        "whyRight": [
+          {
+            "text": "Smoking and penetrating disease put him at "
+          },
+          {
+            "text": "high risk",
+            "bold": true
+          },
+          {
+            "text": ". He needs help to stop, prophylaxis (usually an anti-TNF) and a colonoscopy at 6 to 12 months, with treatment stepped up if the Rutgeerts score is i2 or more."
+          }
+        ],
+        "memoryCues": [
+          "Look before he feels it."
+        ],
+        "allOptions": {
+          "A": "Misses silent recurrence.",
+          "B": "No role in maintenance.",
+          "C": "Correct: he is at high risk.",
+          "D": "Colonoscopy sees the join."
+        },
+        "references": [
+          {
+            "source": "ECCO guidelines: Crohn's disease"
+          },
+          {
+            "source": "AGA guideline: Crohn's disease after surgical resection"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "recurrence",
+        "Rutgeerts"
+      ],
+      "teaches": [
+        "b-ib-recur"
+      ]
+    },
+    {
+      "id": "q-ib-tbsurg",
+      "stem": "At emergency laparotomy a malnourished man has a free perforation just above a tubercular ileal stricture, with 1 litre of pus. What is the best procedure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Simple closure of the hole"
+        },
+        {
+          "key": "B",
+          "text": "Ileotransverse bypass"
+        },
+        {
+          "key": "C",
+          "text": "Right hemicolectomy with wide clearance"
+        },
+        {
+          "key": "D",
+          "text": "Limited resection of the segment with a stoma, then ATT"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick in a sick man. The tissue is diseased, there is a block just beyond, and it will leak.",
+          "B": "It gets round the diseased part. The hole remains, and a blind loop follows.",
+          "C": "It treats the disease like a cancer. Drugs cure what is left behind."
+        },
+        "whyRight": [
+          {
+            "text": "Remove the short segment that holds the hole and the stricture. With pus and malnutrition, "
+          },
+          {
+            "text": "bring out the ends",
+            "bold": true
+          },
+          {
+            "text": " and do not risk a join. Send tissue for histology, culture and Xpert, and start ATT. Close the stoma after treatment."
+          }
+        ],
+        "memoryCues": [
+          "Resect short, avoid joins in pus, let the drugs do the rest."
+        ],
+        "allOptions": {
+          "A": "High risk of leak and fistula.",
+          "B": "Leaves the diseased segment.",
+          "C": "Too much surgery.",
+          "D": "Correct: removes hole and stricture without a risky join."
+        },
+        "references": [
+          {
+            "source": "INDEX-TB guidelines (India)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "perforation"
+      ],
+      "teaches": [
+        "b-ib-tb-surg",
+        "b-ib-bypass"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ib-ulcer",
+      "front": "Direction of ulcers: tuberculosis against Crohn's?",
+      "back": "Tuberculosis: across the bowel. Crohn's: along it.",
+      "sourceBlockId": "b-ib-compare",
+      "kind": "manual",
+      "sourcePart": "r-ulc"
+    },
+    {
+      "id": "c-ib-gran",
+      "front": "Granulomas in intestinal tuberculosis?",
+      "back": "Large, joined together and caseating.",
+      "sourceBlockId": "b-ib-compare",
+      "kind": "manual",
+      "sourcePart": "r-hist"
+    },
+    {
+      "id": "c-ib-att",
+      "front": "How do you judge a trial of ATT?",
+      "back": "Ulcer healing on colonoscopy at about 2 to 3 months, not symptoms alone.",
+      "sourceBlockId": "b-ib-tb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-tw",
+      "front": "Truelove and Witts acute severe colitis?",
+      "back": "6 or more bloody stools a day with any one of: temperature above 37.8 °C, pulse above 90, haemoglobin below 10.5 g/dL, ESR above 30.",
+      "sourceBlockId": "b-ib-asuc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-ox",
+      "front": "Oxford criteria on day 3?",
+      "back": "More than 8 stools, or 3 to 8 with CRP above 45 mg/L: about 85% need colectomy.",
+      "sourceBlockId": "b-ib-day3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-resc",
+      "front": "Rescue doses in steroid-refractory colitis?",
+      "back": "Infliximab 5 mg/kg IV, or ciclosporin 2 mg/kg a day IV.",
+      "sourceBlockId": "b-ib-day3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-tmc",
+      "front": "Definition of toxic megacolon?",
+      "back": "Colon of 6 cm or more, without mechanical block, with systemic toxicity.",
+      "sourceBlockId": "b-ib-tmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-stc",
+      "front": "Emergency operation for ulcerative colitis?",
+      "back": "Subtotal colectomy with end ileostomy. Leave the pelvis alone.",
+      "sourceBlockId": "b-ib-stc",
+      "kind": "manual",
+      "sourcePart": "i-c1"
+    },
+    {
+      "id": "c-ib-psc",
+      "front": "Ulcerative colitis with sclerosing cholangitis: surveillance?",
+      "back": "Colonoscopy from diagnosis, every year.",
+      "sourceBlockId": "b-ib-surv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-pouchno",
+      "front": "Who should not have an ileal pouch?",
+      "back": "Crohn's perianal or small-bowel disease, or a weak sphincter.",
+      "sourceBlockId": "b-ib-pouch-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ib-pouchitis",
+      "front": "First-line treatment of acute pouchitis?",
+      "back": "Ciprofloxacin 500 mg twice a day for 2 weeks, or metronidazole.",
+      "sourceBlockId": "b-ib-pouchitis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-margin",
+      "front": "Margin for resection in Crohn's disease?",
+      "back": "About 2 cm of normal-looking bowel.",
+      "sourceBlockId": "b-ib-strict",
+      "kind": "manual",
+      "sourcePart": "r-res"
+    },
+    {
+      "id": "c-ib-lengths",
+      "front": "Strictureplasty by length?",
+      "back": "Up to 10 cm Heineke-Mikulicz; 10 to 25 cm Finney; longer, side-to-side isoperistaltic.",
+      "sourceBlockId": "b-ib-strict",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-steroid",
+      "front": "Steroid target before Crohn's surgery?",
+      "back": "Below 20 mg of prednisolone a day, if possible.",
+      "sourceBlockId": "b-ib-cd-prep",
+      "kind": "manual",
+      "sourcePart": "i-p2"
+    },
+    {
+      "id": "c-ib-scope",
+      "front": "When to scope after an ileocaecal resection for Crohn's?",
+      "back": "At 6 to 12 months.",
+      "sourceBlockId": "b-ib-recur",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ib-seton",
+      "front": "First step for a complex perianal Crohn's fistula?",
+      "back": "Drain pus and place a loose seton, then anti-TNF.",
+      "sourceBlockId": "b-ib-cd-other",
+      "kind": "manual",
+      "sourcePart": "r-peri"
+    },
+    {
+      "id": "c-ib-bypass",
+      "front": "Why not bypass a tubercular segment?",
+      "back": "Blind loop: overgrowth, malabsorption, fistula.",
+      "sourceBlockId": "b-ib-bypass",
+      "kind": "auto"
+    },
+    {
+      "id": "c-ib-perf",
+      "front": "Tubercular bowel perforation: operation?",
+      "back": "Resect the segment; stoma if septic or malnourished. Not simple closure.",
+      "sourceBlockId": "b-ib-tb-surg",
+      "kind": "manual",
+      "sourcePart": "r-perf"
+    }
+  ]
+}

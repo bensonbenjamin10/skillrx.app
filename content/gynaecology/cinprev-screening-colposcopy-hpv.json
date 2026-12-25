@@ -1,0 +1,2320 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cinprev-screening-colposcopy-hpv",
+    "title": "Cervical precancer: HPV, screening, colposcopy and treatment of CIN",
+    "book": "williams-gynecology-4e",
+    "chapter": 29,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "CIN",
+      "Cervical intraepithelial neoplasia",
+      "HPV vaccine",
+      "Pap smear",
+      "VIA",
+      "Colposcopy",
+      "LLETZ",
+      "LEEP",
+      "Bethesda",
+      "VIN",
+      "VaIN",
+      "Adenocarcinoma in situ"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO guideline: screening and treatment of cervical pre-cancer lesions, 2nd edition (2021)",
+      "WHO guideline: use of HPV DNA genotyping in cervical screening (2026)",
+      "WHO position paper on HPV vaccines (2022)",
+      "ASCCP risk-based management consensus guidelines (2019, with later updates)",
+      "NHS England: cervical screening programme and colposcopy management",
+      "American Cancer Society: screening for cervical cancer (2025)",
+      "SGO recommendations: adenocarcinoma in situ of the cervix (2020)",
+      "MoHFW operational framework: screening of common cancers",
+      "MoHFW and PIB: national HPV vaccination, February 2026"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cin-1618",
+    "q-cin-preg"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cin-hpv",
+      "level": 1,
+      "text": "HPV, CIN and the vaccine",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cin-tz",
+      "content": [
+        {
+          "text": "Everything here happens in one ring of tissue. At puberty the acid of the vagina turns exposed glandular epithelium into squamous epithelium (metaplasia). The area between the old and the new squamocolumnar junction is the "
+        },
+        {
+          "text": "transformation zone",
+          "bold": true
+        },
+        {
+          "text": ", and its immature cells are where HPV takes hold. With age the junction moves up into the canal, out of sight. Every test must sample this zone, and every treatment must remove or destroy all of it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cin-natural",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-common",
+          "text": [
+            {
+              "text": "Infection is common:",
+              "bold": true
+            },
+            {
+              "text": " most sexually active people meet HPV. About 9 in 10 infections clear, or fall below detection, within 2 years."
+            }
+          ]
+        },
+        {
+          "id": "i-persist",
+          "text": [
+            {
+              "text": "Persistence is the danger:",
+              "bold": true
+            },
+            {
+              "text": " the same high-risk type found again and again. HPV 16 persists and progresses most; 16 and 18 cause about 70% of cancers."
+            }
+          ]
+        },
+        {
+          "id": "i-mech",
+          "text": [
+            {
+              "text": "Mechanism:",
+              "bold": true
+            },
+            {
+              "text": " the viral genome integrates, and E6 (against p53) and E7 (against Rb) are over-produced. p16 rises as a result, which is why pathologists stain for it."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": [
+            {
+              "text": "Time:",
+              "bold": true
+            },
+            {
+              "text": " CIN 3 can follow infection within a few years; invasion takes 10 to 20 more. HIV and transplant drugs shorten this."
+            }
+          ]
+        },
+        {
+          "id": "i-help",
+          "text": [
+            {
+              "text": "What helps the virus:",
+              "bold": true
+            },
+            {
+              "text": " smoking, immunosuppression, long use of the combined pill, many births, other infections."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-grades",
+      "caption": "CIN and the two-tier names",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Two-tier name",
+        "Abnormal cells fill",
+        "What it tends to do"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "CIN 1",
+            "Low-grade lesion (LSIL)",
+            "Lower third",
+            "A sign of infection. Most regress"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "CIN 2",
+            "High-grade (HSIL) if p16 is positive",
+            "Up to two-thirds",
+            "About half regress within 2 years; about 1 in 5 progress to CIN 3 or worse"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "CIN 3 (includes carcinoma in situ)",
+            "HSIL",
+            "More than two-thirds, or all",
+            [
+              {
+                "text": "The true precancer. Untreated, "
+              },
+              {
+                "text": "about 3 in 10 become invasive over 30 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ais",
+          "cells": [
+            "Adenocarcinoma in situ (AIS)",
+            "A separate name",
+            "Glands, often high in the canal and in patches",
+            "Precancer of adenocarcinoma; easily missed on a smear"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-vaccines",
+      "caption": "HPV vaccines: virus-like particles of the L1 coat protein, no live virus",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "Types covered",
+        "Prevents"
+      ],
+      "rows": [
+        {
+          "id": "r-2v",
+          "cells": [
+            "Bivalent",
+            "16, 18",
+            "The cancers caused by 16 and 18"
+          ]
+        },
+        {
+          "id": "r-4v",
+          "cells": [
+            "Quadrivalent (including the Indian-made one)",
+            "6, 11, 16, 18",
+            "As above, and most genital warts (6 and 11)"
+          ]
+        },
+        {
+          "id": "r-9v",
+          "cells": [
+            "Nonavalent",
+            "6, 11, 16, 18, 31, 33, 45, 52, 58",
+            "Types behind about 90% of cervical cancers"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-doses",
+      "caption": "How many doses?",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "WHO position (2022)",
+        "Licensed schedule in India"
+      ],
+      "rows": [
+        {
+          "id": "r-9",
+          "cells": [
+            "9 to 14 years",
+            "1 or 2 doses",
+            "2 doses, 6 to 12 months apart"
+          ]
+        },
+        {
+          "id": "r-15",
+          "cells": [
+            "15 to 20 years",
+            "1 or 2 doses",
+            "3 doses at 0, 2 and 6 months"
+          ]
+        },
+        {
+          "id": "r-21",
+          "cells": [
+            "21 years and over",
+            "2 doses, 6 months apart",
+            "3 doses at 0, 2 and 6 months, to 26 or 45 by product"
+          ]
+        },
+        {
+          "id": "r-imm",
+          "cells": [
+            "HIV or other immune problem, any age",
+            "At least 2, ideally 3",
+            "3 doses"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cin-vaxfacts",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-before",
+          "text": [
+            {
+              "text": "Best before first sex. It "
+            },
+            {
+              "text": "prevents and does not treat",
+              "bold": true
+            },
+            {
+              "text": ": it clears neither an infection nor CIN. No HPV test is needed before it."
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": "Do not give it in pregnancy. If a dose was given by accident, no harm is expected; finish the course after birth. Breastfeeding is fine."
+        },
+        {
+          "id": "i-faint",
+          "text": "Teenagers faint: give it seated and watch for 15 minutes. The only true bar is a severe allergy to a dose or a component."
+        },
+        {
+          "id": "i-screen",
+          "text": [
+            {
+              "text": "A vaccinated woman is still screened",
+              "bold": true
+            },
+            {
+              "text": ", because other types cause cancer."
+            }
+          ]
+        },
+        {
+          "id": "i-after",
+          "text": "Vaccination around the time of a LLETZ may lower recurrence, but trials are small and mixed. Offer it because she is eligible, not as a treatment."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cin-vax-india",
+      "content": [
+        {
+          "text": "The national programme began on "
+        },
+        {
+          "text": "28 February 2026",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "one free dose of the quadrivalent vaccine for girls aged 14",
+          "bold": true
+        },
+        {
+          "text": ", voluntary and with a parent's consent. The Indian-made quadrivalent vaccine is licensed for girls and boys and was prequalified by WHO in September 2026. Outside the programme FOGSI and other societies advise the licensed schedule, with 9 to 14 years as the best age. The WHO targets for 2030 are 90-70-90: girls vaccinated by 15, women screened by 35 and again by 45, and disease treated."
+        }
+      ],
+      "sources": [
+        "MoHFW and PIB: national HPV vaccination, February 2026",
+        "AOGIN India policy statement on HPV vaccination (2026)",
+        "WHO position paper on HPV vaccines (2022)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-vaccine",
+      "questionId": "q-cin-vaccine"
+    },
+    {
+      "type": "heading",
+      "id": "h-cin-screen",
+      "level": 1,
+      "text": "Screening: which test, whom, how often",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-cin-tests",
+      "caption": "The three kinds of test",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Strength",
+        "Weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-hpv",
+          "cells": [
+            [
+              {
+                "text": "HPV DNA test",
+                "bold": true
+              }
+            ],
+            "Finds over 9 in 10 with CIN 2 or worse; a negative protects for 5 years or more; she can take the sample herself",
+            "Finds harmless infections as well, so positives need sorting. Not useful under 25 to 30"
+          ]
+        },
+        {
+          "id": "r-cyto",
+          "cells": [
+            "Cytology (Pap smear or liquid-based)",
+            "Specific",
+            "Misses 3 to 5 in 10 lesions in one round; needs a laboratory, training and repeats every 3 years"
+          ]
+        },
+        {
+          "id": "r-via",
+          "cells": [
+            "VIA: 3 to 5% acetic acid, look after 1 minute",
+            "Cheap, immediate, no laboratory",
+            "Depends on the examiner; poor after the menopause, when the junction is inside the canal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-programmes",
+      "caption": "Who is screened, and how",
+      "rowHeaders": true,
+      "columns": [
+        "Body",
+        "Start and stop",
+        "Test and interval"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO, general population",
+            "30 to 49 years first; stop after 50 with two negative tests in a row",
+            [
+              {
+                "text": "HPV DNA every 5 to 10 years",
+                "bold": true
+              },
+              {
+                "text": ". Where it is not ready: VIA or cytology every 3 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-whohiv",
+          "cells": [
+            "WHO, women with HIV",
+            [
+              {
+                "text": "From "
+              },
+              {
+                "text": "25",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "HPV DNA "
+              },
+              {
+                "text": "every 3 to 5 years",
+                "bold": true
+              },
+              {
+                "text": ", always with a triage test"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-india",
+          "cells": [
+            "India, national programme",
+            "30 to 65 years",
+            [
+              {
+                "text": "VIA every 5 years",
+                "bold": true
+              },
+              {
+                "text": ", by trained nurses and health workers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acs",
+          "cells": [
+            "American Cancer Society (2025)",
+            "25 to 65 years",
+            [
+              {
+                "text": "HPV test every 5 years on a clinician's sample, "
+              },
+              {
+                "text": "every 3 years if self-collected",
+                "bold": true
+              },
+              {
+                "text": ". Otherwise co-test every 5 or cytology every 3 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "When to stop at 65 (American Cancer Society)",
+            "Enough normal tests",
+            "Negative HPV tests at about 60 and 65, and no CIN 2 or worse in the past 25 years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-who26",
+      "content": [
+        {
+          "text": "What do you do with a positive HPV test? WHO's general plans are "
+        },
+        {
+          "text": "screen and treat",
+          "bold": true
+        },
+        {
+          "text": " (treat every positive woman) or "
+        },
+        {
+          "text": "screen, triage and treat",
+          "bold": true
+        },
+        {
+          "text": ". Its "
+        },
+        {
+          "text": "2026 guideline",
+          "bold": true
+        },
+        {
+          "text": " adds the HPV type. Where at least 60% of women complete each step, treat women with "
+        },
+        {
+          "text": "16, 18, 45, 31, 33, 35, 52 or 58",
+          "bold": true
+        },
+        {
+          "text": ", and triage those with 39, 51, 56 or 59. Where fewer return, treat every positive woman at the same visit: some are over-treated, but fewer are lost. For triage it now prefers VIA or a colposcopic look over cytology or dual stain. \"Treat\" means ablation if she is eligible, and excision if she is not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-self",
+      "content": [
+        {
+          "text": "Self-collection:",
+          "bold": true
+        },
+        {
+          "text": " a vaginal swab tested by PCR is nearly as sensitive as a clinician's sample, and reaches women who never come. Because the swab does not sample the cervix, a positive woman needs an examination for the next step. Do not use it for bleeding, for follow-up of an abnormal result, or after treatment. "
+        },
+        {
+          "text": "After hysterectomy",
+          "bold": true
+        },
+        {
+          "text": " stop screening if the cervix is gone and she never had CIN 2 or worse. If she did, take samples from the vault for 25 years."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cin-trap-visible",
+      "title": "Where people go wrong: a screening test for a woman with symptoms",
+      "content": [
+        {
+          "text": "Screening is for women who are well. Bleeding after sex, bleeding after the menopause or a visible growth needs "
+        },
+        {
+          "text": "an examination and a biopsy",
+          "bold": true
+        },
+        {
+          "text": ", whatever the last smear said. Two other errors: HPV testing of women under 25, which finds infections that will clear, and screening every year, which finds more regressing lesions and prevents hardly any more cancers."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cin-india",
+      "content": [
+        {
+          "text": "A nurse can do VIA at a health and wellness centre. "
+        },
+        {
+          "text": "Positive:",
+          "bold": true
+        },
+        {
+          "text": " a sharp, dense white patch touching the junction. Eligible women can have thermal ablation the same day; the rest go for colposcopy. A growth is "
+        },
+        {
+          "text": "suspected cancer",
+          "bold": true
+        },
+        {
+          "text": " and is referred at once. National coverage is very low: in NFHS-5 about 2 in 100 women had ever been screened, so offer it at any visit after 30. Indian HPV tests have been validated and HPV-based screening is under discussion, but VIA is still the test in the national programme."
+        }
+      ],
+      "sources": [
+        "MoHFW operational framework: screening of common cancers",
+        "NFHS-5 (2019 to 2021)",
+        "WHO guideline: use of HPV DNA genotyping in cervical screening (2026)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-hiv",
+      "questionId": "q-cin-hiv"
+    },
+    {
+      "type": "heading",
+      "id": "h-cin-results",
+      "level": 1,
+      "text": "The abnormal result: Bethesda, risk and colposcopy",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-cin-bethesda",
+      "caption": "Bethesda report and the usual next step from 25 years",
+      "rowHeaders": true,
+      "columns": [
+        "Report",
+        "Means",
+        "Next step (ASCCP)"
+      ],
+      "rows": [
+        {
+          "id": "r-nilm",
+          "cells": [
+            "NILM",
+            "No lesion",
+            [
+              {
+                "text": "HPV negative: routine. HPV positive: "
+              },
+              {
+                "text": "repeat in 1 year",
+                "bold": true
+              },
+              {
+                "text": "; colposcopy if still positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-1618",
+          "cells": [
+            "Any cytology with HPV 16 or 18",
+            "Highest-risk types",
+            [
+              {
+                "text": "Colposcopy",
+                "bold": true
+              },
+              {
+                "text": ", even with a normal smear"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ascus",
+          "cells": [
+            "ASC-US",
+            "Doubtful squamous cells",
+            "Test for HPV. Negative: repeat in 3 years. Positive: colposcopy"
+          ]
+        },
+        {
+          "id": "r-lsil",
+          "cells": [
+            "LSIL",
+            "HPV effect, CIN 1",
+            "Colposcopy if HPV positive or unknown; repeat in 1 year if negative"
+          ]
+        },
+        {
+          "id": "r-asch",
+          "cells": [
+            "ASC-H",
+            "High-grade cannot be excluded",
+            [
+              {
+                "text": "Colposcopy",
+                "bold": true
+              },
+              {
+                "text": ", whatever the HPV result"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hsil",
+          "cells": [
+            "HSIL",
+            "CIN 2 or 3 likely",
+            [
+              {
+                "text": "Colposcopy, or "
+              },
+              {
+                "text": "straight to excision",
+                "bold": true
+              },
+              {
+                "text": "; excision is preferred with HPV 16"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-agc",
+          "cells": [
+            "AGC (atypical glandular cells)",
+            "Cervix, endometrium, or beyond",
+            [
+              {
+                "text": "Colposcopy with endocervical curettage, and endometrial biopsy",
+                "bold": true
+              },
+              {
+                "text": " from 35 years or with abnormal bleeding or risk factors"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-risk",
+      "caption": "ASCCP: the risk of CIN 3 or worse decides, not the label",
+      "rowHeaders": true,
+      "columns": [
+        "Risk now",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-60",
+          "cells": [
+            "60% or more",
+            "Excision without biopsy preferred"
+          ]
+        },
+        {
+          "id": "r-25",
+          "cells": [
+            "25 to 59%",
+            "Excision, or colposcopy with biopsy"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "4 to 24%",
+            "Colposcopy"
+          ]
+        },
+        {
+          "id": "r-055",
+          "cells": [
+            "Under 4%, and 0.55% or more at 5 years",
+            "Repeat in 1 year"
+          ]
+        },
+        {
+          "id": "r-015",
+          "cells": [
+            "0.15 to 0.54% at 5 years",
+            "Repeat in 3 years"
+          ]
+        },
+        {
+          "id": "r-0",
+          "cells": [
+            "Under 0.15% at 5 years",
+            "Back to routine, 5 years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-riskuse",
+      "content": [
+        {
+          "text": "The same report can carry a different risk in two women. "
+        },
+        {
+          "text": "A negative HPV test or a normal colposcopy in the past few years lowers it; HPV 16, a past CIN 2 or worse, or an unknown history raises it.",
+          "bold": true
+        },
+        {
+          "text": " So a first low-grade smear after a recent negative HPV test can wait a year. The app or web tool does the sum from her past results. "
+        },
+        {
+          "text": "Dual stain",
+          "bold": true
+        },
+        {
+          "text": " (p16 with Ki-67 in the same cell) is an accepted triage in the US: positive goes to colposcopy, negative to a repeat in 1 year, except with HPV 16 or 18, which go anyway."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-agc",
+      "questionId": "q-cin-agc"
+    },
+    {
+      "type": "list",
+      "id": "b-cin-colpo",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look",
+          "text": [
+            {
+              "text": "Look at the vulva, vagina and cervix. Clean gently. A "
+            },
+            {
+              "text": "green filter",
+              "bold": true
+            },
+            {
+              "text": " shows vessels best."
+            }
+          ]
+        },
+        {
+          "id": "i-tz",
+          "text": [
+            {
+              "text": "Find the squamocolumnar junction and name the zone: "
+            },
+            {
+              "text": "type 1",
+              "bold": true
+            },
+            {
+              "text": " all on the outside, "
+            },
+            {
+              "text": "type 2",
+              "bold": true
+            },
+            {
+              "text": " partly in the canal but all visible, "
+            },
+            {
+              "text": "type 3",
+              "bold": true
+            },
+            {
+              "text": " not fully visible."
+            }
+          ]
+        },
+        {
+          "id": "i-acid",
+          "text": [
+            {
+              "text": "Apply "
+            },
+            {
+              "text": "3 to 5% acetic acid for a full minute",
+              "bold": true
+            },
+            {
+              "text": ". Cells with dense nuclei turn white."
+            }
+          ]
+        },
+        {
+          "id": "i-iodine",
+          "text": [
+            {
+              "text": "Apply "
+            },
+            {
+              "text": "Lugol's iodine",
+              "bold": true
+            },
+            {
+              "text": " (Schiller test). Normal squamous cells hold glycogen and stain mahogany; abnormal cells, glandular cells and scars stay mustard yellow. Ask about iodine allergy."
+            }
+          ]
+        },
+        {
+          "id": "i-biopsy",
+          "text": [
+            {
+              "text": "Take "
+            },
+            {
+              "text": "2 to 4 biopsies",
+              "bold": true
+            },
+            {
+              "text": " from every white area, the worst first. One biopsy misses many lesions."
+            }
+          ]
+        },
+        {
+          "id": "i-ecc",
+          "text": [
+            {
+              "text": "Add endocervical curettage when the junction is not seen, and with ASC-H, HSIL, AGC, AIS or HPV 16 or 18. "
+            },
+            {
+              "text": "Never in pregnancy.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-signs",
+      "caption": "What the colposcope shows",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Low grade",
+        "High grade",
+        "Cancer"
+      ],
+      "rows": [
+        {
+          "id": "r-white",
+          "cells": [
+            "Acetowhite",
+            "Thin, slow to appear, fades fast",
+            [
+              {
+                "text": "Dense, fast, lasting",
+                "bold": true
+              }
+            ],
+            "Raised, yellowish, breaks on touch"
+          ]
+        },
+        {
+          "id": "r-edge",
+          "cells": [
+            "Border",
+            "Feathery, map-like",
+            "Sharp; an inner border or ridge",
+            "Ulcer or growth"
+          ]
+        },
+        {
+          "id": "r-vessel",
+          "cells": [
+            "Vessels",
+            "Fine mosaic and punctation",
+            [
+              {
+                "text": "Coarse, uneven",
+                "bold": true
+              },
+              {
+                "text": " mosaic and punctation; cuffed gland openings"
+              }
+            ],
+            [
+              {
+                "text": "Atypical vessels",
+                "bold": true
+              },
+              {
+                "text": ": commas, corkscrews, sudden changes in width"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iodine",
+          "cells": [
+            "Iodine",
+            "Patchy uptake",
+            "Yellow, no uptake",
+            "Yellow, no uptake"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cin-colpo-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a498640dc67c9cc291befc03e8122074b1d9fa9a1dd90e55618949e6549c40dc",
+        "width": 798,
+        "height": 263
+      },
+      "alt": "Two colposcope views of a cervix. A: after acetic acid, a dense white patch with a sharp edge lies above the opening, marked by a black arrow. B: after iodine, the same area, marked by an arrow, is orange and has not stained dark brown.",
+      "caption": "High-grade changes in a 42-year-old with HIV. A: dense white epithelium after acetic acid. B: the same area does not take up iodine. Biopsy from here: the colposcope says where to look, and histology makes the diagnosis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Dense acetowhite epithelium and an iodine-negative area at colposcopy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298013/",
+        "licence": "cc-by-4.0",
+        "credit": "Colposcopy: Diagnostics (Basel) 2026;16(12):1932, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cin-algo",
+      "title": "From a positive HPV test to a plan (25 years and over, not pregnant)",
+      "nodes": [
+        {
+          "id": "n-sus",
+          "text": "Is there a visible growth, or bleeding after sex?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Biopsy now. This is no longer screening."
+            },
+            {
+              "label": "No",
+              "to": "n-type"
+            }
+          ]
+        },
+        {
+          "id": "n-type",
+          "text": "HPV 16 or 18?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-colpo"
+            },
+            {
+              "label": "No or not known",
+              "to": "n-tri"
+            }
+          ]
+        },
+        {
+          "id": "n-tri",
+          "text": "Triage by cytology or dual stain. Abnormal?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-colpo"
+            },
+            {
+              "label": "No",
+              "outcome": "HPV test again in 1 year; colposcopy if still positive."
+            }
+          ]
+        },
+        {
+          "id": "n-colpo",
+          "text": "Colposcopy with biopsies. Result?",
+          "branches": [
+            {
+              "label": "Normal or CIN 1",
+              "outcome": "HPV test in 1 year. If cytology was HSIL, review all slides, and excise or watch closely."
+            },
+            {
+              "label": "CIN 2 or 3",
+              "to": "n-abl"
+            },
+            {
+              "label": "AIS, or possible invasion",
+              "outcome": "Excision in one piece: a cone. Never ablate."
+            }
+          ]
+        },
+        {
+          "id": "n-abl",
+          "text": "Whole lesion and zone visible, no entry to the canal, no suspicion of cancer or glandular disease?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Excision or ablation. CIN 2 with a pregnancy wish may be watched."
+            },
+            {
+              "label": "No",
+              "outcome": "Excision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-1618",
+      "questionId": "q-cin-1618"
+    },
+    {
+      "type": "heading",
+      "id": "h-cin-treat",
+      "level": 1,
+      "text": "Treating CIN and AIS, and following up",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-cin-who-treat",
+      "caption": "Treat or watch?",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            "CIN 1",
+            "Watch: HPV test each year. Treat only if it lasts 2 years or more and she wishes"
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "CIN 2",
+            [
+              {
+                "text": "Treat. "
+              },
+              {
+                "text": "May be watched if a future pregnancy matters more to her",
+                "bold": true
+              },
+              {
+                "text": ": colposcopy and HPV testing every 6 months for up to 2 years. Needs a fully visible zone. Under 25, watching is preferred"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "CIN 3",
+            [
+              {
+                "text": "Always treat",
+                "bold": true
+              },
+              {
+                "text": " outside pregnancy, at any age. If a report says HSIL without a grade, treat; under 25, watching is allowed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cais",
+          "cells": [
+            "AIS",
+            "Excision first, then usually hysterectomy: see below"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-methods",
+      "caption": "Ablation or excision",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How",
+        "Use",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-thermal",
+          "cells": [
+            "Thermal ablation",
+            "Probe at about 100 C for 20 to 45 seconds by device, repeated to cover the zone",
+            "Programmes: portable, no gas",
+            [
+              {
+                "text": "No tissue for histology.",
+                "bold": true
+              },
+              {
+                "text": " Zone must be fully visible (type 1), up to three-quarters of the cervix, with no sign of cancer or glandular disease, and no earlier treatment for CIN"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cryo",
+          "cells": [
+            "Cryotherapy",
+            "Freeze 3 minutes, thaw 5, freeze 3",
+            "As above",
+            "Needs gas; watery discharge for weeks"
+          ]
+        },
+        {
+          "id": "r-lletz",
+          "cells": [
+            [
+              {
+                "text": "LLETZ (also called LEEP)",
+                "bold": true
+              }
+            ],
+            "Wire loop under local anaesthetic, in clinic",
+            "Most CIN 2 and 3; ASCCP prefers excision to ablation",
+            "Burnt margins can be hard to read"
+          ]
+        },
+        {
+          "id": "r-cone",
+          "cells": [
+            "Cold-knife cone",
+            "Scalpel, in theatre",
+            "AIS, suspected microinvasion, junction deep in the canal",
+            "More bleeding and stenosis; more preterm birth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cin-lletz",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-map",
+          "text": "See the lesion with acetic acid and iodine. Confirm that she is not pregnant and has no cervicitis."
+        },
+        {
+          "id": "i-local",
+          "text": "Inject lidocaine with adrenaline into the cervix at 4 points, just under the surface. Warn her that her heart may race."
+        },
+        {
+          "id": "i-loop",
+          "text": [
+            {
+              "text": "Choose a loop that takes the whole zone in "
+            },
+            {
+              "text": "one piece",
+              "bold": true
+            },
+            {
+              "text": ": about 7 to 10 mm deep for type 1, 10 to 15 mm for type 2, 15 to 25 mm for type 3."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": "Use blended current. Start the loop before it touches, and move it steadily. If it stalls it burns the margin."
+        },
+        {
+          "id": "i-ooze",
+          "text": "Touch the base with ball diathermy, then Monsel's paste. Mark 12 o'clock with a stitch for the pathologist."
+        },
+        {
+          "id": "i-advise",
+          "text": "No sex, tampons or swimming for 4 weeks. Return for heavy bleeding (commonest at 7 to 14 days), fever or bad discharge."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-preterm",
+      "content": [
+        {
+          "text": "Harms to discuss:",
+          "bold": true
+        },
+        {
+          "text": " bleeding, infection, narrowing of the canal, and "
+        },
+        {
+          "text": "preterm birth",
+          "bold": true
+        },
+        {
+          "text": ". The risk rises with depth, above all beyond "
+        },
+        {
+          "text": "10 mm",
+          "bold": true
+        },
+        {
+          "text": " and with a repeat excision, and is highest after a cold-knife cone. Fertility is not clearly reduced. So take enough and no more, and do not treat CIN 1 in a young woman. After a deep or repeated excision, plan a cervical length scan in the next pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-follow",
+      "caption": "After treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-cure",
+          "cells": [
+            "Test of cure, ASCCP",
+            [
+              {
+                "text": "HPV test at "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              },
+              {
+                "text": ", then every year until 3 in a row are negative, then every 3 years for "
+              },
+              {
+                "text": "at least 25 years",
+                "bold": true
+              },
+              {
+                "text": ", even past 65"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-whocure",
+          "cells": [
+            "Test of cure, WHO",
+            [
+              {
+                "text": "HPV test at "
+              },
+              {
+                "text": "12 months",
+                "bold": true
+              },
+              {
+                "text": ", then back to routine if negative; with HIV, again at 24 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-margin",
+          "cells": [
+            "CIN 2 or 3 at the margin",
+            "Not a failure. ASCCP: from 25 years, repeat the excision or watch, with an HPV test at 6 months; watch if she is under 25 or wants a pregnancy. UK guidance repeats the excision over 50 when CIN 3 reaches the deep or canal margin and follow-up cannot be relied on"
+          ]
+        },
+        {
+          "id": "r-recur",
+          "cells": [
+            "CIN 2 or 3 comes back",
+            "Excise again. Hysterectomy only if another excision is not possible"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cin-trap-hyst",
+      "title": "Where people go wrong: hysterectomy as the first treatment for CIN 3",
+      "content": [
+        {
+          "text": "Excision cures about 9 in 10 and gives tissue. A hysterectomy done on a biopsy alone may find an unexpected cancer, now treated by the wrong operation. "
+        },
+        {
+          "text": "Excise first to exclude invasion.",
+          "bold": true
+        },
+        {
+          "text": " After a hysterectomy for CIN the vagina still carries HPV, so vault tests continue for 25 years. Equally, never ablate without checking that the lesion is fully visible: an endocervical cancer can sit under a healed surface."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-ais",
+      "content": [
+        {
+          "text": "Adenocarcinoma in situ",
+          "bold": true
+        },
+        {
+          "text": " hides in the canal and skips, so clear margins do not promise that it is gone. Take an "
+        },
+        {
+          "text": "intact cone with curettage above it",
+          "bold": true
+        },
+        {
+          "text": "; margins must be readable. If they are positive, excise again before anything else, because cancer may be present. Then "
+        },
+        {
+          "text": "simple hysterectomy",
+          "bold": true
+        },
+        {
+          "text": " is the standard once her family is complete. If she wants a pregnancy and margins and curettage are clear, she can keep her uterus: HPV test, cytology and curettage "
+        },
+        {
+          "text": "every 6 months for at least 3 years",
+          "bold": true
+        },
+        {
+          "text": ", then yearly. Advise hysterectomy after childbearing, above all if HPV stays positive."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-young",
+      "questionId": "q-cin-young"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-ais",
+      "questionId": "q-cin-ais"
+    },
+    {
+      "type": "heading",
+      "id": "h-cin-special",
+      "level": 1,
+      "text": "Pregnancy, HIV, vulva and vagina",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cin-preg",
+      "content": [
+        {
+          "text": "Pregnancy:",
+          "bold": true
+        },
+        {
+          "text": " screening and colposcopy are safe, and the only question is whether cancer is present. "
+        },
+        {
+          "text": "Biopsy if cancer or a high-grade lesion is suspected; never do endocervical curettage or an endometrial biopsy.",
+          "bold": true
+        },
+        {
+          "text": " CIN of any grade is "
+        },
+        {
+          "text": "not treated until after birth",
+          "bold": true
+        },
+        {
+          "text": ", as progression to cancer in pregnancy is rare and many lesions regress. Repeat colposcopy every 12 to 24 weeks for CIN 2 or 3, and reassess no sooner than "
+        },
+        {
+          "text": "4 weeks after birth",
+          "bold": true
+        },
+        {
+          "text": ". Do a small cone only if invasion is suspected. CIN does not change the way she delivers."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cin-hiv",
+      "content": [
+        {
+          "text": "HIV:",
+          "bold": true
+        },
+        {
+          "text": " more infection, more persistence, faster progression, more recurrence. WHO screens from 25, every 3 to 5 years, always with a triage step, and tests twice after treatment (12 and 24 months). Antiretroviral drugs lower the risk. Give 2 to 3 vaccine doses. "
+        },
+        {
+          "text": "Under 25:",
+          "bold": true
+        },
+        {
+          "text": " cancer is very rare and lesions regress. For ASC-US and LSIL repeat cytology in a year; go to colposcopy for ASC-H and HSIL, and do not go straight to excision."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cin-vulva",
+      "caption": "Precancer of the vulva and vagina",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Who",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-vhsil",
+          "cells": [
+            "Vulvar HSIL (usual-type VIN)",
+            "Younger women; HPV 16, smoking, immunosuppression; several raised patches with itch",
+            [
+              {
+                "text": "Biopsy first. "
+              },
+              {
+                "text": "Excise",
+                "bold": true
+              },
+              {
+                "text": " if cancer is possible; laser; or "
+              },
+              {
+                "text": "imiquimod 5% cream 3 times a week for up to 16 weeks",
+                "bold": true
+              },
+              {
+                "text": " (as good as surgery in a randomised trial)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dvin",
+          "cells": [
+            "Differentiated VIN",
+            [
+              {
+                "text": "Older women with "
+              },
+              {
+                "text": "lichen sclerosus",
+                "bold": true
+              },
+              {
+                "text": "; no HPV; a thick or rough patch, easily missed"
+              }
+            ],
+            [
+              {
+                "text": "Always excise.",
+                "bold": true
+              },
+              {
+                "text": " High and quick risk of cancer. Treat the lichen sclerosus with clobetasol for life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vain",
+          "cells": [
+            "VaIN",
+            "Often after hysterectomy for CIN; upper third of the vagina, several patches; no symptoms",
+            "VaIN 1: watch. VaIN 2 to 3: excise if cancer is possible, otherwise laser, imiquimod or 5-fluorouracil; long follow-up"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cin-field",
+      "content": [
+        {
+          "text": "HPV affects a whole field: cervix, vagina, vulva and anus. "
+        },
+        {
+          "text": "An abnormal smear from the vault, or a high-grade smear with a normal cervix, means look at the vaginal walls with iodine.",
+          "bold": true
+        },
+        {
+          "text": " Any vulvar patch that is thick, ulcerated, pigmented or does not heal is biopsied under local anaesthetic, at the first visit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cin-preg",
+      "questionId": "q-cin-preg"
+    },
+    {
+      "type": "summary",
+      "id": "b-cin-summary",
+      "points": [
+        {
+          "id": "p-tz",
+          "text": "Persistent high-risk HPV in the transformation zone causes CIN 3 and cancer. Most infections clear in 2 years."
+        },
+        {
+          "id": "p-vax",
+          "text": "India: one dose at 14. WHO: 1 or 2 doses from 9 to 20 years, 2 from 21, and 2 to 3 with HIV. Vaccinated women are still screened."
+        },
+        {
+          "id": "p-screen",
+          "text": "WHO: HPV DNA from 30 every 5 to 10 years; from 25 every 3 to 5 with HIV. India: VIA from 30 to 65 every 5 years."
+        },
+        {
+          "id": "p-1618",
+          "text": "HPV 16 or 18, ASC-H, HSIL and AGC all go to colposcopy. AGC also needs curettage and, from 35, an endometrial biopsy."
+        },
+        {
+          "id": "p-risk",
+          "text": "ASCCP: colposcopy from a 4% risk of CIN 3; excision allowed from 25%, preferred from 60%."
+        },
+        {
+          "id": "p-treat",
+          "text": "CIN 1 watch; CIN 2 treat or watch; CIN 3 treat. Ablate only what you can see fully; excise the rest."
+        },
+        {
+          "id": "p-ais",
+          "text": "AIS: intact cone, clear margins, then hysterectomy after childbearing."
+        },
+        {
+          "id": "p-follow",
+          "text": "HPV test at 6 months (ASCCP) or 12 months (WHO). The risk lasts at least 25 years."
+        },
+        {
+          "id": "p-preg",
+          "text": "Pregnant: exclude cancer, no curettage, treat after birth."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cin-vaccine",
+      "stem": [
+        {
+          "text": "A 22-year-old who has had two partners had an LSIL smear last year. She asks whether the HPV vaccine is still worth having. What do you say?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "No: she already has HPV, so it cannot work"
+        },
+        {
+          "key": "B",
+          "text": "Only if an HPV test is negative first"
+        },
+        {
+          "key": "C",
+          "text": "Yes, and she can then stop screening"
+        },
+        {
+          "key": "D",
+          "text": "Yes: it protects against types she has not met, will not clear the present one, and screening goes on"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The vaccine does not treat an infection.",
+          "B": "It seems logical to check.",
+          "C": "The vaccine prevents most cancers."
+        },
+        "whyRight": [
+          {
+            "text": "The vaccine "
+          },
+          {
+            "text": "prevents new infections and treats none",
+            "bold": true
+          },
+          {
+            "text": ". An abnormal smear is no bar. At 21 or over WHO advises 2 doses; the Indian licence is 3 doses."
+          }
+        ],
+        "memoryCues": [
+          "Prevents, does not treat.",
+          "Vaccinated women are still screened."
+        ],
+        "allOptions": {
+          "A": "She has probably not met every type in the vaccine.",
+          "B": "No test is advised before vaccination.",
+          "C": "It does not cover every type, nor infections she already has.",
+          "D": "Correct: useful, but preventive only."
+        },
+        "references": [
+          {
+            "source": "WHO position paper on HPV vaccines (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "HPV vaccine"
+      ],
+      "teaches": [
+        "b-cin-vaxfacts",
+        "b-cin-doses"
+      ]
+    },
+    {
+      "id": "q-cin-hiv",
+      "stem": [
+        {
+          "text": "A 27-year-old woman with HIV, well on treatment, has never been screened. What does WHO advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Start at 30, as for all women"
+        },
+        {
+          "key": "B",
+          "text": "HPV DNA testing from 25, every 3 to 5 years, with triage of a positive result"
+        },
+        {
+          "key": "C",
+          "text": "Yearly cytology from the diagnosis of HIV"
+        },
+        {
+          "key": "D",
+          "text": "Treat with ablation now, without a test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "30 is the figure everyone learns.",
+          "C": "Older guidance and some countries do this.",
+          "D": "Her risk is high and she may not return."
+        },
+        "whyRight": [
+          {
+            "text": "HIV brings earlier and faster disease, so WHO starts at "
+          },
+          {
+            "text": "25, repeats every 3 to 5 years",
+            "bold": true
+          },
+          {
+            "text": ", and always adds triage because HPV positivity is so common."
+          }
+        ],
+        "memoryCues": [
+          "HIV: 25 and 3 to 5. Others: 30 and 5 to 10."
+        ],
+        "allOptions": {
+          "A": "That is for the general population.",
+          "B": "Correct: earlier, more often, and with a triage test.",
+          "C": "Not the WHO recommendation, which prefers HPV DNA.",
+          "D": "WHO screens first and adds triage for women with HIV."
+        },
+        "references": [
+          {
+            "source": "WHO guideline: screening and treatment of cervical pre-cancer lesions, 2nd edition (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening",
+        "HIV"
+      ],
+      "teaches": [
+        "b-cin-programmes"
+      ]
+    },
+    {
+      "id": "q-cin-agc",
+      "stem": [
+        {
+          "text": "A 42-year-old with irregular heavy periods has a smear reported as atypical glandular cells. HPV is negative. What does she need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Colposcopy, endocervical curettage and endometrial biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Repeat smear and HPV test in 1 year"
+        },
+        {
+          "key": "C",
+          "text": "LLETZ at the first visit"
+        },
+        {
+          "key": "D",
+          "text": "Transvaginal ultrasound only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative HPV test is usually reassuring.",
+          "C": "Glandular cells sound high-grade.",
+          "D": "Her periods are heavy."
+        },
+        "whyRight": [
+          {
+            "text": "AGC can come from the "
+          },
+          {
+            "text": "canal, the endometrium, or even the tube and ovary",
+            "bold": true
+          },
+          {
+            "text": ". All women need colposcopy with curettage; endometrial biopsy is added from 35, or with abnormal bleeding or obesity."
+          }
+        ],
+        "memoryCues": [
+          "Glandular cells: look higher.",
+          "HPV negative does not clear AGC."
+        ],
+        "allOptions": {
+          "A": "Correct: the cells may come from the canal or the endometrium.",
+          "B": "Not for AGC: endometrial cancer is HPV negative.",
+          "C": "No lesion has been defined yet.",
+          "D": "A normal scan does not exclude cervical glandular disease or hyperplasia."
+        },
+        "references": [
+          {
+            "source": "ASCCP risk-based management consensus guidelines (2019, with later updates)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Bethesda",
+        "AGC"
+      ],
+      "teaches": [
+        "b-cin-bethesda"
+      ]
+    },
+    {
+      "id": "q-cin-1618",
+      "stem": [
+        {
+          "text": "A 34-year-old has a routine HPV test: positive for type 16. The reflex smear is normal. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat both tests in 1 year"
+        },
+        {
+          "key": "B",
+          "text": "Return to 5-yearly screening"
+        },
+        {
+          "key": "C",
+          "text": "Colposcopy"
+        },
+        {
+          "key": "D",
+          "text": "Cold-knife cone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is right for the other high-risk types with a normal smear.",
+          "B": "The smear is normal.",
+          "D": "Type 16 is the most dangerous."
+        },
+        "whyRight": [
+          {
+            "text": "With "
+          },
+          {
+            "text": "HPV 16 or 18 the risk of CIN 3 is high enough for colposcopy even when cytology is normal",
+            "bold": true
+          },
+          {
+            "text": ". Other types with a normal smear are repeated in a year."
+          }
+        ],
+        "memoryCues": [
+          "16 or 18: straight to the colposcope.",
+          "Others: smear decides."
+        ],
+        "allOptions": {
+          "A": "HPV 16 carries too high a risk to wait.",
+          "B": "A normal smear misses many lesions.",
+          "C": "Correct: HPV 16 or 18 goes to colposcopy, whatever the smear.",
+          "D": "There is no lesion yet to treat."
+        },
+        "references": [
+          {
+            "source": "ASCCP risk-based management consensus guidelines (2019, with later updates)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "HPV 16",
+        "colposcopy"
+      ],
+      "teaches": [
+        "b-cin-bethesda",
+        "b-cin-riskuse"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "A normal smear is a snapshot",
+          "body": [
+            {
+              "text": "It samples a few cells once. The HPV type tells you about the years ahead."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Type 16 and \"other\"",
+          "body": [
+            {
+              "text": "Same normal smear: type 16 crosses the 4% line; most other types stay under it."
+            }
+          ]
+        },
+        {
+          "kind": "case",
+          "title": "The same woman in a year",
+          "body": [
+            {
+              "text": "If another type is still there after a year, she crosses the line too, and has a colposcopy."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "The rule",
+          "body": [
+            {
+              "text": "16 or 18: colposcopy. Others: triage, then repeat in 1 year."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-cin-ais",
+      "stem": [
+        {
+          "text": "A cone biopsy in a 30-year-old with no children shows adenocarcinoma in situ, with clear margins and clear curettage. She wants a pregnancy. What is the best advice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Hysterectomy now, because AIS always leaves disease behind"
+        },
+        {
+          "key": "B",
+          "text": "No further follow-up, as margins are clear"
+        },
+        {
+          "key": "C",
+          "text": "Thermal ablation of what is left"
+        },
+        {
+          "key": "D",
+          "text": "Keep the uterus, test every 6 months for at least 3 years, and plan hysterectomy after her family is complete"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the standard for AIS.",
+          "B": "Clear margins sound like a cure.",
+          "C": "It is quick."
+        },
+        "whyRight": [
+          {
+            "text": "With an intact cone and "
+          },
+          {
+            "text": "clear margins and curettage",
+            "bold": true
+          },
+          {
+            "text": ", watching is safe enough to allow a pregnancy: HPV test, cytology and curettage every 6 months for at least 3 years. Positive margins would need another excision first."
+          }
+        ],
+        "memoryCues": [
+          "AIS skips: clear is not cured.",
+          "Excise, watch, then hysterectomy."
+        ],
+        "allOptions": {
+          "A": "It is standard after childbearing; with clear margins she may wait.",
+          "B": "AIS skips, so disease can remain above a clear margin.",
+          "C": "Ablation has no place in glandular disease.",
+          "D": "Correct: an accepted plan when margins are clear and follow-up is reliable."
+        },
+        "references": [
+          {
+            "source": "ASCCP risk-based management consensus guidelines (2019, with later updates)"
+          },
+          {
+            "source": "SGO recommendations: adenocarcinoma in situ of the cervix (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "AIS"
+      ],
+      "teaches": [
+        "b-cin-ais"
+      ]
+    },
+    {
+      "id": "q-cin-young",
+      "stem": [
+        {
+          "text": "A 27-year-old planning a pregnancy has CIN 2 on biopsy. The whole transformation zone is visible, the lesion covers one quadrant, and curettage is clear. She worries about preterm birth. Which is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Hysterectomy is safest in the long run"
+        },
+        {
+          "key": "B",
+          "text": "Watching with colposcopy and HPV tests every 6 months for up to 2 years is acceptable"
+        },
+        {
+          "key": "C",
+          "text": "A 25 mm cone is needed for clear margins"
+        },
+        {
+          "key": "D",
+          "text": "No follow-up is needed, as CIN 2 is low-grade"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It removes the cervix.",
+          "C": "Deeper seems safer.",
+          "D": "Half of it regresses."
+        },
+        "whyRight": [
+          {
+            "text": "CIN 2 sits between infection and true precancer. When a future pregnancy weighs more than the risk, "
+          },
+          {
+            "text": "observation for up to 2 years",
+            "bold": true
+          },
+          {
+            "text": " is allowed. Treat if it becomes CIN 3 or lasts beyond 2 years. If she prefers treatment, a shallow excision is fine."
+          }
+        ],
+        "memoryCues": [
+          "CIN 2: choice. CIN 3: treat.",
+          "Depth is what harms the next pregnancy."
+        ],
+        "allOptions": {
+          "A": "Never first-line for CIN.",
+          "B": "Correct: about half of CIN 2 regresses.",
+          "C": "Depth over 10 mm raises the risk of preterm birth, and this zone is type 1.",
+          "D": "It is treated as high-grade, and some progress."
+        },
+        "references": [
+          {
+            "source": "ASCCP risk-based management consensus guidelines (2019, with later updates)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CIN 2",
+        "preterm birth"
+      ],
+      "teaches": [
+        "b-cin-who-treat",
+        "b-cin-preterm"
+      ]
+    },
+    {
+      "id": "q-cin-preg",
+      "stem": [
+        {
+          "text": "At 14 weeks of pregnancy a woman has an HSIL smear. Colposcopy shows a dense white area without atypical vessels, and a biopsy confirms CIN 3. What is the plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Colposcopy again in 12 to 24 weeks and reassess after birth"
+        },
+        {
+          "key": "B",
+          "text": "LLETZ now, before the uterus grows"
+        },
+        {
+          "key": "C",
+          "text": "Endocervical curettage to look for cancer above"
+        },
+        {
+          "key": "D",
+          "text": "Caesarean at term to avoid spread"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CIN 3 is always treated outside pregnancy.",
+          "C": "It is part of the work-up outside pregnancy.",
+          "D": "Protecting the cervix feels right."
+        },
+        "whyRight": [
+          {
+            "text": "The aim in pregnancy is to "
+          },
+          {
+            "text": "exclude cancer, not to treat CIN",
+            "bold": true
+          },
+          {
+            "text": ". Progression in these months is rare, and some lesions regress after birth. Reassess from 4 weeks after delivery."
+          }
+        ],
+        "memoryCues": [
+          "Look, biopsy if worried, wait.",
+          "No curette in a pregnant canal."
+        ],
+        "allOptions": {
+          "A": "Correct: treatment waits unless invasion is suspected.",
+          "B": "Excision in pregnancy bleeds heavily and risks loss.",
+          "C": "It is contraindicated in pregnancy.",
+          "D": "CIN does not affect the way she delivers."
+        },
+        "references": [
+          {
+            "source": "ASCCP risk-based management consensus guidelines (2019, with later updates)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pregnancy",
+        "CIN 3"
+      ],
+      "teaches": [
+        "b-cin-preg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cin-clear",
+      "front": "What share of HPV infections clear within 2 years?",
+      "back": "About 9 in 10.",
+      "sourceBlockId": "b-cin-natural",
+      "kind": "manual",
+      "sourcePart": "i-common"
+    },
+    {
+      "id": "c-cin-e6",
+      "front": "E6 and E7: what do they disable?",
+      "back": "E6 disables p53; E7 disables Rb (and p16 rises).",
+      "sourceBlockId": "b-cin-natural",
+      "kind": "manual",
+      "sourcePart": "i-mech"
+    },
+    {
+      "id": "c-cin-3",
+      "front": "CIN 3 left untreated: risk of cancer?",
+      "back": "About 3 in 10 over 30 years.",
+      "sourceBlockId": "b-cin-grades",
+      "kind": "manual",
+      "sourcePart": "r-3"
+    },
+    {
+      "id": "c-cin-dose",
+      "front": "WHO HPV vaccine doses by age?",
+      "back": "1 or 2 from 9 to 20 years; 2 from 21; 2 to 3 with HIV.",
+      "sourceBlockId": "b-cin-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-who",
+      "front": "WHO screening for all women, and with HIV?",
+      "back": "HPV DNA from 30 every 5 to 10 years; from 25 every 3 to 5 with HIV.",
+      "sourceBlockId": "b-cin-programmes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-via",
+      "front": "India: national cervical screening?",
+      "back": "VIA every 5 years, 30 to 65 years.",
+      "sourceBlockId": "b-cin-programmes",
+      "kind": "manual",
+      "sourcePart": "r-india"
+    },
+    {
+      "id": "c-cin-26",
+      "front": "WHO 2026: which HPV types go straight to treatment where follow-up is good?",
+      "back": "16, 18, 45, 31, 33, 35, 52 and 58. Types 39, 51, 56 and 59 are triaged.",
+      "sourceBlockId": "b-cin-who26",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-self",
+      "front": "When is a self-collected HPV swab wrong?",
+      "back": "With symptoms, for follow-up of an abnormal result, or after treatment.",
+      "sourceBlockId": "b-cin-self",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-risk",
+      "front": "ASCCP thresholds for colposcopy and for excision?",
+      "back": "Colposcopy from 4%; excision allowed from 25%, preferred from 60%.",
+      "sourceBlockId": "b-cin-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-agc",
+      "front": "AGC: three tests?",
+      "back": "Colposcopy, endocervical curettage, and endometrial biopsy from 35 or with bleeding.",
+      "sourceBlockId": "b-cin-bethesda",
+      "kind": "manual",
+      "sourcePart": "r-agc"
+    },
+    {
+      "id": "c-cin-tz3",
+      "front": "Type 3 transformation zone?",
+      "back": "Junction not fully visible. Excise, do not ablate.",
+      "sourceBlockId": "b-cin-colpo",
+      "kind": "manual",
+      "sourcePart": "i-tz"
+    },
+    {
+      "id": "c-cin-vessel",
+      "front": "Colposcopic sign of invasion?",
+      "back": "Atypical vessels: commas, corkscrews, sudden change in width.",
+      "sourceBlockId": "b-cin-signs",
+      "kind": "manual",
+      "sourcePart": "r-vessel"
+    },
+    {
+      "id": "c-cin-ablate",
+      "front": "When may CIN be ablated?",
+      "back": "Zone fully visible, up to three-quarters of the cervix, not entering the canal, no suspicion of cancer or glandular disease.",
+      "sourceBlockId": "b-cin-methods",
+      "kind": "manual",
+      "sourcePart": "r-thermal"
+    },
+    {
+      "id": "c-cin-10",
+      "front": "Excision depth and preterm birth?",
+      "back": "Risk rises clearly beyond 10 mm and with repeat excision.",
+      "sourceBlockId": "b-cin-preterm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-cure",
+      "front": "Test of cure after treatment of CIN 2 or 3?",
+      "back": "HPV test at 6 months (ASCCP) or 12 months (WHO). Then at least 25 years of testing.",
+      "sourceBlockId": "b-cin-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-aisk",
+      "front": "AIS with clear margins and a wish for pregnancy?",
+      "back": "Keep the uterus, test every 6 months for at least 3 years, hysterectomy later.",
+      "sourceBlockId": "b-cin-ais",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-pregk",
+      "front": "CIN 3 in pregnancy: treat?",
+      "back": "No. Exclude cancer, no curettage, reassess from 4 weeks after birth.",
+      "sourceBlockId": "b-cin-preg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cin-dvin",
+      "front": "Which VIN must always be excised?",
+      "back": "Differentiated VIN, which goes with lichen sclerosus.",
+      "sourceBlockId": "b-cin-vulva",
+      "kind": "manual",
+      "sourcePart": "r-dvin"
+    }
+  ]
+}

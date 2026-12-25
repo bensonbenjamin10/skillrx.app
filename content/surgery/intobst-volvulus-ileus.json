@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "intobst-volvulus-ileus",
+    "title": "Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome",
+    "book": "bailey-love-28e",
+    "chapter": 78,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "SBO",
+      "Small bowel obstruction",
+      "Large bowel obstruction",
+      "Sigmoid volvulus",
+      "Caecal volvulus",
+      "Gastrografin challenge",
+      "Acute colonic pseudo-obstruction",
+      "Paralytic ileus",
+      "Gallstone ileus",
+      "Malignant bowel obstruction",
+      "Mesenteric ischaemia",
+      "Closed-loop obstruction"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Bologna guidelines: adhesive small bowel obstruction, WSES (2017)",
+      "WSES guidelines: sigmoid volvulus (2023)",
+      "ASGE guideline: colonic volvulus and pseudo-obstruction (2020)",
+      "ASCRS guidelines: colonic volvulus and pseudo-obstruction (2021)",
+      "ESGE guideline: stents for obstructing colorectal cancer (2020)",
+      "WSES guidelines: acute mesenteric ischaemia (2022)",
+      "MASCC guideline: malignant bowel obstruction (2022)",
+      "INDEX-TB guidelines (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-io-strang",
+    "q-io-ogilvie"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-io-dx",
+      "level": 1,
+      "text": "Is it obstructed, where, and is the bowel alive?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-io-four",
+      "content": [
+        {
+          "text": "Four questions, in order: "
+        },
+        {
+          "text": "Is it obstructed? Small or large bowel? What is the cause? Is the blood supply in danger?",
+          "bold": true
+        },
+        {
+          "text": " The four symptoms are colicky pain, vomiting, distension and absolute constipation. A high block vomits early with little distension. A low block distends early and vomits late, at last with faeculent fluid. Above the block the bowel fills with gas and fluid, and litres are lost from the circulation. In a "
+        },
+        {
+          "text": "closed loop",
+          "bold": true
+        },
+        {
+          "text": " (both ends shut) pressure rises fast and cuts off first the veins, then the arteries."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-io-causes",
+      "caption": "Causes by age and site",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Common causes"
+      ],
+      "rows": [
+        {
+          "id": "r-small",
+          "cells": [
+            "Small bowel, adult",
+            [
+              {
+                "text": "Adhesions",
+                "bold": true
+              },
+              {
+                "text": ", hernia, tuberculosis, Crohn's disease, tumour, gallstone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-large",
+          "cells": [
+            "Large bowel, adult",
+            [
+              {
+                "text": "Cancer",
+                "bold": true
+              },
+              {
+                "text": ", sigmoid volvulus, diverticular stricture, caecal volvulus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Newborn",
+            [
+              {
+                "text": "Atresia, malrotation with volvulus, meconium ileus, Hirschsprung's disease, anorectal malformation. "
+              },
+              {
+                "text": "Green vomit is a surgical emergency",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "Infant and child",
+            "Intussusception, inguinal hernia, roundworm mass, band from a Meckel's diverticulum"
+          ]
+        },
+        {
+          "id": "r-func",
+          "cells": [
+            "No mechanical block",
+            "Paralytic ileus; colonic pseudo-obstruction (Ogilvie's syndrome)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-io-hernia-trap",
+      "title": "Where people go wrong: the groin under the sheet",
+      "content": [
+        {
+          "text": "An old woman with vomiting and \"no scars\" may have a "
+        },
+        {
+          "text": "femoral hernia",
+          "bold": true
+        },
+        {
+          "text": " the size of a grape. Look at both groins, the umbilicus and every scar, and do a rectal examination, in every obstructed patient. In a Richter's hernia only part of the wall is caught: the bowel can die while the patient still passes flatus."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-io-film",
+      "caption": "Reading the plain film",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Small bowel",
+        "Large bowel"
+      ],
+      "rows": [
+        {
+          "id": "r-place",
+          "cells": [
+            "Place",
+            "Centre",
+            "Edge"
+          ]
+        },
+        {
+          "id": "r-fold",
+          "cells": [
+            "Folds",
+            "Valvulae conniventes cross the whole width",
+            "Haustra cross part of the width"
+          ]
+        },
+        {
+          "id": "r-wide",
+          "cells": [
+            "Too wide",
+            "Over 3 cm",
+            "Over 6 cm; caecum over 9 cm"
+          ]
+        },
+        {
+          "id": "r-more",
+          "cells": [
+            "Look also for",
+            "Air in the bile ducts (gallstone ileus); no colon gas",
+            "Huge caecum: the ileocaecal valve is holding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-io-sbo-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "440b874633155480add0bf021a9cd7f8eece95195c97219a932eb244de21d978",
+        "width": 1600,
+        "height": 1871
+      },
+      "alt": "Plain abdominal radiograph. Many wide gas-filled loops lie across the abdomen, with thin lines crossing the full width of each loop. A nasogastric tube is seen in the left upper abdomen. Two yellow circles and an arrow mark loops on the patient's right.",
+      "caption": "Small bowel obstruction: many wide loops, with folds that run right across each one. The cause here was a congenital band closing a loop of ileum, which the film alone cannot tell you.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Abdominal radiograph showing dilated small bowel loops with valvulae conniventes (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853200/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(11):e119400, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-io-ct",
+      "content": [
+        {
+          "text": "CT with intravenous contrast",
+          "bold": true
+        },
+        {
+          "text": " is the best test. It shows the transition point, the cause and the blood supply. Danger signs: "
+        },
+        {
+          "text": "poor enhancement of the wall",
+          "bold": true
+        },
+        {
+          "text": " (the most specific), fluid in the mesentery (its absence is reassuring), two transition points close together, a whirl of vessels, gas in the wall or portal vein, and free gas. A normal lactate does not exclude ischaemia. Do not wait for creatinine if the patient may have dead bowel."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-groin",
+      "questionId": "q-io-groin"
+    },
+    {
+      "type": "list",
+      "id": "b-io-first",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ngt",
+          "text": [
+            {
+              "text": "Drip and suck:",
+              "bold": true
+            },
+            {
+              "text": " nasogastric tube on free drainage with regular aspiration, nil by mouth."
+            }
+          ]
+        },
+        {
+          "id": "i-iv",
+          "text": [
+            {
+              "text": "Ringer's lactate or saline with "
+            },
+            {
+              "text": "potassium",
+              "bold": true
+            },
+            {
+              "text": " once urine flows. Replace what the tube brings out."
+            }
+          ]
+        },
+        {
+          "id": "i-cath",
+          "text": "Catheter: aim for 0.5 mL/kg/h or more."
+        },
+        {
+          "id": "i-pain",
+          "text": "Give proper analgesia. Opioids do not hide peritonitis from a surgeon who examines twice."
+        },
+        {
+          "id": "i-abx",
+          "text": "Antibiotics only for suspected ischaemia, perforation, sepsis or before surgery."
+        },
+        {
+          "id": "i-vte",
+          "text": "Heparin prophylaxis. Same surgeon, same abdomen, every few hours."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-io-adh",
+      "level": 1,
+      "text": "Adhesions: operate now or wait 72 hours",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-io-strang",
+      "content": [
+        {
+          "text": "Strangulation kills; adhesions mostly settle.",
+          "bold": true
+        },
+        {
+          "text": " No single sign is reliable, so act on the group: pain that becomes "
+        },
+        {
+          "text": "constant",
+          "bold": true
+        },
+        {
+          "text": ", tenderness with guarding, fever, fast pulse after fluids, rising white count or lactate, and CT danger signs. Any of these means theatre after a short, hard resuscitation, not a trial of waiting. A tense, tender hernia goes to theatre too. After a gastric bypass, think of an internal hernia: it is a closed loop, a normal CT does not exclude it, and early laparoscopy is safer than waiting."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-io-algo",
+      "title": "Small bowel obstruction in an adult",
+      "nodes": [
+        {
+          "id": "n-sick",
+          "text": "Peritonitis, or signs of strangulation, closed loop or perforation?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate for a short time and operate."
+            },
+            {
+              "label": "No",
+              "to": "n-hern"
+            }
+          ]
+        },
+        {
+          "id": "n-hern",
+          "text": "Irreducible hernia, or a cause that will not settle (gallstone, tumour)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Operate soon, for the cause."
+            },
+            {
+              "label": "No, probably adhesions",
+              "to": "n-gas"
+            }
+          ]
+        },
+        {
+          "id": "n-gas",
+          "text": "Tube drainage and fluids, then 100 mL of water-soluble contrast by tube. Contrast in the colon at 24 hours?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Remove the tube, start fluids then diet. Most go home without surgery."
+            },
+            {
+              "label": "No",
+              "to": "n-72"
+            }
+          ]
+        },
+        {
+          "id": "n-72",
+          "text": "Still blocked at 72 hours, or worse at any time?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Operate."
+            },
+            {
+              "label": "No, improving",
+              "outcome": "Continue with repeat examination until 72 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-io-gastro",
+      "content": [
+        {
+          "text": "Water-soluble contrast (Gastrografin).",
+          "bold": true
+        },
+        {
+          "text": " Empty the stomach first for some hours. Give about 100 mL (50 to 150 mL) through the tube, clamp it for 2 to 4 hours, and take a film at 24 hours. Contrast in the "
+        },
+        {
+          "text": "colon",
+          "bold": true
+        },
+        {
+          "text": " predicts that the block will settle without surgery. It is hypertonic: a dry patient gets drier, and in the lungs it causes severe pneumonitis. It is a good test; whether it also treats is doubtful, as a 2025 meta-analysis of trials found no clear fall in operations."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-io-wait-trap",
+      "title": "Where people go wrong: \"no scar, so operate\"",
+      "content": [
+        {
+          "text": "A patient with obstruction and "
+        },
+        {
+          "text": "no previous surgery",
+          "bold": true
+        },
+        {
+          "text": " is not a surgical emergency by that fact alone: adhesions and bands still cause many of these cases, and the same CT-led plan applies. But look harder for a hernia, tumour, tuberculosis or gallstone, and arrange follow-up if it settles."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-gastro",
+      "questionId": "q-io-gastro"
+    },
+    {
+      "type": "list",
+      "id": "b-io-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-o1",
+          "text": "Decompress the stomach before induction: aspiration kills at this moment. Rapid sequence induction."
+        },
+        {
+          "id": "i-o2",
+          "text": "Enter the abdomen away from the old scar. Laparoscopy suits few previous operations and a likely single band; convert early."
+        },
+        {
+          "id": "i-o3",
+          "text": [
+            {
+              "text": "Find the "
+            },
+            {
+              "text": "collapsed",
+              "bold": true
+            },
+            {
+              "text": " bowel and follow it back to the block. Handle the full bowel gently: every hole made here can become a fistula."
+            }
+          ]
+        },
+        {
+          "id": "i-o4",
+          "text": "Divide the band that blocks. There is no need to free every adhesion."
+        },
+        {
+          "id": "i-o5",
+          "text": "Judge the bowel: colour, shine, movement, arterial pulse. If doubtful, wrap in warm packs for about 10 minutes with 100% oxygen and look again; use ICG if you have it."
+        },
+        {
+          "id": "i-o6",
+          "text": [
+            {
+              "text": "Resect dead bowel. If the patient is unstable or viability is doubtful, staple the ends, and "
+            },
+            {
+              "text": "look again at 24 to 48 hours",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-o7",
+          "text": "Run the whole bowel for a second cause before closing, and record the length left."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-io-lesson",
+      "title": "Two obstructed patients, one theatre",
+      "minutes": 5,
+      "reason": "The skill is sorting danger from waiting, under time, with findings that change. Doing it fixes the 72-hour rule and its exceptions better than reading a list.",
+      "intro": "Decide who goes to theatre now and who can safely wait.",
+      "case": "Night duty. Mrs A, 52, had a hysterectomy 6 years ago: 18 hours of colic and vomiting, pulse 88, soft abdomen. Mr B, 70, no scars: 20 hours of vomiting, pain now constant, pulse 118 after 2 litres of fluid.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each finding: theatre now, or safe to try waiting?",
+          "hint": "Which findings suggest a dying loop?",
+          "why": "Constant pain, a fast pulse after fluid, poor wall enhancement and a tender groin lump mean strangulation until proved otherwise.",
+          "bins": [
+            {
+              "id": "bn-now",
+              "label": "Theatre now"
+            },
+            {
+              "id": "bn-wait",
+              "label": "Safe to try waiting"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-const",
+              "text": "Pain that was colicky is now constant",
+              "bin": "bn-now",
+              "why": "Constant pain suggests ischaemia of the wall or peritoneum."
+            },
+            {
+              "id": "it-enh",
+              "text": "CT: a loop that does not enhance",
+              "bin": "bn-now",
+              "why": "The most specific CT sign of ischaemia."
+            },
+            {
+              "id": "it-groin",
+              "text": "Tender lump below and lateral to the pubic tubercle",
+              "bin": "bn-now",
+              "why": "A strangulated femoral hernia never settles."
+            },
+            {
+              "id": "it-soft",
+              "text": "Soft abdomen, colic, one transition point, normal enhancement",
+              "bin": "bn-wait",
+              "why": "This is simple adhesive obstruction: a trial of tube and fluids is right."
+            },
+            {
+              "id": "it-flat",
+              "text": "Passed some flatus this morning, pain easing",
+              "bin": "bn-wait",
+              "why": "Suggests a partial block that may settle."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mra",
+          "prompt": "Mrs A: CT shows one adhesive transition point and healthy bowel. She has had a tube and fluids for 6 hours. Next?",
+          "hint": "What test tells you who will settle?",
+          "why": "Contrast after the stomach is emptied, with a film at 24 hours, separates those who will settle from those who will not.",
+          "options": [
+            {
+              "id": "op-contrast",
+              "text": "100 mL water-soluble contrast by tube, film at 24 hours",
+              "right": true
+            },
+            {
+              "id": "op-lap",
+              "text": "Laparotomy tonight",
+              "why": "She has no danger sign, and most adhesive obstruction settles."
+            },
+            {
+              "id": "op-week",
+              "text": "Continue the tube for a week and see",
+              "why": "Beyond about 72 hours, delay adds complications."
+            },
+            {
+              "id": "op-laxative",
+              "text": "Oral laxatives",
+              "why": "They add volume and pressure above a mechanical block."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-24",
+          "prompt": "What now?",
+          "adds": "24 hours later: the contrast is still in the small bowel. She is comfortable, pulse 84, tube 900 mL a day.",
+          "hint": "The film is a warning; the clock is still running.",
+          "why": "No contrast in the colon predicts failure. With no danger signs she may have until 72 hours, with close review and theatre warned.",
+          "options": [
+            {
+              "id": "op-plan",
+              "text": "Warn her and theatre, examine often, operate by 72 hours or sooner if worse",
+              "right": true
+            },
+            {
+              "id": "op-home",
+              "text": "Clamp the tube and feed",
+              "why": "Contrast has not passed and the tube output is high. She will vomit."
+            },
+            {
+              "id": "op-more",
+              "text": "Repeat contrast every day until it passes",
+              "why": "Repeating the test does not open the bowel and wastes time."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-mrb",
+          "prompt": "Mr B has a strangulated femoral hernia. Put his next hours in order.",
+          "hint": "Lungs, blood volume, bowel, defect.",
+          "why": "Empty the stomach and fill the circulation quickly, then theatre. Hold the bowel before it slips back, judge it, resect if dead, and then close the defect.",
+          "items": [
+            {
+              "id": "or-ng",
+              "text": "Nasogastric tube, fluids, antibiotics, consent"
+            },
+            {
+              "id": "or-open",
+              "text": "Open the sac and hold the bowel before widening the ring"
+            },
+            {
+              "id": "or-look",
+              "text": "Judge the bowel; resect if it is dead"
+            },
+            {
+              "id": "or-fix",
+              "text": "Repair the defect, avoiding mesh if there is gross soiling"
+            }
+          ]
+        }
+      ],
+      "fallback": "Constant pain, a fast pulse after fluid, a loop that does not enhance on CT and a tender groin lump all mean theatre now. A soft abdomen with colic, one transition point and healthy bowel can wait. For the patient who waits: empty the stomach, give about 100 mL of water-soluble contrast, and film at 24 hours. Contrast in the colon predicts settling. If it has not passed, warn theatre, keep examining and operate by about 72 hours, or sooner if she worsens. For a strangulated femoral hernia: tube, fluids, antibiotics, then open the sac, hold the bowel, judge it, resect if dead, and repair the defect, avoiding mesh if there is gross soiling."
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-strang",
+      "questionId": "q-io-strang"
+    },
+    {
+      "type": "heading",
+      "id": "h-io-large",
+      "level": 1,
+      "text": "Large bowel: volvulus and cancer",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-io-sigvol",
+      "content": [
+        {
+          "text": "Sigmoid volvulus.",
+          "bold": true
+        },
+        {
+          "text": " A long sigmoid on a narrow mesentery twists, usually anticlockwise. The Indian patient is often a man in mid-life or older on a bulky diet; elsewhere he is old, constipated or in care. There is huge distension with absolute constipation and cramping pain, late vomiting and an empty rectum. The film shows a "
+        },
+        {
+          "text": "coffee bean",
+          "bold": true
+        },
+        {
+          "text": " rising from the pelvis; CT shows the whirl."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-io-vol-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b4d4e29dfcab8a6d61174152275a6b56b6e9d4449954245a3f33d717b256b5ad",
+        "width": 750,
+        "height": 953
+      },
+      "alt": "Erect abdominal radiograph. A huge gas-filled loop in the shape of an upside-down U fills the upper abdomen, with a long fluid level on the left. A small arrow points to its upper edge. Stool-filled colon lies below.",
+      "caption": "Sigmoid volvulus: the coffee bean sign, an upside-down U of gas that reaches the diaphragm (arrow). This is a child, which is unusual; the sign is the same in adults.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Erect abdominal radiograph showing the coffee bean sign of sigmoid volvulus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474052/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e112690, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-io-vol",
+      "caption": "Sigmoid against caecal volvulus",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Sigmoid",
+        "Caecal"
+      ],
+      "rows": [
+        {
+          "id": "r-why",
+          "cells": [
+            "Why",
+            "Long loop, narrow base",
+            "Caecum never fixed to the back wall"
+          ]
+        },
+        {
+          "id": "r-film",
+          "cells": [
+            "Film",
+            "Coffee bean from the pelvis; no haustra",
+            "Comma-shaped caecum, often in the left upper abdomen; small bowel wide"
+          ]
+        },
+        {
+          "id": "r-scope",
+          "cells": [
+            "Endoscopy",
+            [
+              {
+                "text": "First step",
+                "bold": true
+              },
+              {
+                "text": " if no gangrene: flexible sigmoidoscopy untwists 55 to 95%; leave a flatus tube 1 to 3 days"
+              }
+            ],
+            "Rarely works (about 14%); do not delay for it"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgery",
+            [
+              {
+                "text": "Sigmoid resection in the same admission",
+                "bold": true
+              },
+              {
+                "text": ": about half or more return without it"
+              }
+            ],
+            [
+              {
+                "text": "Right hemicolectomy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dead",
+          "cells": [
+            "Dead bowel",
+            "Straight to resection. Do not untwist it first; usually Hartmann's operation",
+            "Resect; ends out if unstable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-io-knot",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "ileosigmoid knotting",
+          "bold": true
+        },
+        {
+          "text": " the ileum wraps round the sigmoid. The patient is in shock within hours, with a film of large-bowel volvulus but a small-bowel picture on CT. Never try to untwist by endoscopy: operate, and expect to resect both."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-sigmoid",
+      "questionId": "q-io-sigmoid"
+    },
+    {
+      "type": "text",
+      "id": "b-io-lbo",
+      "content": [
+        {
+          "text": "Obstructing cancer.",
+          "bold": true
+        },
+        {
+          "text": " If the ileocaecal valve holds, the colon is a closed loop and the "
+        },
+        {
+          "text": "caecum",
+          "bold": true
+        },
+        {
+          "text": " bursts first, above all at 12 cm or when it is tender. Right-sided: right hemicolectomy. Left-sided: resection with a primary join in a fit patient (washing out the colon on the table is optional), Hartmann's operation in an unfit one, or subtotal colectomy if the caecum has split. A "
+        },
+        {
+          "text": "stent",
+          "bold": true
+        },
+        {
+          "text": " palliates advanced disease well, and is an option as a bridge to planned surgery in about 2 weeks where skilled hands are available (ESGE 2020). Never stent a perforated or ischaemic colon."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-io-func",
+      "level": 1,
+      "text": "No mechanical block, or no cure: ileus, Ogilvie's and cancer",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-io-ileus",
+      "content": [
+        {
+          "text": "Paralytic ileus",
+          "bold": true
+        },
+        {
+          "text": " is a bowel that has stopped: painless distension, few sounds, gas in both small and large bowel. Some delay is normal for up to about 3 days after a laparotomy. Beyond that, look for a cause: low "
+        },
+        {
+          "text": "potassium",
+          "bold": true
+        },
+        {
+          "text": " or magnesium, opioids, collections, retroperitoneal bleeding. Ileus that starts again after the bowels had opened, or a fast pulse on day 4 to 7, is an "
+        },
+        {
+          "text": "anastomotic leak",
+          "bold": true
+        },
+        {
+          "text": " until CT says otherwise. Prevent it with small cuts, fewer opioids, early walking and early food, and no excess fluid."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-io-ogil",
+      "content": [
+        {
+          "text": "Ogilvie's syndrome",
+          "bold": true
+        },
+        {
+          "text": " is a huge colon with no block, in a sick patient: after hip or spine surgery, caesarean, sepsis, stroke or opioids. "
+        },
+        {
+          "text": "First prove there is no block",
+          "bold": true
+        },
+        {
+          "text": " with CT. If the caecum is under 12 cm and there is no peritonitis: stop opioids and anticholinergics, correct potassium and magnesium, pass nasogastric and rectal tubes, turn and walk the patient, and film each day for 48 to 72 hours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-io-neo",
+      "caption": "Neostigmine for Ogilvie's syndrome",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            "Caecum of 12 cm or more, or no better after 48 to 72 hours"
+          ]
+        },
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose",
+            [
+              {
+                "text": "2 mg IV over 3 to 5 minutes",
+                "bold": true
+              },
+              {
+                "text": ". About 9 in 10 respond, most within minutes; one repeat is reasonable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-safe",
+          "cells": [
+            "Safety",
+            [
+              {
+                "text": "ECG monitor, patient lying on a bedpan, "
+              },
+              {
+                "text": "atropine drawn up",
+                "bold": true
+              },
+              {
+                "text": " (0.6 to 1 mg IV) for a slow pulse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Do not give",
+            "Mechanical block, perforation or ischaemia, slow pulse or heart block, recent heart attack, active bronchospasm. Caution with beta-blockers, kidney failure and pregnancy"
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            "If it fails",
+            "Colonoscopic decompression with a tube left in; then caecostomy or resection. Perforation or ischaemia: resect"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-io-ogil-pearl",
+      "content": [
+        {
+          "text": "Neostigmine in a "
+        },
+        {
+          "text": "blocked",
+          "bold": true
+        },
+        {
+          "text": " colon can burst it. No CT, no neostigmine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-io-mbo",
+      "content": [
+        {
+          "text": "Malignant bowel obstruction",
+          "bold": true
+        },
+        {
+          "text": " in known advanced cancer. First ask whether it is one block or many, how fit she is, and what she wants. In the SWOG S1316 trial, surgery gave no more good days than medical care, though some ate better. Surgery or a stent suits a fit patient with a single level and no large ascites. Otherwise: dexamethasone about 8 mg a day IV, "
+        },
+        {
+          "text": "octreotide",
+          "bold": true
+        },
+        {
+          "text": " 300 to 600 micrograms a day under the skin (some recent guidance goes up to 900) or hyoscine butylbromide to dry secretions, haloperidol for nausea, and morphine. Avoid metoclopramide if there is colic or a complete block. A venting gastrostomy can replace the nasogastric tube, so she can sip and go home."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-ogilvie",
+      "questionId": "q-io-ogilvie"
+    },
+    {
+      "type": "heading",
+      "id": "h-io-spec",
+      "level": 1,
+      "text": "Intussusception, gallstones and a blocked artery",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-io-intus",
+      "content": [
+        {
+          "text": "Intussusception in a child",
+          "bold": true
+        },
+        {
+          "text": " peaks at 5 to 9 months. The usual start is swollen lymphoid tissue in the ileum after a virus, driving ileum into colon. The child screams and draws up the legs, then goes quiet and pale; vomits; and may have a sausage-shaped mass with an empty right iliac fossa. "
+        },
+        {
+          "text": "Redcurrant jelly stool is late.",
+          "bold": true
+        },
+        {
+          "text": " Ultrasound shows a target. Over 2 to 3 years of age, think of a lead point: Meckel's diverticulum, polyp, lymphoma or Henoch-Schönlein purpura."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-io-intus-tx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-t1",
+          "text": "Resuscitate, cross-match, call the surgeon before the radiologist starts."
+        },
+        {
+          "id": "i-t2",
+          "text": [
+            {
+              "text": "Air or saline enema",
+              "bold": true
+            },
+            {
+              "text": " under fluoroscopy or ultrasound, up to "
+            },
+            {
+              "text": "120 mmHg",
+              "bold": true
+            },
+            {
+              "text": " for air, usually 3 attempts. It works in about 8 in 10."
+            }
+          ]
+        },
+        {
+          "id": "i-t3",
+          "text": [
+            {
+              "text": "No enema",
+              "bold": true
+            },
+            {
+              "text": " if there is peritonitis, perforation or shock that does not respond: operate."
+            }
+          ]
+        },
+        {
+          "id": "i-t4",
+          "text": [
+            {
+              "text": "At surgery "
+            },
+            {
+              "text": "push, do not pull",
+              "bold": true
+            },
+            {
+              "text": ": milk the apex back. Resect if it is dead, will not reduce, or has a lead point."
+            }
+          ]
+        },
+        {
+          "id": "i-t5",
+          "text": "Watch for a return, about 1 in 10, mostly in the first days."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-io-adult-intus",
+      "content": [
+        {
+          "text": "Adults are different.",
+          "bold": true
+        },
+        {
+          "text": " Most have a lead point, and in the colon up to half are malignant. Resect a colonic intussusception as a cancer, without reducing it. A short, silent small-bowel intussusception found by chance on CT needs no surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-intus",
+      "questionId": "q-io-intus"
+    },
+    {
+      "type": "text",
+      "id": "b-io-gsi",
+      "content": [
+        {
+          "text": "Gallstone ileus.",
+          "bold": true
+        },
+        {
+          "text": " A large stone passes through a cholecystoduodenal fistula and lodges in the narrow terminal ileum, often in an elderly woman. "
+        },
+        {
+          "text": "Rigler's triad:",
+          "bold": true
+        },
+        {
+          "text": " small bowel obstruction, air in the bile ducts, and a stone in the wrong place. Milk the stone back, open the healthy bowel above it, remove it, and feel for a second stone. Leave the fistula alone in a frail patient."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-io-ami",
+      "caption": "Acute mesenteric ischaemia in brief",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Clue",
+        "Treatment beyond resuscitation"
+      ],
+      "rows": [
+        {
+          "id": "r-emb",
+          "cells": [
+            "Embolus (superior mesenteric artery)",
+            [
+              {
+                "text": "Severe pain, soft abdomen",
+                "bold": true
+              },
+              {
+                "text": ", atrial fibrillation. Lodges beyond the middle colic branch, so the first jejunum is spared"
+              }
+            ],
+            "Embolectomy, or suction by catheter if the bowel is alive"
+          ]
+        },
+        {
+          "id": "r-thr",
+          "cells": [
+            "Thrombosis on atheroma",
+            "Months of pain after meals, weight loss. Block at the origin: nearly all small bowel at risk",
+            "Stent or bypass"
+          ]
+        },
+        {
+          "id": "r-ven",
+          "cells": [
+            "Venous thrombosis",
+            "Slower, over days; clotting tendency, portal hypertension",
+            [
+              {
+                "text": "Heparin",
+                "bold": true
+              },
+              {
+                "text": "; surgery only for dead bowel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nomi",
+          "cells": [
+            "Non-occlusive",
+            "Intensive care, shock, vasopressors",
+            "Treat the shock; vasodilator into the artery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-io-ami-pearl",
+      "content": [
+        {
+          "text": "Pain out of proportion plus atrial fibrillation means "
+        },
+        {
+          "text": "CT angiogram now",
+          "bold": true
+        },
+        {
+          "text": ", whatever the creatinine. Give fluids, broad-spectrum antibiotics and "
+        },
+        {
+          "text": "heparin",
+          "bold": true
+        },
+        {
+          "text": " (80 units/kg IV bolus, then 18 units/kg/h, adjusted to the aPTT) unless there is bleeding. Restore flow first, then resect, then look again at 24 to 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-io-india",
+      "content": [
+        {
+          "text": "Adhesions now lead in many Indian series, but obstructed "
+        },
+        {
+          "text": "hernia, intestinal tuberculosis and sigmoid volvulus",
+          "bold": true
+        },
+        {
+          "text": " stay common, so examine the groins, ask about fever and weight, and send every resected stricture for histology and TB tests. In children a mass of "
+        },
+        {
+          "text": "roundworms",
+          "bold": true
+        },
+        {
+          "text": " usually clears with tube drainage and fluids: give albendazole only after the block has settled. Rotavirus vaccines carry a small risk of intussusception in some countries; surveillance of the Indian vaccine Rotavac in the national programme found no raised risk. Tell parents to come early for screaming spells and green vomit."
+        }
+      ],
+      "sources": [
+        "INDEX-TB guidelines (India)",
+        "Reddy SN et al, N Engl J Med 2020 (Intussusception after rotavirus vaccine introduction in India)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-io-ami",
+      "questionId": "q-io-ami"
+    },
+    {
+      "type": "summary",
+      "id": "b-io-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Look at the groins and scars in every obstructed patient."
+        },
+        {
+          "id": "p2",
+          "text": "CT with contrast shows the cause and whether the bowel is alive. Poor wall enhancement is the most specific danger sign."
+        },
+        {
+          "id": "p3",
+          "text": "Constant pain, peritonitis, fast pulse after fluids, closed loop: operate now."
+        },
+        {
+          "id": "p4",
+          "text": "Simple adhesions: tube, fluids, 100 mL contrast, film at 24 hours, surgery by 72 hours."
+        },
+        {
+          "id": "p5",
+          "text": "Sigmoid volvulus: scope, flatus tube, resect in the same admission. Caecal: right hemicolectomy."
+        },
+        {
+          "id": "p6",
+          "text": "Ogilvie's: exclude a block, then neostigmine 2 mg IV over 3 to 5 minutes with atropine ready."
+        },
+        {
+          "id": "p7",
+          "text": "Child with intussusception: air enema up to 120 mmHg unless there is peritonitis. Adult colon: resect without reducing."
+        },
+        {
+          "id": "p8",
+          "text": "Pain out of proportion with atrial fibrillation: CT angiogram, heparin, restore flow."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-io-groin",
+      "stem": "An 82-year-old thin woman has vomited for 2 days. She has never had surgery. The abdomen is distended. The admitting note says \"no hernia\", but the groins were not exposed. Which finding are you most likely to discover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paraumbilical hernia"
+        },
+        {
+          "key": "B",
+          "text": "Direct inguinal hernia"
+        },
+        {
+          "key": "C",
+          "text": "Femoral hernia"
+        },
+        {
+          "key": "D",
+          "text": "Obturator hernia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is common and can block. It would have been seen with the abdomen uncovered.",
+          "B": "The commonest groin swelling in old age. It has a wide neck and rarely strangulates.",
+          "D": "It fits a thin old woman, and it is a good thought. It is far rarer, and pain runs down the inner thigh."
+        },
+        "whyRight": [
+          {
+            "text": "A thin elderly woman with small bowel obstruction and no scars has a "
+          },
+          {
+            "text": "femoral hernia",
+            "bold": true
+          },
+          {
+            "text": " until the groins have been seen and felt. Its neck is narrow, so the bowel strangulates early."
+          }
+        ],
+        "memoryCues": [
+          "No scar? Look at the groin."
+        ],
+        "allOptions": {
+          "A": "Seen without looking for it.",
+          "B": "Low risk of strangulation.",
+          "C": "Correct: small, below and lateral to the pubic tubercle, high risk of strangulation.",
+          "D": "Rare; found on CT."
+        },
+        "references": [
+          {
+            "source": "HerniaSurge international guidelines: groin hernia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "femoral hernia",
+        "small bowel obstruction"
+      ],
+      "teaches": [
+        "b-io-hernia-trap"
+      ]
+    },
+    {
+      "id": "q-io-gastro",
+      "stem": "A woman with adhesive small bowel obstruction has no danger signs and healthy bowel on CT. She receives 100 mL of water-soluble contrast by tube. At 24 hours the film shows contrast in the ascending colon. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She needs surgery today"
+        },
+        {
+          "key": "B",
+          "text": "The obstruction will probably settle without surgery"
+        },
+        {
+          "key": "C",
+          "text": "The bowel is perforated"
+        },
+        {
+          "key": "D",
+          "text": "She has a colonic obstruction as well"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive film sounds like a finding to act on. Here it is good news.",
+          "C": "Contrast far from the stomach might suggest a leak. It is inside the colon, where it should be.",
+          "D": "The colon is now visible, which draws the eye. Contrast reaching it shows the way is open."
+        },
+        "whyRight": "Contrast in the colon by 24 hours shows the block is partial and opening. Take out the tube, start fluids and move to diet. If it had not passed, the chance of needing surgery would be high, and 72 hours is the usual limit.",
+        "memoryCues": [
+          "Colour in the colon: keep the knife away."
+        ],
+        "allOptions": {
+          "A": "Would apply to danger signs, not this film.",
+          "B": "Correct: colon contrast predicts resolution.",
+          "C": "Would show contrast outside the bowel.",
+          "D": "No evidence of that."
+        },
+        "references": [
+          {
+            "source": "Bologna guidelines for adhesive small bowel obstruction, WSES (2017)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "A test of the way through",
+          "body": "Think of the contrast as a messenger sent down the bowel."
+        },
+        {
+          "kind": "concept",
+          "title": "What the film says",
+          "body": "In the colon at 24 hours: the way is open. Still in small bowel: it probably will not open."
+        },
+        {
+          "kind": "compare",
+          "title": "It does not replace your hand",
+          "body": "Peritonitis or constant pain needs theatre, whatever the film."
+        },
+        {
+          "kind": "recap",
+          "title": "Two times",
+          "body": "24 hours for the film, 72 hours for the decision."
+        }
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "Gastrografin",
+        "adhesions"
+      ],
+      "teaches": [
+        "b-io-algo",
+        "b-io-gastro"
+      ]
+    },
+    {
+      "id": "q-io-strang",
+      "stem": "A man with previous appendicectomy has had tube drainage for 12 hours for adhesive obstruction. His colic has become constant pain. Pulse is 116 after 2.5 litres of fluid, and there is guarding. Lactate is normal. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Water-soluble contrast and a film at 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "Wait until 72 hours"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the lactate in 6 hours"
+        },
+        {
+          "key": "D",
+          "text": "Urgent laparotomy or laparoscopy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the next step in the usual plan. That plan is only for patients without danger signs.",
+          "B": "The 72-hour rule is well known. It never applied to him.",
+          "C": "A normal lactate is comforting. It can stay normal while a loop dies."
+        },
+        "whyRight": [
+          {
+            "text": "Constant pain, guarding and a fast pulse despite fluid mean "
+          },
+          {
+            "text": "strangulation",
+            "bold": true
+          },
+          {
+            "text": ". If a CT can be done at once, do it; do not let it or a normal lactate delay theatre."
+          }
+        ],
+        "memoryCues": [
+          "Colic that turns constant is a loop that is dying."
+        ],
+        "allOptions": {
+          "A": "Unsafe with suspected strangulation.",
+          "B": "For uncomplicated obstruction only.",
+          "C": "Does not exclude ischaemia.",
+          "D": "Correct: strangulation until proved otherwise."
+        },
+        "references": [
+          {
+            "source": "Bologna guidelines for adhesive small bowel obstruction, WSES (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "strangulation"
+      ],
+      "teaches": [
+        "b-io-strang",
+        "b-io-algo"
+      ]
+    },
+    {
+      "id": "q-io-sigmoid",
+      "stem": "A 66-year-old man with sigmoid volvulus is untwisted by flexible sigmoidoscopy. The mucosa looks healthy and a flatus tube is in place. He is fit. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sigmoid resection during this admission"
+        },
+        {
+          "key": "B",
+          "text": "Discharge with a high-fibre diet"
+        },
+        {
+          "key": "C",
+          "text": "Emergency Hartmann's operation tonight"
+        },
+        {
+          "key": "D",
+          "text": "Sigmoidopexy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He feels well and the emergency is over. About half or more come back, some with gangrene.",
+          "C": "Definitive surgery is right, but the bowel is healthy and there is time to prepare him.",
+          "D": "Fixing it keeps the colon. The loop often works free again."
+        },
+        "whyRight": [
+          {
+            "text": "Endoscopy buys time and does not cure. In a fit patient, resect the sigmoid with a primary join in the "
+          },
+          {
+            "text": "same admission",
+            "bold": true
+          },
+          {
+            "text": ", after a few days of preparation."
+          }
+        ],
+        "memoryCues": [
+          "Untwist, then take it out."
+        ],
+        "allOptions": {
+          "A": "Correct: recurrence is common without it.",
+          "B": "High recurrence; fibre adds bulk.",
+          "C": "For gangrene, perforation or failed untwisting.",
+          "D": "High recurrence."
+        },
+        "references": [
+          {
+            "source": "WSES consensus guidelines: sigmoid volvulus (2023)"
+          },
+          {
+            "source": "ASCRS guidelines: colonic volvulus and pseudo-obstruction (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sigmoid volvulus"
+      ],
+      "teaches": [
+        "b-io-sigvol",
+        "b-io-vol"
+      ]
+    },
+    {
+      "id": "q-io-ogilvie",
+      "stem": "Five days after hip surgery a 74-year-old woman has a hugely distended, non-tender abdomen. CT shows a 13 cm caecum and no blocking lesion. Potassium is now corrected. Pulse is 82 in sinus rhythm; she has no asthma. Best next treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate right hemicolectomy"
+        },
+        {
+          "key": "B",
+          "text": "Laxatives by mouth"
+        },
+        {
+          "key": "C",
+          "text": "Neostigmine 2 mg IV over 3 to 5 minutes with ECG monitoring"
+        },
+        {
+          "key": "D",
+          "text": "Another 3 days of tubes and turning"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A 13 cm caecum could burst. There is no sign of ischaemia, and a drug works in most.",
+          "B": "She is constipated, so it feels natural. They add gas and fluid; lactulose is worst.",
+          "D": "This is right for a smaller caecum in the first 48 to 72 hours. At 13 cm the risk of bursting is too high."
+        },
+        "whyRight": [
+          {
+            "text": "CT has excluded a block, the caecum is over 12 cm, and her pulse and airways are safe. Give "
+          },
+          {
+            "text": "neostigmine 2 mg IV over 3 to 5 minutes",
+            "bold": true
+          },
+          {
+            "text": " on a monitor with atropine ready. If it fails, decompress by colonoscopy."
+          }
+        ],
+        "memoryCues": [
+          "2 mg, monitor on, atropine up."
+        ],
+        "allOptions": {
+          "A": "For perforation or ischaemia.",
+          "B": "Avoid: more gas.",
+          "C": "Correct: caecum of 12 cm or more, no block, no contraindication.",
+          "D": "For a caecum under 12 cm."
+        },
+        "references": [
+          {
+            "source": "ASGE guideline: colonic volvulus and acute colonic pseudo-obstruction (2020)"
+          },
+          {
+            "source": "Ponec trial (NEJM 1999)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Three gates",
+          "body": "Before neostigmine, pass three gates."
+        },
+        {
+          "kind": "concept",
+          "title": "The gates",
+          "body": "No block on CT. No peritonitis. No slow pulse, heart block or active asthma."
+        },
+        {
+          "kind": "concept",
+          "title": "The dose",
+          "body": "2 mg IV over 3 to 5 minutes, monitor on, atropine drawn up."
+        },
+        {
+          "kind": "recap",
+          "title": "If it fails",
+          "body": "Repeat once, then colonoscopy."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "Ogilvie",
+        "neostigmine"
+      ],
+      "teaches": [
+        "b-io-ogil",
+        "b-io-neo",
+        "b-io-ogil-pearl"
+      ]
+    },
+    {
+      "id": "q-io-intus",
+      "stem": "A 7-month-old has had screaming spells for 14 hours and one bloody stool. She is pink and settled after a fluid bolus. The abdomen is soft. Ultrasound shows a target sign. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laparotomy at once"
+        },
+        {
+          "key": "B",
+          "text": "Air enema reduction with the surgeon informed"
+        },
+        {
+          "key": "C",
+          "text": "Observe overnight on fluids"
+        },
+        {
+          "key": "D",
+          "text": "Right hemicolectomy without reduction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Blood in the stool feels like dead bowel. She is stable without peritonitis, and most reduce without surgery.",
+          "C": "Short small-bowel ones can settle alone. An ileocolic one will strangulate.",
+          "D": "This is the rule for adults, who often have a tumour. At 7 months there is seldom a lead point."
+        },
+        "whyRight": [
+          {
+            "text": "She is stable, with no peritonitis or free gas, so "
+          },
+          {
+            "text": "air enema",
+            "bold": true
+          },
+          {
+            "text": " at up to 120 mmHg is the treatment, with theatre ready. Blood in the stool alone does not forbid it."
+          }
+        ],
+        "memoryCues": [
+          "Child: blow it back. Adult colon: cut it out."
+        ],
+        "allOptions": {
+          "A": "For peritonitis, perforation, shock or failed enema.",
+          "B": "Correct: up to 120 mmHg.",
+          "C": "Unsafe in ileocolic disease.",
+          "D": "For adult colonic intussusception."
+        },
+        "references": [
+          {
+            "source": "Japanese guidelines: childhood intussusception"
+          },
+          {
+            "source": "WHO rotavirus and intussusception surveillance guidance"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "intussusception"
+      ],
+      "teaches": [
+        "b-io-intus",
+        "b-io-intus-tx"
+      ]
+    },
+    {
+      "id": "q-io-ami",
+      "stem": "A 70-year-old man in atrial fibrillation, not on an anticoagulant, has 4 hours of severe central pain and one loose stool. The abdomen is soft. Creatinine is 1.9 mg/dL. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound abdomen, then review"
+        },
+        {
+          "key": "B",
+          "text": "Treat as gastroenteritis"
+        },
+        {
+          "key": "C",
+          "text": "Wait for creatinine to improve, then CT"
+        },
+        {
+          "key": "D",
+          "text": "CT angiogram now"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It avoids contrast. It cannot rule out a blocked artery behind bowel gas.",
+          "B": "Pain and a loose stool fit. Pain far worse than the signs, with atrial fibrillation, does not.",
+          "C": "Protecting the kidney sounds careful. The bowel has hours."
+        },
+        "whyRight": [
+          {
+            "text": "Severe pain with a soft abdomen and atrial fibrillation is an "
+          },
+          {
+            "text": "embolus to the superior mesenteric artery",
+            "bold": true
+          },
+          {
+            "text": ". Do a CT angiogram at once; give fluids, antibiotics and heparin; then restore flow. By the time the abdomen is rigid, the bowel is dead."
+          }
+        ],
+        "memoryCues": [
+          "Pain without signs: look at the artery."
+        ],
+        "allOptions": {
+          "A": "Too insensitive.",
+          "B": "The classic missed diagnosis.",
+          "C": "Delay raises mortality.",
+          "D": "Correct: superior mesenteric artery embolus until proved otherwise."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines: acute mesenteric ischaemia (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mesenteric ischaemia"
+      ],
+      "teaches": [
+        "b-io-ami",
+        "b-io-ami-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-io-four",
+      "front": "Four symptoms of intestinal obstruction?",
+      "back": "Colicky pain, vomiting, distension, absolute constipation.",
+      "sourceBlockId": "b-io-four",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-width",
+      "front": "Upper limits of bowel width on a plain film?",
+      "back": "Small bowel 3 cm, large bowel 6 cm, caecum 9 cm.",
+      "sourceBlockId": "b-io-film",
+      "kind": "manual",
+      "sourcePart": "r-wide"
+    },
+    {
+      "id": "c-io-fold",
+      "front": "Folds that cross the whole width of the loop?",
+      "back": "Valvulae conniventes: small bowel.",
+      "sourceBlockId": "b-io-film",
+      "kind": "manual",
+      "sourcePart": "r-fold"
+    },
+    {
+      "id": "c-io-ct",
+      "front": "Most specific CT sign of bowel ischaemia in obstruction?",
+      "back": "Poor enhancement of the bowel wall.",
+      "sourceBlockId": "b-io-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-strang",
+      "front": "Clinical signs of strangulation?",
+      "back": "Constant pain, guarding, fever, fast pulse after fluids, rising white count or lactate.",
+      "sourceBlockId": "b-io-strang",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-gastro",
+      "front": "Water-soluble contrast in adhesive obstruction: dose, film, meaning?",
+      "back": "About 100 mL by tube; film at 24 hours; contrast in the colon predicts settling.",
+      "sourceBlockId": "b-io-gastro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-72",
+      "front": "How long to wait in simple adhesive obstruction?",
+      "back": "Up to about 72 hours, less if any danger sign appears.",
+      "sourceBlockId": "b-io-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-sig",
+      "front": "Sigmoid volvulus without gangrene?",
+      "back": "Flexible sigmoidoscopy, flatus tube, then sigmoid resection in the same admission.",
+      "sourceBlockId": "b-io-vol",
+      "kind": "manual",
+      "sourcePart": "r-surg"
+    },
+    {
+      "id": "c-io-caec",
+      "front": "Caecal volvulus: treatment?",
+      "back": "Right hemicolectomy. Endoscopy rarely works.",
+      "sourceBlockId": "b-io-vol",
+      "kind": "manual",
+      "sourcePart": "r-surg"
+    },
+    {
+      "id": "c-io-knot",
+      "front": "Ileosigmoid knotting: what must you not do?",
+      "back": "Try to untwist it by endoscopy. Operate.",
+      "sourceBlockId": "b-io-knot",
+      "kind": "auto"
+    },
+    {
+      "id": "c-io-neo",
+      "front": "Neostigmine dose in Ogilvie's syndrome?",
+      "back": "2 mg IV over 3 to 5 minutes, on a monitor, with atropine ready.",
+      "sourceBlockId": "b-io-neo",
+      "kind": "manual",
+      "sourcePart": "r-dose"
+    },
+    {
+      "id": "c-io-neowhen",
+      "front": "When to use neostigmine in Ogilvie's syndrome?",
+      "back": "Caecum of 12 cm or more, or no better after 48 to 72 hours, with a block excluded.",
+      "sourceBlockId": "b-io-neo",
+      "kind": "manual",
+      "sourcePart": "r-when"
+    },
+    {
+      "id": "c-io-leak",
+      "front": "Ileus that returns after the bowels had opened?",
+      "back": "Anastomotic leak until CT says otherwise.",
+      "sourceBlockId": "b-io-ileus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-air",
+      "front": "Highest pressure for air enema reduction of intussusception?",
+      "back": "120 mmHg.",
+      "sourceBlockId": "b-io-intus-tx",
+      "kind": "manual",
+      "sourcePart": "i-t2"
+    },
+    {
+      "id": "c-io-adult",
+      "front": "Colonic intussusception in an adult?",
+      "back": "Resect as a cancer, without reducing it.",
+      "sourceBlockId": "b-io-adult-intus",
+      "kind": "auto"
+    },
+    {
+      "id": "c-io-rigler",
+      "front": "Rigler's triad?",
+      "back": "Small bowel obstruction, air in the bile ducts, a stone outside the gall bladder.",
+      "sourceBlockId": "b-io-gsi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-io-emb",
+      "front": "Why is the first jejunum spared in a superior mesenteric embolus?",
+      "back": "The clot lodges beyond the middle colic branch, past the first jejunal arteries.",
+      "sourceBlockId": "b-io-ami",
+      "kind": "manual",
+      "sourcePart": "r-emb"
+    },
+    {
+      "id": "c-io-ami",
+      "front": "Severe pain, soft abdomen, atrial fibrillation: what next?",
+      "back": "CT angiogram now, fluids, antibiotics and heparin.",
+      "sourceBlockId": "b-io-ami-pearl",
+      "kind": "auto"
+    }
+  ]
+}

@@ -1,0 +1,2619 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "crc-colon-diverticular-stomas",
+    "title": "Colon cancer, diverticular disease, lower bleeding and stomas",
+    "book": "bailey-love-28e",
+    "chapter": 77,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Colorectal cancer",
+      "CRC",
+      "Colonic polyps",
+      "FAP",
+      "Lynch syndrome",
+      "HNPCC",
+      "Right hemicolectomy",
+      "Complete mesocolic excision",
+      "Diverticulitis",
+      "Hinchey classification",
+      "LGIB",
+      "Ileostomy and colostomy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition, and Version 9 colon and rectum (2027)",
+      "ESMO guideline: localised colon cancer (2020)",
+      "NCCN guideline: colon cancer",
+      "ESGE guidelines: post-polypectomy surveillance and colonic stents (2020)",
+      "IDEA collaboration (2018, 2020)",
+      "ATOMIC and NICHE-2 trials",
+      "RELARC trial, 5-year results (2025)",
+      "WSES guidelines: acute colonic diverticulitis (2020)",
+      "WSES guidelines: colon and rectal cancer emergencies (2017)",
+      "ACG (2023) and BSG (2019) guidelines: lower gastrointestinal bleeding"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cr-idea",
+    "q-cr-hinchey"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cr-polyp",
+      "level": 1,
+      "text": "Polyps and inherited bowel cancer",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cr-path",
+      "content": [
+        {
+          "text": "Most bowel cancers grow from an "
+        },
+        {
+          "text": "adenoma",
+          "bold": true
+        },
+        {
+          "text": " over about 10 years: loss of APC first, then KRAS, then TP53. The risk that an adenoma holds cancer rises with size (over 1 cm), villous architecture and high-grade dysplasia. A second route runs through "
+        },
+        {
+          "text": "serrated",
+          "bold": true
+        },
+        {
+          "text": " polyps, often flat and right-sided, with BRAF mutation and silencing of MLH1. Removing adenomas prevents cancer. Small hyperplastic polyps in the rectum and sigmoid are harmless."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-surv",
+      "caption": "After complete removal of polyps: when to repeat the colonoscopy (ESGE 2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "1 to 4 adenomas, all under 10 mm, low-grade",
+            "No special surveillance: return to screening, or repeat at 10 years"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "An adenoma of "
+              },
+              {
+                "text": "10 mm or more",
+                "bold": true
+              },
+              {
+                "text": ", or high-grade dysplasia, or "
+              },
+              {
+                "text": "5 or more",
+                "bold": true
+              },
+              {
+                "text": " adenomas"
+              }
+            ],
+            [
+              {
+                "text": "3 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-serr",
+          "cells": [
+            "Serrated polyp of 10 mm or more, or with dysplasia",
+            "3 years"
+          ]
+        },
+        {
+          "id": "r-piece",
+          "cells": [
+            "20 mm or more, removed in pieces",
+            [
+              {
+                "text": "Look at the scar in "
+              },
+              {
+                "text": "3 to 6 months",
+                "bold": true
+              },
+              {
+                "text": ", then at 1 year"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-malig",
+      "caption": "The malignant polyp: cancer through the muscularis mucosae in a polyp already removed",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-hag",
+          "cells": [
+            "Haggitt, polyps on a stalk",
+            [
+              {
+                "text": "1 head, 2 neck, 3 stalk, "
+              },
+              {
+                "text": "4 the bowel wall below the stalk",
+                "bold": true
+              },
+              {
+                "text": ". A flat polyp with invasion counts as 4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kik",
+          "cells": [
+            "Kikuchi, flat polyps",
+            "sm1, sm2, sm3: upper, middle and lower third of the submucosa. Node spread is about 1 to 3%, 8% and 23%"
+          ]
+        },
+        {
+          "id": "r-safe",
+          "cells": [
+            "Watch only",
+            "Haggitt 1 to 3 or sm1, clear margin over 1 mm, well or moderately differentiated, no vessel invasion, little budding"
+          ]
+        },
+        {
+          "id": "r-resect",
+          "cells": [
+            "Offer resection with nodes",
+            [
+              {
+                "text": "Any of: margin 1 mm or less, poor differentiation, "
+              },
+              {
+                "text": "lymphovascular invasion",
+                "bold": true
+              },
+              {
+                "text": ", high-grade budding, depth over 1 mm, removed in pieces so the margin cannot be read"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-inher",
+      "caption": "FAP and Lynch syndrome",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "FAP",
+        "Lynch syndrome"
+      ],
+      "rows": [
+        {
+          "id": "r-gene",
+          "cells": [
+            "Gene",
+            [
+              {
+                "text": "APC",
+                "bold": true
+              },
+              {
+                "text": ", chromosome 5q, dominant; up to a third are new mutations"
+              }
+            ],
+            [
+              {
+                "text": "Mismatch repair: "
+              },
+              {
+                "text": "MLH1, MSH2",
+                "bold": true
+              },
+              {
+                "text": ", MSH6, PMS2 (and EPCAM), dominant"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Colon",
+            "100 or more adenomas from the teens; cancer in nearly all by middle age",
+            "Few polyps, fast growing; cancer often right-sided, mucinous, with many lymphocytes"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Elsewhere",
+            [
+              {
+                "text": "Duodenal adenomas, "
+              },
+              {
+                "text": "desmoid tumours",
+                "bold": true
+              },
+              {
+                "text": ", retinal pigment patches, osteomas, thyroid cancer"
+              }
+            ],
+            [
+              {
+                "text": "Endometrium",
+                "bold": true
+              },
+              {
+                "text": ", ovary, stomach, small bowel, ureter and renal pelvis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-scope",
+          "cells": [
+            "Colonoscopy",
+            "From 12 to 14 years, every 1 to 2 years; gastroduodenoscopy from about 25",
+            [
+              {
+                "text": "MLH1 and MSH2 from "
+              },
+              {
+                "text": "25",
+                "bold": true
+              },
+              {
+                "text": "; MSH6 and PMS2 from "
+              },
+              {
+                "text": "35",
+                "bold": true
+              },
+              {
+                "text": "; every 2 to 3 years in Europe, every 1 to 2 in the United States"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-op",
+          "cells": [
+            "Prevention",
+            [
+              {
+                "text": "Colectomy with ileorectal anastomosis if under 20 rectal and under 1,000 colonic adenomas; otherwise "
+              },
+              {
+                "text": "proctocolectomy with ileal pouch",
+                "bold": true
+              }
+            ],
+            "Aspirin; hysterectomy with removal of the ovaries once the family is complete, from about 40 for MLH1, MSH2 and MSH6"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-mmr",
+      "content": [
+        {
+          "text": "Test "
+        },
+        {
+          "text": "every",
+          "bold": true
+        },
+        {
+          "text": " colorectal cancer for mismatch repair, by immunohistochemistry or microsatellite testing. It finds Lynch syndrome and it guides treatment. Loss of MSH2, MSH6 or PMS2 alone points to Lynch: offer germline testing. "
+        },
+        {
+          "text": "Loss of MLH1",
+          "bold": true
+        },
+        {
+          "text": " is usually not inherited, so first test the tumour for BRAF V600E or MLH1 promoter methylation. Either one makes a sporadic cancer likely. If both are absent, test the germline."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-polyp",
+      "questionId": "q-cr-polyp"
+    },
+    {
+      "type": "text",
+      "id": "b-cr-asp",
+      "content": [
+        {
+          "text": "In CAPP2, "
+        },
+        {
+          "text": "aspirin",
+          "bold": true
+        },
+        {
+          "text": " 600 mg a day for 2 years or more cut bowel cancer in Lynch carriers (hazard ratio 0.65 at 10 years). Early CaPP3 results suggest that 75 to 100 mg a day works as well, and most units now use that. Other polyposis: MUTYH-associated (recessive, tens of adenomas), Peutz-Jeghers (STK11, pigmented lips, small-bowel hamartomas that intussuscept) and juvenile polyposis (SMAD4, BMPR1A)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-mlh1",
+      "questionId": "q-cr-mlh1"
+    },
+    {
+      "type": "heading",
+      "id": "h-cr-dx",
+      "level": 1,
+      "text": "Colon cancer: presentation and staging",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-cr-side",
+      "caption": "Right and left colon behave differently",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Right colon",
+        "Left colon"
+      ],
+      "rows": [
+        {
+          "id": "r-lumen",
+          "cells": [
+            "Lumen and stool",
+            "Wide, liquid",
+            "Narrow, solid"
+          ]
+        },
+        {
+          "id": "r-sym",
+          "cells": [
+            "Presents with",
+            [
+              {
+                "text": "Iron-deficiency anaemia",
+                "bold": true
+              },
+              {
+                "text": ", a mass, weight loss"
+              }
+            ],
+            [
+              {
+                "text": "Change in bowel habit",
+                "bold": true
+              },
+              {
+                "text": ", blood mixed with stool, "
+              },
+              {
+                "text": "obstruction",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bio",
+          "cells": [
+            "Biology",
+            "More mismatch repair deficient and BRAF mutant; mucinous",
+            "More chromosomal instability; responds to anti-EGFR drugs if RAS and BRAF are normal"
+          ]
+        },
+        {
+          "id": "r-emerg",
+          "cells": [
+            "Emergency",
+            "Obstruction at the ileocaecal valve looks like small bowel",
+            [
+              {
+                "text": "Closed loop if the valve holds: the "
+              },
+              {
+                "text": "caecum",
+                "bold": true
+              },
+              {
+                "text": " may burst"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cr-anaemia",
+      "content": [
+        {
+          "text": "Iron-deficiency anaemia in a man, or in a woman after the menopause, is bowel cancer until colonoscopy says no.",
+          "bold": true
+        },
+        {
+          "text": " A positive faecal immunochemical test in a patient with symptoms needs a quick colonoscopy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-work",
+      "content": [
+        {
+          "text": "See the "
+        },
+        {
+          "text": "whole colon",
+          "bold": true
+        },
+        {
+          "text": " and take biopsies: about 3 to 5 in 100 have a second cancer. If a stricture stops the scope, use CT colonography, or finish the examination within 3 to 6 months of surgery. Tattoo small lesions, except in the caecum and low rectum. Stage with CT of chest, abdomen and pelvis, and measure "
+        },
+        {
+          "text": "carcinoembryonic antigen (CEA)",
+          "bold": true
+        },
+        {
+          "text": " as a baseline, not to make the diagnosis. PET-CT is for doubtful spread or before removing metastases. MRI shows small liver lesions best."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-tnm",
+      "caption": "AJCC 8th edition, colon and rectum",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-t12",
+          "cells": [
+            "T1; T2",
+            "Submucosa; muscularis propria"
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "T3",
+            "Through the muscle into pericolic fat"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "T4a; T4b",
+            [
+              {
+                "text": "Through the "
+              },
+              {
+                "text": "visceral peritoneum",
+                "bold": true
+              },
+              {
+                "text": " (or perforation at the tumour); into another organ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n1",
+          "cells": [
+            "N1a; N1b; N1c",
+            [
+              {
+                "text": "1 node; 2 to 3 nodes; "
+              },
+              {
+                "text": "tumour deposits",
+                "bold": true
+              },
+              {
+                "text": " with no positive node"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n2",
+          "cells": [
+            "N2a; N2b",
+            [
+              {
+                "text": "4 to 6; 7 or more. "
+              },
+              {
+                "text": "At least 12 nodes",
+                "bold": true
+              },
+              {
+                "text": " must be examined"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "M1a; M1b; M1c",
+            [
+              {
+                "text": "One organ; two or more organs; "
+              },
+              {
+                "text": "peritoneum",
+                "bold": true
+              },
+              {
+                "text": ", with or without organs"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-group",
+      "caption": "AJCC 8 stage groups",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "T and N"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "I",
+            "T1 to 2 N0"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "IIA; IIB; IIC",
+            "T3 N0; T4a N0; T4b N0"
+          ]
+        },
+        {
+          "id": "r-s3a",
+          "cells": [
+            "IIIA",
+            "T1 to 2 N1; T1 N2a"
+          ]
+        },
+        {
+          "id": "r-s3b",
+          "cells": [
+            "IIIB",
+            "T3 to 4a N1; T2 to 3 N2a; T1 to 2 N2b"
+          ]
+        },
+        {
+          "id": "r-s3c",
+          "cells": [
+            "IIIC",
+            "T4a N2a; T3 to 4a N2b; T4b N1 to 2"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "IVA; IVB; IVC",
+            "M1a; M1b; M1c"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cr-v9",
+      "content": [
+        {
+          "text": "Old and new:",
+          "bold": true
+        },
+        {
+          "text": " AJCC Version 9 applies to cancers diagnosed "
+        },
+        {
+          "text": "from 1 January 2027",
+          "bold": true
+        },
+        {
+          "text": ", with separate protocols for colon and rectum. Depth now weighs more than a few positive nodes, and "
+        },
+        {
+          "text": "tumour deposits",
+          "bold": true
+        },
+        {
+          "text": " count in the stage group. Look up the new groups in the published protocol; the table above is the 8th edition, which still applies to cancers diagnosed before that date. The trials below used the older groups, so choose chemotherapy by T, N and mismatch repair, not by the stage number alone."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cr-rx",
+      "level": 1,
+      "text": "Resection, emergencies and drugs",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-cr-ops",
+      "caption": "Which vessel, which operation",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Operation",
+        "Vessels divided",
+        "Structures at risk"
+      ],
+      "rows": [
+        {
+          "id": "r-right",
+          "cells": [
+            "Caecum, ascending colon",
+            "Right hemicolectomy",
+            "Ileocolic, right colic if present, right branch of middle colic",
+            [
+              {
+                "text": "Duodenum",
+                "bold": true
+              },
+              {
+                "text": ", right ureter, gonadal vessels, superior mesenteric vein, gastrocolic trunk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-trans",
+          "cells": [
+            "Hepatic flexure, transverse colon",
+            "Extended right hemicolectomy",
+            [
+              {
+                "text": "As above with the "
+              },
+              {
+                "text": "middle colic",
+                "bold": true
+              },
+              {
+                "text": " at its root"
+              }
+            ],
+            "Superior mesenteric vein, pancreatic head"
+          ]
+        },
+        {
+          "id": "r-left",
+          "cells": [
+            "Splenic flexure, descending colon",
+            "Left hemicolectomy",
+            "Left colic, left branch of middle colic; inferior mesenteric vein",
+            [
+              {
+                "text": "Spleen",
+                "bold": true
+              },
+              {
+                "text": ", pancreatic tail, left ureter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sig",
+          "cells": [
+            "Sigmoid",
+            "Sigmoid colectomy or high anterior resection",
+            "Inferior mesenteric artery at its root, or below the left colic",
+            [
+              {
+                "text": "Left ureter",
+                "bold": true
+              },
+              {
+                "text": ", gonadal vessels, hypogastric nerves"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-princ",
+      "content": [
+        {
+          "text": "Take the tumour with at least "
+        },
+        {
+          "text": "5 cm",
+          "bold": true
+        },
+        {
+          "text": " of colon each side, its artery at the origin and the whole mesocolon in an intact envelope, with 12 nodes or more. A neighbouring organ stuck to the tumour comes out "
+        },
+        {
+          "text": "in one piece",
+          "bold": true
+        },
+        {
+          "text": " with it: do not peel, because about half of such adhesions hold cancer. Laparoscopic, robotic and open surgery cure equally in trained hands. Give mechanical bowel preparation "
+        },
+        {
+          "text": "with oral antibiotics",
+          "bold": true
+        },
+        {
+          "text": ", antibiotics at induction, enhanced recovery care, and low-molecular-weight heparin for 4 weeks after cancer surgery."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cr-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-r1",
+          "text": [
+            {
+              "text": "Look at the liver, peritoneum and pelvis. Lift the caecum: the "
+            },
+            {
+              "text": "ileocolic pedicle",
+              "bold": true
+            },
+            {
+              "text": " stands up like a bowstring."
+            }
+          ]
+        },
+        {
+          "id": "i-r2",
+          "text": [
+            {
+              "text": "Open the peritoneum below it and go medial to lateral, between mesocolon and Gerota's fascia. The "
+            },
+            {
+              "text": "duodenum",
+              "bold": true
+            },
+            {
+              "text": " appears first. Push it down and keep the right ureter and gonadal vessels behind."
+            }
+          ]
+        },
+        {
+          "id": "i-r3",
+          "text": "Clip the ileocolic vessels at the superior mesenteric vessels, then the right branch of the middle colic."
+        },
+        {
+          "id": "i-r4",
+          "text": [
+            {
+              "text": "Take down the hepatic flexure. Pulling here tears the "
+            },
+            {
+              "text": "gastrocolic trunk",
+              "bold": true
+            },
+            {
+              "text": " off the superior mesenteric vein, and the bleeding is brisk."
+            }
+          ]
+        },
+        {
+          "id": "i-r5",
+          "text": "Join ileum to transverse colon, stapled or sewn. Check for good colour, no tension and no twist of the mesentery."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-cme",
+      "content": [
+        {
+          "text": "Complete mesocolic excision",
+          "bold": true
+        },
+        {
+          "text": " (CME) keeps to the embryological plane, ties vessels at their root and clears nodes along the superior mesenteric vein. In the RELARC trial of right-sided cancer, CME did not significantly improve 5-year overall survival against standard D2 dissection (hazard ratio 0.74, 0.51 to 1.07), and it caused more vessel injuries. A subgroup with positive nodes did better. A clean plane and high ligation are standard for all; full CME is for trained surgeons and node-positive disease."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cr-algo",
+      "title": "Obstructing colon cancer",
+      "nodes": [
+        {
+          "id": "n-perf",
+          "text": "After fluids, antibiotics and CT: perforation, or a caecum that is ischaemic?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Theatre now. Caecum gone and tumour on the left: subtotal colectomy takes both. Unstable: resect, wash out, no join, end stoma."
+            },
+            {
+              "label": "No",
+              "to": "n-site"
+            }
+          ]
+        },
+        {
+          "id": "n-site",
+          "text": "Where is the tumour?",
+          "branches": [
+            {
+              "label": "Right or transverse colon",
+              "outcome": "Right or extended right hemicolectomy, with ileocolic anastomosis if stable."
+            },
+            {
+              "label": "Left colon",
+              "to": "n-cure"
+            }
+          ]
+        },
+        {
+          "id": "n-cure",
+          "text": "Is cure possible?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Self-expanding metal stent or a loop stoma, then chemotherapy. Avoid bevacizumab with a stent: it raises the risk of perforation."
+            },
+            {
+              "label": "Yes",
+              "to": "n-fit"
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Fit and stable, with an experienced surgeon or endoscopist?",
+          "branches": [
+            {
+              "label": "Endoscopist available",
+              "outcome": "Discuss a stent as a bridge, with resection after about 2 weeks (ESGE 2020). A loop colostomy is the alternative."
+            },
+            {
+              "label": "Surgeon available",
+              "outcome": "Resection with primary anastomosis, with or without a covering ileostomy."
+            },
+            {
+              "label": "Neither, or a poor-risk patient",
+              "outcome": "Hartmann's operation. Many of these stomas are never closed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-perf",
+      "content": [
+        {
+          "text": "Perforation happens in two places. At the "
+        },
+        {
+          "text": "tumour",
+          "bold": true
+        },
+        {
+          "text": " it spills cancer cells and counts as T4a. At the "
+        },
+        {
+          "text": "caecum",
+          "bold": true
+        },
+        {
+          "text": ", far from a left-sided block, it is a blow-out: the widest part has the greatest wall tension. The risk climbs once the caecum passes about 9 to 10 cm. At 12 cm or more, or with pain over it, time has run out. Resect the hole and the cancer at one operation if the patient can bear it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-obst",
+      "questionId": "q-cr-obst"
+    },
+    {
+      "type": "table",
+      "id": "b-cr-adj",
+      "caption": "Adjuvant chemotherapy after a clear resection: start within 6 to 8 weeks",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-a1",
+          "cells": [
+            "Stage I; stage II low risk",
+            "None"
+          ]
+        },
+        {
+          "id": "r-a2",
+          "cells": [
+            "Stage II, mismatch repair normal, high risk: T4, under 12 nodes, perforated or obstructed, vessel or nerve invasion, poorly differentiated",
+            "Discuss capecitabine for 6 months; add oxaliplatin for T4"
+          ]
+        },
+        {
+          "id": "r-a3",
+          "cells": [
+            [
+              {
+                "text": "Stage II, mismatch repair "
+              },
+              {
+                "text": "deficient",
+                "bold": true
+              }
+            ],
+            "None: the outlook is good and fluorouracil alone does not help. If T4, discuss with the oncologist"
+          ]
+        },
+        {
+          "id": "r-a4",
+          "cells": [
+            [
+              {
+                "text": "Stage III, low risk: "
+              },
+              {
+                "text": "T1 to 3 N1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CAPOX for "
+              },
+              {
+                "text": "3 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a5",
+          "cells": [
+            [
+              {
+                "text": "Stage III, high risk: "
+              },
+              {
+                "text": "T4 or N2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CAPOX or FOLFOX for "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              },
+              {
+                "text": "; 3 months of CAPOX is a fair choice if neuropathy is feared"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a6",
+          "cells": [
+            "Stage III, mismatch repair deficient",
+            [
+              {
+                "text": "FOLFOX for 6 months with "
+              },
+              {
+                "text": "atezolizumab",
+                "bold": true
+              },
+              {
+                "text": " for a year where available"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-idea",
+      "content": [
+        {
+          "text": "IDEA",
+          "bold": true
+        },
+        {
+          "text": " pooled six trials (12,834 patients). Overall survival at 5 years was 82.4% with 3 months and 82.8% with 6, and severe neuropathy fell from 16% to 3% with FOLFOX. Shorter treatment held up best with CAPOX: oxaliplatin 130 mg/m2 on day 1 with capecitabine 1,000 mg/m2 twice daily for 14 days, every 3 weeks. Test for "
+        },
+        {
+          "text": "DPYD",
+          "bold": true
+        },
+        {
+          "text": " variants before any fluoropyrimidine. After treatment, a supervised exercise programme improved disease-free survival (CHALLENGE), and aspirin 160 mg a day for 3 years halved recurrence in PIK3CA-mutated cancers (ALASCCA)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-msi",
+      "content": [
+        {
+          "text": "Mismatch repair deficient",
+          "bold": true
+        },
+        {
+          "text": " cancers respond to checkpoint inhibitors. In ATOMIC, adding atezolizumab to FOLFOX in stage III raised 3-year disease-free survival from 76% to "
+        },
+        {
+          "text": "86%",
+          "bold": true
+        },
+        {
+          "text": ". In NICHE-2, two short courses of nivolumab with one of ipilimumab before surgery left no living tumour in "
+        },
+        {
+          "text": "68%",
+          "bold": true
+        },
+        {
+          "text": ". It had no comparison arm, so treatment before surgery is for an expert team. For bulky T4 cancers with normal repair, 6 weeks of FOLFOX first is an option (FOxTROT)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-idea",
+      "questionId": "q-cr-idea"
+    },
+    {
+      "type": "table",
+      "id": "b-cr-meta",
+      "caption": "Metastatic disease: test RAS, BRAF, HER2 and mismatch repair first",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-liv",
+          "cells": [
+            "Few liver or lung metastases",
+            [
+              {
+                "text": "Resect or ablate",
+                "bold": true
+              },
+              {
+                "text": ": about a third to a half are alive at 5 years. Leave enough healthy liver"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rasw",
+          "cells": [
+            [
+              {
+                "text": "RAS and BRAF normal, "
+              },
+              {
+                "text": "left-sided",
+                "bold": true
+              }
+            ],
+            "Chemotherapy with cetuximab or panitumumab"
+          ]
+        },
+        {
+          "id": "r-rasm",
+          "cells": [
+            "RAS mutant, or right-sided",
+            "Chemotherapy with bevacizumab"
+          ]
+        },
+        {
+          "id": "r-braf",
+          "cells": [
+            "BRAF V600E",
+            "Encorafenib and cetuximab with FOLFOX (BREAKWATER: median survival 30 against 15 months)"
+          ]
+        },
+        {
+          "id": "r-msih",
+          "cells": [
+            "Mismatch repair deficient",
+            [
+              {
+                "text": "Pembrolizumab, or nivolumab with ipilimumab, "
+              },
+              {
+                "text": "instead of",
+                "bold": true
+              },
+              {
+                "text": " chemotherapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prim",
+          "cells": [
+            "Primary tumour causing no symptoms, metastases not resectable",
+            "Leave it and start drugs: removing it does not lengthen life (JCOG1007, SYNCHRONOUS)"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-fu",
+      "content": [
+        {
+          "text": "Follow up for 5 years: visit and CEA every 3 to 6 months for 2 to 3 years, then every 6 months; CT of chest, abdomen and pelvis every 6 to 12 months for at least 3 years; "
+        },
+        {
+          "text": "colonoscopy at 1 year",
+          "bold": true
+        },
+        {
+          "text": ", then at 3 years and every 5 years if clear. A rising CEA needs a repeat test, then CT, then PET-CT if CT is clear."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-dmmr",
+      "questionId": "q-cr-dmmr"
+    },
+    {
+      "type": "heading",
+      "id": "h-cr-div",
+      "level": 1,
+      "text": "Diverticular disease and lower bleeding",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cr-divpath",
+      "content": [
+        {
+          "text": "Colonic diverticula are "
+        },
+        {
+          "text": "false",
+          "bold": true
+        },
+        {
+          "text": ": mucosa pushed out where the vasa recta pierce the muscle, mostly in the sigmoid, never in the rectum. Most never cause trouble. Diverticulitis gives left lower pain, fever and a raised white count. In Asia, right-sided diverticulitis is common and mimics appendicitis. CT with intravenous contrast makes the diagnosis and the stage."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-hinchey",
+      "caption": "Modified Hinchey stage and treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "CT or findings",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-h0",
+          "cells": [
+            "0, Ia",
+            "Thick wall; inflamed fat or phlegmon",
+            [
+              {
+                "text": "Home, pain relief, oral fluids. "
+              },
+              {
+                "text": "No antibiotics",
+                "bold": true
+              },
+              {
+                "text": " if well and immunocompetent (WSES 2020)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h1b",
+          "cells": [
+            "Ib",
+            "Abscess beside the colon",
+            "Antibiotics alone if small: under 4 to 5 cm (WSES), under 3 cm (American and European surgical societies)"
+          ]
+        },
+        {
+          "id": "r-h2",
+          "cells": [
+            "II",
+            "Pelvic or distant abscess",
+            [
+              {
+                "text": "Drain through the skin",
+                "bold": true
+              },
+              {
+                "text": " if larger, with antibiotics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h3",
+          "cells": [
+            "III",
+            "Purulent peritonitis",
+            "Theatre"
+          ]
+        },
+        {
+          "id": "r-h4",
+          "cells": [
+            "IV",
+            [
+              {
+                "text": "Faecal",
+                "bold": true
+              },
+              {
+                "text": " peritonitis"
+              }
+            ],
+            "Theatre, sepsis care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cr-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "833b39f1d626350297fe5a2b85b96e86a1df86b5071fd971b104b106c56bc3a5",
+        "width": 750,
+        "height": 718
+      },
+      "alt": "Axial CT of the lower abdomen at the level of the iliac bones. A very large fluid collection with a gas pocket at the top and scattered gas bubbles fills the front of the abdomen. A white arrow outlined in red points to its edge.",
+      "caption": "A diverticular abscess after a sigmoid perforation. Gas bubbles and a gas-fluid level outside the bowel mean pus, and this one is far too large for antibiotics alone.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of a large diverticular abscess from perforated sigmoid diverticulitis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13108830/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(3):e105847, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cr-hart",
+      "content": [
+        {
+          "text": "For Hinchey III or IV, "
+        },
+        {
+          "text": "resect the sigmoid",
+          "bold": true
+        },
+        {
+          "text": ". If the patient is stable, immunocompetent and fit, join colon to rectum, usually with a covering loop ileostomy. In the LADIES trial, "
+        },
+        {
+          "text": "95%",
+          "bold": true
+        },
+        {
+          "text": " were free of a stoma at 12 months after primary anastomosis, against 72% after Hartmann's operation, with no more early deaths. Hartmann's is for the unstable, frail or immunosuppressed. In extreme shock, resect, staple the ends, leave the abdomen open and come back in 24 to 48 hours. Laparoscopic lavage alone for stage III leads to more re-operations and can miss a cancer."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cr-divtrap",
+      "title": "Where people go wrong: leaving diverticular colon below the join",
+      "content": [
+        {
+          "text": "At any sigmoid resection for diverticulitis, the lower end must be "
+        },
+        {
+          "text": "soft upper rectum",
+          "bold": true
+        },
+        {
+          "text": ", where the taeniae have spread out. Joining to distal sigmoid invites recurrence. The upper end needs soft bowel, not every last diverticulum."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cr-divlate",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-d1",
+          "text": [
+            {
+              "text": "Colonoscopy about 6 weeks later",
+              "bold": true
+            },
+            {
+              "text": " after complicated disease, or if the colon has not been seen recently: a perforated cancer looks the same on CT."
+            }
+          ]
+        },
+        {
+          "id": "i-d2",
+          "text": [
+            {
+              "text": "Colovesical fistula",
+              "bold": true
+            },
+            {
+              "text": ": gas or faeces in the urine and repeated infections, more in men and in women without a uterus. CT shows bladder gas. Resect the sigmoid, close the bladder and drain it for about 7 days."
+            }
+          ]
+        },
+        {
+          "id": "i-d3",
+          "text": [
+            {
+              "text": "Elective surgery is for fistula, stricture, a persisting abscess or attacks that spoil life. "
+            },
+            {
+              "text": "Counting attacks is out",
+              "bold": true
+            },
+            {
+              "text": ": the first attack carries the most risk of perforation. Have a lower threshold in immunosuppressed patients."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-hinchey",
+      "questionId": "q-cr-hinchey"
+    },
+    {
+      "type": "text",
+      "id": "b-cr-lgib",
+      "content": [
+        {
+          "text": "Lower bleeding comes from diverticula (painless, brisk, stops by itself in most), angiodysplasia (right colon, older people), cancer, colitis, ischaemia, piles, or a polypectomy site up to 2 weeks earlier. About 10 to 15% of patients with brisk red rectal bleeding and shock have an "
+        },
+        {
+          "text": "upper",
+          "bold": true
+        },
+        {
+          "text": " source. Transfuse to keep haemoglobin above 7 g/dL, or 8 g/dL with heart disease."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cr-lgibplan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-l1",
+          "text": [
+            {
+              "text": "Shocked",
+              "bold": true
+            },
+            {
+              "text": " (shock index, pulse divided by systolic pressure, over 1): resuscitate and do a "
+            },
+            {
+              "text": "CT angiogram first",
+              "bold": true
+            },
+            {
+              "text": ". If it shows a leak, embolise within the hour if you can. If it is clear, do an upper endoscopy."
+            }
+          ]
+        },
+        {
+          "id": "i-l2",
+          "text": [
+            {
+              "text": "Stable",
+              "bold": true
+            },
+            {
+              "text": ": use the Oakland score (age, sex, previous bleeding, rectal examination, pulse, systolic pressure, haemoglobin). "
+            },
+            {
+              "text": "8 or less",
+              "bold": true
+            },
+            {
+              "text": " can go home with an early clinic visit."
+            }
+          ]
+        },
+        {
+          "id": "i-l3",
+          "text": [
+            {
+              "text": "Stable but over 8",
+              "bold": true
+            },
+            {
+              "text": ": colonoscopy on the next list after full preparation. Rushing it inside 24 hours does not reduce rebleeding (ACG 2023)."
+            }
+          ]
+        },
+        {
+          "id": "i-l4",
+          "text": [
+            {
+              "text": "Surgery",
+              "bold": true
+            },
+            {
+              "text": " only when all else fails, and only after finding the site. Blind segmental resection rebleeds; if forced, do a subtotal colectomy."
+            }
+          ]
+        },
+        {
+          "id": "i-l5",
+          "text": [
+            {
+              "text": "Stop NSAIDs and aspirin taken for primary prevention. "
+            },
+            {
+              "text": "Keep aspirin for known arterial disease.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-lgibrx",
+      "content": [
+        {
+          "text": "At colonoscopy, "
+        },
+        {
+          "text": "clip",
+          "bold": true
+        },
+        {
+          "text": " a bleeding diverticular or polypectomy vessel, and use argon plasma on angiodysplasia, gently in the thin caecum. Tattoo the spot. After embolisation, watch for bowel ischaemia: new pain, fever or a rising lactate."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-lgib",
+      "questionId": "q-cr-lgib"
+    },
+    {
+      "type": "heading",
+      "id": "h-cr-stoma",
+      "level": 1,
+      "text": "Stomas and their complications",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-cr-stomas",
+      "caption": "Ileostomy and colostomy",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Ileostomy",
+        "Colostomy"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Usual site",
+            "Right iliac fossa",
+            "Left iliac fossa"
+          ]
+        },
+        {
+          "id": "r-shape",
+          "cells": [
+            "Shape",
+            [
+              {
+                "text": "Spout of about 2.5 cm",
+                "bold": true
+              },
+              {
+                "text": ": the fluid burns skin"
+              }
+            ],
+            "Flush or slightly raised"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            "Output",
+            "Liquid, 500 to 800 mL a day once settled",
+            "Formed, once or twice a day"
+          ]
+        },
+        {
+          "id": "r-end",
+          "cells": [
+            "End, permanent",
+            "After proctocolectomy",
+            "After abdominoperineal excision"
+          ]
+        },
+        {
+          "id": "r-loop",
+          "cells": [
+            "Loop, temporary",
+            "Protects a low pelvic join. Close after about 8 to 12 weeks, once the join is checked by finger and contrast study",
+            "Relieves a distal block or diverts for sepsis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cr-site",
+      "content": [
+        {
+          "text": "A stoma nurse marks the site "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " surgery with the patient lying, sitting and standing. It goes through the rectus muscle, on the summit of the infraumbilical fat, where the patient can see it, and away from scars, creases, bone, the belt line and the umbilicus."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cr-stcomp",
+      "caption": "Stoma complications",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Recognise",
+        "Manage"
+      ],
+      "rows": [
+        {
+          "id": "r-nec",
+          "cells": [
+            [
+              {
+                "text": "Necrosis",
+                "bold": true
+              },
+              {
+                "text": ", first days"
+              }
+            ],
+            "Dusky or black. Look down it with a lit test tube or a scope",
+            [
+              {
+                "text": "Dead only above the fascia: watch. "
+              },
+              {
+                "text": "Dead below the fascia: re-operate at once",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-retr",
+          "cells": [
+            "Retraction, separation",
+            "Sunken, leaking, sore skin",
+            "Convex appliance; revise if faeces enter the wound or abdomen"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High output",
+                "bold": true
+              }
+            ],
+            "Over 1.5 to 2 L a day; thirst, cramps, kidney injury",
+            "See the steps below"
+          ]
+        },
+        {
+          "id": "r-hern",
+          "cells": [
+            [
+              {
+                "text": "Parastomal hernia",
+                "bold": true
+              }
+            ],
+            "Commonest late problem, most with an end colostomy",
+            "Belt and appliance advice. Repair with mesh for obstruction or a pouch that will not hold; do not simply re-stitch. To prevent it, the European Hernia Society (2023) suggests a mesh when a permanent end colostomy is made"
+          ]
+        },
+        {
+          "id": "r-prol",
+          "cells": [
+            "Prolapse",
+            "Most in loop colostomy, distal limb",
+            "Reduce it (sugar helps swelling); revise or close"
+          ]
+        },
+        {
+          "id": "r-sten",
+          "cells": [
+            "Stenosis",
+            "Narrow, late, after ischaemia",
+            "Dilate gently; revise. In Crohn's disease look for active inflammation"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin damage",
+            "Ring of raw skin",
+            "Fix the fit of the plate first"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cr-hosteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-o1",
+          "text": "Check for sepsis, partial obstruction, Clostridioides difficile, stopped steroids and prokinetic drugs. Replace water, sodium and magnesium by vein."
+        },
+        {
+          "id": "i-o2",
+          "text": [
+            {
+              "text": "Restrict plain water, tea and juice to 500 to 1,000 mL a day.",
+              "bold": true
+            },
+            {
+              "text": " They pull sodium into the gut and make output worse."
+            }
+          ]
+        },
+        {
+          "id": "i-o3",
+          "text": [
+            {
+              "text": "Give a "
+            },
+            {
+              "text": "glucose and salt solution",
+              "bold": true
+            },
+            {
+              "text": " to sip: at least 90 mmol/L of sodium. Standard WHO sachets give 75, so many units make them stronger or add salt."
+            }
+          ]
+        },
+        {
+          "id": "i-o4",
+          "text": [
+            {
+              "text": "Loperamide",
+              "bold": true
+            },
+            {
+              "text": " 4 mg, 30 to 60 minutes before meals and at bedtime, raised step by step under supervision, with codeine if needed. Add omeprazole 40 mg a day to cut gastric secretion."
+            }
+          ]
+        },
+        {
+          "id": "i-o5",
+          "text": "Aim for urine over 800 mL a day with urine sodium above 20 mmol/L. If this fails, plan early closure."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cr-india",
+      "content": [
+        {
+          "text": "Bowel cancer is less common in India than in the West, but the patients are "
+        },
+        {
+          "text": "different",
+          "bold": true
+        },
+        {
+          "text": ": younger, with more rectal cancers and more signet-ring tumours. In 4,100 patients at Tata Memorial Centre, "
+        },
+        {
+          "text": "15%",
+          "bold": true
+        },
+        {
+          "text": " had signet-ring histology, against about 1% worldwide. So do not blame piles or amoebiasis for bleeding in a 35-year-old without looking inside. India has no national bowel cancer screening programme. Trained stoma nurses are few: mark the site yourself, and show the patient and a relative how to change the pouch before discharge."
+        }
+      ],
+      "sources": [
+        "Tata Memorial Centre: Spatial epidemiology of signet-ring cell colorectal cancer in India (2024)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cr-stoma",
+      "questionId": "q-cr-stoma"
+    },
+    {
+      "type": "summary",
+      "id": "b-cr-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Repeat colonoscopy at 3 years for an adenoma of 10 mm or more, high-grade dysplasia or 5 or more adenomas."
+        },
+        {
+          "id": "p2",
+          "text": "Loss of MLH1: test BRAF or methylation before calling it Lynch syndrome."
+        },
+        {
+          "id": "p3",
+          "text": "At least 12 nodes, 5 cm of colon each side, artery at its origin, mesocolon intact."
+        },
+        {
+          "id": "p4",
+          "text": "Obstructed on the right: resect and join. On the left: stent, resect and join, or Hartmann's. A dying caecum: subtotal colectomy."
+        },
+        {
+          "id": "p5",
+          "text": "T1 to 3 N1: CAPOX for 3 months. T4 or N2: 6 months. Stage II with deficient repair: none."
+        },
+        {
+          "id": "p6",
+          "text": "Hinchey III or IV: resect. Join if stable and immunocompetent; Hartmann's if not."
+        },
+        {
+          "id": "p7",
+          "text": "Shocked lower bleeding: CT angiogram first. Oakland 8 or less: home."
+        },
+        {
+          "id": "p8",
+          "text": "High-output stoma: less plain water, more salt solution, loperamide."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cr-mlh1",
+      "stem": "A 72-year-old woman has a caecal cancer removed. Staining shows loss of MLH1 and PMS2. No relative has had cancer. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Germline testing of all four mismatch repair genes"
+        },
+        {
+          "key": "B",
+          "text": "BRAF V600E or MLH1 promoter methylation in the tumour"
+        },
+        {
+          "key": "C",
+          "text": "APC gene sequencing"
+        },
+        {
+          "key": "D",
+          "text": "No test, as she is over 70"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lost staining does raise Lynch syndrome. At 72, with MLH1 loss, a sporadic cause is far more likely, and a tumour test settles most cases.",
+          "C": "APC is the famous bowel cancer gene, but it causes polyposis, not loss of MLH1.",
+          "D": "Age makes Lynch less likely, but it does not exclude it, and her relatives would miss their chance."
+        },
+        "whyRight": [
+          {
+            "text": "MLH1 is most often switched off by "
+          },
+          {
+            "text": "methylation",
+            "bold": true
+          },
+          {
+            "text": ", not inherited. PMS2 disappears with it because the two proteins work as a pair. A BRAF V600E mutation or a methylated promoter makes a sporadic cancer likely. If both are absent, offer germline testing."
+          }
+        ],
+        "memoryCues": [
+          "MLH1 gone: ask BRAF before you ask the family."
+        ],
+        "allOptions": {
+          "A": "The second step, if the tumour test is negative.",
+          "B": "Correct.",
+          "C": "Wrong syndrome.",
+          "D": "Misses a family disease."
+        },
+        "references": [
+          {
+            "source": "NCCN guideline: genetic and familial high-risk assessment, colorectal"
+          },
+          {
+            "source": "ESMO guideline: hereditary gastrointestinal cancers (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Lynch syndrome"
+      ],
+      "teaches": [
+        "b-cr-mmr",
+        "b-cr-inher"
+      ]
+    },
+    {
+      "id": "q-cr-polyp",
+      "stem": "A 58-year-old man has a 2 cm sigmoid polyp on a stalk removed in one piece. It holds a moderately differentiated cancer in the head only. The margin is 4 mm, with no vessel invasion and no budding. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sigmoid colectomy with nodes"
+        },
+        {
+          "key": "B",
+          "text": "Adjuvant capecitabine"
+        },
+        {
+          "key": "C",
+          "text": "PET-CT every 3 months"
+        },
+        {
+          "key": "D",
+          "text": "No resection; colonoscopic surveillance"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cancer usually means resection. Here the risk of positive nodes is lower than or close to the risk of the operation.",
+          "B": "There is no proven nodal disease. A T1 cancer does not need chemotherapy.",
+          "C": "PET cannot see tiny nodes, and nothing here calls for it."
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "Haggitt level 1",
+            "bold": true
+          },
+          {
+            "text": ". With a clear margin over 1 mm, good differentiation, no vessel invasion and no budding, very few patients have positive nodes. The polypectomy was the cure. Check the site and the rest of the colon."
+          }
+        ],
+        "memoryCues": [
+          "On the stalk, clear of the cut, out of the vessels: leave the bowel."
+        ],
+        "allOptions": {
+          "A": "Needed only if a high-risk feature is present.",
+          "B": "Not for T1.",
+          "C": "No role.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ESGE guideline: colorectal polypectomy and endoscopic resection (2024)"
+          },
+          {
+            "source": "NCCN guideline: colon cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malignant polyp"
+      ],
+      "teaches": [
+        "b-cr-malig"
+      ]
+    },
+    {
+      "id": "q-cr-obst",
+      "stem": "A 66-year-old man has had no stool or gas for 4 days. CT shows an obstructing sigmoid cancer and a 13 cm caecum with gas in its wall. He has guarding on the right. Blood pressure is 118/74 after fluids. Best operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Self-expanding stent, then surgery in 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Loop transverse colostomy"
+        },
+        {
+          "key": "C",
+          "text": "Subtotal colectomy"
+        },
+        {
+          "key": "D",
+          "text": "Hartmann's operation leaving the caecum alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A stent is a good bridge for a left-sided block, but not when the bowel is perforating or dying upstream.",
+          "B": "It relieves pressure, but leaves a dead caecum and the cancer inside.",
+          "D": "It deals with the cancer. The caecum is what will kill him tonight."
+        },
+        "whyRight": [
+          {
+            "text": "Gas in the wall with guarding means the "
+          },
+          {
+            "text": "caecum is dying",
+            "bold": true
+          },
+          {
+            "text": ". Subtotal colectomy removes the cancer and the damaged caecum in one step. As he is stable, an ileorectal or ileosigmoid join can be considered. If he were in shock, he would get an end ileostomy."
+          }
+        ],
+        "memoryCues": [
+          "Two problems, one specimen: subtotal."
+        ],
+        "allOptions": {
+          "A": "Stenting is ruled out by perforation or ischaemia.",
+          "B": "Leaves both problems.",
+          "C": "Correct.",
+          "D": "Treats half the problem."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines: colon and rectal cancer emergencies (2017)"
+          },
+          {
+            "source": "ESGE guideline: colonic stents (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "obstruction",
+        "caecal perforation"
+      ],
+      "teaches": [
+        "b-cr-algo"
+      ]
+    },
+    {
+      "id": "q-cr-idea",
+      "stem": "A fit 59-year-old man has a right hemicolectomy for a T3 N1a cancer (1 of 22 nodes). Mismatch repair is normal. Which adjuvant plan fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CAPOX for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "No chemotherapy, as only one node is positive"
+        },
+        {
+          "key": "C",
+          "text": "Capecitabine alone for 12 months"
+        },
+        {
+          "key": "D",
+          "text": "FOLFOX with bevacizumab for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "One node of 22 feels like a near miss. Any positive node means stage III, and chemotherapy improves survival.",
+          "C": "Oxaliplatin adds benefit in a fit man under 70, and a year has no evidence behind it.",
+          "D": "Bevacizumab helps in metastatic disease. In adjuvant trials it did not, and it caused harm."
+        },
+        "whyRight": [
+          {
+            "text": "T1 to 3 with N1 is "
+          },
+          {
+            "text": "low-risk stage III",
+            "bold": true
+          },
+          {
+            "text": ". In IDEA, 3 months of CAPOX was as good as 6 and spared many patients lasting numbness. T4 or N2 would argue for 6 months."
+          }
+        ],
+        "memoryCues": [
+          "T3 N1, CAPOX: three and one makes three months."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Undertreats stage III.",
+          "C": "Weaker and too long.",
+          "D": "No adjuvant role for bevacizumab."
+        },
+        "references": [
+          {
+            "source": "IDEA collaboration (NEJM 2018; final survival, Lancet Oncology 2020)"
+          },
+          {
+            "source": "ESMO guideline: localised colon cancer (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adjuvant chemotherapy"
+      ],
+      "teaches": [
+        "b-cr-adj",
+        "b-cr-idea"
+      ]
+    },
+    {
+      "id": "q-cr-dmmr",
+      "stem": "A 64-year-old woman has a T3 N0 right colon cancer removed, with 19 clear nodes and no high-risk feature. The tumour is mismatch repair deficient. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capecitabine for 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Surveillance without chemotherapy"
+        },
+        {
+          "key": "C",
+          "text": "FOLFOX for 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Pembrolizumab for 2 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual choice when stage II needs treatment. In deficient tumours, a fluoropyrimidine alone adds no benefit.",
+          "C": "Oxaliplatin is for stage III, or for selected T4 stage II.",
+          "D": "These tumours do respond to checkpoint inhibitors, but that is proven in metastatic and stage III disease, not here."
+        },
+        "whyRight": [
+          {
+            "text": "Stage II cancer with deficient mismatch repair has a "
+          },
+          {
+            "text": "good outlook",
+            "bold": true
+          },
+          {
+            "text": " after surgery alone, and fluorouracil alone does not improve it. Offer Lynch testing by the usual route, then CEA, CT and colonoscopy at 1 year."
+          }
+        ],
+        "memoryCues": [
+          "Stage two, deficient: surgery will do."
+        ],
+        "allOptions": {
+          "A": "No benefit.",
+          "B": "Correct.",
+          "C": "Overtreatment.",
+          "D": "Not proven for stage II."
+        },
+        "references": [
+          {
+            "source": "ESMO guideline: localised colon cancer (2020)"
+          },
+          {
+            "source": "NCCN guideline: colon cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mismatch repair"
+      ],
+      "teaches": [
+        "b-cr-adj"
+      ]
+    },
+    {
+      "id": "q-cr-hinchey",
+      "stem": "A 54-year-old man, healthy until now, has purulent peritonitis from perforated sigmoid diverticulitis. After resuscitation his blood pressure is 122/78 without vasopressors and lactate is 1.6 mmol/L. An experienced colorectal surgeon is operating. Which operation gives the best chance of living without a stoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hartmann's operation"
+        },
+        {
+          "key": "B",
+          "text": "Laparoscopic washout and a drain"
+        },
+        {
+          "key": "C",
+          "text": "Transverse loop colostomy and drainage"
+        },
+        {
+          "key": "D",
+          "text": "Sigmoid resection with primary anastomosis and loop ileostomy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is safe and familiar, and right for the unstable patient. But many never have the stoma closed.",
+          "B": "It avoids a resection today. Trials found more re-operations and missed cancers.",
+          "C": "The old three-stage plan leaves the septic source inside."
+        },
+        "whyRight": [
+          {
+            "text": "In a "
+          },
+          {
+            "text": "stable, immunocompetent",
+            "bold": true
+          },
+          {
+            "text": " patient, resection with a join is as safe as Hartmann's in trials, and far more patients are stoma-free at a year (LADIES: 95% against 72%). A loop ileostomy is easier to close than a Hartmann's."
+          }
+        ],
+        "memoryCues": [
+          "Stable: staple it back together."
+        ],
+        "allOptions": {
+          "A": "For the unstable or frail.",
+          "B": "More re-operations.",
+          "C": "Source not removed.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines: acute colonic diverticulitis (2020)"
+          },
+          {
+            "source": "LADIES trial, DIVA arm (Lancet Gastroenterology and Hepatology 2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diverticulitis"
+      ],
+      "teaches": [
+        "b-cr-hart",
+        "b-cr-hinchey"
+      ]
+    },
+    {
+      "id": "q-cr-lgib",
+      "stem": "A 74-year-old man passes large amounts of red blood. Pulse is 124 and blood pressure 88/52. After two units of blood they are 112 and 96/60, and he is still bleeding. What is the best next investigation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT angiogram"
+        },
+        {
+          "key": "B",
+          "text": "Colonoscopy after 4 litres of bowel preparation"
+        },
+        {
+          "key": "C",
+          "text": "Radiolabelled red cell scan"
+        },
+        {
+          "key": "D",
+          "text": "Barium enema"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Colonoscopy finds and treats many bleeds, but he will not survive the hours of preparation.",
+          "C": "It picks up slow bleeding, but it is slow and places the site poorly.",
+          "D": "It shows diverticula, not which one bleeds, and it spoils later CT."
+        },
+        "whyRight": [
+          {
+            "text": "His shock index is still "
+          },
+          {
+            "text": "over 1",
+            "bold": true
+          },
+          {
+            "text": ". A CT angiogram takes minutes, needs no preparation, finds the site and leads straight to embolisation. If it is clear, look for an "
+          },
+          {
+            "text": "upper",
+            "bold": true
+          },
+          {
+            "text": " source by endoscopy."
+          }
+        ],
+        "memoryCues": [
+          "Shock index over 1: scan before scope."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For the stable patient.",
+          "C": "Too slow in shock.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "BSG guideline: acute lower gastrointestinal bleeding (2019)"
+          },
+          {
+            "source": "ACG guideline: acute lower gastrointestinal bleeding (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lower gastrointestinal bleeding"
+      ],
+      "teaches": [
+        "b-cr-lgibplan"
+      ]
+    },
+    {
+      "id": "q-cr-stoma",
+      "stem": "Ten days after a low anterior resection, a woman's loop ileostomy drains 2.8 L a day. She is thirsty and drinks 3 L of water. Creatinine has doubled and urine sodium is 6 mmol/L. After intravenous saline, what is the key advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drink more plain water to match the losses"
+        },
+        {
+          "key": "B",
+          "text": "Stop loperamide, as it may cause ileus"
+        },
+        {
+          "key": "C",
+          "text": "Restrict plain fluids and sip a strong glucose and salt solution"
+        },
+        {
+          "key": "D",
+          "text": "Take a high-fibre diet"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Thirst and fluid loss seem to call for water. In the small bowel, plain water draws sodium out and output rises.",
+          "B": "Ileus is a fair worry, but here loperamide slows transit and is a mainstay.",
+          "D": "Fibre may thicken output a little, but it does not correct salt and water loss."
+        },
+        "whyRight": [
+          {
+            "text": "Ileostomy fluid carries about 100 mmol of "
+          },
+          {
+            "text": "sodium",
+            "bold": true
+          },
+          {
+            "text": " per litre. Water without salt makes the loss worse. Limit it to 500 to 1,000 mL a day, give a solution with at least 90 mmol/L of sodium, and add loperamide and omeprazole. Look for sepsis and obstruction too."
+          }
+        ],
+        "memoryCues": [
+          "The thirsty ileostomy wants salt, not water."
+        ],
+        "allOptions": {
+          "A": "Feeds the cycle.",
+          "B": "Loperamide should go up, not off.",
+          "C": "Correct.",
+          "D": "Does not fix sodium loss."
+        },
+        "references": [
+          {
+            "source": "BSG guideline: management of patients with a short bowel (2006)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "high-output stoma"
+      ],
+      "teaches": [
+        "b-cr-hosteps"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cr-3y",
+      "front": "Which polyps bring a patient back at 3 years (ESGE 2020)?",
+      "back": "Adenoma of 10 mm or more, high-grade dysplasia, 5 or more adenomas, or a serrated polyp of 10 mm or more or with dysplasia.",
+      "sourceBlockId": "b-cr-surv",
+      "kind": "manual",
+      "sourcePart": "r-high"
+    },
+    {
+      "id": "c-cr-hag",
+      "front": "Haggitt level 4?",
+      "back": "Invasion of the submucosa of the bowel wall below the stalk. Any flat polyp with invasion counts as 4.",
+      "sourceBlockId": "b-cr-malig",
+      "kind": "manual",
+      "sourcePart": "r-hag"
+    },
+    {
+      "id": "c-cr-mlh1",
+      "front": "MLH1 lost on staining: next test?",
+      "back": "BRAF V600E or MLH1 promoter methylation in the tumour. If absent, germline testing.",
+      "sourceBlockId": "b-cr-mmr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-lynch",
+      "front": "Lynch syndrome: when does colonoscopy start?",
+      "back": "MLH1 and MSH2 at 25; MSH6 and PMS2 at 35.",
+      "sourceBlockId": "b-cr-inher",
+      "kind": "manual",
+      "sourcePart": "r-scope"
+    },
+    {
+      "id": "c-cr-fap",
+      "front": "FAP: when is an ileorectal anastomosis acceptable?",
+      "back": "Under 20 rectal and under 1,000 colonic adenomas. Otherwise proctocolectomy with an ileal pouch.",
+      "sourceBlockId": "b-cr-inher",
+      "kind": "manual",
+      "sourcePart": "r-op"
+    },
+    {
+      "id": "c-cr-anaem",
+      "front": "Iron-deficiency anaemia in an older man?",
+      "back": "Bowel cancer until colonoscopy says no.",
+      "sourceBlockId": "b-cr-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-n1c",
+      "front": "AJCC 8: N1c, N2a and N2b?",
+      "back": "Tumour deposits without positive nodes; 4 to 6 nodes; 7 or more nodes.",
+      "sourceBlockId": "b-cr-tnm",
+      "kind": "manual",
+      "sourcePart": "r-n2"
+    },
+    {
+      "id": "c-cr-v9",
+      "front": "What changes in AJCC Version 9 from January 2027?",
+      "back": "Separate colon and rectum protocols, depth weighs more than a few nodes, and tumour deposits count in the stage group.",
+      "sourceBlockId": "b-cr-v9",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-duo",
+      "front": "Structures at risk in a right hemicolectomy?",
+      "back": "Duodenum, right ureter, gonadal vessels, superior mesenteric vein and gastrocolic trunk.",
+      "sourceBlockId": "b-cr-ops",
+      "kind": "manual",
+      "sourcePart": "r-right"
+    },
+    {
+      "id": "c-cr-idea",
+      "front": "Stage III colon cancer: who gets 3 months of CAPOX and who gets 6?",
+      "back": "T1 to 3 N1: 3 months. T4 or N2: 6 months.",
+      "sourceBlockId": "b-cr-adj",
+      "kind": "manual",
+      "sourcePart": "r-a4"
+    },
+    {
+      "id": "c-cr-d2",
+      "front": "Stage II with deficient mismatch repair: adjuvant treatment?",
+      "back": "None. Fluorouracil alone does not help.",
+      "sourceBlockId": "b-cr-adj",
+      "kind": "manual",
+      "sourcePart": "r-a3"
+    },
+    {
+      "id": "c-cr-subt",
+      "front": "Left-sided block with a dying caecum: operation?",
+      "back": "Subtotal colectomy.",
+      "sourceBlockId": "b-cr-perf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-fu",
+      "front": "Colonoscopy after resection for cancer?",
+      "back": "At 1 year, then 3 years, then every 5 if clear.",
+      "sourceBlockId": "b-cr-fu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-h34",
+      "front": "Hinchey III and IV?",
+      "back": "III purulent, IV faecal peritonitis.",
+      "sourceBlockId": "b-cr-hinchey",
+      "kind": "manual",
+      "sourcePart": "r-h3"
+    },
+    {
+      "id": "c-cr-diva",
+      "front": "Stable patient with Hinchey III: operation?",
+      "back": "Sigmoid resection with primary anastomosis, usually with a loop ileostomy.",
+      "sourceBlockId": "b-cr-hart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cr-oak",
+      "front": "Oakland score that allows discharge?",
+      "back": "8 or less.",
+      "sourceBlockId": "b-cr-lgibplan",
+      "kind": "manual",
+      "sourcePart": "i-l2"
+    },
+    {
+      "id": "c-cr-cves",
+      "front": "Gas in the urine and repeated infections?",
+      "back": "Colovesical fistula. CT shows bladder gas.",
+      "sourceBlockId": "b-cr-divlate",
+      "kind": "manual",
+      "sourcePart": "i-d2"
+    },
+    {
+      "id": "c-cr-nec",
+      "front": "Black stoma on day 2: what decides?",
+      "back": "Depth. Dead below the fascia needs re-operation at once.",
+      "sourceBlockId": "b-cr-stcomp",
+      "kind": "manual",
+      "sourcePart": "r-nec"
+    },
+    {
+      "id": "c-cr-hos",
+      "front": "High-output ileostomy: what to drink?",
+      "back": "Little plain water; sip a glucose and salt solution with at least 90 mmol/L of sodium.",
+      "sourceBlockId": "b-cr-hosteps",
+      "kind": "manual",
+      "sourcePart": "i-o3"
+    },
+    {
+      "id": "c-cr-spout",
+      "front": "How high is the ileostomy spout, and why?",
+      "back": "About 2.5 cm, to keep caustic fluid off the skin.",
+      "sourceBlockId": "b-cr-stomas",
+      "kind": "manual",
+      "sourcePart": "r-shape"
+    }
+  ]
+}

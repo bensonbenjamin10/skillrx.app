@@ -1,0 +1,1857 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gtd-mole-gtn",
+    "title": "Hydatidiform mole and GTN: evacuation, hCG and chemotherapy",
+    "book": "williams-obstetrics-26e",
+    "chapter": 13,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "GTD",
+      "GTN",
+      "Molar pregnancy",
+      "Vesicular mole",
+      "Choriocarcinoma",
+      "Invasive mole",
+      "EMA-CO",
+      "PSTT",
+      "Placental site trophoblastic tumour",
+      "WHO prognostic score",
+      "Partial mole"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)",
+      "FIGO Cancer Report: gestational trophoblastic disease (2018)",
+      "RCOG Green-top Guideline 38: Gestational trophoblastic disease (2020)",
+      "EOTTD, ESGO, GCIG and ISSTD guideline: trophoblastic disease (2024)",
+      "FOGSI guidance: anti-D immunoglobulin (2022)",
+      "NICE NG126: Ectopic pregnancy and miscarriage (anti-D updated 2026)",
+      "Sheffield Trophoblastic Disease Centre: complete mole follow-up (2026), from the UK study in BMJ Medicine (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-gt-p57",
+    "q-gt-crit"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gt-mole",
+      "level": 1,
+      "text": "Complete and partial mole",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gt-def",
+      "content": [
+        {
+          "text": "Gestational trophoblastic disease",
+          "bold": true
+        },
+        {
+          "text": " is placental tissue that grows out of control. Hydatidiform moles (complete and partial) are the benign end, able to turn malignant. "
+        },
+        {
+          "text": "Gestational trophoblastic neoplasia (GTN)",
+          "bold": true
+        },
+        {
+          "text": " is the malignant end: invasive mole, choriocarcinoma, placental site trophoblastic tumour and epithelioid trophoblastic tumour. All but the last two make large amounts of hCG, so one blood test finds the disease, guides treatment and proves cure. Moles are commoner in Asia than in Europe or North America. Risk rises at both ends of reproductive life, most above 40, and after an earlier mole (about 1%)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-types",
+      "caption": "Complete against partial mole",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Complete",
+        "Partial"
+      ],
+      "rows": [
+        {
+          "id": "r-gen",
+          "cells": [
+            "Genes",
+            [
+              {
+                "text": "All paternal.",
+                "bold": true
+              },
+              {
+                "text": " Mostly 46,XX: an empty egg with one sperm doubled; 10 to 20% two sperm"
+              }
+            ],
+            [
+              {
+                "text": "Triploid",
+                "bold": true
+              },
+              {
+                "text": ", 69,XXX or 69,XXY: a normal egg with two sperm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fet",
+          "cells": [
+            "Fetus",
+            "None",
+            "Often present, growth-restricted and malformed, seldom survives"
+          ]
+        },
+        {
+          "id": "r-vil",
+          "cells": [
+            "Villi",
+            "All swollen; trophoblast overgrown all round",
+            "Some swollen, scalloped; patchy, mild overgrowth"
+          ]
+        },
+        {
+          "id": "r-p57",
+          "cells": [
+            "p57 stain in the villi",
+            [
+              {
+                "text": "Absent",
+                "bold": true
+              },
+              {
+                "text": " (it is a maternal gene)"
+              }
+            ],
+            "Present"
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "hCG",
+            "Often above 100,000 IU/L",
+            "Usually lower"
+          ]
+        },
+        {
+          "id": "r-dx",
+          "cells": [
+            "Clinical label",
+            "Mole suspected on scan",
+            "Often called a missed or incomplete miscarriage"
+          ]
+        },
+        {
+          "id": "r-gtn",
+          "cells": [
+            "Goes on to GTN",
+            [
+              {
+                "text": "15 to 20%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0.5 to 5%",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gt-spec",
+      "kind": "photo",
+      "asset": {
+        "sha256": "16dfd0f239044984b78d4dc37f9038ab229c326cf71a6a5d2937c03675c4ae7a",
+        "width": 704,
+        "height": 587
+      },
+      "alt": "Tissue evacuated from the uterus lying on red-stained gauze: a mass of clear, thin-walled, grape-like vesicles of different sizes, with some blood between them. No fetus or normal placenta is seen.",
+      "caption": "A complete mole evacuated at 8 weeks. Every villus is a fluid-filled vesicle, and there is no fetus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Macroscopic appearance of complete hydatidiform mole (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12346673/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Diagnostics (Basel) 2025;15(15):1953, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-gt-clin",
+      "content": [
+        {
+          "text": "Today most women present at 8 to 12 weeks with "
+        },
+        {
+          "text": "bleeding",
+          "bold": true
+        },
+        {
+          "text": ", or with nothing but an odd scan. The old textbook picture comes when diagnosis is late: a uterus large for dates, severe vomiting, anaemia, passing vesicles, hyperthyroidism, breathlessness, and "
+        },
+        {
+          "text": "pre-eclampsia before 20 weeks",
+          "bold": true
+        },
+        {
+          "text": ". hCG is so like TSH that it drives the thyroid. The ovaries may hold large theca lutein cysts."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gt-scan",
+      "kind": "scan",
+      "asset": {
+        "sha256": "de94382d3f988fe668557571513f598f6796389e305b3f681dcc01633483e3c5",
+        "width": 785,
+        "height": 380
+      },
+      "alt": "Transvaginal ultrasound, transverse view of an enlarged uterus filled with bright, uneven tissue. Yellow arrows point to small dark cystic spaces scattered through it. No sac or fetus is seen.",
+      "caption": "A complete mole on transvaginal scan: bright tissue full of small cysts (arrows), the \"snowstorm\" of older books, and no fetus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Complete hydatidiform mole, transvaginal ultrasound (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11044943/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: POCUS J 2024;9(1):9-10, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-gt-dx",
+      "content": [
+        {
+          "text": "Scan finds most complete moles but misses many partial ones, and early complete moles can look like a miscarriage. So "
+        },
+        {
+          "text": "histology decides",
+          "bold": true
+        },
+        {
+          "text": ". Send tissue from every surgical evacuation that looks abnormal, and after tablets ask for a urine test at 3 weeks. p57 separates complete from partial; genotyping separates partial from a simple swollen miscarriage. Beware the "
+        },
+        {
+          "text": "hook effect",
+          "bold": true
+        },
+        {
+          "text": ": a huge hCG can swamp the assay and read low or even negative. Ask the lab to dilute."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-twin",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "A mole beside a normal twin",
+          "bold": true
+        },
+        {
+          "text": " is rare. Offer a specialist scan and fetal karyotype. If she goes on, about 40 to 60% have a live baby in FIGO figures, with high risks of early birth, bleeding and pre-eclampsia, and about a third later need treatment for GTN. It is her decision, with those numbers."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-p57",
+      "questionId": "q-gt-p57"
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-evac",
+      "level": 1,
+      "text": "Emptying the uterus and following hCG",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-gt-pre",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-lab",
+          "text": [
+            {
+              "text": "Before:",
+              "bold": true
+            },
+            {
+              "text": " hCG (diluted), blood count, clotting, creatinine, liver enzymes, group and crossmatch, thyroid function if hCG is above 100,000 or she has signs. Chest X-ray."
+            }
+          ]
+        },
+        {
+          "id": "i-thy",
+          "text": [
+            {
+              "text": "Thyrotoxic?",
+              "bold": true
+            },
+            {
+              "text": " Beta-blocker first, with antithyroid drug and iodine if severe. Anaesthesia in an untreated woman can set off a thyroid storm."
+            }
+          ]
+        },
+        {
+          "id": "i-bp",
+          "text": [
+            {
+              "text": "Hypertensive?",
+              "bold": true
+            },
+            {
+              "text": " Treat as pre-eclampsia, magnesium included. It clears once the mole is out."
+            }
+          ]
+        },
+        {
+          "id": "i-suck",
+          "text": [
+            {
+              "text": "Suction, under ultrasound",
+              "bold": true
+            },
+            {
+              "text": ", by a senior, with blood in the room. A wide cannula, up to 12 mm."
+            }
+          ]
+        },
+        {
+          "id": "i-oxy",
+          "text": [
+            {
+              "text": "Oxytocin:",
+              "bold": true
+            },
+            {
+              "text": " FIGO starts the infusion when suction starts. UK advice holds it until the uterus is empty, unless she bleeds heavily, for fear of pushing trophoblast into the veins."
+            }
+          ]
+        },
+        {
+          "id": "i-no",
+          "text": [
+            {
+              "text": "No misoprostol induction, no hysterotomy, no routine second curettage.",
+              "bold": true
+            },
+            {
+              "text": " They bleed more or seed more GTN. Exception: a partial mole whose fetus is too big for suction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-after",
+      "content": [
+        {
+          "text": "A uterus above 16 weeks’ size bleeds more, and trophoblast can shower into the lungs: breathlessness within hours, usually settling with support. Theca lutein cysts shrink over 2 to 4 months; "
+        },
+        {
+          "text": "leave them alone",
+          "bold": true
+        },
+        {
+          "text": " unless they twist or rupture. A woman who has completed her family, above all over 40, may choose "
+        },
+        {
+          "text": "hysterectomy",
+          "bold": true
+        },
+        {
+          "text": " with the ovaries kept. It removes local invasion but not the risk of spread, so hCG follow-up is the same."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-antid",
+      "caption": "Anti-D for an RhD-negative woman with a mole",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-fogsi",
+          "cells": [
+            "FOGSI (2022)",
+            "None for a proven complete mole. Partial, or type not known: 150 micrograms before 20 weeks (300 if 150 is not available)"
+          ]
+        },
+        {
+          "id": "r-figo",
+          "cells": [
+            "FIGO (2025)",
+            "Give it to every Rh-negative woman at evacuation"
+          ]
+        },
+        {
+          "id": "r-uk",
+          "cells": [
+            "UK (BSH 2014)",
+            "250 IU for a mole before 12 weeks. NICE’s 2026 rule of none before 12 weeks names miscarriage and ectopic, not mole"
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "In practice",
+            [
+              {
+                "text": "A complete mole has no fetal red cells. But histology takes longer than 72 hours, so "
+              },
+              {
+                "text": "most units give it when the type is unknown",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-fu",
+      "caption": "How long to follow hCG",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "FIGO (2025)",
+        "UK"
+      ],
+      "rows": [
+        {
+          "id": "r-int",
+          "cells": [
+            "Until normal",
+            "Every 1 to 2 weeks",
+            "Every 2 weeks, through a national centre"
+          ]
+        },
+        {
+          "id": "r-part",
+          "cells": [
+            "Partial mole",
+            [
+              {
+                "text": "One more normal test after 1 month",
+                "bold": true
+              }
+            ],
+            "One more normal test 4 weeks later"
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Complete mole",
+            [
+              {
+                "text": "Monthly for 6 months after normal.",
+                "bold": true
+              },
+              {
+                "text": " The 2021 report says the same"
+              }
+            ],
+            "RCOG 2020: normal within 56 days, 6 months from evacuation; later than that, 6 months from the first normal test. Newer advice from the UK centres: normal within 56 days needs only one more normal test 4 weeks later"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-contra",
+      "content": [
+        {
+          "text": "She must not conceive until follow-up ends, because a new pregnancy hides a relapse. "
+        },
+        {
+          "text": "The pill, injections and implants are safe straight after evacuation",
+          "bold": true
+        },
+        {
+          "text": ", whatever hCG is doing. The old warning that the pill causes GTN is not supported. "
+        },
+        {
+          "text": "No IUD until hCG is normal",
+          "bold": true
+        },
+        {
+          "text": ": the uterus may hold invasive tissue and perforate. If a pregnancy happens early, do not end it for this reason; scan early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-fu",
+      "questionId": "q-gt-fu"
+    },
+    {
+      "type": "trap",
+      "id": "b-gt-trap-lost",
+      "title": "Where people go wrong: the mole that was sent home",
+      "content": [
+        {
+          "text": "The tissue report arrives three weeks later, nobody reads it, and she returns after a year with choriocarcinoma in the lungs. "
+        },
+        {
+          "text": "Phone number, address, a named nurse and the next date",
+          "bold": true
+        },
+        {
+          "text": " matter as much as the suction. When follow-up truly cannot happen, FIGO allows one course of preventive chemotherapy for a high-risk mole. It is not for routine use."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-contra",
+      "questionId": "q-gt-contra"
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-gtn",
+      "level": 1,
+      "text": "GTN: diagnosis, score and first treatment",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-gt-crit",
+      "caption": "GTN after a mole: FIGO criteria (2018, kept in 2025)",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-plat",
+          "cells": [
+            "Plateau",
+            [
+              {
+                "text": "hCG within 10% for "
+              },
+              {
+                "text": "four",
+                "bold": true
+              },
+              {
+                "text": " values over 3 weeks (days 1, 7, 14, 21)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rise",
+          "cells": [
+            "Rise",
+            [
+              {
+                "text": "hCG up by more than 10% for "
+              },
+              {
+                "text": "three",
+                "bold": true
+              },
+              {
+                "text": " weekly values over 2 weeks (days 1, 7, 14)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hist",
+          "cells": [
+            "Histology",
+            "Choriocarcinoma"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "No longer enough alone",
+            [
+              {
+                "text": "hCG still raised at 6 months "
+              },
+              {
+                "text": "but falling",
+                "bold": true
+              },
+              {
+                "text": ". The 2000 criteria counted it; most of these women now just wait"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-other",
+      "content": [
+        {
+          "text": "A quarter of GTN follows a normal birth, a miscarriage or an ectopic, and these are found late. "
+        },
+        {
+          "text": "Measure hCG",
+          "bold": true
+        },
+        {
+          "text": " in any woman of reproductive age with bleeding that goes on for more than 6 to 8 weeks after a pregnancy, or with unexplained lung nodules, brain haemorrhage or liver bleeding. "
+        },
+        {
+          "text": "Do not biopsy",
+          "bold": true
+        },
+        {
+          "text": " a purple vaginal nodule or a liver lesion: it can bleed to death. GTN is one cancer treated without tissue."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-stagework",
+      "content": [
+        {
+          "text": "Work-up:",
+          "bold": true
+        },
+        {
+          "text": " repeat hCG, exclude a new pregnancy, blood count, liver, kidney, thyroid; pelvic Doppler scan; chest X-ray. Lung deposits of 1 cm or more, or choriocarcinoma, need MRI of brain and pelvis and imaging of the abdomen. "
+        },
+        {
+          "text": "Count lung deposits on the X-ray",
+          "bold": true
+        },
+        {
+          "text": "; if CT was done, count only those of 1 cm or more. "
+        },
+        {
+          "text": "Stage:",
+          "bold": true
+        },
+        {
+          "text": " I uterus; II vagina or adnexa; III lungs; IV anywhere else."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-score",
+      "caption": "FIGO/WHO score",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            "Under 40",
+            "40 or more",
+            "No score",
+            "No score"
+          ]
+        },
+        {
+          "id": "r-ante",
+          "cells": [
+            "Last pregnancy",
+            "Mole",
+            "Abortion",
+            "Term",
+            "No score"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Months since it",
+            "Under 4",
+            "4 to 6",
+            "7 to 12",
+            "Over 12"
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "hCG before treatment (IU/L)",
+            "Under 1,000",
+            "1,000 to 10,000",
+            "10,000 to 100,000",
+            "Over 100,000"
+          ]
+        },
+        {
+          "id": "r-size",
+          "cells": [
+            "Largest tumour",
+            "Under 3 cm",
+            "3 to under 5 cm",
+            "5 cm or more",
+            "No score"
+          ]
+        },
+        {
+          "id": "r-site",
+          "cells": [
+            "Site of spread",
+            "Lung",
+            "Spleen, kidney",
+            "Gut",
+            [
+              {
+                "text": "Brain, liver",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-num",
+          "cells": [
+            "Number of deposits",
+            "0",
+            "1 to 4",
+            "5 to 8",
+            "Over 8"
+          ]
+        },
+        {
+          "id": "r-chemo",
+          "cells": [
+            "Failed chemotherapy",
+            "No score",
+            "No score",
+            "One drug",
+            "Two or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gt-read",
+      "content": [
+        {
+          "text": "Write stage and score together, as "
+        },
+        {
+          "text": "III:5",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "6 or less is low risk: one drug. 7 or more is high risk: several drugs. 13 or more is ultra-high risk: start gently.",
+          "bold": true
+        },
+        {
+          "text": " Stage IV goes to combination treatment. Placental site and epithelioid tumours are staged but not scored."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-low",
+      "caption": "First treatment, low risk (stage I to III, score 0 to 6)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Dose",
+        "Repeat"
+      ],
+      "rows": [
+        {
+          "id": "r-mtx8",
+          "cells": [
+            "Methotrexate with folinic acid",
+            [
+              {
+                "text": "50 mg IM on days 1, 3, 5, 7; folinic acid 15 mg by mouth 24 hours after each",
+                "bold": true
+              },
+              {
+                "text": " (days 2, 4, 6, 8)"
+              }
+            ],
+            "Every 2 weeks"
+          ]
+        },
+        {
+          "id": "r-mtx5",
+          "cells": [
+            "Methotrexate, 5 days",
+            [
+              {
+                "text": "0.4 mg/kg IV or IM a day, "
+              },
+              {
+                "text": "at most 25 mg a day",
+                "bold": true
+              }
+            ],
+            "Every 2 weeks"
+          ]
+        },
+        {
+          "id": "r-act",
+          "cells": [
+            "Actinomycin D pulse",
+            "1.25 mg/m2 IV once (many units cap it at 2 mg)",
+            "Every 2 weeks"
+          ]
+        },
+        {
+          "id": "r-act5",
+          "cells": [
+            "Actinomycin D, 5 days",
+            "0.5 mg IV a day",
+            "Every 2 weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-lowfu",
+      "content": [
+        {
+          "text": "Check blood count, creatinine and liver enzymes before each course, and hCG weekly. No NSAIDs, trimethoprim or folic acid tablets with methotrexate; kidney disease or a large effusion makes it dangerous. "
+        },
+        {
+          "text": "Go on for 2 to 3 courses after hCG is normal.",
+          "bold": true
+        },
+        {
+          "text": " About 3 in 10 become resistant (a plateau or rise over two courses). Change to actinomycin D if hCG is low, by your centre’s cut-off; otherwise give EMA-CO. A woman scoring "
+        },
+        {
+          "text": "5 or 6",
+          "bold": true
+        },
+        {
+          "text": " with choriocarcinoma or a very high hCG should start with combination treatment. Cure is close to 100%."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-crit",
+      "questionId": "q-gt-crit"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gt-lesson",
+      "title": "Score her before you treat her",
+      "minutes": 5,
+      "reason": "The score is eight small judgements on one real patient. Doing it once shows which facts carry points and which only sound frightening.",
+      "intro": "Take one woman from a stuck hCG to a named treatment.",
+      "case": "Sunita, 42, had a complete mole evacuated five months ago. She missed her visits. Weekly hCG is now 8,200, 8,600, 8,500 and 8,700 IU/L.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-dx",
+          "prompt": "What do these four values mean?",
+          "hint": "Compare the highest and lowest: is any change more than 10%?",
+          "why": "Four values over 3 weeks within 10% of each other are a plateau. That is GTN once a new pregnancy is excluded.",
+          "options": [
+            {
+              "id": "op-slow",
+              "text": "Slow normal clearance; repeat in a month",
+              "why": "A clearing mole keeps falling. Hers has stopped."
+            },
+            {
+              "id": "op-plat",
+              "text": "A plateau: post-molar GTN",
+              "right": true
+            },
+            {
+              "id": "op-tissue",
+              "text": "Nothing until curettage gives tissue",
+              "why": "GTN is diagnosed on hCG. Curettage risks bleeding and perforation."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-score",
+          "prompt": "How many points does each finding carry?",
+          "adds": [
+            {
+              "text": "Scan: no pregnancy, a "
+            },
+            {
+              "text": "3.6 cm",
+              "bold": true
+            },
+            {
+              "text": " vascular mass in the uterine wall. Chest X-ray: "
+            },
+            {
+              "text": "two nodules",
+              "bold": true
+            },
+            {
+              "text": ". MRI of the brain and abdomen is clear. No chemotherapy before."
+            }
+          ],
+          "hint": "Lungs are the expected site of spread, and a mole is the kindest pregnancy to follow.",
+          "why": "Age, interval, hCG, size and number give one point each: 5. A mole before it and lung spread add none.",
+          "bins": [
+            {
+              "id": "bn-0",
+              "label": "0 points"
+            },
+            {
+              "id": "bn-1",
+              "label": "1 point"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-age",
+              "text": "Age 42",
+              "bin": "bn-1",
+              "why": "40 or more scores 1."
+            },
+            {
+              "id": "it-mole",
+              "text": "Last pregnancy was a mole",
+              "bin": "bn-0",
+              "why": "Abortion scores 1 and term birth 2. A mole scores 0."
+            },
+            {
+              "id": "it-int",
+              "text": "Five months since evacuation",
+              "bin": "bn-1",
+              "why": "4 to 6 months scores 1."
+            },
+            {
+              "id": "it-hcg",
+              "text": "hCG 8,700 IU/L",
+              "bin": "bn-1",
+              "why": "1,000 to 10,000 scores 1."
+            },
+            {
+              "id": "it-size",
+              "text": "Uterine mass 3.6 cm",
+              "bin": "bn-1",
+              "why": "3 to under 5 cm scores 1."
+            },
+            {
+              "id": "it-lung",
+              "text": "Spread is to the lungs",
+              "bin": "bn-0",
+              "why": "It makes her stage III, but as a site the lung scores 0."
+            },
+            {
+              "id": "it-num",
+              "text": "Two deposits",
+              "bin": "bn-1",
+              "why": "1 to 4 deposits score 1."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-rx",
+          "prompt": "She is III:5. What do you start?",
+          "hint": "Which side of 7 is she, and is her hCG very high?",
+          "why": "6 or less is low risk, even with lung deposits. Her hCG is modest and there is no choriocarcinoma, so one drug first is right. Warn her that at a score of 5 a second drug is often needed.",
+          "options": [
+            {
+              "id": "op-ema",
+              "text": "EMA-CO",
+              "why": "That is for 7 or more, or for 5 to 6 with choriocarcinoma or a very high hCG."
+            },
+            {
+              "id": "op-mtx",
+              "text": "Methotrexate with folinic acid, every 2 weeks",
+              "right": true
+            },
+            {
+              "id": "op-hys",
+              "text": "Hysterectomy alone",
+              "why": "It cannot treat the lungs, and she would still need chemotherapy."
+            }
+          ]
+        }
+      ],
+      "fallback": "hCG of 8,200, 8,600, 8,500 and 8,700 over 3 weeks is a plateau: post-molar GTN, once a new pregnancy is excluded. Score the woman of 42: age 1, interval of five months 1, hCG 1, mass of 3.6 cm 1, two deposits 1. A mole as the last pregnancy and spread to the lungs score 0. She is III:5, low risk. Give methotrexate with folinic acid every 2 weeks, watch hCG weekly, and expect that a second drug may be needed."
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-high",
+      "level": 1,
+      "text": "High risk, rare tumours and life after",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-gt-ema",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "EMA-CO: the two halves alternate every week",
+      "rowHeaders": true,
+      "columns": [
+        "Day",
+        "Drug and dose"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            "Day 1",
+            "Etoposide 100 mg/m2 IV; actinomycin D 0.5 mg IV; methotrexate 100 mg/m2 IV, then 200 mg/m2 over 12 hours"
+          ]
+        },
+        {
+          "id": "r-d2",
+          "cells": [
+            "Day 2",
+            [
+              {
+                "text": "Etoposide 100 mg/m2 IV; actinomycin D 0.5 mg IV; "
+              },
+              {
+                "text": "folinic acid 15 mg every 12 hours for 4 doses, starting 24 hours after methotrexate began",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d8",
+          "cells": [
+            "Day 8",
+            [
+              {
+                "text": "Vincristine 1 mg/m2 IV ("
+              },
+              {
+                "text": "at most 2 mg",
+                "bold": true
+              },
+              {
+                "text": "); cyclophosphamide 600 mg/m2 IV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-end",
+          "cells": [
+            "Go on",
+            "Until hCG is normal, then about 3 more cycles; 4 with liver or brain spread"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-ultra",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Score 13 or more, or massive disease:",
+          "bold": true
+        },
+        {
+          "text": " full doses can make the tumour collapse, with bleeding, acidosis, sepsis and death in the first weeks. Start with "
+        },
+        {
+          "text": "etoposide 100 mg/m2 and cisplatin 20 mg/m2 on days 1 and 2, weekly for 1 to 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ". For brain deposits raise the methotrexate infusion to 1 g/m2, with longer folinic acid. For resistance: EP-EMA, paclitaxel with cisplatin or etoposide, then a PD-1 inhibitor such as pembrolizumab. Survival in high-risk disease is now above 90%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-surg",
+      "content": [
+        {
+          "text": "Surgery",
+          "bold": true
+        },
+        {
+          "text": " has three jobs: stop bleeding (try uterine artery embolisation first), remove a resistant single deposit in uterus or lung, and hysterectomy when her family is complete. Torrential vaginal bleeding from a deposit: pack, transfuse, embolise. Do not suture it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-rare",
+      "caption": "The two tumours that break the rules",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Placental site (PSTT) and epithelioid (ETT)"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Story",
+            "Months to years after any pregnancy, often a normal birth. Irregular bleeding or no periods; PSTT can cause nephrotic syndrome"
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "hCG",
+            [
+              {
+                "text": "Low for the size of the tumour",
+                "bold": true
+              },
+              {
+                "text": "; PSTT stains for human placental lactogen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Hysterectomy",
+                "bold": true
+              },
+              {
+                "text": " with removal of any spread: they answer poorly to chemotherapy. EP-EMA or paclitaxel with platinum for spread"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prog",
+          "cells": [
+            "Bad sign",
+            [
+              {
+                "text": "More than 48 months",
+                "bold": true
+              },
+              {
+                "text": " since the last pregnancy; stage IV"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-lowhcg",
+      "content": [
+        {
+          "text": "A low hCG that does not move",
+          "bold": true
+        },
+        {
+          "text": " has four explanations. A false positive from antibodies in her blood: the "
+        },
+        {
+          "text": "urine test is negative",
+          "bold": true
+        },
+        {
+          "text": ", and another assay disagrees. hCG from the pituitary near the menopause: it falls on the combined pill. A new pregnancy. Or quiet trophoblastic disease: no tumour on scans, no treatment, but keep watching, since some later rise. Women have had chemotherapy and hysterectomy for a laboratory error."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-psst",
+      "questionId": "q-gt-psst"
+    },
+    {
+      "type": "india",
+      "id": "b-gt-india",
+      "content": [
+        {
+          "text": "Moles are commoner here than in Europe, and advanced disease still follows a missed follow-up. Most units have no central trophoblast registry to chase her, so "
+        },
+        {
+          "text": "the treating unit must be the registry",
+          "bold": true
+        },
+        {
+          "text": ": keep a list, phone the defaulters, and use one laboratory for all her tests. Refer any score of 7 or more, brain or liver deposits, or resistance to a cancer centre that treats these often. FOGSI gives no anti-D for a proven complete mole."
+        }
+      ],
+      "sources": [
+        "FOGSI guidance: anti-D immunoglobulin (2022)",
+        "FIGO Cancer Report (2025)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-life",
+      "content": [
+        {
+          "text": "After treatment: hCG monthly for at least "
+        },
+        {
+          "text": "12 months",
+          "bold": true
+        },
+        {
+          "text": ", with reliable contraception, since relapse comes mostly in the first year. Fertility is usually kept, and babies are not at higher risk of malformation. After several drugs the menopause may come a few years early, and etoposide slightly raises later leukaemia. In the next pregnancy scan early: the chance of another mole is about 1%. After two moles, think of the inherited kind ("
+        },
+        {
+          "text": "NLRP7, KHDC3L",
+          "bold": true
+        },
+        {
+          "text": "), where donor eggs help."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gt-hcg",
+      "questionId": "q-gt-hcg"
+    },
+    {
+      "type": "summary",
+      "id": "b-gt-summary",
+      "points": [
+        {
+          "id": "p-types",
+          "text": "Complete: all paternal, no fetus, p57 absent, GTN in 15 to 20%. Partial: triploid, 0.5 to 5%."
+        },
+        {
+          "id": "p-evac",
+          "text": "Suction under ultrasound, blood ready. No induction with drugs, no second curettage by habit."
+        },
+        {
+          "id": "p-fu",
+          "text": "hCG every 1 to 2 weeks to normal. Partial: one more test. Complete: 6 more months (FIGO 2025)."
+        },
+        {
+          "id": "p-con",
+          "text": "Pill at once is safe. IUD only when hCG is normal."
+        },
+        {
+          "id": "p-gtn",
+          "text": "GTN: four flat values, three rising values, or choriocarcinoma. No biopsy of deposits."
+        },
+        {
+          "id": "p-score",
+          "text": "6 or less: methotrexate or actinomycin D. 7 or more: EMA-CO. 13 or more: gentle start."
+        },
+        {
+          "id": "p-psst",
+          "text": "Placental site tumour: low hCG, hysterectomy."
+        },
+        {
+          "id": "p-post",
+          "text": "Any odd bleeding or lung nodules after a pregnancy: do an hCG."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gt-p57",
+      "stem": "Tissue from a missed miscarriage at 9 weeks shows swollen villi with trophoblast overgrowth all round. The p57 stain is absent in the villi. No fetal tissue. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Partial mole"
+        },
+        {
+          "key": "B",
+          "text": "Miscarriage with swollen villi"
+        },
+        {
+          "key": "C",
+          "text": "Complete mole"
+        },
+        {
+          "key": "D",
+          "text": "Choriocarcinoma"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Swollen villi fit. But a partial mole carries a maternal set, so p57 is present.",
+          "B": "Common, and easily mistaken. p57 is present there too, and the overgrowth is absent.",
+          "D": "It also follows a mole. It has no villi at all."
+        },
+        "whyRight": [
+          {
+            "text": "p57 is made only from the "
+          },
+          {
+            "text": "maternal",
+            "bold": true
+          },
+          {
+            "text": " copy of its gene. A complete mole has no maternal genes in the nucleus, so the stain is absent. She has a 15 to 20% chance of GTN and needs hCG follow-up."
+          }
+        ],
+        "memoryCues": [
+          "p57 is the mother’s signature.",
+          "No mother, no p57, complete mole."
+        ],
+        "allOptions": {
+          "A": "p57 would be present.",
+          "B": "p57 would be present.",
+          "C": "Correct.",
+          "D": "No villi in choriocarcinoma."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "p57",
+        "complete mole"
+      ],
+      "teaches": [
+        "b-gt-types",
+        "b-gt-dx"
+      ]
+    },
+    {
+      "id": "q-gt-contra",
+      "stem": "Two weeks after evacuation of a complete mole her hCG is 2,400 IU/L and falling. She asks for contraception. Which is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Combined pill today"
+        },
+        {
+          "key": "B",
+          "text": "Levonorgestrel IUD today"
+        },
+        {
+          "key": "C",
+          "text": "No hormones until hCG is normal"
+        },
+        {
+          "key": "D",
+          "text": "None needed: she cannot ovulate yet"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is very effective. While hCG is raised the uterus may hold invasive tissue.",
+          "C": "Old teaching feared that hormones feed trophoblast. Trials and FIGO do not support it.",
+          "D": "Raised hCG does delay ovulation, but it can return within weeks."
+        },
+        "whyRight": "Hormonal contraception is safe at once after evacuation and does not raise the risk of GTN. An IUD waits until hCG is normal, because of perforation and bleeding. A pregnancy now would make her hCG impossible to read.",
+        "memoryCues": [
+          "Pill now, IUD later."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wait until hCG is normal.",
+          "C": "Outdated.",
+          "D": "A pregnancy would hide a relapse."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 38: Gestational trophoblastic disease (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "contraception",
+        "mole"
+      ],
+      "teaches": [
+        "b-gt-contra"
+      ]
+    },
+    {
+      "id": "q-gt-fu",
+      "stem": [
+        {
+          "text": "A 24-year-old had a "
+        },
+        {
+          "text": "partial",
+          "bold": true
+        },
+        {
+          "text": " mole. Her hCG became normal 5 weeks after evacuation. How much more follow-up does FIGO ask for?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "None: normal once is enough"
+        },
+        {
+          "key": "B",
+          "text": "One more normal test a month later"
+        },
+        {
+          "key": "C",
+          "text": "Monthly for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Monthly for 12 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It nearly is. One more test guards against a chance or lab error.",
+          "C": "That is FIGO 2025 for a complete mole.",
+          "D": "That is the plan after chemotherapy for GTN."
+        },
+        "whyRight": "After a partial mole GTN is rare, and almost unknown once hCG is normal. One confirming test a month later is enough, and she may then try to conceive. A complete mole needs monthly tests for 6 months in the 2025 report.",
+        "memoryCues": [
+          "Partial: plus one.",
+          "Complete: plus six months.",
+          "Chemotherapy: plus twelve."
+        ],
+        "allOptions": {
+          "A": "One more is asked for.",
+          "B": "Correct.",
+          "C": "For a complete mole.",
+          "D": "For treated GTN."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hCG follow-up",
+        "partial mole"
+      ],
+      "teaches": [
+        "b-gt-fu"
+      ]
+    },
+    {
+      "id": "q-gt-crit",
+      "stem": "After a complete mole, weekly hCG values are 640, 720 and 830 IU/L. Scan shows no pregnancy. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for a fourth value; a diagnosis needs four"
+        },
+        {
+          "key": "B",
+          "text": "Repeat curettage is needed for histology"
+        },
+        {
+          "key": "C",
+          "text": "It is GTN only if hCG is above 20,000"
+        },
+        {
+          "key": "D",
+          "text": "This is GTN: stage and score her now"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Four are needed for a plateau. A rise needs only three.",
+          "B": "Tissue proves most cancers. Here it risks perforation and is not needed.",
+          "C": "That number is a UK reason to treat weeks after evacuation. It is not the diagnostic rule."
+        },
+        "whyRight": [
+          {
+            "text": "Three weekly values, each more than 10% above the last, meet the FIGO rule for a "
+          },
+          {
+            "text": "rise",
+            "bold": true
+          },
+          {
+            "text": ". With pregnancy excluded this is post-molar GTN. Do a chest X-ray and pelvic Doppler scan, score her, and treat."
+          }
+        ],
+        "memoryCues": [
+          "Flat needs four. Rising needs three."
+        ],
+        "allOptions": {
+          "A": "That is the plateau rule.",
+          "B": "GTN is diagnosed on hCG.",
+          "C": "Not a criterion.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "concept",
+          "title": "Why hCG is enough",
+          "body": "Trophoblast is almost the only tissue that makes it. If it grows, hCG grows."
+        },
+        {
+          "kind": "compare",
+          "title": "Plateau and rise",
+          "body": "Plateau: four values, 3 weeks, within 10%. Rise: three values, 2 weeks, more than 10%."
+        },
+        {
+          "kind": "recap",
+          "title": "Before treatment",
+          "body": "Exclude a new pregnancy, X-ray the chest, then score."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "GTN",
+        "FIGO criteria"
+      ],
+      "teaches": [
+        "b-gt-crit"
+      ]
+    },
+    {
+      "id": "q-gt-psst",
+      "stem": "Four years after a normal birth, a 35-year-old has irregular bleeding. hCG is 90 IU/L. MRI shows a 5 cm mass in the uterine wall and nothing elsewhere. Biopsy: intermediate trophoblast, stains for placental lactogen, no villi. She wants no more children. Best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methotrexate, since hCG is low"
+        },
+        {
+          "key": "B",
+          "text": "EMA-CO for six cycles"
+        },
+        {
+          "key": "C",
+          "text": "Hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "Suction and hCG follow-up"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low hCG means low risk in ordinary GTN. This tumour simply makes little.",
+          "B": "It cures choriocarcinoma. For this tumour confined to the uterus, surgery is better.",
+          "D": "That is for a mole. This is a solid tumour in the muscle."
+        },
+        "whyRight": [
+          {
+            "text": "This is a "
+          },
+          {
+            "text": "placental site trophoblastic tumour",
+            "bold": true
+          },
+          {
+            "text": ": long after a birth, hCG low for its size, placental lactogen positive. It is staged but not scored, resists chemotherapy, and is cured by hysterectomy while in the uterus. Four years since the pregnancy is at the poor-outlook line of 48 months, so ask a trophoblast centre about adding platinum treatment."
+          }
+        ],
+        "memoryCues": [
+          "Low hCG, big lump, long gap: take it out."
+        ],
+        "allOptions": {
+          "A": "It responds poorly.",
+          "B": "Not first here.",
+          "C": "Correct.",
+          "D": "Cannot remove it."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "PSTT",
+        "hysterectomy"
+      ],
+      "teaches": [
+        "b-gt-rare"
+      ]
+    },
+    {
+      "id": "q-gt-hcg",
+      "stem": "A 38-year-old has had a serum hCG of 28 to 35 IU/L for three months. Scans are normal and her urine pregnancy test is negative each time. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the serum on a different assay"
+        },
+        {
+          "key": "B",
+          "text": "Start methotrexate"
+        },
+        {
+          "key": "C",
+          "text": "Hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT and brain MRI"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A flat hCG looks like a plateau. But no mole came before, and the urine is negative.",
+          "C": "It would end the worry about the uterus. The fault may lie in the test tube.",
+          "D": "They search for a hidden tumour. First prove that hCG is there."
+        },
+        "whyRight": [
+          {
+            "text": "The antibodies that cause a false positive are too large to pass into urine. "
+          },
+          {
+            "text": "Serum positive with urine negative",
+            "bold": true
+          },
+          {
+            "text": " suggests a false positive; a second assay, or a sample diluted in steps, settles it."
+          }
+        ],
+        "memoryCues": [
+          "Check the test before you treat the patient."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats a lab error.",
+          "C": "Harm without a diagnosis.",
+          "D": "Later, if hCG is real."
+        },
+        "references": [
+          {
+            "source": "FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease (2025 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "false positive hCG"
+      ],
+      "teaches": [
+        "b-gt-lowhcg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gt-cm",
+      "front": "Complete mole: genes and p57?",
+      "back": "All paternal, mostly 46,XX. p57 absent.",
+      "sourceBlockId": "b-gt-types",
+      "sourcePart": "r-p57",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-pm",
+      "front": "Partial mole: genes?",
+      "back": "Triploid: one egg, two sperm.",
+      "sourceBlockId": "b-gt-types",
+      "sourcePart": "r-gen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-risk",
+      "front": "Risk of GTN after complete and partial mole?",
+      "back": "15 to 20% and 0.5 to 5%.",
+      "sourceBlockId": "b-gt-types",
+      "sourcePart": "r-gtn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-hook",
+      "front": "Huge mole, low hCG: why?",
+      "back": "Hook effect. Ask for the sample to be diluted.",
+      "sourceBlockId": "b-gt-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-evac",
+      "front": "Best way to empty a mole?",
+      "back": "Suction under ultrasound. Not misoprostol or hysterotomy.",
+      "sourceBlockId": "b-gt-pre",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-cyst",
+      "front": "Large theca lutein cysts after a mole?",
+      "back": "Leave them. They shrink in 2 to 4 months.",
+      "sourceBlockId": "b-gt-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-fuc",
+      "front": "Complete mole: FIGO 2025 follow-up after hCG is normal?",
+      "back": "Monthly for 6 months.",
+      "sourceBlockId": "b-gt-fu",
+      "sourcePart": "r-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-iud",
+      "front": "When can an IUD go in after a mole?",
+      "back": "Once hCG is normal. Hormones are safe at once.",
+      "sourceBlockId": "b-gt-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-plat",
+      "front": "GTN by plateau?",
+      "back": "Four values within 10% over 3 weeks.",
+      "sourceBlockId": "b-gt-crit",
+      "sourcePart": "r-plat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-rise",
+      "front": "GTN by rise?",
+      "back": "Three weekly values, each up by more than 10%, over 2 weeks.",
+      "sourceBlockId": "b-gt-crit",
+      "sourcePart": "r-rise",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-low",
+      "front": "Low-risk score and treatment?",
+      "back": "6 or less. Methotrexate with folinic acid, or actinomycin D.",
+      "sourceBlockId": "b-gt-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-four",
+      "front": "Which sites score 4 points?",
+      "back": "Brain and liver.",
+      "sourceBlockId": "b-gt-score",
+      "sourcePart": "r-site",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-mtx",
+      "front": "Eight-day methotrexate regimen?",
+      "back": "50 mg IM on days 1, 3, 5, 7, with folinic acid 15 mg on days 2, 4, 6, 8.",
+      "sourceBlockId": "b-gt-low",
+      "sourcePart": "r-mtx8",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-ema",
+      "front": "What is EMA-CO?",
+      "back": "Etoposide, methotrexate, actinomycin D, alternating weekly with cyclophosphamide and vincristine (Oncovin).",
+      "sourceBlockId": "b-gt-ema",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-ultra",
+      "front": "Score 13 or more: how do you start?",
+      "back": "Low-dose etoposide and cisplatin weekly for 1 to 3 weeks.",
+      "sourceBlockId": "b-gt-ultra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-psst",
+      "front": "Placental site tumour: marker and treatment?",
+      "back": "Placental lactogen, low hCG. Hysterectomy.",
+      "sourceBlockId": "b-gt-rare",
+      "sourcePart": "r-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-12",
+      "front": "Contraception and hCG after chemotherapy: how long?",
+      "back": "At least 12 months.",
+      "sourceBlockId": "b-gt-life",
+      "kind": "manual"
+    }
+  ]
+}
