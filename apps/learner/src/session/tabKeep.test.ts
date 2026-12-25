@@ -57,6 +57,17 @@ describe('the opening after a reload', () => {
     m.clearStartDraft();
     expect(box.size).toBe(0);
   });
+  it('is forgotten by a sign-out on a page that never used it', async () => {
+    let m = await import('../start/draft');
+    m.setStartDraft({ segment: 'resident', name: 'Asha' });
+    vi.resetModules();
+    await import('./keptInTab');
+    const { forgetSignedOutDoctor } = await import('./signedOut');
+    forgetSignedOutDoctor({ kind: 'asked' });
+    expect(box.size).toBe(0);
+    m = await import('../start/draft');
+    expect(m.startDraft().name).toBe('');
+  });
   it('has the code on its way, its wait run down; nothing once she signs in or out', async () => {
     vi.useFakeTimers({ now: 1_000_000 });
     let m = await import('../sign-in/pending');

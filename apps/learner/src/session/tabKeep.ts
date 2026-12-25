@@ -1,6 +1,6 @@
 /**
  * Something half done that a reload must not lose, kept in this browser tab only (sessionStorage) and only for a short
- * while: another tab, or the browser opened again tomorrow, never sees it. The apps have no tab, and keep nothing here.
+ * while: a new tab, or the browser opened again tomorrow, does not see it (a browser copies it into a duplicated tab). The apps have no tab, and keep nothing here.
  */
 export interface TabKeep<T> {
   /** What was kept and how long ago, in seconds; null when there is nothing, it is too old, or it is not whole. */

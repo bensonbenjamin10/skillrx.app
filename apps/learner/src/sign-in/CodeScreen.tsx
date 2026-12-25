@@ -107,8 +107,9 @@ export function CodeScreen() {
       ]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.
       leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
-      // Her answers are saved: dropped only now that the screens showing them are gone.
-      if (saved) clearStartDraft();
+      // Her answers are saved, or this account has its plan and never needed them: dropped only now that the screens
+      // showing them are gone.
+      if (saved || (!opening && step === '/today')) clearStartDraft();
     } catch (e) {
       leaving.current = false;
       setOpened(null);
