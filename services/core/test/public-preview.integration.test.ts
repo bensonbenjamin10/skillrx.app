@@ -137,12 +137,15 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS', group: 'surgical', names: ['Gen Surg'], notes: expect.any(Number) },
       { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology', degree: 'MS', group: 'surgical', names: ['OBG', 'OBGYN', 'Gynecology', 'Gynae'], notes: 0 },
       { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology', degree: 'MD', group: 'medical', names: ['Radiotherapy', 'RT', 'Cancer'], notes: expect.any(Number) },
+      { id: 'anaesthesiology', name: 'Anaesthesiology', short: 'Anaesthesiology', degree: 'MD', group: 'medical', names: ['Anaesthesia', 'Anesthesiology', 'Anesthesia', 'Anaes'], notes: expect.any(Number) },
+      { id: 'paediatrics', name: 'Paediatrics', short: 'Paediatrics', degree: 'MD', group: 'medical', names: ['Pediatrics', 'Paeds', 'Peds', 'Child health'], notes: expect.any(Number) },
+      { id: 'orthopaedics', name: 'Orthopaedics', short: 'Orthopaedics', degree: 'MS', group: 'surgical', names: ['Ortho', 'Orthopedics', 'Trauma and orthopaedics'], notes: expect.any(Number) },
     ]);
     expect(options.exams).toContainEqual(expect.objectContaining({ id: 'neet-pg', name: 'NEET PG', announcedDate: null }));
     expect(options.exams.find((e: Json) => e.id === 'exit-exam')).toMatchObject({ calendar: { kind: 'months', months: [5] }, when: 'usually held in May' });
     expect(options.exams.find((e: Json) => e.id === 'neet-ss')).toMatchObject({ when: 'usually held in December' });
     expect(options.dailyMinutes).toEqual([15, 30, 45, 60]);
-    expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey|Perez/);
+    expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey|Perez|Morgan|Nelson|Apley/);
   });
 
   it('a date she set stands in for the usual one; a date onboarding refuses is refused; such a plan is never held', async () => {
